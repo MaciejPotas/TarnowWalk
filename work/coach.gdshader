@@ -40,7 +40,7 @@ void fragment(){
         float edge=1.-smoothstep(.01,.061,seam);
         float wear=smoothstep(.72,.93,dust)*detail*low;
         float shade=smoothstep(1.66,1.88,y)*(1.-smoothstep(2.42,2.665,y));
-        ALBEDO=vec3(scarlet,.009,.021)*mix(vec3(1.),vec3(.69,.60,.49),evening)*(.66+.26*shade+.2*coarse);
+        ALBEDO=vec3(scarlet,.009,.021)*mix(vec3(1.),vec3(.593,.37,.31),evening)*(.66+.26*shade+.2*coarse);
         ALBEDO*=patina*(1.-.32*edge)*(1.-.26*low);
         ALBEDO=mix(ALBEDO,vec3(.24,.119,.041),wear*.65);
         ROUGHNESS=.29+.18*low+.17*mottle+.09*wear;
@@ -155,7 +155,7 @@ void fragment(){
     }
     if(OUTPUT_IS_SRGB){
         ALBEDO=pow(max(ALBEDO,vec3(0.)),vec3(.55));
-        if(layer<.5) EMISSION+=vec3(.066,.001,.005)*evening;
+        if(layer<.5) EMISSION+=vec3(.04,.0007,.002)*evening;
         if(layer>2.5 && layer<3.5) EMISSION+=ALBEDO*.11*evening;
     }
 }

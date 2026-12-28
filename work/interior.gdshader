@@ -288,9 +288,78 @@ vec3 tatrzanska(vec3 point,vec3 look,float pixel,float on){
     return tint*tint*lighting*ambient+emission;
 }
 
+// The bank has a waiting area and a counter, with an unobstructed
+// entrance between the two. Reuse the room's depth buffer and lights.
+void bank_room(vec3 o,vec3 d,float id,float aspect,float pixel,
+               inout float h,inout vec3 n,inout vec3 tint){
+    vec3 wall=o+d*h;
+    vec3 walnut=vec3(.36,.215,.142);
+    vec3 ivory=vec3(.83,.805,.704);
+    vec3 ink=vec3(.129,.145,.165);
+    vec3 wine=vec3(.51,.037,.081);
+    bool entrance=id==177.;
+    if(abs(n.y)<.5){
+        float x=abs(n.x)>.5?wall.z:wall.x;
+        tint=wall.y<.021?walnut:ivory;
+        if(abs(wall.y-.577)<.012)tint=wine;
+        vec2 a=abs(vec2(x-.46,wall.y-.504));
+        if(entrance && abs(n.z)>.5){
+            if(a.x<.274 && wall.y<.676)tint=walnut;
+            if(a.x<.252 && wall.y<.65)tint=vec3(.225,.278,.269);
+            if(a.x<.221 && abs(wall.y-.461)<.148)tint=vec3(.57,.642,.632);
+        }else if(a.x<.244 && a.y<.186){
+            tint=ink;
+            if(a.x<.226 && a.y<.175){
+                tint=a.y<.081?wine:ivory;
+                if(abs(wall.y-.384)<.02 && a.x<.159)tint=walnut;
+            }
+        }
+    }
+    if(entrance){
+        // Narrow self-service kiosk beside the aisle.
+        display_item(o,d,vec3(.036,.174,.67),vec3(.092,.285,.10),ink,false,h,n,tint);
+        display_item(o,d,vec3(.036,.333,.565),vec3(.085,.075,.016),vec3(.41,.57,.65),false,h,n,tint);
+        return;
+    }
+    if(id==176.){
+        // Offset display with its own neck, base and keyboard.
+        display_item(o,d,vec3(.57,.041,.57),vec3(.437,.159,.18),ivory,false,h,n,tint);
+        display_item(o,d,vec3(.57,.217,.57),vec3(.483,.019,.221),walnut,false,h,n,tint);
+        display_item(o,d,vec3(.57,.148,.38),vec3(.436,.018,.012),wine,false,h,n,tint);
+        display_item(o,d,vec3(.677,.243,.566),vec3(.096,.008,.055),ink,false,h,n,tint);
+        display_item(o,d,vec3(.677,.287,.566),vec3(.021,.048,.023),ink,false,h,n,tint);
+        display_item(o,d,vec3(.677,.367,.566),vec3(.17,.067,.017),ink,false,h,n,tint);
+        display_item(o,d,vec3(.677,.367,.548),vec3(.159,.06,.003),vec3(.28,.388,.445),false,h,n,tint);
+        display_item(o,d,vec3(.677,.241,.414),vec3(.139,.006,.052),ink,false,h,n,tint);
+        for(int i=0;i<3;i++){
+            float f=float(i);
+            display_item(o,d,vec3(.231+.057*f,.294,.443),vec3(.024,.068,.025),i==0?wine:ivory,false,h,n,tint);
+        }
+    }else{
+        for(int i=0;i<2;i++){
+            vec3 c=vec3(.184+.346*float(i),.047,.488);
+            display_item(o,d,c,vec3(.154,.038,.121),wine,false,h,n,tint);
+            display_item(o,d,c+vec3(0.,.144,.101),vec3(.154,.129,.034),wine,false,h,n,tint);
+            for(int j=0;j<2;j++)
+                display_item(o,d,c+vec3(.252*float(j)-.126,-.119,-.087),vec3(.014,.093,.017),ink,false,h,n,tint);
+        }
+        display_item(o,d,vec3(.879,.023,.545),vec3(.093,.131,.104),ivory,false,h,n,tint);
+        display_item(o,d,vec3(.879,.257,.545),vec3(.009,.17,.009),walnut,false,h,n,tint);
+        for(int j=0;j<7;j++){
+            float f=float(j);
+            vec3 c=vec3(.88+.082*cos(f*2.39),.265+.032*f,.545+.08*sin(f*2.39));
+            display_item(o,d,c,vec3(.073,.051,.054),vec3(.13,.33,.127)*(.71+.075*f),true,h,n,tint);
+        }
+    }
+}
+
 void shop_room(vec3 origin,vec3 ray,float id,float aspect,float pixel,bool door,
                inout float distance_hit,inout vec3 normal,inout vec3 swatch){
     vec3 wall=origin+ray*distance_hit;
+    if(id>=176. && id<=178.){
+        bank_room(origin,ray,id,aspect,pixel,distance_hit,normal,swatch);
+        return;
+    }
     // Group neighbouring displays by use. Door rays must reach the aisle.
     float theme=mod(id,3.);
     bool grocery=id>=180. && id<=182.;
@@ -415,6 +484,7 @@ void fragment(){
     bool palace=address.y==1 && address.x>=33 && address.x<=61;
     bool targowa=address.y==3 && ((address.x>=89 && address.x<=100) ||
                                     (address.x>=187 && address.x<=191));
+    bool lodging=address.y==6 && address.x>=127 && address.x<=140;
     bool hotel=address.y==6 && address.x>=176 && address.x<=182;
     // Ground-floor panes only. The first apartment on the upper floor
     // starts in the same UV2 row at column 251.
@@ -423,7 +493,7 @@ void fragment(){
     bool corner=batorego ||
         (address.y==1 && address.x>=199 && address.x<=216) ||
         (address.y==2 && address.x>=124 && address.x<=127);
-    bool detailed=photographic && plaza_detail && blue_hour>.001 && (palace || targowa || (winter_glass && (hotel || corner)));
+    bool detailed=photographic && plaza_detail && blue_hour>.001 && (palace || targowa || (winter_glass && (hotel || lodging || corner)));
     bool storefront=hotel || corner || (palace ? address.x<=39 : address.x>=187);
     // Evaluate screen derivatives outside any per-window branch.
     vec2 ux=dFdx(UV),uy=dFdy(UV);
@@ -642,9 +712,20 @@ void fragment(){
             float hood=1.-smoothstep(.82,1.,UV.y)*.45;
             vec4 row=reflected_layer(wp,reflected,32.,0.);
             vec4 car=reflected_layer(wp,reflected,11.9,1.);
-            if(hotel || corner){
+            if(hotel || lodging || corner){
                 row=vec4(0.);
-                car=vec4(0.);
+                // From the hotel the tram is in the reverse hemisphere.
+                // Its atlas already contains world-space lateral coordinates.
+                vec2 axis=vec2(.908136,-.418674);
+                vec2 away=vec2(axis.y,-axis.x);
+                float forward=-dot(away,reflected.xz);
+                vec2 offset=wp.xz-vec2(-.5,6.17);
+                float travel=(dot(offset,away)-11.9)/max(.05,forward);
+                vec2 uv=vec2(dot(offset+travel*reflected.xz,axis)+32.,wp.y+travel*reflected.y)/vec2(128.,32.);
+                float fade=smoothstep(.04,.33,forward)*smoothstep(0.,.08,travel)
+                    *smoothstep(.0,.04,min(min(uv.x,1.-uv.x),min(uv.y,1.-uv.y)));
+                car=(hotel||lodging)?texture(square_view,vec2(uv.x,.5*(uv.y+1.)),.75)*fade:vec4(0.);
+                if(hotel || lodging)shine+=.085;
             }
             outside=outside*(1.-row.a)+row.rgb;
             outside=(outside*(1.-car.a)+car.rgb)*hood;

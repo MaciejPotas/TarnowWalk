@@ -72,8 +72,7 @@ func setup(world):
  glow.emission=Color("#ffb05f")
  glow.emission_energy_multiplier=0.
  begin(glow)
- tile(15.255,1.825,.41,.026,-.112,-.091,.005,BRASS)
- tile(15.255,1.571,.343,.193,-.126,-.107,.018,BRASS)
+ machine_lights()
  batch.commit(mesh)
  sash=ShaderMaterial.new()
  sash.shader=preload("res://citylife/sash.gdshader")
@@ -239,6 +238,7 @@ func palace_coping():
 
 func facade():
  detailed_stone()
+ recessed_bays()
  # Granite skirt and rustic courses. Stop precisely at the imported cuts.
  # This also hides baked pedestrians in the old photographic plinth.
  for limits in PILLARS:
@@ -268,8 +268,6 @@ func facade():
   var split=3.590
   tile(x,(b[3]+split)*.5,w,split-b[3]-.006,.034,.092,.012,STONE*.50)
   tile(x,3.756,w,.332,.034,.092,.012,STONE*.57)
- tile(21.779,.538,2.15,.75,.028,.158,.019,STONE*.51)
- tile(21.779,.886,2.16,.071,.061,.188,.012,PALE*.77)
  for p in [[15.257,.964,2.719],[18.49,1.106,2.558],[21.779,1.078,2.586]]:
   surround(p[0],p[1],p[2])
   soffit(p[0],p[1],p[2])
@@ -306,8 +304,8 @@ func facade():
 
 # The imported reveal is faceted into 14 segments and ends 25 mm short
 # of the closed panels. Return the stone continuously to the back wall.
-# The two opaque infills get a recessed upper tympanum. The glazed bay
-# keeps the live room, with the original arch frame in front of it.
+# New horizontal courses return across the upper tympanum. The left
+# window retains the original display glass and the active room behind it.
 func soffit(x:float,r:float,spring:float):
  var centre=Vector3(x,spring,0.)
  var radius=r-.038
@@ -433,6 +431,68 @@ func targowa():
    targowa_bracket(x+side*.917)
    tile(x+side*.949,11.31,.084,1.19,.020,.110,.011,STONE)
 
+# Course ends follow the inner face of the stepped soffit. The original
+# handle tips sit at -.119 and the transom of the shop is at -.148. This
+# wall is in front of both, with a clear rectangle around the live room.
+func bay_width(radius:float,spring:float,y:float):
+ var rise=maxf(0.,y-spring)
+ return sqrt(maxf(.0001,radius*radius-rise*rise))
+
+func ashlar_band(x,r,spring,lo,hi,gap,z,tone):
+ var samples=[lo,lo+.012]
+ if hi>spring:
+  var a=asin(clampf((lo+.012-spring)/r,0.,1.))
+  var b=asin(clampf((hi-.012-spring)/r,0.,1.))
+  var n=maxi(1,ceili(18.*(b-a)))
+  for j in range(1,n):samples.append(spring+r*sin(lerpf(a,b,float(j)/n)))
+ samples.append(hi-.012)
+ samples.append(hi)
+ for d in [-1.,1.]:
+  var previous:Vector3
+  var edge:Vector3
+  for j in samples.size():
+   var y=samples[j]
+   var margin=j==0 or j==samples.size()-1
+   var face=z-.022 if margin else z
+   var a=Vector3(x+gap*d,y,face)
+   var b=Vector3(x+bay_width(r,spring,y)*d,y,face)
+   if j>0:
+    var tint=tone*(.56 if j==1 else (1.09 if margin else 1.))
+    if d>0.:quad(previous,edge,b,a,tint)
+    else:quad(edge,previous,a,b,tint)
+    if gap>0.:
+     var behind=Vector3(x+gap*d,previous.y,-.201)
+     var upper=Vector3(x+gap*d,y,-.201)
+     if d>0.:quad(previous,a,upper,behind,tone*.62)
+     else:quad(a,previous,behind,upper,tone*.62)
+   previous=a
+   edge=b
+
+func recessed_bays():
+ for spec in [[15.255,.942,2.719,.344],[18.49,1.084,2.558,.564],[21.779,1.056,2.586,.564]]:
+  var x=spec[0]
+  var atm=x<16.
+  # Lower courses match the surrounding piers. The last course crosses
+  # the whole opening above the rectangular lintel, below the keystone.
+  for j in range(-2 if atm else 0,8):
+   var base=.934+.332*j
+   var top=base+.332 if j<7 else spec[2]+spec[1]-.001
+   var opening=spec[3] if j<7 else 0.
+   var variation=cos(x*3.1+j*2.7)
+   var tone=Color(.581,.564,.539)*(.92+.079*variation)
+   ashlar_band(x,spec[1],spec[2],base,top,opening,-.087+.005*variation,tone)
+  if atm:
+   tile(x,.336,1.932,.352,-.197,.115,.016,STONE*.55)
+   tile(x,.505,.854,.094,-.198,.138,.011,STONE*.77)
+  else:
+   # Close the seat all the way from the front drip to the back wall.
+   var width=2.14 if x<20. else 2.15
+   tile(x,.538,width,.759,-.201,.161,.017,STONE*.52)
+   tile(x,.908,width+.015,.101,-.199,.186,.011,PALE*.84)
+   tile(x,.957,width-.039,.049,-.197,.121,.005,STONE*.82)
+   tile(x,.994,1.299,.097,-.203,.049,.012,PALE*.86)
+  tile(x,3.283,.823 if atm else 1.262,.065,-.145,-.038,.009,STONE*1.03)
+
 func joinery():
  # Keep the existing in-room parallax. Only the thin wooden stiles,
  # transom and brass bead stand forward of these panes at depth -.213.
@@ -442,16 +502,18 @@ func joinery():
   tile(x,b[2]+height*.687,b[1]*2.,.041,-.21,-.135,.006,OAK)
   tile(x,b[2]+height*.5,.033,height,-.209,-.146,.006,OAK)
   tile(x,b[2]+height*.687+.028,b[1]*2.,.012,-.19,-.138,.004,BRASS)
- # Beneath the balcony the centre bay is a window over masonry,
- # with an infilled arch above a rectangular three-light frame.
+ # Preserve the left shop's live room and align with arch.gd's existing
+ # 2.323 m oak transom and the two stiles below it. The outer arch and
+ # the high side rails now sit behind the masonry.
+ var shop=21.779
+ for d in [-1.,1.]:
+  tile(shop+.554*d,2.143,.085,2.268,-.188,-.055,.009,Color(.52,.46,.39))
+  tile(shop+.508*d,2.143,.018,2.253,-.168,-.082,.004,OAK)
+  tile(shop+.34*d,1.684,.048,1.282,-.159,-.074,.007,Color(.48,.412,.348))
+ for y in [1.029,2.323,3.256]:
+  tile(shop,y,1.158,.081,-.184,-.052,.008,Color(.52,.46,.39))
+  tile(shop,y-.028,1.143,.012,-.066,-.046,.003,BRASS*.59)
  var x=18.49
- tile(x,1.416,2.129,2.218,-.233,-.222,.008,Color(.062,.066,.074))
- tile(x,.531,2.135,.725,-.216,.164,.013,STONE*.53)
- tile(x,.902,2.146,.065,.044,.18,.011,PALE*.87)
- for sign_x in [-1.,1.]:
-  for j in 5:
-   tile(x+sign_x*.821,1.11+j*.322,.433,.322,-.219,-.151,.009,STONE*(.63+.04*cos(j)))
- tile(x,.982,1.25,.094,-.17,-.056,.012,PALE)
  tile(x,1.832,1.168,1.613,-.218,-.117,.009,Color(.068,.102,.164))
  tile(x,2.938,1.166,.659,-.21,-.117,.009,Color(.091,.123,.16))
  for sign_x in [-1.,1.]:
@@ -469,13 +531,24 @@ func joinery():
  for y in [1.078,2.512,2.646,3.251]:
   tile(x,y,1.026,.03,-.106,-.074,.005,STONE)
  # The adjacent machine remains in its existing recessed opening.
- tile(15.255,1.422,1.886,2.187,-.233,-.222,.008,Color(.051,.057,.074))
- for sign_x in [-1.,1.]:
-  for j in 7:
-   tile(15.255+sign_x*.641,.585+j*.326,.558,.326,-.221,-.165,.007,STONE*(.49+.036*cos(j)))
  tile(15.255,1.393,.706,1.705,-.217,-.187,.023,IRON)
  tile(15.255,1.524,.598,1.151,-.189,-.144,.023,Color(.12,.040,.032))
  tile(15.255,1.576,.395,.306,-.146,-.125,.017,Color(.051,.082,.110))
+ # The display sits behind its dark raised surround. The card slot, soft
+ # keys and instruction card share the metal pass with the keypad.
+ tile(15.255,1.576,.349,.209,-.128,-.113,.009,Color(.039,.162,.241))
+ tile(15.255,1.965,.609,.162,-.153,-.086,.014,Color(.071,.018,.016))
+ tile(15.255,1.809,.586,.086,-.152,-.112,.009,IRON)
+ tile(15.394,1.813,.204,.043,-.119,-.082,.008,Color(.24,.265,.285))
+ tile(15.394,1.813,.177,.019,-.084,-.070,.003,IRON)
+ tile(15.12,1.809,.161,.048,-.116,-.081,.006,Color(.318,.35,.317))
+ tile(15.12,1.812,.133,.019,-.082,-.071,.003,IRON)
+ for d in [-1.,1.]:
+  for j in 4:
+   tile(15.255+d*.231,1.484+j*.059,.063,.029,-.148,-.098,.004,Color(.298,.327,.343))
+ tile(15.255,.842,.554,.298,-.195,-.139,.017,Color(.111,.117,.127))
+ tile(15.255,.857,.349,.103,-.147,-.093,.011,IRON)
+ tile(15.255,.875,.289,.016,-.097,-.082,.004,Color(.207,.211,.218))
  tile(15.255,1.274,.432,.183,-.143,-.088,.022,IRON)
  tile(15.255,1.077,.324,.055,-.142,-.111,.010,IRON)
  tile(15.255,2.362,.708,.111,-.202,-.154,.019,OAK)
@@ -491,6 +564,40 @@ func joinery():
    tile(15.133+.078*col,1.237+.038*row,.057,.024,-.072,-.054,.003,key)
  tile(15.255,1.043,.356,.049,-.129,-.072,.009,Color(.27,.29,.31))
  tile(15.255,1.055,.292,.012,-.072,-.062,.003,IRON)
+
+# Small backlit lettering on the machine, in the existing emissive pass.
+# The city basis runs from right to left when viewed from the square.
+func machine_lights():
+ var glyphs={
+  "B":[[0,0,0,6,3,6,4,5,4,4,3,3,0,3],[3,3,4,2,4,1,3,0,0,0]],
+  "A":[[0,0,2,6,4,0],[1,2,3,2]],
+  "N":[[0,0,0,6,4,0,4,6]],
+  "K":[[0,0,0,6],[0,2,4,6],[1,3,4,0]],
+  "O":[[0,1,0,5,1,6,3,6,4,5,4,1,3,0,1,0,0,1]],
+  "M":[[0,0,0,6,2,3,4,6,4,0]],
+  "T":[[0,6,4,6],[2,6,2,0]]
+ }
+ var index=0
+ for letter in "BANKOMAT":
+  for line in glyphs[letter]:
+   for i in range(2,line.size(),2):
+    var p=Vector3(15.524-.070*index-.012*line[i-2],1.921+.014*line[i-1],-.078)
+    var q=Vector3(15.524-.070*index-.012*line[i],1.921+.014*line[i+1],-.078)
+    var along=(q-p).normalized()
+    var n=Vector3.BACK.cross(along)*.006
+    p-=along*.003
+    q+=along*.003
+    quad(p-n,q-n,q+n,p+n,PALE)
+  index+=1
+ # Card diagram, short menu bars and a narrow light above the reader.
+ tile(15.12,1.839,.157,.009,-.109,-.079,.002,PALE)
+ tile(15.255,1.655,.296,.009,-.118,-.103,.002,PALE)
+ for j in 3:
+  tile(15.197-.007*j,1.602-.035*j,.119-.014*j,.008,-.118,-.104,.001,PALE)
+ for d in [-1.,1.]:
+  tile(15.346,1.574+.033*d,.092,.008,-.118,-.103,.001,PALE)
+  tile(15.346+.044*d,1.574,.008,.069,-.118,-.104,.001,PALE)
+ tile(15.346,1.586,.089,.009,-.118,-.101,.001,PALE)
 
 # DB survey: jambs and projection of the pilasters from surfaces 8 and 9.
 # The profiles and scrollwork are estimated from the frontal view.

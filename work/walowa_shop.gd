@@ -193,11 +193,11 @@ func setup(world,room=null):
  masonry.cull_mode=BaseMaterial3D.CULL_DISABLED
  var noise=FastNoiseLite.new()
  noise.seed=715
- noise.frequency=.056
+ noise.frequency=.119
  noise.fractal_octaves=5
  var stone=noise.get_seamless_image(256,256)
  var grain=stone.get_data()
- for i in grain.size():grain[i]=190+int(grain[i]*.213)
+ for i in grain.size():grain[i]=202+int(grain[i]*.135)
  stone.set_data(256,256,false,Image.FORMAT_L8,grain)
  stone.convert(Image.FORMAT_RGB8)
  stone.generate_mipmaps()
@@ -515,6 +515,10 @@ func upper_windows():
   for level in [[7.107,.12,.19],[16.171,.129,.143],[16.299,.12,.206],[16.7,.704,.097],[17.114,.144,.183],[17.278,.207,.242],[17.433,.118,.327]]:
    tile(-x,level[0],1.998,level[1],z-.301,z+level[2],.013,LIME if level[0]!=16.7 else STUCCO)
   for k in 5:tile(-x+(k-2.)*.399,17.146,.179,.236,z+.119,z+.298,.017,LIME)
+ # The two sculpted panels sit on raised courses between the lights.
+ for x in [10.426,14.611]:
+  var w=1.331 if x<12. else 1.762
+  tile(-x,14.243,w,3.027,wall_z(x)+.019,wall_z(x)+.089,.016,STUCCO)
  for x in [.514,23.827]:
   var z=wall_z(x)+.175
   tile(-x,12.21,.1,10.359,z-.167,z,.016,TEAL)
@@ -528,18 +532,36 @@ func carving(x,y,w,h,z,src):
    for t in [Vector2.ZERO,Vector2.RIGHT,Vector2.ONE,Vector2.ZERO,Vector2.ONE,Vector2.DOWN]:
     var uv=(Vector2(i,j)+t)/Vector2(12.,10.)
     var q=uv*2.-Vector2.ONE
+    # Fit the outline of each insignia into the plaster, with the
+    # outer ring sunk into the wall instead of a floating rectangle.
+    if h>.5 and w<1.:
+     q=Vector2(q.x*sqrt(1.-.5*q.y*q.y),q.y*sqrt(1.-.5*q.x*q.x))
+     uv=q*.5+Vector2(.5,.5)
+    elif h>2.:
+     var extent=.37+.63*sqrt(maxf(0.,1.-q.y*q.y))
+     q.x*=extent*(1.-.33*smoothstep(.25,1.,q.y))
+     uv=q*.5+Vector2(.5,.5)
     var d=maxf(0.,1.-q.length_squared())
     batch.set_normal(HOTEL.basis*Vector3(-q.x*.109,-q.y*.109,1.).normalized())
     batch.set_uv((Vector2(src.x,src.y)+Vector2(src.z-src.x,src.w-src.y)*uv)/Vector2(2048.,930.))
     batch.add_vertex(HOTEL*Vector3(-x-q.x*w*.5,y-q.y*h*.5,z+.072*d))
 func carved_panels():
  for x in AXES:
-  carving(x,10.666,.666,.573,wall_z(x)+.08,Vector4(704,576,758,628))
+  for k in 20:
+   var a=TAU*k/20.
+   var b=TAU*(k+1)/20.
+   var base=Vector3(-x,10.666,wall_z(x))
+   var v=Vector3(.32*cos(a),.292*sin(a),0)
+   var t=Vector3(.32*cos(b),.292*sin(b),0)
+   var lift=Vector3.BACK*.104
+   quad(base+v,base+t,base+t+lift,base+v+lift,LIME*.84)
+   quad(base+v+lift,base+t+lift,base+t*.81+lift,base+v*.81+lift,LIME)
+  carving(x,10.666,.551,.507,wall_z(x)+.086,Vector4(708,580,754,626))
   carving(x,15.14,.383,.548,wall_z(x)+.142,Vector4(720,164,751,214))
   carving(x,12.378,1.756,.208,wall_z(x)+.069,Vector4(667,444,805,462))
  for x in [10.426,14.611]:
-  var w=1.36 if x<12. else 1.65
-  carving(x,14.234,w,2.965,wall_z(x)+.156,Vector4(833,171,981,416))
+  var w=1.273 if x<12. else 1.65
+  carving(x,14.234,w,2.965,wall_z(x)+.099,Vector4(833,171,981,416))
  for j in 2:
   for k in 6:
    var x=2.59+1.408*k+j*12.98
