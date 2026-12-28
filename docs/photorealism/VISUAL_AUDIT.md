@@ -142,3 +142,9 @@ Kontrola S i T w 960 × 540. W 23 w obszarze (102,407)-(168,423) liczba pikseli 
 ## WIP64u | 28.12.2026
 
 [Niezależna ocena U](AUDIT-64u.md) obejmuje 125 kamer i trzy trasy po 19 próbek. Poprawa podparcia progu, czytelności napisu i szczegółów przedsionka. W 121 pod ostatnim stopniem w polu (291,338,620,347) mediana Y′ wzrosła z 32,5 do 100,8. W 123 szerokość napisu zwiększyła się z 259 do 326 pikseli. Pierwsze piętro Targowej wciąż ma za jasne okna. W 124 widać śnieg za cienką ścianą kamienicy. W 69 trzeba sprawdzić, czy poprawa styku schodów z chodnikiem nie zatarła fug w bocznej okładzinie. Pomiary lokalne nie zastępują oceny całej sceny.
+
+## WIP64v | 28.12.2026
+
+[Niezależna ocena V](AUDIT-64v.md) obejmuje 134 kamery i trzy trasy po 19 próbek. W 01 mediana Y′ w polach nieba z lewej, w środku i z prawej zmieniła się ze 113,5 / 110,5 / 115,4 na 105,7 / 107,9 / 97,7. We wzorcu to 108,1 / 113,1 / 91,5. Pozostał turkusowy odcień chmur. Próg najjaśniejszych 5% okien piętra za tramwajem spadł ze 171 do 122 przy 120 we wzorcu. W 116 uchwyt i szkło mają mediany 59,8 oraz 161,8 wobec 113,0 i 161,9 w U. Zniknął prześwit przy cokole w 124, ale w 125 ściana przecina jasną listwę. Trzeba przywrócić ciągłość profilu.
+
+Test ruchu względem U potwierdził identyczne pozycje, kąty, podparcie i odległość w każdej z 57 próbek. Jest to kontrola toru, nie płynności obrazu. Plik syntetycznego testu rejestratora miał 48 klatek MJPEG, 640 × 360, 2 s według ffprobe. Nagranie na urządzeniu użytkownika jest nadal potrzebne do oceny migotania.

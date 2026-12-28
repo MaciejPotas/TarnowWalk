@@ -1,6 +1,6 @@
 # Następna czynność
 
-WIP64v. Domknąć narożnik przy pałacu, poprawić profil śniegu i okna Targowej. Porównać jasność na trzech obszarach nieba i kontrolować zanik detalu na dalszych planach. Wykonać 134 ujęcia, trzy trasy oraz pomiary z F8 i bez F8. Ponownie zbadać mocowania, geometrię parapetów i wyposażenie restauracji. Nadal potrzebna jest próba na Windows z obiema kartami użytkownika.
+WIP64w. Wykonać 139 ujęć i trzy trasy. Wrócić do profilu ściany w 125, podparcia śniegu na opaskach, nitów wagonu, spoin schodów i wyposażenia restauracji. Porównać obraz w ruchu i testy F8. Następnie dopracować wiarygodność oświetlenia tramwaju, geometrię dachu i światło na śniegu. Sprawdzenie na Windows z Intel Arc i RTX 500 Ada pozostaje otwarte.
 
 Z katalogu repozytorium po zbudowaniu PCK uruchom ze środowiskiem graficznym
 

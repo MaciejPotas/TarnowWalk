@@ -1,3 +1,10 @@
+# Po WIP64v
+
+- P1. Naprawić przecięcie jasnego profilu przy rurze w 125 bez otwierania szczeliny w 124. Sprawdzić 105 i 125 pod kątem oraz cień pod cokołem. Usunąć powtórzone próby głębokości.
+- P1. Skontrolować spód śniegu przy 44 opaskach pałacu oraz nity obu kabin w 39 i 114. Przywrócić podziały bocznej okładziny schodów w 69. Obejrzeć 135-139 przy podejściu do banku. Zróżnicować wnętrza na trasie Batorego, zwłaszcza w próbkach 130-180.
+- P1. W 128 obróbka komina i regularne fałdy pokrywy dachu, w 126-127 ciemne obrysy. W 100 telefon sprawia wrażenie zawieszonego nad stołem. Niebo zbyt turkusowe, bruk zbyt ciemny. Sprawdzić podstawę progu restauracji, odbicia w witrynach i wyposażenie przedsionka banku z bliska.
+- Rzeczywisty pomiar sprzętowy i dwa pozytywne odbiory są otwarte. [Pełna niezależna ocena](AUDIT-64v.md).
+
 # Po WIP64u
 
 - P1. Domknąć styk pałacu i Krakowskiej 2 w 124, 125 i 105. Sprawdzić tył tynku i cień na śniegu przy rurze. Przywrócić czytelność uchwytu Efesu w 116.

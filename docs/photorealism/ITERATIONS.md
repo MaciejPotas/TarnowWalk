@@ -159,3 +159,9 @@ Sprawdzono 53 ujęcia i 3 trasy po 19 próbek. Po ustaleniu nowych kamer wykonan
 - Bank. Światło i odbicie Targowej na drzwiach, nowa para uchwytów z mocowaniem, dolne osłony, drugi komplet drzwi, zegar, ulotki i terminal. Układ przedsionka jest interpretacją. Usunięto 12 trójkątów starego uchwytu przed szybą.
 - Próg sklepu i schody. Pomiary wykazały przede wszystkim zbyt szeroki pas cienia, a także niewielkie szczeliny na łączeniach. Domknięto połączenia, dostosowano zasięg cienia do krawędzi i pozostawiono niezmienione kolizje. Sprawdzono kontakt z podłożem podczas wchodzenia.
 - Tabliczka placu. Inne marginesy i skład liter przy niezmienionej wielkości tabliczki i położeniu mocowań. Nowe ujęcia 117-125 i sprawdzenie przełączeń pogody oraz F9.
+
+## WIP64v | 28.12.2026
+
+- Pałac. Poprawiono profil opasek i osadzenie śniegu na pochyłym gzymsie, w tym zawinięcie obróbki. Weryfikacja z przodu, od dołu i ukośnie w 10, 87 oraz 126-128. Przy Krakowskiej 2 zamknięto odsłonięty bok ściany, dodano cokół i cień na śniegu. Próby głębokości obejmują pięć wysokości. Pięć asercji przez pomyłkę wykonano po dwa razy, 1201 zaliczonych sprawdzeń zawiera te powtórzenia. W kolejnej wersji usunięto drugi przebieg.
+- Targowa 1. Układ 12 pokoi zachowano, zmieniono oświetlenie, dodano lokalne lampki. Zmierzono rozkład jasności w ujęciu 01 i sprawdzono 129-131. W 116 poprawiono kontrast patynowanego uchwytu na tle wnętrza Efesu.
+- Niebo. Dwie warstwy chmur generowane przy pakowaniu. Odrzucono zmniejszenie oddziaływania mgły na niebo, gdyż prawa strona zbyt mocno się rozjaśniła. Zamiast tego zmieniono barwę mgły w profilu zimowego zmierzchu i skorygowano kontrast górnej warstwy chmur. Kontrola ciągłości tekstury na południku i trzy kierunki patrzenia w 132-134.
