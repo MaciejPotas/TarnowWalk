@@ -1,6 +1,6 @@
 # Następna czynność
 
-Dokończyć 22 skrypty kontrolne, 45 widoków, obie trasy i ocenę C dla WIP64j. Sprawdzić efekt w 13, 14, 21, 29, 34, 40-45. W 64k poprawić kontakt mebli z podłogą w 29 i 42. Powtórzyć test zdjęć i ruchu. Nie zamykać odbioru przed właściwym testem Windows na obu GPU.
+Sprawdzić stan lokalnej kompilacji WIP64k i wyniki kontroli po utracie połączenia. Powtórzyć przekroje 43 według [oceny C](AUDIT-64j.md). Zweryfikować 29, 41-43 i 46-48, kontakt mebli z podłogą, próg i sufit w ruchu od Batorego. Potem ponownie sprawdzić detale wagonu 05, 13, 14 i ekspozycję w Targowej. Odbiór wymaga osobnego testu Windows na obu GPU.
 
 Z katalogu repozytorium po zbudowaniu PCK uruchom ze środowiskiem graficznym
 

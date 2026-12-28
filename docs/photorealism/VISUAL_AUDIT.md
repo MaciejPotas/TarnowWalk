@@ -74,3 +74,7 @@ C odrzucił wersję po 39 kadrach i obu spacerach. 1116/1500. Minimum 65, podobi
 W 01 mediana Y' w trzech szybach 46,11 / 62,64 / 53,58. Wzorzec 56,21 / 59,56 / 64,33. Średni błąd bezwzględny tych trzech próbek zmniejszył się z 43,4 do 8,0 poziomów. Na fragmencie bruku pozostaje 74,40 wobec 85,44. Miarą nie ocenia się geometrii, kolorystyki ani ruchu. Prostokąty wzorca i gry mają różne rozmiary i odpowiadają sobie jedynie w przybliżeniu.
 
 W 21 C zmierzył pod stopą latarni Y' 197 wobec 220 na wcześniejszym obrazie. W obszarach bocznych 227 i 225. W 14 nadal czytelne lampy i sprzęty na ciemnym tle. Jest to przegląd częściowy.
+
+## WIP64j po pełnej ocenie C
+
+[Recenzja i pomiary](AUDIT-64j.md). Średnia 76,87, minimum 68, podobieństwo 80. Mimo poprawy kontaktu latarni z podłożem i lepszego dopasowania mediany jasności szyb w 01, w 05, 13 i 14 giną szczegóły skrajnych okien. W 43 nowa kamera pokazała kliny przy progu i rysy na suficie. Brak danych pozwalających ustalić datę ich powstania. Oceniono 45 widoków i 38 próbek ruchu. Werdykt FAIL.

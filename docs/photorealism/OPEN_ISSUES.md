@@ -1,3 +1,9 @@
+# Po ocenie WIP64j
+
+- P1. 43, próg i sufit. Pierwszy piksel śniegu w dwóch kolumnach różni się o 21 pikseli w pionie. Skoki sąsiednich wierszy sufitu sięgają 63 poziomów Y'. Powtórzyć pomiar w identycznej kamerze oraz obejrzeć spacer i zbliżenie.
+- P1. Powtórzenia wyposażenia, słabe podparcie mebli i poręczy, tło w bramie, płaska dekoracja i jednolity śnieg na dalszych planach. [Lokalizacje i sposób weryfikacji](AUDIT-64j.md).
+- P2. Zachować czytelność detali w bocznych oknach tramwaju. Sprawdzić listwy i kwiaty pod kątem w 05 i 14. Korygować lokalne oświetlenie, zachowując obecną ekspozycję w środku kabiny.
+
 # WIP64j po odrzuceniu 64i
 
 - P1. Skontrolować cienie 21, 34, 40 i geometrię 41-43 po korekcie. W 41 na fotografii w tle pozostaje znak w bramie.

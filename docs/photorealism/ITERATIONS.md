@@ -78,3 +78,7 @@ W trakcie równoległych testów system przerwał dwa procesy graficzne. Wznowio
 Odbicie w szybach obu stron tramwaju odnosi się do płaszczyzn elewacji i latarni w scenie. Przyciemniono prześwit przez drugą szybę, zachowując światła wewnątrz. Na Targowej 1 ramy dwunastu okien zyskały drewniane wykończenie i grubszy rygiel. W górnej szybie usunięto centralny słupek, a we wnękach zmieniono oświetlenie. Układ nadświetli jest przybliżeniem na podstawie [zdjęcia od placu](https://www.hotelgaltarnow.pl/images/cafe-tramwaj.jpg). Zmieniono tylko powierzchnię ram na siatce okiennej. Przy F9 konieczne było odtwarzanie również pustego nadpisania materiału. Dwa cykle F9 przeszły na tej wersji.
 
 W Tatrzańskiej wewnętrzna ściana wychodziła przed szybę. Cofnięto jej 12 wierzchołków, dodano okucia i rurę spustową na łączeniu różnych wysokości gzymsów. W śniegu pod werandą uwzględniono wysunięte filary. Cień przy latarni bazuje na środku żeliwnej stopy (40,900 m, -31,900 m), na granicy mapy widoczności nieba. Dodano kamery 43-45. Dwa testowe pakiety 64j sprzed korekty odpływu i konfliktu nazwy w shaderze nie są używane do porównań.
+
+## WIP64j po kontroli C
+
+45 statycznych ujęć i dwie trasy po 19 próbek, [FAIL](AUDIT-64j.md). 1004 kontrole techniczne w 22 skryptach. Kolejna iteracja obejmuje styk chodnika z elewacją, sufit i cienie wewnątrz restauracji. Wstępny pomiar wykazał szczelinę pod ścianą do 115 mm. Przejście próbne wzdłuż Batorego ma około 7,4 m. Weryfikacja nowego pakietu i obrazów pozostaje otwarta.

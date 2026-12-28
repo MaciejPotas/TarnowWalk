@@ -2,7 +2,7 @@
 
 ## WIP64j
 
-[Kod gry 6b9209f6](https://github.com/MaciejPotas/TarnowWalk/commit/6b9209f6f1a85d48b11d4485ee4e2175b61bf515). SHA-256 pakietu 8f5de34ad2851978deccfb69f579f908353c17b55f18130aa86646906baffc3b. Trwa kontrola techniczna i wizualna. Pierwsze testy na pakiecie po poprawce kompilacji materiału śniegu obejmują 11 kontroli Targowej i 22 kontrole werandy. [Pomiar szkła i bruku](GLASS-64j.json) w 01 z tego samego ustawienia kamery co w 64i. Brak oceny łącznej, Windows, kart sprzętowych i pomiarów Forward+. Ostatnie udostępnione archiwum Windows to 64i.
+[Kod gry 6b9209f6](https://github.com/MaciejPotas/TarnowWalk/commit/6b9209f6f1a85d48b11d4485ee4e2175b61bf515). SHA-256 pakietu 8f5de34ad2851978deccfb69f579f908353c17b55f18130aa86646906baffc3b. 1004 kontrole w 22 skryptach. [Werdykt C](AUDIT-64j.md) FAIL, średnia 76,87, minimum 68, podobieństwo 80. 45 widoków i dwie trasy po 19 próbek, Linux, Compatibility, llvmpipe. [Pomiar szkła i bruku](GLASS-64j.json) w 01 z tego samego ustawienia kamery co w 64i. Brak testów Windows, kart sprzętowych i pomiarów Forward+. Ostatnie udostępnione archiwum Windows to 64i.
 
 ## WIP64i
 
