@@ -182,9 +182,15 @@ class PlazaLinden:
  var mat=StandardMaterial3D.new()
  var layers=[]
  var winter=false
+ var frost:MeshInstance3D
+ var crests=[]
+ var leaves=0
+ var ring_heights=[]
+ var shrubs=[]
 
  func season(cold):
   winter=cold
+  if frost:frost.visible=cold
   mat.albedo_texture=layers[1 if cold else 0]
 
  func build(tree,verts):
@@ -241,6 +247,27 @@ class PlazaLinden:
   detail.visibility_range_end=57.
   detail.visibility_range_end_margin=4.
   tree.add_child(detail)
+  # One opaque draw for the drifts. No extra shadows or cutout textures.
+  begin()
+  powder(origin,tree.global_transform)
+  for line in crests:snow_on_limb(line[0],line[1],line[2])
+  crests.clear()
+  var ice=StandardMaterial3D.new()
+  ice.vertex_color_use_as_albedo=true
+  ice.vertex_color_is_srgb=true
+  ice.roughness=.92
+  ice.albedo_texture=powder_grain()
+  ice.texture_filter=BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+  ice.cull_mode=BaseMaterial3D.CULL_DISABLED
+  st.set_material(ice)
+  frost=MeshInstance3D.new()
+  frost.name="TW_LindenFrost"
+  frost.mesh=st.commit()
+  frost.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+  frost.visibility_range_end=34.
+  frost.visibility_range_end_margin=3.
+  frost.hide()
+  tree.add_child(frost)
   st=null
 
  func begin():
@@ -270,12 +297,17 @@ class PlazaLinden:
   var points=[a]
   for i in range(1,n):
    var u=float(i)/n
-   var kink=Vector3(rng.randfn(),rng.randfn(),rng.randfn())*spread*.102
+   var kink=Vector3(rng.randfn(),rng.randfn(),rng.randfn())*spread*.043
    points.append(a+chord*u+wind*sin(PI*u)+sweep*sin(TAU*u)*.43+kink)
   points.append(b)
-  return points
+  # Keep measured joints fixed while fairing the sharp random bends.
+  var smooth=points.duplicate()
+  for i in range(1,n):smooth[i]=points[i]*.62+(points[i-1]+points[i+1])*.19
+  return smooth
 
  func stem(path,r0,r1,sides,tone):
+  if sides in [5,9]:
+   crests.append([path,r0,r1])
   var up=Vector3.RIGHT
   if absf((path[-1]-path[0]).normalized().x)>.89:up=Vector3.FORWARD
   for i in path.size():
@@ -306,7 +338,7 @@ class PlazaLinden:
   for j in [rng.randi_range(2,3),4,rng.randi_range(5,6),rng.randi_range(7,8),9,10]:
    var start=path[j]
    var along=(start-path[j-1]).normalized()
-   var reach=rng.randf_range(.54,1.16)
+   var reach=rng.randf_range(.56,1.10)
    var aim=along*.38+outward*rng.randf_range(.21,.94)+side*sign_side*rng.randf_range(.29,1.08)
    aim.y+=rng.randf_range(-.41,.4)
    if j==10:aim=along*.77+Vector3.UP*.43+side*sign_side*.29
@@ -315,18 +347,19 @@ class PlazaLinden:
    end.y=minf(end.y,base.y+5.25+rng.randf_range(-.08,.27))
    var branch=curve(start,end,6,.121)
    var wood=Color("#77604a").lerp(Color("#4b3b32"),rng.randf())
-   stem(branch,rng.randf_range(.015,.024),.005,5,wood)
+   stem(branch,rng.randf_range(.017,.026),.008,5,wood)
    for k in [rng.randi_range(2,3),rng.randi_range(4,5),6]:
     var root=branch[k]
     var line=(root-branch[k-1]).normalized()
     var offset=Vector3(rng.randf_range(-.84,.84),rng.randf_range(.04,.89),rng.randf_range(-.76,.76))
-    var tip=root+(line*.63+offset).normalized()*rng.randf_range(.28,.61)
+    var tip=root+(line*.91+offset).normalized()*rng.randf_range(.28,.61)
     var shoot=curve(root,tip,4,.063)
-    stem(shoot,.008,.0029,4,wood)
-    for t in [2,4]:
+    stem(shoot,.0105,.0056,4,wood)
+    for t in ([2,4] if k==6 else [4]):
      var turn=Vector3(rng.randf_range(-.82,.82),rng.randf_range(-.25,.84),rng.randf_range(-.83,.83))
-     var bud=shoot[t]+(line*.38+turn).normalized()*rng.randf_range(.12,.34)
-     stem(curve(shoot[t],bud,2,.029),.0044,.0016,3,wood)
+     var tangent=(shoot[t]-shoot[t-1]).normalized()
+     var bud=shoot[t]+(tangent*.91+turn*.69).normalized()*rng.randf_range(.137,.327)
+     stem(curve(shoot[t],bud,3,.047),.0062,.0038,4,wood)
 
  func bark(origin,top):
   # One continuous skin from the buried root tips to the crown. Each ridge
@@ -372,40 +405,55 @@ class PlazaLinden:
      var x=ring+k
      quad(x-sides-1,x-sides,x+1,x)
 
- func broadleaf(root,dir,span,w,tone,snow):
-  # Two planes meet along a raised central vein.
-  var cross_axis=dir.cross(Vector3.UP).normalized()*w
-  var end=root+dir*span
-  var centre=root.lerp(end,.53)
-  var ridge=centre+Vector3.UP*w*.25
+ func broadleaf(root,dir,span,w,tone,dusted):
+  # Each petiole starts inside its stem. Four curved sections around a
+  # raised midrib prevent the previous two-plane diamond silhouette.
+  var across=dir.cross(Vector3.UP).normalized()
+  var normal=across.cross(dir).normalized()
   var first=count
-  var row=.942 if snow else .41
-  for s in [-1.,1.]:
-   var side=centre+cross_axis*s
-   var normal=(Vector3.UP+.43*cross_axis.normalized()*s-dir*.21).normalized()
-   vertex(root,normal,tone.darkened(.27),Vector2(.23,row-.022))
-   vertex(side,normal,tone,Vector2(.37,row))
-   vertex(end,normal,tone.lightened(.11),Vector2(.23,row+.022))
-   vertex(ridge,normal,tone.lightened(.04),Vector2(.26,row))
-   quad(first,first+1,first+2,first+3)
-   first+=4
+  var bend=rng.randf_range(.08,.27)
+  var twist=rng.randf_range(-.37,.37)
+  var rim=[.044,.787,1.,.693,.033]
+  var strength=[.0,.38,.96,.78,.13]
+  for j in 5:
+   var u=j*.25
+   var roll=twist*(u-.42)
+   var width=across*cos(roll)+normal*sin(roll)
+   var facing=normal*cos(roll)-across*sin(roll)
+   var along=dir*span*(u-.041)
+   var centre=root+along+normal*(sin(u*PI)*w*.36-bend*u*u*span)
+   for k in [-1,0,1]:
+    var offset=width*w*rim[j]*k
+    var vein=facing*(w*rim[j]*.226 if k==0 else .0)
+    var norm=(facing+width*k*.29+dir*(u-.45)*.57).normalized()
+    var tint=tone.lightened(.039 if k==0 else .0).darkened(.23*(1.-u))
+    var uv=Vector2(.23+u*.14,.38+k*.028)
+    if dusted:
+     # Keep the leaf green at the stem and flecked toward the edges.
+     uv=Vector2(.27+u*.384+k*.11,.893+.083*strength[j]*(1.-.37*abs(k)))
+     tint=Color.WHITE.darkened(.045*(1.-u))
+    vertex(centre+offset+vein,norm,tint,uv)
+   if j>0:
+    for k in 2:
+     var v=first+j*3+k
+     quad(v-3,v-2,v+1,v)
+  leaves+=1
 
  func shrub(centre,height):
-  var leaf=Color("#293d2d").lerp(Color("#607043"),rng.randf())
-  for i in 11:
-   var a=rng.randf_range(0.,TAU)
+  var leaf=Color("#405330").lerp(Color("#687947"),rng.randf())
+  for i in 8:
+   var a=TAU*(i+rng.randf_range(-.32,.32))/8.
    var ray=Vector3(cos(a),0,sin(a))
-   var h=height*rng.randf_range(.43,1.05)
-   var tip=centre+Vector3.UP*h+ray*rng.randf_range(.022,.116)
+   var h=height*rng.randf_range(.51,.96)
+   var tip=centre+Vector3.UP*h+ray*rng.randf_range(.037,.106)
    var mid=centre.lerp(tip,.5)+ray*.019
-   stem([centre,mid,tip],.006,.0028,4,Color("#70513a"))
-   for k in 6:
-    var origin=mid.lerp(tip,k/5.)
+   stem([centre,mid,tip],.0068,.0043,4,Color("#795838"))
+   for k in 5:
+    var root=mid.lerp(tip,k*.25)
     var angle=a+2.39*k
-    var d=Vector3(cos(angle),rng.randf_range(-.21,.83),sin(angle)).normalized()
-    var frost=k>=4 and i%3!=0
-    var tint=Color.WHITE if frost else leaf
-    broadleaf(origin,d,rng.randf_range(.044,.094),rng.randf_range(.014,.028),tint,frost)
+    var d=Vector3(cos(angle),rng.randf_range(.02,.71),sin(angle)).normalized()
+    var exposed=k>=3 and d.y<.51 and rng.randf()>.17
+    broadleaf(root,d,rng.randf_range(.063,.093),rng.randf_range(.019,.028),leaf,exposed)
 
  func rim_point(origin,parent,a,r,h):
   var pos=origin+Vector3(cos(a),0,sin(a))*r
@@ -414,7 +462,7 @@ class PlazaLinden:
   return pos+Vector3.UP*(slope+h)
 
  func contour(a):
-  return .607+.081*cos(a*3.+.24)+.019*sin(a*5.)+.013*cos(a*7.)
+  return .615+.026*cos(a*3.+.24)+.012*sin(a*5.)+.007*cos(a*7.)
 
  func well(origin,parent):
   # A lobed border of narrow fired-clay blocks follows the grade. The
@@ -424,8 +472,9 @@ class PlazaLinden:
    var a=TAU*i/blocks
    var b=TAU*(i+1)/blocks
    var outward=Vector3(cos(a),0,sin(a))
-   var h=.118+rng.randf_range(-.009,.008)
-   var col=Color("#805140").lerp(Color("#ac7a60"),rng.randf())
+   var h=.117+rng.randf_range(-.005,.004)
+   ring_heights.append(h)
+   var col=Color("#875540").lerp(Color("#b07458"),rng.randf())
    # Short masonry cap sloping inward and set on a darker keyed base.
    var first=count
    var shape=[Vector2(-.094,-.054),Vector2(-.094,h-.017),
@@ -433,8 +482,9 @@ class PlazaLinden:
    for theta in [a+.002,b-.002]:
     for k in shape.size():
      var point=rim_point(origin,parent,theta,contour(theta)+shape[k].x,shape[k].y)
-     var normal=[-outward,-outward,Vector3.UP,Vector3.UP,outward,outward][k]
-     var tint=col.darkened(.2 if k in [0,5] else .02)
+     var radial=Vector3(cos(theta),0,sin(theta))
+     var normal=[-radial,-radial,Vector3.UP,Vector3.UP,radial,radial][k]
+     var tint=col.darkened(.46 if k in [0,5] else (.13 if k in [1,4] else .0))
      vertex(point,normal,tint,Vector2(.13+float(k)*.133,.15 if theta<a+.01 else .69))
    for k in 5:quad(first+k,first+k+1,first+k+7,first+k+6)
    # Independent UVs on the end faces prevent zero-area texture gradients.
@@ -462,7 +512,97 @@ class PlazaLinden:
      [3.52,.174],[4.05,.26],[4.47,.178],[5.49,.24],[5.91,.307]]:
    var theta=row[0]
    var start=rim_point(origin,parent,theta,contour(theta)-rng.randf_range(.156,.235),.045)
+   shrubs.append(start)
    shrub(start,row[1])
+
+ func snow_on_limb(path,r0,r1):
+  # Local upward direction projected onto each section of a sloping
+  # branch. Bury both margins and taper the ends into the wood.
+  var first=count
+  var n=path.size()-1
+  for i in range(n+1):
+   var axis=(path[mini(i+1,n)]-path[maxi(i-1,0)]).normalized()
+   var side=axis.cross(Vector3.UP).normalized()
+   if side.length_squared()<.1:side=Vector3.RIGHT
+   var up=side.cross(axis).normalized()
+   var t=float(i)/n
+   var r=lerpf(r1,r0,pow(1.-t,.87))
+   var catchment=smoothstep(.18,.79,up.y)*smoothstep(.0,.24,t)*(1.-smoothstep(.65,1.,t))
+   catchment*=.83+.24*noise.get_noise_3dv(path[i]*6.23)
+   var lift=.59+.99*catchment
+   for k in [-1,0,1]:
+    var radial=(up+side*k*.92).normalized()
+    var h=lift if k==0 else .59
+    var p=path[i]+up*r*h+side*r*k*.48
+    vertex(p,radial,Color("#d2dfef").darkened(.13*abs(k)),Vector2(.23*t,.015*k))
+   if i>0:
+    for k in 2:
+     var v=first+i*3+k
+     quad(v-3,v-2,v+1,v)
+
+ func powder_grain():
+  # A small, mip-filtered surface tile expressed in local metres. Its
+  # projected scale stays fixed on turns, even at grazing incidence.
+  var tile=Image.create(192,192,false,Image.FORMAT_RGB8)
+  for y in 192:
+   for x in 192:
+    var g=noise.get_noise_2d(x*.122,y*.122)
+    var clod=noise.get_noise_2d(x*.258+g,y*.235-g)
+    var grain=noise.get_noise_2d(x*.83,y*.83)
+    var light=clampf(.912+.149*g+.131*clod+.103*grain,.62,1.)
+    tile.set_pixel(x,y,Color(light,light,light))
+  tile.generate_mipmaps()
+  return ImageTexture.create_from_image(tile)
+
+ func powder(origin,parent):
+  # A single connected drift across the soil and over parts of the rim.
+  # Each margin buries itself into the wood or paved square. Reduce the
+  # incoming sky at the base of a shoot and match the paving's shadow.
+  var rows=144
+  var width=11
+  var first=count
+  for i in range(rows+1):
+   var a=TAU*i/rows
+   var radius=contour(a)
+   var outward=Vector3(cos(a),0,sin(a))
+   var grain=noise.get_noise_2d(cos(a)*6.8,sin(a)*6.8)
+   var deep=smoothstep(-.58,.74,sin(3.*a+.9)+.49*cos(5.*a)+grain*.45)
+   # Interpolate from the block centres so the thin cap does not step
+   # abruptly or peek through the top of an otherwise clear brick.
+   var block=i/3.-.5
+   var left=floori(block)
+   var rim=lerpf(ring_heights[posmod(left,48)],ring_heights[(left+1)%48],block-left)
+   var crown=rim-.026+.049*deep+.007*grain
+   var shoulder=.025+.046*deep+.005*grain
+   var sections=[
+    [.096,.042,-.8],[.194,.076+.014*deep,-.5],[.273,.094+.018*deep,-.21],
+    [radius-.179,.099+.023*deep,-.12],[radius-.109,crown-.011,-.2],
+    [radius-.059,crown+.004,-.08],[radius-.024,crown,.19],
+    [radius-.007,crown-.023,.61],[radius+.011,shoulder,.77],
+    [radius+.055+.041*deep,.015+.018*deep,.38],[radius+.143+.051*deep,-.032,.22]]
+   for k in width:
+    var row=sections[k]
+    var pos=rim_point(origin,parent,a,row[0],row[1])
+    var planar=Vector2(pos.x-origin.x,pos.z-origin.z)
+    var normal=(Vector3.UP+outward*row[2]).normalized()
+    var value=.57+.43*smoothstep(.15,.43,row[0])+.058*grain
+    if k<=4:
+     var nearest=.16
+     for plant in shrubs:
+      nearest=minf(nearest,Vector2(plant.x-pos.x,plant.z-pos.z).length())
+     var sky=smoothstep(.01,.16,nearest)
+     value*=.54+.46*sky
+     pos.y-=.008*(1.-sky)
+    elif k>=7:
+     # The low outer edge is as dark as the brick contact on the square.
+     var canopy=smoothstep(.621,.805,row[0])
+     var occlusion=.42+.41*canopy
+     value=lerpf(value,occlusion,1.-smoothstep(.021,.085,row[1]))
+    vertex(pos,normal,Color("#d8e6f4")*value,Vector2(.5,.5)+planar*.562)
+   if i>0:
+    for k in range(width-1):
+     var v=first+i*width+k
+     quad(v-width,v+1-width,v+1,v)
 
  func fissures():
   var image=Image.create(256,256,false,Image.FORMAT_RGB8)
@@ -477,7 +617,8 @@ class PlazaLinden:
   for cold in [false,true]:
    for y in range(224,256):
     for x in 256:
-     var tint=Color("#dce7f1") if cold else Color("#4c5c37")
+     var coverage=smoothstep(.15,.83,(y-224)/31.+.33*noise.get_noise_2d(x*.145,y*.27))
+     var tint=Color("#586f42").lerp(Color("#e1edfc"),coverage if cold else .0)
      image.set_pixel(x,y,tint.darkened(.065+.059*noise.get_noise_2d(x*.25,y*.5)))
    image.generate_mipmaps()
    layers.append(ImageTexture.create_from_image(image))

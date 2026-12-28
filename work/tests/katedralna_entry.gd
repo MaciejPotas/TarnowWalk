@@ -43,6 +43,45 @@ func run():
  for id in [196,198]:
   var pane=test[Vector2i(id,1)]
   check(absf(pane.position.y-2.824)<.002 and absf(pane.position.z+.176)<.002,"Raised display "+str(pane))
+ # Three adjacent openings share the Efes dining room. Register rays
+ # on the actual plane of each fitted pane, including the recessed leaf.
+ var mat=c.windows.get_active_material(0)
+ check(mat==a.window_mat and mat.shader.get_shader_uniform_list().size()>=14,"K4 glazing shares the compiled city material")
+ check(mat.get_shader_parameter("winter_glass") and c.windows.is_visible_in_tree(),"Efes visible in winter profile")
+ for row in [[198,1.224,1.216,1.081],[197,3.202,3.219,4.61],[196,5.18,5.136,1.416]]:
+  var id=Vector2i(row[0],1)
+  var pane=test[id]
+  check(absf(pane.get_center().x-row[1])<.002 and absf(pane.size.x-1.1112)<.002 and absf(pane.end.y-5.826)<.002 and pane.size.z<.001,"Arch location and size "+str(id))
+  # A line of sight to each front table, or to the counter through the
+  # doors, must pass within the opening on both sides of the mullion.
+  var visible=true
+  for direction in [-1.,1.]:
+   var eye=Vector3(row[1]+direction*.315,3.67,3.35)
+   var goal=Vector3(row[2]+direction*.214,3.811 if row[0]==197 else 3.465,-row[3])
+   var hit=eye.lerp(goal,(pane.position.z-eye.z)/(goal.z-eye.z))
+   var lateral=absf(hit.x-pane.get_center().x)
+   visible=visible and lateral>.071 and lateral<.422 and hit.y>3.383 and hit.y<4.617
+  check(visible,"Clear paired rays through the lower glass "+str(id))
+ var saved=current_scene.get_node("CityLife").settings.values.duplicate()
+ # prepare() restores the player's preference after applying winter
+ # to the survey camera. Exercise the key handlers in live F5 mode.
+ var sample=a.study.settings.duplicate()
+ sample.interiors=0
+ a.seasonal(sample)
+ check(not c.windows.is_visible_in_tree(),"Efes follows the interior visibility switch")
+ sample.interiors=1
+ for level in [0,23,24,100]:
+  sample.window_pct=level
+  a.seasonal(sample)
+  var density=mat.get_shader_parameter("density")
+  check(c.windows.is_visible_in_tree() and is_equal_approx(density,level*.01),"Window density "+str(level)+" reaches all three openings")
+ sample.season=0
+ a.seasonal(sample)
+ check(not mat.get_shader_parameter("winter_glass"),"No winter glazing during summer")
+ a.seasonal(saved)
+ check(mat.get_shader_parameter("winter_glass")==(saved.season==2),"Window profile follows saved season")
+ press(a,KEY_F5)
+ check(a.quick_dusk and mat.get_shader_parameter("winter_glass"),"Live winter preview activates restaurant glass")
  var rear=c.LONG.affine_inverse()*c.windows.global_transform
  var basement={}
  for k in dst[Mesh.ARRAY_VERTEX].size():
@@ -117,14 +156,19 @@ func run():
  for code in [KEY_F9,KEY_F6]:
   press(a,code)
   for i in 3:await physics_frame
+  check(not mat.get_shader_parameter("winter_glass"),"Comparison profile disables detailed restaurant glass")
   check(not c.detail.visible and c.source.mesh==c.shell and c.windows.mesh==c.rooms,"Toggle restores both meshes")
   check(c.barrier.shape==c.whole and absf(wall(space,c.SHORT,3.202))<.014 and height(space,c.SHORT,3.202,-.79)<2.,"Closed wall restored")
   check(shop.steps.collision_layer==0 and height(space,shop.HOTEL,-4.981,1.08)<1.45,"No residual bank collision")
   press(a,code)
   for i in 3:await physics_frame
+  check(c.windows.get_active_material(0)==mat and mat.get_shader_parameter("winter_glass"),"Restaurant glazing restored")
   check(c.detail.visible and c.source.mesh==c.fitted and c.windows.mesh==c.adjusted,"Toggle restores fitted openings")
   check(c.barrier.shape==c.cut and absf(wall(space,c.SHORT,3.202)+1.008)<.014,"Entry restored after toggle")
   check(shop.steps.collision_layer==1 and absf(height(space,shop.HOTEL,-4.981,.41)-1.997)<.019,"Bank restored after toggle")
+ press(a,KEY_F5)
+ check(not a.quick_dusk and mat.get_shader_parameter("winter_glass")==(saved.season==2),"Leaving preview restores seasonal glazing")
+ check(a.city.settings.values==saved,"Profile keys preserve saved settings")
  quit(1 if fails else 0)
 
 func height(space,frame,x,z):

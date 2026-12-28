@@ -153,6 +153,19 @@ void fragment(){
                        ground_segment(wp.xz,elbow,vec2(63.095,-40.558)));
         corner_gap=min(corner_gap,ground_segment(wp.xz,vec2(63.095,-40.558),vec2(86.414,-52.338)));
     }
+    // The opposite return follows the side facing the benches. Its
+    // normal points towards negative X. Keep this strip on the outer
+    // side so the snow cannot travel underneath the basement windows.
+    if(relief_pass && walkway && wn.y>.94 && abs(wp.x-66.)<10. && abs(wp.z+17.)<17.){
+        vec2 delta=wp.xz-vec2(59.455,-32.258);
+        float along=dot(delta,vec2(.382979,.923757));
+        float outside=dot(delta,vec2(-.923757,.382979));
+        // The adjoining Targowa 2 plinth is parallel and 62 mm
+        // proud. Targowa 4 turns away after the 27.236 m joint.
+        float line=along<11.724?.0:(.062-.203*max(.0,along-27.236));
+        if(along>-.025 && along<31.12 && outside>line-.018)
+            corner_gap=min(corner_gap,max(0.,outside-line));
+    }
     // Surface 1 of Street stonework, in the two DB25 elevation frames.
     // Replace the 50 cm shelter texels only on the outward pavement.
     vec2 side_delta=wp.xz-vec2(-24.4078,-.0695);
@@ -170,6 +183,17 @@ void fragment(){
     bool hotel_walk=relief_pass && square_detail && wn.y>.94 && !rail_only &&
         hotel_plane.x>-.02 && hotel_plane.x<23.97 && abs(hotel_grade)<.032 &&
         hotel_plane.y>hotel_sill-.034 && hotel_plane.y<hotel_sill+1.35;
+    // The corner of the hotel turns twice over two short courses,
+    // just beyond the last storefront. Use the actual masonry edges.
+    if(slab && abs(hotel_grade)<.032 && hotel_plane.x>23.86 && hotel_plane.x<26.2){
+        vec2 a=vec2(23.884,.405);
+        vec2 b=vec2(24.656,-.043);
+        vec2 c=vec2(24.996,-1.);
+        float edge=min(ground_segment(hotel_plane,a,b),ground_segment(hotel_plane,b,c));
+        float outside=hotel_plane.y+.58*(hotel_plane.x-a.x)-a.y;
+        outside=max(outside,hotel_plane.y+2.815*(hotel_plane.x-b.x)-b.y);
+        if(outside>-.03 && hotel_plane.y>=c.y)corner_gap=min(corner_gap,edge);
+    }
     // Continue through the recessed joint to DB25 surface 0. Its
     // ochre front is 8 cm behind the datum. The 1.41 m passage has
     // returns reaching z=-1.02 and shares the same sloping pavement.
@@ -197,7 +221,7 @@ void fragment(){
     bool square_walk=slab && veranda.x>-.11 && veranda.x<32.8 && veranda.y>.49 && veranda.y<1.96;
     bool kerb=granite_kerb && relief_pass && wn.y>-.11 &&
         abs(wp.x-22.)<53. && abs(wp.z+17.)<36.;
-    if((wn.y<.40 && !kerb) || (!hotel_walk && !targowa_walk && !side_walk && !square_walk && !frontage && corner_gap>.69 && !apron && !rear_slab && legacy_shelter && wp.x> -179. && h>wp.y+1.6))discard;
+    if((wn.y<.40 && !kerb) || (!hotel_walk && !targowa_walk && !side_walk && !square_walk && !frontage && corner_gap>1.12 && !apron && !rear_slab && legacy_shelter && wp.x> -179. && h>wp.y+1.6))discard;
     // The stones share a material with their mortar. Only draw snow
     // once, on the continuous receiving surface.
     if(rail_only && UV2.x>.01)discard;

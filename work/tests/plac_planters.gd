@@ -39,6 +39,9 @@ func _initialize():
  var soil=[0,0]
  var holes=0
  var outside=0
+ var buds=[0,0]
+ var patch=[0,0]
+ var cup_heights=[Vector2(2.,0.),Vector2(2.,0.)]
  var min_green=1.
  var max_green=.0
  for i in p.size():
@@ -52,7 +55,13 @@ func _initialize():
    # Compare the first complete snow ring with the original 1.632 m
    # soil top. The outermost row rolls down onto the timber itself.
    if absf(q.x)<.869 and absf(q.z)<.408 and q.y<1.633:holes+=1
-  elif uv[i].x>.8:caps+=1
+  elif uv[i].x>.8:
+   caps+=1
+   if uv[i].y>.9 and normal[i].y>.9999:
+    buds[j]+=1
+    cup_heights[j].x=minf(cup_heights[j].x,q.y)
+    cup_heights[j].y=maxf(cup_heights[j].y,q.y)
+   elif uv[i].y<.6:patch[j]+=1
   elif uv[i].x>.4:petals+=1
   else:
    leaves+=1
@@ -61,6 +70,9 @@ func _initialize():
  check(not bad and not outside,"Finite foliage, normalized normals and clear entrance")
  check(soil[0]==bank.SOIL_X*bank.SOIL_Z and soil[0]==soil[1] and holes==0,"Snow spans both soil meshes up to the timber")
  check(leaves>10000 and petals>15000 and caps>1300,"Curved blades, nested petals and partial frost")
+ for j in 2:
+  check(buds[j]>=16 and buds[j]<75 and cup_heights[j].y-cup_heights[j].x>.127,"Offset snow crowns at varied heights in bed "+str(j))
+  check(patch[j]>1800 and patch[j]%9==0,"Complete curved frost patches in bed "+str(j))
  check(min_green>.06 and max_green-min_green>.14,"Leaf values retain shade and highlights")
  check(mesh.get_surface_count()==1 and p.size()<65535 and ids.size()<210000,"One indexed trim batch, 16-bit indices")
  print("Trim vertices ",p.size()," triangles ",ids.size()/3," leaves, petals, frost, soil, gaps, outside ",[leaves,petals,caps,soil,holes,outside])

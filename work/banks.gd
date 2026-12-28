@@ -107,7 +107,7 @@ void fragment(){
         SPECULAR=leaf?.28:.19;
     }else if(UV2.x<.1 && UV.y<.77){
         // Saturated timber catches a broad cool return from the snow bed.
-        float water=clamp(.14+.88*ALBEDO.r,.08,.56);
+        float water=clamp(.36+.92*ALBEDO.r,.16,.68);
         EMISSION=ALBEDO*vec3(.69,.78,.97)*skylight*water;
         ROUGHNESS=.72-.27*water;
     }else if(UV2.x>.8){
@@ -466,14 +466,14 @@ func planter(x):
    quad(foot-length,foot+length,foot+length+Vector3.UP*.191,foot-length+Vector3.UP*.191,Color(.056,.026,.014),normal)
   for level in 4:
    var base=rail+Vector3.UP*(1.076+level*.14)
-   var wood=Color(.383,.204,.123)*rng.randf_range(.91,1.17)
-   var uv=Vector2(rng.randf_range(.02,.34),rng.randf_range(.02,.45))
+   var wood=Color(.422,.272,.191)*rng.randf_range(.91,1.17)
+   var uv=Vector2(rng.randf_range(.02,.34),rng.randf_range(.02,.49))
    # Joined strips give each board a bevel and a darker lower edge.
    for j in 4:
     var origin=base+Vector3.UP*(j*.025)
     var a=origin-tangent*span
     var b=origin+tangent*span
-    var col=wood*rng.randf_range(.93,1.08)*(.82+.07*j)
+    var col=wood*rng.randf_range(.96,1.04)*(.91+.036*j)
     grain_strip(a,b,normal,col,uv+Vector2(0.,j*.052))
    var low=base-normal*.043+Vector3.DOWN*.004
    quad(low-tangent*span,low+tangent*span,base+tangent*span,base-tangent*span,wood*.38,Vector3.DOWN)
@@ -547,7 +547,7 @@ func soil_cover(centre:Vector3,roots:PackedVector3Array):
 
 # Shared cross-sections, smooth normals and a raised centre rib. A broad
 # curved end closes each blade without a fan of pointed triangles.
-func blade(base:Vector3,axis:Vector3,span:float,lift:float,width:float,twist:float,tint:Color,petal:bool,dusted:bool):
+func blade(base:Vector3,axis:Vector3,span:float,lift:float,width:float,twist:float,tint:Color,petal:bool,dusted:bool,tilt:=Vector3.ZERO):
  var side=axis.cross(Vector3.UP)
  var steps=4 if petal else 6
  var rows=PackedVector3Array()
@@ -558,14 +558,19 @@ func blade(base:Vector3,axis:Vector3,span:float,lift:float,width:float,twist:flo
   if petal and j==steps-1:u=.86
   var s=sin(u*PI*.5)
   var bulge=sin(PI*u)
-  var dx=u if not petal else u*(.53+.47*u)
+  var dx=u if not petal else u*(.48+.52*u)
+  # Thin outside petals fold backwards. Each tilted cup opens around
+  # its own axis, with the smaller inner spirals still upright.
+  var bend=span*smoothstep(.72,1.,u)*(.185+twist*.42) if petal else 0.
   var y=lift*(sin(2.22*u) if not petal else s)
-  var mid=base+axis*(dx*span)+Vector3.UP*y+side*(twist*span*u*u)
+  var mid=base+axis*(dx*span)+Vector3.UP*(y-bend)+side*(twist*span*u*u)
+  mid+=tilt*y-Vector3.UP*(tilt.dot(axis)*span*dx)
   var half=width*(.107+.893*pow(maxf(.0,bulge),.73))
-  if petal:half=width*(.24+.81*pow(maxf(.0,bulge),.58)+.16*u)
+  if petal:half=width*(.13+.73*pow(maxf(.0,bulge),.6)+.33*u)
   var tangent=axis*span+side*(2.*twist*span*u)
   tangent+=Vector3.UP*lift*(cos(2.22*u)*2.22 if not petal else cos(u*PI*.5)*1.57)
-  var across=side+Vector3.UP*twist
+  tangent-=Vector3.UP*(tilt.dot(axis)*span+bend*3.)
+  var across=side+Vector3.UP*(twist-tilt.dot(side))
   var normal=across.cross(tangent).normalized()
   for k in [-1.,0.,1.]:
    var edge=absf(k)
@@ -573,10 +578,15 @@ func blade(base:Vector3,axis:Vector3,span:float,lift:float,width:float,twist:flo
    var lip=smoothstep(.57,1.,u)*span
    var point=mid+across*(half*k)+Vector3.UP*vein
    point+=lip*(axis*(.036-.046*edge)+Vector3.UP*(.036*edge-.014))
-   var lean=.27 if not petal else -.21
+   if petal:
+    point-=axis*edge*half*.31
+    point+=Vector3.UP*(.0028*k*sin(axis.x*5.+axis.z*3.+u*4.3)*u)
+   var lean=.31 if not petal else -.31
    var tone=tint*(.61+.47*u)*(1.+(.16 if not petal else -.09)*(1.-edge))
    rows.append(point)
    normals.append((normal+side*(k*lean)+axis*(.21*u)).normalized())
+   if petal:
+    tone=tone.lerp(Color(1.,.51,.49),.084*u*u*(1.+.62*edge))
    colours.append(tone.clamp())
  surface.set_uv(Vector2(.5,.91))
  for j in steps:
@@ -589,26 +599,34 @@ func blade(base:Vector3,axis:Vector3,span:float,lift:float,width:float,twist:flo
     surface.set_color(colours[i])
     surface.add_vertex(rows[i])
  if not dusted:return
+ # The deposited layer follows three cross-sections of the actual
+ # blade. Bury its scalloped margins and expose a convex centre ridge.
  surface.set_uv2(Vector2(.95,.5))
- # Do not fill the high centre of each bud. Sleet lies in a petal fold,
- # with irregular margins that vary with the curl and wind direction.
- var col=0 if twist<0. else 1
+ var patch=PackedVector3Array()
+ var ns=PackedVector3Array()
  var start=steps-2 if petal else steps-3
- for j in range(start,start+2):
-  var idx=j*3+col
-  for offset in [0,3,1,1,3,4]:
-   var i=idx+offset
-   var row=i/3
-   var edge=i%3
-   var other=3*row+(col+1 if edge==col else col)
-   var n=normals[i]
-   var phase=64.*base.x+2.7*row+twist*24.+base.z*4.3
-   var inset=.21+.135*sin(phase)+(.137 if row==start else 0.)
-   var drift=rows[i].lerp(rows[other],inset)
-   var rise=.0016+.0013*(1.+cos(phase)) if petal else .0027
-   surface.set_normal(n)
-   surface.set_color(Color(.76,.842,.963)*(.84+n.y*.13))
-   surface.add_vertex(drift+Vector3.UP*rise)
+ var phase=64.*base.x+twist*24.+base.z*4.3
+ for j in 3:
+  var row=3*(start+j)
+  var c=rows[row+1]
+  var n=normals[row+1]
+  var h=(.0037 if petal else .0074)*(.95+.22*sin(phase))
+  var radius=(.86 if j==1 else .48)+.144*cos(phase+2.7*j)
+  var offset=.19*sin(phase+j)
+  for k in [-1,0,1]:
+   var u=clampf(k*radius+offset,-.987,.987)
+   var edge=row+(0 if u<0. else 2)
+   var point=c.lerp(rows[edge],absf(u))
+   var rise=h*(.87 if j==1 else -.19) if k==0 else -.0011
+   patch.append(point+Vector3.UP*rise)
+   ns.append((n+side*(.46*k)+axis*(.43*(j-1))).normalized())
+ for j in 2:
+  for k in 2:
+   for d in [0,3,1,1,3,4]:
+    var i=j*3+k+d
+    surface.set_normal(ns[i])
+    surface.set_color(Color(.82,.88,.983)*(.87+ns[i].y*.13))
+    surface.add_vertex(patch[i])
 
 # Small snow patches follow the flower cup. Their rolled shoulders
 # narrow below the lip and intersect the petals to avoid a floating cap.
@@ -621,8 +639,8 @@ func frost_cap(p:Vector3,r:float,h:float,phase:float):
   var a=phase+TAU*j/N
   var dir=Vector3(cos(a),0.,sin(a))
   var wind=cos(a-.91)
-  var reach=r*rng.randf_range(.69,1.13)*(.69+.31*wind*wind)
-  var bend=rng.randf_range(-.21,.2)
+  var reach=r*rng.randf_range(.63,1.21)*(.68+.32*wind*wind)
+  var bend=rng.randf_range(-.35,.31)
   for shape in [Vector3(.72,-1.69,1.42),Vector3(1.,-.16,.89),Vector3(.85,.51,.49),Vector3(.38,.947,.21)]:
    points.append(p+dir*reach*shape.x+Vector3.UP*h*(shape.y+shape.x*bend))
    ns.append((Vector3.UP+dir*shape.z).normalized())
@@ -642,6 +660,9 @@ func frost_cap(p:Vector3,r:float,h:float,phase:float):
 
 func sprig(p:Vector3,size:float):
  var phase=rng.randf_range(0.,TAU)
+ var radial=Vector3(cos(phase),0.,sin(phase))
+ var tilt=radial*(.11+.30*absf(sin(phase*3.31+p.x*4.)))
+ var age=.5+.5*cos(p.z*31.+phase*2.9)
  var green=Color(.123,.249,.149)*rng.randf_range(.77,1.19)
  var foot=Vector3(p.x,1.627,p.z)
  # Keep the existing draw order of random parameters so that roots,
@@ -653,16 +674,17 @@ func sprig(p:Vector3,size:float):
   var lift=p.y-foot.y+rng.randf_range(-.025,.031)
   var twist=rng.randf_range(-.31,.31)
   var tint=green*rng.randf_range(.92,1.31)
-  blade(foot,axis,span,lift,.031*size,twist,tint,false,i%3==0 and lift>.069)
- var red=Color(.441,.055,.069).lerp(Color(.94,.214,.171),rng.randf())
+  var snow=lift>.057 and cos(theta*2.62+phase)>.02
+  blade(foot,axis,span*(1.06+.13*age),lift,.029*size,twist,tint,false,snow)
+ var red=Color(.491,.058,.099).lerp(Color(.921,.221,.204),rng.randf())
  var lean=Vector3(cos(phase),0.,sin(phase))*rng.randf_range(.007,.044)
- var centre=p+Vector3.UP*.045+lean
+ var centre=p+Vector3.UP*(.042+.037*age)+lean*1.35
  var stem=Vector3(p.x,1.615,p.z)
  surface.set_uv2(Vector2(.25,.36))
  for axis in [Vector3.LEFT,Vector3.FORWARD]:
   var edge=axis*.005
   quad(stem-edge,stem+edge,centre+edge,centre-edge,green,Vector3.UP.cross(axis))
- var open=rng.randf_range(.59,1.18)
+ var open=rng.randf_range(.51,1.14)*(.86+.27*age)
  for ring in 3:
   var count=8-ring
   var radius=.059*size*(1.-.33*ring)*open
@@ -670,18 +692,21 @@ func sprig(p:Vector3,size:float):
    var theta=phase+TAU*i/count+.44*ring+rng.randf_range(-.15,.15)
    var axis=Vector3(cos(theta),0.,sin(theta))
    var span=radius*rng.randf_range(.82,1.18)
-   var lift=rng.randf_range(.013,.029)*size
-   var col=red*rng.randf_range(.78,1.11)
+   var lift=rng.randf_range(.014,.028)*size+.016*(1.-age)+.002*ring
+   var col=red*rng.randf_range(.84,1.08)*(1.-.071*ring)
    var twist=rng.randf_range(-.213,.213)
    var base=centre-Vector3.UP*(.026-.008*ring)
    var wind=axis.dot(Vector3(.62,0.,-.785))
-   var caught=ring<2 and wind>.21 and sin(phase*7.3+theta*1.6+ring*7.)>.18
-   blade(base,axis,span,lift+.018,span*.48,twist,col,true,caught)
+   var caught=ring<2 and wind>.08 and sin(phase*7.3+theta*1.6+ring*7.)>.23
+   blade(base,axis,span,lift+.018,span*.52,twist,col,true,caught,tilt)
  var cap_seed=rng.state
- if rng.randf()<.42:
-  var radial=Vector3(cos(phase),0.,sin(phase))
-  var cap=centre+radial*(.016*open)+Vector3.UP*(.009+.009*size)
-  frost_cap(cap,rng.randf_range(.024,.039)*size*open,.006*size,phase)
-  if rng.randf()<.55:
-   frost_cap(cap-radial*(.021*open)-Vector3.UP*.005,.017*size,.004*size,phase+.36)
+ if rng.randf()<.74:
+  # Offset caps towards the upwind lip. The white shoulders meet
+  # the innermost petal ring even on tall, nearly closed buds.
+  var sweep=Vector3(-radial.z,0.,radial.x)*sin(phase*7.)
+  var cap=centre+tilt*.028+sweep*.010+Vector3.UP*(.008+.017*size+.016*(1.-age))
+  var width=clampf(.036*size*open,.013,.043)
+  frost_cap(cap,width,.007*size,phase)
+  if rng.randf()<.68:
+   frost_cap(cap-radial*(.76*width)-Vector3.UP*.003,.019*size,.005*size,phase+.36)
  rng.state=cap_seed
