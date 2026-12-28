@@ -78,6 +78,14 @@ func run():
   elif old_base[i].distance_to(v)>.001:sealed=false
  check(surveyed==52 and sealed,"Plaster meets the sloping pavement without shifting the upper walls")
  check(c.return_finish.get_shader_parameter("grain")!=null,"Shared mineral grain on entry trim")
+ check(c.cards!=null,"Printed menu survives profile switches")
+ if c.cards:
+  check(c.cards.albedo_texture.get_size()==Vector2(512,1152),"Two menu page regions")
+  check(c.cards.albedo_texture.get_image().has_mipmaps(),"Menu minification chain")
+  c.light(1.,.5)
+  check(c.cards.emission_energy_multiplier>0.,"Warm dusk light on menu")
+  c.light(0.,0.)
+  check(c.cards.emission_energy_multiplier==0.,"No card glow in daytime")
  quit(1 if errors else 0)
 
 func depth(vertices:PackedVector3Array,at:Vector2,limit=.39)->float:

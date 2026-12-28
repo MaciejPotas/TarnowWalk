@@ -156,8 +156,13 @@ void fragment(){
                       dot(side_delta,vec2(.47692634,.87894326)));
     float side_grade=.025472*side_uv.x-.016325*side_uv.y-.279558;
     bool slab=relief_pass && walkway && wn.y>.94;
-    bool side_walk=slab && side_uv.x>-.024 && side_uv.x<12.54 &&
-        side_uv.y>-.018 && side_uv.y<1.53 && abs(wp.y-side_grade)<.041;
+    // Continue through the recessed joint to DB25 surface 0. Its
+    // ochre front is 8 cm behind the datum. The 1.41 m passage has
+    // returns reaching z=-1.02 and shares the same sloping pavement.
+    bool recess=side_uv.x> -1.414 && side_uv.x<.003;
+    float frontage_z=recess?-1.018:(side_uv.x<.0?-.081:.0);
+    bool side_walk=slab && side_uv.x> -19.47 && side_uv.x<12.54 &&
+        side_uv.y>frontage_z-.018 && side_uv.y<1.53 && abs(wp.y-side_grade)<.041;
     vec2 veranda_delta=wp.xz-vec2(-13.525,-6.0683);
     vec2 veranda=vec2(dot(veranda_delta,vec2(-.4637,-.886)),dot(veranda_delta,vec2(.886,-.4637)));
     bool square_walk=slab && veranda.x>-.11 && veranda.x<32.8 && veranda.y>.49 && veranda.y<1.96;
@@ -550,7 +555,7 @@ void fragment(){
         EMISSION*=1.-.41*damp;
         ALPHA*=1.-.56*damp;
     }
-    if(slab && (abs(side_uv.x-6.2)<7.8 || abs(veranda.x-16.4)<18.)){
+    if(slab && (abs(side_uv.x+3.5)<16.9 || abs(veranda.x-16.4)<18.)){
         // Fade in continuous metres across the strip, never across the
         // inside of the building. Doors and pilasters project past it.
         float edge_side=max(-side_uv.x,side_uv.x-12.43);
@@ -563,7 +568,12 @@ void fragment(){
         float front_plane=veranda.x<3.294?.645:.541;
         front_plane+=(veranda.x<3.4?.143:.071)*(1.-smoothstep(.12,.141,post));
         float front_dist=length(vec2(max(0.,edge_front),veranda.y-front_plane));
-        float gap=min(side_dist,front_dist);
+        float neighbour=ground_segment(side_uv,vec2(-1.41,-.081),vec2(-19.445,-.076));
+        if(recess){
+            neighbour=min(neighbour,ground_segment(side_uv,vec2(-1.41,-.081),vec2(-1.401,-1.02)));
+            neighbour=min(neighbour,ground_segment(side_uv,vec2(0.,-.078),vec2(0.,-1.023)));
+        }
+        float gap=min(side_dist,min(front_dist,neighbour));
         float splash=clamp(.05*crust+.072*(ridge-.5),-.035,.035);
         float wet=1.-smoothstep(.033,.326+.09*opening,gap+splash);
         float contact_edge=1.-smoothstep(.003,.128,gap);

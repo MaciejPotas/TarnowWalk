@@ -124,6 +124,16 @@ void fragment(){
         float head=max(overhang(y,10.72,.49),overhang(y,15.57,.39));
         lift*=1.24-.31*head*(1.-smoothstep(.87,1.23,axis));
         tint=vec3(.96,.926,.903);
+        // Keep the pale lime render in daylight. At dusk a cool shadow
+        // from the eaves catches the upper storey, irregular streaks
+        // follow the two sill ends instead of a uniform noise layer.
+        float upper=smoothstep(10.3,12.25,y);
+        float wash=soot(vec2(s*1.35,y*.34)+.18*variation);
+        float water=max(overhang(y,12.16,1.35),overhang(y,7.04,1.67));
+        float streak=(1.-smoothstep(.015,.205+.09*wash,abs(axis-.84)))*water;
+        float weathering=.952+.082*wash-.21*streak;
+        tint*=weathering;
+        lift*=mix(1.,mix(1.05,.814,upper),twilight);
     }
     ALBEDO=stone*tint*lift*patina*mix(vec3(1.),vec3(.14,.20,.30),occ);
     ALBEDO+=vec3(.069,.076,.094)*rim;
@@ -140,7 +150,7 @@ void fragment(){
         float damp=foot*(.34+.42*grit.b)+.15*weep;
         float contact_shade=min(.78,.93*occlusion.r+.29*occlusion.g);
         // Keep the edges of a lit coronation band. Darken the recessed wall.
-        ALBEDO*=vec3(.99,1.,1.02)*(1.+wear*.42-.27*damp);
+        ALBEDO*=vec3(.99,1.,1.02)*(1.+wear*(palace?.42:.23)-.27*damp);
         ALBEDO*=vec3(1.)-contact_shade*vec3(.99,.93,.84);
         ALBEDO*=mix(.91,1.08,smoothstep(.04,.31,luma));
         float skin=.002*rough+.0014*pore;

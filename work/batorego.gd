@@ -120,6 +120,7 @@ var basis:Transform3D
 var work:SurfaceTool
 var powder:SurfaceTool
 var last=-1.
+var cards:StandardMaterial3D
 
 func setup(world):
  if is_instance_valid(details):return
@@ -180,6 +181,7 @@ func setup(world):
  flashing()
  work.commit(mesh)
  basis=STREET.orthonormalized()
+ menu_sheets(mesh)
  work=start(adjusted.surface_get_material(21))
  var label=Vector3(5.033,3.546,.243)
  work.set_normal(basis.basis.z)
@@ -222,6 +224,7 @@ func light(blue,dark):
  var moisture=clampf(.62*blue+.38*dark,0.,1.)
  if absf(moisture-last)<.01:return
  last=moisture
+ if cards:cards.emission_energy_multiplier=.29*moisture
  return_finish.set_shader_parameter("damp",moisture)
  for face in faces:face[2].set_shader_parameter("damp",moisture)
 
@@ -579,22 +582,42 @@ func skirting():
    block(x+s*.728,1.995,.029,3.19,-.141,.053,.005,CHALK*.75)
 
 # Wood-framed display mounted between the door and the downpipe.
-# The two paper sheets are represented at street scale without invented
-# dishes or prices. Keep the entire box below the canopy bracket.
+# Keep the entire box below the canopy bracket.
 func menu_case():
  var x=6.166
  block(x,1.521,.361,.762,-.011,.088,.013,OAK)
  block(x,1.519,.318,.709,.073,.099,.009,LEAD)
  for y in [1.357,1.683]:
   block(x,y,.259,.289,.086,.109,.003,Color(.95,.887,.751))
-  block(x,y+.103,.118,.015,.103,.113,.002,OAK)
-  for i in 5:
-   var length=.111+.044*absf(sin(i*3.632+y*12.))
-   var h=y+.061-i*.039
-   block(x-.101+length*.5,h,length,.007,.106,.114,.001,REBATE)
-   block(x+.086,h,.031,.007,.106,.114,.001,REBATE)
  block(x,1.905,.393,.043,.013,.137,.008,PLINTH)
  block(x,1.135,.391,.039,.013,.122,.007,PLINTH)
+
+func menu_sheets(mesh:ArrayMesh):
+ # Two printed cards, four millimetres clear of their backing boards.
+ var page=Image.new()
+ var error=page.load_png_from_buffer(FileAccess.get_file_as_bytes("res://k63/menu_cards.dat"))
+ if error!=OK:
+  push_error("Could not load DB25 menu cards")
+  return
+ page.generate_mipmaps()
+ var texture=ImageTexture.create_from_image(page)
+ cards=StandardMaterial3D.new()
+ cards.albedo_texture=texture
+ cards.texture_filter=BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+ cards.roughness=.91
+ cards.emission_enabled=true
+ cards.emission=Color("#ffce93")
+ cards.emission_texture=texture
+ cards.emission_energy_multiplier=0.
+ cards.cull_mode=BaseMaterial3D.CULL_DISABLED
+ work=start(cards)
+ work.set_normal(basis.basis.z)
+ for sheet in 2:
+  var centre=Vector3(6.166,1.683-.326*sheet,.113)
+  for uv in [Vector2(0,0),Vector2(1,0),Vector2(1,1),Vector2(0,0),Vector2(1,1),Vector2(0,1)]:
+   work.set_uv(Vector2(uv.x,(sheet+uv.y)*.5))
+   work.add_vertex(basis*(centre+Vector3((uv.x-.5)*.255,(.5-uv.y)*.285,0.)))
+ work.commit(mesh)
 
 func side_pulls():
  for d in [[5.529,1.133],[11.572,1.283]]:

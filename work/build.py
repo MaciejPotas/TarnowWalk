@@ -1,3 +1,4 @@
+from menu_cards import menu_atlas
 from mirror import reflection_field
 from compose_pck import *
 from hashlib import sha256
@@ -19,6 +20,7 @@ def build(src,out):
  new["citylife/snow_local.gdshader"]=new["citylife/snow.gdshader"].replace(b", shadows_disabled",b"")
  for key in ["photo_survey.gd","photo_walk.gd","photo_benchmark.gd"]:
   new["k63/"+key]=(ROOT/"tests"/key).read_bytes()
+ new['k63/menu_cards.dat']=menu_atlas()
  new.update(bake(ROOT.parent/'dump'))
  new['k63/square_view.rgba']=reflection_field(ROOT.parent/'dump')
  new["k63/micro.rgba"]=micro_surface()
