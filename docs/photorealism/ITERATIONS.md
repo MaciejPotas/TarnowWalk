@@ -98,3 +98,9 @@ Próba doświetlenia wagonu na 64j obejmowała dziewięć par. W 01 zaledwie 6 p
 W 64k skorygowano 52 wierzchołki cokołu przy Batorego według spadku chodnika. Na podstawie [fotografii Dariusza Sieczkowskiego](https://www.flickr.com/photos/sieczu/15358195579/) dodano stopnie, obramowania i gablotę. Śnieg dochodzi do lokalnej płaszczyzny DB25, bez schodkowania co pół metra przy wejściu. Cienie pod czterema nogami krzeseł, stołem i donicami oraz filtrowanie listew sufitu oceniono w zbliżeniu i podczas trzeciego spaceru. Dodano kamery 46-48.
 
 W 64l wprowadzono ciągły lokal za pięcioma oknami przy Targowej 1, zmieniono oświetlenie elewacji i dodano widoki 49-53. [Położenie](https://fotokresy.pl/Tarnow/u25812%2Cul_Targowa.html) i [rodzaj lokalu](https://teleguru.pl/wyszukiwarka-salonow/any/malopolskie/tarnow/plus-tarnow-ul-targowa-1/) stanowią kontekst. Meble, kolory oraz ekspozycja to interpretacja. Gablota przy Batorego zawiera dwie autorskie karty z nazwami według [menu](https://kudelski.pl/menu/) i [oferty cukierni](https://kudelski.pl/), bez cen. Skorygowano śnieg na odcinku do wnęki, lampy i rośliny za szkłem.
+
+## WIP64m | 28.12.2026
+
+Targowa 1. Przekroje trójkątów na powierzchni 1 chodnika wskazują wysokość y = 0,82965 + 0,024543 x - 0,017695 z w lokalnych osiach elewacji z dodatnim z do wnętrza. Błąd dopasowania w próbkach poniżej 0,08 mm. W pierwszej próbie pozostał odsłonięty wąski pas po wyższej stronie. Druga próba prowadzi pokrywę do lica ramy. Wejście ma osobne cofnięcie. Nie zmieniano kolizji.
+
+Sprawdzono 53 ujęcia i 3 trasy po 19 próbek. Po ustaleniu nowych kamer wykonano również siedem prób na tym samym PCK, używając zewnętrznego skryptu rozszerzonego o widoki 54-60. Rejestracja i ustawienia jak w 64k i 64l. Na 50 przecięcie promieni z chodnikiem dla granicy jasności daje x od 5,495 do 5,507 m w układzie tramwaju. Zbiega się z końcem obszaru oceniania cienia, a nie z granicą nowej maski.

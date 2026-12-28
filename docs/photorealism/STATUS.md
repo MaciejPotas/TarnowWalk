@@ -1,8 +1,12 @@
 # IN PROGRESS
 
+## WIP64m
+
+[Kod a83d6e1f](https://github.com/MaciejPotas/TarnowWalk/commit/a83d6e1f088f406d7628a92c46eb4df89c9edc18). SHA-256 PCK `114fafd362b5848000f08a5572369b9e03623b2634126578e860a8878efd8c4a`. [Kontrole w 23 skryptach (1025)](TEST-64m.json). [Widoki (53)](VIEWS-64m.jsonl) i [siedem dodatkowych](EXTRA-64m.jsonl), [pomiary obrazu](METRICS-64m.json), [tramwaj](MOTION-64m.jsonl), [schody](HOTEL-64m.jsonl) i [Batorego](SIDE-64m.jsonl). Na każdej trasie 19 próbek, we wszystkich gracz na podłożu. [Ocena C](AUDIT-64m.md) FAIL, średnia 77,80, minimum 68, podobieństwo 81. Linux, Godot 4.8, Compatibility, llvmpipe. Brak testu Windows, Intel Arc, RTX 500 Ada i sprzętowego Forward+.
+
 ## WIP64l
 
-[Kod 0c3bcf89](https://github.com/MaciejPotas/TarnowWalk/commit/0c3bcf8976aecafcb59a4b7cb37964960dfd59c9). SHA-256 PCK `abad8c62e8bf043b5e4380d690ed390103695e7611cf52856eab38ce87a85de2`. [Liczba kontroli w 23 skryptach wyniosła 1025](TEST-64l.json). [Widoki (53)](VIEWS-64l.jsonl), [pomiary obrazu](METRICS-64l.json), [tramwaj](MOTION-64l.jsonl), [schody](HOTEL-64l.jsonl) i [Batorego](SIDE-64l.jsonl). Na każdej trasie 19 próbek, we wszystkich gracz na podłożu. Wstępny werdykt C - FAIL, średnia 77,60, minimum 69, podobieństwo 81. Linux, Godot 4.8, Compatibility, llvmpipe.
+[Kod 0c3bcf89](https://github.com/MaciejPotas/TarnowWalk/commit/0c3bcf8976aecafcb59a4b7cb37964960dfd59c9). SHA-256 PCK `abad8c62e8bf043b5e4380d690ed390103695e7611cf52856eab38ce87a85de2`. [Liczba kontroli w 23 skryptach wyniosła 1025](TEST-64l.json). [Widoki (53)](VIEWS-64l.jsonl), [pomiary obrazu](METRICS-64l.json), [tramwaj](MOTION-64l.jsonl), [schody](HOTEL-64l.jsonl) i [Batorego](SIDE-64l.jsonl). Na każdej trasie 19 próbek, we wszystkich gracz na podłożu. [Ocena C](AUDIT-64l.md) FAIL, średnia 77,60, minimum 69, podobieństwo 81. Linux, Godot 4.8, Compatibility, llvmpipe.
 
 `TarnowWalk-6.5.3-WIP64l-Photo01-Windows-x64.zip`, 287302726 bajtów. SHA-256 ZIP `bf3c02fd4fb941f91c877f6430fdbf6837c06353389cc17e55393bd5c90511e0`. Sprawdzono CRC i zgodność rozpakowanego EXE oraz PCK z wejściem. Start programu na Windows i wydajność Forward+ na Intel Arc oraz RTX 500 Ada pozostają niezweryfikowane.
 

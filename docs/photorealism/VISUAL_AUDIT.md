@@ -84,3 +84,11 @@ W 21 C zmierzył pod stopą latarni Y' 197 wobec 220 na wcześniejszym obrazie. 
 [WIP64k](AUDIT-64k.md) uzyskał 77,40/100 przy wymaganych 95, minimum 68 i podobieństwo 81. 15 porównywalnych kamer i 19 próbek bocznej trasy względem 64j. W 43 skoki jasności sufitu powyżej 50 poziomów Y′ spadły ze 146, 127 i 88 do zera w trzech polach. W 29 mediany pod przednimi nogami krzesła zmieniły się ze 102 i 101 na 77 i 79. W 01 brak zmiany. W 64l na 52 można przeczytać obie karty, na 53 sprawdzić styk śniegu ze ścianą, a w 50 i 51 widać kolejne ubytki przy innej elewacji.
 
 Zrzuty pochodzą z Viewport. Na potrzeby szybszej rejestracji nieruchomych kamer bez TAA użyto jednego rysowania zamiast trzech. Na 64j w kontrolnych ujęciach 01 oraz 13 otrzymano identyczne pliki PNG w obu procedurach. Zachowano trzy rysowania dla 22 z opadem. Czas rysowania ze zrzutem nie jest pomiarem wydajności laptopa. Metadane, wyniki i werdykty są w [stanie prac](STATUS.md).
+
+## WIP64m | 28.12.2026
+
+[WIP64l](AUDIT-64l.md) zakończyła się oceną 77,60. W 53 zniknęły ubytki przy restauracji. W 52 gablota ma już czytelne karty. Nie udało się usunąć 11 pikseli oderwanego elementu nad rośliną w 29.
+
+W 64m średnia po sprostowaniu oceny architektury wynosi 77,80, minimum 68, podobieństwo 81. W 50 i 51 śnieg pokrywa płytki, potwierdzają to 59 i 60. Na 50 pozostała ostra ukośna krawędź cienia, na 56 i 57 pasy przy granicy kamieni. W 01 poprawka nie zmieniła kolorów ani światła. Porównanie kadrów 01, 13, 22, 44, 49, 50, 51 w 64l oraz 64m z progiem zmiany >2 jednostek w co najmniej jednym kanale dało 0, 80, 0, 0, 648, 3494 i 4322 zmienionych pikseli.
+
+Sprostowanie do oceny 64l. Na [zbliżeniu](https://s.inyourpocket.com/img/background/5650-800x1024.jpg) piony rur oddzielają oba ostatnie okna Targowej od dekoracji pałacu. [Pełna elewacja](https://www.hotelgaltarnow.pl/images/cafe-tramwaj.jpg) i [druga perspektywa](https://mir-s3-cdn-cf.behance.net/project_modules/max_1200/198caf27742283.5636a015e23f6.png) potwierdzają kolejność od lewej. Trójkąt, łuk, trójkąt, łuk, trójkąt, gzyms prosty. Zachować formę skrajnego gzymsu.

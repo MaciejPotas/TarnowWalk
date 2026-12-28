@@ -1,3 +1,12 @@
+# Po WIP64m
+
+- P1. Skraj cienia przy sklepie w 50 przy x = 590-660, y = 455-497. Sprawdzić tłumienie za narożnikiem pałacu oraz styk z parterem w 49-51, 59 i 60.
+- P1. 56 i 57. Widoczne stopnie jasności na połączeniu chodnika z brukiem. Powiązać granicę mokrej zaspy z kamieniami. Zachować widoczność złotych odbić w 08 i 16.
+- P1. 01, 03-05, 14 i 38-39. Końce wagonu za ciemne względem wzorca. Środkowa lampa już jest mocna. Powtórzyć pomiar w tych samych trzech oknach po zmianie przepuszczalności szkła i oświetlenia naczyń.
+- P1. 44, 54 i 55. Brak konsol i kasetonów. Przy rozbudowie zachować płaskie zakończenie nad ostatnim oknem. Kontrolować też aliasing podczas podejścia do tramwaju.
+- P1. 07 i 27. Za mała głębia w parterach pałacu, mało szczegółów i płaskie odbicia. 11, 12 i 36. Puste elewacje w dalszych planach. W 29 oderwany fragment nad rośliną.
+- P2. Małe trójkąty innego materiału w 36 i na trasie hotelowej 090-110. Zweryfikować z niższego poziomu przy cokołach.
+
 # Po WIP64l
 
 - P1. Targowa 1, 50 i 51. Kliny odsłoniętego chodnika przy witrynach. Sprawdzić przebieg granicy maski schronienia na podstawie powierzchni 1 chodnika, powtórzyć obie kamery. Sprawdzić, czy śnieg nie wchodzi do lokalu.

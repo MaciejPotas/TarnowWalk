@@ -1,6 +1,6 @@
 # Następna czynność
 
-WIP64m. Zweryfikować maskę śniegu w 50 i 51 przy Targowej na tle 64l, sprawdzić 49, 13, 44, 01 i 22, potem wejście i witryny. Sprawdzić [otwarte problemy](OPEN_ISSUES.md) i powtórzyć ocenę niezależną. Do trzeciej trasy w poleceniu poniżej dodać po nazwie skryptu `-- --sobieski-high --batorego-walk --no-flakes` i zmienić PHOTO_OUT. Windows i obie karty wymagają osobnego sprawdzenia.
+WIP64n. Przygotować i zweryfikować nową pokrywę śniegu, styki bruku, detale wagonu, cienie i obramienia Targowej. Odtworzyć widoki 01-60 i komplet ruchu. Powtórzyć ocenę względem wariantu 2 i 64m. Do trzeciej trasy w poleceniu poniżej dodać po nazwie skryptu `-- --sobieski-high --batorego-walk --no-flakes` i zmienić PHOTO_OUT. Windows i obie karty wymagają osobnego sprawdzenia.
 
 Z katalogu repozytorium po zbudowaniu PCK uruchom ze środowiskiem graficznym
 
