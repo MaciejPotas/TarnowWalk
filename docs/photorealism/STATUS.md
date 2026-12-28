@@ -1,6 +1,14 @@
 # IN PROGRESS
 
-Źródła 64b `3116b9f4183432d43c16aff9bbfb4e81636686c7` na gałęzi tarnow-walk/winter. Testy techniczne zaliczone w 15 skryptach, 845 sprawdzeń. Przywrócono wynik F5, zachowując pierwotny warunek barwy zenitu. Sprawdzone PCK `6f1e501b78fcc691a52778e7fdd426c856d214d3133d5907ba959c71c13d5eae`. ZIP Windows x64 `ecb40ac568dad7a934b57a8877aa01b52547db8f69b907dcee3d71709d0c3cbf` przeszedł kontrolę CRC, PCK i EXE porównano bajtowo po rozpakowaniu. Uruchomiono PCK na Linuksie. Windows i oba docelowe GPU niezweryfikowane. W toku kontrola wizualna.
+WIP64c a197994331a32001fa42bc5ab9faf119012140e6. PCK a672339a95c44aab99019fbaeafd2c8d047ce950dad0eafe5e42dc1293942c24. 860 sprawdzeń w 17 skryptach bez błędów. W [nowym spacerze](HOTEL-64c.jsonl) 19 próbek, 6,73 m do drzwi banku, kontakt z podłożem w każdej próbce. Otwarta ocena wizualna.
+
+## WIP64b
+
+[Ocena C](AUDIT-64b.md) po [34 kadrach](VIEWS-64b.jsonl) i [19 próbkach spaceru](MOTION-64b.jsonl). FAIL 67,87, minimum 53, podobieństwo 73.
+
+[Pomiar standardowy](BENCH-64b.json) i [F8](BENCH-64b-F8.json) obejmują po 4 klatki rozgrzewki i 12 odstępów w trakcie tego samego ruchu 0,360 m. Godot 4.8, Linux Xorg, llvmpipe, Compatibility, okno 960 x 540, MSAA 2x, bez TAA. Zmiana bias mipmap z 0 do 0,45. Mediana 5111,696 i 4585,682 ms, P95 7653,209 i 8188,659 ms. Inne równoczesne testy obciążały CPU. Pomiary służą kontroli procedury. Nie pozwalają ocenić wydajności GPU ani migotania. W obu plikach pole version odnosi się do bazowego projektu WIP62w. Pomiary wykonano z PCK 64b wskazanym poniżej.
+
+Źródła 64b `3116b9f4183432d43c16aff9bbfb4e81636686c7` na gałęzi tarnow-walk/winter. Testy techniczne zaliczone w 15 skryptach, 845 sprawdzeń. Przywrócono wynik F5, zachowując pierwotny warunek barwy zenitu. Sprawdzone PCK `6f1e501b78fcc691a52778e7fdd426c856d214d3133d5907ba959c71c13d5eae`. ZIP Windows x64 `ecb40ac568dad7a934b57a8877aa01b52547db8f69b907dcee3d71709d0c3cbf` przeszedł kontrolę CRC, PCK i EXE porównano bajtowo po rozpakowaniu. Uruchomiono PCK na Linuksie. Windows i oba docelowe GPU niezweryfikowane.
 
 ## Kontrola wersji 64a i 63z
 

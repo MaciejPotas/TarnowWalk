@@ -1,4 +1,11 @@
-# Kolejka po kontroli 64a
+# WIP64c w trakcie oceny
+
+- P1. W 32 urwana listwa nad drzwiami i poszarpane odbicie na lewej szybie, w 31 smugi. W ruchu 090-140 sprawdzić końce poręczy oraz styk stopni. 160-180 skontrolować pusty przedsionek i ościeżnicę.
+- P1. W 30 wyeliminować generyczne kule i sprawdzić ciągłość wyposażenia za szybami. W 24, 28 i 29 sprawdzić głębię sali i połączenia pod daszkiem.
+- 07 i 27 bez wcześniejszych trójkątów na styku z cokołem. Zachować kontrolę po zmianach w śniegu.
+- [Pozostałe wskazania walidatora 64b](AUDIT-64b.md).
+
+## Kolejka historyczna po kontroli 64a
 
 - P0 z 63z w 21 i 31 zamknięte w oglądanych kadrach 64a. Wymaga kontroli przy każdej zmianie geometrii hotelu.
 - P1. W 07 i 27 trójkąty bruku przy ścianie. Siatka płyt w 27 jest ciągła, wysokość względem spadku placu wynosi 74,8-74,9 mm. Sprawdzić pikselową maskę schronienia na tle płaszczyzny cokołu. W 11 ocenić krawędź pokrywy na skrzyżowaniu.

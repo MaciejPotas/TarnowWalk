@@ -1,6 +1,6 @@
 # Przeglądy niezależne
 
-[Historia wyników i testów](ITERATIONS.md) | [R](AUDIT-63r.md) | [S](AUDIT-63s.md) | [T](AUDIT-63t.md) | [U](AUDIT-63u.md) | [V](AUDIT-63v.md) | [W i lokalna kontrola W3](AUDIT-63w.md) | [X](AUDIT-63x.md) | [Y](AUDIT-63y.md) | [Z](AUDIT-63z.md) | [64a](AUDIT-64a.md)
+[Historia wyników i testów](ITERATIONS.md) | [R](AUDIT-63r.md) | [S](AUDIT-63s.md) | [T](AUDIT-63t.md) | [U](AUDIT-63u.md) | [V](AUDIT-63v.md) | [W i lokalna kontrola W3](AUDIT-63w.md) | [X](AUDIT-63x.md) | [Y](AUDIT-63y.md) | [Z](AUDIT-63z.md) | [64a](AUDIT-64a.md) | [64b](AUDIT-64b.md)
 
 Raporty zawierają uzasadnienia wszystkich 15 ocen, kolejność niezależnej analizy i porównania, priorytet, przypuszczalną przyczynę oraz sposób ponownej weryfikacji. W Q, R i S metadane spaceru zawierają lokalny obrót kamery na uchwycie. Od T jest to obrót w świecie. Do porównań z R i S używać wspólnych pozycji i obrazu. Obroty zapisane dla statycznych kamer od początku dotyczą świata.
 

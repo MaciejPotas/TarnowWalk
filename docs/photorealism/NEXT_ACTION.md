@@ -1,6 +1,6 @@
 # Następna czynność
 
-Zakończyć niezależne porównanie WIP64b ze wzorcem i dopiero potem z 64a. Sprawdzić 01, 11, 27, 31-34. W 64c uzupełnić balustradę i cokół W1, osobną trasę na schody, nowy przekrój roślin w donicach oraz maskę osadu przed pałacem. Zachować identyczną trasę ruchu przy tramwaju. Osobno przetestować działanie F8 na obu GPU.
+Dokończyć porównanie WIP64c z wariantem 2 i 64b. Do standardowej trasy dodać przejście do banku przez Hotel-Sobieski.bat lub z parametrami -- --sobieski-high --hotel-walk w photo_walk.gd. W 64d zweryfikować 24, 28 i 29 pod kątem szczelin w werandzie, 30 pod kątem wystawy salonu, 31 i 32 oraz klatki 090-180 od strony schodów pod kątem listwy drzwi, poręczy i odbić. Zachować identyczną trasę ruchu przy tramwaju. Osobno przetestować działanie F8 na obu GPU.
 
 Z katalogu repozytorium po zbudowaniu PCK uruchom ze środowiskiem graficznym
 
