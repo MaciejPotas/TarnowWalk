@@ -40,6 +40,7 @@ var tracks=preload("res://k63/tracks.gd").new()
 var walker
 var photo = preload("res://citylife/photo/profile.gd").new()
 
+var minification=preload("res://k63/minification.gd").new()
 var stability=false
 var prior_filter=[]
 func toggle_stability():
@@ -72,6 +73,7 @@ func set_photographic_profile(active: bool):
 	photo.enabled = active
 	photo.render_key = Vector3i(-1,-1,-1)
 	photo.refresh_materials()
+	if photo.enabled:minification.prepare(city.get_parent(),photo)
 	last_snow = -1
 	last_season = -1
 	window_mat.set_shader_parameter("photographic",active)
@@ -109,6 +111,7 @@ func setup(root):
 			if id.begins_with("foliage") or id=="leaf":leaf_surfaces.append([mesh,i,m])
 			if snow_material(id):snow_surfaces.append([mesh,i,m])
 	photo.refresh_materials()
+	if photo.enabled:minification.prepare(city.get_parent(),photo)
 	var room=preload("res://citylife/assets/window_rooms.glb").instantiate();add_child(room)
 	preload("res://k63/windows.gd").prepare(room)
 	window_mat.shader=WINDOW

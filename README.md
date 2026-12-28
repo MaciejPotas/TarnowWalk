@@ -62,3 +62,9 @@ Włącz zimę, noc, opady i wnętrza. Przy Krakowskiej obejrzyj klosze latarni, 
 - Dziewięć siatek asfaltu na Krakowskiej ma zmienną szorstkość i mikrorzeźbę przy opadach. Po zmianie na suchą pogodę wracają materiały bazowe.
 - Płatki reagują na światła, zachowują zmienną skalę i miękną blisko kamery. Drobne ziarno pokrywy śnieżnej wygasa wraz ze wzrostem powierzchni zajmowanej przez piksel.
 - W Godot 4.8 na Linuksie bez GPU przeszły 223 sprawdzenia (17 profilu, 13 rejestratora, 61 zimy i modeli, 120 trasy, 12 schodów). Dekodowanie AVI zweryfikowano przez FFmpeg. Przechwycenie klatki z karty, wygląd shaderów, jakość obrazu w ruchu i wydajność wymagają oceny w grze na Windows.
+
+## WIP63n - filtrowanie detali w ruchu
+
+Po uruchomieniu profilu fotograficznego gra uzupełnia brakujące poziomy mipmap na 27 mapach materiałów i 14 teksturach miasta. Mapy normalnych są ponownie normalizowane. Materiały korzystające z tych obrazów używają filtrowania anizotropowego. Gotowe tekstury są współdzielone i ponownie używane po zmianie pogody lub profilu. F8 pozostaje osobnym przełącznikiem.
+
+Uruchom `bash run.sh mipmaps` po zbudowaniu pakietu. Test sprawdza długość łańcuchów, aktywne materiały i zachowanie pamięci podręcznej po F6, F8 i zmianie pory roku. Łącznie 269 kontroli bez GPU w Godot 4.8, w tym 46 dotyczących tekstur. Do porównania na Windows obróć kamerę powoli od tramwaju w stronę pałacu na placu Jana III Sobieskiego. Powtórz z F8. Wpływ na migotanie wymaga oceny na sprzęcie gracza.
