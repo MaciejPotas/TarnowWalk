@@ -1,0 +1,52 @@
+# Tarnów Walk 3D | Niezależna ocena C | WIP63q
+
+**Decyzja wizualna FAIL.** W kadrze 01 układ wagonu, donic, latarni i zwieńczenia budynku jest bliski wzorcowi. Poziom wykonania pozostaje nierówny nawet w tym ujęciu. Parter świeci jaskrawą czerwienią, śnieg ma plamistą granatową powierzchnię, a czarne kwatery okienne w głębi wyglądają jak otwory w makiecie. Odchylenie kamery od osi referencyjnej ujawnia znacznie większe różnice.
+
+## Zakres i kryterium
+
+Oglądałem nieprzetworzone ujęcia 01-14 z widoku gry Godot w trybie OpenGL Compatibility, llvmpipe, 960 × 540, profil wysoki, stały zimowy zmierzch. Parametry kamer i renderera zapisuje plik `views.jsonl`. W trakcie przeglądu nie korzystałem z opisu wdrożenia. Podgląd EGL nie jest dowodem ani punktem odniesienia do oceny wersji gry. Ocena dotyczy obrazu na badanym profilu. Pojedyncze piksele i ząbkowanie wymagają dodatkowej kontroli w wyższej rozdzielczości. Nie oceniałem płynności spaceru, zachowania opadu, migotania, sprzętowego Forward+, eksportu Windows ani regresji względem wcześniejszej gry.
+
+Wzorzec artystyczny „Blue Hour Café Tram in Tarnów.png” łączy miękkie, chłodne światło nieba z cieplejszym horyzontem po lewej. Złote lampy zachowują czytelną oprawę, odbite światło pada na mur i śnieg. Ciemne okna mają chłodne refleksy. Śnieg zalega na gzymsach i dachach, ma zagłębienia na pierwszym planie, a bruk dzieli smugi światła spoinami. Czerwony lakier łapie niewielkie odbłyski. Przez szkło widać wyposażenie na różnych głębokościach.
+
+W szczegółach przestrzennych pierwszeństwo mają zdjęcia z Tarnowa. [Widok dawnego starostwa na wprost](https://upload.wikimedia.org/wikipedia/commons/0/0e/Pa%C5%82ac_Sanguszk%C3%B3w_w_Tarnowie_-_1.jpg) pokazuje okno pod środkowym balkonem, bankomat w prawym łuku, trzy osie skrzydła pomiędzy ryzalitami, trójkątny otwór w tympanonie i kominy. [Wagon od strony wejścia](https://www.hotelgaltarnow.pl/images/cafe-tramwaj.jpg) oraz [od przeciwległej strony](https://www.trasadlabobasa.pl/image/10525.jpg) ma płaskie, ścięte narożniki, kremowy pas nad oknami, ciemny dach ze świetlikami, herb oraz numer 7 na boku i czole. [Zdjęcie wnętrza](https://www.busemprzezswiat.pl/wp-content/uploads/2017/12/tramwaj-cafe.jpg) pozwala rozpoznać ławy, małe stoliki i ladę. Fotografie stanowią odniesienie dla widocznych elementów. Nie zastępują inwentaryzacji ani pomiarów placu.
+
+## Ocena obrazu w grze
+
+| Kryterium | /100 | Uzasadnienie i numer kadru |
+|---|---:|---|
+| Zgodność architektoniczna | 61 | 01, 06, 10. Dobrze rozpoznawalny szczyt, obramowania i trzy osie lewego skrzydła. Pod balkonem otwór wygląda jak drzwi sięgające posadzki. Uproszczone dachy. Brakuje potwierdzenia położenia pozostałych pierzei. |
+| Szczegółowość geometrii | 52 | 06-07. Głębokie okna i balkon, ale schodkowe łuki, przekroje gzymsów jak stos płyt, płaskie dekoracje. W 11-12 główne bryły po drugiej stronie ulicy prawie pozbawione detalu. |
+| Realizm materiałów | 40 | 05-07. Podział paneli lakieru widoczny, jego faktura jednolicie ziarnista. Na glifach poziome smugi. Ostry przeskok od plamistej elewacji do gładkich prostokątów kamienia. |
+| Realizm oświetlenia | 44 | 01, 10-11. Latarnia rozjaśnia ścianę i grunt. W witrynach nasycona czerwień, w bocznej ulicy jaskrawa żółta ściana z granicą światła jak przy pełnym słońcu. |
+| Jakość cieni | 32 | 03, 08, 11, 14. Znikomy styk pod stopniami i torem, słabe oparcie ławki na bruku, twardy uskok cienia na żółtej kamienicy. |
+| Realizm śniegu | 31 | 08-09, 14. Widoczny bieżnik butów, lecz bez przekonującego zagłębienia. Niebieskie plamy dominują nad reliefem. Zygzak dużych trójkątów pod tramwajem. |
+| Realizm bruku i nawierzchni | 43 | 08-09, 11. Spoiny przerywają refleksy, ale kamienie tworzą powtarzalny dywan. Efekt wilgoci urywa się przy prostych granicach. |
+| Realizm szyb i odbić | 35 | 03-05, 10. Czoło wagonu z dwiema płaskimi szarymi płytami, prawie czarne nieoświetlone okna. Przez bok wagonu widać elewację, trudno oddzielić transmisję od odbić. |
+| Jakość wnętrz | 39 | 07, 10, 13-14. Kilka poziomów oświetlenia i przedmioty w wagonie. Za oknami parteru kule na jednolitym czerwonym tle, bardzo podobne sylwetki stołów, powielone rośliny. |
+| Jakość tramwaju | 55 | 03-05, 14. Proporcje rozpoznawalne, numer 7 widoczny na czole, są listwy i lampki. Reflektor jak płaski dysk, podwozie schowane w jednolitym pasie. Na boku szyld zamiast herbu i numeru. |
+| Jakość roślinności | 26 | 02, 09, 13. Z lewej strony placu łamane pręty zamiast rozgałęzień. W skrzynkach ostre, prawie identyczne kępki. Ocena tylko widocznych fragmentów. |
+| Atmosfera sceny | 48 | 01, 02, 11. Czytelny niebieski zmierzch i ciepłe punkty, rozciągnięte chmury, niespójny kontrast odległych kamienic i bardzo nasycona czerwień parteru. Wyłączony ruch opadu poza oceną. |
+| Naturalność otoczenia | 36 | 11-13. Widoczne ławki i słupki, lecz bez osadu na poziomych detalach. Po lewej 12 postać wygląda jak część fotografii sklepu. |
+| Eliminacja proceduralnego wyglądu | 28 | 09, 11, 13. Powtórzenia odcisków, wyposażenia czterech sąsiednich witryn i całych osi okiennych na fasadach. |
+| Ogólne podobieństwo wizualne | 47 | 01. Bardzo zbliżona kompozycja. W stosunku do wzorca brak gradacji ciepłych i chłodnych półtonów, światła odbitego w szkle, nieregularności w śniegu oraz detalu w ciemnych partiach. 02 i 11-14 potwierdzają utratę wiarygodności poza głównym kadrem. |
+
+Suma 617 na 1500, **średnia 41,13/100**, minimum 26, podobieństwo 47. Wszystkie 15 kategorii poniżej 90. Wymagania to średnia co najmniej 95, minimum 90, podobieństwo co najmniej 95, pełna weryfikacja, brak regresji oraz zamknięcie problemów krytycznych i istotnych. Wyniki nie uzasadniają odbioru.
+
+## Usterki i wymagania do powtórki
+
+P0 oznacza problem krytyczny, P1 istotny. Przyczyny to hipotezy postawione na podstawie obrazu. Każdy punkt pozostaje otwarty.
+
+| Priorytet, miejsce | Co widać i czego brakuje | Możliwa przyczyna | Oczekiwany efekt i test |
+|---|---|---|---|
+| P0, 07, 10, 13, witryny | Jaskrawe czerwone ściany, jasne kule, sylwetki mebli zlewają się z tłem. We wzorcu widać lampy, półki i dalszy plan. | Zbyt silna i nasycona emisja lokalna, mało światła pośredniego, identyczne wyposażenie. | Zachować oprawy, drewno i cienie za szybą, różne plany i funkcje kolejnych lokali. Powtórzyć 07, 10, 13 oraz ruch równoległy przy parterze z 2 i 6 m. |
+| P0, 03-05, 10, przeszklenia | Szare płyty czoła i czarne kwatery bez refleksu nieba. Brak optycznego rozdziału szkła i głębi. | Jednolity materiał lub przesłona, ograniczenia odbić na danym profilu. | Rozróżnialna szyba, rama i wnętrze albo rzeczywisty panel dekoracyjny. Sprawdzić ujęcie prostopadłe, obrót do 60° i przejście wokół obu końców. |
+| P0, 08-09, 12, 14, śnieg | Pod wagonem odsłonięte trójkąty, poza nim plamy i ostre szwy. Odciski wyglądają jak nadruki. Brak zmiennej akumulacji znanej ze wzorca. | Zbyt rzadka siatka lub przecięcie powierzchni, mała zmienność wysokości, nadmiar kontrastu barwy. | Ciągłe miękkie brzegi, nierówne zagłębienia i spiętrzenia przy donicach, szynach i krawężnikach. Powtórzyć wskazane kadry, spojrzeć z poziomu butów i przejść przez granicę zasypania. |
+| P0, 03, 08, 11, 14, kontakt i światło | Koniec toru i schodki wyglądają na zawieszone, brak cienia pod ławką. Żółta kamienica ma ostrą granicę światła dziennego, chociaż wzorzec pokazuje miękkie niebo. | Nieciągłe podparcie lub niewystarczający cień kontaktowy, za silna składowa kierunkowa. | Czytelny styk i półcień pod obiektami, spójny zmierzch na całym placu. Sprawdzić nisko z boku toru i zza wagonu, następnie 11 i 14 przy stałej ekspozycji. |
+| P1, 08-09, 11, nawierzchnia | Prosty pas powtarzalnej kostki, połysk skupiony w wąskich smugach. Brak kałuż o zmiennym zasięgu. | Równomierna siatka i szorstkość, wspólne granice śniegu oraz zwilżenia. | Nieregularny rozkład śniegu, wilgoci i odbić w zagłębieniach. Porównać 08-09 z widokiem równoległym do spoin i przesunięciem o metr. |
+| P1, 01, 06-07, 10, fasada | Środkowy otwór zbyt wysoki względem fotografii, białe krawędzie, smugi na glifach, tępe gzymsy, brak wyraźnej pokrywy dachu. | Uproszczone przekroje i mapowanie powierzchni bocznych, możliwe powielenie błędu koncepcji. | Odtworzyć podziały okien, cokoły i profil detali według fotografii. Sprawdzić też pełny widok na wprost oraz zbliżenie glifów i balkonu z obu stron. |
+| P1, 03-05, 14, konstrukcja wagonu | Podwozie jak ciemny pas, dysk zamiast oszklonego reflektora, odmienny szyld oraz uproszczone nadoknie i dach. | Uproszczenia bryły i oznaczenia wzorowane na obrazie koncepcyjnym. | Zachować prawdziwe ścięte narożniki, numer na czole. Przywrócić charakterystyczne detale boku i wejścia. Powtórzyć obie strony i zbliżenie reflektora z odległości 1,5 m. |
+| P1, 02-03, 11-13, obrzeża | Gładkie kamienice obok rozmytej fotografii sklepu z postacią. Wzdłuż Krakowskiej w głębi zostają jasne kontury. We wzorcu plany stopniowo tracą kontrast. | Nierówny poziom szczegółu, cień i postać utrwalone w obrazie elewacji, redukcja szczegółów w oddali. | Spójny materiał i przestrzenne witryny bez utrwalonych przechodniów. Sprawdzić obie ulice w ruchu, zbliżając się do tych samych witryn. |
+| P1, 02, 09, 13, roślinność | Nieliczne odnogi i kanciaste kwiaty. Niemal takie same rośliny również za drzwiami. | Jeden szablon i mało wariantów. | Drobne odgałęzienia, czytelne kępki, śnieg na liściach i odrębne aranżacje. Dodać kadr z całym drzewem na tle nieba i widok donic z góry. |
+| P1, 01-02, 11, niebo i krawędzie | Smugi chmur zbiegają się promieniście. Na cienkich detalach ostre schodki. | Projekcja nieba i rozdzielczość próbki, potencjalny brak wygładzania. | Zróżnicowana struktura chmur, barwa bliżej horyzontu, stabilne kontury. Powtórzyć 01 w 960 × 540 oraz wyższej rozdzielczości i nagrać obrót o 180° z aktywnym opadem. |
+
+Przy kolejnej ocenie zachować 14 pozycji i ustawień. Dodać przejście wzdłuż szyn oraz widok z niskiego punktu po drugiej stronie wagonu. Sprawdzić, czy ograniczenie czerwieni nie wygasza wnętrz wagonu, czy mniejszy kontrast śniegu nie usuwa czytelności śladów i czy zniknięcie trójkątów pod podwoziem utrzymuje się poza kadrem 14.

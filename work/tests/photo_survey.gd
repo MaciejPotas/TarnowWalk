@@ -1,0 +1,60 @@
+extends SceneTree
+# Position, aim and vertical FOV in world metres and degrees.
+const VIEWS=[
+ ["01-reference",[18.15458,2.61375,-23.43695],[0,0,0],73],
+ ["02-square",[8,2.18,-21],[26,5,-11],72],
+ ["03-tram-end",[19,2.37,-15.86],[25,2.68,-17.4],63],
+ ["04-tram-side",[23.96,2.7,-26.91],[27.983,3,-18.802],58],
+ ["05-tram-near",[23.61,2.6,-19.6],[27,2.91,-19],67],
+ ["06-palace",[21.55,2.26,-10.84],[16,5.6,-1.7],66],
+ ["07-windows",[23.1,2.13,-8.1],[21.5,2.26,-3.85],56],
+ ["08-pavers",[17.29,2.37,-19.72],[22,1,-15],62],
+ ["09-curb",[22.1,2.38,-21.5],[24,1.14,-18.8],59],
+ ["10-lantern",[20.8,2.25,-12.88],[23.43,3.98,-7.5],62],
+ ["11-krakowska",[10,2.05,-10],[-26,4,8],70],
+ ["12-walowa",[31,2.68,-23],[55,4,-35],68],
+ ["13-targowa",[29.5,2.62,-26],[41,7,-13.1],67],
+ ["14-extra",[32,2.62,-16],[24,3,-19],65],
+ ["15-lantern-back",[32.8,2.55,-18.95],[23.4,1.45,-7.5],62],
+ ["16-wet-edge",[21.4,1.4,-17.65],[18.1,.81,-15.6],59],
+ ["17-walowa-axis",[39,3.08,-30],[46,4.2,-74],67]]
+func _initialize():call_deferred("run")
+func run():
+ var out=OS.get_environment("PHOTO_OUT")
+ if out.is_empty() or DisplayServer.get_name()=="headless":
+  quit(2)
+  return
+ DirAccess.make_dir_recursive_absolute(out)
+ var selection=OS.get_environment("PHOTO_VIEWS").split(",",false)
+ RenderingServer.render_loop_enabled=false
+ change_scene_to_file("res://world/walk.tscn")
+ for i in 7:await process_frame
+ var a=current_scene.get_node("CityLife").environment
+ a.study.prepare(a)
+ a.study.apply_stage(a,true)
+ var cam=a.study.camera
+ RenderingServer.render_loop_enabled=true
+ var log=FileAccess.open(out.path_join("views.jsonl"),FileAccess.WRITE)
+ for row in VIEWS:
+  if selection.size() and not row[0].left(2) in selection:continue
+  cam.global_position=Vector3(row[1][0],row[1][1],row[1][2])
+  if row==VIEWS[0]:cam.global_rotation=a.study.VIEW
+  else:cam.look_at(Vector3(row[2][0],row[2][1],row[2][2]))
+  cam.fov=row[3]
+  cam.reset_physics_interpolation()
+  a.update_light(0.,a.study.settings,cam,true)
+  var start=Time.get_ticks_usec()
+  var passes=24 if root.use_taa else 3
+  for i in passes:await RenderingServer.frame_post_draw
+  var ms=(Time.get_ticks_usec()-start)/(1000.*passes)
+  var frame=root.get_texture().get_image()
+  if frame.is_empty() or frame.save_png(out.path_join(row[0]+".png"))!=OK:
+   quit(1)
+   return
+  var rec=a.study.renderer_info(a)
+  rec.merge({"msaa":root.msaa_3d,"id":row[0],"fov":cam.fov,"position":row[1],"rotation_rad":[cam.rotation.x,cam.rotation.y,cam.rotation.z],"settings":a.study.settings,"mean_ms":ms,"draw_calls":Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME),"video_bytes":Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED),"static_bytes":Performance.get_monitor(Performance.MEMORY_STATIC),"actual_size":[frame.get_width(),frame.get_height()]})
+  log.store_line(JSON.stringify(rec))
+  log.flush()
+  print("SURVEY ",row[0]," ",ms," ms ",frame.get_size())
+ log.close()
+ quit()
