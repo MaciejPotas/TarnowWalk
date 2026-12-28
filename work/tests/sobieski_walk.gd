@@ -33,7 +33,9 @@ func run():
  check(detail.coach.detail.visible and detail.coach.detail.mesh.get_surface_count()==1,"Single batch for brass and surrounds")
  check(detail.banks.details.visible and detail.banks.details.mesh.get_surface_count()==2,"Two batches for snowbanks and planters")
  check(detail.coach.surfaces.all(func(s):return detail.coach.tram.get_active_material(s[0])==s[2]),"Coach overrides active")
- check(detail.coach.tram.get_active_material(4).shader.get_shader_uniform_list().size()==1,"Glazing shader compiled")
+ var glazing=detail.coach.tram.get_active_material(4)
+ check(glazing.shader.get_shader_uniform_list().size()==2,"Glazing shader compiled")
+ check(glazing.get_shader_parameter("square_view")!=null and glazing.get_shader_parameter("square_view")==a.window_mat.get_shader_parameter("square_view"),"Tram shares the facade reflection map")
  check(detail.coach.trims.shader.get_shader_uniform_list().size()==3,"Coach shader compiled")
  check(detail.fields.size()==4 and detail.surfaces.size()==12,"Shared maps for two facades and the street")
  for k in detail.fields:
@@ -49,13 +51,23 @@ func run():
  check(detail.snow_layers.all(func(m):return m.get_shader_parameter("display_mask")==Vector4.ONE),"Snow receives the four shop lights")
  var mm=detail.coach.detail.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
  var supports=[0,0]
- var support_reach=0.
+ var rail_reach=[0.,0.]
+ var sleeper_reach=[0.,0.]
+ var open_ends=true
  for v in mm:
-  if v.y<1.10 and absf(v.z)<.75:
-   support_reach=maxf(support_reach,absf(v.x))
-   if absf(v.x)>4.45 and v.y<.8:supports[int(v.x>0.)]+=1
- check(supports[0]>=8 and supports[1]>=8,"Steel and timber supports enter the ground below both cabs")
- check(support_reach<=4.75,"Sleepers and steel webs stay within 10 cm of the cab")
+  var end_index=int(v.x>0.)
+  if absf(v.x)>4.24 and absf(v.z)<.85 and v.y<1.43:open_ends=false
+  # Corner piers sit outboard of the track. Check the steel web and the
+  # sleeper ends separately, including their lower contact with the paving.
+  if v.y<1.10 and absf(v.z)<.65:
+   rail_reach[end_index]=maxf(rail_reach[end_index],absf(v.x))
+   if absf(v.x)>3.70 and v.y<.8:supports[end_index]+=1
+  if v.y<.8 and absf(absf(v.z)-.744)<.005:
+   sleeper_reach[end_index]=maxf(sleeper_reach[end_index],absf(v.x))
+ check(open_ends,"Clear overhang beneath both bumpers")
+ for i in 2:
+  check(supports[i]>=8 and absf(rail_reach[i]-3.90)<.01,"Both rail beds reach ground at end "+str(i))
+  check(absf(sleeper_reach[i]-3.853)<.01,"Last sleeper ends inside the rails at end "+str(i))
  var tram=detail.coach.tram
  var car_space=detail.coach.detail.global_transform.affine_inverse()*tram.global_transform
  var rail=car_space*tram.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
@@ -66,7 +78,7 @@ func run():
    if v.z*side<.4:continue
    lo=minf(lo,v.x)
    hi=maxf(hi,v.x)
-  check(lo>=-4.75 and lo<=-4.55 and hi>=4.55 and hi<=4.75,"Rail head runs between cab faces, within 10 cm at both ends")
+  check(absf(lo+3.90)<.01 and absf(hi-3.90)<.01,"Rail head terminates 75 cm behind each cab face")
  var corner=detail.corner
  check(corner.details.is_visible_in_tree() and corner.caps.is_visible_in_tree(),"Batorego facade and ledge snow")
  check(not corner.faces.is_empty() and corner.faces.all(func(row):return corner.source.get_active_material(row[0])==row[2] and row[2].shader.get_shader_uniform_list().size()>0),"Batorego materials bound")

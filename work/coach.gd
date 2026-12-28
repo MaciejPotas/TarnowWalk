@@ -12,7 +12,9 @@ const LIGHT=Color(1.,.425,.078,1.)
 const CREAM=Color(.85,.68,.43,.25)
 const PAINT=Color(.6,.015,.025,.21)
 const MARK=Color(.97,.805,.441,.31)
-const RAIL_END=4.70 # The cab faces are at 4.65 m.
+# Hotel Gal entrance view: the black corner feet project past the two
+# rails. Set back the track from the cab face (4.65) by an estimated .75 m.
+const RAIL_END=3.90
 # Viewed from the square, the public entrance is on the right, at -X.
 # The other leaf and both street-side leaves have no public staircase.
 const DOOR=-3.302
@@ -50,7 +52,7 @@ func finish(layer:float):
  mat.set_shader_parameter("layer",layer)
  return mat
 
-func setup(world):
+func setup(world,square_view=null):
  if is_instance_valid(detail):return
  tram=world.get_node("City/Cafe Tramwaj")
  imported=tram.mesh
@@ -59,6 +61,7 @@ func setup(world):
  trims=finish(5)
  var glazing=ShaderMaterial.new()
  glazing.shader=preload("res://citylife/glazing.gdshader")
+ if square_view:glazing.set_shader_parameter("square_view",square_view)
  drift.begin(Mesh.PRIMITIVE_TRIANGLES)
  for entry in [[2,0],[3,1],[4,-1],[5,7],[7,2],[8,5],[9,3],[10,3],[11,8],[12,9],[TRIM,5]]:
   var i=entry[0]
@@ -325,15 +328,15 @@ func badge(shape,y,scale,z,color,id):
 func running_gear():
  # Both driving axles bear on the original tram rails. Leave air visible
  # between the side frames, springs and the wheel webs.
- # Protect the underbody at the ends. A curved valance and its return
- # close the view down the length of the rail bed from eye height.
+ # A narrow return beneath the existing black bumper. Leave clear air
+ # below the cantilever at each end, as in both street photographs.
  for end in SIDES:
-  bar(end*4.538,1.361,0,.172,.507,1.148,IRON)
-  bar(end*4.619,1.292,0,.044,.052,1.157,STEEL)
+  bar(end*4.538,1.54,0,.172,.078,1.073,IRON)
+  bar(end*4.077,1.55,0,.193,.094,1.787,IRON)
+  disc(Vector3(end*4.524,1.484,0),.046,.048,IRON)
   for side in SIDES:
-   beam(Vector3(end*4.58,1.36,.541*side),Vector3(end*4.056,1.36,.995*side),.116,IRON)
-   for y in [1.209,1.488]:
-    disc(Vector3(end*4.628,y,.429*side),.034,.021,STEEL,PI*.5)
+   beam(Vector3(end*4.58,1.549,.503*side),Vector3(end*4.034,1.549,.97*side),.045,IRON)
+   bar(end*4.284,1.559,side*.37,.559,.096,.086,IRON)
  bar(0,1.644,0,8.29,.095,2.025,IRON)
  bar(0,1.645,0,9.245,.087,1.087,IRON)
  bar(0,1.418,0,3.321,.246,.812,IRON)
@@ -379,11 +382,11 @@ func running_gear():
    # The replica rests on black steel pedestals near its four corners.
    var foot=4.088*end
    var grade=.998+.02477*foot-.01737*s*.782
-   bar(foot,(1.46+grade)*.5,s*.782,.173,1.646-grade,.158,IRON)
-   bar(foot,grade-.012,s*.782,.215,.099,.197,STEEL)
-   bar(foot,1.455,s*.782,.215,.111,.197,IRON)
-   bar(foot,1.284,s*.867,.103,.293,.018,IRON)
-   for t in SIDES:disc(Vector3(foot+.039*t,1.421,s*.891),.012,.025,STEEL,PI*.5,6)
+   bar(foot,(1.46+grade)*.5,s*.782,.238,1.646-grade,.204,IRON)
+   bar(foot,grade-.012,s*.782,.264,.099,.224,STEEL)
+   bar(foot,1.455,s*.782,.264,.111,.224,IRON)
+   bar(foot,1.284,s*.89,.158,.293,.018,IRON)
+   for t in SIDES:disc(Vector3(foot+.052*t,1.421,s*.902),.012,.025,STEEL,PI*.5,6)
    # Recessed thresholds sit inside the waist except at the cafe entry.
    if s>0. or end>0.:
     bar(end*3.302,1.562,s*1.094,.836,.047,.108,IRON)
@@ -391,8 +394,10 @@ func running_gear():
  for x in [-2.3,2.3]:
   disc(Vector3(x,1.397,0),.071,1.35,STEEL,PI*.5)
   bar(x,1.527,0,.209,.195,1.619,IRON)
- for i in 17:
-  var x=.57*(i-8)
+ # Keep the existing spacing in the middle; the two terminal sleepers
+ # are inset from the sawn ends of the rails.
+ for i in 15:
+  var x=clampf(.57*(i-7),-3.758,3.758)
   var sleeper_tint=Color(.075,.043,.021,.28)*(.92+.15*cos(i*27.3))
   bar(x,.797,0.,.19,.347,1.488,sleeper_tint)
   for s in SIDES:

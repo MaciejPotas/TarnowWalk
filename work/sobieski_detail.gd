@@ -22,7 +22,7 @@ func setup(world,env):
  corner.setup(world)
  shop.setup(world,env.window_nodes[0])
  seats.setup(world)
- coach.setup(world)
+ coach.setup(world,env.window_mat.get_shader_parameter("square_view"))
  stonework.setup(world)
  stonework.sash.set_shader_parameter("square_view",env.window_mat.get_shader_parameter("square_view"))
  banks.setup(world,env.snowfield.flags)

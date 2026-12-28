@@ -291,7 +291,7 @@ void fragment(){
             // coarse shelter cutout with a thin damp film below the body,
             // grading into churned snow just outside the timber footings.
             float base=length(max(abs(q)-vec2(4.62,1.04),vec2(0.)));
-            float timber=length(max(abs(q)-vec2(4.70,.731),vec2(0.)));
+            float timber=length(max(abs(q)-vec2(3.90,.731),vec2(0.)));
             float bollard=length(vec2(mod(q.x+.965,1.93)-.965,q.y-2.24));
             float post_shade=(1.-smoothstep(.035,.22,bollard))*(1.-smoothstep(6.,6.38,abs(q.x)));
             float track_shade=1.-smoothstep(.0,.33,timber);

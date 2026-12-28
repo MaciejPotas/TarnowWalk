@@ -1,6 +1,7 @@
 shader_type spatial;
 render_mode cull_disabled, shadows_disabled;
 uniform float evening=0.;
+uniform sampler2D square_view : filter_linear_mipmap_anisotropic, repeat_disable;
 varying vec3 world_pos;
 void vertex(){world_pos=(MODEL_MATRIX*vec4(VERTEX,1.)).xyz;}
 
@@ -16,6 +17,61 @@ float mist(vec2 p){
     f=f*f*(3.-2.*f);
     return mix(mix(k.x,k.y,f.x),mix(k.z,k.w,f.x),f.y);
 }
+// The top half of the shared atlas contains the distant, premultiplied
+// skyline. The lower half contains the car itself and must not be sampled.
+vec4 skyline(vec3 ray){
+    vec2 axis=vec2(.908136,-.418674);
+    vec2 outwards=vec2(axis.y,-axis.x);
+    vec2 p=world_pos.xz-vec2(-.5,6.17);
+    float forward=dot(ray.xz,outwards);
+    float t=(32.-dot(p,outwards))/max(.05,forward);
+    vec2 uv=vec2(dot(p+t*ray.xz,axis)+32.,world_pos.y+t*ray.y)/vec2(128.,32.);
+    vec2 edge=min(uv,1.-uv);
+    float weight=smoothstep(.04,.31,forward)*smoothstep(0.,.04,min(edge.x,edge.y));
+    return texture(square_view,vec2(uv.x,clamp(uv.y,.01,.98)*.5),.44)*weight;
+}
+
+// The hotel is closer than the skyline and absent from its bake. Intersect
+// the measured plane of Walowa/Retained hotel wings. Shop centres and
+// half widths come from surface 32, the two upper rows from surface 30.
+const vec3 hotel_bays[7]=vec3[7](
+    vec3(2.220,.866,3.105),vec3(4.981,.553,5.965),vec3(8.211,1.035,8.925),
+    vec3(11.786,.891,13.165),vec3(16.162,.854,17.115),
+    vec3(19.589,1.023,19.970),vec3(22.905,.866,23.025));
+vec4 hotel(vec3 ray){
+    vec2 p=world_pos.xz-vec2(25.142,-30.016);
+    vec2 n=vec2(.384615,.923077);
+    float incidence=-dot(n,ray.xz);
+    float t=dot(p,n)/max(.08,incidence);
+    vec2 hit=vec2(dot(p+t*ray.xz,vec2(n.y,-n.x)),world_pos.y+t*ray.y);
+    vec2 edge=min(hit-vec2(0.,1.24),vec2(23.95,17.20)-hit);
+    float cover=smoothstep(-.16,.19,min(edge.x,edge.y))*smoothstep(.08,.27,incidence);
+    float blur=clamp(.65*length(fwidth(hit)),.053,.39);
+    if(cover<.001)return vec4(0.);
+    bool shop=hit.y<7.08;
+    float y=shop?4.05:(hit.y<11.?8.955:13.51);
+    float x=40.;
+    float width=.375;
+    for(int i=0;i<7;i++){
+        vec3 bay=hotel_bays[i];
+        float centre=shop?bay.x:bay.z;
+        if(abs(hit.x-centre)<abs(hit.x-x)){
+            x=centre;
+            if(shop)width=bay.y;
+        }
+    }
+    vec2 delta=abs(hit-vec2(x,y));
+    float margin=max(delta.x-width,delta.y-(shop?1.52:.80));
+    float pane=1.-smoothstep(-blur,blur,margin);
+    float frame=1.-smoothstep(.07,.22+blur,abs(margin));
+    float bar=smoothstep(.0,.08+blur,min(delta.x,abs(delta.y-(shop?.69:.29))));
+    float cornice=1.-smoothstep(.09,.20+blur,min(abs(hit.y-7.08),abs(hit.y-16.61)));
+    vec3 wall=vec3(.118,.152,.174)*(.64+.44*frame+.48*cornice);
+    float lit=shop?.72:.78*smoothstep(.31,.77,mist(vec2(x,y)));
+    vec3 window=vec3(.013,.029,.045)+vec3(.58,.253,.087)*evening*lit*(.24+.76*bar);
+    return vec4(mix(wall,window,pane),cover);
+}
+
 void fragment(){
     vec2 p=world_pos.xz-vec2(27.983,-18.802);
     vec2 axis=vec2(.89801,-.43996);
@@ -32,26 +88,29 @@ void fragment(){
     float condensation=edges*(.39+.61*frost)+.18*(wet-.5);
     float grazing=pow(max(0.,1.-face),3.);
     vec3 R=reflect(view_dir,N);
-    // Intersect the two measured street fronts in carriage coordinates.
-    // The compressed reflection changes with viewpoint on every facet.
+    vec4 far_row=skyline(R);
+    vec4 near_row=hotel(R);
+    float sky=smoothstep(-.09,.49,R.y);
+    vec3 scene=mix(vec3(.073,.086,.099),vec3(.27,.40,.61),sky);
+    scene=scene*(1.-far_row.a)+far_row.rgb;
+    scene=mix(scene,near_row.rgb,near_row.a);
+    // Opposite side: the palace plane lies behind the camera when viewing
+    // the car from the road. Keep its reflection out of the inner panes.
     vec3 bounced=vec3(dot(R.xz,axis),R.y,dot(R.xz,cross_axis));
-    bool palace=bounced.z>0.;
-    float slope=palace?.019:.415;
-    float wall=palace?10.81:-16.84;
-    float denominator=bounced.z-slope*bounced.x;
-    float dist=(wall-pane.z+slope*pane.x)/(abs(denominator)<.001?.001:denominator);
-    vec3 hit=pane+bounced*clamp(dist,0.,65.);
-    vec2 loc=hit.xy+vec2(.146,.093)*(wet-.5);
-    float block=smoothstep(palace?-37.:-26.,palace?-36.:-25.,loc.x)
-            *(1.-smoothstep(palace?18.:6.,palace?19.:7.,loc.x))*step(.02,dist);
-    float ridge=palace && loc.x>1.43?16.4:13.;
-    float sky=mix(smoothstep(.27,.53,R.y),smoothstep(ridge-.7,ridge+.8,loc.y),block);
-    vec2 grid=(loc-vec2(palace?1.18:.25,1.))/(palace?vec2(2.94,3.8):vec2(2.42,3.46));
-    vec2 opening=abs(fract(grid)-.5);
-    float aperture=(1.-smoothstep(.172,.307,opening.x))*(1.-smoothstep(.205,.346,opening.y));
-    float glazing=block*aperture*(1.-sky)*(1.-smoothstep(28.,53.,dist));
+    float slope=bounced.z-.019*bounced.x;
+    float t=(10.81-pane.z+.019*pane.x)/max(.08,slope);
+    vec2 hit=pane.xy+t*bounced.xy;
+    vec2 gaps=min(hit-vec2(-36.,.59),vec2(18.,hit.x>1.43?16.4:13.)-hit);
+    float palace=smoothstep(.08,.28,slope)*smoothstep(-.37,.37,min(gaps.x,gaps.y));
+    vec2 grid=(hit-vec2(1.18,1.))/vec2(2.94,3.8);
+    vec2 cut=abs(fract(grid)-.5);
+    float opening=(1.-smoothstep(.172,.307,cut.x))*(1.-smoothstep(.205,.346,cut.y));
     float lit=smoothstep(.57,.84,mist(floor(grid)*3.147));
-    vec3 glass=mix(vec3(.021,.034,.054),vec3(.117,.187,.274),grazing+.39*sky+.09*frost);
+    vec3 stone=vec3(.081,.095,.13);
+    vec3 rooms=vec3(.016,.033,.052)+vec3(.40,.174,.059)*evening*lit;
+    scene=mix(scene,mix(stone,rooms,opening),palace);
+    float exterior=FRONT_FACING?1.:0.;
+    vec3 glass=vec3(.024,.037,.057)*(.83+.31*frost+.7*condensation);
     float radiance=0.;
     if(ray.z*pane.z<0. && abs(ray.z)>.065){
         vec3 table=pane+ray*((-.702-pane.z)/ray.z);
@@ -65,10 +124,9 @@ void fragment(){
     ALBEDO=OUTPUT_IS_SRGB?pow(glass,vec3(.69)):glass;
     ROUGHNESS=.094+.205*condensation+.032*frost;
     SPECULAR=.62;
-    EMISSION=glass*(.24+.52*sky)+evening*vec3(1.,.45,.113)*(.038+1.19*radiance);
-    float transom=smoothstep(.011,.038,opening.x)*smoothstep(.012,.034,abs(opening.y-.093));
-    EMISSION+=glazing*lit*evening*vec3(.492,.274,.114)*(.58+.42*transom);
-    EMISSION+=block*(1.-sky)*(1.-aperture)*vec3(.058,.071,.098);
+    vec3 reflection=OUTPUT_IS_SRGB?pow(max(scene,vec3(0.)),vec3(.50)):scene;
+    EMISSION=reflection*exterior*(.62+.42*grazing);
+    EMISSION+=evening*vec3(1.,.45,.113)*(.021+1.12*radiance);
     // Narrow highlights follow the reflected ray through the entire turn,
     // including the angled corner windows. Only the street-facing sheet
     // carries the exterior lamp reflection.
@@ -76,5 +134,6 @@ void fragment(){
     float glint=max(0.,dot(R,normalize(to_lamp)));
     float beam=.76*pow(glint,223.)+.16*pow(glint,31.);
     EMISSION+=vec3(1.,.616,.281)*evening*beam*(FRONT_FACING?1.:0.);
-    ALPHA=clamp(.19+.181*condensation+.508*grazing+.063*evening+.034*wet+.093*glazing,.18,.73);
+    float coverage=.21+.135*condensation+.49*grazing+.039*evening+.034*wet;
+    ALPHA=mix(.11+.06*condensation,clamp(coverage,.19,.72),exterior);
 }

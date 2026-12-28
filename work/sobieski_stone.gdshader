@@ -131,15 +131,16 @@ void fragment(){
             // The sleeper ends and wheel contact patches darken the
             // actual paving. Blend occlusion out between the timbers.
             float tie=abs(mod(tram.x+.285,.57)-.285);
+            if(abs(tram.x)>3.59)tie=abs(abs(tram.x)-3.758);
             float ballast=(1.-smoothstep(.05,.28,tie))*(1.-smoothstep(.66,.91,abs(tram.y)));
-            ballast*=1.-smoothstep(4.58,4.84,abs(tram.x));
+            ballast*=1.-smoothstep(3.78,4.04,abs(tram.x));
             vec2 wheel=vec2(abs(tram.x)-2.30,abs(tram.y)-.696);
             ballast=max(ballast,1.-smoothstep(.13,.41,length(wheel)));
-            ballast=max(ballast,(1.-smoothstep(.03,.16,abs(abs(tram.y)-.502)))*(1.-smoothstep(4.64,4.84,abs(tram.x))));
+            ballast=max(ballast,(1.-smoothstep(.03,.16,abs(abs(tram.y)-.502)))*(1.-smoothstep(3.84,4.04,abs(tram.x))));
             // The coach and its timbers block the bright environment
             // in a wet surface, even where an unshadowed room light is in
             // range. Resolve the rail ends separately from the wider body.
-            float girder=length(max(abs(tram)-vec2(4.70,.736),vec2(.0)));
+            float girder=length(max(abs(tram)-vec2(3.90,.736),vec2(.0)));
             float chassis=length(max(abs(tram)-vec2(4.49,1.04),vec2(.0)));
             vec2 pier=abs(tram)-vec2(4.088,.782);
             float stand=1.-smoothstep(.09,.39,length(pier));

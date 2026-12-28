@@ -29,7 +29,7 @@ def fields(folder):
                 # imported cross section at the new ends in coach space.
                 axis=np.array([.89801,0.,-.43996])
                 local=(t-[27.983,0.,-18.802])@axis
-                t=t+(np.clip(local,-4.70,4.70)-local)[:,:,None]*axis
+                t=t+(np.clip(local,-3.90,3.90)-local)[:,:,None]*axis
             keep=(t[:,:,0].min(1)<50)&(t[:,:,0].max(1)>0)&(t[:,:,2].max(1)>-32)&(t[:,:,2].min(1)<8)
             if node==IRON:
                 keep &= t[:,:,1].min(1)<3.35
