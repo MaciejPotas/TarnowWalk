@@ -25,7 +25,7 @@ func run():
  check(a.lamp_mist.glow.get_shader_parameter("strength")>.5,"night lamp strength")
  check(a.residential.get_shader_parameter("night")>.5,"background occupancy at night")
  check(a.road_surfaces.size()==9 and a.road_surfaces.all(func(r):return r[0].get_active_material(r[1])==a.wet_road),"nine wet road meshes")
- check(a.flakes.amount==3100 and a.flake_mat.get_shader_parameter("photographic"),"lit variable-size particles")
+ check(a.flakes.amount==4900 and a.flakes.process_material.scale_min<a.flakes.process_material.scale_max and a.flake_mat.get_shader_parameter("photographic"),"lit variable-size particles")
  var vp=a.get_viewport()
  var start_filter=[vp.texture_mipmap_bias,vp.use_taa,vp.screen_space_aa]
  var key=InputEventKey.new()

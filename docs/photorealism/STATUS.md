@@ -1,5 +1,5 @@
 # IN PROGRESS
 
-Potwierdzono WIP63q z gałęzi tarnow-walk/winter. Commit `7d1ed625ca8637a8f94bfc072879997df2f9fb51`, drzewo `344d93c8ff23a0021b15f4f126732a1b23ed8aca`, PCK `b310cb1b1cba599ef538b9b0c90f5ddfef89e836e60b5cca7c0b83cb922e31e1`. Zrzuty bezpośrednio z uruchomionej gry na Godot 4.8, Mesa llvmpipe Compatibility. Zebrano 14 ujęć na statycznej kamerze i 19 próbek rzeczywistej trasy przy włączonym opadzie. Ocena niezależna C z ujęć statycznych 41,13/100. Wynik FAIL.
+Źródła U na gałęzi tarnow-walk/winter w commicie `547c5e09bce1ecc5f77ca6f04c005d920ff4e637`. PCK `a3cebd1a585cac8cd3034931028af14ae55d58c8e14e7ba8a87dad29ac0735e5`. Ostatnia pełna ocena C dotyczy T. 52,73/100, minimum 19, podobieństwo 64. Wynik FAIL. Kolejne ujęcia U w ocenie.
 
-Bez urządzeń Intel Arc i RTX 500 Ada oraz systemu Windows pomiarów Forward+ i testu EXE na docelowych konfiguracjach nie zaliczamy. Niezależny odbiór końcowy oczekuje na pozytywny wynik pierwszej oceny.
+Godot 4.8, Linux, Xorg, Compatibility, llvmpipe na CPU. Wykonano niezależnie od punktacji 696 sprawdzeń logiki i geometrii U. Podczas testu Xorg zgłasza brak sterowania VSync, a gra przy starcie ostrzega o niewspieranym wygładzaniu ekranowym. Sprawdzono rzeczywisty stan MSAA w metadanych. Ani wyniki OpenGL, ani testy bez wyświetlania nie potwierdzają działania Windows x64, sprzętowego Forward+, Intel Arc i RTX 500 Ada. Drugi odbiór oczekuje na pozytywny wynik pierwszej oceny.

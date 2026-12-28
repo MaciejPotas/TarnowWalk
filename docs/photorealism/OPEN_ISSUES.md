@@ -1,4 +1,13 @@
-# Otwarte problemy
+# Kolejka po kontroli T
+
+- P0. W 03, 05 i 09 porównać osadzenie wagonu oraz widoczność fug w cieniu z 14-16. W 16 i 20 wymagana kontrola małych kęp i czarnych kropek. U zmienia filtrację i UV. Otwarty również jasny pas śniegu w 02.
+- P0. W 12, 17 i 21 sprawdzić, czy cztery witryny za drugą ścianą są otwarte po poprawce. Odtworzyć wejście spożywczego oraz właściwy asortyment, odróżnić funkcje lokali.
+- P0. W 18 i 19 porównać koronę i nasadę lipy. Sprawdzić ślepą ścianę na styku sąsiednich budynków, trójkąt wystający z dachu, lampę na zdjęciu.
+- P1. W 11 i 16 usunąć dzienny charakter cienia i płaskość ścian DB25. W 07-10 ocenić balustrady, witryny i czarne partie szyb. Pełne hipotezy i metody kontroli opisano w [raporcie T](AUDIT-63t.md).
+- P1. Zmierzyć GPU w Windows. Porównać stabilność F8 przy identycznym przejściu, bez mieszania próbek z zapisem PNG i bez niego.
+
+## Archiwum zgłoszeń Q
+
 
 
 

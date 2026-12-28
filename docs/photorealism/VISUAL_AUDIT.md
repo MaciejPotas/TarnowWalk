@@ -1,3 +1,9 @@
+# Przeglądy niezależne
+
+[Historia wyników i testów](ITERATIONS.md) | [R](AUDIT-63r.md) | [S](AUDIT-63s.md) | [T](AUDIT-63t.md)
+
+Raporty zawierają uzasadnienia wszystkich 15 ocen, kolejność niezależnej analizy i porównania, priorytet, przypuszczalną przyczynę oraz sposób ponownej weryfikacji. W Q, R i S metadane spaceru zawierają lokalny obrót kamery na uchwycie. Od T jest to obrót w świecie. Do porównań z R i S używać wspólnych pozycji i obrazu. Obroty zapisane dla statycznych kamer od początku dotyczą świata.
+
 # Tarnów Walk 3D | Niezależna ocena C | WIP63q
 
 **Decyzja wizualna FAIL.** W kadrze 01 układ wagonu, donic, latarni i zwieńczenia budynku jest bliski wzorcowi. Poziom wykonania pozostaje nierówny nawet w tym ujęciu. Parter świeci jaskrawą czerwienią, śnieg ma plamistą granatową powierzchnię, a czarne kwatery okienne w głębi wyglądają jak otwory w makiecie. Odchylenie kamery od osi referencyjnej ujawnia znacznie większe różnice.

@@ -1,6 +1,6 @@
 # Następna czynność
 
-Zbuduj i uruchom wariant z poprawionymi wnętrzami oraz zmierzchem. Najpierw porównaj 01, 06, 07, 11, 12 i 13. Po integracji wagonu i śniegu wykonaj pełną serię i spacer. Przekaż obrazy do C bez opisu zmian. Sprawdź 15 i 16 wymagane po pierwszym przeglądzie. Oceń szczególnie szyny, styk donic, odbicia w ruchu oraz brak szwów w 14.
+Zbadaj 01-22 i ruch U na bazie PCK z STATUS.md. Zachowaj istniejące kamery. Do oceny V przeprowadź niezależną kontrolę sklepu W1 w 17 i 21, pokrywy śnieżnej w 02, odbić przy krawędzi w 16 i modelu DB25 w 11. Sprawdź każdy problem z OPEN_ISSUES.md na bezpośrednim obrazie. Wykonaj ponownie testy i zapisz wynik C przed porównaniem ze starszymi kadrami.
 
 Z katalogu repozytorium po zbudowaniu PCK uruchom ze środowiskiem graficznym
 
@@ -12,3 +12,9 @@ godot --audio-driver Dummy --rendering-method gl_compatibility --resolution 768x
 ```
 
 Dla profilu sprzętowego na Windows uruchom proces z właściwym GPU w trybie Forward+. Do pomiaru FPS potrzebna jest osobna próba bez blokady zegara i odczytu PNG. Pole mean_ms opisuje średni czas z oczekiwaniem na rysowanie po zmianie kamery. draw_readback_ms zawiera pobranie obrazu z urządzenia. Te czasy nie są pomiarem FPS laptopa.
+
+Uruchom również `photo_benchmark.gd` zamiast `photo_walk.gd` z opcją silnika `--disable-vsync`. Zegar symulacji jest ustalony dla powtarzalnej trasy. Pomiar dotyczy rzeczywistych odstępów między 180 kolejnymi zdarzeniami końca rysowania po 45 klatkach rozgrzewki. Bez przechwytywania obrazu i zapisu na dysk w trakcie. Flaga użytkownika `--short-run` służy wyłącznie do próby technicznej, 4 + 12 klatek.
+
+## Decyzje o rendererze
+
+[Możliwości rendererów Godota](https://docs.godotengine.org/en/stable/tutorials/rendering/renderers.html) i [LightmapGI](https://docs.godotengine.org/en/stable/tutorials/3d/global_illumination/using_lightmap_gi.html). Najpierw porównaj ten sam kadr na docelowych GPU. Forward+ umożliwia kontrolę SSIL i TAA. Compatibility w zarejestrowanych widokach działa bez TAA, SSIL i SSR. Wypiekanie LightmapGI wymaga środowiska RenderingDevice i statycznych siatek z UV2. Etap wykorzystuje lokalne mapy widoczności generowane z geometrii na CPU. Nie są one rozwiązaniem pełnego transportu oświetlenia. Przygotowanie map światła dla sceny budowanej podczas startu wymaga wcześniejszego zapisania jej statycznej wersji z drugim zestawem UV. Nie dodawaj równocześnie globalnej zmiany ekspozycji i GI bez pomiarów.
