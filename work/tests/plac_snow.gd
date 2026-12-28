@@ -29,7 +29,7 @@ func _initialize():
  check(absf(field.rail.get_shader_parameter("cover")-.68)<.001,"Weather synchronization")
  var first=field.texture
  field.enable(false)
- check(not ground.get_shader_parameter("square_detail"),"Baseline restored")
+ check(not field.flags.get_shader_parameter("square_detail") and not ground.get_shader_parameter("square_contacts"),"Baseline restored")
  field.enable(true)
  check(field.texture==first,"Reuse tracks after changing season")
  quit(1 if fails else 0)

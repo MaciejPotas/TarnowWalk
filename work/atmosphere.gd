@@ -227,6 +227,7 @@ func update_light(dt,v,cam,immediate=false):
 	snowfield.sync()
 	elapsed+=dt
 	photo.apply(env,sun,sky,v.quality,v.weather,v.time)
+	plaza.update_sky(sky,v.time==2)
 	var h=[7.2,14.5,18.8,23.3,fmod(14.5+elapsed/40.,24.)][v.time]
 	var elevation=sin((h-6)*PI/12.)
 	var night=1.-smoothstep(-.49,.17,elevation)
@@ -276,7 +277,7 @@ func update_light(dt,v,cam,immediate=false):
 			env.glow_hdr_threshold=1.16-.24*dark
 			env.adjustment_saturation=.985
 			if blue>0.:
-				sky.sky_horizon_color=sky.sky_horizon_color.lerp(Color("#a9a8b7"),blue)
+				sky.sky_horizon_color=sky.sky_horizon_color.lerp(Color("#969eba" if plaza.enabled else "#a9a8b7"),blue)
 				sky.ground_horizon_color=sky.sky_horizon_color
 				sky.ground_bottom_color=sky.ground_bottom_color.lerp(Color("#566882"),blue)
 				env.ambient_light_color=env.ambient_light_color.lerp(Color("#adc8f4"),blue)
@@ -287,10 +288,8 @@ func update_light(dt,v,cam,immediate=false):
 				sun.light_energy=lerpf(sun.light_energy,.25,blue)
 				env.glow_hdr_threshold=lerpf(env.glow_hdr_threshold,.87,blue)
 				env.adjustment_saturation=lerpf(.985,1.04,blue)
-	square.light(dark,v.quality)
+	square.light(dark,v.quality,blue if plaza.enabled else 0.)
 	plaza.light(blue,dark)
-	if plaza.enabled:
-		square.warm_glass.emission_energy_multiplier*=1.-.76*blue
 	window_mat.set_shader_parameter("blue_hour",blue)
 	window_mat.set_shader_parameter("darkness",dark);window_mat.set_shader_parameter("schedule",elapsed*.005)
 	flake_mat.set_shader_parameter("darkness",dark)

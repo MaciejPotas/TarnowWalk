@@ -76,6 +76,6 @@ void fragment(){
         ALBEDO*=(1.-.68*max(skirt,shadow))*(1.-.42*seam);
         EMISSION*=1.-.71*skirt;
         ROUGHNESS=mix(max(.17,ROUGHNESS-.07),.68,seam);
-        EMISSION+=visible*wet*(vec3(.49,.21,.062)*shops*twilight+vec3(1.34,.79,.32)*lamps);
+        EMISSION+=visible*wet*(vec3(.60,.28,.085)*shops*twilight+vec3(1.61,.91,.36)*lamps);
     }
 }

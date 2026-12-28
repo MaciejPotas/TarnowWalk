@@ -56,11 +56,12 @@ func run():
   var meta=rooms.get_pixelv(key)
   var accent=rooms.get_pixelv(key+Vector2i(256,0))
   var rank=(meta.g8+.5)/256.
+  var seed=(meta.r8+.5)/256.
   var variation=(accent.a8+.5)/256.
   # At the study camera's 65% occupancy we expect lit shops and unlit flats.
   if shop:
    if .70*rank<.65 and accent.r8!=7:shops+=1
-  elif fposmod(rank+.98*variation,1.)<.65*.84 and accent.r8!=7:upstairs+=1
- check(shops>=9 and shops<12 and upstairs>=10 and upstairs<=22,"Out-of-range occupancy")
+  elif fposmod(rank+4.02*variation-2.*seed,1.)<.65*.84 and accent.r8!=7:upstairs+=1
+ check(shops==11 and upstairs==17,"11 illuminated shops and 17 upper windows at 65 percent")
  print("Sobieski window data: ",panes.size()," apertures, lit at 65%: ",shops," ground floor, ",upstairs," upstairs. Failures: ",failures)
  quit(1 if failures else 0)

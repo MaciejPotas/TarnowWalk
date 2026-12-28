@@ -90,12 +90,14 @@ func season(active,v):
  elif current==wet:
   paving.set_surface_override_material(1,paving_original)
 
-func light(dark,quality):
+func light(dark,quality,twilight=0.):
  if not enabled:return
  var on=smoothstep(.04,.67,dark)
- bulb.emission_energy_multiplier=on*3.25
- warm_glass.emission_energy_multiplier=on*.115
+ bulb.emission_energy_multiplier=on*lerpf(3.25,5.25,twilight)
+ warm_glass.emission_energy_multiplier=on*lerpf(.115,.025,twilight)
+ warm_glass.albedo_color=Color(.44,.55,.67,.24).lerp(Color(.26,.34,.47,.19),twilight)
+ shell.roughness=lerpf(.82,.36,twilight)
  for lamp in lamps:
   lamp.visible=on>.01 and quality>0
-  lamp.light_energy=on*1.78
+  lamp.light_energy=on*lerpf(1.78,2.52,twilight)
  wet.set_shader_parameter("evening",on)

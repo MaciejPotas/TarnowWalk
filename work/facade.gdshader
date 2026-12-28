@@ -70,6 +70,9 @@ void fragment(){
         axis=min(axis,min(abs(s-13.153),abs(s-15.808)));
         shadow=.52*overhang(y,16.403,.73)+.47*overhang(y,6.282,.49);
         shadow+=.40*max(arris(axis,y,7.082,10.44,1.),arris(axis,y,12.197,15.557,1.));
+        // Pilaster edges cast a narrow line into the neighbouring panel.
+        float panel=abs(axis-1.11);
+        shadow+=.29*(1.-smoothstep(.0,.11,panel))*smoothstep(6.26,6.45,y);
         rim=overhang(y,6.31,.10)+overhang(y,16.44,.095);
     }
     float occ=clamp(shadow,0.,.76)*(1.-smoothstep(.025,.25,z));

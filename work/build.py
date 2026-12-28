@@ -1,5 +1,6 @@
 from compose_pck import *
 from hashlib import sha256
+from twilight import cloud_bytes
 import sys
 ROOT=Path(__file__).parent
 def build(src,out):
@@ -12,6 +13,7 @@ def build(src,out):
  for key in ["snow","flakes","interior","carpaint","mist","sobieski_stone","facade","residential","wet"]:new["citylife/"+key+".gdshader"]=(ROOT/(key+".gdshader")).read_bytes()
  # The close-up snow materials receive real shadows on the square.
  new["citylife/snow_local.gdshader"]=new["citylife/snow.gdshader"].replace(b", shadows_disabled",b"")
+ new["k63/dusk.rgba"]=cloud_bytes()
  new["k63/street.gd"]=(ROOT/"street.gd").read_bytes()
  new["k63/model_detail.gd"]=(ROOT/"model_detail.gd").read_bytes()
  new["k63/tracks.gd"]=(ROOT/"tracks.gd").read_bytes()

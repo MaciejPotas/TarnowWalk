@@ -21,12 +21,14 @@ func run():
  var settings=c.settings.values.duplicate()
  var before=a.dark
  var original=a.sky.sky_top_color
+ var cover=a.sky.sky_cover
  var prior=a.square.paving.get_active_material(1)
  a._unhandled_key_input(key)
  for i in 12:await physics_frame
  check(a.quick_dusk and a.dark>.7 and a.dark<.78,"F5 preview holds evening")
  check(a.sky.sky_top_color.b>a.sky.sky_top_color.r+.25 and a.sky.sky_top_color.r<.25,"blue sky")
  check(a.window_mat.get_shader_parameter("blue_hour")>.95,"window contrast")
+ check(a.sky.sky_cover==plaza.clouds and plaza.clouds.get_image().has_mipmaps(),"dusk has a filtered cloud layer")
  check(a.flakes.emitting and a.last_season==2,"winter snow during preview")
  check(square.fixture_root.visible and square.fixture_root.get_child_count()==14,"four cafe pendants and two bounce lights")
  check(square.lamps.all(func(l):return l.visible and l.light_energy>1.0),"interior lighting")
@@ -39,6 +41,8 @@ func run():
  check(plaza.enabled and plaza.ledges.caps.visible and plaza.ledges.caps.mesh.get_surface_count()==1,"single batch of snow caps")
  check(plaza.masonry.size()==7 and plaza.masonry.all(func(r):return r[0].get_active_material(r[1])==r[3]),"two elevations use relief materials")
  check(plaza.masonry[0][3].shader.get_shader_uniform_list().size()==6,"facade shader compiles")
+ check(plaza.bin_foot.visible and plaza.bin_foot.position.y-plaza.bin_foot.mesh.height*.5<.4027 and plaza.bin_foot.position.y+plaza.bin_foot.mesh.height*.5>.483,"pedestal connects the bin and recessed stones")
+ check(a.coating.get_shader_parameter("square_contacts") and snow.walkway.get_shader_parameter("square_contacts"),"continuous contact shadows across kerb")
  check(plaza.arch.frame.visible and plaza.arch.frame.mesh.get_faces().size()==1080,"profiled shop arch")
  check(plaza.cafe.furniture.visible and plaza.cafe.furniture.mesh.get_surface_count()==2 and plaza.cafe.shades.emission_energy_multiplier>1.,"cafe furnishing and table lights")
  check(square.wet.next_pass==snow.rail and square.paving.get_active_material(0).next_pass==snow.flags,"separate flagstone and wet strip snow")
@@ -53,6 +57,7 @@ func run():
  a._unhandled_key_input(key)
  for i in 4:await physics_frame
  check(not a.quick_dusk and absf(a.dark-before)<.01 and a.sky.sky_top_color.is_equal_approx(original),"F5 restores daylight")
+ check(a.sky.sky_cover==cover,"F5 restores weather panorama")
  check(square.paving.get_active_material(1)==prior,"restore dry paving")
  check(square.tram.get_active_material(6).next_pass==null and not a.flakes.emitting,"remove winter layers")
  check(not plaza.enabled and not plaza.cafe.furniture.visible and not plaza.arch.frame.visible and not plaza.ledges.caps.visible,"no winter geometry after restoring daytime")
@@ -75,13 +80,22 @@ func run():
  var first=cam.global_transform
  a.study.apply_stage(a,false)
  check(square.enabled and not a.plaza_detail and a.window_mat.get_shader_parameter("blue_hour")>.95,"baseline for comparison")
+ check(a.sky.sky_cover!=plaza.clouds,"baseline restores original clouds")
  check(not plaza.enabled and not snow.enabled and square.wet.next_pass==null,"baseline hides local additions")
  a.study.apply_stage(a,true)
  var no_windows=a.study.settings.duplicate()
  no_windows.interiors=0
  a.seasonal(no_windows)
+ check(plaza.display_lights.all(func(l):return not l.visible),"no spill from disabled interiors")
+ var low=a.study.settings.duplicate()
+ low.quality=0
+ a.seasonal(low)
+ check(plaza.display_lights.all(func(l):return not l.visible),"economy preset skips display lights")
+ a.seasonal(no_windows)
  check(square.wet.get_shader_parameter("arch_light")==0. and square.wet.get_shader_parameter("west_lights")==Vector3.ZERO and square.wet.get_shader_parameter("east_lights")==Vector3.ZERO,"no ghost reflections without rooms")
  a.study.apply_stage(a,true)
+ if a.study.settings.quality>0:
+  check(plaza.display_lights.all(func(l):return l.visible and l.light_energy>0. and not l.shadow_enabled),"window bounce without extra shadow maps")
  check(plaza.enabled and plaza.arch_on==1. and square.wet.next_pass==snow.rail,"repeated comparison restores lit profile")
  check(square.enabled and a.plaza_detail and cam.global_transform==first and not a.flakes.visible,"fixed geometry and exposure pair")
  var viewport=cam.get_viewport().get_visible_rect().size

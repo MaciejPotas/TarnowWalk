@@ -246,7 +246,7 @@ void fragment(){
     if(detailed){
         // Neighbours share a layout and rank. Vary their occupancy by the
         // per-opening accent, keeping the shop displays on later than flats.
-        float score=storefront ? .70*rank : fract(rank+.98*variation);
+        float score=storefront ? .70*rank : fract(rank+4.02*variation-2.*seed);
         float on=kind==7 ? 0. : 1.-step(density*(storefront?1.:.84),score);
         float warm=fract(seed*5.87+variation*.63);
         vec3 lamp=mix(vec3(1.,.361,.088),vec3(1.,.607,.252),warm);
@@ -299,7 +299,7 @@ void fragment(){
         reveal*=.61+.39*smoothstep(.04,.31,gap.y);
         vec3 outside=mix(vec3(.049,.084,.14),vec3(.198,.314,.54),
                          smoothstep(-.19,.42,reflected.y));
-        float shine=fresnel+.039*(1.-UV.y);
+        float shine=fresnel+.044*(1.-UV.y)+.034*(1.-on);
         glass=mix(glass,mix(interior*reveal,outside,shine),blue_hour);
     }
     ALBEDO=glass*mix(vec3(1.),COLOR.rgb,step(.5,UV2.y));

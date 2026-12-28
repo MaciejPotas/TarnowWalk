@@ -6,6 +6,7 @@ uniform float cover=.4;
 uniform bool square_detail=false;
 uniform bool rail_only=false;
 uniform bool walkway=false;
+uniform bool square_contacts=false;
 uniform sampler2D old_tracks : filter_linear_mipmap,repeat_disable,hint_default_black;
 uniform sampler2D prints : filter_linear,repeat_disable,hint_default_black;
 uniform vec3 print_center=vec3(0.);
@@ -106,7 +107,7 @@ void fragment(){
     if(square_detail){
         ALBEDO=mix(ALBEDO,vec3(.76,.81,.97),.33*plaza);
         ALBEDO*=1.+plaza*(.30*crust+.15*(ridge-.5));
-        ALBEDO*=(1.-contact)*(1.-.62*compression)*(1.+.17*bank);
+        ALBEDO*=(1.-contact)*(1.-.53*compression)*(1.+.17*bank);
         ROUGHNESS=mix(ROUGHNESS,.57,compression);
         ALPHA=mix(ALPHA,min(.99,ALPHA+.12+.11*bank),plaza)*spread*(1.-.13*compression);
     }
@@ -115,12 +116,23 @@ void fragment(){
     if(walkway){
         float zone=1.-smoothstep(17.,21.,abs(pavement.x-21.));
         zone*=1.-smoothstep(8.,10.,abs(pavement.y-10.));
+        ALPHA*=zone;
+    }
+    // The lantern spans three different meshes. Share the occlusion term
+    // on all of them so it continues from the footpath across the kerb.
+    if(square_contacts && abs(pavement.x-21.)<21. && abs(pavement.y-6.)<7. && wp.y<1.6){
         float wall=1.-smoothstep(.0,1.5,abs(pavement.y));
         float lamp=1.-smoothstep(.0,.57,length(p-vec2(23.4,-7.5)));
         float bins=min(distance(p,vec2(15.194,-9.937)),distance(p,vec2(17.162,-5.751)));
         float base=1.-smoothstep(.10,.59,bins);
-        ALBEDO*=1.-.63*max(.73*wall,max(lamp,base));
-        ALPHA*=zone;
+        vec2 foot=p-vec2(17.162,-5.751);
+        vec2 far_foot=p-vec2(15.194,-9.937);
+        float penumbra=min(length(foot-vec2(-.87,.245)*clamp(dot(foot,vec2(-1.,.28)),0.,1.4)),
+                           length(far_foot-vec2(-.94,-.28)*clamp(dot(far_foot,vec2(-1.,-.3)),0.,1.65)));
+        float bin_cast=(1.-smoothstep(.0,.44,penumbra))*(1.-smoothstep(.2,1.9,bins));
+        float shade=max(.78*max(lamp,base),.41*bin_cast);
+        ALBEDO*=1.-max(.49*wall,shade);
+        ROUGHNESS=mix(ROUGHNESS,.76,shade);
     }
     if(legacy_shelter && abs(local.y)<.8 && max(abs(local.x),abs(local.z))<print_span*.5){
         float depth=texture(prints,uv).r;

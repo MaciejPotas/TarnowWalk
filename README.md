@@ -90,3 +90,7 @@ Porownaj-Sobieski.bat zapisuje teraz 01-WIP63o.png oraz 02-WIP63p.png przy tym s
 - Warstwa śniegu na placu odbiera cienie. Lokalne cienie przy donicach, latarni i tramwaju uzupełniają oświetlenie sceny. Cztery ścieżki starszych odcisków powstają raz przy pierwszym wejściu w zimę. Gracz nadal zostawia własne ślady.
 
 Kontrole w Godot 4.8 na Linuksie obejmują test.sh i skrypty uruchamiane przez bash run.sh z nazwami sobieski, plac_windows, plac_snow, winter, recording, route20, stairs20 i mipmaps. Testy obejmują m.in. stany warstw, przypisania szyb, dane oświetlenia i zgodność kadru. Test bez wyświetlania obrazu nie sprawdza działania sterownika ani wyglądu w Forward+.
+
+Zimowy zmierzch ma własną panoramę chmur. Generator w work/twilight.py przygotowuje ją podczas budowania PCK. Tryb z automatycznym upływem czasu zachowuje panoramę pogody. W stałym kadrze przy ustawieniu okien na 65% świeci 11 z 12 witryn oraz 17 z 34 okien na piętrach. Na średniej i wysokiej jakości cztery światła przy pałacu rozjaśniają chodnik, gdy świecą odpowiadające im witryny. Gasną poza placem.
+
+W wydaniu WIP63p przeszło 614 kontroli w dziewięciu skryptach. Wliczono testy poszczególnych wierzchołków szyb i punktów na trasie. Po wypakowaniu PCK udało się odtworzyć bazę i zbudować ponownie identyczny pakiet.

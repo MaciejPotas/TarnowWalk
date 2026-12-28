@@ -41,6 +41,8 @@ func enable(active:bool):
   texture=ImageTexture.create_from_image(image)
   for m in [flags,rail,walkway]:m.set_shader_parameter("old_tracks",texture)
  enabled=active
+ ground.set_shader_parameter("square_contacts",active)
+ walkway.set_shader_parameter("square_contacts",active)
  for m in [flags,rail,walkway]:m.set_shader_parameter("square_detail",active)
  # Seasonal changes may have replaced our override with the standard dry
  # material already. Never undo that change or wrap a layer twice.
