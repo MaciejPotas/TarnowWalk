@@ -69,7 +69,7 @@ func bay(row,index):
   # Flush, paired painted kick panels in front of the former stone sill.
   # The top rail wraps around its leading edge, not the glass above it.
   var d=.202
-  tile(-x,low-.054,b-a,.122,-.251,face+.149,.011,STONE)
+  grocery_sill(a,b,low,face)
   tile(-x,(low+2.572)*.5,b-a-.041,2.572-low,inner,d,.015,TEAL)
   tile(-x,2.558,b-a-.015,.067,inner-.02,d+.042,.011,OAK)
   for sign_x in [-1.,1.]:
@@ -90,13 +90,20 @@ func bay(row,index):
    var w=(b-a)*.19
    rect(mid-w,mid+w,low+.09,row[2]-.069,inner+.064,OAK)
    rect(mid-w+.04,mid+w-.04,low+.13,row[2]-.109,inner+.087,TEAL)
-  tile(-x,low-.065,b-a-.01,.133,inner-.02,face+.063,.014,STONE)
+  if index!=1:tile(-x,low-.065,b-a-.01,.133,inner-.02,face+.063,.014,STONE)
   # Both door leaves meet the underside of the transom. Leave the fanlight clear.
   rect(x-.037,x+.037,low+.01,5.148,inner+.108,OAK)
   for side in [-1.,1.]:
-   rect(x+side*.079-.02,x+side*.079+.02,low+.935,low+1.395,inner+.163,BRASS)
+   var pull=x+side*.079
+   rect(pull-.02,pull+.02,low+.935,low+1.395,inner+.163,BRASS)
+   if index==1:
+    # Paired standoffs span the air gap behind the two new door pulls.
+    for height in [low+.966,low+1.364]:
+     tile(-pull,height,.032,.029,-.381,inner+.128,.005,BRASS*.77)
+     tile(-pull,height,.046,.048,-.381,-.353,.005,BRASS)
+    tile(-pull-.014,low+1.165,.006,.441,inner+.161,inner+.165,.001,Color(.743,.574,.322))
  rect(a,b,.8,low-.083,face,BRICK)
- rect(a-.027,b+.027,low-.083,low+.014,face+.081,TRIM*.77)
+ if index not in [1,5]:rect(a-.027,b+.027,low-.083,low+.014,face+.081,TRIM*.77)
  # The four sides of each reveal return to the original glass and frame.
  for side in [a,b]:
   var sign_x=-1. if side==a else 1.
@@ -104,7 +111,8 @@ func bay(row,index):
   quad(Vector3(edge,low,inner),Vector3(edge,low,face),Vector3(edge,spring,face),Vector3(edge,spring,inner),tint*.76)
   tile(-side, .5*(low+spring),.085,spring-low,inner,face+.016,.014,tint*.88)
   tile(-side-sign_x*.047,.5*(low+spring),.062,spring-low,face,face+.052,.012,TRIM)
- quad(Vector3(-b,low,face),Vector3(-b,low,inner),Vector3(-a,low,inner),Vector3(-a,low,face),TRIM)
+ if index not in [1,5]:
+  quad(Vector3(-b,low,face),Vector3(-b,low,inner),Vector3(-a,low,inner),Vector3(-a,low,face),TRIM)
  var count=24 if rise>.01 else 1
  for j in count:
   var u=PI*j/count
@@ -178,7 +186,7 @@ func signboard(x,y,w,h,src):
 # The first four shop windows also sit behind two solid wall triangles.
 # Recess the base of that quad to just inside the cornice. All six indices
 # belong exclusively to these two faces. Preserve the upper UV scale,
-# mesh coordinate frame, other 40 surfaces and separately authored collision.
+# mesh coordinate frame, other surfaces and separately authored collision.
 func open_bays():
  old_shell=hotel.mesh
  var arrays=old_shell.surface_get_arrays(0)
@@ -213,7 +221,20 @@ func open_bays():
  arrays[Mesh.ARRAY_TEX_UV]=uv
  open_shell=ArrayMesh.new()
  for i in old_shell.get_surface_count():
-  open_shell.add_surface_from_arrays(old_shell.surface_get_primitive_type(i),arrays if i==0 else old_shell.surface_get_arrays(i))
+  var layer=arrays if i==0 else old_shell.surface_get_arrays(i)
+  if i==34 and old_shell.surface_get_material(i).resource_name.begins_with("handle brass"):
+   # This original single pull is 1.81 m above the landing, directly
+   # across the glazing. Keep the hardware in all the adjacent bays.
+   var original=layer[Mesh.ARRAY_INDEX]
+   var retained=PackedInt32Array()
+   var latch=AABB(Vector3(-5.365,3.682,-.283),Vector3(.044,.249,.059))
+   for j in range(0,original.size(),3):
+    var inside=true
+    for k in 3:
+     if not latch.has_point(local*layer[Mesh.ARRAY_VERTEX][original[j+k]]):inside=false
+    if not inside:retained.append_array(original.slice(j,j+3))
+   if retained.size()==original.size()-36:layer[Mesh.ARRAY_INDEX]=retained
+  open_shell.add_surface_from_arrays(old_shell.surface_get_primitive_type(i),layer)
   open_shell.surface_set_material(i,old_shell.surface_get_material(i))
   open_shell.surface_set_name(i,old_shell.surface_get_name(i))
  return true
@@ -274,7 +295,17 @@ func setup(world,room=null):
  # Transoms at the two entrances.
  for row in [BAYS[1],BAYS[3]]:
   rect(row[0],row[1],5.113,5.211,-.157,OAK)
-  rect(row[0],row[1],2.239,2.504,-.152,TEAL)
+  if row==BAYS[1]:
+   # Bridge the old sill behind the paired lower panels. The two
+   # halves and the raised toe plates stop at the central door seam.
+   rect(row[0],row[1],2.229,2.541,-.186,OAK)
+   for side in [-1.,1.]:
+    var centre=AXIS+side*.272
+    tile(-centre,2.369,.534,.303,-.193,-.151,.007,TEAL)
+    tile(-centre,2.282,.484,.086,-.158,-.148,.003,BRASS*.77)
+    tile(-centre,2.502,.522,.024,-.174,-.145,.004,OAK)
+   tile(-AXIS,2.009,1.10,.025,-.331,-.14,.005,STONE)
+  else:rect(row[0],row[1],2.239,2.504,-.152,TEAL)
 
  hotel_threshold()
  return_wall()
@@ -853,31 +884,140 @@ func tread(y,end,run):
     tone*=1.-.058*smoothstep(-.046,.019,z)+.034*(1.-smoothstep(.24,.64,absf(x)))
     var p=Vector3(x-AXIS,y+.001,end+z)
     batch.set_color(Color(.628*tone,.59*tone,.539*tone))
-    batch.set_uv(Vector2(p.x+p.z,p.y+p.z)*.59)
+    batch.set_uv(Vector2(p.x,p.z)*1.12)
     batch.add_vertex(HOTEL*p)
+
+# The projection along the stonework is not level. In this bay the
+# 2.046 m threshold crosses 48 mm of grade and two pavement meshes.
+# Stone is buried at least 35 mm below the lower of the two.
+func course_grade(p:Vector3)->float:
+ var w=HOTEL*p
+ return .081+.014596*w.x-.026497*w.z
+
+func dressed_quad(a:Vector3,b:Vector3,c:Vector3,d:Vector3,normal:Vector3,tint:Color,shade:Vector4):
+ var pts=[a,b,c,d]
+ batch.set_normal(HOTEL.basis*normal.normalized())
+ # HOTEL mirrors local x. Wind each face like the existing tile()
+ # so double-sided materials retain the supplied outward normal.
+ var reverse=(b-a).cross(c-a).dot(normal)<0.
+ for i in ([0,2,1,0,3,2] if reverse else [0,1,2,0,2,3]):
+  var p=pts[i]
+  var uv=Vector2(p.x,p.y)
+  if absf(normal.y)>.7:uv=Vector2(p.x,p.z)
+  elif absf(normal.x)>.7:uv=Vector2(p.z,p.y)
+  batch.set_uv(uv*1.12)
+  batch.set_color(tint*shade[i])
+  batch.add_vertex(HOTEL*p)
+
+# A single swept slab with a narrow rolled edge. The front and the
+# two returns meet at the same profile vertices, including the underside.
+# The separate top grid lands on the first row of this section exactly.
+func nosing(cx:float,rear:float,tint:Color,profile:Array):
+ for j in range(1,profile.size()):
+  var u=profile[j-1]
+  var v=profile[j]
+  var a=Vector3(cx-u.x,u.y,u.z)
+  var b=Vector3(cx+u.x,u.y,u.z)
+  var c=Vector3(cx+v.x,v.y,v.z)
+  var d=Vector3(cx-v.x,v.y,v.z)
+  var normal=Vector3(.0,v.z-u.z,u.y-v.y).normalized()
+  dressed_quad(a,b,c,d,normal,tint,Vector4(u.w,u.w,v.w,v.w))
+  for side in [-1.,1.]:
+   var p=a if side<0. else b
+   var q=d if side<0. else c
+   var back=Vector3(p.x,p.y,rear)
+   var low=Vector3(q.x,q.y,rear)
+   var cheek=Vector3(side*(u.y-v.y),v.x-u.x,.0).normalized()
+   dressed_quad(back,p,q,low,cheek,tint,Vector4(.76*u.w,.91*u.w,.91*v.w,.76*v.w))
+
+# Continuous risers and side faces. Darken under the stone drip and along
+# the first damp centimetres above the grade. Never paint the pavement.
+func step_wall(a:Vector3,b:Vector3,normal:Vector3,foot:float,tint:Color):
+ var run=maxi(3,ceili(a.distance_to(b)/.102))
+ var previous=[]
+ for i in range(run+1):
+  var top=a.lerp(b,float(i)/run)
+  var grade=course_grade(top)
+  var bottom=grade-.044 if foot<0. else foot
+  var h=top.y-bottom
+  var row=[]
+  for t in [.0,.13,.31,.52,.71,.88,1.]:
+   var p=top-Vector3.UP*(h*t)
+   var stain=.005*sin(p.x*39.+p.z*25.)+.007*sin(p.x*17.-p.z*41.)
+   var contact=.59+.41*smoothstep(-.008,.083,p.y-grade+stain)
+   var under=.64+.36*smoothstep(.0,.046,h*t)
+   var speck=.965+.033*cos(p.x*16.+p.z*13.+p.y*9.)
+   row.append([p,under*contact*speck])
+  if i>0:
+   for j in range(1,row.size()):
+    var a0=previous[j-1]
+    var b0=row[j-1]
+    var a1=previous[j]
+    var b1=row[j]
+    dressed_quad(a0[0],b0[0],b1[0],a1[0],normal,tint,Vector4(a0[1],b0[1],b1[1],a1[1]))
+  previous=row
+
+func grocery_sill(a:float,b:float,low:float,face:float):
+ var centre=-(a+b)*.5
+ var width=(b-a)*.5
+ var rear=-.251
+ var top=low+.007
+ var edge=face+.139
+ var base=face+.127
+ var tint=Color(.654,.65,.667)
+ nosing(centre,rear,tint,[
+  Vector4(width-.009,top,edge,1.05),Vector4(width,low-.005,face+.149,.94),
+  Vector4(width,low-.086,face+.149,.84),Vector4(width-.006,low-.101,face+.142,.77),
+  Vector4(width-.014,low-.107,base,.67)])
+ # Seat both sides on the same sloped grade behind a 22 mm drip.
+ var left=Vector3(centre-width+.014,low-.107,base)
+ var right=Vector3(centre+width-.014,low-.107,base)
+ var stone=Color(.483,.453,.408)
+ step_wall(left,right,Vector3.BACK,-1.,stone)
+ for p in [left,right]:
+  var n=Vector3(signf(p.x-centre),0.,0.)
+  step_wall(Vector3(p.x,p.y,face-.046),p,n,-1.,stone)
+ # The existing kick plate covers the back of the sill. Darken the
+ # return at its actual front edge, with a smoother worn centre.
+ var last=[]
+ for j in 17:
+  var offset=(width-.009)*(j*.125-1.)
+  var row=[]
+  for z in [rear,.195,.227,.296,.375,.457,edge-.025,edge]:
+   var side=.74+.26*smoothstep(.0,.157,width-absf(offset))
+   var jamb=.58+.42*smoothstep(.193,.327,z)
+   var wear=1.+.069*cos(offset*4.3)*(1.-smoothstep(.42,.93,absf(offset)))
+   row.append([Vector3(centre+offset,top,z),side*jamb*wear])
+  if j>0:
+   for k in range(1,row.size()):
+    var l=last[k-1]
+    var r=row[k-1]
+    var m=row[k]
+    var n=last[k]
+    dressed_quad(l[0],r[0],m[0],n[0],Vector3.UP,tint,Vector4(l[1],r[1],m[1],n[1]))
+  last=row
 
 func hotel_threshold():
  for j in 4:
   var y=LANDING-.164*j
   var end=.813+.301*j
-  var run=1. if j==0 else .312
-  # Full stone cheeks to grade. Close the exposed sides, all the
-  # way back to the plinth, not just the visible riser at each nose.
-  var base=1.239
-  for side in [-1.,1.]:
-   var sx=-AXIS+side*.767
-   var hi=y-.048
-   var lo=base
-   while hi>lo+.012:
-    var h=minf(.164,hi-lo)
-    tile(sx,hi-h*.5,.087,h,end-run,end-.028,.006,Color(.407,.384,.359)*(.87+.09*sin(hi*9.+j)))
-    hi-=h
-  # One full-width stone for each tread and riser. Two bevels against
-  # each other previously left a sightline through the stair centre.
-  tile(-AXIS,y-.127,1.584,.205,end-run,end,.008,Color(.431,.405,.363))
-  tile(-AXIS,y-.029,1.615,.058,end-run,end+.027,.007,Color(.713,.676,.624))
+  var run=1.119 if j==0 else .301
+  var rear=end-run
+  # The rear of each cheek starts on the preceding riser. The old
+  # stone stopped 28 mm short while the next block overlapped by 11.
+  var tint=Color(.535,.493,.438)
+  var base=y-.057
+  var a=Vector3(-AXIS-.792,base,end)
+  var b=Vector3(-AXIS+.792,base,end)
+  step_wall(a,b,Vector3.BACK,-1. if j==3 else y-.163,tint)
+  for p in [a,b]:
+   var normal=Vector3(signf(p.x+AXIS),0.,0.)
+   step_wall(Vector3(p.x,p.y,rear),p,normal,-1.,tint*.92)
+  nosing(-AXIS,rear,Color(.694,.662,.614),[
+   Vector4(.803,y+.001,end+.019,1.02),Vector4(.8075,y-.006,end+.027,1.),
+   Vector4(.8075,y-.043,end+.027,.889),Vector4(.802,y-.052,end+.021,.79),
+   Vector4(.792,base,end,.65)])
   tread(y,end,run)
-  if j==3:tile(-AXIS,y-.247,1.579,.19,end-run,end-.006,.007,BRICK)
  for side in [-1.,1.]:
   var x=-AXIS+side*.748
   for i in 4:

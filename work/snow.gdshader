@@ -699,26 +699,37 @@ void fragment(){
     }
     if(relief_pass && (square_contacts || square_detail) && wn.y>.8 && abs(hotel_grade)<.16){
         vec2 local_hotel=hotel_plane;
-        vec2 step_distance=max(abs(local_hotel-vec2(4.981,.952))-vec2(.809,.817),vec2(0.));
-        float near_step=1.-smoothstep(.0,.47,length(step_distance)+crust*.06);
+        // Measured front of the bottom riser, excluding the projecting
+        // nosing. At its sides the staircase screens more sky towards the
+        // wall. Keep the narrow joint independent of the melt pattern.
+        vec2 stair=max(abs(local_hotel-vec2(4.981,.9255))-vec2(.792,.7905),vec2(.0));
+        float distance_step=length(stair);
+        float side=1.-smoothstep(.59,1.715,local_hotel.y);
+        float sky_radius=.197+.181*side;
+        float diffuse=1.-smoothstep(.0,sky_radius,distance_step);
+        float seam=1.-smoothstep(.0,.065,distance_step);
+        float seep=1.-smoothstep(.011,.214,distance_step+.062*crust+.021*(ridge-.5));
         float wall_gap=abs(local_hotel.y-.12-.019*local_hotel.x);
         float near_wall=(1.-smoothstep(.0,.79,wall_gap))*(1.-smoothstep(11.62,12.19,abs(local_hotel.x-11.94)));
-        float shade=max(.59*near_step+.19*(1.-smoothstep(.0,.16,length(step_distance))),
+        float shade=max(.218*diffuse+.307*seam+.134*seep,
                         .54*near_wall+.19*near_wall*(1.-smoothstep(.0,.23,wall_gap)));
-        // The shop threshold projects 149 mm past the measured facade.
-        // Vary the moisture along the drip line, not the masonry datum.
+        ROUGHNESS=mix(ROUGHNESS,.58,seep);
+        // The zinc drip line projects beyond the support. Moisture creeps
+        // further over the snow than the shade cast by the exposed foot.
         if(local_hotel.x>14.9 && local_hotel.x<24.45){
             float along=local_hotel.x;
             float offset=along<15.308?.374:(along<17.016?.365:
                 (along<18.566?.436:(along<20.612?.434:(along<22.039?.502:
                 (along<23.771?.494:.538)))));
             float run=abs(local_hotel.y-offset);
-            float threshold=length(max(abs(local_hotel-vec2(19.589,.397))-vec2(1.023,.186),vec2(.0)));
+            float threshold=length(max(abs(local_hotel-vec2(19.589,.386))-vec2(1.023,.175),vec2(.0)));
             float contact_dist=min(run,threshold);
-            float damp=1.-smoothstep(.0,.285,contact_dist+.048*crust+.021*(ridge-.5));
-            float core=1.-smoothstep(.0,.088,contact_dist);
+            float doorway=1.-smoothstep(1.00,1.137,abs(along-19.589));
+            float damp=1.-smoothstep(.0,mix(.285,.178,doorway),contact_dist+.048*crust+.021*(ridge-.5));
+            float core=1.-smoothstep(.0,mix(.088,.046,doorway),contact_dist);
             float end_fade=smoothstep(14.9,15.48,along)*(1.-smoothstep(23.925,24.45,along));
-            shade=mix(shade,max(shade,.44*damp+.37*core),end_fade);
+            float step_shade=mix(.44,.248,doorway)*damp+mix(.37,.322,doorway)*core;
+            shade=mix(shade,max(shade,step_shade),end_fade);
             ROUGHNESS=mix(ROUGHNESS,.55,damp*end_fade);
             ALPHA=max(ALPHA,.994*damp*end_fade);
         }

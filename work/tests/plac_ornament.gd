@@ -166,6 +166,11 @@ func run():
   var p=stone.PALACE.affine_inverse()*stone.d658_wall.global_transform*v
   if p.x>1.196 or p.x<.065 or absf(p.z-.225)>.002:enamel=false
  check(enamel and plate[Mesh.ARRAY_TEX_UV]==stone.d658_before.surface_get_arrays(12)[Mesh.ARRAY_TEX_UV],"Original square plate supported on pier and clear of eastern arch")
+ var lettering=stone.palace_plate
+ check(lettering!=null and stone.d658_wall.get_active_material(12)==lettering,"Dedicated D658 plate retains enamel frame")
+ if lettering:
+  var imprint=lettering.albedo_texture.get_image()
+  check(imprint.has_mipmaps() and imprint.get_size()==Vector2i(900,220) and lettering.texture_filter==BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC,"D658 plaque mip chain and oblique filtering")
  var reveals=true
  for y in [5.519,6.269,6.99,9.491,10.655]:
   if depth(facade,27.816,y)<.041 or depth(facade,28.021,y)>.0:reveals=false
@@ -194,9 +199,25 @@ func run():
  check(depth(vertices,15.257,3.97)>.25 and depth(vertices,21.779,3.97)>.25,"Flutes on exposed keys")
  a.study.apply_stage(a,false)
  check(stone.d658_wall.mesh==stone.d658_before,"F9 restores D658 facade")
+ # apply_stage rebuilds the seasonal material. Compare the source
+ # texture and winter layer even when Godot allocated a new wrapper.
+ var old=stone.d658_wall.get_active_material(12)
+ check(old!=lettering and old.albedo_texture==stone.saved_plate.albedo_texture and old.next_pass==a.coating,"F9 restores the original street plate with winter layer")
  check(not relief.is_visible_in_tree(),"F9 hides all D658 spandrel additions")
  a.study.apply_stage(a,true)
+ check(stone.d658_wall.get_active_material(12)==lettering,"F9 reinstates the same enamel texture")
  check(relief==stone.palace_brackets and relief.is_visible_in_tree(),"F9 restores the same geometry")
+ check(lettering.next_pass==a.coating,"Winter coat survives the new lettering")
+ var saved=stone.saved_plate
+ stone.enable(false)
+ check(stone.d658_wall.get_active_material(12)==saved,"Direct toggle gives the exact material back to the seasonal system")
+ stone.enable(true)
+ var dry=a.study.settings.duplicate()
+ dry.season=0
+ a.seasonal(dry)
+ check(stone.d658_wall.get_active_material(12)==lettering and lettering.next_pass!=a.coating,"Clear winter layer on summer plate")
+ a.seasonal(a.study.settings)
+ check(lettering.next_pass==a.coating,"Return to winter restores snow without replacing lettering")
  quit(1 if failures else 0)
 
 # Restrict the dense doorway probes to the local door and masonry.

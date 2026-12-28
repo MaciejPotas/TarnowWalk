@@ -27,6 +27,8 @@ var storefront:MeshInstance3D
 var phone:MeshInstance3D
 var phone_sign:StandardMaterial3D
 var original_sign:Material
+var palace_plate:StandardMaterial3D
+var saved_plate:Material
 
 # The E2C1 archive used the same street photograph for the shopfront
 # and sign. It included an unrelated pole and hard midday shadows.
@@ -112,9 +114,33 @@ func phone_fittings():
  for x in [-2.552,6.13]:
   tile(-x,4.602,.047,.617,.232,.36,.006,IRON)
 
+# Surface 12 only. Reuse the two lines and enamel border of the
+# original plate. The shallower arch leaves a smaller pier for the sign.
+# Spend the unused interior margins on lettering, keeping the surveyed
+# width of the plate, border, surface UVs and original resource intact.
+func plate_lettering():
+ if not d658_aligned or d658_aligned.get_surface_count()<=12:return
+ var material=d658_wall.get_active_material(12)
+ if not material is StandardMaterial3D or not material.albedo_texture:return
+ var image=material.albedo_texture.get_image()
+ if not image or image.get_size()!=Vector2i(900,220):return
+ if image.is_compressed() and image.decompress()!=OK:return
+ image.clear_mipmaps()
+ var name_line=image.get_region(Rect2i(146,45,608,84))
+ var town=image.get_region(Rect2i(338,146,224,40))
+ name_line.resize(766,106,Image.INTERPOLATE_LANCZOS)
+ town.resize(315,56,Image.INTERPOLATE_LANCZOS)
+ image.blit_rect(name_line,Rect2i(0,0,766,106),Vector2i(67,25))
+ image.blit_rect(town,Rect2i(0,0,315,56),Vector2i(293,138))
+ image.generate_mipmaps()
+ palace_plate=material.duplicate()
+ palace_plate.albedo_texture=ImageTexture.create_from_image(image)
+ palace_plate.texture_filter=BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+
 func setup(world):
  if is_instance_valid(detail):return
  d658_fit_window(world)
+ plate_lettering()
  phone=world.get_node("City/Plac Sobieskiego 2 E2C1")
  # Restore the uninterrupted dark part of the fascia at native resolution.
  # Preserve the logo and keep the original material available for F9.
@@ -245,6 +271,16 @@ func enable(active:bool):
     saved.append(d658_wall.get_surface_override_material(i))
    d658_wall.mesh=target
    for i in saved.size():d658_wall.set_surface_override_material(i,saved[i])
+ if palace_plate:
+  var face=d658_wall.get_surface_override_material(12)
+  if active and face!=palace_plate:
+   # A seasonal rebuild installs a new snow layer before enable().
+   # Carry that pass forward and restore it only while we still own the slot.
+   saved_plate=face
+   palace_plate.next_pass=d658_wall.get_active_material(12).next_pass
+   d658_wall.set_surface_override_material(12,palace_plate)
+  elif not active and face==palace_plate:
+   d658_wall.set_surface_override_material(12,saved_plate)
  if detail:detail.visible=active
  if storefront:storefront.visible=active
  if phone_sign:
