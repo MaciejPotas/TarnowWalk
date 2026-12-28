@@ -73,6 +73,7 @@ func set_photographic_profile(active: bool):
 	seasonal(city.settings.values)
 	update_light(0.,city.settings.values,get_viewport().get_camera_3d(),true)
 func setup(root):
+	add_child(preload("res://k63/recorder.gd").new())
 	preload("res://k63/install.gd").apply(root.get_parent())
 	city=root;sun=root.get_parent().get_node("Summer/Sun");env=root.get_parent().get_node("Summer/Atmosphere").environment
 	env.sky.process_mode=Sky.PROCESS_MODE_QUALITY

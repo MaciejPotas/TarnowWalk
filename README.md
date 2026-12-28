@@ -44,3 +44,11 @@ F8 włącza próbny profil stabilności obrazu. W Forward+ włącza TAA, na pozo
 Dziesięć ścian budynków tła otrzymało podziały okien, obramowania, parapety i gzymsy. Położenie pochodzi z siatki miasta. Układ okien i kolory są przybliżone. Modele nie zmieniają kolizji ani wejść.
 
 W Godot 4.8 bez GPU przeszło 194 sprawdzeń, w tym 17 profilu zdjęciowego, 45 zimy i modeli, 120 na trasie i 12 na schodach. Widoki kontrolne z siatek sceny umożliwiają ocenę kształtów. Weryfikacja migotania, wyglądu materiałów i płynności wymaga uruchomienia gry z GPU.
+
+## WIP63l - F7 nagrywa spacer
+
+F7 rozpoczyna i kończy zapis samego obrazu gry. Film AVI (MJPEG) trafia do folderu z programem. Gdy nie ma tam praw zapisu, gra pokazuje ścieżkę w folderze danych użytkownika. Nazwa pliku zawiera lokalną datę i godzinę. Zapis zatrzymuje się po 20 sekundach lub po osiągnięciu 320 MiB. Obraz zachowuje proporcje w granicach 1920 x 1080. Nagranie zawiera wskaźnik REC, czas, stan F8, FPS i nazwę karty zgłaszaną przez silnik.
+
+Plik ma 24 klatki na sekundę. Odczyt ekranu może obniżyć wydajność. Kompresja JPEG przebiega w osobnym wątku. Przy opóźnieniach rejestrator powtarza klatki, żeby zachować tempo. Nie rejestruje pulpitu, mikrofonu ani dźwięku gry. Nie wysyła plików. F9 i F12 pozostają dostępne do zrzutów.
+
+Test zapisu wykonaj poleceniem `bash run.sh recording`. Test tworzy dwusekundowy plik w katalogu danych użytkownika lub we wskazanym istniejącym folderze CLIP_TEST_DIR. Używa obrazu testowego generowanego w pamięci.
