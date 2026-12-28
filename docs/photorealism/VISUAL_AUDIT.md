@@ -106,3 +106,11 @@ Zmalały skoki luminancji w 50, 56 i 57. Widoczne pogorszenia w 30 i 03. Testy p
 [Raport C](AUDIT-64o.md). Ocena negatywna. 70 widoków i 57 próbek ruchu. Podczas pracy nad następną wersją dołożono 3 ujęcia kontrolne tej samej wersji przy Batorego, nieuwzględnione w punktacji.
 
 Mediana Y′ w pierwszym oknie pałacu w 01 wynosiła 91,9 w N, w pierwszej próbie 117,2 i po korekcie 104,2 przy 105,3 we wzorcu. Percentyle 5 i 95 to 67 i 184 przy 32 i 170, nadal brakuje cieni. W 67 na etapie strojenia przy prawej podstawie łuku na obszarze 26 × 23 od (595,475) liczba pikseli o luminancji co najmniej 72 spadła z 534 do zera. W 36 mały klin z lewej zniknął. W 10 i 15 pod kątem widać więcej pustej ściany. Różne trasy oraz godziny nie zastąpią próby na GPU docelowego laptopa.
+
+## WIP64p | 28.12.2026
+
+[Raport C](AUDIT-64p.md). 73 widoki i 57 próbek ruchu. Podczas pracy nad następną wersją dodano osobno widoki 74-87 z tego samego PCK.
+
+W 01 percentyl 95 luminancji Y′ dla wycinków szyb od lewej wynosił w O 105/153/135, po pierwszej zmianie 105/130/127, po korekcie 105/129/117. Mediany w P 55/62/62. W drodze do tramwaju w 150 i 160 ekspres wyraźnie widoczny, w 170 zasłaniany przez słupek.
+
+W 30 w dziewięciu kolejnych punktach od (20,521) do (100,505) różnica między średnią pionowych sąsiadów a środkiem wynosiła od 17,3 do 32,5 w O. W P maksymalna różnica bezwzględna spadła do 2,5. W 12 pozostała krawędź przy ławce. W 73 cienkie podpory przecinają osłonę i wymagają poprawy.

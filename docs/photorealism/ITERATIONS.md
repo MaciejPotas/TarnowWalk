@@ -118,3 +118,11 @@ Sprawdzono 53 ujęcia i 3 trasy po 19 próbek. Po ustaleniu nowych kamer wykonan
 - Cztery wsporniki i dwa zdobione klucze łuków w jednej dodatkowej powierzchni. Po stwierdzeniu prześwitów w 67 dodano zaprawę w 42 stykach kamieni i zamknięto oparcia łuku przy bankomacie. Po 27 wprowadzono warstwę za płytami na czterech filarach. Wymiary wgłębień dekoracji oszacowane ze zdjęcia. Obrys otworów pierwotnego modelu zachowany.
 - Cienie pod ośmioma stopami poręczy i w narożach stopni, zaprawa w cokole, styk śniegu ze schodami. Zmierzona trzecia krawędź muru przy Katedralnej zastępuje poszarpaną granicę opartą na rzadkiej siatce. Kolizje i geometria stopni bez zmian.
 - [1064 kontrole w 24 skryptach](TEST-64o.json), [niezależna ocena](AUDIT-64o.md). Zachować N jako punkt odniesienia dla szyb. Następna iteracja ma przywrócić czytelność wnętrz także pod kątem.
+
+## WIP64p | 28.12.2026
+
+- Targowa 1. Przekroje wykazały kolizje w czterech miejscach. Na podstawie [fotografii Hotelu Gal](https://www.hotelgaltarnow.pl/images/cafe-tramwaj.jpg) przywrócono pary konsol. Pierwszą korektę ze światłem 97 mm poprawiono po inspekcji ukośnej. Po podniesieniu gzymsu odstęp od naczółków 243 mm, rezerwa do parapetu 118 mm. Wymiary z modelu.
+- W wagonie przeprojektowano półkę i naczynia. Ekspres z manometrem i młynkiem to interpretacja wyposażenia kawiarni. Po próbie z boku dodano ciepły refleks na chromie, skorygowano kontrast oraz światło na rolecie i suficie.
+- Warstwa ze śladami butów o szerokości 24 m. Przeniesiono obliczanie pochodnych przed rozgałęzienie i wprowadzono płynne wygaszanie reliefu. Usunięto szereg punktów z ujęcia 30.
+- Batorego. Wspólne wnętrze dla trzech witryn o kolumnach 68, 71 i 74 w wierszu 5. Pierwsza próba z powtarzalną grafiką została odrzucona. Zróżnicowano wykończenie, układ i treść oprawionych prac, dodano cień styku. Funkcja galerii jest interpretacją, bez nowego oznakowania na elewacji.
+- [1066 kontroli w 24 skryptach](TEST-64p.json), [recenzja](AUDIT-64p.md). 73 widoki, 3 trasy i 14 kamer do kontroli nowych usterek.

@@ -1,5 +1,13 @@
 # IN PROGRESS
 
+## WIP64p
+
+[Kod cb489dfc](https://github.com/MaciejPotas/TarnowWalk/commit/cb489dfcd46fb83b99144793c5d0c0b852743934). SHA-256 PCK `dc3a6753a9325e3607888244193a49201e07a5d7897791850297aa7ba878ac11`. [Kontrole w 24 skryptach (1066)](TEST-64p.json). [Widoki (73)](VIEWS-64p.jsonl), [pomiary obrazu](METRICS-64p.json), [tramwaj](MOTION-64p.jsonl), [schody](HOTEL-64p.jsonl) i [Batorego](SIDE-64p.jsonl). Na każdej trasie 19 próbek, we wszystkich gracz na podłożu. [Ocena C](AUDIT-64p.md) FAIL, średnia 78,53, minimum 68, podobieństwo 82. Linux, Godot 4.8, Compatibility, llvmpipe. Brak testu Windows, Intel Arc, RTX 500 Ada i sprzętowego Forward+.
+
+[14 dodatkowych kamer](EXTRA-64p.jsonl) do kontroli szczelin w kamieniu i przejść między materiałami, skrypt zewnętrzny na tym samym PCK. [Bez F8](BENCH-64p.json) i [z F8](BENCH-64p-F8.json) po 4 klatkach rozgrzewki, 12 odstępów w 960 × 540. Mediany wyniosły 2255,70 i 2280,82 ms, p95 2575,03 i 2716,63 ms. Maksymalny odczyt zajętości pamięci renderera 892620074 B. Korekta mipmap 0 i +0,45, TAA wyłączone w obu próbach. Obciążenie zmienne, renderer programowy, próba techniczna bez wniosków o FPS na docelowych kartach.
+
+TarnowWalk-6.5.3-WIP64p-Photo01-Windows-x64.zip, 288293267 B, SHA-256 `6c684bf0285195eeffc0971c9fb4a15b26d130d7f815f3e4435cba2c4f01e1b3`. Sprawdzono CRC i zgodność rozpakowanych EXE oraz PCK z wejściem. Silnik Windows Godot 4.7.2 nie został uruchomiony na laptopie.
+
 ## WIP64o
 
 [Kod 6f7d8274](https://github.com/MaciejPotas/TarnowWalk/commit/6f7d8274b2492acf7641353244f4e27df0a7a447). SHA-256 PCK `a8eaea24320c200d1f1ff3ac952d86a8b1c264329278a44dc6952d64af33891d`. [Kontrole w 24 skryptach (1064)](TEST-64o.json). [Widoki (70)](VIEWS-64o.jsonl), [pomiary obrazu](METRICS-64o.json), [tramwaj](MOTION-64o.jsonl), [schody](HOTEL-64o.jsonl) i [Batorego](SIDE-64o.jsonl). Na każdej trasie 19 próbek, we wszystkich gracz na podłożu. [Ocena C](AUDIT-64o.md) FAIL, średnia 78,87, minimum 68, podobieństwo 82. Linux, Godot 4.8, Compatibility, llvmpipe. Brak testu Windows, Intel Arc, RTX 500 Ada i sprzętowego Forward+.

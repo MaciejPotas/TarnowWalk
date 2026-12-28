@@ -1,6 +1,6 @@
 # Następna czynność
 
-WIP64p. Usunąć kolizje Targowej i kropki na śniegu, odsłonić wyposażenie kawiarni, opracować witrynę Batorego. Zweryfikować 73 widoki oraz trzy trasy względem O i wariantu 2, sprawdzić też pod kątem parter przy placu. Do trzeciej trasy w poleceniu poniżej dodać po nazwie skryptu `-- --sobieski-high --batorego-walk --no-flakes` i zmienić PHOTO_OUT. Windows i obie karty wymagają osobnego sprawdzenia.
+WIP64q. Poprawić prześwity przy sklepie i bramie, przesunięcie obramowania i boczne ściany gabinetów oraz zweryfikować mocowania daszku wzdłuż Batorego. Porównać 87 widoków i trzy trasy względem P i wariantu 2. Do trzeciej trasy w poleceniu poniżej dodać po nazwie skryptu `-- --sobieski-high --batorego-walk --no-flakes` i zmienić PHOTO_OUT. Windows i obie karty wymagają osobnego sprawdzenia.
 
 Z katalogu repozytorium po zbudowaniu PCK uruchom ze środowiskiem graficznym
 

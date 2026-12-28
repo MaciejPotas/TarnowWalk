@@ -1,3 +1,11 @@
+# Po WIP64p
+
+- P1. 10, 15, 61-64 oraz 80-82. Uzupełnić ściany boczne gabinetów, sprawdzić materiał szkła i odbicia przy zmianie kąta. Porównać zmiany także na wprost w 01.
+- P1. 15, 67, 83-87. Prześwity bramy, oparcie łuku, nietrafiona opaska piętra. W 33 i 74-76 jasne piksele pod cokołem. W 73 sprawdzić połączenie stężeń daszku z murem i osłoną.
+- P1. Zbyt regularne ekspozycje i szyby w 35, 43 i 49-50. Wyposażenie przy Katedralnej w 36 i 37. Dalsza zabudowa, drzewa i wiarygodność materiałów wymagają dalszej pracy.
+- P2. Jasne punkty w 17. Krawędź bruku w 12, 78-79. Dwie różne wysokości listwy w 48. Nie przywrócić kropek w 30.
+- Bez testów na docelowych GPU i dwóch pozytywnych odbiorów.
+
 # Po WIP64o
 
 - P1. W 10 i 15 za oknami pod ostrym kątem widać gładkie ściany. Sprawdzić zawartość wnętrz i kontrast szyb również od strony latarni, zachować widok na wprost w 61-64. W 15 zbadać prześwity przy bramie, w 67 asymetrię podstaw łuku.
