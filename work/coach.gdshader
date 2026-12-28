@@ -183,7 +183,7 @@ void fragment(){
             ALBEDO=vec3(.075,.107,.136);
             EMISSION=mix(vec3(.104,.154,.215),vec3(.139,.099,.063),evening)*(.63+.38*spot);
         }
-    }else{
+    }else if(layer<10.5){
         // Powder compacted underneath the rolled eave turns blue toward
         // the edge. Resolve the porous surface only within a few metres.
         vec3 n=mat3(INV_VIEW_MATRIX)*NORMAL;
@@ -195,6 +195,21 @@ void fragment(){
         SPECULAR=.203;
         NORMAL=mat3(VIEW_MATRIX)*normalize(n+vec3(mottle,dust-.5,crust-.5)*.177);
         EMISSION=vec3(.058,.071,.089)*air*(.7+.3*exposed);
+    }else{
+        // Embedded rail. Its web and the exposed tread collect different
+        // amounts of moisture. Wheels block the light from the pavement.
+        vec3 n=mat3(INV_VIEW_MATRIX)*NORMAL;
+        float top=smoothstep(.22,.91,n.y);
+        float oxide=.37+.32*runoff+.21*coarse;
+        float tread=top*(1.-smoothstep(.012,.036,abs(abs(z)-.502)));
+        float vent=.25+.75*smoothstep(1.47,3.83,abs(x));
+        float wheel=smoothstep(.20,.60,abs(abs(x)-1.356));
+        float access=vent*(.29+.71*wheel);
+        ALBEDO=mix(vec3(.103,.061,.037)*oxide,vec3(.119,.135,.158),tread)*(.27+.6*access);
+        METALLIC=.48+.31*tread;
+        ROUGHNESS=.67-.20*tread+.09*mottle;
+        SPECULAR=.22;
+        EMISSION=evening*access*(vec3(.023,.026,.038)+tread*vec3(.034,.042,.053))*patina;
     }
     if(OUTPUT_IS_SRGB){
         ALBEDO=pow(max(ALBEDO,vec3(0.)),vec3(.55));

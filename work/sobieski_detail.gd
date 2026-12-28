@@ -20,7 +20,7 @@ var contrast_active=false
 var last_dusk=-1.
 
 func setup(world,env):
- cathedral_corner.setup(world)
+ cathedral_corner.setup(world,env.window_nodes[0])
  corner.setup(world)
  shop.setup(world,env.window_nodes[0])
  seats.setup(world)

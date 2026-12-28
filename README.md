@@ -2,15 +2,17 @@
 
 Źródła nakładki do gry Tarnów Walk. Gałąź robocza to `tarnow-walk/winter`. Zmiany obejmują rekonstrukcję Krakowskiej, materiały, pogodę, oświetlenie i dodatki do animowanych modeli. Bazowa scena, modele i animacje wymagają osobnego pakietu gry. To nie jest samodzielny projekt edytora Godot.
 
-## Plac Sobieskiego - WIP64f
+## Plac Sobieskiego - WIP64g
 
 [Stan prac](docs/photorealism/STATUS.md) | [Oceny wizualne](docs/photorealism/VISUAL_AUDIT.md) | [Odtworzenie kamer](docs/photorealism/NEXT_ACTION.md)
+
+WIP64g pozwala powtórzyć trasę bez cząsteczek śniegu. Dodaj `--no-flakes` po `--sobieski-high` w wywołaniu skryptu `photo_walk.gd`. Porównaj z próbą przy tym samym profilu zimowym. Sprawdź najpierw pozycję i obrót kamery dla każdego numeru klatki w obu plikach `motion.jsonl`.
 
 WIP64c dodaje drugą trasę przez schody do banku w pliku Hotel-Sobieski.bat.
 
 W Windows uruchom `Spacer-Sobieski.bat`. F5 przywraca ustawienia pogody, F6 przełącza profil fotograficzny, F7 zapisuje AVI, F8 zmienia stabilizację obrazu, F9 przełącza zestaw detali. `Porownaj-Sobieski.bat` porównuje dwa tryby tego samego pakietu. Prawdziwe porównanie rewizji wymaga dwóch różnych PCK.
 
-`Widoki-Sobieski.bat` zapisuje 37 ujęć w WIP64f (35 w WIP64e), w tym ujęcie 22 z aktywnym opadem. `Trasa-Sobieski.bat` zapisuje 19 próbek spaceru gracza, a `Pomiar-Sobieski.bat` mierzy czas klatek bez zapisu PNG. `Stabilnosc-Sobieski.bat` od WIP63y wykonuje dwa pomiary 1920 x 1080 z tymi samymi poleceniami ruchu. Pierwszy bez stabilizacji, drugi z ustawieniami F8. Przed porównaniem sprawdź nazwę adaptera i tryb renderowania w obu plikach benchmark.json. Wyniki pozostają w oddzielnych katalogach w screenshots. W razie ograniczeń eksportowanego EXE uruchom odpowiedni skrypt w standardowym Godocie za pomocą `--main-pack` według opisu w NEXT_ACTION.md. Starsze rozdziały poniżej dotyczą historii projektu.
+`Widoki-Sobieski.bat` zapisuje 37 ujęć w WIP64g (35 w WIP64e), w tym ujęcie 22 z aktywnym opadem. `Trasa-Sobieski.bat` zapisuje 19 próbek spaceru gracza, a `Pomiar-Sobieski.bat` mierzy czas klatek bez zapisu PNG. `Stabilnosc-Sobieski.bat` od WIP63y wykonuje dwa pomiary 1920 x 1080 z tymi samymi poleceniami ruchu. Pierwszy bez stabilizacji, drugi z ustawieniami F8. Przed porównaniem sprawdź nazwę adaptera i tryb renderowania w obu plikach benchmark.json. Wyniki pozostają w oddzielnych katalogach w screenshots. W razie ograniczeń eksportowanego EXE uruchom odpowiedni skrypt w standardowym Godocie za pomocą `--main-pack` według opisu w NEXT_ACTION.md. Starsze rozdziały poniżej dotyczą historii projektu.
 
 ## Budowanie
 

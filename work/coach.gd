@@ -29,6 +29,9 @@ var collision_before:ConcavePolygonShape3D
 var collision_after:ConcavePolygonShape3D
 var solids=PackedVector3Array()
 const SIDES=[-1.,1.]
+var paving:MeshInstance3D
+var border_before:Material
+var border:ShaderMaterial
 var tram:MeshInstance3D
 var detail:MeshInstance3D
 var surfaces=[]
@@ -56,6 +59,13 @@ func setup(world,square_view=null):
  if is_instance_valid(detail):return
  tram=world.get_node("City/Cafe Tramwaj")
  imported=tram.mesh
+ paving=world.get_node("City/Tram apron and square paving")
+ var limestone=paving.get_active_material(2)
+ border=ShaderMaterial.new()
+ border.shader=preload("res://citylife/limestone.gdshader")
+ border.set_shader_parameter("tint",limestone.albedo_color)
+ border.set_shader_parameter("limestone",limestone.albedo_texture)
+ border.set_shader_parameter("base_roughness",limestone.roughness)
  cafe=world.get_node_or_null("K63/TW_Cafe_Tables")
  shades=finish(6)
  trims=finish(5)
@@ -70,6 +80,9 @@ func setup(world,square_view=null):
   builders[i]=builder
   counts[i]=0
   if i!=TRIM:surfaces.append([i,null,glazing if i==4 else finish(entry[1])])
+ # The imported rail head is the original steel profile. Keep the
+ # rolled surface separate from the cast frame and the timber blocks.
+ surfaces.append([0,null,finish(11)])
  for side in SIDES:
   frame=Transform3D(Basis(Vector3.UP,0. if side>0. else PI),Vector3(0,0,1.04*side))
   flank()
@@ -138,6 +151,12 @@ func setup(world,square_view=null):
 func enable(active:bool):
  enabled=active
  last=-1.
+ var old_border=paving.get_surface_override_material(2)
+ if active and old_border!=border:
+  border_before=old_border
+  paving.set_surface_override_material(2,border)
+ elif not active and old_border==border:
+  paving.set_surface_override_material(2,border_before)
  # Switching profiles must restore the original planter, collider and all
  # seasonal material overrides on the shared street mesh.
  var seating=furniture_after if active else furniture_before
@@ -346,7 +365,6 @@ func running_gear():
   bar(0,.79,s*.502,2.*RAIL_END,.329,.189,Color(.043,.027,.014,.28))
   bar(0,.947,s*.502,2.*RAIL_END,.08,.061,IRON)
   bar(0,.983,s*.502,2.*RAIL_END,.029,.108,STEEL)
-  bar(0,1.047,s*.502,2.*RAIL_END-.01,.008,.057,STEEL)
   bar(0,1.507,s*.674,5.193,.083,.167,IRON)
   for k in 6:
    var pos=-1.356+k*.542
@@ -713,16 +731,24 @@ func roof_snow(x,z,dx,dz,y,h):
   var target=c+c.direction_to(b)*radius
   var steps=ceili(end.distance_to(target)/.046)
   for k in steps:path.append(end.lerp(target,float(k)/steps))
+ # Deposition is continuous around the closed roof, but the wind has
+ # a preferred direction. Breaks in the lip do not repeat down the car.
+ var field=FastNoiseLite.new()
+ field.seed=713 if dx>.1 else 707
+ field.frequency=1.
+ field.fractal_octaves=3
+ field.fractal_gain=.43
  var rows=[]
  for p in path:
   var outward=Vector3(clampf(p.x/(x-dx),-1.,1.),0.,clampf(p.z/(z-dz),-1.,1.))
-  var f=p.x+.72*p.z
-  var u=p.z-.83*p.x
-  var wind=.841+.093*sin(3.21*f)+.108*cos(7.46*u)+.071*sin(14.31*f+u)
-  var grain=sin(33.38*u)+.46*cos(63.06*f)
-  var crest=h*(wind+.035*grain)
-  var lip=h*(.22+.077*grain+.153*cos(12.*u)+.05*sin(25.3*f))
-  var reach=.005*grain+.01*sin(4.567*u)
+  var fetch=field.get_noise_2d(p.x*.57,p.z*.83)
+  var bank=field.get_noise_2d(p.x*1.72,p.z*1.9)
+  var grain=field.get_noise_2d(p.x*5.4,p.z*5.2)
+  var lee=outward.dot(Vector3(.49,0.,-.87))
+  var wind=.82+.079*lee+.168*fetch+.138*bank
+  var crest=h*clampf(wind+.061*grain,.57,1.14)
+  var lip=h*clampf(.201+.12*lee+.184*bank+.12*grain,.036,.52)
+  var reach=.005*grain+.008*bank+.006*fetch+.004*lee
   rows.append([p-outward*.222-Vector3.UP*.009,
                p-outward*.157+Vector3.UP*(.74*crest),
                p-outward*.095+Vector3.UP*crest,

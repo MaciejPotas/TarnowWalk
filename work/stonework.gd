@@ -18,6 +18,7 @@ var batch:SurfaceTool
 var basis=PALACE
 var glow:StandardMaterial3D
 var sash:ShaderMaterial
+var storefront:MeshInstance3D
 var phone:MeshInstance3D
 var phone_sign:StandardMaterial3D
 var original_sign:Material
@@ -108,13 +109,12 @@ func setup(world):
  palace_stacks()
  basis=TARGOWA
  targowa()
- phone_front()
  batch.commit(mesh)
  basis=PALACE
- begin(finish(.47,.21))
+ var fittings=finish(.47,.21)
+ begin(fittings)
  joinery()
  palace_coping()
- phone_fittings()
  # Both 12-sided street bins taper from 23 to 16 cm. Rims, stand-offs
  # and vertical iron ribs share the metal draw call with the door fittings.
  for foot in [Vector3(15.194,.565,-9.937),Vector3(17.162,.483,-5.751)]:
@@ -150,7 +150,22 @@ func setup(world):
  window_light(18.49,2.938,1.013,.598,-.093)
  window_light(15.255,2.837,.585,.623,-.136)
  batch.commit(mesh)
+ # Each instance has its own local light list. Merging this distant
+ # shop into the palace AABB changes which nearby lights reach the stone.
+ var shop_mesh=ArrayMesh.new()
+ begin(masonry)
+ phone_front()
+ batch.commit(shop_mesh)
+ begin(fittings)
+ phone_fittings()
+ batch.commit(shop_mesh)
  batch=null
+ storefront=MeshInstance3D.new()
+ storefront.name="TW_Phone_Front"
+ storefront.mesh=shop_mesh
+ storefront.hide()
+ world.get_node("K63").add_child(storefront)
+ basis=PALACE
  detail=MeshInstance3D.new()
  detail.name="TW_Sobieski_Stonework"
  detail.mesh=mesh
@@ -159,6 +174,7 @@ func setup(world):
 
 func enable(active:bool):
  if detail:detail.visible=active
+ if storefront:storefront.visible=active
  if phone_sign:
   var current=phone.get_surface_override_material(8)
   if active and current!=phone_sign:

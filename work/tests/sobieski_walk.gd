@@ -33,6 +33,11 @@ func run():
  check(detail.coach.detail.visible and detail.coach.detail.mesh.get_surface_count()==1,"Single batch for brass and surrounds")
  check(detail.banks.details.visible and detail.banks.details.mesh.get_surface_count()==2,"Two batches for snowbanks and planters")
  check(detail.coach.surfaces.all(func(s):return detail.coach.tram.get_active_material(s[0])==s[2]),"Coach overrides active")
+ var edging=detail.coach.paving
+ var shadow=detail.coach.border
+ check(edging.get_active_material(2)==shadow and shadow.shader.get_shader_uniform_list().size()==3,"Limestone tread shadow bound")
+ var rail_shader=detail.coach.tram.get_active_material(0)
+ check(rail_shader is ShaderMaterial and rail_shader.get_shader_parameter("layer")==11.,"Steel tread shares the coach lighting")
  var glazing=detail.coach.tram.get_active_material(4)
  check(glazing.shader.get_shader_uniform_list().size()==2,"Glazing shader compiled")
  check(glazing.get_shader_parameter("square_view")!=null and glazing.get_shader_parameter("square_view")==a.window_mat.get_shader_parameter("square_view"),"Tram shares the facade reflection map")
@@ -127,9 +132,15 @@ func run():
  check(front.hotel.get_active_material(21)==front.masked,"W1 side has no photographed lamps")
  check(front.hotel.get_active_material(20)==front.masked,"W1 photo replaced with geometry")
  check(detail.seats.detail.is_visible_in_tree() and detail.seats.snow.is_visible_in_tree(),"Bench frames with snow")
+ var front_detail=detail.stonework.storefront
+ check(front_detail.visible and front_detail.mesh.get_surface_count()==2,"Phone detail uses its own light list")
+ check(front_detail.get_aabb().size.z<2. and detail.stonework.detail.get_aabb().position.z> -33.,"Shop stays outside palace bounds")
  var saved=detail.fields.duplicate()
  press(a,KEY_F9)
  check(is_equal_approx(a.sun.shadow_opacity,a.day_shadow_strength),"Restore directional shadow when leaving the detail profile")
+ check(edging.get_surface_override_material(2)==detail.coach.border_before,"F9 restores paving border")
+ check(not front_detail.visible,"F9 hides the detached phone mesh")
+ check(tram.get_active_material(0)==detail.coach.imported.surface_get_material(0),"F9 restores the original rail")
  check(front.room_node.mesh==front.rooms_old,"F9 restores W1 room depths")
  check(rims.position==Vector3.ZERO,"Restore snow and planter together")
  check(front.hotel.get_surface_override_material(19)==front.attic_saved and front.hotel.get_surface_override_material(24)==front.ashlar_saved,"F9 restores W1 upper storeys")
@@ -146,6 +157,8 @@ func run():
  check(rims.position.length()>1.79,"Reopening the detailed profile restores snow alignment")
  check(front.detail.visible and front.hotel.get_active_material(20)==front.masked,"F9 reopens W1")
  check(shop_front.get_active_material(8)==shop_sign,"F9 reuses E2C1 sign")
+ check(edging.get_active_material(2)==shadow,"F9 restores underfloor shadow")
+ check(tram.get_active_material(0)==rail_shader,"F9 reuses the steel rail material")
  check(detail.enabled and detail.fields==saved and detail.banks.details.visible,"F9 restores details without allocation")
  var before=walker.global_position
  Input.action_press("forward")

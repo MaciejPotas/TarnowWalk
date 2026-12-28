@@ -40,8 +40,8 @@ void fragment(){
     vec3 base=texture(plaster,UV).rgb;
     float soil=texture(plaster,vec2(u*.53,y*.146)).r;
     float age=.38*(soil-(OUTPUT_IS_SRGB?.81:.61));
-    float eave=exp(-max(0.,12.-y)*2.65);
-    float band=exp(-abs(y-(a<b?6.72:4.89))*4.1);
+    float eave=exp(-max(0.,10.65-y)*2.65);
+    float band=exp(-abs(y-(a<b?6.72:4.26))*4.1);
     float damp=1.-smoothstep(2.,3.59+age,y);
     vec3 tint=upper?vec3(.994,.777,.692):vec3(1.,.844,.825);
     if(!OUTPUT_IS_SRGB)tint*=tint;
@@ -54,11 +54,19 @@ void fragment(){
 var source:MeshInstance3D
 var layers=[]
 
-func setup(world):
+func setup(world,room=null):
  if is_instance_valid(detail):return
  source=world.get_node_or_null("City/Katedralna 4 D88B")
  if not source or source.mesh.get_surface_count()!=35:return
  if source.mesh.surface_get_material(9).resource_name!="sign62 efes":return
+ if not room:return
+ windows=room.find_child("Katedralna 4 D88B",true,false)
+ if not windows:return
+ shell=source.mesh
+ rooms=windows.mesh
+ fitted=fit_mesh(source,false)
+ adjusted=fit_mesh(windows,true)
+ fit_entry_collision(world)
  var shader=Shader.new()
  shader.code=STUCCO
  for i in [0,11]:
@@ -80,6 +88,7 @@ func setup(world):
  basis=SHORT
  arches()
  window_heads()
+ entrance()
  basis=LONG
  square_wing()
  batch.commit(mesh)
@@ -100,6 +109,11 @@ func setup(world):
 
 func enable(active:bool):
  if not is_instance_valid(detail):return
+ if cut and is_instance_valid(barrier):
+  var shape=cut if active else whole
+  if barrier.shape!=shape:barrier.shape=shape
+ swap_mesh(source,fitted if active else shell)
+ swap_mesh(windows,adjusted if active else rooms)
  detail.visible=active
  for layer in layers:
   var current=source.get_surface_override_material(layer[0])
@@ -146,14 +160,18 @@ func arches():
  tile(3.139,11.977,6.28,.089,-.007,.268,.012,MORTAR)
 
 func window_heads():
- for x in [1.318,2.888,4.144,5.462]:
-  tile(x,11.408,1.185,.118,-.009,.231,.016,IVORY)
-  tile(x,11.481,1.211,.045,.009,.265,.008,MORTAR)
+ for x in NEW_AXIS:
+  if x!=NEW_AXIS[2]:
+   var group=x==NEW_AXIS[1]
+   var center=3.206 if group else x
+   var w=2.363 if group else 1.185
+   tile(center,11.408,w,.118,-.009,.231,.016,IVORY)
+   tile(center,11.481,w+.026,.045,.009,.265,.008,MORTAR)
   tile(x,7.32,1.109,.089,-.009,.191,.011,IVORY)
   for s in [-1.,1.]:
    tile(x+.524*s,7.565,.081,.372,-.013,.216,.009,IVORY)
  # Raised salmon-coloured piers follow the free spaces between frames.
- for row in [[.355,.575],[2.104,.346]]:
+ for row in [[.252,.362],[1.857,.291],[4.555,.29],[6.06,.271]]:
   pier(row[0],row[1],7.177)
 
 func pier(x,w,low):
@@ -196,6 +214,7 @@ func roundel(x,y,r,z,tint):
   batch.set_color(tint)
   for q in [p,p+a,p+b]:
    batch.set_uv(Vector2(q.x,q.y))
+   q.y=floor_y(q.y,basis==SHORT)
    batch.add_vertex(basis*q)
 
 func signs():
@@ -229,3 +248,209 @@ func signs():
  for k in 6:
   tile(x,y+.13-.048*k,.211-.017*k,.046,.191,.211,.005,TRIM if k%2==0 else OXIDE)
  tile(x,y-.162,.196,.016,.195,.214,.003,LED)
+
+# Coordinate changes are applied to the two coincident source meshes:
+# static masonry/joinery and the addressable room surfaces. Preserve all
+# original surfaces, indices, room IDs, UVs and independent lighting.
+const DOOR_X=3.2019
+const RECESS=.924
+const OLD_AXIS=[1.318,2.888,4.144,5.462]
+const NEW_AXIS=[1.097,2.617,3.795,5.315]
+const OLD_SIDE=[2.626,4.746,5.185,5.678,7.927,8.606,9.248,11.497,12.036]
+const NEW_SIDE=[2.626,4.136,4.493,5.012,6.712,7.108,7.62,9.825,10.686]
+var shell:Mesh
+var fitted:Mesh
+var windows:MeshInstance3D
+var rooms:Mesh
+var adjusted:Mesh
+var moved_panes=0
+
+func floor_y(y:float,short:bool)->float:
+ if y>=12.035:return y-1.35
+ if short:
+  if y<7.16:return y
+  if y<=7.823:return remap(y,7.16,7.823,7.16,7.62)
+  if y<11.175:return remap(y,7.823,11.175,7.62,9.825)
+  return y-1.35
+ if y<=2.626:return y
+ for i in range(1,OLD_SIDE.size()):
+  if y<OLD_SIDE[i]:
+   return remap(y,OLD_SIDE[i-1],OLD_SIDE[i],NEW_SIDE[i-1],NEW_SIDE[i])
+ return y-1.35
+
+func move_point(p:Vector3,surface:int)->Vector3:
+ var a=SHORT.basis.transposed()*(p-CORNER)
+ var b=LONG.basis.transposed()*(p-CORNER)
+ var upper=p.y>7.16 and p.y<12.035
+ # The back edges of the entrance cornice lie within the side wall's
+ # tolerance at the shared corner. Keep its three courses horizontal.
+ if surface==1 and absf(a.x)<.004 and p.y>6.70 and p.y<7.04:
+  return p
+ # Surface 11 has full-height piers. Their corner vertices lie at the
+ # floor and roof lines, outside the shorter lintel and sill interval.
+ var pier_vertex=surface==11 and absf(a.z)<.004 and p.y>=6.86 and p.y<12.20
+ if (upper or pier_vertex) and a.x>.688 and a.x<6.082 and a.z>-.37 and a.z<.25:
+  var id=0
+  for i in range(1,4):
+   if absf(a.x-OLD_AXIS[i])<absf(a.x-OLD_AXIS[id]):id=i
+  p+=SHORT.basis.x*(NEW_AXIS[id]-OLD_AXIS[id])
+  p.y=floor_y(p.y,true)
+  return p
+ # Lower both cornices, also taking down their shared roof vertices.
+ if p.y>12.035 and p.y<12.4 and a.x>-.92 and a.x<6.56 and a.z> -12. and a.z<.48:
+  p.y-=1.35
+  return p
+ if a.x>.566 and a.x<5.844 and a.z>-.546 and a.z<.082 and p.y>2.086 and p.y<5.906:
+  var door=absf(a.x-DOOR_X)<.68
+  if surface==1 and door and a.z<-.40:
+   # Extend the actual limestone returns and the vault all the way
+   # behind the door, keeping their outer edge flush with the plaster.
+   return p-SHORT.basis.z*RECESS
+  if surface in [-1,2,3,4,5,6,7,8]:
+   if door:p-=SHORT.basis.z*RECESS
+   var sill=2.617 if door else 2.824
+   if p.y<5.26:p.y=remap(p.y,2.110754,5.260714,sill,5.260714)
+   if surface==7:
+    # Brass grip on the active leaf, small stops on the flanking sills.
+    if door:
+     p+=SHORT.basis.x*.17
+     p.y+=.19
+    else:p.y=2.86+.057*(p.y-3.54)
+   return p
+ # The plinth on the long wall has low basement windows. Keep the
+ # narrow doorway at its original threshold, with 2.08 m clear height.
+ if -b.x>-.016 and -b.x<11.744 and b.z>-.624 and b.z<.37 and p.y<12.035:
+  if absf(b.x)<.03 and absf(p.y-6.866)<.01:return p
+  p.y=floor_y(p.y,false)
+ return p
+
+func fit_mesh(node:MeshInstance3D,room:bool)->ArrayMesh:
+ var old=node.mesh
+ var replacement=ArrayMesh.new()
+ var transform=node.global_transform
+ var inv=transform.affine_inverse()
+ for i in old.get_surface_count():
+  var data=old.surface_get_arrays(i)
+  if i<=14 or i==23 or room:
+   var vertices=data[Mesh.ARRAY_VERTEX]
+   for j in vertices.size():
+    var p=transform*vertices[j]
+    var q=move_point(p,-1 if room else i)
+    if p==q:continue
+    vertices[j]=inv*q
+    if room:moved_panes+=1
+   data[Mesh.ARRAY_VERTEX]=vertices
+  replacement.add_surface_from_arrays(old.surface_get_primitive_type(i),data)
+  replacement.surface_set_material(i,old.surface_get_material(i))
+  replacement.surface_set_name(i,old.surface_get_name(i))
+ return replacement
+
+func swap_mesh(node:MeshInstance3D,target:Mesh):
+ if node.mesh==target:return
+ var saved=[]
+ for i in node.mesh.get_surface_count():saved.append(node.get_surface_override_material(i))
+ node.mesh=target
+ for i in saved.size():node.set_surface_override_material(i,saved[i])
+
+# Apply the same height correction to the profiled plaster details.
+func quad(a:Vector3,b:Vector3,c:Vector3,d:Vector3,tint:Color):
+ var short=basis==SHORT
+ a.y=floor_y(a.y,short)
+ b.y=floor_y(b.y,short)
+ c.y=floor_y(c.y,short)
+ d.y=floor_y(d.y,short)
+ super.quad(a,b,c,d,tint)
+
+func entrance():
+ basis=SHORT
+ # Four stone treads, entirely inside the original building line apart
+ # from the first nosing. No new obstacle in the public walking path.
+ for j in 4:
+  var top=2.113+.168*j
+  var nose=.074-.268*j
+  var back=nose-(.391 if j==3 else .279)
+  tile(DOOR_X,top-.123,1.116,.229,back,nose,.006,PLINTH*.78)
+  tile(DOOR_X,top-.018,1.116,.036,back-.008,nose+.019,.006,IVORY*.77)
+  for k in 2:
+   tile(DOOR_X,top-.051-.044*k,1.069,.012,nose-.006,nose+.006,.003,MORTAR)
+ for side in [-1.,1.]:
+  tile(DOOR_X+side*.499,3.922,.097,2.637,-1.152,-.997,.013,OAK)
+  tile(DOOR_X+side*.452,3.929,.015,2.592,-1.037,-.985,.004,TRIM)
+  var x=DOOR_X+side*.236
+  tile(x,2.988,.446,.754,-1.126,-1.012,.012,OAK)
+  tile(x,2.983,.389,.639,-1.032,-.999,.015,OXIDE*.49)
+  tile(x,2.983,.342,.572,-1.002,-.982,.013,OAK)
+  tile(x,3.345,.455,.047,-1.039,-.981,.008,TRIM)
+ tile(DOOR_X,2.695,.982,.123,-1.01,-.967,.006,MORTAR)
+ tile(DOOR_X,3.93,.061,2.61,-1.091,-.995,.008,OAK)
+ tile(DOOR_X,4.916,1.025,.087,-1.123,-.98,.011,OAK)
+ tile(DOOR_X,4.878,1.006,.016,-1.012,-.975,.004,TRIM)
+ # Bronze pull on the right-hand stile, with a pair of projecting
+ # bosses and a lock below. The glazing remains visible between them.
+ for y in [3.515,3.848]:
+  tile(DOOR_X-.131,y,.083,.061,-1.111,-.914,.011,TRIM)
+  roundel(DOOR_X-.131,y,.034,-.91,LED)
+ tile(DOOR_X-.131,3.682,.041,.354,-.973,-.895,.011,TRIM)
+ roundel(DOOR_X-.131,3.43,.032,-.982,TRIM)
+ for x in [1.224,5.18]:
+  tile(x,2.475,1.104,.724,-.265,-.04,.012,PLINTH)
+  tile(x,2.475,.989,.581,-.063,-.022,.013,MORTAR)
+  tile(x,2.475,.938,.537,-.026,-.011,.005,PLINTH)
+  tile(x,2.814,1.14,.075,-.188,.079,.011,IVORY)
+  tile(x,3.61,1.074,.042,-.16,-.075,.006,OAK)
+  tile(x,3.582,1.064,.015,-.085,-.067,.003,TRIM)
+
+# Only the shop threshold is accessible. Keep all other wall triangles
+# in source order and close the recess at the inset oak and glass leaf.
+const PORTAL=preload("res://k63/portals.gd")
+var barrier:CollisionShape3D
+var whole:ConcavePolygonShape3D
+var cut:ConcavePolygonShape3D
+
+func fit_entry_collision(world):
+ barrier=world.get_node_or_null("City/District walls/CollisionShape3D")
+ if not barrier or not barrier.shape is ConcavePolygonShape3D:return
+ whole=barrier.shape
+ var faces=whole.get_faces()
+ var result=PackedVector3Array()
+ var local=SHORT.affine_inverse()*barrier.global_transform
+ var tr=local.affine_inverse()
+ var l=DOOR_X-.54
+ var r=DOOR_X+.54
+ var count=0
+ for k in range(0,faces.size(),3):
+  var a=local*faces[k]
+  var b=local*faces[k+1]
+  var c=local*faces[k+2]
+  if maxf(absf(a.z),maxf(absf(b.z),absf(c.z)))<.009 and minf(a.x,minf(b.x,c.x))<r and maxf(a.x,maxf(b.x,c.x))>l and minf(a.y,minf(b.y,c.y))<5.24:
+   count+=1
+   var poly=[a,b,c]
+   PORTAL.emit(result,PORTAL.part(poly,0,l,true),tr)
+   PORTAL.emit(result,PORTAL.part(poly,0,r,false),tr)
+   var middle=PORTAL.part(PORTAL.part(poly,0,l,false),0,r,true)
+   PORTAL.emit(result,PORTAL.part(middle,1,5.24,false),tr)
+  else:
+   result.append(faces[k])
+   result.append(faces[k+1])
+   result.append(faces[k+2])
+ if count!=2:
+  push_error("Unexpected Katedralna threshold, preserving original collision")
+  return
+ var back=-1.008
+ var rear=Vector3(l,1.51,back)
+ var h=Vector3.UP*3.73
+ var w=Vector3.RIGHT*(r-l)
+ var face=Vector3.BACK*(-back+.001)
+ PORTAL.emit(result,[rear,rear+w,rear+w+h,rear+h],tr)
+ PORTAL.emit(result,[rear,rear+h,rear+h+face,rear+face],tr)
+ PORTAL.emit(result,[rear+w,rear+w+face,rear+w+face+h,rear+w+h],tr)
+ PORTAL.emit(result,[rear+h,rear+w+h,rear+w+h+face,rear+h+face],tr)
+ # Smooth, shallow collision follows the nosings for the player's
+ # capsule. The lip meets the inclined paving below its surface.
+ var toe=Vector3(l,1.854,.44)
+ var landing=Vector3(l,2.617,-.73)
+ var sill=Vector3(l,2.617,back)
+ PORTAL.emit(result,[toe,toe+w,landing+w,landing],tr)
+ PORTAL.emit(result,[landing,landing+w,sill+w,sill],tr)
+ cut=whole.duplicate()
+ cut.set_faces(result)

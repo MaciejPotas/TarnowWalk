@@ -16,6 +16,7 @@ func run():
  await a.study.launch_walk(a)
  var bank="--hotel-walk" in OS.get_cmdline_user_args()
  if bank:a.study.bank_start(a)
+ var clear_air="--no-flakes" in OS.get_cmdline_user_args()
  var stabilize="--stability" in OS.get_cmdline_user_args()
  if a.stability!=stabilize:a.toggle_stability()
  for i in 24:await physics_frame
@@ -31,6 +32,11 @@ func run():
   a.study.route_input(walker,i,bank)
   await physics_frame
   if i%interval:continue
+  # Keep the deposited snow and the weather lighting identical.
+  # Only the particle pass is excluded from this controlled walk.
+  if clear_air:
+   a.flakes.emitting=false
+   a.flakes.hide()
   var start=Time.get_ticks_usec()
   RenderingServer.force_draw(false,interval/60.)
   var frame=root.get_texture().get_image()

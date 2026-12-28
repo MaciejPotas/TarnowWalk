@@ -14,7 +14,7 @@ def build(src,out):
  version=re.search(r'^const BUILD_ID="([0-9A-Za-z.\-]+)"$',(ROOT/'study.gd').read_text(),re.M)[1]
  new={'citylife/atmosphere.gd':(ROOT/'atmosphere.gd').read_bytes(),
       'override.cfg':f'[application]\nconfig/version="{version}"\n'.encode()}
- for key in ["snow","flakes","sash","interior","carpaint","mist","sobieski_stone","facade","coach","glazing","residential","wet"]:new["citylife/"+key+".gdshader"]=(ROOT/(key+".gdshader")).read_bytes()
+ for key in ["snow","flakes","sash","interior","carpaint","mist","sobieski_stone","facade","coach","glazing","residential","wet","limestone"]:new["citylife/"+key+".gdshader"]=(ROOT/(key+".gdshader")).read_bytes()
  # The close-up snow materials receive real shadows on the square.
  new["citylife/snow_local.gdshader"]=new["citylife/snow.gdshader"].replace(b", shadows_disabled",b"")
  for key in ["photo_survey.gd","photo_walk.gd","photo_benchmark.gd"]:

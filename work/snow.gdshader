@@ -81,6 +81,10 @@ float drift(vec2 p){
     return mix(mix(grain(i),grain(i+vec2(1.,0.)),f.x),
         mix(grain(i+vec2(0.,1.)),grain(i+vec2(1.)),f.x),f.y);
 }
+float ground_segment(vec2 p,vec2 a,vec2 b){
+    vec2 d=b-a;
+    return length(p-a-d*clamp(dot(p-a,d)/dot(d,d),0.,1.));
+}
 void fragment(){
     float h=texture(shelter,(wp.xz+vec2(180.,250.))/vec2(512.,384.)).r*80.-10.;
     vec2 q=tram_frame(wp.xz);
@@ -97,7 +101,15 @@ void fragment(){
                       dot(palace_offset,vec2(-.418674,-.908136)));
     bool frontage=walkway && relief_pass && wall_uv.x>.04 && wall_uv.x<37.94 &&
         wall_uv.y>-.11 && wall_uv.y<1.46;
-    if(wn.y<.40 || (!frontage && !apron && !rear_slab && legacy_shelter && wp.x> -179. && h>wp.y+1.6))discard;
+    // A shelter texel is 50 cm wide. At Katedralna 4, cut the snow
+    // against the measured foot of the walls rather than the pixel grid.
+    float corner_gap=2.;
+    if(relief_pass && walkway && abs(wp.x-62.)<5. && abs(wp.z+36.)<6.){
+        vec2 elbow=vec2(65.16,-34.87);
+        corner_gap=min(ground_segment(wp.xz,vec2(59.455,-32.258),elbow),
+                       ground_segment(wp.xz,elbow,vec2(63.09,-40.56)));
+    }
+    if(wn.y<.40 || (!frontage && corner_gap>.69 && !apron && !rear_slab && legacy_shelter && wp.x> -179. && h>wp.y+1.6))discard;
     // The stones share a material with their mortar. Only draw snow
     // once, on the continuous receiving surface.
     if(rail_only && UV2.x>.01)discard;
@@ -230,6 +242,20 @@ void fragment(){
         vec2 edge_dist=min(plane,1.-plane);
         float mask=smoothstep(.0,.055,min(edge_dist.x,edge_dist.y));
         mask*=1.-smoothstep(.2,.8,abs(wp.y-.10-dot(p,vec2(.014596,-.026497))));
+        // The visibility atlas ends at x=0, x=50 and z=-32. Keep its
+        // lighting and contact mask, but carry the same snow material
+        // down the three streets, fading over metres along their axes.
+        float coat=mask;
+        float east=0.;
+        if(!rail_only && !windrow && wn.y>.94 &&
+           abs(wp.y-.055-dot(p,vec2(.014596,-.026497)))<.072){
+            float west=ground_segment(p,vec2(4.,-7.),vec2(-18.,7.));
+            float walowa=ground_segment(p,vec2(43.,-25.),vec2(65.,-36.));
+            float targowa=ground_segment(p,vec2(54.,-24.),vec2(68.,4.));
+            float wind_edge=2.1*(broad-.5);
+            east=1.-smoothstep(9.,18.,min(walowa,targowa)+wind_edge);
+            coat=max(coat,max(east,1.-smoothstep(9.,18.,west+wind_edge)));
+        }
         vec4 baked_snow=texture(visibility_map,plane);
         vec2 shadow=baked_snow.rg;
         float packed_lane=baked_snow.b;
@@ -261,14 +287,18 @@ void fragment(){
         vec3 dp=dFdx(wp),dq=dFdy(wp);
         vec3 slope=dFdx(micro_height)*cross(dq,n)+dFdy(micro_height)*cross(n,dp);
         vec3 detail=mat3(VIEW_MATRIX)*slope/max(.000001,length(cross(dp,dq)));
-        NORMAL=normalize(NORMAL-mask*clamp(detail,vec3(-.43),vec3(.43)));
+        NORMAL=normalize(NORMAL-coat*clamp(detail,vec3(-.43),vec3(.43)));
         vec3 sky=mat3(VIEW_MATRIX)*normalize(vec3(-.54,.72,.44));
         float sky_dot=dot(NORMAL,sky);
         clean*=clamp(1.+.42*(sky_dot-.72),.69,1.15);
-        ALBEDO=mix(ALBEDO,clean,mask);
+        ALBEDO=mix(ALBEDO,clean,coat);
         ALBEDO*=vec3(1.)-vec3(.84,.79,.71)*shade;
         if(square_detail){
-            ALPHA=mix(ALPHA,clamp(.40+cover*.91-.26*slush-.14*pressure,.05,.996)*spread,mask);
+            ALPHA=mix(ALPHA,clamp(.40+cover*.91-.26*slush-.14*pressure,.05,.996)*spread,coat);
+        }else if(east>.0 && p.x>41.){
+            // Continuous cover crosses the asphalt/setts join. Preserve
+            // weather and relief, without exposing a dark polygon edge.
+            ALPHA=mix(ALPHA,max(ALPHA,min(.955,cover*1.36+.012)),east*smoothstep(41.,51.,p.x));
         }
         // Diffuse fill from the evening sky, attenuated at contact points.
         // The circular brick tree pit is flush with the sloped square.
@@ -277,7 +307,7 @@ void fragment(){
         float canopy=1.-smoothstep(.54,2.52,roots);
         ALBEDO*=1.-mask*(.46*soil+.105*canopy);
         float open_sky=(1.-max(shade,.87*contact))*(1.-.56*soil-.12*canopy);
-        EMISSION+=vec3(.135,.142,.156)*clean*mask*dusk_shadow*open_sky;
+        EMISSION+=vec3(.135,.142,.156)*clean*coat*dusk_shadow*open_sky;
         // Partly thawed grit and hollows along the two measured kerbs
         // on the palace side of the road. Fade out at the crossings.
         if(q.y>1.92 && q.y<8.93 && q.x> -29. && q.x<20.){
@@ -304,8 +334,8 @@ void fragment(){
             float pool=exp(-.23*dot(lamp,lamp))*(1.-shadow.g);
             EMISSION+=vec3(.131,.073,.028)*pool*mask*dusk_shadow*grain_light;
         }
-        ROUGHNESS=mix(ROUGHNESS,clamp(.84+.19*chalk-.075*mash-.22*pressure-.34*slush,.29,.97),mask);
-        SPECULAR=mix(SPECULAR,.24+.11*pressure+.19*slush,mask);
+        ROUGHNESS=mix(ROUGHNESS,clamp(.84+.19*chalk-.075*mash-.22*pressure-.34*slush,.29,.97),coat);
+        SPECULAR=mix(SPECULAR,.24+.11*pressure+.19*slush,coat);
     }
     if(relief_pass && square_detail){
         // Nearest bench straddles the stone edging. Continue its occlusion
@@ -359,7 +389,16 @@ void fragment(){
         float width=.095+.057*(ridge-.5)+.058*crust;
         float blur=clamp(pixel*.58,.011,.26);
         float tyre=1.-smoothstep(width-blur,width+.046+blur,min(rut,fork));
-        float track=road*corridor*tyre*(1.-smoothstep(.18,.63,pixel))*(.77+.22*crust);
+        // The Targowa lane crosses both the original setts and the
+        // asphalt cap. Do not restart the ruts at the mesh boundary.
+        vec2 lane=p-vec2(54.34,-24.39);
+        float along=dot(lane,vec2(.473,.881));
+        float across=dot(lane,vec2(.881,-.473))+.061*sin(along*.79);
+        float tarmac=1.-smoothstep(.002,.006,abs(datum-.035));
+        float length_gate=smoothstep(-1.,2.,along)*(1.-smoothstep(25.,31.,along));
+        float tread=1.-smoothstep(width-blur,width+.046+blur,abs(abs(across)-.77));
+        float track=max(road*corridor*tyre,max(road,tarmac)*length_gate*tread);
+        track*=(1.-smoothstep(.18,.63,pixel))*(.77+.22*crust);
         ALBEDO*=1.-.33*track;
         ALPHA*=1.-.49*track;
         ROUGHNESS=mix(ROUGHNESS,.32,track);
@@ -380,6 +419,13 @@ void fragment(){
         float shade=max(.78*max(lamp,base),.41*bin_cast);
         ALBEDO*=1.-max(.49*wall,shade);
         ROUGHNESS=mix(ROUGHNESS,.76,shade);
+    }
+    if(corner_gap<.69){
+        float thaw=1.-smoothstep(.055,.585,corner_gap+.09*crust+.072*(ridge-.5));
+        ALBEDO*=1.-.33*thaw;
+        EMISSION*=1.-.48*thaw;
+        ALPHA*=1.-.32*thaw;
+        ROUGHNESS=mix(ROUGHNESS,.57,thaw);
     }
     if(frontage){
         // Damp thaw line beneath each reveal. Fade into the dry film

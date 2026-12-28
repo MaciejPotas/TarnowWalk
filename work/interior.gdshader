@@ -648,7 +648,7 @@ void fragment(){
         (address.y==5 && address.x>=96 && address.x<=101);
     bool phones=address.y==4 && address.x>=51 && address.x<=53;
     bool corner=batorego || phones ||
-        (address.y==1 && address.x>=199 && address.x<=216) ||
+        (address.y==1 && address.x>=196 && address.x<=216) ||
         (address.y==2 && address.x>=124 && address.x<=127);
     bool detailed=photographic && plaza_detail && blue_hour>.001 && (palace || targowa || (winter_glass && (hotel || lodging || corner)));
     bool storefront=hotel || corner || (palace ? address.x<=39 : address.x>=187);
@@ -691,7 +691,7 @@ void fragment(){
 
     if(display_room && !batorego && !phones){
         float wall_hit=hit;
-        shop_room(ro,rd,float(address.x),aspect,max(footprint.x,footprint.y),(targowa && address.x==189) || (hotel && (address.x==177 || address.x==179 || address.x==181)),hit,n,tint);
+        shop_room(ro,rd,float(address.x),aspect,max(footprint.x,footprint.y),(address.y==1 && address.x==197) || (targowa && address.x==189) || (hotel && (address.x==177 || address.x==179 || address.x==181)),hit,n,tint);
         solid=hit<wall_hit;
     }
     float active_room=1.-step(density,rank);

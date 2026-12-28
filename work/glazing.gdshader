@@ -127,11 +127,18 @@ void fragment(){
     float palace=smoothstep(.08,.28,slope)*smoothstep(-.37,.37,min(gaps.x,gaps.y));
     vec2 grid=(hit-vec2(1.18,1.))/vec2(2.94,3.8);
     vec2 cut=abs(fract(grid)-.5);
-    float opening=(1.-smoothstep(.172,.307,cut.x))*(1.-smoothstep(.205,.346,cut.y));
     float lit=smoothstep(.57,.84,mist(floor(grid)*3.147));
     vec3 stone=vec3(.081,.095,.13);
     vec3 rooms=vec3(.016,.033,.052)+vec3(.40,.174,.059)*evening*lit;
-    scene=mix(scene,mix(stone,rooms,opening),palace);
+    // A recessed frame, stone sill and glazing bars in the palace
+    // reflection. Filter in the reflected plane, especially at the ends.
+    vec2 spread=clamp(.65*fwidth(grid),vec2(.002),vec2(.18));
+    vec2 jamb=1.-smoothstep(vec2(.211,.241)-spread,vec2(.211,.241)+spread,cut);
+    float mullion=1.-smoothstep(.007-spread.x,.007+spread.x,cut.x);
+    float sill=1.-smoothstep(.017-spread.y,.017+spread.y,abs(cut.y-.261));
+    vec3 lintel=stone*(1.+.62*sill*(1.-smoothstep(.23,.29,cut.x)));
+    vec3 recess=mix(rooms,stone*.51,mullion);
+    scene=mix(scene,mix(lintel,recess,jamb.x*jamb.y),palace);
     // An imported transform can reverse winding. Identify the outward
     // side geometrically, including all four chamfers.
     float exterior=step(0.,-dot(view_dir,N)*dot(p,N.xz));
@@ -171,5 +178,9 @@ void fragment(){
         EMISSION+=vec3(1.,.584,.218)*evening*beam;
     }
     float coverage=.277+.182*condensation+.39*grazing+.032*evening+.029*wet;
-    ALPHA=mix(.073+.06*condensation,clamp(coverage,.21,.69),exterior);
+    // Overlapping glass panes attenuate transmitted light. At a steep
+    // angle the room is partly screened by the reflected near facade.
+    float returns=palace*evening*(.117+.103*(1.-face));
+    float inner=.128+.081*condensation+.08*grazing;
+    ALPHA=mix(inner,clamp(coverage+returns,.21,.72),exterior);
 }

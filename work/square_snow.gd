@@ -30,7 +30,16 @@ func setup(coating:ShaderMaterial):
   layer.set_shader_parameter("prints",ground.get_shader_parameter("prints"))
 
 func bind_square(world,paving):
- for entry in [[paving,0,flags],[world.get_node("City/Street stonework"),1,walkway]]:
+ var street=world.get_node("City/Street stonework")
+ var targets=[[paving,0,flags],[street,1,walkway]]
+ # Fourteen asphalt triangles sit 24 mm above the setts, hiding the
+ # regular 11 mm snow pass. Reuse that pass on the exposed surface.
+ for i in street.mesh.get_surface_count():
+  var mat=street.mesh.surface_get_material(i)
+  if mat and mat.resource_name=="Targowa asphalt":
+   targets.append([street,i,ground])
+   break
+ for entry in targets:
   var layer=entry[0].get_active_material(entry[1]).duplicate()
   layer.next_pass=entry[2]
   surfaces.append([entry[0],entry[1],null,layer])
