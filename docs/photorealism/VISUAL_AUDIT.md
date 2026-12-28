@@ -120,3 +120,9 @@ W 30 w dziewięciu kolejnych punktach od (20,521) do (100,505) różnica między
 Porównanie z P w 960 × 540. W 10 pod kątem na obszarze x=792..818, y=357..421 mediana Y′ spadła ze 189 do 91, odchylenie wzrosło z 22 do 47. W 01 pierwsza witryna pałacu zachowuje medianę 105 wobec 104 w P. Słaby kontrast cieni i powtarzalność pozostają widoczne na kolejnych szybach. W 15 nad bramą przy x=108, y=203 i 204 wartości 28/113 zastąpiono 37/37. W 33 przy x=327, y=472 i 473 dawny uskok 125/47 wynosi teraz 49/46. Dalsza krawędź sklepu w 76 i śnieg obok Efesu w 89 nadal wymagają osobnego dopasowania.
 
 W górnej lewej części 01 mediana RGB zmieniła się z 94/117/164 na 91/116/160, we wzorcu 81/109/150 przy tym samym znormalizowanym wycinku. Po prawej niebo jest zbyt jasne. W 22 w strefie y=180..399 liczba pikseli jaśniejszych od 01 o ponad 95 poziomów średniej kanałów spadła ze 160 do 25. To pomiar kontrastu na jednej klatce, ruch wymaga oddzielnej oceny. [Pełna niezależna ocena](AUDIT-64q.md).
+
+## WIP64r | 28.12.2026
+
+Kadry 76, 89 i 91 potwierdzają usunięcie ostrych trójkątów przy ścianach. W 88-91 widać odrębne stoliki i blat, lecz słabszy odblask na szybie. W 01 obszar do y=364 nie zmienił się. Na trasie Batorego wszystkie 19 obrazów jest identycznych z Q. Zwiększenie ilości śniegu na różach uwydatniło kanciaste krawędzie. W 92 w wycinku 380,100 do 730,250 przy Y′ powyżej 150 liczba pikseli wzrosła z 3376 do 6240. To nadal wymaga pracy nad krzywizną i oświetleniem. W 30 widoczny drobny odsłonięty fragment obrzeża. [Pełna niezależna ocena](AUDIT-64r.md).
+
+W 94-96 i 104-105 sprawdzono wysokość półkoli w bramach po obu stronach pałacu. W 97-99 przez szybę drugiego gabinetu widać dużą jasną płaszczyznę. W 100-103 sklep ma płaskie ekrany, pustą ścianę i uchwyt wizualnie oderwany od drzwi. Te dodatkowe ujęcia są bazą następnego porównania.

@@ -1,3 +1,11 @@
+# Po WIP64r
+
+- P1. Oba boczne wjazdy w 11, 15, 16, 83-84, 94-96, 104-105 mają półkola zamiast odcinkowych łuków. Porównać wysokość do szerokości otworu i sprawdzić szczeliny, usytuowanie tablicy i połączenia przy gruncie. Osobno ocenić środkowy łuk w 27 i odsunięte cienie okna w 87.
+- P1. Drugi gabinet w 15 i 97-99 oraz odblask latarni w 82. Sprawdzić głębię przy patrzeniu pod kątem i zakres jasności w 01. Urealnić wyposażenie salonu, ramę i okucia w 35, 100-103, kontrolując przełączenia F9.
+- P1. 18-20, 23, 25, 30, 92 i 93. Poprawić krawędzie śniegu, sztywność liści, drobne gałęzie i odsłonięty detal przed obrzeżem. 88-91. Uzupełnić odbicie na przeszkleniach i materiał ościeża.
+- P2. 75 i 77. Zweryfikować cień i styk schodów z gruntem z poziomu butów. 71. Zbadać prawy dolny narożnik od spodu.
+- Do wykonania odbiór Windows na obu GPU oraz dwa pozytywne odbiory wizualne. [Pozostałe problemy i weryfikacja](AUDIT-64r.md).
+
 # Po WIP64q
 
 - P1. W 76, 89 i 91 odsłonięte trójkąty płyt chodnikowych. Odwzorować załamania cokołu hotelu i długi bok Katedralnej z przejściem w Targową. Skontrolować także 33, 70 i 74-77.
