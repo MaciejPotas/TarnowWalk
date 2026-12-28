@@ -702,6 +702,112 @@ const HONEY=Color(.87,.51,.22,.46)
 const CHOCOLATE=Color(.39,.14,.08,.46)
 const TOP=2.716
 
+# A spun profile in the current carriage batch. Distances are radii
+# and heights above the foot. The radial slope also rounds the normal.
+func turned(p,section,tint,layer=TABLES,steps=16):
+ var batch:SurfaceTool=builders[layer]
+ var count=counts[layer]
+ for j in section.size():
+  var row=section[j]
+  var slope=section[mini(section.size()-1,j+1)]-section[maxi(0,j-1)]
+  for i in steps:
+   var radial=Vector3(cos(i*TAU/steps),0.,sin(i*TAU/steps))
+   batch.set_color(tint)
+   batch.set_normal((radial*slope.y-Vector3.UP*slope.x).normalized())
+   batch.add_vertex(p+radial*row.x+Vector3.UP*row.y)
+   if j>0:
+    var a=count+i
+    var b=count+(i+1)%steps
+    for v in [a-steps,b-steps,b,a-steps,b,a]:batch.add_index(v)
+  count+=steps
+ counts[layer]=count
+
+func demitasse(p,layer=TABLES):
+ var ivory=Color(.81,.698,.527,.81 if layer==TABLES else .89)
+ turned(p,[Vector2(.024,0),Vector2(.027,.009),Vector2(.036,.024),
+  Vector2(.041,.045),Vector2(.041,.062),Vector2(.037,.062),Vector2(.034,.04)],ivory,layer,12)
+ disc(p+Vector3.UP*.009,.026,.008,ivory,0.,12,layer)
+ disc(p+Vector3.UP*.041,.035,.003,Color(.36,.245,.144,.51),0.,12,layer)
+ var handle=TorusMesh.new()
+ handle.inner_radius=.009
+ handle.outer_radius=.015
+ handle.rings=10
+ handle.ring_segments=5
+ append(handle,p+Vector3(0,.039,.043),ivory,Basis(Vector3.BACK,PI*.5),layer)
+
+func syrup(p,h,r,tint):
+ var dark=Color(.181,.089,.056,.55)
+ turned(p,[Vector2(.79*r,0),Vector2(.96*r,.005),Vector2(r,.017),
+  Vector2(r,.58*h),Vector2(.96*r,.65*h),Vector2(.82*r,.70*h),
+  Vector2(.49*r,.75*h),Vector2(.38*r,.786*h),Vector2(.366*r,.944*h)],tint)
+ disc(p+Vector3.UP*(.944*h),.445*r,.011,tint,0.,14,TABLES)
+ disc(p+Vector3.UP*(.967*h),.426*r,.066*h,dark,0.,14,TABLES)
+ disc(p+Vector3.UP*(.922*h),.445*r,.003,GOLD,0.,14,TABLES)
+ # A small wax seal on the glass leaves the rim and shoulder exposed.
+ disc(p+Vector3(0.,.37*h,-r),.52*r,.003,Color(.61,.328,.109,.58),PI*.5,12,TABLES)
+ disc(p+Vector3(0.,.37*h,-r-.002),.37*r,.002,Color(.39,.091,.042,.56),PI*.5,12,TABLES)
+
+# A period lever machine is an interpretation, not a measured model.
+# The pressure gauge faces the cab and the handle reaches into the aisle.
+func espresso():
+ var chrome=Color(.672,.648,.588,.69)
+ var enamel=Color(.464,.081,.047,.55)
+ var ebony=Color(.135,.076,.056,.45)
+ var p=Vector3(-4.14,TOP,.012)
+ # Plinth, drain and chrome rails.
+ bar(p.x,TOP+.022,-.067,.36,.044,.507,ebony,TABLES)
+ bar(p.x,TOP+.05,-.067,.368,.017,.512,chrome,TABLES)
+ for i in 7:bar(p.x,TOP+.059,-.30+i*.022,.295,.003,.009,ebony,TABLES)
+ # Copper boiler, rolled edge and a continuous convex lid.
+ disc(p+Vector3.UP*.252,.139,.385,enamel,0.,26,TABLES)
+ for y in [.081,.41]:
+  disc(p+Vector3.UP*y,.15,.043,chrome,0.,26,TABLES)
+  disc(p+Vector3.UP*(y+.027),.147,.013,GOLD,0.,26,TABLES)
+ turned(p,[Vector2(.151,.438),Vector2(.152,.45),Vector2(.141,.469),
+  Vector2(.113,.486),Vector2(.061,.50),Vector2(.007,.504)],chrome,TABLES,26)
+ disc(p+Vector3.UP*.511,.024,.021,ebony,0.,16,TABLES)
+ disc(p+Vector3.UP*.524,.029,.012,GOLD,0.,16,TABLES)
+ # Gauge, needle, and the sight glass with compression nuts.
+ var gauge=p+Vector3(-.14,.287,-.01)
+ beam(gauge+Vector3.RIGHT*.026,gauge-Vector3.RIGHT*.021,.075,GOLD,TABLES)
+ beam(gauge-Vector3.RIGHT*.021,gauge-Vector3.RIGHT*.028,.063,ebony,TABLES)
+ beam(gauge-Vector3.RIGHT*.028,gauge-Vector3.RIGHT*.029,.055,CHINA,TABLES)
+ beam(gauge+Vector3(-.032,0.,.011),gauge+Vector3(-.032,.034,-.029),.005,ebony,TABLES)
+ for y in [.141,.345]:
+  beam(p+Vector3(-.078,y,.079),p+Vector3(-.149,y,.086),.019,GOLD,TABLES)
+ disc(p+Vector3(-.135,.24,.086),.012,.21,chrome,0.,10,TABLES)
+ # Brew group, lever, portafilter, spout and cup.
+ var group=p+Vector3(0.,.30,-.229)
+ beam(p+Vector3(0.,.31,-.091),group,.045,chrome,TABLES)
+ disc(group,.064,.108,chrome,0.,18,TABLES)
+ disc(group+Vector3.UP*.069,.053,.034,GOLD,0.,18,TABLES)
+ disc(group-Vector3.UP*.065,.069,.023,ebony,0.,18,TABLES)
+ disc(group-Vector3.UP*.09,.05,.031,chrome,0.,18,TABLES)
+ disc(group-Vector3.UP*.119,.012,.028,chrome,0.,10,TABLES)
+ beam(group+Vector3(.028,-.071,0),group+Vector3(.115,-.071,0),.012,chrome,TABLES)
+ beam(group+Vector3(.112,-.071,0),group+Vector3(.226,-.083,0),.019,ebony,TABLES)
+ beam(group+Vector3(0,.069,0),group+Vector3(.124,.201,0),.012,chrome,TABLES)
+ beam(group+Vector3(.124,.201,0),group+Vector3(.22,.259,0),.021,ebony,TABLES)
+ demitasse(group-Vector3.UP*.239)
+ # Steam valve and curved wand.
+ var valve=p+Vector3(-.164,.331,-.141)
+ beam(p+Vector3(-.045,.331,-.038),valve,.022,GOLD,TABLES)
+ disc(valve,.029,.054,ebony,0.,12,TABLES)
+ beam(valve,valve+Vector3(-.046,-.104,-.041),.008,chrome,TABLES)
+ beam(valve+Vector3(-.046,-.104,-.041),valve+Vector3(-.04,-.195,-.072),.008,chrome,TABLES)
+ # Grinder and syrups leave the machine visible through both panes.
+ var mill=Vector3(-4.079,TOP,.366)
+ disc(mill+Vector3.UP*.102,.079,.204,ebony,0.,16,TABLES)
+ disc(mill+Vector3.UP*.211,.085,.023,chrome,0.,16,TABLES)
+ turned(mill,[Vector2(.04,.222),Vector2(.077,.29),Vector2(.085,.325),
+  Vector2(.086,.355)],Color(.37,.179,.048,.161))
+ disc(mill+Vector3.UP*.358,.091,.017,ebony,0.,18,TABLES)
+ disc(mill+Vector3.UP*.376,.025,.02,chrome,0.,10,TABLES)
+ syrup(Vector3(-4.331,TOP,.469),.251,.039,Color(.17,.335,.207,.16))
+ syrup(Vector3(-4.199,TOP,.551),.288,.042,Color(.39,.096,.101,.16))
+ syrup(Vector3(-4.078,TOP,-.535),.175,.031,Color(.53,.227,.072,.16))
+ syrup(Vector3(-3.978,TOP,-.478),.224,.035,Color(.102,.31,.248,.16))
+
 func service():
  if not is_instance_valid(cafe):return
  cafe_before=cafe.mesh
@@ -747,16 +853,22 @@ func service():
   handle.rings=12
   handle.ring_segments=6
   append(handle,p+Vector3(-.09,.098,0.),CHINA,Basis(Vector3.RIGHT,PI*.5),TABLES)
- # Extra bottles on the service counter, with cream paper labels.
- for i in 3:
-  var h=.234+.041*sin(i*3.86)
-  var p=Vector3(-4.243+i*.114,TOP,-.573)
-  var dye=[Color(.18,.37,.27,.68),Color(.61,.26,.075,.68),Color(.43,.076,.085,.68)][i]
-  disc(p+Vector3.UP*(h*.5),.041,h,dye,0.,12,TABLES)
-  disc(p+Vector3.UP*(h*.52),.042,.082,CHINA,0.,12,TABLES)
-  disc(p+Vector3.UP*(h+.037),.018,.086,dye,0.,10,TABLES)
-  disc(p+Vector3.UP*(h+.085),.02,.026,GOLD,0.,10,TABLES)
+ espresso()
  var old=cafe_before.surface_get_arrays(0)
+ # Retain the original table, bench and counter mesh for comparison.
+ # Only unbind triangles above the counter in the enhanced copy.
+ var seats:PackedVector3Array=old[Mesh.ARRAY_VERTEX]
+ var original:PackedInt32Array=old[Mesh.ARRAY_INDEX]
+ var keep=PackedInt32Array()
+ for i in range(0,original.size(),3):
+  var a=seats[original[i]]
+  var b=seats[original[i+1]]
+  var c=seats[original[i+2]]
+  if a.x< -3.76 and maxf(a.y,maxf(b.y,c.y))>TOP+.0001:continue
+  keep.append(original[i])
+  keep.append(original[i+1])
+  keep.append(original[i+2])
+ old[Mesh.ARRAY_INDEX]=keep
  var fresh=batch.commit_to_arrays()
  var added:PackedInt32Array=fresh[Mesh.ARRAY_INDEX]
  var base=old[Mesh.ARRAY_VERTEX].size()
@@ -820,18 +932,14 @@ func blind():
    bar((i-4)*.03,3.186,.963*s,.014,.924,.021,Color(.29,.084,.029,.88))
   for y in [2.767,3.196,3.616]:
    bar(0.,y,.951*s,.274,.012,.017,BRONZE)
-  # Counter end has a slim overhead cup rail and a turned brass guard.
-  if s<0.:bar(-4.408,3.379,0.,.162,.026,1.003,WOOD,7)
-  else:bar(-4.323,3.381,0.,.012,.024,1.002,GOLD)
-  beam(Vector3(-4.381,3.39,.462*s),Vector3(-4.381,3.737,.462*s),.009,GOLD)
-  beam(Vector3(-4.325,3.391,.462*s),Vector3(-4.325,3.446,.462*s),.009,BRONZE)
- beam(Vector3(-4.325,3.442,-.462),Vector3(-4.325,3.442,.462),.008,GOLD)
- for k in 6:
-  var at=Vector3(-4.407,3.393,-.343+k*.137)
-  for j in (2 if k%3==0 else 1):
-   var base=at+Vector3.UP*(j*.06)
-   disc(base+Vector3.UP*.035,.045,.07,Color(.95,.816,.65,.89),0.,12)
-   disc(base+Vector3.UP*.068,.046,.006,GOLD,0.,12)
+  # Slim overhead cup rail with a brass lip and two ceiling hangers.
+  beam(Vector3(-4.381,3.407,.374*s),Vector3(-4.381,3.737,.374*s),.007,GOLD)
+  beam(Vector3(-4.335,3.407,.374*s),Vector3(-4.335,3.455,.374*s),.006,BRONZE)
+ bar(-4.408,3.399,0.,.144,.019,.814,WOOD,7)
+ bar(-4.334,3.4,0.,.008,.013,.815,GOLD)
+ beam(Vector3(-4.335,3.451,-.374),Vector3(-4.335,3.451,.374),.006,GOLD)
+ for k in [-.31,-.172,.123,.27]:
+  demitasse(Vector3(-4.407,3.408,k),TRIM)
 
 # Join each pair of successive snow profiles. A common inward offset
 # along each rounded corner keeps the lip continuous across all eight

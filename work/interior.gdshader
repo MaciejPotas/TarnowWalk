@@ -411,6 +411,125 @@ vec3 showroom(vec3 point,vec3 look,float pixel,float on){
     return result;
 }
 
+// The three display bays beside the passage share one floor, lights and
+// back wall. Local s increases away from the restaurant, z into the shop.
+vec3 framed_print(vec2 p,float seed,float footprint){
+    float r=max(abs(p.x),abs(p.y));
+    float aa=clamp(footprint,.002,.095);
+    vec3 frame=vec3(.195,.082,.043)*(.72+.28*step(.91,r));
+    if(r>.94)return frame;
+    if(r>.89)return vec3(.51,.28,.093)*(1.-.52*smoothstep(.03,.17,aa));
+    vec3 paper=vec3(.89,.81,.65);
+    vec2 uv=p*vec2(.72,.74)+.5;
+    float phase=seed*4.827;
+    float ridge=.54+.17*sin(uv.x*4.93+phase)+.055*cos(uv.x*9.42+seed);
+    vec3 ink=mix(vec3(.275,.445,.61),vec3(.94,.633,.31),.5+.47*sin(seed*7.));
+    vec3 sky=mix(paper,ink,smoothstep(.26,1.,uv.y));
+    sky=mix(sky,paper,1.-smoothstep(.107,.107+aa,length(uv-vec2(.48+.19*cos(phase),.81))));
+    sky=mix(sky,ink*.57,1.-smoothstep(ridge,ridge+aa,uv.y));
+    float roof=.32+.06*cos(uv.x*8.+seed)+.095*abs(fract(uv.x*3.+phase)-.5);
+    float spire=abs(uv.x-.44-.28*sin(phase));
+    roof=max(roof,.725-.16*smoothstep(.0,.034,spire)-.34*step(.04,spire));
+    vec3 brick=mix(vec3(.053,.085,.12),vec3(.33,.096,.041),.5+.5*sin(phase));
+    sky=mix(sky,brick,1.-smoothstep(roof,roof+aa,uv.y));
+    sky=mix(sky,ink*.64,1.-smoothstep(.17,.18+aa,uv.y));
+    // Alternate graphic landscapes with botanical linocuts and arches.
+    float series=mod(floor(seed+.06),3.);
+    if(series>1.5){
+        vec2 leaf=uv-vec2(.5,.44);
+        leaf.x+=.12*leaf.y+.042*sin(7.*leaf.y+phase);
+        float stalk=1.-smoothstep(.007,.007+aa,abs(leaf.x));
+        vec2 l=vec2(abs(leaf.x),fract(leaf.y*4.+.55*step(.0,leaf.x))-.5);
+        float m=length(vec2((l.x-.126)*8.,(l.y-.65*l.x)*3.65));
+        float frond=(1.-smoothstep(.82,.93+aa,m))*smoothstep(-.31,-.23,leaf.y);
+        vec3 sage=mix(vec3(.026,.143,.112),vec3(.11,.265,.26),step(.0,leaf.x));
+        sky=mix(paper*.84,sage,max(stalk,frond));
+    }else if(series>.5){
+        vec2 a=uv-vec2(.5,.58);
+        float radius=length(vec2(a.x,min(.5,max(.0,a.y))));
+        sky=mix(ink*.34,paper*.71,smoothstep(.31,.31+aa,radius));
+        if(radius<.305)sky=mix(sky,ink*.97,smoothstep(.16,.18+aa,radius));
+        sky=mix(sky,vec3(.71,.232,.082),1.-smoothstep(.125,.125+aa,length(a-vec2(.092,-.286))));
+    }
+    return mix(sky,paper,smoothstep(.66-aa,.66+aa,r));
+}
+vec3 display_gallery(vec3 point,vec3 look,float pixel,float on){
+    vec2 axis=vec2(-.87895,.47693);
+    vec2 depth=vec2(-.47693,-.87895);
+    vec2 offset=point.xz-vec2(-24.4078,-.0695);
+    vec3 o=vec3(dot(offset,axis),point.y,dot(offset,depth));
+    vec3 d=vec3(dot(look.xz,axis),look.y,dot(look.xz,depth));
+    vec3 limit=mix(vec3(1.50,.095,.35),vec3(10.49,3.33,4.87),step(vec3(.0),d));
+    vec3 ts=(limit-o)/mix(min(d,vec3(-.0001)),max(d,vec3(.0001)),step(vec3(.0),d));
+    float h=min(ts.x,min(ts.y,ts.z));
+    vec3 p=o+d*h;
+    vec3 n=-sign(d)*step(ts,vec3(h+.00001));
+    float u=abs(n.x)>.5?p.z:p.x;
+    float j=floor(u/1.49)+step(.5,abs(n.x));
+    float sx=mod(u,1.49)-.745;
+    float fall=.25+.64*exp(-2.87*sx*sx-.67*(p.y-2.23)*(p.y-2.23));
+    vec3 color=vec3(.51,.456,.33)*fall;
+    if(abs(n.y)>.5){
+        float plank=abs(fract(p.x*5.2)-.5);
+        color=p.y<1.?vec3(.16,.092,.057)*(.6+.19*smoothstep(.0,.104,plank)):vec3(.27,.247,.19);
+    }else{
+        vec2 uv=vec2(sx/(.54+.082*cos(j*2.7)),(p.y-1.812)/(.60+.123*sin(j*4.)));
+        if(max(abs(uv.x),abs(uv.y))<1.)color=framed_print(uv,j+.83,pixel*1.6)*fall*.79;
+        if(p.y<.85)color=vec3(.052,.105,.112)*(.62+.31*smoothstep(.0,.12,abs(fract(u*2.)-.5)));
+        if(abs(p.y-.85)<.028)color=vec3(.28,.164,.081);
+    }
+    vec3 normal;
+    float bulb=0.;
+    for(int k=0;k<3;k++){
+        float bay=2.846+2.874*float(k);
+        float b=intersect_box(o,d,vec3(bay,1.67,1.22),vec3(.985,1.61,.60),normal);
+        if(b>=h)continue;
+        float t=intersect_box(o,d,vec3(bay,.39,1.235),vec3(.862,.305,.315),normal);
+        if(t<h){
+            h=t;
+            vec3 q=o+h*d;
+            float slat=abs(fract(q.x*13.)-.5);
+            color=vec3(.074,.141,.129)*(.63+.36*smoothstep(.0,.11,slat));
+            color*=.44+.56*smoothstep(.14,.6,q.y);
+        }
+        t=intersect_box(o,d,vec3(bay,.707,1.235),vec3(.915,.031,.35),normal);
+        if(t<h){
+            h=t;
+            vec3 local_hit=o+h*d-vec3(bay,.707,1.235);
+            vec2 base=vec2(abs(local_hit.x-.354*(k==2?1.:-1.))-.357,abs(local_hit.z-.005)-.031);
+            if(k==1)base.x=abs(local_hit.x-.08)-.537;
+            float line=length(max(base,vec2(0.)));
+            if(k!=1)line=min(line,length(max(vec2(abs(local_hit.x+.35*(k==2?1.:-1.))-.272,abs(local_hit.z+.205)-.031),vec2(0.))));
+            color=vec3(.35,.168,.069)*(.38+.62*abs(normal.y))*(.18+.82*smoothstep(.0,.105,line));
+        }
+        for(int i=0;i<2;i++){
+            float side=float(i);
+            float width=k==1?.537:(i==0?.357:.272);
+            if(k==1 && i==1)continue;
+            float height=k==1?.354:(i==0?.456:.316);
+            vec3 centre=vec3(bay+(k==1?.08:(k==2?1.:-1.)*(.354-.704*side)),.737+height,1.24-.21*side);
+            t=intersect_box(o,d,centre,vec3(width,height,.031),normal);
+            if(t<h){
+                h=t;
+                vec3 q=o+h*d-centre;
+                color=abs(normal.z)>.5?framed_print(q.xy/vec2(width,height),float(k*2+i)+.35,pixel*3.):vec3(.14,.079,.031);
+                color*=.68+.46*smoothstep(-height,.05,q.y);
+            }
+        }
+        float lamp_x=bay+(k==1?-.45:.49);
+        t=intersect_box(o,d,vec3(lamp_x,2.788,1.31),vec3(.008,.53,.008),normal);
+        if(t<h){h=t;color=vec3(.042,.036,.027);}
+        t=intersect_oval(o,d,vec3(lamp_x,2.19,1.31),vec3(.158,.129,.158),normal);
+        if(t<h){h=t;color=vec3(.08,.063,.029);bulb=1.;}
+        t=intersect_box(o,d,vec3(lamp_x,2.318,1.31),vec3(.054,.034,.054),normal);
+        if(t<h){h=t;color=vec3(.32,.159,.059);bulb=0.;}
+    }
+    vec3 hit=o+h*d;
+    float span=mod(hit.x-1.409,2.874)-1.437;
+    float light=.44+.66*exp(-1.78*span*span);
+    return color*(vec3(.07,.101,.153)+on*light*vec3(1.44,.976,.55))+bulb*on*vec3(4.,2.83,1.61);
+}
+
 // The two elevations of Krakowska 1 look into the same L-shaped veranda.
 // Work in metres along Batorego and into the building. A ray can cross
 // several bays. Only test furniture whose bounding box the ray enters.
@@ -1320,7 +1439,8 @@ void fragment(){
     bool batorego=(address.y==4 && address.x>=241 && address.x<=250) ||
         (address.y==5 && address.x>=96 && address.x<=101);
     bool phones=address.y==4 && address.x>=51 && address.x<=53;
-    bool corner=batorego || phones ||
+    bool gallery=address.y==5 && (address.x==68 || address.x==71 || address.x==74);
+    bool corner=gallery || batorego || phones ||
         (address.y==1 && address.x>=196 && address.x<=216) ||
         (address.y==2 && address.x>=124 && address.x<=127);
     bool detailed=photographic && plaza_detail && blue_hour>.001 && (palace || targowa || (winter_glass && (hotel || lodging || corner)));
@@ -1364,7 +1484,7 @@ void fragment(){
         if(t<hit){solid=true;object_id=j;hit=t;n=nn;tint=texelFetch(furnishings,ivec2(j*3+2,layout),0).rgb;}
     }
 
-    if(display_room && !batorego && !phones && !dc_shop && !district){
+    if(display_room && !gallery && !batorego && !phones && !dc_shop && !district){
         float wall_hit=hit;
         shop_room(ro,rd,float(address.x),aspect,max(footprint.x,footprint.y),(address.y==1 && address.x==197) || (targowa && address.x==189) || (hotel && (address.x==177 || address.x==179 || address.x==181)),hit,n,tint);
         solid=hit<wall_hit;
@@ -1520,10 +1640,11 @@ void fragment(){
             glow=0.;
             visible=0.;
             solid=true;
-        }else if(batorego || phones || dc_shop){
+        }else if(gallery || batorego || phones || dc_shop){
             // A single occupancy switch and lighting state for this restaurant.
             on=step(.24,density);
-            interior=dc_shop?targowa_store(wp,-eye,pixel,on):
+            interior=gallery?display_gallery(wp,-eye,pixel,on):
+                dc_shop?targowa_store(wp,-eye,pixel,on):
                 phones?showroom(wp,-eye,pixel,on):tatrzanska(wp,-eye,pixel,on);
             glow=0.;
             visible=0.;
@@ -1556,7 +1677,7 @@ void fragment(){
             interior*=mix(vec3(.7,.82,.94),vec3(.81,.88,.86),on);
             interior+=on*amber*(.009+.028*sill)*visibility*float(!solid);
             interior+=on*lamp*exp(-r2*19.)*glow*.052;
-            if(display_room && !batorego && !phones && !dc_shop && !district)interior+=on*disc*visible*vec3(.98,.86,.61);
+            if(display_room && !gallery && !batorego && !phones && !dc_shop && !district)interior+=on*disc*visible*vec3(.98,.86,.61);
             interior=interior/(1.+.69*interior);
             float horizon=smoothstep(-.25,.25,reflected.y);
             outside+=vec3(.08,.119,.162)*horizon;
@@ -1590,7 +1711,7 @@ void fragment(){
             outside*=mix(.62,.95,fract(variation*3.664));
             shine=clamp(shine,.045,.84);
             interior*=mix(vec3(.67,.70,.70),vec3(1.48,1.08,.72),on);
-            if(display_room && !batorego && !phones && !dc_shop && !district)interior+=on*lamp*(.038+.055*sill)*form;
+            if(display_room && !gallery && !batorego && !phones && !dc_shop && !district)interior+=on*lamp*(.038+.055*sill)*form;
             interior+=on*visible*lamp*exp(-r2*65.)*.26;
             if(targowa && !storefront){
                 // Targowa 1. In the top lights the ceiling is screened

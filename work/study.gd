@@ -2,7 +2,7 @@ extends RefCounted
 
 # A --main-pack run can expose the original project.binary version.
 # The build script derives override.cfg from this same identifier.
-const BUILD_ID="6.5.3-WIP64o-Photo01"
+const BUILD_ID="6.5.3-WIP64p-Photo01"
 
 # Repeatably frame the sign, the twin lantern and the D658 pediment in the
 # 16:9 player recording. This is a separate camera, outside the walker's rig.
@@ -171,13 +171,13 @@ func run(a):
  for improved in [false,true]:
   apply_stage(a,improved)
   for i in 26:await tree.process_frame
-  snapshots["WIP64o" if improved else "Bazowy"]=renderer_info(a)
+  snapshots["WIP64p" if improved else "Bazowy"]=renderer_info(a)
   if dummy:
    print("TW study ",improved," ",camera.global_position," ",a.sky.sky_horizon_color," ",a.detail.enabled)
    continue
   await RenderingServer.frame_post_draw
   var frame=camera.get_viewport().get_texture().get_image()
-  var path=directory.path_join("02-WIP64o.png" if improved else "01-Bazowy.png")
+  var path=directory.path_join("02-WIP64p.png" if improved else "01-Bazowy.png")
   if frame==null or frame.is_empty() or frame.save_png(path)!=OK:
    OS.alert("Błąd zapisu obrazu w "+directory)
    tree.quit(1)
@@ -209,9 +209,9 @@ i{position:absolute;inset:0 auto 0 var(--p);width:2px;background:#ffe9cd}
 input{width:100%;margin:12px 0;accent-color:#efc694}
 button{color:inherit;background:#20313e;border:1px solid #546a79;border-radius:20px;padding:8px 16px;cursor:pointer}
 </style><header><h1>Plac Jana III Sobieskiego</h1><small>TARNÓW WALK / ZMIERZCH</small></header>
-<figure id="stage"><img src="02-WIP64o.png" alt="Profil aktualny"><img id="old" src="01-Bazowy.png" alt="Profil bazowy"><i></i></figure>
+<figure id="stage"><img src="02-WIP64p.png" alt="Profil aktualny"><img id="old" src="01-Bazowy.png" alt="Profil bazowy"><i></i></figure>
 <input id="bar" type="range" min="0" max="100" value="48" aria-label="Udział profilu bazowego">
-<footer><button onclick="split(100)">Bazowy</button><button onclick="split(50)">Porównaj</button><button onclick="split(0)">WIP64o</button></footer>
+<footer><button onclick="split(100)">Bazowy</button><button onclick="split(50)">Porównaj</button><button onclick="split(0)">WIP64p</button></footer>
 <script>
 const s=document.querySelector('figure'),r=document.querySelector('input');
 function split(n){r.value=Math.round(n);s.style.setProperty('--p',r.value+'%')}

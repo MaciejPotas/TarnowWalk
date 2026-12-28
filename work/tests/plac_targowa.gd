@@ -35,6 +35,20 @@ func run():
  # At 77 cm off the centre the sloping rake has already ended, but
  # the same point on the curved hood still lies inside its outer lip.
  check(depth(vertices,4.537+.77,11.111)<0. and depth(vertices,7.35+.77,11.111)>.17,"Segmental and triangular silhouettes differ")
+ # A continuous clear strip separates the folded heads from all console
+ # heels. Check the actual triangles, including the hidden rear corners.
+ var clean=true
+ for i in range(0,vertices.size(),3):
+  var low=minf(vertices[i].y,minf(vertices[i+1].y,vertices[i+2].y))
+  var high=maxf(vertices[i].y,maxf(vertices[i+1].y,vertices[i+2].y))
+  if low<11.540 and high>11.302:clean=false
+ check(clean,"Clear separation across the full width of all six hoods")
+ var pairs=true
+ for x in [1.811,4.537,7.35,10.322,13.153,15.808]:
+  for side in [-1.,1.]:
+   if depth(vertices,x+side*.755,11.659)<.12:pairs=false
+  if depth(vertices,x,11.658)>.0 or depth(vertices,x,11.837)<.21:pairs=false
+ check(pairs,"Paired consoles under the rolled stone course, clear centreline")
  a.study.apply_stage(a,false)
  var previous=c.node.get_active_material(10)
  for j in 2:

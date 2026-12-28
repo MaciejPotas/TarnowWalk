@@ -501,7 +501,7 @@ void fragment(){
     float wash=texture(grain,uv*vec2(.84,.192)).r-.595;
     float weather=.982+cell*1.56+grit*.84+wash*1.8;
     float edge=1.-smoothstep(.10,.305,z);
-    float shelf=.35*drip(y,10.72,.126)+.28*drip(y,11.455,.162)+
+    float shelf=.35*drip(y,10.72,.126)+.28*drip(y,11.727,.162)+
                 .31*drip(y,15.48,.117)+.32*drip(y,16.297,.213);
     float shade=min(.52,edge*(.161+shelf)+.19*drip(y,10.342,.105));
     // Reduce subpixel contrast on the tiny fillets at a distance.
@@ -540,7 +540,7 @@ func targowa_crown(x:float,arched:bool):
   [-.072,.257,DC6D_LIMESTONE],[-.054,.258,DC6D_RECESS],
   [-.035,.307,DC6D_REED],[-.004,.325,DC6D_CALCITE],
   [.002,.374,DC6D_RECESS],[.052,.374,DC6D_CALCITE],
-  [.072,.356,DC6D_LIMESTONE],[.072,.001,DC6D_LIMESTONE]]
+  [.072,.356,DC6D_LIMESTONE],[.072,-.015,DC6D_LIMESTONE]]
  var prev=[]
  for i in range(steps+1):
   var dx=span*(2.*i/steps-1.)
@@ -549,13 +549,25 @@ func targowa_crown(x:float,arched:bool):
   var section=[]
   for j in profile.size():
    var y=10.724 if j==0 else 10.891+h+profile[j][0]
-   section.append(Vector3(x+dx,y,profile[j][1]))
+   # Miter the two ends of the hood. A rake continues around the
+   # corner as successive returns, not a featureless rectangular block.
+   var inset=.0
+   if i==0 or i==steps:
+    inset=(.374-profile[mini(j,10)][1])*.307*signf(dx)
+   section.append(Vector3(x+dx-inset,y,profile[j][1]))
+  if i==0 or i==steps:
+   for j in range(1,profile.size()-1):
+    var a=section[j-1]
+    var b=section[j]
+    var back_a=Vector3(a.x,a.y,-.015)
+    var back_b=Vector3(b.x,b.y,-.015)
+    var tint=profile[j][2]*.94
+    if i==0:quad(back_a,a,b,back_b,tint)
+    else:quad(a,back_a,back_b,b,tint)
   if i>0:
    for j in range(1,profile.size()):
     quad(prev[j-1],section[j-1],section[j],prev[j],profile[j][2])
   prev=section
- for d in [-1.,1.]:
-  tile(x+d*1.126,10.838,.069,.254,.006,.38,.008,DC6D_LIMESTONE)
  tile(x,10.786,2.242,.042,.162,.263,.007,DC6D_CALCITE)
 
 func targowa_panel(x,y,width,height):
@@ -602,22 +614,53 @@ func targowa_frieze(x:float,straight:bool):
  else:
   targowa_crown(x,x in [7.350,13.153])
 
+# The Hotel Gal view shows paired consoles straddling each pediment
+# below the upper sills. Lower ends now clear even the tallest point of
+# a hood. The older DC6D surface 2 only projects as far up as 10.785.
+func dc6d_console(x:float):
+ # Tapered block with a rounded heel and a short fluted pendant.
+ var rows=[
+  [11.543,.029,.035,DC6D_RECESS],[11.555,.041,.067,DC6D_LIMESTONE],
+  [11.575,.046,.078,DC6D_CALCITE],[11.583,.038,.061,DC6D_REED],
+  [11.614,.047,.076,DC6D_LIMESTONE],[11.651,.061,.123,DC6D_LIMESTONE],
+  [11.679,.076,.142,DC6D_CALCITE],[11.695,.076,.133,DC6D_REED],
+  [11.717,.096,.167,DC6D_LIMESTONE],[11.735,.096,.167,DC6D_CALCITE]]
+ var previous=[]
+ for line in rows:
+  var y=line[0]
+  var w=line[1]
+  var z=line[2]
+  var edge=[Vector3(x-w,y,-.007),Vector3(x-w,y,z-.012),Vector3(x-w+.011,y,z),
+   Vector3(x+w-.011,y,z),Vector3(x+w,y,z-.012),Vector3(x+w,y,-.007)]
+  for j in 5:
+   if previous:quad(previous[j],previous[j+1],edge[j+1],edge[j],line[3])
+  if not previous:quad(edge[0],edge[5],edge[3],edge[2],DC6D_REED)
+  previous=edge
+ for offset in [-.026,.0,.026]:
+  tile(x+offset,11.653,.023,.068,.061,.141,.005,DC6D_CALCITE*.89)
+ tile(x,11.734,.21,.036,-.006,.194,.006,DC6D_CALCITE)
+
+func dc6d_stringcourse():
+ # Split the stone into a lower bead, recessed drip, fascia and drip cap.
+ # The undercut returns behind the render (z=.004), including at the ends.
+ tile(8.792,11.736,17.576,.046,-.016,.136,.009,DC6D_LIMESTONE)
+ tile(8.792,11.764,17.57,.026,-.013,.157,.005,DC6D_REED)
+ tile(8.792,11.799,17.582,.065,-.012,.194,.009,DC6D_CALCITE*.94)
+ tile(8.792,11.837,17.584,.033,-.015,.219,.006,DC6D_CALCITE)
+ tile(8.792,11.861,17.581,.023,-.013,.223,.004,DC6D_REED)
+
 func targowa():
  tile(8.792,16.267,17.572,.105,.056,.179,.014,DC6D_CALCITE)
  tile(8.792,16.045,17.572,.076,.085,.162,.015,DC6D_LIMESTONE)
  tile(8.792,16.302,17.579,.121,.133,.281,.018,DC6D_CALCITE*.95)
  tile(8.792,16.191,17.576,.048,.095,.224,.011,DC6D_LIMESTONE)
  tile(8.792,15.797,17.564,.048,.004,.119,.009,DC6D_LIMESTONE)
- tile(8.792,11.488,17.576,.102,.017,.177,.015,DC6D_LIMESTONE)
- tile(8.792,11.567,17.569,.059,.065,.201,.011,DC6D_CALCITE)
+ dc6d_stringcourse()
  for i in 64:
   tile((i+.5)*17.584/64.,16.12,.148,.154,.068,.207,.013,DC6D_CALCITE*.86)
- for i in 21:
-  var station=(i+.5)*17.584/21.
-  tile(station,11.357,.106,.183,.015,.142,.019,DC6D_LIMESTONE)
-  tile(station,11.414,.161,.073,.044,.176,.012,DC6D_CALCITE*.83)
  for x in [1.811,4.537,7.350,10.322,13.153,15.808]:
   targowa_frieze(x,x==1.811)
+  for side in [-1.,1.]:dc6d_console(x+side*.755)
   for y in [7.082,12.197]:
    tile(x,y-.054,2.022,.075,.132,.238,.012,DC6D_CALCITE)
    tile(x,y-.136,1.91,.083,.013,.158,.014,DC6D_REED)

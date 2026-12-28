@@ -230,6 +230,10 @@ void fragment(){
         vec2 edge=min(map_uv,1.-map_uv)*vec2(24.,12.);
         plaza=smoothstep(.02,1.15,min(edge.x,edge.y))*(1.-smoothstep(.08,.30,abs(grade-.096)));
         vec2 map_dx=dFdx(map_uv),map_dy=dFdy(map_uv);
+        // Keep derivatives coherent where the 24 m track field fades
+        // into the continuous snow. Never differentiate a masked step.
+        vec2 micro_dx=dFdx(p)/2.8,micro_dy=dFdy(p)/2.8;
+        float falloff=smoothstep(.001,.21,plaza);
         if(plaza>.001){
             vec2 boot=textureGrad(old_tracks,map_uv,map_dx,map_dy).rg;
             float imprint=boot.r;
@@ -260,7 +264,7 @@ void fragment(){
             if(relief_pass){
                 // Local thaw line. Salt and loose snow extend beyond the
                 // windrow, with smaller isolated pieces among the setts.
-                vec4 blades=textureGrad(micro_map,p/2.8,dFdx(p)/2.8,dFdy(p)/2.8);
+                vec4 blades=textureGrad(micro_map,p/2.8,micro_dx,micro_dy);
                 float fleck=dot(blades.rgb-.5,vec3(.62,.42,.19));
                 float line=border+1.41*fleck+.21*(frost-.5)+.086*crust;
                 float rear=.135-q.y-fleck*.58;
@@ -269,10 +273,10 @@ void fragment(){
                 snow=max(snow,cap)*smoothstep(.0,.32,car);
                 snow=max(snow,.78*smoothstep(.15,.43,fleck)*(1.-smoothstep(.14,.72,margin))*smoothstep(.0,.42,car));
                 slush=plaza*(1.-smoothstep(.03,.38,abs(margin)));
-                bank=mix(bank,.15*fringe+.33*cap,.82);
+                bank=mix(bank,(.15*fringe+.33*cap)*falloff,.82);
             }
             spread=mix(spread,snow,plaza);
-            relief+=.87*bank-.66*compression+.49*crust;
+            relief+=.87*bank-.66*compression+.49*crust*falloff;
             // Diffuse penumbra cast away from the lamps by the two planters.
             vec2 behind=vec2(min(abs(q.x-.18-west),abs(q.x-.18-3.5)),abs(q.y+1.99))-vec2(.87,.41);
             float shade=1.-smoothstep(.0,.50,length(max(behind,vec2(0.))));

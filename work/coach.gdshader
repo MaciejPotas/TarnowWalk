@@ -170,7 +170,8 @@ void fragment(){
             float centre=step(3.96,y);
             float shade=smoothstep(.0,.105,abs(abs(z)-.518));
             float pendant=abs(mod(x,1.66)-.83);
-            ALBEDO*=mix(.67,.90,shade)*(1.-.28*centre*bead);
+            float side=smoothstep(.562,.94,abs(z));
+            ALBEDO*=mix(.67,.90,shade)*(1.-.28*centre*bead)*(1.-.192*side);
             ROUGHNESS=.49+.07*coarse;
             EMISSION+=lamp*(.033+.067*exp(-3.9*pendant*pendant))*shade;
         }
@@ -183,6 +184,15 @@ void fragment(){
             ALBEDO*=.71+.29*trim_heat;
             EMISSION+=lamp*(.105+.32*falloff)*COLOR.rgb*trim_heat;
             ROUGHNESS=.48;
+            // Recessed roll under the window head. Canvas receives
+            // indirect light from below, with the top in shadow.
+            if(abs(x)<2.57 && y>3.536){
+                float under=1.-smoothstep(3.562,3.636,y);
+                ALBEDO*=.298+.13*under;
+                EMISSION*=.243+.106*under;
+                SPECULAR=.127;
+                ROUGHNESS=.74;
+            }
         }
         if(COLOR.a>.97){
             METALLIC=0.;
@@ -201,10 +211,12 @@ void fragment(){
         float fold=mix(.5,COLOR.r,1.-smoothstep(.34,1.11,fwidth(COLOR.r)));
         float front=clamp(dot(NORMAL,mat3(VIEW_MATRIX)*V),0.,1.);
         float lip=smoothstep(.04,.25,COLOR.g)*(1.-smoothstep(.86,1.,COLOR.g));
-        float heat=(.41+.59*front)*(.79+.21*lip)*(.88+.21*fold);
-        float paper=exp(-288.*(y-2.889)*(y-2.889));
-        ALBEDO=vec3(.63,.302,.073)*(.75+.23*fold);
-        vec3 amber=mix(vec3(1.21,.48,.085),vec3(1.83,.986,.323),paper);
+        // The narrow centre transmits the bulb directly. More cloth
+        // lies along grazing rays, revealing the edges of the shade.
+        float heat=(.26+.74*front*front)*(.63+.37*lip)*(.85+.23*fold);
+        float paper=exp(-727.*(y-2.889)*(y-2.889));
+        ALBEDO=vec3(.475,.195,.053)*(.75+.23*fold);
+        vec3 amber=mix(vec3(.81,.298,.053),vec3(1.87,.98,.309),paper);
         EMISSION=evening*heat*amber;
         ROUGHNESS=.78;
     }else if(layer<7.5){
@@ -290,6 +302,52 @@ void fragment(){
         ROUGHNESS=clamp(.476-.185*porcelain-.108*steel+.035*runoff,.17,.63);
         METALLIC=.37*steel;
         SPECULAR=.34+.29*porcelain;
+        if(x< -3.76){
+            // Reflect the lower windows and the cup rail on the
+            // turned boiler, coloured syrup bottles and grinder.
+            vec3 R=reflect(-view_car,n);
+            float horizon=1.-smoothstep(.17,.48,abs(R.y-.07));
+            float jamb=abs(dot(R.xz,vec2(.426,.905))+.176);
+            float slit=1.-smoothstep(.013,.146,jamb);
+            float glimmer=pow(max(0.,dot(R,vec3(-.386,.662,-.641))),24.);
+            float cup_rail=1.-smoothstep(.014,.108,abs(R.y-.73));
+            vec3 sky=vec3(.317,.391,.522)*horizon*(.27+.79*slit);
+            vec3 amber=vec3(1.,.693,.371)*(.26*cup_rail+.86*glimmer);
+            // The service light runs under the lip of the overhead rail.
+            // Sample the nearest point to the reflected ray on its length.
+            vec3 rail=vec3(-4.334,3.389,0.)-p;
+            float hit=dot(rail.xy,R.xy)/max(.001,dot(R.xy,R.xy));
+            rail.z=clamp(hit*R.z-rail.z,-.37,.37)+rail.z;
+            vec3 miss=R*hit-rail;
+            float streak=exp(-dot(miss,miss)*138.)*step(.0,hit);
+            vec3 gild=vec3(1.,.75,.46);
+            float highlight=.18+.49*max(.0,dot(n,normalize(rail)));
+            if(COLOR.a<.2){
+                // Use the rounded glass normals for a narrow return
+                // from the street. Absorption increases at the sides.
+                float core=clamp(dot(n,view_car),0.,1.);
+                local=dye*(.37+.68*core)*(.19+.59*light_sum.x);
+                local+=sky*(.46+.33*edge)+amber*.66+.071*edge+gild*.41*streak;
+                ALBEDO*=.21;
+                METALLIC=.0;
+                ROUGHNESS=.163;
+                SPECULAR=.29;
+            }else if(steel>.98){
+                local*=.63+.55*curve;
+                local+=sky*1.41+amber*1.29+gild*(1.72*streak+.48*highlight);
+                ALBEDO*=.72;
+                METALLIC=.76;
+                ROUGHNESS=.25+.058*mottle;
+            }else{
+                float polish=smoothstep(.33,.51,dye.r)*(1.-smoothstep(.19,.36,dye.g));
+                local+=polish*(sky*.75+amber*.67+gild*(.72*streak+.19*highlight));
+                // Brass ferrules and gauge face. Keep the seal and
+                // ground coffee in the grinder outside this response.
+                if(COLOR.a>.74)local+=gild*(highlight*.41+.86*streak);
+            }
+            vec3 tone=local/(1.+.242*local);
+            EMISSION=evening*projected*(OUTPUT_IS_SRGB?tone:tone*tone);
+        }
     }
     if(OUTPUT_IS_SRGB){
         ALBEDO=pow(max(ALBEDO,vec3(0.)),vec3(.55));
