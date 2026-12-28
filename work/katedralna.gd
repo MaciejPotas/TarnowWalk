@@ -41,11 +41,11 @@ void fragment(){
     float soil=texture(plaster,vec2(u*.53,y*.146)).r;
     float age=.38*(soil-(OUTPUT_IS_SRGB?.81:.61));
     float eave=exp(-max(0.,10.65-y)*2.65);
-    float band=exp(-abs(y-(a<b?6.72:4.26))*4.1);
+    float band=exp(-abs(y-(a<b?6.72:4.16))*4.1);
     float damp=1.-smoothstep(2.,3.59+age,y);
     vec3 tint=upper?vec3(.994,.777,.692):vec3(1.,.844,.825);
     if(!OUTPUT_IS_SRGB)tint*=tint;
-    vec3 finish=base*tint*(1.+age-.21*eave-.19*band-.20*damp);
+    vec3 finish=base*tint*(1.+age-.21*eave-.114*band-.20*damp);
     ALBEDO=mix(base,finish,mask);
     ROUGHNESS=.85;
     SPECULAR=.21;
@@ -91,6 +91,7 @@ func setup(world,room=null):
  entrance()
  basis=LONG
  square_wing()
+ upper_wing()
  batch.commit(mesh)
  glow=finish(.492,.173)
  glow.emission_enabled=true
@@ -184,11 +185,16 @@ func pier(x,w,low):
 func square_wing():
  # Tall casements above the plinth windows are original, including the
  # room layer. Their seven centres form one single bay and three pairs.
- for r in [[.002,.938],[1.01,2.972],[3.999,5.046],[5.105,7.318],[7.388,8.435],[8.506,10.957],[11.03,11.72]]:
-  skirting(-(r[0]+r[1])*.5,r[1]-r[0],2.485)
+ # Only the foot of the wall has a stone course. The plaster descends
+ # to the squat basement openings, as on the approach past the benches.
+ for r in [[.002,3.133],[4.023,11.72]]:
+  tile(-(r[0]+r[1])*.5,1.928,r[1]-r[0],.461,-.011,.052,.009,MORTAR*.75)
+ for x in [.996,2.861,4.045,5.873,7.093,9.027,10.187]:
+  tile(-x,5.613,1.063,.093,-.012,.238,.011,IVORY*.76)
+  tile(-x,7.991,1.038,.106,-.009,.143,.009,IVORY)
  for r in [[.996,2.989],[5.10,7.327],[8.5,10.96]]:
   var x=-(r[0]+r[1])*.5
-  tile(x,2.571,r[1]-r[0]+.117,.089,-.034,.149,.011,IVORY)
+  tile(x,2.539,r[1]-r[0]+.103,.122,-.034,.114,.009,MORTAR)
  for r in [[.41,1.582],[2.274,4.631],[5.287,7.679],[8.441,10.774]]:
   var x=-(r[0]+r[1])*.5
   var w=r[1]-r[0]
@@ -256,8 +262,8 @@ const DOOR_X=3.2019
 const RECESS=.924
 const OLD_AXIS=[1.318,2.888,4.144,5.462]
 const NEW_AXIS=[1.097,2.617,3.795,5.315]
-const OLD_SIDE=[2.626,4.746,5.185,5.678,7.927,8.606,9.248,11.497,12.036]
-const NEW_SIDE=[2.626,4.136,4.493,5.012,6.712,7.108,7.62,9.825,10.686]
+const OLD_SIDE=[2.626,4.746,5.036,5.185,5.678,7.927,8.606,9.248,11.497,12.036]
+const NEW_SIDE=[2.363,3.478,4.229,4.382,4.727,6.658,7.108,7.62,9.825,10.686]
 var shell:Mesh
 var fitted:Mesh
 var windows:MeshInstance3D
@@ -272,7 +278,8 @@ func floor_y(y:float,short:bool)->float:
   if y<=7.823:return remap(y,7.16,7.823,7.16,7.62)
   if y<11.175:return remap(y,7.823,11.175,7.62,9.825)
   return y-1.35
- if y<=2.626:return y
+ if y<=2.056:return y
+ if y<=2.626:return remap(y,2.056,2.626,2.056,NEW_SIDE[0])
  for i in range(1,OLD_SIDE.size()):
   if y<OLD_SIDE[i]:
    return remap(y,OLD_SIDE[i-1],OLD_SIDE[i],NEW_SIDE[i-1],NEW_SIDE[i])
@@ -319,9 +326,17 @@ func move_point(p:Vector3,surface:int)->Vector3:
    return p
  # The plinth on the long wall has low basement windows. Keep the
  # narrow doorway at its original threshold, with 2.08 m clear height.
+ # Surface 1 also carries a projecting cornice. Bring that shelf back
+ # to a short drip above the door, not a third full-size storey.
  if -b.x>-.016 and -b.x<11.744 and b.z>-.624 and b.z<.37 and p.y<12.035:
   if absf(b.x)<.03 and absf(p.y-6.866)<.01:return p
-  p.y=floor_y(p.y,false)
+  if surface==1 and p.y>=4.88 and p.y<=5.2:
+   p-=LONG.basis.z*maxf(0.,b.z*.795)
+   p.y=remap(p.y,4.89,5.185,4.19,4.26)
+  elif -b.x>3.134 and -b.x<4.018 and p.y<4.82:
+   p.y=remap(p.y,2.056,4.746,2.056,4.136)
+  else:
+   p.y=floor_y(p.y,false)
  return p
 
 func fit_mesh(node:MeshInstance3D,room:bool)->ArrayMesh:
@@ -354,6 +369,9 @@ func swap_mesh(node:MeshInstance3D,target:Mesh):
 
 # Apply the same height correction to the profiled plaster details.
 func quad(a:Vector3,b:Vector3,c:Vector3,d:Vector3,tint:Color):
+ if basis==ATTIC:
+  super.quad(a,b,c,d,tint)
+  return
  var short=basis==SHORT
  a.y=floor_y(a.y,short)
  b.y=floor_y(b.y,short)
@@ -454,3 +472,76 @@ func fit_entry_collision(world):
  PORTAL.emit(result,[landing,landing+w,sill+w,sill],tr)
  cut=whole.duplicate()
  cut.set_faces(result)
+
+# The taller part of the same parcel is hidden behind the lower copper
+# pitch. Surface 17, triangles 86 and 87, form its blank 11.71 m wall.
+# Keep that wall as the back of the rebates, with new plaster piers and
+# sashes in front. The hipped roof is surface 23 triangle 5. All points
+# are in its own local frame, independent of the two lower storeys.
+const ATTIC=Transform3D(Basis(Vector3(-.384312,0,-.923203),Vector3.UP,Vector3(-.923203,0,.384312)),Vector3(64.525,0,-34.578))
+const ATTIC_CENTRES=[.688,2.407,4.393,6.085,7.68,9.373,10.991]
+const OCHRE=Color(.86,.669,.401)
+const MAHOGANY=Color(.206,.092,.057)
+const TIN=Color(.215,.15,.123)
+
+func upper_wing():
+ basis=ATTIC
+ var left=0.
+ var i=0
+ for u in ATTIC_CENTRES:
+  var end=u-.428
+  tile(-(left+end)*.5,14.074,end-left,2.747,-.013,.191,.003,OCHRE*(.98+.018*sin(i)))
+  var x=-u
+  tile(x,12.922,.858,.444,-.012,.191,.003,OCHRE)
+  tile(x,15.196,.858,.504,-.012,.191,.003,OCHRE*.93)
+  # Recessed paired casements. Their glass catches cool sky above the
+  # eaves. They have no room IDs. Existing addressable panes stay intact.
+  for side in [-1.,1.]:
+   var sky=Color(.373,.432,.529)*(.918+.141*sin(i*1.72+side*.4))
+   var cx=x+side*.190
+   var a=Vector3(cx-.167,13.191,.023)
+   var b=a+Vector3.RIGHT*.334
+   quad(a,b,b+Vector3.UP*1.718,a+Vector3.UP*1.718,sky)
+   tile(x+.399*side,14.044,.067,1.811,.005,.112,.006,MAHOGANY)
+   tile(x+.473*side,14.046,.094,1.927,.157,.239,.01,IVORY)
+  tile(x,14.044,.056,1.811,.004,.098,.005,MAHOGANY)
+  for y in [13.169,14.921]:tile(x,y,.856,.068,.007,.117,.006,MAHOGANY)
+  tile(x,15.011,1.075,.114,.166,.257,.01,IVORY)
+  tile(x,13.116,1.113,.081,.017,.314,.009,MORTAR)
+  left=u+.428
+  i+=1
+ tile(-(left+11.709)*.5,14.074,11.709-left,2.747,-.013,.191,.003,OCHRE)
+ tile(-5.854,15.346,11.717,.151,-.025,.249,.012,IVORY*.77)
+ tile(-5.854,15.459,11.767,.107,-.013,.319,.013,IVORY)
+ tile(-5.854,15.55,11.772,.108,-.073,.364,.017,TIN)
+ hip_details()
+
+# Measured roof triangle, estimated folds, two prominent brick stacks
+# and a smaller vent from the Hotel Gal photograph. Keep the existing
+# material on the slope, including any seasonal coating.
+func hip_details():
+ var a=Vector3(5.312,16.236,-1.55)
+ var b=Vector3(-11.657,16.296,-1.462)
+ var ridge=Vector3(-2.208,21.936,-9.598)
+ var up=(ridge-a).cross(b-a).normalized()
+ for k in range(1,32):
+  var foot=a.lerp(b,k/32.)
+  var r=(foot.x-a.x)/(ridge.x-a.x) if foot.x>ridge.x else (foot.x-b.x)/(ridge.x-b.x)
+  var head=foot+Vector3(0.,5.668,-8.094)*r
+  head.y=15.18623-.007187*head.x-.701532*head.z
+  var w=Vector3.RIGHT*.019
+  quad(foot-w,foot+w+up*.041,head+w+up*.041,head-w,TIN)
+  quad(foot+w+up*.041,foot+w*2.,head+w*2.,head+w+up*.041,OXIDE*.85)
+ for row in [[-1.42,-7.42,22.415,1.005,.703],[-5.003,-6.021,21.387,1.067,.719],[-.478,-7.073,21.829,.442,.845]]:
+  var x=row[0]
+  var z=row[1]
+  var top=row[2]
+  var w=row[3]
+  var d=row[4]
+  var low=15.18623-.007187*x-.701532*z-.42
+  var red=Color(.495,.19,.102)
+  palace_course(x,z,w,d,low,top-.116,red)
+  palace_course(x,z,w+.071,d+.061,top-.385,top-.294,red*.765)
+  palace_course(x,z,w+.141,d+.123,top-.203,top-.062,red*1.15)
+  palace_course(x,z,w+.172,d+.163,top-.066,top,TIN)
+  palace_course(x,z,w*.74,d*.68,top,top+.036,IRON)

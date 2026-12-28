@@ -30,8 +30,8 @@ func setup(world,env):
  banks.setup(world,env.snowfield.flags)
  for row in env.plaza.masonry:
   surfaces.append([row[3],"palace" if row[3].get_shader_parameter("palace") else "targowa"])
- snow_layers=[env.coating,env.snowfield.flags,env.snowfield.rail,env.snowfield.walkway]
- for m in snow_layers+[env.square.wet]:
+ snow_layers=[env.coating,env.snowfield.flags,env.snowfield.rail,env.snowfield.walkway,env.snowfield.kerb]
+ for m in snow_layers+[env.square.wet,coach.border]:
   surfaces.append([m,"ground"])
 
 func texture(key,w,h,format):

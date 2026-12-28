@@ -5,6 +5,7 @@ uniform bool legacy_shelter=true;
 uniform float cover=.4;
 uniform bool square_detail=false;
 uniform bool rail_only=false;
+uniform bool granite_kerb=false;
 uniform bool walkway=false;
 uniform bool square_contacts=false;
 uniform sampler2D old_tracks : filter_linear_mipmap_anisotropic,repeat_disable,hint_default_black;
@@ -34,6 +35,9 @@ vec2 tram_frame(vec2 p){
 }
 float grid_edge(vec2 q){
     return min(11.-abs(q.x+4.),3.25-abs(q.y+6.75));
+}
+float kerb_reach(vec2 p){
+    return smoothstep(.0,8.,min(53.-abs(p.x-22.),36.-abs(p.y+17.)));
 }
 void vertex(){
     // Underlying slabs and setts sit at grades .082 and .091. The .095
@@ -66,6 +70,12 @@ void vertex(){
         float relief=.015+dot(crust,vec2(.023,.026))+.020*ploughed-.026*compressed;
         lift+=clamp(relief,-.009,.039)*smoothstep(0.,.42,grid_edge(q));
     }
+    // A normal offset separates the vertical side from the chamfer.
+    // Keep frost attached to both faces of the same kerb.
+    if(granite_kerb && relief_pass){
+        vec2 pos=(MODEL_MATRIX*vec4(VERTEX,1.)).xz;
+        lift=mix(lift,.002,kerb_reach(pos));
+    }
     VERTEX+=NORMAL*lift;
     wp=(MODEL_MATRIX*vec4(VERTEX,1.)).xyz;
     wn=normalize(MODEL_NORMAL_MATRIX*NORMAL);
@@ -84,6 +94,35 @@ float drift(vec2 p){
 float ground_segment(vec2 p,vec2 a,vec2 b){
     vec2 d=b-a;
     return length(p-a-d*clamp(dot(p-a,d)/dot(d,d),0.,1.));
+}
+// Outside the coach, the strip curves round both rows of benches.
+// Use the actual imported joints in tram coordinates, including the
+// returns at both ends, so the snow band has a constant metric width.
+float strip_margin(vec2 q){
+    float edge=4.;
+    if(q.x>0.){
+        edge=min(edge,ground_segment(q,vec2(5.290,-3.204),vec2(13.116,-3.281)));
+        edge=min(edge,ground_segment(q,vec2(13.116,-3.281),vec2(18.548,-4.154)));
+        edge=min(edge,ground_segment(q,vec2(18.548,-4.154),vec2(22.410,-5.609)));
+        edge=min(edge,ground_segment(q,vec2(22.410,-5.609),vec2(25.223,-7.574)));
+        edge=min(edge,ground_segment(q,vec2(25.223,-7.574),vec2(23.166,-4.498)));
+        edge=min(edge,ground_segment(q,vec2(23.166,-4.498),vec2(20.799,-2.686)));
+        edge=min(edge,ground_segment(q,vec2(20.799,-2.686),vec2(17.682,-1.239)));
+        edge=min(edge,ground_segment(q,vec2(17.682,-1.239),vec2(14.263,-.310)));
+        edge=min(edge,ground_segment(q,vec2(14.263,-.310),vec2(8.976,.263)));
+        edge=min(edge,ground_segment(q,vec2(8.976,.263),vec2(3.014,.322)));
+    }else{
+        edge=min(edge,ground_segment(q,vec2(-12.452,-3.327),vec2(-21.841,-3.085)));
+        edge=min(edge,ground_segment(q,vec2(-21.841,-3.085),vec2(-30.789,-3.369)));
+        edge=min(edge,ground_segment(q,vec2(-30.789,-3.369),vec2(-34.592,-3.556)));
+        edge=min(edge,ground_segment(q,vec2(-34.592,-3.556),vec2(-32.784,-1.561)));
+        edge=min(edge,ground_segment(q,vec2(-32.784,-1.561),vec2(-30.463,-.615)));
+        edge=min(edge,ground_segment(q,vec2(-30.463,-.615),vec2(-27.402,-.049)));
+        edge=min(edge,ground_segment(q,vec2(-27.402,-.049),vec2(-21.586,.192)));
+        edge=min(edge,ground_segment(q,vec2(-21.586,.192),vec2(-13.61,.188)));
+        edge=min(edge,ground_segment(q,vec2(-13.61,.188),vec2(-4.962,.326)));
+    }
+    return edge;
 }
 void fragment(){
     float h=texture(shelter,(wp.xz+vec2(180.,250.))/vec2(512.,384.)).r*80.-10.;
@@ -109,7 +148,9 @@ void fragment(){
         corner_gap=min(ground_segment(wp.xz,vec2(59.455,-32.258),elbow),
                        ground_segment(wp.xz,elbow,vec2(63.09,-40.56)));
     }
-    if(wn.y<.40 || (!frontage && corner_gap>.69 && !apron && !rear_slab && legacy_shelter && wp.x> -179. && h>wp.y+1.6))discard;
+    bool kerb=granite_kerb && relief_pass && wn.y>-.11 &&
+        abs(wp.x-22.)<53. && abs(wp.z+17.)<36.;
+    if((wn.y<.40 && !kerb) || (!frontage && corner_gap>.69 && !apron && !rear_slab && legacy_shelter && wp.x> -179. && h>wp.y+1.6))discard;
     // The stones share a material with their mortar. Only draw snow
     // once, on the continuous receiving surface.
     if(rail_only && UV2.x>.01)discard;
@@ -198,6 +239,7 @@ void fragment(){
     }
     // Dirty, partly transparent snow extends beyond the raised drifts.
     // Bind this skirt to the stone strip and the surveyed bench frames.
+    float outer_strip=0.;
     if(relief_pass && rail_only){
         vec2 seat=q-vec2(-25.031,-1.347);
         if(q.x>0.)seat=q-(q.x>14.?vec2(18.745,-1.878):
@@ -208,6 +250,16 @@ void fragment(){
         float flecks=smoothstep(.24,.79,patch+.35*crust);
         spread=max(spread,shelf*(.16+.63*flecks));
         slush=max(slush,shelf*.72);
+        float fringe=max(smoothstep(5.7,8.35,q.x),smoothstep(12.1,15.3,-q.x));
+        outer_strip=fringe;
+        if(fringe>.0){
+            float corner=max(smoothstep(21.3,24.5,q.x),smoothstep(30.,33.8,-q.x));
+            float gap=strip_margin(q)+.29*crust+.25*(ridge-.5)+.39*(broad-.5);
+            float rim=1.-smoothstep(.067,.49+.16*flecks,gap);
+            float lay=fringe*max(corner,rim*(.64+.36*flecks));
+            spread=max(spread,lay);
+            slush=max(slush,.59*lay*(1.-corner));
+        }
     }
     if(windrow){
         // Wet snow becomes translucent where the opaque bed meets stone.
@@ -245,7 +297,7 @@ void fragment(){
         // The visibility atlas ends at x=0, x=50 and z=-32. Keep its
         // lighting and contact mask, but carry the same snow material
         // down the three streets, fading over metres along their axes.
-        float coat=mask;
+        float coat=max(mask,outer_strip);
         float east=0.;
         if(!rail_only && !windrow && wn.y>.94 &&
            abs(wp.y-.055-dot(p,vec2(.014596,-.026497)))<.072){
@@ -419,6 +471,21 @@ void fragment(){
         float shade=max(.78*max(lamp,base),.41*bin_cast);
         ALBEDO*=1.-max(.49*wall,shade);
         ROUGHNESS=mix(ROUGHNESS,.76,shade);
+    }
+    if(kerb){
+        // Surveyed toe 8 mm, shoulder 64 mm and crown 84 mm above
+        // street datum. The lower part stays darker and wet from slush.
+        float level=wp.y-dot(p,vec2(.014596,-.026497));
+        float crown=smoothstep(.011,.081,level+.021*crust+.014*(ridge-.5));
+        float slope=smoothstep(.0,.87,wn.y);
+        float frost_line=.61+.23*crown+.13*slope;
+        float reach=kerb_reach(p);
+        float powder=reach*clamp(cover*1.52,.0,.98)*frost_line;
+        ALPHA=max(ALPHA,powder);
+        ALBEDO=mix(ALBEDO,vec3(.62,.68,.79)*(.79+.24*crown+.13*crust),reach*(1.-slope));
+        NORMAL=normalize(mix(NORMAL,mat3(VIEW_MATRIX)*vec3(0.,1.,0.),reach*(1.-slope)*.74));
+        EMISSION+=vec3(.077,.086,.099)*dusk_shadow*reach*(1.-slope)*(.64+.36*crown);
+        ROUGHNESS=mix(ROUGHNESS,.56+.29*crown,reach*(1.-slope));
     }
     if(corner_gap<.69){
         float thaw=1.-smoothstep(.055,.585,corner_gap+.09*crust+.072*(ridge-.5));

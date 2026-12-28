@@ -45,6 +45,7 @@ var rebuilt:ArrayMesh
 var builders={}
 var counts={}
 var frame=Transform3D.IDENTITY
+var menu:MeshInstance3D
 var snow:MeshInstance3D
 var drift=SurfaceTool.new()
 var points=0
@@ -146,6 +147,10 @@ func setup(world,square_view=null):
  snow.name="TW_Coach_Snow"
  snow.mesh=drift.commit()
  detail.add_child(snow)
+ menu=preload("res://k63/chalk.gd").build()
+ if menu:
+  menu.position=Vector3.RIGHT*(DOOR+.454)
+  detail.add_child(menu)
  drift=null
 
 func enable(active:bool):
@@ -189,6 +194,7 @@ func light(blue,dark):
  var energy=maxf(blue,smoothstep(.03,.70,dark))
  if energy==last:return
  last=energy
+ if menu:menu.get_active_material(0).set_shader_parameter("lamps",energy)
  trims.set_shader_parameter("evening",energy)
  shades.set_shader_parameter("evening",energy)
  for e in surfaces:e[2].set_shader_parameter("evening",energy)
@@ -463,7 +469,7 @@ func entrance():
  solids.append_array(PackedVector3Array([a,b,d,d,b,c,a,d,Vector3(d.x,.91,d.z),b,c,Vector3(c.x,.91,c.z)]))
  solid_box(Vector3(DOOR,2.56,-1.061),Vector3(.874,2.29,.109))
  # Narrow chalkboard follows the left hand stringer. The top rail is
- # pitched down towards the square. Small inlaid lines form a steaming cup.
+ # pitched down towards the square. The separate ink layer follows the two faces.
  var side=DOOR+.454
  var end=-1.92
  var start=-1.116
@@ -477,22 +483,10 @@ func entrance():
   bar(side,(y+1.044)*.5,pos,.056,y-1.044,.037,IRON)
  beam(Vector3(side,2.538,start),Vector3(side,2.071,end),.027,IRON)
  solid_box(Vector3(side,1.608,-1.52),Vector3(.053,1.12,.804))
- var chalk=Color(.73,.649,.466,.26)
+ # The ink is a separate, filtered layer inside these brass edges.
  for sign_x in SIDES:
-  var x=side+.025*sign_x
-  var cup=Vector3(x,1.832,-1.513)
-  for s in SIDES:
-   beam(cup+Vector3(0,0,s*.138),cup+Vector3(0,-.126,s*.083),.006,MARK)
-   beam(cup+Vector3(0,.044,s*.042),cup+Vector3(0,.111,s*.042+.021),.005,chalk)
-  bar(x,1.832,-1.513,.005,.009,.276,MARK)
-  bar(x,1.701,-1.513,.005,.009,.174,MARK)
-  bar(x,1.666,-1.513,.005,.008,.366,chalk)
-  for j in 3:
-   var y=1.528-j*.101
-   for k in 6:
-    var h=.007+.012*absf(sin(.7*j+2.25*k))
-    bar(x,y+h*.5,-1.74+.042*k,.004,h,.035,chalk)
-   bar(x,y,-1.318,.004,.009,.078,MARK)
+  bar(side+.024*sign_x,1.098,-1.518,.006,.014,.742,BRONZE)
+  bar(side+.024*sign_x,2.041,-1.518,.006,.012,.742,BRONZE)
  # Short cast-iron bollards separate the carriage from the roadway.
  for i in range(-3,4):
   var x=i*1.93

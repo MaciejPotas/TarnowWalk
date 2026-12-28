@@ -35,14 +35,34 @@ func run():
  check(detail.coach.surfaces.all(func(s):return detail.coach.tram.get_active_material(s[0])==s[2]),"Coach overrides active")
  var edging=detail.coach.paving
  var shadow=detail.coach.border
- check(edging.get_active_material(2)==shadow and shadow.shader.get_shader_uniform_list().size()==3,"Limestone tread shadow bound")
+ check(edging.get_active_material(2)==shadow and shadow.shader.get_shader_uniform_list().size()==7,"Limestone tread shadow bound")
  var rail_shader=detail.coach.tram.get_active_material(0)
  check(rail_shader is ShaderMaterial and rail_shader.get_shader_parameter("layer")==11.,"Steel tread shares the coach lighting")
+ var chalk=detail.coach.menu
+ check(chalk!=null and chalk.is_visible_in_tree() and chalk.mesh.get_surface_count()==1,"Chalkboard active with one draw surface")
+ var chalk_mat=chalk.get_active_material(0)
+ var ink=chalk_mat.get_shader_parameter("ink").get_image()
+ check(ink.get_size()==Vector2i(512,640) and ink.has_mipmaps(),"Menu texture is filtered and full-size")
+ var strokes=0
+ for y in range(188,414,3):
+  for x in range(75,440,3):
+   if ink.get_pixel(x,y).a>.5:strokes+=1
+ check(strokes>350 and strokes<4100,"Visible chalk strokes separated by slate")
+ var letters=chalk.mesh.surface_get_arrays(0)
+ var normals=letters[Mesh.ARRAY_NORMAL]
+ var uv=letters[Mesh.ARRAY_TEX_UV]
+ var pos=letters[Mesh.ARRAY_VERTEX]
+ var readable=pos.size()==12
+ for i in [0,6]:
+  var across=pos[i+1]-pos[i]
+  var normal=(pos[i+2]-pos[i]).cross(across).normalized()
+  readable=readable and normal.dot(normals[i])>.99 and uv[i+1].x>uv[i].x and across.z*normal.x<0.
+ check(readable,"Both menu faces are upright and readable")
  var glazing=detail.coach.tram.get_active_material(4)
  check(glazing.shader.get_shader_uniform_list().size()==2,"Glazing shader compiled")
  check(glazing.get_shader_parameter("square_view")!=null and glazing.get_shader_parameter("square_view")==a.window_mat.get_shader_parameter("square_view"),"Tram shares the facade reflection map")
  check(detail.coach.trims.shader.get_shader_uniform_list().size()==3,"Coach shader compiled")
- check(detail.fields.size()==4 and detail.surfaces.size()==12,"Shared maps for two facades and the street")
+ check(detail.fields.size()==4 and detail.surfaces.size()==14 and detail.snow_layers.size()==5,"Shared maps for two facades and the street")
  for k in detail.fields:
   var tex=detail.fields[k].get_image()
   check(tex.has_mipmaps() and tex.get_mipmap_count()>=9,"Filtered map "+str(k))
@@ -139,6 +159,7 @@ func run():
  press(a,KEY_F9)
  check(is_equal_approx(a.sun.shadow_opacity,a.day_shadow_strength),"Restore directional shadow when leaving the detail profile")
  check(edging.get_surface_override_material(2)==detail.coach.border_before,"F9 restores paving border")
+ check(not chalk.is_visible_in_tree(),"Chalk follows coach visibility")
  check(not front_detail.visible,"F9 hides the detached phone mesh")
  check(tram.get_active_material(0)==detail.coach.imported.surface_get_material(0),"F9 restores the original rail")
  check(front.room_node.mesh==front.rooms_old,"F9 restores W1 room depths")
@@ -158,6 +179,7 @@ func run():
  check(front.detail.visible and front.hotel.get_active_material(20)==front.masked,"F9 reopens W1")
  check(shop_front.get_active_material(8)==shop_sign,"F9 reuses E2C1 sign")
  check(edging.get_active_material(2)==shadow,"F9 restores underfloor shadow")
+ check(chalk.is_visible_in_tree() and chalk.get_active_material(0)==chalk_mat,"Menu reuses chalk without rebaking")
  check(tram.get_active_material(0)==rail_shader,"F9 reuses the steel rail material")
  check(detail.enabled and detail.fields==saved and detail.banks.details.visible,"F9 restores details without allocation")
  var before=walker.global_position

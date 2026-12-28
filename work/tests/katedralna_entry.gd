@@ -43,6 +43,19 @@ func run():
  for id in [196,198]:
   var pane=test[Vector2i(id,1)]
   check(absf(pane.position.y-2.824)<.002 and absf(pane.position.z+.176)<.002,"Raised display "+str(pane))
+ var rear=c.LONG.affine_inverse()*c.windows.global_transform
+ var basement={}
+ for k in dst[Mesh.ARRAY_VERTEX].size():
+  var v=rear*dst[Mesh.ARRAY_VERTEX][k]
+  if v.x>-.53 or v.x< -11.2 or absf(v.z+.176)>.001 or v.y>4.5:continue
+  var id=Vector2i(dst[Mesh.ARRAY_TEX_UV2][k]*256.)
+  if not basement.has(id):basement[id]=AABB(v,Vector3.ZERO)
+  basement[id]=basement[id].expand(v)
+ check(basement.size()==4,"Three basement windows and an entrance")
+ for id in basement:
+  var bounds=basement[id]
+  var door=bounds.size.x<1.
+  check(absf(bounds.size.y-(2.08 if door else 1.115))<.003 and absf(bounds.position.y-(2.056 if door else 2.363))<.003,"Side opening "+str(id)+" "+str(bounds))
  for j in c.detail.mesh.get_surface_count():
   var mesh=c.detail.mesh.surface_get_arrays(j)
   var v=mesh[Mesh.ARRAY_VERTEX]

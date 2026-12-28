@@ -7,6 +7,7 @@ const HEIGHT=768
 const SCALE=64.
 const CORNER=Vector2(-16,-10)
 var rail:ShaderMaterial
+var kerb:ShaderMaterial
 var ground:ShaderMaterial
 var texture:ImageTexture
 var enabled=false
@@ -17,6 +18,8 @@ const LOCAL=preload("res://citylife/snow_local.gdshader")
 
 func setup(coating:ShaderMaterial):
  ground=coating
+ kerb=coating.duplicate()
+ kerb.set_shader_parameter("granite_kerb",true)
  flags=ShaderMaterial.new()
  flags.shader=LOCAL
  flags.set_shader_parameter("shelter",coating.get_shader_parameter("shelter"))
@@ -26,7 +29,7 @@ func setup(coating:ShaderMaterial):
  rail=flags.duplicate()
  rail.set_shader_parameter("rail_only",true)
  # Share the player's live footprint mask even if the material was duplicated.
- for layer in [rail,walkway]:
+ for layer in [rail,walkway,kerb]:
   layer.set_shader_parameter("prints",ground.get_shader_parameter("prints"))
 
 func bind_square(world,paving):
@@ -36,9 +39,9 @@ func bind_square(world,paving):
  # regular 11 mm snow pass. Reuse that pass on the exposed surface.
  for i in street.mesh.get_surface_count():
   var mat=street.mesh.surface_get_material(i)
+  if mat and mat.resource_name=="kerb granite":targets.append([street,i,kerb])
   if mat and mat.resource_name=="Targowa asphalt":
    targets.append([street,i,ground])
-   break
  for entry in targets:
   var layer=entry[0].get_active_material(entry[1]).duplicate()
   layer.next_pass=entry[2]
@@ -52,6 +55,7 @@ func enable(active:bool):
   for m in [flags,rail,walkway]:m.set_shader_parameter("old_tracks",texture)
  enabled=active
  ground.set_shader_parameter("square_contacts",active)
+ kerb.set_shader_parameter("square_contacts",active)
  walkway.set_shader_parameter("square_contacts",active)
  for m in [flags,rail,walkway]:m.set_shader_parameter("square_detail",active)
  # Seasonal changes may have replaced our override with the standard dry
@@ -69,7 +73,7 @@ func sync():
   var pos=ground.get_shader_parameter("print_center")
   var cover=ground.get_shader_parameter("cover")
   if flags.get_shader_parameter("print_center")==pos and flags.get_shader_parameter("cover")==cover:return
-  for m in [flags,rail,walkway]:
+  for m in [flags,rail,walkway,kerb]:
    m.set_shader_parameter("print_center",pos)
    m.set_shader_parameter("cover",cover)
 

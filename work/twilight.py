@@ -41,20 +41,25 @@ def cloud_bytes():
     # their underside while the dense centre of a cloud remains blue.
     wisps = field(.55*u+.46*v, .53*v-.81*u, 142, 928)
     thin = field(.71*u+.3*v, v-.36*u, 313, 342)
-    rim = np.exp(-((cloud+.064)/.105)**2)
-    breaks = np.clip(.46+cloud*2.7+.23*wisps,.0,1.)
+    # The upper sheet is softer and broader. Sample the lower sheet
+    # towards the sun for self-shadowing and a thin pink sunward rim.
     sun = (.5+.5*np.cos(lon-1.855))**4
-    belt = np.exp(-((angle-.207)/.149)**2)*sun
-    glow = belt*(.63+.32*rim+.18*thin)
     high = noise(x, y+.018*warp, 24, 76, 5287)-.5
-    light = np.clip(.73*cloud+.25*wisps+.13*thin+.093*rim+.25*high-.026, -.3,.37)
-    # The sky blends a translucent layer. Fade all azimuthal
-    # structure near the pole and the highest frequencies at the horizon.
+    volume = cloud+.145*wisps+.09*thin+.11*high
+    thickness=np.clip(.45+2.55*volume,0.,1.)
+    breaks=thickness*thickness*(3.-2.*thickness)
+    facing=field(p-.074,q+.039,73,6507)
+    edge=np.clip(.38+2.8*(.47*facing+.15*wisps-volume),0.,1.)
+    rim=np.exp(-((volume+.044)/.074)**2)*(.33+.67*edge)
+    glow=np.exp(-((angle-.208)/.161)**2)*sun*(.57+.45*rim+.17*thin)
+    light=np.clip(1.02*cloud+.41*wisps+.24*thin+.296*high+.175*rim-.057,-.37,.45)
+    # Retain a colder base in the blue gaps and soften the wisps near
+    # the horizon. Everything is baked once, no extra shader reads.
     pole = np.minimum(1.,y*5.)
-    alpha = np.clip(.56+.29*breaks+.18*glow,.0,.94)*pole
+    alpha = np.clip(.63+.19*breaks+.13*glow,.0,.96)*pole
     top = sky[:HEIGHT//2]
-    top[:,:,0] = np.clip(14+237*light+180*glow,0,255)
-    top[:,:,1] = np.clip(34+199*light+60*glow,0,255)
-    top[:,:,2] = np.clip(60+168*light-27*glow,0,255)
+    top[:,:,0] = np.clip(6+265*light+194*glow,0,255)
+    top[:,:,1] = np.clip(29+207*light+71*glow,0,255)
+    top[:,:,2] = np.clip(54+166*light-23*glow,0,255)
     top[:,:,3] = 255*alpha
     return sky.tobytes()
