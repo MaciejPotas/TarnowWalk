@@ -72,6 +72,14 @@ void fragment(){
         float mineral=.06*(soot(side*7.)-.5)+.028*(soot(side*29.)-.5);
         vec3 cut=vec3(.98,.947,.91)*(base+mineral)*(.57+.41*smoothstep(-.26,.15,z));
         stone=mix(stone,cut,oblique);
+        if(!palace){
+            // A much paler mineral render on DC6D. Preserve the observed
+            // relief below the cornice and along the shop openings.
+            float render=smoothstep(5.83,6.45,y);
+            vec3 ivory=vec3(.76,.725,.671);
+            if(!OUTPUT_IS_SRGB)ivory=pow(ivory,vec3(2.2));
+            stone=mix(stone,ivory*(.85+.28*lum),(.27+.35*render)*(1.-oblique));
+        }
     }
     float luma=dot(stone,vec3(.22,.71,.07));
     float relief=.008*clamp(luma,.04,.48)+grain*.0015+stain*.0011;
@@ -110,6 +118,13 @@ void fragment(){
     // Keep detail in the masonry photos. Recesses catch cooler skylight.
     float lift=moulding?1.15:.94;
     vec3 tint=palace?vec3(.94,.922,.94):vec3(.73,.71,.74);
+    if(!palace && relief_pass){
+        // Skylight falls off vertically at the reveal. Depth is baked
+        // separately, so only attenuate the narrow head of each opening.
+        float head=max(overhang(y,10.72,.49),overhang(y,15.57,.39));
+        lift*=1.24-.31*head*(1.-smoothstep(.87,1.23,axis));
+        tint=vec3(.96,.926,.903);
+    }
     ALBEDO=stone*tint*lift*patina*mix(vec3(1.),vec3(.14,.20,.30),occ);
     ALBEDO+=vec3(.069,.076,.094)*rim;
     ROUGHNESS=clamp(.89-.21*stain-.18*foot,.46,.94);

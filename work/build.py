@@ -26,7 +26,7 @@ def build(src,out):
  new["k63/street.gd"]=(ROOT/"street.gd").read_bytes()
  new["k63/model_detail.gd"]=(ROOT/"model_detail.gd").read_bytes()
  new["k63/tracks.gd"]=(ROOT/"tracks.gd").read_bytes()
- for key in ['chalk.gd','batorego.gd','katedralna.gd','benches.gd','walowa_shop.gd','install.gd','clip.gd','lamplight.gd','sobieski.gd','square_snow.gd','ledge_snow.gd','plaza.gd','arch.gd','cafe_tables.gd','study.gd','sobieski_detail.gd','stonework.gd','coach.gd','banks.gd','minification.gd','recorder.gd','backdrop.gd','portals.gd','windows.gd','layout.bin','layout.json','signs.dat']:new['k63/'+key]=(ROOT/key).read_bytes()
+ for key in ['targowa.gd','chalk.gd','batorego.gd','katedralna.gd','benches.gd','walowa_shop.gd','install.gd','clip.gd','lamplight.gd','sobieski.gd','square_snow.gd','ledge_snow.gd','plaza.gd','arch.gd','cafe_tables.gd','study.gd','sobieski_detail.gd','stonework.gd','coach.gd','banks.gd','minification.gd','recorder.gd','backdrop.gd','portals.gd','windows.gd','layout.bin','layout.json','signs.dat']:new['k63/'+key]=(ROOT/key).read_bytes()
  with open(src,'rb') as f,open(out,'wb') as g:
   copy_bytes(f,g,e)
   for k,v in new.items():items[k]=write_resource(g,b,v)

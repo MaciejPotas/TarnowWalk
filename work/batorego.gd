@@ -129,6 +129,8 @@ func setup(world):
  awning()
  work.commit(mesh)
  work=start(finish(.43,.34))
+ street_drain()
+ side_pulls()
  basis=SQUARE.orthonormalized()
  flashing()
  work.commit(mesh)
@@ -338,7 +340,22 @@ func fit_frontage()->bool:
  adjusted=ArrayMesh.new()
  for i in original.get_surface_count():
   var data=original.surface_get_arrays(i)
-  if i in [7,11,12]:
+  if i==5:
+   # The inner wall behind the long veranda protruded through the side
+   # doorway. Shorten its end behind both the room card (z=-.217) and
+   # the unlit backing pane (z=-.702). Keep the existing wall thickness.
+   var street=STREET.orthonormalized().affine_inverse()*source.global_transform
+   var back=street.affine_inverse()
+   var vertices=data[Mesh.ARRAY_VERTEX]
+   var moved=0
+   for j in vertices.size():
+    var p=street*vertices[j]
+    if p.x>10.81 and p.x<11. and absf(p.z+.11)<.009 and p.y<4.11:
+     vertices[j]=back*(p+Vector3(.0102,0.,-.68))
+     moved+=1
+   if moved!=12:return false
+   data[Mesh.ARRAY_VERTEX]=vertices
+  elif i in [7,11,12]:
    var vertices=local*data[Mesh.ARRAY_VERTEX]
    var ids=data[Mesh.ARRAY_INDEX]
    var keep=PackedInt32Array()
@@ -460,7 +477,7 @@ func doorway():
 func side_doors():
  # Two glazed leaves already exist on the Batorego return. Retain the
  # original panes, offsets and brass pulls, frame their clear openings.
- for d in [[5.033,1.616,3.123,1.008],[11.112,1.496,3.57,1.158]]:
+ for d in [[5.033,1.616,3.123],[11.112,1.496,3.57]]:
   var x=d[0]
   var w=d[1]
   var y=d[2]
@@ -472,10 +489,46 @@ func side_doors():
   block(x,.261,w-.117,.552,-.199,-.096,.013,OAK)
   block(x,.253,w-.337,.328,-.114,-.065,.017,PLINTH)
   block(x,.046,w+.094,.102,-.207,.083,.012,REBATE)
-  var handle=x+w*.307
-  block(handle,d[3]+.125,.05,.314,-.163,-.062,.009,BRASS)
-  for y0 in [d[3]+.023,d[3]+.245]:
-   block(handle,y0,.061,.067,-.212,-.095,.008,BRASS*.76)
+
+func side_pulls():
+ for d in [[5.529,1.133],[11.572,1.283]]:
+  var handle=d[0]
+  var centre=d[1]
+  # A dark backplate separates the brass from the lit plant behind it.
+  block(handle,centre,.119,.403,-.209,-.122,.011,OAK*.76)
+  block(handle,centre,.093,.379,-.141,-.109,.008,LEAD)
+  for y0 in [centre-.136,centre+.136]:
+   block(handle,y0,.079,.062,-.117,-.038,.009,BRASS*.91)
+  round_run(handle,-.036,centre-.175,centre+.175,.029,Color(.989,.803,.487))
+
+# The side facade rises in two distinct stages. Keep the existing storey
+# courses at 3.70 and 4.16 m. A copper downpipe masks the exposed ends
+# and terminates under the lower cornice at the junction of the wings.
+func street_drain():
+ var x=6.453
+ block(x,5.27,.116,10.821,-.028,.116,.008,LEAD*.83)
+ round_run(x,.152,-.073,10.704,.071,Color(.438,.217,.132))
+ round_run(x,.152,-.148,.731,.085,LEAD*1.25)
+ for y in [.728,2.067,3.719,4.157,7.088,9.026,10.442]:
+  block(x,y,.173,.047,.021,.153,.008,LEAD)
+  round_run(x,.152,y-.032,y+.032,.086,Color(.328,.155,.095))
+ round_run(x,.152,10.558,10.717,.101,LEAD*1.67)
+
+func round_run(x,z,bottom,top,radius,tint):
+ var rise=Vector3.UP*(top-bottom)
+ for j in 12:
+  var t=TAU*j/12.
+  var u=TAU*(j+1)/12.
+  var a=Vector3(x+radius*cos(t),bottom,z+radius*sin(t))
+  var b=Vector3(x+radius*cos(u),bottom,z+radius*sin(u))
+  quad(a,a+rise,b+rise,b,tint*(.927+.13*sin(t+.275)))
+  var centre=Vector3(x,bottom,z)
+  work.set_color(tint)
+  work.set_uv(Vector2(.5,.5))
+  work.set_normal(basis.basis.y)
+  for pt in [centre,a,b]:work.add_vertex(basis*(pt+rise))
+  work.set_normal(-basis.basis.y)
+  for pt in [centre,b,a]:work.add_vertex(basis*pt)
 
 # Two hipped ends seen from the square. Each tile course laps the one
 # below. The narrow scallops in the silhouette are actual clay folds.

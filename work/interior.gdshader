@@ -357,7 +357,7 @@ vec3 tatrzanska(vec3 point,vec3 look,float pixel,float on){
                 tint=radius>.212?clay*1.25:wood*.42;
             }
         }
-        display_item(r,d,vec3(0.,.235+.5*height,0.),vec3(.016,.5*height-.235,.018),wood,false,h,n,tint);
+        display_item(r,d,vec3(0.,.235+.5*height,0.),vec3(.022,.5*height-.235,.023),wood,false,h,n,tint);
         vec2 axis=vec2(cos(j*1.29),sin(j*1.29));
         for(int leaf=0;leaf<13;leaf++){
             float s=float(leaf);
@@ -382,7 +382,7 @@ vec3 tatrzanska(vec3 point,vec3 look,float pixel,float on){
             float tip=fract(u*6.6-abs(offset)*7.2+.49*step(0.,offset));
             float split=i%3==1?.34+.66*smoothstep(.0,.24,tip)*(1.-smoothstep(.76,1.,tip)):
                         (i%3==2?.91+.09*tip:.61+.39*smoothstep(.0,.38,tip));
-            if(abs(offset)>.016*(1.-u)+width*split)continue;
+            if(abs(offset)>.022*(1.-u)+width*split)continue;
             h=depth;
             n=normalize(plane*(-sign(den))+vec3(0.,.39+.72*u,0.));
             tint=mix(vec3(.107,.289,.155),vec3(.435,.631,.214),.58*f+.26*u+.16*step(0.,offset));
@@ -1029,6 +1029,27 @@ void fragment(){
             interior*=mix(vec3(.67,.70,.70),vec3(1.48,1.08,.72),on);
             if(display_room && !batorego && !phones)interior+=on*lamp*(.038+.055*sill)*form;
             interior+=on*visible*lamp*exp(-r2*65.)*.26;
+            if(targowa && !storefront){
+                // Targowa 1. In the top lights the ceiling is screened
+                // by the transom. Look through the lower casements onto
+                // a partly drawn curtain, 18 cm behind this window.
+                float pane=smoothstep(.70-.45*pixel,.736+.45*pixel,UV.y);
+                float band=1.-smoothstep(.018,.069+pixel,abs(UV.y-.724));
+                float slide=UV.x+.109*rd.x/rd.z;
+                float gather=fract(variation*8.351);
+                float u=mix(slide,1.-slide,step(.52,gather));
+                float hem=mix(.035,.28,fract(variation*4.92));
+                float curtain_edge=1.-smoothstep(hem-pixel,hem+pixel,u);
+                float folds=.5+.5*cos(u*102.)*(1.-smoothstep(.006,.041,pixel));
+                float edge_light=exp(-19.*abs(u-hem))*.042;
+                vec3 linen=vec3(.016,.022,.028)+lamp*on*(.048+.073*folds+edge_light);
+                interior=mix(interior,linen,.81*curtain_edge*(1.-pane));
+                interior*=mix(.68,.35,pane)*(1.-.39*band);
+                interior+=on*visible*lamp*disc*.72;
+                outside*=mix(.62,.95,gather);
+                shine=clamp(shine*(.68+.17*gather)+.083*pane,.04,.74);
+                reveal*=1.-.42*smoothstep(.825,.99,UV.y);
+            }
         }
         glass=mix(glass,mix(interior*reveal,outside,shine),blue_hour);
     }

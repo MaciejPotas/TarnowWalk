@@ -50,6 +50,8 @@ func run():
  var side=to_side*c.details.mesh.get_faces()
  check(depth(side,Vector2(5.033,1.573),-.20)<-.20,"Batorego door glass")
  check(depth(side,Vector2(5.033,2.551),-.20)>.98,"awning valance")
+ check(depth(side,Vector2(6.453,3.951),.10)>.20,"Downpipe at the step between courses")
+ check(depth(side,Vector2(5.529,1.133),-.20)>-.027,"Brass door pull")
  quit(1 if errors else 0)
 
 func depth(vertices:PackedVector3Array,at:Vector2,limit=.39)->float:

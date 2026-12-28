@@ -396,6 +396,18 @@ void fragment(){
         float shoe=1.-smoothstep(.028,.196,length(post));
         float seat=1.-smoothstep(.0,.44,length(max(post,vec2(.0))));
         float occlusion=max(.64*shoe,.22*seat);
+        // Hotel lantern. The 210 mm iron foot straddles the z=-32 m
+        // atlas boundary. Use the same distance on both snow receivers.
+        vec2 post_base=p-vec2(40.8996,-31.9002);
+        float radius2=dot(post_base,post_base);
+        if(radius2<.25 && abs(wp.y-1.535)<.085){
+            float gap=sqrt(radius2)-.209;
+            float core=1.-smoothstep(-.016,.121,gap);
+            float fringe=1.-smoothstep(.076,.279,gap);
+            float iron=.362*core+(.185+.132*dusk_shadow)*fringe;
+            occlusion=max(occlusion,iron);
+            SPECULAR*=1.-iron;
+        }
         ALBEDO*=1.-occlusion;
         EMISSION*=1.-occlusion;
     }
@@ -486,6 +498,28 @@ void fragment(){
         NORMAL=normalize(mix(NORMAL,mat3(VIEW_MATRIX)*vec3(0.,1.,0.),reach*(1.-slope)*.74));
         EMISSION+=vec3(.077,.086,.099)*dusk_shadow*reach*(1.-slope)*(.64+.36*crown);
         ROUGHNESS=mix(ROUGHNESS,.56+.29*crown,reach*(1.-slope));
+    }
+    if(walkway && relief_pass && wn.y>.94 && p.x< -10. && p.x> -31. && p.y< -4.){
+        // DB25 sits outside the visibility atlas. Follow the actual run
+        // of the low plinth in metres, including its two deeper jambs.
+        vec2 lateral=p-vec2(-13.525,-6.0683);
+        float x=dot(lateral,vec2(-.4637,-.886));
+        float z=dot(lateral,vec2(.886,-.4637));
+        float wall=length(vec2(x-clamp(x,0.,32.791),max(z-.55,0.)));
+        float entrance=abs(x-1.647);
+        float post=length(max(vec2(abs(entrance-1.647)-.146,z-.819),vec2(0.)));
+        float base=min(wall,post);
+        float overhang_shade=1.-smoothstep(.20,2.32,wall+.084*crust);
+        float foot=1.-smoothstep(.0,.48,base+.048*(ridge-.5));
+        float lane=1.-smoothstep(.66,1.58,entrance+.13*crust);
+        float door_slush=lane*(1.-smoothstep(.59,2.75,z+.17*crust+.17*(ridge-.5)));
+        float limit=smoothstep(-.30,.16,z)*smoothstep(-.82,.05,x);
+        float shade=limit*(.31*overhang_shade+.37*foot+.13*door_slush);
+        ALBEDO*=1.-shade*vec3(.96,.91,.85);
+        EMISSION*=1.-shade;
+        SPECULAR*=1.-.52*shade;
+        ALPHA*=1.-limit*(.24*foot+.35*door_slush);
+        ROUGHNESS=mix(ROUGHNESS,.55,limit*door_slush);
     }
     if(corner_gap<.69){
         float thaw=1.-smoothstep(.055,.585,corner_gap+.09*crust+.072*(ridge-.5));

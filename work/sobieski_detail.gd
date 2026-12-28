@@ -1,6 +1,7 @@
 extends RefCounted
 
 var cathedral_corner=preload("res://k63/katedralna.gd").new()
+var frames=preload("res://k63/targowa.gd").new()
 var corner=preload("res://k63/batorego.gd").new()
 var shop=preload("res://k63/walowa_shop.gd").new()
 var seats=preload("res://k63/benches.gd").new()
@@ -21,6 +22,7 @@ var last_dusk=-1.
 
 func setup(world,env):
  cathedral_corner.setup(world,env.window_nodes[0])
+ frames.setup(world)
  corner.setup(world)
  shop.setup(world,env.window_nodes[0])
  seats.setup(world)
@@ -53,6 +55,7 @@ func enable(active,winter):
  enabled=active
  last_dusk=-1.
  cathedral_corner.enable(active)
+ frames.enable(active)
  corner.enable(active,winter)
  shop.enable(active)
  seats.enable(active,winter)

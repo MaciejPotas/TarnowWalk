@@ -5,9 +5,10 @@ uniform sampler2D square_view : filter_linear_mipmap_anisotropic, repeat_disable
 varying vec3 world_pos;
 void vertex(){world_pos=(MODEL_MATRIX*vec4(VERTEX,1.)).xyz;}
 
-float halo(vec3 hit,vec2 origin,float scale){
-    vec2 d=(hit.xy-origin)*scale;
-    return exp(-dot(d,d));
+float light_path(vec3 ray,vec3 centre,float scale){
+    float t=dot(centre,ray);
+    vec3 q=(ray*t-centre)*scale;
+    return exp(-dot(q,q))*step(.0,t);
 }
 float mist(vec2 p){
     vec2 i=floor(p), f=fract(p);
@@ -31,45 +32,128 @@ vec4 skyline(vec3 ray){
     return texture(square_view,vec2(uv.x,clamp(uv.y,.01,.98)*.5),.44)*weight;
 }
 
-// The hotel is closer than the skyline and absent from its bake. Intersect
-// the measured plane of Walowa/Retained hotel wings. Shop centres and
-// half widths come from surface 32, the two upper rows from surface 30.
+// The glass sees four separate building planes. Each station is in
+// metres along a real facade. Columns hold ground centre and half width,
+// then the station of the taller sash. The hotel is missing from the
+// skyline map. D658 and DC6D face the other side of the car altogether.
 const vec3 hotel_bays[7]=vec3[7](
     vec3(2.220,.866,3.105),vec3(4.981,.553,5.965),vec3(8.211,1.035,8.925),
     vec3(11.786,.891,13.165),vec3(16.162,.854,17.115),
     vec3(19.589,1.023,19.970),vec3(22.905,.866,23.025));
-vec4 hotel(vec3 ray){
-    vec2 p=world_pos.xz-vec2(25.142,-30.016);
-    vec2 n=vec2(.384615,.923077);
-    float incidence=-dot(n,ray.xz);
-    float t=dot(p,n)/max(.08,incidence);
-    vec2 hit=vec2(dot(p+t*ray.xz,vec2(n.y,-n.x)),world_pos.y+t*ray.y);
-    vec2 edge=min(hit-vec2(0.,1.24),vec2(23.95,17.20)-hit);
-    float cover=smoothstep(-.16,.19,min(edge.x,edge.y))*smoothstep(.08,.27,incidence);
-    float blur=clamp(.65*length(fwidth(hit)),.053,.39);
-    if(cover<.001)return vec4(0.);
-    bool shop=hit.y<7.08;
-    float y=shop?4.05:(hit.y<11.?8.955:13.51);
-    float x=40.;
-    float width=.375;
-    for(int i=0;i<7;i++){
-        vec3 bay=hotel_bays[i];
-        float centre=shop?bay.x:bay.z;
-        if(abs(hit.x-centre)<abs(hit.x-x)){
-            x=centre;
-            if(shop)width=bay.y;
+const vec3 palace_bays[11]=vec3[11](
+    vec3(2.524,1.134,2.585),vec3(6.239,.539,6.31),vec3(9.302,.510,9.27),
+    vec3(12.422,.539,12.31),vec3(15.257,.964,15.35),vec3(18.49,1.106,18.62),
+    vec3(21.779,1.078,21.81),vec3(24.842,.539,24.93),vec3(28.189,.539,28.27),
+    vec3(31.308,.624,31.31),vec3(35.901,1.601,35.49));
+const vec2 targowa_shops[5]=vec2[5](
+    vec2(1.935,1.155),vec2(5.345,1.545),vec2(8.58,1.03),vec2(11.57,1.42),vec2(15.30,1.58));
+const float targowa_upper[6]=float[6](1.81,4.54,7.35,10.32,13.15,15.81);
+
+// Horizontal coordinate, height, reflected distance and incidence.
+// Use a fixed-width angular footprint for the projection at oblique
+// angles. No depth buffer or screen-space sampling at a window edge.
+vec4 facade_hit(vec3 ray,vec2 origin,vec2 along){
+    vec2 p=world_pos.xz-origin;
+    vec2 facing=vec2(-along.y,along.x);
+    float incidence=dot(ray.xz,facing);
+    float dist=-dot(p,facing)/(abs(incidence)<.001?.001:incidence);
+    return vec4(dot(p+dist*ray.xz,along),world_pos.y+dist*ray.y,dist,abs(incidence));
+}
+vec4 frontage(vec3 ray,float cone,bool road){
+    vec4 hit;
+    vec2 span;
+    vec3 bay;
+    vec3 wall;
+    float mid;
+    float half_h;
+    float upper_w;
+    float floor_line;
+    float arch=0.;
+    bool shop;
+    if(road){
+        // Along Walowa, the remodelled ground floor steps forward by
+        // .042 + .019*u. The upper sashes retain the imported alignment.
+        hit=facade_hit(ray,vec2(25.142,-30.016),vec2(.923077,-.384615));
+        if(hit.x>-.05 && hit.x<24.09 && hit.z>0.){
+            if(hit.y<7.08)hit=facade_hit(ray,vec2(25.1582,-29.9772),vec2(.93022,-.36701));
+            span=vec2(24.07,17.19);
+            shop=hit.y<7.08;
+            int k=hit.x<10.25?(hit.x<3.89?0:(hit.x<6.56?1:2)):
+                (hit.x<14.14?3:(hit.x<18.04?4:(hit.x<21.26?5:6)));
+            bay=hotel_bays[k];
+            mid=shop?4.00:(hit.y<11.?8.955:13.51);
+            half_h=shop?(k<3?1.54:1.805):.79;
+            upper_w=.375;
+            floor_line=7.08;
+            if(shop && k>=4)arch=k==6?.49:.853;
+            wall=vec3(.039,.066,.081);
+        }else{
+            // The low return towards Plac Sobieskiego 2. Other parts
+            // of that block are already present in the distant map.
+            hit=facade_hit(ray,vec2(11.77,-33.684),vec2(.99830,-.05827));
+            span=vec2(13.13,hit.x<9.3?13.25:5.68);
+            shop=hit.y<5.02;
+            bay=hit.x<1.46?vec3(.736,.741,1.15):
+                (hit.x<4.96?vec3(3.28,.727,3.69):
+                (hit.x<10.?vec3(7.52,1.39,7.01):vec3(11.28,.543,11.28)));
+            mid=shop?2.846:(hit.y<8.51?6.28:10.58);
+            half_h=shop?1.28:1.06;
+            upper_w=.407;
+            floor_line=4.83;
+            wall=vec3(.082,.083,.086);
+        }
+    }else{
+        // Palace ground-level cuts in D658 surface 17 and the two
+        // narrower rows on 19. Three round heads under the balcony.
+        hit=facade_hit(ray,vec2(-.5,6.17),vec2(.908136,-.418674));
+        if(hit.x<38.0){
+            span=vec2(38.,12.45);
+            int k=int(clamp(round((hit.x-2.85)/3.17),0.,10.));
+            bay=palace_bays[k];
+            bool centre=k>=4 && k<=6;
+            shop=hit.y<4.18;
+            mid=shop?(centre?2.143:2.115):(hit.y<8.2?6.14:10.03);
+            half_h=shop?(centre?1.51:1.08):(hit.y<8.2?.86:.65);
+            upper_w=hit.y<8.2?.40:.36;
+            floor_line=4.18;
+            if(shop && centre)arch=bay.y;
+            wall=vec3(.033,.045,.072)*(centre?1.35:1.);
+        }else{
+            hit=facade_hit(ray,vec2(34.,-9.76),vec2(.903669,-.428232));
+            span=vec2(17.39,16.74);
+            shop=hit.y<6.12;
+            int k=int(clamp(floor(hit.x/3.403),0.,4.));
+            int j=int(clamp(floor(hit.x/2.91),0.,5.));
+            bay=vec3(targowa_shops[k],targowa_upper[j]);
+            mid=shop?3.155:(hit.y<11.38?8.7:13.8);
+            half_h=shop?1.94:1.61;
+            upper_w=.83;
+            floor_line=6.12;
+            wall=vec3(.058,.061,.085);
         }
     }
-    vec2 delta=abs(hit-vec2(x,y));
-    float margin=max(delta.x-width,delta.y-(shop?1.52:.80));
-    if(shop && hit.y>4.82)margin=max(margin,length(vec2(delta.x,(hit.y-4.82)*width/.75))-width);
+    vec2 edge=min(hit.xy-vec2(0.,.70),span-hit.xy);
+    if(hit.z<.05 || hit.w<.044 || min(edge.x,edge.y)<-.28)return vec4(0.);
+    float blur=clamp(.019+hit.z*cone/max(.16,hit.w),.035,.49);
+    float cover=smoothstep(-.26,.26,min(edge.x,edge.y))*smoothstep(.044,.17,hit.w);
+    vec2 half_size=vec2(shop?bay.y:upper_w,half_h);
+    vec2 q=hit.xy-vec2(shop?bay.x:bay.z,mid);
+    vec2 outside=abs(q)-half_size;
+    float margin=max(outside.x,outside.y);
+    if(arch>.0 && q.y>half_h-arch){
+        margin=length(vec2(q.x,(q.y-half_h+arch)*half_size.x/arch))-half_size.x;
+    }
     float pane=1.-smoothstep(-blur,blur,margin);
-    float frame=1.-smoothstep(.07,.22+blur,abs(margin));
-    float bar=smoothstep(.0,.08+blur,min(delta.x,abs(delta.y-(shop?.69:.29))));
-    float cornice=1.-smoothstep(.09,.20+blur,min(abs(hit.y-7.08),abs(hit.y-16.61)));
-    vec3 wall=vec3(.118,.152,.174)*(.41+.52*frame+.71*cornice);
-    float lit=shop?.80+.20*cos(x*2.45):.78*smoothstep(.31,.77,mist(vec2(x,y)));
-    vec3 window=vec3(.013,.029,.045)+vec3(.99,.48,.156)*evening*lit*(.11+.89*bar);
+    float frame=1.-smoothstep(.067,.162+blur,abs(margin-.09));
+    float bars=smoothstep(.017,.062+blur,min(abs(q.x),abs(q.y-.42*half_h)));
+    float band=1.-smoothstep(.083,.175+blur,min(abs(hit.y-floor_line),abs(hit.y-span.y+.41)));
+    float sill=1.-smoothstep(.059,.121+blur,max(abs(q.y+half_h+.11),abs(q.x)-half_size.x-.18));
+    wall*=.87+.65*frame+1.23*band+1.05*sill;
+    float active_room=shop?.71+.16*cos(bay.x*2.45):.7*smoothstep(.38,.75,mist(vec2(bay.z,mid)));
+    // A soft source high in each display and the darker shelf below it.
+    vec2 lamp=vec2(q.x*.68,q.y-.155*half_h);
+    float pool=.38+.79*exp(-dot(lamp,lamp)*2.9);
+    vec3 window=vec3(.011,.022,.042)+vec3(.742,.314,.095)*evening*active_room*pool*(.10+.9*bars);
     return vec4(mix(wall,window,pane),cover);
 }
 
@@ -83,11 +167,13 @@ float lantern(vec3 R,vec3 centre,float cone){
     vec3 q=R*t-offset;
     float r2=dot(q,q);
     if(r2>3.9)return 0.;
-    float blur=.037+cone*t;
-    float radius=.119+.156*q.y;
-    float outside=max(length(q.xz)-radius,abs(q.y)-.206);
+    // Surface 6 expands from .096 to .161 over its .301 m height.
+    float blur=.019+cone*t;
+    float radius=.1285+.216*q.y;
+    float outside=max(length(q.xz)-radius,abs(q.y)-.1505);
     float glass=1.-smoothstep(-blur,blur,outside);
-    return glass*1.71+.52*exp(-r2*7.1)+.14*exp(-r2*1.56);
+    float rib=1.-smoothstep(.004,.012+blur,abs(dot(q.xz,vec2(-R.z,R.x))));
+    return glass*(1.97-.53*rib)+.39*exp(-r2*8.6)+.09*exp(-r2*1.81);
 }
 
 void fragment(){
@@ -111,76 +197,56 @@ void fragment(){
     N=normalize(N+vec3(wave,.43*wave,wet-.5)*.003);
     vec3 R=reflect(view_dir,N);
     float cone=clamp(.45*length(fwidth(R)),.001,.018);
-    vec4 far_row=skyline(R);
-    vec4 near_row=hotel(R);
-    float sky=smoothstep(-.09,.49,R.y);
-    vec3 scene=mix(vec3(.073,.086,.099),vec3(.27,.40,.61),sky);
-    scene=scene*(1.-far_row.a)+far_row.rgb;
-    scene=mix(scene,near_row.rgb,near_row.a);
-    // Opposite side: the palace plane lies behind the camera when viewing
-    // the car from the road. Keep its reflection out of the inner panes.
     vec3 bounced=vec3(dot(R.xz,axis),R.y,dot(R.xz,cross_axis));
-    float slope=bounced.z-.019*bounced.x;
-    float t=(10.81-pane.z+.019*pane.x)/max(.08,slope);
-    vec2 hit=pane.xy+t*bounced.xy;
-    vec2 gaps=min(hit-vec2(-36.,.59),vec2(18.,hit.x>1.43?16.4:13.)-hit);
-    float palace=smoothstep(.08,.28,slope)*smoothstep(-.37,.37,min(gaps.x,gaps.y));
-    vec2 grid=(hit-vec2(1.18,1.))/vec2(2.94,3.8);
-    vec2 cut=abs(fract(grid)-.5);
-    float lit=smoothstep(.57,.84,mist(floor(grid)*3.147));
-    vec3 stone=vec3(.081,.095,.13);
-    vec3 rooms=vec3(.016,.033,.052)+vec3(.40,.174,.059)*evening*lit;
-    // A recessed frame, stone sill and glazing bars in the palace
-    // reflection. Filter in the reflected plane, especially at the ends.
-    vec2 spread=clamp(.65*fwidth(grid),vec2(.002),vec2(.18));
-    vec2 jamb=1.-smoothstep(vec2(.211,.241)-spread,vec2(.211,.241)+spread,cut);
-    float mullion=1.-smoothstep(.007-spread.x,.007+spread.x,cut.x);
-    float sill=1.-smoothstep(.017-spread.y,.017+spread.y,abs(cut.y-.261));
-    vec3 lintel=stone*(1.+.62*sill*(1.-smoothstep(.23,.29,cut.x)));
-    vec3 recess=mix(rooms,stone*.51,mullion);
-    scene=mix(scene,mix(lintel,recess,jamb.x*jamb.y),palace);
-    // An imported transform can reverse winding. Identify the outward
-    // side geometrically, including all four chamfers.
+    // The quads share a single transparent draw. Distinguish the back
+    // sheet geometrically even when winding flips at a corner. Darken
+    // only the transmitted street there, leaving the lamps in front.
     float exterior=step(0.,-dot(view_dir,N)*dot(p,N.xz));
-    vec3 glass=vec3(.024,.037,.057)*(.83+.31*frost+.7*condensation);
-    float radiance=0.;
-    if(ray.z*pane.z<0. && abs(ray.z)>.065){
-        vec3 table=pane+ray*((-.702-pane.z)/ray.z);
-        vec3 high=pane-ray*(pane.z/ray.z);
-        float centre=clamp(floor(high.x/1.66)+.5,-1.5,1.5)*1.66;
-        radiance=.87*halo(high,vec2(centre,3.444),5.45)
-                +halo(table,vec2(-2.127,2.88),5.8)
-                +halo(table,vec2(.812,2.88),5.8)
-                +halo(table,vec2(4.157,2.88),5.8);
-    }
-    ALBEDO=OUTPUT_IS_SRGB?pow(glass,vec3(.69)):glass;
-    ROUGHNESS=.157+.205*condensation+.032*frost;
-    SPECULAR=.34;
-    vec3 reflection=OUTPUT_IS_SRGB?pow(max(scene,vec3(0.)),vec3(.50)):scene;
-    EMISSION=reflection*exterior*(.86+.25*grazing);
-    EMISSION+=evening*vec3(1.,.417,.102)*(.016+.92*radiance);
-    // Surveyed centres of surface 6 of Benches planters and lanterns.
-    // In particular, the Walowa pair can be seen looking along the sill
-    // from the cafe steps, while the palace pair appears on the road side.
-    if(exterior>.5 && evening>.001){
+    vec3 glass=vec3(.014,.023,.039)*(.78+.31*frost+.61*condensation);
+    ALBEDO=OUTPUT_IS_SRGB?pow(glass,vec3(.73)):glass;
+    ROUGHNESS=.153+.205*condensation+.032*frost;
+    SPECULAR=.085;
+    float film=clamp(.17*condensation+.024*wet,0.,.21);
+    vec4 far_row=skyline(R);
+    if(exterior<.5){
+        ALPHA=clamp(.355+.137*evening+film+.18*grazing,.31,.73);
+        EMISSION=evening*vec3(.025,.013,.008);
+    }else{
+        bool road=bounced.z<0.;
+        vec4 near_row=frontage(R,cone,road);
+        float sky=smoothstep(-.082,.49,R.y);
+        vec3 scene=mix(vec3(.042,.051,.068),vec3(.195,.295,.468),sky);
+        scene=scene*(1.-far_row.a)+far_row.rgb;
+        scene=mix(scene,near_row.rgb,near_row.a);
         float beam=0.;
-        if(bounced.z<0.){
-            beam+=lantern(R,vec3(40.349,4.666,-31.900),cone);
-            beam+=lantern(R,vec3(41.449,5.286,-31.900),cone);
-            beam+=lantern(R,vec3(5.449,4.022,-26.800),cone);
-            beam+=lantern(R,vec3(6.549,4.642,-26.800),cone);
-        }else{
-            beam+=lantern(R,vec3(22.849,3.765,-7.501),cone);
-            beam+=lantern(R,vec3(23.949,4.385,-7.501),cone);
-            beam+=lantern(R,vec3(42.450,4.289,-16.501),cone);
-            beam+=lantern(R,vec3(43.550,4.909,-16.501),cone);
+        if(evening>.001){
+            // The four cage pairs live at fixed world positions on
+            // City/Benches planters and lanterns, surface 6.
+            if(road){
+                beam+=lantern(R,vec3(40.349,4.666,-31.900),cone);
+                beam+=lantern(R,vec3(41.449,5.286,-31.900),cone);
+                beam+=lantern(R,vec3(5.449,4.022,-26.800),cone);
+                beam+=lantern(R,vec3(6.549,4.642,-26.800),cone);
+            }else{
+                beam+=lantern(R,vec3(22.849,3.765,-7.501),cone);
+                beam+=lantern(R,vec3(23.949,4.385,-7.501),cone);
+                beam+=lantern(R,vec3(42.450,4.289,-16.501),cone);
+                beam+=lantern(R,vec3(43.550,4.909,-16.501),cone);
+            }
         }
-        EMISSION+=vec3(1.,.584,.218)*evening*beam;
+        // Closest approach to the actual opal pendants and the three
+        // shades, including the offset light on the cab counter.
+        float pend=clamp(floor((pane.x-ray.x*pane.z*ray.z/max(.005,ray.z*ray.z))/1.66)+.5,-1.5,1.5)*1.66;
+        float radiance=light_path(ray,vec3(pend,3.437,0.)-pane,6.25)
+            +light_path(ray,vec3(-2.127,2.896,-.702)-pane,7.66)
+            +light_path(ray,vec3(.812,2.896,-.702)-pane,7.66)
+            +light_path(ray,vec3(4.157,2.896,-.644)-pane,7.66);
+        float hot=clamp(radiance*1.35,0.,1.);
+        float fresnel=.43+.435*grazing;
+        vec3 reflection=OUTPUT_IS_SRGB?sqrt(max(scene,vec3(0.))):scene;
+        float density=.408+.165*evening+film+.246*grazing;
+        ALPHA=mix(clamp(density,.34,.81),.327,hot);
+        EMISSION=reflection*fresnel*(1.-.19*condensation)
+            +evening*(vec3(1.,.452,.13)*radiance*.96+vec3(1.,.605,.244)*beam);
     }
-    float coverage=.277+.182*condensation+.39*grazing+.032*evening+.029*wet;
-    // Overlapping glass panes attenuate transmitted light. At a steep
-    // angle the room is partly screened by the reflected near facade.
-    float returns=palace*evening*(.117+.103*(1.-face));
-    float inner=.128+.081*condensation+.08*grazing;
-    ALPHA=mix(inner,clamp(coverage+returns,.21,.72),exterior);
 }
