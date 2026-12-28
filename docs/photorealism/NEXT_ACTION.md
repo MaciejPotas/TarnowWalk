@@ -1,6 +1,6 @@
 # Następna czynność
 
-Dokończyć porównanie WIP64c z wariantem 2 i 64b. Do standardowej trasy dodać przejście do banku przez Hotel-Sobieski.bat lub z parametrami -- --sobieski-high --hotel-walk w photo_walk.gd. W 64d zweryfikować 24, 28 i 29 pod kątem szczelin w werandzie, 30 pod kątem wystawy salonu, 31 i 32 oraz klatki 090-180 od strony schodów pod kątem listwy drzwi, poręczy i odbić. Zachować identyczną trasę ruchu przy tramwaju. Osobno przetestować działanie F8 na obu GPU.
+Dokończyć porównanie WIP64d z wariantem 2 i 64c. Sprawdzić nowy kadr 35, w tym podstawę witryny i ślad słupa na elewacji E2C1. Do standardowej trasy dodać przejście do banku przez Hotel-Sobieski.bat lub z parametrami -- --sobieski-high --hotel-walk w photo_walk.gd. W 64e ocenić 03, 05 i 14 w poszukiwaniu odbicia drugiej pary latarni, 08 i 16 pod kątem przejść między śniegiem i mokrą drogą oraz 01, 22 i 23 pod kątem oddania temperatury i głębi nieba. Sprawdzić, czy pokrywa nie przecina ponownie płyt w 27. Osobno przetestować działanie F8 na obu GPU.
 
 Z katalogu repozytorium po zbudowaniu PCK uruchom ze środowiskiem graficznym
 

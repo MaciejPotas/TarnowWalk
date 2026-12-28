@@ -1,6 +1,10 @@
 # IN PROGRESS
 
-WIP64c a197994331a32001fa42bc5ab9faf119012140e6. PCK a672339a95c44aab99019fbaeafd2c8d047ce950dad0eafe5e42dc1293942c24. 860 sprawdzeń w 17 skryptach bez błędów. W [nowym spacerze](HOTEL-64c.jsonl) 19 próbek, 6,73 m do drzwi banku, kontakt z podłożem w każdej próbce. Otwarta ocena wizualna.
+WIP64d c677da82407a8151ce72d9ca52f7f1a316269afc. PCK 254d81e5d149becdf8b7139df14e400f46e5957876cf8744df7fae2a72d3438f. 885 kontroli w 17 skryptach bez błędów. W toku 35 widoków i dwa przejścia. Zrzuty OpenGL, programowo, bez sprzętowego testu na Windows.
+
+## WIP64c
+
+WIP64c a197994331a32001fa42bc5ab9faf119012140e6. PCK a672339a95c44aab99019fbaeafd2c8d047ce950dad0eafe5e42dc1293942c24. 860 sprawdzeń w 17 skryptach bez błędów. W [nowym spacerze](HOTEL-64c.jsonl) 19 próbek, 6,73 m do drzwi banku, kontakt z podłożem w każdej próbce. [Ocena C](AUDIT-64c.md) po [34 kadrach](VIEWS-64c.jsonl), [przejściu do tramwaju](MOTION-64c.jsonl) i schodach. FAIL 69,33, minimum 56, podobieństwo 74. [Dodatkową pozycję 35](EXTRA-64c.jsonl) odtworzono później skryptem z WIP64d i pakietem 64c. Nie wlicza się do wyniku.
 
 ## WIP64b
 

@@ -1,4 +1,9 @@
-# WIP64c w trakcie oceny
+# WIP64d w trakcie oceny
+
+- P1 po pierwszych siedmiu widokach. Pod oknem sklepu 35 plama u podstawy i ukośny ślad słupa obok drzwi. W 32 ciemny pas przez napis banku. W 24, 28 i 29 wciąż trudno zidentyfikować wejście.
+- W 32 listwa domknięta i krawędź odbicia miękka. Sprawdzić w ruchu. [Pozostałe wskazania 64c](AUDIT-64c.md).
+
+## Ustalenia po kontroli 64c
 
 - P1. W 32 urwana listwa nad drzwiami i poszarpane odbicie na lewej szybie, w 31 smugi. W ruchu 090-140 sprawdzić końce poręczy oraz styk stopni. 160-180 skontrolować pusty przedsionek i ościeżnicę.
 - P1. W 30 wyeliminować generyczne kule i sprawdzić ciągłość wyposażenia za szybami. W 24, 28 i 29 sprawdzić głębię sali i połączenia pod daszkiem.
