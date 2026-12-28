@@ -297,7 +297,7 @@ func update_light(dt,v,cam,immediate=false):
 			env.glow_hdr_threshold=1.16-.24*dark
 			env.adjustment_saturation=.985
 			if blue>0.:
-				sky.sky_horizon_color=sky.sky_horizon_color.lerp(Color("#344767" if detail.enabled else ("#969eba" if plaza.enabled else "#a9a8b7")),blue)
+				sky.sky_horizon_color=sky.sky_horizon_color.lerp(Color("#22355c" if detail.enabled else ("#969eba" if plaza.enabled else "#a9a8b7")),blue)
 				sky.ground_horizon_color=sky.sky_horizon_color
 				sky.ground_bottom_color=sky.ground_bottom_color.lerp(Color("#566882"),blue)
 				env.ambient_light_color=env.ambient_light_color.lerp(Color("#b4c4e1" if detail.enabled else "#adc8f4"),blue)

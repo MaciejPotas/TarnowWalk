@@ -129,6 +129,43 @@ func bay(row,index):
  for side in [a,b]:
   tile(-side,(7.08+spring)*.5,.034,7.08-spring,-.01,face+.016,.006,tint)
 
+# The old atlas crop included the street lamp in front of the wordmark.
+# Rasterise clean strokes at startup and mip-filter the whole enamel plate.
+const BANK_ART="""<svg width="244" height="62" viewBox="0 0 244 62" xmlns="http://www.w3.org/2000/svg">
+<rect width="244" height="62" fill="#aa1122"/>
+<rect x="2" y="2" width="240" height="58" fill="#c81526"/>
+<rect x="11" y="11" width="40" height="40" rx="8" fill="#fff3dc"/>
+<path fill="none" stroke="#bc1023" stroke-width="5.6" d="M37 39 A12 12 0 1 1 42 27 L24 34"/>
+<g fill="none" stroke="#fff9ee" stroke-width="4.10" stroke-linecap="round" stroke-linejoin="round">
+<path d="M64 34 H80 C80 20 62 20 62 34 C62 43 70 47 78 42"/>
+<path d="M86 25 V36 Q86 44 93 44 Q102 44 102 35 V25 M102 35 V44"/>
+<path d="M109 25 V44 M109 34 Q110 24 120 25"/>
+<ellipse cx="132.5" cy="34.5" rx="9" ry="10"/>
+<path d="M148 16 V44 M148 34 C148 21 165 20 165 34 C165 48 148 47 148 34"/>
+<path d="M187 32 C187 21 171 23 171 34 C171 48 187 47 187 35 M187 25 V44"/>
+<path d="M194 44 V25 M194 33 C194 23 210 21 210 32 V44"/>
+<path d="M217 16 V44 M217 36 L231 25 M223 32 L232 44"/>
+</g></svg>"""
+
+func bank_plate(mesh:ArrayMesh):
+ var art=Image.new()
+ if art.load_svg_from_string(BANK_ART,3.)!=OK:
+  push_error("Could not rasterise the bank plate")
+  return
+ art.generate_mipmaps()
+ var texture=ImageTexture.create_from_image(art)
+ var enamel=StandardMaterial3D.new()
+ enamel.albedo_texture=texture
+ enamel.texture_filter=BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+ enamel.emission_enabled=true
+ enamel.emission_texture=texture
+ enamel.emission=Color.WHITE
+ enamel.emission_energy_multiplier=.24
+ enamel.roughness=.45
+ begin(enamel)
+ signboard(AXIS,6.273,2.24,.57,Vector4(0,0,2048,460))
+ batch.commit(mesh)
+
 func signboard(x,y,w,h,src):
  var d=front(x)+.194
  var positions=[Vector3(-x-w*.5,y-h*.5,d),Vector3(-x+w*.5,y-h*.5,d),Vector3(-x+w*.5,y+h*.5,d),Vector3(-x-w*.5,y+h*.5,d)]
@@ -244,8 +281,12 @@ func setup(world,room=null):
  upper_windows()
  var signs=[[19.62,6.31,2.249,.664,Vector4(1632,54,1861,135)],
             [17.783,5.787,1.189,.859,Vector4(1413,118,1516,194)],
-            [11.788,6.443,1.525,.683,Vector4(915,26,1041,92)],
-            [4.966,6.432,1.67,.708,Vector4(4,54,179,121)]]
+            [11.788,6.443,1.525,.683,Vector4(915,26,1041,92)]]
+ var rail_z=front(AXIS)
+ tile(-AXIS,6.273,2.315,.648,rail_z-.021,rail_z+.18,.013,Color(.139,.061,.055))
+ tile(-AXIS,6.598,2.354,.029,rail_z-.012,rail_z+.222,.006,IRON)
+ for dx in [-.82,.82]:
+  tile(-AXIS+dx,6.64,.071,.232,rail_z-.053,rail_z+.11,.008,IRON)
  for row in signs:
   tile(-row[0],row[1],row[2]+.075,row[3]+.075,front(row[0]),front(row[0])+.19,.023,TEAL)
  batch.commit(mesh)
@@ -263,6 +304,7 @@ func setup(world,room=null):
  begin(relief)
  carved_panels()
  batch.commit(mesh)
+ bank_plate(mesh)
  batch=null
  detail=MeshInstance3D.new()
  detail.name="TW_Walowa_Shops"
@@ -328,6 +370,9 @@ func arcade(x:float,sill:float,spring:float,r:float,lower:bool):
   tile(-x+d*(r+.048),sill+h*.5,.096,h,.001,.162,.01,edge)
   tile(-x+d*(r-.019),sill+h*.5,.039,h,.008,.044,.006,OAK)
   if lower:tile(-x+d*(r+.066),spring,.205,.117,.077,.222,.019,edge)
+  tile(-x+d*(r+.061),sill+.092,.135,.187,.062,.197,.012,edge)
+  # Narrow stained timber fillet inside each reveal.
+  tile(-x+d*(r-.047),sill+h*.5,.014,h-.033,.019,.037,.002,WALNUT)
  tile(-x,sill+h*.52,2*r,.057,.007,.046,.006,OAK)
  tile(-x,spring-.012,2*r,.054,.007,.046,.004,OAK)
  tile(-x,sill-.067,2*r+.39,.119,.001,.266,.017,edge)
@@ -336,12 +381,39 @@ func arcade(x:float,sill:float,spring:float,r:float,lower:bool):
   for i in 3:tile(-x,spring+r+.093*i,.146+.045*i,.107,.081,.235,.011,edge)
 
 func return_wall():
- var blue=Color(.41,.545,.56)
+ var blue=Color(.616,.643,.634)
  basis=Transform3D(Basis(Vector3(-.05378,0,-.99855),Vector3.UP,Vector3(-.99855,0,.05378)),Vector3(24.85,0,-34.326))
  # Thick plinth, coursed render, pilasters, cast-iron downpipe.
  for i in 15:
   var y=1.043+.398*i
   tile(-2.141,y+.199,4.282,.398,-.018,.086,.009,BRICK*.86 if i<3 else blue*(.971+.024*cos(i*4.)))
+ # Return the rough sandstone base around the corner. Alternate the
+ # bond and the depth of the joints, following the courses at the bank.
+ for row in 6:
+  var left=0.
+  var y=2.218-.177*row
+  while left<4.279:
+   var stone=cos(row*2.7+left*15.3)
+   var end=minf(4.282,left+.414+.094*stone)
+   if end>4.135:end=4.282
+   var tint=Color(.631,.572,.497)*(.92+.108*stone)
+   tile(-.5*(left+end),y-.089,end-left-.003,.174,.059,.129+.017*stone,.008,tint)
+   left=end
+ # The broad, blind panel beside the single first-floor light is
+ # original. Carry the scored plaster and stone architraves onto it.
+ for i in 11:
+  var y=7.186+.397*i
+  for span in [[.052,2.77],[3.784,4.266]]:
+   var leaf=Color(.468,.623,.626)*(.978+.023*cos(i*2.81))
+   tile(-.5*(span[0]+span[1]),y+.196,span[1]-span[0],.393,-.033,.043,.005,leaf)
+ for x in [.146,2.721,3.813]:
+  tile(-x,9.403,.073,4.408,-.01,.067,.006,PLASTER)
+ for x in [.807,2.025,3.319]:
+  for side in [-1,1]:
+   tile(-x+side*.313,13.937,.083,3.186,-.017,.043,.009,PLASTER)
+  tile(-x,15.28,.139,.203,-.02,.087,.013,TRIM)
+ for dx in [-.191,.191]:
+  tile(-3.319+dx,7.435,.085,.179,.046,.169,.012,TRIM)
  for x in [.161,4.108]:
   tile(-x,4.64,.314,4.745,.012,.159,.017,TRIM)
   for off in [-.084,.084]:

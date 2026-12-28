@@ -18,9 +18,75 @@ var batch:SurfaceTool
 var basis=PALACE
 var glow:StandardMaterial3D
 var sash:ShaderMaterial
+var phone:MeshInstance3D
+var phone_sign:StandardMaterial3D
+var original_sign:Material
+
+# The E2C1 archive used the same street photograph for the shopfront
+# and sign. It included an unrelated pole and hard midday shadows.
+# The pier positions follow surface 6, reveals terminate at frames 29.
+const E2C1=Transform3D(Basis(Vector3(-.99830,0,.05827),Vector3.UP,Vector3(.05827,0,.99830)),Vector3(14.329319,0,-33.833324))
+const PIERS=[[-1.083,-.017],[1.437,3.568],[6.348,6.70]]
+const WINDOWS=[[-2.565,-1.083,1.59],[-.017,1.437,1.251],[3.568,6.348,1.54]]
+
+func phone_front():
+ basis=E2C1
+ var render=Color(.864,.815,.751)
+ var stone=Color(.492,.424,.347)
+ for edge in PIERS:
+  var cx=-(edge[1]+edge[0])*.5
+  var width=edge[1]-edge[0]
+  tile(cx,2.833,width,2.61,.189,.236,.014,render)
+  tile(cx,1.381,width,.31,.181,.254,.008,stone)
+  tile(cx,1.537,width,.026,.209,.266,.005,STONE)
+ tile(-2.0675,4.608,9.265,.955,.184,.236,.008,render*.93)
+ for span in WINDOWS:
+  var bottom=span[2]
+  var cx=-(span[0]+span[1])*.5
+  var width=span[1]-span[0]
+  # Stone upstands stop at the entrance. Leave the slot for the door.
+  if bottom>1.3:
+   tile(cx,(bottom+1.222)*.5,width,bottom-1.222,.179,.256,.004,stone)
+   tile(cx,bottom-.012,width+.036,.055,.018,.305,.011,Color(.597,.51,.432))
+   tile(cx,bottom-.049,width,.023,.228,.273,.005,SHADOW)
+  # Recessed soffit and the side returns, clear of the active glass.
+  tile(cx,4.139,width,.046,.023,.229,.004,render*.62)
+  for side in [-1.,1.]:
+   tile(cx+side*(width*.5-.007),(4.13+bottom)*.5,.018,4.13-bottom,.024,.219,.004,render*.77)
+
+func phone_fittings():
+ basis=E2C1
+ # Casing, display window rebates and threshold. The existing sign stays
+ # live and uses its original lettering through the centre of the face.
+ for span in WINDOWS:
+  var w=span[1]-span[0]
+  var cx=-(span[0]+span[1])*.5
+  var bottom=span[2]
+  tile(cx,4.086,w-.038,.063,.035,.086,.005,IRON)
+  for side in [-1.,1.]:
+   tile(cx+side*(w*.5-.039),(4.10+bottom)*.5,.045,4.10-bottom,.038,.086,.004,IRON)
+ tile(-.71,1.275,1.469,.044,.035,.291,.006,IRON)
+ for y in [4.298,4.905]:
+  tile(-1.789,y,8.729,.028,.231,.356,.004,IRON)
+ for x in [-2.552,6.13]:
+  tile(-x,4.602,.047,.617,.232,.36,.006,IRON)
 
 func setup(world):
  if is_instance_valid(detail):return
+ phone=world.get_node("City/Plac Sobieskiego 2 E2C1")
+ # Restore the uninterrupted dark part of the fascia at native resolution.
+ # Preserve the logo and keep the original material available for F9.
+ var src=phone.get_active_material(8)
+ var image=src.albedo_texture.get_image()
+ if image.is_compressed():image.decompress()
+ if image.get_size()==Vector2i(820,90):
+  image.clear_mipmaps()
+  var clean=image.get_region(Rect2i(671,0,28,90))
+  image.blit_rect(clean,Rect2i(0,0,28,90),Vector2i(706,0))
+  image.generate_mipmaps()
+  phone_sign=src.duplicate()
+  phone_sign.albedo_texture=ImageTexture.create_from_image(image)
+  phone_sign.texture_filter=BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
  var mesh=ArrayMesh.new()
  var masonry=finish(.83,.0)
  # One tile of fine mineral mottling, shared by both facades.
@@ -42,11 +108,13 @@ func setup(world):
  palace_stacks()
  basis=TARGOWA
  targowa()
+ phone_front()
  batch.commit(mesh)
  basis=PALACE
  begin(finish(.47,.21))
  joinery()
  palace_coping()
+ phone_fittings()
  # Both 12-sided street bins taper from 23 to 16 cm. Rims, stand-offs
  # and vertical iron ribs share the metal draw call with the door fittings.
  for foot in [Vector3(15.194,.565,-9.937),Vector3(17.162,.483,-5.751)]:
@@ -91,6 +159,13 @@ func setup(world):
 
 func enable(active:bool):
  if detail:detail.visible=active
+ if phone_sign:
+  var current=phone.get_surface_override_material(8)
+  if active and current!=phone_sign:
+   original_sign=current
+   phone.set_surface_override_material(8,phone_sign)
+  elif not active and current==phone_sign:
+   phone.set_surface_override_material(8,original_sign)
 
 func window_light(x:float,y:float,width:float,height:float,z:float):
  for uv in [Vector2.ZERO,Vector2.RIGHT,Vector2.ONE,Vector2.ZERO,Vector2.ONE,Vector2.DOWN]:

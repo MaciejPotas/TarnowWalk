@@ -138,7 +138,9 @@ void fragment(){
             vec2 boot=textureGrad(old_tracks,map_uv,map_dx,map_dy).rg;
             float imprint=boot.r;
             lip=boot.g*(1.-imprint)*plaza;
-            compression=smoothstep(.018,.84,imprint)*plaza;
+            // Preserve faint scuffs after filtering a partial tread at
+            // walking height, without generating a hard outline.
+            compression=imprint*(1.60-.60*imprint)*plaza;
             // Only snow thrown forward by the boot forms a lit lip.
             // A screen-space outline would read as a punched hole.
             bank=.28*lip;
@@ -245,14 +247,14 @@ void fragment(){
         float pushed=max(kicked_up,lip)*(1.-pressure);
         // The principal contrast comes from displaced snow and cavities.
         // Diffuse sky prevents a uniformly blue shadow in the foreground.
-        float cave=clamp(.22*compression+.315*packed_lane+.16*slush,.0,.47);
+        float cave=clamp(.408*compression+.369*packed_lane+.16*slush,.0,.54);
         float grain_light=clamp(1.+.13*wind+.35*chalk-.039*mash+.097*(micro.a-.5),.80,1.19);
         vec3 clean=vec3(.84,.868,.97)*grain_light;
         clean*=1.+pushed*.11+.047*bank;
         clean*=1.-.62*contact;
         clean*=1.-vec3(.98,.96,.85)*cave;
         clean=mix(clean,clean*vec3(.84,.80,.72),slush*.64+pressure*.16);
-        float micro_height=.008*chalk+.012*wind-.0047*mash+.009*pushed-.011*packed_lane;
+        float micro_height=.008*chalk+.012*wind-.0047*mash+.012*pushed-.016*pressure;
         // Wet granular patches retain local clots of powder; thin gaps
         // between the clots show darker water at the stone interface.
         micro_height+=slush*(.006*wind+.011*chalk-.004*mash);

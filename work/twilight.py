@@ -44,7 +44,7 @@ def cloud_bytes():
     rim = np.exp(-((cloud+.064)/.105)**2)
     breaks = np.clip(.46+cloud*2.7+.23*wisps,.0,1.)
     sun = (.5+.5*np.cos(lon-1.855))**4
-    belt = np.exp(-((angle-.236)/.162)**2)*sun
+    belt = np.exp(-((angle-.207)/.149)**2)*sun
     glow = belt*(.63+.32*rim+.18*thin)
     high = noise(x, y+.018*warp, 24, 76, 5287)-.5
     light = np.clip(.73*cloud+.25*wisps+.13*thin+.093*rim+.25*high-.026, -.3,.37)
@@ -53,8 +53,8 @@ def cloud_bytes():
     pole = np.minimum(1.,y*5.)
     alpha = np.clip(.56+.29*breaks+.18*glow,.0,.94)*pole
     top = sky[:HEIGHT//2]
-    top[:,:,0] = np.clip(21+257*light+212*glow,0,255)
-    top[:,:,1] = np.clip(39+218*light+73*glow,0,255)
-    top[:,:,2] = np.clip(73+187*light-32*glow,0,255)
+    top[:,:,0] = np.clip(14+237*light+180*glow,0,255)
+    top[:,:,1] = np.clip(34+199*light+60*glow,0,255)
+    top[:,:,2] = np.clip(60+168*light-27*glow,0,255)
     top[:,:,3] = 255*alpha
     return sky.tobytes()

@@ -1,5 +1,6 @@
 extends RefCounted
 
+var cathedral_corner=preload("res://k63/katedralna.gd").new()
 var corner=preload("res://k63/batorego.gd").new()
 var shop=preload("res://k63/walowa_shop.gd").new()
 var seats=preload("res://k63/benches.gd").new()
@@ -19,6 +20,7 @@ var contrast_active=false
 var last_dusk=-1.
 
 func setup(world,env):
+ cathedral_corner.setup(world)
  corner.setup(world)
  shop.setup(world,env.window_nodes[0])
  seats.setup(world)
@@ -50,6 +52,7 @@ func load_fields():
 func enable(active,winter):
  enabled=active
  last_dusk=-1.
+ cathedral_corner.enable(active)
  corner.enable(active,winter)
  shop.enable(active)
  seats.enable(active,winter)
@@ -91,6 +94,7 @@ func light(a,blue,dark,quality):
   a.env.adjustment_contrast=contrast_backup
   contrast_active=false
  if not enabled:return
+ cathedral_corner.light(blue,dark)
  corner.light(blue,dark)
  seats.light(blue,dark)
  coach.light(blue,dark)

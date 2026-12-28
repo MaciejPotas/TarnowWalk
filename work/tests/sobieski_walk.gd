@@ -102,6 +102,12 @@ func run():
   check(fresh[Mesh.ARRAY_TEX_UV2]==baseline[Mesh.ARRAY_TEX_UV2],"W1 preserves every room address")
   check(fresh[Mesh.ARRAY_INDEX]==baseline[Mesh.ARRAY_INDEX],"W1 preserves original glass triangles")
  var reflected=a.window_mat.get_shader_parameter("square_view")
+ var k4=detail.cathedral_corner
+ check(is_instance_valid(k4.detail) and k4.detail.visible and k4.layers.size()==3,"Katedralna 4 details active")
+ check(k4.layers.all(func(layer):return k4.source.get_active_material(layer[0])==layer[2]),"Katedralna 4 layers bound")
+ var shop_sign=detail.stonework.phone_sign
+ var shop_front=detail.stonework.phone
+ check(shop_sign!=null and shop_front.get_active_material(8)==shop_sign and shop_sign.albedo_texture.get_image().has_mipmaps(),"E2C1 fascia and mip chain")
  check(detail.stonework.sash.shader.get_shader_uniform_list().size()==2,"Palace glass compiled")
  check(detail.stonework.sash.get_shader_parameter("square_view")==reflected,"Palace and shop glass share a reflection field")
  check(detail.stonework.detail.mesh.surface_get_arrays(3)[Mesh.ARRAY_VERTEX].size()==24,"Four glazed lights")
@@ -110,7 +116,13 @@ func run():
  var skin=front.hotel.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
  for id in [428,429,432]:
   check((front.hotel.global_transform*skin[id]).y>6.97,"W1 wall clears occupied shop bay")
- check(front.detail.visible and front.detail.mesh.get_surface_count()==3,"W1 stone, signage and relief batches")
+ var facade_batches=front.detail.mesh.get_surface_count()
+ check(front.detail.visible and facade_batches==4,"W1 stone, shared signage, relief and independent bank plate")
+ if facade_batches==4:
+  var enamel=front.detail.mesh.surface_get_material(3)
+  check(front.detail.mesh.surface_get_arrays(3)[Mesh.ARRAY_VERTEX].size()==6,"Bank plate is a single two-triangle sign")
+  check(enamel.emission_enabled and enamel.emission_texture==enamel.albedo_texture and enamel.albedo_texture.get_image().has_mipmaps(),"Bank sign lighting and mip chain")
+  check(front.detail.mesh.surface_get_arrays(1)[Mesh.ARRAY_VERTEX].size()==18,"Other three W1 signs retained")
  check(front.hotel.get_active_material(19)==front.masked and front.hotel.get_active_material(24)==front.masked,"W1 clears legacy billboard and orphan lintels")
  check(front.hotel.get_active_material(21)==front.masked,"W1 side has no photographed lamps")
  check(front.hotel.get_active_material(20)==front.masked,"W1 photo replaced with geometry")
@@ -123,6 +135,8 @@ func run():
  check(front.hotel.get_surface_override_material(19)==front.attic_saved and front.hotel.get_surface_override_material(24)==front.ashlar_saved,"F9 restores W1 upper storeys")
  check(front.hotel.get_surface_override_material(21)==front.side_saved,"F9 restores W1 side")
  check(front.hotel.mesh==front.old_shell and front.hotel.get_surface_override_material(20)==front.saved and not front.detail.visible,"F9 restores W1")
+ check(not k4.detail.visible and k4.layers.all(func(layer):return k4.source.get_surface_override_material(layer[0])==layer[1]),"F9 restores Katedralna 4")
+ check(shop_front.get_surface_override_material(8)==detail.stonework.original_sign,"F9 restores E2C1 sign")
  check(not corner.details.is_visible_in_tree() and corner.faces.all(func(row):return corner.source.get_surface_override_material(row[0])==row[1]),"Restore Batorego surface overrides")
  check(not detail.seats.detail.is_visible_in_tree() and not detail.seats.snow.is_visible_in_tree(),"F9 hides extra bench details")
  check(not detail.enabled and not detail.soft_sun and not detail.stonework.detail.visible and not detail.banks.details.visible,"F9 restores previous geometry")
@@ -131,6 +145,7 @@ func run():
  press(a,KEY_F9)
  check(rims.position.length()>1.79,"Reopening the detailed profile restores snow alignment")
  check(front.detail.visible and front.hotel.get_active_material(20)==front.masked,"F9 reopens W1")
+ check(shop_front.get_active_material(8)==shop_sign,"F9 reuses E2C1 sign")
  check(detail.enabled and detail.fields==saved and detail.banks.details.visible,"F9 restores details without allocation")
  var before=walker.global_position
  Input.action_press("forward")
