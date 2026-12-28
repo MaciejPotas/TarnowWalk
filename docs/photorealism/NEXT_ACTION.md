@@ -1,6 +1,6 @@
 # Następna czynność
 
-Zbadaj 01-22 i ruch U na bazie PCK z STATUS.md. Zachowaj istniejące kamery. Do oceny V przeprowadź niezależną kontrolę sklepu W1 w 17 i 21, pokrywy śnieżnej w 02, odbić przy krawędzi w 16 i modelu DB25 w 11. Sprawdź każdy problem z OPEN_ISSUES.md na bezpośrednim obrazie. Wykonaj ponownie testy i zapisz wynik C przed porównaniem ze starszymi kadrami.
+Przetestuj kandydata W w 01-24, uzupełnij o 25 przy przesuniętej donicy i 26 przy bocznej ścianie hotelu. Zachowaj wszystkie kamery V i porównaj ruch na tej samej trasie. Najpierw niezależna ocena względem wzorca i zdjęć. W razie pogorszenia zachowaj 152530b4 jako ostatni lepszy punkt odniesienia.
 
 Z katalogu repozytorium po zbudowaniu PCK uruchom ze środowiskiem graficznym
 

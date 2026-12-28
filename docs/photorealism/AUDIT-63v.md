@@ -1,0 +1,75 @@
+# Tarnów Walk 3D | Niezależna ocena C | WIP63v
+
+## Ocena wobec wzorca i zdjęć miasta
+
+W „Blue Hour Café Tram in Tarnów.png” zimowy plac rozpoznaje się po czerwonym wagonie, granatowo-szarych kamienicach, ciepłym świetle kawiarni i szeregu odbić w mokrym chodniku. Te relacje są czytelne w 01. Uwagę zwracają jednak słabe refleksy na lakierze, ciemny środek przyziemia pod balkonem i gładki dach starostwa. W 02 ślady w śniegu dobrze wiążą pierwszy plan z tramwajem, ale gładkie fasady w lewej części placu są dużo uboższe niż elewacja po prawej. W 03 wystaje przedni ruszt i rozmyte piętro po lewej kontrastuje z ostrym parterem.
+
+### Kontrola realiów
+
+- [Zdjęcie miejskie, zimowy Plac Sobieskiego](https://tarnow.pl/var/ezwebin_site/storage/images/_aliases/widen_900_filter/4/2/6/6/1716624-1-pol-PL/329318297_860101671930310_9031895251028204851_n.jpg) i [widok od strony wejścia](https://www.hotelgaltarnow.pl/images/cafe-tramwaj.jpg) pokazują stopnie od strony pieszej z boczną tablicą. Po stronie jezdni [widać słupki i podparcie pod wagonem](https://www.trasadlabobasa.pl/image/10525.jpg). Numer 7 oraz herb są zgodne z fotografiami, mimo odmiennego szyldu na grafice koncepcyjnej.
+- [Wnętrze kawiarni](https://www.busemprzezswiat.pl/wp-content/uploads/2017/12/tramwaj-cafe.jpg) ma podwyższony sufit w osi świetlika, grube podłużne belki, zaokrąglone pola nad oknami i siedzenia wzdłuż wąskiego przejścia. Znaczenie ma czytelność tej konstrukcji od zewnątrz.
+- [Dawne starostwo na wprost](https://upload.wikimedia.org/wikipedia/commons/0/0e/Pa%C5%82ac_Sanguszk%C3%B3w_w_Tarnowie_-_1.jpg) potwierdza trójkąt w tympanonie, środkowe okno pod balkonem i urządzenie w prawym łuku. W 01 i 02 zasadniczy układ odpowiada zdjęciu. Mniej czytelne są kominy, naprawy tynku przy gruncie, ornamenty bocznych szczytów i gęsta artykulacja balustrad.
+- [Panorama ze środka placu](https://mir-s3-cdn-cf.behance.net/project_modules/max_1200/198caf27742283.5636a015e23f6.png) dokumentuje obrzeże rabaty, niskie krzewy przy pniu i kręgi kostki. Fotografie pochodzą z różnych okresów i służą ocenie przestrzeni oraz proporcji. Nie zakładam, że wszystkie sezonowe elementy wyposażenia występowały równocześnie.
+
+## Problemy i retesty
+
+P0 oznacza problem krytyczny, P1 istotny. Przyczyny stanowią hipotezy oparte na obrazach, bez wglądu w implementację.
+
+| Priorytet, miejsce | Widoczna różnica względem wzorca lub fotografii | Prawdopodobna przyczyna | Oczekiwany wygląd i ponowna kontrola |
+|---|---|---|---|
+| P1, 01-06 | Dach dawnego starostwa bez wyraźnych kominów, ciemny jednolity cokół, gładkie ościeża, słabo czytelne drobne reliefy. W 03 po lewej rozmyte piętro nad ostrym parterem. | Różna rozdzielczość materiałów, uproszczona bryła dachów i ornamentów. | Zestawić z fotografią ścianę prostopadle z przeciwnej pierzei. Obejść trzy środkowe łuki, ocenić głębokość i ślady użytkowania przy gruncie. W 03 porównać obie kondygnacje w ruchu. |
+| P1, 03-05 | Zasłonięte przez donice dojście do drzwi od strony pieszej. Z przodu wystający ruszt. Zdjęcia pokazują zwarty cokół pod wagonem, stopnie z boku i słupki od strony jezdni. | Rozmieszczenie wyposażenia według kadru koncepcyjnego bez odtworzenia rzeczywistej drogi dojścia. | Z obu kierunków przejść od ławek do właściwych drzwi, sprawdzić dostęp do stopni i osadzenie wózka z wysokości kolana. |
+| P1, 03-05 | Deski rozciągają się na całej szerokości kabiny, brak czytelnego podwyższenia sufitu między okienkami dachowymi. Na fotografii widać łukowe połacie, belki i pionowe ścianki świetlika. | Uproszczony przekrój dachu od wewnątrz. | Obejrzeć pod kątem od czoła i z obu boków. Wymagać wyraźnego podziału poziomów i ciągłości desek, bez płaskich klinów nad ekspresem. |
+| P1, 01 i 04-05 | Słaby odblask na lakierze na wprost, z boku biała smuga na górnej listwie i słupku nad herbem. Na szybie tuż obok prawie nie widać odbicia ulicy. We wzorcu kilka warstw odbić współistnieje z ciepłym wnętrzem. | Różna reakcja na światło drewna, lakieru oraz tafli, zbyt mały udział otoczenia w obrazie szyby. | Przejść od 04 do 05. Sprawdzić ciągłe przesuwanie się odbicia, zachowanie barwy listew oraz rozpoznawalność lamp i wnętrza na wprost i pod dużym skosem. |
+| P1, 06-08 i 10 | Wzdłuż parteru lampy zmieniają jasność, ale ciemna kwatera pod balkonem nie ma czytelnej głębi. Witryny w łukach pokazują niewiele odbitej ulicy. We wzorcu widać ramy, szkło, perspektywę i światło na kilku planach. | Słaba reakcja szyb na kierunek obserwacji, prawie jednolita warstwa za nieoświetlonymi kwaterami. | W 07 sprawdzić czytelność załamania obramowań i odbicie przechodnia na tle oświetlonej i zgaszonej witryny. Przesunąć kamerę wzdłuż łuków i ocenić głębię przy dwóch porach dnia. |
+| P1, 08-13 | Bruk ma wyraźne mokre plamy i przerwy w refleksach, lecz krawędzie płyt bardzo równe. W 11 za skrzyżowaniem śnieg kończy się ostrą linią, jak na granicy dwóch powierzchni. Wzorcowy chodnik jest nierówny, przy brzegach widoczne roztopy. | Nagły koniec warstwy śniegu na styku sąsiednich odcinków drogi, brak drobnych ubytków na płytach. | Z poziomu oczu i w przysiadzie przejść od 08 przez 11 aż za skrzyżowanie. Sprawdzić ciągłość śladów i zmienny styk śniegu z gruntem także na asfalcie. |
+| P1, 10-13 | Wazony i podobne regały powtarzają się kolejno pod prawie każdym oknem. Po lewej w 11 okna dają jednolite czarne pola. We wzorcu widać różne sylwetki wyposażenia i kierunki światła. | Zbyt mało odrębnych układów lokalu i trybów oświetlenia. | Obejrzeć kolejno lokale z chodnika, przypisać im czytelną funkcję po wyposażeniu. Zachować ciemne pomieszczenia z detalem odbić i ościeży. |
+| P1, 14-15 | Stopnie są po stronie jezdni. Krawężnik przy nich raptownie urywa się i pojawia ponownie. Pod stopniami szeroka ciemna plama zamiast styku każdej podpory z podłożem. | Położenie schodów po niewłaściwej stronie, nieciągła wysokość śniegu lub urwana geometria, zbyt rozległy cień u podstawy. | Ustalić drogę wejścia z panoramy i widoku zimowego. Przejść wzdłuż krawężnika z wyłączonym i włączonym śniegiem. Sprawdzić ciągłość podłoża, miękki śnieg i odrębne podparcie każdej nogi. |
+| P1, 09, 11-12, 16 | Nieregularny brzeg śniegu kończy się dwoma wyraźnie kanciastymi bryłkami na pierwszym planie. Przy nogach ławek tak samo sztywne kształty. We wzorcu widać drobne, postrzępione grudki. | Powielone wielokątne wypukłości. | W 16 przesunąć kamerę wzdłuż krawędzi o kilka metrów, potem obejść ławkę. Wymagać gładkiego przejścia od zwału do mniejszych, różnie roztopionych kawałków. |
+| P1, 12 i 17 | Butelki w sklepie wyglądają jednakowo, w środkowym łuku widać jasną pustą płytę od progu do parapetu. Brak wyraźnego uchwytu, a za drzwiami po lewej stoi ekspozycja. We wzorcu można z daleka rozpoznać wejście i zaplecze. | Szablon witryny użyty również w otworach drzwiowych, regularny układ tych samych towarów. | Zweryfikować drzwi i kierunek dojścia z fotografią. Sprawdzić wprost i pod kątem, czy można odczytać futrynę, klamkę, próg i wolne miejsce za drzwiami. |
+| P0, 14, 18-19 | Na ścianie na lewo od pnia trójkąt pokrycia wystaje w połowie kondygnacji. Obok turkusowa ślepa ściana, powyżej płaski obraz z latarniami. Wzorcowy narożnik ma spójne podziały i rzeczywistą głębię. | Niedopasowanie obrysów sąsiadujących brył oraz obraz fasady z pozostawioną treścią zewnętrzną. | Ustalić przebieg pierzei na podstawie zdjęcia i rzutu. Okrążyć drzewo, spojrzeć do góry oraz przez wagon od 14, wykluczyć przenikanie dachu i brak paralaksy lamp. |
+| P0, 18-19 | Przy nasadzie pnia czarna siatka kropek, ostre odcięcie kory i regularne odnogi na płaskim dysku. Panorama pokazuje obsadzoną krzewami rabatę z nieregularnym obrzeżem. | Nakładające się powierzchnie lub raster pokrycia na korzeniach. Oddzielny materiał pnia i nasady. | Najpierw obejrzeć nieprzezroczystą neutralną bryłę, potem kolejno dokładać materiały. Z trzech stron i z wysokości kolana sprawdzić ciągłość kory, zanik kropek i wrastanie korzeni w rabatę. |
+| P1, 09, 20, 23 | Liście są niemal czarne i kanciaste, śnieg na środku kwiatu przyjmuje kształt białego kamyczka. W 23 cienkie gałązki stają się przerywanymi liniami. We wzorcu donice mają czytelne drobne elementy w zróżnicowanym świetle. | Uproszczone kształty i bardzo ciemne powierzchnie spodnie, cienkie gałęzie blisko granicy rozdzielczości. | Skontrolować pod światło i od strony placu. Sprawdzić ciągłość gałązek oraz stabilność krawędzi kwiatów przy ruchu w dwóch rozdzielczościach. |
+| P1, 17 i 21 | Na piętrze nad sklepem widać jasne, kanciaste prześwity w oknach. We wzorcu widać spójną stolarkę i wnętrza. | Otwór bez domkniętego wnętrza lub przecinające się bryły. | Z poziomu chodnika i z drugiej strony ulicy sprawdzić, czy żaden fragment muru nie przenika za szybę. |
+| P1, 01, 02, 22-23 | Niebo promieniście rozciągnięte, mało lokalnego koloru przy horyzoncie. Wzorcowy róż prześwituje między różnej wielkości chmurami. | Deformacja projekcji i za duża skala chmur. | Obrócić kamerę o 180° na placu i z boku. Sprawdzić ciągłość obłoków i odcień poświaty z włączonym i wyłączonym opadem. |
+| P1, 11, 16 i 24 | Pod szyldem Tatrzańskiej niemal wyłącznie powtórzone regały i wazony. Trudno wskazać drzwi i miejsce dla gości. [Strona lokalu](https://kudelski.pl/) potwierdza restaurację, kawiarnię i cukiernię. | Wiele niezależnych powtórzeń wzoru witryny zamiast jednej sali. | Powtórzyć kadr 24 i przejść wzdłuż całej werandy. Oczekuję czytelnej drogi wejścia, stolików, krzeseł i lady, wspólnych linii perspektywy wnętrza za słupkami. |
+
+## Oceny przed porównaniem wersji
+
+24 ujęcia z gry, Godot, OpenGL Compatibility, llvmpipe 960 × 540, wysoka jakość, zimowy zmierzch. W 22 widać opad śniegu. Dodatkowe kamery 23 i 24 pokazują sylwetkę drzewa i werandę od strony ulicy.
+
+| Kryterium | /100 | Obserwacja |
+|---|---:|---|
+| Zgodność architektoniczna | 72 | 01-06, 14 i 24. Rytm otworów, środkowy ryzalit, herb i numer oraz weranda pozwalają rozpoznać miejsce. Brakuje detali dachów i słupków, schody po stronie jezdni. |
+| Szczegółowość geometrii | 64 | 03-07, 18 i 23. Wnęki, łuki, balustrady, listwy i podwozie mają wyraźny profil. Niedokończona ściana i trójkąt pokrycia przy drzewie. |
+| Realizm materiałów | 56 | 05-07, 11, 19. Zróżnicowany tynk na piętrach, czytelne drewno i mosiądz. Gładki cokół starostwa, biała smuga nad herbem, punkty na korzeniach. |
+| Realizm oświetlenia | 68 | 08, 10-11 i 24. Przekonująca poświata na ścianach i płytach, odpowiedni chłód pięter, zbyt równomierne lampy werandy i bardzo ciemne okna obok. |
+| Jakość cieni | 61 | 09, 11-12, 14 i 19. Przyciemnienia dają oparcie donicom i drzewu. Pod stopniami i ławkami rozmyty pas lub brak lokalnego cienia. |
+| Realizm śniegu | 64 | 02, 08-09, 16, 20 i 22. Naturalne ślady butów, wyraźny opad i zwał przy bruku. Kanciaste grudki przy ziemi i na kwiatach, ostra granica jezdni w 11. |
+| Realizm bruku i nawierzchni | 68 | 08, 11-12 i 16. Rozdzielone refleksy, plamy wilgoci i odwilż na brzegu. Równe szczeliny i ostre, nieuszkodzone płyty. |
+| Realizm szyb i odbić | 51 | 05, 07, 14 i 21. Czytelny widok przez wagon, za mało odbicia przy skosie, ciemne jednolite pola i prześwity na piętrze kamienicy. |
+| Jakość wnętrz | 54 | 03-05, 10, 17 i 24. Naczynia, ekspres, lampy i butelki, lecz powtarzalne ekspozycje lokali, restauracja bez czytelnej sali, brak wysokiego świetlika od środka. |
+| Jakość tramwaju | 72 | 03-05 i 14. Wiarygodne proporcje, czytelne koła, uchwyty, reflektor i oznakowanie. Słaby połysk czerwieni, nieprzekonujące wejście i podparcie. |
+| Jakość roślinności | 41 | 18-20 i 23. Drobne rozgałęzienia, korowina, czerwone płatki i miejscowy osad. Kropki na nasadzie i regularne odnogi, ciemne ostre liście. |
+| Atmosfera sceny | 68 | 01, 15 i 22. Przytulna kawiarnia i opad na tle zimnego placu. Jednorodne niebo i mało zróżnicowane światło dalszych ulic. |
+| Naturalność otoczenia | 53 | 02, 11-14, 17 i 23. Wydeptane ścieżki, ławki i kosze. Brak wiarygodnego przejścia przez część drzwi, nienaturalny narożnik przy drzewie. |
+| Eliminacja proceduralnego wyglądu | 43 | 08, 16-17 i 24. Zróżnicowana wilgoć i śnieg, ale seryjne wyposażenie witryn, podobne butelki i identyczny rytm lamp na całym parterze. |
+| Ogólne podobieństwo wizualne do wzorca | 70 | 01 i 22. Bliskie kadrowanie, barwa i odbicia na ziemi. Uproszczone szkło, mniej detalu powierzchni. Wyraźne załamanie wiarygodności w 18-19, 23-24. |
+
+**Werdykt FAIL.** Suma 905/1500. Średnia 60,33, minimum 41, podobieństwo 70. Progi wynoszą odpowiednio 95, 90 i 95. Żadna kategoria nie osiąga 90, pozostają otwarte problemy krytyczne i istotne.
+
+## Spacer
+
+Obejrzałem 19 próbek w rozdzielczości 768 × 432, od kroku 000 do 180 co 10 kroków symulacji na trasie 6,73 m. W 000-070 śnieg pada na kilku planach. W 080-120 złoty refleks latarni przesuwa się w prawo, wzdłuż tramwaju nadal odczytuję podziały bruku. W 110-160 jaskrawa smuga na listwie biegnie wzdłuż krawędzi okien. W 140-160 widać ukośną granicę deskowania nad ekspresem, a szyby dają niewiele odbicia przy narastającym skosie. Końcowe podejście potwierdza zasłonięcie wejścia od strony placu przez donicę.
+
+P1, 070-110. Przy szczegółach witryn kanciaste ręce, czapka i głowa przechodnia przypominają figurkę. Podejrzewam niedostateczne zróżnicowanie sylwetki. W nagraniu ciągłym sprawdzić przejście od przodu i z boku w odległości 2 m, ruch ramion i oparcie stóp.
+
+Pasek sterowania zasłania fragment pierwszego planu. Próbki nie wystarczają do oceny migotania między klatkami, płynności spaceru, pełnej trasy przez miasto, Forward+, Windows czy wydajności na sprzęcie docelowym. Potrzebny spacer ciągły bez interfejsu.
+
+## Porównanie po niezależnej ocenie
+
+W 22 wspólnych ujęciach U i V pozycje, obroty, pola widzenia, rozdzielczość, ustawienia i włączenie opadu są zgodne. 19 próbek ruchu ma zgodną pozycję, obrót, pole widzenia, przebyty dystans i stan kontaktu z podłożem. Ujęcia 23 i 24 rozszerzają kontrolę. Ujawnione tam powtórzenia we wnętrzu restauracji nie dowodzą same w sobie pogorszenia.
+
+W V zniknął ostry dzienny cień na kamienicy z 11, 14 i 16. Nie widzę szerokiego prostego pasa w śniegu w 02 i 08. W 09 i 16 pojedyncze grudki śniegu przestały układać się w równy rząd niebieskawych kamieni. W 17 i 21 widać butelki i niższe progi. W 20 bardziej czytelne czerwone płatki oraz mniejszy osad w środku kwiatów. W 05 i próbkach 110-160 bardziej rzuca się w oczy bardzo jasny pas nad oknami. Ryzyko lokalnej utraty szczegółu przy skosie trzeba skontrolować podczas pełnego obejścia.
+
+Przy korzeniach w 19 w obu seriach widzę raster. Liczba pikseli z każdym kanałem RGB do 8 włącznie zmieniła się z 579 do 577. To pomoc w lokalizacji kropek i nie wpływa bezpośrednio na punktację. Po utrzymaniu się problemu połączeń ścian w 18 proponuję najpierw sprawdzić przekrój brył z neutralnym materiałem i płaszczyznami dachu w oddzielnym kolorze. Dla witryn w 24 warto przetestować wspólną przestrzenną salę rozciągającą się za kilkoma oknami i sprawdzić ciągłość widoku przy równoległym przejściu obok słupków.

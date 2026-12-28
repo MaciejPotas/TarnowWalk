@@ -2,13 +2,13 @@
 
 Źródła nakładki do gry Tarnów Walk. Gałąź robocza to `tarnow-walk/winter`. Zmiany obejmują rekonstrukcję Krakowskiej, materiały, pogodę, oświetlenie i dodatki do animowanych modeli. Bazowa scena, modele i animacje wymagają osobnego pakietu gry. To nie jest samodzielny projekt edytora Godot.
 
-## Plac Sobieskiego - WIP63u
+## Plac Sobieskiego - WIP63v
 
 [Stan prac](docs/photorealism/STATUS.md) | [Oceny wizualne](docs/photorealism/VISUAL_AUDIT.md) | [Odtworzenie kamer](docs/photorealism/NEXT_ACTION.md)
 
 W Windows uruchom `Spacer-Sobieski.bat`. F5 przywraca ustawienia pogody, F6 przełącza profil fotograficzny, F7 zapisuje AVI, F8 zmienia stabilizację obrazu, F9 przełącza zestaw detali. `Porownaj-Sobieski.bat` porównuje dwa tryby tego samego pakietu. Prawdziwe porównanie rewizji wymaga dwóch różnych PCK.
 
-`Widoki-Sobieski.bat` zapisuje 22 ujęcia, w tym ostatnie z aktywnym opadem. `Trasa-Sobieski.bat` zapisuje 19 próbek spaceru gracza, a `Pomiar-Sobieski.bat` mierzy czas klatek bez zapisu PNG. Wyniki pozostają w oddzielnych katalogach w screenshots. W razie ograniczeń eksportowanego EXE uruchom odpowiedni skrypt w standardowym Godocie za pomocą `--main-pack` według opisu w NEXT_ACTION.md. Starsze rozdziały poniżej dotyczą historii projektu.
+`Widoki-Sobieski.bat` zapisuje 24 ujęcia, w tym ujęcie 22 z aktywnym opadem. `Trasa-Sobieski.bat` zapisuje 19 próbek spaceru gracza, a `Pomiar-Sobieski.bat` mierzy czas klatek bez zapisu PNG. Wyniki pozostają w oddzielnych katalogach w screenshots. W razie ograniczeń eksportowanego EXE uruchom odpowiedni skrypt w standardowym Godocie za pomocą `--main-pack` według opisu w NEXT_ACTION.md. Starsze rozdziały poniżej dotyczą historii projektu.
 
 ## Budowanie
 
