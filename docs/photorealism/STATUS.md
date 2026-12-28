@@ -1,6 +1,12 @@
 # IN PROGRESS
 
-Źródła Y `5fe0c041c89efd1970a4b9d87f524889feaf7294` na gałęzi tarnow-walk/winter. Pełny odbiór Y w toku. Ostatni kompletny przegląd dotyczy X `407883cdff76cb55e5a882631c4de6b9134421a1`. Niezależna ocena [FAIL](AUDIT-63x.md), średnia 64,73, minimum 52, podobieństwo 70. Drugi odbiór dopiero po uzyskaniu akceptacji C.
+Źródła 64a `f2f1fb1675e17b0c590cc985b4b57fb2f10496fe` na gałęzi tarnow-walk/winter. Ujęcia kontrolne 01, 11 i 31-34 pochodzą z tego samego PCK co pozostałe kamery. Nowe pozycje kontrolują schody, wejście do sklepu oraz całe piętra W1. Test schodów zaliczony, test proporcji błękitu nieba niezaliczony. Nie rozpoczynać drugiego odbioru.
+
+Źródła Z `553cb348407e74c8dcfff3481767af5ca0c3e003`. 820 sprawdzeń w 14 skryptach, kontrola wizualna w toku.
+
+## Kontrola wersji Y
+
+Źródła `5fe0c041c89efd1970a4b9d87f524889feaf7294`. Niezależna ocena [FAIL](AUDIT-63y.md), średnia 65,20, minimum 53, podobieństwo 71. 816 sprawdzeń w 14 skryptach przeszło. [31 ujęć](VIEWS-63y.jsonl) i [19 próbek](MOTION-63y.jsonl) ze spaceru 7,129 m. Godot 4.8, Linux Xorg, programowy OpenGL, MSAA 2x, bez TAA. Ani 6 próbek na sekundę symulacji, ani pomiar na CPU nie rozstrzygają o migotaniu na karcie laptopa.
 
 ## Kontrola wersji X
 

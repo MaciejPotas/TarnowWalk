@@ -1,4 +1,11 @@
-# Kolejka po kontroli X
+# Kolejka po kontroli Y
+
+- P0. Podwójne elementy fasady w W1, widoczne w 31 na piętrach. Ocenić od nowa 31 i 34 w 64a, w tym styk reliefów z tynkiem.
+- P1. Skontrolować drzwi sklepu i dostęp do podestu w 17, 21, 32 i 33. W 32 szyld banku nie pasuje do powtarzalnej ekspozycji wazonów w oknach.
+- P1. W 27 kamień wewnątrz łuków zmienia barwę, widoczne szczeliny pod oknem. W 11 ocenić połączenie śniegu na skrzyżowaniu, w 12 pozostałe wystawy, w 03 styk podpory z podłożem. W 16 sprawdzić śnieg z bliska.
+- P1. 64a nie spełnia kontroli chromatyczności zenitu. Zmierzone w 01 mediany RGB na wycinku nieba w Y 101/128/169, w 64a 101/126/168 przy wzorcu 84/115/158. Zmienić rozkład świateł w chmurach i ponownie uruchomić test F5 bez zmiany jego kryteriów.
+
+## Wcześniejsze ustalenia
 
 - W3. Obrys nad stopniami usunięty w pięciu sprawdzonych kadrach. W 19 próbkach X potwierdzono również usunięcie obrysu w ruchu. Pełna lista i retesty są w [ocenie X](AUDIT-63x.md). Usunięcie ciemnego rastra i poprawę ściany za lipą potwierdza [ocena W](AUDIT-63w.md).
 - P1. W 07 sprawdzić szczelinę między łukiem a tynkiem. W 09, 16 i 20 odstające płaty śniegu zastąpić jednolitą krawędzią. W 19 sprawdzić styk cegieł ze śniegiem. W 17 i 21 zbadać pozorne wielokąty w górnych oknach oraz położenie drzwi. W 12 i 13 wystawy wymagają dopasowania do lokali. W 03 zweryfikować wystający tor i dolną ramę pojazdu, w 05 zachowanie refleksów na szybie.

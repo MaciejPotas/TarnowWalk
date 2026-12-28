@@ -1,6 +1,6 @@
 # Następna czynność
 
-Oceń 31 ujęć Y oraz 19 próbek spaceru. Po niezależnym porównaniu ze wzorcem zweryfikuj różnice względem X. Sprawdź styki śniegu z brukiem w 09, 16, 20 i 25, przekroje obramowań oraz niebo w 01, 06 i 22. Oceń łuki w 07 i 27. Kamery 30 i 31 obejmują nasadę drzewa z poziomu bruku i okna hotelu pod kątem prostym. Następny krok po testach to korekta szyn względem czoła wagonu i weryfikacja odbić otoczenia w szybach w 03, 05 i podczas spaceru.
+Zachować niezależność oceny Z i 64a. W 64b skorygować zenit i kontrast nieba oraz wnętrza banku, sprawdzić 01, 11, 27, 31-34. Kontrolować zbieżność geometrii i kolizji w hotel_entry, powrót do modelu podstawowego F9 w sobieski_walk oraz błękit w sobieski. Odtworzyć spacer i profil pomiarowy bez F8 oraz z F8. Przed akceptacją wymagane są oba GPU w Windows.
 
 Z katalogu repozytorium po zbudowaniu PCK uruchom ze środowiskiem graficznym
 
