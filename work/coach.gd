@@ -1,24 +1,32 @@
 extends RefCounted
 
-# Local frame measured on the long sides of the imported coach.
+# Carriage datum measured against the imported embedded rails and roof.
 const FRAME=Transform3D(Basis(Vector3(.89801,0,-.43996),Vector3.UP,Vector3(.43996,0,.89801)),Vector3(27.983,0,-18.802))
 const DARK=Color(.037,.013,.008,.28)
-const WOOD=Color(.181,.032,.011,.28)
+const WOOD=Color(.181,.045,.011,.28)
 const GOLD=Color(.74,.401,.126,.78)
 const BRONZE=Color(.367,.151,.049,.76)
 const IRON=Color(.034,.039,.043,.68)
 const STEEL=Color(.132,.129,.124,.68)
 const LIGHT=Color(1.,.425,.078,1.)
+const CREAM=Color(.85,.68,.43,.25)
+const PAINT=Color(.6,.015,.025,.21)
+const MARK=Color(.97,.805,.441,.31)
+const TRIM=13
+const SIDES=[-1.,1.]
 var tram:MeshInstance3D
 var detail:MeshInstance3D
 var surfaces=[]
 var trims:ShaderMaterial
 var shades:ShaderMaterial
 var cafe:MeshInstance3D
-var batch:SurfaceTool
-var count:=0
 var enabled=false
 var last=-1.
+var imported:Mesh
+var rebuilt:ArrayMesh
+var builders={}
+var counts={}
+var frame=Transform3D.IDENTITY
 
 func finish(layer:float):
  var mat=ShaderMaterial.new()
@@ -29,50 +37,65 @@ func finish(layer:float):
 func setup(world):
  if is_instance_valid(detail):return
  tram=world.get_node("City/Cafe Tramwaj")
- for entry in [[2,0],[3,1],[7,2],[9,3],[1,4]]:
-  var mat=finish(entry[1])
-  if entry[0]==9:mat.set_shader_parameter("enamel_map",tram.mesh.surface_get_material(9).albedo_texture)
-  surfaces.append([entry[0],null,mat])
- var glazing=ShaderMaterial.new()
- glazing.shader=preload("res://citylife/glazing.gdshader")
- surfaces.append([4,null,glazing])
+ imported=tram.mesh
  cafe=world.get_node_or_null("K63/TW_Cafe_Tables")
  shades=finish(6)
- batch=SurfaceTool.new()
- batch.begin(Mesh.PRIMITIVE_TRIANGLES)
  trims=finish(5)
- batch.set_material(trims)
- for side in [-1.,1.]:
-  flank(side)
-  for x in [-2.30,2.30]:
-   axle(x,side)
- # A level rail on the downhill side sat up to 14 cm above the paving.
- # Narrow steel webs bear on oak sleepers. The underside runs below grade.
- for sign_z in [-1.,1.]:
-  bar(-2.885,.881,sign_z*.502,6.115,.233,.057,IRON)
-  bar(-2.885,.983,sign_z*.502,6.114,.029,.108,STEEL)
-  bar(-.008,1.574,sign_z*.898,5.51,.086,.084,IRON)
-  for wheel_x in [-2.30,2.30]:
-   for i in 3:
-    bar(wheel_x,1.613-.038*i,sign_z*.941,.792-i*.138,.025,.048,STEEL)
- for i in 11:
-  var x=-5.838+.581*i
-  bar(x,.871,0.,.177,.198,1.42,Color(.106,.066,.044,.28))
-  for sign_z in [-1.,1.]:
-   disc(Vector3(x,.978,sign_z*.612),.023,.025,STEEL,0.,8)
- # The pendant diffusers are tucked into the imported brass shades.
- for x in [-2.49,-.83,.83,2.49]:
-  disc(Vector3(x,3.419,0),.172,.028,LIGHT)
-  disc(Vector3(x,3.458,0),.18,.020,GOLD)
-  disc(Vector3(x,3.561,0),.064,.024,BRONZE)
- for p in [Vector2(-2.127,-.702),Vector2(.812,-.702),Vector2(4.157,-.644)]:
-  disc(Vector3(p.x,2.835,p.y),.132,.014,LIGHT)
-  disc(Vector3(p.x,2.974,p.y),.073,.012,GOLD)
-  disc(Vector3(p.x,2.731,p.y),.092,.024,GOLD)
+ var glazing=ShaderMaterial.new()
+ glazing.shader=preload("res://citylife/glazing.gdshader")
+ for entry in [[2,0],[3,1],[4,-1],[5,7],[7,2],[8,5],[9,3],[10,3],[11,8],[12,9],[TRIM,5]]:
+  var i=entry[0]
+  var builder=SurfaceTool.new()
+  builder.begin(Mesh.PRIMITIVE_TRIANGLES)
+  builders[i]=builder
+  counts[i]=0
+  if i!=TRIM:surfaces.append([i,null,glazing if i==4 else finish(entry[1])])
+ for side in SIDES:
+  frame=Transform3D(Basis(Vector3.UP,0. if side>0. else PI),Vector3(0,0,1.04*side))
+  flank()
+  frame=Transform3D(Basis(Vector3.UP,side*PI*.5),Vector3(4.65*side,0,0))
+  cab(1.09,true)
+  for across in SIDES:
+   var out=Vector3(.495*side,0,.59*across).normalized()
+   frame=Transform3D(Basis(Vector3.UP.cross(out),Vector3.UP,out),Vector3(4.355*side,0,.7925*across))
+   cab(Vector2(.495,.59).length(),false)
+ frame=Transform3D.IDENTITY
+ running_gear()
+ lantern()
+ ceiling()
+ # Preserve the index contract of the seasonal roof, glazing and paint
+ # passes. Keep the original rail and roof meshes and the trolley bow.
+ rebuilt=ArrayMesh.new()
+ var to_model=tram.global_transform.affine_inverse()*FRAME.orthonormalized()
+ for i in imported.get_surface_count():
+  var a:Array
+  if i in [0,1,6]:
+   a=imported.surface_get_arrays(i)
+   if i==1:
+    var indices=PackedInt32Array()
+    var v:PackedVector3Array=tram.global_transform*a[Mesh.ARRAY_VERTEX]
+    var ids:PackedInt32Array=a[Mesh.ARRAY_INDEX]
+    for j in range(0,ids.size(),3):
+     if v[ids[j]].y>4.0:
+      indices.append(ids[j])
+      indices.append(ids[j+1])
+      indices.append(ids[j+2])
+    a[Mesh.ARRAY_INDEX]=indices
+  else:
+   a=builders[i].commit_to_arrays()
+   a[Mesh.ARRAY_VERTEX]=to_model*a[Mesh.ARRAY_VERTEX]
+   var normals:PackedVector3Array=a[Mesh.ARRAY_NORMAL]
+   var normal_matrix=to_model.basis.inverse().transposed()
+   for k in normals.size():normals[k]=(normal_matrix*normals[k]).normalized()
+   a[Mesh.ARRAY_NORMAL]=normals
+  rebuilt.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,a)
+  rebuilt.surface_set_material(i,imported.surface_get_material(i))
  detail=MeshInstance3D.new()
  detail.name="TW_Coach_Mouldings"
- detail.mesh=batch.commit()
- batch=null
+ builders[TRIM].set_material(trims)
+ detail.mesh=builders[TRIM].commit()
+ builders.clear()
+ counts.clear()
  detail.transform=FRAME.orthonormalized()
  detail.hide()
  world.get_node("K63").add_child(detail)
@@ -82,6 +105,12 @@ func enable(active:bool):
  last=-1.
  detail.visible=active
  if is_instance_valid(cafe):cafe.set_surface_override_material(1,shades if active else null)
+ var target=rebuilt if active else imported
+ if tram.mesh!=target:
+  var overrides=[]
+  for i in tram.mesh.get_surface_count():overrides.append(tram.get_surface_override_material(i))
+  tram.mesh=target
+  for i in overrides.size():tram.set_surface_override_material(i,overrides[i])
  for e in surfaces:
   var former=tram.get_surface_override_material(e[0])
   if active and former!=e[2]:
@@ -99,76 +128,275 @@ func light(blue,dark):
  shades.set_shader_parameter("evening",energy)
  for e in surfaces:e[2].set_shader_parameter("evening",energy)
 
-func flank(side):
- # Each casement has a recessed dark fillet, walnut step and brass return.
- for span in [[-4.235,-3.05],[-2.83,-.98],[-.98,.98],[.98,2.83],[3.05,4.235]]:
-  var mid=(span[0]+span[1])*.5
-  var w=span[1]-span[0]
-  var depth=1.134 if absf(mid)>3. else 1.108
-  for x in span:
-   if absf(mid)<.01:continue # Shared with the two adjacent bays.
-   bar(x,3.19,side*depth,.078,1.07,.045,DARK)
-   bar(x,3.19,side*(depth+.023),.052,1.046,.026,WOOD)
-   bar(x+.021,3.19,side*(depth+.038),.010,1.024,.008,BRONZE)
-  bar(mid,3.692,side*depth,w-.078,.092,.046,DARK)
-  bar(mid,3.684,side*(depth+.023),w-.079,.058,.021,WOOD)
-  bar(mid,3.659,side*(depth+.038),w-.080,.011,.009,BRONZE)
-  bar(mid,2.687,side*depth,w-.079,.077,.068,WOOD)
-  bar(mid,2.718,side*(depth+.031),w-.078,.015,.019,GOLD)
-  bar(mid,2.657,side*(depth+.038),w-.078,.018,.009,DARK)
- # Lower panels and exposed handles on both entrance leaves.
- for end in [-1.,1.]:
-  bar(3.58*end,2.138,side*1.117,.842,.765,.029,WOOD)
-  bar(3.58*end,2.142,side*1.134,.779,.696,.016,DARK)
-  bar(3.58*end,2.142,side*1.144,.747,.659,.014,Color(.211,.018,.018,.28))
-  bar(3.90*end,2.38,side*1.19,.027,.29,.031,GOLD)
-  for y in [2.26,2.50]:
-   bar(3.90*end,y,side*1.165,.046,.041,.070,BRONZE)
-  for x in [3.052,4.135]:
-   bar(x*end,2.14,side*1.082,.031,.916,.042,BRONZE)
-  for x in [1.70,2.97]:
-   bar(x*end,2.16,side*1.081,.018,.746,.019,DARK)
-  for y in [1.781,2.554]:
-   bar(3.58*end,y,side*1.146,.85,.016,.018,GOLD)
- bar(0,3.798,side*1.067,8.52,.036,.066,GOLD)
- bar(0,1.744,side*1.106,6.12,.021,.022,DARK)
- bar(0,1.788,side*1.106,6.12,.011,.022,DARK)
- bar(0,3.837,side*1.070,8.53,.022,.059,DARK)
- bar(0,1.678,side*1.057,8.51,.051,.041,IRON)
- # Brass plaque mounting. The original texture remains inside this frame.
- for sign_side in [-1.,1.]:
-  bar(.825*sign_side,2.257,side*1.063,.028,.434,.034,DARK)
-  bar(0,2.257+sign_side*.209,side*1.063,1.623,.021,.032,DARK)
-  for y in [2.089,2.424]:
-   disc(Vector3(.781*sign_side,y,side*1.078),.016,.031,GOLD,PI*.5,8)
+# Every wall uses local X along its sill, +Z out to the street.
+func skin(width):
+ bar(0,2.164,-.028,width+.018,.984,.067,PAINT,2)
+ bar(0,3.825,-.023,width+.022,.218,.078,CREAM,5)
+ bar(0,3.926,.026,width+.036,.055,.069,DARK)
+ bar(0,3.965,.017,width+.047,.054,.084,IRON)
+ bar(0,3.994,.009,width+.042,.012,.09,STEEL)
+ bar(0,3.723,.022,width+.017,.032,.048,WOOD,7)
+ bar(0,2.658,.014,width+.023,.058,.068,DARK)
+ bar(0,2.647,.05,width+.029,.013,.012,GOLD,3)
+ bar(0,1.59,-.008,width+.037,.168,.135,IRON)
+ bar(0,1.664,.052,width+.04,.018,.024,STEEL)
+ bar(0,1.52,.058,width+.041,.019,.016,IRON)
 
-func axle(x,side):
- for row in [[.285,.813,.086,IRON],[.245,.864,.017,STEEL],[.226,.879,.018,IRON],[.089,.899,.027,STEEL],[.062,.918,.023,IRON]]:
-  disc(Vector3(x,1.367,side*row[1]),row[0],row[2],row[3],PI*.5)
- for i in 6:
-  var a=PI*i/3.
-  disc(Vector3(x+.144*cos(a),1.367+.144*sin(a),side*.895),.016,.019,STEEL,PI*.5,6)
+func pane(x,width,door=false):
+ # One glass sheet per opening, with separate inner and outer beads.
+ var d=.006 if door else -.024
+ var h=.903 if door else .982
+ var y=2.69+h*.5
+ var post=.065 if door else .043
+ var glass=QuadMesh.new()
+ glass.size=Vector2(width-.026,h+.013)
+ append(glass,Vector3(x,y,d-.009),Color.WHITE,Basis.IDENTITY,4)
+ for s in SIDES:
+  var u=x+s*(width-post)*.5
+  bar(u,y,d,post,h+.067,.102,DARK)
+  bar(u,y,d+.046,post*.81,h+.053,.04,WOOD,7)
+  bar(u-s*post*.38,y,d+.066,.009,h+.031,.009,BRONZE)
+  bar(u,y,d-.059,post*.8,h+.07,.018,WOOD,7)
+  var v=y+s*h*.5
+  bar(x,v,d,width,.06,.10,DARK)
+  bar(x,v,d+.044,width-.023,.039,.045,WOOD,7)
+  bar(x,v-s*.021,d+.062,width-.036,.008,.013,BRONZE)
+  bar(x,v,d-.058,width,.033,.019,WOOD,7)
+ bar(x,2.691,d+.05,width,.023,.08,WOOD,7)
+ bar(x,2.704,d+.081,width,.01,.024,GOLD,3)
 
-func bar(x,y,z,w,h,d,c):
+func lining(x,y,w,h,z):
+ # Narrow ochre coach lines with clipped corners.
+ var r=.048
+ for s in SIDES:
+  bar(x,y+s*h*.5,z,w-r*2.,.009,.005,BRONZE,3)
+  bar(x+s*w*.5,y,z,.009,h-r*2.,.005,BRONZE,3)
+  for t in SIDES:
+   beam(Vector3(x+s*w*.5,y+t*(h*.5-r),z),Vector3(x+s*(w*.5-r),y+t*h*.5,z),.0045,BRONZE,3)
+
+func flank():
+ skin(8.12)
+ for s in SIDES:
+  pane(s*1.365,2.26)
+  pane(s*2.675,.328)
+  pane(s*3.302,.82,true)
+  pane(s*3.896,.319)
+  for x in [.178,2.51,2.864,3.733,4.049]:
+   var w=.117 if x==.178 else .066
+   bar(x*s,3.196,.01,w,1.043,.118,WOOD,7)
+   bar(x*s,3.197,.072,w-.023,1.03,.012,CREAM,5)
+  # Entrance leaves sit forward of the waist. Hinges wrap the stiles.
+  bar(3.30*s,3.662,.017,.842,.105,.112,WOOD,7)
+  bar(3.30*s,3.662,.076,.766,.063,.017,CREAM,5)
+  bar(3.30*s,2.167,.033,.811,.873,.057,PAINT,2)
+  lining(3.30*s,2.17,.738,.79,.064)
+  bar(3.30*s,1.716,.045,.86,.059,.11,BRONZE)
+  bar(3.30*s,1.759,.084,.815,.013,.038,GOLD)
+  for x in [2.866,3.737]:
+   bar(s*x,2.183,.041,.045,1.028,.084,DARK)
+   bar(s*x,2.185,.084,.021,1.026,.018,BRONZE)
+  for y in [1.894,2.425,3.41]:
+   disc(Vector3(s*3.752,y,.092),.017,.088,BRONZE)
+   for t in SIDES:disc(Vector3(s*3.752,y+t*.032,.092),.019,.008,GOLD)
+  for y in [2.353,2.578]:
+   disc(Vector3(2.954*s,y,.102),.023,.085,BRONZE,PI*.5)
+  disc(Vector3(2.954*s,2.465,.143),.015,.247,GOLD)
+  for x in [2.824,3.789]:
+   for y in [2.837,3.514]:disc(Vector3(x*s,y,.115),.018,.083,STEEL,PI*.5)
+   disc(Vector3(x*s,3.175,.154),.014,.697,IRON)
+  bar(.49*s,2.163,.015,.041,.94,.037,Color(.25,.01,.012,.21),2)
+  lining(1.672*s,2.357,2.258,.475,.009)
+  lining(1.672*s,1.895,2.258,.297,.009)
+  lining(3.905*s,2.17,.245,.856,.009)
+  bar(4.056*s,2.184,.006,.04,.993,.051,WOOD,7)
+ bar(0,3.198,-.016,.303,1.064,.108,WOOD,7)
+ bar(0,3.198,.041,.219,1.027,.023,CREAM,5)
+ bar(0,2.074,.023,5.697,.057,.044,Color(.26,.008,.01,.21),2)
+ bar(0,2.082,.05,5.693,.011,.018,BRONZE,3)
+ bar(0,1.718,.012,5.706,.019,.025,BRONZE,3)
+ lining(0,2.357,.869,.475,.009)
+ lining(0,1.895,.869,.297,.009)
+ crest()
+ numeral(1.893,.211)
+
+func cab(width,front):
+ skin(width)
+ pane(0,width)
+ for s in SIDES:
+  bar((width*.5-.012)*s,3.203,-.001,.062,1.099,.116,WOOD,7)
+  bar((width*.5-.012)*s,2.168,.003,.026,1.002,.044,Color(.298,.01,.013,.21),2)
+  for y in [1.825,2.514,2.842,3.575,3.82]:
+   disc(Vector3((width*.5-.012)*s,y,.058),.01,.009,BRONZE,PI*.5,8)
+ lining(0,2.157,width-.111,.863,.011)
+ if not front:return
+ numeral(2.407,.227)
+ # Stepped lamp bucket, painted collar, retaining bezel and ribbed lens.
+ for ring in [[.184,.038,.057,IRON],[.169,.106,.106,PAINT],[.167,.168,.029,IRON],[.146,.186,.018,STEEL],[.137,.196,.012,IRON]]:
+  disc(Vector3(0,2.079,ring[1]),ring[0],ring[2],ring[3],PI*.5,32,2 if ring[3]==PAINT else TRIM)
+ disc(Vector3(0,2.079,.202),.127,.012,Color.WHITE,PI*.5,32,11)
+ for i in 8:
+  var a=TAU*i/8.
+  disc(Vector3(.155*cos(a),2.079+.155*sin(a),.187),.007,.012,STEEL,PI*.5,8)
+
+# Raised enamel crest with Tarnów's crescent and six-pointed star.
+func crest():
+ var outline=[Vector2(0,.945),Vector2(.734,1),Vector2(.819,.751),Vector2(.724,.625),Vector2(.874,-.142),Vector2(.862,-.386),Vector2(.73,-.598),Vector2(.543,-.744),Vector2(.181,-.893),Vector2(0,-1)]
+ for i in range(8,0,-1):outline.append(outline[i]*Vector2(-1,1))
+ for row in [[.20,.016,Color(.008,.015,.038)],[.194,.019,GOLD],[.184,.022,Color(.014,.136,.488)]]:
+  badge(outline,2.361,row[0],row[1],row[2],9)
+ var star=[]
+ var moon=[]
+ for i in 12:
+  var a=TAU*i/12.
+  star.append(Vector2(sin(a),cos(a))*(1. if i%2==0 else .474))
+ for i in 21:
+  var a=lerpf(-1.72,1.72,i*.05)
+  moon.append(Vector2(sin(a),.18-cos(a)))
+ for i in 21:
+  var a=lerpf(1.38,-1.38,i*.05)
+  moon.append(Vector2(sin(a),.51-cos(a)))
+ badge(star,2.412,.088,.026,GOLD,9)
+ badge(moon,2.309,.108,.026,GOLD,9)
+
+func numeral(y,h):
+ var seven=[]
+ for v in [Vector2(-.329,.485),Vector2(-.26,.485),Vector2(-.24,.41),Vector2(.24,.41),Vector2(.254,.485),Vector2(.334,.485),Vector2(.334,.266),Vector2(.189,.047),Vector2(.104,-.172),Vector2(.092,-.46),Vector2(.042,-.497),Vector2(-.087,-.497),Vector2(-.136,-.452),Vector2(-.132,-.29),Vector2(-.067,-.134),Vector2(.127,.127),Vector2(.172,.232),Vector2(-.177,.232),Vector2(-.237,.093),Vector2(-.329,.093)]:
+  seven.append(v)
+ badge(seven,y-.008,h,.018,Color(.135,.037,.011),10)
+ badge(seven,y,h,.021,MARK,10)
+
+func badge(shape,y,scale,z,color,id):
+ var b:SurfaceTool=builders[id]
+ var ids=Geometry2D.triangulate_polygon(PackedVector2Array(shape))
+ for v in shape:
+  b.set_normal(frame.basis.z)
+  b.set_color(color)
+  b.add_vertex(frame*Vector3(v.x*scale,y+v.y*scale,z))
+ for k in ids:b.add_index(counts[id]+k)
+ counts[id]+=shape.size()
+
+func running_gear():
+ # Both driving axles bear on the original tram rails. Leave air visible
+ # between the side frames, springs and the wheel webs.
+ bar(0,1.644,0,8.29,.095,2.025,IRON)
+ bar(0,1.645,0,9.245,.087,1.087,IRON)
+ for s in SIDES:
+  bar(0,.881,s*.502,11.9,.233,.057,IRON)
+  bar(0,.983,s*.502,11.9,.029,.108,STEEL)
+  bar(0,1.579,s*.898,5.51,.086,.084,IRON)
+  bar(0,1.389,s*.556,5.602,.106,.064,IRON)
+  bar(0,1.389,s*.589,5.604,.057,.024,STEEL)
+  beam(Vector3(-2.2,1.497,s*.716),Vector3(-1.3,1.202,s*.716),.022,STEEL)
+  beam(Vector3(-1.3,1.202,s*.716),Vector3(1.3,1.202,s*.716),.022,STEEL)
+  beam(Vector3(1.3,1.202,s*.716),Vector3(2.2,1.497,s*.716),.022,STEEL)
+  for end in SIDES:
+   var x=2.3*end
+   disc(Vector3(x,1.397,s*.53),.355,.188,IRON,PI*.5,36)
+   disc(Vector3(x,1.397,s*.611),.347,.034,STEEL,PI*.5,36)
+   disc(Vector3(x,1.397,s*.633),.314,.024,IRON,PI*.5,36)
+   for i in 12:
+    var a=i*PI/6.
+    beam(Vector3(x,1.397,s*.659),Vector3(x+.309*cos(a),1.397+.309*sin(a),s*.659),.02,STEEL)
+   for row in [[.118,.735,.183,IRON],[.095,.84,.056,STEEL],[.068,.875,.044,IRON],[.043,.905,.025,STEEL]]:
+    disc(Vector3(x,1.397,s*row[1]),row[0],row[2],row[3],PI*.5)
+   for i in 6:
+    var a=PI*i/3.
+    disc(Vector3(x+.081*cos(a),1.397+.081*sin(a),s*.882),.013,.028,STEEL,PI*.5,6)
+   for i in 4:
+    bar(x,1.594-.028*i,s*.85,.814-i*.135,.021,.104,STEEL)
+   for t in SIDES:
+    bar(x+.174*t,1.412,.785*s,.054,.369,.109,IRON)
+    bar(x+.174*t,1.412,.84*s,.022,.286,.012,STEEL)
+    bar(x+.37*t,1.529,.843*s,.058,.176,.117,IRON)
+   bar(x,1.231,.785*s,.428,.059,.103,IRON)
+   # Steel treads fit inside the previous entrance footprint.
+   for i in 2:
+    var y=1.48-.2*i
+    var z=1.142+.246*i
+    bar(end*3.302,y,s*z,.806,.051,.244,IRON)
+    for k in 5:bar(end*3.302,y+.027,s*(z+.05*(k-2)),.799,.011,.014,STEEL)
+    for t in SIDES:bar(end*3.302+t*.342,y+.046,s*(z-.067),.034,.23,.061,IRON)
+ for x in [-2.3,2.3]:
+  disc(Vector3(x,1.397,0),.071,1.35,STEEL,PI*.5)
+  bar(x,1.527,0,.209,.195,1.619,IRON)
+ for i in 21:
+  var x=-5.838+.581*i
+  bar(x,.871,0.,.177,.198,1.42,Color(.106,.066,.044,.28))
+  for s in SIDES:
+   bar(x,.974,s*.527,.178,.018,.254,IRON)
+   disc(Vector3(x,.99,s*.612),.023,.022,STEEL,0.,8)
+
+func lantern():
+ # Recessed clerestory. Its light strip is above the snow on the eaves.
+ bar(0,4.118,0,6.759,.183,1.431,DARK)
+ for s in SIDES:
+  bar(0,4.056,s*.759,6.805,.068,.142,IRON)
+  bar(0,4.221,s*.76,6.834,.068,.177,IRON)
+  bar(0,4.249,s*.838,6.822,.012,.033,STEEL)
+  for i in 10:
+   var x=(i-4.5)*.615
+   bar(x,4.141,s*.758,.496,.115,.038,Color.WHITE,12)
+   for t in SIDES:
+    bar(x+.26*t,4.137,s*.778,.032,.136,.066,BRONZE)
+    bar(x,4.138+t*.056,s*.778,.516,.014,.042,STEEL)
+  for t in SIDES:
+   bar(3.233*t,4.14,s*.747,.327,.137,.121,IRON)
+   bar(3.42*t,4.128,0,.044,.185,1.54,IRON)
+ bar(0,4.296,0,1.188,.044,.676,IRON)
+ for s in SIDES:
+  for t in SIDES:
+   disc(Vector3(.381*s,4.347,.217*t),.046,.076,CREAM)
+   disc(Vector3(.381*s,4.387,.217*t),.061,.012,STEEL)
+
+func ceiling():
+ bar(0,3.892,0,8.152,.064,2.003,CREAM,8)
+ bar(0,3.887,0,9.236,.051,1.096,CREAM,8)
+ for s in SIDES:
+  bar(0,3.816,s*.848,8.058,.064,.069,WOOD,7)
+  bar(0,3.787,s*.851,8.062,.019,.081,GOLD,3)
+  for i in 9:
+   bar(0,3.852,s*(i+.5)*.09,8.077,.018,.081,CREAM,8)
+ for x in [-2.49,-.83,.83,2.49]:
+  bar(x,3.819,0,.037,.053,1.732,WOOD,7)
+  disc(Vector3(x,3.419,0),.172,.028,LIGHT)
+  disc(Vector3(x,3.458,0),.18,.020,GOLD)
+  disc(Vector3(x,3.561,0),.064,.024,BRONZE)
+  disc(Vector3(x,3.785,0),.076,.042,BRONZE)
+ for p in [Vector2(-2.127,-.702),Vector2(.812,-.702),Vector2(4.157,-.644)]:
+  disc(Vector3(p.x,2.835,p.y),.132,.014,LIGHT)
+  disc(Vector3(p.x,2.974,p.y),.073,.012,GOLD)
+  disc(Vector3(p.x,2.731,p.y),.092,.024,GOLD)
+
+func bar(x,y,z,w,h,d,c,id=TRIM):
  var m=BoxMesh.new()
  m.size=Vector3(w,h,d)
- append(m,Vector3(x,y,z),c,0.)
+ append(m,Vector3(x,y,z),c,Basis.IDENTITY,id)
 
-func disc(p,r,h,c,angle=0.,steps=16):
+func beam(a:Vector3,b:Vector3,r,c,id=TRIM):
+ var m=CylinderMesh.new()
+ m.top_radius=r
+ m.bottom_radius=r
+ m.height=a.distance_to(b)
+ m.radial_segments=8
+ m.rings=0
+ append(m,(a+b)*.5,c,Basis(Quaternion(Vector3.UP,(b-a).normalized())),id)
+
+func disc(p,r,h,c,angle=0.,steps=16,id=TRIM):
  var m=CylinderMesh.new()
  m.top_radius=r
  m.bottom_radius=r
  m.height=h
  m.radial_segments=steps
  m.rings=0
- append(m,p,c,angle)
+ append(m,p,c,Basis(Vector3.RIGHT,angle),id)
 
-func append(m:PrimitiveMesh,p:Vector3,c:Color,angle:float):
+func append(m:PrimitiveMesh,p:Vector3,c:Color,rot:Basis,id:int):
  var a=m.get_mesh_arrays()
- var rot=Basis(Vector3.RIGHT,angle)
+ var batch:SurfaceTool=builders[id]
+ var local=frame*Transform3D(rot,p)
  for i in a[Mesh.ARRAY_VERTEX].size():
-  batch.set_normal(rot*a[Mesh.ARRAY_NORMAL][i])
+  batch.set_normal(local.basis*a[Mesh.ARRAY_NORMAL][i])
   batch.set_color(c)
-  batch.add_vertex(p+rot*a[Mesh.ARRAY_VERTEX][i])
- for j in a[Mesh.ARRAY_INDEX]:batch.add_index(j+count)
- count+=a[Mesh.ARRAY_VERTEX].size()
+  batch.add_vertex(local*a[Mesh.ARRAY_VERTEX][i])
+ for j in a[Mesh.ARRAY_INDEX]:batch.add_index(j+counts[id])
+ counts[id]+=a[Mesh.ARRAY_VERTEX].size()

@@ -25,17 +25,17 @@ def cloud_bytes():
     altitude = .5-y
     stretch = y + .006*np.sin(lon*4) + .020*noise(x, y, 16, 11, 323)
     haze = np.zeros_like(stretch)
-    for i, amplitude in enumerate((.27, .23, .20, .14, .096, .065, .038)):
-        haze += amplitude*(noise(x, stretch, 11<<i, 23<<i, 6507+i) - .5)
-    streaks = noise(x, stretch, 27, 119, 653)
-    coverage = np.clip(.25+1.57*haze+.20*(streaks-.5), .01, .76)
+    for i, amplitude in enumerate((.20, .21, .22, .16, .116, .085, .042)):
+        haze += amplitude*(noise(x, stretch, 24<<i, 25<<i, 6507+i) - .5)
+    streaks = noise(x, stretch, 41, 106, 653)
+    coverage = np.clip(.35+1.11*haze+.16*(streaks-.5), .01, .76)
     # A thin peach horizon under cooler cirrus. Fade both at the zenith.
-    belt = np.exp(-((altitude-.049)/.066)**2) * (.5+.5*np.cos(lon-1.92))**4
+    belt = np.exp(-((altitude-.070)/.062)**2) * (.5+.5*np.cos(lon-1.39))**4
     glow = belt*(.74+.26*streaks)
-    alpha = np.minimum(.88,coverage + .38*glow)*np.clip(y*5,0,1)
+    alpha = np.minimum(.88,coverage + .58*glow)*np.clip(y*5,0,1)
     top = sky[:HEIGHT//2]
-    top[:,:,0] = np.clip(115+64*haze+132*glow,0,255)
-    top[:,:,1] = np.clip(155+48*haze+36*glow,0,255)
-    top[:,:,2] = np.clip(213+32*haze-54*glow,0,255)
+    top[:,:,0] = np.clip(77+49*haze+155*glow,0,255)
+    top[:,:,1] = np.clip(102+45*haze+49*glow,0,255)
+    top[:,:,2] = np.clip(145+32*haze-26*glow,0,255)
     top[:,:,3] = 255*alpha
     return sky.tobytes()

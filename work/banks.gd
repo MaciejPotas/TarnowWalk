@@ -6,6 +6,8 @@ const FRAME=Transform3D(Basis(Vector3(.89879,0,-.43837),Vector3.UP,Vector3(.4383
 const BOX_Z=-1.723
 var details:MeshInstance3D
 var street:MeshInstance3D
+var apron:MeshInstance3D
+var plaza
 var original:Material
 var absent:Material
 var surface:SurfaceTool
@@ -53,6 +55,19 @@ func setup(world,flags=null):
  details.transform=FRAME.orthonormalized()
  details.hide()
  world.get_node("K63").add_child(details)
+ plaza=env.square
+ # Draw the displaced centre section only in the winter detail profile.
+ # It uses the original snow material, including live player impressions.
+ var crust=MeshInstance3D.new()
+ crust.name="TW_PressedSnow"
+ crust.mesh=footpath(flags)
+ crust.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+ details.add_child(crust)
+ apron=MeshInstance3D.new()
+ apron.name="TW_GraniteSetts"
+ apron.mesh=stones(plaza.wet)
+ apron.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+ details.add_child(apron)
 
 func begin(material):
  surface=SurfaceTool.new()
@@ -62,6 +77,7 @@ func begin(material):
 func enable(active:bool):
  if not is_instance_valid(details):return
  details.visible=active
+ apron.visible=active and plaza.paving.get_active_material(1)==plaza.wet
  # Only surface 5, the two sets of summer flower heads, is replaced.
  # The profile controls the leaf surface independently.
  var current=street.get_surface_override_material(5)
@@ -75,13 +91,100 @@ func light(_blue,_dark):
  # Lit by the actual scene. No animated textures or auxiliary lights.
  pass
 
+# The edge of the snow grid terminates on the flagstones 10 cm short
+# of the limestone border. UV2.x distinguishes this mesh from base paving.
+func footpath(material):
+ const NX=451
+ const NZ=135
+ var arrays=[]
+ arrays.resize(Mesh.ARRAY_MAX)
+ var vertices=PackedVector3Array()
+ var normals=PackedVector3Array()
+ var mark=PackedVector2Array()
+ var ids=PackedInt32Array()
+ vertices.resize(NX*NZ)
+ normals.resize(NX*NZ)
+ mark.resize(NX*NZ)
+ ids.resize(6*(NX-1)*(NZ-1))
+ mark.fill(Vector2(2.,0.))
+ normals.fill(Vector3(-.02473,1.,.01742).normalized())
+ var i=0
+ for j in NZ:
+  var z=-10.+6.50*j/(NZ-1)
+  for k in NX:
+   var x=-15.+22.*k/(NX-1)
+   var pt=Vector3(x,0,z)
+   var w=FRAME*pt
+   pt.y=.082+.014596*w.x-.026497*w.z
+   var a=j*NX+k
+   vertices[a]=pt
+   if k>0 and j>0:
+    ids[i]=a-NX-1
+    ids[i+1]=a-NX
+    ids[i+2]=a-1
+    ids[i+3]=a-1
+    ids[i+4]=a-NX
+    ids[i+5]=a
+    i+=6
+ arrays[Mesh.ARRAY_VERTEX]=vertices
+ arrays[Mesh.ARRAY_NORMAL]=normals
+ arrays[Mesh.ARRAY_TEX_UV2]=mark
+ arrays[Mesh.ARRAY_INDEX]=ids
+ var mesh=ArrayMesh.new()
+ mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
+ mesh.surface_set_material(0,material)
+ return mesh
+
+# Each course has independently cut granite heads. Their chamfers descend
+# into the imported paving, which is retained in the joints. Height and
+# pitch are small enough that the existing walk collision remains valid.
+func stones(material):
+ begin(material)
+ var mesh=ArrayMesh.new()
+ var index=0
+ var z=-2.93
+ while z<.04:
+  var depth=minf(.05-z,rng.randf_range(.19,.27))
+  var x=-18.+rng.randf_range(0.,.26)
+  while x<12.:
+   var width=rng.randf_range(.285,.496)
+   var grain=rng.randf()
+   var lift=.0053+.0041*grain
+   var tilt=Vector2(rng.randf_range(-.008,.008),rng.randf_range(-.010,.010))
+   var normal=Vector3(-.02473-tilt.x,1.,.01742-tilt.y).normalized()
+   var bevel=rng.randf_range(.004,.012)
+   var start=Vector2(rng.randf(),rng.randf())
+   for corner in [Vector2(-1,-1),Vector2(1,-1),Vector2(1,1),Vector2(-1,1)]:
+    var cut=Vector2(rng.randf_range(.002,.005),rng.randf_range(.002,.005))
+    for ring in 2:
+     var offset=corner*(Vector2(width,depth)*.5-cut-Vector2.ONE*ring*bevel)
+     var pt=Vector3(x+width*.5+offset.x,0,z+depth*.5+offset.y)
+     var w=FRAME*pt
+     pt.y=.091+.014596*w.x-.026497*w.z
+     pt.y+=lift+tilt.dot(offset) if ring else -.001
+     var lean=Vector3(corner.x,0,corner.y)*.25
+     surface.set_normal(normal if ring else (normal+lean).normalized())
+     surface.set_uv(start+offset*.22)
+     surface.set_uv2(Vector2(.03 if not ring else 1.,grain))
+     surface.add_vertex(pt)
+   for k in [1,3,5,1,5,7]:surface.add_index(index+k)
+   for k in [0,2,4,6]:
+    var n=(k+2)%8
+    for v in [k,n,n+1,k,n+1,k+1]:surface.add_index(index+v)
+   index+=8
+   x+=width
+  z+=depth
+ surface.commit(mesh)
+ surface=null
+ return mesh
+
 func windrow():
  # One height field, including the two banks against the timber boxes.
  # Its skirt ends below the original paving, away from the walking route.
- const NX=255
- const NZ=37
- const PITCH=.090
- const DEPTH=.075
+ const NX=510
+ const NZ=73
+ const PITCH=.045
+ const DEPTH=.0375
  for iz in NZ:
   var z=-3.63+iz*DEPTH
   for ix in NX:
@@ -92,7 +195,7 @@ func windrow():
    var broad:=noise.get_noise_2d(x*.93,z*.78)
    var grit:=noise.get_noise_2d(x*4.7,z*4.1)
    var width=lerpf(2.42,1.65,smoothstep(3.65,5.67,absf(x)))
-   var edge=z+width+.13*broad+.045*grit
+   var edge=z+width+.23*broad+.093*grit
    var crest=1.-smoothstep(.0,.47+.10*broad,absf(edge+.15))
    var dist:=Vector2(maxf(0.,absf(absf(x)-3.5)-.893),maxf(0.,absf(z-BOX_Z)-.423)).length()
    var heap=1.-smoothstep(.0,.50+.13*broad,dist)
@@ -101,7 +204,7 @@ func windrow():
    var front=(1.-smoothstep(.0,.4,absf(z+1.23)))*(1.-smoothstep(3.9,4.7,absf(x)))*smoothstep(2.4,3.2,absf(x))
    var shape=maxf(.79*crest,maxf(heap,front*.62))
    var envelope=smoothstep(.0,.65,minf(x+15.46,7.40-x))*smoothstep(-3.63,-3.15,z)*(1.-smoothstep(-1.24,-.93,z))
-   var height=(.124+.039*broad+.017*grit)*shape*envelope-.038
+   var height=(.121+.048*broad+.040*grit)*shape*envelope-.042
    p.y=grade+height
    var shadow=(1.-.70*heap)*(1.-.74*front)
    var tone=(.61+.08*broad+.12*grit)*shadow

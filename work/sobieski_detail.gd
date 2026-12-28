@@ -8,6 +8,7 @@ var fields={}
 var snow_layers=[]
 var enabled=false
 var soft_sun=false
+var msaa_backup=-1
 var prior_angle=0.
 var previous_debanding=false
 var contrast_backup=1.
@@ -51,6 +52,16 @@ func enable(active,winter):
 func light(a,blue,dark,quality):
  # Preserve the player's settings, including the fallback renderer.
  var high=enabled and quality==2 and RenderingServer.get_current_rendering_method()=="forward_plus"
+ # Compatibility lacks temporal anti-aliasing. Keep the existing sample
+ # count if higher and restore it exactly on a preset change.
+ var vp=a.get_viewport()
+ if enabled and quality==2 and RenderingServer.get_current_rendering_method()=="gl_compatibility":
+  if msaa_backup<0:
+   msaa_backup=vp.msaa_3d
+   vp.msaa_3d=maxi(msaa_backup,Viewport.MSAA_2X)
+ elif msaa_backup>=0:
+  vp.msaa_3d=msaa_backup
+  msaa_backup=-1
  if high!=soft_sun:
   var viewport=a.get_viewport()
   if high:
@@ -65,7 +76,7 @@ func light(a,blue,dark,quality):
  if enabled and blue>.001:
   if not contrast_active:contrast_backup=a.env.adjustment_contrast
   contrast_active=true
-  a.env.adjustment_contrast=lerpf(contrast_backup,1.055,blue)
+  a.env.adjustment_contrast=lerpf(contrast_backup,.984,blue)
  elif contrast_active:
   a.env.adjustment_contrast=contrast_backup
   contrast_active=false

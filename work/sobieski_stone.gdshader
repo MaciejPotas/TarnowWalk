@@ -38,16 +38,38 @@ void fragment(){
     vec3 stone=texture(cobbles,UV).rgb;
     vec2 p=world_pos.xz-vec2(27.983,-18.802);
     vec2 tram=vec2(dot(p,vec2(.89879,-.43837)),dot(p,vec2(.43837,.89879)));
+    bool stone_head=plaza_detail && relief_pass && UV2.x>.01;
+    float face=stone_head ? smoothstep(.10,.91,UV2.x) : 0.;
+    float level=stone_head ? UV2.y-.5 : 0.;
+    vec4 fleck=texture(micro_map,world_pos.xz/2.8);
+    vec4 silt=texture(micro_map,vec2(.8*tram.x+.6*tram.y,.8*tram.y-.6*tram.x)/6.7);
+    float frost=relief_pass ? dot(fleck.rg-.5,vec2(.84,.59)) : 0.;
+    float rake=relief_pass ? dot(silt.gb-.5,vec2(.86,.43)) : 0.;
+    if(stone_head){
+        // Remap the original granite as a diffuse mineral tint. Optical
+        // seams, roughness and tilt follow actual stone edges and height.
+        stone=mix(vec3(.168,.163,.16),stone,.29)*(1.+level*.39+frost*.68);
+        stone*=.59+.41*face;
+    }
     float contact=1.-smoothstep(.0,.97,length(max(abs(tram)-vec2(4.44,.95),vec2(0.))));
     float slab=dot(stone,vec3(.21,.72,.07));
     float low=sin(tram.x*1.64+.9*sin(tram.y*2.7))*.5+sin(tram.y*4.38+tram.x*.48)*.24;
     float film=smoothstep(-.46,.65,low+.55-1.6*slab);
-    float elevation=slab*.008*(1.-film*.78);
+    if(relief_pass){
+        // Shallow hollows retain meltwater after the high edges dry.
+        film=smoothstep(-.43,.44,.17+.39*low+.97*rake-.57*level-.52*frost);
+    }
+    float elevation=(slab*.004+.0021*frost+.003*rake)*(1.-film*.91);
     vec3 dx=dFdx(world_pos),dy=dFdy(world_pos);
     vec3 n=normalize(cross(dx,dy));
     vec3 grad=dFdx(elevation)*cross(dy,n)+dFdy(elevation)*cross(n,dx);
     NORMAL=normalize(NORMAL-mat3(VIEW_MATRIX)*grad/max(.000001,length(cross(dx,dy))));
     ALBEDO=stone*(.79-.28*film)*(1.-.7*contact);
+    if(relief_pass && !stone_head){
+        float bed=(1.-smoothstep(11.45,12.,tram.x))*smoothstep(-18.,-17.5,tram.x);
+        bed*=smoothstep(-2.95,-2.88,tram.y)*(1.-smoothstep(.0,.08,tram.y));
+        ALBEDO*=1.-.60*bed;
+    }
     ROUGHNESS=mix(.53,.19,film);
     SPECULAR=.41+.13*film;
     // A soft spill immediately below the cafe, independent of screen-space reflections.
@@ -55,14 +77,17 @@ void fragment(){
     EMISSION=vec3(.075,.035,.01)*spill*evening*(.5+film)*(1.-contact);
     if(plaza_detail){
         float pixel=max(length(dx),length(dy));
-        float seam=setts(tram,pixel);
+        float seam=stone_head ? 1.-face : setts(tram,pixel);
         vec2 box=abs(vec2(abs(tram.x)-3.5,tram.y+1.723))-vec2(.893,.423);
         float planter=length(max(box,vec2(0.)));
         float shadow=1.-smoothstep(.02,.45,planter);
         vec3 up=vec3(-.0145915,.999542,.026485);
-        vec3 ray=reflect(normalize(world_pos-CAMERA_POSITION_WORLD),up);
+        vec3 true_normal=mat3(INV_VIEW_MATRIX)*NORMAL;
+        float variance=mix(.16,.034,film)*(1.-smoothstep(.075,.32,pixel));
+        vec3 surface_up=normalize(mix(up,true_normal,variance));
+        vec3 ray=reflect(normalize(world_pos-CAMERA_POSITION_WORLD),surface_up);
         // Texture and seams break up the image into short, stable highlights.
-        ray.xz+=vec2(ray.z,-ray.x)*(.13*(slab-.09)+.007*low+.012*seam);
+        ray.xz+=vec2(ray.z,-ray.x)*(.046*(slab-.09)+.004*low+.021*level+.016*frost);
         vec3 west=vec3(glint(ray,vec3(28.02,2.1,-6.74),.30),
                        glint(ray,vec3(25.19,2.1,-5.44),.27),
                        glint(ray,vec3(22.15,2.2,-4.04),.27));
@@ -74,7 +99,7 @@ void fragment(){
         float lamps=glint(ray,vec3(23.95,4.384,-7.5),.136)
                    +glint(ray,vec3(22.85,3.764,-7.5),.136);
         float visible=evening*(1.-contact)*(1.-shadow)*smoothstep(.06,.22,ray.z);
-        float ripple=.58+.42*sin(61.*tram.y+slab*30.+low*2.)*(1.-smoothstep(.05,.13,pixel));
+        float ripple=clamp(.79+.73*frost+.22*rake+.13*level,.34,1.);
         float wet=(.28+.72*film)*(.21+.79*ripple)*(1.-.78*seam);
         float skirt=1.-smoothstep(.0,.74,length(max(abs(tram-vec2(.06,-.31))-vec2(4.62,1.14),vec2(0.))));
         ALBEDO*=(1.-.68*max(skirt,shadow))*(1.-.42*seam);
@@ -83,14 +108,7 @@ void fragment(){
         if(relief_pass){
             vec2 plane=(world_pos.xz+vec2(0.,32.))/vec2(50.,40.);
             vec2 baked=texture(visibility_map,plane).rg;
-            vec4 fleck=texture(micro_map,world_pos.xz/2.8);
-            float frost=(fleck.g-.5)*.51+(fleck.r-.5);
-            float break_up=clamp(1.+frost*2.7,.32,1.47);
-            wet*=break_up;
-            // At a glancing angle the long dimension of the footprint is
-            // already filtered. Keep the much sharper cross-street detail.
-            float waves=sin(tram.y*37.+fleck.b*11.+2.8*low);
-            wet*=mix(1.09+.59*waves,1.,smoothstep(.07,.20,pixel));
+            wet*=clamp(1.+frost*1.6-.41*rake,.43,1.47);
             lamps+=1.46*(glint(ray,vec3(23.95,4.384,-7.5),.061)
                        +glint(ray,vec3(22.85,3.764,-7.5),.061));
             // Break the broad highlights into a bright centre and a softer
@@ -100,13 +118,25 @@ void fragment(){
             lamps*=1.+wet_core*.87*groove;
             shops*=1.24+1.18*smoothstep(.33,.90,shops);
             lamps*=1.-.91*baked.g;
-            vec2 track=max(abs(tram-vec2(-2.9,0.))-vec2(3.04,.692),vec2(0.));
-            float ballast=1.-smoothstep(.02,.20,length(track));
+            // The sleeper ends and wheel contact patches darken the
+            // actual paving. Blend occlusion out between the timbers.
+            float tie=abs(mod(tram.x+5.838+.2905,.581)-.2905);
+            float ballast=(1.-smoothstep(.05,.28,tie))*(1.-smoothstep(.66,.91,abs(tram.y)));
+            ballast*=smoothstep(-6.19,-5.95,tram.x)*(1.-smoothstep(.0,.25,tram.x));
+            vec2 wheel=vec2(abs(tram.x)-2.30,abs(tram.y)-.696);
+            ballast=max(ballast,1.-smoothstep(.13,.41,length(wheel)));
+            ballast=max(ballast,(1.-smoothstep(.03,.16,abs(abs(tram.y)-.502)))*(1.-smoothstep(5.89,6.12,abs(tram.x))));
             ALBEDO*=1.-.61*ballast;
             wet*=1.-ballast;
             ALBEDO*=(1.+frost*.76)*(1.-.41*baked.r-.15*dusk_shadow*baked.g);
-            ROUGHNESS=clamp(ROUGHNESS+.19*frost,.14,.95);
+            ROUGHNESS=clamp(ROUGHNESS+.19*frost+.08*rake,.13,.95);
+            // Cool, low-frequency sky reflection remains in the water
+            // between the warmer window and lantern reflections.
+            float grazing=1.-clamp(ray.y,0.,1.);
+            float fresnel=.026+.27*pow(grazing,4.);
+            float sky=film*fresnel*(1.-max(contact,shadow))*(1.-baked.r)*(1.-.77*seam);
+            EMISSION+=vec3(.27,.37,.49)*sky*dusk_shadow;
         }
-        EMISSION+=visible*wet*(vec3(.60,.28,.085)*shops*twilight+vec3(1.61,.91,.36)*lamps);
+        EMISSION+=visible*wet*(vec3(.71,.34,.102)*shops*twilight+vec3(1.45,.76,.26)*lamps);
     }
 }

@@ -63,38 +63,49 @@ func sync():
    m.set_shader_parameter("print_center",pos)
    m.set_shader_parameter("cover",cover)
 
-static func stamp(mask,position,heading,side,scale,amount):
+static func stamp(mask,position,heading,side,scale,amount,rng):
  var center=(position-CORNER)*SCALE
  var forward=heading.rotated(side*.10)
  var lateral=Vector2(-forward.y,forward.x)
- for y in range(maxi(0,int(center.y)-12),mini(HEIGHT,int(center.y)+13)):
-  for x in range(maxi(0,int(center.x)-12),mini(WIDTH,int(center.x)+13)):
+ var heel_load=rng.randf_range(.41,1.14)
+ var toe_load=rng.randf_range(.52,1.14)
+ var tread_pitch=rng.randf_range(70.,132.)
+ var twist=rng.randf_range(-.39,.39)
+ var slip=rng.randf_range(0.,.042)
+ for y in range(maxi(0,int(center.y)-15),mini(HEIGHT,int(center.y)+16)):
+  for x in range(maxi(0,int(center.x)-15),mini(WIDTH,int(center.x)+16)):
    var delta=(Vector2(x+.5,y+.5)-center)/(SCALE*scale)
    var v=delta.dot(forward)
    var u=delta.dot(lateral)
-   var toe=Vector2((u+.007*side)/.061,(v-.056)/.095).length()
+   # Heel, instep and toecap carry different loads. The toe scuffs
+   # forward while the boot turns. Crumbly lips lie outside the tread.
+   u+=twist*maxf(0.,v)+rng.randf_range(-.007,.007)
+   var toe=Vector2((u+.007*side)/.061,(v-.056-slip*.36)/(.095+slip)).length()
    var heel=Vector2(u/.05,(v+.085)/.052).length()
    var arch=Vector2((u-.021*side)/.029,v/.077).length()
-   var depth=1.-smoothstep(.64,1.20,minf(minf(heel,toe),arch))
-   if depth<.001:continue
-   var tread=.86+.14*cos((v-absf(u)*.44)*122.)
-   var value=depth*amount*tread
-   if value>mask.get_pixel(x,y).r:mask.set_pixel(x,y,Color(value,0.,0.))
+   var dist=minf(minf(heel,toe),arch)+rng.randf_range(-.13,.13)
+   if dist>1.92:continue
+   var tread=.84+.16*cos((v-absf(u)*.44)*tread_pitch)
+   var load=lerpf(heel_load,toe_load,smoothstep(-.064,.056,v))
+   var depth=(1.-smoothstep(.42,1.29,dist))*amount*tread*load
+   var rim=(1.-smoothstep(.0,.56,absf(dist-1.31)))*amount*rng.randf_range(.28,1.25)
+   var prev=mask.get_pixel(x,y)
+   mask.set_pixel(x,y,Color(maxf(prev.r,depth),maxf(prev.g,rim),0.))
 
 static func trail(mask,rng,a,b,c,scale,strength):
  var count=roundi((a.distance_to(b)+b.distance_to(c))/(.66*scale))
  for i in count:
-  var t=(i+.5+rng.randf_range(-.07,.07))/count
+  var t=(i+.5+rng.randf_range(-.16,.16))/count
   var left=a.lerp(b,t)
   var right=b.lerp(c,t)
   var forward=(right-left).normalized()
   var side=1 if i%2 else -1
   var pos=left.lerp(right,t)+Vector2(-forward.y,forward.x)*side*rng.randf_range(.07,.111)
   var depth=strength*rng.randf_range(.54,1.)
-  stamp(mask,pos,forward,side,scale,depth)
+  stamp(mask,pos,forward.rotated(rng.randf_range(-.14,.14)),side,scale,depth,rng)
 
 static func make_tracks():
- var mask=Image.create(WIDTH,HEIGHT,false,Image.FORMAT_R8)
+ var mask=Image.create(WIDTH,HEIGHT,false,Image.FORMAT_RG8)
  var rng=RandomNumberGenerator.new()
  rng.seed=650563
  trail(mask,rng,Vector2(-16,-6.8),Vector2(-5,-2.8),Vector2(8,-5.7),1.,.98)

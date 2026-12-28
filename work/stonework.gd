@@ -69,9 +69,6 @@ func setup(world):
  glow.emission=Color("#ffb05f")
  glow.emission_energy_multiplier=0.
  begin(glow)
- # Recessed transom reflecting the light from the central passage.
- tile(18.49,2.351,.912,.034,-.163,-.144,.006,BRASS)
- tile(18.49,1.658,.042,1.258,-.167,-.147,.007,BRASS)
  tile(15.255,1.825,.41,.026,-.112,-.091,.005,BRASS)
  tile(15.255,1.571,.343,.193,-.126,-.107,.018,BRASS)
  batch.commit(mesh)
@@ -231,23 +228,21 @@ func joinery():
   tile(x,b[2]+height*.687,b[1]*2.,.041,-.21,-.135,.006,OAK)
   tile(x,b[2]+height*.5,.033,height,-.209,-.146,.006,OAK)
   tile(x,b[2]+height*.687+.028,b[1]*2.,.012,-.19,-.138,.004,BRASS)
- # Solid double door with arched transom and a pair of glazed leaves.
+ # Beneath the balcony the centre bay is a window over masonry,
+ # with an infilled arch above a rectangular three-light frame.
  var x=18.49
- tile(x,1.416,2.129,2.218,-.233,-.222,.008,Color(.039,.042,.053))
- tile(x,1.482,1.134,2.316,-.219,-.206,.020,IRON)
- tile(x,2.954,1.134,.745,-.225,-.204,.023,IRON)
- tile(x,2.947,.894,.566,-.203,-.175,.024,Color(.044,.056,.069))
- tile(x,3.319,1.125,.069,-.195,-.148,.015,OAK)
- tile(x,2.381,1.134,.115,-.207,-.153,.016,OAK)
- tile(x,2.603,1.134,.060,-.204,-.149,.012,OAK)
- for side in [-1.,1.]:
-  tile(x+side*.525,1.812,.102,3.018,-.209,-.139,.014,OAK)
-  tile(x+side*.265,1.647,.390,1.221,-.205,-.178,.015,Color(.046,.070,.092))
-  tile(x+side*.256,.997,.478,.094,-.199,-.142,.011,OAK)
-  tile(x+side*.263,.674,.412,.493,-.198,-.160,.031,OAK)
-  tile(x+side*.263,.674,.307,.353,-.159,-.148,.015,IRON)
-  tile(x+side*.081,1.283,.027,.265,-.178,-.107,.008,BRASS)
- tile(x,1.353,.083,2.032,-.194,-.155,.017,OAK)
+ tile(x,1.416,2.129,2.218,-.233,-.222,.008,Color(.062,.066,.074))
+ tile(x,.531,2.135,.725,-.216,.164,.013,STONE*.53)
+ tile(x,.902,2.146,.065,.044,.18,.011,PALE*.87)
+ tile(x,.982,1.25,.094,-.17,-.056,.012,PALE)
+ tile(x,1.832,1.168,1.613,-.218,-.117,.009,Color(.068,.102,.164))
+ tile(x,2.938,1.166,.659,-.21,-.117,.009,Color(.091,.123,.16))
+ for sign_x in [-1.,1.]:
+  tile(x+sign_x*.55,2.159,.078,2.284,-.115,-.063,.01,STONE)
+  tile(x+sign_x*.262,1.793,.442,1.384,-.116,-.099,.003,Color(.046,.070,.105))
+ tile(x,2.593,1.155,.079,-.112,-.055,.009,PALE*.81)
+ tile(x,1.821,.052,1.52,-.109,-.061,.007,STONE)
+ tile(x,3.291,1.201,.055,-.112,-.049,.011,STONE)
  # The adjacent machine remains in its existing recessed opening.
  tile(15.255,1.422,1.886,2.187,-.233,-.222,.008,Color(.051,.057,.074))
  tile(15.255,1.393,.706,1.705,-.217,-.187,.023,IRON)

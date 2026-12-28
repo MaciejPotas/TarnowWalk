@@ -7,14 +7,14 @@ uniform bool square_detail=false;
 uniform bool rail_only=false;
 uniform bool walkway=false;
 uniform bool square_contacts=false;
-uniform sampler2D old_tracks : filter_linear_mipmap,repeat_disable,hint_default_black;
+uniform sampler2D old_tracks : filter_linear_mipmap_anisotropic,repeat_disable,hint_default_black;
 uniform sampler2D prints : filter_linear,repeat_disable,hint_default_black;
 uniform vec3 print_center=vec3(0.);
 uniform float print_span=10.;
 varying vec3 wp;
 varying vec3 wn;
 uniform bool relief_pass=false;
-uniform sampler2D visibility_map : filter_linear_mipmap,repeat_disable,hint_default_black;
+uniform sampler2D visibility_map : filter_linear_mipmap_anisotropic,repeat_disable,hint_default_black;
 uniform sampler2D micro_map : filter_linear_mipmap_anisotropic,repeat_enable;
 uniform float dusk_shadow=0.;
 uniform vec4 display_mask=vec4(0.);
@@ -28,11 +28,34 @@ float display_spill(vec2 pavement) {
     return dot(light,vec4(.94,1.,1.24,1.52))*exp(-.30*depth*depth)
             *smoothstep(.0,.24,depth);
 }
+vec2 tram_frame(vec2 p){
+    vec2 delta=p-vec2(27.983,-18.802);
+    return vec2(dot(delta,vec2(.89879,-.43837)),dot(delta,vec2(.43837,.89879)));
+}
+float grid_edge(vec2 q){
+    return min(11.-abs(q.x+4.),3.25-abs(q.y+6.75));
+}
 void vertex(){
     // Underlying slabs and setts sit at grades .082 and .091. The .095
     // kerb used to cut through their snow. Join the layers above its lip.
     float lift=.011;
     if(square_detail && !walkway){lift=rail_only?.015:.024;}
+    if(relief_pass && square_detail && !walkway && !rail_only && UV2.x>1.5){
+        // The centre grid shares the flagstone datum at its perimeter.
+        // Settle compacted tracks, raise the kicked-up powder, and displace
+        // live player impressions. Normals below add sub-grid relief.
+        vec2 pos=(MODEL_MATRIX*vec4(VERTEX,1.)).xz;
+        vec2 q=tram_frame(pos);
+        vec2 track=textureLod(old_tracks,(q+vec2(16.,10.))/vec2(24.,12.),.6).rg;
+        vec2 pressed=textureLod(visibility_map,(pos+vec2(0.,32.))/vec2(50.,40.),.0).ba;
+        vec2 crust=textureLod(micro_map,pos/2.8,2.4).rg-.5;
+        vec2 walking=(pos-print_center.xz)/print_span+.5;
+        float fresh=textureLod(prints,clamp(walking,.0,1.),.0).r;
+        float compressed=max(fresh,max(track.x,pressed.x));
+        float ploughed=max(track.y,pressed.y)*(1.-compressed);
+        float relief=.013+dot(crust,vec2(.036,.024))+.022*ploughed-.029*compressed;
+        lift+=clamp(relief,-.018,.043)*smoothstep(0.,.42,grid_edge(q));
+    }
     VERTEX+=NORMAL*lift;
     wp=(MODEL_MATRIX*vec4(VERTEX,1.)).xyz;
     wn=normalize(MODEL_NORMAL_MATRIX*NORMAL);
@@ -50,7 +73,15 @@ float drift(vec2 p){
 }
 void fragment(){
     float h=texture(shelter,(wp.xz+vec2(180.,250.))/vec2(512.,384.)).r*80.-10.;
-    if(wn.y<.40 || (legacy_shelter && wp.x> -179. && h>wp.y+1.6))discard;
+    vec2 q=tram_frame(wp.xz);
+    // The coarse district shelter texture includes the tram roof. Within
+    // this footprint use the measured body and planter masks instead.
+    bool apron=relief_pass && square_detail && !walkway && abs(q.x)<15.8 && abs(q.y)<9.9;
+    if(wn.y<.40 || (!apron && legacy_shelter && wp.x> -179. && h>wp.y+1.6))discard;
+    // The stones share a material with their mortar. Only draw snow
+    // once, on the continuous receiving surface.
+    if(rail_only && UV2.x>.01)discard;
+    if(apron && !rail_only && UV2.x<1.5 && grid_edge(q)>.012)discard;
     vec2 p=wp.xz;
     // Stonework spans the district. Confine the extra layer to the palace
     // footpath facing the tram.
@@ -69,6 +100,8 @@ void fragment(){
     float crust=(drift(p*7.8+ridge)-.5)*(1.-smoothstep(.026,.13,pixel));
     float relief=.55*broad+.29*ridge+.09*frost+.15*crust;
     float compression=0.;
+    float lip=0.;
+    float slush=0.;
     float contact=0.;
     float bank=0.;
     float plaza=0.;
@@ -76,15 +109,15 @@ void fragment(){
     // must taper to zero, not extend along the rest of the wet paving.
     float spread=rail_only?0.:1.;
     if(square_detail){
-        vec2 delta=p-vec2(27.983,-18.802);
-        vec2 q=vec2(dot(delta,vec2(.89879,-.43837)),dot(delta,vec2(.43837,.89879)));
         vec2 map_uv=(q+vec2(16.,10.))/vec2(24.,12.);
         float grade=wp.y-dot(p,vec2(.014596,-.026497));
         vec2 edge=min(map_uv,1.-map_uv)*vec2(24.,12.);
         plaza=smoothstep(.02,1.15,min(edge.x,edge.y))*(1.-smoothstep(.08,.30,abs(grade-.096)));
         vec2 map_dx=dFdx(map_uv),map_dy=dFdy(map_uv);
         if(plaza>.001){
-            float imprint=textureGrad(old_tracks,map_uv,map_dx,map_dy).r;
+            vec2 boot=textureGrad(old_tracks,map_uv,map_dx,map_dy).rg;
+            float imprint=boot.r;
+            lip=boot.g*(1.-imprint)*plaza;
             compression=smoothstep(.014,.67,imprint)*plaza;
             // Snow displaced to the lip of an impression catches skylight.
             float rim=textureGrad(old_tracks,map_uv+vec2(.0016,.0023),map_dx,map_dy).r;
@@ -103,6 +136,20 @@ void fragment(){
             // Show bare stone along the cleared walkway between the drifts.
             float snow=1.-smoothstep(-.10,.21,border);
             snow=max(snow,cap)*(smoothstep(.08,.49,car));
+            if(relief_pass){
+                // Local thaw line. Salt and loose snow extend beyond the
+                // windrow, with smaller isolated pieces among the setts.
+                vec4 blades=textureGrad(micro_map,p/2.8,dFdx(p)/2.8,dFdy(p)/2.8);
+                float fleck=dot(blades.rgb-.5,vec3(.62,.42,.19));
+                float line=border+fleck+.13*(frost-.5);
+                float rear=.135-q.y-fleck*.58;
+                float margin=min(line,rear);
+                snow=1.-smoothstep(-.075,.115,margin);
+                snow=max(snow,cap)*smoothstep(.0,.32,car);
+                snow=max(snow,.78*smoothstep(.15,.43,fleck)*(1.-smoothstep(.14,.72,margin))*smoothstep(.0,.42,car));
+                slush=plaza*(1.-smoothstep(.03,.38,abs(margin)));
+                bank=mix(bank,.15*fringe+.33*cap,.82);
+            }
             spread=mix(spread,snow,plaza);
             relief+=1.38*bank-1.8*compression+.34*crust;
             // Diffuse penumbra cast away from the lamps by the two planters.
@@ -144,18 +191,36 @@ void fragment(){
         vec4 packed_snow=texture(micro_map,vec2(.8*p.x-.6*p.y,.6*p.x+.8*p.y)/6.7);
         float wind=(packed_snow.g-.5)*.8+(packed_snow.r-.5)*.6;
         float mash=smoothstep(.35,.85,.66*packed_snow.b+.34*micro.b);
-        float crust_light=1.07+.45*wind-.105*mash+1.05*chalk;
-        float pushed=.29*kicked_up-.53*packed_lane;
-        crust_light*=1.+pushed;
-        vec3 clean=vec3(.75,.80,.95)*(1.-contact)*(1.-.53*compression);
-        ALBEDO=mix(ALBEDO,clean,.49*mask);
-        float micro_height=.011*chalk+.017*wind-.008*mash+.035*pushed;
+        float pressure=max(compression,packed_lane);
+        float pushed=max(kicked_up,lip)*(1.-pressure);
+        // The principal contrast comes from displaced snow and cavities.
+        // Diffuse sky prevents a uniformly blue shadow in the foreground.
+        float cave=clamp(.27*compression+.39*packed_lane+.13*slush,.0,.58);
+        float grain_light=clamp(1.+.17*wind+.44*chalk-.052*mash+.085*(micro.a-.5),.79,1.19);
+        vec3 clean=vec3(.818,.855,.94)*grain_light;
+        clean*=1.+pushed*.27+.064*bank;
+        clean*=1.-.73*contact;
+        clean*=1.-vec3(.98,.96,.85)*cave;
+        clean=mix(clean,clean*vec3(.84,.80,.72),slush*.64+pressure*.16);
+        float micro_height=.006*chalk+.010*wind-.0035*mash+.013*pushed-.014*packed_lane;
         vec3 dp=dFdx(wp),dq=dFdy(wp);
         vec3 slope=dFdx(micro_height)*cross(dq,n)+dFdy(micro_height)*cross(n,dp);
-        NORMAL=normalize(NORMAL-mask*(mat3(VIEW_MATRIX)*slope)/max(.000001,length(cross(dp,dq))));
-        float grain_light=clamp(crust_light+.32*(micro.a-.5),.44,1.68);
-        ALBEDO*=mix(vec3(1.),vec3(.945,.965,1.)*grain_light,mask);
-        ALBEDO*=(vec3(1.)-vec3(.96,.88,.76)*shade);
+        vec3 detail=mat3(VIEW_MATRIX)*slope/max(.000001,length(cross(dp,dq)));
+        NORMAL=normalize(NORMAL-mask*clamp(detail,vec3(-.43),vec3(.43)));
+        vec3 sky=mat3(VIEW_MATRIX)*normalize(vec3(-.54,.72,.44));
+        float sky_dot=dot(NORMAL,sky);
+        clean*=clamp(1.+.42*(sky_dot-.72),.69,1.15);
+        ALBEDO=mix(ALBEDO,clean,mask);
+        ALBEDO*=vec3(1.)-vec3(.84,.79,.71)*shade;
+        if(square_detail){
+            ALPHA=mix(ALPHA,clamp(.40+cover*.91-.26*slush-.14*pressure,.05,.996)*spread,mask);
+        }
+        // Diffuse fill from the evening sky, attenuated at contact points.
+        EMISSION+=vec3(.089,.092,.098)*clean*mask*dusk_shadow*(1.-shade);
+        if(apron){
+            float bounce=exp(-1.35*abs(q.y+1.42))*(1.-smoothstep(3.2,5.6,abs(q.x)));
+            EMISSION+=vec3(.127,.058,.018)*bounce*dusk_shadow*(1.-contact)*grain_light;
+        }
         if(dusk_shadow>.001 && mask>.001){
             float spill=display_spill(pavement)*dusk_shadow*mask;
             EMISSION+=vec3(.275,.118,.032)*spill*grain_light;
@@ -165,7 +230,8 @@ void fragment(){
             float pool=exp(-.23*dot(lamp,lamp))*(1.-shadow.g);
             EMISSION+=vec3(.131,.073,.028)*pool*mask*dusk_shadow*grain_light;
         }
-        ROUGHNESS=clamp(ROUGHNESS+mask*(.3*chalk-.13*micro.b-.13*mash-.23*packed_lane),.38,.99);
+        ROUGHNESS=mix(ROUGHNESS,clamp(.84+.19*chalk-.075*mash-.22*pressure-.34*slush,.29,.97),mask);
+        SPECULAR=mix(SPECULAR,.24+.11*pressure+.19*slush,mask);
     }
     vec3 local=wp-print_center;
     vec2 uv=local.xz/print_span+vec2(.5);
