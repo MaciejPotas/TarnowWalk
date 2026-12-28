@@ -1,5 +1,7 @@
 extends RefCounted
 
+var shop=preload("res://k63/walowa_shop.gd").new()
+var seats=preload("res://k63/benches.gd").new()
 var coach=preload("res://k63/coach.gd").new()
 var stonework=preload("res://k63/stonework.gd").new()
 var banks=preload("res://k63/banks.gd").new()
@@ -16,6 +18,8 @@ var contrast_active=false
 var last_dusk=-1.
 
 func setup(world,env):
+ shop.setup(world)
+ seats.setup(world)
  coach.setup(world)
  stonework.setup(world)
  banks.setup(world,env.snowfield.flags)
@@ -43,6 +47,8 @@ func load_fields():
 func enable(active,winter):
  enabled=active
  last_dusk=-1.
+ shop.enable(active)
+ seats.enable(active,winter)
  coach.enable(active)
  stonework.enable(active)
  banks.enable(active and winter)
@@ -81,6 +87,7 @@ func light(a,blue,dark,quality):
   a.env.adjustment_contrast=contrast_backup
   contrast_active=false
  if not enabled:return
+ seats.light(blue,dark)
  coach.light(blue,dark)
  stonework.light(blue,dark)
  banks.light(blue,dark)

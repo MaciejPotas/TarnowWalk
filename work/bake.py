@@ -24,6 +24,12 @@ def fields(folder):
         elif (node==TRAM and i not in (4,11)) or (node==IRON and i<=3):
             # Exclude the lantern heads themselves from the area light occluders.
             t=v[ids]
+            if node==TRAM and i==0:
+                # The detailed coach uses shorter rails. Reproject the
+                # imported cross section at the new ends in coach space.
+                axis=np.array([.89801,0.,-.43996])
+                local=(t-[27.983,0.,-18.802])@axis
+                t=t+(np.clip(local,-4.70,4.70)-local)[:,:,None]*axis
             keep=(t[:,:,0].min(1)<50)&(t[:,:,0].max(1)>0)&(t[:,:,2].max(1)>-32)&(t[:,:,2].min(1)<8)
             if node==IRON:
                 keep &= t[:,:,1].min(1)<3.35

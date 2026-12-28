@@ -47,16 +47,40 @@ func run():
   check(detail.soft_sun and root.use_debanding and a.sun.light_angular_distance>.5 and a.env.ssr_enabled and a.env.ssil_enabled,"High preset and filtered shadows")
  check(detail.snow_layers.all(func(m):return m.get_shader_parameter("display_mask")==Vector4.ONE),"Snow receives the four shop lights")
  var mm=detail.coach.detail.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
- var supports=0
+ var supports=[0,0]
+ var support_reach=0.
  for v in mm:
-  if v.x< -5.70 and v.y<.8 and absf(v.z)<.75:supports+=1
- check(supports>=8,"Support below the downhill end of the rails")
+  if v.y<1.10 and absf(v.z)<.75:
+   support_reach=maxf(support_reach,absf(v.x))
+   if absf(v.x)>4.45 and v.y<.8:supports[int(v.x>0.)]+=1
+ check(supports[0]>=8 and supports[1]>=8,"Steel and timber supports enter the ground below both cabs")
+ check(support_reach<=4.75,"Sleepers and steel webs stay within 10 cm of the cab")
+ var tram=detail.coach.tram
+ var car_space=detail.coach.detail.global_transform.affine_inverse()*tram.global_transform
+ var rail=car_space*tram.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+ for side in [-1.,1.]:
+  var lo=INF
+  var hi=-INF
+  for v in rail:
+   if v.z*side<.4:continue
+   lo=minf(lo,v.x)
+   hi=maxf(hi,v.x)
+  check(lo>=-4.75 and lo<=-4.55 and hi>=4.55 and hi<=4.75,"Rail head runs between cab faces, within 10 cm at both ends")
+ var front=detail.shop
+ var reflected=a.window_mat.get_shader_parameter("square_view")
+ check(reflected and reflected.get_size()==Vector2(2048,1024),"Baked skyline and tram texture bound")
+ check(front.detail.visible and front.detail.mesh.get_surface_count()==2,"W1 stone and signage batches")
+ check(front.hotel.get_active_material(20)==front.masked,"W1 photo replaced with geometry")
+ check(detail.seats.detail.visible and detail.seats.snow.visible,"Bench frames with snow")
  var saved=detail.fields.duplicate()
  press(a,KEY_F9)
+ check(front.hotel.get_surface_override_material(20)==front.saved and not front.detail.visible,"F9 restores W1")
+ check(not detail.seats.detail.visible and not detail.seats.snow.visible,"F9 hides extra bench details")
  check(not detail.enabled and not detail.soft_sun and not detail.stonework.detail.visible and not detail.banks.details.visible,"F9 restores previous geometry")
  check(detail.coach.surfaces.all(func(s):return detail.coach.tram.get_active_material(s[0])!=s[2]),"Restored coach materials")
  check(a.plaza.enabled and a.quick_dusk and not a.window_mat.get_shader_parameter("winter_glass"),"Previous profile retains twilight")
  press(a,KEY_F9)
+ check(front.detail.visible and front.hotel.get_active_material(20)==front.masked,"F9 reopens W1")
  check(detail.enabled and detail.fields==saved and detail.banks.details.visible,"F9 restores details without allocation")
  var before=walker.global_position
  Input.action_press("forward")

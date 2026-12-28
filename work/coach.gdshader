@@ -46,10 +46,21 @@ void fragment(){
         ROUGHNESS=.29+.18*low+.17*mottle+.09*wear;
         SPECULAR=.43;
         // Clearcoat picks up a broken band of sky above the roofline.
-        vec3 R=reflect(-V,(INV_VIEW_MATRIX*vec4(NORMAL,0.)).xyz);
+        vec3 lacquer=(INV_VIEW_MATRIX*vec4(NORMAL,0.)).xyz;
+        // The small undulations in sheet metal bend specular highlights
+        // without moving the body or markings at the panel joints.
+        vec3 ripple=vec3(runoff-.5,mottle,dust-.5);
+        lacquer=normalize(lacquer+.065*ripple);
+        NORMAL=mat3(VIEW_MATRIX)*lacquer;
+        vec3 R=reflect(-V,lacquer);
         float band=smoothstep(-.19,.25,R.y+.08*mottle);
         EMISSION=.13*pool*lamp+rim*vec3(.028,.035,.057)
              +evening*ALBEDO*(.105+.14*band);
+        vec3 streetlamp=normalize(vec3(23.95,4.384,-7.5)-world_pos);
+        float gloss=pow(max(0.,dot(R,streetlamp)),118.);
+        float fleck=smoothstep(.72,.925,dust)*detail;
+        EMISSION+=lamp*(.28*gloss+.039*fleck+.031*runoff*pool);
+        ROUGHNESS+=.12*fleck;
     }else if(layer<1.5){
         ALBEDO=COLOR.rgb*patina*(.73+.27*runoff);
         ROUGHNESS=.28+.18*runoff;

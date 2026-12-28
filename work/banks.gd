@@ -47,6 +47,9 @@ func setup(world,flags=null):
  begin(trim)
  for x in [-3.5,3.5]:
   planter(x)
+ var seed_before_grit=rng.state
+ broken_crust()
+ rng.state=seed_before_grit
  surface.commit(mesh)
  surface=null
  details=MeshInstance3D.new()
@@ -236,6 +239,65 @@ func windrow():
    if ix>0 and iz>0:
     var k:=iz*NX+ix
     for i in [k-NX-1,k-NX,k-1,k-1,k-NX,k]:surface.add_index(i)
+
+# Snow pushed against each bench foot and the edges of the cleared
+# strip. The cap and apron are separate contours, to vary the lean and
+# expose patches of the slushy stone between the settled clumps.
+func clump(at:Vector2,radius:Vector2,rise:float,tone:float):
+ var n=8
+ var centre=Vector3(at.x,0.,at.y)
+ var world=FRAME*centre
+ centre.y=.092+.014596*world.x-.026497*world.z
+ var top=centre+Vector3(radius.x*.12,rise,radius.y*.08)
+ var inner=PackedVector3Array()
+ var outer=PackedVector3Array()
+ for i in n:
+  var a=TAU*(i+rng.randf_range(-.19,.19))/n
+  var offset=Vector3(cos(a)*radius.x,0.,sin(a)*radius.y)
+  var edge=centre+offset*rng.randf_range(.79,1.21)-Vector3.UP*.013
+  var ridge=centre+offset*rng.randf_range(.31,.77)
+  ridge.y+=rise*rng.randf_range(.44,.89)
+  inner.append(ridge)
+  outer.append(edge)
+ var colour=Color(.73,.80,.935)*tone
+ surface.set_uv(Vector2(.5,.91))
+ for i in n:
+  var j=(i+1)%n
+  for k in [0,1,2,2,1,3,2,3,4]:
+   var pt=top
+   var value=1.
+   if k<4:
+    var idx=i if k%2==0 else j
+    pt=outer[idx] if k<2 else inner[idx]
+    value=.63 if k<2 else .90
+   var radial=Vector3(pt.x-centre.x,0.,pt.z-centre.z)
+   var lean=.0 if k==4 else (.46 if k>=2 else .91)
+   surface.set_normal((Vector3.UP+radial.normalized()*lean).normalized())
+   surface.set_color(colour*value)
+   surface.add_vertex(pt)
+
+func broken_crust():
+ # Measured foot centres on the four imported benches.
+ for mid in [Vector2(9.328,.077),Vector2(10.660,-2.017),Vector2(18.745,-1.878),Vector2(-25.031,-1.347)]:
+  for x in [-.62,.62]:
+   for z in [-.202,.176]:
+    var base=mid+Vector2(x,z).rotated(-.008)
+    clump(base,Vector2(.18,.15),rng.randf_range(.045,.085),.49)
+    for i in 4:
+     var at=base+Vector2(rng.randf_range(-.24,.24),rng.randf_range(-.16,.16))
+     var scale=rng.randf_range(.44,1.1)
+     clump(at,Vector2(.118,.087)*scale,.057*scale,rng.randf_range(.55,.78))
+ # Ragged arc of loose crust at the edge of the sweep, in short clusters
+ # with a few satellites farther out into the thaw. Avoid the rail bed.
+ for i in 68:
+  var x=rng.randf_range(-14.6,6.9)
+  var width=lerpf(2.42,1.65,smoothstep(3.65,5.67,absf(x)))
+  width-=.31*(1.-smoothstep(1.31,2.88,absf(x)))
+  var z=-width+rng.randf_range(-.135,.24)
+  for j in rng.randi_range(2,6):
+   var at=Vector2(x+rng.randf_range(-.21,.21),z+rng.randf_range(-.12,.12))
+   var scale=rng.randf_range(.35,1.16)
+   clump(at,Vector2(.093,.067)*scale,.040*scale,rng.randf_range(.47,.80))
 
 # Shared grain map with a solid white strip for non-wood geometry.
 func wood_fibre():

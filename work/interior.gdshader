@@ -234,8 +234,13 @@ void fragment(){
     bool palace=address.y==1 && address.x>=33 && address.x<=61;
     bool targowa=address.y==3 && ((address.x>=89 && address.x<=100) ||
                                     (address.x>=187 && address.x<=191));
-    bool detailed=photographic && plaza_detail && blue_hour>.001 && (palace || targowa);
-    bool storefront=palace ? address.x<=39 : address.x>=187;
+    bool hotel=address.y==6 && address.x>=176 && address.x<=182;
+    bool corner=(address.y==4 && address.x>=241) ||
+        (address.y==5 && address.x>=96 && address.x<=100) ||
+        (address.y==1 && address.x>=199 && address.x<=216) ||
+        (address.y==2 && address.x>=124 && address.x<=127);
+    bool detailed=photographic && plaza_detail && blue_hour>.001 && (palace || targowa || (winter_glass && (hotel || corner)));
+    bool storefront=hotel || corner || (palace ? address.x<=39 : address.x>=187);
     // Evaluate screen derivatives outside any per-window branch.
     vec2 ux=dFdx(UV),uy=dFdy(UV);
     vec2 footprint=abs(ux)+abs(uy);
@@ -274,7 +279,7 @@ void fragment(){
 
     if(display_room){
         float wall_hit=hit;
-        shop_room(ro,rd,float(address.x),aspect,max(footprint.x,footprint.y),targowa && address.x==189,hit,n,tint);
+        shop_room(ro,rd,float(address.x),aspect,max(footprint.x,footprint.y),(targowa && address.x==189) || (hotel && (address.x==177 || address.x==179)),hit,n,tint);
         solid=hit<wall_hit;
     }
     float active_room=1.-step(density,rank);
@@ -441,6 +446,10 @@ void fragment(){
             float hood=1.-smoothstep(.82,1.,UV.y)*.45;
             vec4 row=reflected_layer(wp,reflected,32.,0.);
             vec4 car=reflected_layer(wp,reflected,11.9,1.);
+            if(hotel || corner){
+                row=vec4(0.);
+                car=vec4(0.);
+            }
             outside=outside*(1.-row.a)+row.rgb;
             outside=(outside*(1.-car.a)+car.rgb)*hood;
             outside*=mix(.62,.95,fract(variation*3.664));
@@ -454,7 +463,8 @@ void fragment(){
     if(photographic && winter_glass && blue_hour>.0){
         if(!detailed){
             vec3 cool=vec3(.032,.058,.094)*(.7+.43*UV.y);
-            glass=mix(glass,cool+glass/(1.+glass*1.43)*.74,blue_hour);
+            float used=.29+.21*fract(17.27*variation);
+            glass=mix(glass,cool*.55+glass*vec3(1.,.75,.53)*used/(1.+glass*.86),blue_hour);
         }
         // Compatibility outputs in display space, Forward+ takes linear RGB.
         if(OUTPUT_IS_SRGB)glass=mix(glass,pow(max(glass,vec3(.00001)),vec3(.49)),blue_hour);

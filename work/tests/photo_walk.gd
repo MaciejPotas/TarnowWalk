@@ -36,7 +36,7 @@ func run():
    quit(1)
    return
   var position=cam.global_position
-  var rec={"tick":i,"adapter":driver,"method":method,"draw_readback_ms":ms,"position":[position.x,position.y,position.z],"rotation_rad":[cam.rotation.x,cam.rotation.y,cam.rotation.z],"fov":cam.fov,"taa":root.use_taa,"msaa":root.msaa_3d,"render_bytes":Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED),"static_bytes":Performance.get_monitor(Performance.MEMORY_STATIC),"grounded":walker.is_on_floor(),"snow":a.flakes.emitting,"distance":walker.global_position.distance_to(begin)}
+  var rec={"tick":i,"adapter":driver,"method":method,"draw_readback_ms":ms,"position":[position.x,position.y,position.z],"rotation_rad":[cam.global_rotation.x,cam.global_rotation.y,cam.global_rotation.z],"fov":cam.fov,"taa":root.use_taa,"msaa":root.msaa_3d,"render_bytes":Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED),"static_bytes":Performance.get_monitor(Performance.MEMORY_STATIC),"grounded":walker.is_on_floor(),"snow":a.flakes.emitting,"distance":walker.global_position.distance_to(begin)}
   log.store_line(JSON.stringify(rec))
   log.flush()
   print("WALK ",i," ",position," ",ms)

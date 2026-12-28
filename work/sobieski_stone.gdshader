@@ -122,16 +122,16 @@ void fragment(){
             lamps*=1.-.91*baked.g;
             // The sleeper ends and wheel contact patches darken the
             // actual paving. Blend occlusion out between the timbers.
-            float tie=abs(mod(tram.x+5.838+.2905,.581)-.2905);
+            float tie=abs(mod(tram.x+.285,.57)-.285);
             float ballast=(1.-smoothstep(.05,.28,tie))*(1.-smoothstep(.66,.91,abs(tram.y)));
-            ballast*=smoothstep(-6.19,-5.95,tram.x)*(1.-smoothstep(.0,.25,tram.x));
+            ballast*=1.-smoothstep(4.58,4.84,abs(tram.x));
             vec2 wheel=vec2(abs(tram.x)-2.30,abs(tram.y)-.696);
             ballast=max(ballast,1.-smoothstep(.13,.41,length(wheel)));
-            ballast=max(ballast,(1.-smoothstep(.03,.16,abs(abs(tram.y)-.502)))*(1.-smoothstep(5.89,6.12,abs(tram.x))));
+            ballast=max(ballast,(1.-smoothstep(.03,.16,abs(abs(tram.y)-.502)))*(1.-smoothstep(4.64,4.84,abs(tram.x))));
             // The coach and its timbers block the bright environment
             // in a wet surface, even where an unshadowed room light is in
             // range. Resolve the rail ends separately from the wider body.
-            float girder=length(max(abs(tram)-vec2(5.96,.736),vec2(.0)));
+            float girder=length(max(abs(tram)-vec2(4.70,.736),vec2(.0)));
             float chassis=length(max(abs(tram)-vec2(4.49,1.04),vec2(.0)));
             vec2 pier=abs(tram)-vec2(4.088,.782);
             float stand=1.-smoothstep(.09,.39,length(pier));
@@ -139,15 +139,19 @@ void fragment(){
             float shade=max(max(shadow,stand),max(under,max(.89*ballast,.85*baked.r)));
             // Contact under the nearest bench feet, down to sub-texel
             // widths in the larger baked visibility field.
-            float bench=min(length(abs(tram-vec2(9.33,.073))-vec2(.62,.19)),
-                            length(abs(tram-vec2(10.662,-2.027))-vec2(.62,.19)));
+            vec2 seats=vec2(.620,.189);
+            float bench=min(length(abs(tram-vec2(9.328,.064))-seats),
+                            length(abs(tram-vec2(10.660,-2.030))-seats));
+            bench=min(bench,length(abs(tram-vec2(18.745,-1.891))-seats));
+            bench=min(bench,length(abs(tram-vec2(-25.031,-1.360))-seats));
             float foot=1.-smoothstep(.032,.19,bench);
             shade=max(shade,max(foot*.93,smoothstep(.04,.57,baked.r)*.63));
-            AO=1.-.96*shade;
-            AO_LIGHT_AFFECT=.95;
+            AO=1.-.69*shade;
+            AO_LIGHT_AFFECT=.84;
             ALBEDO*=(1.+frost*.69)*(1.-.55*ballast)*(1.-.38*baked.r-.15*dusk_shadow*baked.g);
             wet*=1.-max(shade,.86*baked.g);
-            EMISSION*=1.-.92*shade;
+            EMISSION*=1.-.87*shade;
+            EMISSION+=vec3(.014,.017,.024)*shade*dusk_shadow*(1.-.52*ballast);
             // Under-resolved bevels average towards the broad wet face.
             // Keep the grazing sky term below independent of the direct
             // highlights. This avoids duplicate reflections in Compatibility.
@@ -160,7 +164,7 @@ void fragment(){
             float sky=film*fresnel*(1.-shade)*(1.-baked.r)*(1.-.77*seam);
             EMISSION+=vec3(.27,.37,.49)*sky*dusk_shadow;
         }
-        vec3 reflected=visible*wet*(vec3(.71,.34,.102)*shops*twilight+vec3(1.42,.70,.21)*lamps);
+        vec3 reflected=visible*wet*(vec3(.72,.39,.166)*shops*twilight+vec3(1.41,.83,.31)*lamps);
         if(relief_pass){
             // Preserve a warm core as the two lantern lobes overlap.
             reflected*=1./(1.+reflected.r*.49);

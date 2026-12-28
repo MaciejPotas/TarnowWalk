@@ -12,6 +12,7 @@ const LIGHT=Color(1.,.425,.078,1.)
 const CREAM=Color(.85,.68,.43,.25)
 const PAINT=Color(.6,.015,.025,.21)
 const MARK=Color(.97,.805,.441,.31)
+const RAIL_END=4.70 # The cab faces are at 4.65 m.
 const TRIM=13
 const SIDES=[-1.,1.]
 var tram:MeshInstance3D
@@ -68,13 +69,19 @@ func setup(world):
  lantern()
  ceiling()
  # Preserve the index contract of the seasonal roof, glazing and paint
- # passes. Keep the original rail and roof meshes and the trolley bow.
+ # passes. Keep the original rail profile, roof meshes and trolley bow.
  rebuilt=ArrayMesh.new()
  var to_model=tram.global_transform.affine_inverse()*FRAME.orthonormalized()
  for i in imported.get_surface_count():
   var a:Array
   if i in [0,1,6]:
    a=imported.surface_get_arrays(i)
+   if i==0:
+    # Shorten the actual rail heads as well as the separate webs. Work
+    # in the car's frame and keep the comparison mesh unmodified.
+    var rail:PackedVector3Array=to_model.affine_inverse()*a[Mesh.ARRAY_VERTEX]
+    for k in rail.size():rail[k].x=clampf(rail[k].x,-RAIL_END,RAIL_END)
+    a[Mesh.ARRAY_VERTEX]=to_model*rail
    if i==1:
     var indices=PackedInt32Array()
     var v:PackedVector3Array=tram.global_transform*a[Mesh.ARRAY_VERTEX]
@@ -145,7 +152,7 @@ func light(blue,dark):
 
 # Every wall uses local X along its sill, +Z out to the street.
 func skin(width):
- snow_lip(width,4.027,.073,.102)
+ snow_lip(width+.064,4.027,.073,.102)
  bar(0,2.164,-.028,width+.018,.984,.067,PAINT,2)
  bar(0,3.825,-.023,width+.022,.218,.078,CREAM,5)
  bar(0,3.926,.026,width+.036,.055,.069,DARK)
@@ -301,10 +308,10 @@ func running_gear():
   bar(x,1.307,0,.068,.071,1.68,IRON)
  for s in SIDES:
   # Level tread on recessed sleeper beds that extend below grade.
-  bar(0,.79,s*.502,11.9,.329,.189,Color(.043,.027,.014,.28))
-  bar(0,.947,s*.502,11.9,.08,.061,IRON)
-  bar(0,.983,s*.502,11.9,.029,.108,STEEL)
-  bar(0,1.047,s*.502,11.89,.008,.057,STEEL)
+  bar(0,.79,s*.502,2.*RAIL_END,.329,.189,Color(.043,.027,.014,.28))
+  bar(0,.947,s*.502,2.*RAIL_END,.08,.061,IRON)
+  bar(0,.983,s*.502,2.*RAIL_END,.029,.108,STEEL)
+  bar(0,1.047,s*.502,2.*RAIL_END-.01,.008,.057,STEEL)
   bar(0,1.507,s*.674,5.193,.083,.167,IRON)
   for k in 6:
    var pos=-1.356+k*.542
@@ -360,8 +367,8 @@ func running_gear():
  for x in [-2.3,2.3]:
   disc(Vector3(x,1.397,0),.071,1.35,STEEL,PI*.5)
   bar(x,1.527,0,.209,.195,1.619,IRON)
- for i in 21:
-  var x=-5.838+.581*i
+ for i in 17:
+  var x=.57*(i-8)
   var sleeper_tint=Color(.075,.043,.021,.28)*(.92+.15*cos(i*27.3))
   bar(x,.797,0.,.19,.347,1.488,sleeper_tint)
   for s in SIDES:
@@ -393,9 +400,21 @@ func lantern():
    disc(Vector3(.381*s,4.387,.217*t),.061,.012,STEEL)
 
 func ceiling():
- bar(0,3.892,0,8.152,.064,2.003,CREAM,8)
- bar(0,3.887,0,9.236,.051,1.096,CREAM,8)
+ # A single eight-sided headliner reaches into the diagonal reveals.
+ # The former two rectangular panels left a triangle open in each corner.
+ var liner:SurfaceTool=builders[8]
+ var rim=[Vector2(4.62,.527),Vector2(4.047,1.013),Vector2(-4.047,1.013),Vector2(-4.62,.527),
+          Vector2(-4.62,-.527),Vector2(-4.047,-1.013),Vector2(4.047,-1.013),Vector2(4.62,-.527)]
+ for p in rim:
+  liner.set_normal(Vector3.DOWN)
+  liner.set_color(CREAM)
+  liner.add_vertex(Vector3(p.x,3.86,p.y))
+ for i in range(1,7):
+  for j in [0,i+1,i]:liner.add_index(counts[8]+j)
+ counts[8]+=8
  for s in SIDES:
+  for t in SIDES:
+   beam(Vector3(4.028*s,3.841,.971*t),Vector3(4.584*s,3.841,.505*t),.021,WOOD,7)
   bar(0,3.816,s*.848,8.058,.064,.069,WOOD,7)
   bar(0,3.787,s*.851,8.062,.019,.081,GOLD,3)
   for i in 9:

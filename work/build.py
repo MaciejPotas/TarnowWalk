@@ -11,7 +11,7 @@ def build(src,out):
  b,e,items=read_index(src)
  old=items.copy()
  del items['citylife/atmosphere.gd.remap']
- new={'citylife/atmosphere.gd':(ROOT/'atmosphere.gd').read_bytes(),'override.cfg':b'[application]\nconfig/version="6.5.3-WIP63s-Photo01"\n'}
+ new={'citylife/atmosphere.gd':(ROOT/'atmosphere.gd').read_bytes(),'override.cfg':b'[application]\nconfig/version="6.5.3-WIP63t-Photo01"\n'}
  for key in ["snow","flakes","interior","carpaint","mist","sobieski_stone","facade","coach","glazing","residential","wet"]:new["citylife/"+key+".gdshader"]=(ROOT/(key+".gdshader")).read_bytes()
  # The close-up snow materials receive real shadows on the square.
  new["citylife/snow_local.gdshader"]=new["citylife/snow.gdshader"].replace(b", shadows_disabled",b"")
@@ -24,7 +24,7 @@ def build(src,out):
  new["k63/street.gd"]=(ROOT/"street.gd").read_bytes()
  new["k63/model_detail.gd"]=(ROOT/"model_detail.gd").read_bytes()
  new["k63/tracks.gd"]=(ROOT/"tracks.gd").read_bytes()
- for key in ['install.gd','clip.gd','lamplight.gd','sobieski.gd','square_snow.gd','ledge_snow.gd','plaza.gd','arch.gd','cafe_tables.gd','study.gd','sobieski_detail.gd','stonework.gd','coach.gd','banks.gd','minification.gd','recorder.gd','backdrop.gd','portals.gd','windows.gd','layout.bin','layout.json','signs.dat']:new['k63/'+key]=(ROOT/key).read_bytes()
+ for key in ['benches.gd','walowa_shop.gd','install.gd','clip.gd','lamplight.gd','sobieski.gd','square_snow.gd','ledge_snow.gd','plaza.gd','arch.gd','cafe_tables.gd','study.gd','sobieski_detail.gd','stonework.gd','coach.gd','banks.gd','minification.gd','recorder.gd','backdrop.gd','portals.gd','windows.gd','layout.bin','layout.json','signs.dat']:new['k63/'+key]=(ROOT/key).read_bytes()
  with open(src,'rb') as f,open(out,'wb') as g:
   copy_bytes(f,g,e)
   for k,v in new.items():items[k]=write_resource(g,b,v)

@@ -40,7 +40,8 @@ void vertex(){
     // kerb used to cut through their snow. Join the layers above its lip.
     float lift=.011;
     if(square_detail && !walkway){lift=rail_only?.015:.024;}
-    if(walkway && relief_pass){lift=.031;}
+    // Slabs at grade .075 also pass underneath the entire wet strip.
+    // Keep their coat at .086, below the .091 mortar and .095 kerb.
     if(relief_pass && square_detail && !walkway && !rail_only && UV2.x>1.5){
         // The centre grid shares the flagstone datum at its perimeter.
         // Settle compacted tracks, raise the kicked-up powder, and displace
@@ -237,6 +238,16 @@ void fragment(){
         ROUGHNESS=mix(ROUGHNESS,clamp(.84+.19*chalk-.075*mash-.22*pressure-.34*slush,.29,.97),mask);
         SPECULAR=mix(SPECULAR,.24+.11*pressure+.19*slush,mask);
     }
+    if(relief_pass && square_detail){
+        // Nearest bench straddles the stone edging. Continue its occlusion
+        // from the wet paving onto the snow behind both feet.
+        vec2 post=abs(q-vec2(9.328,.064))-vec2(.62,.189);
+        float shoe=1.-smoothstep(.028,.196,length(post));
+        float seat=1.-smoothstep(.0,.44,length(max(post,vec2(.0))));
+        float occlusion=max(.64*shoe,.22*seat);
+        ALBEDO*=1.-occlusion;
+        EMISSION*=1.-occlusion;
+    }
     vec3 local=wp-print_center;
     vec2 uv=local.xz/print_span+vec2(.5);
     if(walkway){
@@ -249,18 +260,18 @@ void fragment(){
             // coarse shelter cutout with a thin damp film below the body,
             // grading into churned snow just outside the timber footings.
             float base=length(max(abs(q)-vec2(4.62,1.04),vec2(0.)));
-            float timber=length(max(abs(q)-vec2(5.96,.731),vec2(0.)));
+            float timber=length(max(abs(q)-vec2(4.70,.731),vec2(0.)));
             vec2 stair=abs(vec2(abs(q.x)-3.302,q.y-1.325))-vec2(.405,.211);
             float step_shade=1.-smoothstep(.0,.37,length(max(stair,vec2(.0))));
             float track_shade=1.-smoothstep(.0,.33,timber);
             float apron_shade=1.-smoothstep(.0,.75,base);
             float under=tail*max(step_shade,max(apron_shade,track_shade));
-            ALBEDO=mix(ALBEDO,vec3(.066,.069,.081)*(1.+crust*.41),under);
+            ALBEDO=mix(ALBEDO,vec3(.19,.21,.24)*(1.+crust*.38),under);
             ROUGHNESS=mix(ROUGHNESS,.76,under);
             SPECULAR*=1.-under;
-            AO=1.-.85*under;
-            AO_LIGHT_AFFECT=.94;
-            EMISSION*=1.-under;
+            AO=1.-.59*under;
+            AO_LIGHT_AFFECT=.80;
+            EMISSION=mix(EMISSION,vec3(.018,.021,.029)*dusk_shadow,under);
             ALPHA=max(ALPHA,.994*under);
         }
         ALPHA*=zone;
