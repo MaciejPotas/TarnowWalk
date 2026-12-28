@@ -1,0 +1,197 @@
+extends Node3D
+const WINDOW=preload("res://citylife/interior.gdshader")
+const COVER=preload("res://citylife/snow.gdshader")
+var city
+var sun:DirectionalLight3D
+var env:Environment
+var sky:ProceduralSkyMaterial
+var leaf_surfaces=[]
+var snow_surfaces=[]
+var window_nodes=[]
+var garlands=[]
+const FESTIVE_RULES=preload("res://citylife/festive650.json")
+var window_mat=ShaderMaterial.new()
+var coating=ShaderMaterial.new()
+var exposed=ShaderMaterial.new()
+var absent=ShaderMaterial.new()
+var lamps=[]
+var festive
+var litter
+var flakes
+var flake_mat=ShaderMaterial.new()
+var daylight_dir:Vector3
+var dark=.0
+var elapsed=.0
+var last_season=-1
+var last_snow=-1
+var slow=.0
+var last_christmas=-1
+var overrides={}
+var last_light_key=Vector3i(-1,-1,-1)
+var settling=0.
+var winter_branches
+var street=preload("res://k63/street.gd").new()
+var photo = preload("res://citylife/photo/profile.gd").new()
+
+func _unhandled_key_input(event):
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F6:
+		set_photographic_profile(not photo.enabled)
+		get_viewport().set_input_as_handled()
+
+func set_photographic_profile(active: bool):
+	if not city or photo.enabled == active:
+		return
+	photo.enabled = active
+	photo.render_key = Vector3i(-1,-1,-1)
+	photo.refresh_materials()
+	last_snow = -1
+	last_season = -1
+	window_mat.set_shader_parameter("photographic",active)
+	seasonal(city.settings.values)
+	update_light(0.,city.settings.values,get_viewport().get_camera_3d(),true)
+func setup(root):
+	preload("res://k63/install.gd").apply(root.get_parent())
+	city=root;sun=root.get_parent().get_node("Summer/Sun");env=root.get_parent().get_node("Summer/Atmosphere").environment
+	env.sky.process_mode=Sky.PROCESS_MODE_QUALITY
+	env.sky.radiance_size=Sky.RADIANCE_SIZE_64
+	sky=env.sky.sky_material;daylight_dir=sun.rotation
+	photo.prepare(env,sun,sky)
+	var shader=Shader.new();shader.code="shader_type spatial; render_mode unshaded, shadows_disabled; void fragment(){discard;}"
+	absent.shader=shader
+	coating.shader=COVER;coating.set_shader_parameter("shelter",preload("res://citylife/assets/shelter.png"))
+	exposed.shader=COVER
+	exposed.set_shader_parameter("legacy_shelter",false)
+	for mesh in root.get_parent().find_children("*","MeshInstance3D",true,false):
+		if not mesh.mesh or not mesh.visible:continue
+		for i in mesh.mesh.get_surface_count():
+			var m=mesh.get_active_material(i)
+			if not m is StandardMaterial3D:continue
+			var id=m.resource_name.to_lower()
+			if i==0 and id=="bark" and mesh.name.begins_with("Linden"):street.crown(mesh)
+			photo.register(mesh,i,m,id)
+			if id.begins_with("foliage") or id=="leaf":leaf_surfaces.append([mesh,i,m])
+			if snow_material(id):snow_surfaces.append([mesh,i,m])
+	photo.refresh_materials()
+	var room=preload("res://citylife/assets/window_rooms.glb").instantiate();add_child(room)
+	preload("res://k63/windows.gd").prepare(room)
+	window_mat.shader=WINDOW
+	window_mat.set_shader_parameter("photographic",photo.enabled)
+	window_mat.set_shader_parameter("rooms",preload("res://citylife/assets/lookup651.png"))
+	window_mat.set_shader_parameter("palette",preload("res://citylife/assets/palette651.png"))
+	window_mat.set_shader_parameter("furnishings",preload("res://citylife/assets/furnish650.png"))
+	for mesh in room.find_children("*","MeshInstance3D",true,false):
+		mesh.material_override=window_mat;mesh.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	window_mat.set_shader_parameter("home_fraction",FESTIVE_RULES.data.residential.accent_fraction)
+	window_mat.set_shader_parameter("retail_fraction",FESTIVE_RULES.data.commercial.accent_fraction)
+	window_nodes.append(room)
+	for m in root.get_parent().get_node("Krakowska").find_children("*","MeshInstance3D",true,false):
+		if m.name.begins_with("rooms"):
+			m.material_override=window_mat
+			m.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			window_nodes.append(m)
+		if m.name.begins_with("holiday"):garlands.append(m)
+	for q in preload("res://world/krakowska.json").data.lights:add_lamp(Vector3(q[0],q[1],q[2]))
+	litter=load("res://citylife/assets/litter.glb").instantiate();add_child(litter);preload("res://citylife/pigment.gd").apply(litter);litter.hide()
+	for q in preload("res://citylife/map.json").data.lamps:
+		var p=Vector3(q[0],0,-q[1]);p.y=city.floor_at(p,p.x*.0146-p.z*.0265,3.8)+3.83
+		if p.is_finite():add_lamp(p)
+	# Warm architectural wash at the outer walls. Locations are artistic lighting decisions.
+	for p in [Vector3(224,0,-78),Vector3(251,0,-84),Vector3(206,0,-103),Vector3(277,0,-94)]:
+		p.y=city.floor_at(p,8.,5.)+2.8
+		if p.is_finite():add_lamp(p)
+	festive=preload("res://citylife/festive.gd").new();add_child(festive);festive.hide()
+	make_snow()
+func snow_material(id):
+	for token in ["roof","slate60","tile60","pavement","sidewalk","square60","square setts","setts","cobble","grey flags","square flags","square_plate","paving band","courtpaving","kerb","wa51 curb","park grass","yard grass","park asphalt"]:
+		if id.contains(token) and not id.contains("glaz"):return true
+	return false
+func add_lamp(p):
+	var l=OmniLight3D.new();add_child(l);l.position=p;l.light_color=Color("#ffbc7b");l.omni_range=10.;l.omni_attenuation=1.55;l.shadow_enabled=false;l.hide();lamps.append(l)
+func make_snow():
+	flakes=GPUParticles3D.new();add_child(flakes);flakes.emitting=false;flakes.lifetime=4.6;flakes.preprocess=1.8;flakes.amount=1650;flakes.local_coords=false;flakes.visibility_aabb=AABB(Vector3(-20,-20,-20),Vector3(40,40,40))
+	var proc=ParticleProcessMaterial.new();proc.emission_shape=ParticleProcessMaterial.EMISSION_SHAPE_BOX;proc.emission_box_extents=Vector3(12,.4,12);proc.direction=Vector3(.14,-1,.06);proc.spread=13;proc.initial_velocity_min=1.9;proc.initial_velocity_max=2.9;proc.gravity=Vector3(.12,-.58,.05);proc.scale_min=.22;proc.scale_max=1.05;flakes.process_material=proc
+	var quad=QuadMesh.new();quad.size=Vector2(.062,.062)
+	flake_mat.shader=preload("res://citylife/flakes.gdshader");flake_mat.set_shader_parameter("shelter",preload("res://citylife/assets/shelter.png"));quad.material=flake_mat;flakes.draw_pass_1=quad;flakes.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+func seasonal(v):
+	if last_season!=v.season:
+		last_season=v.season;litter.visible=v.season==1
+		for rec in leaf_surfaces:
+			var m=photo.material(rec[2])
+			if v.season==0:rec[0].set_surface_override_material(rec[1],m)
+			elif v.season==2:rec[0].set_surface_override_material(rec[1],absent)
+			else:
+				if not overrides.has(m):
+					var autumn=m.duplicate();autumn.albedo_color=[Color("#b48840"),Color("#a96532"),Color("#997440"),Color("#ca9a4a"),Color("#ac7041")][posmod(hash(m.resource_name),5)];overrides[m]=autumn
+				rec[0].set_surface_override_material(rec[1],overrides[m])
+	var snow=v.season==2
+	if int(snow)!=last_snow:
+		last_snow=int(snow)
+		var copies={}
+		for rec in snow_surfaces:
+			var m=photo.material(rec[2])
+			if snow:
+				if not copies.has(m):
+					var layer=m.duplicate();layer.next_pass=exposed if m.resource_name=="roof" else coating;copies[m]=layer
+				rec[0].set_surface_override_material(rec[1],copies[m])
+			else:rec[0].set_surface_override_material(rec[1],m)
+	coating.set_shader_parameter("cover",.43 if v.weather<2 else .68 if v.weather==2 else .86)
+	exposed.set_shader_parameter("cover",coating.get_shader_parameter("cover"))
+	if v.christmas!=last_christmas:
+		last_christmas=v.christmas
+		window_mat.set_shader_parameter("christmas",v.christmas==1)
+		if v.christmas==1 and festive.get_child_count()==0:festive.setup(city);festive.shopfronts()
+		festive.visible=v.christmas==1
+		for m in garlands:m.visible=festive.visible and FESTIVE_RULES.data.public.garlands
+	var snowing=snow and v.weather>=2
+	flakes.amount_ratio=([.28,.56,1.][v.quality])*(.5 if v.weather==2 else 1.)
+	flakes.emitting=snowing;flakes.visible=snowing
+	window_mat.set_shader_parameter("density",v.window_pct*.01)
+	for room in window_nodes:room.visible=v.interiors==1
+func update_light(dt,v,cam,immediate=false):
+	street.tick(city,dt,v.season==2)
+	elapsed+=dt
+	photo.apply(env,sun,sky,v.quality,v.weather,v.time)
+	var h=[7.2,14.5,18.8,23.3,fmod(14.5+elapsed/40.,24.)][v.time]
+	var elevation=sin((h-6)*PI/12.)
+	var night=1.-smoothstep(-.49,.17,elevation)
+	var t=1. if immediate else 1.-exp(-dt*1.6)
+	dark=lerpf(dark,night,t)
+	var cloudy=float(v.weather!=0)
+	var dusk=1.-smoothstep(.05,.55,absf(elevation))
+	var cold=float(v.season==2)
+	var key=Vector3i(v.time,v.season,v.weather)
+	if key!=last_light_key:
+		settling=4.5
+		last_light_key=key
+	if immediate or v.time==4 or settling>0.:
+		settling=maxf(0.,settling-dt)
+		if settling==0. and v.time!=4:t=1.
+		var top=Color("#467ab8").lerp(Color("#889aa8"),cloudy*.82).lerp(Color("#404d76"),dusk*.58).lerp(Color("#131d32"),dark)
+		var horizon=Color("#bfd1db").lerp(Color("#c0bec0"),cloudy*.65).lerp(Color("#d39372"),dusk*.62).lerp(Color("#384359"),dark)
+		sky.sky_top_color=sky.sky_top_color.lerp(top,t);sky.sky_horizon_color=sky.sky_horizon_color.lerp(horizon,t);sky.ground_horizon_color=sky.sky_horizon_color;sky.ground_bottom_color=Color("#68736e").lerp(Color("#182236"),dark)
+		sun.light_energy=lerpf(sun.light_energy,lerpf((.93-cloudy*.46)*(1.-dusk*.35)*(1.025 if photo.enabled else 1.),.12,dark),t)
+		sun.light_color=Color("#fff0d6").lerp(Color("#e4edff"),cold*.60).lerp(Color("#feb484"),dusk*.74).lerp(Color("#acbdd8"),dark)
+		var rot=daylight_dir if v.time==1 else Vector3(-maxf(.16,absf(elevation)*1.04),deg_to_rad((h-12)*15.+35.),0.)
+		sun.rotation=Vector3(lerp_angle(sun.rotation.x,rot.x,t),lerp_angle(sun.rotation.y,rot.y,t),0)
+		env.ambient_light_color=Color("#e2e6ed").lerp(Color("#879ab5"),dark);env.ambient_light_energy=lerpf(.39,.23,dark)
+		env.fog_enabled=photo.enabled or v.weather!=0 or dark>.05
+		env.fog_density=(.00044 if photo.enabled else .0008)+cloudy*.0013+float(v.weather==3)*.0020
+		env.fog_light_color=horizon
+		if photo.enabled:
+			sky.sky_top_color=sky.sky_top_color.lerp(Color("#527d9f"),.19*(1.-dark)*(1.-cloudy))
+			env.ambient_light_color=env.ambient_light_color.lerp(Color("#c5d5e5"),.21*(1.-dark))
+			env.ambient_light_energy=lerpf(.403,.175,dark)
+			env.fog_density*=lerpf(.72,.93,dark)
+			env.glow_intensity=.22+.24*dark
+			env.glow_hdr_threshold=1.16-.24*dark
+			env.adjustment_saturation=.985
+	window_mat.set_shader_parameter("darkness",dark);window_mat.set_shader_parameter("schedule",elapsed*.005)
+	flake_mat.set_shader_parameter("darkness",dark)
+	if cam:flakes.global_position=cam.global_position+Vector3.UP*7.
+	slow-=dt
+	if slow<=0 or immediate:
+		slow=.25
+		for l in lamps:
+			l.visible=dark>.001
+			l.light_energy=(1.68 if l.position.distance_to(Vector3(-630,-10,340))<43. else 3.12)*smoothstep(0.,1.,dark)
+		if festive.visible:festive.lighting(dark)

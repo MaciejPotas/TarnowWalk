@@ -1,0 +1,14 @@
+__pycache__/
+*.so
+*.pck
+*.exe
+*.zip
+*.log
+/win/
+/out/
+/dump/
+/fresh/
+/views/
+/work/layout.bin
+/work/layout.json
+/work/signs.dat

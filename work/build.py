@@ -1,0 +1,23 @@
+from compose_pck import *
+from hashlib import sha256
+import sys
+ROOT=Path(__file__).parent
+def build(src,out):
+ if src.resolve()==out.resolve():raise ValueError("Choose a separate output file")
+ assert sha256(src.read_bytes()).hexdigest()=='7b8563c0eb741ed2bfe3d202faaae79166a33752e17026f1852f7813c9c55d29'
+ b,e,items=read_index(src)
+ old=items.copy()
+ del items['citylife/atmosphere.gd.remap']
+ new={'citylife/atmosphere.gd':(ROOT/'atmosphere.gd').read_bytes(),'override.cfg':b'[application]\nconfig/version="6.5.3-WIP63h-Photo01"\n'}
+ for key in ["snow","flakes","interior","carpaint"]:new["citylife/"+key+".gdshader"]=(ROOT/(key+".gdshader")).read_bytes()
+ new["k63/street.gd"]=(ROOT/"street.gd").read_bytes()
+ for key in ['install.gd','portals.gd','windows.gd','layout.bin','layout.json','signs.dat']:new['k63/'+key]=(ROOT/key).read_bytes()
+ with open(src,'rb') as f,open(out,'wb') as g:
+  copy_bytes(f,g,e)
+  for k,v in new.items():items[k]=write_resource(g,b,v)
+  write_index(g,items)
+ assert read_index(out)[2]==items
+ with open(out,'rb') as g:
+  for k,v in new.items():assert read_resource(g,b,items[k])==v
+ print(len(old.keys()-new.keys()-{'override.cfg','citylife/atmosphere.gd.remap'}),'unchanged resources',sha256(out.read_bytes()).hexdigest())
+if __name__=='__main__':build(*map(Path,sys.argv[1:]))

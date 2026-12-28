@@ -1,0 +1,204 @@
+shader_type spatial;
+render_mode cull_disabled, unshaded;
+uniform sampler2D rooms : filter_nearest,repeat_disable;
+uniform sampler2D palette : filter_nearest,repeat_disable;
+uniform sampler2D furnishings : filter_nearest,repeat_disable;
+uniform float darkness=0.0;
+uniform bool photographic = true;
+uniform float home_fraction=.55;
+uniform float retail_fraction=.74;
+uniform float density=.65;
+uniform float schedule=0.0;
+varying vec3 wp;
+void vertex(){wp=(MODEL_MATRIX*vec4(VERTEX,1.)).xyz;}
+float intersect_box(vec3 ro,vec3 rd,vec3 c,vec3 halfsize,out vec3 normal){
+    vec3 safe=sign(rd+vec3(.0000001))*max(abs(rd),vec3(.00001));
+    vec3 a=(c-halfsize-ro)/safe,b=(c+halfsize-ro)/safe;
+    vec3 enter=min(a,b),leave=max(a,b);
+    float t=max(enter.x,max(enter.y,enter.z));
+    normal=-sign(rd)*step(vec3(t-.00001),enter);
+    return t>.001 && min(leave.x,min(leave.y,leave.z))>=t?t:999.;
+}
+float intersect_oval(vec3 ro,vec3 rd,vec3 c,vec3 h,out vec3 normal){
+    vec3 s=(ro-c)/h,v=rd/h;
+    float a=dot(v,v),b=dot(s,v),disc=b*b-a*(dot(s,s)-1.);
+    float t=disc>=0.?(-b-sqrt(max(disc,0.)))/a:999.;
+    normal=normalize((ro+rd*t-c)/(h*h));return t>.001?t:999.;
+}
+void christmas_object(vec3 ro, vec3 rd, int style, int layout, float seed, inout float nearest, inout vec3 normal, inout vec3 tint, inout float bulb){
+    vec3 nn;
+    float t;
+    float shift=fract(seed*17.);
+    vec3 foot=layout==100?vec3(.24,-.175,.27):vec3(mix(.24,.75,shift),-.175,mix(.24,.62,fract(seed*11.)));
+    if(style>=5){
+        float x=.18+.64*shift;
+        if(style==5 || style==8){
+            for(int j=0;j<3;j++){
+                float h=.10+.14*fract(17.*seed+float(j)*.41);
+                vec3 base=vec3(x+.09*float(j-1),.012,.12);
+                t=intersect_box(ro,rd,base+vec3(0,h*.5,0),vec3(.032,h*.5,.033),nn);
+                if(t<nearest){nearest=t;normal=nn;tint=style==5?vec3(.97,.84,.64):vec3(.76,.19,.12);bulb=0.;}
+                t=intersect_oval(ro,rd,base+vec3(0,h+.029,0),vec3(.016,.038,.016),nn);
+                if(t<nearest){nearest=t;normal=nn;tint=vec3(1.,.72,.35);bulb=1.6;}
+                if(style==8){
+                    for(int k=0;k<2;k++){
+                        t=intersect_box(ro,rd,base+vec3(k==0?-.054:.054,h*.67,0),vec3(.007,h*.74,.007),nn);
+                        if(t<nearest){nearest=t;normal=nn;tint=vec3(.23,.18,.13);bulb=0.;}
+                    }
+                    t=intersect_box(ro,rd,base+vec3(0,h*1.41,0),vec3(.072,.014,.056),nn);
+                    if(t<nearest){nearest=t;normal=nn;tint=vec3(.28,.22,.15);bulb=0.;}
+                    break;
+                }
+            }
+        }else{
+            float plane=.11/rd.z;
+            vec2 q=ro.xy+rd.xy*plane-vec2(x,.54+.20*shift);
+            float a=atan(q.y,q.x);
+            if(plane<nearest && length(q)<(.11+.055*cos(a*(style==6?5.:8.)))){
+                nearest=plane;normal=vec3(0,0,-1);tint=style==6?vec3(1.,.78,.44):vec3(.74,.87,1.);
+                bulb=.55+.35*sin(a*16.);
+            }
+        }
+    }else if(style==1 || style==2){
+        float tall=style==1?mix(.55,.93,shift):mix(.87,1.14,shift);
+        float spread=mix(.70,1.17,fract(seed*53.));
+        t=intersect_box(ro,rd,foot+vec3(0,.057,0),vec3(.075,.063,.075),nn);
+        if(t<nearest){nearest=t;normal=nn;tint=vec3(.62,.43,.27);bulb=0.;}
+        for(int i=0;i<5;i++){
+            float f=float(i)/5.,r=(1.-f)*tall*.29*spread;
+            vec3 c=foot+vec3(.018*sin(float(i)+seed),tall*(.28+.64*f),0.);
+            // Intersect the tapered bough layer as a cone between its own top and base.
+            float h=tall*(.43-.13*f);vec3 tip=c+vec3(0,h*.52,0),o=ro-tip;
+            float k=r*r/(h*h),a=dot(rd.xz,rd.xz)-k*rd.y*rd.y,b=dot(o.xz,rd.xz)-k*o.y*rd.y,cc=dot(o.xz,o.xz)-k*o.y*o.y;
+            float disc=b*b-a*cc;
+            if(disc>=0. && abs(a)>.00001){
+                for(int side=0;side<2;side++){
+                    t=(-b+(side==0?-1.:1.)*sqrt(disc))/a;vec3 p=o+rd*t;
+                    if(t>.001 && t<nearest && p.y<=0. && p.y>=-h){
+                        nearest=t;normal=normalize(vec3(p.x,-k*p.y,p.z));
+                        tint=mix(vec3(.12,.29,.20),vec3(.31,.48,.32),.4+.22*sin(atan(p.z,p.x)*19.+p.y*35.)+f*.34);bulb=0.;
+                    }
+                }
+            }
+        }
+        for(int j=0;j<29;j++){
+            float f=float(j)/29.,angle=float(j)*2.399+seed*15.;
+            float r=.25*tall*spread*(1.-f)*(.69+.26*fract(seed*float(j+3)));
+            vec3 c=foot+vec3(r*cos(angle),tall*(.19+.76*f+.028*sin(angle*7.)),r*sin(angle));
+            t=intersect_oval(ro,rd,c,vec3(.035+.47*r,.029+.23*r,.036+.38*r),nn);
+            if(t<nearest){nearest=t;normal=nn;tint=mix(vec3(.09,.24,.13),vec3(.32,.48,.28),fract(angle));bulb=0.;}
+        }
+        int lights=10+int(shift*15.);
+        for(int j=0;j<lights;j++){
+            float f=(float(j)+.45)/float(lights),angle=float(j)*2.4+seed*9.;
+            vec3 c=foot+vec3(cos(angle)*(.244*tall*spread)*(1.-f),tall*(.18+.73*f),sin(angle)*(.244*tall*spread)*(1.-f));
+            t=intersect_oval(ro,rd,c,vec3(.020+.006*mod(float(j),2.)),nn);
+            if(t<nearest){nearest=t;normal=nn;tint=shift>.74?mix(vec3(.48,.75,1.),vec3(.98),float(j%2)):shift<.23?(.61+.36*cos(vec3(.0,2.,4.)+float(j))):j%3==0?vec3(.72,.23,.17):vec3(.98,.77,.40);bulb=j%3==0?0.:.46+.17*sin(TIME*1.2+seed*20.+float(j)*.77);}
+        }
+        t=intersect_oval(ro,rd,foot+vec3(0,tall*.98,0),vec3(.036,.045,.030),nn);
+        if(t<nearest){nearest=t;normal=nn;tint=vec3(1.,.82,.46);bulb=.55;}
+    }else{
+        for(int i=0;i<20;i++){
+            float f=float(i)/19.,a=f*6.28318;
+            vec3 c=style==3?vec3(.5+.22*cos(a),.62+.22*sin(a),.23):vec3(.035+.93*f,.87-.18*sin(f*3.14159),.20+.03*sin(f*6.28));
+            t=intersect_oval(ro,rd,c,vec3(.046,.045,.029),nn);
+            if(t<nearest){nearest=t;normal=nn;tint=vec3(.20,.38,.25);bulb=0.;}
+            t=intersect_oval(ro,rd,c+vec3(0.,.011,-.027),vec3(.02),nn);
+            if(t<nearest){nearest=t;normal=nn;tint=i%4==0?vec3(.80,.28,.17):vec3(1.,.80,.44);bulb=.42+.14*sin(TIME*.95+seed*35.+float(i/3));}
+        }
+    }
+}
+
+uniform bool christmas=false;
+void fragment(){
+    vec3 face=normalize(cross(dFdx(wp),dFdy(wp)));
+    vec3 eye=normalize(CAMERA_POSITION_WORLD-wp);face=faceforward(face,-eye,face);
+    vec3 right=normalize(cross(vec3(0.,1.,0.),face));
+    ivec2 address=ivec2(floor(UV2*256.));
+    ivec4 meta=ivec4(round(texelFetch(rooms,address,0)*255.));
+    ivec4 accent=ivec4(round(texelFetch(rooms,address+ivec2(256,0),0)*255.));
+    float seed=(float(meta.x)+.5)/256.;
+    float rank=(float(meta.y)+.5)/256.;
+    float variation=(float(accent.w)+.5)/256.;
+    int layout=meta.z+256*meta.w;
+    int style=accent.y;
+    int kind=accent.x;
+    float bulb=0.;
+    bool high_room=layout>=96 && layout<=99;
+    vec3 ro=vec3(UV,0.);
+    vec3 rd=normalize(vec3(-dot(eye,right)*.94,-eye.y*(high_room?.53:.64),max(.055,dot(eye,face))));
+    vec3 back=vec3(rd.x<0.?-.26:1.26,rd.y<0.?-.18:1.10,1.20);
+    vec3 ts=(back-ro)/(sign(rd+vec3(.0000001))*max(abs(rd),vec3(.00001)));
+    float hit=min(ts.x,min(ts.y,ts.z));vec3 p=ro+hit*rd;
+    bool solid=false;
+    vec3 n=vec3(0.,0.,-1.);
+    vec3 tint=mix(vec3(.72,.66,.55),vec3(.62,.71,.66),fract(seed*3.));
+    tint*=mix(vec3(.70,.82,.95),vec3(1.12,.84,.67),fract(float(layout)*.618));
+    if(hit==ts.x){n=vec3(-sign(rd.x),0.,0.);tint*=.85;}
+    if(hit==ts.y){n=vec3(0.,-sign(rd.y),0.);tint=rd.y<0.?mix(vec3(.43,.34,.25),vec3(.51,.41,.29),step(.15,fract(p.x*8.))):vec3(.80,.77,.69);}
+    for(int j=0;j<textureSize(furnishings,0).x/3;j++){
+        vec4 raw=texelFetch(furnishings,ivec2(j*3,layout),0);
+        if(raw.a<.5){break;}
+        vec4 dim=texelFetch(furnishings,ivec2(j*3+1,layout),0);
+        vec3 c=raw.rgb*1.75-.25,h=max(vec3(.003),dim.rgb*.75),nn;
+        float t=dim.a>.5?intersect_oval(ro,rd,c,h,nn):intersect_box(ro,rd,c,h,nn);
+        if(t<hit){solid=true;hit=t;n=nn;tint=texelFetch(furnishings,ivec2(j*3+2,layout),0).rgb;}
+    }
+
+    float active_room=1.-step(density,rank);
+    if(christmas && style>0){float prior=hit;christmas_object(ro,rd,style,layout,variation,hit,n,tint,bulb);if(bulb>.0)tint=mix(tint,texelFetch(palette,ivec2(accent.z,0),0).rgb,.74);solid=solid || hit<prior;}
+    // Fabric hangs inside the glazing. Its position and folds occlude the solid furnishings.
+    vec2 curtain=ro.xy+rd.xy*.072/rd.z;
+    float edge=fract(variation*71.)>.89?.39:.018+.105*fract(seed*9.)+(seed>.91?.10:0.);
+    if(kind<4 && curtain.x>=-.05 && curtain.x<=1.05 && (curtain.x<edge || curtain.x>1.-edge*.75)){
+        float fold=.5+.5*cos(curtain.x*139.+.28*sin(curtain.y*5.));
+        tint=mix(vec3(.47,.43,.39),vec3(.83,.77,.67),fold)*(.92+.08*smoothstep(.0,.8,curtain.y));hit=.072;bulb=0.;n=vec3(0,0,-1);}
+    if(kind<=3 && !high_room && seed>.61 && curtain.y>(.57+.17*fract(seed*13.)) && fract(curtain.y*23.)<.32){tint=vec3(.63,.64,.59);bulb=0.;n=vec3(0,0,-1);}
+    vec3 surface=ro+rd*hit;
+    vec3 lightdir=normalize(vec3(fract(seed*81.)*1.6-.8,.72,-.65));
+    vec3 towards_window=normalize(vec3(.38,.80,-.38)-surface);
+    float day_beam=max(0.,dot(n,towards_window));
+    float form=.33+.36*day_beam+.21*max(dot(n,lightdir),0.);
+    float grain=sin(surface.x*63.+sin(surface.y*25.))*sin(surface.z*36.+surface.y*81.);
+    form*=1.+grain*(solid?.026:.012);
+    // Window light loses intensity towards the rear and is occluded by the same furniture.
+    float visibility=1.;
+    vec3 shadow_start=surface+normalize(n)*.010;
+    for(int j=0;j<textureSize(furnishings,0).x/3;j++){
+        vec4 raw=texelFetch(furnishings,ivec2(j*3,layout),0);
+        if(raw.a<.5){break;}
+        vec4 dim=texelFetch(furnishings,ivec2(j*3+1,layout),0);
+        vec3 c=raw.rgb*1.75-.25,h=max(vec3(.003),dim.rgb*.75),sn;
+        float t=dim.a>.5?intersect_oval(shadow_start,towards_window,c,h,sn):intersect_box(shadow_start,towards_window,c,h,sn);
+        if(t<1.3){visibility=min(visibility,.65+.21*smoothstep(.0,.65,t));}
+    }
+    form*=visibility*mix(1.,.72,smoothstep(.2,1.2,surface.z));
+    float baseboard=step(-.13,surface.y)*(1.-step(-.085,surface.y));
+    if(!solid && abs(n.y)<.1){tint=mix(tint,vec3(.45,.36,.28),baseboard);}
+    if(!solid && n.y>.5){
+        float floor_lines=abs(fract(surface.z*4.+.5*floor(surface.x*8.))-.5);
+        tint*=.92+.08*smoothstep(.0,.035,floor_lines);
+    }
+    float evening=smoothstep(.15,.62,darkness+.12*sin(schedule+seed*27.)-.33*seed);
+    float inhabited=smoothstep(.16,.38,seed+.12*sin(schedule*.58+seed*31.));
+    float occ=active_room*(kind==7?.02:evening*inhabited);
+    float exposure=mix(.79,(.085+occ*(.60+.29*fract(seed*12.))),darkness);
+    if(kind==4 || kind==5){exposure+=.10*(1.-darkness);}
+    vec3 room=pow(tint,vec3(2.2))*form*exposure*mix(vec3(1.),mix(vec3(1.22,.91,.59),vec3(.90,.98,1.13),fract(seed*7.)),occ);
+    float fresnel=.085+.25*pow(1.-clamp(dot(face,eye),0.,1.),3.);
+    vec3 reflected=reflect(-eye,face);
+    vec3 sky_glass=mix(vec3(.071,.085,.089),vec3(.30,.40,.49),smoothstep(-.18,.63,reflected.y));
+    room+=active_room*bulb*tint*mix(.28,1.15,darkness);
+    if(photographic){room*=mix(vec3(1.),vec3(2.15,1.48,1.04),occ*darkness);room+=occ*darkness*vec3(.09,.043,.012);}
+    if (photographic) {
+        float facing = clamp(dot(face,eye),0.0,1.0);
+        // Dielectric glazing with a Schlick Fresnel term. No fabricated facade reflections.
+        fresnel = 0.062 + 0.68 * pow(1.0 - facing, 5.0);
+        vec3 exterior = mix(vec3(0.035,0.043,0.048),vec3(0.29,0.41,0.54),
+            smoothstep(-0.15,0.62,reflected.y));
+        float haze_band = exp(-abs(reflected.y-0.18)*5.0);
+        sky_glass = exterior + vec3(0.24,0.25,0.25)*haze_band;
+        room *= mix(0.94,1.0,darkness);
+    }
+    ALBEDO=mix(room,sky_glass*mix(1.,.16,darkness),fresnel)*mix(vec3(1.),COLOR.rgb,step(.5,UV2.y));
+}
