@@ -30,7 +30,7 @@ func setup(world):
  noise.fractal_gain=.61
  var stone=noise.get_seamless_image(192,192)
  var grain=stone.get_data()
- for i in grain.size():grain[i]=116+int(grain[i]*.286)
+ for i in grain.size():grain[i]=135+int(grain[i]*.148)
  stone.set_data(192,192,false,Image.FORMAT_L8,grain)
  stone.convert(Image.FORMAT_RGB8)
  stone.generate_mipmaps()
@@ -123,6 +123,20 @@ func tile(x,y,w,h,back,z,bevel,tint):
  quad(c,d,u,t,tint*1.13)
  quad(d,a,l,u,tint*.85)
 
+# Paired balusters below the balcony. The waist and shoulder are
+# separate lathed courses with daylight between adjacent shafts.
+func baluster(x:float):
+ var profile=[[4.39,.068],[4.438,.067],[4.46,.045],[4.543,.06],[4.625,.032],[4.675,.057],[4.70,.060]]
+ for j in 8:
+  var a=Vector3(cos(j*PI/4.),0.,sin(j*PI/4.))
+  var b=Vector3(cos((j+1)*PI/4.),0.,sin((j+1)*PI/4.))
+  for k in range(1,profile.size()):
+   var last=profile[k-1]
+   var next=profile[k]
+   var p=Vector3(x,last[0],.491)
+   var q=Vector3(x,next[0],.491)
+   quad(p+a*last[1],q+a*next[1],q+b*next[1],p+b*last[1],STONE*(.78+.06*k))
+
 func facade():
  # Granite skirt and rustic courses. Stop precisely at the imported cuts.
  # This also hides baked pedestrians in the old photographic plinth.
@@ -168,6 +182,10 @@ func facade():
   tile(x,12.33,w,.133,.067,.201,.015,PALE*.92)
   for j in 34:
    tile(limits[0]+(j+.5)*w/34.,12.20,.156,.132,.032,.126,.012,STONE)
+ for x in [15.28,21.65]:
+  tile(x,4.384,2.035,.112,.14,.587,.021,STONE)
+  tile(x,4.731,2.012,.108,.13,.61,.022,PALE*.82)
+  for i in 10:baluster(x+(i-4.5)*.198)
  tile(18.533,12.823,10.64,.125,.339,.447,.016,STONE)
  for j in 33:
   tile(13.292+j*.327,12.906,.154,.080,.365,.442,.010,PALE*.9)

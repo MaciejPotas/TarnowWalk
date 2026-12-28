@@ -1,3 +1,4 @@
+from mirror import reflection_field
 from compose_pck import *
 from hashlib import sha256
 from twilight import cloud_bytes
@@ -10,13 +11,14 @@ def build(src,out):
  b,e,items=read_index(src)
  old=items.copy()
  del items['citylife/atmosphere.gd.remap']
- new={'citylife/atmosphere.gd':(ROOT/'atmosphere.gd').read_bytes(),'override.cfg':b'[application]\nconfig/version="6.5.3-WIP63r-Photo01"\n'}
+ new={'citylife/atmosphere.gd':(ROOT/'atmosphere.gd').read_bytes(),'override.cfg':b'[application]\nconfig/version="6.5.3-WIP63s-Photo01"\n'}
  for key in ["snow","flakes","interior","carpaint","mist","sobieski_stone","facade","coach","glazing","residential","wet"]:new["citylife/"+key+".gdshader"]=(ROOT/(key+".gdshader")).read_bytes()
  # The close-up snow materials receive real shadows on the square.
  new["citylife/snow_local.gdshader"]=new["citylife/snow.gdshader"].replace(b", shadows_disabled",b"")
- for key in ["photo_survey.gd","photo_walk.gd"]:
+ for key in ["photo_survey.gd","photo_walk.gd","photo_benchmark.gd"]:
   new["k63/"+key]=(ROOT/"tests"/key).read_bytes()
  new.update(bake(ROOT.parent/'dump'))
+ new['k63/square_view.rgba']=reflection_field(ROOT.parent/'dump')
  new["k63/micro.rgba"]=micro_surface()
  new["k63/dusk.rgba"]=cloud_bytes()
  new["k63/street.gd"]=(ROOT/"street.gd").read_bytes()

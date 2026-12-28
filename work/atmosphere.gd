@@ -135,6 +135,7 @@ func setup(root):
 	var room=preload("res://citylife/assets/window_rooms.glb").instantiate();add_child(room)
 	preload("res://k63/windows.gd").prepare(room)
 	window_mat.shader=WINDOW
+	window_mat.set_shader_parameter("square_view",detail.texture("square_view.rgba",2048,1024,Image.FORMAT_RGBA8))
 	window_mat.set_shader_parameter("photographic",photo.enabled)
 	window_mat.set_shader_parameter("rooms",preload("res://citylife/assets/lookup651.png"))
 	window_mat.set_shader_parameter("palette",preload("res://citylife/assets/palette651.png"))

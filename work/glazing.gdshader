@@ -30,7 +30,25 @@ void fragment(){
     float edges=1.-smoothstep(.0,.118+.057*wet,min(pane.y-2.68,3.69-pane.y));
     float grazing=pow(max(0.,1.-face),3.);
     vec3 R=reflect(view_dir,N);
-    float sky=smoothstep(.27,.53,R.y+.014*(wet-.5));
+    // Intersect the two measured street fronts in carriage coordinates.
+    // The compressed reflection changes with viewpoint on every facet.
+    vec3 bounced=vec3(dot(R.xz,axis),R.y,dot(R.xz,cross_axis));
+    bool palace=bounced.z>0.;
+    float slope=palace?.019:.415;
+    float wall=palace?10.81:-16.84;
+    float denominator=bounced.z-slope*bounced.x;
+    float dist=(wall-pane.z+slope*pane.x)/(abs(denominator)<.001?.001:denominator);
+    vec3 hit=pane+bounced*clamp(dist,0.,65.);
+    vec2 loc=hit.xy+vec2(.124,.087)*(wet-.5);
+    float block=smoothstep(palace?-37.:-26.,palace?-36.:-25.,loc.x)
+            *(1.-smoothstep(palace?18.:6.,palace?19.:7.,loc.x))*step(.02,dist);
+    float ridge=palace && loc.x>1.43?16.4:13.;
+    float sky=mix(smoothstep(.27,.53,R.y),smoothstep(ridge-.7,ridge+.8,loc.y),block);
+    vec2 grid=(loc-vec2(palace?1.18:.25,1.))/(palace?vec2(2.94,3.8):vec2(2.42,3.46));
+    vec2 opening=abs(fract(grid)-.5);
+    float aperture=(1.-smoothstep(.172,.307,opening.x))*(1.-smoothstep(.205,.346,opening.y));
+    float glazing=block*aperture*(1.-sky)*(1.-smoothstep(28.,53.,dist));
+    float lit=smoothstep(.57,.84,mist(floor(grid)*3.147));
     vec3 glass=mix(vec3(.023,.037,.06),vec3(.099,.157,.235),grazing+.32*sky+.09*frost);
     float radiance=0.;
     if(ray.z*pane.z<0. && abs(ray.z)>.065){
@@ -45,6 +63,8 @@ void fragment(){
     ALBEDO=OUTPUT_IS_SRGB?pow(glass,vec3(.69)):glass;
     ROUGHNESS=.083+.134*edges+.036*frost;
     SPECULAR=.62;
-    EMISSION=glass*(.17+.28*sky)+evening*vec3(1.,.45,.113)*(.032+1.23*radiance);
-    ALPHA=clamp(.175+.154*edges+.394*grazing+.046*evening+.026*wet,.16,.68);
+    EMISSION=glass*(.24+.52*sky)+evening*vec3(1.,.45,.113)*(.038+1.19*radiance);
+    EMISSION+=glazing*lit*evening*vec3(.355,.179,.063);
+    EMISSION+=block*(1.-sky)*(1.-aperture)*vec3(.045,.054,.072);
+    ALPHA=clamp(.199+.164*edges+.399*grazing+.064*evening+.034*wet+.08*glazing,.18,.70);
 }

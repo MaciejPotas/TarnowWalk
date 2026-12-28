@@ -40,6 +40,7 @@ void vertex(){
     // kerb used to cut through their snow. Join the layers above its lip.
     float lift=.011;
     if(square_detail && !walkway){lift=rail_only?.015:.024;}
+    if(walkway && relief_pass){lift=.031;}
     if(relief_pass && square_detail && !walkway && !rail_only && UV2.x>1.5){
         // The centre grid shares the flagstone datum at its perimeter.
         // Settle compacted tracks, raise the kicked-up powder, and displace
@@ -76,8 +77,9 @@ void fragment(){
     vec2 q=tram_frame(wp.xz);
     // The coarse district shelter texture includes the tram roof. Within
     // this footprint use the measured body and planter masks instead.
-    bool apron=relief_pass && square_detail && !walkway && abs(q.x)<15.8 && abs(q.y)<9.9;
-    if(wn.y<.40 || (!apron && legacy_shelter && wp.x> -179. && h>wp.y+1.6))discard;
+    bool apron=relief_pass && square_detail && !walkway && abs(q.x)<15.8 && abs(q.y)<10.1;
+    bool rear_slab=relief_pass && walkway && abs(q.x)<13.5 && abs(q.y-2.6)<3.1;
+    if(wn.y<.40 || (!apron && !rear_slab && legacy_shelter && wp.x> -179. && h>wp.y+1.6))discard;
     // The stones share a material with their mortar. Only draw snow
     // once, on the continuous receiving surface.
     if(rail_only && UV2.x>.01)discard;
@@ -87,7 +89,7 @@ void fragment(){
     // footpath facing the tram.
     vec2 facade=p-vec2(-.5,6.17);
     vec2 pavement=vec2(dot(facade,vec2(.908136,-.418674)),dot(facade,vec2(-.418674,-.908136)));
-    if(walkway && (abs(pavement.x-21.)>21. || abs(pavement.y-10.)>10.))discard;
+    if(walkway && !rear_slab && (abs(pavement.x-21.)>21. || abs(pavement.y-10.)>10.))discard;
     float broad=drift(p*.49+drift(p*.22)*1.6);
     float ridge=drift(p*vec2(4.1,1.3)+broad);
     // Attenuate detail below one screen pixel before taking height derivatives.
@@ -129,6 +131,7 @@ void fragment(){
             contact=plaza*max(.60*(1.-smoothstep(0.,.39,planter)),.72*(1.-smoothstep(0.,1.16,car)));
             float edge_noise=.29*(ridge-.5)+.52*(broad-.5)+.11*crust;
             float width=mix(2.42,1.65,smoothstep(3.65,5.67,abs(q.x)));
+            if(relief_pass){width-=.31*(1.-smoothstep(1.31,2.88,abs(q.x)));}
             float border=q.y+width+edge_noise;
             float cap=1.-smoothstep(.055,.60,planter+edge_noise*.38);
             float fringe=1.-smoothstep(-.25,.04,abs(border)-.22);
@@ -141,7 +144,7 @@ void fragment(){
                 // windrow, with smaller isolated pieces among the setts.
                 vec4 blades=textureGrad(micro_map,p/2.8,dFdx(p)/2.8,dFdy(p)/2.8);
                 float fleck=dot(blades.rgb-.5,vec3(.62,.42,.19));
-                float line=border+fleck+.13*(frost-.5);
+                float line=border+1.23*fleck+.19*(frost-.5);
                 float rear=.135-q.y-fleck*.58;
                 float margin=min(line,rear);
                 snow=1.-smoothstep(-.075,.115,margin);
@@ -186,7 +189,7 @@ void fragment(){
         float chalk=(micro.r-.5)*.88+(micro.g-.5)*.43;
         // The large shadow is the projected silhouette of the tram seen from
         // both lanterns. Ambient occlusion also works at noon and in shadow.
-        float shade=mask*min(.76,.75*shadow.r+.24*shadow.g*dusk_shadow);
+        float shade=mask*min(.76,.77*shadow.r+.16*shadow.g*dusk_shadow);
         // A second larger, rotated scale breaks up the tile repetition.
         vec4 packed_snow=texture(micro_map,vec2(.8*p.x-.6*p.y,.6*p.x+.8*p.y)/6.7);
         float wind=(packed_snow.g-.5)*.8+(packed_snow.r-.5)*.6;
@@ -195,11 +198,11 @@ void fragment(){
         float pushed=max(kicked_up,lip)*(1.-pressure);
         // The principal contrast comes from displaced snow and cavities.
         // Diffuse sky prevents a uniformly blue shadow in the foreground.
-        float cave=clamp(.27*compression+.39*packed_lane+.13*slush,.0,.58);
-        float grain_light=clamp(1.+.17*wind+.44*chalk-.052*mash+.085*(micro.a-.5),.79,1.19);
-        vec3 clean=vec3(.818,.855,.94)*grain_light;
+        float cave=clamp(.245*compression+.41*packed_lane+.13*slush,.0,.58);
+        float grain_light=clamp(1.+.13*wind+.35*chalk-.039*mash+.097*(micro.a-.5),.80,1.19);
+        vec3 clean=vec3(.84,.868,.97)*grain_light;
         clean*=1.+pushed*.27+.064*bank;
-        clean*=1.-.73*contact;
+        clean*=1.-.62*contact;
         clean*=1.-vec3(.98,.96,.85)*cave;
         clean=mix(clean,clean*vec3(.84,.80,.72),slush*.64+pressure*.16);
         float micro_height=.006*chalk+.010*wind-.0035*mash+.013*pushed-.014*packed_lane;
@@ -216,10 +219,11 @@ void fragment(){
             ALPHA=mix(ALPHA,clamp(.40+cover*.91-.26*slush-.14*pressure,.05,.996)*spread,mask);
         }
         // Diffuse fill from the evening sky, attenuated at contact points.
-        EMISSION+=vec3(.089,.092,.098)*clean*mask*dusk_shadow*(1.-shade);
+        float open_sky=1.-max(shade,.87*contact);
+        EMISSION+=vec3(.135,.142,.156)*clean*mask*dusk_shadow*open_sky;
         if(apron){
             float bounce=exp(-1.35*abs(q.y+1.42))*(1.-smoothstep(3.2,5.6,abs(q.x)));
-            EMISSION+=vec3(.127,.058,.018)*bounce*dusk_shadow*(1.-contact)*grain_light;
+            EMISSION+=vec3(.24,.114,.042)*bounce*dusk_shadow*(1.-contact)*grain_light;
         }
         if(dusk_shadow>.001 && mask>.001){
             float spill=display_spill(pavement)*dusk_shadow*mask;
@@ -238,6 +242,27 @@ void fragment(){
     if(walkway){
         float zone=1.-smoothstep(17.,21.,abs(pavement.x-21.));
         zone*=1.-smoothstep(8.,10.,abs(pavement.y-10.));
+        if(rear_slab){
+            float tail=(1.-smoothstep(8.7,13.4,abs(q.x)))*(1.-smoothstep(1.5,3.05,abs(q.y-2.6)));
+            zone=max(zone,tail);
+            // The broad granite slabs sit behind the rails. Cover the
+            // coarse shelter cutout with a thin damp film below the body,
+            // grading into churned snow just outside the timber footings.
+            float base=length(max(abs(q)-vec2(4.62,1.04),vec2(0.)));
+            float timber=length(max(abs(q)-vec2(5.96,.731),vec2(0.)));
+            vec2 stair=abs(vec2(abs(q.x)-3.302,q.y-1.325))-vec2(.405,.211);
+            float step_shade=1.-smoothstep(.0,.37,length(max(stair,vec2(.0))));
+            float track_shade=1.-smoothstep(.0,.33,timber);
+            float apron_shade=1.-smoothstep(.0,.75,base);
+            float under=tail*max(step_shade,max(apron_shade,track_shade));
+            ALBEDO=mix(ALBEDO,vec3(.066,.069,.081)*(1.+crust*.41),under);
+            ROUGHNESS=mix(ROUGHNESS,.76,under);
+            SPECULAR*=1.-under;
+            AO=1.-.85*under;
+            AO_LIGHT_AFFECT=.94;
+            EMISSION*=1.-under;
+            ALPHA=max(ALPHA,.994*under);
+        }
         ALPHA*=zone;
     }
     // The lantern spans three different meshes. Share the occlusion term

@@ -135,6 +135,25 @@ func footpath(material):
  mesh.surface_set_material(0,material)
  return mesh
 
+# Boundaries in tram space, sampled from the underlying paving mesh.
+# Cross sections rotate at either end of the square, along the curved kerb.
+const FRONT=[Vector2(-34.592,-3.556),Vector2(-30.789,-3.369),Vector2(-21.841,-3.085),Vector2(-12.452,-3.327),Vector2(-3.581,-3.265),Vector2(5.29,-3.204),Vector2(13.116,-3.281),Vector2(18.548,-4.154),Vector2(22.410,-5.609),Vector2(25.223,-7.574)]
+const REAR=[Vector2(-32.784,-1.561),Vector2(-30.463,-.615),Vector2(-27.402,-.049),Vector2(-21.586,.192),Vector2(-13.61,.188),Vector2(-4.962,.326),Vector2(3.014,.322),Vector2(8.976,.263),Vector2(14.263,-.31),Vector2(17.682,-1.239),Vector2(20.799,-2.686),Vector2(23.166,-4.498)]
+
+func along(edge,x):
+ for i in range(1,edge.size()):
+  if edge[i].x>=x:
+   var a=edge[i-1]
+   var b=edge[i]
+   return a.lerp(b,clampf((x-a.x)/(b.x-a.x),0.,1.))
+ return edge[-1]
+
+func bed_point(x,z):
+ var skew=1.808*(1.-smoothstep(-34.592,-29.,x))-2.057*smoothstep(12.,25.223,x)
+ var a=along(FRONT,x)
+ var b=along(REAR,x+skew)
+ return a.lerp(b,.032+.936*z/3.2)
+
 # Each course has independently cut granite heads. Their chamfers descend
 # into the imported paving, which is retained in the joints. Height and
 # pitch are small enough that the existing walk collision remains valid.
@@ -142,12 +161,14 @@ func stones(material):
  begin(material)
  var mesh=ArrayMesh.new()
  var index=0
- var z=-2.93
- while z<.04:
-  var depth=minf(.05-z,rng.randf_range(.19,.27))
-  var x=-18.+rng.randf_range(0.,.26)
-  while x<12.:
+ var z=.0
+ while z<3.19:
+  var depth=rng.randf_range(.19,.27)
+  if z+depth>3.08:depth=3.2-z
+  var x=-34.47
+  while x<25.086:
    var width=rng.randf_range(.285,.496)
+   if x+width>24.91:width=25.09-x
    var grain=rng.randf()
    var lift=.0053+.0041*grain
    var tilt=Vector2(rng.randf_range(-.008,.008),rng.randf_range(-.010,.010))
@@ -158,7 +179,8 @@ func stones(material):
     var cut=Vector2(rng.randf_range(.002,.005),rng.randf_range(.002,.005))
     for ring in 2:
      var offset=corner*(Vector2(width,depth)*.5-cut-Vector2.ONE*ring*bevel)
-     var pt=Vector3(x+width*.5+offset.x,0,z+depth*.5+offset.y)
+     var bed=bed_point(x+width*.5+offset.x,z+depth*.5+offset.y)
+     var pt=Vector3(bed.x,0,bed.y)
      var w=FRAME*pt
      pt.y=.091+.014596*w.x-.026497*w.z
      pt.y+=lift+tilt.dot(offset) if ring else -.001
@@ -195,6 +217,7 @@ func windrow():
    var broad:=noise.get_noise_2d(x*.93,z*.78)
    var grit:=noise.get_noise_2d(x*4.7,z*4.1)
    var width=lerpf(2.42,1.65,smoothstep(3.65,5.67,absf(x)))
+   width-=.31*(1.-smoothstep(1.31,2.88,absf(x)))
    var edge=z+width+.23*broad+.093*grit
    var crest=1.-smoothstep(.0,.47+.10*broad,absf(edge+.15))
    var dist:=Vector2(maxf(0.,absf(absf(x)-3.5)-.893),maxf(0.,absf(z-BOX_Z)-.423)).length()

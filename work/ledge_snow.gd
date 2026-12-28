@@ -15,23 +15,25 @@ func setup(world):
  surface.begin(Mesh.PRIMITIVE_TRIANGLES)
  count=0
  facade(Vector3(-.5,0,6.17),Vector3(-.418674,0,-.908136))
- ridge(0.,38.001,4.312,.146,.069)
+ ridge(0.,38.001,4.312,.224,.098)
+ for center in [15.28,21.65]:
+  ridge(center-1.,center+1.,4.785,.60,.083)
  # The higher central section interrupts the eaves.
- ridge(0.,13.192,12.504,.174,.104)
- ridge(23.874,38.001,12.504,.174,.104)
- ridge(13.192,23.874,13.,.405,.116)
+ ridge(0.,13.192,12.504,.338,.145)
+ ridge(23.874,38.001,12.504,.338,.145)
+ ridge(13.192,23.874,13.,.506,.15)
  for center in [2.412,6.202,9.303,12.256,15.259,18.409,21.757,24.858,28.057,31.306,35.490]:
   var half_width:=.787 if center in [2.412,18.409,35.490] else .738
   for height in [5.148,9.237]:
-   ridge(center-half_width,center+half_width,height,.180,.063)
+   ridge(center-half_width,center+half_width,height,.296,.091)
   for height in [7.602,11.236]:
-   ridge(center-half_width,center+half_width,height,.155,.041)
+   ridge(center-half_width,center+half_width,height,.232,.064)
  facade(Vector3(34.,0,-9.760),Vector3(-.428232,0,-.903669))
  ridge(0.,17.584,6.282,.127,.067)
- ridge(0.,17.584,16.403,.205,.112)
+ ridge(0.,17.584,16.403,.296,.141)
  for center in [1.811,4.537,7.350,10.322,13.153,15.808]:
   for height in [7.082,12.197]:
-   ridge(center-.99,center+.99,height,.197,.071)
+   ridge(center-.99,center+.99,height,.283,.102)
   for height in [10.442,15.557]:
    ridge(center-1.02,center+1.02,height,.161,.044)
  # Snow along both roof edges and on the two rails of each wooden box.

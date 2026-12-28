@@ -58,8 +58,23 @@ void fragment(){
     float variation=soot(local*vec2(1.7,.73));
     float stain=soot(local*vec2(9.4,.86));
     float grain=mix(.5,soot(local*21.),detail);
+    // Side faces in the photographic mesh inherited projected front UVs.
+    // Replace the stretched strips by stone in the plane of the jamb.
+    if(relief_pass){
+        vec3 wn=normalize(cross(dx,dy));
+        float oblique=1.-smoothstep(.22,.91,abs(dot(wn.xz,vec2(along.y,-along.x))));
+        float base=moulding?.37:(palace?.318:.354);
+        float lum=dot(stone,vec3(.21,.72,.07));
+        float keep=moulding?.68:.55;
+        float remap=mix(base,lum,keep);
+        stone=mix(vec3(remap),stone,.34);
+        vec2 side=vec2(z*1.1,y+s*.017);
+        float mineral=.06*(soot(side*7.)-.5)+.028*(soot(side*29.)-.5);
+        vec3 cut=vec3(.98,.947,.91)*(base+mineral)*(.57+.41*smoothstep(-.26,.15,z));
+        stone=mix(stone,cut,oblique);
+    }
     float luma=dot(stone,vec3(.22,.71,.07));
-    float relief=.013*clamp(luma,.04,.48)+grain*.0015+stain*.0011;
+    float relief=.008*clamp(luma,.04,.48)+grain*.0015+stain*.0011;
     vec3 surface=cross(dx,dy);
     vec3 n=normalize(surface);
     vec3 grad=dFdx(relief)*cross(dy,n)+dFdy(relief)*cross(n,dx);
@@ -110,10 +125,10 @@ void fragment(){
         float damp=foot*(.34+.42*grit.b)+.15*weep;
         float contact_shade=min(.78,.93*occlusion.r+.29*occlusion.g);
         // Keep the edges of a lit coronation band. Darken the recessed wall.
-        ALBEDO*=vec3(.99,1.,1.02)*(1.+wear*.96-.27*damp);
+        ALBEDO*=vec3(.99,1.,1.02)*(1.+wear*.42-.27*damp);
         ALBEDO*=vec3(1.)-contact_shade*vec3(.99,.93,.84);
         ALBEDO*=mix(.91,1.08,smoothstep(.04,.31,luma));
-        float skin=.004*rough+.0025*pore;
+        float skin=.002*rough+.0014*pore;
         vec3 offset=dFdx(skin)*cross(dy,n)+dFdy(skin)*cross(n,dx);
         NORMAL=normalize(NORMAL-mat3(VIEW_MATRIX)*offset/max(.000001,length(surface)));
         ROUGHNESS=clamp(ROUGHNESS+.31*rough-.24*damp,.46,.99);

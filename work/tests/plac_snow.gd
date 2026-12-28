@@ -15,10 +15,19 @@ func _initialize():
  check(ground.shader.get_shader_uniform_list().size()>=9,"Square snow shader uniforms")
  field.enable(true)
  var image=field.texture.get_image()
- var data=image.get_data().slice(0,image.get_width()*image.get_height())
- var marked=data.size()-data.count(0)
- print("Footprint coverage (texels) ",marked," creation time (ms) ",Time.get_ticks_msec()-start)
+ var creation=Time.get_ticks_msec()-start
+ check(image.get_format()==Image.FORMAT_RG8,"Independent pressure and displaced snow channels")
+ var data=image.get_data()
+ var marked=0
+ var rim=0
+ # Count each channel over the base level only. A kicked-up rim extends
+ # beyond the outline of its print, even where pressure is zero.
+ for i in range(0,image.get_width()*image.get_height()*2,2):
+  if data[i]>0:marked+=1
+  elif data[i+1]>0:rim+=1
+ print("Footprint coverage (texels) ",marked," outside rim ",rim," creation time (ms) ",creation)
  check(marked>4000 and marked<60000,"Distinct older prints")
+ check(rim>1000 and rim<marked*3,"Snow displaced around the impressions")
  check(image.has_mipmaps(),"Filter footprints at grazing angles")
  check(field.rail.get_shader_parameter("rail_only") and not ground.get_shader_parameter("rail_only"),"Isolated cobbled strip")
  check(field.rail.get_shader_parameter("prints")==tracks.texture,"Live prints shared")

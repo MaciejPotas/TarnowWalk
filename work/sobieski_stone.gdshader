@@ -38,8 +38,11 @@ void fragment(){
     vec3 stone=texture(cobbles,UV).rgb;
     vec2 p=world_pos.xz-vec2(27.983,-18.802);
     vec2 tram=vec2(dot(p,vec2(.89879,-.43837)),dot(p,vec2(.43837,.89879)));
+    vec3 dx=dFdx(world_pos),dy=dFdy(world_pos);
+    float pixel=max(length(dx),length(dy));
+    float unresolved=smoothstep(.018,.105,pixel);
     bool stone_head=plaza_detail && relief_pass && UV2.x>.01;
-    float face=stone_head ? smoothstep(.10,.91,UV2.x) : 0.;
+    float face=stone_head ? mix(smoothstep(.10,.91,UV2.x),.91,unresolved) : 0.;
     float level=stone_head ? UV2.y-.5 : 0.;
     vec4 fleck=texture(micro_map,world_pos.xz/2.8);
     vec4 silt=texture(micro_map,vec2(.8*tram.x+.6*tram.y,.8*tram.y-.6*tram.x)/6.7);
@@ -60,15 +63,12 @@ void fragment(){
         film=smoothstep(-.43,.44,.17+.39*low+.97*rake-.57*level-.52*frost);
     }
     float elevation=(slab*.004+.0021*frost+.003*rake)*(1.-film*.91);
-    vec3 dx=dFdx(world_pos),dy=dFdy(world_pos);
     vec3 n=normalize(cross(dx,dy));
     vec3 grad=dFdx(elevation)*cross(dy,n)+dFdy(elevation)*cross(n,dx);
     NORMAL=normalize(NORMAL-mat3(VIEW_MATRIX)*grad/max(.000001,length(cross(dx,dy))));
     ALBEDO=stone*(.79-.28*film)*(1.-.7*contact);
     if(relief_pass && !stone_head){
-        float bed=(1.-smoothstep(11.45,12.,tram.x))*smoothstep(-18.,-17.5,tram.x);
-        bed*=smoothstep(-2.95,-2.88,tram.y)*(1.-smoothstep(.0,.08,tram.y));
-        ALBEDO*=1.-.60*bed;
+        ALBEDO=vec3(.039,.041,.046)*(.48+.52*unresolved)*(1.-.70*contact);
     }
     ROUGHNESS=mix(.53,.19,film);
     SPECULAR=.41+.13*film;
@@ -76,14 +76,16 @@ void fragment(){
     float spill=exp(-1.6*abs(abs(tram.y)-1.12))*(1.-smoothstep(3.,4.5,abs(tram.x)));
     EMISSION=vec3(.075,.035,.01)*spill*evening*(.5+film)*(1.-contact);
     if(plaza_detail){
-        float pixel=max(length(dx),length(dy));
         float seam=stone_head ? 1.-face : setts(tram,pixel);
+        if(relief_pass && !stone_head){
+            seam=mix(.82,.27,unresolved);
+        }
         vec2 box=abs(vec2(abs(tram.x)-3.5,tram.y+1.723))-vec2(.893,.423);
         float planter=length(max(box,vec2(0.)));
         float shadow=1.-smoothstep(.02,.45,planter);
         vec3 up=vec3(-.0145915,.999542,.026485);
         vec3 true_normal=mat3(INV_VIEW_MATRIX)*NORMAL;
-        float variance=mix(.16,.034,film)*(1.-smoothstep(.075,.32,pixel));
+        float variance=mix(.10,.025,film)*(1.-unresolved);
         vec3 surface_up=normalize(mix(up,true_normal,variance));
         vec3 ray=reflect(normalize(world_pos-CAMERA_POSITION_WORLD),surface_up);
         // Texture and seams break up the image into short, stable highlights.
@@ -108,15 +110,15 @@ void fragment(){
         if(relief_pass){
             vec2 plane=(world_pos.xz+vec2(0.,32.))/vec2(50.,40.);
             vec2 baked=texture(visibility_map,plane).rg;
-            wet*=clamp(1.+frost*1.6-.41*rake,.43,1.47);
-            lamps+=1.46*(glint(ray,vec3(23.95,4.384,-7.5),.061)
+            wet*=clamp(1.+frost*1.85-.73*rake,.39,1.41);
+            lamps+=.64*(glint(ray,vec3(23.95,4.384,-7.5),.061)
                        +glint(ray,vec3(22.85,3.764,-7.5),.061));
             // Break the broad highlights into a bright centre and a softer
             // edge. Avoid pixel-sized sine ripples at grazing view angles.
             float wet_core=smoothstep(.36,.92,lamps);
             float groove=mix(1.,.24,smoothstep(.10,.43,pixel));
-            lamps*=1.+wet_core*.87*groove;
-            shops*=1.24+1.18*smoothstep(.33,.90,shops);
+            lamps*=1.+wet_core*.32*groove;
+            shops*=1.10+.56*smoothstep(.33,.90,shops);
             lamps*=1.-.91*baked.g;
             // The sleeper ends and wheel contact patches darken the
             // actual paving. Blend occlusion out between the timbers.
@@ -126,17 +128,43 @@ void fragment(){
             vec2 wheel=vec2(abs(tram.x)-2.30,abs(tram.y)-.696);
             ballast=max(ballast,1.-smoothstep(.13,.41,length(wheel)));
             ballast=max(ballast,(1.-smoothstep(.03,.16,abs(abs(tram.y)-.502)))*(1.-smoothstep(5.89,6.12,abs(tram.x))));
-            ALBEDO*=1.-.61*ballast;
-            wet*=1.-ballast;
-            ALBEDO*=(1.+frost*.76)*(1.-.41*baked.r-.15*dusk_shadow*baked.g);
-            ROUGHNESS=clamp(ROUGHNESS+.19*frost+.08*rake,.13,.95);
+            // The coach and its timbers block the bright environment
+            // in a wet surface, even where an unshadowed room light is in
+            // range. Resolve the rail ends separately from the wider body.
+            float girder=length(max(abs(tram)-vec2(5.96,.736),vec2(.0)));
+            float chassis=length(max(abs(tram)-vec2(4.49,1.04),vec2(.0)));
+            vec2 pier=abs(tram)-vec2(4.088,.782);
+            float stand=1.-smoothstep(.09,.39,length(pier));
+            float under=max(1.-smoothstep(.0,.34,girder),1.-smoothstep(.0,1.15,chassis));
+            float shade=max(max(shadow,stand),max(under,max(.89*ballast,.85*baked.r)));
+            // Contact under the nearest bench feet, down to sub-texel
+            // widths in the larger baked visibility field.
+            float bench=min(length(abs(tram-vec2(9.33,.073))-vec2(.62,.19)),
+                            length(abs(tram-vec2(10.662,-2.027))-vec2(.62,.19)));
+            float foot=1.-smoothstep(.032,.19,bench);
+            shade=max(shade,max(foot*.93,smoothstep(.04,.57,baked.r)*.63));
+            AO=1.-.96*shade;
+            AO_LIGHT_AFFECT=.95;
+            ALBEDO*=(1.+frost*.69)*(1.-.55*ballast)*(1.-.38*baked.r-.15*dusk_shadow*baked.g);
+            wet*=1.-max(shade,.86*baked.g);
+            EMISSION*=1.-.92*shade;
+            // Under-resolved bevels average towards the broad wet face.
+            // Keep the grazing sky term below independent of the direct
+            // highlights. This avoids duplicate reflections in Compatibility.
+            ROUGHNESS=clamp(ROUGHNESS+.17*frost+.076*rake+.09*unresolved+.52*shade,.17,.97);
+            SPECULAR=mix(.065,.19,film)*(1.-shade);
             // Cool, low-frequency sky reflection remains in the water
             // between the warmer window and lantern reflections.
             float grazing=1.-clamp(ray.y,0.,1.);
-            float fresnel=.026+.27*pow(grazing,4.);
-            float sky=film*fresnel*(1.-max(contact,shadow))*(1.-baked.r)*(1.-.77*seam);
+            float fresnel=.021+.176*pow(grazing,4.);
+            float sky=film*fresnel*(1.-shade)*(1.-baked.r)*(1.-.77*seam);
             EMISSION+=vec3(.27,.37,.49)*sky*dusk_shadow;
         }
-        EMISSION+=visible*wet*(vec3(.71,.34,.102)*shops*twilight+vec3(1.45,.76,.26)*lamps);
+        vec3 reflected=visible*wet*(vec3(.71,.34,.102)*shops*twilight+vec3(1.42,.70,.21)*lamps);
+        if(relief_pass){
+            // Preserve a warm core as the two lantern lobes overlap.
+            reflected*=1./(1.+reflected.r*.49);
+        }
+        EMISSION+=reflected;
     }
 }

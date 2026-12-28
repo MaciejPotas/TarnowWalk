@@ -1,5 +1,6 @@
 shader_type spatial;
 render_mode cull_disabled, unshaded;
+uniform sampler2D square_view : filter_linear_mipmap_anisotropic, repeat_disable;
 uniform sampler2D rooms : filter_nearest,repeat_disable;
 uniform sampler2D palette : filter_nearest,repeat_disable;
 uniform sampler2D furnishings : filter_nearest,repeat_disable;
@@ -200,6 +201,20 @@ void shop_room(vec3 origin,vec3 ray,float id,float aspect,float pixel,bool door,
 }
 
 uniform bool christmas=false;
+// Project the reflected world ray onto near and far depth slices.
+// Premultiplied layers contain the real skyline, window cuts and cafe.
+// Soft mip filtering covers pixel footprints at grazing angles.
+vec4 reflected_layer(vec3 pos,vec3 ray,float distance_m,float layer){
+    vec2 axis=vec2(.908136,-.418674);
+    vec2 normal=vec2(axis.y,-axis.x);
+    vec2 delta=pos.xz-vec2(-.5,6.17);
+    float forward=dot(ray.xz,normal);
+    float t=(distance_m-dot(delta,normal))/max(.05,forward);
+    vec2 uv=vec2(dot(delta+t*ray.xz,axis)+32.,pos.y+t*ray.y)/vec2(128.,32.);
+    vec2 gap=min(uv,1.-uv);
+    float fade=smoothstep(.04,.31,forward)*smoothstep(.0,.06,min(gap.x,gap.y));
+    return texture(square_view,vec2(uv.x,.5*(uv.y+layer)),.65)*fade;
+}
 void fragment(){
     vec3 dx=dFdx(wp),dy=dFdy(wp);
     vec3 face=normalize(cross(dx,dy));
@@ -421,7 +436,18 @@ void fragment(){
             float horizon=smoothstep(-.25,.25,reflected.y);
             outside+=vec3(.08,.119,.162)*horizon;
             shine+=.04+.037*(1.-sill);
-            shine+=.069*(1.-on)+.055*smoothstep(.15,.69,reflected.y);
+            shine+=.024*(1.-on)+.042*smoothstep(.15,.69,reflected.y);
+            // The dark upper sash sees less sky under the stone hood.
+            float hood=1.-smoothstep(.82,1.,UV.y)*.45;
+            vec4 row=reflected_layer(wp,reflected,32.,0.);
+            vec4 car=reflected_layer(wp,reflected,11.9,1.);
+            outside=outside*(1.-row.a)+row.rgb;
+            outside=(outside*(1.-car.a)+car.rgb)*hood;
+            outside*=mix(.62,.95,fract(variation*3.664));
+            shine=clamp(shine,.045,.84);
+            interior*=mix(vec3(.67,.70,.70),vec3(1.48,1.08,.72),on);
+            if(display_room)interior+=on*lamp*(.038+.055*sill)*form;
+            interior+=on*visible*lamp*exp(-r2*65.)*.26;
         }
         glass=mix(glass,mix(interior*reveal,outside,shine),blue_hour);
     }

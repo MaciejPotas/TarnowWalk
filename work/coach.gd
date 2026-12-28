@@ -27,6 +27,9 @@ var rebuilt:ArrayMesh
 var builders={}
 var counts={}
 var frame=Transform3D.IDENTITY
+var snow:MeshInstance3D
+var drift=SurfaceTool.new()
+var points=0
 
 func finish(layer:float):
  var mat=ShaderMaterial.new()
@@ -43,6 +46,7 @@ func setup(world):
  trims=finish(5)
  var glazing=ShaderMaterial.new()
  glazing.shader=preload("res://citylife/glazing.gdshader")
+ drift.begin(Mesh.PRIMITIVE_TRIANGLES)
  for entry in [[2,0],[3,1],[4,-1],[5,7],[7,2],[8,5],[9,3],[10,3],[11,8],[12,9],[TRIM,5]]:
   var i=entry[0]
   var builder=SurfaceTool.new()
@@ -99,11 +103,22 @@ func setup(world):
  detail.transform=FRAME.orthonormalized()
  detail.hide()
  world.get_node("K63").add_child(detail)
+ var powder=StandardMaterial3D.new()
+ powder.vertex_color_use_as_albedo=true
+ powder.roughness=.92
+ powder.cull_mode=BaseMaterial3D.CULL_DISABLED
+ drift.set_material(powder)
+ snow=MeshInstance3D.new()
+ snow.name="TW_Coach_Snow"
+ snow.mesh=drift.commit()
+ detail.add_child(snow)
+ drift=null
 
 func enable(active:bool):
  enabled=active
  last=-1.
  detail.visible=active
+ snow.visible=active and tram.get_active_material(6).next_pass!=null
  if is_instance_valid(cafe):cafe.set_surface_override_material(1,shades if active else null)
  var target=rebuilt if active else imported
  if tram.mesh!=target:
@@ -130,11 +145,12 @@ func light(blue,dark):
 
 # Every wall uses local X along its sill, +Z out to the street.
 func skin(width):
+ snow_lip(width,4.027,.073,.102)
  bar(0,2.164,-.028,width+.018,.984,.067,PAINT,2)
  bar(0,3.825,-.023,width+.022,.218,.078,CREAM,5)
  bar(0,3.926,.026,width+.036,.055,.069,DARK)
  bar(0,3.965,.017,width+.047,.054,.084,IRON)
- bar(0,3.994,.009,width+.042,.012,.09,STEEL)
+ bar(0,3.999,.009,width+.042,.035,.09,STEEL)
  bar(0,3.723,.022,width+.017,.032,.048,WOOD,7)
  bar(0,2.658,.014,width+.023,.058,.068,DARK)
  bar(0,2.647,.05,width+.029,.013,.012,GOLD,3)
@@ -280,9 +296,20 @@ func running_gear():
  # between the side frames, springs and the wheel webs.
  bar(0,1.644,0,8.29,.095,2.025,IRON)
  bar(0,1.645,0,9.245,.087,1.087,IRON)
+ bar(0,1.418,0,3.321,.246,.812,IRON)
+ for x in [-1.352,-.502,.502,1.352]:
+  bar(x,1.307,0,.068,.071,1.68,IRON)
  for s in SIDES:
-  bar(0,.881,s*.502,11.9,.233,.057,IRON)
+  # Level tread on recessed sleeper beds that extend below grade.
+  bar(0,.79,s*.502,11.9,.329,.189,Color(.043,.027,.014,.28))
+  bar(0,.947,s*.502,11.9,.08,.061,IRON)
   bar(0,.983,s*.502,11.9,.029,.108,STEEL)
+  bar(0,1.047,s*.502,11.89,.008,.057,STEEL)
+  bar(0,1.507,s*.674,5.193,.083,.167,IRON)
+  for k in 6:
+   var pos=-1.356+k*.542
+   bar(pos,1.406,s*.724,.437,.116,.048,IRON)
+   for t in SIDES:disc(Vector3(pos+.174*t,1.41,s*.752),.015,.014,STEEL,PI*.5,6)
   bar(0,1.579,s*.898,5.51,.086,.084,IRON)
   bar(0,1.389,s*.556,5.602,.106,.064,IRON)
   bar(0,1.389,s*.589,5.604,.057,.024,STEEL)
@@ -309,39 +336,56 @@ func running_gear():
     bar(x+.174*t,1.412,.84*s,.022,.286,.012,STEEL)
     bar(x+.37*t,1.529,.843*s,.058,.176,.117,IRON)
    bar(x,1.231,.785*s,.428,.059,.103,IRON)
-   # Steel treads fit inside the previous entrance footprint.
-   for i in 2:
+   # The replica rests on black steel pedestals near its four corners.
+   var foot=4.088*end
+   var grade=.998+.02477*foot-.01737*s*.782
+   bar(foot,(1.46+grade)*.5,s*.782,.173,1.646-grade,.158,IRON)
+   bar(foot,grade-.012,s*.782,.215,.099,.197,STEEL)
+   bar(foot,1.455,s*.782,.215,.111,.197,IRON)
+   bar(foot,1.284,s*.867,.103,.293,.018,IRON)
+   for t in SIDES:disc(Vector3(foot+.039*t,1.421,s*.891),.012,.025,STEEL,PI*.5,6)
+   # There is only space for the upper tread on the planter side.
+   for i in (2 if s>0 else 1):
     var y=1.48-.2*i
     var z=1.142+.246*i
     bar(end*3.302,y,s*z,.806,.051,.244,IRON)
     for k in 5:bar(end*3.302,y+.027,s*(z+.05*(k-2)),.799,.011,.014,STEEL)
-    for t in SIDES:bar(end*3.302+t*.342,y+.046,s*(z-.067),.034,.23,.061,IRON)
+    for t in SIDES:
+     var support=end*3.302+t*.342
+     bar(support,y+.046,s*(z-.067),.034,.23,.061,IRON)
+     if i==1:
+      bar(support,1.091,s*z,.048,.398,.062,IRON)
+      bar(support,.998+.02477*support-.01737*s*z,s*z,.092,.058,.149,STEEL)
+      beam(Vector3(support,1.479,s*1.028),Vector3(support,1.235,s*1.429),.027,IRON)
  for x in [-2.3,2.3]:
   disc(Vector3(x,1.397,0),.071,1.35,STEEL,PI*.5)
   bar(x,1.527,0,.209,.195,1.619,IRON)
  for i in 21:
   var x=-5.838+.581*i
-  bar(x,.871,0.,.177,.198,1.42,Color(.106,.066,.044,.28))
+  var sleeper_tint=Color(.075,.043,.021,.28)*(.92+.15*cos(i*27.3))
+  bar(x,.797,0.,.19,.347,1.488,sleeper_tint)
   for s in SIDES:
-   bar(x,.974,s*.527,.178,.018,.254,IRON)
+   bar(x,.98,s*.527,.178,.018,.254,IRON)
    disc(Vector3(x,.99,s*.612),.023,.022,STEEL,0.,8)
 
 func lantern():
  # Recessed clerestory. Its light strip is above the snow on the eaves.
  bar(0,4.118,0,6.759,.183,1.431,DARK)
  for s in SIDES:
-  bar(0,4.056,s*.759,6.805,.068,.142,IRON)
-  bar(0,4.221,s*.76,6.834,.068,.177,IRON)
-  bar(0,4.249,s*.838,6.822,.012,.033,STEEL)
+  frame=Transform3D(Basis(Vector3.UP,0. if s>0. else PI),Vector3(0,0,.893*s))
+  snow_lip(6.84,4.293,.026,.072)
+  frame=Transform3D.IDENTITY
+  bar(0,4.048,s*.791,6.805,.054,.222,IRON)
+  bar(0,4.26,s*.795,6.834,.066,.245,IRON)
+  bar(0,4.275,s*.92,6.822,.012,.033,STEEL)
   for i in 10:
    var x=(i-4.5)*.615
-   bar(x,4.141,s*.758,.496,.115,.038,Color.WHITE,12)
+   bar(x,4.15,s*.843,.494,.151,.044,Color.WHITE,12)
    for t in SIDES:
-    bar(x+.26*t,4.137,s*.778,.032,.136,.066,BRONZE)
-    bar(x,4.138+t*.056,s*.778,.516,.014,.042,STEEL)
-  for t in SIDES:
-   bar(3.233*t,4.14,s*.747,.327,.137,.121,IRON)
-   bar(3.42*t,4.128,0,.044,.185,1.54,IRON)
+    bar(x+.256*t,4.15,s*.863,.027,.156,.044,BRONZE)
+    bar(x,4.15+t*.073,s*.864,.516,.014,.042,STEEL)
+  for t in SIDES:bar(3.233*t,4.14,s*.781,.327,.191,.19,IRON)
+  bar(3.42*s,4.154,0,.044,.25,1.775,IRON)
  bar(0,4.296,0,1.188,.044,.676,IRON)
  for s in SIDES:
   for t in SIDES:
@@ -366,6 +410,23 @@ func ceiling():
   disc(Vector3(p.x,2.835,p.y),.132,.014,LIGHT)
   disc(Vector3(p.x,2.974,p.y),.073,.012,GOLD)
   disc(Vector3(p.x,2.731,p.y),.092,.024,GOLD)
+
+func snow_lip(width,y,z,height):
+ var steps=ceili(width/.094)
+ for j in range(steps+1):
+  var x=width*(float(j)/steps-.5)
+  var p=frame*Vector3(x,y,z)
+  var u=p.x+.63*p.z
+  var h=height*(.798+.125*sin(5.72*u)+.106*sin(14.78*u)+.042*sin(32.7*u))
+  var first=points
+  for v in [Vector4(-.18,.38,0.,.71),Vector4(-.082,.87,.13,.86),Vector4(-.024,.8,.41,.83),Vector4(.012,.43,1.09,.75),Vector4(.007,-.15,1.67,.623),Vector4(-.022,-.29,2.38,.432)]:
+   drift.set_normal(frame.basis*Vector3(0,cos(v.z),sin(v.z)))
+   drift.set_color(Color(v.w*.87,v.w*.916,v.w))
+   drift.add_vertex(p+frame.basis*Vector3(0,h*v.y,v.x))
+   points+=1
+  if j>0:
+   for k in range(first,first+5):
+    for index in [k-6,k-5,k,k,k-5,k+1]:drift.add_index(index)
 
 func bar(x,y,z,w,h,d,c,id=TRIM):
  var m=BoxMesh.new()

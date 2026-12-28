@@ -45,12 +45,11 @@ void fragment(){
         ALBEDO=mix(ALBEDO,vec3(.24,.119,.041),wear*.65);
         ROUGHNESS=.29+.18*low+.17*mottle+.09*wear;
         SPECULAR=.43;
-        // Nearby windows form elongated, slightly distorted reflections
-        // in the hand-lacquered panels.
+        // Clearcoat picks up a broken band of sky above the roofline.
         vec3 R=reflect(-V,(INV_VIEW_MATRIX*vec4(NORMAL,0.)).xyz);
         float band=smoothstep(-.19,.25,R.y+.08*mottle);
-        EMISSION=.16*pool*lamp+rim*vec3(.028,.035,.057)
-             +evening*ALBEDO*(.145+.11*band);
+        EMISSION=.13*pool*lamp+rim*vec3(.028,.035,.057)
+             +evening*ALBEDO*(.105+.14*band);
     }else if(layer<1.5){
         ALBEDO=COLOR.rgb*patina*(.73+.27*runoff);
         ROUGHNESS=.28+.18*runoff;
@@ -72,6 +71,15 @@ void fragment(){
         METALLIC=.55*metal;
         ROUGHNESS=mix(.46,.29,metal)+.11*mottle;
         float undercarriage=smoothstep(1.46,1.72,y);
+        if(y<1.65){
+            float occlusion=1.-smoothstep(3.92,4.76,abs(x));
+            ALBEDO*=.73-.51*occlusion;
+            ROUGHNESS+=.14+.09*runoff;
+            SPECULAR=.28;
+        }
+        if(layer>4.5 && layer<5.5 && y>3.74 && abs(z)<.86 && COLOR.a<.5){
+            ALBEDO*=.66;
+        }
         EMISSION=lamp*COLOR.rgb*(.035+.16*metal+.47*pool)*undercarriage;
         if(COLOR.a>.97){
             METALLIC=0.;
@@ -100,7 +108,7 @@ void fragment(){
         float spot=.5+.5*cos(3.77*x);
         ALBEDO=vec3(.029,.032,.038)*patina;
         ROUGHNESS=.18;
-        EMISSION=lamp*(.134+.19*spot)*patina;
+        EMISSION=lamp*(.255+.246*spot)*patina;
     }
     if(OUTPUT_IS_SRGB){
         ALBEDO=pow(max(ALBEDO,vec3(0.)),vec3(.55));

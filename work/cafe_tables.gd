@@ -1,7 +1,7 @@
 extends RefCounted
 
 # Imported Cafe Tramwaj. Side glass starts at 2.677 m, pendants at 3.415 m.
-const FRAME=Transform3D(Basis(Vector3(.89879,0,-.43837),Vector3.UP,Vector3(.43837,0,.89879)),Vector3(27.983,0,-18.802))
+const FRAME=Transform3D(Basis(Vector3(.89801,0,-.43996),Vector3.UP,Vector3(.43996,0,.89801)),Vector3(27.983,0,-18.802))
 const TOP=2.716
 const LAMPS=[Vector2(-2.127,-.702),Vector2(.812,-.702),Vector2(4.157,-.644)]
 const WOOD=Color("#653929")
@@ -24,18 +24,21 @@ func setup(world):
  shades.emission_energy_multiplier=0.
  var mesh:=ArrayMesh.new()
  begin(finish)
- # The existing redwood bench panels on either side stop at the sill.
+ # Bentwood bench rails, padded seats and individual backrest slats.
  for x in [-2.5,-.9,.9,2.5]:
   for side in [-1,1]:
    box(x,2.26,.62*side,.765,.15,.43,WOOD)
-   box(x,2.735,.889*side,.752,.108,.073,Color("#532427"))
-   box(x,2.79,.889*side,.768,.031,.087,WOOD)
-   for dx in [-.24,0.,.24]:
-    box(x+dx,2.736,.889*side,.215,.107,.087,Color("#703033"))
+   box(x,2.735,.889*side,.752,.086,.051,Color("#532427"))
+   box(x,2.787,.889*side,.768,.026,.067,WOOD)
+   for dx in [-.322,.322]:
+    box(x+dx,2.56,.889*side,.033,.458,.046,WOOD)
+   for i in 4:
+    box(x,2.42+.069*i,.889*side,.728,.052,.043,Color("#90452b"))
  # Three walnut tables and a narrow counter behind the end window.
  for x in [-1.77,.33,2.11]:
   table(x,-.45,1.18,.74)
  table(4.135,-.469,.37,.681)
+ counter()
  for x in [-1.74,0.,1.74]:
   table(x,.50,1.07,.63)
  for x in [-2.13,-1.47,.05,.53,1.77,2.47]:
@@ -74,10 +77,53 @@ func table(x,z,width,depth):
  box(x,TOP-.0025,z,width+.01,.005,depth+.01,Color("#b16a3b"))
 
 func cup(x,z):
- lathe(x,TOP+.01,z,.092,.071,.017,CUP)
- lathe(x,TOP+.067,z,.061,.038,.099,CUP)
- lathe(x,TOP+.117,z,.052,.052,.005,Color("#432119"))
- box(x+.068,TOP+.074,z,.041,.041,.014,CUP)
+ lathe(x,TOP+.007,z,.085,.059,.014,CUP,18)
+ lathe(x,TOP+.031,z,.042,.024,.034,CUP,16)
+ lathe(x,TOP+.068,z,.05,.042,.042,CUP,16)
+ lathe(x,TOP+.09,z,.045,.045,.0025,Color("#432119"),16)
+ var handle=TorusMesh.new()
+ handle.inner_radius=.013
+ handle.outer_radius=.021
+ handle.rings=12
+ handle.ring_segments=6
+ append_mesh(handle,Vector3(x+.052,TOP+.059,z),CUP,0.,PI*.5)
+
+func counter():
+ # Service end seen through the windscreen. Maintain a clear view over
+ # the grinder and the cup rail towards the opposite end of the car.
+ table(-4.172,0.,.567,1.311)
+ var steel=Color("#b9b1a3")
+ var black=Color("#292225")
+ var oxide=Color("#6f2820")
+ box(-4.052,TOP+.031,.14,.319,.06,.579,black)
+ box(-3.992,TOP+.071,.14,.221,.024,.534,steel)
+ box(-4.148,TOP+.187,.14,.152,.333,.549,oxide)
+ box(-4.055,TOP+.292,.14,.351,.119,.588,steel)
+ box(-4.055,TOP+.35,.14,.357,.019,.592,black)
+ box(-4.055,TOP+.368,.14,.35,.017,.588,TRIM)
+ for i in 8:
+  box(-4.229,TOP+.242,-.083+i*.064,.019,.174,.02,TRIM)
+ for z in [.0,.28]:
+  lathe(-3.957,TOP+.218,z,.048,.045,.055,black,16)
+  box(-3.876,TOP+.197,z,.143,.017,.014,TRIM)
+  lathe(-3.957,TOP+.12,z,.042,.029,.074,CUP,16)
+ for i in 5:
+  var z=-.08+.109*i
+  for j in (2 if i%2 else 1):
+   lathe(-4.145,TOP+.406+j*.042,z,.025,.041,.058,CUP,14)
+ for i in 7:
+  var z=-.376+.115*i
+  var height=.164+.062*sin(i*2.35)
+  var syrup=[Color("#5e301b"),Color("#235445"),Color("#581e29")][i%3]
+  lathe(-4.364,TOP+height*.5,z,.04,.04,height,syrup,12)
+  lathe(-4.364,TOP+height+.021,z,.015,.04,.043,syrup,12)
+  lathe(-4.364,TOP+height+.068,z,.015,.015,.051,syrup,12)
+  lathe(-4.364,TOP+height+.1,z,.018,.018,.019,TRIM,12)
+  lathe(-4.364,TOP+height*.47,z,.041,.041,.081,CUP if i%2 else TRIM,12)
+ lathe(-4.044,TOP+.107,-.41,.076,.085,.214,black,16)
+ lathe(-4.044,TOP+.223,-.41,.083,.086,.026,steel,16)
+ lathe(-4.044,TOP+.299,-.41,.081,.036,.13,Color("#4e3023"),16)
+ lathe(-4.044,TOP+.372,-.41,.084,.085,.017,black,16)
 
 func lamp_base(x,z):
  lathe(x,TOP+.012,z,.065,.09,.024,TRIM)
@@ -117,9 +163,9 @@ func lathe(x,y,z,top,bottom,height,color,steps=10):
  piece.rings=0
  append_mesh(piece,Vector3(x,y,z),color)
 
-func append_mesh(piece:PrimitiveMesh,at:Vector3,tint:Color,angle:=0.):
+func append_mesh(piece:PrimitiveMesh,at:Vector3,tint:Color,angle:=0.,pitch:=0.):
  var arrays:=piece.get_mesh_arrays()
- var basis:=Basis(Vector3.BACK,angle)
+ var basis:=Basis(Vector3.BACK,angle)*Basis(Vector3.RIGHT,pitch)
  for i in arrays[Mesh.ARRAY_VERTEX].size():
   batch.set_normal(basis*arrays[Mesh.ARRAY_NORMAL][i])
   batch.set_color(tint)
