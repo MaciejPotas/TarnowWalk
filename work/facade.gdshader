@@ -7,6 +7,9 @@ uniform bool pale_stone=false;
 uniform float arch_light=0.;
 uniform float twilight=0.;
 varying vec3 world_pos;
+uniform bool relief_pass=false;
+uniform sampler2D visibility_map : filter_linear_mipmap,repeat_disable,hint_default_black;
+uniform sampler2D micro_map : filter_linear_mipmap_anisotropic,repeat_enable;
 void vertex(){world_pos=(MODEL_MATRIX*vec4(VERTEX,1.)).xyz;}
 
 // Soft occlusion below the lip, recess and pin shadow at the joint.
@@ -38,6 +41,16 @@ void fragment(){
     float y=world_pos.y;
     vec2 local=vec2(s,y);
     vec3 stone=texture(stone_map,UV).rgb;
+    if(relief_pass && palace && !moulding && !pale_stone){
+        // The imported middle floor contains a photographed lamp post.
+        // Borrow the matching pier one bay along. Leave the cornice and
+        // every piece of the modelled window reveal untouched.
+        float mask=1.-smoothstep(.405,.585,abs(s-29.73));
+        mask*=smoothstep(4.245,4.396,y)*(1.-smoothstep(8.13,8.35,y));
+        mask*=1.-smoothstep(.007,.031,abs(z));
+        vec3 pier=texture(stone_map,UV+vec2(3.233/38.,0.)).rgb;
+        stone=mix(stone,pier,mask);
+    }
     if(pale_stone){stone=vec3(.22,.21,.19);}
     vec3 dx=dFdx(world_pos),dy=dFdy(world_pos);
     float pixel=max(length(dx),length(dy));
@@ -86,8 +99,31 @@ void fragment(){
     ALBEDO+=vec3(.069,.076,.094)*rim;
     ROUGHNESS=clamp(.89-.21*stain-.18*foot,.46,.94);
     SPECULAR=.27+.14*foot;
+    if(relief_pass){
+        // Tangent-plane sky visibility integrated over the actual relief.
+        vec2 uv_bake=(local+vec2(1.,.5))/vec2(palace?40.:20.,19.2);
+        vec2 occlusion=texture(visibility_map,uv_bake).rg;
+        vec4 grit=texture(micro_map,(local+variation*.08)/2.8);
+        float rough=grit.r-.5;
+        float pore=grit.g-.5;
+        float wear=(.7*rough+.35*pore)*(.98+.45*variation);
+        float damp=foot*(.34+.42*grit.b)+.15*weep;
+        float contact_shade=min(.78,.93*occlusion.r+.29*occlusion.g);
+        // Keep the edges of a lit coronation band. Darken the recessed wall.
+        ALBEDO*=vec3(.99,1.,1.02)*(1.+wear*.96-.27*damp);
+        ALBEDO*=vec3(1.)-contact_shade*vec3(.99,.93,.84);
+        ALBEDO*=mix(.91,1.08,smoothstep(.04,.31,luma));
+        float skin=.004*rough+.0025*pore;
+        vec3 offset=dFdx(skin)*cross(dy,n)+dFdy(skin)*cross(n,dx);
+        NORMAL=normalize(NORMAL-mat3(VIEW_MATRIX)*offset/max(.000001,length(surface)));
+        ROUGHNESS=clamp(ROUGHNESS+.31*rough-.24*damp,.46,.99);
+    }
     // Diffuse spill on the stone reveal around the lit display.
     float d=length((world_pos-vec3(19.37,2.4,-2.75))*vec3(1.,.88,1.));
     float glow=arch_light*exp(-1.85*max(d-.92,0.));
     EMISSION=stone*twilight*glow*vec3(.56,.23,.062);
+    if(relief_pass && palace){
+        float spill=exp(-2.39*abs(d-1.11))*(1.-smoothstep(3.2,4.35,y));
+        EMISSION+=twilight*arch_light*spill*vec3(.120,.051,.011);
+    }
 }

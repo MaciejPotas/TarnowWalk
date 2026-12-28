@@ -6,6 +6,7 @@ uniform sampler2D furnishings : filter_nearest,repeat_disable;
 uniform float darkness=0.0;
 uniform float blue_hour=0.;
 uniform bool plaza_detail=false;
+uniform bool winter_glass=false;
 uniform bool photographic = true;
 uniform float home_fraction=.55;
 uniform float retail_fraction=.74;
@@ -300,6 +301,39 @@ void fragment(){
         vec3 outside=mix(vec3(.049,.084,.14),vec3(.198,.314,.54),
                          smoothstep(-.19,.42,reflected.y));
         float shine=fresnel+.044*(1.-UV.y)+.034*(1.-on);
+        if(winter_glass){
+            // Reflect the two real lanterns in the individual panes. Their
+            // highlights move across the glazing as the observer walks by.
+            vec3 first=normalize(vec3(23.95,4.384,-7.50)-wp);
+            vec3 second=normalize(vec3(22.85,3.764,-7.50)-wp);
+            float alignment=max(dot(first,reflected),dot(second,reflected));
+            float angular=max(.0006,pixel*pixel*.14);
+            float highlight=exp((alignment-1.)/angular)*min(1.,.001/angular);
+            float haze=exp((alignment-1.)*39.);
+            float sill=smoothstep(.04,.44,UV.y)*(1.-smoothstep(.85,1.,UV.y));
+            vec3 amber=vec3(1.,.49,.18);
+            outside*=vec3(.69,.85,1.02)*(.56+.52*UV.y);
+            outside+=amber*(highlight*4.2+haze*.48);
+            interior*=mix(vec3(.66,.72,.84),vec3(1.38,1.115,.87),on);
+            interior+=on*amber*(.028+.058*sill)*visibility*float(!solid);
+            // More natural rolloff across a window. A cone of soft light
+            // below the pendant leaves a dark band behind the lintel.
+            float under=max(0.,-q.y);
+            float cone=1.-smoothstep(.075,.16+under*.55,abs(q.x));
+            float scatter=exp(-r2*7.)*(.44+.56*cone);
+            float top=smoothstep(.57,.98,UV.y);
+            interior*=1.-top*(storefront?.29:.46);
+            interior+=on*lamp*scatter*glow*(storefront?.32:.17);
+            if(storefront){
+                interior*=vec3(1.22,1.13,1.08)*(.89+.26*cone);
+            }
+            // Give the unlit panes a cool gradient instead of a uniform grey.
+            if(!storefront){
+                float below=smoothstep(.04,.62,1.-UV.y);
+                interior*=mix(vec3(1.),vec3(.52,.46,.39)+.63*below,on);
+            }
+            shine+=.069*(1.-on)+.055*smoothstep(.15,.69,reflected.y);
+        }
         glass=mix(glass,mix(interior*reveal,outside,shine),blue_hour);
     }
     ALBEDO=glass*mix(vec3(1.),COLOR.rgb,step(.5,UV2.y));

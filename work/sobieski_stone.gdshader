@@ -29,6 +29,10 @@ float setts(vec2 p,float pixel){
     float seam=1.-smoothstep(.043-aa,.043+aa,border);
     return mix(seam,.16,smoothstep(.058,.17,pixel));
 }
+uniform bool relief_pass=false;
+uniform sampler2D visibility_map : filter_linear_mipmap,repeat_disable,hint_default_black;
+uniform sampler2D micro_map : filter_linear_mipmap_anisotropic,repeat_enable;
+uniform float dusk_shadow=0.;
 void vertex(){world_pos=(MODEL_MATRIX*vec4(VERTEX,1.)).xyz;}
 void fragment(){
     vec3 stone=texture(cobbles,UV).rgb;
@@ -76,6 +80,33 @@ void fragment(){
         ALBEDO*=(1.-.68*max(skirt,shadow))*(1.-.42*seam);
         EMISSION*=1.-.71*skirt;
         ROUGHNESS=mix(max(.17,ROUGHNESS-.07),.68,seam);
+        if(relief_pass){
+            vec2 plane=(world_pos.xz+vec2(0.,32.))/vec2(50.,40.);
+            vec2 baked=texture(visibility_map,plane).rg;
+            vec4 fleck=texture(micro_map,world_pos.xz/2.8);
+            float frost=(fleck.g-.5)*.51+(fleck.r-.5);
+            float break_up=clamp(1.+frost*2.7,.32,1.47);
+            wet*=break_up;
+            // At a glancing angle the long dimension of the footprint is
+            // already filtered. Keep the much sharper cross-street detail.
+            float waves=sin(tram.y*37.+fleck.b*11.+2.8*low);
+            wet*=mix(1.09+.59*waves,1.,smoothstep(.07,.20,pixel));
+            lamps+=1.46*(glint(ray,vec3(23.95,4.384,-7.5),.061)
+                       +glint(ray,vec3(22.85,3.764,-7.5),.061));
+            // Break the broad highlights into a bright centre and a softer
+            // edge. Avoid pixel-sized sine ripples at grazing view angles.
+            float wet_core=smoothstep(.36,.92,lamps);
+            float groove=mix(1.,.24,smoothstep(.10,.43,pixel));
+            lamps*=1.+wet_core*.87*groove;
+            shops*=1.24+1.18*smoothstep(.33,.90,shops);
+            lamps*=1.-.91*baked.g;
+            vec2 track=max(abs(tram-vec2(-2.9,0.))-vec2(3.04,.692),vec2(0.));
+            float ballast=1.-smoothstep(.02,.20,length(track));
+            ALBEDO*=1.-.61*ballast;
+            wet*=1.-ballast;
+            ALBEDO*=(1.+frost*.76)*(1.-.41*baked.r-.15*dusk_shadow*baked.g);
+            ROUGHNESS=clamp(ROUGHNESS+.19*frost,.14,.95);
+        }
         EMISSION+=visible*wet*(vec3(.60,.28,.085)*shops*twilight+vec3(1.61,.91,.36)*lamps);
     }
 }

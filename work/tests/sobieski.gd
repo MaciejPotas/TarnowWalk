@@ -40,7 +40,7 @@ func run():
  check(c.settings.values==settings,"F5 preserves settings")
  check(plaza.enabled and plaza.ledges.caps.visible and plaza.ledges.caps.mesh.get_surface_count()==1,"single batch of snow caps")
  check(plaza.masonry.size()==7 and plaza.masonry.all(func(r):return r[0].get_active_material(r[1])==r[3]),"two elevations use relief materials")
- check(plaza.masonry[0][3].shader.get_shader_uniform_list().size()==6,"facade shader compiles")
+ check(plaza.masonry[0][3].shader.get_shader_uniform_list().size()>=9,"facade shader compiles")
  check(plaza.bin_foot.visible and plaza.bin_foot.position.y-plaza.bin_foot.mesh.height*.5<.4027 and plaza.bin_foot.position.y+plaza.bin_foot.mesh.height*.5>.483,"pedestal connects the bin and recessed stones")
  check(a.coating.get_shader_parameter("square_contacts") and snow.walkway.get_shader_parameter("square_contacts"),"continuous contact shadows across kerb")
  check(plaza.arch.frame.visible and plaza.arch.frame.mesh.get_faces().size()==1080,"profiled shop arch")
@@ -79,9 +79,9 @@ func run():
  check(cam.current and not ui.visible,"fixed camera without HUD")
  var first=cam.global_transform
  a.study.apply_stage(a,false)
- check(square.enabled and not a.plaza_detail and a.window_mat.get_shader_parameter("blue_hour")>.95,"baseline for comparison")
- check(a.sky.sky_cover!=plaza.clouds,"baseline restores original clouds")
- check(not plaza.enabled and not snow.enabled and square.wet.next_pass==null,"baseline hides local additions")
+ check(square.enabled and a.plaza_detail and not a.refine and a.window_mat.get_shader_parameter("blue_hour")>.95,"baseline for comparison")
+ check(a.sky.sky_cover==plaza.clouds,"comparison keeps the same sky")
+ check(plaza.enabled and snow.enabled and square.wet.next_pass==snow.rail and not a.detail.enabled,"WIP63p keeps the previous materials")
  a.study.apply_stage(a,true)
  var no_windows=a.study.settings.duplicate()
  no_windows.interiors=0
@@ -92,6 +92,8 @@ func run():
  a.seasonal(low)
  check(plaza.display_lights.all(func(l):return not l.visible),"economy preset skips display lights")
  a.seasonal(no_windows)
+ a.update_light(0.,no_windows,a.study.camera,true)
+ check(a.detail.snow_layers.all(func(m):return m.get_shader_parameter("display_mask")==Vector4.ZERO),"No snow spill with interiors off")
  check(square.wet.get_shader_parameter("arch_light")==0. and square.wet.get_shader_parameter("west_lights")==Vector3.ZERO and square.wet.get_shader_parameter("east_lights")==Vector3.ZERO,"no ghost reflections without rooms")
  a.study.apply_stage(a,true)
  if a.study.settings.quality>0:

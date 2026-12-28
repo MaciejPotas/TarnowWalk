@@ -13,6 +13,21 @@ uniform vec3 print_center=vec3(0.);
 uniform float print_span=10.;
 varying vec3 wp;
 varying vec3 wn;
+uniform bool relief_pass=false;
+uniform sampler2D visibility_map : filter_linear_mipmap,repeat_disable,hint_default_black;
+uniform sampler2D micro_map : filter_linear_mipmap_anisotropic,repeat_enable;
+uniform float dusk_shadow=0.;
+uniform vec4 display_mask=vec4(0.);
+// Illumination through the openings on D658. Each pool fans out across
+// the sloping footpath from the base of its window, in facade coordinates.
+float display_spill(vec2 pavement) {
+    float depth=max(.0,pavement.y);
+    vec4 delta=(pavement.x-vec4(31.306,28.057,24.858,21.757))
+                /(vec4(.62,.67,.67,.91)+.21*depth);
+    vec4 light=exp(-delta*delta*1.41)*display_mask;
+    return dot(light,vec4(.94,1.,1.24,1.52))*exp(-.30*depth*depth)
+            *smoothstep(.0,.24,depth);
+}
 void vertex(){
     // Underlying slabs and setts sit at grades .082 and .091. The .095
     // kerb used to cut through their snow. Join the layers above its lip.
@@ -110,6 +125,47 @@ void fragment(){
         ALBEDO*=(1.-contact)*(1.-.53*compression)*(1.+.17*bank);
         ROUGHNESS=mix(ROUGHNESS,.57,compression);
         ALPHA=mix(ALPHA,min(.99,ALPHA+.12+.11*bank),plaza)*spread*(1.-.13*compression);
+    }
+    if(relief_pass){
+        vec2 plane=(p+vec2(0.,32.))/vec2(50.,40.);
+        vec2 edge_dist=min(plane,1.-plane);
+        float mask=smoothstep(.0,.055,min(edge_dist.x,edge_dist.y));
+        mask*=1.-smoothstep(.2,.8,abs(wp.y-.10-dot(p,vec2(.014596,-.026497))));
+        vec4 baked_snow=texture(visibility_map,plane);
+        vec2 shadow=baked_snow.rg;
+        float packed_lane=baked_snow.b;
+        float kicked_up=baked_snow.a*(1.-packed_lane);
+        vec4 micro=texture(micro_map,p/2.8);
+        float chalk=(micro.r-.5)*.88+(micro.g-.5)*.43;
+        // The large shadow is the projected silhouette of the tram seen from
+        // both lanterns. Ambient occlusion also works at noon and in shadow.
+        float shade=mask*min(.76,.75*shadow.r+.24*shadow.g*dusk_shadow);
+        // A second larger, rotated scale breaks up the tile repetition.
+        vec4 packed_snow=texture(micro_map,vec2(.8*p.x-.6*p.y,.6*p.x+.8*p.y)/6.7);
+        float wind=(packed_snow.g-.5)*.8+(packed_snow.r-.5)*.6;
+        float mash=smoothstep(.35,.85,.66*packed_snow.b+.34*micro.b);
+        float crust_light=1.07+.45*wind-.105*mash+1.05*chalk;
+        float pushed=.29*kicked_up-.53*packed_lane;
+        crust_light*=1.+pushed;
+        vec3 clean=vec3(.75,.80,.95)*(1.-contact)*(1.-.53*compression);
+        ALBEDO=mix(ALBEDO,clean,.49*mask);
+        float micro_height=.011*chalk+.017*wind-.008*mash+.035*pushed;
+        vec3 dp=dFdx(wp),dq=dFdy(wp);
+        vec3 slope=dFdx(micro_height)*cross(dq,n)+dFdy(micro_height)*cross(n,dp);
+        NORMAL=normalize(NORMAL-mask*(mat3(VIEW_MATRIX)*slope)/max(.000001,length(cross(dp,dq))));
+        float grain_light=clamp(crust_light+.32*(micro.a-.5),.44,1.68);
+        ALBEDO*=mix(vec3(1.),vec3(.945,.965,1.)*grain_light,mask);
+        ALBEDO*=(vec3(1.)-vec3(.96,.88,.76)*shade);
+        if(dusk_shadow>.001 && mask>.001){
+            float spill=display_spill(pavement)*dusk_shadow*mask;
+            EMISSION+=vec3(.275,.118,.032)*spill*grain_light;
+            // Snow is a diffuse receiver, without the directional streak
+            // of a wet stone. Keep the two pools under the double lantern.
+            vec2 lamp=p-vec2(23.4,-7.50);
+            float pool=exp(-.23*dot(lamp,lamp))*(1.-shadow.g);
+            EMISSION+=vec3(.131,.073,.028)*pool*mask*dusk_shadow*grain_light;
+        }
+        ROUGHNESS=clamp(ROUGHNESS+mask*(.3*chalk-.13*micro.b-.13*mash-.23*packed_lane),.38,.99);
     }
     vec3 local=wp-print_center;
     vec2 uv=local.xz/print_span+vec2(.5);

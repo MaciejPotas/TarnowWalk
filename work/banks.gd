@@ -1,0 +1,241 @@
+extends RefCounted
+
+# Coordinates measured in the coach frame. The pavement rises along X and
+# falls across Z. Flower boxes are horizontal, independent of this grade.
+const FRAME=Transform3D(Basis(Vector3(.89879,0,-.43837),Vector3.UP,Vector3(.43837,0,.89879)),Vector3(27.983,0,-18.802))
+const BOX_Z=-1.723
+var details:MeshInstance3D
+var street:MeshInstance3D
+var original:Material
+var absent:Material
+var surface:SurfaceTool
+var rng:=RandomNumberGenerator.new()
+var noise:=FastNoiseLite.new()
+
+func setup(world,flags=null):
+ if is_instance_valid(details):return
+ var env=world.get_node("CityLife").environment
+ if not flags:flags=env.snowfield.flags
+ absent=env.absent
+ street=world.get_node("City/Benches planters and lanterns")
+ original=street.get_surface_override_material(5)
+ rng.seed=653217
+ noise.seed=6517
+ noise.frequency=1.
+ noise.fractal_octaves=3
+ var mesh=ArrayMesh.new()
+ var base=StandardMaterial3D.new()
+ base.vertex_color_use_as_albedo=true
+ base.roughness=.91
+ base.metallic_specular=.22
+ # Use the same live and pre-existing impressions on both sides of the lip.
+ base.next_pass=flags
+ begin(base)
+ windrow()
+ surface.generate_normals()
+ surface.commit(mesh)
+ var trim=StandardMaterial3D.new()
+ trim.vertex_color_use_as_albedo=true
+ trim.albedo_texture=wood_fibre()
+ trim.texture_filter=BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+ trim.roughness=.72
+ trim.metallic_specular=.25
+ # Petals and leaves are thin, folded sheets, visible from both sides.
+ trim.cull_mode=BaseMaterial3D.CULL_DISABLED
+ begin(trim)
+ for x in [-3.5,3.5]:
+  planter(x)
+ surface.commit(mesh)
+ surface=null
+ details=MeshInstance3D.new()
+ details.name="TW_TramSnowbanks"
+ details.mesh=mesh
+ details.transform=FRAME.orthonormalized()
+ details.hide()
+ world.get_node("K63").add_child(details)
+
+func begin(material):
+ surface=SurfaceTool.new()
+ surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+ surface.set_material(material)
+
+func enable(active:bool):
+ if not is_instance_valid(details):return
+ details.visible=active
+ # Only surface 5, the two sets of summer flower heads, is replaced.
+ # The profile controls the leaf surface independently.
+ var current=street.get_surface_override_material(5)
+ if active:
+  if current!=absent:original=current
+  street.set_surface_override_material(5,absent)
+ elif current==absent:
+  street.set_surface_override_material(5,original)
+
+func light(_blue,_dark):
+ # Lit by the actual scene. No animated textures or auxiliary lights.
+ pass
+
+func windrow():
+ # One height field, including the two banks against the timber boxes.
+ # Its skirt ends below the original paving, away from the walking route.
+ const NX=255
+ const NZ=37
+ const PITCH=.090
+ const DEPTH=.075
+ for iz in NZ:
+  var z=-3.63+iz*DEPTH
+  for ix in NX:
+   var x=-15.46+ix*PITCH
+   var p:=Vector3(x,0.,z)
+   var world:=FRAME*p
+   var grade=.082+.014596*world.x-.026497*world.z
+   var broad:=noise.get_noise_2d(x*.93,z*.78)
+   var grit:=noise.get_noise_2d(x*4.7,z*4.1)
+   var width=lerpf(2.42,1.65,smoothstep(3.65,5.67,absf(x)))
+   var edge=z+width+.13*broad+.045*grit
+   var crest=1.-smoothstep(.0,.47+.10*broad,absf(edge+.15))
+   var dist:=Vector2(maxf(0.,absf(absf(x)-3.5)-.893),maxf(0.,absf(z-BOX_Z)-.423)).length()
+   var heap=1.-smoothstep(.0,.50+.13*broad,dist)
+   # The rails beneath the running gear are kept clear. Snow accumulates
+   # only near the two projecting corners where the planter cuts the wind.
+   var front=(1.-smoothstep(.0,.4,absf(z+1.23)))*(1.-smoothstep(3.9,4.7,absf(x)))*smoothstep(2.4,3.2,absf(x))
+   var shape=maxf(.79*crest,maxf(heap,front*.62))
+   var envelope=smoothstep(.0,.65,minf(x+15.46,7.40-x))*smoothstep(-3.63,-3.15,z)*(1.-smoothstep(-1.24,-.93,z))
+   var height=(.124+.039*broad+.017*grit)*shape*envelope-.038
+   p.y=grade+height
+   var shadow=(1.-.70*heap)*(1.-.74*front)
+   var tone=(.61+.08*broad+.12*grit)*shadow
+   surface.set_color(Color(.92*tone,.97*tone,tone))
+   surface.add_vertex(p)
+   if ix>0 and iz>0:
+    var k:=iz*NX+ix
+    for i in [k-NX-1,k-NX,k-1,k-1,k-NX,k]:surface.add_index(i)
+
+# Shared grain map with a solid white strip for non-wood geometry.
+func wood_fibre():
+ var image=Image.create(256,96,false,Image.FORMAT_RGB8)
+ image.fill(Color.WHITE)
+ for y in 72:
+  for x in 256:
+   var u=x/256.
+   var v=y/72.
+   var offset=sin(u*6.283+v*7.)*1.05+noise.get_noise_2d(u*3.,v*9.)
+   var veins=sin(v*93.+offset*1.6)+.45*sin(v*166.+offset)
+   var shade=clampf(.905+.048*veins+.076*noise.get_noise_2d(u*5.,v*37.),.69,1.)
+   image.set_pixel(x,y,Color(shade,shade,shade))
+ image.generate_mipmaps()
+ return ImageTexture.create_from_image(image)
+
+func quad(a:Vector3,b:Vector3,c:Vector3,d:Vector3,colour:Color,normal:Vector3):
+ surface.set_normal(normal.normalized())
+ surface.set_color(colour)
+ surface.set_uv(Vector2(.5,.88))
+ for p in [a,b,c,a,c,d]:surface.add_vertex(p)
+
+func grain_strip(a:Vector3,b:Vector3,normal:Vector3,col:Color,uv:Vector2):
+ var step=Vector3.UP*.025
+ surface.set_color(col)
+ surface.set_normal(normal)
+ for k in [0,1,2,0,2,3]:
+  var up=k>=2
+  var far_end=k==1 or k==2
+  surface.set_uv(uv+Vector2(.64 if far_end else 0.,.052 if up else 0.))
+  surface.add_vertex((b if far_end else a)+(step if up else Vector3.ZERO))
+
+func planter(x):
+ var centre:=Vector3(x,0.,BOX_Z)
+ for normal in [Vector3.FORWARD,Vector3.BACK,Vector3.LEFT,Vector3.RIGHT]:
+  var tangent:Vector3=normal.cross(Vector3.UP)
+  var long_side=normal.z!=0.
+  var span=.871 if long_side else .368
+  var rail=centre+normal*(.440 if long_side else .902)
+  # A recessed footing bridges the 8 cm gap between the level box and
+  # the descending pavement at the west end of the coach.
+  if x<0.:
+   var foot=rail-normal*.057+Vector3.UP*.891
+   var length=tangent*(span-.028)
+   quad(foot-length,foot+length,foot+length+Vector3.UP*.191,foot-length+Vector3.UP*.191,Color(.056,.026,.014),normal)
+  for level in 4:
+   var base=rail+Vector3.UP*(1.076+level*.14)
+   var wood=Color(.302,.143,.078)*rng.randf_range(.91,1.17)
+   var uv=Vector2(rng.randf_range(.02,.34),rng.randf_range(.02,.45))
+   # Joined strips give each board a bevel and a darker lower edge.
+   for j in 4:
+    var origin=base+Vector3.UP*(j*.025)
+    var a=origin-tangent*span
+    var b=origin+tangent*span
+    var col=wood*rng.randf_range(.93,1.08)*(.82+.07*j)
+    grain_strip(a,b,normal,col,uv+Vector2(0.,j*.052))
+   var low=base-normal*.043+Vector3.DOWN*.004
+   quad(low-tangent*span,low+tangent*span,base+tangent*span,base-tangent*span,wood*.38,Vector3.DOWN)
+   for direction in [-1.,1.]:
+    var end=base+tangent*span*direction
+    var back=end-normal*.044
+    var a=end if direction>0 else back
+    var b=back if direction>0 else end
+    quad(a,b,b+Vector3.UP*.10,a+Vector3.UP*.10,wood*.84,tangent*direction)
+   var top=base+Vector3.UP*.1
+   var bevel=Vector3.UP*.008-normal*.022
+   quad(top-tangent*span,top+tangent*span,top+tangent*span+bevel,top-tangent*span+bevel,wood*1.16,normal+Vector3.UP)
+  for side in [-1.,1.]:
+   var foot=rail+tangent*side*(span-.04)+normal*(.016 if long_side else .005)+Vector3.UP*1.059
+   var strip=tangent*(.028 if long_side else .018)
+   quad(foot-strip,foot+strip,foot+strip+Vector3.UP*.54,foot-strip+Vector3.UP*.54,Color(.032,.036,.038),normal)
+   for y in [.07,.21,.35,.49]:
+    var pin=foot+Vector3.UP*y+normal*.005
+    var r=tangent*.009
+    var h=Vector3.UP*.009
+    quad(pin-r-h,pin+r-h,pin+r+h,pin-r+h,Color(.36,.245,.149),normal+.3*Vector3.UP)
+ for i in 10:
+  for j in 4:
+   var dx=(i-4.5)*.167+rng.randf_range(-.034,.034)
+   var dz=(j-1.5)*.173+rng.randf_range(-.039,.039)
+   var h=1.677+.085*(1.-absf(dz)*2.8)+rng.randf_range(-.039,.044)
+   sprig(centre+Vector3(dx,h,dz),rng.randf_range(.75,1.22))
+
+func sprig(p:Vector3,size:float):
+ var phase=rng.randf_range(0.,TAU)
+ var green=Color(.058,.123,.064)*rng.randf_range(.55,1.15)
+ # Crust on the soil below the leaves, with an irregular exposed margin.
+ var centre_snow=Vector3(p.x,1.653+.009*cos(phase),p.z)
+ for j in 5:
+  var angle=phase+j*TAU/5.
+  var mid=Vector3(cos(angle),0.,sin(angle))
+  var side=mid.cross(Vector3.UP)
+  var edge=centre_snow+mid*.096
+  var margin=side*.071
+  var recess=Vector3.DOWN*(.018+.009*sin(angle))
+  var tint=Color(.52,.61,.79)*(.87+.09*sin(angle))
+  quad(centre_snow,edge-margin+recess,edge+mid*.019+recess,edge+margin+recess,tint,Vector3.UP+mid*.23)
+ # Low evergreen needles and curled winter rosettes.
+ for i in 8:
+  var theta=phase+i*2.39996
+  var axis=Vector3(cos(theta),0.,sin(theta))
+  var side=axis.cross(Vector3.UP)
+  var foot=Vector3(p.x,1.627,p.z)
+  var tip=foot+axis*(size*rng.randf_range(.079,.148))+Vector3.UP*(p.y-foot.y+rng.randf_range(-.033,.022))
+  var mid=foot.lerp(tip,.60)
+  var width=side*.032*size
+  var tint=green*rng.randf_range(.63,1.16)
+  quad(foot,mid-width,tip,mid+width,tint,Vector3.UP-axis*.67)
+  if i%3==0:
+   var cap=Vector3.UP*.007
+   quad(mid-width*.74+cap,tip.lerp(mid,.22)-width*.36+cap,tip+cap,mid+width*.77+cap,Color(.64,.74,.92),Vector3.UP-axis*.67)
+ var red=Color(.54,.046,.048).lerp(Color(.91,.18,.17),rng.randf())
+ var centre=p+Vector3.UP*.045
+ var stem=Vector3(p.x,1.615,p.z)
+ for axis in [Vector3.LEFT,Vector3.FORWARD]:
+  var edge=axis*.008
+  quad(stem-edge,stem+edge,centre+edge,centre-edge,green,Vector3.UP.cross(axis))
+ for ring in 2:
+  var radius=.071*size*(1.-.36*ring)
+  for i in 7:
+   var theta=phase+TAU*i/7.+.44*ring
+   var axis=Vector3(cos(theta),0.,sin(theta))
+   var side=axis.cross(Vector3.UP)
+   var mid=centre+axis*(radius*.58)+Vector3.UP*(.009*ring)
+   var end=centre+axis*radius+Vector3.UP*rng.randf_range(.008,.025)
+   var edge=side*radius*.32
+   var col=red*rng.randf_range(.70,1.24)
+   if i%4==0 and ring==0:col=Color(.84,.9,.98)
+   quad(centre-Vector3.UP*.025,mid-edge,end,mid+edge,col,Vector3.UP-axis*.46)

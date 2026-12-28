@@ -45,6 +45,8 @@ var square=preload("res://k63/sobieski.gd").new()
 var study=preload("res://k63/study.gd").new()
 var blue_enabled=true
 var plaza_detail=true
+var refine=true
+var detail=preload("res://k63/sobieski_detail.gd").new()
 var snowfield=preload("res://k63/square_snow.gd").new()
 var plaza=preload("res://k63/plaza.gd").new()
 var quick_dusk=false
@@ -67,6 +69,11 @@ func toggle_stability():
 	stability=not stability
 	print("TW stability ",stability," TAA ",vp.use_taa," mip ",vp.texture_mipmap_bias)
 func _unhandled_key_input(event):
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode==KEY_F9 and city and not get_tree().paused:
+		refine=not refine
+		seasonal(city.settings.values)
+		update_light(0.,city.settings.values,get_viewport().get_camera_3d(),true)
+		get_viewport().set_input_as_handled()
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode==KEY_F5 and city and not get_tree().paused:
 		quick_dusk=not quick_dusk
 		seasonal(city.settings.values)
@@ -158,8 +165,10 @@ func setup(root):
 	square.setup(root.get_parent(),exposed)
 	plaza.setup(root.get_parent(),square.wet,window_mat)
 	snowfield.bind_square(root.get_parent(),square.paving)
+	detail.setup(root.get_parent(),self)
 	make_snow()
 	if "--sobieski" in OS.get_cmdline_user_args():study.run(self)
+	elif "--sobieski-walk" in OS.get_cmdline_user_args():study.launch_walk(self)
 func snow_material(id):
 	for token in ["roof","slate60","tile60","pavement","sidewalk","square60","square setts","setts","cobble","grey flags","square flags","square_plate","paving band","courtpaving","kerb","wa51 curb","park grass","yard grass","park asphalt"]:
 		if id.contains(token) and not id.contains("glaz"):return true
@@ -205,8 +214,10 @@ func seasonal(v):
 	var active=photo.enabled and blue_enabled and plaza_detail and v.season==2
 	plaza.enable(active,v)
 	snowfield.enable(active)
+	detail.enable(refine and photo.enabled and blue_enabled and plaza_detail,v.season==2)
 	square.wet.next_pass=snowfield.rail if active else null
 	window_mat.set_shader_parameter("plaza_detail",active)
+	window_mat.set_shader_parameter("winter_glass",active and refine)
 	coating.set_shader_parameter("cover",.43 if v.weather<2 else .68 if v.weather==2 else .86)
 	exposed.set_shader_parameter("cover",coating.get_shader_parameter("cover"))
 	if v.christmas!=last_christmas:
@@ -254,7 +265,7 @@ func update_light(dt,v,cam,immediate=false):
 		if photo.enabled:
 			top=top.lerp(Color("#527d9f"),.19*(1.-dark)*(1.-cloudy))
 			top=top.lerp(Color("#413943"),.75*cold*dark*cloudy)
-			top=top.lerp(Color("#234675"),blue)
+			top=top.lerp(Color("#21477d" if detail.enabled else "#234675"),blue)
 		sky.sky_top_color=sky.sky_top_color.lerp(top,t);sky.sky_horizon_color=sky.sky_horizon_color.lerp(horizon,t);sky.ground_horizon_color=sky.sky_horizon_color;sky.ground_bottom_color=Color("#68736e").lerp(Color("#182236"),dark)
 		sun.light_energy=lerpf(sun.light_energy,lerpf((.93-cloudy*.46)*(1.-dusk*.35)*(1.025 if photo.enabled else 1.),.12,dark),t)
 		sun.light_color=Color("#fff0d6").lerp(Color("#e4edff"),cold*.60).lerp(Color("#feb484"),dusk*.74).lerp(Color("#acbdd8"),dark)
@@ -277,7 +288,7 @@ func update_light(dt,v,cam,immediate=false):
 			env.glow_hdr_threshold=1.16-.24*dark
 			env.adjustment_saturation=.985
 			if blue>0.:
-				sky.sky_horizon_color=sky.sky_horizon_color.lerp(Color("#969eba" if plaza.enabled else "#a9a8b7"),blue)
+				sky.sky_horizon_color=sky.sky_horizon_color.lerp(Color("#a3abc4" if detail.enabled else ("#969eba" if plaza.enabled else "#a9a8b7")),blue)
 				sky.ground_horizon_color=sky.sky_horizon_color
 				sky.ground_bottom_color=sky.ground_bottom_color.lerp(Color("#566882"),blue)
 				env.ambient_light_color=env.ambient_light_color.lerp(Color("#adc8f4"),blue)
@@ -287,9 +298,10 @@ func update_light(dt,v,cam,immediate=false):
 				sun.light_color=sun.light_color.lerp(Color("#b1caff"),blue)
 				sun.light_energy=lerpf(sun.light_energy,.25,blue)
 				env.glow_hdr_threshold=lerpf(env.glow_hdr_threshold,.87,blue)
-				env.adjustment_saturation=lerpf(.985,1.04,blue)
+				env.adjustment_saturation=lerpf(.985,1.075 if detail.enabled else 1.04,blue)
 	square.light(dark,v.quality,blue if plaza.enabled else 0.)
 	plaza.light(blue,dark)
+	detail.light(self,blue,dark,v.quality)
 	window_mat.set_shader_parameter("blue_hour",blue)
 	window_mat.set_shader_parameter("darkness",dark);window_mat.set_shader_parameter("schedule",elapsed*.005)
 	flake_mat.set_shader_parameter("darkness",dark)
@@ -302,6 +314,8 @@ func update_light(dt,v,cam,immediate=false):
 		for l in lamps:
 			l.visible=dark>.001
 			l.light_energy=(1.68 if l.position.distance_to(Vector3(-630,-10,340))<43. else 3.12)*smoothstep(0.,1.,dark)
+			if detail.enabled and l.global_position.distance_to(Vector3(23.4,4.,-7.5))<1.6:
+				l.light_energy*=1.+.45*blue
 		if blue>0.:
 			for rec in lamp_mist.pool:
 				var lamp=rec[0]

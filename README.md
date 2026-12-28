@@ -4,7 +4,7 @@
 
 ## Budowanie
 
-Wymagany Linux, Bash, Python 3.11+, NumPy, Pillow, fonty Liberation i Godot 4.8 dostępny jako godot. Rozpakuj wydanie Windows WIP63h Photo01 do win. Z katalogu głównego uruchom kolejno
+Wymagany Linux, Bash, g++ z obsługą C++17, Python 3.11+, NumPy, Pillow, fonty Liberation i Godot 4.8 dostępny jako godot. Rozpakuj wydanie Windows WIP63h Photo01 do win. Z katalogu głównego uruchom kolejno
 
 ```bash
 python work/recover.py win/TarnowWalk.pck base.pck
@@ -94,3 +94,28 @@ Kontrole w Godot 4.8 na Linuksie obejmują test.sh i skrypty uruchamiane przez b
 Zimowy zmierzch ma własną panoramę chmur. Generator w work/twilight.py przygotowuje ją podczas budowania PCK. Tryb z automatycznym upływem czasu zachowuje panoramę pogody. W stałym kadrze przy ustawieniu okien na 65% świeci 11 z 12 witryn oraz 17 z 34 okien na piętrach. Na średniej i wysokiej jakości cztery światła przy pałacu rozjaśniają chodnik, gdy świecą odpowiadające im witryny. Gasną poza placem.
 
 W wydaniu WIP63p przeszło 614 kontroli w dziewięciu skryptach. Wliczono testy poszczególnych wierzchołków szyb i punktów na trasie. Po wypakowaniu PCK udało się odtworzyć bazę i zbudować ponownie identyczny pakiet.
+
+## WIP63q - plac Sobieskiego z poziomu spaceru
+
+Po rozpakowaniu wersji Windows uruchom `Spacer-Sobieski.bat`. Gracz staje przy tramwaju, w pozycji używanej do porównań. Skrót włącza zimowy zmierzch i wysoki poziom efektów otoczenia bez zmiany zapisanych ustawień. F5 przywraca pogodę i jakość z menu. W trybie fotograficznym F9 przełącza zmiany z WIP63q. F6 przełącza cały profil fotograficzny.
+
+`Porownaj-Sobieski.bat` prosi o okno 1920 x 1080 i uruchamia porównanie w wysokiej jakości. Ujęcia 01-WIP63p.png i 02-WIP63q.png powstają w jednej sesji, z wyłączonymi i włączonymi zmianami na placu, przy tej samej kamerze. Pierwsze ujęcie przybliża poprzedni wygląd. W folderze screenshots/Sobieski_... gra zapisuje również Porownanie.html i Render.json z nazwą aktywnej karty, sterownikiem, rozmiarem okna, skalą obrazu i stanem efektów. Dane pozostają na komputerze.
+
+- Fasady pałacu i Targowej 1 mają przestrzenne profile, gzymsy i ościeża. Łuki, stolarka i wejścia pod balkonem korzystają z nowych siatek. Szyby odbijają latarnię zależnie od kierunku patrzenia. Światło witryn na śniegu reaguje na włączanie wnętrz.
+- Tramwaj dostał podparcie toru na spadku placu, oprawy szyb, okucia i detale podwozia. Szkło uwzględnia położenie lamp i obserwatora. Zaspy przy skrzyniach mają własną geometrię. Warstwa wydeptanego śniegu zachowuje odciski gracza.
+- `work/bake.py` kompiluje `work/occlusion.cpp` na czas budowy i czyta trójkąty z katalogu dump z wcześniejszego kroku. Na podłożu próbkuje 96 kierunków nieba i 32 pozycje na obu kloszach łącznie. Na elewacjach mierzy przesłonięcie światła w 24 kierunkach. Mapy obejmują stałe elementy bazowej sceny. Są wczytywane przy pierwszym użyciu zimowego profilu. Ruchome obiekty i nowo dodane detale korzystają z oświetlenia czasu rzeczywistego.
+- W wysokiej jakości Forward+ włączone są także miękkie cienie kierunkowe i redukcja pasm kolorów. Na wydajność wpływają też SSIL i SSR. Przy porównywaniu kart sprawdź nazwę adaptera i aktywne efekty w Render.json.
+
+Kontrole wersji na Linuksie po zbudowaniu test.pck
+
+```bash
+export CLIP_TEST_DIR="$(mktemp -d)"
+for t in sobieski plac_windows plac_snow recording photographic_profile winter route20 mipmaps stairs20
+do
+  bash run.sh "$t" || exit 1
+done
+godot --headless --fixed-fps 60 --main-pack test.pck --script "$PWD/work/tests/sobieski_walk.gd" -- --sobieski-walk
+godot --headless --fixed-fps 60 --main-pack test.pck -- --sobieski --sobieski-high
+```
+
+W Godot 4.8 w trybie bez wyświetlania obrazu przeszło 646 kontroli w 10 skryptach, w tym kontrole wierzchołków szyb, trasy i powrotu do wcześniejszych ustawień. Dodatkowo sprawdzono cykl obu ujęć. Podgląd programowy EGL przybliża światło i materiały. Ostatecznej jakości na Windows i płynności na konkretnym GPU nie da się ustalić z tych testów.

@@ -1,0 +1,260 @@
+extends RefCounted
+
+# Local axes of City/Pałac Sanguszków D658 and City/Targowa 1 DC6D.
+# Positive depth goes out towards the square. The two closed bays under
+# the central balcony already have solid photo panels at depth -.235.
+const PALACE=Transform3D(Basis(Vector3(.908136,0,-.418674),Vector3.UP,Vector3(-.418674,0,-.908136)),Vector3(-.5,0,6.17))
+const TARGOWA=Transform3D(Basis(Vector3(.903669,0,-.428232),Vector3.UP,Vector3(-.428232,0,-.903669)),Vector3(34,0,-9.760))
+const PALE=Color(.81,.84,.93)
+const STONE=Color(.57,.60,.69)
+const SHADOW=Color(.24,.25,.29)
+const OAK=Color(.057,.041,.035)
+const BRASS=Color(.49,.29,.12)
+const IRON=Color(.027,.031,.039)
+const SHOP_BAYS=[[6.239,.539,1.042,3.267],[9.302,.510,1.101,3.306],[12.421,.539,1.022,3.267],[24.842,.539,1.042,3.227],[28.189,.539,.962,3.147],[31.308,.624,.923,3.127]]
+const PILLARS=[[3.658,5.700],[6.778,8.792],[9.812,11.882],[12.96,14.293],[16.221,17.384],[19.596,20.702],[22.857,24.303],[25.381,27.65],[28.728,30.684],[31.932,34.286]]
+var detail:MeshInstance3D
+var batch:SurfaceTool
+var basis=PALACE
+var glow:StandardMaterial3D
+
+func setup(world):
+ if is_instance_valid(detail):return
+ var mesh=ArrayMesh.new()
+ var masonry=finish(.83,.0)
+ # One tile of fine mineral mottling, shared by both facades.
+ var noise=FastNoiseLite.new()
+ noise.seed=658
+ noise.frequency=.041
+ noise.fractal_octaves=5
+ noise.fractal_gain=.61
+ var stone=noise.get_seamless_image(192,192)
+ var grain=stone.get_data()
+ for i in grain.size():grain[i]=116+int(grain[i]*.286)
+ stone.set_data(192,192,false,Image.FORMAT_L8,grain)
+ stone.convert(Image.FORMAT_RGB8)
+ stone.generate_mipmaps()
+ masonry.albedo_texture=ImageTexture.create_from_image(stone)
+ masonry.texture_filter=BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+ begin(masonry)
+ facade()
+ basis=TARGOWA
+ targowa()
+ batch.commit(mesh)
+ basis=PALACE
+ begin(finish(.47,.21))
+ joinery()
+ # Both 12-sided street bins taper from 23 to 16 cm. Rims, stand-offs
+ # and vertical iron ribs share the metal draw call with the door fittings.
+ for foot in [Vector3(15.194,.565,-9.937),Vector3(17.162,.483,-5.751)]:
+  for i in 12:
+   var angle=i*TAU/12.
+   var out=Vector3(cos(angle),0,sin(angle))
+   basis=Transform3D(Basis(out.cross(Vector3.UP),Vector3.UP,out),foot)
+   var bottom=Vector3(.013,.032,.178)
+   var top=Vector3(.013,.725,.248)
+   var left=Vector3.LEFT*.026
+   quad(bottom+left,bottom,top,top+left,Color(.148,.151,.158))
+   quad(bottom,bottom-out*.032,top-out*.032,top,IRON)
+   quad(bottom+left-out*.032,bottom+left,top+left,top+left-out*.032,IRON)
+   var mid=angle+TAU/24.
+   out=Vector3(cos(mid),0,sin(mid))
+   basis=Transform3D(Basis(out.cross(Vector3.UP),Vector3.UP,out),foot)
+   tile(.0,.051,.097,.067,.135,.173,.005,IRON)
+   tile(.0,.702,.129,.054,.209,.239,.006,Color(.117,.128,.145))
+ basis=PALACE
+ batch.commit(mesh)
+ glow=finish(.32,.08)
+ glow.emission_enabled=true
+ glow.emission=Color("#ffb05f")
+ glow.emission_energy_multiplier=0.
+ begin(glow)
+ # Recessed transom reflecting the light from the central passage.
+ tile(18.49,2.351,.912,.034,-.163,-.144,.006,BRASS)
+ tile(18.49,1.658,.042,1.258,-.167,-.147,.007,BRASS)
+ tile(15.255,1.825,.41,.026,-.112,-.091,.005,BRASS)
+ tile(15.255,1.571,.343,.193,-.126,-.107,.018,BRASS)
+ batch.commit(mesh)
+ batch=null
+ detail=MeshInstance3D.new()
+ detail.name="TW_Sobieski_Stonework"
+ detail.mesh=mesh
+ detail.hide()
+ world.get_node("K63").add_child(detail)
+
+func enable(active:bool):
+ if detail:detail.visible=active
+
+func light(blue,dark):
+ if glow:glow.emission_energy_multiplier=.86*blue+.27*dark
+
+func finish(rough,metal):
+ var m=StandardMaterial3D.new()
+ m.vertex_color_use_as_albedo=true
+ m.roughness=rough
+ m.metallic=metal
+ return m
+
+func begin(m):
+ batch=SurfaceTool.new()
+ batch.begin(Mesh.PRIMITIVE_TRIANGLES)
+ batch.set_material(m)
+
+# Winding is reversed by the mirrored local-to-world basis.
+func quad(a:Vector3,b:Vector3,c:Vector3,d:Vector3,tint:Color):
+ var normal=(b-a).cross(c-a).normalized()
+ batch.set_normal(basis.basis*normal)
+ batch.set_color(tint)
+ for p in [a,b,c,a,c,d]:
+  batch.set_uv(Vector2(p.x+p.z,p.y+p.z)*.59)
+  batch.add_vertex(basis*p)
+
+# Each tongue keys into the underlying stone. Its four bevels are actual
+# surfaces, so the profile remains visible at grazing angles from the road.
+func tile(x,y,w,h,back,z,bevel,tint):
+ var a=Vector3(x-w*.5,y-h*.5,back)
+ var b=Vector3(x+w*.5,y-h*.5,back)
+ var c=Vector3(x+w*.5,y+h*.5,back)
+ var d=Vector3(x-w*.5,y+h*.5,back)
+ var l=Vector3(a.x+bevel,a.y+bevel,z)
+ var r=Vector3(b.x-bevel,b.y+bevel,z)
+ var t=Vector3(c.x-bevel,c.y-bevel,z)
+ var u=Vector3(d.x+bevel,d.y-bevel,z)
+ quad(l,r,t,u,tint)
+ quad(a,b,r,l,tint*.47)
+ quad(b,c,t,r,tint*.85)
+ quad(c,d,u,t,tint*1.13)
+ quad(d,a,l,u,tint*.85)
+
+func facade():
+ # Granite skirt and rustic courses. Stop precisely at the imported cuts.
+ # This also hides baked pedestrians in the old photographic plinth.
+ for limits in PILLARS:
+  var left=limits[0]
+  var right=limits[1]
+  var x=(left+right)*.5
+  var w=right-left
+  var central=abs(x-18.49)<5.4
+  var front=.153 if central else .092
+  tile(x,.542,w,.75,.029,front+.014,.021,STONE*.53)
+  tile(x,.914,w,.070,.050,front+.036,.013,PALE*.75)
+  for j in 5:
+   var variation=.89+.15*abs(sin(x*5.36+j*3.79))
+   var tone=STONE*.60 if not central else PALE*.88
+   tile(x,1.100+j*.332,w,.326,.043,front,.019,tone*variation)
+  if not central:
+   for j in 4:
+    tile(x,2.76+j*.332,w,.326,.039,front,.018,STONE*.56)
+  else:
+   tile(x,2.538,w+.055,.087,.085,front+.029,.013,PALE*.98)
+ for b in SHOP_BAYS:
+  var x=b[0]
+  var w=b[1]*2.
+  tile(x,(b[2]+.16)*.5,w,b[2]-.16,.026,.098,.018,STONE*.48)
+  tile(x,b[2]-.052,w+.015,.091,.022,.148,.014,PALE*.82)
+  tile(x,b[3]+.025,w+.15,.085,.011,.142,.017,STONE)
+  var split=3.590
+  tile(x,(b[3]+split)*.5,w,split-b[3]-.006,.034,.092,.012,STONE*.50)
+  tile(x,3.756,w,.326,.034,.092,.012,STONE*.57)
+ tile(21.779,.538,2.15,.75,.028,.158,.019,STONE*.51)
+ tile(21.779,.886,2.16,.071,.061,.188,.012,PALE*.77)
+ for p in [[15.257,.967,2.579],[18.49,1.104,2.565],[21.779,1.078,2.588]]:
+  surround(p[0],p[1],p[2])
+ # Rolled bands below existing snow caps. The middle moulding stops
+ # short of the capitals rather than running across the pilasters.
+ tile(19.,4.196,37.98,.088,.084,.173,.013,STONE)
+ for limits in [[.08,13.19],[23.87,37.9]]:
+  var x=(limits[0]+limits[1])*.5
+  var w=limits[1]-limits[0]
+  tile(x,8.535,w,.113,.025,.166,.021,PALE*.77)
+  tile(x,8.39,w,.065,.019,.106,.011,STONE)
+  tile(x,12.33,w,.133,.067,.201,.015,PALE*.92)
+  for j in 34:
+   tile(limits[0]+(j+.5)*w/34.,12.20,.156,.132,.032,.126,.012,STONE)
+ tile(18.533,12.823,10.64,.125,.339,.447,.016,STONE)
+ for j in 33:
+  tile(13.292+j*.327,12.906,.154,.080,.365,.442,.010,PALE*.9)
+ for x in [2.412,6.202,9.303,12.256,15.259,18.409,21.757,24.858,28.057,31.306,35.490]:
+  var half_width=.787 if x in [2.412,18.409,35.490] else .738
+  for levels in [[5.148,7.602],[9.237,11.236]]:
+   var sill=levels[0]
+   var crown=levels[1]
+   var height=crown-sill-.248
+   tile(x,sill-.067,half_width*2.,.087,.13,.212,.013,PALE*.93)
+   tile(x,crown-.068,half_width*2.,.09,.12,.193,.013,PALE*.85)
+   var pediment=abs(x-18.41)<3.5 and sill<7.
+   if not pediment:tile(x,crown+.04,.205,.226,.138,.212,.036,PALE*.86)
+   for side in [-1,1]:
+    tile(x+side*(half_width-.073),sill+height*.5,.076,height,.09,.151,.018,STONE*.85)
+
+func surround(x,r,spring):
+ # Radial joints follow the spring points of the three stone arches.
+ for j in 15:
+  var a=PI*(j+.023)/15.
+  var b=PI*(j+.977)/15.
+  var depth=.211 if j==7 else .168+.008*cos(j*2.7)
+  var outer=r+(.417 if j==7 else .304)
+  var p=Vector3(x,spring,0.)
+  var u=Vector3(cos(a),sin(a),0.)
+  var v=Vector3(cos(b),sin(b),0.)
+  var back=Vector3.BACK*.060
+  var front=Vector3.BACK*depth
+  var A=p+u*r+front
+  var B=p+u*outer+front
+  var C=p+v*outer+front
+  var D=p+v*r+front
+  var tone=PALE*(.78+.12*cos(j*2.7))
+  quad(A,B,C,D,tone)
+  quad(A,D,p+v*r+back,p+u*r+back,SHADOW)
+  quad(B,A,p+u*r+back,p+u*outer+back,STONE)
+  quad(C,B,p+u*outer+back,p+v*outer+back,STONE)
+  quad(D,C,p+v*outer+back,p+v*r+back,STONE)
+
+func targowa():
+ tile(8.792,16.267,17.572,.105,.056,.179,.014,PALE)
+ tile(8.792,16.045,17.572,.076,.085,.162,.015,STONE)
+ for x in [1.811,4.537,7.350,10.322,13.153,15.808]:
+  for y in [7.082,12.197]:
+   tile(x,y-.054,2.022,.075,.132,.238,.012,PALE)
+   for side in [-1.,1.]:
+    tile(x+.938*side,y+1.609,.107,3.213,.069,.17,.020,STONE)
+   tile(x,y+3.291,2.048,.082,.077,.20,.016,PALE*.91)
+  for side in [-1.,1.]:
+   tile(x+side*.949,11.31,.084,1.19,.020,.110,.011,STONE)
+
+func joinery():
+ # Keep the existing in-room parallax. Only the thin wooden stiles,
+ # transom and brass bead stand forward of these panes at depth -.213.
+ for b in SHOP_BAYS:
+  var height=b[3]-b[2]
+  var x=b[0]
+  tile(x,b[2]+height*.687,b[1]*2.,.041,-.21,-.135,.006,OAK)
+  tile(x,b[2]+height*.5,.033,height,-.209,-.146,.006,OAK)
+  tile(x,b[2]+height*.687+.028,b[1]*2.,.012,-.19,-.138,.004,BRASS)
+ # Solid double door with arched transom and a pair of glazed leaves.
+ var x=18.49
+ tile(x,1.416,2.129,2.218,-.233,-.222,.008,Color(.039,.042,.053))
+ tile(x,1.482,1.134,2.316,-.219,-.206,.020,IRON)
+ tile(x,2.954,1.134,.745,-.225,-.204,.023,IRON)
+ tile(x,2.947,.894,.566,-.203,-.175,.024,Color(.044,.056,.069))
+ tile(x,3.319,1.125,.069,-.195,-.148,.015,OAK)
+ tile(x,2.381,1.134,.115,-.207,-.153,.016,OAK)
+ tile(x,2.603,1.134,.060,-.204,-.149,.012,OAK)
+ for side in [-1.,1.]:
+  tile(x+side*.525,1.812,.102,3.018,-.209,-.139,.014,OAK)
+  tile(x+side*.265,1.647,.390,1.221,-.205,-.178,.015,Color(.046,.070,.092))
+  tile(x+side*.256,.997,.478,.094,-.199,-.142,.011,OAK)
+  tile(x+side*.263,.674,.412,.493,-.198,-.160,.031,OAK)
+  tile(x+side*.263,.674,.307,.353,-.159,-.148,.015,IRON)
+  tile(x+side*.081,1.283,.027,.265,-.178,-.107,.008,BRASS)
+ tile(x,1.353,.083,2.032,-.194,-.155,.017,OAK)
+ # The adjacent machine remains in its existing recessed opening.
+ tile(15.255,1.422,1.886,2.187,-.233,-.222,.008,Color(.051,.057,.074))
+ tile(15.255,1.393,.706,1.705,-.217,-.187,.023,IRON)
+ tile(15.255,1.524,.598,1.151,-.189,-.144,.023,Color(.12,.040,.032))
+ tile(15.255,1.576,.395,.306,-.146,-.125,.017,Color(.051,.082,.110))
+ tile(15.255,1.274,.432,.183,-.143,-.088,.022,IRON)
+ tile(15.255,1.077,.324,.055,-.142,-.111,.010,IRON)
+ tile(15.255,2.362,.708,.111,-.202,-.154,.019,OAK)
+ tile(15.255,2.837,.708,.819,-.216,-.181,.026,IRON)
+ tile(15.255,2.837,.593,.632,-.18,-.147,.021,Color(.085,.108,.13))
