@@ -33,6 +33,7 @@ func run():
   coach.enable(true)
  frame=coach.detail.global_transform
  check_rivets(coach)
+ check_lighting(coach)
  space=current_scene.get_viewport().world_3d.direct_space_state
  for i in 2:await physics_frame
  check(coach.furniture.mesh==coach.furniture_after and coach.barriers.shape==coach.collision_after,"Detailed mesh and collision selected together")
@@ -71,12 +72,62 @@ func run():
  body.queue_free()
  coach.enable(false)
  for i in 2:await physics_frame
+ check(not coach.detail.visible and coach.cafe.mesh==coach.cafe_before and coach.tram.mesh==coach.imported,"Comparison restores original glass, tables and luminaires")
  check(coach.furniture.mesh==coach.furniture_before and coach.barriers.shape==coach.collision_before,"Original resources restored")
  check(height(-3.302,-1.72)>1.58 and height(-1.70,-1.72)<1.1,"No duplicate collision after switching back")
  coach.enable(true)
  for i in 2:await physics_frame
+ check(coach.detail.visible and coach.cafe.mesh==coach.cafe_after and coach.tram.mesh==coach.rebuilt,"Detailed fittings reappear with their glazing")
  check(height(-3.302,-1.72)<1.30 and height(-1.70,-1.72)>1.58,"Reopening the detail profile restores access")
  quit(1 if fails else 0)
+
+func check_lighting(coach):
+ var data=coach.detail.mesh.surface_get_arrays(0)
+ var vertices:PackedVector3Array=data[Mesh.ARRAY_VERTEX]
+ var colours:PackedColorArray=data[Mesh.ARRAY_COLOR]
+ var plates=[false,false]
+ var arms=[false,false]
+ var bulbs=[0,0]
+ var opals=[false,false,false,false]
+ var rims=[false,false,false,false]
+ for i in vertices.size():
+  var p=vertices[i]
+  var alpha=colours[i].a
+  var brass=absf(alpha-coach.SPUN.a)<.006
+  if absf(p.x)<.09 and p.y>3.04 and p.y<3.27:
+   var s=int(p.z>0.)
+   var depth=absf(p.z)
+   # Backplate touches the .9525 m inner face of the existing
+   # fluting, and the short arm ends below the frosted glass.
+   if brass and depth>.953 and depth<.962:plates[s]=true
+   if absf(alpha-coach.MILK.a)<.006 and absf(depth-.811)<.064:bulbs[s]+=1
+  if absf(p.z)>.22 or p.y<3.36 or p.y>3.47:continue
+  var lamp=roundi((p.x+2.49)/1.66)
+  if lamp<0 or lamp>3:continue
+  var radius=Vector2(p.x-(-2.49+1.66*lamp),p.z).length()
+  if alpha>.99 and absf(p.y-3.368)<.002 and radius<.002:opals[lamp]=true
+  if brass and radius>.21 and radius<.216 and absf(p.y-3.427)<.002:rims[lamp]=true
+ # Require a triangle spanning the gap. Separate discs near the two
+ # endpoints should not be enough to pass this check.
+ var ids:PackedInt32Array=data[Mesh.ARRAY_INDEX]
+ for i in range(0,ids.size(),3):
+  if absf(colours[ids[i]].a-coach.SPUN.a)>.006:continue
+  var lo=1.
+  var hi=0.
+  for j in 3:
+   var p=vertices[ids[i+j]]
+   if absf(p.x)>.015 or p.y<3.054 or p.y>3.126:continue
+   lo=minf(lo,absf(p.z))
+   hi=maxf(hi,absf(p.z))
+  if lo<.823 and hi>.934:arms[int(vertices[ids[i]].z>0.)]=true
+ check(plates.all(func(b):return b) and arms.all(func(b):return b),"Both reading lamps seated at fluted piers")
+ check(bulbs[0]>=80 and bulbs[1]>=80,"Both reading diffusers stay behind the panes")
+ check(opals.all(func(b):return b) and rims.all(func(b):return b),"Four shallow opals with rolled brass rims in the existing batch")
+ var glazing=coach.tram.get_active_material(4)
+ coach.light(0.,0.)
+ check(glazing.get_shader_parameter("evening")==0. and coach.trims.get_shader_parameter("evening")==0. and coach.shades.get_shader_parameter("evening")==0.,"Glass, opals and shades follow daylight")
+ coach.light(1.,0.)
+ check(glazing.get_shader_parameter("evening")==1. and coach.trims.get_shader_parameter("evening")==1. and coach.shades.get_shader_parameter("evening")==1.,"Glass, opals and shades follow blue hour")
 
 # In the two oblique views 39 and 114 the camera sees the outside
 # edge of a brass head with the sky or pavement directly behind it.

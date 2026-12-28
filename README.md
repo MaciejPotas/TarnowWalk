@@ -2,6 +2,10 @@
 
 Źródła nakładki do gry Tarnów Walk. Gałąź robocza to `tarnow-walk/winter`. Zmiany obejmują rekonstrukcję Krakowskiej, materiały, pogodę, oświetlenie i dodatki do animowanych modeli. Bazowa scena, modele i animacje wymagają osobnego pakietu gry. To nie jest samodzielny projekt edytora Godot.
 
+## Plac Sobieskiego - WIP64x
+
+Kadry 140-142 to dodatkowe kamery techniczne nad pałacem do kontroli obróbek kominów i śniegu na dachu. Ujęcia 143-145 pokazują śnieg na placu, 146 i 147 uchwyty pod telefonami w witrynie. W tramwaju zachowano numer, godło, wejście i układ okien. Lampki na słupkach są interpretacją wystroju. Kolor nieba, śnieg na placu oraz odbicie światła na mokrych płytach można porównać w 01, 08 i 22.
+
 ## Plac Sobieskiego - WIP64w
 
 Kadry 135 i 136 pokazują przedsionek banku po obu stronach słupka. Kadry 137-139 służą do kontroli bocznych ścian schodów i styku kamienia z chodnikiem. W 65 i 66 widać spód pokrywy śniegu na parapecie, a w 39 i 114 mocowania na krawędzi tramwaju. Ujęcia 29, 47, 48 oraz spacer wzdłuż Batorego obejmują stoliki i lampy w restauracji.
@@ -48,7 +52,7 @@ WIP64c dodaje drugą trasę przez schody do banku w pliku Hotel-Sobieski.bat.
 
 W Windows uruchom `Spacer-Sobieski.bat`. F5 przywraca ustawienia pogody, F6 przełącza profil fotograficzny, F7 zapisuje AVI, F8 zmienia stabilizację obrazu, F9 przełącza zestaw detali. `Porownaj-Sobieski.bat` porównuje dwa tryby tego samego pakietu. Prawdziwe porównanie rewizji wymaga dwóch różnych PCK.
 
-`Widoki-Sobieski.bat` zapisuje 139 ujęć w WIP64w (134 w WIP64v, 125 w WIP64u, 116 w WIP64t, 105 w WIP64s, 93 w WIP64r, 87 w WIP64q, 73 w WIP64p, 70 w WIP64o, 60 w WIP64n, 53 w WIP64l i WIP64m), w tym ujęcie 22 z aktywnym opadem. `Trasa-Sobieski.bat` zapisuje 19 próbek spaceru gracza, a `Pomiar-Sobieski.bat` mierzy czas klatek bez zapisu PNG. `Stabilnosc-Sobieski.bat` od WIP63y wykonuje dwa pomiary 1920 x 1080 z tymi samymi poleceniami ruchu. Pierwszy bez stabilizacji, drugi z ustawieniami F8. Przed porównaniem sprawdź nazwę adaptera i tryb renderowania w obu plikach benchmark.json. Wyniki pozostają w oddzielnych katalogach w screenshots. W razie ograniczeń eksportowanego EXE uruchom odpowiedni skrypt w standardowym Godocie za pomocą `--main-pack` według opisu w NEXT_ACTION.md. Starsze rozdziały poniżej dotyczą historii projektu.
+`Widoki-Sobieski.bat` zapisuje 147 ujęć w WIP64x (139 w WIP64w, 134 w WIP64v, 125 w WIP64u, 116 w WIP64t, 105 w WIP64s, 93 w WIP64r, 87 w WIP64q, 73 w WIP64p, 70 w WIP64o, 60 w WIP64n, 53 w WIP64l i WIP64m), w tym ujęcie 22 z aktywnym opadem. `Trasa-Sobieski.bat` zapisuje 19 próbek spaceru gracza, a `Pomiar-Sobieski.bat` mierzy czas klatek bez zapisu PNG. `Stabilnosc-Sobieski.bat` od WIP63y wykonuje dwa pomiary 1920 x 1080 z tymi samymi poleceniami ruchu. Pierwszy bez stabilizacji, drugi z ustawieniami F8. Przed porównaniem sprawdź nazwę adaptera i tryb renderowania w obu plikach benchmark.json. Wyniki pozostają w oddzielnych katalogach w screenshots. W razie ograniczeń eksportowanego EXE uruchom odpowiedni skrypt w standardowym Godocie za pomocą `--main-pack` według opisu w NEXT_ACTION.md. Starsze rozdziały poniżej dotyczą historii projektu.
 
 ## Budowanie
 

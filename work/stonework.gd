@@ -380,7 +380,83 @@ func palace_course(x,z,w,d,lo,hi,tint):
  quad(e,c,c+r,e+r,tint)
  quad(a+r,b+r,b,a,tint*.55)
 
+# The eastern end stack crosses the ridge, the last stack stands on
+# the rear wing. These are local planes from the D658/7 tile survey,
+# checked against the actual triangle mesh in plac_ornament.gd.
+static func stack_bed(x:float,z:float)->float:
+ if z>=-8.929+.02115*(x-.04):return 12.205+.01473*x-.641*z
+ if x<7.35:return 23.549-.012*x+.6295*z
+ return 25.308-.01692*x+.82591*z
+
+# Tuck a single continuous zinc apron into the roof. The lower edge
+# used to end 28 mm away from each corner, with no side returns.
+# Pairs of (outset, height above tiles) follow the kick-out, upstand,
+# counterflashing and narrow top fold back into the rendered chimney.
+const FOLD=[[.172,-.016,.45],[.164,.036,.75],[.043,.051,.98],
+ [.026,.072,.85],[.026,.218,.76],[.044,.225,.48],[.043,.252,.92],[-.008,.26,1.08]]
+
+func stack_flashing(spec:Array):
+ var corners=[Vector2(-1,1),Vector2(1,1),Vector2(1,-1),Vector2(-1,-1)]
+ var zinc=Color(.329,.347,.382)
+ for j in 4:
+  var left=corners[j]
+  var right=corners[(j+1)%4]
+  var cuts=ceili((spec[2] if j%2==0 else spec[3])/.107)
+  var prev=[]
+  for i in range(cuts+1):
+   var u=left.lerp(right,float(i)/cuts)
+   var row=[]
+   for fold in FOLD:
+    var x:float=spec[0]+u.x*(spec[2]*.5+fold[0])
+    var z:float=spec[1]+u.y*(spec[3]*.5+fold[0])
+    row.append(Vector3(x,stack_bed(x,z)+fold[1],z))
+   if i>0:
+    for k in range(1,row.size()):
+     var grain=.956+.044*cos(spec[0]*2.1+j+i*1.3)
+     quad(prev[k-1],row[k-1],row[k],prev[k],zinc*FOLD[k][2]*grain)
+   prev=row
+
+# Lime render catches soot under the cap, and water stains on the
+# short part above the zinc. Use the same stone texture and draw call.
+func stack_shaft(spec:Array,base:float,top:float,lime:Color,field:FastNoiseLite):
+ var x:float=spec[0]
+ var z:float=spec[1]
+ var w:float=spec[2]*.5
+ var d:float=spec[3]*.5
+ var corners=[Vector3(x-w,0.,z+d),Vector3(x+w,0.,z+d),Vector3(x+w,0.,z-d),Vector3(x-w,0.,z-d)]
+ for j in 4:
+  var left:Vector3=corners[j]
+  var right:Vector3=corners[(j+1)%4]
+  var normal=(right-left).cross(Vector3.UP).normalized()
+  var cuts=ceili(left.distance_to(right)/.126)
+  var previous=[]
+  for i in range(cuts+1):
+   var p=left.lerp(right,float(i)/cuts)
+   var low=stack_bed(p.x,p.z)+.247
+   var row=[]
+   for t in [-1.,.0,.07,.29,.71,.89,.97,1.]:
+    p.y=base if t<0. else lerpf(low,top,t)
+    var stain=field.get_noise_2d((p.x+p.z)*3.47,p.y*.73)
+    var mineral=field.get_noise_2d((p.x-p.z)*4.84,p.y*5.19)
+    var wear=.963+.126*stain+.077*mineral
+    var soot=1.-.33*smoothstep(top-.19,top,p.y+.061*stain)
+    var damp=.66+.34*smoothstep(.0,.11,p.y-low+.041*stain)
+    row.append([p,lime*wear*soot*damp])
+   if i>0:
+    for k in range(1,row.size()):
+     batch.set_normal(basis.basis*normal)
+     for v in [previous[k-1],row[k-1],row[k],previous[k-1],row[k],previous[k]]:
+      batch.set_color(v[1])
+      batch.set_uv(Vector2(v[0].x+v[0].z,v[0].y)*.73)
+      batch.add_vertex(basis*v[0])
+   previous=row
+ quad(corners[3]+Vector3.UP*base,corners[2]+Vector3.UP*base,corners[1]+Vector3.UP*base,corners[0]+Vector3.UP*base,lime*.55)
+
 func palace_stacks():
+ var field=FastNoiseLite.new()
+ field.seed=658
+ field.frequency=1.
+ field.fractal_octaves=3
  for spec in STACKS:
   var x=spec[0]
   var z=spec[1]
@@ -390,7 +466,7 @@ func palace_stacks():
   var lime=Color(.91,.869,.79)*spec[5]
   var slope=12.205+.01473*x-.641*z
   # Carry the shaft below the lowest tile even on the courtyard side.
-  palace_course(x,z,w,d,minf(slope-.69,16.56),y-.164,lime)
+  stack_shaft(spec,minf(slope-.69,16.56),y-.164,lime,field)
   palace_course(x,z,w+.012,d+.012,y-.168,y-.061,lime*.71)
   palace_course(x,z,w+.087,d+.087,y-.065,y-.024,STONE*.57)
  # Back the three thin photographic finials at the actual mesh peaks.
@@ -443,14 +519,7 @@ func palace_coping():
   var d=spec[3]
   var y=spec[4]
   palace_course(x,z,w+.124,d+.124,y-.032,y,zinc*.69)
-  if z< -8.:continue
-  # Apron follows the measured slope at the foot of the plaster.
-  var a=Vector3(x-w*.5-.088,0.,z+d*.5+.145)
-  a.y=12.261+.01473*a.x-.641*a.z
-  var across=Vector3(w+.176,.01473*(w+.176),0.)
-  var up=Vector3(0.,.641*(d+.225),-d-.225)
-  quad(a,a+across,a+across+up,a+up,zinc)
-  palace_course(x,z+d*.5,w+.043,.055,a.y-.064,a.y+.232,zinc*.83)
+  stack_flashing(spec)
  # Ridge roll and eaves. Both ends of the gutter stop at the pediment.
  for ends in [[Vector3(.04,17.928,-8.929),Vector3(37.904,17.978,-8.128),.101,Color(.247,.159,.129)],
               [Vector3(.08,12.432,.233),Vector3(13.13,12.432,.233),.083,zinc],

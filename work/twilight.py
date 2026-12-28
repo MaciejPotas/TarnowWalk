@@ -85,9 +85,17 @@ def cloud_bytes():
     scatter = (.5+.5*np.cos(lon-2.36))**8
     light+=upper*scatter*(.271+.038*breaks+.081*filament-.53*light)
     glow*=1.-.087*upper
+    # Scattering through thin ice on the sunward deck. Keep the
+    # streaks, but reduce cyan in the bright, translucent gaps.
+    veil = scatter*upper
+    sun_rim = np.clip(.85*sun+.52*scatter,0.,1.)
+    sun_rim = sun_rim * np.clip(angle/.24,0.,1.)
+    light += veil*(.075-.112*light)
+    light -= .12*cold_sky*(1.-scatter)
+    glow *= 1.+.065*sun
     top = sky[:HEIGHT//2]
-    top[:,:,0] = np.clip(4+209*light+315*glow-22*rise,0,255)
-    top[:,:,1] = np.clip(24+200*light+117*glow+7*rise,0,255)
-    top[:,:,2] = np.clip(49+158*light-42*glow+7*rise,0,255)
+    top[:,:,0] = np.clip(4+209*light+312*glow-17*rise+34*sun_rim*upper+4*sun_rim,0,255)
+    top[:,:,1] = np.clip(24+175*light+106*glow+6*rise,0,255)
+    top[:,:,2] = np.clip(45+130*light-32*glow+4*rise,0,255)
     top[:,:,3] = 255*alpha
     return sky.tobytes()

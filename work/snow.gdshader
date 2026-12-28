@@ -416,15 +416,18 @@ void fragment(){
         float pushed=max(kicked_up,lip)*(1.-pressure);
         // The principal contrast comes from displaced snow and cavities.
         // Diffuse sky prevents a uniformly blue shadow in the foreground.
-        float cave=clamp(.481*compression+.47*packed_lane+.16*slush,.0,.59);
+        // With old prints the loose snow backfills the broad scuff.
+        // Leave the displaced rim and tighter, freshly made tread intact.
+        float settled=packed_lane*packed_lane;
+        float cave=clamp(.332*compression+.295*settled+.15*slush,.0,.46);
         float loose=coat*(1.-.49*pressure)*(1.-.54*slush)*(.76+.24*smoothstep(.04,.44,pressure+pushed));
-        float sheltered=clamp((cavity-.24)*.63-.23*kicked,-.091,.38);
-        float grain_light=clamp(1.+.068*wind+.17*chalk-.022*mash+.056*(micro.a-.5),.80,1.19);
+        float sheltered=clamp((cavity-.24)*.81-.115*kicked,-.087,.34);
+        float grain_light=clamp(1.+.048*wind+.145*chalk-.015*mash+.082*(micro.a-.5),.80,1.19);
         vec3 clean=vec3(.84,.868,.97)*grain_light;
         clean*=vec3(.959,.972,.965)*(1.+pushed*.19+.047*bank);
         clean*=1.-loose*sheltered;
         // Diffuse blue-hour fill is weaker on the open bed than by the lanterns.
-        clean*=1.-dusk_shadow*vec3(.063,.048,.057)*(1.-.72*slush);
+        clean*=1.-dusk_shadow*vec3(.038,.027,.039)*(1.-.72*slush);
         clean*=1.-.62*contact;
         clean*=1.-vec3(.98,.96,.85)*cave;
         clean=mix(clean,clean*vec3(.84,.80,.72),slush*.64+pressure*.16);
@@ -436,7 +439,7 @@ void fragment(){
         vec3 slope=dFdx(micro_height)*cross(dq,n)+dFdy(micro_height)*cross(n,dp);
         vec3 detail=mat3(VIEW_MATRIX)*slope/max(.000001,length(cross(dp,dq)));
         vec3 granules=mat3(VIEW_MATRIX)*vec3(drift_slope.x,0.,drift_slope.y);
-        NORMAL=normalize(NORMAL-coat*clamp(detail,vec3(-.43),vec3(.43))-loose*granules*1.50);
+        NORMAL=normalize(NORMAL-coat*clamp(detail,vec3(-.43),vec3(.43))-loose*granules*1.66);
         vec3 sky=mat3(VIEW_MATRIX)*normalize(vec3(-.54,.72,.44));
         float sky_dot=dot(NORMAL,sky);
         clean*=clamp(1.+.55*(sky_dot-.72),.64,1.19);
@@ -456,7 +459,7 @@ void fragment(){
         float canopy=1.-smoothstep(.54,2.52,roots);
         ALBEDO*=1.-mask*(.46*soil+.105*canopy);
         float open_sky=(1.-max(shade,.87*contact))*(1.-.56*soil-.12*canopy);
-        EMISSION+=vec3(.135,.142,.156)*clean*coat*dusk_shadow*open_sky;
+        EMISSION+=vec3(.149,.154,.172)*clean*coat*dusk_shadow*open_sky;
         // Partly thawed grit and hollows along the two measured kerbs
         // on the palace side of the road. Fade out at the crossings.
         if(q.y>1.92 && q.y<8.93 && q.x> -29. && q.x<20.){

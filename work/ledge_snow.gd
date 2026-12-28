@@ -184,20 +184,84 @@ func roof_sample(x:float,y:float,z:float,slope:float,tilt:float,tone:float):
  surface.add_vertex(origin+x*along+y*Vector3.UP+z*outward)
  count+=1
 
-func roof_strip(start:int,rows:int):
+func roof_strip(start:int,rows:int,staggered:bool=false):
  for k in range(start,start+rows-1):
-  for idx in [k-rows,k-rows+1,k,k,k-rows+1,k+1]:
-   surface.add_index(idx)
+  if staggered and (k-start)%2==1:
+   for idx in [k-rows,k-rows+1,k+1,k-rows,k+1,k]:surface.add_index(idx)
+  else:
+   for idx in [k-rows,k-rows+1,k,k,k-rows+1,k+1]:surface.add_index(idx)
+
+const PALACE_STONE=preload("res://k63/stonework.gd")
+
+# Local drift on the front slope. Gently skew the wind channels
+# with the broad field, rather than repeating identical wave fronts
+# from one end of the palace to the other.
+func roof_drift(x:float,z:float,field:FastNoiseLite)->Vector2:
+ var broad=field.get_noise_2d(.37*x,.53*z)
+ var gust=field.get_noise_2d(x*.81+z*.216,z*1.78+broad*1.34)
+ var grains=field.get_noise_2d(x*3.13+gust,z*4.74-broad)
+ var scour=1.-smoothstep(-7.93,-5.71,z+broad*.57)
+ var eaves=smoothstep(-1.6,-.33,z+.24*gust)
+ var h=.115+.055*broad+.042*gust+.013*grains-.012*scour+.008*eaves
+ var tone=.767+.139*broad+.103*gust+.042*grains-.142*scour+.080*eaves
+ if z< -5.3:
+  for stack in PALACE_STONE.STACKS:
+   if absf(x-stack[0])>2.42:continue
+   var dx=x-stack[0]
+   var dz=z-stack[1]
+   var gap=Vector2(maxf(.0,absf(dx)-stack[2]*.5),maxf(.0,absf(dz)-stack[3]*.5)).length()
+   var contact=1.-smoothstep(.0,.48,gap)
+   # Warm flashing clears a narrow band. Snow settles out of the
+   # prevailing crosswind to one side and downhill of the stack.
+   var lee=Vector2((dx-.53-dz*.41)*.84,(dz-.49)*1.21).length()
+   var bank=(1.-smoothstep(.16,1.31,lee))*(1.-contact)
+   tone*=1.-.39*contact+.057*bank
+   h+=.044*bank-.048*contact
+ return Vector2(clampf(h,.052,.186),clampf(tone,.34,.979))
+
+# A thin deposit on the windward rims of the metal chimney caps.
+# Keep the centres exposed, and tie the edge coordinates to the same
+# measured shaft widths and depths used by the zinc work.
+func stack_frost(spec:Array,field:FastNoiseLite):
+ var x:float=spec[0]
+ var z:float=spec[1]
+ var w:float=spec[2]*.5+.062
+ var d:float=spec[3]*.5+.062
+ var y:float=spec[4]
+ var first_row=count
+ for side in 4:
+  var corners=[Vector2(-1,1),Vector2(1,1),Vector2(1,-1),Vector2(-1,-1)]
+  var steps=ceili((w if side%2==0 else d)*2./.096)
+  for j in range(steps+1):
+   if j==0 and side>0:continue
+   var uv:Vector2=corners[side].lerp(corners[(side+1)%4],float(j)/steps)
+   var up=Vector2(0.,1.) if side%2==0 else Vector2(1.,0.)
+   var h=.041+.034*field.get_noise_2d((x+w*uv.x)*2.5,(z+d*uv.y)*2.5)+.011*uv.y
+   var start=count
+   var normal=(along*uv.x*up.x+outward*uv.y*up.y).normalized()
+   for pair in [[-.153,-.006,-.28,.61],[-.084,h*.94,.02,.92],[-.026,h,.12,.95],[.007,h*.58,.97,.85],[.014,-.006,1.68,.74],[-.019,-.017,2.77,.52]]:
+    surface.set_normal(Vector3.UP*cos(pair[2])+normal*sin(pair[2]))
+    surface.set_color(Color(.82,.88,.99)*pair[3])
+    surface.add_vertex(origin+(x+uv.x*(w+pair[0]))*along+(z+uv.y*(d+pair[0]))*outward+(y+pair[1])*Vector3.UP)
+    count+=1
+   if start>first_row:roof_strip(start,count-start)
 
 func d658_pitch():
  # Fit to both ridge endpoints and the intervening valley triangles.
  # The original terracotta roll has a radius of 101 mm.
- const CUTS=19
- for i in 97:
-  var x:=lerpf(.04,37.904,i/96.)
+ const CUTS=37
+ const COLS=144
+ var field=FastNoiseLite.new()
+ field.seed=658
+ field.frequency=1.
+ field.fractal_octaves=3
+ field.fractal_gain=.47
+ for spec in PALACE_STONE.STACKS:stack_frost(spec,field)
+ for i in range(COLS+1):
+  var x:=lerpf(.04,37.904,i/float(COLS))
   var z:=-8.929+.02115*(x-.04)
   var top:=17.928+.00132*(x-.04)
-  var h:=.096+.021*sin(x*2.7)+.008*cos(x*8.2)
+  var h:=.096+.049*field.get_noise_2d(x*1.47,z)
   var first=count
   roof_sample(x,top+.035,z-.091,.001,-1.36,.71)
   roof_sample(x,top+.093+h*.59,z-.061,.001,-.64,.935)
@@ -205,25 +269,26 @@ func d658_pitch():
   roof_sample(x,top+.073+h*.59,z+.11,.001,.62,.94)
   for j in range(CUTS+1):
    var d:=lerpf(z+.238,-.04,j/float(CUTS))
-   var drift:=.023*sin(3.1*d+.23*x)+.016*cos(d*6.6+x*.71)+.011*sin(9.1*x-1.6*d)
-   var lee:=.5+.5*cos(.94*x+.47*d)
-   var depth:=h+.024*lee+drift
-   var y:=12.205+.01473*x-.641*d+depth
-   var slope:=.01473+.0053*cos(3.1*d+.23*x)-.0114*sin(d*6.6+x*.71)
-   # Wind scour between the ridge and gutter exposes a darker crust.
-   # The lee above the last row catches a thicker, brighter drift.
-   var crust:=.047*cos(d*4.4+.22*sin(x))+.023*sin(3.21*x+.83*d)
-   var scour:=.134*(1.-smoothstep(-7.95,-5.71,d))
-   var eaves:=.085*smoothstep(-1.6,-.33,d)
-   var tint:=.731+.069*lee+drift*1.21+crust-scour+eaves
-   roof_sample(x,y,d,slope,.57+.046*sin(3.1*d+.23*x),tint)
+   # Stagger the internal rows and use the short diagonal. Aligned
+   # diagonals made comb-shaped streaks when looking up the pitch.
+   var s:=x
+   if i>0 and i<COLS and j>0 and j<CUTS:
+    s+=(.065 if j%2==1 else -.065)+.035*field.get_noise_2d(x*6.,d*6.)
+    d+=.052*field.get_noise_2d(d*5.,x*4.3)
+   var drift:=roof_drift(s,d,field)
+   # Soft normals follow the local surface gradient. A fixed world
+   # footprint keeps the glancing ridge stable while the camera moves.
+   var dx=(roof_drift(s+.154,d,field).x-roof_drift(s-.154,d,field).x)/.308
+   var dz=(roof_drift(s,d+.154,field).x-roof_drift(s,d-.154,field).x)/.308
+   var y:=12.205+.01473*s-.641*d+drift.x
+   roof_sample(s,y,d,.01473+dx,atan(.641-dz),drift.y)
   # Ease into the existing horizontal drift along the gutter. Only
   # the higher west wing has a visible vertical line of roof tiles.
   var lip:=12.205+.01473*x+h
   roof_sample(x,lip,.011,.014,1.08,.81)
   roof_sample(x,minf(lip-.033,12.534),.024,.0,1.54,.71)
   roof_sample(x,minf(lip-.086,12.412),-.061,.0,2.83,.56)
-  if i>0:roof_strip(first,count-first)
+  if i>0:roof_strip(first,count-first,true)
  # Both sloping sides of the central pediment end at a common summit.
  # This short, rolled lip is in front of the plaster, not a projected
  # bright stripe, and returns into the 375 mm deep upper course.

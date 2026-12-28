@@ -316,6 +316,7 @@ func check_roof(stone,cap):
     print("Pitch ",x,", ",z," tile ",bed,", snow ",top)
     continuous=false
  check(continuous,"Snow rests on the imported D658 roof from eaves to upper rows")
+ check_stacks(stone,snow)
  var rake=true
  for side in [[12.995,13.541,18.459,15.904],[18.459,15.904,24.12,13.541]]:
   for t in [.015,.33,.717,.986]:
@@ -353,3 +354,47 @@ func check_snow_seats(stone,faces):
    if seated:passed+=1
    else:print("Unseated snow at ",center," height ",y," stone ",edge)
   check(passed==11,"All eleven snow returns touch the stone at "+str(y))
+
+# Probe the upright zinc, the folded hem, the rendered shaft and the
+# cap at every chimney, including the ridge and courtyard pitches.
+func stack_contact(faces:PackedVector3Array,p:Vector3,n:Vector3)->float:
+ var start=p+n*.186
+ var end=p-n*.105
+ for i in range(0,faces.size(),3):
+  var hit=Geometry3D.segment_intersects_triangle(start,end,faces[i],faces[i+1],faces[i+2])
+  if hit!=null:end=hit
+ return (end-p).dot(n)
+
+func check_stacks(stone,snow:PackedVector3Array):
+ var frame=stone.PALACE.affine_inverse()*stone.detail.global_transform
+ var all_faces=frame*stone.detail.mesh.get_faces()
+ var tops=PackedVector3Array()
+ for i in range(0,all_faces.size(),3):
+  if all_faces[i].y<15.88 or all_faces[i].z> -6.13:continue
+  for k in 3:tops.append(all_faces[i+k])
+ for spec in stone.STACKS:
+  var centre=Vector3(spec[0],0.,spec[1])
+  var shield=true
+  var plaster=true
+  for normal in [Vector3.BACK,Vector3.RIGHT,Vector3.FORWARD,Vector3.LEFT]:
+   var radius=.5*(spec[2] if normal.x!=0. else spec[3])
+   var width=.5*(spec[3] if normal.x!=0. else spec[2])
+   for t in [-.883,.131,.816]:
+    var wall=centre+normal*radius+normal.cross(Vector3.UP)*(t*width)
+    var apron=wall+normal*.026
+    var lip=wall+normal*.043
+    var seat=stone.stack_bed(apron.x,apron.z)+.154
+    var fold=stone.stack_bed(lip.x,lip.z)+.239
+    var clearance=stack_contact(tops,wall+Vector3.UP*seat,normal)
+    var crest=stack_contact(tops,wall+Vector3.UP*fold,normal)
+    var lime=stack_contact(tops,wall+Vector3.UP*(seat+.223),normal)
+    if absf(clearance-.026)>.005 or absf(crest-.043)>.005:
+     print("Stack ",spec[0]," side ",normal," offset ",t," upstand/fold ",[clearance,crest])
+     shield=false
+    if absf(lime)>.003:plaster=false
+  check(shield and plaster,"Folded flashing covers all four faces of chimney "+str(spec[0]))
+  var x=spec[0]+spec[2]*.147
+  var z=spec[1]+spec[3]*.5+.018
+  var zinc=surface_height(tops,x,z,spec[4]+.216)
+  var frost=surface_height(snow,x,z,spec[4]+.216)
+  check(absf(zinc-spec[4])<.003 and frost-zinc>.007 and frost-zinc<.099,"Snow touches the coping of chimney "+str(spec[0]))

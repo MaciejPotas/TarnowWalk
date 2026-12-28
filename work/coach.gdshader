@@ -110,6 +110,13 @@ void fragment(){
         ROUGHNESS=.37+.16*runoff;
         METALLIC=.51;
         EMISSION=lamp*(.102+.031*coarse+.20*pool);
+        // A warm streak on the milled brass drip below each table lamp.
+        if(y>2.62 && y<2.74 && abs(x)<4.03){
+            float ridge=exp(-19.*table*table)*smoothstep(.69,.94,-z);
+            vec3 R=reflect(-V,mat3(INV_VIEW_MATRIX)*NORMAL);
+            float glint=exp(-34.*(R.y-.10)*(R.y-.10));
+            EMISSION+=evening*vec3(1.,.654,.312)*(.29*ridge+.064*glint)*(.72+.42*runoff);
+        }
     }else if(layer<2.5){
         float grain=speckle(st*vec2(72.,2.8)+.39*coarse);
         ALBEDO=vec3(.21,.063,.024)*(.72+.58*grain)*patina;
@@ -194,16 +201,41 @@ void fragment(){
                 ROUGHNESS=.74;
             }
         }
-        if(COLOR.a>.97){
-            METALLIC=0.;
-            // Opal is brightest through its centre and amber near
-            // the brass rim. The lower poles face away from the lamps.
-            float front=clamp(dot(NORMAL,mat3(VIEW_MATRIX)*V),0.,1.);
-            float bowl=1.-smoothstep(3.382,3.416,y);
-            float heat=(.71*front+.29*bowl);
-            if(y>3.407)heat*=.63;
-            ALBEDO=vec3(.62,.27,.078);
-            EMISSION=mix(vec3(.714,.191,.027),vec3(1.84,1.05,.362),heat)*evening;
+        if(COLOR.a>.81 && COLOR.a<.85){
+            // Polished returns on the lip pick up street light from
+            // either side. Use the actual normals of the rolled edge.
+            vec3 n=to_coach(mat3(INV_VIEW_MATRIX)*NORMAL);
+            vec3 reflected=reflect(-to_coach(V),n);
+            float sky=exp(-18.*(reflected.y-.16)*(reflected.y-.16));
+            float slit=pow(abs(reflected.z),12.);
+            float bounce=.32+.68*smoothstep(-.24,.75,-n.y);
+            float strip=exp(-68.*(reflected.y+.33)*(reflected.y+.33));
+            vec3 glint=vec3(.45,.44,.411)*sky*(.19+.93*slit);
+            ALBEDO*=.51;
+            ROUGHNESS=.219+.071*coarse;
+            METALLIC=.72;
+            EMISSION=glint*(.54+.48*runoff)+lamp*(.325*bounce+.36*strip);
+        }
+        if(abs(x)<.16 && abs(z)>.901 && abs(z)<.987){
+            vec2 offset=vec2(x,y-3.157);
+            EMISSION+=lamp*.236/(1.+43.*dot(offset,offset));
+        }
+        if(COLOR.a>.93){
+            float front=clamp(abs(dot(NORMAL,mat3(VIEW_MATRIX)*V)),0.,1.);
+            ALBEDO=vec3(.54,.235,.061);
+            METALLIC=.0;
+            ROUGHNESS=.297;
+            if(COLOR.a<.97){
+                float height=(y-3.161)*12.7;
+                float heat=.23+.77*front*exp(-height*height);
+                EMISSION=mix(vec3(.564,.132,.022),vec3(1.29,.81,.32),heat)*evening;
+            }else{
+                // Short optical path through the shallow opal near the
+                // pole and a darker return under the rolled edge.
+                float pole=1.-smoothstep(3.37,3.416,y);
+                float heat=.56*front+.44*pole;
+                EMISSION=mix(vec3(.806,.238,.04),vec3(1.91,1.39,.47),heat)*evening;
+            }
         }
     }else if(layer<6.5){
         // Vary the optical path through the skirt and its seams with
@@ -213,11 +245,14 @@ void fragment(){
         float lip=smoothstep(.04,.25,COLOR.g)*(1.-smoothstep(.86,1.,COLOR.g));
         // The narrow centre transmits the bulb directly. More cloth
         // lies along grazing rays, revealing the edges of the shade.
-        float heat=(.26+.74*front*front)*(.63+.37*lip)*(.85+.23*fold);
-        float paper=exp(-727.*(y-2.889)*(y-2.889));
+        float heat=(.43+.57*front*front)*(.77+.23*lip)*(.89+.21*fold);
+        float paper=exp(-372.*(y-2.894)*(y-2.894));
         ALBEDO=vec3(.475,.195,.053)*(.75+.23*fold);
-        vec3 amber=mix(vec3(.81,.298,.053),vec3(1.87,.98,.309),paper);
-        EMISSION=evening*heat*amber;
+        vec3 amber=mix(vec3(1.18,.527,.094),vec3(1.86,1.25,.515),paper);
+        // The small bulb at the middle table also has the lower
+        // illuminance in the service-light calculation below.
+        float output_scale=abs(x-.812)<.19?.807:1.;
+        EMISSION=evening*heat*amber*output_scale;
         ROUGHNESS=.78;
     }else if(layer<7.5){
         ALBEDO=vec3(.705,.515,.32)*patina;
@@ -297,6 +332,18 @@ void fragment(){
         float bounce=(.083+.175*curve+.16*counter)*shoulder;
         vec3 diffuse=dye*(bounce+.612*light_sum.x);
         vec3 local=diffuse*vec3(1.,.693,.405)+glint*vec3(1.,.843,.63);
+        if(x> -3.76 && y>2.693){
+            // The table lamps light the china rims and the little
+            // bronze feet. Reading lights turn back on the rear seats.
+            vec3 lamp_gap=vec3(table,y-2.895,z+(x>3.?.644:.702));
+            float tap=1./(1.+8.9*dot(lamp_gap,lamp_gap));
+            float reach=1./(1.+7.*x*x+4.*pow(abs(abs(z)-.811),2.));
+            float rim_light=.32+.68*max(.0,n.y);
+            float throw_light=(.095+.26*tap+.164*reach)*rim_light;
+            // Oblique dinner service picks up the opal at its crown.
+            float highlight=.55*max(.0,n.y)+.45*edge;
+            local+=vec3(1.,.721,.407)*(dye*throw_light+.48*porcelain*highlight);
+        }
         float projected=smoothstep(2.56,2.716,y);
         EMISSION=evening*projected*(OUTPUT_IS_SRGB?local:local*local);
         ROUGHNESS=clamp(.476-.185*porcelain-.108*steel+.035*runoff,.17,.63);

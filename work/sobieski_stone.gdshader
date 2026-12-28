@@ -198,12 +198,12 @@ void fragment(){
             float grazing=1.-clamp(ray.y,0.,1.);
             float fresnel=.032+.195*pow(grazing,4.);
             float sky=film*fresnel*(1.-shade)*(1.-baked.r)*(1.-.77*seam);
-            EMISSION+=vec3(.325,.383,.489)*sky*dusk_shadow;
+            EMISSION+=vec3(.372,.431,.549)*sky*dusk_shadow;
             // Accept diffuse sky and snow bounce across a rough reflection
             // cone even outside the narrow direct lantern lobes.
             float broad=(.78+.22*grazing)*(.87+.22*film+.29*frost+.16*level);
             broad*=(1.-.61*shade)*(1.-.21*seam)*(1.+.18*quartz);
-            vec3 overcast=OUTPUT_IS_SRGB?vec3(.103,.109,.121):vec3(.038,.044,.057);
+            vec3 overcast=OUTPUT_IS_SRGB?vec3(.146,.159,.178):vec3(.058,.068,.084);
             EMISSION+=overcast*broad*dusk_shadow;
         }
         vec3 reflected=visible*wet*(vec3(.72,.39,.166)*shops*twilight+vec3(1.41,.83,.31)*lamps);

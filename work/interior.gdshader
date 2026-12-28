@@ -439,14 +439,27 @@ vec3 showroom(vec3 point,vec3 look,float pixel,float on){
         display_item(o,d,c-vec3(0.,.086,.0),vec3(1.174,.022,.467),ink,false,h,n,tint);
         display_item(o,d,c-vec3(0.,.25,.39),vec3(.987,.031,.019),ember,false,h,n,tint);
         display_item(o,d,c,vec3(1.24,.071,.51),white,false,h,n,tint);
+        float counter_hit=h;
+        vec3 counter=o+d*h-c;
+        bool on_top=abs(counter.y-.071)<.0002 && n.y>.95;
+        float contact_shadow=0.;
         for(int j=0;j<4;j++){
             float seed=display_rand(vec2(float(j),float(i)+1.));
-            vec3 b=c+vec3(-.84+float(j)*.555,.086,-.14+.24*(seed-.5));
+            vec3 b=c+vec3(-.84+float(j)*.555,.084,-.14+.24*(seed-.5));
             if(i==2 && j==1)continue;
             display_item(o,d,b,vec3(.098,.014,.078),ink,false,h,n,tint);
-            display_item(o,d,b+vec3(.0,-.008,-.148),vec3(.061,.007,.043),white,false,h,n,tint);
+            display_item(o,d,b+vec3(.0,-.006,-.148),vec3(.061,.008,.043),white,false,h,n,tint);
             display_item(o,d,b+vec3(.0,.0001,-.15),vec3(.033,.002,.011),ink,false,h,n,tint);
-            display_item(o,d,b+vec3(0.,.066,.04),vec3(.018,.056,.02),white,false,h,n,tint);
+            // The spindle and lip intersect the pedestal, the clamp and
+            // the lower bezel. The lit label is set into the counter top.
+            if(on_top){
+                vec2 gap=max(abs(counter.xz-(b.xz-c.xz))-vec2(.098,.078),vec2(.0));
+                float core=1.-smoothstep(.0,.049,length(gap));
+                vec2 pool=(counter.xz-(b.xz-c.xz)-vec2(.018,.016))/vec2(.161,.113);
+                contact_shadow=max(contact_shadow,.47*core+.28*exp(-dot(pool,pool)));
+            }
+            display_item(o,d,b+vec3(.0,.052,.025),vec3(.021,.043,.021),ink,false,h,n,tint);
+            display_item(o,d,b+vec3(.0,.039,.008),vec3(.034,.009,.028),vec3(.276,.291,.322),false,h,n,tint);
             bool wide=(i==0 && j==2) || (i==1 && j==0) || (i==2 && j==3);
             vec3 size=wide?vec3(.137,.093,.011):vec3(.047,.094,.009);
             vec3 device=b+vec3(0.,.139,.01);
@@ -480,6 +493,7 @@ vec3 showroom(vec3 point,vec3 look,float pixel,float on){
                 }
             }
         }
+        if(on_top && h==counter_hit)tint*=1.-contact_shadow;
     }
     vec3 p=o+d*h;
     float falloff=abs(p.z-clamp(round((p.z-1.27)/2.65),0.,1.)*2.65-1.27);

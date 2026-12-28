@@ -215,13 +215,13 @@ void fragment(){
         float glow=0.;
         float core=0.;
         for(int i=0;i<4;i++){
-            vec3 centre=vec3(-2.49+1.66*float(i),3.407,0.)-pane;
+            vec3 centre=vec3(-2.49+1.66*float(i),3.391,0.)-pane;
             float t=dot(centre,bounced);
             vec3 miss=t*bounced-centre;
             float r2=dot(miss,miss);
             float gain=step(.0,t)/(1.+.42*dot(centre,centre));
             glow+=gain*exp(-r2*3.47);
-            core+=gain*exp(-r2*78.);
+            core+=gain*exp(-(r2+2.7*miss.y*miss.y)*63.);
         }
         float low=light_path(bounced,vec3(-2.127,2.904,-.702)-pane,5.1)
             +light_path(bounced,vec3(.812,2.904,-.702)-pane,5.1)
@@ -230,14 +230,18 @@ void fragment(){
         // close to the glass. Their spread falls off in world metres.
         vec3 cab=vec3(abs(pane.x)-4.18,pane.y-3.055,pane.z+.265);
         float return_light=1./(1.+2.35*dot(cab,cab));
-        vec3 warm=vec3(1.,.618,.339);
+        vec3 warm=vec3(1.,.62,.341);
         // Deep door reveals sit below the header and the last
         // stanchion, outside the pool from the pendant. Let reflected
         // bulbs through there but attenuate indirect light on the leaf.
         float recess=smoothstep(1.92,2.59,abs(pane.x))*(1.-smoothstep(3.41,3.87,abs(pane.x)));
         float cab_end=smoothstep(3.59,4.14,abs(pane.x));
-        vec3 spill=vec3(.054,.048,.042)+warm*(.118*glow+(.30+.137*cab_end)*return_light);
-        vec3 local=spill*(1.-.81*recess)+warm*(.516*core+.329*low);
+        // A little cool transmission remains between the wooden posts.
+        // An opal close to the glass lights its own side of the sheet.
+        vec3 spill=vec3(.041,.062,.088)+warm*(.085*glow+(.279+.137*cab_end)*return_light);
+        vec3 reading_gap=vec3(pane.x,pane.y-3.161,abs(pane.z)-.811);
+        float side_light=.192/(1.+8.83*dot(reading_gap,reading_gap));
+        vec3 local=spill*(1.-.81*recess)+warm*(.471*core+.329*low+side_light);
         ALPHA=clamp(.355+.132*evening+film+.18*grazing+.091*evening*recess,.31,.73);
         EMISSION=evening*(OUTPUT_IS_SRGB?local:local*local);
     }else{
@@ -263,14 +267,25 @@ void fragment(){
                 beam+=lantern(R,vec3(43.550,4.909,-16.501),cone);
             }
         }
-        // Closest approach to the actual opal pendants and the three
-        // shades, including the offset light on the cab counter.
-        float pend=clamp(floor((pane.x-ray.x*pane.z*ray.z/max(.005,ray.z*ray.z))/1.66)+.5,-1.5,1.5)*1.66;
-        float radiance=light_path(ray,vec3(pend,3.385,0.)-pane,7.91)
-            +light_path(ray,vec3(-2.127,2.896,-.702)-pane,8.14)
-            +.81*light_path(ray,vec3(.812,2.896,-.702)-pane,8.32)
-            +light_path(ray,vec3(4.157,2.896,-.644)-pane,8.14);
-        float hot=clamp(radiance*1.28,0.,1.);
+        // Short axis of each spun bowl is vertical. Evaluate all four
+        // on the actual transmitted ray so that no lamp can jump from
+        // one bay to the next as the eye rounds an end of the car.
+        float opal=0.;
+        for(int i=0;i<4;i++){
+            vec3 centre=vec3(-2.49+1.66*float(i),3.39,0.)-pane;
+            float t=dot(centre,ray);
+            vec3 q=ray*t-centre;
+            float oblique=1.-abs(ray.y);
+            opal=max(opal,step(0.,t)*exp(-37.*(dot(q,q)+5.4*oblique*oblique*q.y*q.y)));
+        }
+        float paper=light_path(ray,vec3(-2.127,2.900,-.702)-pane,7.18)
+            +.771*light_path(ray,vec3(.812,2.900,-.702)-pane,8.31)
+            +light_path(ray,vec3(4.157,2.900,-.644)-pane,7.24);
+        // Only the opposite reading light can be seen from a side
+        // window. Its counterpart is screened by the near timber pier.
+        float wall=light_path(ray,vec3(0.,3.161,-sign(pane.z)*.811)-pane,9.66);
+        wall*=smoothstep(.72,.91,abs(pane.z));
+        float hot=clamp(1.37*opal+1.72*paper+wall,0.,1.);
         float fresnel=.453+.438*grazing;
         // The small departure from the optical normal is fixed in each
         // sheet, so soft reflections stay with the street as we move.
@@ -278,8 +293,17 @@ void fragment(){
         float density=.408+.105*evening+film+.274*grazing;
         float angles=smoothstep(3.22,4.29,abs(pane.x));
         density-=evening*.044*angles;
-        ALPHA=mix(clamp(density,.34,.81),.327,hot);
+        ALPHA=mix(clamp(density,.34,.81),.233,hot*evening);
+        // A weak blue return on rolled glass separates the body of
+        // the pane from the amber pools without lifting the fittings.
+        vec3 veil=vec3(.0,.011,.036)*(.71+.51*wet+.51*condensation);
+        vec3 scatter=vec3(1.,.539,.173)*(.533*opal+.801*paper+.422*wall);
+        // The clear glass has a slight blue-green tint in transmission.
+        // Reduce spill of the warmest reflected shop lights, keeping
+        // the street lanterns as sharp, directional highlights.
+        float amber=smoothstep(.04,.31,reflection.r-reflection.b);
+        reflection*=vec3(1.)-vec3(.158,.069,.0)*amber;
         EMISSION=reflection*fresnel*(1.-.19*condensation)
-            +evening*(vec3(1.,.436,.123)*radiance*.605+vec3(1.,.605,.244)*beam);
+            +evening*(scatter+veil+vec3(1.,.605,.244)*beam);
     }
 }

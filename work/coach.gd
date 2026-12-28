@@ -9,6 +9,9 @@ const BRONZE=Color(.367,.151,.049,.76)
 const IRON=Color(.034,.039,.043,.68)
 const STEEL=Color(.132,.129,.124,.68)
 const LIGHT=Color(1.,.425,.078,1.)
+# Alpha identifies turned brass and opal on the shared moulding batch.
+const SPUN=Color(.57,.254,.067,.83)
+const MILK=Color(.94,.666,.366,.95)
 const CREAM=Color(.85,.68,.43,.25)
 const PAINT=Color(.6,.015,.025,.21)
 const MARK=Color(.97,.805,.441,.31)
@@ -658,20 +661,38 @@ func ceiling():
     p=q
  for x in [-2.49,-.83,.83,2.49]:
   bar(x,3.978,0,.038,.057,1.021,WOOD,7)
-  disc(Vector3(x,3.422,0),.154,.019,LIGHT)
-  disc(Vector3(x,3.458,0),.18,.020,GOLD)
+  # A rolled edge outside the original tapered shade. The ring overlaps
+  # the opal at 3.414 and the brass cone (radius .182 at 3.435).
+  turned(Vector3(x,3.405,0.),[Vector2(.164,.006),Vector2(.194,.006),
+   Vector2(.211,.012),Vector2(.213,.022),Vector2(.203,.032),
+   Vector2(.183,.035),Vector2(.161,.048),Vector2(.152,.054)],SPUN,TRIM,24)
   disc(Vector3(x,3.561,0),.064,.024,BRONZE)
   # Join each existing pendant stem (top at 3.894) to its ceiling rose.
   disc(Vector3(x,3.917,0),.023,.107,BRONZE)
   disc(Vector3(x,3.948,0),.079,.029,BRONZE)
   disc(Vector3(x,3.926,0),.057,.017,GOLD)
   diffuser(x)
+ for side in SIDES:reading_light(side)
  for p in [Vector2(-2.127,-.702),Vector2(.812,-.702),Vector2(4.157,-.644)]:
   disc(Vector3(p.x,2.835,p.y),.119,.014,LIGHT)
   disc(Vector3(p.x,2.974,p.y),.073,.012,GOLD)
   disc(Vector3(p.x,2.731,p.y),.092,.024,GOLD)
 
-# A spun opal bowl seats inside the existing brass pendant. Share the
+# Pair of reading lights on the fluted piers. The arm is fixed into
+# a round backplate, with the lamp entirely within the bench depth.
+# Fittings are an interpretation, using the existing timber centres.
+func reading_light(side):
+ var base=Vector3(0.,3.069,side*.811)
+ disc(Vector3(0.,3.111,side*.944),.067,.023,SPUN,.5*PI)
+ beam(Vector3(0.,3.111,side*.94),base+Vector3.UP*.001,.011,SPUN)
+ turned(base,[Vector2(.009,-.015),Vector2(.041,-.005),Vector2(.047,.012),
+  Vector2(.038,.023),Vector2(.046,.036)],SPUN,TRIM,12)
+ turned(base,[Vector2(.041,.032),Vector2(.052,.043),Vector2(.061,.108),
+  Vector2(.06,.144),Vector2(.049,.164),Vector2(.02,.179)],MILK,TRIM,16)
+ disc(base+Vector3.UP*.18,.026,.014,SPUN,0.,12)
+ disc(base+Vector3.UP*.147,.061,.006,SPUN,0.,16)
+
+# A shallow opal bowl seats inside the existing brass pendant. Share the
 # lower pole and omit the concealed upper hemisphere.
 func diffuser(x):
  var shell:SurfaceTool=builders[TRIM]
@@ -679,13 +700,13 @@ func diffuser(x):
  var origin=Vector3(x,3.416,0.)
  shell.set_color(LIGHT)
  shell.set_normal(Vector3.DOWN)
- shell.add_vertex(origin+Vector3.DOWN*.085)
+ shell.add_vertex(origin+Vector3.DOWN*.048)
  for row in range(1,6):
   var a=row*PI*.1
   for k in 18:
    var r=Vector3(cos(k*TAU/18.),0.,sin(k*TAU/18.))
-   shell.set_normal((r*sin(a)*.085+Vector3.DOWN*cos(a)*.144).normalized())
-   shell.add_vertex(origin+r*sin(a)*.144+Vector3.DOWN*cos(a)*.085)
+   shell.set_normal((r*sin(a)*.048+Vector3.DOWN*cos(a)*.178).normalized())
+   shell.add_vertex(origin+r*sin(a)*.178+Vector3.DOWN*cos(a)*.048)
   var base=start+1+(row-1)*18
   for k in 18:
    var p=base+k
@@ -894,9 +915,9 @@ func service():
 func shade_mesh():
  var cloth=SurfaceTool.new()
  cloth.begin(Mesh.PRIMITIVE_TRIANGLES)
- var section=[Vector2(.123,.122),Vector2(.134,.126),Vector2(.131,.137),
-  Vector2(.116,.155),Vector2(.095,.191),Vector2(.082,.226),
-  Vector2(.076,.257),Vector2(.071,.267)]
+ var section=[Vector2(.125,.122),Vector2(.135,.126),Vector2(.133,.137),
+  Vector2(.124,.155),Vector2(.109,.191),Vector2(.096,.226),
+  Vector2(.087,.257),Vector2(.084,.267)]
  var count=0
  for lamp in [Vector2(-2.127,-.702),Vector2(.812,-.702),Vector2(4.157,-.644)]:
   var centre=Vector3(lamp.x,TOP,lamp.y)
