@@ -322,28 +322,81 @@ vec3 tatrzanska(vec3 point,vec3 look,float pixel,float on){
         display_item(o,d,vec3(x,1.225,3.18),vec3(.024,.199,.025),wood*1.35,false,h,n,tint);
         display_item(o,d,vec3(x+.51,1.126,3.47),vec3(.302,.091,.219),i%2==0?cream:wood*1.51,true,h,n,tint);
     }
-    // Tall potted evergreens in the gaps beside the service doors.
-    for(int i=0;i<5;i++){
-        vec3 root=vec3(3.82+6.52*float(i),.08,3.8);
-        if(i==0)root=vec3(3.7,.08,6.11);
+    // The stems meet a soil disc, the fronds occupy inclined planes
+    // around each stalk. Trace only the six pots' local bounds. The last
+    // one is on the solid strip beyond the end of the Krakowska arch.
+    for(int i=0;i<6;i++){
+        float j=float(i);
+        vec3 root=vec3(3.82+6.52*j,.08,3.8);
+        if(i==0 || i==5)root=vec3(3.7,.08,i==0?6.11:10.91);
         vec3 r=o-root;
-        if(intersect_box(r,d,vec3(0.,1.1,0.),vec3(.62,1.18,.54),nn)>=h)continue;
-        display_item(r,d,vec3(0.,.26,0.),vec3(.246,.26,.24),wood*1.41,false,h,n,tint);
-        display_item(r,d,vec3(0.,.89,0.),vec3(.038,.42,.04),wood,false,h,n,tint);
-        for(int leaf=0;leaf<7;leaf++){
-            float a=float(leaf)*2.46+float(i);
-            vec3 c=vec3(.241*cos(a),1.01+.138*float(leaf),.206*sin(a));
-            vec3 green=mix(vec3(.185,.319,.208),vec3(.44,.596,.254),fract(a*.194));
-            display_item(r,d,c,vec3(.285,.308,.213),green,true,h,n,tint);
+        if(intersect_box(r,d,vec3(0.,1.26,0.),vec3(.764,1.27,.735),nn)>=h)continue;
+        float height=i%3==0?1.79:(i%3==1?1.59:1.93);
+        vec3 clay=i%3==1?vec3(.735,.427,.256):(i%3==2?cream*.81:wood*1.21);
+        // Tapered clay with a raised lip and a dark surface at the stem.
+        float rad=.166+.16*r.y;
+        float slope=.16*d.y;
+        float ac=dot(d.xz,d.xz)-slope*slope;
+        float bc=dot(r.xz,d.xz)-rad*slope;
+        float disc=bc*bc-ac*(dot(r.xz,r.xz)-rad*rad);
+        if(disc>=0. && abs(ac)>.0001){
+            float dist=(-bc-sqrt(disc))/ac;
+            vec3 q=r+dist*d;
+            if(dist>.001 && dist<h && q.y>=0. && q.y<.483){
+                h=dist;
+                n=normalize(vec3(q.x,-.036,q.z));
+                tint=clay*(q.y>.429?1.23:.86+.104*cos(41.*q.y));
+            }
+        }
+        if(d.y<-.001){
+            float dist=(.481-r.y)/d.y;
+            float radius=length(r.xz+dist*d.xz);
+            if(dist>.001 && dist<h && radius<.243){
+                h=dist;
+                n=vec3(0.,1.,0.);
+                tint=radius>.212?clay*1.25:wood*.42;
+            }
+        }
+        display_item(r,d,vec3(0.,.235+.5*height,0.),vec3(.016,.5*height-.235,.018),wood,false,h,n,tint);
+        vec2 axis=vec2(cos(j*1.29),sin(j*1.29));
+        for(int leaf=0;leaf<13;leaf++){
+            float s=float(leaf);
+            axis=vec2(-.73737*axis.x-.67549*axis.y,.67549*axis.x-.73737*axis.y);
+            float f=fract(.359*s+.718*j);
+            float anchor=mix(.655,height,s/12.);
+            vec3 plane=vec3(-axis.y,.9*f-.45,axis.x);
+            float den=dot(d,plane);
+            if(abs(den)<.002)continue;
+            float depth=(anchor*plane.y-dot(r,plane))/den;
+            if(depth<=.001 || depth>=h)continue;
+            vec3 q=r+depth*d;
+            float reach=(.46+.189*f)*(1.-.25*step(9.,s));
+            float u=dot(q.xz,axis)/reach;
+            if(u<=0. || u>=1.)continue;
+            float lift=.031*s+.426*f-.272;
+            float offset=q.y-anchor-u*(lift+(.68+.31*f)*(1.-u));
+            float lobe=clamp((u-.17)*1.205,0.,1.);
+            float width=(i%3==0?.148:.115)*sqrt(4.*lobe*(1.-lobe))*(1.15-.53*lobe);
+            // Alternating narrow leaflets and broader, gently split
+            // blades. The central rib carries through the gaps.
+            float tip=fract(u*6.6-abs(offset)*7.2+.49*step(0.,offset));
+            float split=i%3==1?.34+.66*smoothstep(.0,.24,tip)*(1.-smoothstep(.76,1.,tip)):
+                        (i%3==2?.91+.09*tip:.61+.39*smoothstep(.0,.38,tip));
+            if(abs(offset)>.016*(1.-u)+width*split)continue;
+            h=depth;
+            n=normalize(plane*(-sign(den))+vec3(0.,.39+.72*u,0.));
+            tint=mix(vec3(.107,.289,.155),vec3(.435,.631,.214),.58*f+.26*u+.16*step(0.,offset));
+            tint*=abs(offset)<.011?1.24:(.82+.18*split);
         }
     }
+    vec3 glass=vec3(999.,0.,0.);
     // Three tables along Krakowska leave the passages at z=1.1 and 7.8
     // clear. Stagger the pairs along the square instead of centring them
     // on each window. All chair backs, seats and linen occupy real depth.
     for(int i=0;i<12;i++){
         float j=float(i);
         vec3 c=vec3(4.87+3.28*j+.34*sin(j*4.),0.,1.27+.336*cos(.9+j*2.7));
-        if(i>=9)c=vec3(1.38,0.,i==9?3.47:(i==10?5.71:10.46));
+        if(i>=9)c=vec3(i==11?2.18:1.38,0.,i==9?3.47:(i==10?5.71:9.46));
         vec3 r=o-c;
         if(i>=9)r=r.zyx;
         vec3 v=i>=9?d.zyx:d;
@@ -368,12 +421,77 @@ vec3 tatrzanska(vec3 point,vec3 look,float pixel,float on){
             display_item(r,v,vec3(a,.523,b+.17),vec3(.239,.051,.23),wood,false,h,n,tint);
             for(int leg=0;leg<2;leg++)
                 display_item(r,v,vec3(a+.152*(2.*float(leg)-1.),.422,b),vec3(.023,.349,.023),wood,false,h,n,tint);
-            display_item(r,v,vec3(side*w*.58,1.06,.054),vec3(.049,.114,.055),cream*1.19,true,h,n,tint);
         }
-        if(i%3!=1){
-            display_item(r,v,vec3(0.,1.044,0.),vec3(.063,.106,.064),vec3(.26,.39,.27),false,h,n,tint);
-            display_item(r,v,vec3(0.,1.199,0.),vec3(.143,.126,.118),vec3(.335,.50,.241),true,h,n,tint);
-            display_item(r,v,vec3(-.051,1.291,-.03),vec3(.092,.077,.081),vec3(.91,.464,.214),true,h,n,tint);
+        // Keep all the small pieces inside the same 82 cm linen depth.
+        // Early reject rays below the top, even in a bay shared by tables.
+        if(intersect_box(r,v,vec3(0.,1.16,0.),vec3(w+.015,.211,.413),nn)<h){
+            int setting=i==11?0:i%3;
+            vec3 china=vec3(1.27,1.26,1.248);
+            vec3 silver=vec3(.764,.815,.856);
+            vec3 napkin=setting==0?china:vec3(.754,.238,.137);
+            for(int k=0;k<2;k++){
+                float side=k==0?-1.:1.;
+                float z=side*(.051+.068*fract(.813*j));
+                vec3 place=vec3(side*(w-.171),.952,z);
+                display_item(r,v,place+vec3(0.,.015,0.),vec3(.144,.015,.144),china,true,h,n,tint);
+                display_item(r,v,place+vec3(0.,.011,-.169),vec3(.118,.009,.012),silver,false,h,n,tint);
+                display_item(r,v,place+vec3(-.013,.011,.172),vec3(.116,.008,.009),silver*1.35,false,h,n,tint);
+                if(setting==2){
+                    // Espresso cups with a dark opening on their saucers.
+                    vec3 cup=place+vec3(.023*side,.088,.012);
+                    display_item(r,v,cup,vec3(.073,.073,.071),k==0?china:vec3(.351,.654,.614),true,h,n,tint);
+                    display_item(r,v,cup+vec3(.068*side,.001,0.),vec3(.029,.033,.014),china,true,h,n,tint);
+                    display_item(r,v,cup+vec3(0.,.069,0.),vec3(.049,.005,.049),wood*.62,true,h,n,tint);
+                    display_item(r,v,place+vec3(-.103*side,.016,-.24*side),vec3(.119,.013,.046),napkin,false,h,n,tint);
+                }else{
+                    // Standing folded linen, flaring away from the plates.
+                    vec3 base=place-vec3(.154*side,0.,.233*side);
+                    vec3 fold=r-base;
+                    fold.x-=.19*side*fold.y;
+                    vec3 ray=v-vec3(.19*side*v.y,0.,0.);
+                    float cloth=intersect_box(fold,ray,vec3(0.,.147,0.),vec3(.065,.147,.044),nn);
+                    if(cloth<h){
+                        vec3 q=fold+cloth*ray;
+                        if(q.y<.269+.37*q.x && abs(q.x)<.034+.129*q.y){
+                            h=cloth;n=nn;
+                            tint=napkin*(.97+.19*cos(87.*q.x-6.*q.y));
+                        }
+                    }
+                    // Feet and stems occlude the table. The glass bowl
+                    // transmits whatever is behind it. Retain the nearest
+                    // highlight until all tables have contributed depth.
+                    vec3 foot=place+vec3(.021*side,0.,-.231*side);
+                    display_item(r,v,foot+vec3(0.,.006,0.),vec3(.052,.006,.052),silver*1.38,true,h,n,tint);
+                    display_item(r,v,foot+vec3(0.,.064,0.),vec3(.008,.061,.008),silver*1.73,false,h,n,tint);
+                    vec3 bowl=foot+vec3(0.,.174,0.);
+                    float g=intersect_oval(r,v,bowl,vec3(.066,.082,.066),nn);
+                    if(g<min(h,glass.x)){
+                        float y=(r+v*g-bowl).y;
+                        if(y<.052){
+                            float rim=smoothstep(.031,.052,y);
+                            float glint=1.-smoothstep(.01,.18,abs(dot(nn,vec3(.697,.0,-.717))-.821));
+                            glass=vec3(g,.13+.52*rim,.12+rim+glint+pow(clamp(1.+dot(nn,v),0.,1.),3.));
+                        }
+                    }
+                }
+            }
+            if(setting==0 || i==10){
+                vec3 vase=vec3(.045*cos(j),.952,.13+.064*cos(j*2.));
+                display_item(r,v,vase+vec3(0.,.069,0.),vec3(.066,.069,.061),vec3(.221,.404,.362),false,h,n,tint);
+                for(int bud=0;bud<3;bud++){
+                    float a=float(bud)-1.;
+                    vec3 head=vase+vec3(.092*a,.292-.055*abs(a),a==0.?0.:-.041);
+                    display_item(r,v,mix(vase,head,.67),vec3(.025,.094,.031),vec3(.218,.395,.126),true,h,n,tint);
+                    display_item(r,v,head-vec3(-a*.043,.061,0.),vec3(.083,.029,.054),vec3(.418,.674,.229),true,h,n,tint);
+                    display_item(r,v,head,vec3(.052,.057,.049),bud==0?vec3(1.26,.837,.263):vec3(1.31,.416,.107),true,h,n,tint);
+                }
+            }else if(setting==1){
+                vec3 bottle=vec3(.018,.952,.245);
+                vec3 green=vec3(.118,.328,.202);
+                display_item(r,v,bottle+vec3(0.,.092,0.),vec3(.048,.092,.046),green,false,h,n,tint);
+                display_item(r,v,bottle+vec3(0.,.215,0.),vec3(.022,.058,.021),green,false,h,n,tint);
+                display_item(r,v,bottle+vec3(0.,.081,0.),vec3(.049,.037,.047),cream,false,h,n,tint);
+            }
         }
         if(i>=9 && h<previous)n=n.zyx;
     }
@@ -402,7 +520,9 @@ vec3 tatrzanska(vec3 point,vec3 look,float pixel,float on){
     }
     float ambient=.77+.23*smoothstep(.15,.83,p.y);
     lighting+=on*vec3(.164,.127,.106)*exp(-abs(p.y-1.05)*2.9);
-    return tint*tint*lighting*ambient+emission;
+    vec3 result=tint*tint*lighting*ambient+emission;
+    if(glass.x<h)result=result*(1.-glass.y)+vec3(1.,.928,.81)*glass.z*(.06+.94*on);
+    return result;
 }
 
 // The bank has a waiting area and a counter, with an unobstructed

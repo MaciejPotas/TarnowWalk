@@ -74,6 +74,8 @@ void fragment(){
 }
 """
 var source:MeshInstance3D
+var original:Mesh
+var adjusted:ArrayMesh
 var details:MeshInstance3D
 var caps:MeshInstance3D
 var faces=[]
@@ -87,6 +89,9 @@ func setup(world):
  source=world.get_node("City/Krakowska _ Batorego corner DB25")
  if source.mesh.surface_get_material(17).resource_name!="late gold" or source.mesh.surface_get_material(22).resource_name!="ochre41":
   push_error("Unexpected DB25 plaster surfaces, leaving original facade intact")
+  return
+ if not fit_frontage():
+  push_error("Unexpected DB25 veranda, leaving original facade intact")
   return
  var noise=FastNoiseLite.new()
  noise.frequency=.032
@@ -117,12 +122,23 @@ func setup(world):
  work=start(stone)
  basis=SQUARE.orthonormalized()
  front()
+ joinery()
  basis=STREET.orthonormalized()
  return_wall()
+ side_doors()
+ awning()
  work.commit(mesh)
  work=start(finish(.43,.34))
  basis=SQUARE.orthonormalized()
  flashing()
+ work.commit(mesh)
+ basis=STREET.orthonormalized()
+ work=start(adjusted.surface_get_material(21))
+ var label=Vector3(5.033,3.546,.243)
+ work.set_normal(basis.basis.z)
+ for uv in [Vector2(0,0),Vector2(1,0),Vector2(1,1),Vector2(0,0),Vector2(1,1),Vector2(0,1)]:
+  work.set_uv(uv)
+  work.add_vertex(basis*(label+Vector3((uv.x-.5)*1.561,(.5-uv.y)*.243,0.)))
  work.commit(mesh)
  details=MeshInstance3D.new()
  details.mesh=mesh
@@ -138,6 +154,12 @@ func setup(world):
 
 func enable(active:bool,winter:bool):
  if not is_instance_valid(details):return
+ var target=adjusted if active else original
+ if source.mesh!=target:
+  var saved=[]
+  for i in source.mesh.get_surface_count():saved.append(source.get_surface_override_material(i))
+  source.mesh=target
+  for i in saved.size():source.set_surface_override_material(i,saved[i])
  details.visible=active
  caps.visible=winter
  for face in faces:
@@ -276,34 +298,7 @@ func return_wall():
   snow((row[0]+row[1])*.5,row[1]-row[0],row[2]+.043,.255,.077)
 
 func flashing():
- # Bridge both open runs between the original lintel (3.551),
- # the projecting fascia (3.801..4.031) and the copper drip at 4.100.
- # Keep the new returns behind the face of the sign (z=.894).
- var mid=LENGTH*.5
- var bronze=Color(.255,.193,.161)
- block(mid,3.825,LENGTH,.59,-.068,.527,.008,bronze*.79)
- block(mid,3.558,LENGTH,.049,.491,.57,.007,bronze*1.21)
- block(mid,3.744,LENGTH,.063,.496,.611,.011,bronze)
- block(mid,3.792,LENGTH,.076,.476,.866,.012,bronze*.88)
- block(mid,4.063,LENGTH,.118,.461,.857,.008,bronze*.91)
- # The final three bays on the square have a shorter pitch.
- for x in [.087,3.294,6.588,9.882,13.176,16.47,19.764,23.058,26.303,29.547,LENGTH-.087]:
-  block(x,3.628,.16,.135,.501,.605,.009,bronze)
-  block(x,3.712,.162,.09,.499,.694,.012,bronze*1.12)
- # The shallow copper shop roof meets the existing sign at y=4.09 m.
- for j in 71:
-  var a=LENGTH*j/71.
-  var b=LENGTH*(j+1)/71.
-  var l=Vector3(a,4.563,.303)
-  var r=Vector3(b,4.563,.303)
-  var e=Vector3(0,-.403,.601)
-  var tint=COPPER*(.87+.107*sin(8.7*j))
-  quad(l,l+e,r+e,r,tint)
-  quad(l,l+Vector3.UP*.021,l+e+Vector3.UP*.021,l+e,LEAD)
-  quad(l+e,l+e+Vector3.UP*.021,l+Vector3.UP*.021,l,COPPER)
-  quad(l,r,r+e,l+e,COPPER*.43)
- block(LENGTH*.5,4.131,LENGTH,.063,.825,.936,.009,LEAD)
- snow(LENGTH*.5,LENGTH,4.167,.935,.052)
+ roof()
  for x in [.216,23.052,32.57]:
   block(x,9.48,.093,8.756,.047,.163,.021,COPPER*.67)
   for y in [5.479,7.732,9.802,11.642,13.512]:
@@ -323,3 +318,256 @@ func snow(x,w,y,z,h):
     powder.set_color(Color(.793,.867,.945)*(1.-i*.099))
     for p in [prev[i],parts[i],parts[i+1],prev[i],parts[i+1],prev[i+1]]:powder.add_vertex(basis*p)
   prev=parts
+
+# DB25 has a 0.0167 m/m rise along the square. Keep the shop glass and
+# the corresponding CityLife room cards in place. Fit the outer joinery
+# around those measured planes and clear the first bay for twin doors.
+const POSTS=[0.,3.294,6.588,9.882,13.176,16.47,19.764,23.058,26.303,29.547,LENGTH]
+const LACQUER=Color(.875,.838,.727)
+const REBATE=Color(.427,.367,.288)
+const PLINTH=Color(.342,.206,.154)
+const OAK=Color(.254,.15,.089)
+const BRASS=Color(.851,.626,.295)
+const ENTRY=1.647
+const TEAL=Color(.079,.316,.329)
+
+func fit_frontage()->bool:
+ original=source.mesh
+ var local=SQUARE.orthonormalized().affine_inverse()*source.global_transform
+ var inv=local.affine_inverse()
+ adjusted=ArrayMesh.new()
+ for i in original.get_surface_count():
+  var data=original.surface_get_arrays(i)
+  if i in [7,11,12]:
+   var vertices=local*data[Mesh.ARRAY_VERTEX]
+   var ids=data[Mesh.ARRAY_INDEX]
+   var keep=PackedInt32Array()
+   for j in range(0,ids.size(),3):
+    var p=vertices[ids[j]]
+    var q=vertices[ids[j+1]]
+    var r=vertices[ids[j+2]]
+    var cut=minf(p.z,minf(q.z,r.z))>.02 and (i!=12 or maxf(p.y,maxf(q.y,r.y))<.45)
+    if not cut:keep.append_array(ids.slice(j,j+3))
+   if ids.size()-keep.size()!=3*{7:480,11:504,12:144}[i]:return false
+   data[Mesh.ARRAY_INDEX]=keep
+  elif i in [9,13,21]:
+   var vertices=data[Mesh.ARRAY_VERTEX]
+   for j in vertices.size():
+    var p=local*vertices[j]
+    if i==9:
+     # Dark continuous stone skirt. A low threshold replaces only the
+     # first section, in the same footprint, inside the old collision.
+     if p.y>.45:p.y=.186 if p.x<3.25 else .673+.009*p.x
+    elif i==13:
+     # Reuse the underside behind the new roof.
+     p.y=3.423+(p.y-3.826)*.12
+    else:
+     # Original lettering above the first bay, below the sill moulding.
+     p=Vector3(ENTRY+(p.x-11.529)*.791,4.737+(p.y-3.936)*1.17,.515)
+    vertices[j]=inv*p
+   data[Mesh.ARRAY_VERTEX]=vertices
+  adjusted.add_surface_from_arrays(original.surface_get_primitive_type(i),data)
+  adjusted.surface_set_material(i,original.surface_get_material(i))
+  adjusted.surface_set_name(i,original.surface_get_name(i))
+ # Reuse the game's existing wordmark, screened onto blue-green enamel.
+ var sign=ShaderMaterial.new()
+ var shader=Shader.new()
+ shader.code="""
+shader_type spatial;
+uniform sampler2D label : filter_linear_mipmap_anisotropic;
+void fragment(){
+    float ink=smoothstep(.31,.77,texture(label,UV).r);
+    vec3 tint=mix(vec3(.079,.316,.329),vec3(.978,.932,.795),ink);
+    ALBEDO=OUTPUT_IS_SRGB?tint:tint*tint;
+    EMISSION=ALBEDO*(.08+.36*ink);
+    ROUGHNESS=.52;
+}
+"""
+ sign.shader=shader
+ sign.set_shader_parameter("label",original.surface_get_material(21).albedo_texture)
+ adjusted.surface_set_material(21,sign)
+ return true
+
+func joinery():
+ # The white-painted sashes sit 2 cm in front of the room cards.
+ # Each group has three upright lights, a deep sill and shaded reveals.
+ for i in range(1,POSTS.size()-1):
+  var l=POSTS[i]
+  var r=POSTS[i+1]
+  var m=(l+r)*.5
+  var w=r-l
+  var y=.707+.009*m
+  block(m,y*.5,w-.111,y+.027,.417,.541,.012,PLINTH*(.968+.054*cos(i*4.)))
+  block(m,y-.073,w-.097,.053,.51,.575,.006,OAK)
+  block(m,y+.022,w-.089,.068,.362,.621,.009,REBATE)
+  block(m,y+.076,w-.122,.052,.363,.523,.006,LACQUER*.9)
+  var height=3.181-y
+  for j in [1,2]:
+   var x=l+.149+(w-.298)*j/3.
+   block(x,y+.096+height*.5,.1,height,.35,.467,.007,REBATE)
+   block(x,y+.096+height*.5,.081,height,.439,.501,.007,LACQUER)
+  block(m,2.911,w-.191,.089,.348,.477,.008,REBATE)
+  block(m,2.925,w-.212,.067,.451,.509,.007,LACQUER)
+  for s in [-1.,1.]:
+   block(m+s*(w*.5-.183),y+.096+height*.5,.084,height,.362,.495,.008,LACQUER*.91)
+  snow(m,w-.246,y+.056,.618,.024)
+ for x in POSTS:
+  var entrance=x<=POSTS[1]
+  var tint=LACQUER if entrance else MORTAR
+  var face=.788 if entrance else .612
+  block(x,1.628,.247,3.389,-.012,face,.019,tint)
+  block(x,1.676,.149,3.092,face-.038,face+.024,.013,tint*1.07)
+  block(x,3.252,.319,.142,.27,face+.078,.016,CHALK)
+  block(x,3.162,.269,.055,.309,face+.051,.011,REBATE)
+  var y=.685+.009*x
+  block(x,y*.5-.016,.292,y+.044,.18,face+.031,.014,PLINTH*.78)
+  block(x,y,.315,.071,.202,face+.05,.012,PLINTH*1.23)
+ block(LENGTH*.5,3.355,LENGTH+.16,.174,-.088,.639,.014,OAK)
+ block(LENGTH*.5,3.277,LENGTH+.11,.057,.367,.557,.009,LACQUER*.74)
+ doorway()
+
+func doorway():
+ # The photographed entrance is beneath the left hip. The opening
+ # recedes between its two pale piers, with the pulls kept off the glass.
+ var x=ENTRY
+ block(x,.117,3.042,.174,.385,.66,.012,REBATE*.78)
+ block(x,.223,2.964,.044,.351,.584,.006,BRASS*.59)
+ block(x,.381,2.989,.323,.349,.491,.014,OAK)
+ block(x,2.738,2.998,.149,.348,.552,.01,OAK)
+ block(x,2.795,2.996,.034,.496,.573,.005,BRASS*.63)
+ block(x,3.021,.067,.401,.347,.479,.006,OAK)
+ for s in [-1.,1.]:
+  var m=x+s*.546
+  block(x+s*1.461,1.717,.091,3.058,.308,.611,.013,LACQUER*.84)
+  block(x+s*1.097,1.478,.136,2.51,.335,.576,.012,OAK)
+  block(x+s*1.097,1.49,.045,2.436,.562,.596,.006,BRASS*.68)
+  block(m,.636,1.054,.764,.385,.536,.013,OAK*1.18)
+  block(m,.61,.848,.5,.518,.569,.022,PLINTH)
+  block(m,.611,.723,.391,.55,.586,.015,OAK*.88)
+  block(m,1.016,1.046,.064,.378,.568,.006,REBATE)
+  block(m,2.632,1.033,.079,.364,.514,.006,REBATE)
+  block(x+s*.045,1.501,.086,2.428,.335,.531,.009,OAK)
+  block(x+s*.145,1.342,.04,.557,.602,.649,.008,BRASS)
+  for y in [1.124,1.56]:
+   block(x+s*.144,y,.061,.063,.5,.616,.007,BRASS*.84)
+   block(x+s*.102,y,.156,.079,.398,.531,.007,OAK)
+ # Dark turquoise plate with a stepped outline and a narrow brass bead.
+ for plaque in [[2.585,.424],[2.312,.522],[1.748,.59]]:
+  var z=.46+.01*(2.62-plaque[0])
+  block(x,4.737,plaque[0],plaque[1],.296,z,.014,BRASS*.86)
+  block(x,4.737,plaque[0]-.048,plaque[1]-.041,z-.021,z+.026,.009,TEAL)
+
+func side_doors():
+ # Two glazed leaves already exist on the Batorego return. Retain the
+ # original panes, offsets and brass pulls, frame their clear openings.
+ for d in [[5.033,1.616,3.123,1.008],[11.112,1.496,3.57,1.158]]:
+  var x=d[0]
+  var w=d[1]
+  var y=d[2]
+  for s in [-1.,1.]:
+   block(x+s*(w*.5-.036),y*.5,.082,y+.052,-.217,-.082,.009,LACQUER)
+   block(x+s*(w*.5-.087),y*.5,.026,y+.042,-.193,-.127,.005,REBATE)
+  block(x,y-.025,w,.094,-.217,-.077,.009,LACQUER)
+  block(x,y*.7845,w-.108,.088,-.197,-.101,.008,LACQUER*.86)
+  block(x,.261,w-.117,.552,-.199,-.096,.013,OAK)
+  block(x,.253,w-.337,.328,-.114,-.065,.017,PLINTH)
+  block(x,.046,w+.094,.102,-.207,.083,.012,REBATE)
+  var handle=x+w*.307
+  block(handle,d[3]+.125,.05,.314,-.163,-.062,.009,BRASS)
+  for y0 in [d[3]+.023,d[3]+.245]:
+   block(handle,y0,.061,.067,-.212,-.095,.008,BRASS*.76)
+
+# Two hipped ends seen from the square. Each tile course laps the one
+# below. The narrow scallops in the silhouette are actual clay folds.
+const RIDGE=Vector3(2.528,4.418,.269)
+const EAVE=Vector3(-.109,3.54,1.966)
+const TILE=Color(.704,.304,.183)
+func roof():
+ block(LENGTH*.5,3.421,LENGTH+.204,.147,.469,1.949,.012,OAK)
+ block(LENGTH*.5,3.479,LENGTH+.274,.102,1.901,2.025,.013,PLINTH*.78)
+ block(LENGTH*.5,3.513,LENGTH+.277,.045,2.001,2.061,.008,LEAD)
+ snow(LENGTH*.5,LENGTH+.19,3.538,2.052,.049)
+ var rear=RIDGE
+ var edge=EAVE
+ var opposite=Vector3(LENGTH-EAVE.x,EAVE.y,EAVE.z)
+ var other=Vector3(LENGTH-RIDGE.x,RIDGE.y,RIDGE.z)
+ # One continuous deck, including the shallow return planes.
+ quad(rear,edge,opposite,other,TILE*.66)
+ quad(other,opposite,edge,rear,OAK*.56)
+ for s in [-1.,1.]:
+  var a=rear if s<0. else other
+  var b=edge if s<0. else opposite
+  var c=Vector3(b.x,b.y,.034)
+  var d=Vector3(a.x,a.y,.034)
+  if s<0.:
+   quad(d,c,b,a,TILE*.89)
+   quad(a,b,c,d,OAK*.76)
+  else:
+   quad(d,a,b,c,TILE*.89)
+   quad(c,b,a,d,OAK*.76)
+  # Rounded ridge tiles at both junctions.
+  var u=(b-a).normalized()
+  var across=u.cross(Vector3.UP).normalized()
+  var up=across.cross(u)
+  for j in 10:
+   var p=a.lerp(b,j*.1)
+   var q=a.lerp(b,(j+1)*.1)
+   for k in 6:
+    var lo=across*cos(k*PI/6.)+up*sin(k*PI/6.)
+    var hi=across*cos((k+1)*PI/6.)+up*sin((k+1)*PI/6.)
+    quad(p+lo*.066,p+hi*.066,q+hi*.084,q+lo*.084,TILE*(1.1-.055*cos(j)))
+ var count=125
+ for j in 6:
+  var a=rear.lerp(edge,j/6.)
+  var b=rear.lerp(edge,(j+1)/6.)
+  var span_a=(LENGTH-a.x*2.)/count
+  var span_b=(LENGTH-b.x*2.)/count
+  for k in count:
+   var tint=TILE*(.892+.122*absf(sin(k*8.371+j*21.05)))
+   var p=a+Vector3.RIGHT*k*span_a
+   var q=b+Vector3.RIGHT*k*span_b
+   var mid=Vector3.UP*.043
+   var lip=Vector3.UP*.024
+   var c=p+Vector3.RIGHT*span_a*.5+mid
+   var d=q+Vector3.RIGHT*span_b*.5+mid+lip
+   var r=p+Vector3.RIGHT*span_a
+   var t=q+Vector3.RIGHT*span_b
+   quad(p,q+lip,d,c,tint)
+   quad(c,d,t+lip,r,tint*.953)
+   quad(q,q+Vector3.RIGHT*span_b*.5,d,q+lip,tint*.54)
+   quad(q+Vector3.RIGHT*span_b*.5,t,t+lip,d,tint*.56)
+
+# Street-side entry, photographed from Batorego by Dariusz Sieczkowski
+# (flickr.com/photos/sieczu/15358195579). Keep the valance above the
+# horizontal transom and the arched cover clear of the upper sill.
+func awning():
+ var x=5.033
+ var centre=Vector3(x,2.638,.028)
+ var along=Vector3(1.181,0.,0.)
+ for i in 12:
+  var a=PI*i/24.
+  var b=PI*(i+1)/24.
+  var start_pt=centre+Vector3(0.,cos(a)*.632,sin(a)*.967)
+  var end_pt=centre+Vector3(0.,cos(b)*.632,sin(b)*.967)
+  var color=TEAL*(.938+.082*cos(a*3.))
+  quad(start_pt-along,end_pt-along,end_pt+along,start_pt+along,color)
+  quad(start_pt+along,end_pt+along,end_pt-along,start_pt-along,color*.59)
+  for s in [-1.,1.]:
+   var p=centre+s*along
+   var u=start_pt+s*along
+   var v=end_pt+s*along
+   var t=(p+u)*.5
+   var r=(p+v)*.5
+   if s>0.:quad(t,u,v,r,color*.84)
+   else:quad(t,r,v,u,color*.84)
+   # Complete each fan with one triangle.
+   work.set_normal(basis.basis.x*s)
+   work.set_color(color*.84)
+   for q in ([p,r,t] if s>0. else [p,t,r]):
+    work.set_uv(Vector2(q.z,q.y))
+    work.add_vertex(basis*q)
+ block(x,2.578,2.37,.144,.947,1.008,.008,TEAL*.83)
+ for s in [-1.,1.]:
+  block(x+s*1.163,2.615,.032,.066,-.03,.984,.005,LEAD)
+ block(x,3.546,1.664,.377,-.03,.208,.016,BRASS*.72)
+ block(x,3.546,1.619,.34,.188,.228,.011,TEAL)
