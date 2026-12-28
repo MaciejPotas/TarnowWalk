@@ -2,7 +2,9 @@
 
 ## WIP64g
 
-Kandydat [1af5ec7b](https://github.com/MaciejPotas/TarnowWalk/commit/1af5ec7b6a84ebb2ac74ef85d0035d831d9ecff8), SHA-256 pakietu 07ccb57cf501887cfc3f6934e947b2aab75a8a05589314069079650c8052c960. Trwa kontrola techniczna i wizualna. Pierwsze dziesięć skryptów przeszło bez błędów. Na [trasie po schodach do banku](HOTEL-64g.jsonl) odnotowano kontakt z podłożem we wszystkich 19 próbkach. W 07 na PCK 64g mediana koloru kamienia ponownie wynosi RGB 127/112/119. sobieski_walk obejmuje 87 kontroli, katedralna_entry 31, plac_roads 11. Testy na Linuksie. Brak wyniku na Windows, Intel Arc i RTX 500 Ada. Ostatnie udostępnione archiwum Windows to 64f.
+Kandydat [1af5ec7b](https://github.com/MaciejPotas/TarnowWalk/commit/1af5ec7b6a84ebb2ac74ef85d0035d831d9ecff8), SHA-256 pakietu 07ccb57cf501887cfc3f6934e947b2aab75a8a05589314069079650c8052c960. Trwa ocena wizualna. Przeszło [945 kontroli w 19 skryptach](TEST-64g.json). Na [trasie po schodach do banku](HOTEL-64g.jsonl) odnotowano kontakt z podłożem we wszystkich 19 próbkach. W 07 na PCK 64g mediana koloru kamienia ponownie wynosi RGB 127/112/119. sobieski_walk obejmuje 87 kontroli, katedralna_entry 31, plac_roads 11. Testy na Linuksie. Brak wyniku na Windows, Intel Arc i RTX 500 Ada. Zapisano [spacer w stronę wagonu](MOTION-64g.jsonl) i [10 widoków](FIRST-64g.jsonl). W 19 próbkach podejścia do wagonu pozycja i obrót kamery są zgodne z 64f.
+
+Archiwum TarnowWalk-6.5.3-WIP64g-Photo01-Windows-x64.zip ma 293014352 bajtów, SHA-256 02273976d501d938156d85f05e2a4390e2fd59c65da665585a3fd10e8c4194ab. Zweryfikowano CRC, sumy plików i zgodność rozpakowanego EXE oraz PCK z wejściem. Test działania na Linux Xorg, Compatibility, llvmpipe. Oryginalny Windows EXE z wersji bazowej, bez testu uruchomienia na Windows.
 
 W [eksperymencie na PCK 64f bez płatków](MOTION-64f-CLEAR.jsonl) porównano 19 par z identycznym położeniem, obrotem, kątem widzenia i dystansem. C potwierdził obecność drobnych punktów na krawędzi fasady niezależnie od opadu. Skrypt testowy z 64g uruchomiono zewnętrznie na 64f.
 

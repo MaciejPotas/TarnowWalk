@@ -1,6 +1,6 @@
 # Następna czynność
 
-Na WIP64g dokończyć 19 testów i ocenę C dla 37 widoków i obu spacerów. Przejrzeć 36 i 37 pod kątem widoczności całego szyldu i czterech okien. W 11, 12 i 36 skontrolować granice śniegu. Powtórzyć pomiar ciepłego światła w 07 i sprawdzić cień podwozia w 14. Wykonać 120-170 trasy przy wagonie bez opadów w 1920 x 1080 z opcją --no-flakes, sprawdzić aliasing fasady z tożsamych pozycji. Następnie osobno przebudować wejście i dach werandy w 24 i 28. Na obu GPU wykonać Stabilnosc-Sobieski.bat i sprawdzić sprzętowy Forward+.
+Na WIP64g dokończyć ocenę C dla 37 widoków i obu spacerów. Przejrzeć 36 i 37 pod kątem widoczności całego szyldu i czterech okien. W 11, 12 i 36 skontrolować granice śniegu. Powtórzyć pomiar ciepłego światła w 07 i sprawdzić cień podwozia w 14. Wykonać 120-170 trasy przy wagonie bez opadów w 1920 x 1080 z opcją --no-flakes, sprawdzić aliasing fasady z tożsamych pozycji. Następnie osobno przebudować wejście i dach werandy w 24 i 28. Na obu GPU wykonać Stabilnosc-Sobieski.bat i sprawdzić sprzętowy Forward+.
 
 Z katalogu repozytorium po zbudowaniu PCK uruchom ze środowiskiem graficznym
 
