@@ -126,3 +126,10 @@ Sprawdzono 53 ujęcia i 3 trasy po 19 próbek. Po ustaleniu nowych kamer wykonan
 - Warstwa ze śladami butów o szerokości 24 m. Przeniesiono obliczanie pochodnych przed rozgałęzienie i wprowadzono płynne wygaszanie reliefu. Usunięto szereg punktów z ujęcia 30.
 - Batorego. Wspólne wnętrze dla trzech witryn o kolumnach 68, 71 i 74 w wierszu 5. Pierwsza próba z powtarzalną grafiką została odrzucona. Zróżnicowano wykończenie, układ i treść oprawionych prac, dodano cień styku. Funkcja galerii jest interpretacją, bez nowego oznakowania na elewacji.
 - [1066 kontroli w 24 skryptach](TEST-64p.json), [recenzja](AUDIT-64p.md). 73 widoki, 3 trasy i 14 kamer do kontroli nowych usterek.
+
+## WIP64q | 28.12.2026
+
+- Pałac. Po pierwszej próbie zostały jasne kliny nad łukiem i odsłonięty brzeg okna na piętrze. Skorygowano cofnięcie obramień na obu powierzchniach, dodano płyciny bramy, poprawiono oparcia i podniebienie łuku. W siedmiu gabinetach pojawiły się odbicia, regały i teczki na bocznych ścianach. Wyposażenie to interpretacja.
+- Batorego. Po pierwszej regulacji stężeń daszku test wykrył ruch sześciu dodatkowych wierzchołków. Po zawężeniu zakresu głębokości obejmuje on tylko 336 wierzchołków siedmiu uchwytów. Sprawdzono też ich normalne.
+- Uzupełniono styk śniegu ze sklepem na dwóch płaszczyznach 80 i 106 mm nad lokalnym poziomem. Złagodzono granicę mokrego bruku przy ławkach. Dodatkowe kamery 74-87 sprawdzają także krawędzie wnęk i podparcia.
+- Pierwszy test F5 odrzucił zbyt mały udział błękitu w zenicie. Po zmianie koloru i ponownym zbudowaniu PCK przeliczono wszystkie kadry, trasy i testy. Poprzedni przebieg przerwał się po 66 klatkach. W finalnym zestawie Q wszystkie 87 ujęć pochodzi z jednego procesu. HTML zawiera 24 pary widoków, pięć par z trasy i odniesienie do wariantu 2.

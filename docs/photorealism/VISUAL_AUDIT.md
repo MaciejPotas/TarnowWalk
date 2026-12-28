@@ -114,3 +114,9 @@ Mediana Y′ w pierwszym oknie pałacu w 01 wynosiła 91,9 w N, w pierwszej pró
 W 01 percentyl 95 luminancji Y′ dla wycinków szyb od lewej wynosił w O 105/153/135, po pierwszej zmianie 105/130/127, po korekcie 105/129/117. Mediany w P 55/62/62. W drodze do tramwaju w 150 i 160 ekspres wyraźnie widoczny, w 170 zasłaniany przez słupek.
 
 W 30 w dziewięciu kolejnych punktach od (20,521) do (100,505) różnica między średnią pionowych sąsiadów a środkiem wynosiła od 17,3 do 32,5 w O. W P maksymalna różnica bezwzględna spadła do 2,5. W 12 pozostała krawędź przy ławce. W 73 cienkie podpory przecinają osłonę i wymagają poprawy.
+
+## WIP64q | 28.12.2026
+
+Porównanie z P w 960 × 540. W 10 pod kątem na obszarze x=792..818, y=357..421 mediana Y′ spadła ze 189 do 91, odchylenie wzrosło z 22 do 47. W 01 pierwsza witryna pałacu zachowuje medianę 105 wobec 104 w P. Słaby kontrast cieni i powtarzalność pozostają widoczne na kolejnych szybach. W 15 nad bramą przy x=108, y=203 i 204 wartości 28/113 zastąpiono 37/37. W 33 przy x=327, y=472 i 473 dawny uskok 125/47 wynosi teraz 49/46. Dalsza krawędź sklepu w 76 i śnieg obok Efesu w 89 nadal wymagają osobnego dopasowania.
+
+W górnej lewej części 01 mediana RGB zmieniła się z 94/117/164 na 91/116/160, we wzorcu 81/109/150 przy tym samym znormalizowanym wycinku. Po prawej niebo jest zbyt jasne. W 22 w strefie y=180..399 liczba pikseli jaśniejszych od 01 o ponad 95 poziomów średniej kanałów spadła ze 160 do 25. To pomiar kontrastu na jednej klatce, ruch wymaga oddzielnej oceny. [Pełna niezależna ocena](AUDIT-64q.md).

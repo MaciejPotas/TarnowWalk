@@ -1,6 +1,6 @@
 # Następna czynność
 
-WIP64q. Poprawić prześwity przy sklepie i bramie, przesunięcie obramowania i boczne ściany gabinetów oraz zweryfikować mocowania daszku wzdłuż Batorego. Porównać 87 widoków i trzy trasy względem P i wariantu 2. Do trzeciej trasy w poleceniu poniżej dodać po nazwie skryptu `-- --sobieski-high --batorego-walk --no-flakes` i zmienić PHOTO_OUT. Windows i obie karty wymagają osobnego sprawdzenia.
+WIP64r. Sprawdzić lipę, donice, Efes i obie krawędzie śniegu z 93 kamer oraz na trzech trasach. Po ocenie wrócić do kształtu bramy i świateł bocznych okien. Na Windows porównać tę samą trasę z F8 i bez F8, oddzielnie od pomiaru czasu klatek.
 
 Z katalogu repozytorium po zbudowaniu PCK uruchom ze środowiskiem graficznym
 

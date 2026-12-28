@@ -1,3 +1,11 @@
+# Po WIP64q
+
+- P1. W 76, 89 i 91 odsłonięte trójkąty płyt chodnikowych. Odwzorować załamania cokołu hotelu i długi bok Katedralnej z przejściem w Targową. Skontrolować także 33, 70 i 74-77.
+- P1. Zakres dynamiczny szyb i wyposażenie w 10, 15, 35-37, 43 i 49. Zestawić narożnik Efesu z fotografiami sali, rozróżnić wyposażenie i poziomy budynku. Sprawdzić 88-91 i światła przy F9.
+- P1. W 15, 67, 83-84 obniżyć strzałkę łuku w oparciu o zdjęcia. Nie utracić osadzenia w kamieniu i nie przywrócić prześwitów.
+- P1. W 18-20, 23, 25, 30, 92 i 93 porównać sylwetki gałęzi, ich styk ze śniegiem, kształt roślin i plamy śniegu na różach. Zachować zmiany sezonu.
+- Pozostają dalsze elewacje, szyby, stabilność ruchu, odbiór Windows na obu GPU oraz dwa niezależne odbiory wizualne. [Lista i sposoby weryfikacji](AUDIT-64q.md).
+
 # Po WIP64p
 
 - P1. 10, 15, 61-64 oraz 80-82. Uzupełnić ściany boczne gabinetów, sprawdzić materiał szkła i odbicia przy zmianie kąta. Porównać zmiany także na wprost w 01.
