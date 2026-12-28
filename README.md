@@ -26,3 +26,9 @@ python work/roofs.py fresh
 ```
 
 Testy bez GPU sprawdzają logikę sceny i trasę. Porównaj też grafikę na Windows w Forward+, zwłaszcza zimą nocą z opadami, pieszymi i ruchem. F6 przełącza profil fotograficzny. Materiały źródłowe i autorzy są opisani w CREDITS.txt.
+
+## WIP63i - ślady na śniegu i cienie
+
+Po włączeniu zimy przejdź kilka metrów po zaśnieżonym chodniku i spójrz za siebie. Mapa śladów ma bok 10 m i pamięta do 18 ostatnich kroków gracza. Odciski wpływają na kolor, szorstkość i normalne śniegu. Nie zmieniają kolizji. Przeskok do drugiego punktu startowego oraz wyłączenie zimy czyszczą ślady. Piesi i samochody otrzymali miękkie cienie pod modelami. Na uskokach i stromych pochyłościach płaskie cienie mogą częściowo znikać.
+
+Testy WIP63i wykonano w Godot 4.8 bez GPU. Łącznie 171 sprawdzeń w test.sh oraz skryptach winter, route20 i stairs20. Liczba obejmuje punkty pośrednie i kontrole poszczególnych modeli. Obraz w Forward+ i wydajność wymagają oceny na sprzęcie gracza.

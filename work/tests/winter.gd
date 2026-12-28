@@ -24,10 +24,22 @@ func run():
  check(a.lamps.any(func(l):return l.visible and l.light_energy>1.),"lit street lamps")
  for h in hats:check(h.visible and h.get_child_count()>=2 and h.position.y>1.0,"head joint follows actor")
  for car in cars:check(car.get_child_count()==7 and car.get_parent().get_node("TW_axle_front").get_child_count()==10,"mirrors and wheels")
+ var contacts=c.find_children("TW_Contact","MeshInstance3D",true,false)
+ check(contacts.size()>=hats.size()+cars.size(),"contact under each detailed actor")
+ var walker=current_scene.get_node("Walker")
+ var start=walker.position
+ Input.action_press("forward")
+ for i in 78:await physics_frame
+ Input.action_release("forward")
+ print("Walked ",walker.position.distance_to(start)," prints ",a.tracks.steps.size())
+ check(a.tracks.steps.size()>=2,"grounded walk leaves tracks")
+ check(a.tracks.image.get_used_rect().has_area() and a.tracks.image.get_data().count(0)<512*512,"footprint mask populated")
+ if a.tracks.steps.size()>1:check(a.tracks.steps[-1][2]!=a.tracks.steps[-2][2],"alternate feet")
  c.settings.change("season",0)
  c.apply(true)
  for i in 60:await physics_frame
  var summer=c.find_children("TW_head","BoneAttachment3D",true,false)
  check(summer.size()>0 and summer.all(func(n):return not n.visible),"summer removes hats")
  check(not a.flakes.emitting,"summer stops snowfall")
+ check(a.tracks.steps.is_empty() and a.tracks.image.get_data().count(0)==512*512,"summer clears impressions")
  quit(0 if fails==0 else 1)

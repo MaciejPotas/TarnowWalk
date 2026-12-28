@@ -31,6 +31,8 @@ var last_light_key=Vector3i(-1,-1,-1)
 var settling=0.
 var winter_branches
 var street=preload("res://k63/street.gd").new()
+var tracks=preload("res://k63/tracks.gd").new()
+var walker
 var photo = preload("res://citylife/photo/profile.gd").new()
 
 func _unhandled_key_input(event):
@@ -59,6 +61,8 @@ func setup(root):
 	var shader=Shader.new();shader.code="shader_type spatial; render_mode unshaded, shadows_disabled; void fragment(){discard;}"
 	absent.shader=shader
 	coating.shader=COVER;coating.set_shader_parameter("shelter",preload("res://citylife/assets/shelter.png"))
+	tracks.bind(coating)
+	walker=root.get_parent().get_node("Walker")
 	exposed.shader=COVER
 	exposed.set_shader_parameter("legacy_shelter",false)
 	for mesh in root.get_parent().find_children("*","MeshInstance3D",true,false):
@@ -149,6 +153,7 @@ func seasonal(v):
 	for room in window_nodes:room.visible=v.interiors==1
 func update_light(dt,v,cam,immediate=false):
 	street.tick(city,dt,v.season==2)
+	tracks.tick(walker,v.season==2,coating)
 	elapsed+=dt
 	photo.apply(env,sun,sky,v.quality,v.weather,v.time)
 	var h=[7.2,14.5,18.8,23.3,fmod(14.5+elapsed/40.,24.)][v.time]

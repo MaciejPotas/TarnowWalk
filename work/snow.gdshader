@@ -3,6 +3,9 @@ render_mode depth_draw_never, shadows_disabled;
 uniform sampler2D shelter : filter_nearest,repeat_disable;
 uniform bool legacy_shelter=true;
 uniform float cover=.4;
+uniform sampler2D prints : filter_linear,repeat_disable,hint_default_black;
+uniform vec3 print_center=vec3(0.);
+uniform float print_span=10.;
 varying vec3 wp;
 varying vec3 wn;
 void vertex(){VERTEX+=NORMAL*.011;wp=(MODEL_MATRIX*vec4(VERTEX,1.)).xyz;wn=normalize(MODEL_NORMAL_MATRIX*NORMAL);}
@@ -33,4 +36,16 @@ void fragment(){
     ALBEDO=mix(vec3(.42,.49,.59),vec3(.92,.93,.95),patch);
     ROUGHNESS=.96-.29*frost;
     ALPHA=opacity*min(.98,cover*1.12);
+    vec3 local=wp-print_center;
+    vec2 uv=local.xz/print_span+vec2(.5);
+    if(legacy_shelter && abs(local.y)<.8 && max(abs(local.x),abs(local.z))<print_span*.5){
+        float depth=texture(prints,uv).r;
+        vec2 texel=vec2(1./512.,0.);
+        float edge=texture(prints,uv+texel.xy).r-texture(prints,uv-texel.xy).r;
+        float slope=texture(prints,uv+texel.yx).r-texture(prints,uv-texel.yx).r;
+        NORMAL=normalize(NORMAL+mat3(VIEW_MATRIX)*vec3(edge,0.,slope)*.21);
+        ALBEDO*=1.-.39*depth;
+        ROUGHNESS=mix(ROUGHNESS,.54,depth);
+        ALPHA*=1.-.24*depth;
+    }
 }

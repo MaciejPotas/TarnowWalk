@@ -91,6 +91,7 @@ func tick(city,dt,winter):
    if not sk or not sk.get_child_count() or not sk.get_child(0) is MeshInstance3D:continue
    if not sk.has_meta("detailed"):
     sk.set_meta("detailed",true)
+    contact(actor,sk,sk.find_bone("axle_front")>=0)
     serial+=1
     if sk.find_bone("head")>=0 and sk.find_bone("foreL")>=0:dress(sk)
     elif sk.find_bone("axle_front")>=0:trim_car(sk)
@@ -147,3 +148,31 @@ func crown(tree):
  detail.visibility_range_end=57.
  detail.visibility_range_end_margin=4.
  tree.add_child(detail)
+
+# Shared soft contact under actors. Follows the root, never the rotating wheel.
+var shade_mesh
+func contact(actor,sk,vehicle):
+ if not shade_mesh:
+  var img=Image.create(64,64,false,Image.FORMAT_RGBA8)
+  for y in 64:
+   for x in 64:
+    var r=Vector2(x-31.5,y-31.5).length()/31.5
+    img.set_pixel(x,y,Color(.045,.054,.072,.44*(1.-smoothstep(.12,1.,r))))
+  var m=StandardMaterial3D.new()
+  m.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
+  m.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA
+  m.albedo_texture=ImageTexture.create_from_image(img)
+  m.render_priority=2
+  shade_mesh=PlaneMesh.new()
+  shade_mesh.size=Vector2.ONE
+  shade_mesh.material=m
+ var decal=MeshInstance3D.new()
+ decal.name="TW_Contact"
+ decal.mesh=shade_mesh
+ decal.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+ decal.visibility_range_end=36.
+ decal.visibility_range_end_margin=3.
+ var size=sk.get_child(0).mesh.get_aabb().size
+ decal.scale=Vector3(size.x*1.41,1.,size.z*1.28) if vehicle else Vector3(.73,1.,.94)
+ decal.position.y=.044 if vehicle else .027
+ actor.add_child(decal)
