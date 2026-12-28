@@ -26,8 +26,15 @@ func run():
   a.study.apply_stage(a,true)
   check(c.source.mesh==c.adjusted and c.details.visible,"fitted restored")
  var settings=a.study.settings.duplicate()
+ var snow=a.snowfield.walkway
+ for opt in [[23,1,0.],[24,1,1.],[100,0,0.],[65,1,1.]]:
+  settings.window_pct=opt[0]
+  settings.interiors=opt[1]
+  a.seasonal(settings)
+  check(snow.get_shader_parameter("restaurant_lit")==opt[2],"Restaurant lighting matches occupancy %s"%str(opt))
  settings.season=0
  a.seasonal(settings)
+ check(snow.get_shader_parameter("restaurant_lit")==0.,"No restaurant spill on summer paving")
  check(not c.caps.is_visible_in_tree(),"summer")
  # Probe the generated triangles in metres in the same frame used by
  # the builder, in front of the glazing. One unobstructed ray through
@@ -52,6 +59,25 @@ func run():
  check(depth(side,Vector2(5.033,2.551),-.20)>.98,"awning valance")
  check(depth(side,Vector2(6.453,3.951),.10)>.20,"Downpipe at the step between courses")
  check(depth(side,Vector2(5.529,1.133),-.20)>-.027,"Brass door pull")
+ check(depth(side,Vector2(5.033,-.126),-.20)>.06,"Riser reaches below the old sill")
+ check(depth(side,Vector2(5.033,.048),-.20)>.081,"Threshold nose")
+ check(depth(side,Vector2(6.166,1.357),-.20)>.106,"Menu case between frame and drain")
+ check(depth(side,Vector2(7.406,.173),-.20)>.036,"Terracotta returns below the right windows")
+ check(depth(side,Vector2(1.226,.183),-.20)<.0,"Lower wing kept clear of raised tiles")
+ var street=c.STREET.orthonormalized().affine_inverse()*c.source.global_transform
+ var old_base=street*c.original.surface_get_arrays(22)[Mesh.ARRAY_VERTEX]
+ var fitted=street*c.adjusted.surface_get_arrays(22)[Mesh.ARRAY_VERTEX]
+ var surveyed=0
+ var sealed=true
+ for i in old_base.size():
+  var v=fitted[i]
+  if absf(old_base[i].y+.164)<.003:
+   surveyed+=1
+   var paving=.025472*v.x-.016325*v.z-.279558
+   if v.y>paving-.024:sealed=false
+  elif old_base[i].distance_to(v)>.001:sealed=false
+ check(surveyed==52 and sealed,"Plaster meets the sloping pavement without shifting the upper walls")
+ check(c.return_finish.get_shader_parameter("grain")!=null,"Shared mineral grain on entry trim")
  quit(1 if errors else 0)
 
 func depth(vertices:PackedVector3Array,at:Vector2,limit=.39)->float:

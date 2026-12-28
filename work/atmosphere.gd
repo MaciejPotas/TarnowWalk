@@ -218,6 +218,8 @@ func seasonal(v):
 	plaza.enable(active,v)
 	snowfield.enable(active)
 	detail.enable(refine and photo.enabled and blue_enabled and plaza_detail,v.season==2)
+	var restaurant=active and detail.enabled and v.interiors==1 and v.window_pct>=24
+	snowfield.walkway.set_shader_parameter("restaurant_lit",1. if restaurant else 0.)
 	plaza.ledges.align_planter(detail.enabled)
 	square.wet.next_pass=snowfield.rail if active else null
 	window_mat.set_shader_parameter("plaza_detail",active)

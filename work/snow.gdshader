@@ -18,6 +18,7 @@ uniform bool relief_pass=false;
 uniform sampler2D visibility_map : filter_linear_mipmap_anisotropic,repeat_disable,hint_default_black;
 uniform sampler2D micro_map : filter_linear_mipmap_anisotropic,repeat_enable;
 uniform float dusk_shadow=0.;
+uniform float restaurant_lit=0.;
 uniform vec4 display_mask=vec4(0.);
 // Illumination through the openings on D658. Each pool fans out across
 // the sloping footpath from the base of its window, in facade coordinates.
@@ -148,9 +149,21 @@ void fragment(){
         corner_gap=min(ground_segment(wp.xz,vec2(59.455,-32.258),elbow),
                        ground_segment(wp.xz,elbow,vec2(63.09,-40.56)));
     }
+    // Surface 1 of Street stonework, in the two DB25 elevation frames.
+    // Replace the 50 cm shelter texels only on the outward pavement.
+    vec2 side_delta=wp.xz-vec2(-24.4078,-.0695);
+    vec2 side_uv=vec2(dot(side_delta,vec2(.87894326,-.47692634)),
+                      dot(side_delta,vec2(.47692634,.87894326)));
+    float side_grade=.025472*side_uv.x-.016325*side_uv.y-.279558;
+    bool slab=relief_pass && walkway && wn.y>.94;
+    bool side_walk=slab && side_uv.x>-.024 && side_uv.x<12.54 &&
+        side_uv.y>-.018 && side_uv.y<1.53 && abs(wp.y-side_grade)<.041;
+    vec2 veranda_delta=wp.xz-vec2(-13.525,-6.0683);
+    vec2 veranda=vec2(dot(veranda_delta,vec2(-.4637,-.886)),dot(veranda_delta,vec2(.886,-.4637)));
+    bool square_walk=slab && veranda.x>-.11 && veranda.x<32.8 && veranda.y>.49 && veranda.y<1.96;
     bool kerb=granite_kerb && relief_pass && wn.y>-.11 &&
         abs(wp.x-22.)<53. && abs(wp.z+17.)<36.;
-    if((wn.y<.40 && !kerb) || (!frontage && corner_gap>.69 && !apron && !rear_slab && legacy_shelter && wp.x> -179. && h>wp.y+1.6))discard;
+    if((wn.y<.40 && !kerb) || (!side_walk && !square_walk && !frontage && corner_gap>.69 && !apron && !rear_slab && legacy_shelter && wp.x> -179. && h>wp.y+1.6))discard;
     // The stones share a material with their mortar. Only draw snow
     // once, on the continuous receiving surface.
     if(rail_only && UV2.x>.01)discard;
@@ -536,6 +549,40 @@ void fragment(){
         ROUGHNESS=mix(ROUGHNESS,.51,damp);
         EMISSION*=1.-.41*damp;
         ALPHA*=1.-.56*damp;
+    }
+    if(slab && (abs(side_uv.x-6.2)<7.8 || abs(veranda.x-16.4)<18.)){
+        // Fade in continuous metres across the strip, never across the
+        // inside of the building. Doors and pilasters project past it.
+        float edge_side=max(-side_uv.x,side_uv.x-12.43);
+        float edge_front=max(-veranda.x,veranda.x-32.79);
+        float opening=max(1.-smoothstep(.85,.89,abs(side_uv.x-5.033)),
+                          1.-smoothstep(.79,.83,abs(side_uv.x-11.112)));
+        float base=mix(.038*smoothstep(6.43,6.46,side_uv.x),.083,opening);
+        float side_dist=length(vec2(max(0.,edge_side),side_uv.y-base));
+        float post=abs(mod(veranda.x+1.647,3.294)-1.647);
+        float front_plane=veranda.x<3.294?.645:.541;
+        front_plane+=(veranda.x<3.4?.143:.071)*(1.-smoothstep(.12,.141,post));
+        float front_dist=length(vec2(max(0.,edge_front),veranda.y-front_plane));
+        float gap=min(side_dist,front_dist);
+        float splash=clamp(.05*crust+.072*(ridge-.5),-.035,.035);
+        float wet=1.-smoothstep(.033,.326+.09*opening,gap+splash);
+        float contact_edge=1.-smoothstep(.003,.128,gap);
+        float damp=.37*wet+.25*contact_edge;
+        ALBEDO*=1.-damp;
+        EMISSION*=1.-damp;
+        ROUGHNESS=mix(ROUGHNESS,.53,wet);
+        ALPHA*=1.-.33*wet;
+        if(restaurant_lit>.0 && dusk_shadow>.001 && gap<3.8){
+            vec4 stations=vec4(1.226,3.097,7.588,9.32);
+            vec4 dist=(side_uv.x-stations)/(.66+.245*side_dist);
+            float light=dot(exp(-dist*dist),vec4(.77,.85,1.,.73));
+            light+=.71*opening;
+            light*=float(side_uv.y>.0)*exp(-.63*side_dist*side_dist);
+            float window=1.-.48*exp(-post*post*5.);
+            light+=float(veranda.y>.45)*window*exp(-.73*front_dist*front_dist);
+            EMISSION+=restaurant_lit*dusk_shadow*vec3(.132,.065,.019)*light*
+                smoothstep(.0,.17,gap)*(1.-smoothstep(2.4,3.8,gap))*(.93+.14*ridge);
+        }
     }
     if(relief_pass && square_contacts){
         vec2 delta=p-vec2(25.142,-30.016);

@@ -62,6 +62,13 @@ void fragment(){
     float sill=overhang(y,base-.11,.118)*(1.-smoothstep(edge-.09,edge+.11,dx));
     float dirt=.32*overhang(y,shelf,.368)+.4*sill+.35*runoff*(1.+drip);
     if(!street)dirt+=.24*overhang(y,10.06,.22)+.23*overhang(y,5.053,.21);
+    if(street){
+        float grade=y-(.025472*x-.279558);
+        float splash=exp(-max(0.,grade-.09*crust-.034*drip)*5.);
+        dirt+=(.28+.3*damp)*splash+.26*exp(-abs(x-6.453)*7.)*(1.-smoothstep(.0,10.7,y));
+        dirt+=.22*overhang(y,3.25,.78)*(1.-smoothstep(1.05,1.42,abs(x-5.033)));
+        dirt+=.21*overhang(y,.364,.13)*(1.-smoothstep(.761,.976,dx));
+    }
     dirt+=.13*exp(-abs(dx-edge)*11.)*smoothstep(-.19,.02,y-base)*(1.-smoothstep(2.54,2.72,y-base));
     vec3 mineral=texture(plaster,UV).rgb;
     vec3 tint=OUTPUT_IS_SRGB?vec3(.764,.631,.438):vec3(.542,.355,.161);
@@ -73,7 +80,37 @@ void fragment(){
     NORMAL_MAP=normalize(vec3(crust*.092,dust*.096,1.))*.5+.5;
 }
 """
+# Return skirting and door reveals. Sample the facade's grain in metres,
+# varying capillary staining with the actual pavement instead of local Y.
+const RETURN_FINISH="""
+shader_type spatial;
+uniform sampler2D grain : repeat_enable, filter_linear_mipmap_anisotropic;
+uniform float damp=0.;
+varying vec3 wp;
+void vertex(){wp=(MODEL_MATRIX*vec4(VERTEX,1.)).xyz;}
+void fragment(){
+    vec2 p=wp.xz-vec2(-24.4078,-.0695);
+    float x=dot(p,vec2(.87894326,-.47692634));
+    float z=dot(p,vec2(.47692634,.87894326));
+    float y=wp.y;
+    float grade=y-(.025472*x-.016325*z-.279558);
+    vec2 uv=vec2(x+.68*z,y-.44*z);
+    float fleck=texture(grain,uv*2.49).r-.5;
+    float drip=texture(grain,uv*vec2(1.72,.38)).r-.5;
+    float broad=texture(grain,uv*.386).r-.5;
+    float height=max(.0,grade+.103*drip+.114*broad+.041*fleck);
+    float wet=exp(-height*10.)*(.76+.24*damp);
+    float salt=exp(-abs(height-.118)*35.)*smoothstep(-.16,.22,drip+fleck);
+    float dripline=exp(-max(.0,.326-y)*13.)*(1.-smoothstep(.318,.36,y))*step(6.45,x);
+    vec3 surface=OUTPUT_IS_SRGB?COLOR.rgb:COLOR.rgb*COLOR.rgb;
+    surface*=.88+.24*broad+.125*fleck+.094*drip-.285*wet-.31*dripline;
+    ALBEDO=mix(surface,vec3(.69,.627,.522),.215*salt);
+    ROUGHNESS=clamp(.798+.143*fleck-wet*.279,.43,.98);
+    SPECULAR=.29;
+}
+"""
 var source:MeshInstance3D
+var return_finish:ShaderMaterial
 var original:Mesh
 var adjusted:ArrayMesh
 var details:MeshInstance3D
@@ -125,8 +162,16 @@ func setup(world):
  joinery()
  basis=STREET.orthonormalized()
  return_wall()
- side_doors()
  awning()
+ menu_case()
+ work.commit(mesh)
+ return_finish=ShaderMaterial.new()
+ return_finish.shader=Shader.new()
+ return_finish.shader.code=RETURN_FINISH
+ return_finish.set_shader_parameter("grain",grain)
+ work=start(return_finish)
+ side_doors()
+ skirting()
  work.commit(mesh)
  work=start(finish(.43,.34))
  street_drain()
@@ -177,6 +222,7 @@ func light(blue,dark):
  var moisture=clampf(.62*blue+.38*dark,0.,1.)
  if absf(moisture-last)<.01:return
  last=moisture
+ return_finish.set_shader_parameter("damp",moisture)
  for face in faces:face[2].set_shader_parameter("damp",moisture)
 
 func finish(rough,metal):
@@ -355,6 +401,18 @@ func fit_frontage()->bool:
      moved+=1
    if moved!=12:return false
    data[Mesh.ARRAY_VERTEX]=vertices
+  elif i==22:
+   # The render formerly stopped at a constant -.164 m, leaving the
+   # inset backing visible below the joinery at the downhill end.
+   var street=STREET.orthonormalized().affine_inverse()*source.global_transform
+   var back=street.affine_inverse()
+   var vertices=data[Mesh.ARRAY_VERTEX]
+   for j in vertices.size():
+    var p=street*vertices[j]
+    if absf(p.y+.164)<.003:
+     p.y=minf(p.y,.025472*p.x-.016325*p.z-.304558)
+     vertices[j]=back*p
+   data[Mesh.ARRAY_VERTEX]=vertices
   elif i in [7,11,12]:
    var vertices=local*data[Mesh.ARRAY_VERTEX]
    var ids=data[Mesh.ARRAY_INDEX]
@@ -484,11 +542,59 @@ func side_doors():
   for s in [-1.,1.]:
    block(x+s*(w*.5-.036),y*.5,.082,y+.052,-.217,-.082,.009,LACQUER)
    block(x+s*(w*.5-.087),y*.5,.026,y+.042,-.193,-.127,.005,REBATE)
+   block(x+s*(w*.5+.053),(y-.025)*.5,.064,y+.091,-.096,.076,.008,CHALK)
+   block(x+s*(w*.5+.041),.116,.112,.355,-.092,.078,.01,MORTAR)
+   block(x+s*(w*.5+.041),.289,.12,.038,-.049,.081,.006,CHALK*.87)
   block(x,y-.025,w,.094,-.217,-.077,.009,LACQUER)
   block(x,y*.7845,w-.108,.088,-.197,-.101,.008,LACQUER*.86)
   block(x,.261,w-.117,.552,-.199,-.096,.013,OAK)
-  block(x,.253,w-.337,.328,-.114,-.065,.017,PLINTH)
-  block(x,.046,w+.094,.102,-.207,.083,.012,REBATE)
+  block(x,.315,w-.292,.29,-.114,-.067,.012,PLINTH*1.23)
+  block(x,.315,w-.352,.238,-.078,-.059,.009,OAK*1.27)
+  block(x,.522,w-.127,.036,-.168,-.072,.005,PLINTH)
+  # Carry the threshold down through the old sill, below the low end
+  # of the pavement (-.1745). Its nose stays at the original z=.083.
+  block(x,-.098,w+.094,.213,-.207,.062,.007,REBATE*.85)
+  block(x,.046,w+.094,.102,-.207,.083,.012,Color(.662,.599,.499))
+
+# The side photograph shows a terracotta skirt beneath the two windows
+# immediately to the right of the awning, ending at the corner. Keep
+# the lower wing and the adjoining pavement clear of raised cladding.
+func skirting():
+ for run in [[6.447,10.286,10],[11.942,12.424,1]]:
+  var a=run[0]
+  var b=run[1]
+  var width=(b-a)/run[2]
+  var mid=(a+b)*.5
+  block(mid,.079,b-a,.518,-.009,.019,.004,PLINTH*.78)
+  for j in run[2]:
+   var x=a+width*(j+.5)
+   var base=.025472*(x-width*.5)-.312
+   var tint=Color(.581,.315,.207)*(.968+.066*cos(11.45*x))
+   block(x,(.318+base)*.5,width-.005,.318-base,.013,.038,.004,tint)
+  block(mid,.335,b-a,.043,-.004,.057,.006,Color(.436,.221,.142))
+ for x in [7.588,9.32]:
+  block(x,.378,1.658,.055,-.092,.078,.007,CHALK)
+  for s in [-1.,1.]:
+   block(x+s*.785,1.993,.101,3.187,-.139,.083,.011,LACQUER)
+   block(x+s*.728,1.995,.029,3.19,-.141,.053,.005,CHALK*.75)
+
+# Wood-framed display mounted between the door and the downpipe.
+# The two paper sheets are represented at street scale without invented
+# dishes or prices. Keep the entire box below the canopy bracket.
+func menu_case():
+ var x=6.166
+ block(x,1.521,.361,.762,-.011,.088,.013,OAK)
+ block(x,1.519,.318,.709,.073,.099,.009,LEAD)
+ for y in [1.357,1.683]:
+  block(x,y,.259,.289,.086,.109,.003,Color(.95,.887,.751))
+  block(x,y+.103,.118,.015,.103,.113,.002,OAK)
+  for i in 5:
+   var length=.111+.044*absf(sin(i*3.632+y*12.))
+   var h=y+.061-i*.039
+   block(x-.101+length*.5,h,length,.007,.106,.114,.001,REBATE)
+   block(x+.086,h,.031,.007,.106,.114,.001,REBATE)
+ block(x,1.905,.393,.043,.013,.137,.008,PLINTH)
+ block(x,1.135,.391,.039,.013,.122,.007,PLINTH)
 
 func side_pulls():
  for d in [[5.529,1.133],[11.572,1.283]]:
@@ -500,6 +606,13 @@ func side_pulls():
   for y0 in [centre-.136,centre+.136]:
    block(handle,y0,.079,.062,-.117,-.038,.009,BRASS*.91)
   round_run(handle,-.036,centre-.175,centre+.175,.029,Color(.989,.803,.487))
+  block(handle,centre-.251,.056,.059,-.211,-.113,.011,BRASS*.83)
+  block(handle,centre-.251,.009,.026,-.125,-.108,.002,LEAD)
+ for d in [[5.033,1.369],[11.112,1.249]]:
+  # Rubbed kick strip, fastened clear of the glass.
+  block(d[0],.139,d[1],.066,-.099,-.078,.005,BRASS*.68)
+  for s in [-1.,1.]:
+   block(d[0]+s*(d[1]*.5-.029),.139,.013,.013,-.089,-.074,.003,BRASS*.9)
 
 # The side facade rises in two distinct stages. Keep the existing storey
 # courses at 3.70 and 4.16 m. A copper downpipe masks the exposed ends

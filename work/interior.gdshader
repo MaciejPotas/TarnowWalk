@@ -260,6 +260,10 @@ vec3 tatrzanska(vec3 point,vec3 look,float pixel,float on){
     float inner=intersect_box(o,d,vec3(19.,1.9,8.8),vec3(14.55,2.,4.23),nn);
     if(inner<h){h=inner;n=nn;}
     vec3 p=o+h*d;
+    // Keep the first room hit separate from closer chairs and crockery.
+    float room_depth=h;
+    bool floor_hit=n.y>.5;
+    float shadow=0.;
     vec3 wood=vec3(.421,.213,.13);
     vec3 cream=vec3(.94,.89,.764);
     vec3 tint=cream*.86;
@@ -309,9 +313,20 @@ vec3 tatrzanska(vec3 point,vec3 look,float pixel,float on){
         vec2 tile=fract(p.xz*1.9);
         float joint=min(min(tile.x,tile.y),min(1.-tile.x,1.-tile.y));
         tint=mix(vec3(.55,.278,.175),cream*.77,step(.91,abs(p.z-2.51)));
-        tint*=.64+.36*smoothstep(.0,.037,joint);
+        // Approximate the footprint on a horizontal plane. The original
+        // narrow grout and ceiling ribs broke up at grazing angles.
+        float span=clamp(pixel*(1.+h)/max(.15,abs(d.y)),.004,.34);
+        float grout=1.-smoothstep(.012-span,.025+span,joint);
+        tint*=1.-.33*mix(grout,.074,smoothstep(.064,.26,span));
+        vec2 wall_distance=min(p.xz+vec2(.32,.28),vec2(32.83,12.42)-p.xz);
+        float wall=min(min(wall_distance.x,wall_distance.y),length(max(vec2(4.45,4.57)-p.xz,vec2(0.))));
+        float base=length(max(abs(p.xz-vec2(6.91,3.58))-vec2(2.64,.41),vec2(0.)));
+        shadow=.49*(1.-smoothstep(.0,.42,min(wall,base)));
     }else{
-        tint*=mix(1.,.51,step(.965,fract(p.x/3.28)));
+        float width=clamp(pixel*(1.+h)/max(.14,abs(d.y)),.006,.39);
+        float rib=abs(mod(p.x+.0574+1.64,3.28)-1.64);
+        float bevel=1.-smoothstep(.042-width,.073+width,rib);
+        tint*=1.-.292*bevel*min(1.,.108/width);
     }
     // A single patisserie counter inside the corner, behind the entry aisle.
     display_item(o,d,vec3(6.91,.54,3.58),vec3(2.64,.46,.41),wood,false,h,n,tint);
@@ -330,6 +345,10 @@ vec3 tatrzanska(vec3 point,vec3 look,float pixel,float on){
         vec3 root=vec3(3.82+6.52*j,.08,3.8);
         if(i==0 || i==5)root=vec3(3.7,.08,i==0?6.11:10.91);
         vec3 r=o-root;
+        if(floor_hit){
+            float gap=length(p.xz-root.xz);
+            shadow=max(shadow,.72*(1.-smoothstep(.125,.34,gap)));
+        }
         if(intersect_box(r,d,vec3(0.,1.26,0.),vec3(.764,1.27,.735),nn)>=h)continue;
         float height=i%3==0?1.79:(i%3==1?1.59:1.93);
         vec3 clay=i%3==1?vec3(.735,.427,.256):(i%3==2?cream*.81:wood*1.21);
@@ -400,8 +419,20 @@ vec3 tatrzanska(vec3 point,vec3 look,float pixel,float on){
         vec3 r=o-c;
         if(i>=9)r=r.zyx;
         vec3 v=i>=9?d.zyx:d;
-        if(intersect_box(r,v,vec3(0.,.77,0.),vec3(1.21,.72,.92),nn)>=h)continue;
         float w=i%3==0?.64:.50;
+        if(floor_hit){
+            vec2 floor_pos=i>=9?p.zx-c.zx:p.xz-c.xz;
+            vec2 seat=floor_pos-vec2(sign(floor_pos.x)*(w+.225),floor_pos.x<0.?-.09:.38);
+            // Fold both axes around the seat centre to address four feet.
+            vec2 leg_gap=abs(seat)-vec2(.152,.17);
+            float leg_sq=dot(leg_gap,leg_gap);
+            float foot=.59*exp(-313.*leg_sq)+.21*exp(-55.*leg_sq);
+            vec2 under=abs(floor_pos)-vec2(w,.41);
+            float cloth=.225*(1.-smoothstep(-.25,.36,max(under.x,under.y)));
+            float column=.57*(1.-smoothstep(.052,.227,length(floor_pos)));
+            shadow=max(shadow,max(foot+.19*exp(-8.*dot(seat,seat)),cloth+column));
+        }
+        if(intersect_box(r,v,vec3(0.,.77,0.),vec3(1.21,.72,.92),nn)>=h)continue;
         float previous=h;
         display_item(r,v,vec3(0.,.757,0.),vec3(w,.195,.41),cream*1.26,false,h,n,tint);
         display_item(r,v,vec3(0.,.34,0.),vec3(.083,.26,.083),wood,false,h,n,tint);
@@ -419,8 +450,11 @@ vec3 tatrzanska(vec3 point,vec3 look,float pixel,float on){
             display_item(r,v,back-vec3(0.,0.,.032),vec3(.203,.266,.057),vec3(.957,.834,.606),true,h,n,tint);
             if(h<frame)tint*=.78+.22*smoothstep(-.36,.18,cos(74.*(r.x+h*v.x)));
             display_item(r,v,vec3(a,.523,b+.17),vec3(.239,.051,.23),wood,false,h,n,tint);
-            for(int leg=0;leg<2;leg++)
-                display_item(r,v,vec3(a+.152*(2.*float(leg)-1.),.422,b),vec3(.023,.349,.023),wood,false,h,n,tint);
+            for(int leg=0;leg<2;leg++){
+                float heel=a+.152*(2.*float(leg)-1.);
+                display_item(r,v,vec3(heel,.43,b),vec3(.023,.35,.023),wood,false,h,n,tint);
+                display_item(r,v,vec3(heel,.279,b+.34),vec3(.023,.199,.023),wood,false,h,n,tint);
+            }
         }
         // Keep all the small pieces inside the same 82 cm linen depth.
         // Early reject rays below the top, even in a bay shared by tables.
@@ -520,6 +554,7 @@ vec3 tatrzanska(vec3 point,vec3 look,float pixel,float on){
     }
     float ambient=.77+.23*smoothstep(.15,.83,p.y);
     lighting+=on*vec3(.164,.127,.106)*exp(-abs(p.y-1.05)*2.9);
+    if(floor_hit && h>=room_depth-.0001)ambient*=1.-min(shadow,.84);
     vec3 result=tint*tint*lighting*ambient+emission;
     if(glass.x<h)result=result*(1.-glass.y)+vec3(1.,.928,.81)*glass.z*(.06+.94*on);
     return result;
