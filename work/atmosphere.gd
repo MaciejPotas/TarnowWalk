@@ -35,7 +35,28 @@ var tracks=preload("res://k63/tracks.gd").new()
 var walker
 var photo = preload("res://citylife/photo/profile.gd").new()
 
+var stability=false
+var prior_filter=[]
+func toggle_stability():
+	var vp=get_viewport()
+	if not stability:
+		prior_filter=[vp.texture_mipmap_bias,vp.use_taa,vp.screen_space_aa]
+		vp.texture_mipmap_bias=maxf(.45,vp.texture_mipmap_bias)
+		if RenderingServer.get_current_rendering_method()=="forward_plus":
+			vp.use_taa=true
+			vp.screen_space_aa=Viewport.SCREEN_SPACE_AA_DISABLED
+		else:
+			vp.screen_space_aa=Viewport.SCREEN_SPACE_AA_FXAA
+	else:
+		vp.texture_mipmap_bias=prior_filter[0]
+		vp.use_taa=prior_filter[1]
+		vp.screen_space_aa=prior_filter[2]
+	stability=not stability
+	print("TW stability ",stability," TAA ",vp.use_taa," mip ",vp.texture_mipmap_bias)
 func _unhandled_key_input(event):
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode==KEY_F8:
+		toggle_stability()
+		get_viewport().set_input_as_handled()
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F6:
 		set_photographic_profile(not photo.enabled)
 		get_viewport().set_input_as_handled()

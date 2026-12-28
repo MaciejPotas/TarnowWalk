@@ -14,10 +14,22 @@ func run():
  c.apply(true)
  for i in 110:await physics_frame
  var a=c.environment
+ var vp=a.get_viewport()
+ var start_filter=[vp.texture_mipmap_bias,vp.use_taa,vp.screen_space_aa]
+ var key=InputEventKey.new()
+ key.keycode=KEY_F8
+ key.pressed=true
+ a._unhandled_key_input(key)
+ check(a.stability and vp.texture_mipmap_bias>.4,"F8 mipmap stability")
+ a._unhandled_key_input(key)
+ check(not a.stability and start_filter==[vp.texture_mipmap_bias,vp.use_taa,vp.screen_space_aa],"F8 restores viewport")
  check(current_scene.find_children("TW_Twigs","MeshInstance3D",true,false).size()>10,"branched linden crowns")
  var hats=c.find_children("TW_head","BoneAttachment3D",true,false)
  var cars=c.find_children("TW_chassis","BoneAttachment3D",true,false)
  print("Hats ",hats.size()," cars ",cars.size()," lamps ",a.lamps.size()," snow ",a.snow_surfaces.size())
+ for part in hats+cars:
+  var mesh=part.get_parent().get_child(0).mesh
+  check(mesh.has_meta("tw_refined") and mesh.surface_get_arrays(0)[Mesh.ARRAY_WEIGHTS].size()>0,"detailed mesh preserves skin weights")
  check(hats.size()>0,"walkers dressed")
  check(cars.size()>0,"vehicles detailed")
  check(a.dark>.65 and a.flakes.emitting and a.flakes.draw_pass_1 is QuadMesh,"winter night and billboard flakes")

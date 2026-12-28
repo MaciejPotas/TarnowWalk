@@ -32,3 +32,9 @@ Testy bez GPU sprawdzają logikę sceny i trasę. Porównaj też grafikę na Win
 Po włączeniu zimy przejdź kilka metrów po zaśnieżonym chodniku i spójrz za siebie. Mapa śladów ma bok 10 m i pamięta do 18 ostatnich kroków gracza. Odciski wpływają na kolor, szorstkość i normalne śniegu. Nie zmieniają kolizji. Przeskok do drugiego punktu startowego oraz wyłączenie zimy czyszczą ślady. Piesi i samochody otrzymali miękkie cienie pod modelami. Na uskokach i stromych pochyłościach płaskie cienie mogą częściowo znikać.
 
 Testy WIP63i wykonano w Godot 4.8 bez GPU. Łącznie 171 sprawdzeń w test.sh oraz skryptach winter, route20 i stairs20. Liczba obejmuje punkty pośrednie i kontrole poszczególnych modeli. Obraz w Forward+ i wydajność wymagają oceny na sprzęcie gracza.
+
+## WIP63j - modele i stabilność obrazu
+
+Zmienione siatki zachowują szkielet i wagi postaci. Zmieniono linię ramion, talię i łydki, położenie dodatków oraz kształt maski i narożników samochodów. Korekta obręczy i wypełnienia nadkoli uwzględnia położenie osi.
+
+F8 włącza próbny profil stabilności obrazu. W Forward+ włącza TAA, na pozostałych ścieżkach wybiera FXAA. Zwiększenie parametru texture_mipmap_bias może zmiękczyć drobne tekstury. Drugie naciśnięcie przywraca poprzedni stan. Porównuj w ruchu na tej samej trasie, w tej samej rozdzielczości, przy stałej porze dnia. Sprawdź też smużenie za autami. F6 nadal odpowiada za profil fotograficzny.
