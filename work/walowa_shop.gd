@@ -997,6 +997,37 @@ func grocery_sill(a:float,b:float,low:float,face:float):
     dressed_quad(l[0],r[0],m[0],n[0],Vector3.UP,tint,Vector4(l[1],r[1],m[1],n[1]))
   last=row
 
+# Follow the bedding of each tread across both cheeks. The side
+# never stops at a joint. It turns inward by 5 mm into a mortar bed,
+# then returns to the face of the ashlar below it.
+func bank_courses(start:Vector3,finish:Vector3,normal:Vector3,j:int,tint:Color):
+ var run=maxi(4,ceili(start.distance_to(finish)/.118))
+ var previous=[]
+ for i in range(run+1):
+  var top=start.lerp(finish,float(i)/run)
+  var grade=course_grade(top)
+  var row=[]
+  var course=[Vector3(top.y,0.,.61),Vector3(top.y-.042,0.,1.)]
+  for k in range(j+1,4):
+   var bed=LANDING-.164*k
+   course.append_array([Vector3(bed+.008,0.,.97),Vector3(bed+.002,.005,.54),
+    Vector3(bed-.003,.005,.49),Vector3(bed-.01,0.,1.065)])
+  course.append_array([Vector3(grade+.043,0.,.87),Vector3(grade+.007,0.,.59),Vector3(grade-.045,0.,.55)])
+  for point in course:
+   var p=Vector3(top.x,point.x,top.z)-normal*point.y
+   var vein=.965+.033*cos(p.x*16.+p.z*13.+p.y*9.)
+   row.append([p,point.z*vein])
+  if i>0:
+   for k in range(1,row.size()):
+    var a=previous[k-1]
+    var b=row[k-1]
+    var c=row[k]
+    var d=previous[k]
+    var face=(b[0]-a[0]).cross(d[0]-a[0]).normalized()
+    if face.dot(normal)<0.:face=-face
+    dressed_quad(a[0],b[0],c[0],d[0],face,tint,Vector4(a[1],b[1],c[1],d[1]))
+  previous=row
+
 func hotel_threshold():
  for j in 4:
   var y=LANDING-.164*j
@@ -1012,7 +1043,7 @@ func hotel_threshold():
   step_wall(a,b,Vector3.BACK,-1. if j==3 else y-.163,tint)
   for p in [a,b]:
    var normal=Vector3(signf(p.x+AXIS),0.,0.)
-   step_wall(Vector3(p.x,p.y,rear),p,normal,-1.,tint*.92)
+   bank_courses(Vector3(p.x,p.y,rear),p,normal,j,tint*.92)
   nosing(-AXIS,rear,Color(.694,.662,.614),[
    Vector4(.803,y+.001,end+.019,1.02),Vector4(.8075,y-.006,end+.027,1.),
    Vector4(.8075,y-.043,end+.027,.889),Vector4(.802,y-.052,end+.021,.79),

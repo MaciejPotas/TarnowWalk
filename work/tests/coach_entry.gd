@@ -32,6 +32,7 @@ func run():
   coach.setup(current_scene)
   coach.enable(true)
  frame=coach.detail.global_transform
+ check_rivets(coach)
  space=current_scene.get_viewport().world_3d.direct_space_state
  for i in 2:await physics_frame
  check(coach.furniture.mesh==coach.furniture_after and coach.barriers.shape==coach.collision_after,"Detailed mesh and collision selected together")
@@ -76,3 +77,68 @@ func run():
  for i in 2:await physics_frame
  check(height(-3.302,-1.72)<1.30 and height(-1.70,-1.72)>1.58,"Reopening the detail profile restores access")
  quit(1 if fails else 0)
+
+# In the two oblique views 39 and 114 the camera sees the outside
+# edge of a brass head with the sky or pavement directly behind it.
+# Check the backing, inner rivet face and outer face independently in
+# the plane of each cab. Convert to mm for the small eight-sided heads.
+func cab_triangles(mesh,layer:int,xf:Transform3D,finish:Color=Color.TRANSPARENT)->PackedVector3Array:
+ var data=mesh.surface_get_arrays(layer)
+ var verts=xf*data[Mesh.ARRAY_VERTEX]
+ var faces=PackedVector3Array()
+ var ids=data[Mesh.ARRAY_INDEX]
+ if ids==null or ids.size()==0:ids=range(verts.size())
+ for i in range(0,ids.size(),3):
+  var p=verts[ids[i]]
+  if absf(p.x)<3.94 or p.y<1.53 or p.y>4.01:continue
+  # Layer 0 of the moulding mesh also contains the dark glazing
+  # frame, whose face is at -24 + 102/2 = 27 mm. It is behind the
+  # timber post. Isolate the bronze heads before probing both sides.
+  if finish.a>0.:
+   var color=data[Mesh.ARRAY_COLOR][ids[i]]
+   if absf(color.r-finish.r)>.005 or absf(color.g-finish.g)>.005:continue
+  for j in 3:faces.append(verts[ids[i+j]])
+ return faces
+
+func first_contact(tris:PackedVector3Array,x:float,y:float,rear:bool)->float:
+ var point=Vector3(x+.00172,y+.00285,0.)
+ var start=1000.*point+Vector3.BACK*(.5 if rear else 82.)
+ var end=1000.*point+Vector3.BACK*(82. if rear else .5)
+ var distance=end.z
+ for i in range(0,tris.size(),3):
+  var a=tris[i]
+  if absf(a.x-point.x)>1.21 or absf(a.y-point.y)>1.06:continue
+  var b=tris[i+1]
+  var c=tris[i+2]
+  if point.x<minf(a.x,minf(b.x,c.x)) or point.x>maxf(a.x,maxf(b.x,c.x)):continue
+  if point.y<minf(a.y,minf(b.y,c.y)) or point.y>maxf(a.y,maxf(b.y,c.y)):continue
+  var hit=Geometry3D.segment_intersects_triangle(start,end,a*1000.,b*1000.,c*1000.)
+  if hit!=null:distance=minf(distance,hit.z) if rear else maxf(distance,hit.z)
+ return distance
+
+func check_rivets(coach):
+ var nails=cab_triangles(coach.detail.mesh,0,Transform3D.IDENTITY,coach.BRONZE)
+ var before=frame.affine_inverse()*coach.tram.global_transform
+ var lower=cab_triangles(coach.rebuilt,2,before)
+ var middle=cab_triangles(coach.rebuilt,7,before)
+ var fascia=cab_triangles(coach.rebuilt,5,before)
+ for side in [-1.,1.]:
+  var seated=0
+  for across in [-1.,0.,1.]:
+   var front=across==0.
+   var out=Vector3(side,0.,0.) if front else Vector3(.495*side,0.,.59*across).normalized()
+   var origin=Vector3(4.65*side,0.,0.) if front else Vector3(4.355*side,0.,.7925*across)
+   var width=1.09 if front else Vector2(.495,.59).length()
+   var view=Transform3D(Basis(Vector3.UP.cross(out),Vector3.UP,out),origin).affine_inverse()
+   var heads=view*nails
+   var bases=[view*lower,view*middle,view*fascia]
+   for s in [-1.,1.]:
+    for y in [1.825,2.514,2.842,3.575,3.82]:
+     var panel=bases[0 if y<2.6 else (1 if y<3.75 else 2)]
+     var x=(width*.5-.012)*s
+     var seat=first_contact(panel,x,y,false)
+     var rear=first_contact(heads,x,y,true)
+     var cap=first_contact(heads,x,y,false)
+     if seat-rear>1.5 and seat-rear<4.5 and cap-seat>4.5 and cap-seat<7.5:seated+=1
+     else:print("Rivet ",side," ",across," ",s," ",y," panel/rear/cap (mm) ",[seat,rear,cap])
+  check(seated==30,"All brass rivets penetrate both stiles and fascia of cab "+str(side))

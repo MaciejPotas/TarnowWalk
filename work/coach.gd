@@ -307,8 +307,12 @@ func cab(width,front):
  for s in SIDES:
   bar((width*.5-.012)*s,3.203,-.001,.062,1.099,.116,WOOD,7)
   bar((width*.5-.012)*s,2.168,.003,.026,1.002,.044,Color(.298,.01,.013,.21),2)
+  # Seat the rear 3 mm of each brass rivet in its own substrate.
+  # The lower stile ends at 25 mm, the tall post at 57 mm and
+  # the painted roof fascia at 16 mm. All six cab faces share it.
   for y in [1.825,2.514,2.842,3.575,3.82]:
-   disc(Vector3((width*.5-.012)*s,y,.058),.01,.009,BRONZE,PI*.5,8)
+   var seat=.025 if y<2.6 else (.057 if y<3.75 else .016)
+   disc(Vector3((width*.5-.012)*s,y,seat+.0015),.01,.009,BRONZE,PI*.5,8)
  lining(0,2.157,width-.111,.863,.011)
  if not front:return
  numeral(2.407,.227)

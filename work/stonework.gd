@@ -1622,4 +1622,5 @@ func krakowska_return():
  tile(-.142,2.097,.03,4.498,.435,.486,.003,render)
  tile(-.222,.063,.20,.469,-.034,.519,.006,granite)
  tile(-.221,.31,.20,.033,.046,.528,.004,granite*1.14)
- tile(-.225,4.218,.16,.076,.039,.546,.004,render*1.08)
+ # Return the pale string course past the plaster at x=-.127.
+ tile(-.215,4.218,.228,.088,.034,.552,.004,Color(.935,.798,.638))

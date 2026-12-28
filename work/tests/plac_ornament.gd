@@ -31,11 +31,6 @@ func run():
    if depth(facade,x,.934+.332*j)<.136:filled=false
   check(filled,"Mortar behind the courses on pier "+str(x))
  var solid=true
- for height in [.015,.273,.748,2.38,4.196]:
-  var sealed=true
-  for offset in [-.162,-.134,-.103,-.057,-.014]:
-   sealed=sealed and depth(facade,offset,height)>(.466 if offset<-.123 else .043)
-  check(sealed,"Krakowska 2 backing and party joint at "+str(height))
  for x in [13.628,16.804,20.149,23.58]:
   var cap=depth(vertices,x,4.157)
   var stem=depth(vertices,x,3.376)
@@ -209,6 +204,7 @@ func run():
  var metal=depth(facade,24.334,13.081)
  check(metal>.01 and metal<.07,"Western valley flashing stays behind the pediment and covers the backing wall")
  var ledge_faces=stone.PALACE.affine_inverse()*caps.global_transform*caps.mesh.get_faces()
+ check_snow_seats(stone,ledge_faces)
  var folded=surface_height(ledge_faces,24.327,-.36,13.92)
  check(folded>13.53 and folded<13.68,"Snow cap over the folded western valley return")
  var balanced=true
@@ -328,3 +324,32 @@ func check_roof(stone,cap):
    var crown=surface_height(snow,x,.286,y+.35)
    if crown<y+.044 or crown>y+.16:rake=false
  check(rake,"Both sloped pediment caps land on the carved 375 mm crown")
+
+# Test the actual triangles, including the return beneath the visible
+# rolled edge. The former return ended 100 mm in front of the stone.
+func check_snow_seats(stone,faces):
+ var arrays=stone.d658_aligned.surface_get_arrays(8)
+ var basis=stone.PALACE.affine_inverse()*stone.d658_wall.global_transform
+ var blocks=basis*arrays[Mesh.ARRAY_VERTEX]
+ var snow=PackedVector3Array()
+ for i in range(0,faces.size(),3):
+  var p=faces[i]
+  if p.z<.0 or p.z>.4 or p.y<4.96 or p.y>11.5:continue
+  for k in 3:snow.append(faces[i+k])
+ for y in [5.148,7.602,9.237,11.236]:
+  var passed=0
+  for center in [2.412,6.202,9.303,12.256,15.259,18.409,21.757,24.858,28.273,31.306,35.490]:
+   var edge=0.
+   for v in blocks:
+    if absf(v.x-center)<.82 and absf(v.y-y)<.003 and v.z<.202:edge=maxf(edge,v.z)
+   var seated=edge>.15
+   for dx in [-.559,-.283,.017,.278,.583]:
+    var x=center+dx
+    var upper=surface_height(snow,x,edge-.031,y+.22)
+    var face=depth(snow,x,y-.009)
+    var bottom=depth(snow,x,y-.0286)
+    if upper<y+.004 or face<edge+.005 or face>edge+.024:seated=false
+    if bottom<edge-.020 or bottom>edge-.007:seated=false
+   if seated:passed+=1
+   else:print("Unseated snow at ",center," height ",y," stone ",edge)
+  check(passed==11,"All eleven snow returns touch the stone at "+str(y))

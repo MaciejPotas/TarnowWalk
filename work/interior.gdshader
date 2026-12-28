@@ -738,8 +738,11 @@ vec3 tatrzanska(vec3 point,vec3 look,float pixel,float on){
             shadow=max(shadow,.72*(1.-smoothstep(.125,.34,gap)));
         }
         if(intersect_box(r,d,vec3(0.,1.26,0.),vec3(.764,1.27,.735),nn)>=h)continue;
-        float height=i%3==0?1.79:(i%3==1?1.59:1.93);
-        vec3 clay=i%3==1?vec3(.735,.427,.256):(i%3==2?cream*.81:wood*1.21);
+        // A low spreading fern by the tea table, a tall narrow palm
+        // beside the rear arch. Keep the root in each measured pier.
+        bool fern=i==0 || i==3;
+        float height=fern?(i==0?1.082:1.337):(i%3==1?1.579:1.876);
+        vec3 clay=fern?vec3(.211,.408,.343):(i%3==1?vec3(.735,.427,.256):cream*.81);
         // Tapered clay with a raised lip and a dark surface at the stem.
         float rad=.166+.16*r.y;
         float slope=.16*d.y;
@@ -764,37 +767,45 @@ vec3 tatrzanska(vec3 point,vec3 look,float pixel,float on){
                 tint=radius>.212?clay*1.25:wood*.42;
             }
         }
-        display_item(r,d,vec3(0.,.235+.5*height,0.),vec3(.022,.5*height-.235,.023),wood,false,h,n,tint);
-        vec2 axis=vec2(cos(j*1.29),sin(j*1.29));
+        display_item(r,d,vec3(0.,.211+.5*height,0.),vec3(.024,.5*height-.261,.024),fern?vec3(.14,.28,.119):wood,false,h,n,tint);
+        float phase=j*1.29+(fern?.374:.286);
+        vec2 axis=vec2(cos(phase),sin(phase));
         for(int leaf=0;leaf<13;leaf++){
             float s=float(leaf);
             axis=vec2(-.73737*axis.x-.67549*axis.y,.67549*axis.x-.73737*axis.y);
             float f=fract(.359*s+.718*j);
-            float anchor=mix(.655,height-.022,s/12.);
-            vec3 plane=vec3(-axis.y,.9*f-.45,axis.x);
+            float anchor=mix(fern?.515:.672,height-.059,s/12.);
+            vec3 plane=vec3(-axis.y,(fern?.54:.82)*(f-.52),axis.x);
             float den=dot(d,plane);
-            if(abs(den)<.002)continue;
+            if(abs(den)<.018)continue;
             float depth=(anchor*plane.y-dot(r,plane))/den;
             if(depth<=.001 || depth>=h)continue;
             vec3 q=r+depth*d;
-            float reach=(.46+.189*f)*(1.-.25*step(9.,s));
+            float reach=(fern?.644-.163*f:.431+.192*f)*(1.-.22*step(10.,s));
             float u=dot(q.xz,axis)/reach;
             if(u<=0. || u>=1.)continue;
-            float lift=.031*s+.426*f-.272;
-            float offset=q.y-anchor-u*(lift+(.68+.31*f)*(1.-u));
+            float lift=fern?.028*s+.328*f-.321:.029*s+.382*f-.254;
+            float offset=q.y-anchor-u*(lift+((fern?.927:.63)+.31*f)*(1.-u));
             float lobe=clamp((u-.17)*1.205,0.,1.);
-            float width=(i%3==0?.148:.115)*sqrt(4.*lobe*(1.-lobe))*(1.15-.53*lobe);
+            float width=(fern?.133:(i==5?.084:.11))*sqrt(4.*lobe*(1.-lobe))*(1.15-.53*lobe);
             // Alternating narrow leaflets and broader, gently split
             // blades. The central rib carries through the gaps.
-            float tip=fract(u*6.6-abs(offset)*7.2+.49*step(0.,offset));
-            float split=i%3==1?.34+.66*smoothstep(.0,.24,tip)*(1.-smoothstep(.76,1.,tip)):
+            float tip=fract(u*(fern?9.8:6.6)-abs(offset)*7.2+.49*step(0.,offset));
+            float split=fern || i%3==1?.32+.68*smoothstep(.0,.24,tip)*(1.-smoothstep(.76,1.,tip)):
                         (i%3==2?.91+.09*tip:.61+.39*smoothstep(.0,.38,tip));
-            float stalk=.019*(1.-smoothstep(.0,.32,u));
+            float stalk=.012*(1.-smoothstep(.28,.99,u));
+            // Narrow the silhouette continuously if the blade becomes
+            // subpixel at grazing angles. Avoid a detached sliver.
+            float projection=abs(den)*reach;
+            float spot=clamp(pixel*(.9+depth),.005,.046);
+            width*=smoothstep(.01,.02+1.4*spot,projection);
+            stalk*=smoothstep(.008,.015+.87*spot,projection);
             if(abs(offset)>max(stalk,width*split))continue;
             h=depth;
             n=normalize(plane*(-sign(den))+vec3(0.,.39+.72*u,0.));
             tint=mix(vec3(.107,.289,.155),vec3(.435,.631,.214),.58*f+.26*u+.16*step(0.,offset));
-            tint*=abs(offset)<.011?1.24:(.82+.18*split);
+            tint*=abs(offset)<.011?1.18:(.79+.21*split);
+            tint*=fern?vec3(.683,.912,1.27):vec3(1.019,.962,.796);
         }
     }
     vec3 glass=vec3(999.,0.,0.);
@@ -804,31 +815,63 @@ vec3 tatrzanska(vec3 point,vec3 look,float pixel,float on){
     for(int i=0;i<12;i++){
         float j=float(i);
         vec3 c=vec3(4.87+3.28*j+.34*sin(j*4.),0.,1.27+.336*cos(.9+j*2.7));
-        if(i>=9)c=vec3(i==11?2.18:1.38,0.,i==9?3.47:(i==10?5.71:9.46));
+        if(i>=9)c=vec3(i==11?2.18:(i==10?1.661:1.381),0.,i==9?3.467:(i==10?5.732:9.46));
+        // A shared rigid transform for linen, crockery, chairs, normals
+        // and their shadows. The narrow end is seen along the side aisle.
+        bool tea=i==10 || i==4;
+        bool runner=i==9 || i==1 || i==7;
+        float angle=i==11?-.113:(i==10?.351:(i==9?-.207:.159*sin(j*4.371+.91)));
+        float cs=cos(angle),sn=sin(angle);
+        mat2 turn=mat2(vec2(cs,-sn),vec2(sn,cs));
         vec3 r=o-c;
         if(i>=9)r=r.zyx;
         vec3 v=i>=9?d.zyx:d;
-        float w=i%3==0?.64:.50;
+        r.xz=turn*r.xz;v.xz=turn*v.xz;
+        float w=tea?.516:(i%3==0?.608:.50);
         if(floor_hit){
-            vec2 floor_pos=i>=9?p.zx-c.zx:p.xz-c.xz;
+            vec2 floor_pos=turn*(i>=9?p.zx-c.zx:p.xz-c.xz);
             vec2 seat=floor_pos-vec2(sign(floor_pos.x)*(w+.225),floor_pos.x<0.?-.09:.38);
             // Fold both axes around the seat centre to address four feet.
             vec2 leg_gap=abs(seat)-vec2(.152,.17);
             float leg_sq=dot(leg_gap,leg_gap);
             float foot=.59*exp(-313.*leg_sq)+.21*exp(-55.*leg_sq);
             vec2 under=abs(floor_pos)-vec2(w,.41);
-            float cloth=.225*(1.-smoothstep(-.25,.36,max(under.x,under.y)));
+            float cloth=.27*(1.-smoothstep(-.25,.36,tea?length(floor_pos)-w:max(under.x,under.y)));
             float column=.57*(1.-smoothstep(.052,.227,length(floor_pos)));
             shadow=max(shadow,max(foot+.19*exp(-8.*dot(seat,seat)),cloth+column));
         }
         if(intersect_box(r,v,vec3(0.,.77,0.),vec3(1.21,.72,.92),nn)>=h)continue;
         float previous=h;
-        display_item(r,v,vec3(0.,.757,0.),vec3(w,.195,.41),cream*1.26,false,h,n,tint);
-        display_item(r,v,vec3(0.,.34,0.),vec3(.083,.26,.083),wood,false,h,n,tint);
-        if(h<previous && n.y<.5){
-            vec3 fold=r+h*v;
-            tint*=.83+.14*sin(26.*(fold.x+fold.z)+fold.y*1.8);
+        // Circular bistro tables use a pleated edge and one turned base.
+        if(tea){
+            float a=dot(v.xz,v.xz);
+            float b=dot(r.xz,v.xz);
+            float disc=b*b-a*(dot(r.xz,r.xz)-w*w);
+            if(disc>.0 && a>.0001){
+                float dist=(-b-sqrt(disc))/a;
+                vec3 rim=r+dist*v;
+                if(dist>.001 && dist<h && rim.y>.627 && rim.y<.952){
+                    h=dist;n=vec3(rim.x/w,0.,rim.z/w);
+                    float wave=sin(21.*atan(n.z,n.x)+rim.y*.87);
+                    tint=vec3(.749,.956,.857)*(.92+.094*wave+.105*step(.663,rim.y));
+                }
+            }
+            if(v.y<-.001){
+                float cap=(.952-r.y)/v.y;
+                if(cap>.001 && cap<h && length(r.xz+cap*v.xz)<w){
+                    h=cap;n=vec3(0.,1.,0.);tint=cream*1.16;
+                }
+            }
+            display_item(r,v,vec3(0.,.116,0.),vec3(.235,.036,.235),wood,true,h,n,tint);
+        }else{
+            display_item(r,v,vec3(0.,.757,0.),vec3(w,.195,.41),cream*1.211,false,h,n,tint);
+            if(h<previous){
+                vec3 fold=r+h*v;
+                if(runner && abs(fold.x)<.152)tint=vec3(.739,.194,.152)*(.86+.48*step(.134,abs(fold.x)));
+                if(n.y<.5)tint*=.83+.14*sin(26.*(fold.x+fold.z)+fold.y*1.8+.61*j);
+            }
         }
+        display_item(r,v,vec3(0.,.376,0.),vec3(.083,.296,.083),wood,false,h,n,tint);
         for(int k=0;k<2;k++){
             float side=k==0?-1.:1.;
             float a=side*(w+.225);
@@ -837,7 +880,10 @@ vec3 tatrzanska(vec3 point,vec3 look,float pixel,float on){
             display_item(r,v,back,vec3(.255,.32,.066),wood,true,h,n,tint);
             float frame=h;
             display_item(r,v,back-vec3(0.,0.,.032),vec3(.203,.266,.057),vec3(.957,.834,.606),true,h,n,tint);
-            if(h<frame)tint*=.78+.22*smoothstep(-.36,.18,cos(74.*(r.x+h*v.x)));
+            if(h<frame){
+                if(tea)tint=vec3(.713,.506,.308);
+                tint*=.78+.22*smoothstep(-.36,.18,cos(74.*(r.x+h*v.x)));
+            }
             display_item(r,v,vec3(a,.523,b+.17),vec3(.239,.051,.23),wood,false,h,n,tint);
             for(int leg=0;leg<2;leg++){
                 float heel=a+.152*(2.*float(leg)-1.);
@@ -848,10 +894,10 @@ vec3 tatrzanska(vec3 point,vec3 look,float pixel,float on){
         // Keep all the small pieces inside the same 82 cm linen depth.
         // Early reject rays below the top, even in a bay shared by tables.
         if(intersect_box(r,v,vec3(0.,1.16,0.),vec3(w+.015,.211,.413),nn)<h){
-            int setting=i==11?0:i%3;
+            int setting=tea?2:(runner?1:(i==11?0:i%3));
             vec3 china=vec3(1.27,1.26,1.248);
             vec3 silver=vec3(.764,.815,.856);
-            vec3 napkin=setting==0?china:vec3(.754,.238,.137);
+            vec3 napkin=tea?vec3(.147,.328,.295):(setting==0?china:vec3(.757,.229,.154));
             for(int k=0;k<2;k++){
                 float side=k==0?-1.:1.;
                 float z=side*(.051+.068*fract(.813*j));
@@ -898,7 +944,20 @@ vec3 tatrzanska(vec3 point,vec3 look,float pixel,float on){
                     }
                 }
             }
-            if(setting==0 || i==10){
+            if(tea){
+                // Glazed teapot, brass lid and sloping spout between two cups.
+                vec3 pot=vec3(.0,1.053,.109);
+                vec3 glaze=vec3(.303,.746,.687);
+                display_item(r,v,pot,vec3(.118,.101,.104),glaze,true,h,n,tint);
+                display_item(r,v,pot+vec3(0.,.097,0.),vec3(.082,.017,.081),cream,true,h,n,tint);
+                display_item(r,v,pot+vec3(0.,.125,0.),vec3(.033,.023,.032),wood*1.65,true,h,n,tint);
+                display_item(r,v,pot-vec3(.123,-.028,0.),vec3(.046,.063,.023),glaze,true,h,n,tint);
+                vec3 local=r-pot;
+                local.x-=.87*local.y;
+                display_item(local,v-vec3(.87*v.y,0.,0.),vec3(.097,.051,.0),vec3(.027,.084,.026),glaze,false,h,n,tint);
+                display_item(r,v,vec3(.0,.972,-.197),vec3(.119,.02,.074),wood,true,h,n,tint);
+                display_item(r,v,vec3(.0,1.012,-.197),vec3(.081,.036,.049),vec3(1.13,.685,.189),true,h,n,tint);
+            }else if(setting==0){
                 vec3 vase=vec3(.045*cos(j),.952,.13+.064*cos(j*2.));
                 display_item(r,v,vase+vec3(0.,.069,0.),vec3(.066,.069,.061),vec3(.221,.404,.362),false,h,n,tint);
                 for(int bud=0;bud<3;bud++){
@@ -909,14 +968,23 @@ vec3 tatrzanska(vec3 point,vec3 look,float pixel,float on){
                     display_item(r,v,head,vec3(.052,.057,.049),bud==0?vec3(1.26,.837,.263):vec3(1.31,.416,.107),true,h,n,tint);
                 }
             }else if(setting==1){
-                vec3 bottle=vec3(.018,.952,.245);
+                vec3 bottle=vec3(.012,.952,.212);
+                if(runner){
+                    vec3 card=vec3(-.026,1.112,-.127);
+                    display_item(r,v,card,vec3(.086,.16,.025),wood*1.53,false,h,n,tint);
+                    display_item(r,v,card-vec3(0.,0.,.027),vec3(.072,.144,.006),cream,false,h,n,tint);
+                    display_item(r,v,card-vec3(0.,-.073,.035),vec3(.047,.021,.005),wood,false,h,n,tint);
+                }
                 vec3 green=vec3(.118,.328,.202);
                 display_item(r,v,bottle+vec3(0.,.092,0.),vec3(.048,.092,.046),green,false,h,n,tint);
                 display_item(r,v,bottle+vec3(0.,.215,0.),vec3(.022,.058,.021),green,false,h,n,tint);
                 display_item(r,v,bottle+vec3(0.,.081,0.),vec3(.049,.037,.047),cream,false,h,n,tint);
             }
         }
-        if(i>=9 && h<previous)n=n.zyx;
+        if(h<previous){
+            n.xz=n.xz*turn;
+            if(i>=9)n=n.zyx;
+        }
     }
     p=o+d*h;
     vec3 lighting=vec3(.055,.067,.088);
@@ -925,30 +993,47 @@ vec3 tatrzanska(vec3 point,vec3 look,float pixel,float on){
     for(int i=0;i<9;i++){
         float j=float(i);
         vec3 lamp=vec3(2.31+4.68*j,2.4+.16*cos(j*3.),1.92+.48*sin(j*4.));
-        if(i>=7)lamp=vec3(2.62,2.46,i==7?5.81:10.45);
+        if(i==7)lamp=vec3(2.173,2.237,5.529);
+        if(i==8)lamp=vec3(2.62,2.547,10.45);
         vec3 amber=mix(vec3(1.,.633,.325),vec3(1.,.821,.623),fract(.617*j+.1));
         vec3 u=lamp-p;
         float r2=dot(u,u);
         float direct=max(0.,dot(n,u)*inversesqrt(r2+.001));
         lighting+=on*amber*(.23+direct)*2.12/(1.38+r2);
+        // Brass ceiling cup and a weighted cord terminate on the actual
+        // ceiling hit, even when the globe is outside the camera frustum.
+        bool linen=i==7 || i==2 || i==5;
         float depth=dot(lamp-o,d);
-        if(depth<.02 || depth>h+.12)continue;
-        vec3 q=o+depth*d-lamp;
-        float blur=clamp(pixel*(1.31+depth),.003,.24);
-        float radius=length(q*vec3(1.,1.26,1.));
-        float shade=1.-smoothstep(.158-blur,.158+blur,radius);
-        float cord=abs(dot((lamp-o).xz,vec2(d.z,-d.x)))/max(.001,length(d.xz));
-        // Intersect the actual vertical cord from canopy to shade.
-        // Clipping at the current ray hit prevents a stray mark over
-        // foliage or a wall when the lamp is behind the first surface.
         vec2 shift=lamp.xz-o.xz;
         float cord_t=dot(shift,d.xz)/max(.0001,dot(d.xz,d.xz));
+        float blur=clamp(pixel*(.97+.54*max(.0,cord_t)),.003,.154);
         float cord_y=o.y+d.y*cord_t;
-        if(cord_t>.01 && cord_t<h && cord_y>lamp.y+.05 && cord_y<3.8){
-            float line=1.-smoothstep(max(.0,.006-blur),.008+blur,cord);
-            lighting*=1.-.67*line*min(1.,.017/blur);
+        if(cord_t>.01 && cord_t<h+.02 && cord_y>lamp.y+.064 && cord_y<3.824){
+            float cord=length(shift-d.xz*cord_t);
+            float line=1.-smoothstep(.0,.011+blur,cord);
+            float neck=1.-smoothstep(.023,.042+blur,cord);
+            float cup=1.-smoothstep(.058,.096+blur,cord);
+            float joint=max(neck*step(cord_y,lamp.y+.182),cup*step(3.716,cord_y));
+            float cable=line*min(1.,.017/blur);
+            lighting*=1.-.86*max(cable,joint);
+            emission+=on*amber*joint*(.091+.19*line);
         }
-        emission+=on*amber*(shade*3.48+.38*exp(-radius*radius*9.));
+        if(depth<.02 || depth>h+.12)continue;
+        vec3 q=o+depth*d-lamp;
+        float radius=length(q*vec3(1.,1.26,1.));
+        float edge=1.-smoothstep(.158-blur,.158+blur,radius);
+        vec2 crossbar=normalize(vec2(d.z,-d.x)+vec2(.00001));
+        float side=abs(dot(q.xz,crossbar));
+        float power=edge*(1.12+2.67*exp(-radius*radius*51.));
+        if(linen){
+            float rim=max(side-(.201-.378*q.y),abs(q.y)-.131);
+            float shade=1.-smoothstep(-blur,blur,rim);
+            float seam=1.-smoothstep(.003,.016+blur,abs(abs(q.y)-.119));
+            float fold=cos(side*158.)*(1.-smoothstep(.006,.026,blur));
+            power=shade*(1.53+.18*fold-.91*seam+.67*exp(-radius*radius*52.));
+            amber*=vec3(1.,.728,.482);
+        }
+        emission+=on*amber*(power+.323*exp(-radius*radius*11.));
     }
     float ambient=.77+.23*smoothstep(.15,.83,p.y);
     lighting+=on*vec3(.164,.127,.106)*exp(-abs(p.y-1.05)*2.9);

@@ -31,11 +31,11 @@ func fixed_snow(snow:Material,fitted:bool)->ArrayMesh:
  for center in [2.412,6.202,9.303,12.256,15.259,18.409,21.757,24.858,28.273 if fitted else 28.057,31.306,35.490]:
   var half_width:=.787 if center in [2.412,18.409,35.490] else .738
   for height in [5.148,9.237]:
-   # On the corrected opening the stone reaches 180 mm, the
-   # applied fillet 212 mm. Tuck the drift back into this course.
-   ridge(center-half_width,center+half_width,height,.192 if center==28.273 else .296,.091)
+   if fitted:palace_frost(center,half_width,height,true)
+   else:ridge(center-half_width,center+half_width,height,.296,.091)
   for height in [7.602,11.236]:
-   ridge(center-half_width,center+half_width,height,.167 if center==28.273 else .232,.064)
+   if fitted:palace_frost(center,half_width,height,false)
+   else:ridge(center-half_width,center+half_width,height,.232,.064)
  facade(Vector3(34.,0,-9.760),Vector3(-.428232,0,-.903669))
  ridge(0.,17.584,6.282,.127,.067)
  ridge(0.,17.584,16.403,.296,.141)
@@ -113,6 +113,40 @@ func point(p:Vector3,depth:float,h:float,tilt:float,tint:Color):
  surface.set_color(tint)
  surface.add_vertex(p+depth*outward+h*Vector3.UP)
  count+=1
+
+# The original stone ledges (D658 surfaces 8/9) reach 180 and 155 mm.
+# Below each one a second, bevelled fillet projects by another 32 or
+# 38 mm, starting 23 mm below the top. Turn the snow underneath into
+# the *upper* course instead of suspending an open strip beyond it.
+func palace_frost(center:float,half:float,y:float,sill:bool):
+ var edge:=.180 if sill else .155
+ var spread:=.017 if sill else .014
+ var thickness:=.079 if sill else .057
+ var start:=center-half+.007
+ var end:=center+half-.007
+ var seed:=y*7.61+start*1.35
+ var exposure:=.86+.14*cos(seed)
+ var cuts:=ceili((end-start)/.102)
+ for i in range(cuts+1):
+  var x:=lerpf(start,end,float(i)/cuts)
+  var p:=origin+x*along+y*Vector3.UP
+  var taper:=smoothstep(.0,.175,minf(x-start,end-x))
+  var wind:=.91+.25*sin(2.78*x+seed)+.16*cos(7.85*x-seed)+.08*sin(13.51*x+y)
+  var h:=thickness*wind*exposure*taper
+  var lip:=(spread+.005*sin(seed+x*6.28))*taper
+  var toe:=edge-.009+taper*.009
+  var first=count
+  # The first and last sections run fully into the stone. The
+  # curved underside remains visible from the pavement below.
+  point(p,.023,-.010,-.33,Color(.42,.52,.67))
+  point(p,.078,h*.78-.006,-.17,Color(.68,.77,.89))
+  point(p,edge-.029,h-.005,.06,Color(.91,.95,1.))
+  point(p,toe+lip*.62,h*.66-.005,.70,Color(.87,.92,.99))
+  point(p,toe+lip,h*.19-.007,1.39,Color(.79,.86,.96))
+  point(p,toe+lip*.89,-.013-.20*lip,1.86,Color(.63,.72,.87))
+  point(p,toe+lip*.34,-.024-.18*lip,2.38,Color(.48,.57,.72))
+  point(p,edge-.017,-.029,2.92,Color(.31,.38,.51))
+  if i>0:roof_strip(first,count-first)
 
 # Five points across a drift. The rolled edge tucks back inside the stone.
 # Vary the actual silhouette at several scales, with no animated noise.

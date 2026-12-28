@@ -68,6 +68,17 @@ func stonework(shop,verts:PackedVector3Array):
      foot.y=level
      if not intersects(stair,foot+Vector3.RIGHT*.012,foot-Vector3.RIGHT*.012):returns=false
  check(faces,"Front risers and nosings meet the four tread planes")
+ for sign_x in [-1.,1.]:
+  var keyed=true
+  var axis=Vector3.RIGHT*sign_x
+  for j in 3:
+   var z=.813+.301*j-.068
+   for k in range(j+1,4):
+    var bed=Vector3(-shop.AXIS+sign_x*.792,shop.LANDING-.164*k,z)
+    if not intersects(stair,bed-axis*.003,bed-axis*.007):keyed=false
+    var slab=bed+Vector3.UP*.021
+    if not intersects(stair,slab-axis*.001,slab+axis*.001):keyed=false
+  check(keyed,"Mortar recessed 3-7 mm below each tread on side "+str(sign_x))
  check(returns,"Both stair cheeks extend across all former gaps down past grade")
 
 func run():
