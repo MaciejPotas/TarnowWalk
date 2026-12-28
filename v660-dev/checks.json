@@ -1,0 +1,172 @@
+{
+  "pck_sha256": "0935f45b4ce55745c449628164cebb8c1bf139c32ca34d3ae16a0e2705e00e62",
+  "startup_passed": 17,
+  "initial_cadence": {
+    "result": "insufficient spread of measured frame rates",
+    "samples": [
+      {
+        "id": "car_30",
+        "distance": 1.6990538455866,
+        "limit": 30,
+        "measured_fps": 3.5592184747167,
+        "presentations": 9,
+        "seconds": 2.528645
+      },
+      {
+        "id": "board_30",
+        "distance": 1.36344061128329,
+        "limit": 30,
+        "measured_fps": 3.84696762776741,
+        "presentations": 9,
+        "seconds": 2.339505
+      },
+      {
+        "id": "car_60",
+        "distance": 1.6990538455866,
+        "limit": 60,
+        "measured_fps": 3.81306006967732,
+        "presentations": 9,
+        "seconds": 2.360309
+      },
+      {
+        "id": "board_60",
+        "distance": 1.36344061128329,
+        "limit": 60,
+        "measured_fps": 4.31830929554461,
+        "presentations": 9,
+        "seconds": 2.084149
+      },
+      {
+        "id": "car_120",
+        "distance": 1.6990538455866,
+        "limit": 120,
+        "measured_fps": 4.3903467008008,
+        "presentations": 9,
+        "seconds": 2.049952
+      },
+      {
+        "id": "board_120",
+        "distance": 1.36344061128329,
+        "limit": 120,
+        "measured_fps": 4.24037058954343,
+        "presentations": 9,
+        "seconds": 2.122456
+      }
+    ]
+  },
+  "repeat_cadence": {
+    "result": "PASS",
+    "samples": [
+      {
+        "id": "car_30",
+        "distance": 1.6990538455866,
+        "limit": 30,
+        "measured_fps": 30.0324187785409,
+        "presentations": 37,
+        "seconds": 1.232002
+      },
+      {
+        "id": "board_30",
+        "distance": 1.36344061128329,
+        "limit": 30,
+        "measured_fps": 29.9956506306586,
+        "presentations": 36,
+        "seconds": 1.200174
+      },
+      {
+        "id": "car_60",
+        "distance": 1.6990538455866,
+        "limit": 60,
+        "measured_fps": 54.8915553986689,
+        "presentations": 65,
+        "seconds": 1.184153
+      },
+      {
+        "id": "board_60",
+        "distance": 1.36344061128329,
+        "limit": 60,
+        "measured_fps": 50.624969396791,
+        "presentations": 61,
+        "seconds": 1.204939
+      },
+      {
+        "id": "car_120",
+        "distance": 1.6990538455866,
+        "limit": 120,
+        "measured_fps": 54.2918999826266,
+        "presentations": 65,
+        "seconds": 1.197232
+      },
+      {
+        "id": "board_120",
+        "distance": 1.36344061128329,
+        "limit": 120,
+        "measured_fps": 54.0234594794964,
+        "presentations": 65,
+        "seconds": 1.203181
+      }
+    ]
+  },
+  "instrumented_street_replays": [
+    {
+      "direction": "forward",
+      "bumper": {},
+      "contacts": 0,
+      "deferred_entries": 0,
+      "distance_m": 36.7538861981011,
+      "end": [
+        -361.021453857422,
+        254.108627319336
+      ],
+      "frontage": {},
+      "furthest_m": 34.4121131896973,
+      "gap_wait_ticks": 0,
+      "id": "173042191",
+      "issue": "",
+      "last_collider": "",
+      "length_m": 35.025276184082,
+      "max_lateral_m": 2.87696361541748,
+      "mode": "car",
+      "quality": 2,
+      "renderer": "forward_plus",
+      "start_offset_m": 0.0,
+      "status": "PASS",
+      "street": "Generała Józefa Bema",
+      "terminal_contact": "",
+      "ticks": 551,
+      "trace": "173042191-car.jsonl",
+      "traffic_brake_ticks": 0,
+      "traffic_wait_ticks": 0
+    },
+    {
+      "direction": "reverse",
+      "bumper": {},
+      "contacts": 0,
+      "deferred_entries": 0,
+      "distance_m": 34.244967868086,
+      "end": [
+        -385.312286376953,
+        231.625610351563
+      ],
+      "frontage": {},
+      "furthest_m": 34.3697357177734,
+      "gap_wait_ticks": 0,
+      "id": "173042191",
+      "issue": "",
+      "last_collider": "",
+      "length_m": 35.0252990722656,
+      "max_lateral_m": 2.88852787017822,
+      "mode": "car",
+      "quality": 2,
+      "renderer": "forward_plus",
+      "start_offset_m": 0.0,
+      "status": "PASS",
+      "street": "Generała Józefa Bema",
+      "terminal_contact": "",
+      "ticks": 632,
+      "trace": "173042191-car.jsonl",
+      "traffic_brake_ticks": 97,
+      "traffic_wait_ticks": 0
+    }
+  ]
+}

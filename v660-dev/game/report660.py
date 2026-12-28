@@ -24,11 +24,20 @@ build=digest(run/'TarnowWalk.pck')
 baseline=read(run.parent/'snapshot/game/upstream.txt').strip() or '6f7d8274b2492acf7641353244f4e27df0a7a447'
 survey=qa/'survey/captures/views'
 # Never promote a score across binaries, even if the target object ID is unchanged.
+import fleet_evidence660 as fleet_proof
 certified={}
+binaries={}
+vehicle_reviews={}
 release_records={}
 release_images={}
 for ledger in sorted(audit.glob('*/decisions.csv')):
  decisions=csvdata(ledger)
+ kind=fleet_proof.classify(ledger,decisions)
+ if kind=='empty':continue
+ if kind=='fleet':
+  for row in decisions:
+   vehicle_reviews[ledger.parent.name,row['id']]=row
+  continue
  tech=digest(ledger.with_name('measured.csv'))
  binaries={r[tag]:digest(qa/r[tag]/'TarnowWalk.pck') for r in decisions[:1] for tag in ('capture_stage','physics_stage')}
  for dec in decisions:
@@ -49,15 +58,18 @@ for path in sorted(audit.glob('city*/buildings.csv')):
   observations.append(dict(etap=path.parent.name,id=row['id'],architektura=row['architektura'],wyglad=row['wyglad'],status=row['status'],rendery=row['id']+'-*.jpg',odniesienie=row['odniesienie'],obserwacje=' / '.join(v for v in list(row.values())[6:] if v)))
 # Preserve the evaluator's chronological log, including interleaved city/visual reviews.
 def sequence(r):
- m=re.fullmatch(r'(city|visual|axes|environment|sky|rider)([A-Z]+)(?:_(\d+|[A-Z]+))?',r['etap'])
+ m=re.fullmatch(r'(city|visual|axes|environment|sky|rider|fleet)([A-Z]+)(?:_(\d+|[A-Z]+)(\d+)?)?',r['etap'])
  if re.fullmatch(r'(museum|grove)\d+',r['etap']):return 1350+int(re.search(r'\d+',r['etap'])[0])
  if not m:raise ValueError(r['etap'])
  n=0
  for c in m[2]:n=n*26+ord(c)-64
+ if m[1]=='fleet':return 300000+n
  if m[1] in ('sky','rider'):return 200000+n*2+int(m[1]=='rider')
  if m[1] in ('axes','environment'):return 100000+2*n
  sub=m[3] or '0'
  sub=int(sub) if sub.isdigit() else 9+sum((ord(c)-64)*26**i for i,c in enumerate(reversed(sub)))
+ # Z1, Z2, ... follow Z but precede AA, including double-digit revisions.
+ if m[4]:sub+=int(m[4])/(1+int(m[4]))
  return n*2+sub*.001 if m[1]=='city' else {1:-3,2:-2,3:-1,4:3,5:5,6:7,7:9,8:13,9:15}.get(n,n*2-3)
 observations.sort(key=sequence)
 csvwrite(out/'visual_scores.csv',observations)
@@ -86,6 +98,9 @@ for file in sorted(audit.glob('graphic*.csv')):
 graphics_pass=sum(v['status']=='PASS' for v in graphics.values())
 last={}
 for r in observations:
+ if r['etap'].startswith('fleet'):
+  rec=vehicle_reviews.get((r['etap'],r['id']),{})
+  if not fleet_proof.verified_vehicle(r,rec,build,audit,digest):continue
  old=last.get(r['id'],{})
  last[r['id']]=dict(r,architektura=r['architektura'] or old.get('architektura',''),wyglad=r['wyglad'] or old.get('wyglad',''))
 review=[]
@@ -145,7 +160,9 @@ car_names=['Miejski','Hatchback','Sedan','Kombi','Klasyczny','SUV','Fastback','D
 fleet=[]
 for i,name in enumerate(car_names+['Deskorolka']):
  key='car'+str(i) if i<8 else 'board';r=last.get(key,{})
- fleet.append(dict(id=key,model=name,source='v660/models.gd',status=r.get('status','NOT VERIFIED'),visual=r.get('wyglad',''),evidence=r.get('etap',''),notes=r.get('obserwacje','')))
+ rec=vehicle_reviews.get((r.get('etap'),key),{})
+ verified=fleet_proof.verified_vehicle(r,rec,build,audit,digest)
+ fleet.append(dict(id=key,model=name,source='v660/models.gd',status=r['status'] if verified else 'NOT VERIFIED',visual=r['wyglad'] if verified else '',evidence=r['etap'] if verified else '',notes=r['obserwacje'] if verified else ''))
 csvwrite(out/'vehicle_inventory.csv',fleet)
 photos={}
 for where in [survey]+sorted(qa.glob('city*/captures/views'),key=lambda p:p.stat().st_ctime):

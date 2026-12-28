@@ -29,3 +29,15 @@ Weryfikacja jakości wizualnej, budynków i wszystkich tras dla tej wersji pozos
 
 Dane mapy i zabudowy pochodzą m.in. z [OpenStreetMap](https://www.openstreetmap.org/copyright)
 (© autorzy OpenStreetMap, ODbL) i GUGiK LoD2 (CC BY 4.0).
+
+## Powtórki i kontrola raportu
+
+[Wyniki pomiarów](checks.json) zawierają oba przebiegi. Pierwszy nie uzyskał dostatecznie różnych
+częstotliwości wyświetlania. W drugim samochód i deskorolka zachowały stałą drogę po 72 krokach
+fizyki przy trzech limitach. Limit 120 FPS nie oznacza uzyskania 120 FPS.
+Osobna próba w scenie z kontrolerem testowym potwierdziła przejazd ul. Bema
+(173042191) w obu kierunkach bez kontaktu. Pełny test sieci pozostaje otwarty.
+
+Testy walidacji wyników pojazdów działają w katalogu game przez
+`python -m unittest test_fleet_evidence660`. Do odtworzenia zbiorczego raportu
+potrzebne jest lokalne archiwum pomiarów i inwentarzy projektu.
