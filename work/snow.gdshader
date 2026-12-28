@@ -87,7 +87,15 @@ void fragment(){
     bool windrow=relief_pass && square_detail && !walkway && !rail_only && UV2.x<-.95;
     bool apron=relief_pass && square_detail && !walkway && abs(q.x)<15.8 && abs(q.y)<10.1;
     bool rear_slab=relief_pass && walkway && abs(q.x)<13.5 && abs(q.y-2.6)<3.1;
-    if(wn.y<.40 || (!apron && !rear_slab && legacy_shelter && wp.x> -179. && h>wp.y+1.6))discard;
+    // The nearest-filtered city shelter mask has square pixels large
+    // enough to cross the ashlar face. In the surveyed slab strip use
+    // the actual wall plane, retaining the mask for interior courtyards.
+    vec2 palace_offset=wp.xz-vec2(-.5,6.17);
+    vec2 wall_uv=vec2(dot(palace_offset,vec2(.908136,-.418674)),
+                      dot(palace_offset,vec2(-.418674,-.908136)));
+    bool frontage=walkway && relief_pass && wall_uv.x>.04 && wall_uv.x<37.94 &&
+        wall_uv.y>-.11 && wall_uv.y<1.46;
+    if(wn.y<.40 || (!frontage && !apron && !rear_slab && legacy_shelter && wp.x> -179. && h>wp.y+1.6))discard;
     // The stones share a material with their mortar. Only draw snow
     // once, on the continuous receiving surface.
     if(rail_only && UV2.x>.01)discard;
@@ -96,8 +104,7 @@ void fragment(){
     // Slabs at Krakowska and Batorego share surface 1 with the palace
     // pavement. The detailed winter pass covers this continuous mesh.
     // Keep the limited footprint for the previous comparison profile.
-    vec2 facade=p-vec2(-.5,6.17);
-    vec2 pavement=vec2(dot(facade,vec2(.908136,-.418674)),dot(facade,vec2(-.418674,-.908136)));
+    vec2 pavement=wall_uv;
     if(walkway && !relief_pass && (abs(pavement.x-21.)>21. || abs(pavement.y-10.)>10.))discard;
     float broad=drift(p*.49+drift(p*.22)*1.6);
     float ridge=drift(p*vec2(4.1,1.3)+broad);
@@ -359,6 +366,26 @@ void fragment(){
         float shade=max(.78*max(lamp,base),.41*bin_cast);
         ALBEDO*=1.-max(.49*wall,shade);
         ROUGHNESS=mix(ROUGHNESS,.76,shade);
+    }
+    if(frontage){
+        // Damp thaw line beneath each reveal. Fade into the dry film
+        // without camera-relative noise or a hard diagonal cutoff.
+        float damp=1.-smoothstep(.085,.445,pavement.y+.125*crust+.114*(ridge-.5));
+        ALBEDO*=1.-damp*vec3(.39,.412,.448);
+        ROUGHNESS=mix(ROUGHNESS,.51,damp);
+        EMISSION*=1.-.41*damp;
+        ALPHA*=1.-.56*damp;
+    }
+    if(relief_pass && square_contacts){
+        vec2 delta=p-vec2(25.142,-30.016);
+        vec2 local_hotel=vec2(dot(delta,vec2(.923077,-.384615)),dot(delta,vec2(.384615,.923077)));
+        vec2 step_distance=max(abs(local_hotel-vec2(4.981,.952))-vec2(.809,.817),vec2(0.));
+        float near_step=1.-smoothstep(.0,.47,length(step_distance)+crust*.06);
+        float wall_gap=abs(local_hotel.y-.12-.019*local_hotel.x);
+        float near_wall=(1.-smoothstep(.0,.79,wall_gap))*(1.-smoothstep(11.62,12.19,abs(local_hotel.x-11.94)));
+        float shade=max(.59*near_step,.54*near_wall);
+        ALBEDO*=1.-shade;
+        EMISSION*=1.-shade;
     }
     if(legacy_shelter && abs(local.y)<.8 && max(abs(local.x),abs(local.z))<print_span*.5){
         float depth=texture(prints,uv).r;

@@ -29,8 +29,7 @@ func run():
  Input.action_press("forward")
  var before=Time.get_ticks_usec()
  for i in n:
-  if i==72:walker.rig.target_pitch=.035
-  if i>=72 and i<148:walker.rig.rotation.y+=.009
+  a.study.route_input(walker,i,false)
   await RenderingServer.frame_post_draw
   var after=Time.get_ticks_usec()
   samples[i]=(after-before)*.001
@@ -48,7 +47,11 @@ func run():
  for ms in ordered:
   if ms>1000./30.:slow+=1
   if ms>50.:stalls+=1
- result.merge({"version":ProjectSettings.get_setting("application/config/version",""),"stability":a.stability,"mip_bias":root.texture_mipmap_bias,"screen_aa":root.screen_space_aa,"p99_ms":ordered[ceili(.99*n)-1],"max_ms":ordered[-1],"over_33ms":slow,"over_50ms":stalls,"end_position":str(walker.global_position),"start_position":str(start)})
+ result.merge({"version":a.study.BUILD_ID,"project_version":ProjectSettings.get_setting("application/config/version",""),"stability":a.stability,"mip_bias":root.texture_mipmap_bias,"screen_aa":root.screen_space_aa,"p99_ms":ordered[ceili(.99*n)-1],"max_ms":ordered[-1],"over_33ms":slow,"over_50ms":stalls,"end_position":str(walker.global_position),"start_position":str(start)})
+ # One readback after timing. get_size() returns a logical size and
+ # may differ from both window pixels and the actual captured raster.
+ var capture=root.get_texture().get_image()
+ if not capture.is_empty():result["captured_pixels"]=[capture.get_width(),capture.get_height()]
  var log=FileAccess.open(out.path_join("benchmark.json"),FileAccess.WRITE)
  if not log:
   quit(1)

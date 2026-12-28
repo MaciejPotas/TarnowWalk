@@ -1,5 +1,9 @@
 extends RefCounted
 
+# A --main-pack run can expose the original project.binary version.
+# The build script derives override.cfg from this same identifier.
+const BUILD_ID="6.5.3-WIP64c-Photo01"
+
 # Repeatably frame the sign, the twin lantern and the D658 pediment in the
 # 16:9 player recording. This is a separate camera, outside the walker's rig.
 const POSITION=Vector3(18.15458,2.61375,-23.43695)
@@ -45,9 +49,35 @@ func launch_walk(a):
  a.update_light(0.,a.city.settings.values,a.get_viewport().get_camera_3d(),true)
  launch_ready=true
 
+func bank_start(a):
+ # Face the first three bays from the square. Use the same player and
+ # collision as free walking; only the start is positioned explicitly.
+ var shop=a.detail.shop
+ var player=a.walker
+ var facing=shop.HOTEL.basis.z
+ player.global_position=shop.HOTEL*Vector3(-shop.AXIS,1.377,7.044)
+ player.rig.rotation.y=atan2(facing.x,facing.z)
+ player.rig.target_pitch=.241
+ player.rig.get_node("Pitch").rotation.x=.241
+ player.avatar.rotation.y=player.rig.rotation.y
+ player.velocity=Vector3.ZERO
+ player.safe_ground=player.global_position
+ player.previous_safe_ground=player.global_position
+ player.reset_physics_interpolation()
+
+func route_input(player,tick:int,bank:bool):
+ if bank:
+  # Lower the gaze to the treads during approach, then look up at
+  # the entrance. Never override the body's movement or height.
+  player.rig.target_pitch=.241-.577*smoothstep(12.,112.,float(tick))+.36*smoothstep(133.,176.,float(tick))
+ else:
+  if tick==72:player.rig.target_pitch=.035
+  if tick>=72 and tick<148:player.rig.rotation.y+=.009
+
 func renderer_info(a):
  var vp=a.get_viewport()
  return {
+  "version":BUILD_ID,
   "adapter":RenderingServer.get_video_adapter_name(),
   "renderer":RenderingServer.get_current_rendering_method(),
   "driver":RenderingServer.get_current_rendering_driver_name(),
@@ -121,13 +151,13 @@ func run(a):
  for improved in [false,true]:
   apply_stage(a,improved)
   for i in 26:await tree.process_frame
-  snapshots["WIP64b" if improved else "Bazowy"]=renderer_info(a)
+  snapshots["WIP64c" if improved else "Bazowy"]=renderer_info(a)
   if dummy:
    print("TW study ",improved," ",camera.global_position," ",a.sky.sky_horizon_color," ",a.detail.enabled)
    continue
   await RenderingServer.frame_post_draw
   var frame=camera.get_viewport().get_texture().get_image()
-  var path=directory.path_join("02-WIP64b.png" if improved else "01-Bazowy.png")
+  var path=directory.path_join("02-WIP64c.png" if improved else "01-Bazowy.png")
   if frame==null or frame.is_empty() or frame.save_png(path)!=OK:
    OS.alert("Błąd zapisu obrazu w "+directory)
    tree.quit(1)
@@ -159,9 +189,9 @@ i{position:absolute;inset:0 auto 0 var(--p);width:2px;background:#ffe9cd}
 input{width:100%;margin:12px 0;accent-color:#efc694}
 button{color:inherit;background:#20313e;border:1px solid #546a79;border-radius:20px;padding:8px 16px;cursor:pointer}
 </style><header><h1>Plac Jana III Sobieskiego</h1><small>TARNÓW WALK / ZMIERZCH</small></header>
-<figure id="stage"><img src="02-WIP64b.png" alt="Profil aktualny"><img id="old" src="01-Bazowy.png" alt="Profil bazowy"><i></i></figure>
+<figure id="stage"><img src="02-WIP64c.png" alt="Profil aktualny"><img id="old" src="01-Bazowy.png" alt="Profil bazowy"><i></i></figure>
 <input id="bar" type="range" min="0" max="100" value="48" aria-label="Udział profilu bazowego">
-<footer><button onclick="split(100)">Bazowy</button><button onclick="split(50)">Porównaj</button><button onclick="split(0)">WIP64b</button></footer>
+<footer><button onclick="split(100)">Bazowy</button><button onclick="split(50)">Porównaj</button><button onclick="split(0)">WIP64c</button></footer>
 <script>
 const s=document.querySelector('figure'),r=document.querySelector('input');
 function split(n){r.value=Math.round(n);s.style.setProperty('--p',r.value+'%')}

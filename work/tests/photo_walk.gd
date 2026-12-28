@@ -14,6 +14,8 @@ func run():
  var a=current_scene.get_node("CityLife").environment
  var walker=a.walker
  await a.study.launch_walk(a)
+ var bank="--hotel-walk" in OS.get_cmdline_user_args()
+ if bank:a.study.bank_start(a)
  var stabilize="--stability" in OS.get_cmdline_user_args()
  if a.stability!=stabilize:a.toggle_stability()
  for i in 24:await physics_frame
@@ -26,8 +28,7 @@ func run():
  if "--full-rate" in OS.get_cmdline_user_args():interval=1
  Input.action_press("forward")
  for i in 181:
-  if i==72:walker.rig.target_pitch=.035
-  if i>=72 and i<148:walker.rig.rotation.y+=.009
+  a.study.route_input(walker,i,bank)
   await physics_frame
   if i%interval:continue
   var start=Time.get_ticks_usec()
@@ -38,11 +39,18 @@ func run():
    quit(1)
    return
   var position=cam.global_position
-  var rec={"tick":i,"adapter":driver,"method":method,"draw_readback_ms":ms,"position":[position.x,position.y,position.z],"rotation_rad":[cam.global_rotation.x,cam.global_rotation.y,cam.global_rotation.z],"fov":cam.fov,"taa":root.use_taa,"msaa":root.msaa_3d,"render_bytes":Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED),"static_bytes":Performance.get_monitor(Performance.MEMORY_STATIC),"grounded":walker.is_on_floor(),"snow":a.flakes.emitting,"distance":walker.global_position.distance_to(begin)}
-  rec.merge({"stability":a.stability,"mip_bias":root.texture_mipmap_bias,"screen_aa":root.screen_space_aa,"actual_size":[frame.get_width(),frame.get_height()]})
+  var rec={"version":a.study.BUILD_ID,"tick":i,"adapter":driver,"method":method,"draw_readback_ms":ms,"position":[position.x,position.y,position.z],"rotation_rad":[cam.global_rotation.x,cam.global_rotation.y,cam.global_rotation.z],"fov":cam.fov,"taa":root.use_taa,"msaa":root.msaa_3d,"render_bytes":Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED),"static_bytes":Performance.get_monitor(Performance.MEMORY_STATIC),"grounded":walker.is_on_floor(),"snow":a.flakes.emitting,"distance":walker.global_position.distance_to(begin)}
+  rec.merge({"route":"hotel" if bank else "tram","stability":a.stability,"mip_bias":root.texture_mipmap_bias,"screen_aa":root.screen_space_aa,"actual_size":[frame.get_width(),frame.get_height()]})
   log.store_line(JSON.stringify(rec))
   log.flush()
   print("WALK ",i," ",position," ",ms)
  Input.action_release("forward")
  log.close()
+ if bank:
+  var hotel=a.detail.shop
+  var end=hotel.HOTEL.affine_inverse()*walker.global_position
+  if absf(end.y-hotel.LANDING)>.018 or end.z>.736:
+   push_error("Player stopped before the hotel landing: "+str(end))
+   quit(1)
+   return
  quit(0 if walker.is_on_floor() and walker.global_position.distance_to(begin)>2.0 else 1)

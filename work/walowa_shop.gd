@@ -18,6 +18,7 @@ var saved:Material
 var side_saved:Material
 var attic_saved:Material
 var ashlar_saved:Material
+var iron_saved:Material
 var old_shell:ArrayMesh
 var open_shell:ArrayMesh
 var masked:StandardMaterial3D
@@ -53,6 +54,11 @@ func bay(row,index):
  if index==1:low=1.997
  var top=row[3]
  var rise=row[4]
+ # A shallow segmental arch over the bank stair, level with both
+ # flanking windows. Preserve the underlying rectangular room plane.
+ if index==1:
+  top=5.543
+  rise=.149
  var face=front(b)
  var inner=-.211 if index not in [1,3] else -.286
  var crown=top-.057
@@ -216,10 +222,18 @@ func setup(world,room=null):
   rect(a,a+1.995,6.842,6.94,z,TRIM)
   rect(a,a+1.995,6.957,7.103,z+.064,TRIM*1.13)
  for x in [9.785,13.432]:
-  rect(x-.057,x+.057,1.56,6.835,front(x)+.089,IRON)
-  for y in [2.41,4.633,6.627]:
-   rect(x-.078,x+.078,y,y+.073,front(x)+.112,TEAL)
- # Additional transoms at the two rectangular entrances.
+  # Carry the pipe clear of the sandstone band and turn the discharge
+  # towards the street. The former straight strip disappeared in the plinth.
+  var z=front(x)+.234
+  var foot=1.351+.024*x
+  var bottom=Vector3(-x,foot+.26,z)
+  spindle(bottom,Vector3(-x,6.835,z),.061)
+  spindle(bottom,bottom+Vector3(0,-.153,.146),.061)
+  spindle(bottom+Vector3(0,-.153,.146),bottom+Vector3(0,-.166,.239),.063)
+  for y in [foot+.32,2.658,4.633,6.627]:
+   tile(-x,y,.068,.064,front(x)-.03,z,.008,IRON)
+   spindle(Vector3(-x,y-.032,z),Vector3(-x,y+.032,z),.073)
+ # Transoms at the two entrances.
  for row in [BAYS[1],BAYS[3]]:
   var x=(row[0]+row[1])*.5
   rect(x-.034,x+.034,2.30,5.148,-.178,OAK)
@@ -244,8 +258,7 @@ func setup(world,room=null):
  for row in signs:signboard(row[0],row[1],row[2],row[3],row[4])
  batch.commit(mesh)
  var relief=finish(.84,.01)
- relief.vertex_color_use_as_albedo=false
- relief.albedo_texture=hotel.mesh.surface_get_material(19).albedo_texture
+ relief.albedo_texture=stucco_samples(hotel.mesh.surface_get_material(19).albedo_texture)
  relief.texture_filter=BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
  relief.cull_mode=BaseMaterial3D.CULL_DISABLED
  begin(relief)
@@ -266,18 +279,21 @@ func enable(active:bool):
   saved=original
   attic_saved=hotel.get_surface_override_material(19)
   ashlar_saved=hotel.get_surface_override_material(24)
+  iron_saved=hotel.get_surface_override_material(23)
   side_saved=hotel.get_surface_override_material(21)
   hotel.mesh=open_shell
   hotel.set_surface_override_material(20,masked)
   hotel.set_surface_override_material(21,masked)
   hotel.set_surface_override_material(19,masked)
   hotel.set_surface_override_material(24,masked)
+  hotel.set_surface_override_material(23,masked)
  elif not active and original==masked:
   hotel.mesh=old_shell
   hotel.set_surface_override_material(20,saved)
   hotel.set_surface_override_material(21,side_saved)
   hotel.set_surface_override_material(19,attic_saved)
   hotel.set_surface_override_material(24,ashlar_saved)
+  hotel.set_surface_override_material(23,iron_saved)
  if rooms_fit:room_node.mesh=rooms_fit if active else rooms_old
  steps.collision_layer=1 if active else 0
  detail.visible=active
@@ -515,57 +531,201 @@ func upper_windows():
   for level in [[7.107,.12,.19],[16.171,.129,.143],[16.299,.12,.206],[16.7,.704,.097],[17.114,.144,.183],[17.278,.207,.242],[17.433,.118,.327]]:
    tile(-x,level[0],1.998,level[1],z-.301,z+level[2],.013,LIME if level[0]!=16.7 else STUCCO)
   for k in 5:tile(-x+(k-2.)*.399,17.146,.179,.236,z+.119,z+.298,.017,LIME)
- # The two sculpted panels sit on raised courses between the lights.
- for x in [10.426,14.611]:
-  var w=1.331 if x<12. else 1.762
-  tile(-x,14.243,w,3.027,wall_z(x)+.019,wall_z(x)+.089,.016,STUCCO)
+ balcony_guard()
+ stucco_frames()
  for x in [.514,23.827]:
   var z=wall_z(x)+.175
   tile(-x,12.21,.1,10.359,z-.167,z,.016,TEAL)
   for i in 5:tile(-x,7.465+i*2.166,.149,.061,z-.171,z+.028,.011,IRON)
 
-# Project only the original clean, local ornament samples onto shallow
-# reliefs. No lamp, cable, railing, window or balcony is in these UVs.
-func carving(x,y,w,h,z,src):
- for i in 12:
-  for j in 10:
-   for t in [Vector2.ZERO,Vector2.RIGHT,Vector2.ONE,Vector2.ZERO,Vector2.ONE,Vector2.DOWN]:
-    var uv=(Vector2(i,j)+t)/Vector2(12.,10.)
-    var q=uv*2.-Vector2.ONE
-    # Fit the outline of each insignia into the plaster, with the
-    # outer ring sunk into the wall instead of a floating rectangle.
-    if h>.5 and w<1.:
-     q=Vector2(q.x*sqrt(1.-.5*q.y*q.y),q.y*sqrt(1.-.5*q.x*q.x))
-     uv=q*.5+Vector2(.5,.5)
-    elif h>2.:
-     var extent=.37+.63*sqrt(maxf(0.,1.-q.y*q.y))
-     q.x*=extent*(1.-.33*smoothstep(.25,1.,q.y))
-     uv=q*.5+Vector2(.5,.5)
-    var d=maxf(0.,1.-q.length_squared())
-    batch.set_normal(HOTEL.basis*Vector3(-q.x*.109,-q.y*.109,1.).normalized())
-    batch.set_uv((Vector2(src.x,src.y)+Vector2(src.z-src.x,src.w-src.y)*uv)/Vector2(2048.,930.))
-    batch.add_vertex(HOTEL*Vector3(-x-q.x*w*.5,y-q.y*h*.5,z+.072*d))
-func carved_panels():
+# Surface 23 in Retained hotel wings: x=10.328..13.835, guard
+# top y=8.159, outer stone lip at z=.846 and deck at y=7.252.
+# The ornament and shallow bow are estimated from walowa_hotel.jpg.
+const WROUGHT=Color(.052,.060,.064)
+const IRON_EDGE=Color(.091,.099,.098)
+
+func balcony_guard():
+ var centre=-12.081
+ # Bridge the old 32 mm gap between slab and rail. Tie both corbels
+ # into the cornice and keep the doorway threshold visibly clear.
+ palace_course(centre,.635,3.519,.494,7.236,7.284,LIME*.84)
+ palace_course(centre,.846,3.558,.095,7.163,7.222,LIME)
+ for d in [-1.,1.]:
+  var x=centre+d*1.451
+  tile(x,6.943,.258,.406,.209,.695,.031,LIME*.85)
+  tile(x,7.053,.346,.144,.228,.816,.019,LIME)
+  tile(x,6.795,.204,.137,.222,.574,.017,LIME*.83)
+ # Iron returns are measured from the projected stone pier, not the
+ # original photo wall. Both top and bottom rails enter the masonry.
+ var ends=[]
+ for i in 6:
+  var u=(i-2.5)/2.5
+  ends.append(Vector3(centre+u*1.704,0.,.816+.064*(1.-u*u)))
+ for d in [-1.,1.]:
+  var p=ends[0] if d<0. else ends[-1]
+  var q=Vector3(p.x,0.,wall_z(-p.x)-.058)
+  if d<0.:ends.push_front(q)
+  else:ends.append(q)
+ for i in range(ends.size()-1):
+  var a=ends[i]
+  var b=ends[i+1]
+  var axis=(b-a).normalized()
+  basis=HOTEL*Transform3D(Basis(axis,Vector3.UP,axis.cross(Vector3.UP)),(a+b)*.5)
+  guard_panel(a.distance_to(b),i==0 or i==6)
+ basis=HOTEL
+ for i in range(1,7):
+  var p=ends[i]
+  var corner=i in [1,6]
+  var width=.047 if corner else .032
+  palace_course(p.x,p.z,width,width,7.253,8.166,WROUGHT)
+  for level in [7.291,7.406,8.055,8.147]:
+   palace_course(p.x,p.z,width+.023,width+.021,level-.022,level+.022,IRON_EDGE)
+  if corner:palace_course(p.x,p.z,.064,.062,8.163,8.209,WROUGHT)
+
+func guard_panel(span:float,returning:bool):
+ palace_course(0.,0.,span+.019,.043,7.286,7.324,WROUGHT)
+ palace_course(0.,0.,span+.019,.056,8.109,8.151,WROUGHT)
+ palace_course(0.,0.,span+.021,.063,8.148,8.161,IRON_EDGE)
+ for y in [7.382,8.057]:
+  palace_course(0.,0.,span+.009,.024,y-.009,y+.009,WROUGHT)
+ # Each mirrored S scroll ties into a rail and returns into a small eye.
+ var r=.121 if returning else .145
+ for side in [-1.,1.]:
+  var c=span*.238*side
+  var path=[]
+  for j in 17:
+   var a=-j*1.5*PI/16.
+   var k=r*(.16+.84*j/16.)
+   path.append(Vector2(c-side*k*sin(a),7.524+k*cos(a)))
+  path.append(Vector2(side*.024,7.716))
+  for j in 17:
+   var a=-(16-j)*1.5*PI/16.
+   var k=r*(1.-.84*j/16.)
+   path.append(Vector2(c-side*k*sin(a),7.904-k*cos(a)))
+  iron_ribbon(path,.012)
+  for y in [7.385,8.052]:
+   palace_course(c,0.,.024,.027,y-.074,y+.074,WROUGHT)
+  palace_course(side*span*.414,0.,.017,.02,7.318,8.112,WROUGHT)
+ var ring=[]
+ for j in 17:ring.append(Vector2(.072*cos(j*TAU/16.),7.717+.083*sin(j*TAU/16.)))
+ iron_ribbon(ring,.015)
+
+func iron_ribbon(path:Array,r:float):
+ var a:Vector3
+ var b:Vector3
+ for i in path.size():
+  var p=path[i]
+  var v=(path[mini(i+1,path.size()-1)]-path[maxi(i-1,0)]).normalized()
+  var offset=Vector3(-v.y*r,v.x*r,0.)
+  var c=Vector3(p.x,p.y,.011)+offset
+  var d=Vector3(p.x,p.y,.011)-offset
+  if i:
+   var back=Vector3.FORWARD*.021
+   quad(a,b,d,c,WROUGHT)
+   quad(a,c,c+back,a+back,IRON_EDGE)
+   quad(d,b,b+back,d+back,IRON_EDGE)
+  a=c
+  b=d
+
+# Retain the distinct cast details of the two shields, but transfer only
+# relief contrast. Never transfer the blue photographic wall to the plaster.
+# All crops refer to the supplied 2048 x 930 front elevation.
+func stucco_samples(source:Texture2D):
+ var old=source.get_image()
+ if old.is_compressed():old.decompress()
+ if old.get_size()!=Vector2i(2048,930):old.resize(2048,930,Image.INTERPOLATE_BILINEAR)
+ old.convert(Image.FORMAT_L8)
+ var atlas=Image.create(512,256,false,Image.FORMAT_L8)
+ atlas.fill(Color(.78,.78,.78))
+ for sample in [[837,165,143,243,0,0],[1181,165,143,243,156,0],
+                [708,580,46,46,314,0],[720,164,31,50,378,0],[667,444,138,18,314,69]]:
+  atlas.blit_rect(old,Rect2i(sample[0],sample[1],sample[2],sample[3]),Vector2i(sample[4],sample[5]))
+ var grey=atlas.get_data()
+ for i in grey.size():grey[i]=clampi(190+int((grey[i]-126)*.86),56,244)
+ atlas.set_data(512,256,false,Image.FORMAT_L8,grey)
+ atlas.convert(Image.FORMAT_RGB8)
+ atlas.generate_mipmaps()
+ return ImageTexture.create_from_image(atlas)
+
+func stucco_frames():
+ # Project the moulded rings with the plain stone material. Their world
+ # coordinates are not texture coordinates into the source photograph.
  for x in AXES:
-  for k in 20:
-   var a=TAU*k/20.
-   var b=TAU*(k+1)/20.
+  tile(-x,12.378,1.788,.224,wall_z(x)-.025,wall_z(x)+.041,.009,LIME*.87)
+  tile(-x,15.14,.358,.497,wall_z(x)-.005,wall_z(x)+.122,.016,LIME)
+  for k in 24:
+   var a=TAU*k/24.
+   var b=TAU*(k+1)/24.
    var base=Vector3(-x,10.666,wall_z(x))
    var v=Vector3(.32*cos(a),.292*sin(a),0)
    var t=Vector3(.32*cos(b),.292*sin(b),0)
    var lift=Vector3.BACK*.104
    quad(base+v,base+t,base+t+lift,base+v+lift,LIME*.84)
    quad(base+v+lift,base+t+lift,base+t*.81+lift,base+v*.81+lift,LIME)
-  carving(x,10.666,.551,.507,wall_z(x)+.086,Vector4(708,580,754,626))
-  carving(x,15.14,.383,.548,wall_z(x)+.142,Vector4(720,164,751,214))
-  carving(x,12.378,1.756,.208,wall_z(x)+.069,Vector4(667,444,805,462))
- for x in [10.426,14.611]:
-  var w=1.273 if x<12. else 1.65
-  carving(x,14.234,w,2.965,wall_z(x)+.099,Vector4(833,171,981,416))
- for j in 2:
-  for k in 6:
-   var x=2.59+1.408*k+j*12.98
-   carving(x,16.71,1.394,.593,wall_z(x)+.147,Vector4(446,72,566,135))
+ # Two strings of seven draped festoons. Leave the coursed wall visible
+ # in the valleys between raised leaves, as in the actual hotel frieze.
+ for group in 2:
+  for k in 7:
+   var x=2.478+1.231*k+group*12.69
+   var z=wall_z(x)+.149
+   var p=Vector3(-x-.616,16.91,z)
+   for i in 12:
+    var t=(i+1)/12.
+    var q=Vector3(-x+1.232*(t-.5),16.91-.294*sin(t*PI),z)
+    var h=Vector3.UP*(.058+.034*sin(t*PI))
+    quad(p,q,q+h,p+h,LIME*.83)
+    quad(p+Vector3.FORWARD*.094,q+Vector3.FORWARD*.094,q,p,STONE*.83)
+    tile(q.x,q.y-.019,.081,.106,z-.059,z+.043,.021,LIME)
+    p=q
+   tile(-x+.616,16.923,.117,.154,z-.098,z+.077,.024,LIME)
+
+func relief_vertex(x,y,z,uv:Vector2,tint:Color,normal:Vector3):
+ batch.set_uv(uv/Vector2(512.,256.))
+ batch.set_color(tint)
+ batch.set_normal(HOTEL.basis*normal.normalized())
+ batch.add_vertex(HOTEL*Vector3(-x,y,z))
+
+func carving(x,y,w,h,z,src):
+ for i in 12:
+  for j in 10:
+   for t in [Vector2.ZERO,Vector2.RIGHT,Vector2.ONE,Vector2.ZERO,Vector2.ONE,Vector2.DOWN]:
+    var uv=(Vector2(i,j)+t)/Vector2(12.,10.)
+    var q=uv*2.-Vector2.ONE
+    if h>.5:
+     q=Vector2(q.x*sqrt(1.-.5*q.y*q.y),q.y*sqrt(1.-.5*q.x*q.x))
+     uv=q*.5+Vector2(.5,.5)
+    var tex=Vector2(src.x,src.y)+Vector2(src.z-src.x,src.w-src.y)*uv
+    var d=maxf(0.,1.-q.length_squared())
+    relief_vertex(x+q.x*w*.5,y-q.y*h*.5,z+.057*d,tex,LIME,Vector3(-q.x*.19,-q.y*.19,1.))
+
+func escutcheon(x:float,half:float,second:bool):
+ # Profile traced at the shell, rolled shoulders, flanks and pendant.
+ # The course faces under both shields must continue without a flat patch.
+ var profile=[[4,60,78],[11,50,87],[27,52,86],[36,43,95],
+              [48,30,110],[58,29,111],[67,34,106],[80,11,127],
+              [93,6,131],[108,5,131],[124,8,127],[148,17,118],
+              [155,24,111],[164,36,99],[179,48,88],[192,54,81],
+              [207,55,80],[219,56,78],[227,62,70]]
+ var z=wall_z(AXES[4 if second else 3]-.91)+.062
+ for j in range(1,profile.size()):
+  for i in 14:
+   for t in [Vector2.ZERO,Vector2.RIGHT,Vector2.ONE,Vector2.ZERO,Vector2.ONE,Vector2.DOWN]:
+    var row=profile[j-1+int(t.y)]
+    var u=(i+t.x)/14.
+    var v=row[0]/230.
+    var sx=lerpf(row[1],row[2],u)
+    var edge=sin(PI*u)*sin(PI*v)
+    var depth=z-.013+.121*sqrt(maxf(0.,edge))+.031*edge
+    var uv=Vector2(sx+(156. if second else 0.),row[0])
+    relief_vertex(x+half*(sx-68.)/63.,15.881-2.879*v,depth,uv,LIME*1.08,Vector3(.38-.76*u,.27-.54*v,1.))
+
+func carved_panels():
+ for x in AXES:
+  carving(x,10.666,.551,.507,wall_z(x)+.086,Vector4(316,2,358,44))
+  carving(x,15.14,.383,.548,wall_z(x)+.129,Vector4(380,2,407,48))
+  carving(x,12.378,1.756,.208,wall_z(x)+.046,Vector4(316,71,450,85))
+ escutcheon(10.426,.641,false)
+ escutcheon(14.611,.748,true)
 
 # Four stone treads at the former Hotel Krakowski. The left plinth
 # follows the street grade rather than a constant world-space height.
@@ -587,10 +747,26 @@ func hotel_threshold():
   var y=LANDING-.164*j
   var end=.813+.301*j
   var run=1. if j==0 else .312
+  # Full stone cheeks to grade. Close the exposed sides, all the
+  # way back to the plinth, not just the visible riser at each nose.
+  var base=1.239
+  for side in [-1.,1.]:
+   var sx=-AXIS+side*.767
+   var hi=y-.048
+   var lo=base
+   while hi>lo+.012:
+    var h=minf(.164,hi-lo)
+    tile(sx,hi-h*.5,.087,h,end-run,end-.028,.006,Color(.407,.384,.359)*(.87+.09*sin(hi*9.+j)))
+    hi-=h
   for half in [-1.,1.]:
-   tile(-AXIS+half*.404,y-.122,.807,.204,end-run,end,.008,Color(.431,.405,.363))
+   tile(-AXIS+half*.396,y-.127,.792,.205,end-run,end,.008,Color(.431,.405,.363))
    tile(-AXIS+half*.404,y-.029,.807,.058,end-run,end+.027,.007,Color(.713,.676,.624))
-  if j==3:tile(-AXIS,y-.247,1.614,.19,end-run,end-.006,.007,BRICK)
+   # The tile primitive tapers along its full depth. Use a horizontal
+   # tread as well so the walking surface stays level behind the bevel.
+   var a=Vector3(-AXIS+half*.404-.399,y+.001,end-run)
+   var b=a+Vector3.BACK*(run+.019)
+   quad(a,b,b+Vector3.RIGHT*.798,a+Vector3.RIGHT*.798,Color(.628,.59,.539))
+  if j==3:tile(-AXIS,y-.247,1.579,.19,end-run,end-.006,.007,BRICK)
  for side in [-1.,1.]:
   var x=-AXIS+side*.748
   for i in 4:

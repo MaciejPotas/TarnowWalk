@@ -3,7 +3,7 @@ from compose_pck import *
 from hashlib import sha256
 from twilight import cloud_bytes
 from bake import bake, micro_surface
-import sys
+import sys, re
 ROOT=Path(__file__).parent
 def build(src,out):
  if src.resolve()==out.resolve():raise ValueError("Choose a separate output file")
@@ -11,7 +11,9 @@ def build(src,out):
  b,e,items=read_index(src)
  old=items.copy()
  del items['citylife/atmosphere.gd.remap']
- new={'citylife/atmosphere.gd':(ROOT/'atmosphere.gd').read_bytes(),'override.cfg':b'[application]\nconfig/version="6.5.3-WIP64b-Photo01"\n'}
+ version=re.search(r'^const BUILD_ID="([0-9A-Za-z.\-]+)"$',(ROOT/'study.gd').read_text(),re.M)[1]
+ new={'citylife/atmosphere.gd':(ROOT/'atmosphere.gd').read_bytes(),
+      'override.cfg':f'[application]\nconfig/version="{version}"\n'.encode()}
  for key in ["snow","flakes","sash","interior","carpaint","mist","sobieski_stone","facade","coach","glazing","residential","wet"]:new["citylife/"+key+".gdshader"]=(ROOT/(key+".gdshader")).read_bytes()
  # The close-up snow materials receive real shadows on the square.
  new["citylife/snow_local.gdshader"]=new["citylife/snow.gdshader"].replace(b", shadows_disabled",b"")
