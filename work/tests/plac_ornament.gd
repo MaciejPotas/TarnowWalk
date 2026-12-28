@@ -43,7 +43,39 @@ func run():
    var y=arch[2]+sin(theta)*(arch[1]-.01)
    if depth(vertices,x,y)>.0:clear=false
  check(clear,"All three arch openings remain clear")
- check(depth(vertices,16.284,2.669)>.15 and depth(vertices,14.18,2.684)>.15,"Stone closes both bright jamb ends at ATM")
+ check(depth(facade,16.284,2.669)>.15 and depth(facade,14.18,2.684)>.15,"Stone closes both bright jamb ends at ATM")
+ var rooted=true
+ for end in [14.14,16.375]:
+  for level in [2.59,2.66,2.71,2.74]:
+   if depth(facade,end,level)<.156:rooted=false
+ check(rooted,"ATM spring stones reach the impost with the same face")
+ var gate=true
+ for x in [34.353,36.654]:
+  if depth(facade,x,3.027)<.108:gate=false
+ for i in range(1,14):
+  var angle=i*PI/14.
+  if depth(facade,35.5055+1.273*cos(angle),1.868+1.273*sin(angle))<.142:gate=false
+ check(gate,"Dark spandrels and continuous stone on the carriage gate")
+ check(depth(facade,35.35,1.379)<-.12 and depth(facade,35.77,2.854)<-.1,"Recessed oak within the arch")
+ var reveals=true
+ for y in [5.519,6.269,6.99,9.491,10.655]:
+  if depth(facade,27.816,y)<.041 or depth(facade,28.021,y)>.0:reveals=false
+  if depth(facade,28.733,y)<.041 or depth(facade,28.568,y)>.0:reveals=false
+ check(reveals,"Limestone return reaches both lantern windows without blocking glazing")
+ check(stone.d658_aligned!=null and stone.d658_wall.mesh==stone.d658_aligned,"Lantern bay trim active")
+ for layer in [8,9]:
+  var before=stone.d658_before.surface_get_arrays(layer)[Mesh.ARRAY_VERTEX]
+  var after=stone.d658_wall.mesh.surface_get_arrays(layer)[Mesh.ARRAY_VERTEX]
+  var aligned=true
+  var moved=0
+  var to_bay=stone.PALACE.affine_inverse()*stone.d658_wall.global_transform
+  for i in before.size():
+   if before[i]==after[i]:continue
+   var prior=to_bay*before[i]
+   var shift=to_bay*after[i]-prior
+   if prior.x<27.36 or prior.x>28.8 or absf(shift.x-.216)>.002:aligned=false
+   moved+=1
+  check(aligned and moved>0,"Front and return aligned on surface %d"%layer)
  var joints=true
  for arch in [[15.257,.964,2.719],[18.49,1.106,2.558],[21.779,1.078,2.586]]:
   for k in range(1,15):
@@ -53,6 +85,7 @@ func run():
  check(joints,"Dark mortar beyond all bright archived joints")
  check(depth(vertices,15.257,3.97)>.25 and depth(vertices,21.779,3.97)>.25,"Flutes on exposed keys")
  a.study.apply_stage(a,false)
+ check(stone.d658_wall.mesh==stone.d658_before,"F9 restores D658 facade")
  check(not relief.is_visible_in_tree(),"F9 hides all D658 spandrel additions")
  a.study.apply_stage(a,true)
  check(relief==stone.palace_brackets and relief.is_visible_in_tree(),"F9 restores the same geometry")

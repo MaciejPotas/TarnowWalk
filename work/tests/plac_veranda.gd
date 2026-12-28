@@ -65,6 +65,15 @@ func run():
  check(depth(side,Vector2(7.406,.173),-.20)>.036,"Terracotta returns below the right windows")
  check(depth(side,Vector2(1.226,.183),-.20)<.0,"Lower wing kept clear of raised tiles")
  var street=c.STREET.orthonormalized().affine_inverse()*c.source.global_transform
+ var rods=street*c.adjusted.surface_get_arrays(3)[Mesh.ARRAY_VERTEX]
+ for x in c.STAYS:
+  var lower=0
+  var higher=0
+  for p in rods:
+   if absf(p.x-x)>.025:continue
+   if p.y>2.401 and p.y<2.45 and p.z>-.119 and p.z<-.048:lower+=1
+   if p.y>3.005 and p.y<3.069 and p.z>.319 and p.z<.469:higher+=1
+  check(lower==24 and higher==24,"Iron stay engages both sockets at "+str(x))
  var old_base=street*c.original.surface_get_arrays(22)[Mesh.ARRAY_VERTEX]
  var fitted=street*c.adjusted.surface_get_arrays(22)[Mesh.ARRAY_VERTEX]
  var surveyed=0

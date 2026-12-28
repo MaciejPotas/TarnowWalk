@@ -164,8 +164,12 @@ void fragment(){
     vec2 hotel_plane=vec2(dot(hotel_delta,vec2(.923077,-.384615)),dot(hotel_delta,vec2(.384615,.923077)));
     float hotel_sill=.042+.019*hotel_plane.x;
     float hotel_grade=wp.y-.081-dot(wp.xz,vec2(.014596,-.026497));
-    bool hotel_walk=slab && hotel_plane.x>-.02 && hotel_plane.x<10.89 &&
-        hotel_plane.y>hotel_sill-.018 && hotel_plane.y<hotel_sill+1.35 && abs(hotel_grade)<.03;
+    // The stone plaza flags (106 mm with snow) end part-way across
+    // the shop. The adjacent pavement film is only 80 mm above datum.
+    // Avoid cutting either down to the half-metre shelter texels.
+    bool hotel_walk=relief_pass && square_detail && wn.y>.94 && !rail_only &&
+        hotel_plane.x>-.02 && hotel_plane.x<23.97 && abs(hotel_grade)<.032 &&
+        hotel_plane.y>hotel_sill-.034 && hotel_plane.y<hotel_sill+1.35;
     // Continue through the recessed joint to DB25 surface 0. Its
     // ochre front is 8 cm behind the datum. The 1.41 m passage has
     // returns reaching z=-1.02 and shares the same sloping pavement.
@@ -297,7 +301,7 @@ void fragment(){
         float flecks=smoothstep(.24,.79,patch+.35*crust);
         spread=max(spread,shelf*(.16+.63*flecks));
         slush=max(slush,shelf*.72);
-        float fringe=max(smoothstep(5.7,8.35,q.x),smoothstep(12.1,15.3,-q.x));
+        float fringe=max(smoothstep(5.35,7.24,q.x),smoothstep(12.1,15.3,-q.x));
         outer_strip=fringe;
         if(fringe>.0){
             float corner=max(smoothstep(21.3,24.5,q.x),smoothstep(30.,33.8,-q.x));
@@ -306,9 +310,11 @@ void fragment(){
             float joint=strip_margin(q);
             float gap=joint+.39*crust+.32*(ridge-.5)+.47*(broad-.5);
             float rim=1.-smoothstep(.067,.49+.16*flecks,gap);
-            float soft_edge=1.-smoothstep(.105,.47,joint);
+            float soft_edge=1.-smoothstep(.118,.49,joint);
             float lay=fringe*max(corner,mix(rim*(.64+.36*flecks),1.,soft_edge));
-            spread=max(spread,lay);
+            // Union of the salt line and the old track field. Neither film
+            // should thin out at the geometric seam between paving meshes.
+            spread+=lay*(1.-spread);
             slush=max(slush,.55*lay*(1.-corner)*(1.-soft_edge));
         }
     }
@@ -675,6 +681,23 @@ void fragment(){
         float near_wall=(1.-smoothstep(.0,.79,wall_gap))*(1.-smoothstep(11.62,12.19,abs(local_hotel.x-11.94)));
         float shade=max(.59*near_step+.19*(1.-smoothstep(.0,.16,length(step_distance))),
                         .54*near_wall+.19*near_wall*(1.-smoothstep(.0,.23,wall_gap)));
+        // The shop threshold projects 149 mm past the measured facade.
+        // Vary the moisture along the drip line, not the masonry datum.
+        if(local_hotel.x>14.9 && local_hotel.x<24.45){
+            float along=local_hotel.x;
+            float offset=along<15.308?.374:(along<17.016?.365:
+                (along<18.566?.436:(along<20.612?.434:(along<22.039?.502:
+                (along<23.771?.494:.538)))));
+            float run=abs(local_hotel.y-offset);
+            float threshold=length(max(abs(local_hotel-vec2(19.589,.397))-vec2(1.023,.186),vec2(.0)));
+            float contact_dist=min(run,threshold);
+            float damp=1.-smoothstep(.0,.285,contact_dist+.048*crust+.021*(ridge-.5));
+            float core=1.-smoothstep(.0,.088,contact_dist);
+            float end_fade=smoothstep(14.9,15.48,along)*(1.-smoothstep(23.925,24.45,along));
+            shade=mix(shade,max(shade,.44*damp+.37*core),end_fade);
+            ROUGHNESS=mix(ROUGHNESS,.55,damp*end_fade);
+            ALPHA=max(ALPHA,.994*damp*end_fade);
+        }
         ALBEDO*=1.-shade;
         EMISSION*=1.-shade;
     }

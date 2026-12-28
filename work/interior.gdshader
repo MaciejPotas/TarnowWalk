@@ -888,6 +888,13 @@ vec3 palace_office(vec3 point,vec3 look,float pixel,float on){
     float archive_depth=-1.;
     if(abs(n.y)<.5){
         float u=abs(n.x)>.5?wall.z:wall.x;
+        // Woven wall cloth is quieter than the illuminated plaster behind
+        // the desk. Integration along the ray keeps its seams in perspective.
+        if(abs(n.x)>.5){
+            float repeat_u=abs(fract(u*1.94)-.5);
+            float stripe=1.-smoothstep(.008,.028+aa,repeat_u);
+            dye*=vec3(.714,.79,.78)*(.92+.047*cos(u*12.19)-.18*stripe);
+        }
         float mould=abs(wall.y-1.42);
         if(wall.y<1.38){
             float panel=abs(fract(u*1.42)-.5);
@@ -942,9 +949,14 @@ vec3 palace_office(vec3 point,vec3 look,float pixel,float on){
                 else if(rise<height+.042 && u<.48 && random>.092 && !(row==2. && dx<-.68)){
                     dye=random>.81?paper:(random>.52?leather:(random>.32?ink:oak));
                     float band=abs(rise-height*.71-.033);
-                    if(band<.034 && u<.37)dye=mix(dye,paper,.82);
+                    if(band<.034 && u<.37 && random<.83)
+                        dye=mix(dye,random>.52?paper:brass,.55+.23*group);
                     if(abs(rise-.082)<.008)dye=brass;
-                    dye*=1.-.43*u;
+                    float roll=sqrt(max(.0,1.-u*u*4.));
+                    float foil=1.-smoothstep(.009,.058,aa);
+                    dye*=.59+.42*roll+.107*cos(row*13.9+col*4.5);
+                    dye+=vec3(.157,.098,.043)*foil*exp(-136.*(u-.264)*(u-.264));
+                    if(random>.39 && abs(rise-height*.96)<.006)dye+=brass*.33*foil;
                 }
                 dye=mix(dye,mix(oak,walnut,.55),.49*smoothstep(.009,.058,aa));
                 recess=.91-.43*smoothstep(.16,.405,rise);
@@ -986,6 +998,21 @@ vec3 palace_office(vec3 point,vec3 look,float pixel,float on){
         display_item(o,d,files-vec3(0.,.554,0.),vec3(.924,.554,.408),walnut,false,h,n,dye);
         display_item(o,d,files,vec3(.98,.043,.444),oak,false,h,n,dye);
         display_item(o,d,files-vec3(0.,.054,.437),vec3(.941,.007,.008),brass,false,h,n,dye);
+        // Framed ends of the plan chest. The nearer side carries a
+        // recessed field with two stepped rails beneath the overhang.
+        float side_sign=sign(o.x-files.x);
+        vec3 end=files+vec3(side_sign*.924,-.519,0.);
+        if(intersect_box(o,d,end,vec3(.053,.472,.404),tmp)<h){
+            display_item(o,d,end,vec3(.016,.411,.332),walnut*.64,false,h,n,dye);
+            display_item(o,d,end+vec3(side_sign*.016,0.,0.),vec3(.008,.342,.254),oak*.69,false,h,n,dye);
+            for(int j=0;j<2;j++){
+                float a=float(2*j-1);
+                display_item(o,d,end+vec3(0.,.411*a,0.),vec3(.041,.032,.361),oak,false,h,n,dye);
+                display_item(o,d,end+vec3(0.,0.,.331*a),vec3(.039,.386,.033),oak,false,h,n,dye);
+            }
+            display_item(o,d,end+vec3(.023*side_sign,.195,0.),vec3(.021,.068,.084),brass,true,h,n,dye);
+            display_item(o,d,end+vec3(.036*side_sign,.188,0.),vec3(.014,.039,.096),walnut,true,h,n,dye);
+        }
         for(int j=0;j<5;j++){
             vec3 c=files-vec3(0.,.152+.183*float(j),.421);
             display_item(o,d,c,vec3(.867,.082,.022),oak*(.86+.113*sin(float(j)*1.41)),false,h,n,dye);
@@ -1079,6 +1106,91 @@ vec3 palace_office(vec3 point,vec3 look,float pixel,float on){
                 (abs(dot(face,vec2(.932,.362)))<.009 && face.y>-.018 && len<.206) ||
                 (abs(dot(face,vec2(.549,-.836)))<.013 && face.x>-.021 && len<.145))dye=ink;
             if(len<.021)dye=brass;
+        }
+    }
+
+    // Side returns. In the arch the cabinet stands between the clock and
+    // door. In the east study it fits between the door and the end wall.
+    // Test in wall coordinates (depth into the room, height, stand-off).
+    if((study || hall) && (hall?d.x>0.:d.x<0.)){
+        float along=hall?2.283:4.181;
+        float half_span=hall?.679:.589;
+        vec3 so=vec3(o.z-along,o.y,hall?width-o.x:o.x);
+        vec3 sd=vec3(d.z,d.y,hall?-d.x:d.x);
+        float near_side=intersect_box(so,sd,vec3(0.,1.824,.24),vec3(half_span+.029,1.35,.244),tmp);
+        if(near_side<h){
+            float cap=h;
+            vec3 normal=vec3(0.);
+            display_item(so,sd,vec3(0.,1.818,.039),vec3(half_span,1.345,.037),walnut*.58,false,h,normal,dye);
+            display_item(so,sd,vec3(0.,.953,.251),vec3(half_span,.48,.201),walnut,false,h,normal,dye);
+            display_item(so,sd,vec3(0.,3.128,.223),vec3(half_span+.022,.04,.22),oak,false,h,normal,dye);
+            display_item(so,sd,vec3(0.,3.067,.23),vec3(half_span,.023,.20),walnut,false,h,normal,dye);
+            for(int j=0;j<2;j++){
+                float sign_u=float(2*j-1);
+                display_item(so,sd,vec3(sign_u*(half_span-.031),2.203,.239),vec3(.032,.845,.189),oak,false,h,normal,dye);
+                display_item(so,sd,vec3(sign_u*half_span*.495,.944,.453),vec3(half_span*.426,.39,.012),oak*.86,false,h,normal,dye);
+                display_item(so,sd,vec3(sign_u*.102,1.192,.474),vec3(.036,.028,.021),brass,true,h,normal,dye);
+            }
+            for(int j=0;j<5;j++){
+                float shelf=1.425+.405*float(j);
+                display_item(so,sd,vec3(0.,shelf,.258),vec3(half_span,.019,j==0?.224:.165),oak,false,h,normal,dye);
+            }
+            // Only visit contents of the shelf crossed by this ray.
+            // Horizontal packets and leather ledgers sit at different depths.
+            float enter=(.387-so.z)/sd.z;
+            float row=clamp(floor((so.y+enter*sd.y-1.425)/.405),0.,3.);
+            float foot=1.444+.405*row;
+            float direction=mod(row+(hall?1.:0.),2.)<.5?1.:-1.;
+            float edge=half_span-.073;
+            for(int j=0;j<5;j++){
+                float r=display_rand(vec2(float(j)+row*8.15,along));
+                float tall=.113+.055*r;
+                vec3 spine=vec3(direction*(edge-.046-.091*float(j)),foot+tall,.224+.047*r);
+                vec3 cloth=r<.37?ink:(r<.79?leather:oak);
+                display_item(so,sd,spine,vec3(.042,tall,.115),cloth,false,h,normal,dye);
+                display_item(so,sd,spine+vec3(0.,.042,.115),vec3(.03,.022,.003),r>.78?ink:paper,false,h,normal,dye);
+            }
+            for(int j=0;j<4;j++){
+                if(row==3. && j>0)break;
+                float r=display_rand(vec2(row+along,float(j)));
+                vec3 packet=vec3(-direction*(edge-.258+.04*r),foot+.031+.062*float(j),.238+.014*r);
+                vec3 buff=r>.41?paper*(.725+.136*r):oak;
+                display_item(so,sd,packet,vec3(.211+.021*r,.031,.127),buff,false,h,normal,dye);
+                display_item(so,sd,packet-vec3(0.,.026,0.),vec3(.239,.005,.136),j==1?leather:ink,false,h,normal,dye);
+                display_item(so,sd,packet+vec3(.09,0.,.128),vec3(.011,.031,.003),walnut,false,h,normal,dye);
+            }
+            if(h<cap){
+                vec3 at=so+sd*h;
+                n=vec3(hall?-normal.z:normal.z,normal.y,normal.x);
+                float rise=mod(at.y-1.425,.405);
+                float shadow=smoothstep(.22,.40,rise)*(1.-smoothstep(.115,.406,at.z));
+                if(abs(at.x)<half_span-.063 && at.y>1.443 && at.y<3.041)
+                    dye*=.84+.16*smoothstep(.03,.305,at.z)-.48*shadow;
+                // The end panel sits outside these shelf shadows.
+                if(abs(at.x)>half_span-.003 && at.y>1.443 && at.y<3.041){
+                    float bevel=max(abs(at.z-.239)-.123,abs(at.y-2.242)-.704);
+                    dye=mix(walnut*.82,oak,.36+.64*smoothstep(-.012-aa,.006+aa,bevel));
+                    dye*=1.-.39*(1.-smoothstep(.007,.017+aa,abs(bevel)));
+                }
+            }
+        }
+        // A narrow cork notice board next to the study entrance.
+        // Overlapping folios are pinned above the top of the flat files.
+        if(study && intersect_box(o,d,vec3(.086,2.378,1.258),vec3(.092,.592,.674),tmp)<h){
+            display_item(o,d,vec3(.049,2.378,1.258),vec3(.046,.568,.642),walnut,false,h,n,dye);
+            display_item(o,d,vec3(.097,2.378,1.258),vec3(.015,.515,.59),oak*.89,false,h,n,dye);
+            for(int j=0;j<4;j++){
+                float col=mod(float(j),2.);
+                vec3 centre=vec3(.115+.004*float(j),2.136+.442*floor(float(j)*.5)+.058*col,
+                                 1.058+.423*col-.09*floor(float(j)*.5));
+                display_item(o,d,centre,vec3(.003,.229,.173),j==1?vec3(.446,.552,.54):paper*.918,false,h,n,dye);
+                display_item(o,d,centre+vec3(.005,.186,0.),vec3(.016),brass,true,h,n,dye);
+                vec3 offset=o+h*d-centre;
+                if(abs(offset.x-.003)<.0008 && abs(offset.z)<.135 && abs(offset.y)<.137){
+                    float stroke=abs(fract(offset.y*26.)-.5);
+                    dye*=1.-.41*(1.-smoothstep(.096,.19,stroke))*(1.-smoothstep(.004,.036,aa));
+                }
+            }
         }
     }
 
@@ -1192,7 +1304,9 @@ vec3 palace_office(vec3 point,vec3 look,float pixel,float on){
         vec3 mirror=reflect(d,n);
         float highlight=pow(max(0.,dot(mirror,normalize(vec3(.33,.56,-.63)))),18.);
         lit*=.57+.32*facing+.21*max(n.y,0.);
-        lit+=vec3(1.,.691,.417)*(.61*highlight+.099*pow(1.-facing,3.));
+        float strip=exp(-66.*pow(abs(mirror.y-.193),2.))*smoothstep(.26,.69,-mirror.z);
+        lit+=vec3(1.,.691,.417)*(.95*highlight+.13*pow(1.-facing,3.));
+        lit+=vec3(.323,.364,.396)*strip;
     }
     return result+on*(lit+emission*(study?.82:1.));
 }
@@ -1710,6 +1824,44 @@ void fragment(){
             outside=(outside*(1.-car.a)+car.rgb)*hood;
             outside*=mix(.62,.95,fract(variation*3.664));
             shine=clamp(shine,.045,.84);
+            if(district){
+                // Tint and angular return on the seven office panes.
+                // Keep the trolley and roofline in the same reflected
+                // frame as the other openings in this elevation.
+                float facing=clamp(dot(face,eye),0.,1.);
+                float edge_angle=1.-facing;
+                float shininess=.197+.528*pow(edge_angle,1.29)+.046*(1.-on);
+                float reflected_street=clamp(row.a+car.a,0.,1.);
+                // Keep masonry cooler than the room. Windows interrupt
+                // the street reflection with a darker, narrower return.
+                float pane=1.-smoothstep(.019,.046,row.r);
+                vec3 tint_glass=vec3(1.37,1.61,1.86)-vec3(.527)*pane*(1.-car.a);
+                vec3 view=outside*mix(vec3(1.),tint_glass,reflected_street);
+                // Square lamp in front of the main entrance. Its pole
+                // and two opals stand in front of both atlas layers.
+                vec2 to_post=vec2(23.4,-7.50)-wp.xz;
+                float run=dot(to_post,reflected.xz)/max(.001,dot(reflected.xz,reflected.xz));
+                float separation=length(run*reflected.xz-to_post);
+                float y_post=wp.y+run*reflected.y;
+                float blur=clamp(.015+.5*pixel,.02,.112);
+                float pole=(1.-smoothstep(.056-blur,.056+blur,separation))*step(.0,run)
+                    *smoothstep(.53,.69,y_post)*(1.-smoothstep(4.44,4.52,y_post));
+                view=mix(view,vec3(.014,.019,.027),.88*pole);
+                view+=amber*hood*reflected_street*(2.61*highlight+.129*haze);
+                // The opal pendants reflect in the coach windows, each
+                // at its measured position beyond the near bodywork.
+                vec2 tram=wp.xz-vec2(27.983,-18.802);
+                vec2 down=vec2(.89801,-.43996);
+                vec2 lateral=vec2(.43996,.89801);
+                float travel=dot(tram,lateral)/max(.045,-dot(reflected.xz,lateral));
+                float station=dot(tram+travel*reflected.xz,down);
+                float pendant=1.66*clamp(floor(station/1.66)+.5,-1.5,1.5);
+                vec2 cone=vec2(station-pendant,wp.y+travel*reflected.y-3.385);
+                float room_light=exp(-dot(cone,cone)*26.)*car.a;
+                view+=vec3(1.,.559,.197)*room_light*1.04;
+                shine=clamp(shininess+.043*(1.-sill)+.074*pole,.18,.69);
+                outside=view;
+            }
             interior*=mix(vec3(.67,.70,.70),vec3(1.48,1.08,.72),on);
             if(display_room && !gallery && !batorego && !phones && !dc_shop && !district)interior+=on*lamp*(.038+.055*sill)*form;
             interior+=on*visible*lamp*exp(-r2*65.)*.26;

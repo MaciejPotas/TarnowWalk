@@ -277,6 +277,9 @@ func update_light(dt,v,cam,immediate=false):
 			top=top.lerp(Color("#527d9f"),.19*(1.-dark)*(1.-cloudy))
 			top=top.lerp(Color("#413943"),.75*cold*dark*cloudy)
 			top=top.lerp(Color("#04194b" if detail.enabled else "#234675"),blue)
+		# Cooler zenith under the winter cloud deck. Leave the peach
+		# horizon and the non-photographic weather cycle unchanged.
+		if detail.enabled and v.time==2:top=top.lerp(Color("#011b46"),blue*.78)
 		sky.sky_top_color=sky.sky_top_color.lerp(top,t);sky.sky_horizon_color=sky.sky_horizon_color.lerp(horizon,t);sky.ground_horizon_color=sky.sky_horizon_color;sky.ground_bottom_color=Color("#68736e").lerp(Color("#182236"),dark)
 		sun.light_energy=lerpf(sun.light_energy,lerpf((.93-cloudy*.46)*(1.-dusk*.35)*(1.025 if photo.enabled else 1.),.12,dark),t)
 		sun.light_color=Color("#fff0d6").lerp(Color("#e4edff"),cold*.60).lerp(Color("#feb484"),dusk*.74).lerp(Color("#acbdd8"),dark)
@@ -299,7 +302,7 @@ func update_light(dt,v,cam,immediate=false):
 			env.glow_hdr_threshold=1.16-.24*dark
 			env.adjustment_saturation=.985
 			if blue>0.:
-				sky.sky_horizon_color=sky.sky_horizon_color.lerp(Color("#22355c" if detail.enabled else ("#969eba" if plaza.enabled else "#a9a8b7")),blue)
+				sky.sky_horizon_color=sky.sky_horizon_color.lerp(Color("#102d57" if detail.enabled else ("#969eba" if plaza.enabled else "#a9a8b7")),blue)
 				sky.ground_horizon_color=sky.sky_horizon_color
 				sky.ground_bottom_color=sky.ground_bottom_color.lerp(Color("#566882"),blue)
 				env.ambient_light_color=env.ambient_light_color.lerp(Color("#b4c4e1" if detail.enabled else "#adc8f4"),blue)

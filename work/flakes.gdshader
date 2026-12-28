@@ -11,7 +11,7 @@ void vertex(){
     float dist=length(center-CAMERA_POSITION_WORLD);
     soft=1.-smoothstep(.24,2.4,dist);
     float flake_size=length(MODEL_MATRIX[0].xyz);
-    float size=photographic?(.28+.84*flake_size)*(1.+1.93*soft):.84;
+    float size=photographic?(.29+.92*flake_size)*(1.+1.48*soft+.27*smoothstep(4.5,12.,dist)):.84;
     MODELVIEW_MATRIX=VIEW_MATRIX*mat4(vec4(INV_VIEW_MATRIX[0].xyz*size,0.),vec4(INV_VIEW_MATRIX[1].xyz*size,0.),vec4(INV_VIEW_MATRIX[2].xyz,0.),MODEL_MATRIX[3]);
     MODELVIEW_NORMAL_MATRIX=mat3(1.);
     wp=center;
@@ -22,11 +22,11 @@ void fragment(){
     float dist=length(wp-CAMERA_POSITION_WORLD);
     vec2 p=UV-.5;
     p.x+=p.y*.15;
-    p.y*=photographic?.76:1.;
+    p.y*=photographic?.89:1.;
     float fade=smoothstep(.22,1.,dist)*(1.-smoothstep(10.,17.,dist));
     float alpha=(1.-smoothstep(.02,.46,length(p)))*fade;
     if(alpha<.004)discard;
-    ALPHA=alpha*(photographic?.87-.62*soft:.72);
+    ALPHA=alpha*(photographic?.634-.495*soft:.72);
     ALBEDO=photographic?vec3(.86,.91,1.):vec3(0.);
     // Cool diffuse skylight on airborne ice is brighter than the
     // shadowed snow below. Warm the flakes close to the twin lanterns.

@@ -56,10 +56,18 @@ def cloud_bytes():
     # Retain a colder base in the blue gaps and soften the wisps near
     # the horizon. Everything is baked once, no extra shader reads.
     pole = np.minimum(1.,y*5.)
-    alpha = np.clip(.63+.19*breaks+.13*glow,.0,.96)*pole
+    # In the upper half, return more blue-hour colour between the
+    # clouds. Keep the wash at low altitude close to the setting sun.
+    rise = np.clip((angle-.28)/.43,0.,1.)
+    rise = rise*rise*(3.-2.*rise)
+    cold = rise*(1.-.8*sun)
+    alpha = np.clip(.59+.225*breaks+.12*glow+.033*cold,.0,.97)*pole
+    light = light*(.73+.54*rise)
+    light += .12*rise*field(p*.67,q*.47,54,372)
+    light *= 1.-.18*sun
     top = sky[:HEIGHT//2]
-    top[:,:,0] = np.clip(6+265*light+221*glow,0,255)
-    top[:,:,1] = np.clip(29+207*light+84*glow,0,255)
-    top[:,:,2] = np.clip(54+166*light-23*glow,0,255)
+    top[:,:,0] = np.clip(4+209*light+315*glow-20*rise,0,255)
+    top[:,:,1] = np.clip(24+200*light+117*glow+6*rise,0,255)
+    top[:,:,2] = np.clip(49+158*light-42*glow+3*rise,0,255)
     top[:,:,3] = 255*alpha
     return sky.tobytes()

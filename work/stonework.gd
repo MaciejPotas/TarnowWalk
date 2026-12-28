@@ -15,6 +15,9 @@ const SHOP_BAYS=[[6.239,.539,1.042,3.267],[9.302,.510,1.101,3.306],[12.421,.539,
 const PILLARS=[[3.658,5.700],[6.778,8.792],[9.812,11.882],[12.96,14.293],[16.221,17.384],[19.596,20.702],[22.857,24.303],[25.381,27.65],[28.728,30.684],[31.932,34.286]]
 var detail:MeshInstance3D
 var palace_brackets:MeshInstance3D
+var d658_wall:MeshInstance3D
+var d658_before:Mesh
+var d658_aligned:ArrayMesh
 var targowa_trim:MeshInstance3D
 var batch:SurfaceTool
 var basis=PALACE
@@ -76,6 +79,7 @@ func phone_fittings():
 
 func setup(world):
  if is_instance_valid(detail):return
+ d658_fit_window(world)
  phone=world.get_node("City/Plac Sobieskiego 2 E2C1")
  # Restore the uninterrupted dark part of the fascia at native resolution.
  # Preserve the logo and keep the original material available for F9.
@@ -136,6 +140,7 @@ func setup(world):
  var fittings=finish(.47,.21)
  begin(fittings)
  joinery()
+ d658_west_oak()
  palace_coping()
  # Both 12-sided street bins taper from 23 to 16 cm. Rims, stand-offs
  # and vertical iron ribs share the metal draw call with the door fittings.
@@ -197,6 +202,14 @@ func setup(world):
  world.get_node("K63").add_child(detail)
 
 func enable(active:bool):
+ if d658_aligned:
+  var target=d658_aligned if active else d658_before
+  if d658_wall.mesh!=target and d658_wall.mesh in [d658_before,d658_aligned]:
+   var saved=[]
+   for i in d658_wall.mesh.get_surface_count():
+    saved.append(d658_wall.get_surface_override_material(i))
+   d658_wall.mesh=target
+   for i in saved.size():d658_wall.set_surface_override_material(i,saved[i])
  if detail:detail.visible=active
  if storefront:storefront.visible=active
  if phone_sign:
@@ -354,6 +367,8 @@ func palace_coping():
 func facade():
  detailed_stone()
  recessed_bays()
+ d658_west_gate()
+ d658_lantern_reveals()
  # Granite skirt and rustic courses. Stop precisely at the imported cuts.
  # This also hides baked pedestrians in the old photographic plinth.
  for limits in PILLARS:
@@ -408,6 +423,15 @@ func facade():
  for j in 33:
   tile(13.292+j*.327,12.906,.154,.080,.365,.442,.010,PALE*.9)
  for x in [2.412,6.202,9.303,12.256,15.259,18.409,21.757,24.858,28.057,31.306,35.490]:
+  # This sill carries the original snow strip at its west end.
+  if d658_aligned and x==28.057:
+   for level in [[5.148,7.602],[9.237,11.236]]:
+    tile(28.165,level[0]-.067,1.694,.087,.13,.212,.013,PALE*.93)
+    tile(28.165,level[1]-.068,1.694,.09,.12,.193,.013,PALE*.85)
+    tile(28.273,level[1]+.04,.205,.226,.138,.212,.036,PALE*.86)
+    for side in [-1,1]:
+     tile(28.273+side*.665,(level[1]+level[0]-.248)*.5,.076,level[1]-level[0]-.248,.09,.151,.018,STONE*.85)
+   continue
   var half_width=.787 if x in [2.412,18.409,35.490] else .738
   for levels in [[5.148,7.602],[9.237,11.236]]:
    var sill=levels[0]
@@ -469,6 +493,16 @@ func surround(x,r,spring):
   var C=p+v*outer+front
   var D=p+v*r+front
   var tone=PALE*(.78+.12*cos(j*2.7))
+  # Carry the actual face of the bottom stones to the shared impost.
+  # The first vault springs 16 cm above the centre one, so a separate
+  # darker filler here would read as a hole in the footing.
+  if spring>2.58 and (j==0 or j==14):
+   if j==0:
+    A.y=2.569
+    B.y=2.569
+   else:
+    C.y=2.569
+    D.y=2.569
   quad(A,B,C,D,tone)
   quad(A,D,p+v*r+back,p+u*r+back,SHADOW)
   quad(B,A,p+u*r+back,p+u*outer+back,STONE)
@@ -1129,11 +1163,6 @@ func d658_spandrels():
    var inside=p[1]+.006
    var outside=p[1]+.298
    quad(origin+start*inside,origin+start*outside,origin+end*outside,origin+end*inside,D658_LIME*.53)
-  # The taller spring over the ATM exposes a 14 cm strip below the
-  # wedge. Carry this course down to the existing stone impost.
-  if y>2.60:
-   for side in [-1.,1.]:
-    tile(x+side*(p[1]+.152),(y+2.566)*.5,.304,y-2.548,.081,.158,.008,D658_LIME*.86)
   # Hide the old photograph up to the spring, including the slight
   # difference in height between the three vaults.
   if y>2.568:
@@ -1160,3 +1189,164 @@ func d658_spandrels():
    tile(x,level-.079,.239,.038,.203,.278,.007,D658_LIME)
  for x in [13.628,16.804,20.149,23.58]:
   d658_bracket(x)
+
+
+# Western carriage entrance. The D658 portal_stone41 survey gives an
+# opening 34.286..36.725, spring 1.868, crown 3.088, rear leaf at -.235.
+# A ring of dark rusticated stone covers the old pale triangular cut-outs.
+const D658_GATE=35.5055
+func d658_west_gate():
+ var centre=Vector3(D658_GATE,1.868,.0)
+ var grey=Color(.444,.453,.485)
+ # Continue the alternating corner blocks to the parcel boundary.
+ tile(37.51,2.184,.966,3.966,.044,.107,.008,grey*.58)
+ for j in 10:
+  var width=.768 if j%2==0 else .646
+  tile(37.985-width*.5,1.107+j*.323,width,.32,.076,.172,.016,PALE*(.736+.06*cos(2.7*j)))
+ tile(33.66,4.032,.663,.241,.043,.115,.011,grey*.85)
+ var last=Vector3(D658_GATE-1.534,1.868,.113)
+ var cap=Vector3(last.x,3.586,last.z)
+ for j in 17:
+  var angle=PI*(1.-j/15.)
+  var low=Vector3(D658_GATE+1.534,1.868,.113)
+  if j<16:low=centre+Vector3(1.356*cos(angle),1.356*sin(angle),.113)
+  var high=Vector3(low.x,cap.y,.113)
+  quad(last,low,high,cap,grey*.88)
+  last=low
+  cap=high
+ tile(D658_GATE,3.751,3.069,.335,.043,.115,.013,grey*.94)
+ tile(D658_GATE,4.032,3.071,.239,.045,.112,.011,grey*.91)
+ for j in 15:
+  var a=PI*j/15.
+  var b=PI*(j+1)/15.
+  var u=Vector3(cos(a),sin(a),0.)
+  var v=Vector3(cos(b),sin(b),0.)
+  var base=centre+Vector3.BACK*.144
+  quad(base+u*1.209,base+u*1.521,base+v*1.521,base+v*1.209,grey*.45)
+  var aa=a+.004
+  var bb=b-.004
+  u=Vector3(cos(aa),sin(aa),0.)
+  v=Vector3(cos(bb),sin(bb),0.)
+  var depth=.214 if j==7 else .174+.006*cos(j*3.)
+  var r=1.641 if j==7 else 1.533
+  var face=centre+Vector3.BACK*depth
+  var A=face+u*1.207
+  var B=face+u*r
+  var C=face+v*r
+  var D=face+v*1.207
+  var rear=Vector3.FORWARD*(depth-.081)
+  var tone=grey*(.98+.10*cos(j*2.813))
+  quad(A,B,C,D,tone)
+  quad(B,A,A+rear,B+rear,tone*.62)
+  quad(C,B,B+rear,C+rear,tone*.94)
+  quad(D,C,C+rear,D+rear,tone*.62)
+  quad(A,D,D+rear,A+rear,tone*.70)
+ # Recessed stone lining, returned to the dark oak. The old opening
+ # has 14 facets, so the new inner edge is drawn inside their chords.
+ for j in 42:
+  var a=PI*j/42.
+  var b=PI*(j+1)/42.
+  var u=Vector3(cos(a),sin(a),0.)
+  var v=Vector3(cos(b),sin(b),0.)
+  var p=centre+u*1.191+Vector3.BACK*.132
+  var q=centre+v*1.191+Vector3.BACK*.132
+  var back=Vector3.FORWARD*.306
+  quad(p,q,q+back,p+back,grey*.63)
+  var lip=Vector3.BACK*.026
+  quad(p,p+u*.026+lip,q+v*.026+lip,q,grey*.83)
+ for side in [-1.,1.]:
+  var station=D658_GATE+1.365*side
+  tile(station,1.068,.339,1.626,.015,.142,.004,grey*.49)
+  for j in 5:
+   tile(station,.422+.323*j,.338,.325,.125,.178,.009,grey*(1.+.065*cos(j*2.3)))
+  tile(station,1.857,.355,.053,.054,.184,.007,grey*1.13)
+  tile(D658_GATE+1.209*side,1.069,.037,1.623,-.183,.154,.005,grey*.81)
+
+func d658_west_oak():
+ # Panel the existing double door up to its curved head. No alteration
+ # to the threshold, original brass handle or collision geometry.
+ var wood=Color(.149,.111,.094)
+ var front=Vector3(D658_GATE,1.868,-.143)
+ tile(D658_GATE,1.068,2.411,1.607,-.198,-.143,.007,wood)
+ for j in 30:
+  var a=PI*j/30.
+  var b=PI*(j+1)/30.
+  var u=Vector3(cos(a),sin(a),0.)
+  var v=Vector3(cos(b),sin(b),0.)
+  var lo=u*1.208
+  var hi=v*1.208
+  # The apex of the panel is behind the soffit of the arch.
+  var axis=Vector3.FORWARD*.008
+  quad(front+lo,front+hi,front+hi*.001+axis,front+lo*.001+axis,wood)
+  var lip=Vector3.BACK*.027
+  quad(front+u*1.112+lip,front+u*1.193+lip,front+v*1.193+lip,front+v*1.112+lip,wood*1.29)
+ tile(D658_GATE,1.648,.053,2.762,-.166,-.089,.007,wood*1.4)
+ for side in [-1.,1.]:
+  var x=D658_GATE+side*.595
+  # The paved walk conceals the door below y=.75 in this bay.
+  for row in [[1.382,.921],[2.107,.388]]:
+   tile(x,row[0],.973,row[1],-.153,-.136,.023,wood*1.47)
+   tile(x,row[0],.906,row[1]-.073,-.142,-.131,.011,wood*.75)
+   tile(x,row[0],.842,row[1]-.128,-.134,-.126,.023,wood*1.11)
+  tile(x,2.407,1.126,.089,-.159,-.103,.009,wood*1.42)
+  tile(x,.852,1.131,.083,-.166,-.089,.009,wood*1.34)
+  tile(x,1.902,1.122,.048,-.153,-.099,.007,wood*1.23)
+ # Thin escutcheon at the surveyed brass handle.
+ tile(34.774,1.27,.064,.235,-.138,-.121,.006,BRASS*.48)
+ tile(34.774,1.31,.037,.091,-.127,-.079,.009,BRASS)
+
+# Surfaces 8 and 9 include the front faces and the matching side returns.
+# On this one axis the right jamb had been set 216 mm
+# off centre, and the opposite one sat over the glass. Keep all other
+# vertices, UV addresses and active surface overrides untouched.
+func d658_fit_window(world):
+ d658_wall=world.get_node("City/Pałac Sanguszków D658")
+ d658_before=d658_wall.mesh
+ if d658_before.get_surface_count()<10:return
+ var to_bay=PALACE.affine_inverse()*d658_wall.global_transform
+ var from_bay=to_bay.affine_inverse()
+ var fitted_surfaces={}
+ for surface_index in [8,9]:
+  var data=d658_before.surface_get_arrays(surface_index)
+  var vertices=data[Mesh.ARRAY_VERTEX]
+  var count=0
+  for i in vertices.size():
+   var p=to_bay*vertices[i]
+   if p.x<27.3 or p.x>28.81 or p.y<4.96 or p.y>11.25:continue
+   # The left end of each sill stays under its existing snow ridge.
+   if absf(p.x-27.319)<.003:continue
+   if minf(absf(p.x-28.796),minf(absf(p.x-27.368),minf(absf(p.x-27.566),minf(absf(p.x-28.55),absf(p.x-28.747)))))>.003:continue
+   p.x+=.216
+   vertices[i]=from_bay*p
+   count+=1
+  if count==0:return
+  data[Mesh.ARRAY_VERTEX]=vertices
+  fitted_surfaces[surface_index]=data
+ var replacement=ArrayMesh.new()
+ for i in d658_before.get_surface_count():
+  var arrays=fitted_surfaces[i] if i in fitted_surfaces else d658_before.surface_get_arrays(i)
+  replacement.add_surface_from_arrays(d658_before.surface_get_primitive_type(i),arrays)
+  replacement.surface_set_material(i,d658_before.surface_get_material(i))
+  replacement.surface_set_name(i,d658_before.surface_get_name(i))
+ d658_aligned=replacement
+
+func d658_lantern_reveals():
+ if not d658_aligned:return
+ var cream=Color(.719,.693,.681)
+ for row in [[5.146,5.273,7.034,7.377,.418],[9.235,9.333,10.747,11.012,.38]]:
+  var sill=row[0]
+  var lower=row[1]
+  var upper=row[2]
+  var lintel=row[3]
+  var inner=row[4]
+  var mid=(sill+lintel)*.5
+  for side in [-1.,1.]:
+   tile(28.273+side*.525,mid,.103,lintel-sill,.014,.134,.012,cream)
+   var a=Vector3(28.273+side*.491,sill,.117)
+   var b=Vector3(28.273+side*inner,sill,.016)
+   var up=Vector3.UP*(lintel-sill)
+   if side>0.:quad(b,a,a+up,b+up,cream*.79)
+   else:quad(a,b,b+up,a+up,cream*.79)
+  tile(28.273,(lower+sill)*.5,.98,lower-sill,.015,.089,.009,cream*.91)
+  tile(28.273,(upper+lintel)*.5,.98,lintel-upper,.015,.086,.011,cream*.82)
+  tile(28.273,upper+.039,.976,.078,.073,.133,.008,cream*.94)

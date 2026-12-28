@@ -176,6 +176,7 @@ func setup(world):
  work.commit(mesh)
  work=start(finish(.43,.34))
  street_drain()
+ canopy_sockets()
  side_pulls()
  basis=SQUARE.orthonormalized()
  flashing()
@@ -382,6 +383,43 @@ const BRASS=Color(.851,.626,.295)
 const ENTRY=1.647
 const TEAL=Color(.079,.316,.329)
 
+# The seven imported stays crossed the ochre fascia and ended short of
+# the wall. Seat the very same rods in cleats underneath the canopy.
+const STAYS=[-4.169,-7.043,-9.917,-12.791,-15.665,-18.539,-21.413]
+
+func canopy_sockets():
+ for x in STAYS:
+  block(x,2.426,.121,.194,-.119,-.048,.008,LEAD)
+  block(x,3.027,.149,.044,.319,.469,.006,LEAD)
+  for y in [2.361,2.491]:
+   block(x,y,.031,.031,-.052,-.037,.005,COPPER*.64)
+
+func seat_stays(data:Array)->bool:
+ var transform=STREET.orthonormalized().affine_inverse()*source.global_transform
+ var inv=transform.affine_inverse()
+ var points=data[Mesh.ARRAY_VERTEX]
+ var normals=data[Mesh.ARRAY_NORMAL]
+ var old=Vector3(0.,.892,.620)
+ var new_axis=Vector3(0.,.612,.478)
+ var turn=Basis(Quaternion(old.normalized(),new_axis.normalized()))
+ var rotation=inv.basis*turn*transform.basis
+ var moved=0
+ for i in points.size():
+  var p=transform*points[i]
+  if p.z<-.062 or p.z>.628 or p.y>3.327 or p.y<2.39 or p.x> -4. or p.x< -21.46:continue
+  var j=roundi((-p.x-4.169)/2.874)
+  if j<0 or j>=STAYS.size() or absf(p.x-STAYS[j])>.026:continue
+  var top=p.y>2.9
+  var base=Vector3(STAYS[j],2.414,-.031-.00029*STAYS[j])
+  var centre=Vector3(STAYS[j],2.426,-.086)
+  points[i]=inv*(centre+(new_axis if top else Vector3.ZERO)+turn*(p-base-(old if top else Vector3.ZERO)))
+  normals[i]=(rotation*normals[i]).normalized()
+  moved+=1
+ if moved!=48*STAYS.size():return false
+ data[Mesh.ARRAY_VERTEX]=points
+ data[Mesh.ARRAY_NORMAL]=normals
+ return true
+
 func fit_frontage()->bool:
  original=source.mesh
  var local=SQUARE.orthonormalized().affine_inverse()*source.global_transform
@@ -389,6 +427,7 @@ func fit_frontage()->bool:
  adjusted=ArrayMesh.new()
  for i in original.get_surface_count():
   var data=original.surface_get_arrays(i)
+  if i==3 and not seat_stays(data):return false
   if i==5:
    # The inner wall behind the long veranda protruded through the side
    # doorway. Shorten its end behind both the room card (z=-.217) and
