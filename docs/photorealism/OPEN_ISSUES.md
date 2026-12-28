@@ -1,4 +1,7 @@
-# WIP64e odrzucony, WIP64f w trakcie oceny
+# WIP64f odrzucony, kolejna próba w toku
+
+- P1. W 06, 07 i 10 w WIP64f spadło natężenie ciepłego światła na pałacu. Sprawdzić osobne renderowanie zabudowy E2C1. Ponowić 07 z identycznym profilem oświetlenia.
+- P1. W 11, 12 i 36 przejścia śniegu na skrzyżowaniu, nawierzchnia Targowej i krawędź lokalnej mapy. W 24 i 28 wejście i dach werandy. [Pełna lista z dowodami](AUDIT-64f.md).
 
 - P1. Katedralna 4, ujęcia 36 i 37. Cofnąć wejście za schody, rozdzielić drzwi i dwa okna wystawowe, skrócić okna piętra i zbliżyć do siebie środkową parę. Zweryfikować dłuższą ścianę na tle zabudowy oraz klin na jezdni. W 05 sprawdzić migotanie przy lewym skraju elewacji.
 - P1. W 01, 08 i 22 w 64e pojedyncze odciski butów są za słabe. W 04 zbyt regularny rytm śniegu na dachu. W 14 szyba przepuszcza za dużo światła, pod szyną widoczny jasny pas.
