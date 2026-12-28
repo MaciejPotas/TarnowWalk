@@ -1,3 +1,10 @@
+# Po WIP64u
+
+- P1. Domknąć styk pałacu i Krakowskiej 2 w 124, 125 i 105. Sprawdzić tył tynku i cień na śniegu przy rurze. Przywrócić czytelność uchwytu Efesu w 116.
+- P1. W 01, 10 i 87 zachować właściwe proporcje gzymsu, wyeliminować drugi kontur opaski i poprawić śnieg na krawędzi dachu. Użyć widoków 126-128 oraz 65 do sprawdzenia od spodu. Zmniejszyć prześwietlenia Targowej i wyrównać barwę chmur, nie zmieniając układu dachów. Porównać 129-134 z identycznymi kamerami U.
+- W 69 sprawdzić podziały bocznej ściany schodów, a w 39 i 114 osadzenie nitów. Zróżnicować stoliki i lampy widziane na trasie Batorego w próbkach 130-180. Zweryfikować próg restauracji i pokrywę śniegu na parapecie w 65.
+- Windows x64 na obu GPU oraz dwa odbiory wizualne pozostają otwarte. [Pełna niezależna ocena](AUDIT-64u.md).
+
 # Po WIP64t
 
 - P1. Ujęcia 74, 75 i 120. Sprawdzić podparcie płyty sklepu na całej szerokości. W 77, 121 i 122 oraz hotel 050-090 porównać wysokość dolnej podstopnicy z brukiem i szerokość cienia przy podstawie.

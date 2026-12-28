@@ -138,3 +138,7 @@ Regresje lokalne obejmują 40 jasnych pikseli powyżej Y′ 150 na parapecie w 2
 [Niezależna ocena T](AUDIT-64t.md) dotyczy 116 kamer i 57 próbek ruchu. Powtórzenie ujęcia 87 po wznowieniu renderowania dało identyczny obraz. W 106 i 109 zniknął jasny prześwit pod balkonem. W 27 na skrajach cokołu przy x=355 i 602 średnia zielonego kanału na wysokości y=400-449 spadła z 55 i 50 w pierwszej próbie do 27 i 24 w kolejnej.
 
 Kontrola S i T w 960 × 540. W 23 w obszarze (102,407)-(168,423) liczba pikseli o Y′ powyżej 150 spadła z 40 do 0, w 97 odchylenie Y′ w obszarze (485,219)-(535,281) wzrosło z 7,23 do 16,55. W 30 w punkcie (475,459) odsłonięty kamień RGB 76,77,90 przykrył śnieg RGB 105,122,147. W 92 w wycinku (380,100)-(730,250) z 6240 jasnych pikseli powyżej 150 zostało 2805. W 91 w prawej szybie, (650,107)-(793,371), ten sam próg przekroczyło 3401 pikseli zamiast 979. Są to miary lokalnych zmian, nie oceny realizmu.
+
+## WIP64u | 28.12.2026
+
+[Niezależna ocena U](AUDIT-64u.md) obejmuje 125 kamer i trzy trasy po 19 próbek. Poprawa podparcia progu, czytelności napisu i szczegółów przedsionka. W 121 pod ostatnim stopniem w polu (291,338,620,347) mediana Y′ wzrosła z 32,5 do 100,8. W 123 szerokość napisu zwiększyła się z 259 do 326 pikseli. Pierwsze piętro Targowej wciąż ma za jasne okna. W 124 widać śnieg za cienką ścianą kamienicy. W 69 trzeba sprawdzić, czy poprawa styku schodów z chodnikiem nie zatarła fug w bocznej okładzinie. Pomiary lokalne nie zastępują oceny całej sceny.

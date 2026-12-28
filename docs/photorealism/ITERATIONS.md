@@ -153,3 +153,9 @@ Sprawdzono 53 ujęcia i 3 trasy po 19 próbek. Po ustaleniu nowych kamer wykonan
 - Efes. Ciepłe światło kinkietów, odbicia w trzech szybach i cieniowanie wnęki. Odrzucono rozpoznawanie krawędzi stopni według samej wysokości, bo w 115 na ścianie zostały ciemne prostokąty. Zastosowano osobne oznaczenia wierzchołków. Układ wyposażenia stanowi interpretację.
 - Zaspa wokół lipy. 144 przekroje po 14 próbek obejmują 48 elementów obrzeża. Test sprawdza ciągłość, wysokość i rozwinięcie tekstury na stromym odcinku. Donice. Osad związany ze współrzędnymi liścia i płatka, wygładzanie według pochodnych ekranowych. Pozostawiono wypukłe czapy w środku róży. Zmienna faza osadu wynika z położenia rośliny i nie zależy od kamery. 53 753 wierzchołki i 63 510 trójkątów na obu donicach wobec 65 714 trójkątów w S.
 - Salon i gabinet. Zmatowiono poziome obróbki parapetu, zachowano połysk klamki. Zmniejszono kontrast pierwszej próby mapy w 97, odchylenie Y′ 23,37 było wyższe od 15,14 w R. Finalny pomiar 16,55.
+
+## WIP64u | 28.12.2026
+
+- Bank. Światło i odbicie Targowej na drzwiach, nowa para uchwytów z mocowaniem, dolne osłony, drugi komplet drzwi, zegar, ulotki i terminal. Układ przedsionka jest interpretacją. Usunięto 12 trójkątów starego uchwytu przed szybą.
+- Próg sklepu i schody. Pomiary wykazały przede wszystkim zbyt szeroki pas cienia, a także niewielkie szczeliny na łączeniach. Domknięto połączenia, dostosowano zasięg cienia do krawędzi i pozostawiono niezmienione kolizje. Sprawdzono kontakt z podłożem podczas wchodzenia.
+- Tabliczka placu. Inne marginesy i skład liter przy niezmienionej wielkości tabliczki i położeniu mocowań. Nowe ujęcia 117-125 i sprawdzenie przełączeń pogody oraz F9.

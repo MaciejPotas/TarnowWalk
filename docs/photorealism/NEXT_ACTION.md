@@ -1,6 +1,6 @@
 # Następna czynność
 
-WIP64u. Poprawić próg, kamień schodów banku, cień na śniegu, wyposażenie przedsionka i czytelność tabliczki. Sprawdzić 125 kamer oraz trzy trasy, w tym podejście do schodów i lewy oraz prawy skraj spocznika. Następnie wrócić do obrysu okna przy latarni, połaci dachu i światła kamienicy za tramwajem. Na Windows porównać tę samą trasę z F8 i bez F8.
+WIP64v. Domknąć narożnik przy pałacu, poprawić profil śniegu i okna Targowej. Porównać jasność na trzech obszarach nieba i kontrolować zanik detalu na dalszych planach. Wykonać 134 ujęcia, trzy trasy oraz pomiary z F8 i bez F8. Ponownie zbadać mocowania, geometrię parapetów i wyposażenie restauracji. Nadal potrzebna jest próba na Windows z obiema kartami użytkownika.
 
 Z katalogu repozytorium po zbudowaniu PCK uruchom ze środowiskiem graficznym
 
