@@ -238,6 +238,7 @@ func palace_coping():
    palace_course(x,.31,.043,.039,12.342,12.518,zinc*.55)
 
 func facade():
+ detailed_stone()
  # Granite skirt and rustic courses. Stop precisely at the imported cuts.
  # This also hides baked pedestrians in the old photographic plinth.
  for limits in PILLARS:
@@ -269,8 +270,9 @@ func facade():
   tile(x,3.756,w,.332,.034,.092,.012,STONE*.57)
  tile(21.779,.538,2.15,.75,.028,.158,.019,STONE*.51)
  tile(21.779,.886,2.16,.071,.061,.188,.012,PALE*.77)
- for p in [[15.257,.967,2.579],[18.49,1.104,2.565],[21.779,1.078,2.588]]:
+ for p in [[15.257,.964,2.719],[18.49,1.106,2.558],[21.779,1.078,2.586]]:
   surround(p[0],p[1],p[2])
+  soffit(p[0],p[1],p[2])
  # Rolled bands below existing snow caps. The middle moulding stops
  # short of the capitals rather than running across the pilasters.
  tile(19.,4.196,37.98,.088,.084,.173,.013,STONE)
@@ -301,6 +303,38 @@ func facade():
    if not pediment:tile(x,crown+.04,.205,.226,.138,.212,.036,PALE*.86)
    for side in [-1,1]:
     tile(x+side*(half_width-.073),sill+height*.5,.076,height,.09,.151,.018,STONE*.85)
+
+# The imported reveal is faceted into 14 segments and ends 25 mm short
+# of the closed panels. Return the stone continuously to the back wall.
+# The two opaque infills get a recessed upper tympanum. The glazed bay
+# keeps the live room, with the original arch frame in front of it.
+func soffit(x:float,r:float,spring:float):
+ var centre=Vector3(x,spring,0.)
+ var radius=r-.038
+ var back=-.204 if x<20. else -.17
+ for i in 42:
+  var a=PI*i/42.
+  var b=PI*(i+1)/42.
+  var u=Vector3(cos(a),sin(a),0.)
+  var v=Vector3(cos(b),sin(b),0.)
+  var p=centre+u*radius
+  var q=centre+v*radius
+  var f=Vector3.BACK*.111
+  var h=Vector3.BACK*back
+  var edge=Vector3.BACK*.152
+  var tint=STONE*(.605-.19*sin((a+b)*.5))
+  quad(p+f,q+f,q+h,p+h,tint)
+  quad(p+f,p+u*.049+edge,q+v*.049+edge,q+f,PALE*.73)
+  if x<20.:
+   # The rebate is slightly deeper than the glass, which stays exposed.
+   var low=Vector3(p.x,spring,back)
+   var end=Vector3(q.x,spring,back)
+   if i==0:low.y-=.001
+   if i==41:end.y-=.001
+   quad(low,p+h,q+h,end,STONE*.45)
+ for d in [-1,1]:
+  var height=spring-.874
+  tile(x+d*(radius+.023),spring-height*.5,.047,height,back,.148,.006,STONE*.75)
 
 func surround(x,r,spring):
  # Radial joints follow the spring points of the three stone arches.
@@ -352,6 +386,9 @@ func joinery():
  tile(x,1.416,2.129,2.218,-.233,-.222,.008,Color(.062,.066,.074))
  tile(x,.531,2.135,.725,-.216,.164,.013,STONE*.53)
  tile(x,.902,2.146,.065,.044,.18,.011,PALE*.87)
+ for sign_x in [-1.,1.]:
+  for j in 5:
+   tile(x+sign_x*.821,1.11+j*.322,.433,.322,-.219,-.151,.009,STONE*(.63+.04*cos(j)))
  tile(x,.982,1.25,.094,-.17,-.056,.012,PALE)
  tile(x,1.832,1.168,1.613,-.218,-.117,.009,Color(.068,.102,.164))
  tile(x,2.938,1.166,.659,-.21,-.117,.009,Color(.091,.123,.16))
@@ -371,6 +408,9 @@ func joinery():
   tile(x,y,1.026,.03,-.106,-.074,.005,STONE)
  # The adjacent machine remains in its existing recessed opening.
  tile(15.255,1.422,1.886,2.187,-.233,-.222,.008,Color(.051,.057,.074))
+ for sign_x in [-1.,1.]:
+  for j in 7:
+   tile(15.255+sign_x*.641,.585+j*.326,.558,.326,-.221,-.165,.007,STONE*(.49+.036*cos(j)))
  tile(15.255,1.393,.706,1.705,-.217,-.187,.023,IRON)
  tile(15.255,1.524,.598,1.151,-.189,-.144,.023,Color(.12,.040,.032))
  tile(15.255,1.576,.395,.306,-.146,-.125,.017,Color(.051,.082,.110))
@@ -389,3 +429,82 @@ func joinery():
    tile(15.133+.078*col,1.237+.038*row,.057,.024,-.072,-.054,.003,key)
  tile(15.255,1.043,.356,.049,-.129,-.072,.009,Color(.27,.29,.31))
  tile(15.255,1.055,.292,.012,-.072,-.062,.003,IRON)
+
+# DB survey: jambs and projection of the pilasters from surfaces 8 and 9.
+# The profiles and acanthus fans are estimated from the frontal view.
+func moulded_band(cx:float,cy:float,radius:float,width:float,depth:float,start:float,end:float):
+ var segments=ceili(24.*(end-start)/PI)
+ var centre=Vector3(cx,cy,depth)
+ for j in segments:
+  var u=lerpf(start,end,j/float(segments))
+  var v=lerpf(start,end,(j+1)/float(segments))
+  var s=Vector3(cos(u),sin(u),0.)
+  var t=Vector3(cos(v),sin(v),0.)
+  var back=Vector3.FORWARD*.059
+  var a=centre+s*(radius-width*.5)
+  var b=centre+s*(radius+width*.5)
+  var c=centre+t*(radius+width*.5)
+  var d=centre+t*(radius-width*.5)
+  quad(a,b,c,d,PALE*.87)
+  quad(a+back,a,d,d+back,STONE*.64)
+  quad(b,b+back,c+back,c,STONE*(.93+.18*sin(u)))
+
+func petal(x,y,angle,h,w,z):
+ var axis=Vector3(cos(angle),sin(angle),0.)
+ var across=Vector3(-axis.y,axis.x,0.)
+ var p=Vector3(x,y,z)
+ var mid=p+axis*h*.6
+ var tip=p+axis*h
+ var left=mid+across*w
+ var right=mid-across*w
+ var crest=mid+Vector3.BACK*(w*.78)
+ # A narrow base and rounded tip. Each leaf catches light on one edge.
+ quad(p+across*w*.12,p,crest,left,STONE*.9)
+ quad(left,crest,tip,tip+across*w*.24,PALE*.9)
+ quad(p,p-across*w*.12,right,crest,PALE*.74)
+ quad(crest,right,tip-across*w*.24,tip,STONE*1.12)
+
+func detailed_stone():
+ # The narrow rusticated strips at both end bays change width by course.
+ for x in [4.802,33.228]:
+  for j in 10:
+   var y=1.107+j*.323
+   tile(x,y,.766 if j%2==0 else .663,.32,.067,.175,.017,PALE*(.77+.07*cos(j*2.7)))
+  for j in 12:
+   tile(x,4.52+j*.329,.475 if j%2 else .521,.327,.005,.089,.012,PALE*.77)
+ # Raked mouldings and central medallion over the two outside windows.
+ for x in [2.412,35.49]:
+  for sign_x in [-1,1]:
+   var a=Vector3(x,8.205,.213)
+   var b=a+Vector3(sign_x*1.13,-.473,0)
+   var rise=Vector3.UP*.096
+   var back=Vector3.FORWARD*.139
+   if sign_x<0:
+    var temp=a
+    a=b
+    b=temp
+   quad(a,b,b+rise,a+rise,PALE*.89)
+   quad(a+rise,b+rise,b+rise+back,a+rise+back,PALE)
+   quad(a+back,b+back,b,a,STONE*.61)
+   tile(x+sign_x*.642,7.26,.158,.487,.117,.198,.018,PALE*.76)
+  moulded_band(x,7.967,.246,.061,.266,0.,TAU)
+  for i in 10:petal(x,7.967,i*TAU/10.,.192,.042,.142)
+ # Recessed fans over the three windows on the first floor.
+ for x in [15.259,18.409,21.757]:
+  moulded_band(x,7.455,.829,.089,.201,.137,PI-.137)
+  moulded_band(x,7.455,.716,.036,.158,.183,PI-.183)
+  for j in 9:
+   petal(x,7.532,.298+.318*j,.504-.074*cos(j*1.37),.066,.099)
+  tile(x,8.321,.122,.31,.141,.233,.021,PALE*.87)
+ # The four full-height capitals have projecting abaci and carved leaves.
+ for x in [13.685,16.740,20.080,23.53]:
+  for row in [[6.524,.083,.792,.319],[6.701,.169,.863,.356],[6.828,.086,.937,.413],[11.643,.077,.736,.315],[11.956,.118,.872,.369],[12.046,.058,.976,.414]]:
+   tile(x,row[0],row[2],row[1],.148,row[3],.019,PALE*.79)
+  for level in [6.377,11.672]:
+   for k in 5:petal(x+.105*(k-2),level,PI*.5-.24*(k-2),.255+.021*cos(k*2.),.061,.288)
+ # Shallow, chipped even courses read in silhouette from the sidewalk.
+ for x in [7.749,10.784,26.451,29.683]:
+  tile(x,10.194,.953,1.628,.009,.061,.034,STONE*.98)
+  tile(x,11.024,.466,.175,.007,.072,.022,STONE*1.14)
+  for d in [-1,1]:
+   tile(x+.577*d,10.293,.061,2.025,.004,.046,.008,PALE*.73)

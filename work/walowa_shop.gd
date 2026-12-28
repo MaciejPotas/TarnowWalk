@@ -139,7 +139,7 @@ func open_bays():
   open_shell.surface_set_name(i,old_shell.surface_get_name(i))
  return true
 
-func setup(world):
+func setup(world,room=null):
  if detail:return
  hotel=world.get_node("Walowa/Retained hotel wings")
  if hotel.mesh.surface_get_material(20).resource_name!="hotel_ground" or hotel.mesh.surface_get_material(21).resource_name!="hotel_side":
@@ -148,6 +148,7 @@ func setup(world):
  if not open_bays():
   push_error("Unsupported W1 wall topology")
   return
+ if room:fit_rooms(room)
  masked=StandardMaterial3D.new()
  masked.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA
  masked.albedo_color=Color.TRANSPARENT
@@ -191,6 +192,7 @@ func setup(world):
   rect(row[0],row[1],2.239,2.504,-.152,TEAL)
 
  return_wall()
+ upper_windows()
  var signs=[[19.62,6.31,2.249,.664,Vector4(1632,54,1861,135)],
             [17.783,5.787,1.189,.859,Vector4(1413,118,1516,194)],
             [11.788,6.443,1.525,.683,Vector4(915,26,1041,92)],
@@ -225,6 +227,7 @@ func enable(active:bool):
   hotel.mesh=old_shell
   hotel.set_surface_override_material(20,saved)
   hotel.set_surface_override_material(21,side_saved)
+ if rooms_fit:room_node.mesh=rooms_fit if active else rooms_old
  detail.visible=active
 
 # Side return on Plac Sobieskiego. Use the narrow arched lights in the
@@ -312,3 +315,85 @@ func return_wall():
  for x in [.155,1.813]:
   tile(-x,10.952,.231,10.283,.017,.089,.009,cream*1.042)
  basis=HOTEL
+
+# The street mesh uses stepped facade planes, but the independent room
+# asset placed all 14 upper windows at z=-.398. At the grocery this
+# produced a tunnel 0.8 m deep. Refit the room, jambs and mouldings to
+# the plane at each individual opening. Keep IDs and exterior normals.
+var room_node:MeshInstance3D
+var rooms_old:Mesh
+var rooms_fit:ArrayMesh
+var fitted_bays=0
+var upper=[]
+func fit_rooms(room):
+ room_node=room.find_child("Retained hotel wings",true,false)
+ if not room_node:
+  push_error("W1 glazing node unavailable")
+  return
+ rooms_old=room_node.mesh
+ var a=rooms_old.surface_get_arrays(0)
+ var v=a[Mesh.ARRAY_VERTEX]
+ var local=HOTEL.affine_inverse()*room_node.global_transform
+ var inv=local.affine_inverse()
+ var by_id={}
+ var wall=hotel.mesh.surface_get_arrays(19)[Mesh.ARRAY_VERTEX]
+ var wall_space=HOTEL.affine_inverse()*hotel.global_transform
+ var stations=[]
+ for raw in wall:
+  var q=wall_space*raw
+  if q.z>-.10 and q.y>7.05:stations.append(Vector2(-q.x,q.z))
+ for i in v.size():
+  var key=Vector2i(a[Mesh.ARRAY_TEX_UV2][i]*256)
+  if key.y!=6 or key.x<127 or key.x>140:continue
+  if not by_id.has(key.x):by_id[key.x]=[]
+  by_id[key.x].append(i)
+ if by_id.size()!=14:
+  push_error("Unexpected W1 room addresses")
+  return
+ for id in by_id:
+  var limits=AABB(local*v[by_id[id][0]],Vector3.ZERO)
+  for i in by_id[id]:limits=limits.expand(local*v[i])
+  var centre=limits.get_center()
+  # Only the six openings beyond the first break are cut on surface 19.
+  if -centre.x<15.32:continue
+  var left=-limits.end.x-.018
+  var right=-limits.position.x+.018
+  var z=-1.
+  for station in stations:
+   if absf(station.x-left)<.046 or absf(station.x-right)<.046:
+    z=maxf(z,station.y)
+  if z<.025 or z>.6 or absf(centre.z+.398)>.033:
+   push_error("Unexpected W1 frontage at "+str(id)+" "+str(z)+" "+str(centre))
+   return
+  var glass=z-.159
+  for i in by_id[id]:
+   var q=local*v[i]
+   q.z=glass
+   v[i]=inv*q
+  upper.append([left,right,limits.position.y-.021,limits.end.y+.021,z])
+ a[Mesh.ARRAY_VERTEX]=v
+ rooms_fit=ArrayMesh.new()
+ rooms_fit.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,a)
+ rooms_fit.surface_set_material(0,rooms_old.surface_get_material(0))
+ fitted_bays=upper.size()
+
+func upper_windows():
+ for row in upper:
+  var a=row[0]
+  var b=row[1]
+  var y=row[2]
+  var top=row[3]
+  var face=row[4]
+  var glass=face-.159
+  var centre=.5*(a+b)
+  var tint=Color(.47,.412,.397)
+  for side in [a,b]:
+   tile(-side,(y+top)*.5,.088,top-y+.09,glass-.024,face+.067,.014,tint)
+   rect(side-.047,side+.047,y,top,glass+.038,OAK)
+  rect(a-.139,b+.139,y-.11,y+.005,face+.17,tint*1.22)
+  rect(a-.117,b+.117,top-.011,top+.077,face+.092,tint)
+  rect(a+.031,b-.031,top-.076,top,glass+.046,OAK)
+  rect(a+.027,b-.027,y,y+.047,glass+.044,OAK)
+  rect(centre-.019,centre+.019,y+.032,top-.44,glass+.052,OAK)
+  rect(a,b,top-.465,top-.413,glass+.06,OAK)
+  rect(a+.052,b-.052,top-.409,top-.396,glass+.05,BRASS)

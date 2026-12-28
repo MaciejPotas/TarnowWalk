@@ -83,6 +83,12 @@ func run():
   if absf(point.x+3.5)<.95 and absf(point.z+1.723)<.55 and absf(point.y-1.6)<.15:ghost=true
  check(not ghost,"No stationary snow trapped over entrance")
  var front=detail.shop
+ check(front.fitted_bays==6 and front.room_node.mesh==front.rooms_fit,"W1 fitted panes use the six surviving wall openings")
+ if front.rooms_fit:
+  var fresh=front.rooms_fit.surface_get_arrays(0)
+  var baseline=front.rooms_old.surface_get_arrays(0)
+  check(fresh[Mesh.ARRAY_TEX_UV2]==baseline[Mesh.ARRAY_TEX_UV2],"W1 preserves every room address")
+  check(fresh[Mesh.ARRAY_INDEX]==baseline[Mesh.ARRAY_INDEX],"W1 preserves original glass triangles")
  var reflected=a.window_mat.get_shader_parameter("square_view")
  check(detail.stonework.sash.shader.get_shader_uniform_list().size()==2,"Palace glass compiled")
  check(detail.stonework.sash.get_shader_parameter("square_view")==reflected,"Palace and shop glass share a reflection field")
@@ -99,6 +105,7 @@ func run():
  var saved=detail.fields.duplicate()
  press(a,KEY_F9)
  check(is_equal_approx(a.sun.shadow_opacity,a.day_shadow_strength),"Restore directional shadow when leaving the detail profile")
+ check(front.room_node.mesh==front.rooms_old,"F9 restores W1 room depths")
  check(rims.position==Vector3.ZERO,"Restore snow and planter together")
  check(front.hotel.get_surface_override_material(21)==front.side_saved,"F9 restores W1 side")
  check(front.hotel.mesh==front.old_shell and front.hotel.get_surface_override_material(20)==front.saved and not front.detail.visible,"F9 restores W1")

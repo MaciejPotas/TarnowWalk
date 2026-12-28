@@ -14,6 +14,8 @@ func run():
  var a=current_scene.get_node("CityLife").environment
  var walker=a.walker
  await a.study.launch_walk(a)
+ var stabilize="--stability" in OS.get_cmdline_user_args()
+ if a.stability!=stabilize:a.toggle_stability()
  for i in 24:await physics_frame
  var smoke="--short-run" in OS.get_cmdline_user_args()
  var n=12 if smoke else 180
@@ -41,6 +43,12 @@ func run():
  var span=0.
  for ms in ordered:span+=ms
  var result={"engine":Engine.get_version_info().string,"os":OS.get_name(),"adapter":RenderingServer.get_video_adapter_name(),"renderer":RenderingServer.get_current_rendering_method(),"driver":RenderingServer.get_current_rendering_driver_name(),"viewport":str(root.get_texture().get_size()),"window_pixels":str(DisplayServer.window_get_size()),"viewport_pixels":str(root.size),"taa":root.use_taa,"msaa":root.msaa_3d,"scale":root.scaling_3d_scale,"short":smoke,"frame_ms":samples,"p50_ms":(ordered[n/2-1]+ordered[n/2])*.5,"p95_ms":ordered[ceili(.95*n)-1],"mean_ms":span/n,"static_peak_bytes":memory,"render_peak_bytes":peak,"distance":walker.global_position.distance_to(start),"grounded":walker.is_on_floor()}
+ var slow=0
+ var stalls=0
+ for ms in ordered:
+  if ms>1000./30.:slow+=1
+  if ms>50.:stalls+=1
+ result.merge({"version":ProjectSettings.get_setting("application/config/version",""),"stability":a.stability,"mip_bias":root.texture_mipmap_bias,"screen_aa":root.screen_space_aa,"p99_ms":ordered[ceili(.99*n)-1],"max_ms":ordered[-1],"over_33ms":slow,"over_50ms":stalls,"end_position":str(walker.global_position),"start_position":str(start)})
  var log=FileAccess.open(out.path_join("benchmark.json"),FileAccess.WRITE)
  if not log:
   quit(1)

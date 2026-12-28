@@ -40,6 +40,9 @@ void vertex(){
     // kerb used to cut through their snow. Join the layers above its lip.
     float lift=.011;
     if(square_detail && !walkway){lift=rail_only?.015:.024;}
+    // The displaced windrow already has its full thickness. A 24 mm
+    // normal offset on a steep face would push a ghost edge over the setts.
+    if(relief_pass && square_detail && !walkway && !rail_only && UV2.x<-.95)lift=.0008;
     // Slabs at grade .075 also pass underneath the entire wet strip.
     // Keep their coat at .086, below the .091 mortar and .095 kerb.
     if(relief_pass && square_detail && !walkway && !rail_only && UV2.x>1.5){
@@ -78,6 +81,7 @@ void fragment(){
     vec2 q=tram_frame(wp.xz);
     // The coarse district shelter texture includes the tram roof. Within
     // this footprint use the measured body and planter masks instead.
+    bool windrow=relief_pass && square_detail && !walkway && !rail_only && UV2.x<-.95;
     bool apron=relief_pass && square_detail && !walkway && abs(q.x)<15.8 && abs(q.y)<10.1;
     bool rear_slab=relief_pass && walkway && abs(q.x)<13.5 && abs(q.y-2.6)<3.1;
     if(wn.y<.40 || (!apron && !rear_slab && legacy_shelter && wp.x> -179. && h>wp.y+1.6))discard;
@@ -164,6 +168,13 @@ void fragment(){
             contact=max(contact,.38*plaza*shade);
             if(walkway){spread=1.;}
         }
+    }
+    if(windrow){
+        // Wet snow becomes translucent where the opaque bed meets stone.
+        // Cut back the last few millimetres with world-locked grain.
+        float ice=clamp(UV2.y+.27*crust+.17*(frost-.5),0.,1.);
+        slush=max(slush*.50,1.-ice);
+        spread=smoothstep(.0,.73,ice)*(.54+.46*ice);
     }
     vec3 n=normalize(cross(dFdx(wp),dFdy(wp)));
     vec3 grad=dFdx(relief)*cross(dFdy(wp),n)+dFdy(relief)*cross(n,dFdx(wp));

@@ -20,7 +20,7 @@ var last_dusk=-1.
 
 func setup(world,env):
  corner.setup(world)
- shop.setup(world)
+ shop.setup(world,env.window_nodes[0])
  seats.setup(world)
  coach.setup(world)
  stonework.setup(world)

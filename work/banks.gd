@@ -49,9 +49,6 @@ func setup(world,flags=null):
  begin(trim)
  for x in [-1.70,3.5]:
   planter(x)
- var seed_before_grit=rng.state
- broken_crust()
- rng.state=seed_before_grit
  surface.commit(mesh)
  surface=null
  details=MeshInstance3D.new()
@@ -205,56 +202,75 @@ func stones(material):
  surface=null
  return mesh
 
+# The opaque underside meets the granite in dark, saturated slush.
+# UV2 marks this as a real volume. The snow pass then follows its skin
+# within a millimetre rather than extruding a second detached shell.
+func bank_vertex(x:float,z:float,height:float,tone:float,exposure:float=1.):
+ var p=Vector3(x,0.,z)
+ var world=FRAME*p
+ p.y=.082+.014596*world.x-.026497*world.z+height
+ var dry=lerpf(.97,smoothstep(.011,.055,height),exposure)
+ var value=tone*(.37+.63*dry)
+ surface.set_uv2(Vector2(-1.,dry))
+ surface.set_color(Color(.92*value,.97*value,value))
+ surface.add_vertex(p)
+
+# Variable spacing across X keeps a fine, continuous margin below the
+# steps without tessellating the whole street at the same density.
+const BX=682
+const BZ=105
+const FEET=[Vector2(9.328,.077),Vector2(10.660,-2.017),Vector2(18.745,-1.878),Vector2(-25.031,-1.347)]
+
+func bank_x(i:int):
+ if i<=256:return lerpf(-15.46,-5.22,i/256.)
+ if i<=456:return lerpf(-5.22,-1.58,(i-256)/200.)
+ return lerpf(-1.58,7.40,(i-456)/225.)
+
 func windrow():
- # One height field, including the two banks against the timber boxes.
- # Its skirt ends below the original paving, away from the walking route.
- const NX=510
- const NZ=73
- const PITCH=.045
- const DEPTH=.0375
- for iz in NZ:
-  var z=-3.63+iz*DEPTH
-  for ix in NX:
-   var x=-15.46+ix*PITCH
-   var p:=Vector3(x,0.,z)
-   var world:=FRAME*p
-   var grade=.082+.014596*world.x-.026497*world.z
+ for iz in BZ:
+  var z=lerpf(-3.74,-.93,float(iz)/(BZ-1))
+  for ix in BX:
+   var x=bank_x(ix)
    var broad:=noise.get_noise_2d(x*.93,z*.78)
    var grit:=noise.get_noise_2d(x*4.7,z*4.1)
+   var flake:=noise.get_noise_2d(x*11.,z*10.)
    var width=lerpf(2.42,1.65,smoothstep(3.65,5.67,absf(x)))
    width-=.31*(1.-smoothstep(1.31,2.88,absf(x)))
-   var edge=z+width+.23*broad+.093*grit
-   var crest=1.-smoothstep(.0,.47+.10*broad,absf(edge+.15))
+   # Keep the cleared approach in the height field, including both
+   # shoulders of the sweep, instead of subtracting a square hole.
+   var swept=1.-smoothstep(.50,1.06,absf(x+3.302+.056*grit))
+   var edge=z+width+.61*swept+.184*broad+.089*grit+.035*flake
    var box_x=minf(absf(x+1.70),absf(x-3.5))
    var dist:=Vector2(maxf(0.,box_x-.893),maxf(0.,absf(z-BOX_Z)-.423)).length()
    var heap=1.-smoothstep(.0,.50+.13*broad,dist)
-   # The rails beneath the running gear are kept clear. Snow accumulates
-   # only near the two projecting corners where the planter cuts the wind.
    var front=(1.-smoothstep(.0,.4,absf(z+1.23)))*(1.-smoothstep(.53,1.08,box_x))
-   var shape=maxf(.79*crest,maxf(heap,front*.62))
-   var envelope=smoothstep(.0,.65,minf(x+15.46,7.40-x))*smoothstep(-3.63,-3.15,z)*(1.-smoothstep(-1.24,-.93,z))
-   # A second broken shelf extends down to the setts. Grit bites
-   # through the crest, exposing dark stone in the gaps.
-   var flake=noise.get_noise_2d(x*11.,z*10.)
-   var lip=1.-smoothstep(.0,.32,absf(edge-.045+.076*flake))
-   var shelf=lip*maxf(0.,.068+.038*grit+.035*flake+.014*broad)
-   var roll=(.121+.048*broad+.040*grit+.017*flake)*shape
-   var height=(maxf(roll,shelf)+.007*lip)*envelope-.042
-   # The open approach to the three public steps is swept clear.
-   var swept=1.-smoothstep(.55,.91,absf(x+3.302))
-   height-=.119*swept*(1.-smoothstep(2.70,3.07,-z))
-   p.y=grade+height
+   var wind=1.-smoothstep(.0,.42+.09*broad,absf(edge+.134))
+   var envelope=smoothstep(.0,.65,minf(x+15.46,7.40-x))*smoothstep(-3.74,-3.39,z)*(1.-smoothstep(-1.24,-.93,z))
+   var shape=maxf((.79-.19*swept)*wind,maxf(heap,front*.62))
+   var roll=(.121+.048*broad+.04*grit+.017*flake)*shape-.040
+   # A scalloped toe of damp snow shares its vertices with the bank.
+   # It descends through the stone heads and below the recessed mortar.
+   var rim=1.-smoothstep(-.097,.207,edge+.07*grit+.051*flake)
+   var toe=(.073+.024*broad+.025*grit+.018*flake)*rim-.017
+   # The back falls gently into the continuous snow on the footpath.
+   # Only the face against exposed granite is dark from meltwater.
+   var exposure=smoothstep(-.185,.08,edge)
+   var back=1.-smoothstep(.125,.60,-z-width-.61*swept-.13*broad-.042*grit)
+   toe=lerpf(-.021+back*(.070+.018*broad+.011*grit),toe,exposure)
+   var clear=1.-swept*smoothstep(-2.87,-2.62,z)
+   var height=lerpf(-.04,maxf(roll,toe),envelope*clear)
    var shadow=(1.-.70*heap)*(1.-.74*front)
-   var tone=(.61+.08*broad+.12*grit)*shadow
-   surface.set_color(Color(.92*tone,.97*tone,tone))
-   surface.add_vertex(p)
+   bank_vertex(x,z,height,(.61+.08*broad+.12*grit)*shadow,exposure)
    if ix>0 and iz>0:
-    var k:=iz*NX+ix
-    for i in [k-NX-1,k-NX,k-1,k-1,k-NX,k]:surface.add_index(i)
+    var k:=iz*BX+ix
+    for i in [k-BX-1,k-BX,k-1,k-1,k-BX,k]:surface.add_index(i)
 
+ var offset=BX*BZ
+ for mid in FEET:offset=bench_bank(offset,mid)
+ surface.set_uv2(Vector2.ZERO)
  # The 75 mm pavement step drops towards the roadway on opposite
  # sides. Follow its surveyed bend, without changing player collision.
- var offset=kerb_bank(NX*NZ,1.)
+ offset=kerb_bank(offset,1.)
  kerb_bank(offset,-1.)
 
 func kerb_bank(offset:int,side:float):
@@ -283,70 +299,26 @@ func kerb_bank(offset:int,side:float):
     for v in [k-stride-1,k-1,k-stride,k-stride,k-1,k]:surface.add_index(v)
  return offset+N*stride
 
-# Snow pushed against each bench foot and the edges of the cleared
-# strip. The cap and apron are separate contours, to vary the lean and
-# expose patches of the slushy stone between the settled clumps.
-func clump(at:Vector2,radius:Vector2,rise:float,tone:float):
- var n=8
- var centre=Vector3(at.x,0.,at.y)
- var world=FRAME*centre
- centre.y=.092+.014596*world.x-.026497*world.z
- var top=centre+Vector3(radius.x*rng.randf_range(-.32,.32),rise,-radius.y*.25)
- var shear=rng.randf_range(-.64,.64)
- var inner=PackedVector3Array()
- var outer=PackedVector3Array()
- for i in n:
-  var a=TAU*(i+rng.randf_range(-.19,.19))/n
-  var offset=Vector3(cos(a)*radius.x,0.,sin(a)*radius.y)
-  offset.x+=shear*offset.z
-  var edge=centre+offset*rng.randf_range(.77,1.28)-Vector3.UP*.009
-  var ridge=centre+offset*rng.randf_range(.38,.73)
-  ridge.y+=rise*rng.randf_range(.31,.94)
-  inner.append(ridge)
-  outer.append(edge)
- var colour=Color(.89,.914,.955)*tone
- surface.set_uv(Vector2(.5,.91))
- for i in n:
-  var j=(i+1)%n
-  for k in [0,1,2,2,1,3,2,3,4]:
-   var pt=top
-   var value=1.
-   if k<4:
-    var idx=i if k%2==0 else j
-    pt=outer[idx] if k<2 else inner[idx]
-    value=.51 if k<2 else .82+.13*noise.get_noise_2d(pt.x*20.,pt.z*20.)
-   var radial=Vector3(pt.x-centre.x,0.,pt.z-centre.z)
-   var lean=.0 if k==4 else (.46 if k>=2 else .91)
-   surface.set_normal((Vector3.UP+radial.normalized()*lean).normalized())
-   surface.set_color((colour*value).clamp())
-   surface.add_vertex(pt)
-
-func broken_crust():
- # Measured foot centres on the four imported benches.
- for mid in [Vector2(9.328,.077),Vector2(10.660,-2.017),Vector2(18.745,-1.878),Vector2(-25.031,-1.347)]:
-  for x in [-.62,.62]:
-   for z in [-.202,.176]:
-    var base=mid+Vector2(x,z).rotated(-.008)
-    clump(base,Vector2(.21,.17),rng.randf_range(.037,.069),.75)
-    for i in 4:
-     var at=base+Vector2(rng.randf_range(-.24,.24),rng.randf_range(-.16,.16))
-     var scale=rng.randf_range(.44,1.1)
-     clump(at,Vector2(.144,.094)*scale,.042*scale,rng.randf_range(.74,.97))
- # Half-buried slush tongues spread out sideways at the foot of the
- # sweep. Most of their depth overlaps the contoured bank above.
- for i in 74:
-  var x=rng.randf_range(-14.6,6.9)
-  var width=lerpf(2.42,1.65,smoothstep(3.65,5.67,absf(x)))
-  width-=.31*(1.-smoothstep(1.31,2.88,absf(x)))
-  var sweep=1.-smoothstep(.55,.91,absf(x+3.302))
-  var crest=-width-.23*noise.get_noise_2d(x*.93,-width*.78)-sweep*.61
-  var z=crest+rng.randf_range(-.076,.125)
-  var length=rng.randf_range(.11,.29)
-  clump(Vector2(x,z),Vector2(length,length*.64),rng.randf_range(.024,.043),rng.randf_range(.88,1.04))
-  for j in rng.randi_range(1,4):
-   var at=Vector2(x+rng.randf_range(-length,length),z+rng.randf_range(.025,.137))
-   var scale=rng.randf_range(.42,1.12)
-   clump(at,Vector2(.082,.045)*scale,.023*scale,rng.randf_range(.69,.94))
+# A continuous shallow sheet under each bench, pierced at the centre.
+# Distance to the paired iron feet controls its shape. The outer row
+# remains fully buried even at the high end of the sloping pavement.
+func bench_bank(offset:int,mid:Vector2):
+ const NX=66
+ const NZ=37
+ for iz in NZ:
+  for ix in NX:
+   var p=Vector2(2.16*(float(ix)/(NX-1)-.5),1.2*(float(iz)/(NZ-1)-.5))
+   var pos=mid+p.rotated(-.008)
+   var grit=noise.get_noise_2d(pos.x*7.7,pos.y*6.4)
+   var crust=noise.get_noise_2d(pos.x*13.4,pos.y*15.)
+   var post=(p+Vector2(0.,.013)).abs()-Vector2(.62,.189)
+   var r=(post*Vector2(.88,1.)).length()+.064*grit+.026*crust
+   var h=(.108+.027*grit+.021*crust)*(1.-smoothstep(.0,.308,r))-.024
+   bank_vertex(pos.x,pos.y,h,(.62+.14*grit)*(.56+.44*smoothstep(.036,.16,r)))
+   if ix>0 and iz>0:
+    var k=offset+iz*NX+ix
+    for i in [k-NX-1,k-NX,k-1,k-1,k-NX,k]:surface.add_index(i)
+ return offset+NX*NZ
 
 # Shared grain map with a solid white strip for non-wood geometry.
 func wood_fibre():
