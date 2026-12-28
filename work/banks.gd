@@ -47,7 +47,7 @@ func setup(world,flags=null):
  # Petals and leaves are thin, folded sheets, visible from both sides.
  trim.cull_mode=BaseMaterial3D.CULL_DISABLED
  begin(trim)
- for x in [-3.5,3.5]:
+ for x in [-1.70,3.5]:
   planter(x)
  var seed_before_grit=rng.state
  broken_crust()
@@ -225,11 +225,12 @@ func windrow():
    width-=.31*(1.-smoothstep(1.31,2.88,absf(x)))
    var edge=z+width+.23*broad+.093*grit
    var crest=1.-smoothstep(.0,.47+.10*broad,absf(edge+.15))
-   var dist:=Vector2(maxf(0.,absf(absf(x)-3.5)-.893),maxf(0.,absf(z-BOX_Z)-.423)).length()
+   var box_x=minf(absf(x+1.70),absf(x-3.5))
+   var dist:=Vector2(maxf(0.,box_x-.893),maxf(0.,absf(z-BOX_Z)-.423)).length()
    var heap=1.-smoothstep(.0,.50+.13*broad,dist)
    # The rails beneath the running gear are kept clear. Snow accumulates
    # only near the two projecting corners where the planter cuts the wind.
-   var front=(1.-smoothstep(.0,.4,absf(z+1.23)))*(1.-smoothstep(3.9,4.7,absf(x)))*smoothstep(2.4,3.2,absf(x))
+   var front=(1.-smoothstep(.0,.4,absf(z+1.23)))*(1.-smoothstep(.53,1.08,box_x))
    var shape=maxf(.79*crest,maxf(heap,front*.62))
    var envelope=smoothstep(.0,.65,minf(x+15.46,7.40-x))*smoothstep(-3.63,-3.15,z)*(1.-smoothstep(-1.24,-.93,z))
    # A second broken shelf extends down to the setts. Grit bites
@@ -239,6 +240,9 @@ func windrow():
    var shelf=lip*maxf(0.,.068+.038*grit+.035*flake+.014*broad)
    var roll=(.121+.048*broad+.040*grit+.017*flake)*shape
    var height=(maxf(roll,shelf)+.007*lip)*envelope-.042
+   # The open approach to the three public steps is swept clear.
+   var swept=1.-smoothstep(.55,.91,absf(x+3.302))
+   height-=.119*swept*(1.-smoothstep(2.70,3.07,-z))
    p.y=grade+height
    var shadow=(1.-.70*heap)*(1.-.74*front)
    var tone=(.61+.08*broad+.12*grit)*shadow
@@ -334,7 +338,8 @@ func broken_crust():
   var x=rng.randf_range(-14.6,6.9)
   var width=lerpf(2.42,1.65,smoothstep(3.65,5.67,absf(x)))
   width-=.31*(1.-smoothstep(1.31,2.88,absf(x)))
-  var crest=-width-.23*noise.get_noise_2d(x*.93,-width*.78)
+  var sweep=1.-smoothstep(.55,.91,absf(x+3.302))
+  var crest=-width-.23*noise.get_noise_2d(x*.93,-width*.78)-sweep*.61
   var z=crest+rng.randf_range(-.076,.125)
   var length=rng.randf_range(.11,.29)
   clump(Vector2(x,z),Vector2(length,length*.64),rng.randf_range(.024,.043),rng.randf_range(.88,1.04))

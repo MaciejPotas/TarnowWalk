@@ -155,7 +155,12 @@ void display_item(vec3 origin,vec3 ray,vec3 c,vec3 h,vec3 color,bool round_piece
 void shop_room(vec3 origin,vec3 ray,float id,float aspect,float pixel,bool door,
                inout float distance_hit,inout vec3 normal,inout vec3 swatch){
     vec3 wall=origin+ray*distance_hit;
+    // Group neighbouring displays by use. Door rays must reach the aisle.
     float theme=mod(id,3.);
+    bool arcade=(id>=241. && id<=250.) || (id>=96. && id<=101.);
+    bool gallery=arcade && (id<98. || (id>=244. && id<247.) || id==242.);
+    bool reading=arcade && (id==100. || id==247. || id==248. || id==243.);
+    if(arcade)theme=reading?0.:2.;
     bool grocery=id>=180. && id<=182.;
     vec2 local=vec2(abs(normal.x)>.5?wall.z:wall.x,wall.y);
     if(abs(normal.y)<.5){
@@ -163,7 +168,7 @@ void shop_room(vec3 origin,vec3 ray,float id,float aspect,float pixel,bool door,
         float low=door?.18:.016;
         float cap=door?.65:.78;
         float centre=abs(local.x-.55);
-        bool shelf=wall.y>low && wall.y<cap && centre<.61 && (theme<1. || abs(normal.x)>.5);
+        bool shelf=wall.y>low && wall.y<cap && centre<.61 && (theme<1. || (abs(normal.x)>.5 && !arcade && !door));
         if(grocery && wall.y<.76){
             // Shelves of jars and labelled tins behind the glazed shop door.
             vec2 grid=local*vec2(8.,6.1);
@@ -192,9 +197,29 @@ void shop_room(vec3 origin,vec3 ray,float id,float aspect,float pixel,bool door,
         }
     }
     vec3 walnut=vec3(.37,.19,.093);
-    float high=door?.238:.29+.06*fract(id*.35);
+    if(door){
+        // Cash desk offset from the line of sight through a double door.
+        display_item(origin,ray,vec3(1.05,.125,.86),vec3(.22,.255,.145),walnut,false,distance_hit,normal,swatch);
+        display_item(origin,ray,vec3(1.05,.392,.86),vec3(.241,.014,.169),walnut*1.41,false,distance_hit,normal,swatch);
+        display_item(origin,ray,vec3(.956,.447,.84),vec3(.071,.044,.061),vec3(.12,.15,.17),false,distance_hit,normal,swatch);
+        return;
+    }
+    if(gallery){
+        // Solid frames on a shallow easel. The return still shows the wall.
+        float a=.31+.40*fract(id*.718);
+        float b=.57+.18*fract(id*.253);
+        vec3 c=vec3(a,.43,b);
+        vec3 h=vec3(.236,.215/aspect,.038);
+        display_item(origin,ray,c,h,walnut,false,distance_hit,normal,swatch);
+        display_item(origin,ray,c-vec3(0.,0.,.04),h*vec3(.86,.86,.14),vec3(.84,.80,.71),false,distance_hit,normal,swatch);
+        display_item(origin,ray,c-vec3(0.,0.,.046),h*vec3(.72,.72,.10),mix(vec3(.24,.34,.44),vec3(.64,.29,.12),fract(.618*id)),false,distance_hit,normal,swatch);
+        display_item(origin,ray,c-vec3(0.,0.,.053),h*vec3(.4,.51,.1),vec3(.86,.63,.24),true,distance_hit,normal,swatch);
+        for(int i=0;i<2;i++)display_item(origin,ray,vec3(a+.29*float(i)-.145,.135,b),vec3(.013,.279,.016),walnut,false,distance_hit,normal,swatch);
+        return;
+    }
+    float high=.238+.136*fract(id*.35);
     float centre=.24+.50*fract(id*.717);
-    float z=door?.81:.37+.14*fract(id*.53);
+    float z=.34+.29*fract(id*.53);
     // Display desk, moulded overhang and lower ledge.
     display_item(origin,ray,vec3(centre,high-.16,z),vec3(.334,.14,.12),walnut*.68,false,distance_hit,normal,swatch);
     display_item(origin,ray,vec3(centre,high,z),vec3(.36,.021,.163),walnut*1.48,false,distance_hit,normal,swatch);
@@ -209,6 +234,13 @@ void shop_room(vec3 origin,vec3 ray,float id,float aspect,float pixel,bool door,
             display_item(origin,ray,c,vec3(r,r/aspect,r),fruit,true,distance_hit,normal,swatch);
         }
         display_item(origin,ray,vec3(centre,high+.034,z-.129),vec3(.338,.019,.016),walnut*1.56,false,distance_hit,normal,swatch);
+        return;
+    }
+    if(arcade && !reading){
+        // Low upholstered bench below the wall art.
+        vec3 fabric=mix(vec3(.07,.22,.19),vec3(.48,.16,.11),fract(id*.713));
+        display_item(origin,ray,vec3(centre,high+.11,z+.11),vec3(.343,.115,.049),fabric,false,distance_hit,normal,swatch);
+        display_item(origin,ray,vec3(centre,high+.063,z-.04),vec3(.327,.041,.093),fabric*1.33,false,distance_hit,normal,swatch);
         return;
     }
     for(int k=0;k<4;k++){
@@ -263,8 +295,11 @@ void fragment(){
     bool targowa=address.y==3 && ((address.x>=89 && address.x<=100) ||
                                     (address.x>=187 && address.x<=191));
     bool hotel=address.y==6 && address.x>=176 && address.x<=182;
-    bool corner=(address.y==4 && address.x>=241) ||
-        (address.y==5 && address.x>=96 && address.x<=100) ||
+    // Ground-floor panes only. The first apartment on the upper floor
+    // starts in the same UV2 row at column 251.
+    bool batorego=(address.y==4 && address.x>=241 && address.x<=250) ||
+        (address.y==5 && address.x>=96 && address.x<=101);
+    bool corner=batorego ||
         (address.y==1 && address.x>=199 && address.x<=216) ||
         (address.y==2 && address.x>=124 && address.x<=127);
     bool detailed=photographic && plaza_detail && blue_hour>.001 && (palace || targowa || (winter_glass && (hotel || corner)));
@@ -307,7 +342,7 @@ void fragment(){
 
     if(display_room){
         float wall_hit=hit;
-        shop_room(ro,rd,float(address.x),aspect,max(footprint.x,footprint.y),(targowa && address.x==189) || (hotel && (address.x==177 || address.x==179 || address.x==181)),hit,n,tint);
+        shop_room(ro,rd,float(address.x),aspect,max(footprint.x,footprint.y),(targowa && address.x==189) || (batorego && (address.x==98 || address.x==101)) || (hotel && (address.x==177 || address.x==179 || address.x==181)),hit,n,tint);
         solid=hit<wall_hit;
     }
     float active_room=1.-step(density,rank);
@@ -400,6 +435,13 @@ void fragment(){
         // main arch. Illuminate that actual object instead of adding a pendant.
         bool opal=layout==118 && !display_room;
         if(display_room)source=vec3(.31+.37*fract(float(address.x)*.377),.65+.088*fract(variation*8.),.29+.15*variation);
+        if(batorego){
+            float group=floor(float(address.x-96)/3.);
+            warm=fract(group*.618+.29);
+            lamp=mix(vec3(1.,.426,.176),vec3(.95,.777,.531),warm);
+            source.z=.34+.39*fract(group*.72+.117);
+            source.y=.59+.219*warm;
+        }
         if(opal){source=vec3(.731,.642,.587);}
         vec3 delta=source-surface;
         float range2=dot(delta,delta);
@@ -409,6 +451,7 @@ void fragment(){
         vec3 fabric=mix(tint*tint,tint,.24);
         vec3 interior=fabric*(vec3(.057,.084,.144)*form);
         float strength=(storefront?1.04:1.39)*(.76+.46*fract(variation*3.4));
+        if(batorego)strength*=.57+.56*warm;
         float indirect=.052+.09*form;
         if(drape){illumination*=.58;}
         interior+=on*lamp*strength*fabric*(indirect+.98*illumination);
@@ -421,6 +464,7 @@ void fragment(){
         float disc=1.-smoothstep(radius-.58*pixel,radius+.58*pixel,sqrt(r2));
         disc*=min(1.,4.*radius*radius/(pixel*pixel));
         float visible=opal?0.:step(source.z,hit*rd.z)*(storefront?1.:step(.4,variation));
+        if(batorego && address.x%3!=1)visible=0.;
         float cord=step(0.,q.y)*(1.-smoothstep(.0,.006+pixel,abs(q.x)))*min(1.,.007/pixel);
         interior*=1.-.72*cord*visible;
         interior+=on*visible*(lamp*.17*exp(-r2*43.)+mix(lamp,vec3(1.),.32)*disc*2.7);

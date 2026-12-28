@@ -87,7 +87,8 @@ void fragment(){
         if(relief_pass && !stone_head){
             seam=mix(.82,.27,unresolved);
         }
-        vec2 box=abs(vec2(abs(tram.x)-3.5,tram.y+1.723))-vec2(.893,.423);
+        float west_box=relief_pass?-1.70:-3.5;
+        vec2 box=vec2(min(abs(tram.x-west_box),abs(tram.x-3.5)),abs(tram.y+1.723))-vec2(.893,.423);
         float planter=length(max(box,vec2(0.)));
         float shadow=1.-smoothstep(.02,.45,planter);
         vec3 up=vec3(-.0145915,.999542,.026485);
@@ -144,6 +145,13 @@ void fragment(){
             float stand=1.-smoothstep(.09,.39,length(pier));
             float under=max(1.-smoothstep(.0,.34,girder),1.-smoothstep(.0,1.15,chassis));
             float shade=max(max(shadow,stand),max(under,max(.89*ballast,.85*baked.r)));
+            vec2 stair=tram-vec2(-3.302,-1.499);
+            vec2 stair_edge=max(abs(stair)-vec2(.44,.431),vec2(.0));
+            float entry=1.-smoothstep(.0,.235,length(stair_edge));
+            float leg=length(vec2(abs(stair.x)-.365,mod(stair.y+.142,.284)-.142));
+            float feet=(1.-smoothstep(.04,.137,leg))*(1.-smoothstep(.30,.46,abs(stair.y)));
+            shade=max(shade,max(.64*entry,feet));
+            ALBEDO*=1.-.44*entry-.30*feet;
             // Contact under the nearest bench feet, down to sub-texel
             // widths in the larger baked visibility field.
             vec2 seats=vec2(.620,.189);

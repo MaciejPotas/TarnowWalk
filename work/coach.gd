@@ -13,7 +13,19 @@ const CREAM=Color(.85,.68,.43,.25)
 const PAINT=Color(.6,.015,.025,.21)
 const MARK=Color(.97,.805,.441,.31)
 const RAIL_END=4.70 # The cab faces are at 4.65 m.
+# Viewed from the square, the public entrance is on the right, at -X.
+# The other leaf and both street-side leaves have no public staircase.
+const DOOR=-3.302
+const BOX_SHIFT=1.80
+const POST_Z=2.24
 const TRIM=13
+var furniture:MeshInstance3D
+var furniture_before:Mesh
+var furniture_after:ArrayMesh
+var barriers:CollisionShape3D
+var collision_before:ConcavePolygonShape3D
+var collision_after:ConcavePolygonShape3D
+var solids=PackedVector3Array()
 const SIDES=[-1.,1.]
 var tram:MeshInstance3D
 var detail:MeshInstance3D
@@ -66,6 +78,8 @@ func setup(world):
    cab(Vector2(.495,.59).length(),false)
  frame=Transform3D.IDENTITY
  running_gear()
+ entrance()
+ arrange_square(world)
  lantern()
  ceiling()
  # Preserve the index contract of the seasonal roof, glazing and paint
@@ -124,6 +138,16 @@ func setup(world):
 func enable(active:bool):
  enabled=active
  last=-1.
+ # Switching profiles must restore the original planter, collider and all
+ # seasonal material overrides on the shared street mesh.
+ var seating=furniture_after if active else furniture_before
+ if furniture.mesh!=seating:
+  var saved=[]
+  for i in furniture.mesh.get_surface_count():saved.append(furniture.get_surface_override_material(i))
+  furniture.mesh=seating
+  for i in saved.size():furniture.set_surface_override_material(i,saved[i])
+ var shape=collision_after if active else collision_before
+ if barriers.shape!=shape:barriers.shape=shape
  detail.visible=active
  snow.visible=active and tram.get_active_material(6).next_pass!=null
  if is_instance_valid(cafe):cafe.set_surface_override_material(1,shades if active else null)
@@ -360,19 +384,10 @@ func running_gear():
    bar(foot,1.455,s*.782,.215,.111,.197,IRON)
    bar(foot,1.284,s*.867,.103,.293,.018,IRON)
    for t in SIDES:disc(Vector3(foot+.039*t,1.421,s*.891),.012,.025,STEEL,PI*.5,6)
-   # There is only space for the upper tread on the planter side.
-   for i in (2 if s>0 else 1):
-    var y=1.48-.2*i
-    var z=1.142+.246*i
-    bar(end*3.302,y,s*z,.806,.051,.244,IRON)
-    for k in 5:bar(end*3.302,y+.027,s*(z+.05*(k-2)),.799,.011,.014,STEEL)
-    for t in SIDES:
-     var support=end*3.302+t*.342
-     bar(support,y+.046,s*(z-.067),.034,.23,.061,IRON)
-     if i==1:
-      bar(support,1.091,s*z,.048,.398,.062,IRON)
-      bar(support,.998+.02477*support-.01737*s*z,s*z,.092,.058,.149,STEEL)
-      beam(Vector3(support,1.479,s*1.028),Vector3(support,1.235,s*1.429),.027,IRON)
+   # Recessed thresholds sit inside the waist except at the cafe entry.
+   if s>0. or end>0.:
+    bar(end*3.302,1.562,s*1.094,.836,.047,.108,IRON)
+    bar(end*3.302,1.574,s*1.146,.84,.019,.016,BRONZE)
  for x in [-2.3,2.3]:
   disc(Vector3(x,1.397,0),.071,1.35,STEEL,PI*.5)
   bar(x,1.527,0,.209,.195,1.619,IRON)
@@ -383,6 +398,118 @@ func running_gear():
   for s in SIDES:
    bar(x,.98,s*.527,.178,.018,.254,IRON)
    disc(Vector3(x,.99,s*.612),.023,.022,STEEL,0.,8)
+
+func solid_box(at:Vector3,size:Vector3):
+ var m=BoxMesh.new()
+ m.size=size
+ var a=m.get_mesh_arrays()
+ var vertices:PackedVector3Array=a[Mesh.ARRAY_VERTEX]
+ for id in a[Mesh.ARRAY_INDEX]:solids.append(at+vertices[id])
+
+# The Gal photograph shows a closed leaf with a black side board and
+# three open treads. A shallow walking ramp follows the nosings for the
+# 31 cm player capsule. No body is added across the clear approach.
+func entrance():
+ for i in 3:
+  var y=1.471-.18*i
+  var z=-1.215-.284*i
+  bar(DOOR,y,z,.884,.051,.277,IRON)
+  bar(DOOR,y-.007,z-.139,.884,.033,.014,STEEL)
+  for j in 9:bar(DOOR,y+.027,z+(j-4)*.03,.857,.008,.009,STEEL)
+  for s in SIDES:
+   var x=DOOR+.365*s
+   var grade=.998+.02477*x-.01737*z
+   bar(x,(grade+y)*.5,z,.042,y-grade+.025,.053,IRON)
+   bar(x,grade,z,.099,.039,.096,STEEL)
+   disc(Vector3(x,y-.004,z-.154),.008,.012,BRONZE,PI*.5,8)
+ for s in SIDES:
+  var x=DOOR+.361*s
+  beam(Vector3(x,1.525,-1.058),Vector3(x,1.041,-1.829),.024,IRON)
+ var a=Vector3(DOOR-.441,.916,-2.085)
+ var b=Vector3(DOOR+.441,.916,-2.085)
+ var c=Vector3(DOOR+.441,1.555,-1.072)
+ var d=Vector3(DOOR-.441,1.555,-1.072)
+ solids.append_array(PackedVector3Array([a,b,d,d,b,c,a,d,Vector3(d.x,.91,d.z),b,c,Vector3(c.x,.91,c.z)]))
+ solid_box(Vector3(DOOR,2.56,-1.061),Vector3(.874,2.29,.109))
+ # Narrow chalkboard follows the left hand stringer. The top rail is
+ # pitched down towards the square. Small inlaid lines form a steaming cup.
+ var side=DOOR+.454
+ var end=-1.92
+ var start=-1.116
+ for i in 24:
+  var u=(i+.5)/24.
+  var top=2.527-.464*u
+  var pos=lerpf(start,end,u)
+  bar(side,(top+1.062)*.5,pos,.043,top-1.062,.034,Color(.037,.045,.053,.29))
+ for pos in [start,end]:
+  var y=2.532 if pos==start else 2.071
+  bar(side,(y+1.044)*.5,pos,.056,y-1.044,.037,IRON)
+ beam(Vector3(side,2.538,start),Vector3(side,2.071,end),.027,IRON)
+ solid_box(Vector3(side,1.608,-1.52),Vector3(.053,1.12,.804))
+ var chalk=Color(.73,.649,.466,.26)
+ for sign_x in SIDES:
+  var x=side+.025*sign_x
+  var cup=Vector3(x,1.832,-1.513)
+  for s in SIDES:
+   beam(cup+Vector3(0,0,s*.138),cup+Vector3(0,-.126,s*.083),.006,MARK)
+   beam(cup+Vector3(0,.044,s*.042),cup+Vector3(0,.111,s*.042+.021),.005,chalk)
+  bar(x,1.832,-1.513,.005,.009,.276,MARK)
+  bar(x,1.701,-1.513,.005,.009,.174,MARK)
+  bar(x,1.666,-1.513,.005,.008,.366,chalk)
+  for j in 3:
+   var y=1.528-j*.101
+   for k in 6:
+    var h=.007+.012*absf(sin(.7*j+2.25*k))
+    bar(x,y+h*.5,-1.74+.042*k,.004,h,.035,chalk)
+   bar(x,y,-1.318,.004,.009,.078,MARK)
+ # Short cast-iron bollards separate the carriage from the roadway.
+ for i in range(-3,4):
+  var x=i*1.93
+  var ground=.982+.02477*x-.01737*POST_Z
+  var p=Vector3(x,ground,POST_Z)
+  disc(p+Vector3.UP*.416,.038,.853,IRON)
+  disc(p+Vector3.UP*.018,.067,.046,IRON)
+  disc(p+Vector3.UP*.813,.045,.023,STEEL)
+  disc(p+Vector3.UP*.849,.042,.044,IRON)
+  disc(p+Vector3.UP*.874,.030,.011,STEEL)
+  solid_box(p+Vector3.UP*.43,Vector3(.081,.866,.081))
+
+# The survey groups the two flower boxes, benches and lamps in one
+# mesh and one triangle soup. Move precisely the west box on both.
+func shift_box(vertices:PackedVector3Array,to_car:Transform3D):
+ var moved=0
+ var delta=to_car.affine_inverse().basis.x*BOX_SHIFT
+ for i in vertices.size():
+  var p=to_car*vertices[i]
+  if absf(p.x+3.50)<.956 and absf(p.z+1.723)<.511 and p.y>.89 and p.y<2.1:
+   vertices[i]+=delta
+   moved+=1
+ return moved
+
+func arrange_square(world):
+ var to_car=FRAME.orthonormalized().affine_inverse()
+ furniture=world.get_node("City/Benches planters and lanterns")
+ furniture_before=furniture.mesh
+ furniture_after=ArrayMesh.new()
+ for id in furniture_before.get_surface_count():
+  var a=furniture_before.surface_get_arrays(id)
+  if id in [0,1,3,4,5]:
+   var vertices:PackedVector3Array=a[Mesh.ARRAY_VERTEX]
+   shift_box(vertices,to_car*furniture.global_transform)
+   a[Mesh.ARRAY_VERTEX]=vertices
+  furniture_after.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,a)
+  furniture_after.surface_set_material(id,furniture_before.surface_get_material(id))
+ barriers=world.get_node("City/Street furniture/CollisionShape3D")
+ collision_before=barriers.shape
+ var faces=collision_before.get_faces()
+ var transform=to_car*barriers.global_transform
+ var count=shift_box(faces,transform)
+ if count!=36:push_error("Unexpected planter collider point count: "+str(count))
+ faces.append_array(transform.affine_inverse()*solids)
+ collision_after=ConcavePolygonShape3D.new()
+ collision_after.backface_collision=collision_before.backface_collision
+ collision_after.set_faces(faces)
+ solids.clear()
 
 func lantern():
  # Recessed clerestory. Its light strip is above the snow on the eaves.

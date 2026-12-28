@@ -4,6 +4,7 @@ var cooldown=0.
 var shapes={}
 var materials={}
 var serial=0
+var linden
 func joint(sk,bone):
  var a=BoneAttachment3D.new()
  a.name="TW_"+bone
@@ -94,6 +95,7 @@ func trim_car(sk):
  piece(body,Vector3(0,.248,z+.002),Vector3(w*1.35,.025,.02),"#848988",false,true)
 
 func tick(city,dt,winter):
+ if linden and linden.winter!=winter:linden.season(winter)
  cooldown-=dt
  if cooldown>0.:return
  cooldown=.38
@@ -128,7 +130,8 @@ func crown(tree):
  if tree.name=="Linden 9228493124":
   var source=tree.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
   if source.size()==696:
-   PlazaLinden.new().build(tree,source)
+   linden=PlazaLinden.new()
+   linden.build(tree,source)
    return
  var bbox=tree.get_aabb()
  var st=SurfaceTool.new()
@@ -176,6 +179,13 @@ class PlazaLinden:
  var st:SurfaceTool
  var count=0
  var noise=FastNoiseLite.new()
+ var mat=StandardMaterial3D.new()
+ var layers=[]
+ var winter=false
+
+ func season(cold):
+  winter=cold
+  mat.albedo_texture=layers[1 if cold else 0]
 
  func build(tree,verts):
   rng.seed=9228493124
@@ -189,32 +199,39 @@ class PlazaLinden:
   begin()
   var trunk=[]
   for k in 10:trunk.append(origin.lerp(top,k/9.))
-  stem(trunk,.133,.079,12,Color.WHITE)
+  stem(trunk,.119,.078,12,Color("#705441"))
   for limb in 13:
    var idx=72+limb*48
    var start=centre(verts,idx,8)
    var end=centre(verts,idx+1,8)
-   var path=curve(start,end,10,.153)
+   var path=curve(start,end,10,rng.randf_range(.15,.256))
+   # The two lower forks of each trimmed leader fan outward before
+   # turning upwards again. Retain the measured leaf attachment points.
+   var out=Vector3(end.x-start.x,0,end.z-start.z).normalized()
+   var bend=rng.randf_range(.07,.31)
+   for k in range(1,10):
+    path[k]+=(out-Vector3.UP*.43)*sin(PI*k/10.)*bend
    branches.append(path)
-   stem(path,rng.randf_range(.048,.068),.012,8,Color.WHITE)
+   stem(path,rng.randf_range(.045,.065),.011,9,Color("#765842"))
   # A separate mesh resource keeps neighbouring trees and the collider
   # unchanged. The large limbs remain visible beyond the twig cull range.
   var source=tree.mesh
   var main=st.commit()
-  main.surface_set_material(0,source.surface_get_material(0))
+  mat.resource_name="bark"
+  main.surface_set_material(0,mat)
   for i in range(1,source.get_surface_count()):
    main.add_surface_from_arrays(source.surface_get_primitive_type(i),source.surface_get_arrays(i))
    main.surface_set_material(i,source.surface_get_material(i))
   tree.mesh=main
   begin()
   bark(origin,top)
-  well(origin,tree.global_transform)
   for path in branches:offshoots(path,origin)
-  var mat=StandardMaterial3D.new()
+  well(origin,tree.global_transform)
   mat.vertex_color_use_as_albedo=true
   mat.vertex_color_is_srgb=true
-  mat.albedo_texture=fissures()
-  mat.texture_filter=BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+  fissures()
+  season(false)
+  mat.texture_filter=BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
   mat.roughness=.87
   mat.cull_mode=BaseMaterial3D.CULL_DISABLED
   st.set_material(mat)
@@ -224,6 +241,7 @@ class PlazaLinden:
   detail.visibility_range_end=57.
   detail.visibility_range_end_margin=4.
   tree.add_child(detail)
+  st=null
 
  func begin():
   count=0
@@ -235,7 +253,7 @@ class PlazaLinden:
   for i in sides:p+=v[start+i*4]
   return p/sides
 
- func vertex(p,n,c,uv=Vector2(.5,.976)):
+ func vertex(p,n,c,uv):
   st.set_normal(n)
   st.set_color(c)
   st.set_uv(uv)
@@ -267,15 +285,15 @@ class PlazaLinden:
    var t=float(i)/(path.size()-1)
    var r=lerpf(r1,r0,pow(1.-t,.87))
    var ring=count
-   for k in sides:
+   for k in range(sides+1):
     var angle=TAU*k/sides
     var radial=up*cos(angle)+v*sin(angle)
-    vertex(path[i]+radial*r,radial,tone)
+    var shade=tone.lerp(Color("#947761"),.08+.07*radial.y)
+    vertex(path[i]+radial*r,radial,shade,Vector2(.03+.89*k/sides,.029+t*.812))
    if i>0:
     for k in sides:
      var a=ring+k
-     var b=ring+(k+1)%sides
-     quad(a-sides,a,b,b-sides)
+     quad(a-sides-1,a,a+1,a-sides)
 
  func offshoots(path,base):
   var outward=path[-1]-base
@@ -285,20 +303,20 @@ class PlazaLinden:
   var sign_side=1. if rng.randf()>.5 else -1.
   # Stagger the fork heights and alternate the leading side. Lower shoots
   # grow outward while the ends of the leaders curve up towards the light.
-  for j in [3,5,6,8,9,10]:
+  for j in [rng.randi_range(2,3),4,rng.randi_range(5,6),rng.randi_range(7,8),9,10]:
    var start=path[j]
    var along=(start-path[j-1]).normalized()
-   var reach=rng.randf_range(.57,1.08)
-   var aim=along*.5+outward*rng.randf_range(.13,.74)+side*sign_side*rng.randf_range(.38,.93)
-   aim.y+=rng.randf_range(-.27,.45)
+   var reach=rng.randf_range(.54,1.16)
+   var aim=along*.38+outward*rng.randf_range(.21,.94)+side*sign_side*rng.randf_range(.29,1.08)
+   aim.y+=rng.randf_range(-.41,.4)
    if j==10:aim=along*.77+Vector3.UP*.43+side*sign_side*.29
    sign_side*=-1.
    var end=start+aim.normalized()*reach
    end.y=minf(end.y,base.y+5.25+rng.randf_range(-.08,.27))
    var branch=curve(start,end,6,.121)
-   var wood=Color("#604736").lerp(Color("#372c26"),rng.randf())
+   var wood=Color("#77604a").lerp(Color("#4b3b32"),rng.randf())
    stem(branch,rng.randf_range(.015,.024),.005,5,wood)
-   for k in [3,5,6]:
+   for k in [rng.randi_range(2,3),rng.randi_range(4,5),6]:
     var root=branch[k]
     var line=(root-branch[k-1]).normalized()
     var offset=Vector3(rng.randf_range(-.84,.84),rng.randf_range(.04,.89),rng.randf_range(-.76,.76))
@@ -311,68 +329,159 @@ class PlazaLinden:
      stem(curve(shoot[t],bud,2,.029),.0044,.0016,3,wood)
 
  func bark(origin,top):
-  # Long, irregular buttresses blend from the roots into the shaft.
-  var sides=44
-  for j in 28:
-   var t=j/27.
+  # One continuous skin from the buried root tips to the crown. Each ridge
+  # dies away along its own curve, without cylinders crossing the trunk.
+  var sides=72
+  var lobes=[Vector4(.08,.247,.245,.37),Vector4(.82,.142,.118,.24),
+   Vector4(2.07,.229,.251,-.45),Vector4(3.12,.294,.188,.31),
+   Vector4(3.65,.147,.155,.75),Vector4(4.62,.172,.182,-.46),
+   Vector4(5.43,.272,.187,-.29)]
+  var rings=[]
+  var levels=[-.034,.0,.035,.063,.083,.101,.126,.159,.199,.241,.291,.357,.439,.534]
+  for j in 25:levels.append(lerpf(.62,top.y-origin.y,j/24.))
+  for h in levels:
+   var row=PackedVector3Array()
+   var t=h/(top.y-origin.y)
    var centreline=origin.lerp(top,t)
-   var ring=count
-   for k in range(sides+1):
+   for k in sides:
     var a=TAU*k/sides
     var radial=Vector3(cos(a),0,sin(a))
-    var ridge=.5+.5*cos(a*8.+.67*sin(a*3.)+t*5.)
-    var flute=noise.get_noise_2d(cos(a)*9.+t,sin(a)*9.+t*.67)
-    var flare=(.061+.117*ridge)*exp(-14.*t)
-    var r=lerpf(.16,.104,t)+flare+.012*flute+.009*ridge
-    var p=centreline+radial*r
-    var normal=(radial+Vector3.UP*flare*4.+Vector3(-radial.z,0,radial.x)*flute*.37).normalized()
-    var tint=Color("#49382c").lerp(Color("#9c8060"),clampf(.36+.46*flute+.18*ridge,0.,1.))
-    vertex(p,normal,tint,Vector2(k/float(sides),.86*t))
+    var flute=noise.get_noise_2d(cos(a)*8.6+t,sin(a)*8.6+t*.67)
+    var r=lerpf(.16,.103,t)+.015*flute+.061*exp(-7.*maxf(0.,h))
+    for lobe in lobes:
+     var offset=a-lobe.x-lobe.w*exp(-8.*maxf(0.,h))
+     var width=lobe.z+maxf(0.,h)*.59
+     var crest=exp(-(1.-cos(offset))/(width*width))
+     r+=crest*lobe.y*exp(-maxf(0.,h)*(9.+lobe.w*2.9))
+    row.append(centreline+radial*r)
+   rings.append(row)
+  for j in rings.size():
+   var ring=count
+   for k in range(sides+1):
+    var i=k%sides
+    var p=rings[j][i]
+    var u=rings[j][(i+1)%sides]-rings[j][(i+sides-1)%sides]
+    var v=rings[mini(j+1,rings.size()-1)][i]-rings[maxi(0,j-1)][i]
+    var n=v.cross(u).normalized()
+    var tone=clampf(.47+.38*noise.get_noise_3d(p.x*48.,p.y*.89,p.z*48.),0.,1.)
+    var shade=Color("#573f2e").lerp(Color("#9c8060"),tone)
+    shade=shade.darkened(.19*(1.-smoothstep(.0,.17,levels[j])))
+    vertex(p,n,shade,Vector2(k/float(sides),.027+.809*levels[j]/levels[-1]))
    if j>0:
     for k in sides:
      var x=ring+k
      quad(x-sides-1,x-sides,x+1,x)
-  for k in 8:
-   var a=k*TAU/8.+rng.randf_range(-.16,.16)
+
+ func broadleaf(root,dir,span,w,tone,snow):
+  # Two planes meet along a raised central vein.
+  var cross_axis=dir.cross(Vector3.UP).normalized()*w
+  var end=root+dir*span
+  var centre=root.lerp(end,.53)
+  var ridge=centre+Vector3.UP*w*.25
+  var first=count
+  var row=.942 if snow else .41
+  for s in [-1.,1.]:
+   var side=centre+cross_axis*s
+   var normal=(Vector3.UP+.43*cross_axis.normalized()*s-dir*.21).normalized()
+   vertex(root,normal,tone.darkened(.27),Vector2(.23,row-.022))
+   vertex(side,normal,tone,Vector2(.37,row))
+   vertex(end,normal,tone.lightened(.11),Vector2(.23,row+.022))
+   vertex(ridge,normal,tone.lightened(.04),Vector2(.26,row))
+   quad(first,first+1,first+2,first+3)
+   first+=4
+
+ func shrub(centre,height):
+  var leaf=Color("#293d2d").lerp(Color("#607043"),rng.randf())
+  for i in 11:
+   var a=rng.randf_range(0.,TAU)
    var ray=Vector3(cos(a),0,sin(a))
-   var root=origin+ray*rng.randf_range(.32,.54)+Vector3.UP*.038
-   stem([origin+ray*.113+Vector3.UP*.39,origin+ray*.18+Vector3.UP*.18,root],.081,.017,7,Color("#4b392e"))
+   var h=height*rng.randf_range(.43,1.05)
+   var tip=centre+Vector3.UP*h+ray*rng.randf_range(.022,.116)
+   var mid=centre.lerp(tip,.5)+ray*.019
+   stem([centre,mid,tip],.006,.0028,4,Color("#70513a"))
+   for k in 6:
+    var origin=mid.lerp(tip,k/5.)
+    var angle=a+2.39*k
+    var d=Vector3(cos(angle),rng.randf_range(-.21,.83),sin(angle)).normalized()
+    var frost=k>=4 and i%3!=0
+    var tint=Color.WHITE if frost else leaf
+    broadleaf(origin,d,rng.randf_range(.044,.094),rng.randf_range(.014,.028),tint,frost)
+
+ func rim_point(origin,parent,a,r,h):
+  var pos=origin+Vector3(cos(a),0,sin(a))*r
+  var world=parent*pos
+  var slope=(.014596*world.x-.026497*world.z+.085-world.y)/1.19
+  return pos+Vector3.UP*(slope+h)
+
+ func contour(a):
+  return .607+.081*cos(a*3.+.24)+.019*sin(a*5.)+.013*cos(a*7.)
 
  func well(origin,parent):
-  # Set a low brick border into the sloped paving. The existing surface
-  # provides winter cover in the open centre and remains walkable.
-  var blocks=43
+  # A lobed border of narrow fired-clay blocks follows the grade. The
+  # joints are recessed and the shoulders return into the planting bed.
+  var blocks=48
   for i in blocks:
-   var theta=TAU*i/blocks
-   var radius=.63+.033*cos(theta*3.)+.014*sin(theta*5.)
-   var pos=origin+Vector3(cos(theta),0,sin(theta))*radius
-   var world=parent*pos
-   var slope=(.014596*world.x-.026497*world.z+.085-world.y)/1.19
-   var h=.156+rng.randf_range(-.009,.008)
-   var brick=BoxMesh.new()
-   brick.size=Vector3(.093,h,TAU*radius/blocks-.004)
-   var rot=Basis(Vector3.UP,-theta)
-   var arrays=brick.get_mesh_arrays()
+   var a=TAU*i/blocks
+   var b=TAU*(i+1)/blocks
+   var outward=Vector3(cos(a),0,sin(a))
+   var h=.118+rng.randf_range(-.009,.008)
+   var col=Color("#805140").lerp(Color("#ac7a60"),rng.randf())
+   # Short masonry cap sloping inward and set on a darker keyed base.
    var first=count
-   var tint=Color("#875445").lerp(Color("#ad7962"),rng.randf())
-   for j in arrays[Mesh.ARRAY_VERTEX].size():
-    var point=rot*arrays[Mesh.ARRAY_VERTEX][j]
-    var n=rot*arrays[Mesh.ARRAY_NORMAL][j]
-    var col=tint.darkened(.13 if n.y<.2 else .0)
-    vertex(pos+point+Vector3.UP*(slope+.033),n,col,Vector2(.05+.9*arrays[Mesh.ARRAY_TEX_UV][j].x,.7*arrays[Mesh.ARRAY_TEX_UV][j].y))
-   for j in arrays[Mesh.ARRAY_INDEX]:st.add_index(first+j)
+   var shape=[Vector2(-.094,-.054),Vector2(-.094,h-.017),
+    Vector2(-.083,h-.004),Vector2(-.017,h),Vector2(-.005,h-.011),Vector2(-.005,-.054)]
+   for theta in [a+.002,b-.002]:
+    for k in shape.size():
+     var point=rim_point(origin,parent,theta,contour(theta)+shape[k].x,shape[k].y)
+     var normal=[-outward,-outward,Vector3.UP,Vector3.UP,outward,outward][k]
+     var tint=col.darkened(.2 if k in [0,5] else .02)
+     vertex(point,normal,tint,Vector2(.13+float(k)*.133,.15 if theta<a+.01 else .69))
+   for k in 5:quad(first+k,first+k+1,first+k+7,first+k+6)
+   # Independent UVs on the end faces prevent zero-area texture gradients.
+   for theta in [a+.002,b-.002]:
+    var index=count
+    var side=outward.cross(Vector3.UP)
+    for k in 6:
+     var q=shape[k]
+     var pos=rim_point(origin,parent,theta,contour(theta)+q.x,q.y)
+     vertex(pos,side,col.darkened(.32),Vector2(.52+q.x*3.,.31+q.y*2.1))
+    for k in range(1,5):
+     for j in [index,index+k,index+k+1]:st.add_index(j)
+   var first_soil=count
+   var tone=Color("#44342a").lerp(Color("#66523e"),rng.randf())
+   for r in [.13,.27,.39,.54,.67,.82,1.]:
+    for theta in [a,b]:
+     var distance=(contour(theta)-.07)*r
+     var soil_height=.075+.013*noise.get_noise_2d(cos(theta)*r*7.,sin(theta)*r*7.)
+     var q=rim_point(origin,parent,theta,distance,soil_height)
+     var uv=Vector2(.5+q.x*.65,.425+q.z*.56)
+     vertex(q,Vector3.UP,tone,uv)
+   for k in range(first_soil,first_soil+12,2):quad(k,k+1,k+3,k+2)
+  # Loose clusters, rather than a continuous hedge, leave some roots visible.
+  for row in [[.17,.303],[.6,.198],[1.77,.22],[2.12,.169],[2.52,.243],
+     [3.52,.174],[4.05,.26],[4.47,.178],[5.49,.24],[5.91,.307]]:
+   var theta=row[0]
+   var start=rim_point(origin,parent,theta,contour(theta)-rng.randf_range(.156,.235),.045)
+   shrub(start,row[1])
 
  func fissures():
   var image=Image.create(256,256,false,Image.FORMAT_RGB8)
-  image.fill(Color.WHITE)
   for y in 224:
    for x in 256:
     var warp=noise.get_noise_2d(x*.059,y*.043)*1.6
     var channel=noise.get_noise_2d(x*.18+warp,y*.051)
-    var g=clampf(.847+.26*channel-.22*exp(-absf(channel)*17.)+.1*noise.get_noise_2d(x,y),.51,.99)
+    var g=clampf(.876+.21*channel-.158*exp(-absf(channel)*17.)+.1*noise.get_noise_2d(x,y),.51,.99)
     image.set_pixel(x,y,Color(g,g,g))
-  image.generate_mipmaps()
-  return ImageTexture.create_from_image(image)
+  # Only the upward-facing leaves on the shrubs sample the bottom strip.
+  # Both states use the same geometry, material and visibility distance.
+  for cold in [false,true]:
+   for y in range(224,256):
+    for x in 256:
+     var tint=Color("#dce7f1") if cold else Color("#4c5c37")
+     image.set_pixel(x,y,tint.darkened(.065+.059*noise.get_noise_2d(x*.25,y*.5)))
+   image.generate_mipmaps()
+   layers.append(ImageTexture.create_from_image(image))
+   image.clear_mipmaps()
 
 # Shared soft contact under actors. Follows the root, never the rotating wheel.
 var shade_mesh

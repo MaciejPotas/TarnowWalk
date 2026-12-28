@@ -13,6 +13,7 @@ const BRICK=Color(.239,.222,.202)
 const TEAL=Color(.088,.168,.17)
 var hotel:MeshInstance3D
 var saved:Material
+var side_saved:Material
 var old_shell:ArrayMesh
 var open_shell:ArrayMesh
 var masked:StandardMaterial3D
@@ -141,7 +142,7 @@ func open_bays():
 func setup(world):
  if detail:return
  hotel=world.get_node("Walowa/Retained hotel wings")
- if hotel.mesh.surface_get_material(20).resource_name!="hotel_ground":
+ if hotel.mesh.surface_get_material(20).resource_name!="hotel_ground" or hotel.mesh.surface_get_material(21).resource_name!="hotel_side":
   push_error("Unexpected W1 frontage, preserving original")
   return
  if not open_bays():
@@ -189,6 +190,7 @@ func setup(world):
   rect(row[0],row[1],5.113,5.211,-.157,OAK)
   rect(row[0],row[1],2.239,2.504,-.152,TEAL)
 
+ return_wall()
  var signs=[[19.62,6.31,2.249,.664,Vector4(1632,54,1861,135)],
             [17.783,5.787,1.189,.859,Vector4(1413,118,1516,194)],
             [11.788,6.443,1.525,.683,Vector4(915,26,1041,92)],
@@ -215,9 +217,98 @@ func enable(active:bool):
  var original=hotel.get_surface_override_material(20)
  if active and original!=masked:
   saved=original
+  side_saved=hotel.get_surface_override_material(21)
   hotel.mesh=open_shell
   hotel.set_surface_override_material(20,masked)
+  hotel.set_surface_override_material(21,masked)
  elif not active and original==masked:
   hotel.mesh=old_shell
   hotel.set_surface_override_material(20,saved)
+  hotel.set_surface_override_material(21,side_saved)
  detail.visible=active
+
+# Side return on Plac Sobieskiego. Use the narrow arched lights in the
+# source photograph as survey marks. Its two foreground lamps and cast
+# shadow do not belong on the plaster. Local -X runs towards the square.
+func arcade(x:float,sill:float,spring:float,r:float,lower:bool):
+ var edge=Color(.70,.74,.72)
+ var plaster=Color(.56,.64,.65)
+ var pane=Color(.105,.156,.198) if lower else Color(.18,.245,.31)
+ var h=spring-sill
+ tile(-x,sill+h*.5,2.*r,h,.002,.013,.003,pane)
+ for k in 16:
+  var a=k*PI/16.
+  var b=(k+1)*PI/16.
+  var p=Vector3(-x+r*cos(a),spring+r*sin(a),.013)
+  var q=Vector3(-x+r*cos(b),spring+r*sin(b),.013)
+  var u=Vector3(-x+r*cos(a),spring,.013)
+  var v=Vector3(-x+r*cos(b),spring,.013)
+  quad(p,q,v,u,pane)
+  var offset=Vector3(0,0,.149)
+  var s=p+Vector3(cos(a),sin(a),0)*.077
+  var t=q+Vector3(cos(b),sin(b),0)*.077
+  quad(q,p,p+offset,q+offset,plaster*.5)
+  quad(p+offset,s+offset,t+offset,q+offset,edge)
+  quad(s+offset,s,t,t+offset,plaster)
+  if lower:
+   var hood=Vector3(0,.35,.193)
+   quad(p+hood,s+hood,t+hood,q+hood,edge*.94)
+   quad(p,p+hood,q+hood,q,plaster*.79)
+ for d in [-1,1]:
+  tile(-x+d*(r+.048),sill+h*.5,.096,h,.001,.162,.01,edge)
+  tile(-x+d*(r-.019),sill+h*.5,.039,h,.008,.044,.006,OAK)
+  if lower:tile(-x+d*(r+.066),spring,.205,.117,.077,.222,.019,edge)
+ tile(-x,sill+h*.52,2*r,.057,.007,.046,.006,OAK)
+ tile(-x,spring-.012,2*r,.054,.007,.046,.004,OAK)
+ tile(-x,sill-.067,2*r+.39,.119,.001,.266,.017,edge)
+ tile(-x,sill-.169,2*r+.30,.088,.001,.159,.011,plaster)
+ if lower:
+  for i in 3:tile(-x,spring+r+.093*i,.146+.045*i,.107,.081,.235,.011,edge)
+
+func return_wall():
+ var blue=Color(.41,.545,.56)
+ basis=Transform3D(Basis(Vector3(-.05378,0,-.99855),Vector3.UP,Vector3(-.99855,0,.05378)),Vector3(24.85,0,-34.326))
+ # Thick plinth, coursed render, pilasters, cast-iron downpipe.
+ for i in 15:
+  var y=1.043+.398*i
+  tile(-2.141,y+.199,4.282,.398,-.018,.086,.009,BRICK*.86 if i<3 else blue*(.971+.024*cos(i*4.)))
+ for x in [.161,4.108]:
+  tile(-x,4.64,.314,4.745,.012,.159,.017,TRIM)
+  for off in [-.084,.084]:
+   tile(-x+off,4.63,.036,4.32,.132,.18,.008,PLASTER)
+  tile(-x,2.238,.377,.254,.006,.219,.023,TRIM)
+  tile(-x,6.805,.398,.232,.021,.229,.016,TRIM)
+ for row in [[2.28,.116,.147],[6.88,.124,.189],[7.065,.219,.235],[11.643,.12,.143],[15.918,.15,.166],[16.117,.235,.211],[17.013,.167,.219],[17.237,.215,.263],[17.441,.183,.327]]:
+  tile(-2.14,row[0],4.288,row[1],-.029,row[2],.017,TRIM)
+ for i in 19:tile(-.122-i*.222,16.889,.125,.211,.024,.18,.012,PLASTER)
+ tile(-3.963,9.066,.093,15.775,.12,.276,.021,IRON)
+ for i in 9:tile(-3.963,1.64+i*1.83,.133,.066,.094,.291,.009,TEAL)
+ for x in [.807,2.025,3.319]:arcade(x,12.531,14.938,.168,false)
+ arcade(3.319,7.69,10.17,.179,true)
+ # The small link house between the shop and hotel has a pitched
+ # return. Close the exposed roof seam with a proper end wall.
+ basis=Transform3D(Basis(Vector3(.0641,0,.99794),Vector3.UP,Vector3(-.99794,0,.0641)),Vector3(22.075,0,-34.168))
+ var cream=Color(.748,.712,.654)
+ tile(-1.26,10.944,2.535,10.98,-.024,.035,.012,cream)
+ for row in [[5.493,.158,.155],[5.714,.162,.096],[11.923,.126,.091],[16.228,.243,.137],[16.426,.179,.209]]:
+  tile(-1.259,row[0],2.543,row[1],-.028,row[2],.016,cream*1.11)
+ for x in [.155,2.385]:
+  tile(-x,10.952,.231,10.283,.017,.089,.009,cream*1.042)
+ basis=Transform3D(Basis(Vector3(-.99839,0,.05661),Vector3.UP,Vector3(.05661,0,.99839)),Vector3(22.075,0,-34.168))
+ tile(-.977,10.944,1.966,10.98,-.055,.042,.012,cream)
+ # Return the two jambs to the measured inset bronze door.
+ for i in 12:
+  var y=1.174+.354*i
+  for edge in [[-.362,.719],[-1.737,.41]]:
+   tile(edge[0],y+.177,edge[1],.354,-.046,.043,.007,cream*.67 if i<3 else cream)
+ tile(-1.126,4.913,.834,1.13,-.055,.049,.008,cream)
+ for x in [.68,1.576]:
+  tile(-x,2.883,.102,2.982,.007,.097,.012,cream*1.08)
+ tile(-1.13,4.422,1.135,.121,.001,.169,.017,TRIM)
+ tile(-1.13,4.563,1.228,.112,.014,.219,.013,cream)
+ tile(-1.13,4.746,.258,.28,.033,.125,.023,cream*.77)
+ for row in [[5.493,.158,.155],[5.714,.162,.096],[11.923,.126,.091],[16.228,.243,.137],[16.426,.179,.209]]:
+  tile(-.976,row[0],1.979,row[1],-.043,row[2],.016,cream*1.11)
+ for x in [.155,1.813]:
+  tile(-x,10.952,.231,10.283,.017,.089,.009,cream*1.042)
+ basis=HOTEL

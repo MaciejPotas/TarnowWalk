@@ -70,6 +70,18 @@ func run():
  var corner=detail.corner
  check(corner.details.is_visible_in_tree() and corner.caps.is_visible_in_tree(),"Batorego facade and ledge snow")
  check(not corner.faces.is_empty() and corner.faces.all(func(row):return corner.source.get_active_material(row[0])==row[2] and row[2].shader.get_shader_uniform_list().size()>0),"Batorego materials bound")
+ var rims=a.plaza.ledges.rims
+ var cc=detail.coach.detail.global_transform.affine_inverse()
+ var moved=cc*rims.global_transform
+ var lip=moved*rims.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+ var limits=AABB(lip[0],Vector3.ZERO)
+ for point in lip:limits=limits.expand(point)
+ check(rims.is_visible_in_tree() and absf(limits.get_center().x+1.70)<.02 and limits.position.x> -2.63,"West rim follows the moved planter and clears the stair")
+ var fixed_snow=cc*a.plaza.ledges.caps.global_transform*a.plaza.ledges.caps.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+ var ghost=false
+ for point in fixed_snow:
+  if absf(point.x+3.5)<.95 and absf(point.z+1.723)<.55 and absf(point.y-1.6)<.15:ghost=true
+ check(not ghost,"No stationary snow trapped over entrance")
  var front=detail.shop
  var reflected=a.window_mat.get_shader_parameter("square_view")
  check(reflected and reflected.get_size()==Vector2(2048,1024),"Baked skyline and tram texture bound")
@@ -78,11 +90,14 @@ func run():
  for id in [428,429,432]:
   check((front.hotel.global_transform*skin[id]).y>6.97,"W1 wall clears occupied shop bay")
  check(front.detail.visible and front.detail.mesh.get_surface_count()==2,"W1 stone and signage batches")
+ check(front.hotel.get_active_material(21)==front.masked,"W1 side has no photographed lamps")
  check(front.hotel.get_active_material(20)==front.masked,"W1 photo replaced with geometry")
  check(detail.seats.detail.is_visible_in_tree() and detail.seats.snow.is_visible_in_tree(),"Bench frames with snow")
  var saved=detail.fields.duplicate()
  press(a,KEY_F9)
  check(is_equal_approx(a.sun.shadow_opacity,a.day_shadow_strength),"Restore directional shadow when leaving the detail profile")
+ check(rims.position==Vector3.ZERO,"Restore snow and planter together")
+ check(front.hotel.get_surface_override_material(21)==front.side_saved,"F9 restores W1 side")
  check(front.hotel.mesh==front.old_shell and front.hotel.get_surface_override_material(20)==front.saved and not front.detail.visible,"F9 restores W1")
  check(not corner.details.is_visible_in_tree() and corner.faces.all(func(row):return corner.source.get_surface_override_material(row[0])==row[1]),"Restore Batorego surface overrides")
  check(not detail.seats.detail.is_visible_in_tree() and not detail.seats.snow.is_visible_in_tree(),"F9 hides extra bench details")
@@ -90,6 +105,7 @@ func run():
  check(detail.coach.surfaces.all(func(s):return detail.coach.tram.get_active_material(s[0])!=s[2]),"Restored coach materials")
  check(a.plaza.enabled and a.quick_dusk and not a.window_mat.get_shader_parameter("winter_glass"),"Previous profile retains twilight")
  press(a,KEY_F9)
+ check(rims.position.length()>1.79,"Reopening the detailed profile restores snow alignment")
  check(front.detail.visible and front.hotel.get_active_material(20)==front.masked,"F9 reopens W1")
  check(detail.enabled and detail.fields==saved and detail.banks.details.visible,"F9 restores details without allocation")
  var before=walker.global_position

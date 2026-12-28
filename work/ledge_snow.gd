@@ -8,6 +8,7 @@ var along:Vector3
 var outward:Vector3
 var surface:SurfaceTool
 var count:=0
+var rims:MeshInstance3D
 
 func setup(world):
  if is_instance_valid(caps):return
@@ -46,7 +47,7 @@ func setup(world):
   ridge(-4.25,4.25,4.027,.179,.088)
   facade(coach+across*.58*side,across*side)
   ridge(-3.39,3.39,4.277,.138,.101)
-  for centre in [-3.5,3.5]:
+  for centre in [3.5]:
    facade(coach+axis*centre+across*(-1.723+.37*side),across*side)
    ridge(-.894,.894,1.602,.073,.046)
    facade(coach+axis*(centre+.823*side)-across*1.723,axis*side)
@@ -59,9 +60,27 @@ func setup(world):
  caps=MeshInstance3D.new()
  caps.name="TW_Sobieski_LedgeSnow"
  caps.mesh=surface.commit()
+ # Keep only the movable planter's snow on its own transform.
+ # The other planter, tram roof and all facade courses stay in caps.
+ surface=SurfaceTool.new()
+ surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+ surface.set_material(snow)
+ count=0
+ for side in [-1.,1.]:
+  facade(coach-axis*3.5+across*(-1.723+.37*side),across*side)
+  ridge(-.894,.894,1.602,.073,.046)
+  facade(coach+axis*(-3.5+.823*side)-across*1.723,axis*side)
+  ridge(-.406,.406,1.602,.075,.039)
+ rims=MeshInstance3D.new()
+ rims.name="TW_WestPlanterRim"
+ rims.mesh=surface.commit()
+ caps.add_child(rims)
  surface=null
  caps.hide()
  world.get_node("K63").add_child(caps)
+
+func align_planter(moved:bool):
+ if rims:rims.position=Vector3(.89879,0,-.43837)*1.80 if moved else Vector3.ZERO
 
 func enable(active:bool):
  if is_instance_valid(caps):caps.visible=active

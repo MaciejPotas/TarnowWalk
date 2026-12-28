@@ -126,14 +126,16 @@ void fragment(){
             float rim=textureGrad(old_tracks,map_uv+vec2(.0016,.0023),map_dx,map_dy).r;
             bank=.62*max(0.,rim-imprint)*plaza;
             // Box centers measured in the two soil meshes, not in camera space.
-            vec2 box=abs(vec2(abs(q.x)-3.5,q.y+1.723)) - vec2(.893,.423);
+            float west=relief_pass?-1.70:-3.5;
+            vec2 box=vec2(min(abs(q.x-west),abs(q.x-3.5)),abs(q.y+1.723))-vec2(.893,.423);
             float planter=length(max(box,vec2(0.)));
             float car=length(max(abs(q)-vec2(4.49,.96),vec2(0.)));
             contact=plaza*max(.60*(1.-smoothstep(0.,.39,planter)),.72*(1.-smoothstep(0.,1.16,car)));
             float edge_noise=.29*(ridge-.5)+.52*(broad-.5)+.11*crust;
             float width=mix(2.42,1.65,smoothstep(3.65,5.67,abs(q.x)));
             if(relief_pass){width-=.31*(1.-smoothstep(1.31,2.88,abs(q.x)));}
-            float border=q.y+width+edge_noise;
+            float swept=relief_pass?1.-smoothstep(.55,.91,abs(q.x+3.302)):0.;
+            float border=q.y+width+edge_noise+.61*swept;
             float cap=1.-smoothstep(.055,.60,planter+edge_noise*.38);
             float fringe=1.-smoothstep(-.25,.04,abs(border)-.22);
             bank+=plaza*max(fringe*.85,cap);
@@ -157,7 +159,7 @@ void fragment(){
             spread=mix(spread,snow,plaza);
             relief+=1.38*bank-1.8*compression+.34*crust;
             // Diffuse penumbra cast away from the lamps by the two planters.
-            vec2 behind=abs(vec2(abs(q.x-.18)-3.5,q.y+1.99))-vec2(.87,.41);
+            vec2 behind=vec2(min(abs(q.x-.18-west),abs(q.x-.18-3.5)),abs(q.y+1.99))-vec2(.87,.41);
             float shade=1.-smoothstep(.0,.50,length(max(behind,vec2(0.))));
             contact=max(contact,.38*plaza*shade);
             if(walkway){spread=1.;}
@@ -279,11 +281,11 @@ void fragment(){
             // grading into churned snow just outside the timber footings.
             float base=length(max(abs(q)-vec2(4.62,1.04),vec2(0.)));
             float timber=length(max(abs(q)-vec2(4.70,.731),vec2(0.)));
-            vec2 stair=abs(vec2(abs(q.x)-3.302,q.y-1.325))-vec2(.405,.211);
-            float step_shade=1.-smoothstep(.0,.37,length(max(stair,vec2(.0))));
+            float bollard=length(vec2(mod(q.x+.965,1.93)-.965,q.y-2.24));
+            float post_shade=(1.-smoothstep(.035,.22,bollard))*(1.-smoothstep(6.,6.38,abs(q.x)));
             float track_shade=1.-smoothstep(.0,.33,timber);
             float apron_shade=1.-smoothstep(.0,.75,base);
-            float under=tail*max(step_shade,max(apron_shade,track_shade));
+            float under=tail*max(post_shade*.61,max(apron_shade,track_shade));
             ALBEDO=mix(ALBEDO,vec3(.31,.33,.365)*(1.+crust*.38),under);
             ROUGHNESS=mix(ROUGHNESS,.76,under);
             SPECULAR*=1.-under;

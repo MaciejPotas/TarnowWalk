@@ -11,7 +11,7 @@ def build(src,out):
  b,e,items=read_index(src)
  old=items.copy()
  del items['citylife/atmosphere.gd.remap']
- new={'citylife/atmosphere.gd':(ROOT/'atmosphere.gd').read_bytes(),'override.cfg':b'[application]\nconfig/version="6.5.3-WIP63v-Photo01"\n'}
+ new={'citylife/atmosphere.gd':(ROOT/'atmosphere.gd').read_bytes(),'override.cfg':b'[application]\nconfig/version="6.5.3-WIP63w-Photo01"\n'}
  for key in ["snow","flakes","interior","carpaint","mist","sobieski_stone","facade","coach","glazing","residential","wet"]:new["citylife/"+key+".gdshader"]=(ROOT/(key+".gdshader")).read_bytes()
  # The close-up snow materials receive real shadows on the square.
  new["citylife/snow_local.gdshader"]=new["citylife/snow.gdshader"].replace(b", shadows_disabled",b"")

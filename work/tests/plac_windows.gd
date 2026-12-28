@@ -28,17 +28,24 @@ func run():
  var rooms=mat.get_shader_parameter("rooms").get_image()
  if rooms.is_compressed():rooms.decompress()
  var panes={}
+ var ground={}
  for node in a.window_nodes[0].find_children("*","MeshInstance3D",true,false):
   var data=node.mesh.surface_get_arrays(0)
   var vertices=node.global_transform*data[Mesh.ARRAY_VERTEX]
   for j in vertices.size():
    var key=Vector2i(data[Mesh.ARRAY_TEX_UV2][j]*256)
+   if (key.y==4 and key.x>=241 and key.x<=250) or (key.y==5 and key.x>=96 and key.x<=101):
+    if not ground.has(key):ground[key]=[]
+    ground[key].append(vertices[j].y)
+    check("DB25" in node.name,"Ground window belongs to Batorego "+str(key))
    var palace=key.y==1 and key.x>=33 and key.x<=61
    var targowa=key.y==3 and ((key.x>=89 and key.x<=100) or (key.x>=187 and key.x<=191))
    if not (palace or targowa):continue
    check(("D658" if palace else "DC6D") in node.name,"Unexpected window "+str(key)+" on "+node.name)
    if not panes.has(key):panes[key]={}
    panes[key][Vector2i(data[Mesh.ARRAY_TEX_UV][j])]=vertices[j]
+ check(ground.size()==16,"Sixteen Batorego storefront apertures")
+ for key in ground:check(ground[key].min()<.6 and ground[key].max()<5.2,"Batorego ground floor "+str(key))
  check(panes.size()==46,"Expected 46 panes in the two elevations")
  var shops=0
  var upstairs=0

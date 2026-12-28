@@ -33,7 +33,29 @@ def fields(folder):
             keep=(t[:,:,0].min(1)<50)&(t[:,:,0].max(1)>0)&(t[:,:,2].max(1)>-32)&(t[:,:,2].min(1)<8)
             if node==IRON:
                 keep &= t[:,:,1].min(1)<3.35
+                # Match the coach profile's west flower box offset. Test
+                # whole triangles, preserving other fixtures in this mesh.
+                axis=np.array([.89801,0.,-.43996])
+                local=t-[27.983,0.,-18.802]
+                box=(np.abs(local@axis+3.5)<.956)&(np.abs(local@[.43996,0.,.89801]+1.723)<.511)
+                move=np.all(box&(t[:,:,1]>.89)&(t[:,:,1]<2.1),axis=1)
+                t[move]+=1.80*axis
             street.append(t[keep])
+    def add_box(mid,extent):
+        # The public stair and row of short posts also screen the sky.
+        signs=np.array([[1 if k&(1<<i) else -1 for i in range(3)] for k in range(8)])
+        v=mid+signs*np.asarray(extent)*.5
+        v=v@np.array([[.89801,0.,-.43996],[0.,1.,0.],[.43996,0.,.89801]])+[27.983,0.,-18.802]
+        tris=[]
+        for a,b,c,d in [(0,1,3,2),(4,5,7,6),(0,1,5,4),(2,3,7,6),(0,2,6,4),(1,3,7,5)]:
+            tris.extend([(a,b,c),(a,c,d)])
+        street.append(v[tris])
+    for i in range(3):
+        add_box([-3.302,1.471-.18*i,-1.215-.284*i],[.884,.054,.277])
+    add_box([-2.848,1.66,-1.52],[.053,1.20,.804])
+    for i in range(-3,4):
+        x=i*1.93
+        add_box([x,1.373+.02477*x,2.24],[.081,.866,.081])
     ground=np.concatenate(street)
     ground=ground[:,:,[0,2,1]]
     ground[:,:,2]-=ground[:,:,0]*.014596-ground[:,:,1]*.026497+.103

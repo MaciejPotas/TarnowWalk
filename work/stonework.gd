@@ -38,12 +38,14 @@ func setup(world):
  masonry.texture_filter=BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
  begin(masonry)
  facade()
+ palace_stacks()
  basis=TARGOWA
  targowa()
  batch.commit(mesh)
  basis=PALACE
  begin(finish(.47,.21))
  joinery()
+ palace_coping()
  # Both 12-sided street bins taper from 23 to 16 cm. Rims, stand-offs
  # and vertical iron ribs share the metal draw call with the door fittings.
  for foot in [Vector3(15.194,.565,-9.937),Vector3(17.162,.483,-5.751)]:
@@ -136,6 +138,88 @@ func baluster(x:float):
    var p=Vector3(x,last[0],.491)
    var q=Vector3(x,next[0],.491)
    quad(p+a*last[1],q+a*next[1],q+b*next[1],p+b*last[1],STONE*(.78+.06*k))
+
+# Front view: Wikimedia Commons, "Pałac Sanguszków w Tarnowie - 1.jpg".
+# Check from the tram: Małopolska To Go, kopia-2_placsobieskiego-612x515-1.
+# Station, depth, width, thickness, top and colour are estimates from those
+# views. The ridge endpoints and front plane below come from D658 surface 7.
+const STACKS=[
+ [3.04,-8.56,.55,1.08,19.11,.87],
+ [10.97,-7.12,1.23,.57,18.99,1.00],
+ [16.97,-7.81,.94,.58,19.03,.86],
+ [21.79,-7.38,1.56,.69,18.93,.78],
+ [30.44,-9.13,1.41,.63,18.54,.81]
+]
+
+# Solid returns on the sides facing the approach along the square.
+func palace_course(x,z,w,d,lo,hi,tint):
+ var a=Vector3(x-w*.5,lo,z+d*.5)
+ var b=a+Vector3.RIGHT*w
+ var c=b+Vector3.UP*(hi-lo)
+ var e=a+Vector3.UP*(hi-lo)
+ var r=Vector3.FORWARD*d
+ quad(a,b,c,e,tint)
+ quad(b,b+r,c+r,c,tint*.89)
+ quad(b+r,a+r,e+r,c+r,tint*.76)
+ quad(a+r,a,e,e+r,tint*.94)
+ quad(e,c,c+r,e+r,tint)
+ quad(a+r,b+r,b,a,tint*.55)
+
+func palace_stacks():
+ for spec in STACKS:
+  var x=spec[0]
+  var z=spec[1]
+  var w=spec[2]
+  var d=spec[3]
+  var y=spec[4]
+  var lime=Color(.91,.869,.79)*spec[5]
+  var slope=12.205+.01473*x-.641*z
+  # Carry the shaft below the lowest tile even on the courtyard side.
+  palace_course(x,z,w,d,minf(slope-.69,16.56),y-.164,lime)
+  palace_course(x,z,w+.012,d+.012,y-.168,y-.061,lime*.71)
+  palace_course(x,z,w+.087,d+.087,y-.065,y-.024,STONE*.57)
+ # Back the three thin photographic finials at the actual mesh peaks.
+ for tip in [[2.609,15.018,.57],[18.409,16.987,.71],[35.18,15.264,.62]]:
+  var x=tip[0]
+  var y=tip[1]
+  var w=tip[2]
+  palace_course(x,-.104,w,.315,y-1.10,y-.213,STONE)
+  palace_course(x,-.104,w+.126,.437,y-.244,y-.14,PALE*.84)
+  palace_course(x,-.104,w+.195,.499,y-.156,y-.11,STONE)
+
+func palace_coping():
+ var zinc=Color(.154,.161,.173)
+ for spec in STACKS:
+  var x=spec[0]
+  var z=spec[1]
+  var w=spec[2]
+  var d=spec[3]
+  var y=spec[4]
+  palace_course(x,z,w+.124,d+.124,y-.032,y,zinc*.69)
+  if z< -8.:continue
+  # Apron follows the measured slope at the foot of the plaster.
+  var a=Vector3(x-w*.5-.088,0.,z+d*.5+.145)
+  a.y=12.261+.01473*a.x-.641*a.z
+  var across=Vector3(w+.176,.01473*(w+.176),0.)
+  var up=Vector3(0.,.641*(d+.225),-d-.225)
+  quad(a,a+across,a+across+up,a+up,zinc)
+  palace_course(x,z+d*.5,w+.043,.055,a.y-.064,a.y+.232,zinc*.83)
+ # Ridge roll and eaves. Both ends of the gutter stop at the pediment.
+ for ends in [[Vector3(.04,17.928,-8.929),Vector3(37.904,17.978,-8.128),.101,Color(.247,.159,.129)],
+              [Vector3(.08,12.432,.233),Vector3(13.13,12.432,.233),.083,zinc],
+              [Vector3(23.95,12.432,.233),Vector3(37.96,12.432,.233),.083,zinc]]:
+  for j in 10:
+   var a=j*TAU/10.
+   var b=(j+1)*TAU/10.
+   var r=Vector3(0.,cos(a),sin(a))*ends[2]
+   var s=Vector3(0.,cos(b),sin(b))*ends[2]
+   quad(ends[0]+r,ends[0]+s,ends[1]+s,ends[1]+r,ends[3])
+ for span in [[.08,13.13],[23.95,37.96]]:
+  var count=roundi(span[1]-span[0])
+  for j in count:
+   var x=lerpf(span[0],span[1],(j+.5)/count)
+   palace_course(x,.184,.044,.252,12.326,12.364,IRON)
+   palace_course(x,.31,.043,.039,12.342,12.518,zinc*.55)
 
 func facade():
  # Granite skirt and rustic courses. Stop precisely at the imported cuts.
