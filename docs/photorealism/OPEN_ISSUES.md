@@ -1,3 +1,11 @@
+# Po częściowej ocenie WIP64x
+
+- P1. W 87 i 126-127 odseparować cień wypieczony na tynku od geometrii obramienia. Sprawdzić w świetle bocznym oraz po zmianie pory dnia.
+- P1. W 145 przejść od werandy do salonu, ustalić rzeczywiste granice sąsiednich parterów i narysować wnęki zgodne z dokumentacją budynków. W 71-73 sprawdzić czytelność odbić galerii.
+- P1. W 143-145 i 78-79 rozdzielić ślady pięty i przedniej części podeszwy, odtworzyć ciąg dojścia i nieregularność przy fugach.
+- P1. [Dwie poprawki robocze](pending/README.md) wymagają oceny. Osobno pozostają kora, ciemna obwódka i regularność roślin przy pniu w 19, 30 oraz 110-112.
+- P2. Zweryfikować widoczność tła z 141 podczas swobodnego spaceru. Ponowić 130 z obu stron przy styku rynien. Sprawdzić Windows x64, Forward+, Intel Arc i RTX 500 Ada. Odbiory niezależne nadal otwarte.
+
 # Po WIP64w
 
 - P1. W 01, 08 i 22 wyciszyć turkus w chmurach, przywrócić jaśniejsze półtony na mokrym bruku oraz drobniejszą strukturę śniegu. Porównać obszary przed tramwajem w 143-145, również pod kątem.

@@ -1,6 +1,6 @@
 # Następna czynność
 
-WIP64x. Wykonać 147 ujęć, trzy trasy i obie próby stabilizacji. Porównać światło w tramwaju, niebo, odbicia w wilgotnym kamieniu, cienie i strukturę śniegu. Potwierdzić ciągłość obróbek dachowych oraz położenie ekspozycji w witrynie. Sprawdzić też zmiany z poziomu przechodnia. Pomiar na docelowych kartach użytkownika nadal wymaga Windows.
+WIP64x. Recenzent ma do obejrzenia końcówkę trasy do tramwaju od 090 i obie pozostałe trasy oraz porównanie W i X. Zachować dane z istniejących przebiegów. Po odzyskaniu dostępu sprawdzić, które procesy już się zakończyły. [Wznowienie wariantu Y i oddzielnej próby roślinności](pending/README.md). Jeżeli przetrwała kopia robocza, porównać ją z poprawkami przed zastosowaniem, aby nie powielać tych samych zmian.
 
 Z katalogu repozytorium po zbudowaniu PCK uruchom ze środowiskiem graficznym
 

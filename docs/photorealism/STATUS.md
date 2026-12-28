@@ -1,5 +1,9 @@
 # IN PROGRESS
 
+## WIP64x - ocena częściowa
+
+[Kod gry ed81b29c](https://github.com/MaciejPotas/TarnowWalk/commit/ed81b29c3c466610d8ccd317a09f7368e6202f67). [Wyniki i 15 not](ITERATIONS.md). Linux Compatibility, 147 kamer, 57 próbek ruchu, 1221 kontroli w 25 skryptach. Recenzent obejrzał całą statykę i 9 z 57 próbek. Wstępnie 85,60/100, minimum 78 i podobieństwo 91. Ocena ujemna. Brak końcowej oceny regresji i pomiarów sprzętowych na Windows. Ostatnią przygotowaną paczką jest X. [Kod do dwóch kolejnych prób](pending/README.md) czeka na sprawdzenie po przywróceniu dostępu do renderera.
+
 ## WIP64w
 
 [Kod e2fcfb79](https://github.com/MaciejPotas/TarnowWalk/commit/e2fcfb7999e70d3760b2b3ec9fc76a56d0c0d696). SHA-256 PCK `f6865c210a3f78e1ef19f03bb5bf0f96a71fd6114dc3aec499d08b0c4a63309b`. [Kontrole w 25 skryptach (1204)](TEST-64w.json). [Widoki (139)](VIEWS-64w.jsonl), [pomiary obrazu](METRICS-64w.json), [tramwaj](MOTION-64w.jsonl), [schody](HOTEL-64w.jsonl) i [Batorego](SIDE-64w.jsonl). Na każdej trasie 19 próbek, we wszystkich gracz na podłożu. [Ocena C](AUDIT-64w.md) FAIL, średnia 84,80/100, minimum 78, podobieństwo 88. Linux, Godot 4.8, Compatibility, llvmpipe. Brak testu Windows, Intel Arc, RTX 500 Ada i sprzętowego Forward+.

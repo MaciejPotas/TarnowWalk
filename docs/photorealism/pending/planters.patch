@@ -1,0 +1,152 @@
+diff --git a/work/banks.gd b/work/banks.gd
+--- a/work/banks.gd
++++ b/work/banks.gd
+@@ -578,46 +578,67 @@
+  var rows=PackedVector3Array()
+  var normals=PackedVector3Array()
+  var colours=PackedColorArray()
+- for j in range(steps+1):
+-  var u=float(j)/steps
+-  if petal and j==steps-1:u=.86
+-  var s=sin(u*PI*.5)
+-  var bulge=sin(PI*u)
+-  var dx=u if not petal else u*(.48+.52*u)
+-  # Thin outside petals fold backwards. Each tilted cup opens around
+-  # its own axis, with the smaller inner spirals still upright.
+-  var bend=span*smoothstep(.72,1.,u)*(.185+twist*.42) if petal else 0.
+-  var sweep=sin(9.2*axis.x+base.x*4.1+axis.z*16.)
+-  var curl=(2.18+.26*sweep+.18*twist)
+-  var y=lift*(sin(curl*u) if not petal else s)
+-  var mid=base+axis*(dx*span)+Vector3.UP*(y-bend)+side*(twist*span*u*u)
+-  mid+=tilt*y-Vector3.UP*(tilt.dot(axis)*span*dx)
+-  var half=width*(.064+.936*pow(maxf(.0,bulge),.83))
+-  if petal:half=width*(.13+.73*pow(maxf(.0,bulge),.6)+.33*u)
+-  var tangent=axis*span+side*(2.*twist*span*u)
+-  tangent+=Vector3.UP*lift*(cos(curl*u)*curl if not petal else cos(u*PI*.5)*1.57)
+-  tangent-=Vector3.UP*(tilt.dot(axis)*span+bend*3.)
+-  var across=side+Vector3.UP*(twist-tilt.dot(side)+.19*sweep*u)
+-  var normal=across.cross(tangent).normalized()
+-  for k in [-1.,0.,1.]:
+-   var edge=absf(k)
+-   var vein=(1.-edge)*half*(.17 if not petal else -.14)
+-   var lip=smoothstep(.57,1.,u)*span
+-   var point=mid+across*(half*k)+Vector3.UP*vein
+-   point+=lip*(axis*(.036-.046*edge)+Vector3.UP*(.036*edge-.014))
+-   if not petal:
+-    point+=side*(.21*sweep*span*sin(PI*u)*u)
+-    point-=axis*(edge*half*.17)
+-   if petal:
+-    point-=axis*edge*half*.31
+-    point+=Vector3.UP*(.0028*k*sin(axis.x*5.+axis.z*3.+u*4.3)*u)
+-   var lean=.31 if not petal else -.31
+-   var tone=tint*(.61+.47*u)*(1.+(.16 if not petal else -.09)*(1.-edge))
+-   rows.append(point)
+-   normals.append((normal+side*(k*lean)+axis*(.21*u)).normalized())
+-   if petal:
+-    tone=tone.lerp(Color(1.,.51,.49),.084*u*u*(1.+.62*edge))
+-   colours.append(tone.clamp())
++ # Vary each blade continuously, without drawing from the paving RNG.
++ var shape=sin(39.1*base.x+54.7*base.z+3.16*axis.z-6.82*axis.x)
++ var wave=cos(17.7*base.z-41.6*base.x+4.18*axis.z+7.13*axis.x)
++ var shoulder=.742+.037*shape
++ for j in range(steps+1):
++  var u=float(j)/steps
++  if petal and j==steps-1:u=shoulder
++  var s=sin(u*PI*.5)
++  var bulge=sin(PI*u)
++  var dx=u if not petal else u*(.48+.52*u)
++  # Thin outside petals fold backwards. Each tilted cup opens around
++  # its own axis, with the smaller inner spirals still upright.
++  var bend=span*smoothstep(.72,1.,u)*(.129+twist*.27) if petal else 0.
++  var sweep=sin(9.2*axis.x+base.x*4.1+axis.z*16.)
++  var curl=(2.18+.26*sweep+.18*twist)
++  var y=lift*(sin(curl*u) if not petal else s)
++  var mid=base+axis*(dx*span)+Vector3.UP*(y-bend)+side*(twist*span*u*u)
++  mid+=tilt*y-Vector3.UP*(tilt.dot(axis)*span*dx)
++  # Broad obovate leaf or narrow lance. The tip retains some width
++  # even when the transverse curl is high. Petals open from a narrow
++  # hinge to a rounded shoulder before folding back at the rim.
++  var section=maxf(.0,bulge)
++  var half=width*(.107+.893*pow(section,.78+.23*shape))
++  half*=1.+.19*wave+.38*shape*(u-.5)
++  if petal:
++   half=width*(.12+.525*u+.49*pow(section,.60))*(1.+.13*wave)
++  var across=side+Vector3.UP*(twist-tilt.dot(side)+.13*sweep*u)
++  for k in [-1.,0.,1.]:
++   var edge=absf(k)
++   var wavelet=sin(7.5*u+wave*3.1)
++   var asymmetry=1.+k*(.09*shape+.065*wavelet)*u
++   var vein=(1.-edge)*half*((.15+.065*wavelet) if not petal else -.14)
++   var lip=smoothstep(.57,1.,u)*span
++   var point=mid+across*(half*k*asymmetry)+Vector3.UP*vein
++   point+=lip*(axis*(.036-(.008 if petal else 0.)*edge)+Vector3.UP*(.012*edge-.014))
++   if not petal:
++    point+=side*(.13*sweep*span*sin(PI*u)*u)
++    point-=axis*(edge*half*(.038+.024*shape))
++    point+=Vector3.UP*(edge*half*.19*wavelet*u)
++    point-=Vector3.UP*(span*(.056+.067*shape)*u*u*u)
++   if petal:
++    # Turn each half of the lip independently. Backset along the
++    # radial axis softens the straight cut across the old tip.
++    var rim=smoothstep(.57,1.,u)
++    point-=axis*edge*half*(.05+.15*rim+.032*k*wave)
++    point+=Vector3.UP*half*rim*(.12*shape-.13*edge+.07*wave*k)
++    point+=Vector3.UP*(minf(.0028,half*.115)*k*sin(axis.x*5.+axis.z*3.+u*4.3)*u)
++   var tone=tint*(.61+.47*u)*(1.+(.16 if not petal else -.09)*(1.-edge))
++   rows.append(point)
++   if petal:
++    tone=tone.lerp(Color(1.,.51,.49),.084*u*u*(1.+.62*edge))
++   colours.append(tone.clamp())
++ # Geometry now includes roll, lean and an asymmetric rim. Derive
++ # shading from the final cross-sections, including the bent tips.
++ for j in range(steps+1):
++  for k in 3:
++   var tangent=rows[mini(j+1,steps)*3+k]-rows[maxi(j-1,0)*3+k]
++   var lateral=rows[3*j+mini(k+1,2)]-rows[3*j+maxi(k-1,0)]
++   var normal=lateral.cross(tangent)
++   if normal.length_squared()<1.0e-18:normal=Vector3.UP
++   normals.append(normal.normalized())
+  var code=(.55 if petal else .25)+(.08 if dusted else 0.)
+  var phase=fposmod(base.x*7.31+base.z*4.8+axis.x*5.31+axis.z*3.23,4.59)
+  for j in steps:
+diff --git a/work/tests/plac_planters.gd b/work/tests/plac_planters.gd
+--- a/work/tests/plac_planters.gd
++++ b/work/tests/plac_planters.gd
+@@ -43,6 +43,9 @@
+  var dust_leaves=[0,0]
+  var dust_petals=[0,0]
+  var invalid=0
++ var foldovers=0
++ var tiny=0
++ var weakest=1.
+  var local=data[Mesh.ARRAY_TEX_UV]
+  var cup_heights=[Vector2(2.,0.),Vector2(2.,0.)]
+  var min_green=1.
+@@ -84,10 +87,23 @@
+   var b=ids[i+1]
+   var c=ids[i+2]
+   if uv[a].x<.1 or uv[a].x>.8:continue
+-  if absf(uv[a].x-uv[b].x)>.002 or absf(uv[a].x-uv[c].x)>.002:invalid+=1
+-  for k in [a,b,c]:
+-   if uv[a].x>.29 and absf((local[k].y-uv[k].y)-(local[a].y-uv[a].y))>.001:invalid+=1
+-   if absf(local[k].x)>1.001 or not local[k].is_finite():invalid+=1
++  # Godot front faces are clockwise. The two sides of each vein must
++  # use shading normals in the same hemisphere as their own triangle.
++  var face=(p[c]-p[a]).cross(p[b]-p[a])
++  if face.length_squared()<=4.0e-20:
++   tiny+=1
++  else:
++   face=face.normalized()
++   for vertex in [a,b,c]:
++    var alignment=face.dot(normal[vertex])
++    weakest=minf(weakest,alignment)
++    if alignment<=.0:foldovers+=1
++  if absf(uv[a].x-uv[b].x)>.002 or absf(uv[a].x-uv[c].x)>.002:invalid+=1
++  for k in [a,b,c]:
++   if uv[a].x>.29 and absf((local[k].y-uv[k].y)-(local[a].y-uv[a].y))>.001:invalid+=1
++   if absf(local[k].x)>1.001 or not local[k].is_finite():invalid+=1
++ check(tiny==0,"No degenerate foliage triangles")
++ check(foldovers==0,"Normals follow the bent blade and rim, minimum dot "+str(weakest))
+  check(invalid==0,"Stable frost coordinates without separate white triangles")
+  check(min_green>.06 and max_green-min_green>.14,"Leaf values retain shade and highlights")
+  check(mesh.get_surface_count()==1 and p.size()<65535 and ids.size()<210000,"One indexed trim batch, 16-bit indices")

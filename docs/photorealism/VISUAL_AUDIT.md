@@ -154,3 +154,7 @@ Test ruchu względem U potwierdził identyczne pozycje, kąty, podparcie i odleg
 [Niezależna ocena W](AUDIT-64w.md) obejmuje 139 kamer i 57 próbek ruchu. W kadrze 69 w wycinku (670,94,825,317) odchylenie Y′ bocznej ścianki wróciło z 1,7 do 6,4 po odtworzeniu spoin. Widoczność uchwytów i oparcia dolnej krawędzi zweryfikowano też w 137-139. W 105 i 125 jasna listwa jest ciągła, w 124 nie ma prześwitu za tynkiem.
 
 Wykonano dodatkowe cztery sprawdzenia obrazu restauracji. Przewód był widoczny w 29/29 punktach, trzy odcienie obrusów można rozróżnić w pięciu ostatnich próbkach spaceru wzdłuż Batorego. W 130 część stołów nadal przesłaniają słupki. Powtarzalność torów potwierdzono przez porównanie 57 pozycji, obrotów i odległości z V. Podparcie we wszystkich próbkach. Test rejestratora zapisał plik MJPEG 640 × 360, 48 klatek w 2 s. Ta próba syntetyczna nie mierzy płynności gry.
+
+## WIP64x | ocena w toku
+
+[Noty i obserwacje C](ITERATIONS.md). Wstępnie 1284/1500. Objęto 147 widoków w 960 × 540 i próbki podejścia do tramwaju 000-080 w 768 × 432. Przy zmianie położenia zachowana paralaksa wagonu względem elewacji. Nie można z tych próbek potwierdzić ciągłości obrazu między klatkami, wydajności GPU ani braku regresji na pozostałych trasach. Nie wydano pozytywnego odbioru.
