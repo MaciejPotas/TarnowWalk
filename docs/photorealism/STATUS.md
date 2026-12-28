@@ -1,5 +1,17 @@
 # IN PROGRESS
 
+## WIP64l
+
+[Kod 0c3bcf89](https://github.com/MaciejPotas/TarnowWalk/commit/0c3bcf8976aecafcb59a4b7cb37964960dfd59c9). SHA-256 PCK `abad8c62e8bf043b5e4380d690ed390103695e7611cf52856eab38ce87a85de2`. [Liczba kontroli w 23 skryptach wyniosła 1025](TEST-64l.json). [Widoki (53)](VIEWS-64l.jsonl), [pomiary obrazu](METRICS-64l.json), [tramwaj](MOTION-64l.jsonl), [schody](HOTEL-64l.jsonl) i [Batorego](SIDE-64l.jsonl). Na każdej trasie 19 próbek, we wszystkich gracz na podłożu. Wstępny werdykt C - FAIL, średnia 77,60, minimum 69, podobieństwo 81. Linux, Godot 4.8, Compatibility, llvmpipe.
+
+`TarnowWalk-6.5.3-WIP64l-Photo01-Windows-x64.zip`, 287302726 bajtów. SHA-256 ZIP `bf3c02fd4fb941f91c877f6430fdbf6837c06353389cc17e55393bd5c90511e0`. Sprawdzono CRC i zgodność rozpakowanego EXE oraz PCK z wejściem. Start programu na Windows i wydajność Forward+ na Intel Arc oraz RTX 500 Ada pozostają niezweryfikowane.
+
+## WIP64k
+
+[Kod 8394ce56](https://github.com/MaciejPotas/TarnowWalk/commit/8394ce560aabad09a2cc6cf7b6f68499cba7bdb4). SHA-256 PCK `3abf3422ff44ea1219dc162f65cc8e3d127d1835df1687aceb40cdfe1b7e33f6`. [Liczba kontroli w 23 skryptach wyniosła 1020](TEST-64k.json). [Widoki (48)](VIEWS-64k.jsonl), [pomiary obrazu](METRICS-64k.json), [tramwaj](MOTION-64k.jsonl), [schody](HOTEL-64k.jsonl) i [Batorego](SIDE-64k.jsonl). Na każdej trasie 19 próbek, we wszystkich gracz na podłożu. [Ocena C](AUDIT-64k.md) FAIL, średnia 77,40, minimum 68, podobieństwo 81. Linux, Godot 4.8, Compatibility, llvmpipe.
+
+`TarnowWalk-6.5.3-WIP64k-Photo01-Windows-x64.zip`, 287235035 bajtów. SHA-256 ZIP `d42fd5348f9d004499ff0e4f41326bcd404e434f66dc71c0e72ab69d88d4d405`. Sprawdzono CRC i zgodność rozpakowanego EXE oraz PCK z wejściem. Start programu na Windows i wydajność Forward+ na Intel Arc oraz RTX 500 Ada pozostają niezweryfikowane.
+
 ## WIP64j
 
 [Kod gry 6b9209f6](https://github.com/MaciejPotas/TarnowWalk/commit/6b9209f6f1a85d48b11d4485ee4e2175b61bf515). SHA-256 pakietu 8f5de34ad2851978deccfb69f579f908353c17b55f18130aa86646906baffc3b. 1004 kontrole w 22 skryptach. [Werdykt C](AUDIT-64j.md) FAIL, średnia 76,87, minimum 68, podobieństwo 80. 45 widoków i dwie trasy po 19 próbek, Linux, Compatibility, llvmpipe. [Pomiar szkła i bruku](GLASS-64j.json) w 01 z tego samego ustawienia kamery co w 64i. Brak testów Windows, kart sprzętowych i pomiarów Forward+. Ostatnie udostępnione archiwum Windows to 64i.

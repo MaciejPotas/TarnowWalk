@@ -90,3 +90,11 @@ Materiał [cafe_light.gdshader](../../work/cafe_light.gdshader) przeznaczony jes
 Z katalogu repozytorium wykonaj `python work/tests/cafe_probe.py --pack test.pck --out frames/cafe`. Wybierz nowy katalog docelowy. Dla drugiego renderera użyj nowej ścieżki oraz `--renderer forward_plus --size 1920x1080`. Skrypt wykonuje dziewięć par ujęć na jednym pakiecie. Korzysta z pliku photo_survey.gd tej samej wersji i zapisuje skrypt próby oraz identyfikatory danych wejściowych. Dla ujęcia 22 ocenić także rozkład płatków. Zmiana bajtów PNG nie rozstrzyga o jakości.
 
 Stan próby przed ponownym uruchomieniem Godota po utracie łączności z maszyną graficzną - NOT VERIFIED. Wymaga kompilacji, oceny zbliżeń 05 i 14 oraz ponownego pomiaru 01. Nie zaliczać jako poprawy do czasu kontroli. Jeżeli wynik zachowa światło środkowej lampy i odzyska widoczność sprzętów przy końcach, przenieść materiał do obsługi profilu z przywracaniem poprzedniej powierzchni po F9.
+
+## 2026-12-28 | WIP64k i WIP64l
+
+Próba doświetlenia wagonu na 64j obejmowała dziewięć par. W 01 zaledwie 6 pikseli przekroczyło zmianę 2 poziomów Y′, w 05 i 14 odpowiednio 35 i 41. Ujęcia 38 i 39 nie zmieniły się. Próbę odrzucono. Kolejny eksperyment powinien objąć widoczne powierzchnie powyżej blatu i tylne szyby.
+
+W 64k skorygowano 52 wierzchołki cokołu przy Batorego według spadku chodnika. Na podstawie [fotografii Dariusza Sieczkowskiego](https://www.flickr.com/photos/sieczu/15358195579/) dodano stopnie, obramowania i gablotę. Śnieg dochodzi do lokalnej płaszczyzny DB25, bez schodkowania co pół metra przy wejściu. Cienie pod czterema nogami krzeseł, stołem i donicami oraz filtrowanie listew sufitu oceniono w zbliżeniu i podczas trzeciego spaceru. Dodano kamery 46-48.
+
+W 64l wprowadzono ciągły lokal za pięcioma oknami przy Targowej 1, zmieniono oświetlenie elewacji i dodano widoki 49-53. [Położenie](https://fotokresy.pl/Tarnow/u25812%2Cul_Targowa.html) i [rodzaj lokalu](https://teleguru.pl/wyszukiwarka-salonow/any/malopolskie/tarnow/plus-tarnow-ul-targowa-1/) stanowią kontekst. Meble, kolory oraz ekspozycja to interpretacja. Gablota przy Batorego zawiera dwie autorskie karty z nazwami według [menu](https://kudelski.pl/menu/) i [oferty cukierni](https://kudelski.pl/), bez cen. Skorygowano śnieg na odcinku do wnęki, lampy i rośliny za szkłem.

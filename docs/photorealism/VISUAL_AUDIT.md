@@ -78,3 +78,9 @@ W 21 C zmierzył pod stopą latarni Y' 197 wobec 220 na wcześniejszym obrazie. 
 ## WIP64j po pełnej ocenie C
 
 [Recenzja i pomiary](AUDIT-64j.md). Średnia 76,87, minimum 68, podobieństwo 80. Mimo poprawy kontaktu latarni z podłożem i lepszego dopasowania mediany jasności szyb w 01, w 05, 13 i 14 giną szczegóły skrajnych okien. W 43 nowa kamera pokazała kliny przy progu i rysy na suficie. Brak danych pozwalających ustalić datę ich powstania. Oceniono 45 widoków i 38 próbek ruchu. Werdykt FAIL.
+
+## 2026-12-28 | WIP64k i WIP64l
+
+[WIP64k](AUDIT-64k.md) uzyskał 77,40/100 przy wymaganych 95, minimum 68 i podobieństwo 81. 15 porównywalnych kamer i 19 próbek bocznej trasy względem 64j. W 43 skoki jasności sufitu powyżej 50 poziomów Y′ spadły ze 146, 127 i 88 do zera w trzech polach. W 29 mediany pod przednimi nogami krzesła zmieniły się ze 102 i 101 na 77 i 79. W 01 brak zmiany. W 64l na 52 można przeczytać obie karty, na 53 sprawdzić styk śniegu ze ścianą, a w 50 i 51 widać kolejne ubytki przy innej elewacji.
+
+Zrzuty pochodzą z Viewport. Na potrzeby szybszej rejestracji nieruchomych kamer bez TAA użyto jednego rysowania zamiast trzech. Na 64j w kontrolnych ujęciach 01 oraz 13 otrzymano identyczne pliki PNG w obu procedurach. Zachowano trzy rysowania dla 22 z opadem. Czas rysowania ze zrzutem nie jest pomiarem wydajności laptopa. Metadane, wyniki i werdykty są w [stanie prac](STATUS.md).

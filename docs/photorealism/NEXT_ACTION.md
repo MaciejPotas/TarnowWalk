@@ -1,6 +1,6 @@
 # Następna czynność
 
-Sprawdzić stan lokalnej kompilacji WIP64k i wyniki kontroli po utracie połączenia. Powtórzyć przekroje 43 według [oceny C](AUDIT-64j.md). Zweryfikować 29, 41-43 i 46-48, kontakt mebli z podłogą, próg i sufit w ruchu od Batorego. Potem ponownie sprawdzić detale wagonu 05, 13, 14 i ekspozycję w Targowej. Odbiór wymaga osobnego testu Windows na obu GPU.
+WIP64m. Zweryfikować maskę śniegu w 50 i 51 przy Targowej na tle 64l, sprawdzić 49, 13, 44, 01 i 22, potem wejście i witryny. Sprawdzić [otwarte problemy](OPEN_ISSUES.md) i powtórzyć ocenę niezależną. Do trzeciej trasy w poleceniu poniżej dodać po nazwie skryptu `-- --sobieski-high --batorego-walk --no-flakes` i zmienić PHOTO_OUT. Windows i obie karty wymagają osobnego sprawdzenia.
 
 Z katalogu repozytorium po zbudowaniu PCK uruchom ze środowiskiem graficznym
 

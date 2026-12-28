@@ -1,3 +1,10 @@
+# Po WIP64l
+
+- P1. Targowa 1, 50 i 51. Kliny odsłoniętego chodnika przy witrynach. Sprawdzić przebieg granicy maski schronienia na podstawie powierzchni 1 chodnika, powtórzyć obie kamery. Sprawdzić, czy śnieg nie wchodzi do lokalu.
+- P1. 49-51, sklep od strony placu. Sprawdzić głębokość przy wejściu, brak uchwytu i szyldu, widoczność ekspozycji z ukosa. Zestawić z dokumentacją budynku.
+- P1. 01, 05 i 14. Dalsza część wagonu bez czytelnej separacji warstw. Przed zmianą szkła zlokalizować widoczne elementy wnętrza. Porównać zakresy luminancji w 01 i widoczność detali w ruchu.
+- Weryfikacja sprzętowa nadal otwarta. Stabilnosc-Sobieski.bat mierzy odstępy między klatkami. Migotanie faktur wymaga porównania obrazu podczas ruchu. Nagranie F7 można wykonać osobno, poza pomiarem.
+
 # Po ocenie WIP64j
 
 - P1. 43, próg i sufit. Pierwszy piksel śniegu w dwóch kolumnach różni się o 21 pikseli w pionie. Skoki sąsiednich wierszy sufitu sięgają 63 poziomów Y'. Powtórzyć pomiar w identycznej kamerze oraz obejrzeć spacer i zbliżenie.
