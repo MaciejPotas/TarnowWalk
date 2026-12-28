@@ -1,5 +1,13 @@
 # IN PROGRESS
 
+## WIP64w
+
+[Kod e2fcfb79](https://github.com/MaciejPotas/TarnowWalk/commit/e2fcfb7999e70d3760b2b3ec9fc76a56d0c0d696). SHA-256 PCK `f6865c210a3f78e1ef19f03bb5bf0f96a71fd6114dc3aec499d08b0c4a63309b`. [Kontrole w 25 skryptach (1204)](TEST-64w.json). [Widoki (139)](VIEWS-64w.jsonl), [pomiary obrazu](METRICS-64w.json), [tramwaj](MOTION-64w.jsonl), [schody](HOTEL-64w.jsonl) i [Batorego](SIDE-64w.jsonl). Na każdej trasie 19 próbek, we wszystkich gracz na podłożu. [Ocena C](AUDIT-64w.md) FAIL, średnia 84,80/100, minimum 78, podobieństwo 88. Linux, Godot 4.8, Compatibility, llvmpipe. Brak testu Windows, Intel Arc, RTX 500 Ada i sprzętowego Forward+.
+
+[Osiem dodatkowych kamer](EXTRA-64w.jsonl) obejmuje dach pałacu, strukturę śniegu na placu i witrynę z telefonami, na tym samym PCK. Wersja skryptu użyta w porównaniach bez TAA pobiera jedną klatkę statyczną, trzy przy opadzie. Skrypt w archiwum pobiera trzy klatki niezależnie od opadu. [Bez F8](BENCH-64w.json) i [z F8](BENCH-64w-F8.json) w 960 × 540 po 4 klatkach rozgrzewki, 12 odstępów. Mediany wyniosły 2545,24 i 2115,04 ms, p95 3764,69 i 3132,09 ms. Maksymalny odczyt zajętości pamięci renderera 896237882 B. Korekta mipmap 0,00 i 0,45, TAA wyłączone w obu próbach. Zmienna liczba równoległych procesów i renderer programowy wykluczają ocenę wydajności kart laptopa na podstawie tych czasów.
+
+TarnowWalk-6.5.3-WIP64w-Photo01-Windows-x64.zip, 288299699 B, SHA-256 `613de5939f0f25536abd604e6d7b002c78b8e5f100adb5834782b04804edce29`. Sprawdzono CRC i zgodność rozpakowanego EXE oraz PCK z wejściem. Dziewięć skrótów BAT wskazuje ten sam program. Skrypty pomiarowe w archiwum są zgodne z rewizją źródeł. Do uruchomienia gry na Windows służy TarnowWalk.exe z sąsiednim plikiem PCK. Spacer-Sobieski.bat wywołuje go z parametrem --sobieski-walk. Godot 4.7.2 na Windows wciąż wymaga oddzielnej próby.
+
 ## WIP64v
 
 [Kod 33836bf3](https://github.com/MaciejPotas/TarnowWalk/commit/33836bf311db1079ba193a4cdb5c35b13b75e38f). SHA-256 PCK `4829795741bdb7235f87eaf8d4027a943928c195c55fe8c5d9c7b64a69b4ddf6`. [Kontrole w 25 skryptach (1201)](TEST-64v.json). [Widoki (134)](VIEWS-64v.jsonl), [pomiary obrazu](METRICS-64v.json), [tramwaj](MOTION-64v.jsonl), [schody](HOTEL-64v.jsonl) i [Batorego](SIDE-64v.jsonl). Na każdej trasie 19 próbek, we wszystkich gracz na podłożu. [Ocena C](AUDIT-64v.md) FAIL, średnia 84,33/100, minimum 76, podobieństwo 88. Linux, Godot 4.8, Compatibility, llvmpipe. Brak testu Windows, Intel Arc, RTX 500 Ada i sprzętowego Forward+.

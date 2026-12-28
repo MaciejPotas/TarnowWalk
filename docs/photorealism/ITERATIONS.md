@@ -165,3 +165,11 @@ Sprawdzono 53 ujęcia i 3 trasy po 19 próbek. Po ustaleniu nowych kamer wykonan
 - Pałac. Poprawiono profil opasek i osadzenie śniegu na pochyłym gzymsie, w tym zawinięcie obróbki. Weryfikacja z przodu, od dołu i ukośnie w 10, 87 oraz 126-128. Przy Krakowskiej 2 zamknięto odsłonięty bok ściany, dodano cokół i cień na śniegu. Próby głębokości obejmują pięć wysokości. Pięć asercji przez pomyłkę wykonano po dwa razy, 1201 zaliczonych sprawdzeń zawiera te powtórzenia. W kolejnej wersji usunięto drugi przebieg.
 - Targowa 1. Układ 12 pokoi zachowano, zmieniono oświetlenie, dodano lokalne lampki. Zmierzono rozkład jasności w ujęciu 01 i sprawdzono 129-131. W 116 poprawiono kontrast patynowanego uchwytu na tle wnętrza Efesu.
 - Niebo. Dwie warstwy chmur generowane przy pakowaniu. Odrzucono zmniejszenie oddziaływania mgły na niebo, gdyż prawa strona zbyt mocno się rozjaśniła. Zamiast tego zmieniono barwę mgły w profilu zimowego zmierzchu i skorygowano kontrast górnej warstwy chmur. Kontrola ciągłości tekstury na południku i trzy kierunki patrzenia w 132-134.
+
+## WIP64w | 28.12.2026
+
+- Pałac i Krakowska 2. Dopasowano tylne krawędzie 44 czap śniegu do kamiennych opasek. Test wykorzystuje wierzchołki kamienia i przekroje pięciu punktów każdej krawędzi. Wydłużono boczny profil sztukaterii nad rurą, który w V przecinał się z tynkiem.
+- Tramwaj. Osadzono 60 nitów w listwach obu kabin. Pierwszy test wykrywał też ciemny słupek szyby 27 mm od lica odniesienia. Po odseparowaniu mosiądzu od słupka sondy sprawdzają rzeczywiste oparcie każdego nitu. Po korekcie testu wynik 14/14.
+- Schody dawnego hotelu. Wprowadzono spoiny głębokości 5 mm na bocznych ściankach. Sondy sprawdzają powierzchnię okładziny i cofnięcie zaprawy między 3 i 7 mm. Ujęcia 135 i 136 odsłaniają urządzenia za słupkiem przedsionka, 137-139 oba boki schodów i ostatni stopień.
+- Tatrzańska. Różne nakrycia, kształty naczyń, mosiężne mocowania lamp i niższa paproć w miejscu powtórzonej palmy. To interpretacja wystroju sali. Układ witryn nie uległ zmianie.
+- Test pakietu sprawdza nagłówek PE x64, identyfikator wersji w PCK i zgodność punktów wejścia ze źródłami. Nie uruchamia programów Windows.

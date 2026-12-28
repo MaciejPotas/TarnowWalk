@@ -148,3 +148,9 @@ Kontrola S i T w 960 × 540. W 23 w obszarze (102,407)-(168,423) liczba pikseli 
 [Niezależna ocena V](AUDIT-64v.md) obejmuje 134 kamery i trzy trasy po 19 próbek. W 01 mediana Y′ w polach nieba z lewej, w środku i z prawej zmieniła się ze 113,5 / 110,5 / 115,4 na 105,7 / 107,9 / 97,7. We wzorcu to 108,1 / 113,1 / 91,5. Pozostał turkusowy odcień chmur. Próg najjaśniejszych 5% okien piętra za tramwajem spadł ze 171 do 122 przy 120 we wzorcu. W 116 uchwyt i szkło mają mediany 59,8 oraz 161,8 wobec 113,0 i 161,9 w U. Zniknął prześwit przy cokole w 124, ale w 125 ściana przecina jasną listwę. Trzeba przywrócić ciągłość profilu.
 
 Test ruchu względem U potwierdził identyczne pozycje, kąty, podparcie i odległość w każdej z 57 próbek. Jest to kontrola toru, nie płynności obrazu. Plik syntetycznego testu rejestratora miał 48 klatek MJPEG, 640 × 360, 2 s według ffprobe. Nagranie na urządzeniu użytkownika jest nadal potrzebne do oceny migotania.
+
+## WIP64w | 28.12.2026
+
+[Niezależna ocena W](AUDIT-64w.md) obejmuje 139 kamer i 57 próbek ruchu. W kadrze 69 w wycinku (670,94,825,317) odchylenie Y′ bocznej ścianki wróciło z 1,7 do 6,4 po odtworzeniu spoin. Widoczność uchwytów i oparcia dolnej krawędzi zweryfikowano też w 137-139. W 105 i 125 jasna listwa jest ciągła, w 124 nie ma prześwitu za tynkiem.
+
+Wykonano dodatkowe cztery sprawdzenia obrazu restauracji. Przewód był widoczny w 29/29 punktach, trzy odcienie obrusów można rozróżnić w pięciu ostatnich próbkach spaceru wzdłuż Batorego. W 130 część stołów nadal przesłaniają słupki. Powtarzalność torów potwierdzono przez porównanie 57 pozycji, obrotów i odległości z V. Podparcie we wszystkich próbkach. Test rejestratora zapisał plik MJPEG 640 × 360, 48 klatek w 2 s. Ta próba syntetyczna nie mierzy płynności gry.

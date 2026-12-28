@@ -1,6 +1,6 @@
 # Następna czynność
 
-WIP64w. Wykonać 139 ujęć i trzy trasy. Wrócić do profilu ściany w 125, podparcia śniegu na opaskach, nitów wagonu, spoin schodów i wyposażenia restauracji. Porównać obraz w ruchu i testy F8. Następnie dopracować wiarygodność oświetlenia tramwaju, geometrię dachu i światło na śniegu. Sprawdzenie na Windows z Intel Arc i RTX 500 Ada pozostaje otwarte.
+WIP64x. Wykonać 147 ujęć, trzy trasy i obie próby stabilizacji. Porównać światło w tramwaju, niebo, odbicia w wilgotnym kamieniu, cienie i strukturę śniegu. Potwierdzić ciągłość obróbek dachowych oraz położenie ekspozycji w witrynie. Sprawdzić też zmiany z poziomu przechodnia. Pomiar na docelowych kartach użytkownika nadal wymaga Windows.
 
 Z katalogu repozytorium po zbudowaniu PCK uruchom ze środowiskiem graficznym
 

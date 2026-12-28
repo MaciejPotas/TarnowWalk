@@ -1,3 +1,9 @@
+# Po WIP64w
+
+- P1. W 01, 08 i 22 wyciszyć turkus w chmurach, przywrócić jaśniejsze półtony na mokrym bruku oraz drobniejszą strukturę śniegu. Porównać obszary przed tramwajem w 143-145, również pod kątem.
+- P1. W 128 i 140-142 wyeliminować regularne załamania pokrywy dachu i ciemne odcięcie kominów. Sprawdzić 65 i 66 po zmianie siatki. Przy 100 oraz 146-147 skontrolować oparcie telefonów i ich cienie na blatach. Ocenić oprawy i odbicia w wagonie w 01, 04, 05 i 14.
+- Windows x64 na Intel Arc i RTX 500 Ada, pomiar płynności oraz dwa pozytywne odbiory pozostają otwarte. [Raport recenzenta](AUDIT-64w.md).
+
 # Po WIP64v
 
 - P1. Naprawić przecięcie jasnego profilu przy rurze w 125 bez otwierania szczeliny w 124. Sprawdzić 105 i 125 pod kątem oraz cień pod cokołem. Usunąć powtórzone próby głębokości.
