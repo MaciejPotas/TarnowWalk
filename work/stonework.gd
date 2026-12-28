@@ -141,10 +141,10 @@ func facade():
   for j in 5:
    var variation=.89+.15*abs(sin(x*5.36+j*3.79))
    var tone=STONE*.60 if not central else PALE*.88
-   tile(x,1.100+j*.332,w,.326,.043,front,.019,tone*variation)
+   tile(x,1.100+j*.332,w,.332,.043,front,.019,tone*variation)
   if not central:
    for j in 4:
-    tile(x,2.76+j*.332,w,.326,.039,front,.018,STONE*.56)
+    tile(x,2.76+j*.332,w,.332,.039,front,.018,STONE*.56)
   else:
    tile(x,2.538,w+.055,.087,.085,front+.029,.013,PALE*.98)
  for b in SHOP_BAYS:
@@ -155,7 +155,7 @@ func facade():
   tile(x,b[3]+.025,w+.15,.085,.011,.142,.017,STONE)
   var split=3.590
   tile(x,(b[3]+split)*.5,w,split-b[3]-.006,.034,.092,.012,STONE*.50)
-  tile(x,3.756,w,.326,.034,.092,.012,STONE*.57)
+  tile(x,3.756,w,.332,.034,.092,.012,STONE*.57)
  tile(21.779,.538,2.15,.75,.028,.158,.019,STONE*.51)
  tile(21.779,.886,2.16,.071,.061,.188,.012,PALE*.77)
  for p in [[15.257,.967,2.579],[18.49,1.104,2.565],[21.779,1.078,2.588]]:

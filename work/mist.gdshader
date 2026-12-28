@@ -8,8 +8,10 @@ void vertex(){
     vec3 v=(MODELVIEW_MATRIX*vec4(VERTEX,1.)).xyz;
     distance_m=length(v);
     float radius=1.35+1.23*haze;
+    // Pull the centre along its own sightline to clear the opaque glass.
+    // A view-Z offset alone displaces a nearby halo off the side of its lamp.
+    v*=1.-min(.10,.33/max(distance_m,.001));
     v.xy+=(2.*UV-1.)*radius;
-    v.z+=min(.33,distance_m*.10);
     POSITION=PROJECTION_MATRIX*vec4(v,1.);
 }
 void fragment(){
