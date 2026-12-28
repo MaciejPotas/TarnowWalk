@@ -163,12 +163,27 @@ void fragment(){
     float frontage_z=recess?-1.018:(side_uv.x<.0?-.081:.0);
     bool side_walk=slab && side_uv.x> -19.47 && side_uv.x<12.54 &&
         side_uv.y>frontage_z-.018 && side_uv.y<1.53 && abs(wp.y-side_grade)<.041;
+    // DC6D. Ground plane fitted to Street stonework, surface 1.
+    // The five shop openings sit behind the wall. Stop at the recessed
+    // door or the plinth so the snow cannot run under the display floor.
+    vec2 store_delta=wp.xz-vec2(34.,-9.76);
+    vec2 store_uv=vec2(dot(store_delta,vec2(.903669,-.428232)),
+                       dot(store_delta,vec2(.428232,.903669)));
+    float store_grade=.82965+.024543*store_uv.x-.017695*store_uv.y;
+    bool store_entry=store_uv.x>7.526 && store_uv.x<9.636;
+    // On the uphill end the pavement overtops the sill. Continue the
+    // cover up to its inset frame (18 cm), but keep the glass clear.
+    float store_edge=store_entry?.41:
+        ((store_uv.x>13.68 && store_uv.x<16.916)?.185:.021);
+    bool targowa_walk=slab && store_uv.x>-.018 && store_uv.x<17.602 &&
+        store_uv.y> -1.72 && store_uv.y<store_edge &&
+        abs(wp.y-store_grade)<.04;
     vec2 veranda_delta=wp.xz-vec2(-13.525,-6.0683);
     vec2 veranda=vec2(dot(veranda_delta,vec2(-.4637,-.886)),dot(veranda_delta,vec2(.886,-.4637)));
     bool square_walk=slab && veranda.x>-.11 && veranda.x<32.8 && veranda.y>.49 && veranda.y<1.96;
     bool kerb=granite_kerb && relief_pass && wn.y>-.11 &&
         abs(wp.x-22.)<53. && abs(wp.z+17.)<36.;
-    if((wn.y<.40 && !kerb) || (!side_walk && !square_walk && !frontage && corner_gap>.69 && !apron && !rear_slab && legacy_shelter && wp.x> -179. && h>wp.y+1.6))discard;
+    if((wn.y<.40 && !kerb) || (!targowa_walk && !side_walk && !square_walk && !frontage && corner_gap>.69 && !apron && !rear_slab && legacy_shelter && wp.x> -179. && h>wp.y+1.6))discard;
     // The stones share a material with their mortar. Only draw snow
     // once, on the continuous receiving surface.
     if(rail_only && UV2.x>.01)discard;

@@ -2,7 +2,9 @@
 
 Źródła nakładki do gry Tarnów Walk. Gałąź robocza to `tarnow-walk/winter`. Zmiany obejmują rekonstrukcję Krakowskiej, materiały, pogodę, oświetlenie i dodatki do animowanych modeli. Bazowa scena, modele i animacje wymagają osobnego pakietu gry. To nie jest samodzielny projekt edytora Godot.
 
-## Plac Sobieskiego - WIP64l
+## Plac Sobieskiego - WIP64m
+
+WIP64m dopasowuje śnieg do spadku chodnika przed pięcioma witrynami przy Targowej 1. Sprawdź widoki 49-51, w tym styk pod prawym oknem od strony wyższego końca chodnika.
 
 Batorego-Sobieski.bat zapisuje trzeci spacer wzdłuż bocznego wejścia restauracji, bez opadu. Ujęcia 46-48 pokazują próg przy ziemi, zbliżenie sufitu i narożnik. Kadry 49-53 sprawdzają witryny przy Targowej, gablotę i wnękę w sąsiedniej elewacji.
 
