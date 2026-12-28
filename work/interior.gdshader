@@ -5,6 +5,7 @@ uniform sampler2D palette : filter_nearest,repeat_disable;
 uniform sampler2D furnishings : filter_nearest,repeat_disable;
 uniform float darkness=0.0;
 uniform float blue_hour=0.;
+uniform bool plaza_detail=false;
 uniform bool photographic = true;
 uniform float home_fraction=.55;
 uniform float retail_fraction=.74;
@@ -112,7 +113,8 @@ void christmas_object(vec3 ro, vec3 rd, int style, int layout, float seed, inout
 
 uniform bool christmas=false;
 void fragment(){
-    vec3 face=normalize(cross(dFdx(wp),dFdy(wp)));
+    vec3 dx=dFdx(wp),dy=dFdy(wp);
+    vec3 face=normalize(cross(dx,dy));
     vec3 eye=normalize(CAMERA_POSITION_WORLD-wp);face=faceforward(face,-eye,face);
     vec3 right=normalize(cross(vec3(0.,1.,0.),face));
     ivec2 address=ivec2(floor(UV2*256.));
@@ -124,6 +126,23 @@ void fragment(){
     int layout=meta.z+256*meta.w;
     int style=accent.y;
     int kind=accent.x;
+    // Whole apertures on the two square-facing elevations. A world-height
+    // cut through DC6D would switch off the top metre of each shop window.
+    bool palace=address.y==1 && address.x>=33 && address.x<=61;
+    bool targowa=address.y==3 && ((address.x>=89 && address.x<=100) ||
+                                    (address.x>=187 && address.x<=191));
+    bool detailed=photographic && plaza_detail && blue_hour>.001 && (palace || targowa);
+    bool storefront=palace ? address.x<=39 : address.x>=187;
+    // Evaluate screen derivatives outside any per-window branch.
+    vec2 ux=dFdx(UV),uy=dFdy(UV);
+    vec2 footprint=abs(ux)+abs(uy);
+    float aspect=1.;
+    if(detailed){
+        // The inverse UV Jacobian gives height/width even on oblique views.
+        // Its determinant cancels in the ratio. Keep globes round on narrow
+        // palace windows as well as wide shop panes.
+        aspect=clamp(length(dy*ux.x-dx*uy.x)/max(.0000001,length(dx*uy.y-dy*ux.y)),.75,3.);
+    }
     float bulb=0.;
     bool high_room=layout>=96 && layout<=99;
     vec3 ro=vec3(UV,0.);
@@ -132,6 +151,7 @@ void fragment(){
     vec3 ts=(back-ro)/(sign(rd+vec3(.0000001))*max(abs(rd),vec3(.00001)));
     float hit=min(ts.x,min(ts.y,ts.z));vec3 p=ro+hit*rd;
     bool solid=false;
+    int object_id=-1;
     vec3 n=vec3(0.,0.,-1.);
     vec3 tint=mix(vec3(.72,.66,.55),vec3(.62,.71,.66),fract(seed*3.));
     tint*=mix(vec3(.70,.82,.95),vec3(1.12,.84,.67),fract(float(layout)*.618));
@@ -142,19 +162,23 @@ void fragment(){
         if(raw.a<.5){break;}
         vec4 dim=texelFetch(furnishings,ivec2(j*3+1,layout),0);
         vec3 c=raw.rgb*1.75-.25,h=max(vec3(.003),dim.rgb*.75),nn;
+        if(detailed && layout==118 && (j==11 || j==12)){h.x*=aspect*.78;}
         float t=dim.a>.5?intersect_oval(ro,rd,c,h,nn):intersect_box(ro,rd,c,h,nn);
-        if(t<hit){solid=true;hit=t;n=nn;tint=texelFetch(furnishings,ivec2(j*3+2,layout),0).rgb;}
+        if(t<hit){solid=true;object_id=j;hit=t;n=nn;tint=texelFetch(furnishings,ivec2(j*3+2,layout),0).rgb;}
     }
 
     float active_room=1.-step(density,rank);
-    if(christmas && style>0){float prior=hit;christmas_object(ro,rd,style,layout,variation,hit,n,tint,bulb);if(bulb>.0)tint=mix(tint,texelFetch(palette,ivec2(accent.z,0),0).rgb,.74);solid=solid || hit<prior;}
+    if(christmas && style>0){float prior=hit;christmas_object(ro,rd,style,layout,variation,hit,n,tint,bulb);if(bulb>.0)tint=mix(tint,texelFetch(palette,ivec2(accent.z,0),0).rgb,.74);if(hit<prior){solid=true;object_id=-1;}}
     // Fabric hangs inside the glazing. Its position and folds occlude the solid furnishings.
     vec2 curtain=ro.xy+rd.xy*.072/rd.z;
     float edge=fract(variation*71.)>.89?.39:.018+.105*fract(seed*9.)+(seed>.91?.10:0.);
-    if(kind<4 && curtain.x>=-.05 && curtain.x<=1.05 && (curtain.x<edge || curtain.x>1.-edge*.75)){
+    bool drape=kind<4 && curtain.x>=-.05 && curtain.x<=1.05 && (curtain.x<edge || curtain.x>1.-edge*.75);
+    if(drape){
         float fold=.5+.5*cos(curtain.x*139.+.28*sin(curtain.y*5.));
+        if(detailed){fold=mix(fold,.5,smoothstep(.014,.043,footprint.x));}
         tint=mix(vec3(.47,.43,.39),vec3(.83,.77,.67),fold)*(.92+.08*smoothstep(.0,.8,curtain.y));hit=.072;bulb=0.;n=vec3(0,0,-1);}
-    if(kind<=3 && !high_room && seed>.61 && curtain.y>(.57+.17*fract(seed*13.)) && fract(curtain.y*23.)<.32){tint=vec3(.63,.64,.59);bulb=0.;n=vec3(0,0,-1);}
+    bool blinds=kind<=3 && !high_room && seed>.61 && curtain.y>(.57+.17*fract(seed*13.));
+    if(blinds && !detailed && fract(curtain.y*23.)<.32){tint=vec3(.63,.64,.59);bulb=0.;n=vec3(0,0,-1);}
     vec3 surface=ro+rd*hit;
     vec3 lightdir=normalize(vec3(fract(seed*81.)*1.6-.8,.72,-.65));
     vec3 towards_window=normalize(vec3(.38,.80,-.38)-surface);
@@ -170,6 +194,7 @@ void fragment(){
         if(raw.a<.5){break;}
         vec4 dim=texelFetch(furnishings,ivec2(j*3+1,layout),0);
         vec3 c=raw.rgb*1.75-.25,h=max(vec3(.003),dim.rgb*.75),sn;
+        if(detailed && layout==118 && (j==11 || j==12)){h.x*=aspect*.78;}
         float t=dim.a>.5?intersect_oval(shadow_start,towards_window,c,h,sn):intersect_box(shadow_start,towards_window,c,h,sn);
         if(t<1.3){visibility=min(visibility,.65+.21*smoothstep(.0,.65,t));}
     }
@@ -217,5 +242,65 @@ void fragment(){
         room *= mix(.94,1.,darkness);
         room += tungsten*occ*darkness*falloff*(.11+.42*fract(seed*41.7))*form;
     }
-    ALBEDO=mix(room,sky_glass*mix(1.,.16,darkness),fresnel)*mix(vec3(1.),COLOR.rgb,step(.5,UV2.y));
+    vec3 glass=mix(room,sky_glass*mix(1.,.16,darkness),fresnel);
+    if(detailed){
+        // Neighbours share a layout and rank. Vary their occupancy by the
+        // per-opening accent, keeping the shop displays on later than flats.
+        float score=storefront ? .70*rank : fract(rank+.98*variation);
+        float on=kind==7 ? 0. : 1.-step(density*(storefront?1.:.84),score);
+        float warm=fract(seed*5.87+variation*.63);
+        vec3 lamp=mix(vec3(1.,.361,.088),vec3(1.,.607,.252),warm);
+        // Re-use the first ray hit. A lamp behind a cupboard cannot light
+        // its front, and the window reveals darken towards the frame.
+        vec3 source=vec3(.28+.44*variation,storefront?.66:.51+.24*warm,.32+.14*seed);
+        // Layout 118 has its own opal lamp on a table, including D658's
+        // main arch. Illuminate that actual object instead of adding a pendant.
+        bool opal=layout==118;
+        if(opal){source=vec3(.731,.642,.587);}
+        vec3 delta=source-surface;
+        float range2=dot(delta,delta);
+        float incidence=max(dot(n,delta)*inversesqrt(range2+.008),0.);
+        float bounce=.22+.78*incidence;
+        float illumination=visibility*bounce/(.26+range2*(storefront?2.16:1.04));
+        vec3 fabric=mix(tint*tint,tint,.24);
+        vec3 interior=fabric*(vec3(.057,.084,.144)*form);
+        float strength=(storefront?1.04:1.39)*(.76+.46*fract(variation*3.4));
+        float indirect=.052+.09*form;
+        if(drape){illumination*=.58;}
+        interior+=on*lamp*strength*fabric*(indirect+.98*illumination);
+        // A shaded pendant in selected rooms, projected onto its own plane,
+        // sharing the same parallax and depth test as the furniture.
+        vec2 q=(UV+rd.xy*source.z/rd.z-source.xy)*vec2(1.,aspect);
+        float r2=dot(q,q);
+        float pixel=max(.001,max(footprint.x,footprint.y*aspect));
+        float radius=storefront?.055:.039;
+        float disc=1.-smoothstep(radius-.58*pixel,radius+.58*pixel,sqrt(r2));
+        disc*=min(1.,4.*radius*radius/(pixel*pixel));
+        float visible=opal?0.:step(source.z,hit*rd.z)*(storefront?1.:step(.4,variation));
+        float cord=step(0.,q.y)*(1.-smoothstep(.0,.006+pixel,abs(q.x)))*min(1.,.007/pixel);
+        interior*=1.-.72*cord*visible;
+        interior+=on*visible*(lamp*.17*exp(-r2*43.)+mix(lamp,vec3(1.),.32)*disc*2.7);
+        float glow=step(source.z-.105,hit*rd.z);
+        interior+=on*glow*lamp*(opal?.41:.19)*exp(-r2*(opal?19.:38.));
+        if(opal && !drape && (object_id==11 || object_id==12)){
+            float globe=.64+.36*max(0.,dot(n,-rd));
+            interior+=on*globe*vec3(3.2,1.77,.61);
+        }
+        interior+=bulb*tint*active_room;
+        if(blinds && !drape){
+            float span=footprint.y*23.;
+            float slat=1.-smoothstep(.16-.5*span,.16+.5*span+.001,abs(fract(curtain.y*23.)-.5));
+            slat=mix(slat,.32,smoothstep(.38,1.,span));
+            interior=mix(interior,vec3(.017,.024,.035)+on*lamp*.135,.88*slat);
+        }
+        vec2 gap=min(UV,1.-UV)*vec2(1.,aspect);
+        float reveal=.55+.45*smoothstep(.0,.127,min(gap.x,gap.y));
+        // Reduce indirect light just under the head and behind the sill.
+        reveal*=.61+.39*smoothstep(.04,.31,gap.y);
+        vec3 outside=mix(vec3(.049,.084,.14),vec3(.198,.314,.54),
+                         smoothstep(-.19,.42,reflected.y));
+        float shine=fresnel+.039*(1.-UV.y);
+        glass=mix(glass,mix(interior*reveal,outside,shine),blue_hour);
+    }
+    ALBEDO=glass*mix(vec3(1.),COLOR.rgb,step(.5,UV2.y));
 }

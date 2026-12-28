@@ -1,7 +1,34 @@
 shader_type spatial;
 uniform sampler2D cobbles: source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform float evening=0.;
+uniform bool plaza_detail=false;
+uniform vec3 west_lights=vec3(0.);
+uniform vec3 east_lights=vec3(0.);
+uniform float arch_light=0.;
+uniform float twilight=0.;
 varying vec3 world_pos;
+
+// The long axis of a reflection follows the viewing ray, never a fixed UV.
+// A wider vertical lobe represents grazing rays scattered by uneven stones.
+float glint(vec3 ray,vec3 source,float width){
+    vec3 delta=source-world_pos;
+    float along=dot(delta,ray);
+    vec3 side=vec3(-ray.z,0.,ray.x);
+    float across=dot(delta,side);
+    float up=delta.y-along*ray.y;
+    vec2 spread=vec2(across,up)/vec2(width+.008*max(0.,along),1.25+.13*max(0.,along));
+    float lobe=dot(spread,spread);
+    return smoothstep(.1,2.,along)*(.72*exp(-lobe*1.35)+.28*exp(-.42*lobe));
+}
+float setts(vec2 p,float pixel){
+    vec2 grid=p*vec2(4.5,6.6);
+    grid.x+=.5*mod(floor(grid.y),2.);
+    vec2 edge=min(fract(grid),1.-fract(grid));
+    float border=min(edge.x,edge.y);
+    float aa=clamp(pixel*2.7,.015,.4);
+    float seam=1.-smoothstep(.043-aa,.043+aa,border);
+    return mix(seam,.16,smoothstep(.058,.17,pixel));
+}
 void vertex(){world_pos=(MODEL_MATRIX*vec4(VERTEX,1.)).xyz;}
 void fragment(){
     vec3 stone=texture(cobbles,UV).rgb;
@@ -22,4 +49,33 @@ void fragment(){
     // A soft spill immediately below the cafe, independent of screen-space reflections.
     float spill=exp(-1.6*abs(abs(tram.y)-1.12))*(1.-smoothstep(3.,4.5,abs(tram.x)));
     EMISSION=vec3(.075,.035,.01)*spill*evening*(.5+film)*(1.-contact);
+    if(plaza_detail){
+        float pixel=max(length(dx),length(dy));
+        float seam=setts(tram,pixel);
+        vec2 box=abs(vec2(abs(tram.x)-3.5,tram.y+1.723))-vec2(.893,.423);
+        float planter=length(max(box,vec2(0.)));
+        float shadow=1.-smoothstep(.02,.45,planter);
+        vec3 up=vec3(-.0145915,.999542,.026485);
+        vec3 ray=reflect(normalize(world_pos-CAMERA_POSITION_WORLD),up);
+        // Texture and seams break up the image into short, stable highlights.
+        ray.xz+=vec2(ray.z,-ray.x)*(.13*(slab-.09)+.007*low+.012*seam);
+        vec3 west=vec3(glint(ray,vec3(28.02,2.1,-6.74),.30),
+                       glint(ray,vec3(25.19,2.1,-5.44),.27),
+                       glint(ray,vec3(22.15,2.2,-4.04),.27));
+        vec3 east=vec3(glint(ray,vec3(10.87,2.2,1.16),.26),
+                       glint(ray,vec3(8.04,2.2,2.47),.26),
+                       glint(ray,vec3(5.26,2.2,3.75),.26));
+        float shops=dot(west,west_lights)+dot(east,east_lights)
+                    +arch_light*glint(ray,vec3(19.37,2.4,-2.75),.44);
+        float lamps=glint(ray,vec3(23.95,4.384,-7.5),.136)
+                   +glint(ray,vec3(22.85,3.764,-7.5),.136);
+        float visible=evening*(1.-contact)*(1.-shadow)*smoothstep(.06,.22,ray.z);
+        float ripple=.58+.42*sin(61.*tram.y+slab*30.+low*2.)*(1.-smoothstep(.05,.13,pixel));
+        float wet=(.28+.72*film)*(.21+.79*ripple)*(1.-.78*seam);
+        float skirt=1.-smoothstep(.0,.74,length(max(abs(tram-vec2(.06,-.31))-vec2(4.62,1.14),vec2(0.))));
+        ALBEDO*=(1.-.68*max(skirt,shadow))*(1.-.42*seam);
+        EMISSION*=1.-.71*skirt;
+        ROUGHNESS=mix(max(.17,ROUGHNESS-.07),.68,seam);
+        EMISSION+=visible*wet*(vec3(.49,.21,.062)*shops*twilight+vec3(1.34,.79,.32)*lamps);
+    }
 }

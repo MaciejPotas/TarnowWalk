@@ -1,0 +1,35 @@
+extends SceneTree
+var fails=0
+func check(ok,msg):
+ print("PASS " if ok else "FAIL ",msg)
+ if not ok:fails+=1
+func _initialize():
+ var start=Time.get_ticks_msec()
+ var field=preload("res://k63/square_snow.gd").new()
+ var tracks=preload("res://k63/tracks.gd").new()
+ var ground=ShaderMaterial.new()
+ ground.shader=preload("res://citylife/snow.gdshader")
+ tracks.bind(ground)
+ field.setup(ground)
+ check(not field.texture,"Dry ground skips footprint allocation")
+ check(ground.shader.get_shader_uniform_list().size()>=9,"Square snow shader uniforms")
+ field.enable(true)
+ var image=field.texture.get_image()
+ var data=image.get_data().slice(0,image.get_width()*image.get_height())
+ var marked=data.size()-data.count(0)
+ print("Footprint coverage (texels) ",marked," creation time (ms) ",Time.get_ticks_msec()-start)
+ check(marked>4000 and marked<60000,"Distinct older prints")
+ check(image.has_mipmaps(),"Filter footprints at grazing angles")
+ check(field.rail.get_shader_parameter("rail_only") and not ground.get_shader_parameter("rail_only"),"Isolated cobbled strip")
+ check(field.rail.get_shader_parameter("prints")==tracks.texture,"Live prints shared")
+ ground.set_shader_parameter("print_center",Vector3(24.,1.,-20.))
+ ground.set_shader_parameter("cover",.68)
+ field.sync()
+ check(field.rail.get_shader_parameter("print_center")==Vector3(24.,1.,-20.),"Track alignment across rail strip")
+ check(absf(field.rail.get_shader_parameter("cover")-.68)<.001,"Weather synchronization")
+ var first=field.texture
+ field.enable(false)
+ check(not ground.get_shader_parameter("square_detail"),"Baseline restored")
+ field.enable(true)
+ check(field.texture==first,"Reuse tracks after changing season")
+ quit(1 if fails else 0)

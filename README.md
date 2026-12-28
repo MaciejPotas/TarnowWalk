@@ -78,3 +78,15 @@ W folderze z TarnowWalk.exe i nowym TarnowWalk.pck umieść także Porownaj-Sobi
 Gra otwiera folder wyników w screenshots i kończy pracę. W razie braku prawa zapisu sprawdza katalog danych użytkownika. Porownanie.html używa obu sąsiednich plików PNG. Można je oglądać bez połączenia z internetem.
 
 Test `bash run.sh sobieski` sprawdza oświetlenie tramwaju, zmianę materiałów i odwzorowanie trzech punktów w kadrze 1280 x 720. Łącznie 295 kontroli z wcześniejszymi testami w Godot 4.8 na Linuksie bez GPU. Tryb headless pomija odczyt obrazu z GPU. Jakość renderowania i zapis z ekranu wymagają sprawdzenia na Windows.
+
+## WIP63p - zimowy plac Sobieskiego
+
+Po wybraniu miejsca startu F5 włącza zimowy zmierzch. W widoku spod tramwaju widać ślady butów, pas mokrej kostki, podświetlony łuk pałacu oraz nowy wystrój kawiarni. F5 przywraca ustawienia z menu. F6 wyłącza i przywraca profil fotograficzny.
+
+Porownaj-Sobieski.bat zapisuje teraz 01-WIP63o.png oraz 02-WIP63p.png przy tym samym czasie, stałej kamerze i bez ruchomych płatków, pieszych i aut. Oba ujęcia powstają w aktualnej wersji gry. Pierwsze wyłącza lokalne zmiany z WIP63p. Włącz Porownanie.html w katalogu ujęć, aby przesunąć granicę między obrazami.
+
+- D658 i DC6D mają lokalne materiały z reliefem, cieniami pod gzymsami i we wnękach. Pokrywy śnieżne na parapetach, gzymsach, dachu tramwaju i donicach są połączone w jedną siatkę.
+- Oświetlenie uwzględnia 46 otworów, ich wymiary, głębokość wnętrz i położenie wyposażenia. Stan siedmiu witryn pałacu steruje też odbiciami na mokrej kostce. Odbicia są przybliżeniem widoku z kamery, ograniczonym do tych źródeł i latarni.
+- Warstwa śniegu na placu odbiera cienie. Lokalne cienie przy donicach, latarni i tramwaju uzupełniają oświetlenie sceny. Cztery ścieżki starszych odcisków powstają raz przy pierwszym wejściu w zimę. Gracz nadal zostawia własne ślady.
+
+Kontrole w Godot 4.8 na Linuksie obejmują test.sh i skrypty uruchamiane przez bash run.sh z nazwami sobieski, plac_windows, plac_snow, winter, recording, route20, stairs20 i mipmaps. Testy obejmują m.in. stany warstw, przypisania szyb, dane oświetlenia i zgodność kadru. Test bez wyświetlania obrazu nie sprawdza działania sterownika ani wyglądu w Forward+.

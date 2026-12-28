@@ -48,7 +48,8 @@ func prepare(a):
  Input.mouse_mode=Input.MOUSE_MODE_VISIBLE
 
 func apply_stage(a,improved):
- a.blue_enabled=improved
+ a.blue_enabled=true
+ a.plaza_detail=improved
  a.last_snow=-1
  a.seasonal(settings)
  a.update_light(0.,settings,camera,true)
@@ -79,7 +80,7 @@ func run(a):
    continue
   await RenderingServer.frame_post_draw
   var frame=camera.get_viewport().get_texture().get_image()
-  var path=directory.path_join("02-Zmierzch.png" if improved else "01-WIP63n.png")
+  var path=directory.path_join("02-WIP63p.png" if improved else "01-WIP63o.png")
   if frame==null or frame.is_empty() or frame.save_png(path)!=OK:
    OS.alert("Błąd zapisu obrazu w "+directory)
    tree.quit(1)
@@ -107,9 +108,9 @@ i{position:absolute;inset:0 auto 0 var(--p);width:2px;background:#ffe9cd}
 input{width:100%;margin:12px 0;accent-color:#efc694}
 button{color:inherit;background:#20313e;border:1px solid #546a79;border-radius:20px;padding:8px 16px;cursor:pointer}
 </style><header><h1>Plac Jana III Sobieskiego</h1><small>TARNÓW WALK / ZMIERZCH</small></header>
-<figure id="stage"><img src="02-Zmierzch.png" alt="Nowe oświetlenie"><img id="old" src="01-WIP63n.png" alt="Poprzednie oświetlenie"><i></i></figure>
+<figure id="stage"><img src="02-WIP63p.png" alt="Nowe oświetlenie"><img id="old" src="01-WIP63o.png" alt="Poprzednie oświetlenie"><i></i></figure>
 <input id="bar" type="range" min="0" max="100" value="48" aria-label="Udział poprzedniego widoku">
-<footer><button onclick="split(100)">Poprzedni widok</button><button onclick="split(50)">Porównaj</button><button onclick="split(0)">Nowy zmierzch</button></footer>
+<footer><button onclick="split(100)">WIP63o</button><button onclick="split(50)">Porównaj</button><button onclick="split(0)">WIP63p</button></footer>
 <script>
 const s=document.querySelector('figure'),r=document.querySelector('input');
 function split(n){r.value=Math.round(n);s.style.setProperty('--p',r.value+'%')}

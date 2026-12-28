@@ -44,6 +44,9 @@ var minification=preload("res://k63/minification.gd").new()
 var square=preload("res://k63/sobieski.gd").new()
 var study=preload("res://k63/study.gd").new()
 var blue_enabled=true
+var plaza_detail=true
+var snowfield=preload("res://k63/square_snow.gd").new()
+var plaza=preload("res://k63/plaza.gd").new()
 var quick_dusk=false
 var stability=false
 var prior_filter=[]
@@ -104,6 +107,7 @@ func setup(root):
 	absent.shader=shader
 	coating.shader=COVER;coating.set_shader_parameter("shelter",preload("res://citylife/assets/shelter.png"))
 	tracks.bind(coating)
+	snowfield.setup(coating)
 	walker=root.get_parent().get_node("Walker")
 	exposed.shader=COVER
 	exposed.set_shader_parameter("legacy_shelter",false)
@@ -152,6 +156,8 @@ func setup(root):
 		if p.is_finite():add_lamp(p)
 	festive=preload("res://citylife/festive.gd").new();add_child(festive);festive.hide()
 	square.setup(root.get_parent(),exposed)
+	plaza.setup(root.get_parent(),square.wet,window_mat)
+	snowfield.bind_square(root.get_parent(),square.paving)
 	make_snow()
 	if "--sobieski" in OS.get_cmdline_user_args():study.run(self)
 func snow_material(id):
@@ -196,6 +202,11 @@ func seasonal(v):
 				rec[0].set_surface_override_material(rec[1],copies[m])
 			else:rec[0].set_surface_override_material(rec[1],m)
 	square.season(photo.enabled and blue_enabled,v)
+	var active=photo.enabled and blue_enabled and plaza_detail and v.season==2
+	plaza.enable(active,v)
+	snowfield.enable(active)
+	square.wet.next_pass=snowfield.rail if active else null
+	window_mat.set_shader_parameter("plaza_detail",active)
 	coating.set_shader_parameter("cover",.43 if v.weather<2 else .68 if v.weather==2 else .86)
 	exposed.set_shader_parameter("cover",coating.get_shader_parameter("cover"))
 	if v.christmas!=last_christmas:
@@ -213,6 +224,7 @@ func update_light(dt,v,cam,immediate=false):
 	if quick_dusk:v=study.twilight(v)
 	street.tick(city,dt,v.season==2)
 	tracks.tick(walker,v.season==2,coating)
+	snowfield.sync()
 	elapsed+=dt
 	photo.apply(env,sun,sky,v.quality,v.weather,v.time)
 	var h=[7.2,14.5,18.8,23.3,fmod(14.5+elapsed/40.,24.)][v.time]
@@ -276,6 +288,9 @@ func update_light(dt,v,cam,immediate=false):
 				env.glow_hdr_threshold=lerpf(env.glow_hdr_threshold,.87,blue)
 				env.adjustment_saturation=lerpf(.985,1.04,blue)
 	square.light(dark,v.quality)
+	plaza.light(blue,dark)
+	if plaza.enabled:
+		square.warm_glass.emission_energy_multiplier*=1.-.76*blue
 	window_mat.set_shader_parameter("blue_hour",blue)
 	window_mat.set_shader_parameter("darkness",dark);window_mat.set_shader_parameter("schedule",elapsed*.005)
 	flake_mat.set_shader_parameter("darkness",dark)
