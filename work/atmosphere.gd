@@ -41,6 +41,10 @@ var walker
 var photo = preload("res://citylife/photo/profile.gd").new()
 
 var minification=preload("res://k63/minification.gd").new()
+var square=preload("res://k63/sobieski.gd").new()
+var study=preload("res://k63/study.gd").new()
+var blue_enabled=true
+var quick_dusk=false
 var stability=false
 var prior_filter=[]
 func toggle_stability():
@@ -60,6 +64,11 @@ func toggle_stability():
 	stability=not stability
 	print("TW stability ",stability," TAA ",vp.use_taa," mip ",vp.texture_mipmap_bias)
 func _unhandled_key_input(event):
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode==KEY_F5 and city and not get_tree().paused:
+		quick_dusk=not quick_dusk
+		seasonal(city.settings.values)
+		update_light(0.,city.settings.values,get_viewport().get_camera_3d(),true)
+		get_viewport().set_input_as_handled()
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode==KEY_F8:
 		toggle_stability()
 		get_viewport().set_input_as_handled()
@@ -142,7 +151,9 @@ func setup(root):
 		p.y=city.floor_at(p,8.,5.)+2.8
 		if p.is_finite():add_lamp(p)
 	festive=preload("res://citylife/festive.gd").new();add_child(festive);festive.hide()
+	square.setup(root.get_parent(),exposed)
 	make_snow()
+	if "--sobieski" in OS.get_cmdline_user_args():study.run(self)
 func snow_material(id):
 	for token in ["roof","slate60","tile60","pavement","sidewalk","square60","square setts","setts","cobble","grey flags","square flags","square_plate","paving band","courtpaving","kerb","wa51 curb","park grass","yard grass","park asphalt"]:
 		if id.contains(token) and not id.contains("glaz"):return true
@@ -155,6 +166,7 @@ func make_snow():
 	var quad=QuadMesh.new();quad.size=Vector2(.062,.062)
 	flake_mat.shader=preload("res://citylife/flakes.gdshader");flake_mat.set_shader_parameter("shelter",preload("res://citylife/assets/shelter.png"));quad.material=flake_mat;flakes.draw_pass_1=quad;flakes.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 func seasonal(v):
+	if quick_dusk:v=study.twilight(v)
 	for row in background:row[0].material_override=residential if photo.enabled and v.interiors==1 else row[1]
 	for rec in road_surfaces:
 		if photo.enabled and v.weather>=2:rec[0].set_surface_override_material(rec[1],wet_road)
@@ -183,6 +195,7 @@ func seasonal(v):
 					var layer=m.duplicate();layer.next_pass=exposed if m.resource_name=="roof" else coating;copies[m]=layer
 				rec[0].set_surface_override_material(rec[1],copies[m])
 			else:rec[0].set_surface_override_material(rec[1],m)
+	square.season(photo.enabled and blue_enabled,v)
 	coating.set_shader_parameter("cover",.43 if v.weather<2 else .68 if v.weather==2 else .86)
 	exposed.set_shader_parameter("cover",coating.get_shader_parameter("cover"))
 	if v.christmas!=last_christmas:
@@ -197,6 +210,7 @@ func seasonal(v):
 	window_mat.set_shader_parameter("density",v.window_pct*.01)
 	for room in window_nodes:room.visible=v.interiors==1
 func update_light(dt,v,cam,immediate=false):
+	if quick_dusk:v=study.twilight(v)
 	street.tick(city,dt,v.season==2)
 	tracks.tick(walker,v.season==2,coating)
 	elapsed+=dt
@@ -204,6 +218,10 @@ func update_light(dt,v,cam,immediate=false):
 	var h=[7.2,14.5,18.8,23.3,fmod(14.5+elapsed/40.,24.)][v.time]
 	var elevation=sin((h-6)*PI/12.)
 	var night=1.-smoothstep(-.49,.17,elevation)
+	var blue=0.
+	if v.season==2 and photo.enabled and blue_enabled:
+		blue=smoothstep(-.68,-.25,elevation)*(1.-smoothstep(-.14,.085,elevation))
+		night=maxf(night,.73*blue)
 	var t=1. if immediate else 1.-exp(-dt*1.6)
 	dark=lerpf(dark,night,t)
 	var cloudy=float(v.weather!=0)
@@ -218,6 +236,12 @@ func update_light(dt,v,cam,immediate=false):
 		if settling==0. and v.time!=4:t=1.
 		var top=Color("#467ab8").lerp(Color("#889aa8"),cloudy*.82).lerp(Color("#404d76"),dusk*.58).lerp(Color("#131d32"),dark)
 		var horizon=Color("#bfd1db").lerp(Color("#c0bec0"),cloudy*.65).lerp(Color("#d39372"),dusk*.62).lerp(Color("#384359"),dark)
+		# Compose the target once before interpolation. Re-tinting the previous
+		# frame made daylight depend on how recently F5 had been used.
+		if photo.enabled:
+			top=top.lerp(Color("#527d9f"),.19*(1.-dark)*(1.-cloudy))
+			top=top.lerp(Color("#413943"),.75*cold*dark*cloudy)
+			top=top.lerp(Color("#234675"),blue)
 		sky.sky_top_color=sky.sky_top_color.lerp(top,t);sky.sky_horizon_color=sky.sky_horizon_color.lerp(horizon,t);sky.ground_horizon_color=sky.sky_horizon_color;sky.ground_bottom_color=Color("#68736e").lerp(Color("#182236"),dark)
 		sun.light_energy=lerpf(sun.light_energy,lerpf((.93-cloudy*.46)*(1.-dusk*.35)*(1.025 if photo.enabled else 1.),.12,dark),t)
 		sun.light_color=Color("#fff0d6").lerp(Color("#e4edff"),cold*.60).lerp(Color("#feb484"),dusk*.74).lerp(Color("#acbdd8"),dark)
@@ -228,19 +252,31 @@ func update_light(dt,v,cam,immediate=false):
 		env.fog_density=(.00044 if photo.enabled else .0008)+cloudy*.0013+float(v.weather==3)*.0020
 		env.fog_light_color=horizon
 		if photo.enabled:
-			sky.sky_top_color=sky.sky_top_color.lerp(Color("#527d9f"),.19*(1.-dark)*(1.-cloudy))
 			env.ambient_light_color=env.ambient_light_color.lerp(Color("#c5d5e5"),.21*(1.-dark))
 			env.ambient_light_energy=lerpf(.403,.175,dark)
 			env.fog_density*=lerpf(.72,.93,dark)
 			var snow_night=cold*dark*cloudy
 			sky.sky_horizon_color=horizon.lerp(Color("#725c58"),snow_night*.64)
 			sky.ground_horizon_color=sky.sky_horizon_color
-			sky.sky_top_color=sky.sky_top_color.lerp(top.lerp(Color("#413943"),.75),snow_night*t)
 			env.fog_light_color=sky.sky_horizon_color
 			env.ambient_light_color=env.ambient_light_color.lerp(Color("#ab9ea1"),snow_night*.38)
 			env.glow_intensity=.22+.32*dark
 			env.glow_hdr_threshold=1.16-.24*dark
 			env.adjustment_saturation=.985
+			if blue>0.:
+				sky.sky_horizon_color=sky.sky_horizon_color.lerp(Color("#a9a8b7"),blue)
+				sky.ground_horizon_color=sky.sky_horizon_color
+				sky.ground_bottom_color=sky.ground_bottom_color.lerp(Color("#566882"),blue)
+				env.ambient_light_color=env.ambient_light_color.lerp(Color("#adc8f4"),blue)
+				env.ambient_light_energy=lerpf(env.ambient_light_energy,.34,blue)
+				env.fog_light_color=env.fog_light_color.lerp(Color("#8092b4"),blue)
+				env.fog_density*=1.-.24*blue
+				sun.light_color=sun.light_color.lerp(Color("#b1caff"),blue)
+				sun.light_energy=lerpf(sun.light_energy,.25,blue)
+				env.glow_hdr_threshold=lerpf(env.glow_hdr_threshold,.87,blue)
+				env.adjustment_saturation=lerpf(.985,1.04,blue)
+	square.light(dark,v.quality)
+	window_mat.set_shader_parameter("blue_hour",blue)
 	window_mat.set_shader_parameter("darkness",dark);window_mat.set_shader_parameter("schedule",elapsed*.005)
 	flake_mat.set_shader_parameter("darkness",dark)
 	residential.set_shader_parameter("night",smoothstep(.1,.94,dark))
@@ -252,4 +288,8 @@ func update_light(dt,v,cam,immediate=false):
 		for l in lamps:
 			l.visible=dark>.001
 			l.light_energy=(1.68 if l.position.distance_to(Vector3(-630,-10,340))<43. else 3.12)*smoothstep(0.,1.,dark)
+		if blue>0.:
+			for rec in lamp_mist.pool:
+				var lamp=rec[0]
+				lamp.light_energy*=1.+.62*blue
 		if festive.visible:festive.lighting(dark)

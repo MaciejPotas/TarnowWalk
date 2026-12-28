@@ -1,0 +1,119 @@
+extends RefCounted
+
+# Repeatably frame the sign, the twin lantern and the D658 pediment in the
+# 16:9 player recording. This is a separate camera, outside the walker's rig.
+const POSITION=Vector3(18.15458,2.61375,-23.43695)
+const VIEW=Vector3(.22961,-2.539822,0)
+var camera
+var settings
+var directory
+var stages=[]
+
+static func twilight(values):
+ var v=values.duplicate()
+ v.season=2
+ v.weather=2
+ v.time=2
+ v.interiors=1
+ v.window_pct=65
+ return v
+
+func prepare(a):
+ var world=a.city.get_parent()
+ var ui=world.get_node("Interface")
+ ui.choose_start(false)
+ ui.hide()
+ ui.process_mode=Node.PROCESS_MODE_DISABLED
+ a.city.process_mode=Node.PROCESS_MODE_DISABLED
+ a.walker.process_mode=Node.PROCESS_MODE_DISABLED
+ a.walker.hide()
+ camera=Camera3D.new()
+ camera.name="Sobieski"
+ world.add_child(camera)
+ camera.fov=73.
+ camera.near=.075
+ camera.far=1600
+ camera.global_position=POSITION
+ camera.global_rotation=VIEW
+ camera.make_current()
+ settings=twilight(a.city.settings.values)
+ settings.traffic=0
+ settings.people=0
+ settings.christmas=0
+ var previous=a.city.settings.values.duplicate()
+ a.city.settings.values.merge(settings,true)
+ a.city.apply(true)
+ a.city.settings.values.merge(previous,true)
+ camera.make_current()
+ Input.mouse_mode=Input.MOUSE_MODE_VISIBLE
+
+func apply_stage(a,improved):
+ a.blue_enabled=improved
+ a.last_snow=-1
+ a.seasonal(settings)
+ a.update_light(0.,settings,camera,true)
+ a.flakes.emitting=false
+ a.flakes.hide()
+ stages.append(improved)
+
+func run(a):
+ var tree=a.get_tree()
+ for i in 12:await tree.process_frame
+ prepare(a)
+ var folder="screenshots/Sobieski_"+Time.get_datetime_string_from_system().replace(":","-")+"_"+str(Time.get_ticks_msec())
+ directory=OS.get_executable_path().get_base_dir().path_join(folder)
+ var dummy=DisplayServer.get_name()=="headless"
+ if not dummy and DirAccess.make_dir_recursive_absolute(directory)!=OK:
+  directory=OS.get_user_data_dir().path_join(folder)
+  if DirAccess.make_dir_recursive_absolute(directory)!=OK:
+   OS.alert("Nie udało się utworzyć folderu z porównaniem.")
+   tree.quit(1)
+   return
+ # No transient snowflakes or moving pedestrians between the two exposures.
+ for i in 12:await tree.process_frame
+ for improved in [false,true]:
+  apply_stage(a,improved)
+  for i in 26:await tree.process_frame
+  if dummy:
+   print("TW study ",improved," ",camera.global_position," ",a.sky.sky_horizon_color," ",a.square.enabled)
+   continue
+  await RenderingServer.frame_post_draw
+  var frame=camera.get_viewport().get_texture().get_image()
+  var path=directory.path_join("02-Zmierzch.png" if improved else "01-WIP63n.png")
+  if frame==null or frame.is_empty() or frame.save_png(path)!=OK:
+   OS.alert("Błąd zapisu obrazu w "+directory)
+   tree.quit(1)
+   return
+ if not dummy:
+  var report=FileAccess.open(directory.path_join("Porownanie.html"),FileAccess.WRITE)
+  if report:
+   report.store_string(COMPARISON)
+   report.close()
+  OS.shell_open(directory)
+ tree.quit()
+
+const COMPARISON="""<!doctype html><html lang="pl"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tarnów Walk | Plac Jana III Sobieskiego</title>
+<style>
+body{background:#101820;color:#f3f5fc;font:16px system-ui;margin:2% auto;width:95%;max-width:1700px}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+h1{font:normal clamp(18px,3vw,34px) Georgia,serif;margin:3px 0 15px}
+small{color:#edc78d;letter-spacing:.13em}
+figure{position:relative;margin:0;cursor:ew-resize;touch-action:pan-y;user-select:none;--p:48%}
+img{display:block;width:100%;pointer-events:none}
+#old{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+i{position:absolute;inset:0 auto 0 var(--p);width:2px;background:#ffe9cd}
+input{width:100%;margin:12px 0;accent-color:#efc694}
+button{color:inherit;background:#20313e;border:1px solid #546a79;border-radius:20px;padding:8px 16px;cursor:pointer}
+</style><header><h1>Plac Jana III Sobieskiego</h1><small>TARNÓW WALK / ZMIERZCH</small></header>
+<figure id="stage"><img src="02-Zmierzch.png" alt="Nowe oświetlenie"><img id="old" src="01-WIP63n.png" alt="Poprzednie oświetlenie"><i></i></figure>
+<input id="bar" type="range" min="0" max="100" value="48" aria-label="Udział poprzedniego widoku">
+<footer><button onclick="split(100)">Poprzedni widok</button><button onclick="split(50)">Porównaj</button><button onclick="split(0)">Nowy zmierzch</button></footer>
+<script>
+const s=document.querySelector('figure'),r=document.querySelector('input');
+function split(n){r.value=Math.round(n);s.style.setProperty('--p',r.value+'%')}
+function drag(e){const b=s.getBoundingClientRect();split((e.clientX-b.left)*100/b.width)}
+r.oninput=()=>split(r.value);s.onpointerdown=e=>{s.setPointerCapture(e.pointerId);drag(e)};
+s.onpointermove=e=>{if(s.hasPointerCapture(e.pointerId))drag(e)};
+</script></html>"""

@@ -4,6 +4,7 @@ uniform sampler2D rooms : filter_nearest,repeat_disable;
 uniform sampler2D palette : filter_nearest,repeat_disable;
 uniform sampler2D furnishings : filter_nearest,repeat_disable;
 uniform float darkness=0.0;
+uniform float blue_hour=0.;
 uniform bool photographic = true;
 uniform float home_fraction=.55;
 uniform float retail_fraction=.74;
@@ -200,6 +201,17 @@ void fragment(){
         sky_glass = exterior + vec3(0.24,0.25,0.25)*haze_band;
         // Warm light behind the glazing, modulated by each room's occupancy.
         float warm=fract(seed*17.53);
+        // Keep upper floors varied. Ground-floor displays are brighter at dusk.
+        if(blue_hour>.001){
+            float plaza=1.-smoothstep(21.,33.,distance(wp.xz,vec2(18.,-3.)));
+            float shop=plaza*(1.-smoothstep(3.85,4.35,wp.y));
+            float light=active_room*mix(occ,1.,shop)*blue_hour;
+            float pool=1.-smoothstep(.06,.68,length((UV-vec2(.46,.48))*vec2(1.,.84)));
+            vec3 amber=mix(vec3(1.,.43,.123),vec3(1.,.71,.35),warm);
+            room*=mix(vec3(1.),vec3(.36,.51,.73),blue_hour*(1.-occ));
+            room+=light*amber*(.12+form*(.73+.54*pool)+.22*bulb);
+            sky_glass=mix(sky_glass,vec3(.135,.235,.42),blue_hour*.72);
+        }
         vec3 tungsten=mix(vec3(1.,.51,.19),vec3(1.,.83,.56),warm);
         float falloff=1.-.34*smoothstep(.35,2.4,abs(surface.z));
         room *= mix(.94,1.,darkness);

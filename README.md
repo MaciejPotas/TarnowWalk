@@ -68,3 +68,13 @@ Włącz zimę, noc, opady i wnętrza. Przy Krakowskiej obejrzyj klosze latarni, 
 Po uruchomieniu profilu fotograficznego gra uzupełnia brakujące poziomy mipmap na 27 mapach materiałów i 14 teksturach miasta. Mapy normalnych są ponownie normalizowane. Materiały korzystające z tych obrazów używają filtrowania anizotropowego. Gotowe tekstury są współdzielone i ponownie używane po zmianie pogody lub profilu. F8 pozostaje osobnym przełącznikiem.
 
 Uruchom `bash run.sh mipmaps` po zbudowaniu pakietu. Test sprawdza długość łańcuchów, aktywne materiały i zachowanie pamięci podręcznej po F6, F8 i zmianie pory roku. Łącznie 269 kontroli bez GPU w Godot 4.8, w tym 46 dotyczących tekstur. Do porównania na Windows obróć kamerę powoli od tramwaju w stronę pałacu na placu Jana III Sobieskiego. Powtórz z F8. Wpływ na migotanie wymaga oceny na sprzęcie gracza.
+
+## WIP63o - plac Sobieskiego o zmierzchu
+
+Po rozpoczęciu spaceru włącz F5. Skrót tymczasowo ustawia zimowy zmierzch, opady i wnętrza. Drugie naciśnięcie przywraca warunki z menu. W zwykłym cyklu dnia nowe oświetlenie pojawia się również przy zimowym zmierzchu. F6 wyłącza i włącza profil fotograficzny.
+
+W folderze z TarnowWalk.exe i nowym TarnowWalk.pck umieść także Porownaj-Sobieski.bat. Uruchom ten plik przy zamkniętej grze, aby zapisać dwa widoki z nieruchomej kamery. Tryb uruchamia się też przez `TarnowWalk.exe --windowed --resolution 1600x900 -- --sobieski`. Używa istniejącej sceny z wyłączonym ruchem, interfejsem i ruchomymi płatkami śniegu. Drugie ujęcie zmienia ustawienia oświetlenia i materiały w tej samej sesji. Pierwsze odtwarza poprzedni profil w aktualnej wersji gry.
+
+Gra otwiera folder wyników w screenshots i kończy pracę. W razie braku prawa zapisu sprawdza katalog danych użytkownika. Porownanie.html używa obu sąsiednich plików PNG. Można je oglądać bez połączenia z internetem.
+
+Test `bash run.sh sobieski` sprawdza oświetlenie tramwaju, zmianę materiałów i odwzorowanie trzech punktów w kadrze 1280 x 720. Łącznie 295 kontroli z wcześniejszymi testami w Godot 4.8 na Linuksie bez GPU. Tryb headless pomija odczyt obrazu z GPU. Jakość renderowania i zapis z ekranu wymagają sprawdzenia na Windows.
