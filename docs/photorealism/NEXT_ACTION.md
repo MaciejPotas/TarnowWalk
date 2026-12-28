@@ -1,6 +1,6 @@
 # Następna czynność
 
-Dokończyć porównanie WIP64d z wariantem 2 i 64c. Sprawdzić nowy kadr 35, w tym podstawę witryny i ślad słupa na elewacji E2C1. Do standardowej trasy dodać przejście do banku przez Hotel-Sobieski.bat lub z parametrami -- --sobieski-high --hotel-walk w photo_walk.gd. W 64e ocenić 03, 05 i 14 w poszukiwaniu odbicia drugiej pary latarni, 08 i 16 pod kątem przejść między śniegiem i mokrą drogą oraz 01, 22 i 23 pod kątem oddania temperatury i głębi nieba. Sprawdzić, czy pokrywa nie przecina ponownie płyt w 27. Osobno przetestować działanie F8 na obu GPU.
+Dokończyć porównanie WIP64e oraz WIP64f z wariantem 2 i poprzednią rewizją. W 64f przejrzeć po obu stronach szybę i cokół 35, szyld 32, boczną fasadę 26 i zdjęcia Katedralnej 4 z 36 oraz 37. Te same dwie nowe kamery z 64f uruchomić też na PCK 64e. Sprawdzić ślady butów 01, 08 i 22 oraz ciągłość cokołu 27. Zmienić powtarzalną falę śniegu na dachu tramwaju, obejrzeć 03, 04 i 05. Na obu GPU wykonać Stabilnosc-Sobieski.bat. Do trasy przy wagonie dodać przejście do banku przez Hotel-Sobieski.bat lub z parametrami -- --sobieski-high --hotel-walk w photo_walk.gd.
 
 Z katalogu repozytorium po zbudowaniu PCK uruchom ze środowiskiem graficznym
 

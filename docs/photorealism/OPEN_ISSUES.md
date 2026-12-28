@@ -1,4 +1,11 @@
-# WIP64d w trakcie oceny
+# WIP64e i WIP64f w trakcie oceny
+
+- P1. W 01, 08 i 22 w 64e pojedyncze odciski butów są za słabe. W 04 zbyt regularny rytm śniegu na dachu. W 14 szyba przepuszcza za dużo światła, pod szyną widoczny jasny pas.
+- P1. W 35 ślad sfotografowanego słupa na cokole i na szyldzie. W 32 smuga na tablicy banku. Zmiany 64f wymagają ponownego obejrzenia.
+- P1. Kanciaste elementy za drzwiami banku widoczne na trasie, odbicia w szybach od strony placu i zewnętrzne drzwi restauracji. [Pełny raport 64d](AUDIT-64d.md).
+- P1. Windows x64, wydajność i stabilność obrazu w sprzętowym Forward+ na obu GPU nadal niezweryfikowane.
+
+## WIP64d
 
 - P1 po pierwszych siedmiu widokach. Pod oknem sklepu 35 plama u podstawy i ukośny ślad słupa obok drzwi. W 32 ciemny pas przez napis banku. W 24, 28 i 29 wciąż trudno zidentyfikować wejście.
 - W 32 listwa domknięta i krawędź odbicia miękka. Sprawdzić w ruchu. [Pozostałe wskazania 64c](AUDIT-64c.md).

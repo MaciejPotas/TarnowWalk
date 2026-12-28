@@ -1,6 +1,16 @@
 # IN PROGRESS
 
-WIP64d c677da82407a8151ce72d9ca52f7f1a316269afc. PCK 254d81e5d149becdf8b7139df14e400f46e5957876cf8744df7fae2a72d3438f. 885 kontroli w 17 skryptach bez błędów. W toku 35 widoków i dwa przejścia. Zrzuty OpenGL, programowo, bez sprzętowego testu na Windows.
+WIP64f e3d1e65cf4702250f8e49f6c048309e37764a0c5. PCK afe9a14c53a93baf9a34b2bb79c68afd78fe468e3c02a9dd5530c82cdc536718. W trakcie testów. Pierwszy test sobieski_walk zakładał trzy powierzchnie hotelu mimo dodanej osobnej tablicy. Powtórzono na tym samym pakiecie z kontrolą czterech powierzchni, rodzaju materiału, mipmap, liczby trójkątów szyldu i pozostałych napisów. 78 sprawdzeń sobieski_walk przeszło. Bez odbioru wizualnego.
+
+## WIP64e
+
+Źródła 0aef3c61ce4becdafc519d005d42866d518c39f9. PCK e0a5dc9caa8c4936afdab9e506bee03024f8d18bd8dc95a654b9052cac63a7eb. Godot 4.8, 885 kontroli w 17 skryptach bez błędów. [Pierwsze 11 ujęć](FIRST-64e.jsonl) na Linux Xorg, programowy OpenGL, MSAA 2x, bez TAA. Compatibility ostrzega o niedostępnym ekranowym AA. Czasy renderowania przy równoległych testach obejmują obciążenie CPU i nie pozwalają oszacować wydajności kart gracza. Ocena niezakończona.
+
+Archiwum TarnowWalk-6.5.3-WIP64e-Photo01-Windows-x64.zip ma 293049218 bajtów, SHA-256 50b7d36763cfbc7d12737ead5397d96b89defe3de45e091dd69bb189949f6373. Kontrola CRC oraz porównanie bajtowe po rozpakowaniu PCK i oryginalnego EXE bez błędów. Uruchomiono PCK na Linuksie. Windows x64, Forward+, Intel Arc i RTX 500 Ada niezweryfikowane.
+
+## WIP64d
+
+WIP64d c677da82407a8151ce72d9ca52f7f1a316269afc. PCK 254d81e5d149becdf8b7139df14e400f46e5957876cf8744df7fae2a72d3438f. 885 kontroli w 17 skryptach bez błędów. [Ocena C](AUDIT-64d.md) po [35 kadrach](VIEWS-64d.jsonl), [przejściu do tramwaju](MOTION-64d.jsonl) i [wejściu po schodach](HOTEL-64d.jsonl). FAIL 70,00, minimum 59, podobieństwo 74. Zrzuty OpenGL, programowo, bez sprzętowego testu na Windows.
 
 ## WIP64c
 
