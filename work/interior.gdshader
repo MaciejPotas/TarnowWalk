@@ -1128,6 +1128,21 @@ vec3 efes_room(vec3 point,vec3 look,float pixel,float on){
         display_item(o,d,tray+vec3(.082,.057,-.054),vec3(.052,.038,.009),steel,false,h,n,dye);
         if(j!=1)display_item(o,d,table+vec3(.115,.062,-.117),vec3(.137,.024,.137),enamel,true,h,n,dye);
     }
+    // Estimate a pair of amber opal wall lights in the gaps beside
+    // the framed panels. The lower shade clears the roller blind from
+    // street level. Both panes and the door use the same positions.
+    float fixture_x=o.x+d.x*(2.526-o.z)/max(.001,d.z);
+    vec3 opal=vec3(fixture_x<3.2?.395:5.887,4.76,2.526);
+    float wall_side=fixture_x<3.2?-1.:1.;
+    float fixture_hit=-1.;
+    if(intersect_box(o,d,opal,vec3(.207,.267,.155),tmp)<h){
+        display_item(o,d,opal+vec3(.145*wall_side,.053,.0),vec3(.024,.146,.069),black,false,h,n,dye);
+        display_item(o,d,opal+vec3(.083*wall_side,.129,.0),vec3(.093,.016,.027),steel,false,h,n,dye);
+        display_item(o,d,opal+vec3(0.,.109,0.),vec3(.076,.03,.076),black,true,h,n,dye);
+        display_item(o,d,opal-vec3(0.,.125,0.),vec3(.054,.021,.054),black,true,h,n,dye);
+        display_item(o,d,opal,vec3(.095,.143,.095),vec3(-1.),true,h,n,dye);
+        if(dye.x<-.5 && dye.x> -1.5)fixture_hit=h;
+    }
     vec3 lamps=vec3(.0);
     for(int j=0;j<4;j++){
         vec3 c=vec3(j%2==0?1.378:5.086,6.192,j<2?1.422:3.413);
@@ -1196,10 +1211,28 @@ vec3 efes_room(vec3 point,vec3 look,float pixel,float on){
             spec+=.025+.054*shine;
         }
     }
+    vec3 scatter=vec3(.0);
+    for(int j=0;j<2;j++){
+        vec3 v_wall=vec3(j==0?.395:5.887,4.76,2.526)-p;
+        float span2=dot(v_wall,v_wall);
+        float wash=max(.0,dot(n,v_wall)*inversesqrt(max(.0001,span2)));
+        lamps+=vec3(1.,.592,.238)*(.121+.879*wash)*.952/(.129+span2);
+    }
+    float reach=dot(opal-o,d);
+    vec3 miss=o+reach*d-opal;
+    if(reach>0. && reach<h+.147){
+        float r2=dot(miss,miss);
+        scatter=vec3(1.,.566,.201)*(.468*exp(-r2*11.4)+.107*exp(-r2*2.36));
+    }
     vec3 floor_tint=vec3(.0);
     for(int j=0;j<4;j++){
         float x=j%2==0?1.378:5.086;
         vec3 source=vec3(x,5.891,j<2?1.422:3.413);
+        vec3 centre_spot=source+vec3(0.,.28,0.);
+        float spot=dot(centre_spot-o,d);
+        vec3 q=o+spot*d-centre_spot;
+        if(spot>.0 && spot<h+.098)
+            scatter+=vec3(.626,.391,.174)*(.37*exp(-dot(q,q)*17.)+.103*exp(-dot(q,q)*3.41));
         vec3 v=source-p;
         float distance2=dot(v,v);
         vec3 l=normalize(v);
@@ -1227,33 +1260,63 @@ vec3 efes_room(vec3 point,vec3 look,float pixel,float on){
     vec3 base=mix(dye*dye,dye,.135);
     vec3 lit=base*(vec3(.113,.097,.069)+lamps)*access+floor_tint+vec3(1.,.817,.611)*spec;
     if(lamp)lit=menu?mix(lit,lamps,.82):lamps;
-    return base*vec3(.039,.057,.086)*access+on*lit;
+    if(abs(h-fixture_hit)<.001)lit=vec3(3.83,2.19,.86)*(.468+.709*facing);
+    return base*vec3(.039,.057,.086)*access+on*(lit+scatter);
 }
 
-// Reflected shop planes use the measured centres on the opposing
-// return of D88B (199, 200) and the side of the hotel (183..186).
+// The two D88B return windows, the side of the hotel and the lower
+// windows of W2 share the street. Intersect their planes in metres,
+// clipping the short D88B frontage before testing the farther row.
 vec3 efes_return(vec3 point,vec3 ray,float pixel,vec3 sky){
     vec2 axis=vec2(.909492,-.415722),outward=vec2(axis.y,-axis.x);
     vec2 delta=point.xz-vec2(59.455,-32.258);
     vec2 origin=vec2(dot(delta,axis),dot(delta,outward));
     vec2 r=vec2(dot(ray.xz,axis),dot(ray.xz,outward));
-    bool side=r.x>.08*r.y;
-    float div=r.x-(side?.08:.395)*r.y;
-    float t=((side?6.455:-12.13)-origin.x+(side?.08:.395)*origin.y)/(abs(div)<.001?.001:div);
-    vec2 hit=vec2(origin.y,point.y)+vec2(r.y,ray.y)*t;
-    float margin=min(hit.x-(side?-.10:11.91),(side?6.:29.21)-hit.x);
-    if(t<.001 || margin<-.43)return sky;
-    float x=side?(hit.x<3.19?1.796:4.633):(hit.x<16.?13.122:(hit.x<21.?18.846:(hit.x<26.?23.905:27.819)));
-    vec2 q=vec2(hit.x-x,hit.y-(side?3.97:3.736));
-    float blur=clamp(.036+.75*pixel,.04,.176);
-    float opening=max(abs(q.x)-(side?1.023:.861),abs(q.y)-1.605);
+    float div=r.x-.08*r.y;
+    float t=(6.455-origin.x+.08*origin.y)/max(div,.0001);
+    float along=origin.y+r.y*t;
+    bool side=t>.0 && along<6.016;
+    if(!side){
+        div=.395*r.y-r.x;
+        t=(origin.x+12.13-.395*origin.y)/max(div,.0001);
+        along=origin.y+t*r.y;
+    }
+    float high=point.y+t*ray.y;
+    vec3 pavement=mix(vec3(.029,.044,.075),vec3(.143,.195,.312),smoothstep(-.28,.0,ray.y));
+    vec3 beyond=mix(pavement,sky,smoothstep(-.064,.043,ray.y));
+    if(t<.001 || along>54.56 || high>15.)return beyond;
+    float edge=min(min(along-(side?-.10:11.91),(side?6.:54.3)-along),min(high-1.91,(side?12.42:14.56)-high));
+    if(edge<-.27)return beyond;
+    vec2 bay;
+    bool wing=along>29.27;
+    if(side)bay=along<3.19?vec2(1.796,1.023):vec2(4.633,1.023);
+    else if(!wing){
+        bay=along<16.?(vec2(13.125,.689)):(along<21.?vec2(18.849,.857):(along<26.?vec2(23.909,1.065):vec2(27.822,.844)));
+    }else if(high>6.36){
+        bay=vec2(along<37.?(along<32.8?30.805:34.51):(along<45.12?(along<41.?39.18:43.125):(along<49.62?47.462:52.01)),.692);
+    }else{
+        bay=along<38.3?(along<32.19?vec2(30.79,.912):(along<35.18?vec2(33.59,.971):vec2(36.77,.985))):
+            (along<43.95?(along<41.08?vec2(39.71,.94):vec2(42.41,.926)):
+            (along<47.57?vec2(45.725,1.279):(along<50.35?vec2(48.92,.926):vec2(52.08,1.31))));
+    }
+    float mid=side?3.97:(wing?(high>6.36?9.25:4.34):3.738);
+    float half_h=side?1.605:(wing?(high>6.36?1.586:1.398):1.439);
+    vec2 q=vec2(along-bay.x,high-mid);
+    float blur=clamp(.024+.78*pixel+.0023*t/max(.15,abs(div)),.038,.36);
+    float opening=max(abs(q.x)-bay.y,abs(q.y)-half_h);
     float pane=1.-smoothstep(-blur,blur,opening);
-    float rail=smoothstep(.012,.074+blur,min(abs(q.x),abs(q.y-.537)));
-    float halo=exp(-dot(q,q)*.952);
-    vec3 wall=vec3(.119,.135,.18)*(.68+.542*smoothstep(1.97,4.27,hit.y));
-    vec3 shop=vec3(.025,.034,.057)+vec3(.61,.271,.066)*(.131+.89*halo)*rail;
-    float cover=smoothstep(-.24,.19,margin)*smoothstep(1.63,2.1,hit.y)*(1.-smoothstep(11.9,14.,hit.y));
-    return mix(sky,mix(wall,shop,pane),cover);
+    float casing=1.-smoothstep(.047,.094+blur,abs(opening-.09));
+    float rail=smoothstep(.011,.069+.64*blur,min(abs(q.x),abs(q.y-.528)));
+    vec2 bulb=q-vec2(.366,.281);
+    float halo=exp(-dot(bulb,bulb)*2.1);
+    float source=exp(-dot(bulb,bulb)/(.027+blur*blur));
+    float falloff=smoothstep(-half_h,.02,q.y);
+    float occupancy=high>6.36?.061:.79+.207*cos(4.19*bay.x);
+    vec3 wall=vec3(.089,.122,.195)*(.66+.393*smoothstep(2.1,5.69,high)+.69*casing);
+    vec3 shop=vec3(.009,.019,.045)+vec3(1.,.497,.158)
+        *occupancy*(.136+.629*halo+1.822*source)*(.26+.74*falloff)*rail;
+    float cover=smoothstep(-.176,.176,edge)*smoothstep(.043,.16,abs(div));
+    return mix(beyond,mix(wall,shop,pane),cover);
 }
 
 // D658, former district offices. Window stations and the .213 m reveal
@@ -1388,8 +1451,9 @@ vec3 palace_office(vec3 point,vec3 look,float pixel,float on){
             float block=display_rand(floor(st*vec2(5.,6.)));
             float river=abs(uv.y-.23*sin(uv.x*3.4)-.067*cos(uv.x*6.2));
             float square=smoothstep(.028,.128,min(street.x,street.y));
-            dye=mix(paper,mix(oak,vec3(.396,.531,.36),block),square*.74);
-            dye=mix(dye,vec3(.251,.46,.54),1.-smoothstep(.017,.036+aa,river));
+            vec3 town=mix(oak*.81,vec3(.245,.408,.271),block);
+            dye=mix(paper,town,square*.82);
+            dye=mix(dye,vec3(.12,.295,.421),1.-smoothstep(.018,.038+aa,river));
         }
     }
     // Flat-file cabinet. Projecting cup pulls, moulded edges, inset
@@ -2378,12 +2442,36 @@ void fragment(){
                 outside+=amber*(2.45*highlight+.086*haze);
             }
             if(efes){
-                vec3 street=mix(vec3(.032,.051,.089),vec3(.183,.259,.412),
-                    smoothstep(-.18,.489,reflected.y));
+                vec3 street=mix(vec3(.048,.073,.124),vec3(.225,.312,.519),
+                    smoothstep(-.025,.527,reflected.y));
                 outside=efes_return(wp,reflected,pixel,street)*hood;
                 float angle=1.-clamp(dot(face,eye),0.,1.);
-                shine=.156+.541*pow(angle,1.81)+.059*(1.-sill);
-                if(address.x==197)shine*=.69;
+                float border=min(gap.x,gap.y);
+                float bevel=1.-smoothstep(.016,.038+pixel,border);
+                float shade=1.-smoothstep(.015,.08+pixel,border);
+                shine=.216+.661*pow(angle,1.43)+.039*(1.-sill)+.122*bevel;
+                if(address.x==197){
+                    // The stone arch clips the reflected street at the
+                    // opening. The grip projects 20 cm in front of this pane.
+                    vec2 local=vec2(.909492,-.415722);
+                    vec2 along=vec2(local.y,-local.x);
+                    float u=dot(wp.xz-vec2(59.455,-32.258),local)-3.202;
+                    float dist=max(.03,dot(reflected.xz,along));
+                    vec2 slope=vec2(dot(reflected.xz,local),reflected.y)/dist;
+                    vec2 target=vec2(u,wp.y)+1.10*slope;
+                    float aperture=length(vec2(target.x,max(.0,target.y-5.26)));
+                    float gate=1.-smoothstep(.514,.571,aperture);
+                    float gate_light=exp(-1.4*abs(target.y-4.064));
+                    outside=mix(vec3(.031,.024,.021)+vec3(.132,.073,.032)*gate_light,outside,gate);
+                    vec2 grip=abs(vec2(u+.131,wp.y-3.682)+.179*slope);
+                    float metal=1.-smoothstep(-.007,.014+pixel,max(grip.x-.021,grip.y-.175));
+                    outside=mix(outside,vec3(.468,.244,.065),.844*metal);
+                    shine*=.733;
+                }
+                // Dim the gasket but retain a narrow reflected edge.
+                reveal*=1.-.33*shade;
+                outside+=vec3(.092,.123,.164)*bevel;
+                shine=min(shine,.79);
             }
             if(district){
                 // Tint and angular return on the seven office panes.

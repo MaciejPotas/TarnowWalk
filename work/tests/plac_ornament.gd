@@ -35,14 +35,60 @@ func run():
    if depth(vertices,x+.111*side,3.464)<.286:solid=false
    if depth(vertices,x+.366*side,3.359)>.15:solid=false
  check(solid,"Four returned caps, pairs of leaves, hanging pendants and bare stone either side")
- var clear=true
- for arch in [[15.257,.964,2.719],[18.49,1.106,2.558],[21.779,1.078,2.586]]:
-  for j in 17:
-   var theta=PI*(j+.5)/17.
-   var x=arch[0]+cos(theta)*(arch[1]-.01)
-   var y=arch[2]+sin(theta)*(arch[1]-.01)
-   if depth(vertices,x,y)>.0:clear=false
- check(clear,"All three arch openings remain clear")
+ var underside=true
+ for x in [17.45,17.963,18.271,18.493,18.769,19.274]:
+  for z in [.188,.273]:
+   var start=Vector3(x,4.039,z)
+   var end=Vector3(x,4.071,z)
+   var hit=false
+   for i in range(0,vertices.size(),3):
+    if absf(vertices[i].y-4.0625)>.002:continue
+    if Geometry3D.segment_intersects_triangle(start,end,vertices[i],vertices[i+1],vertices[i+2])!=null:
+     hit=true
+     break
+   if not hit:underside=false
+ check(underside,"Lower lip of curved balcony connected to the facade from underneath")
+ for row in stone.ARCADE:
+  var centre=row[0]
+  var opening=gate_region(facade,centre)
+  var web=gate_region(vertices,centre)
+  var clear=true
+  var supported=true
+  var covered=true
+  var ratio=row[3]/(2.*row[1])
+  check(absf(row[2]+row[3]-3.626)<.002 and absf(ratio-17./65.)<.012,"Crown and shallow rise at "+str(centre))
+  for j in 45:
+   var theta=PI*(j+.5)/45.
+   var low=stone.arcade_point(row,theta,-.012,.0)
+   if depth(web,low.x,low.y)>.0 or depth(opening,low.x,low.y)>.0:clear=false
+   var face=stone.arcade_point(row,theta,.149,.0)
+   if depth(opening,face.x,face.y)<.157:supported=false
+   var edge=stone.arcade_point(row,theta,.361,.0)
+   if depth(web,edge.x,edge.y)<.10:covered=false
+   # At the back of each opening the courses run to the curved soffit.
+   # The live window and the machine remain in the central rectangle.
+   var inner=stone.arcade_point(row,theta,-.047,.0)
+   if absf(inner.x-centre)>.665 or inner.y>3.342:
+    var reveal=depth(opening,inner.x,inner.y)
+    if reveal<-.118 or reveal>.0:covered=false
+  for side in [-1.,1.]:
+   for level in [2.614,2.729,2.91,2.936,3.028]:
+    if depth(opening,centre+side*(row[1]+.125),level)<.155:supported=false
+  check(clear,"Full opening clear of spandrel and stone at "+str(centre))
+  check(supported,"Courses meet curved stone at both spring points "+str(centre))
+  check(covered,"Web behind arch and continuous recessed bed at "+str(centre))
+ var plinth=true
+ for offset in [-1.115,-1.093,1.093,1.115]:
+  for y in [.29,.531,.768,.892]:
+   if depth(facade,18.49+offset,y)<.129:plinth=false
+ check(plinth,"Centre sill recessed joints over a solid stone plinth")
+ var preserved=true
+ for layer in [0,1,3,6,13,14]:
+  var original=stone.d658_before.surface_get_arrays(layer)
+  var fitted=stone.d658_aligned.surface_get_arrays(layer)
+  if original[Mesh.ARRAY_TEX_UV]!=fitted[Mesh.ARRAY_TEX_UV]:preserved=false
+  if stone.d658_before.surface_get_material(layer)!=stone.d658_aligned.surface_get_material(layer):preserved=false
+ check(preserved,"Palace envelope, reveals and original shop materials retain their UVs")
  check(depth(facade,16.284,2.669)>.15 and depth(facade,14.18,2.684)>.15,"Stone closes both bright jamb ends at ATM")
  var rooted=true
  for end in [14.14,16.375]:
@@ -87,18 +133,33 @@ func run():
   var fitted=stone.d658_wall.mesh.surface_get_arrays(layer)[Mesh.ARRAY_VERTEX]
   var covered=true
   var count=[0,0]
+  var arcade_count=0
   var transform=stone.PALACE.affine_inverse()*stone.d658_wall.global_transform
   for i in source.size():
    if source[i]==fitted[i]:continue
    var p=transform*fitted[i]
    var previous=transform*source[i]
+   if previous.x>14.1 and previous.x<23.1:
+    var matched=false
+    if layer in [1,13]:
+     for row in stone.ARCADE:
+      var dx=absf(p.x-row[0])
+      if dx>row[1]+.185:continue
+      if previous.y<row[6]-.003 or previous.y>row[6]+row[1]+.19:continue
+      if absf(p.x-previous.x)>.001 or absf(p.z-previous.z)>.001:continue
+      if dx<row[1] and p.y<row[2]+row[3]*sqrt(1.-pow(dx/row[1],2.))+.012:continue
+      matched=true
+      arcade_count+=1
+    if not matched:covered=false
+    continue
    var bay=0 if p.x<10. else 1
    var centre=[2.4385,35.5055][bay]
    var dx=absf(p.x-centre)
    if absf(p.x-previous.x)>.001 or absf(p.z-previous.z)>.001 or dx>1.37:covered=false
    if dx<1.191 and p.y<.779+sqrt(2.529*2.529-dx*dx)+.023:covered=false
    count[bay]+=1
-  check(covered and count.min()>0,"Old arch layer %d hidden behind both new arches"%layer)
+  var expected=498 if layer==1 else (168 if layer==13 else 0)
+  check(covered and count.min()>0 and arcade_count==expected,"Original layer %d hidden behind returning masonry"%layer)
  var plate=stone.d658_wall.mesh.surface_get_arrays(12)
  var enamel=true
  for v in plate[Mesh.ARRAY_VERTEX]:
@@ -125,11 +186,10 @@ func run():
    moved+=1
   check(aligned and moved>0,"Front and return aligned on surface %d"%layer)
  var joints=true
- for arch in [[15.257,.964,2.719],[18.49,1.106,2.558],[21.779,1.078,2.586]]:
+ for row in stone.ARCADE:
   for k in range(1,15):
-   var theta=PI*(k+.004)/15.
-   if depth(vertices,arch[0]+cos(theta)*(arch[1]+.114),arch[2]+sin(theta)*(arch[1]+.114))<.14:
-    joints=false
+   var bed=stone.arcade_point(row,PI*(k+.004)/15.,.152,.0)
+   if depth(vertices,bed.x,bed.y)<.14:joints=false
  check(joints,"Dark mortar beyond all bright archived joints")
  check(depth(vertices,15.257,3.97)>.25 and depth(vertices,21.779,3.97)>.25,"Flutes on exposed keys")
  a.study.apply_stage(a,false)

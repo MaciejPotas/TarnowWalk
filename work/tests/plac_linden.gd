@@ -49,12 +49,27 @@ func run():
  check(small+drifts<41000,"Twig, foliage and snow triangle budget")
  var vertices=frost.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
  var continuous=true
- for j in 11:
-  if vertices[j].distance_to(vertices[144*11+j])>.0001:continuous=false
+ for j in 14:
+  if vertices[j].distance_to(vertices[144*14+j])>.0001:continuous=false
  var grounded=true
+ var covered=true
+ var unwrapped=true
+ var uvs=frost.mesh.surface_get_arrays(0)[Mesh.ARRAY_TEX_UV]
  for i in 145:
-  var end=tree.global_transform*vertices[i*11+10]
+  var end=tree.global_transform*vertices[i*14+13]
+  for k in [4,5,6,7]:
+   var p=tree.global_transform*vertices[i*14+k]
+   var relative=p.y-.014596*p.x+.026497*p.z-.085
+   var block=i/3
+   var height=linden.ring_heights[block%48]
+   if i%3==0:height=maxf(height,linden.ring_heights[posmod(block-1,48)])
+   if relative<1.19*height+.001:covered=false
+  for k in range(7,12):
+   var j=i*14+k
+   if uvs[j].distance_to(uvs[j+1])<.76*vertices[j].distance_to(vertices[j+1]):unwrapped=false
   if end.y>.014596*end.x-.026497*end.z+.084:grounded=false
+ check(covered,"Inner and outer snow lips above all 48 bricks, including their joints")
+ check(unwrapped,"Steep drift texture follows profile length")
  check(continuous and grounded,"Closed planting bed with drift margins below surveyed grade")
  var finite=true
  for mesh in [crown.mesh,frost.mesh]:

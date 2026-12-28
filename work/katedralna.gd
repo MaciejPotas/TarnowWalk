@@ -88,7 +88,6 @@ func setup(world,room=null):
  basis=SHORT
  arches()
  window_heads()
- entrance()
  basis=LONG
  square_wing()
  upper_wing()
@@ -100,6 +99,15 @@ func setup(world,room=null):
  glow.emission_energy_multiplier=0.
  begin(glow)
  signs()
+ batch.commit(mesh)
+ var lining=Shader.new()
+ lining.code=ENTRY_FINISH
+ reveal_material=ShaderMaterial.new()
+ reveal_material.shader=lining
+ reveal_material.set_shader_parameter("mineral",source.mesh.surface_get_material(0).albedo_texture)
+ begin(reveal_material)
+ entrance()
+ inner_lining()
  batch.commit(mesh)
  batch=null
  detail=MeshInstance3D.new()
@@ -126,6 +134,10 @@ func enable(active:bool):
 
 func light(blue,dark):
  if glow:glow.emission_energy_multiplier=.205*maxf(blue,dark)
+ if reveal_material:
+  var glazing=windows.get_active_material(0)
+  var lit=windows.is_visible_in_tree() and glazing is ShaderMaterial and glazing.get_shader_parameter("winter_glass") and roundi(glazing.get_shader_parameter("density")*100.)>=24
+  reveal_material.set_shader_parameter("room_light",blue if lit else 0.)
 
 func skirting(x,width,top):
  var courses=ceili((top-1.715)/.215)
@@ -378,6 +390,106 @@ func quad(a:Vector3,b:Vector3,c:Vector3,d:Vector3,tint:Color):
  c.y=floor_y(c.y,short)
  d.y=floor_y(d.y,short)
  super.quad(a,b,c,d,tint)
+
+# The lining, treads, threshold and pull have their own light response.
+# Keep the original trim, stone arches, shell and collision hull intact.
+const ENTRY_FINISH="""
+shader_type spatial;
+uniform float room_light=0.;
+uniform sampler2D mineral : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+varying vec3 local_entry;
+void vertex(){
+    vec3 world=(MODEL_MATRIX*vec4(VERTEX,1.)).xyz;
+    vec2 p=world.xz-vec2(59.455,-32.258);
+    local_entry=vec3(dot(p,vec2(.909492,-.415722))-3.2019,world.y,
+                     dot(p,vec2(.415722,.909492)));
+}
+void fragment(){
+    vec3 p=local_entry;
+    float x=abs(p.x);
+    float depth=clamp(p.z,0.,1.05);
+    // Only the curved lining has a zero tag. Do not select by height:
+    // the side walls overlap the stepped treads and door frame.
+    float vault=1.-step(.05,COLOR.a);
+    // Let each tread cast a shallow contact shadow ahead of its nose.
+    float tread=2.113+.168*(smoothstep(.078,.175,p.z)
+        +smoothstep(.346,.443,p.z)+smoothstep(.614,.711,p.z));
+    float u=p.z+.118*p.x;
+    float grain=texture(mineral,vec2(.829*u,.311*(p.y+p.x*.87))).r;
+    float rough=texture(mineral,vec2(2.07*p.x+1.23*p.z,1.717*(p.y-p.z))).g;
+    float mottling=(grain+rough)*.5-(OUTPUT_IS_SRGB?.816:.631);
+    // Cold ambient light at the mouth, shaded by the return and lintel.
+    float fold=1.-smoothstep(.0,.204,p.y-tread);
+    float bevel=smoothstep(.002,.063,p.z);
+    float attenuation=.96-.46*smoothstep(.015,.982,depth);
+    attenuation-=.13*exp(-abs(p.y-5.47)*1.5);
+    float contact=1.-.44*fold;
+    float stain=.75+.25*smoothstep(2.341,3.575+grain*.25,p.y);
+    float damp=mix(1.,stain,bevel);
+    float relief=1.+.536*mottling-.064*exp(-abs(p.z-.958)*27.);
+    vec3 base=COLOR.rgb;
+    vec3 mineral_tint=vec3(.981,.931,.805);
+    vec3 stone=base*mineral_tint*attenuation*contact*relief*damp;
+    float spill=exp(-2.39*abs(1.043-p.z))*smoothstep(2.19,3.715,p.y)
+        *(1.-.76*smoothstep(4.332,5.718,p.y));
+    float baffle=1.-.253*exp(-21.*abs(p.y-4.91));
+    float block=1.-.79*smoothstep(.845,1.037,depth);
+    vec3 return_light=vec3(.433,.208,.073)*spill*baffle*block*relief;
+    float step_light=exp(-1.6*abs(1.-p.z))*(.537+.463*(1.-smoothstep(.311,.536,x)));
+    float sill=1.-smoothstep(.0,.139,abs(p.y-2.836));
+    float brass=step(.42,COLOR.r)*step(COLOR.g,.59)*step(COLOR.b,.24);
+    float pull=(1.-smoothstep(.035,.058,abs(p.x+.131)))*step(.881,p.z)*step(p.z,.966)
+        *step(3.47,p.y)*step(p.y,3.897);
+    float metal=max(pull,brass);
+    vec3 normal_world=normalize((INV_VIEW_MATRIX*vec4(NORMAL,0.)).xyz);
+    vec3 gaze=normalize((INV_VIEW_MATRIX*vec4(VIEW,0.)).xyz);
+    vec3 direction=reflect(-gaze,normal_world);
+    float glint=exp(-62.*pow(abs(direction.y-.193),2.));
+    float lip=abs(dot(normal_world,vec3(.909492,.0,-.415722)));
+    float chip=1.-.17*smoothstep(.425,.547,x);
+    float dark_step=1.-.35*smoothstep(.477,.548,x);
+    vec3 oak=base*(1.+.304*mottling);
+    vec3 glow=vec3(.0);
+    if(p.y<2.622 && x<.563){
+        oak*=dark_step*chip;
+        glow=vec3(.183,.091,.031)*step_light*(.363+.637*max(.0,normal_world.y));
+    }else if(x>1.2){
+        glow=vec3(.089,.046,.023)*sill*(.25+.75*max(.0,normal_world.y));
+    }else{
+        glow=vec3(.094,.042,.016)*(.54+.46*exp(-abs(p.y-3.68)*2.1));
+    }
+    glow+=metal*vec3(.245,.126,.048)*(.573+.632*glint+.93*lip);
+    ALBEDO=mix(oak,stone,vault);
+    EMISSION=mix(glow,return_light,vault)*room_light*(OUTPUT_IS_SRGB?1.:.52);
+    ROUGHNESS=mix(.845,.288,metal);
+    METALLIC=.37*metal;
+    SPECULAR=.267+.332*metal;
+}
+"""
+var reveal_material:ShaderMaterial
+
+# A thin dressed lining on the original limestone, up to 16 mm thick.
+# The opening stays clear. Its top follows the measured .555 m semicircle.
+func inner_lining():
+ var profile=[Vector2(.555,.001),Vector2(.539,-.024),Vector2(.539,-.955),Vector2(.543,-1.004)]
+ for i in range(1,profile.size()):
+  var f=profile[i-1]
+  var b=profile[i]
+  var base=IVORY*(1.09 if i==1 else (1. if i==2 else .67))
+  base.a=0. # Opaque shader, use the spare vertex channel for the lining.
+  var origin=Vector3(DOOR_X,5.261,0.)
+  for sign_x in [-1.,1.]:
+   var rear=origin+Vector3(b.x*sign_x,0.,b.y)
+   var front=origin+Vector3(f.x*sign_x,0.,f.y)
+   var down=Vector3.DOWN*3.189
+   if sign_x>0.:quad(rear+down,front+down,front,rear,base)
+   else:quad(front+down,rear+down,rear,front,base)
+  for k in 36:
+   var a=Vector3(cos(PI*k/36.),sin(PI*k/36.),0.)
+   var h=Vector3(cos(PI*(k+1)/36.),sin(PI*(k+1)/36.),0.)
+   var rear=origin+Vector3.BACK*b.y
+   var front=origin+Vector3.BACK*f.y
+   quad(rear+b.x*a,front+f.x*a,front+f.x*h,rear+b.x*h,base)
 
 func entrance():
  basis=SHORT

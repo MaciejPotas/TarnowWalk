@@ -257,7 +257,7 @@ class PlazaLinden:
   ice.vertex_color_is_srgb=true
   ice.roughness=.92
   ice.albedo_texture=powder_grain()
-  ice.texture_filter=BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+  ice.texture_filter=BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
   ice.cull_mode=BaseMaterial3D.CULL_DISABLED
   st.set_material(ice)
   frost=MeshInstance3D.new()
@@ -559,7 +559,7 @@ class PlazaLinden:
   # Each margin buries itself into the wood or paved square. Reduce the
   # incoming sky at the base of a shoot and match the paving's shadow.
   var rows=144
-  var width=11
+  var width=14
   var first=count
   for i in range(rows+1):
    var a=TAU*i/rows
@@ -567,23 +567,39 @@ class PlazaLinden:
    var outward=Vector3(cos(a),0,sin(a))
    var grain=noise.get_noise_2d(cos(a)*6.8,sin(a)*6.8)
    var deep=smoothstep(-.58,.74,sin(3.*a+.9)+.49*cos(5.*a)+grain*.45)
-   # Interpolate from the block centres so the thin cap does not step
-   # abruptly or peek through the top of an otherwise clear brick.
-   var block=i/3.-.5
-   var left=floori(block)
-   var rim=lerpf(ring_heights[posmod(left,48)],ring_heights[(left+1)%48],block-left)
-   var crown=rim-.026+.049*deep+.007*grain
-   var shoulder=.025+.046*deep+.005*grain
+   # Follow both brick corners. The thin inner and outer lips can
+   # straddle a recessed joint, so use the higher adjacent shoulder
+   # and keep the drift above the full width of each bevel.
+   var block=i/3
+   var h=ring_heights[block%48]
+   if i%3==0:h=maxf(h,ring_heights[posmod(block-1,48)])
+   var rim=.52*h+.48*.121
+   var drift=smoothstep(.04,.82,deep)
+   var crown=rim+.009+.025*drift+.005*grain
+   var reach=.012+.025*drift+.007*grain
+   var shoulder=.046+.049*drift+.005*grain
    var sections=[
     [.096,.042,-.8],[.194,.076+.014*deep,-.5],[.273,.094+.018*deep,-.21],
-    [radius-.179,.099+.023*deep,-.12],[radius-.109,crown-.011,-.2],
-    [radius-.059,crown+.004,-.08],[radius-.024,crown,.19],
-    [radius-.007,crown-.023,.61],[radius+.011,shoulder,.77],
-    [radius+.055+.041*deep,.015+.018*deep,.38],[radius+.143+.051*deep,-.032,.22]]
+    [radius-.181,.108+.019*deep,-.12],[radius-.104,crown-.001,-.15],
+    [radius-.072,crown+.003,-.07],[radius-.023,crown+.004,.12],
+    [radius+.004,crown-.001,.41],
+    [radius+reach,crown-.012,.89],
+    [radius+reach+.006,shoulder+.017,1.56],
+    [radius+reach+.013,shoulder-.011,1.26],
+    [radius+reach+.029,.023+.019*deep,.64],
+    [radius+.094+.032*deep,.008+.01*deep,.31],
+    [radius+.149+.051*deep,-.032,.22]]
+   # Radial arclength coordinates prevent a vertical wall of snow
+   # from stretching one line of texture all the way down the rim.
+   var run=.0
+   var last=Vector2.ZERO
    for k in width:
     var row=sections[k]
+    var section=Vector2(row[0],row[1])
+    run+=section.distance_to(last)
+    last=section
     var pos=rim_point(origin,parent,a,row[0],row[1])
-    var planar=Vector2(pos.x-origin.x,pos.z-origin.z)
+    var planar=Vector2(outward.x,outward.z)*run
     var normal=(Vector3.UP+outward*row[2]).normalized()
     var value=.57+.43*smoothstep(.15,.43,row[0])+.058*grain
     if k<=4:
@@ -592,13 +608,13 @@ class PlazaLinden:
       nearest=minf(nearest,Vector2(plant.x-pos.x,plant.z-pos.z).length())
      var sky=smoothstep(.01,.16,nearest)
      value*=.54+.46*sky
-     pos.y-=.008*(1.-sky)
-    elif k>=7:
+     pos.y-=.008*(1.-sky) if k<4 else .001*(1.-sky)
+    elif k>=8:
      # The low outer edge is as dark as the brick contact on the square.
      var canopy=smoothstep(.621,.805,row[0])
      var occlusion=.42+.41*canopy
      value=lerpf(value,occlusion,1.-smoothstep(.021,.085,row[1]))
-    vertex(pos,normal,Color("#d8e6f4")*value,Vector2(.5,.5)+planar*.562)
+    vertex(pos,normal,Color("#d8e6f4")*value,Vector2(.5,.5)+planar*.925)
    if i>0:
     for k in range(width-1):
      var v=first+i*width+k

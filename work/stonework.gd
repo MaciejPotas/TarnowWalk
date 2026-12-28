@@ -55,6 +55,13 @@ func phone_front():
    tile(cx,(bottom+1.222)*.5,width,bottom-1.222,.179,.256,.004,stone)
    tile(cx,bottom-.012,width+.036,.055,.018,.305,.011,Color(.597,.51,.432))
    tile(cx,bottom-.049,width,.023,.228,.273,.005,SHADOW)
+   # Frosted zinc on horizontal ledges scatters the sky reflection.
+   # Share the rough, granular surface, leaving the vertical handle polished.
+   var zinc=Color(.523,.568,.598)
+   tile(cx,bottom+.028,width-.106,.019,.05,.255,.003,zinc)
+   tile(cx,bottom+.013,width-.078,.024,.239,.303,.003,zinc*.69)
+   for side in [-1.,1.]:
+    tile(cx+side*(width*.5-.045),bottom+.041,.016,.044,.059,.289,.003,IRON)
   # Recessed soffit and the side returns, clear of the active glass.
   tile(cx,4.139,width,.046,.023,.229,.004,render*.62)
   for side in [-1.,1.]:
@@ -97,12 +104,6 @@ func phone_fittings():
   for side in [-1.,1.]:
    tile(cx+side*(w*.5-.072),(y+4.066)*.5,.015,4.066-y,.016,.046,.002,rubber)
   tile(cx,4.039,w-.11,.034,.023,.055,.004,rubber)
-  if y>1.3:
-   # Drip edge and folded ends over the existing sill.
-   tile(cx,y+.028,w-.106,.019,.05,.255,.002,silver*.69)
-   tile(cx,y+.013,w-.078,.024,.239,.303,.003,silver*.5)
-   for side in [-1.,1.]:
-    tile(cx+side*(w*.5-.045),y+.041,.016,.044,.059,.289,.003,IRON)
  # Thin flashing above the sign with a dark return underneath.
  tile(-1.789,4.961,8.81,.033,.223,.412,.005,silver*.54)
  tile(-1.789,4.938,8.76,.018,.247,.397,.003,rubber)
@@ -435,9 +436,9 @@ func facade():
   var split=3.590
   tile(x,(b[3]+split)*.5,w,split-b[3]-.006,.034,.092,.012,STONE*.50)
   tile(x,3.756,w,.332,.034,.092,.012,STONE*.57)
- for p in [[15.257,.964,2.719],[18.49,1.106,2.558],[21.779,1.078,2.586]]:
-  surround(p[0],p[1],p[2])
-  soffit(p[0],p[1],p[2])
+ for row in ARCADE:
+  surround(row)
+  soffit(row)
  # Rolled bands below existing snow caps. The middle moulding stops
  # short of the capitals rather than running across the pilasters.
  tile(19.,4.196,37.98,.088,.084,.173,.013,STONE)
@@ -478,70 +479,74 @@ func facade():
    for side in [-1,1]:
     tile(x+side*(half_width-.073),sill+height*.5,.076,height,.09,.151,.018,STONE*.85)
 
-# The imported reveal is faceted into 14 segments and ends 25 mm short
-# of the closed panels. Return the stone continuously to the back wall.
-# New horizontal courses return across the upper tympanum. The left
-# window retains the original display glass and the active room behind it.
-func soffit(x:float,r:float,spring:float):
- var centre=Vector3(x,spring,0.)
- var radius=r-.038
+# The three arcade heads below the balcony. In the frontal Commons
+# photograph the left opening rises 17 px in 67; the middle one about
+# 17 in 65. At x=404 on the left bay the edge is already at y=464,
+# reaching y=454 at the crown. A half ellipse fits that tangent.
+# Station, clear half span, spring, rise, spandrel limits, old spring.
+const ARCADE=[
+ [15.257,.926,3.126,.500,12.969,16.804,2.719],
+ [18.490,1.068,3.066,.560,16.804,20.149,2.558],
+ [21.779,1.040,3.076,.550,20.149,24.294,2.586]]
+const BEDS=15
+const PARTS=3
+
+func arcade_point(row:Array,angle:float,outset:float,z:float)->Vector3:
+ return Vector3(row[0]+(row[1]+outset)*cos(angle),row[2]+(row[3]+outset)*sin(angle),z)
+
+func soffit(row:Array):
+ var x=row[0]
+ var radius=row[1]
+ var spring=row[2]
  var back=-.204 if x<20. else -.17
- for i in 42:
-  var a=PI*i/42.
-  var b=PI*(i+1)/42.
-  var u=Vector3(cos(a),sin(a),0.)
-  var v=Vector3(cos(b),sin(b),0.)
-  var p=centre+u*radius
-  var q=centre+v*radius
-  var f=Vector3.BACK*.111
-  var h=Vector3.BACK*back
-  var edge=Vector3.BACK*.152
+ var n=BEDS*PARTS
+ for i in n:
+  var a=PI*i/n
+  var b=PI*(i+1)/n
+  var p=arcade_point(row,a,.0,.111)
+  var q=arcade_point(row,b,.0,.111)
   var tint=STONE*(.605-.19*sin((a+b)*.5))
-  quad(p+f,q+f,q+h,p+h,tint)
-  quad(p+f,p+u*.049+edge,q+v*.049+edge,q+f,PALE*.73)
+  var low=Vector3(p.x,p.y,back)
+  var high=Vector3(q.x,q.y,back)
+  quad(p,q,high,low,tint)
+  quad(p,arcade_point(row,a,.049,.156),arcade_point(row,b,.049,.156),q,PALE*.73)
   if x<20.:
-   # The rebate is slightly deeper than the glass, which stays exposed.
-   var low=Vector3(p.x,spring,back)
-   var end=Vector3(q.x,spring,back)
-   if i==0:low.y-=.001
-   if i==41:end.y-=.001
-   quad(low,p+h,q+h,end,STONE*.45)
- for d in [-1,1]:
+   # The back is behind the retained square sashes, but in front of
+   # the old photo panel. Never fill the live display glass on the left.
+   var foot=Vector3(p.x,spring-.001,back)
+   var end=Vector3(q.x,spring-.001,back)
+   quad(foot,low,high,end,STONE*.45)
+ for d in [-1.,1.]:
   var height=spring-.874
   tile(x+d*(radius+.023),spring-height*.5,.047,height,back,.148,.006,STONE*.75)
+  # From the existing impost to the spring, retain the two courses and
+  # close the depth behind the stonework beside the carved pendant.
+  var station=x+d*(radius+.186)
+  tile(station,(2.568+spring)*.5,.312,spring-2.565,.067,.145,.002,SHADOW)
+  for level in [[2.568,2.921],[2.921,spring+.002]]:
+   tile(station,(level[0]+level[1])*.5,.308,level[1]-level[0]+.001,.135,.17,.007,PALE*(.77+.033*d))
 
-func surround(x,r,spring):
- # Radial joints follow the spring points of the three stone arches.
- for j in 15:
-  var a=PI*(j+.023)/15.
-  var b=PI*(j+.977)/15.
+func surround(row:Array):
+ # Each radial joint crosses a matching continuous mortar bed.
+ for j in BEDS:
   var depth=.211 if j==7 else .168+.008*cos(j*2.7)
-  var outer=r+(.417 if j==7 else .304)
-  var p=Vector3(x,spring,0.)
-  var u=Vector3(cos(a),sin(a),0.)
-  var v=Vector3(cos(b),sin(b),0.)
-  var back=Vector3.BACK*.060
-  var front=Vector3.BACK*depth
-  var A=p+u*r+front
-  var B=p+u*outer+front
-  var C=p+v*outer+front
-  var D=p+v*r+front
-  var tone=PALE*(.78+.12*cos(j*2.7))
-  # Carry the actual face of the bottom stones to the shared impost.
-  # The first vault springs 16 cm above the centre one, so a separate
-  # darker filler here would read as a hole in the footing.
-  if spring>2.58 and (j==0 or j==14):
-   if j==0:
-    A.y=2.569
-    B.y=2.569
-   else:
-    C.y=2.569
-    D.y=2.569
-  quad(A,B,C,D,tone)
-  quad(A,D,p+v*r+back,p+u*r+back,SHADOW)
-  quad(B,A,p+u*r+back,p+u*outer+back,STONE)
-  quad(C,B,p+u*outer+back,p+v*outer+back,STONE)
-  quad(D,C,p+v*outer+back,p+v*r+back,STONE)
+  var outer=.455 if j==7 else .342
+  var tone=PALE*(.78+.1*cos(j*2.7))
+  for k in PARTS:
+   var a=PI*(j+(.022 if k==0 else float(k)/PARTS))/BEDS
+   var b=PI*(j+(.978 if k==PARTS-1 else float(k+1)/PARTS))/BEDS
+   if j==0 and k==0:a=.0
+   if j==BEDS-1 and k==PARTS-1:b=PI
+   var A=arcade_point(row,a,.038,depth)
+   var B=arcade_point(row,a,outer,depth)
+   var C=arcade_point(row,b,outer,depth)
+   var D=arcade_point(row,b,.038,depth)
+   var rear=Vector3.FORWARD*(depth-.060)
+   quad(A,B,C,D,tone)
+   quad(A,D,D+rear,A+rear,SHADOW)
+   quad(C,B,B+rear,C+rear,STONE)
+   if k==0:quad(B,A,A+rear,B+rear,STONE)
+   if k==PARTS-1:quad(D,C,C+rear,D+rear,STONE)
 
 # DC6D carved limestone, independent of the palace wall and the windows.
 # The returns and undercuts of the moulding receive less diffuse sky.
@@ -747,11 +752,11 @@ func targowa():
 # Course ends follow the inner face of the stepped soffit. The original
 # handle tips sit at -.119 and the transom of the shop is at -.148. This
 # wall is in front of both, with a clear rectangle around the live room.
-func bay_width(radius:float,spring:float,y:float):
+func bay_width(radius:float,spring:float,y:float,span:float):
  var rise=maxf(0.,y-spring)
- return sqrt(maxf(.0001,radius*radius-rise*rise))
+ return span*sqrt(maxf(.0001,1.-rise*rise/(radius*radius)))
 
-func ashlar_band(x,r,spring,lo,hi,gap,z,tone):
+func ashlar_band(x,r,spring,lo,hi,gap,z,tone,span):
  var samples=[lo,lo+.012]
  if hi>spring:
   var a=asin(clampf((lo+.012-spring)/r,0.,1.))
@@ -768,7 +773,7 @@ func ashlar_band(x,r,spring,lo,hi,gap,z,tone):
    var margin=j==0 or j==samples.size()-1
    var face=z-.022 if margin else z
    var a=Vector3(x+gap*d,y,face)
-   var b=Vector3(x+bay_width(r,spring,y)*d,y,face)
+   var b=Vector3(x+bay_width(r,spring,y,span)*d,y,face)
    if j>0:
     var tint=tone*(.56 if j==1 else (1.09 if margin else 1.))
     if d>0.:quad(previous,edge,b,a,tint)
@@ -782,24 +787,29 @@ func ashlar_band(x,r,spring,lo,hi,gap,z,tone):
    edge=b
 
 func recessed_bays():
- for spec in [[15.255,.942,2.719,.344],[18.49,1.084,2.558,.564],[21.779,1.056,2.586,.564]]:
+ for spec in ARCADE:
   var x=spec[0]
   var atm=x<16.
   # Lower courses match the surrounding piers. The last course crosses
   # the whole opening above the rectangular lintel, below the keystone.
   for j in range(-2 if atm else 0,8):
    var base=.934+.332*j
-   var top=base+.332 if j<7 else spec[2]+spec[1]-.001
-   var opening=spec[3] if j<7 else 0.
+   var top=base+.332 if j<7 else spec[2]+spec[3]+.015
+   var opening=(.344 if atm else .564) if j<7 else 0.
    var variation=cos(x*3.1+j*2.7)
    var tone=Color(.581,.564,.539)*(.92+.079*variation)
-   ashlar_band(x,spec[1],spec[2],base,top,opening,-.087+.005*variation,tone)
+   ashlar_band(x,spec[3]+.016,spec[2],base,top,opening,-.087+.005*variation,tone,spec[1]+.016)
   if atm:
    tile(x,.336,1.932,.352,-.197,.115,.016,STONE*.55)
    tile(x,.505,.854,.094,-.198,.138,.011,STONE*.77)
   else:
    # Close the seat all the way from the front drip to the back wall.
-   var width=2.14 if x<20. else 2.15
+   var width=2.18 if x<20. else 2.15
+   # Leave a recessed joint either side of the centre sill. The real
+   # bed overlaps the adjacent pier behind its bevel by 15 mm, so the
+   # light archive plaster does not show through at oblique angles.
+   var bed=2.242 if x<20. else 2.183
+   tile(x,.562,bed,.803,.028,.132,.003,STONE*.38)
    tile(x,.538,width,.759,-.201,.161,.017,STONE*.52)
    tile(x,.908,width+.015,.101,-.199,.186,.011,PALE*.84)
    tile(x,.957,width-.039,.049,-.197,.121,.005,STONE*.82)
@@ -1071,8 +1081,12 @@ void fragment(){
     float gap=abs(fract((y-2.921)/.332+.5)-.5)*.332;
     float aa=max(.002,fwidth(y)*.65);
     float joint=(1.-smoothstep(.0,.009+aa,gap))*.009/(.009+aa);
-    float arch=min(length(vec2(s-15.257,y-2.719))-1.268,
-                   min(length(vec2(s-18.49,y-2.558))-1.41,length(vec2(s-21.779,y-2.586))-1.382));
+    // Shadow follows the three outer arrises. Continue down the straight
+    // jamb at each spring rather than painting the old semicircle.
+    float arch=min(length(vec2(s-15.257,max(y-3.126,0.))/vec2(1.268,.842)),
+                   min(length(vec2(s-18.49,max(y-3.066,0.))/vec2(1.410,.902)),
+                       length(vec2(s-21.779,max(y-3.076,0.))/vec2(1.382,.892))))-1.;
+    arch*=.97;
     float border=1.-smoothstep(-.012,.094,arch);
     float shade=clamp(wall*(.34*pocket+.29*rim+.47*joint+.22*border)+.13*side+.06*rim,.0,.58);
     float patina=.984+pore*1.04+stain*1.48+graininess*1.56;
@@ -1179,37 +1193,46 @@ func d658_bracket(x:float):
   [0.,2.731,.09,.13,.159],[0.,2.674,.071,.12,.128],
   [0.,2.622,.014,.101,.01]],1.11)
 
+# The underside of the curved balcony was open to the cornice behind it.
+# Follow all 22 facets of the existing lower lip instead of fitting a
+# separate arc, so even a grazing view stays closed at both spring ends.
+func balcony_underside():
+ var to_bay=PALACE.affine_inverse()*d658_wall.global_transform
+ var lip=[]
+ for point in d658_before.surface_get_arrays(9)[Mesh.ARRAY_VERTEX]:
+  var p=to_bay*point
+  if p.x<17.12 or p.x>19.60 or absf(p.y-4.0625)>.001 or p.z<.11:continue
+  lip.append(p)
+ lip.sort_custom(func(a,b):return a.x<b.x)
+ for i in range(1,lip.size()):
+  var left=lip[i-1]
+  var right=lip[i]
+  if right.x-left.x<.0005:continue
+  var a=Vector3(left.x,left.y,.085)
+  var b=Vector3(right.x,right.y,.085)
+  quad(a,b,right,left,D658_LIME*.53)
+
 func d658_spandrels():
- # D658 survey. Follow the three different openings. The lower edge
- # overlaps the back of the voussoirs, clear of the inner reveal.
- for p in [[15.257,.964,2.719,12.969,16.804],[18.49,1.106,2.558,16.804,20.149],[21.779,1.078,2.586,20.149,24.294]]:
-  var x=p[0]
-  var r=p[1]+.181
-  var y=p[2]
-  # Bed the arch joints beyond the .135 m bright returns in the
-  # imported stone. Each web matches the chord of one voussoir.
-  var origin=Vector3(x,y,.144)
-  for k in 15:
-   var a0=PI*k/15.
-   var a1=PI*(k+1)/15.
-   var start=Vector3(cos(a0),sin(a0),0.)
-   var end=Vector3(cos(a1),sin(a1),0.)
-   var inside=p[1]+.006
-   var outside=p[1]+.298
-   quad(origin+start*inside,origin+start*outside,origin+end*outside,origin+end*inside,D658_LIME*.53)
-  # Hide the old photograph up to the spring, including the slight
-  # difference in height between the three vaults.
-  if y>2.568:
-   for bounds in [[p[3],x-r],[x+r,p[4]]]:
-    var infill_a=Vector3(bounds[0],2.568,.111)
-    var infill_b=Vector3(bounds[1],2.568,.111)
-    var up=Vector3.UP*(y-2.568)
-    quad(infill_a,infill_b,infill_b+up,infill_a+up,D658_LIME*.88)
-  var previous=Vector3(p[3],y,.111)
+ balcony_underside()
+ for row in ARCADE:
+  var x=row[0]
+  var spring=row[2]
+  var radius=row[1]+.219
+  var n=BEDS*PARTS
+  for i in n:
+   var a=PI*i/n
+   var b=PI*(i+1)/n
+   quad(arcade_point(row,a,.043,.144),arcade_point(row,a,.336,.144),
+    arcade_point(row,b,.336,.144),arcade_point(row,b,.043,.144),D658_LIME*.53)
+  for bounds in [[row[4],x-radius],[x+radius,row[5]]]:
+   var left=Vector3(bounds[0],2.568,.111)
+   var right=Vector3(bounds[1],2.568,.111)
+   var up=Vector3.UP*(spring-2.568)
+   quad(left,right,right+up,left+up,D658_LIME*.88)
+  var previous=Vector3(row[4],spring,.111)
   var top=Vector3(previous.x,4.166,.111)
-  for j in 17:
-   var a=PI*(1.-j/15.)
-   var low=Vector3(x+r*cos(a),y+r*sin(a),.111) if j<16 else Vector3(p[4],y,.111)
+  for i in range(n+2):
+   var low=arcade_point(row,PI*(1.-float(i)/n),.219,.111) if i<=n else Vector3(row[5],spring,.111)
    var high=Vector3(low.x,top.y,.111)
    quad(previous,low,high,top,D658_LIME*.88)
    previous=low
@@ -1430,6 +1453,16 @@ func d658_fit_gate(fitted:Dictionary,to_bay:Transform3D):
   var vertices=data[Mesh.ARRAY_VERTEX]
   for i in vertices.size():
    var p=to_bay*vertices[i]
+   if (surface==1 or surface==13) and p.x>14.1 and p.x<23.1 and p.z>=-.211 and p.z<.136:
+    # Fit only the imported semicircle and its cut return. Keep both
+    # closed wall panels and the shop's live room UVs and heights.
+    for row in ARCADE:
+     if absf(p.x-row[0])>row[1]+.185:continue
+     if p.y<row[6]-.003 or p.y>row[6]+row[1]+.19:continue
+     p.y=row[2]+(p.y-row[6])*row[3]/row[1]
+     vertices[i]=from_bay*p
+     break
+    continue
    var east=absf(p.x-EAST_GATE)<1.37
    if not east and absf(p.x-WEST_GATE)>1.37:continue
    if p.z<-.241 or p.z>.14:continue

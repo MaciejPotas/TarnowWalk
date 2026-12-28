@@ -27,6 +27,8 @@ func run():
  check(c.source.mesh==c.fitted and c.windows.mesh==c.adjusted,"Fitted mesh and rooms selected")
  check(c.source.get_active_material(0).shader.get_shader_uniform_list().size()==2,"Plaster compiled")
  check(c.shell.get_surface_count()==c.fitted.get_surface_count(),"Original surface count")
+ check(c.reveal_material.shader.get_shader_uniform_list().size()==2,"Entrance threshold and vault material compiled")
+ check(c.reveal_material.get_shader_parameter("mineral")!=null,"Interior return reuses stucco grain")
  var src=c.rooms.surface_get_arrays(0)
  var dst=c.adjusted.surface_get_arrays(0)
  check(src[Mesh.ARRAY_TEX_UV2]==dst[Mesh.ARRAY_TEX_UV2] and src[Mesh.ARRAY_INDEX]==dst[Mesh.ARRAY_INDEX] and src[Mesh.ARRAY_TEX_UV]==dst[Mesh.ARRAY_TEX_UV],"All room IDs, UV and indices preserved")
@@ -69,11 +71,15 @@ func run():
  sample.interiors=0
  a.seasonal(sample)
  check(not c.windows.is_visible_in_tree(),"Efes follows the interior visibility switch")
+ c.light(1.,.75)
+ check(is_zero_approx(c.reveal_material.get_shader_parameter("room_light")),"Disabled restaurant does not illuminate the stairs")
  sample.interiors=1
  for level in [0,23,24,100]:
   sample.window_pct=level
   a.seasonal(sample)
   var density=mat.get_shader_parameter("density")
+  c.light(.88,.75)
+  check(is_equal_approx(c.reveal_material.get_shader_parameter("room_light"),.88 if level>=24 else 0.),"Threshold light agrees with restaurant density "+str(level))
   check(c.windows.is_visible_in_tree() and is_equal_approx(density,level*.01),"Window density "+str(level)+" reaches all three openings")
  sample.season=0
  a.seasonal(sample)

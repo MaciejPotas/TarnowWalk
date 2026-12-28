@@ -90,11 +90,27 @@ void fragment(){
     float axis;
     float shadow;
     float rim;
+    float lantern_shift=0.;
     if(palace){
         // The bays near the central pediment are not evenly spaced.
         axis=min(min(abs(s-2.412),abs(s-6.202)),min(abs(s-9.303),abs(s-12.256)));
         axis=min(axis,min(abs(s-15.259),min(abs(s-18.409),abs(s-21.757))));
-        axis=min(axis,min(min(abs(s-24.858),abs(s-28.057)),min(abs(s-31.306),abs(s-35.49))));
+        // The two fitted lantern jambs in stonework.gd move by .216 m.
+        // The sill and head retain their west end and move by half that
+        // distance at the centre. Project back into the pre-fit AO field.
+        float lantern=abs(s-28.057);
+        if(relief_pass && s>26.74 && s<29.59 && y>4.5 && y<11.85){
+            float cap=min(min(abs(y-5.148),abs(y-7.602)),min(abs(y-9.237),abs(y-11.236)));
+            float horizontal=1.-smoothstep(.08,.27,cap);
+            float inside=1.-smoothstep(.89,1.40,abs(s-28.165));
+            inside*=smoothstep(4.5,4.91,y)*(1.-smoothstep(11.45,11.85,y));
+            float centre=mix(28.273,28.165,horizontal);
+            float width=mix(.78,.89,horizontal);
+            float source=(s-centre)*(.78/width);
+            lantern_shift=inside*(s-28.057-source);
+            lantern=abs(s-lantern_shift-28.057);
+        }
+        axis=min(axis,min(min(abs(s-24.858),lantern),min(abs(s-31.306),abs(s-35.49))));
         float crown=(s>13.19 && s<23.874)?13.:12.504;
         shadow=.49*overhang(y,crown,.77)+.48*overhang(y,4.312,.60);
         shadow+=.29*overhang(y,8.52,.32);
@@ -141,7 +157,7 @@ void fragment(){
     SPECULAR=.27+.14*foot;
     if(relief_pass){
         // Tangent-plane sky visibility integrated over the actual relief.
-        vec2 uv_bake=(local+vec2(1.,.5))/vec2(palace?40.:20.,19.2);
+        vec2 uv_bake=(local+vec2(1.-lantern_shift,.5))/vec2(palace?40.:20.,19.2);
         vec2 occlusion=texture(visibility_map,uv_bake).rg;
         vec4 grit=texture(micro_map,(local+variation*.08)/2.8);
         float rough=grit.r-.5;

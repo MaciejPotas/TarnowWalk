@@ -40,7 +40,10 @@ func _initialize():
  var holes=0
  var outside=0
  var buds=[0,0]
- var patch=[0,0]
+ var dust_leaves=[0,0]
+ var dust_petals=[0,0]
+ var invalid=0
+ var local=data[Mesh.ARRAY_TEX_UV]
  var cup_heights=[Vector2(2.,0.),Vector2(2.,0.)]
  var min_green=1.
  var max_green=.0
@@ -61,10 +64,13 @@ func _initialize():
     buds[j]+=1
     cup_heights[j].x=minf(cup_heights[j].x,q.y)
     cup_heights[j].y=maxf(cup_heights[j].y,q.y)
-   elif uv[i].y<.6:patch[j]+=1
-  elif uv[i].x>.4:petals+=1
+   elif uv[i].y<.6:invalid+=1
+  elif uv[i].x>.4:
+   petals+=1
+   if uv[i].x>.59:dust_petals[j]+=1
   else:
    leaves+=1
+   if uv[i].x>.29:dust_leaves[j]+=1
    min_green=minf(min_green,colour[i].g)
    max_green=maxf(max_green,colour[i].g)
  check(not bad and not outside,"Finite foliage, normalized normals and clear entrance")
@@ -72,7 +78,17 @@ func _initialize():
  check(leaves>10000 and petals>15000 and caps>1300,"Curved blades, nested petals and partial frost")
  for j in 2:
   check(buds[j]>=16 and buds[j]<75 and cup_heights[j].y-cup_heights[j].x>.127,"Offset snow crowns at varied heights in bed "+str(j))
-  check(patch[j]>1800 and patch[j]%9==0,"Complete curved frost patches in bed "+str(j))
+  check(dust_leaves[j]>2200 and dust_petals[j]>1000,"Frost bound to individual leaves and petals "+str(j))
+ for i in range(0,ids.size(),3):
+  var a=ids[i]
+  var b=ids[i+1]
+  var c=ids[i+2]
+  if uv[a].x<.1 or uv[a].x>.8:continue
+  if absf(uv[a].x-uv[b].x)>.002 or absf(uv[a].x-uv[c].x)>.002:invalid+=1
+  for k in [a,b,c]:
+   if uv[a].x>.29 and absf((local[k].y-uv[k].y)-(local[a].y-uv[a].y))>.001:invalid+=1
+   if absf(local[k].x)>1.001 or not local[k].is_finite():invalid+=1
+ check(invalid==0,"Stable frost coordinates without separate white triangles")
  check(min_green>.06 and max_green-min_green>.14,"Leaf values retain shade and highlights")
  check(mesh.get_surface_count()==1 and p.size()<65535 and ids.size()<210000,"One indexed trim batch, 16-bit indices")
  print("Trim vertices ",p.size()," triangles ",ids.size()/3," leaves, petals, frost, soil, gaps, outside ",[leaves,petals,caps,soil,holes,outside])
