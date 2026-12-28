@@ -14,6 +14,7 @@ const IRON=Color(.027,.031,.039)
 const SHOP_BAYS=[[6.239,.539,1.042,3.267],[9.302,.510,1.101,3.306],[12.421,.539,1.022,3.267],[24.842,.539,1.042,3.227],[28.189,.539,.962,3.147],[31.308,.624,.923,3.127]]
 const PILLARS=[[3.658,5.700],[6.778,8.792],[9.812,11.882],[12.96,14.293],[16.221,17.384],[19.596,20.702],[22.857,24.303],[25.381,27.65],[28.728,30.684],[31.932,34.286]]
 var detail:MeshInstance3D
+var palace_brackets:MeshInstance3D
 var targowa_trim:MeshInstance3D
 var batch:SurfaceTool
 var basis=PALACE
@@ -109,6 +110,16 @@ func setup(world):
  facade()
  palace_stacks()
  batch.commit(mesh)
+ # Spandrels share the grain map but need their own contact shading.
+ var lime=ShaderMaterial.new()
+ lime.shader=Shader.new()
+ lime.shader.code=D658_CORBEL
+ lime.set_shader_parameter("grain",masonry.albedo_texture)
+ begin(lime)
+ d658_spandrels()
+ palace_brackets=MeshInstance3D.new()
+ palace_brackets.name="TW_Palace_Corbels"
+ palace_brackets.mesh=batch.commit()
  # Keep limestone separate from the dark stone shared by the palace
  # and the phone shop. Its own AABB gets the correct nearby lights.
  basis=TARGOWA
@@ -182,6 +193,7 @@ func setup(world):
  detail.mesh=mesh
  detail.hide()
  detail.add_child(targowa_trim)
+ detail.add_child(palace_brackets)
  world.get_node("K63").add_child(detail)
 
 func enable(active:bool):
@@ -353,6 +365,9 @@ func facade():
   var front=.153 if central else .092
   tile(x,.542,w,.75,.029,front+.014,.021,STONE*.53)
   tile(x,.914,w,.070,.050,front+.036,.013,PALE*.75)
+  # Close the pale joints in the original jamb, behind the bevels.
+  if central:
+   tile(x,1.7395,w-.004,1.589,.126,.138,.001,STONE*.42)
   for j in 5:
    var variation=.89+.15*abs(sin(x*5.36+j*3.79))
    var tone=STONE*.60 if not central else PALE*.88
@@ -918,3 +933,187 @@ func detailed_stone():
   tile(x,11.024,.466,.175,.007,.072,.022,STONE*1.14)
   for d in [-1,1]:
    tile(x+.577*d,10.293,.061,2.025,.004,.046,.008,PALE*.73)
+
+# D658. Four carved brackets below the balcony. The palace photo fixes
+# silhouette, tiers, pairs of folded leaves and the hanging lower pendant.
+# Return depths are estimates, not measurements from a side elevation.
+const D658_CORBEL="""
+shader_type spatial;
+uniform sampler2D grain : repeat_enable, filter_linear_mipmap_anisotropic;
+varying vec3 wp;
+void vertex(){ wp=(MODEL_MATRIX*vec4(VERTEX,1.)).xyz; }
+void fragment(){
+    vec2 p=wp.xz-vec2(-.5,6.17);
+    float s=dot(p,vec2(.908136,-.418674));
+    float z=dot(p,vec2(-.418674,-.908136));
+    float y=wp.y;
+    float x=min(min(abs(s-13.628),abs(s-16.804)),min(abs(s-20.149),abs(s-23.58)));
+    vec2 uv=vec2(s+.62*z,y-.69*z);
+    float pore=texture(grain,uv*3.1).r-.595;
+    float stain=texture(grain,uv*vec2(1.48,.54)).r-.595;
+    float graininess=texture(grain,uv*.91).r-.595;
+    float width=.109+.133*smoothstep(2.81,3.06,y)+.13*smoothstep(3.54,4.03,y);
+    float wall=1.-smoothstep(.119,.203,z);
+    float pocket=(1.-smoothstep(width-.03,width+.105,x))*smoothstep(2.58,2.77,y);
+    float rim=exp(-abs(4.151-y)*6.7);
+    float side=exp(-abs(3.607-y)*11.)*(1.-smoothstep(.207,.385,x));
+    float gap=abs(fract((y-2.921)/.332+.5)-.5)*.332;
+    float aa=max(.002,fwidth(y)*.65);
+    float joint=(1.-smoothstep(.0,.009+aa,gap))*.009/(.009+aa);
+    float arch=min(length(vec2(s-15.257,y-2.719))-1.268,
+                   min(length(vec2(s-18.49,y-2.558))-1.41,length(vec2(s-21.779,y-2.586))-1.382));
+    float border=1.-smoothstep(-.012,.094,arch);
+    float shade=clamp(wall*(.34*pocket+.29*rim+.47*joint+.22*border)+.13*side+.06*rim,.0,.58);
+    float patina=.984+pore*1.04+stain*1.48+graininess*1.56;
+    float pixel=2.*length(wp-CAMERA_POSITION_WORLD)/max(.001,abs(PROJECTION_MATRIX[1][1])*VIEWPORT_SIZE.y);
+    float faraway=smoothstep(.016,.047,pixel);
+    vec3 surface=mix(COLOR.rgb,vec3(.439,.441,.462),faraway*.38);
+    vec3 face=mat3(VIEW_MATRIX)*vec3(-.418674,0.,-.908136);
+    NORMAL=normalize(mix(NORMAL,face,faraway*.26));
+    ALBEDO=(OUTPUT_IS_SRGB?surface:surface*surface)*patina*(1.-shade);
+    ROUGHNESS=clamp(.827+1.1*pore,.7,.95);
+    SPECULAR=.21;
+    AO=1.-shade;
+    AO_LIGHT_AFFECT=.49;
+}
+"""
+const D658_LIME=Color(.478,.489,.523)
+
+# Front plus two returns on the sloping stone block. The back is buried
+# in the spandrel. Each row gives height, half-width and front projection.
+func d658_profile(x:float,rows:Array):
+ var edge=[]
+ for r in rows:
+  var y=r[0]
+  var w=r[1]
+  var z=r[2]
+  var next=[Vector3(x-w,y,.079),Vector3(x-w,y,z-.016),Vector3(x-w+.017,y,z),Vector3(x+w-.017,y,z),Vector3(x+w,y,z-.016),Vector3(x+w,y,.079)]
+  if edge:
+   for j in 5:
+    quad(edge[j],edge[j+1],next[j+1],next[j],D658_LIME*r[3]*(.81 if j==0 or j==4 else 1.))
+  edge=next
+
+# A tapering, curled acanthus lobe. Cross-sections cut a narrow vein
+# between two broad ridges. Both outer edges return into the block.
+func d658_leaf(x:float,side:float,rows:Array,tone:float):
+ var shape=[]
+ var cuts=[-1.,-.74,-.32,0.,.32,.74,1.]
+ var rise=[0.,.66,1.,.79,1.,.66,0.]
+ for r in rows:
+  var next=[]
+  for j in cuts.size():
+   var offset=side*r[0]+r[2]*cuts[j]
+   var depth=r[3]+rise[j]*r[4]
+   # Outer lobes extend beyond the sloping bracket. Return the free
+   # margin to the spandrel itself, including the curled tips.
+   if absf(offset)>.188 and (j==0 or j==6 or r[2]<.016):
+    depth=.093
+   next.append(Vector3(x+offset,r[1],depth))
+  shape.append(next)
+ # The lobe is rounded along its length but has an incised vein. Average
+ # the tangents within each longitudinal facet, never across that cut.
+ for j in 6:
+  var shade=[.71,.982,.845,.845,.982,.71][j]
+  batch.set_color(D658_LIME*tone*shade)
+  var normals=[]
+  for k in shape.size():
+   var first=shape[maxi(k-1,0)]
+   var last=shape[mini(k+1,shape.size()-1)]
+   var across=shape[k][j+1]-shape[k][j]
+   normals.append([basis.basis*(last[j]-first[j]).cross(across).normalized(),basis.basis*(last[j+1]-first[j+1]).cross(across).normalized()])
+   if k==0:continue
+   for v in [0,2,3,0,3,1]:
+    var n=k-1+(v>>1)
+    var p=shape[n][j+(v&1)]
+    batch.set_normal(normals[n][v&1])
+    batch.set_uv(Vector2(p.x+p.z,p.y+p.z)*.59)
+    batch.add_vertex(basis*p)
+
+func d658_bracket(x:float):
+ # From the drop below the collar to the shadowed courses under the balcony.
+ d658_profile(x,[
+  [2.615,.053,.106,1.],[2.708,.118,.165,.67],[2.965,.135,.191,.84],
+  [2.986,.209,.231,.56],[3.069,.233,.236,.84],[3.096,.196,.20,.99],
+  [3.305,.216,.224,.68],[3.539,.255,.292,.76],[3.582,.269,.318,.75],
+  [3.602,.281,.365,.60],[3.644,.288,.372,1.07],[3.659,.283,.347,.97],
+  [3.786,.304,.366,.93],[3.90,.338,.406,1.04],[3.947,.368,.431,.74],
+  [3.979,.381,.461,.64],[4.023,.387,.469,.98],[4.034,.374,.442,1.08],
+  [4.081,.392,.464,.88],[4.115,.422,.504,.68],[4.16,.428,.511,1.06]])
+ tile(x,4.163,.873,.063,.071,.524,.014,D658_LIME*1.08)
+ tile(x,3.027,.503,.046,.128,.267,.008,D658_LIME)
+ for side in [-1.,1.]:
+  for j in 3:
+   var y=3.114+j*.124
+   var z=.187+j*.025
+   d658_leaf(x,side,[
+    [.046,y+.192,.044,z-.041,.049],
+    [.077,y+.155,.085,z-.051,.129],
+    [.14,y+.102,.094,z-.069,.151],
+    [.185,y+.057,.069,z-.075,.147],
+    [.213,y+.022,.044,z-.091,.11],
+    [.222,y,.013,z-.11,.016]],.986+j*.054)
+  # Smaller leaves drop below the bottom moulding.
+  d658_leaf(x,side,[
+   [.061,3.018,.051,.157,.047],[.074,2.944,.06,.134,.116],
+   [.107,2.823,.063,.111,.139],[.141,2.785,.046,.097,.119],
+   [.154,2.742,.011,.078,.031]],1.07)
+ # The centre curls out in front of the side lobes.
+ d658_leaf(x,0.,[
+  [0.,3.621,.082,.241,.086],[0.,3.544,.073,.245,.144],
+  [0.,3.397,.062,.214,.14],[0.,3.22,.061,.163,.161],
+  [0.,3.147,.085,.19,.172],[0.,3.103,.069,.189,.142],
+  [0.,3.074,.039,.181,.045]],1.09)
+ d658_leaf(x,0.,[
+  [0.,3.015,.057,.154,.104],[0.,2.846,.056,.136,.146],
+  [0.,2.731,.09,.13,.159],[0.,2.674,.071,.12,.128],
+  [0.,2.622,.014,.101,.01]],1.11)
+
+func d658_spandrels():
+ # D658 survey. Follow the three different openings. The lower edge
+ # overlaps the back of the voussoirs, clear of the inner reveal.
+ for p in [[15.257,.964,2.719,12.969,16.804],[18.49,1.106,2.558,16.804,20.149],[21.779,1.078,2.586,20.149,24.294]]:
+  var x=p[0]
+  var r=p[1]+.181
+  var y=p[2]
+  # Bed the arch joints beyond the .135 m bright returns in the
+  # imported stone. Each web matches the chord of one voussoir.
+  var origin=Vector3(x,y,.144)
+  for k in 15:
+   var a0=PI*k/15.
+   var a1=PI*(k+1)/15.
+   var start=Vector3(cos(a0),sin(a0),0.)
+   var end=Vector3(cos(a1),sin(a1),0.)
+   var inside=p[1]+.006
+   var outside=p[1]+.298
+   quad(origin+start*inside,origin+start*outside,origin+end*outside,origin+end*inside,D658_LIME*.53)
+  # The taller spring over the ATM exposes a 14 cm strip below the
+  # wedge. Carry this course down to the existing stone impost.
+  if y>2.60:
+   for side in [-1.,1.]:
+    tile(x+side*(p[1]+.152),(y+2.566)*.5,.304,y-2.548,.081,.158,.008,D658_LIME*.86)
+  # Hide the old photograph up to the spring, including the slight
+  # difference in height between the three vaults.
+  if y>2.568:
+   for bounds in [[p[3],x-r],[x+r,p[4]]]:
+    var infill_a=Vector3(bounds[0],2.568,.111)
+    var infill_b=Vector3(bounds[1],2.568,.111)
+    var up=Vector3.UP*(y-2.568)
+    quad(infill_a,infill_b,infill_b+up,infill_a+up,D658_LIME*.88)
+  var previous=Vector3(p[3],y,.111)
+  var top=Vector3(previous.x,4.166,.111)
+  for j in 17:
+   var a=PI*(1.-j/15.)
+   var low=Vector3(x+r*cos(a),y+r*sin(a),.111) if j<16 else Vector3(p[4],y,.111)
+   var high=Vector3(low.x,top.y,.111)
+   quad(previous,low,high,top,D658_LIME*.88)
+   previous=low
+   top=high
+  if x==18.49:continue
+  # The two exposed outer keystones have paired fluted registers.
+  for level in [3.795,3.966]:
+   tile(x,level,.211,.148,.182,.234,.011,D658_LIME*.77)
+   for j in [-1,0,1]:
+    tile(x+j*.062,level,.041,.131,.219,.258,.009,D658_LIME*1.06)
+   tile(x,level-.079,.239,.038,.203,.278,.007,D658_LIME)
+ for x in [13.628,16.804,20.149,23.58]:
+  d658_bracket(x)

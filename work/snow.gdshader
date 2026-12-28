@@ -147,10 +147,11 @@ void fragment(){
     // A shelter texel is 50 cm wide. At Katedralna 4, cut the snow
     // against the measured foot of the walls rather than the pixel grid.
     float corner_gap=2.;
-    if(relief_pass && walkway && abs(wp.x-62.)<5. && abs(wp.z+36.)<6.){
+    if(relief_pass && walkway && abs(wp.x-73.)<15. && abs(wp.z+42.)<12.){
         vec2 elbow=vec2(65.16,-34.87);
         corner_gap=min(ground_segment(wp.xz,vec2(59.455,-32.258),elbow),
-                       ground_segment(wp.xz,elbow,vec2(63.09,-40.56)));
+                       ground_segment(wp.xz,elbow,vec2(63.095,-40.558)));
+        corner_gap=min(corner_gap,ground_segment(wp.xz,vec2(63.095,-40.558),vec2(86.414,-52.338)));
     }
     // Surface 1 of Street stonework, in the two DB25 elevation frames.
     // Replace the 50 cm shelter texels only on the outward pavement.
@@ -159,6 +160,12 @@ void fragment(){
                       dot(side_delta,vec2(.47692634,.87894326)));
     float side_grade=.025472*side_uv.x-.016325*side_uv.y-.279558;
     bool slab=relief_pass && walkway && wn.y>.94;
+    vec2 hotel_delta=wp.xz-vec2(25.142,-30.016);
+    vec2 hotel_plane=vec2(dot(hotel_delta,vec2(.923077,-.384615)),dot(hotel_delta,vec2(.384615,.923077)));
+    float hotel_sill=.042+.019*hotel_plane.x;
+    float hotel_grade=wp.y-.081-dot(wp.xz,vec2(.014596,-.026497));
+    bool hotel_walk=slab && hotel_plane.x>-.02 && hotel_plane.x<10.89 &&
+        hotel_plane.y>hotel_sill-.018 && hotel_plane.y<hotel_sill+1.35 && abs(hotel_grade)<.03;
     // Continue through the recessed joint to DB25 surface 0. Its
     // ochre front is 8 cm behind the datum. The 1.41 m passage has
     // returns reaching z=-1.02 and shares the same sloping pavement.
@@ -186,7 +193,7 @@ void fragment(){
     bool square_walk=slab && veranda.x>-.11 && veranda.x<32.8 && veranda.y>.49 && veranda.y<1.96;
     bool kerb=granite_kerb && relief_pass && wn.y>-.11 &&
         abs(wp.x-22.)<53. && abs(wp.z+17.)<36.;
-    if((wn.y<.40 && !kerb) || (!targowa_walk && !side_walk && !square_walk && !frontage && corner_gap>.69 && !apron && !rear_slab && legacy_shelter && wp.x> -179. && h>wp.y+1.6))discard;
+    if((wn.y<.40 && !kerb) || (!hotel_walk && !targowa_walk && !side_walk && !square_walk && !frontage && corner_gap>.69 && !apron && !rear_slab && legacy_shelter && wp.x> -179. && h>wp.y+1.6))discard;
     // The stones share a material with their mortar. Only draw snow
     // once, on the continuous receiving surface.
     if(rail_only && UV2.x>.01)discard;
@@ -656,14 +663,14 @@ void fragment(){
                 smoothstep(.0,.17,gap)*(1.-smoothstep(2.4,3.8,gap))*(.93+.14*ridge);
         }
     }
-    if(relief_pass && square_contacts){
-        vec2 delta=p-vec2(25.142,-30.016);
-        vec2 local_hotel=vec2(dot(delta,vec2(.923077,-.384615)),dot(delta,vec2(.384615,.923077)));
+    if(relief_pass && (square_contacts || square_detail) && wn.y>.8 && abs(hotel_grade)<.16){
+        vec2 local_hotel=hotel_plane;
         vec2 step_distance=max(abs(local_hotel-vec2(4.981,.952))-vec2(.809,.817),vec2(0.));
         float near_step=1.-smoothstep(.0,.47,length(step_distance)+crust*.06);
         float wall_gap=abs(local_hotel.y-.12-.019*local_hotel.x);
         float near_wall=(1.-smoothstep(.0,.79,wall_gap))*(1.-smoothstep(11.62,12.19,abs(local_hotel.x-11.94)));
-        float shade=max(.59*near_step,.54*near_wall);
+        float shade=max(.59*near_step+.19*(1.-smoothstep(.0,.16,length(step_distance))),
+                        .54*near_wall+.19*near_wall*(1.-smoothstep(.0,.23,wall_gap)));
         ALBEDO*=1.-shade;
         EMISSION*=1.-shade;
     }

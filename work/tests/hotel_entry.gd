@@ -32,6 +32,20 @@ func run():
  check(height(-4.981,1.08)>1.59 and height(-4.981,1.08)<1.835,"Stair pitch")
  check(height(-4.23,1.)>2.42,"Handrail blocks sideways clipping")
  check(height(-3.87,1.)<1.46,"Pavement beyond handrail unobstructed")
+ var arrays=shop.detail.mesh.surface_get_arrays(0)
+ var inv=frame.affine_inverse()
+ var feet={}
+ var centres={}
+ for idx in arrays[Mesh.ARRAY_VERTEX].size():
+  var pt=inv*arrays[Mesh.ARRAY_VERTEX][idx]
+  var j=roundi((shop.LANDING+.001-pt.y)/.164)
+  if j<0 or j>3 or absf(shop.LANDING+.001-.164*j-pt.y)>.0004 or absf(pt.z-.701-.301*j)>.0004:continue
+  var x=pt.x+shop.AXIS
+  var value=arrays[Mesh.ARRAY_COLOR][idx].r
+  if absf(x)<.001:centres[j]=value
+  if absf(absf(x)-.748)<.001:feet[2*j+int(x>0)]=value
+ for i in 8:
+  check(feet.get(i,1.)<.65*centres.get(i>>1,0.),"Contact under rail foot "+str(i))
  var body=CharacterBody3D.new()
  var capsule=CollisionShape3D.new()
  var walker=current_scene.get_node("Walker")

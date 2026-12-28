@@ -836,6 +836,26 @@ func handgrip(start:Vector3,finish:Vector3):
     quad(last[i],last[k],ring[k],ring[i],HANDRAIL)
   last=ring
 
+# Concentrate samples around the eight iron feet, in the stone batch.
+# Use the actual tread plane, also for the long top landing.
+func tread(y,end,run):
+ var xs=[-.803,-.776,-.748,-.703,-.675,-.63,-.52,-.30,0.,.30,.52,.63,.675,.703,.748,.776,.803]
+ var zs=[-run,-.255,-.205,-.176,-.150,-.112,-.071,-.046,-.016,.019]
+ batch.set_normal(Vector3.UP)
+ for i in xs.size()-1:
+  for j in zs.size()-1:
+   for idx in [0,1,3,0,3,2]:
+    var x:float=xs[i+(idx>>1)]
+    var z:float=zs[j+(idx&1)]
+    var gap=Vector2(maxf(0.,absf(absf(x)-.748)-.047),maxf(0.,absf(z+.112)-.044)).length()
+    var tone=lerpf(.43,1.,smoothstep(.0,.158,gap))
+    tone*=lerpf(.69,1.,smoothstep(.0,.105,z+run))
+    tone*=1.-.058*smoothstep(-.046,.019,z)+.034*(1.-smoothstep(.24,.64,absf(x)))
+    var p=Vector3(x-AXIS,y+.001,end+z)
+    batch.set_color(Color(.628*tone,.59*tone,.539*tone))
+    batch.set_uv(Vector2(p.x+p.z,p.y+p.z)*.59)
+    batch.add_vertex(HOTEL*p)
+
 func hotel_threshold():
  for j in 4:
   var y=LANDING-.164*j
@@ -856,10 +876,7 @@ func hotel_threshold():
   # each other previously left a sightline through the stair centre.
   tile(-AXIS,y-.127,1.584,.205,end-run,end,.008,Color(.431,.405,.363))
   tile(-AXIS,y-.029,1.615,.058,end-run,end+.027,.007,Color(.713,.676,.624))
-  # Carry the horizontal tread all the way to the front bevel.
-  var a=Vector3(-AXIS-.803,y+.001,end-run)
-  var b=Vector3(a.x,y+.001,end+.019)
-  quad(a,b,b+Vector3.RIGHT*1.606,a+Vector3.RIGHT*1.606,Color(.628,.59,.539))
+  tread(y,end,run)
   if j==3:tile(-AXIS,y-.247,1.579,.19,end-run,end-.006,.007,BRICK)
  for side in [-1.,1.]:
   var x=-AXIS+side*.748
@@ -882,6 +899,8 @@ func hotel_threshold():
   var b=span[1]
   var face=front(b)+.083
   var high=2.406 if a<7. else 2.358
+  # Bed the courses in lime mortar, stopping at the stair opening.
+  tile(-.5*(a+b),(high+1.18)*.5,b-a,high-1.18,face-.084,face-.009,.002,Color(.412,.389,.348))
   for row in 6:
    var left=a
    var y=high-row*.184
