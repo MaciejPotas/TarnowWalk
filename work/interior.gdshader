@@ -183,16 +183,22 @@ vec3 showroom(vec3 point,vec3 look,float pixel,float on){
     for(int i=0;i<2;i++){
         float z=1.27+float(i)*2.65;
         display_item(o,d,vec3(2.56,2.868,z),vec3(4.17,.055,.12),ink,false,h,n,tint);
-        display_item(o,d,vec3(2.56,2.795,z),vec3(4.14,.02,.1),vec3(2.7),false,h,n,tint);
+        display_item(o,d,vec3(2.56,2.795,z),vec3(4.14,.02,.1),vec3(.89,.83,.68),false,h,n,tint);
     }
     if(d.z>.05){
         vec3 rack=o+d*((5.99-o.z)/d.z);
         if(rack.x>1.87 && rack.x<6.45 && rack.y>.41 && rack.y<2.27){
             vec2 tile=floor((rack.xy-vec2(1.87,.41))/vec2(.34,.425));
             vec2 center=vec2(2.04,.6225)+tile*vec2(.34,.425);
+            float order=display_rand(tile);
+            center.y+=.026*(order-.5);
             float type=fract(dot(tile,vec2(.4721,.773)));
-            display_item(o,d,vec3(center,5.99),vec3(.113,.147,.036),type>.73?ember:(type>.43?ink:white),false,h,n,tint);
-            display_item(o,d,vec3(center,5.948),vec3(.078,.104,.012),type>.43?white:ink,false,h,n,tint);
+            if(order>.21 && tile.x!=6.){
+            vec2 half_pack=vec2(.088+.042*order,.116+.047*order);
+            display_item(o,d,vec3(center,5.99),vec3(half_pack,.036),type>.73?ember:(type>.43?ink:white),false,h,n,tint);
+            display_item(o,d,vec3(center,5.948),vec3(half_pack*vec2(.63,.68),.012),type>.43?white:ink,false,h,n,tint);
+            }
+            display_item(o,d,vec3(4.17,(.6225+tile.y*.425)-.196,5.93),vec3(2.36,.018,.116),wood,false,h,n,tint);
         }
     }
     for(int i=0;i<3;i++){
@@ -205,6 +211,7 @@ vec3 showroom(vec3 point,vec3 look,float pixel,float on){
         for(int j=0;j<4;j++){
             vec3 b=c+vec3(-.84+float(j)*.555,.086,-.14);
             display_item(o,d,b,vec3(.098,.014,.078),ink,false,h,n,tint);
+            if(j!=2)display_item(o,d,b+vec3(.156,.007,-.021),vec3(.035,.007,.057),white,false,h,n,tint);
             display_item(o,d,b+vec3(0.,.066,.04),vec3(.018,.056,.02),white,false,h,n,tint);
             vec3 size=j==2?vec3(.149,.105,.018):vec3(.056,.102,.018);
             display_item(o,d,b+vec3(0.,.148,.01),size,ink,false,h,n,tint);
@@ -218,7 +225,20 @@ vec3 showroom(vec3 point,vec3 look,float pixel,float on){
     float contact=.6+.4*smoothstep(.0,.32,min(p.y,6.17-p.z));
     vec3 result=tint*tint*(vec3(.044,.075,.132)+on*vec3(1.,.693,.436)*incidence*
                    (.46+.63/(1.+falloff*falloff)))*contact;
-    if(tint.r>2.)result+=on*vec3(2.1,1.73,1.32);
+    // Soft reflected ribbons around the luminaires. Project the tube
+    // onto the actual ray. A cabinet or wall blocks it at the hit depth.
+    if(d.y>.025){
+        float t_light=(2.775-o.y)/d.y;
+        vec3 hit=o+t_light*d;
+        float delta_z=min(abs(hit.z-1.27),abs(hit.z-3.92));
+        float blur=max(.01,pixel*t_light*2.);
+        float diffuser=(1.-smoothstep(.086-blur,.105+blur,delta_z))*
+            (1.-smoothstep(4.10-blur,4.14+blur,abs(hit.x-2.56)));
+        float bloom=exp(-max(.0,delta_z-.105)*7.);
+        if(t_light>0. && t_light<=h+.015){
+            result+=on*vec3(1.,.82,.64)*(.094*bloom+2.6*diffuser);
+        }
+    }
     if(tint.b>1. || tint.r>1.2)result+=on*tint*.45;
     return result;
 }
@@ -494,20 +514,41 @@ void shop_room(vec3 origin,vec3 ray,float id,float aspect,float pixel,bool door,
             if(u.x<.153 && abs(wall.y-.423)<.128)
                 swatch=vec3(.89,.716,.39)*(.65+.2*cos(wall.x*12.));
         }else if(grocery && wall.y<.76){
-            // Shelves of jars and labelled tins behind the glazed shop door.
-            vec2 grid=local*vec2(8.,6.1);
-            grid.x+=floor(grid.y)*.378;
+            // Set the stock forward of the lining. At grazing angles a
+            // different part of each shelf is visible through the window.
+            vec2 side=abs(normal.x)>.5?vec2(ray.z,ray.y):ray.xy;
+            float approach=max(.15,-dot(ray,normal));
+            float board=.106/approach;
+            vec2 coord=local-board*side;
+            float row=floor(coord.y*6.1);
+            float group=display_rand(vec2(id,row));
+            float rate=mix(6.,12.,group);
+            vec2 grid=coord*vec2(rate,6.1);
+            grid.x+=row*.417;
             vec2 f=fract(grid);
             float pick=display_rand(floor(grid)+id);
-            float edge=min(.17,pixel*3.);
-            float width=.28+.13*pick-.12*step(.54+.17*pick,f.y);
-            float jar=(1.-smoothstep(width-edge,width+edge+.001,abs(f.x-.5)))*
-                (1.-smoothstep(.59+.19*pick-edge,.66+.19*pick+edge,f.y));
-            vec3 fruit=mix(vec3(.21,.325,.159),vec3(.69,.214,.071),pick);
-            float label=smoothstep(.15,.23,f.y)*(1.-smoothstep(.44,.55,f.y));
-            fruit=mix(fruit,vec3(.86,.735,.435),label*.79);
-            swatch=mix(vec3(.18,.115,.071),fruit,jar);
-            if(f.y<.09)swatch=vec3(.56,.38,.24);
+            float edge=min(.18,pixel*rate*.69);
+            float neck=group>.45?.16:.027;
+            float height=.57+.28*pick;
+            float width=.265+.146*pick-neck*smoothstep(height-.23,height-.13,f.y);
+            float side_dist=abs(f.x-.5);
+            float jar=(1.-smoothstep(width-edge,width+edge+.001,side_dist))*
+                (1.-smoothstep(height-edge,height+edge+.001,f.y));
+            float gap=step(.12,display_rand(vec2(id+11.,floor(grid.x)+row*49.)));
+            vec3 fruit=mix(vec3(.116,.312,.196),vec3(.69,.214,.071),pick);
+            if(group<.35)fruit=mix(vec3(.235,.175,.113),vec3(.784,.622,.434),pick);
+            float shine=exp(-92.*abs(f.x-.374))*step(.11,f.y);
+            float label=smoothstep(.15,.23,f.y)*(1.-smoothstep(.38,.47,f.y));
+            vec3 wrap=mix(vec3(.27,.40,.42),vec3(.92,.864,.672),fract(pick*3.48));
+            fruit=mix(fruit,wrap,label);
+            if(f.y>height-.089)fruit=mix(vec3(.66,.469,.223),vec3(.207,.118,.089),group);
+            fruit*=.64+.42*sqrt(max(.0,1.-pow(side_dist/width,2.)));
+            swatch=mix(vec3(.127,.099,.063),fruit+shine*.31,jar*gap);
+            if(jar*gap>.5)distance_hit-=min(distance_hit*.72,board);
+            if(f.y<.073){
+                swatch=vec3(.53,.326,.158);
+                distance_hit-=min(distance_hit*.72,board*1.14);
+            }
         }else if(shelf)swatch=shelving(local,id,pixel);
         else{
             float trim=1.-smoothstep(.005,.021,abs(wall.y-cap));

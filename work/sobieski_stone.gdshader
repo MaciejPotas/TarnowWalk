@@ -65,9 +65,15 @@ void fragment(){
     float low=sin(tram.x*1.64+.9*sin(tram.y*2.7))*.5+sin(tram.y*4.38+tram.x*.48)*.24;
     float film=smoothstep(-.46,.65,low+.55-1.6*slab);
     if(relief_pass){
-        // Shallow hollows retain meltwater after the high edges dry.
-        float pool=.15+.41*low+1.14*rake-.52*level-.61*frost-.41*quartz;
-        film=.67*smoothstep(-.47,.47,pool)+.33*smoothstep(-.04,.086,pool);
+        // Water follows the actual height of the cut granite. Compare
+        // the crown and sunk joints with a level plane on the local grade,
+        // varying slowly across courses with salt and meltwater supply.
+        float height_mm=1000.*(world_pos.y-dot(world_pos.xz,vec2(.014596,-.026497))-.091);
+        float supply=7.6+3.46*low+5.73*rake-2.46*frost;
+        float pool=supply-height_mm-1.76*quartz;
+        float aa=clamp(.32+pixel*10.,.32,1.52);
+        film=.43*smoothstep(-4.3,1.8,pool)+.57*smoothstep(-aa,aa,pool);
+        film=mix(film,.51+.16*low,.52*unresolved);
     }
     float elevation=(slab*.004+.0021*frost+.003*rake+(stone_head?.0017*quartz:0.))*(1.-film*.91);
     vec3 n=normalize(cross(dx,dy));
@@ -93,7 +99,7 @@ void fragment(){
         float shadow=1.-smoothstep(.02,.45,planter);
         vec3 up=vec3(-.0145915,.999542,.026485);
         vec3 true_normal=mat3(INV_VIEW_MATRIX)*NORMAL;
-        float variance=mix(.10,.025,film)*(1.-unresolved);
+        float variance=mix(.119,.031,film)*(1.-unresolved);
         vec3 surface_up=normalize(mix(up,true_normal,variance));
         vec3 ray=reflect(normalize(world_pos-CAMERA_POSITION_WORLD),surface_up);
         // Texture and seams break up the image into short, stable highlights.
@@ -110,7 +116,7 @@ void fragment(){
                    +glint(ray,vec3(22.85,3.764,-7.5),.136);
         float visible=evening*(1.-contact)*(1.-shadow)*smoothstep(.06,.22,ray.z);
         float ripple=clamp(.79+.73*frost+.22*rake+.13*level,.34,1.);
-        float wet=(.28+.72*film)*(.21+.79*ripple)*(1.-.78*seam);
+        float wet=(.17+.83*film)*(.21+.79*ripple)*(1.-(.76-.25*film)*seam);
         float skirt=1.-smoothstep(.0,.74,length(max(abs(tram-vec2(.06,-.31))-vec2(4.62,1.14),vec2(0.))));
         ALBEDO*=(1.-.68*max(skirt,shadow))*(1.-.42*seam);
         EMISSION*=1.-.71*skirt;
@@ -118,7 +124,19 @@ void fragment(){
         if(relief_pass){
             vec2 plane=(world_pos.xz+vec2(0.,32.))/vec2(50.,40.);
             vec2 baked=texture(visibility_map,plane).rg;
-            wet*=clamp(1.+frost*1.85-.73*rake,.39,1.41);
+            wet*=clamp(.97+frost*1.59-.67*rake+.34*quartz,.35,1.37);
+            // Slush wicks into recessed grooves beyond the raised snow.
+            // A coarse, discontinuous fringe leaves wet stone visible.
+            float sweep=1.-smoothstep(.50,1.06,abs(tram.x+3.302));
+            float width=mix(2.42,1.65,smoothstep(3.65,5.67,abs(tram.x)));
+            width-=.31*(1.-smoothstep(1.31,2.88,abs(tram.x)));
+            float dist=abs(tram.y+width+.61*sweep+.21*rake+.14*frost);
+            float contact_snow=(1.-smoothstep(.063,.52,dist))*(1.-smoothstep(9.8,14.4,abs(tram.x+4.)));
+            float clot=smoothstep(.047,.321,quartz+.77*rake+.81*frost+.12*seam);
+            float salt=contact_snow*clot*(.25+.75*seam);
+            ALBEDO=mix(ALBEDO,vec3(.38,.424,.495),salt);
+            wet*=1.-.79*salt;
+            ROUGHNESS=mix(ROUGHNESS,.68,salt);
             lamps+=.64*(glint(ray,vec3(23.95,4.384,-7.5),.061)
                        +glint(ray,vec3(22.85,3.764,-7.5),.061));
             // Break the broad highlights into a bright centre and a softer

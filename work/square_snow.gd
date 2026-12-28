@@ -64,34 +64,15 @@ func sync():
    m.set_shader_parameter("print_center",pos)
    m.set_shader_parameter("cover",cover)
 
+const BOOTS=preload("res://k63/tracks.gd")
 static func stamp(mask,position,heading,side,scale,amount,rng):
- var center=(position-CORNER)*SCALE
+ var origin=(position-CORNER)*SCALE
  var forward=heading.rotated(side*.10)
- var lateral=Vector2(-forward.y,forward.x)
- var heel_load=rng.randf_range(.41,1.14)
- var toe_load=rng.randf_range(.52,1.14)
- var tread_pitch=rng.randf_range(70.,132.)
- var twist=rng.randf_range(-.39,.39)
- var slip=rng.randf_range(0.,.042)
- for y in range(maxi(0,int(center.y)-15),mini(HEIGHT,int(center.y)+16)):
-  for x in range(maxi(0,int(center.x)-15),mini(WIDTH,int(center.x)+16)):
-   var delta=(Vector2(x+.5,y+.5)-center)/(SCALE*scale)
-   var v=delta.dot(forward)
-   var u=delta.dot(lateral)
-   # Heel, instep and toecap carry different loads. The toe scuffs
-   # forward while the boot turns. Crumbly lips lie outside the tread.
-   u+=twist*maxf(0.,v)+rng.randf_range(-.007,.007)
-   var toe=Vector2((u+.007*side)/.061,(v-.056-slip*.36)/(.095+slip)).length()
-   var heel=Vector2(u/.05,(v+.085)/.052).length()
-   var arch=Vector2((u-.021*side)/.029,v/.077).length()
-   var dist=minf(minf(heel,toe),arch)+rng.randf_range(-.13,.13)
-   if dist>1.92:continue
-   var tread=.84+.16*cos((v-absf(u)*.44)*tread_pitch)
-   var load=lerpf(heel_load,toe_load,smoothstep(-.064,.056,v))
-   var depth=(1.-smoothstep(.42,1.29,dist))*amount*tread*load
-   var rim=(1.-smoothstep(.0,.56,absf(dist-1.31)))*amount*rng.randf_range(.28,1.25)
-   var prev=mask.get_pixel(x,y)
-   mask.set_pixel(x,y,Color(maxf(prev.r,depth),maxf(prev.g,rim),0.))
+ var heel=amount*rng.randf_range(.27,1.04)
+ var toe=amount*rng.randf_range(.31,1.09)
+ var twist=rng.randf_range(-.20,.20)
+ var slip=rng.randf_range(.0,.067)
+ BOOTS.imprint(mask,origin,forward,side,SCALE,scale,heel,toe,twist,slip,true)
 
 static func trail(mask,rng,a,b,c,scale,strength):
  var count=roundi((a.distance_to(b)+b.distance_to(c))/(.66*scale))
@@ -102,7 +83,8 @@ static func trail(mask,rng,a,b,c,scale,strength):
   var forward=(right-left).normalized()
   var side=1 if i%2 else -1
   var pos=left.lerp(right,t)+Vector2(-forward.y,forward.x)*side*rng.randf_range(.07,.111)
-  var depth=strength*rng.randf_range(.54,1.)
+  var wear=.62+.28*sin(pos.x*1.72+pos.y*.95)
+  var depth=strength*rng.randf_range(.63,1.)*wear
   stamp(mask,pos,forward.rotated(rng.randf_range(-.14,.14)),side,scale,depth,rng)
 
 static func make_tracks():

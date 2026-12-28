@@ -61,8 +61,10 @@ void vertex(){
         float fresh=textureLod(prints,clamp(walking,.0,1.),.0).r;
         float compressed=max(fresh,max(track.x,pressed.x));
         float ploughed=max(track.y,pressed.y)*(1.-compressed);
-        float relief=.013+dot(crust,vec2(.036,.024))+.022*ploughed-.029*compressed;
-        lift+=clamp(relief,-.018,.043)*smoothstep(0.,.42,grid_edge(q));
+        // The base grid already contains wind folds. Leave a thin layer
+        // above the slab in a trough even under a freshly loaded heel.
+        float relief=.015+dot(crust,vec2(.023,.026))+.020*ploughed-.026*compressed;
+        lift+=clamp(relief,-.009,.039)*smoothstep(0.,.42,grid_edge(q));
     }
     VERTEX+=NORMAL*lift;
     wp=(MODEL_MATRIX*vec4(VERTEX,1.)).xyz;
@@ -136,10 +138,10 @@ void fragment(){
             vec2 boot=textureGrad(old_tracks,map_uv,map_dx,map_dy).rg;
             float imprint=boot.r;
             lip=boot.g*(1.-imprint)*plaza;
-            compression=smoothstep(.014,.67,imprint)*plaza;
-            // Snow displaced to the lip of an impression catches skylight.
-            float rim=textureGrad(old_tracks,map_uv+vec2(.0016,.0023),map_dx,map_dy).r;
-            bank=.62*max(0.,rim-imprint)*plaza;
+            compression=smoothstep(.018,.84,imprint)*plaza;
+            // Only snow thrown forward by the boot forms a lit lip.
+            // A screen-space outline would read as a punched hole.
+            bank=.28*lip;
             // Box centers measured in the two soil meshes, not in camera space.
             float west=relief_pass?-1.70:-3.5;
             vec2 box=vec2(min(abs(q.x-west),abs(q.x-3.5)),abs(q.y+1.723))-vec2(.893,.423);
@@ -162,17 +164,17 @@ void fragment(){
                 // windrow, with smaller isolated pieces among the setts.
                 vec4 blades=textureGrad(micro_map,p/2.8,dFdx(p)/2.8,dFdy(p)/2.8);
                 float fleck=dot(blades.rgb-.5,vec3(.62,.42,.19));
-                float line=border+1.23*fleck+.19*(frost-.5);
+                float line=border+1.41*fleck+.21*(frost-.5)+.086*crust;
                 float rear=.135-q.y-fleck*.58;
                 float margin=min(line,rear);
-                snow=1.-smoothstep(-.075,.115,margin);
+                snow=1.-smoothstep(-.112,.163,margin);
                 snow=max(snow,cap)*smoothstep(.0,.32,car);
                 snow=max(snow,.78*smoothstep(.15,.43,fleck)*(1.-smoothstep(.14,.72,margin))*smoothstep(.0,.42,car));
                 slush=plaza*(1.-smoothstep(.03,.38,abs(margin)));
                 bank=mix(bank,.15*fringe+.33*cap,.82);
             }
             spread=mix(spread,snow,plaza);
-            relief+=1.38*bank-1.8*compression+.34*crust;
+            relief+=.87*bank-.66*compression+.49*crust;
             // Diffuse penumbra cast away from the lamps by the two planters.
             vec2 behind=vec2(min(abs(q.x-.18-west),abs(q.x-.18-3.5)),abs(q.y+1.99))-vec2(.87,.41);
             float shade=1.-smoothstep(.0,.50,length(max(behind,vec2(0.))));
@@ -201,6 +203,13 @@ void fragment(){
         spread=smoothstep(-.22,.72,ice)*(.65+.35*ice);
     }
     vec3 n=normalize(cross(dFdx(wp),dFdy(wp)));
+    if(relief_pass && square_detail && !walkway && !rail_only && UV2.x>1.5){
+        // The moving pressure field displaces vertices every stride.
+        // Reconstruct its slope here so depressions and the thrown ridges
+        // respond to light from either direction as the viewer turns.
+        vec3 face=mat3(VIEW_MATRIX)*(n.y<.0?-n:n);
+        NORMAL=normalize(mix(NORMAL,face,.67));
+    }
     vec3 grad=dFdx(relief)*cross(dFdy(wp),n)+dFdy(relief)*cross(n,dFdx(wp));
     NORMAL=normalize(NORMAL-(mat3(VIEW_MATRIX)*grad)*near_detail*.015/max(.000001,length(cross(dFdx(wp),dFdy(wp)))));
     ALBEDO=mix(vec3(.39,.46,.58),vec3(.94,.955,.98),clamp(patch+.12*crust,.0,1.));
@@ -236,14 +245,17 @@ void fragment(){
         float pushed=max(kicked_up,lip)*(1.-pressure);
         // The principal contrast comes from displaced snow and cavities.
         // Diffuse sky prevents a uniformly blue shadow in the foreground.
-        float cave=clamp(.245*compression+.41*packed_lane+.13*slush,.0,.58);
+        float cave=clamp(.22*compression+.315*packed_lane+.16*slush,.0,.47);
         float grain_light=clamp(1.+.13*wind+.35*chalk-.039*mash+.097*(micro.a-.5),.80,1.19);
         vec3 clean=vec3(.84,.868,.97)*grain_light;
-        clean*=1.+pushed*.27+.064*bank;
+        clean*=1.+pushed*.11+.047*bank;
         clean*=1.-.62*contact;
         clean*=1.-vec3(.98,.96,.85)*cave;
         clean=mix(clean,clean*vec3(.84,.80,.72),slush*.64+pressure*.16);
-        float micro_height=.006*chalk+.010*wind-.0035*mash+.013*pushed-.014*packed_lane;
+        float micro_height=.008*chalk+.012*wind-.0047*mash+.009*pushed-.011*packed_lane;
+        // Wet granular patches retain local clots of powder; thin gaps
+        // between the clots show darker water at the stone interface.
+        micro_height+=slush*(.006*wind+.011*chalk-.004*mash);
         vec3 dp=dFdx(wp),dq=dFdy(wp);
         vec3 slope=dFdx(micro_height)*cross(dq,n)+dFdy(micro_height)*cross(n,dp);
         vec3 detail=mat3(VIEW_MATRIX)*slope/max(.000001,length(cross(dp,dq)));
@@ -393,8 +405,9 @@ void fragment(){
         float edge=texture(prints,uv+texel.xy).r-texture(prints,uv-texel.xy).r;
         float slope=texture(prints,uv+texel.yx).r-texture(prints,uv-texel.yx).r;
         NORMAL=normalize(NORMAL+mat3(VIEW_MATRIX)*vec3(edge,0.,slope)*.21);
-        ALBEDO*=1.-.39*depth;
-        ROUGHNESS=mix(ROUGHNESS,.54,depth);
-        ALPHA*=1.-.24*depth;
+        ALBEDO*=1.-.32*depth;
+        EMISSION*=1.-.26*depth;
+        ROUGHNESS=mix(ROUGHNESS,.47,depth);
+        ALPHA*=1.-.15*depth;
     }
 }

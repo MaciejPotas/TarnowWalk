@@ -147,7 +147,14 @@ func footpath(material):
    var x=-15.+22.*k/(NX-1)
    var pt=Vector3(x,0,z)
    var w=FRAME*pt
-   pt.y=.082+.014596*w.x-.026497*w.z
+   # Broad troughs and crosswind ribs are geometry. Anchor both
+   # to square coordinates and land on the exact imported perimeter.
+   var fade=smoothstep(.0,.48,minf(minf(x+15.,7.-x),minf(z+10.,-3.5-z)))
+   var swell=noise.get_noise_2d(.85*x,.97*z)
+   var fold=noise.get_noise_2d(1.81*x+.71*z,4.14*z-.72*x+.61*swell)
+   var rib=noise.get_noise_2d(3.13*x-1.11*z,6.45*z+1.12*fold)
+   var drift=clampf(.026*swell+.020*fold+.012*rib,-.012,.027)
+   pt.y=.082+.014596*w.x-.026497*w.z+fade*drift
    var a=j*NX+k
    vertices[a]=pt
    if k>0 and j>0:
@@ -202,35 +209,65 @@ func stones(material):
    var width=rng.randf_range(.285,.496)
    if x+width>24.91:width=25.09-x
    var grain=rng.randf()
-   var lift=.0053+.0041*grain
+   var lift=.0051+.0046*grain
    var tilt=Vector2(rng.randf_range(-.008,.008),rng.randf_range(-.010,.010))
    var normal=Vector3(-.02473-tilt.x,1.,.01742-tilt.y).normalized()
    var bevel=rng.randf_range(.003,.008)
    var start=Vector2(rng.randf(),rng.randf())
+   var centre=Vector2(x+width*.5,z+depth*.5)
+   var size=Vector2(width,depth)*.5
+   var top=bed_point(centre.x,centre.y)
+   var wear=noise.get_noise_2d(top.x*1.77,top.y*2.7)
+   var crown=clampf(.0021+.0018*wear+.0011*(grain-.5),.0005,.0039)
+   stone_vertex(top,lift+crown,normal,start,1.,grain)
+   # Cut each corner twice and move one point along each long edge.
+   # The two concentric contours give a worn bevel, then a shallow
+   # crown. Distinct heights feed water retention in the material.
    for corner in [Vector2(-1,-1),Vector2(1,-1),Vector2(1,1),Vector2(-1,1)]:
-    var cut=Vector2(rng.randf_range(.0015,.0031),rng.randf_range(.0015,.0031))
-    for ring in 2:
-     var offset=corner*(Vector2(width,depth)*.5-cut-Vector2.ONE*ring*bevel)
-     var bed=bed_point(x+width*.5+offset.x,z+depth*.5+offset.y)
-     var pt=Vector3(bed.x,0,bed.y)
-     var w=FRAME*pt
-     pt.y=.091+.014596*w.x-.026497*w.z
-     pt.y+=lift+tilt.dot(offset) if ring else -.001
-     var lean=Vector3(corner.x,0,corner.y)*.25
-     surface.set_normal(normal if ring else (normal+lean).normalized())
-     surface.set_uv(start+offset*.22)
-     surface.set_uv2(Vector2(.03 if not ring else 1.,grain))
-     surface.add_vertex(pt)
-   for k in [1,3,5,1,5,7]:surface.add_index(index+k)
-   for k in [0,2,4,6]:
-    var n=(k+2)%8
-    for v in [k,n,n+1,k,n+1,k+1]:surface.add_index(index+v)
-   index+=8
+    var cut=Vector2(rng.randf_range(.0015,.0044),rng.randf_range(.0015,.0044))
+    var along_x=corner.x==corner.y
+    var u=Vector2(-corner.x,0.) if along_x else Vector2(0.,-corner.y)
+    var v=Vector2(0.,-corner.y) if along_x else Vector2(-corner.x,0.)
+    var corner_pt=corner*(size-cut)
+    var erosion=noise.get_noise_2d((centre.x+corner_pt.x)*7.4,(centre.y+corner_pt.y)*6.8)
+    var nick=.004+.012*smoothstep(-.51,.59,erosion)+.015*smoothstep(.38,.67,erosion)
+    var gap=.0015+.0072*smoothstep(-.15,.59,wear+.74*erosion)
+    var points=[corner_pt+v*nick,corner_pt+u*nick*(1.+.39*wear),
+        corner_pt+u*(size.dot(u.abs())*(1.+.36*erosion))+v*gap]
+    for j in 3:
+     var inward=(u+v).normalized() if j<2 else v
+     var lean=Vector3(-inward.x,0.,-inward.y)
+     var offset:Vector2=points[j]
+     var q=centre+offset
+     # Adjacent courses share a broad deviation from the string line.
+     var bed=bed_point(q.x,q.y+.013*noise.get_noise_2d(q.x*.68,q.y*.76))
+     var drop=bevel*(1.+.41*erosion)
+     var slope=normal+lean*(.34+.16*erosion)
+     stone_vertex(bed,-.001,slope.normalized(),start+offset*.22,.03,grain)
+     # Pull the ring towards this particular stone centre so even
+     # the sheared end courses keep a consistent triangle winding.
+     var inset=(top-bed).normalized()*drop*1.25
+     var level=lift+tilt.dot(offset)-.0018*maxf(.0,erosion)
+     stone_vertex(bed+inset,level,(normal+lean*.024).normalized(),start+(offset+inset)*.22,.96,grain)
+   for i in 12:
+    var k=index+1+i*2
+    var n=index+1+((i+1)%12)*2
+    for v in [index,k+1,n+1,k,n,n+1,k,n+1,k+1]:surface.add_index(v)
+   index+=25
    x+=width
   z+=depth
  surface.commit(mesh)
  surface=null
  return mesh
+
+func stone_vertex(bed:Vector2,lift:float,normal:Vector3,uv:Vector2,face:float,grain:float):
+ var p=Vector3(bed.x,0.,bed.y)
+ var world=FRAME*p
+ p.y=.091+.014596*world.x-.026497*world.z+lift
+ surface.set_normal(normal)
+ surface.set_uv(uv)
+ surface.set_uv2(Vector2(face,grain))
+ surface.add_vertex(p)
 
 # The opaque underside meets the granite in dark, saturated slush.
 # UV2 marks this as a real volume. The snow pass then follows its skin
@@ -274,13 +311,21 @@ func windrow():
    var dist:=Vector2(maxf(0.,box_x-.893),maxf(0.,absf(z-BOX_Z)-.423)).length()
    var heap=1.-smoothstep(.0,.50+.13*broad,dist)
    var front=(1.-smoothstep(.0,.4,absf(z+1.23)))*(1.-smoothstep(.53,1.08,box_x))
-   var wind=1.-smoothstep(.0,.42+.09*broad,absf(edge+.134))
+   # The blade leaves overlapping folds and a broken second lip.
+   # Let worn sections taper away; keep the approach itself swept.
+   var run=noise.get_noise_2d(x*.68,z*.92+2.17)
+   var flow=noise.get_noise_2d(x*2.44+z*.87,z*5.19+run*.76)
+   var catchment=smoothstep(-.34,.57,run+.53*flow)
+   var wind=1.-smoothstep(.0,.39+.09*broad+.12*catchment,absf(edge+.124+.072*flow))
    var envelope=smoothstep(.0,.65,minf(x+15.46,7.40-x))*smoothstep(-3.74,-3.39,z)*(1.-smoothstep(-1.24,-.93,z))
    var shape=maxf((.79-.19*swept)*wind,maxf(heap,front*.62))
-   var roll=(.121+.048*broad+.04*grit+.017*flake)*shape-.040
+   var roll=(.105+.071*catchment+.039*broad+.045*grit+.019*flake)*shape-.040
+   var ridge=1.-smoothstep(.018,.165,absf(edge-.043+.065*flow-.064*grit))
+   var crest=(.031+.065*catchment+.022*flake)*ridge-.018
+   roll=maxf(roll,crest*(1.-swept))
    # A scalloped toe of damp snow shares its vertices with the bank.
    # It descends through the stone heads and below the recessed mortar.
-   var rim=1.-smoothstep(-.097,.245,edge+.062*grit+.032*flake)
+   var rim=1.-smoothstep(-.097,.204+.134*catchment,edge+.072*grit+.039*flake+.075*flow)
    var toe=(.073+.024*broad+.021*grit+.011*flake)*rim-.017
    # The back falls gently into the continuous snow on the footpath.
    # Only the face against exposed granite is dark from meltwater.

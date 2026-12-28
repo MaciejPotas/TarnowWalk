@@ -127,10 +127,7 @@ func setup(world,square_view=null):
  detail.transform=FRAME.orthonormalized()
  detail.hide()
  world.get_node("K63").add_child(detail)
- var powder=StandardMaterial3D.new()
- powder.vertex_color_use_as_albedo=true
- powder.roughness=.92
- powder.cull_mode=BaseMaterial3D.CULL_DISABLED
+ var powder=finish(10.)
  drift.set_material(powder)
  snow=MeshInstance3D.new()
  snow.name="TW_Coach_Snow"
@@ -179,7 +176,6 @@ func light(blue,dark):
 
 # Every wall uses local X along its sill, +Z out to the street.
 func skin(width):
- snow_lip(width+.064,4.027,.073,.102)
  bar(0,2.164,-.028,width+.018,.984,.067,PAINT,2)
  bar(0,3.825,-.023,width+.022,.218,.078,CREAM,5)
  bar(0,3.926,.026,width+.036,.055,.069,DARK)
@@ -214,6 +210,8 @@ func pane(x,width,door=false):
   bar(x,v,d-.058,width,.033,.019,WOOD,7)
  bar(x,2.691,d+.05,width,.023,.08,WOOD,7)
  bar(x,2.704,d+.081,width,.01,.024,GOLD,3)
+ # A narrow broken drift lies between the warm pane and the brass drip.
+ if width>.55 and not door:sill_snow(x,width-.114,d+.038)
 
 func lining(x,y,w,h,z):
  # Narrow ochre coach lines with clipped corners.
@@ -284,6 +282,7 @@ func cab(width,front):
  for ring in [[.184,.038,.057,IRON],[.169,.106,.106,PAINT],[.167,.168,.029,IRON],[.146,.186,.018,STEEL],[.137,.196,.012,IRON]]:
   disc(Vector3(0,2.079,ring[1]),ring[0],ring[2],ring[3],PI*.5,32,2 if ring[3]==PAINT else TRIM)
  disc(Vector3(0,2.079,.202),.127,.012,Color.WHITE,PI*.5,32,11)
+ sill_snow(0.,.216,.1,2.24,.058)
  for i in 8:
   var a=TAU*i/8.
   disc(Vector3(.155*cos(a),2.079+.155*sin(a),.187),.007,.012,STEEL,PI*.5,8)
@@ -384,6 +383,15 @@ func running_gear():
    var grade=.998+.02477*foot-.01737*s*.782
    bar(foot,(1.46+grade)*.5,s*.782,.238,1.646-grade,.204,IRON)
    bar(foot,grade-.012,s*.782,.264,.099,.224,STEEL)
+   # Recessed plate with anchors, webs and a drip edge on the base.
+   # Keep both the flange and bolt heads inside the original overhang.
+   bar(foot,grade+.039,s*.782,.286,.018,.247,STEEL)
+   bar(foot,grade+.062,s*.782,.254,.026,.22,IRON)
+   for t in SIDES:
+    bar(foot+.083*t,(1.402+grade)*.5,s*.891,.024,1.261-grade,.018,STEEL)
+    bar(foot+.121*end,(1.414+grade)*.5,s*.782+.078*t,.016,1.27-grade,.018,STEEL)
+    for level in [grade+.104,1.369]:
+     disc(Vector3(foot+.126*end,level,s*.782+.051*t),.017,.02,STEEL,0.,6)
    bar(foot,1.455,s*.782,.264,.111,.224,IRON)
    bar(foot,1.284,s*.89,.158,.293,.018,IRON)
    for t in SIDES:disc(Vector3(foot+.052*t,1.421,s*.902),.012,.025,STEEL,PI*.5,6)
@@ -519,10 +527,10 @@ func arrange_square(world):
 func lantern():
  # Recessed clerestory. Its light strip is above the snow on the eaves.
  bar(0,4.118,0,6.759,.183,1.431,DARK)
+ # Both courses follow the actual imported roof, not the inset windows.
+ roof_snow(4.723,1.116,.444,.344,4.027,.112)
+ roof_snow(3.464,.938,.075,.075,4.293,.073)
  for s in SIDES:
-  frame=Transform3D(Basis(Vector3.UP,0. if s>0. else PI),Vector3(0,0,.893*s))
-  snow_lip(6.84,4.293,.026,.072)
-  frame=Transform3D.IDENTITY
   bar(0,4.048,s*.791,6.805,.054,.222,IRON)
   bar(0,4.26,s*.795,6.834,.066,.245,IRON)
   bar(0,4.275,s*.92,6.822,.012,.033,STEEL)
@@ -663,22 +671,90 @@ func diffuser(x):
     for j in [p-18,q,p,p-18,q-18,q]:shell.add_index(j)
  counts[TRIM]+=91
 
-func snow_lip(width,y,z,height):
- var steps=ceili(width/.094)
- for j in range(steps+1):
-  var x=width*(float(j)/steps-.5)
-  var p=frame*Vector3(x,y,z)
-  var u=p.x+.63*p.z
-  var h=height*(.798+.125*sin(5.72*u)+.106*sin(14.78*u)+.042*sin(32.7*u))
+# Join each pair of successive snow profiles. A common inward offset
+# along each rounded corner keeps the lip continuous across all eight
+# transitions. Vertex normals also follow the longitudinal undulations.
+func snow_band(rows,loop):
+ var pitch=rows[0].size()
+ for j in rows.size():
+  var prev=(j+rows.size()-1)%rows.size() if loop else maxi(0,j-1)
+  var after=(j+1)%rows.size() if loop else mini(rows.size()-1,j+1)
   var first=points
-  for v in [Vector4(-.18,.38,0.,.71),Vector4(-.082,.87,.13,.86),Vector4(-.024,.8,.41,.83),Vector4(.012,.43,1.09,.75),Vector4(.007,-.15,1.67,.623),Vector4(-.022,-.29,2.38,.432)]:
-   drift.set_normal(frame.basis*Vector3(0,cos(v.z),sin(v.z)))
-   drift.set_color(Color(v.w*.87,v.w*.916,v.w))
-   drift.add_vertex(p+frame.basis*Vector3(0,h*v.y,v.x))
+  for k in pitch:
+   var p=rows[j][k]
+   var tangent=rows[after][k]-rows[prev][k]
+   var edge=rows[j][mini(k+1,pitch-1)]-rows[j][maxi(0,k-1)]
+   var normal=tangent.cross(edge).normalized()
+   drift.set_normal(normal)
+   var shade=.66+.29*smoothstep(-.91,.54,normal.y)
+   drift.set_color(Color(shade*.865,shade*.919,shade))
+   drift.add_vertex(p)
    points+=1
-  if j>0:
-   for k in range(first,first+5):
-    for index in [k-6,k-5,k,k,k-5,k+1]:drift.add_index(index)
+  if loop or j>0:
+   var previous=first+(rows.size()-1)*pitch if j==0 else first-pitch
+   for k in range(pitch-1):
+    for index in [previous+k,previous+k+1,first+k,first+k,previous+k+1,first+k+1]:
+     drift.add_index(index)
+
+func roof_snow(x,z,dx,dz,y,h):
+ var corners=[Vector3(x,y,z-dz),Vector3(x-dx,y,z),Vector3(dx-x,y,z),Vector3(-x,y,z-dz),
+              Vector3(-x,y,dz-z),Vector3(dx-x,y,-z),Vector3(x-dx,y,-z),Vector3(x,y,dz-z)]
+ var path=[]
+ var radius=.132 if dx>.1 else .043
+ for i in 8:
+  var a=corners[(i+7)%8]
+  var b=corners[i]
+  var c=corners[(i+1)%8]
+  var start=b+b.direction_to(a)*radius
+  var end=b+b.direction_to(c)*radius
+  for k in 5:
+   var t=k*.2
+   path.append(start.lerp(b,t).lerp(b.lerp(end,t),t))
+  var target=c+c.direction_to(b)*radius
+  var steps=ceili(end.distance_to(target)/.046)
+  for k in steps:path.append(end.lerp(target,float(k)/steps))
+ var rows=[]
+ for p in path:
+  var outward=Vector3(clampf(p.x/(x-dx),-1.,1.),0.,clampf(p.z/(z-dz),-1.,1.))
+  var f=p.x+.72*p.z
+  var u=p.z-.83*p.x
+  var wind=.841+.093*sin(3.21*f)+.108*cos(7.46*u)+.071*sin(14.31*f+u)
+  var grain=sin(33.38*u)+.46*cos(63.06*f)
+  var crest=h*(wind+.035*grain)
+  var lip=h*(.22+.077*grain+.153*cos(12.*u)+.05*sin(25.3*f))
+  var reach=.005*grain+.01*sin(4.567*u)
+  rows.append([p-outward*.222-Vector3.UP*.009,
+               p-outward*.157+Vector3.UP*(.74*crest),
+               p-outward*.095+Vector3.UP*crest,
+               p-outward*.041+Vector3.UP*(.999*crest),
+               p+outward*(reach-.005)+Vector3.UP*(.813*crest),
+               p+outward*(reach+.012)+Vector3.UP*(.357*crest),
+               p+outward*(reach+.009)-Vector3.UP*lip,
+               p-outward*.037-Vector3.UP*(lip+.007)])
+ snow_band(rows,true)
+
+# Narrow sill snow is partly melted at the centre, with sheltered clumps
+# at the ends. The headlight carries the same deposit on a curved rim.
+func sill_snow(x,w,z,y=2.708,h=.033):
+ var rows=[]
+ var steps=ceili(w/.033)
+ for i in range(steps+1):
+  var t=.5-float(i)/steps
+  var u=t*w
+  var p=frame*Vector3(x+u,y,z)
+  var a=p.x+.687*p.z
+  var depth=.017
+  var fade=1.-smoothstep(.41,.5,absf(t))
+  var patch=.26+.53*absf(t)+.297*sin(12.04*a)+.136*cos(35.41*a)+.097*sin(60.32*a)
+  if y<2.5:
+   depth=.067
+   p.y=2.079+sqrt(.169*.169-u*u)
+   patch=.64+.095*cos(38.56*a)
+  var lift=h*patch*fade-.003
+  var d=frame.basis.z*depth
+  rows.append([p-d-Vector3.UP*.015,p-d*.51+Vector3.UP*(lift*.74),
+               p+Vector3.UP*lift,p+d*.62+Vector3.UP*(lift*.82),p+d-Vector3.UP*.011])
+ snow_band(rows,false)
 
 func bar(x,y,z,w,h,d,c,id=TRIM):
  var m=BoxMesh.new()

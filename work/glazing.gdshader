@@ -62,14 +62,32 @@ vec4 hotel(vec3 ray){
     }
     vec2 delta=abs(hit-vec2(x,y));
     float margin=max(delta.x-width,delta.y-(shop?1.52:.80));
+    if(shop && hit.y>4.82)margin=max(margin,length(vec2(delta.x,(hit.y-4.82)*width/.75))-width);
     float pane=1.-smoothstep(-blur,blur,margin);
     float frame=1.-smoothstep(.07,.22+blur,abs(margin));
     float bar=smoothstep(.0,.08+blur,min(delta.x,abs(delta.y-(shop?.69:.29))));
     float cornice=1.-smoothstep(.09,.20+blur,min(abs(hit.y-7.08),abs(hit.y-16.61)));
-    vec3 wall=vec3(.118,.152,.174)*(.64+.44*frame+.48*cornice);
-    float lit=shop?.72:.78*smoothstep(.31,.77,mist(vec2(x,y)));
-    vec3 window=vec3(.013,.029,.045)+vec3(.58,.253,.087)*evening*lit*(.24+.76*bar);
+    vec3 wall=vec3(.118,.152,.174)*(.41+.52*frame+.71*cornice);
+    float lit=shop?.80+.20*cos(x*2.45):.78*smoothstep(.31,.77,mist(vec2(x,y)));
+    vec3 window=vec3(.013,.029,.045)+vec3(.99,.48,.156)*evening*lit*(.11+.89*bar);
     return vec4(mix(wall,window,pane),cover);
+}
+
+// Project a lantern onto the actual ray reflected at each pane. Filter the
+// finite brass cage in metres at the lantern, with a broader scatter lobe
+// on damp glass. The second head of each standard is 62 cm lower.
+float lantern(vec3 R,vec3 centre,float cone){
+    vec3 offset=centre-world_pos;
+    float t=dot(offset,R);
+    if(t<.01)return 0.;
+    vec3 q=R*t-offset;
+    float r2=dot(q,q);
+    if(r2>3.9)return 0.;
+    float blur=.037+cone*t;
+    float radius=.119+.156*q.y;
+    float outside=max(length(q.xz)-radius,abs(q.y)-.206);
+    float glass=1.-smoothstep(-blur,blur,outside);
+    return glass*1.71+.52*exp(-r2*7.1)+.14*exp(-r2*1.56);
 }
 
 void fragment(){
@@ -87,7 +105,12 @@ void fragment(){
     float edges=1.-smoothstep(.0,.089+.076*wet,min(bottom,3.69-pane.y));
     float condensation=edges*(.39+.61*frost)+.18*(wet-.5);
     float grazing=pow(max(0.,1.-face),3.);
+    // Ripples in the rolled pane are fixed in the glass. Keep their
+    // angular deviation smaller than the image of the farthest lantern.
+    float wave=mist(vec2(pane.x+pane.z,pane.y)*vec2(2.87,1.56))-.5;
+    N=normalize(N+vec3(wave,.43*wave,wet-.5)*.003);
     vec3 R=reflect(view_dir,N);
+    float cone=clamp(.45*length(fwidth(R)),.001,.018);
     vec4 far_row=skyline(R);
     vec4 near_row=hotel(R);
     float sky=smoothstep(-.09,.49,R.y);
@@ -109,7 +132,9 @@ void fragment(){
     vec3 stone=vec3(.081,.095,.13);
     vec3 rooms=vec3(.016,.033,.052)+vec3(.40,.174,.059)*evening*lit;
     scene=mix(scene,mix(stone,rooms,opening),palace);
-    float exterior=FRONT_FACING?1.:0.;
+    // An imported transform can reverse winding. Identify the outward
+    // side geometrically, including all four chamfers.
+    float exterior=step(0.,-dot(view_dir,N)*dot(p,N.xz));
     vec3 glass=vec3(.024,.037,.057)*(.83+.31*frost+.7*condensation);
     float radiance=0.;
     if(ray.z*pane.z<0. && abs(ray.z)>.065){
@@ -122,18 +147,29 @@ void fragment(){
                 +halo(table,vec2(4.157,2.88),5.8);
     }
     ALBEDO=OUTPUT_IS_SRGB?pow(glass,vec3(.69)):glass;
-    ROUGHNESS=.094+.205*condensation+.032*frost;
-    SPECULAR=.62;
+    ROUGHNESS=.157+.205*condensation+.032*frost;
+    SPECULAR=.34;
     vec3 reflection=OUTPUT_IS_SRGB?pow(max(scene,vec3(0.)),vec3(.50)):scene;
-    EMISSION=reflection*exterior*(.62+.42*grazing);
-    EMISSION+=evening*vec3(1.,.45,.113)*(.021+1.12*radiance);
-    // Narrow highlights follow the reflected ray through the entire turn,
-    // including the angled corner windows. Only the street-facing sheet
-    // carries the exterior lamp reflection.
-    vec3 to_lamp=vec3(23.95,4.384,-7.5)-world_pos;
-    float glint=max(0.,dot(R,normalize(to_lamp)));
-    float beam=.76*pow(glint,223.)+.16*pow(glint,31.);
-    EMISSION+=vec3(1.,.616,.281)*evening*beam*(FRONT_FACING?1.:0.);
-    float coverage=.21+.135*condensation+.49*grazing+.039*evening+.034*wet;
-    ALPHA=mix(.11+.06*condensation,clamp(coverage,.19,.72),exterior);
+    EMISSION=reflection*exterior*(.86+.25*grazing);
+    EMISSION+=evening*vec3(1.,.417,.102)*(.016+.92*radiance);
+    // Surveyed centres of surface 6 of Benches planters and lanterns.
+    // In particular, the Walowa pair can be seen looking along the sill
+    // from the cafe steps, while the palace pair appears on the road side.
+    if(exterior>.5 && evening>.001){
+        float beam=0.;
+        if(bounced.z<0.){
+            beam+=lantern(R,vec3(40.349,4.666,-31.900),cone);
+            beam+=lantern(R,vec3(41.449,5.286,-31.900),cone);
+            beam+=lantern(R,vec3(5.449,4.022,-26.800),cone);
+            beam+=lantern(R,vec3(6.549,4.642,-26.800),cone);
+        }else{
+            beam+=lantern(R,vec3(22.849,3.765,-7.501),cone);
+            beam+=lantern(R,vec3(23.949,4.385,-7.501),cone);
+            beam+=lantern(R,vec3(42.450,4.289,-16.501),cone);
+            beam+=lantern(R,vec3(43.550,4.909,-16.501),cone);
+        }
+        EMISSION+=vec3(1.,.584,.218)*evening*beam;
+    }
+    float coverage=.277+.182*condensation+.39*grazing+.032*evening+.029*wet;
+    ALPHA=mix(.073+.06*condensation,clamp(coverage,.21,.69),exterior);
 }

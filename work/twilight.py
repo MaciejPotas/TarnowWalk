@@ -22,24 +22,39 @@ def cloud_bytes():
     x = (np.arange(WIDTH)[None, :] + .5)/WIDTH
     y = (np.arange(HEIGHT//2)[:, None] + .5)/HEIGHT
     lon = 2*np.pi*x
-    altitude = .5-y
-    stretch = y + .006*np.sin(lon*4) + .020*noise(x, y, 16, 11, 323)
-    haze = np.zeros_like(stretch)
-    for i, amplitude in enumerate((.20, .21, .22, .16, .116, .085, .042)):
-        haze += amplitude*(noise(x, stretch, 17<<i, 30<<i, 6507+i) - .5)
-    streaks = noise(x, stretch, 41, 106, 653)
-    # Broad shadows between broken cloud shelves, with bright, thinner
-    # fringes. Keep the warm strip restricted to the side facing sunset.
-    bank = noise(x+.013*haze, stretch+.023*haze, 10, 21, 710)-.5
-    light = np.clip(.58*bank + .72*haze + .06*(streaks-.5), -.38, .44)
-    coverage = np.clip(.55+.84*haze+.23*(streaks-.5), .046, .83)
-    # A thin peach horizon under cooler cirrus. Fade both at the zenith.
-    belt = np.exp(-((altitude-.070)/.062)**2) * (.5+.5*np.cos(lon-1.855))**4
-    glow = belt*(.74+.26*streaks)
-    alpha = np.minimum(.88,coverage + .58*glow)*np.clip(y*5,0,1)
+    # Project view directions onto two cloud decks at different heights.
+    # Limit the far field at grazing angles so its wrinkles do not alias.
+    angle = np.pi*(.5-y)
+    reach = np.cos(angle)/np.sqrt(.016 + np.sin(angle)**2)
+    u, v = reach*np.cos(lon), reach*np.sin(lon)
+
+    def field(a, b, frequency, seed):
+        # The offsets keep the sample domain inside the noise lattice.
+        return noise(.5+a/24., .5+b/24., frequency, frequency, seed)-.5
+    warp = field(u, v, 18, 497)
+    p = .82*u + .23*v + .34*warp
+    q = -.30*u + 1.08*v + .20*field(v, u, 22, 784)
+    cloud = np.zeros_like(u)
+    for i, amplitude in enumerate((.47,.31,.184,.128,.077,.037)):
+        cloud += amplitude*field(p, q, 73<<i, 6507+i)
+    # Wisps above the lower deck cross it at an angle. A low sun colours
+    # their underside while the dense centre of a cloud remains blue.
+    wisps = field(.55*u+.46*v, .53*v-.81*u, 142, 928)
+    thin = field(.71*u+.3*v, v-.36*u, 313, 342)
+    rim = np.exp(-((cloud+.064)/.105)**2)
+    breaks = np.clip(.46+cloud*2.7+.23*wisps,.0,1.)
+    sun = (.5+.5*np.cos(lon-1.855))**4
+    belt = np.exp(-((angle-.236)/.162)**2)*sun
+    glow = belt*(.63+.32*rim+.18*thin)
+    high = noise(x, y+.018*warp, 24, 76, 5287)-.5
+    light = np.clip(.73*cloud+.25*wisps+.13*thin+.093*rim+.25*high-.026, -.3,.37)
+    # The sky blends a translucent layer. Fade all azimuthal
+    # structure near the pole and the highest frequencies at the horizon.
+    pole = np.minimum(1.,y*5.)
+    alpha = np.clip(.56+.29*breaks+.18*glow,.0,.94)*pole
     top = sky[:HEIGHT//2]
-    top[:,:,0] = np.clip(26+252*light+183*glow,0,255)
-    top[:,:,1] = np.clip(50+224*light+57*glow,0,255)
-    top[:,:,2] = np.clip(88+171*light-21*glow,0,255)
+    top[:,:,0] = np.clip(21+257*light+212*glow,0,255)
+    top[:,:,1] = np.clip(39+218*light+73*glow,0,255)
+    top[:,:,2] = np.clip(73+187*light-32*glow,0,255)
     top[:,:,3] = 255*alpha
     return sky.tobytes()

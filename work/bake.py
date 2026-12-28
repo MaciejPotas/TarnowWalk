@@ -136,12 +136,29 @@ def weathered_tracks(w,h,ppm):
                 yy=(np.arange(y-8,y+9)[:,None]+.5)/ppm-mid[1]
                 u=(forward[0]*xx+forward[1]*yy)/scale
                 v=(forward[0]*yy-forward[1]*xx)/scale
-                heel=((u+.093)/.064)**2+(v/.056)**2
-                toe=((u-.05)/.112)**2+((v+side*.007)/.075)**2
-                dist=np.minimum(heel,toe)+rng.normal(0.,.17,(17,17))
-                pressure=base*rng.uniform(.55,1.)
-                compaction[patch]+=pressure*np.clip(1.-dist*.58,0.,1.)
-                displaced[patch]+=pressure*np.maximum(0.,1.-abs(dist-1.42)*.96)
+                # Wind and repeated traffic fill old prints from one side.
+                # Preserve patches of heel and toe pressure, a wider scuff
+                # on the approach, and separate clods on the push-off side.
+                wear=rng.uniform(.016,.095)
+                tilt=rng.uniform(-.31,.27)
+                grit=rng.normal(0.,1.,(17,17))
+                lateral=v*side+tilt*u+grit*.008
+                heel=((u+.085)/.075)**2+(lateral/.048)**2
+                toe=((u-.067)/(.071+wear))**2+((lateral+.011)/.068)**2
+                scrub=((u+wear)/.16)**2+((lateral-.021)/.102)**2
+                patches=np.maximum(rng.uniform(.21,1.)*np.exp(-heel),
+                                   rng.uniform(.35,1.)*np.exp(-toe))
+                packed=np.clip(patches*(1.+.22*grit)+.27*np.exp(-scrub),0.,1.)
+                pressure=base*rng.uniform(.64,1.07)
+                compaction[patch]+=pressure*packed
+                toe_spray=((u-.15-wear*.51)/.058)**2+((lateral+.008)/.078)**2
+                flank=((u-.024)/.107)**2+((lateral-.086)/.043)**2
+                snow=(np.exp(-toe_spray)+.68*np.exp(-flank))*(1.-packed)
+                displaced[patch]+=pressure*snow*np.clip(.80+.36*grit,.0,1.36)
+    # Snow softens under repeat pressure instead of clipping to the
+    # same flat, black sole everywhere two walks intersect.
+    compaction=1.-np.exp(-1.54*compaction)
+    displaced=(1.-np.exp(-1.27*displaced))*(1.-.78*compaction)
     return (np.clip(np.stack([compaction,displaced],2),0.,1.)*255.).astype('u1')
 
 
