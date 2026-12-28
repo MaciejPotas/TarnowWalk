@@ -27,6 +27,7 @@ func run():
  check(cam.global_position.distance_to(a.study.POSITION)<.035,"Walking camera matches the study position "+str(cam.global_position))
  check(cam.global_rotation.distance_to(a.study.VIEW)<.002,"Walking camera matches the study angle "+str(cam.global_rotation))
  check(a.refine and a.quick_dusk and a.dark>.7 and a.flakes.emitting,"New winter look starts with snowfall")
+ check(a.sun.shadow_opacity<a.day_shadow_strength*.26,"Winter twilight softens the distant roof shadow")
  check(initial==city.settings.values,"Showcase preserves menu choices")
  check(detail.stonework.detail.visible and detail.stonework.detail.mesh.get_surface_count()==3,"Stonework in three batches")
  check(detail.coach.detail.visible and detail.coach.detail.mesh.get_surface_count()==1,"Single batch for brass and surrounds")
@@ -66,6 +67,9 @@ func run():
    lo=minf(lo,v.x)
    hi=maxf(hi,v.x)
   check(lo>=-4.75 and lo<=-4.55 and hi>=4.55 and hi<=4.75,"Rail head runs between cab faces, within 10 cm at both ends")
+ var corner=detail.corner
+ check(corner.details.is_visible_in_tree() and corner.caps.is_visible_in_tree(),"Batorego facade and ledge snow")
+ check(not corner.faces.is_empty() and corner.faces.all(func(row):return corner.source.get_active_material(row[0])==row[2] and row[2].shader.get_shader_uniform_list().size()>0),"Batorego materials bound")
  var front=detail.shop
  var reflected=a.window_mat.get_shader_parameter("square_view")
  check(reflected and reflected.get_size()==Vector2(2048,1024),"Baked skyline and tram texture bound")
@@ -78,7 +82,9 @@ func run():
  check(detail.seats.detail.is_visible_in_tree() and detail.seats.snow.is_visible_in_tree(),"Bench frames with snow")
  var saved=detail.fields.duplicate()
  press(a,KEY_F9)
+ check(is_equal_approx(a.sun.shadow_opacity,a.day_shadow_strength),"Restore directional shadow when leaving the detail profile")
  check(front.hotel.mesh==front.old_shell and front.hotel.get_surface_override_material(20)==front.saved and not front.detail.visible,"F9 restores W1")
+ check(not corner.details.is_visible_in_tree() and corner.faces.all(func(row):return corner.source.get_surface_override_material(row[0])==row[1]),"Restore Batorego surface overrides")
  check(not detail.seats.detail.is_visible_in_tree() and not detail.seats.snow.is_visible_in_tree(),"F9 hides extra bench details")
  check(not detail.enabled and not detail.soft_sun and not detail.stonework.detail.visible and not detail.banks.details.visible,"F9 restores previous geometry")
  check(detail.coach.surfaces.all(func(s):return detail.coach.tram.get_active_material(s[0])!=s[2]),"Restored coach materials")

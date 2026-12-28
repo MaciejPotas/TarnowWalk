@@ -40,7 +40,7 @@ func run():
  ordered.sort()
  var span=0.
  for ms in ordered:span+=ms
- var result={"engine":Engine.get_version_info().string,"os":OS.get_name(),"adapter":RenderingServer.get_video_adapter_name(),"renderer":RenderingServer.get_current_rendering_method(),"driver":RenderingServer.get_current_rendering_driver_name(),"viewport":str(root.get_texture().get_size()),"taa":root.use_taa,"msaa":root.msaa_3d,"scale":root.scaling_3d_scale,"short":smoke,"frame_ms":samples,"p50_ms":(ordered[n/2-1]+ordered[n/2])*.5,"p95_ms":ordered[ceili(.95*n)-1],"mean_ms":span/n,"static_peak_bytes":memory,"render_peak_bytes":peak,"distance":walker.global_position.distance_to(start),"grounded":walker.is_on_floor()}
+ var result={"engine":Engine.get_version_info().string,"os":OS.get_name(),"adapter":RenderingServer.get_video_adapter_name(),"renderer":RenderingServer.get_current_rendering_method(),"driver":RenderingServer.get_current_rendering_driver_name(),"viewport":str(root.get_texture().get_size()),"window_pixels":str(DisplayServer.window_get_size()),"viewport_pixels":str(root.size),"taa":root.use_taa,"msaa":root.msaa_3d,"scale":root.scaling_3d_scale,"short":smoke,"frame_ms":samples,"p50_ms":(ordered[n/2-1]+ordered[n/2])*.5,"p95_ms":ordered[ceili(.95*n)-1],"mean_ms":span/n,"static_peak_bytes":memory,"render_peak_bytes":peak,"distance":walker.global_position.distance_to(start),"grounded":walker.is_on_floor()}
  var log=FileAccess.open(out.path_join("benchmark.json"),FileAccess.WRITE)
  if not log:
   quit(1)

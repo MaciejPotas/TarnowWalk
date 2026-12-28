@@ -25,6 +25,7 @@ var litter
 var flakes
 var flake_mat=ShaderMaterial.new()
 var daylight_dir:Vector3
+var day_shadow_strength=1.
 var dark=.0
 var elapsed=.0
 var last_season=-1
@@ -105,6 +106,7 @@ func setup(root):
 	env.sky.process_mode=Sky.PROCESS_MODE_QUALITY
 	env.sky.radiance_size=Sky.RADIANCE_SIZE_64
 	sky=env.sky.sky_material;daylight_dir=sun.rotation
+	day_shadow_strength=sun.shadow_opacity
 	photo.prepare(env,sun,sky)
 	residential.shader=preload("res://citylife/residential.gdshader")
 	wet_road.shader=preload("res://citylife/wet.gdshader")
@@ -247,6 +249,11 @@ func update_light(dt,v,cam,immediate=false):
 	if v.season==2 and photo.enabled and blue_enabled:
 		blue=smoothstep(-.68,-.25,elevation)*(1.-smoothstep(-.14,.085,elevation))
 		night=maxf(night,.73*blue)
+	# The directional key stands in for diffuse twilight after sunset.
+	# At this time direct solar shadows should contribute very little.
+	# Local shadows and the baked sky visibility remain independent.
+	var strength=day_shadow_strength*lerpf(1.,.165,blue if detail.enabled else 0.)
+	if not is_equal_approx(sun.shadow_opacity,strength):sun.shadow_opacity=strength
 	var t=1. if immediate else 1.-exp(-dt*1.6)
 	dark=lerpf(dark,night,t)
 	var cloudy=float(v.weather!=0)
@@ -297,7 +304,7 @@ func update_light(dt,v,cam,immediate=false):
 				env.fog_light_color=env.fog_light_color.lerp(Color("#8092b4"),blue)
 				env.fog_density*=1.-.24*blue
 				sun.light_color=sun.light_color.lerp(Color("#b1caff"),blue)
-				sun.light_energy=lerpf(sun.light_energy,.086 if detail.enabled else .25,blue)
+				sun.light_energy=lerpf(sun.light_energy,.055 if detail.enabled else .25,blue)
 				env.glow_hdr_threshold=lerpf(env.glow_hdr_threshold,.87,blue)
 				env.adjustment_saturation=lerpf(.985,.902 if detail.enabled else 1.04,blue)
 	square.light(dark,v.quality,blue if plaza.enabled else 0.)

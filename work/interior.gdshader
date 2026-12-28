@@ -156,6 +156,7 @@ void shop_room(vec3 origin,vec3 ray,float id,float aspect,float pixel,bool door,
                inout float distance_hit,inout vec3 normal,inout vec3 swatch){
     vec3 wall=origin+ray*distance_hit;
     float theme=mod(id,3.);
+    bool grocery=id>=180. && id<=182.;
     vec2 local=vec2(abs(normal.x)>.5?wall.z:wall.x,wall.y);
     if(abs(normal.y)<.5){
         vec3 paper=mix(vec3(.76,.67,.56),vec3(.37,.45,.43),fract(id*.428));
@@ -163,7 +164,21 @@ void shop_room(vec3 origin,vec3 ray,float id,float aspect,float pixel,bool door,
         float cap=door?.65:.78;
         float centre=abs(local.x-.55);
         bool shelf=wall.y>low && wall.y<cap && centre<.61 && (theme<1. || abs(normal.x)>.5);
-        if(shelf)swatch=shelving(local,id,pixel);
+        if(grocery && wall.y<.76){
+            // Shelves of jars and labelled tins behind the glazed shop door.
+            vec2 grid=local*vec2(8.,6.1);
+            vec2 f=fract(grid);
+            float pick=display_rand(floor(grid)+id);
+            float edge=min(.17,pixel*3.);
+            float width=.36-.12*step(.62,f.y);
+            float jar=(1.-smoothstep(width-edge,width+edge+.001,abs(f.x-.5)))*
+                (1.-smoothstep(.72-edge,.79+edge,f.y));
+            vec3 fruit=mix(vec3(.21,.325,.159),vec3(.69,.214,.071),pick);
+            float label=smoothstep(.15,.23,f.y)*(1.-smoothstep(.44,.55,f.y));
+            fruit=mix(fruit,vec3(.86,.735,.435),label*.79);
+            swatch=mix(vec3(.18,.115,.071),fruit,jar);
+            if(f.y<.09)swatch=vec3(.56,.38,.24);
+        }else if(shelf)swatch=shelving(local,id,pixel);
         else{
             float trim=1.-smoothstep(.005,.021,abs(wall.y-cap));
             float panel=abs(fract(local.x*4.)-.5);
@@ -178,15 +193,28 @@ void shop_room(vec3 origin,vec3 ray,float id,float aspect,float pixel,bool door,
     }
     vec3 walnut=vec3(.37,.19,.093);
     float high=door?.238:.29+.06*fract(id*.35);
-    float centre=.26+.45*fract(id*.717);
+    float centre=.24+.50*fract(id*.717);
     float z=door?.81:.37+.14*fract(id*.53);
     // Display desk, moulded overhang and lower ledge.
     display_item(origin,ray,vec3(centre,high-.16,z),vec3(.334,.14,.12),walnut*.68,false,distance_hit,normal,swatch);
     display_item(origin,ray,vec3(centre,high,z),vec3(.36,.021,.163),walnut*1.48,false,distance_hit,normal,swatch);
     display_item(origin,ray,vec3(centre,high-.057,z-.128),vec3(.341,.009,.012),vec3(.63,.42,.18),false,distance_hit,normal,swatch);
+    if(grocery){
+        for(int k=0;k<7;k++){
+            float f=float(k);
+            float j=display_rand(vec2(id,f));
+            float r=.048+.013*j;
+            vec3 fruit=mix(vec3(.34,.51,.099),vec3(.88,.163,.039),j);
+            vec3 c=vec3(centre-.266+.087*f,high+.022+r/aspect,z-.057+.099*fract(f*.618));
+            display_item(origin,ray,c,vec3(r,r/aspect,r),fruit,true,distance_hit,normal,swatch);
+        }
+        display_item(origin,ray,vec3(centre,high+.034,z-.129),vec3(.338,.019,.016),walnut*1.56,false,distance_hit,normal,swatch);
+        return;
+    }
     for(int k=0;k<4;k++){
+        if(k==3 && fract(id*.387)<.6)break;
         float f=float(k);
-        float v=display_rand(vec2(f,id));
+        float v=display_rand(vec2(f,id+floor(id*.209)*.41));
         float top=(.061+.12*v)/aspect;
         vec3 p=vec3(centre-.233+.152*f,high+.022+top,z+.036*sin(id+f));
         vec3 glaze=mix(vec3(.22,.37,.45),vec3(.88,.77,.56),v);
@@ -279,7 +307,7 @@ void fragment(){
 
     if(display_room){
         float wall_hit=hit;
-        shop_room(ro,rd,float(address.x),aspect,max(footprint.x,footprint.y),(targowa && address.x==189) || (hotel && (address.x==177 || address.x==179)),hit,n,tint);
+        shop_room(ro,rd,float(address.x),aspect,max(footprint.x,footprint.y),(targowa && address.x==189) || (hotel && (address.x==177 || address.x==179 || address.x==181)),hit,n,tint);
         solid=hit<wall_hit;
     }
     float active_room=1.-step(density,rank);

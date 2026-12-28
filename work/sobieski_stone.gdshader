@@ -48,11 +48,17 @@ void fragment(){
     vec4 silt=texture(micro_map,vec2(.8*tram.x+.6*tram.y,.8*tram.y-.6*tram.x)/6.7);
     float frost=relief_pass ? dot(fleck.rg-.5,vec2(.84,.59)) : 0.;
     float rake=relief_pass ? dot(silt.gb-.5,vec2(.86,.43)) : 0.;
+    vec4 chip=texture(micro_map,world_pos.xz/.73);
+    float quartz=dot(chip.rga-.5,vec3(.69,.47,.23));
     if(stone_head){
         // Remap the original granite as a diffuse mineral tint. Optical
         // seams, roughness and tilt follow actual stone edges and height.
         stone=mix(vec3(.168,.163,.16),stone,.29)*(1.+level*.39+frost*.68);
-        stone*=.59+.41*face;
+        stone*=.68+.32*face;
+        stone*=1.+.55*quartz;
+        // Quartz veins, sand and pinprick inclusions stay attached to
+        // the stone as the reflected buildings and lights move.
+        stone=mix(stone,stone*vec3(1.09,1.,.90),smoothstep(.11,.39,quartz+.13*rake));
     }
     float contact=1.-smoothstep(.0,.97,length(max(abs(tram)-vec2(4.44,.95),vec2(0.))));
     float slab=dot(stone,vec3(.21,.72,.07));
@@ -60,9 +66,10 @@ void fragment(){
     float film=smoothstep(-.46,.65,low+.55-1.6*slab);
     if(relief_pass){
         // Shallow hollows retain meltwater after the high edges dry.
-        film=smoothstep(-.43,.44,.17+.39*low+.97*rake-.57*level-.52*frost);
+        float pool=.15+.41*low+1.14*rake-.52*level-.61*frost-.41*quartz;
+        film=.67*smoothstep(-.47,.47,pool)+.33*smoothstep(-.04,.086,pool);
     }
-    float elevation=(slab*.004+.0021*frost+.003*rake)*(1.-film*.91);
+    float elevation=(slab*.004+.0021*frost+.003*rake+(stone_head?.0017*quartz:0.))*(1.-film*.91);
     vec3 n=normalize(cross(dx,dy));
     vec3 grad=dFdx(elevation)*cross(dy,n)+dFdy(elevation)*cross(n,dx);
     NORMAL=normalize(NORMAL-mat3(VIEW_MATRIX)*grad/max(.000001,length(cross(dx,dy))));
@@ -168,7 +175,7 @@ void fragment(){
             // Accept diffuse sky and snow bounce across a rough reflection
             // cone even outside the narrow direct lantern lobes.
             float broad=(.78+.22*grazing)*(.87+.22*film+.29*frost+.16*level);
-            broad*=(1.-.61*shade)*(1.-.29*seam);
+            broad*=(1.-.61*shade)*(1.-.21*seam)*(1.+.18*quartz);
             vec3 overcast=OUTPUT_IS_SRGB?vec3(.103,.109,.121):vec3(.038,.044,.057);
             EMISSION+=overcast*broad*dusk_shadow;
         }

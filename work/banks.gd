@@ -178,10 +178,10 @@ func stones(material):
    var lift=.0053+.0041*grain
    var tilt=Vector2(rng.randf_range(-.008,.008),rng.randf_range(-.010,.010))
    var normal=Vector3(-.02473-tilt.x,1.,.01742-tilt.y).normalized()
-   var bevel=rng.randf_range(.004,.012)
+   var bevel=rng.randf_range(.003,.008)
    var start=Vector2(rng.randf(),rng.randf())
    for corner in [Vector2(-1,-1),Vector2(1,-1),Vector2(1,1),Vector2(-1,1)]:
-    var cut=Vector2(rng.randf_range(.002,.005),rng.randf_range(.002,.005))
+    var cut=Vector2(rng.randf_range(.0015,.0031),rng.randf_range(.0015,.0031))
     for ring in 2:
      var offset=corner*(Vector2(width,depth)*.5-cut-Vector2.ONE*ring*bevel)
      var bed=bed_point(x+width*.5+offset.x,z+depth*.5+offset.y)
@@ -232,7 +232,13 @@ func windrow():
    var front=(1.-smoothstep(.0,.4,absf(z+1.23)))*(1.-smoothstep(3.9,4.7,absf(x)))*smoothstep(2.4,3.2,absf(x))
    var shape=maxf(.79*crest,maxf(heap,front*.62))
    var envelope=smoothstep(.0,.65,minf(x+15.46,7.40-x))*smoothstep(-3.63,-3.15,z)*(1.-smoothstep(-1.24,-.93,z))
-   var height=(.121+.048*broad+.040*grit)*shape*envelope-.042
+   # A second broken shelf extends down to the setts. Grit bites
+   # through the crest, exposing dark stone in the gaps.
+   var flake=noise.get_noise_2d(x*11.,z*10.)
+   var lip=1.-smoothstep(.0,.32,absf(edge-.045+.076*flake))
+   var shelf=lip*maxf(0.,.068+.038*grit+.035*flake+.014*broad)
+   var roll=(.121+.048*broad+.040*grit+.017*flake)*shape
+   var height=(maxf(roll,shelf)+.007*lip)*envelope-.042
    p.y=grade+height
    var shadow=(1.-.70*heap)*(1.-.74*front)
    var tone=(.61+.08*broad+.12*grit)*shadow
@@ -281,18 +287,20 @@ func clump(at:Vector2,radius:Vector2,rise:float,tone:float):
  var centre=Vector3(at.x,0.,at.y)
  var world=FRAME*centre
  centre.y=.092+.014596*world.x-.026497*world.z
- var top=centre+Vector3(radius.x*.12,rise,radius.y*.08)
+ var top=centre+Vector3(radius.x*rng.randf_range(-.32,.32),rise,-radius.y*.25)
+ var shear=rng.randf_range(-.64,.64)
  var inner=PackedVector3Array()
  var outer=PackedVector3Array()
  for i in n:
   var a=TAU*(i+rng.randf_range(-.19,.19))/n
   var offset=Vector3(cos(a)*radius.x,0.,sin(a)*radius.y)
-  var edge=centre+offset*rng.randf_range(.79,1.21)-Vector3.UP*.013
-  var ridge=centre+offset*rng.randf_range(.31,.77)
-  ridge.y+=rise*rng.randf_range(.44,.89)
+  offset.x+=shear*offset.z
+  var edge=centre+offset*rng.randf_range(.77,1.28)-Vector3.UP*.009
+  var ridge=centre+offset*rng.randf_range(.38,.73)
+  ridge.y+=rise*rng.randf_range(.31,.94)
   inner.append(ridge)
   outer.append(edge)
- var colour=Color(.73,.80,.935)*tone
+ var colour=Color(.89,.914,.955)*tone
  surface.set_uv(Vector2(.5,.91))
  for i in n:
   var j=(i+1)%n
@@ -302,11 +310,11 @@ func clump(at:Vector2,radius:Vector2,rise:float,tone:float):
    if k<4:
     var idx=i if k%2==0 else j
     pt=outer[idx] if k<2 else inner[idx]
-    value=.63 if k<2 else .90
+    value=.51 if k<2 else .82+.13*noise.get_noise_2d(pt.x*20.,pt.z*20.)
    var radial=Vector3(pt.x-centre.x,0.,pt.z-centre.z)
    var lean=.0 if k==4 else (.46 if k>=2 else .91)
    surface.set_normal((Vector3.UP+radial.normalized()*lean).normalized())
-   surface.set_color(colour*value)
+   surface.set_color((colour*value).clamp())
    surface.add_vertex(pt)
 
 func broken_crust():
@@ -315,22 +323,25 @@ func broken_crust():
   for x in [-.62,.62]:
    for z in [-.202,.176]:
     var base=mid+Vector2(x,z).rotated(-.008)
-    clump(base,Vector2(.18,.15),rng.randf_range(.045,.085),.49)
+    clump(base,Vector2(.21,.17),rng.randf_range(.037,.069),.75)
     for i in 4:
      var at=base+Vector2(rng.randf_range(-.24,.24),rng.randf_range(-.16,.16))
      var scale=rng.randf_range(.44,1.1)
-     clump(at,Vector2(.118,.087)*scale,.057*scale,rng.randf_range(.55,.78))
- # Ragged arc of loose crust at the edge of the sweep, in short clusters
- # with a few satellites farther out into the thaw. Avoid the rail bed.
- for i in 68:
+     clump(at,Vector2(.144,.094)*scale,.042*scale,rng.randf_range(.74,.97))
+ # Half-buried slush tongues spread out sideways at the foot of the
+ # sweep. Most of their depth overlaps the contoured bank above.
+ for i in 74:
   var x=rng.randf_range(-14.6,6.9)
   var width=lerpf(2.42,1.65,smoothstep(3.65,5.67,absf(x)))
   width-=.31*(1.-smoothstep(1.31,2.88,absf(x)))
-  var z=-width+rng.randf_range(-.135,.24)
-  for j in rng.randi_range(2,6):
-   var at=Vector2(x+rng.randf_range(-.21,.21),z+rng.randf_range(-.12,.12))
-   var scale=rng.randf_range(.35,1.16)
-   clump(at,Vector2(.093,.067)*scale,.040*scale,rng.randf_range(.47,.80))
+  var crest=-width-.23*noise.get_noise_2d(x*.93,-width*.78)
+  var z=crest+rng.randf_range(-.076,.125)
+  var length=rng.randf_range(.11,.29)
+  clump(Vector2(x,z),Vector2(length,length*.64),rng.randf_range(.024,.043),rng.randf_range(.88,1.04))
+  for j in rng.randi_range(1,4):
+   var at=Vector2(x+rng.randf_range(-length,length),z+rng.randf_range(.025,.137))
+   var scale=rng.randf_range(.42,1.12)
+   clump(at,Vector2(.082,.045)*scale,.023*scale,rng.randf_range(.69,.94))
 
 # Shared grain map with a solid white strip for non-wood geometry.
 func wood_fibre():
@@ -476,45 +487,72 @@ func frost_cap(p:Vector3,r:float,h:float,phase:float):
 func sprig(p:Vector3,size:float):
  var phase=rng.randf_range(0.,TAU)
  var green=Color(.088,.169,.104)*rng.randf_range(.55,1.15)
- # Low evergreen needles and curled winter rosettes.
- for i in 8:
+ # Each fleshy leaf curls up from the stem and bends down towards
+ # the tip. Use two tapered halves around a raised, slightly twisted vein.
+ var foot=Vector3(p.x,1.623,p.z)
+ for i in 10:
   var theta=phase+i*2.39996
   var axis=Vector3(cos(theta),0.,sin(theta))
   var side=axis.cross(Vector3.UP)
-  var foot=Vector3(p.x,1.627,p.z)
-  var tip=foot+axis*(size*rng.randf_range(.079,.148))+Vector3.UP*(p.y-foot.y+rng.randf_range(-.033,.022))
-  var mid=foot.lerp(tip,.60)
-  var width=side*.032*size
-  var tint=green*rng.randf_range(.63,1.16)
-  quad(foot,mid-width,tip,mid+width,tint,Vector3.UP-axis*.67)
-  if i%3==0:
-   var cap=Vector3.UP*.007
-   quad(mid-width*.74+cap,tip.lerp(mid,.22)-width*.36+cap,tip+cap,mid+width*.77+cap,Color(.64,.74,.92),Vector3.UP-axis*.67)
- var red=Color(.63,.064,.073).lerp(Color(.96,.225,.173),rng.randf())
- var centre=p+Vector3.UP*.045
+  var span=size*rng.randf_range(.078,.158)
+  var lift=p.y-foot.y+rng.randf_range(-.032,.036)
+  var twist=rng.randf_range(-.37,.37)
+  var tint=green*rng.randf_range(.85,1.43)
+  var rib=foot
+  var left=foot-side*.003
+  var right=foot+side*.003
+  for k in range(1,5):
+   var u=k*.25
+   var bend=sin(u*2.13)
+   var mid=foot+axis*(u*span)+Vector3.UP*(bend*lift)+side*(twist*span*u*u)
+   var width=.031*size*pow(sin(u*3.12),.81)
+   var edge=side*width+Vector3.UP*width*twist
+   var crest=mid+Vector3.UP*width*.39
+   var normal=(Vector3.UP-axis*cos(u*2.13)*1.75).normalized()
+   var colour=tint*(.61+.56*u)
+   quad(rib,left,mid-edge,crest,colour,normal-side*.23)
+   quad(right,rib,crest,mid+edge,colour*.82,normal+side*.23)
+   if i%3==0 and k>=3:
+    var snow=Vector3.UP*.004
+    quad(rib+snow,left.lerp(rib,.25)+snow,mid-edge*.49+snow,crest+snow,Color(.64,.74,.91),normal)
+   rib=crest
+   left=mid-edge
+   right=mid+edge
+ # Offset and curl each petal around a darker centre. Shorter buds
+ # remain partially closed below their surrounding leaf canopy.
+ var red=Color(.49,.038,.057).lerp(Color(.98,.207,.158),rng.randf())
+ var lean=Vector3(cos(phase),0.,sin(phase))*rng.randf_range(.007,.044)
+ var centre=p+Vector3.UP*.045+lean
  var stem=Vector3(p.x,1.615,p.z)
  for axis in [Vector3.LEFT,Vector3.FORWARD]:
-  var edge=axis*.008
+  var edge=axis*.006
   quad(stem-edge,stem+edge,centre+edge,centre-edge,green,Vector3.UP.cross(axis))
- for ring in 2:
-  var radius=.071*size*(1.-.36*ring)
-  for i in 7:
-   var theta=phase+TAU*i/7.+.44*ring
+ var open=rng.randf_range(.59,1.18)
+ for ring in 3:
+  var count=8-ring
+  var radius=.071*size*(1.-.33*ring)*open
+  for i in count:
+   var theta=phase+TAU*i/count+.44*ring+rng.randf_range(-.15,.15)
    var axis=Vector3(cos(theta),0.,sin(theta))
    var side=axis.cross(Vector3.UP)
-   var mid=centre+axis*(radius*.58)+Vector3.UP*(.009*ring)
-   var end=centre+axis*radius+Vector3.UP*rng.randf_range(.008,.025)
-   var edge=side*radius*.32
-   var col=red*rng.randf_range(.70,1.24)
-   if i%4==0 and ring==0:col=Color(.84,.9,.98)
-   quad(centre-Vector3.UP*.025,mid-edge,end,mid+edge,col,Vector3.UP-axis*.46)
+   var span=radius*rng.randf_range(.82,1.18)
+   var mid=centre+axis*(span*.65)+Vector3.UP*(.002+.008*ring)
+   var end=centre+axis*span+Vector3.UP*rng.randf_range(.009,.029)
+   var edge=side*span*.37
+   var col=red*rng.randf_range(.72,1.22)
+   var base=centre-Vector3.UP*(.027-.007*ring)
+   var curl=Vector3.UP*rng.randf_range(.002,.013)
+   quad(base-edge*.23,mid-edge+curl,mid,base+edge*.23,col*.66,Vector3.UP-axis*.69-side*.36)
+   quad(mid,mid-edge+curl,end-edge*.54,end+axis*.003,col,Vector3.UP-axis*.26-side*.24)
+   quad(base+edge*.23,mid,end+axis*.003,mid+edge+curl,col*.9,Vector3.UP-axis*.59+side*.21)
+   quad(mid+edge+curl,end+axis*.003,end+edge*.53,mid+edge*.83+curl,col,Vector3.UP-axis*.22+side*.35)
  # Thin caps bridge only some blossoms, leaving dark curled foliage
  # between them. The second offset lobe catches light at the rim.
  var cap_seed=rng.state
- if rng.randf()<.59:
+ if rng.randf()<.48:
   var radial=Vector3(cos(phase),0.,sin(phase))
-  var cap=centre+radial*.018+Vector3.UP*.024
-  frost_cap(cap,.052*size,.021*size,phase)
-  if rng.randf()<.41:
-   frost_cap(cap+radial*.043-Vector3.UP*.008,.032*size,.014*size,phase+.36)
+  var cap=centre+radial*(.022*open)+Vector3.UP*.019
+  frost_cap(cap,rng.randf_range(.022,.048)*size*open,.016*size,phase)
+  if rng.randf()<.55:
+   frost_cap(cap-radial*(.029*open)-Vector3.UP*.005,.024*size,.011*size,phase+.36)
  rng.state=cap_seed

@@ -41,7 +41,10 @@ func pier(a,b):
 func bay(row,index):
  var a=row[0]
  var b=row[1]
- var low=row[2]
+ var entry=index in [1,3,5]
+ # The bottom of the glass is above the door kick plate. Bring the
+ # threshold down to the sloping pavement, about 0.6 m lower.
+ var low=1.54+(.0165*row[0]) if entry else row[2]
  var top=row[3]
  var rise=row[4]
  var face=front(b)
@@ -50,11 +53,25 @@ func bay(row,index):
  var spring=crown-rise
  var tint=TRIM if index==3 else PLASTER
  var x=.5*(a+b)
+ if entry:
+  var leaf=.5*(a+b)
+  rect(a,b,low-.03,row[2]+.074,inner+.039,TEAL)
+  for side in [-1.,1.]:
+   var mid=leaf+side*(b-a)*.236
+   var w=(b-a)*.19
+   rect(mid-w,mid+w,low+.09,row[2]-.069,inner+.064,OAK)
+   rect(mid-w+.04,mid+w-.04,low+.13,row[2]-.109,inner+.087,TEAL)
+  tile(-x,low-.065,b-a-.01,.133,inner-.02,face+.063,.014,STONE)
+  rect(x-.037,x+.037,low+.01,spring,inner+.105,OAK)
+  for side in [-1.,1.]:
+   rect(x+side*.079-.02,x+side*.079+.02,low+.935,low+1.395,inner+.163,BRASS)
  rect(a,b,.8,low-.083,face,BRICK)
  rect(a-.027,b+.027,low-.083,low+.014,face+.081,TRIM*.77)
  # The four sides of each reveal return to the original glass and frame.
  for side in [a,b]:
   var sign_x=-1. if side==a else 1.
+  var edge=-side
+  quad(Vector3(edge,low,inner),Vector3(edge,low,face),Vector3(edge,spring,face),Vector3(edge,spring,inner),tint*.76)
   tile(-side, .5*(low+spring),.085,spring-low,inner,face+.016,.014,tint*.88)
   tile(-side-sign_x*.047,.5*(low+spring),.062,spring-low,face,face+.052,.012,TRIM)
  quad(Vector3(-b,low,face),Vector3(-b,low,inner),Vector3(-a,low,inner),Vector3(-a,low,face),TRIM)
@@ -76,6 +93,9 @@ func bay(row,index):
   rect(a,b,spring-.057,spring+.034,inner+.053,TEAL)
   rect(x-.033,x+.033,low,spring,inner+.046,OAK)
   rect(a,b,low+.322,low+.341,inner+.057,BRASS)
+  if index==5:
+   rect(a,b,low+.658,low+.755,inner+.103,OAK)
+   rect(a,b,spring-.182,spring-.131,inner+.097,BRASS)
  # Narrow pier returns close steps between non-coplanar bays.
  for side in [a,b]:
   tile(-side,(7.08+spring)*.5,.034,7.08-spring,-.01,face+.016,.006,tint)
@@ -162,14 +182,13 @@ func setup(world):
   rect(x-.057,x+.057,1.56,6.835,front(x)+.089,IRON)
   for y in [2.41,4.633,6.627]:
    rect(x-.078,x+.078,y,y+.073,front(x)+.112,TEAL)
- # The double door has a heavy lower rail, handles and a fanlight.
+ # Additional transoms at the two rectangular entrances.
  for row in [BAYS[1],BAYS[3]]:
   var x=(row[0]+row[1])*.5
   rect(x-.034,x+.034,2.30,5.148,-.178,OAK)
   rect(row[0],row[1],5.113,5.211,-.157,OAK)
   rect(row[0],row[1],2.239,2.504,-.152,TEAL)
-  for side in [-.112,.112]:
-   rect(x+side-.017,x+side+.017,3.015,3.472,-.125,BRASS)
+
  var signs=[[19.62,6.31,2.249,.664,Vector4(1632,54,1861,135)],
             [17.783,5.787,1.189,.859,Vector4(1413,118,1516,194)],
             [11.788,6.443,1.525,.683,Vector4(915,26,1041,92)],

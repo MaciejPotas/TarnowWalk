@@ -22,7 +22,9 @@ const VIEWS=[
  ["19-linden-base",[18.80,2.44,-25.10],[20.52,1.65,-26.49],59],
  ["20-planter",[24.48,2.77,-20.71],[24.078,1.59,-18.815],62],
  ["21-hotel",[35.80,3.01,-26.14],[38.8,4.08,-35.80],71],
- ["22-snowfall",[18.15458,2.61375,-23.43695],[0,0,0],73]]
+ ["22-snowfall",[18.15458,2.61375,-23.43695],[0,0,0],73],
+ ["23-linden-sky",[11.55,2.4,-24.22],[20.54,4.46,-26.48],60],
+ ["24-batorego",[-5,1.98,-21],[-18.93,6.65,-16.39],61]]
 func _initialize():call_deferred("run")
 func run():
  var out=OS.get_environment("PHOTO_OUT")
@@ -48,6 +50,8 @@ func run():
   cam.fov=row[3]
   cam.reset_physics_interpolation()
   a.update_light(0.,a.study.settings,cam,true)
+  a.flakes.hide()
+  a.flakes.emitting=false
   if row[0]=="22-snowfall":
    a.flakes.global_position=cam.global_position+Vector3.UP*7.
    a.flakes.use_fixed_seed=true
