@@ -82,3 +82,11 @@ W Tatrzańskiej wewnętrzna ściana wychodziła przed szybę. Cofnięto jej 12 w
 ## WIP64j po kontroli C
 
 45 statycznych ujęć i dwie trasy po 19 próbek, [FAIL](AUDIT-64j.md). 1004 kontrole techniczne w 22 skryptach. Kolejna iteracja obejmuje styk chodnika z elewacją, sufit i cienie wewnątrz restauracji. Wstępny pomiar wykazał szczelinę pod ścianą do 115 mm. Przejście próbne wzdłuż Batorego ma około 7,4 m. Weryfikacja nowego pakietu i obrazów pozostaje otwarta.
+
+## Próba lokalnego światła w wagonie po WIP64j
+
+Materiał [cafe_light.gdshader](../../work/cafe_light.gdshader) przeznaczony jest tylko dla powierzchni wyposażenia TW_Cafe_Tables. Oprawy, szyby, kamera i ekspozycja pozostają bez zmian. Punkty światła odpowiadają trzem lampom z cafe_tables.gd i czterem kloszom z coach.gd. Rozproszone światło przy ekspresie jest oszacowane. Cień obejmuje podstawy trzech lampek, trzy wazony i dziesięć spodków na blacie. Próba nie zmienia domyślnego PCK ani jego sumy kontrolnej.
+
+Z katalogu repozytorium wykonaj `python work/tests/cafe_probe.py --pack test.pck --out frames/cafe`. Wybierz nowy katalog docelowy. Dla drugiego renderera użyj nowej ścieżki oraz `--renderer forward_plus --size 1920x1080`. Skrypt wykonuje dziewięć par ujęć na jednym pakiecie. Korzysta z pliku photo_survey.gd tej samej wersji i zapisuje skrypt próby oraz identyfikatory danych wejściowych. Dla ujęcia 22 ocenić także rozkład płatków. Zmiana bajtów PNG nie rozstrzyga o jakości.
+
+Stan próby przed ponownym uruchomieniem Godota po utracie łączności z maszyną graficzną - NOT VERIFIED. Wymaga kompilacji, oceny zbliżeń 05 i 14 oraz ponownego pomiaru 01. Nie zaliczać jako poprawy do czasu kontroli. Jeżeli wynik zachowa światło środkowej lampy i odzyska widoczność sprzętów przy końcach, przenieść materiał do obsługi profilu z przywracaniem poprzedniej powierzchni po F9.
