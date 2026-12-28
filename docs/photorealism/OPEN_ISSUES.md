@@ -1,4 +1,4 @@
-# WIP64e i WIP64f w trakcie oceny
+# WIP64e odrzucony, WIP64f w trakcie oceny
 
 - P1. Katedralna 4, ujęcia 36 i 37. Cofnąć wejście za schody, rozdzielić drzwi i dwa okna wystawowe, skrócić okna piętra i zbliżyć do siebie środkową parę. Zweryfikować dłuższą ścianę na tle zabudowy oraz klin na jezdni. W 05 sprawdzić migotanie przy lewym skraju elewacji.
 - P1. W 01, 08 i 22 w 64e pojedyncze odciski butów są za słabe. W 04 zbyt regularny rytm śniegu na dachu. W 14 szyba przepuszcza za dużo światła, pod szyną widoczny jasny pas.
