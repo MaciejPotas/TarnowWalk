@@ -126,3 +126,9 @@ W górnej lewej części 01 mediana RGB zmieniła się z 94/117/164 na 91/116/16
 Kadry 76, 89 i 91 potwierdzają usunięcie ostrych trójkątów przy ścianach. W 88-91 widać odrębne stoliki i blat, lecz słabszy odblask na szybie. W 01 obszar do y=364 nie zmienił się. Na trasie Batorego wszystkie 19 obrazów jest identycznych z Q. Zwiększenie ilości śniegu na różach uwydatniło kanciaste krawędzie. W 92 w wycinku 380,100 do 730,250 przy Y′ powyżej 150 liczba pikseli wzrosła z 3376 do 6240. To nadal wymaga pracy nad krzywizną i oświetleniem. W 30 widoczny drobny odsłonięty fragment obrzeża. [Pełna niezależna ocena](AUDIT-64r.md).
 
 W 94-96 i 104-105 sprawdzono wysokość półkoli w bramach po obu stronach pałacu. W 97-99 przez szybę drugiego gabinetu widać dużą jasną płaszczyznę. W 100-103 sklep ma płaskie ekrany, pustą ścianę i uchwyt wizualnie oderwany od drzwi. Te dodatkowe ujęcia są bazą następnego porównania.
+
+## WIP64s | 28.12.2026
+
+[Niezależna ocena S](AUDIT-64s.md) przed porównaniem z R nie osiąga wymaganych progów. W parze R i S boczne wjazdy mają właściwsze proporcje, w 01 widać więcej detali wnętrza, a 100-103 pokazują różne urządzenia i okucia. Nie przyjęto tych zmian jako nowego wzorca dla całości.
+
+Regresje lokalne obejmują 40 jasnych pikseli powyżej Y′ 150 na parapecie w 23, spadek kontrastu mapy w 97 i mniejsze napisy w 104. Zachowano R jako punkt porównania. Na potrzeby następnej próby wykonano 11 nowych widoków S. W 106-109 można sprawdzić środkowe arkady i spód balkonu, w 110-112 styk obrzeża lipy ze śniegiem, w 113-114 roślinność pod kątem i w 115-116 ościeże Efesu.

@@ -1,6 +1,6 @@
 # Następna czynność
 
-WIP64s. Zmienić oba boczne wjazdy, przeszklenia gabinetów pałacu i witrynę plac Sobieskiego 2. Skontrolować 105 kamer oraz trzy trasy. Wrócić do profilu środkowego łuku i punktów styku roślinności ze śniegiem. Na Windows porównać tę samą trasę z F8 i bez F8, oddzielnie od pomiaru czasu klatek.
+WIP64t. Zweryfikować 116 kamer oraz trzy trasy. Wrócić do proporcji środkowego łuku pałacu, cieni na piętrze, wejścia do Efesu, śniegu na lipie i donicach. Usunąć jasne punkty w 23 i przywrócić szczegóły mapy w 97. Porównać próg w 75 i schody w 77 z trasą hotelową. Na Windows porównać tę samą trasę z F8 i bez F8, oddzielnie od pomiaru czasu klatek.
 
 Z katalogu repozytorium po zbudowaniu PCK uruchom ze środowiskiem graficznym
 

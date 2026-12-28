@@ -1,0 +1,123 @@
+{
+  "context": {
+    "version": "6.5.3-WIP64s-Photo01",
+    "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "renderer": "gl_compatibility",
+    "driver": "opengl3",
+    "taa": false,
+    "msaa": 1,
+    "scaling_3d": 1.0,
+    "settings": {
+      "christmas": 0,
+      "interiors": 1,
+      "people": 0,
+      "people_pct": 46,
+      "quality": 2,
+      "season": 2,
+      "time": 2,
+      "traffic": 0,
+      "traffic_pct": 30,
+      "weather": 2,
+      "window_pct": 65
+    },
+    "actual_size": [
+      960,
+      540
+    ],
+    "cafe_probe": null
+  },
+  "percentiles": [
+    5,
+    50,
+    95
+  ],
+  "frames": {
+    "01-reference": {
+      "sha256": "a1691363688eefd4304907e60536559630df7c0caf166a9fd178e5fddba883cd",
+      "readings": {
+        "left": [
+          33.098,
+          54.441,
+          105.075
+        ],
+        "middle": [
+          36.927,
+          61.905,
+          128.66
+        ],
+        "right": [
+          40.967,
+          62.05,
+          117.39
+        ],
+        "paving": [
+          49.505,
+          73.796,
+          154.444
+        ],
+        "upper": [
+          53.536,
+          92.42,
+          133.023
+        ],
+        "lower": [
+          55.994,
+          85.012,
+          170.797
+        ],
+        "palace": [
+          40.519,
+          73.385,
+          139.976
+        ],
+        "shop": [
+          42.802,
+          105.546,
+          173.618
+        ]
+      }
+    },
+    "21-hotel": {
+      "sha256": "0247b25e1c23483b865708dad1b4ea49f297d470a682025a5c9918bf18184916",
+      "readings": {
+        "foot": [
+          127.855,
+          199.793,
+          221.268
+        ],
+        "left": [
+          208.531,
+          219.327,
+          224.221
+        ],
+        "right": [
+          211.343,
+          222.363,
+          225.505
+        ]
+      }
+    },
+    "43-side-door": {
+      "sha256": "9a3d674373ff661c81d6c3729bd149f837dcf1f0830c2be2d283253b87ee7cea",
+      "readings": {
+        "first_snow_y": {
+          "25": 456,
+          "90": 457,
+          "160": 458,
+          "201": 457,
+          "721": 464,
+          "742": 464
+        },
+        "max_row_delta": 56.103,
+        "row_pairs_over_50": {
+          "186": 1,
+          "187": 3,
+          "188": 4,
+          "189": 4,
+          "190": 4,
+          "191": 3
+        }
+      }
+    }
+  }
+}

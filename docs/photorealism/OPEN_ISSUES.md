@@ -1,3 +1,10 @@
+# Po WIP64s
+
+- P1. Skorygować środkowe łuki i cień górnego okna w 27 i 87. Obejrzeć 106-109 od dołu i pod kątem. Utrzymać proporcje obu wjazdów, zachować czytelność tabliczki w 104 i zbadać zakończenie tynku w 105.
+- P1. Przywrócić kontrast mapy w 97, usunąć punktowe odbicia z parapetu w 23. Porównać obszary opisane w [ocenie S](AUDIT-64s.md) oraz 01, 35 i 100-103.
+- P1. W 30 odsłonięte fragmenty muru, w 92-93 i 113-114 śnieg na roślinach wygląda jak osobne płytki. Przejrzeć 110-112 po zmianie profilu zaspy. Odbicia szyb, oświetlenie i styk schodów z ościeżem sprawdzić w 88-91 i 115-116.
+- P1. Sprawdzić zasięg cienia pod progiem w 75 i schodami w 77 oraz geometrię wejścia do banku na trasie hotelowej w próbkach 160-180. Wciąż wymagany odbiór Windows na obu GPU oraz dwa pozytywne odbiory wizualne.
+
 # Po WIP64r
 
 - P1. Oba boczne wjazdy w 11, 15, 16, 83-84, 94-96, 104-105 mają półkola zamiast odcinkowych łuków. Porównać wysokość do szerokości otworu i sprawdzić szczeliny, usytuowanie tablicy i połączenia przy gruncie. Osobno ocenić środkowy łuk w 27 i odsunięte cienie okna w 87.
