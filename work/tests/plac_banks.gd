@@ -69,4 +69,26 @@ func _initialize():
  check(columns>40 and high-low>.086 and high-low<.39,"Broken continuous margin at the entrance")
  check(wet>50 and dry>35 and highest>.034 and highest<.092,"Wet translucent toe and raised snow core")
  check(crosses<columns*1.7,"No rows of detached pieces")
+ # Each bench must retain snow between the rear feet and a worn
+ # approach at the front. Four isolated round piles fail the first test.
+ var offset=bank.BX*bank.BZ
+ for mid in bank.FEET:
+  var covered=0
+  var forward_left=0
+  var forward_right=0
+  var rear=0
+  for i in range(offset,offset+66*37):
+   var pt=p[i]
+   var local=(Vector2(pt.x,pt.z)-mid).rotated(.008)
+   var world=bank.FRAME*pt
+   var h=pt.y-.091-.014596*world.x+.026497*world.z
+   if h<.008:continue
+   if absf(local.x)<.38 and absf(local.y+.204)<.12:covered+=1
+   if local.y<-.06:rear+=1
+   if local.y>.08:
+    if local.x<0:forward_left+=1
+    else:forward_right+=1
+  offset+=66*37
+  check(covered>48 and rear>forward_left+forward_right,"Continuous rear drift under bench "+str(mid))
+  check(forward_left<8 and forward_right>forward_left,"Uneven deposits at the two front supports "+str(mid))
  quit(1 if failures else 0)

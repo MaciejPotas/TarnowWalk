@@ -1,4 +1,8 @@
 extends SceneTree
+class GroundedStride:
+ var global_position=Vector3.ZERO
+ func is_on_floor():return true
+
 var fails=0
 func check(ok,msg):
  print("PASS " if ok else "FAIL ",msg)
@@ -36,6 +40,24 @@ func _initialize():
  field.sync()
  check(field.rail.get_shader_parameter("print_center")==Vector3(24.,1.,-20.),"Track alignment across rail strip")
  check(absf(field.rail.get_shader_parameter("cover")-.68)<.001,"Weather synchronization")
+ check(field.walkway.get_shader_parameter("prints")==tracks.texture,"Street and pavement share the walking mask")
+ # Follow the same coordinates as the ray from survey camera 11, first
+ # along the setts and then onto slab surface 1 across the lowered kerb.
+ var walker=GroundedStride.new()
+ var shared=true
+ for end in [0,1]:
+  tracks.reset()
+  for i in 16:
+   var step=i if end==0 else 15-i
+   var x=2.2-.74*step
+   var z=-4.85+.38*step
+   walker.global_position=Vector3(x,.014596*x-.026497*z+(.075 if x< -4.4 else .0),z)
+   tracks.tick(walker,true,ground)
+   field.sync()
+   if i>0:
+    shared=shared and field.walkway.get_shader_parameter("print_center").distance_to(walker.global_position)<.001
+    shared=shared and not tracks.steps.is_empty()
+  check(shared and tracks.steps.size()==15,"Continuous tracks crossing Krakowska, pass "+str(end+1))
  var first=field.texture
  field.enable(false)
  check(not field.flags.get_shader_parameter("square_detail") and not ground.get_shader_parameter("square_contacts"),"Baseline restored")

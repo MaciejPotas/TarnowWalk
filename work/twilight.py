@@ -28,14 +28,18 @@ def cloud_bytes():
     for i, amplitude in enumerate((.20, .21, .22, .16, .116, .085, .042)):
         haze += amplitude*(noise(x, stretch, 17<<i, 30<<i, 6507+i) - .5)
     streaks = noise(x, stretch, 41, 106, 653)
-    coverage = np.clip(.32+1.28*haze+.19*(streaks-.5), .012, .74)
+    # Broad shadows between broken cloud shelves, with bright, thinner
+    # fringes. Keep the warm strip restricted to the side facing sunset.
+    bank = noise(x+.013*haze, stretch+.023*haze, 10, 21, 710)-.5
+    light = np.clip(.39*bank + .77*haze + .06*(streaks-.5), -.38, .44)
+    coverage = np.clip(.42+.96*haze+.23*(streaks-.5), .046, .83)
     # A thin peach horizon under cooler cirrus. Fade both at the zenith.
     belt = np.exp(-((altitude-.070)/.062)**2) * (.5+.5*np.cos(lon-1.855))**4
     glow = belt*(.74+.26*streaks)
     alpha = np.minimum(.88,coverage + .58*glow)*np.clip(y*5,0,1)
     top = sky[:HEIGHT//2]
-    top[:,:,0] = np.clip(35+49*haze+183*glow,0,255)
-    top[:,:,1] = np.clip(56+53*haze+57*glow,0,255)
-    top[:,:,2] = np.clip(91+48*haze-21*glow,0,255)
+    top[:,:,0] = np.clip(46+206*light+183*glow,0,255)
+    top[:,:,1] = np.clip(68+185*light+57*glow,0,255)
+    top[:,:,2] = np.clip(104+156*light-21*glow,0,255)
     top[:,:,3] = 255*alpha
     return sky.tobytes()

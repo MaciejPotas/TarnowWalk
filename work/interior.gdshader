@@ -301,15 +301,24 @@ void shop_room(vec3 origin,vec3 ray,float id,float aspect,float pixel,bool door,
         float cap=door?.65:.78;
         float centre=abs(local.x-.55);
         bool shelf=wall.y>low && wall.y<cap && centre<.61 && (theme<1. || (abs(normal.x)>.5 && !door));
-        if(grocery && wall.y<.76){
+        if(grocery && door && abs(normal.z)>.5 && abs(wall.x-.53)<.42){
+            // A clear aisle and a recessed green service door at the back.
+            vec2 u=abs(vec2(wall.x-.53,wall.y-.292));
+            swatch=mix(vec3(.32,.33,.23),paper,smoothstep(.04,.77,wall.y));
+            if(u.x<.218 && u.y<.314)swatch=vec3(.11,.097,.063);
+            if(u.x<.195 && u.y<.299)swatch=vec3(.142,.217,.177);
+            if(u.x<.153 && abs(wall.y-.423)<.128)
+                swatch=vec3(.89,.716,.39)*(.65+.2*cos(wall.x*12.));
+        }else if(grocery && wall.y<.76){
             // Shelves of jars and labelled tins behind the glazed shop door.
             vec2 grid=local*vec2(8.,6.1);
+            grid.x+=floor(grid.y)*.378;
             vec2 f=fract(grid);
             float pick=display_rand(floor(grid)+id);
             float edge=min(.17,pixel*3.);
-            float width=.36-.12*step(.62,f.y);
+            float width=.28+.13*pick-.12*step(.54+.17*pick,f.y);
             float jar=(1.-smoothstep(width-edge,width+edge+.001,abs(f.x-.5)))*
-                (1.-smoothstep(.72-edge,.79+edge,f.y));
+                (1.-smoothstep(.59+.19*pick-edge,.66+.19*pick+edge,f.y));
             vec3 fruit=mix(vec3(.21,.325,.159),vec3(.69,.214,.071),pick);
             float label=smoothstep(.15,.23,f.y)*(1.-smoothstep(.44,.55,f.y));
             fruit=mix(fruit,vec3(.86,.735,.435),label*.79);
@@ -556,6 +565,10 @@ void fragment(){
         vec3 fabric=mix(tint*tint,tint,.24);
         vec3 interior=fabric*(vec3(.057,.084,.144)*form);
         float strength=(storefront?1.04:1.39)*(.76+.46*fract(variation*3.4));
+        if(palace && storefront){
+            strength*=1.+.39*blue_hour;
+            lamp*=mix(vec3(1.),vec3(1.,.98,.7),blue_hour);
+        }
         float indirect=.052+.09*form;
         if(drape){illumination*=.58;}
         interior+=on*lamp*strength*fabric*(indirect+.98*illumination);

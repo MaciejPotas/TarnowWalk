@@ -210,7 +210,7 @@ func bank_vertex(x:float,z:float,height:float,tone:float,exposure:float=1.):
  var world=FRAME*p
  p.y=.082+.014596*world.x-.026497*world.z+height
  var dry=lerpf(.97,smoothstep(.011,.055,height),exposure)
- var value=tone*(.37+.63*dry)
+ var value=tone*(.56+.44*dry)
  surface.set_uv2(Vector2(-1.,dry))
  surface.set_color(Color(.92*value,.97*value,value))
  surface.add_vertex(p)
@@ -250,8 +250,8 @@ func windrow():
    var roll=(.121+.048*broad+.04*grit+.017*flake)*shape-.040
    # A scalloped toe of damp snow shares its vertices with the bank.
    # It descends through the stone heads and below the recessed mortar.
-   var rim=1.-smoothstep(-.097,.207,edge+.07*grit+.051*flake)
-   var toe=(.073+.024*broad+.025*grit+.018*flake)*rim-.017
+   var rim=1.-smoothstep(-.097,.245,edge+.062*grit+.032*flake)
+   var toe=(.073+.024*broad+.021*grit+.011*flake)*rim-.017
    # The back falls gently into the continuous snow on the footpath.
    # Only the face against exposed granite is dark from meltwater.
    var exposure=smoothstep(-.185,.08,edge)
@@ -299,9 +299,9 @@ func kerb_bank(offset:int,side:float):
     for v in [k-stride-1,k-1,k-stride,k-stride,k-1,k]:surface.add_index(v)
  return offset+N*stride
 
-# A continuous shallow sheet under each bench, pierced at the centre.
-# Distance to the paired iron feet controls its shape. The outer row
-# remains fully buried even at the high end of the sloping pavement.
+# The back rail is a windbreak. A low drift runs along it, thickening
+# against one iron bracket. The opposite side is scuffed by shoes. The
+# envelope sinks below mortar before the boundary of the grid.
 func bench_bank(offset:int,mid:Vector2):
  const NX=66
  const NZ=37
@@ -311,10 +311,22 @@ func bench_bank(offset:int,mid:Vector2):
    var pos=mid+p.rotated(-.008)
    var grit=noise.get_noise_2d(pos.x*7.7,pos.y*6.4)
    var crust=noise.get_noise_2d(pos.x*13.4,pos.y*15.)
+   var drift=noise.get_noise_2d(pos.x*1.73,pos.y*2.56)
    var post=(p+Vector2(0.,.013)).abs()-Vector2(.62,.189)
-   var r=(post*Vector2(.88,1.)).length()+.064*grit+.026*crust
-   var h=(.108+.027*grit+.021*crust)*(1.-smoothstep(.0,.308,r))-.024
-   bank_vertex(pos.x,pos.y,h,(.62+.14*grit)*(.56+.44*smoothstep(.036,.16,r)))
+   var depth=p.y+.204+.105*drift+.063*grit+.018*crust
+   var span=absf(p.x-.073*drift)+.072*grit
+   var back=1.-smoothstep(.026,.301+.101*drift,absf(depth))
+   var tail=1.-smoothstep(.66,1.005,span)
+   var lee=1.-smoothstep(.01,.295,absf(p.x-.607-.28*p.y+.071*grit))
+   var snag=lee*(1.-smoothstep(-.025,.39,p.y+.061*grit))
+   var scuff=smoothstep(-.10,.185,p.y+.069*crust)*(1.-lee)
+   var peak=(.068+.038*drift+.022*grit+.017*crust)*back*tail
+   var ridge=(.076+.037*grit+.016*crust)*snag
+   var deposit=maxf(peak,ridge)+.36*minf(peak,ridge)-.018*scuff
+   var edge=(1.-smoothstep(.92,1.066,absf(p.x)))*(1.-smoothstep(.49,.593,absf(p.y)))
+   var h=deposit*edge-.019
+   var shade=(.56+.44*smoothstep(.036,.16,post.length()))*(.85+.15*tail)
+   bank_vertex(pos.x,pos.y,h,(.62+.14*grit)*shade)
    if ix>0 and iz>0:
     var k=offset+iz*NX+ix
     for i in [k-NX-1,k-NX,k-1,k-1,k-NX,k]:surface.add_index(i)

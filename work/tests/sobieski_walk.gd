@@ -95,7 +95,7 @@ func run():
   if absf(point.x+3.5)<.95 and absf(point.z+1.723)<.55 and absf(point.y-1.6)<.15:ghost=true
  check(not ghost,"No stationary snow trapped over entrance")
  var front=detail.shop
- check(front.fitted_bays==6 and front.room_node.mesh==front.rooms_fit,"W1 fitted panes use the six surviving wall openings")
+ check(front.fitted_bays==14 and front.room_node.mesh==front.rooms_fit,"W1 fitted panes use the fourteen rebuilt openings")
  if front.rooms_fit:
   var fresh=front.rooms_fit.surface_get_arrays(0)
   var baseline=front.rooms_old.surface_get_arrays(0)
@@ -110,7 +110,8 @@ func run():
  var skin=front.hotel.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
  for id in [428,429,432]:
   check((front.hotel.global_transform*skin[id]).y>6.97,"W1 wall clears occupied shop bay")
- check(front.detail.visible and front.detail.mesh.get_surface_count()==2,"W1 stone and signage batches")
+ check(front.detail.visible and front.detail.mesh.get_surface_count()==3,"W1 stone, signage and relief batches")
+ check(front.hotel.get_active_material(19)==front.masked and front.hotel.get_active_material(24)==front.masked,"W1 clears legacy billboard and orphan lintels")
  check(front.hotel.get_active_material(21)==front.masked,"W1 side has no photographed lamps")
  check(front.hotel.get_active_material(20)==front.masked,"W1 photo replaced with geometry")
  check(detail.seats.detail.is_visible_in_tree() and detail.seats.snow.is_visible_in_tree(),"Bench frames with snow")
@@ -119,6 +120,7 @@ func run():
  check(is_equal_approx(a.sun.shadow_opacity,a.day_shadow_strength),"Restore directional shadow when leaving the detail profile")
  check(front.room_node.mesh==front.rooms_old,"F9 restores W1 room depths")
  check(rims.position==Vector3.ZERO,"Restore snow and planter together")
+ check(front.hotel.get_surface_override_material(19)==front.attic_saved and front.hotel.get_surface_override_material(24)==front.ashlar_saved,"F9 restores W1 upper storeys")
  check(front.hotel.get_surface_override_material(21)==front.side_saved,"F9 restores W1 side")
  check(front.hotel.mesh==front.old_shell and front.hotel.get_surface_override_material(20)==front.saved and not front.detail.visible,"F9 restores W1")
  check(not corner.details.is_visible_in_tree() and corner.faces.all(func(row):return corner.source.get_surface_override_material(row[0])==row[1]),"Restore Batorego surface overrides")

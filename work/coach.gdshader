@@ -40,11 +40,11 @@ void fragment(){
         float edge=1.-smoothstep(.01,.061,seam);
         float wear=smoothstep(.72,.93,dust)*detail*low;
         float shade=smoothstep(1.66,1.88,y)*(1.-smoothstep(2.42,2.665,y));
-        ALBEDO=vec3(scarlet,.009,.021)*(.66+.26*shade+.2*coarse);
+        ALBEDO=vec3(scarlet,.009,.021)*mix(vec3(1.),vec3(.69,.60,.49),evening)*(.66+.26*shade+.2*coarse);
         ALBEDO*=patina*(1.-.32*edge)*(1.-.26*low);
         ALBEDO=mix(ALBEDO,vec3(.24,.119,.041),wear*.65);
         ROUGHNESS=.29+.18*low+.17*mottle+.09*wear;
-        SPECULAR=.43;
+        SPECULAR=.36;
         // Clearcoat picks up a broken band of sky above the roofline.
         vec3 lacquer=(INV_VIEW_MATRIX*vec4(NORMAL,0.)).xyz;
         // The small undulations in sheet metal bend specular highlights
@@ -77,7 +77,7 @@ void fragment(){
         light*=smoothstep(.01,2.,reach)*(1.-smoothstep(25.,45.,reach))*
                smoothstep(.5,1.8,hit.y)*(1.-smoothstep(11.,14.,hit.y));
         EMISSION+=lamp*light*(.062+.17*rim);
-        EMISSION+=vec3(.033,.048,.077)*(1.-smoothstep(-.26,-.04,R.y))*(.4+rim);
+        EMISSION+=vec3(.016,.022,.035)*(1.-smoothstep(-.26,-.04,R.y))*(.4+rim);
         ROUGHNESS+=.12*fleck-.038*shade;
     }else if(layer<1.5){
         ALBEDO=COLOR.rgb*patina*(.73+.27*runoff);

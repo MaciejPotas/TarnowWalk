@@ -11,9 +11,13 @@ const PLASTER=Color(.49,.62,.635)
 const TRIM=Color(.673,.712,.704)
 const BRICK=Color(.239,.222,.202)
 const TEAL=Color(.088,.168,.17)
+var steps:StaticBody3D
+var removed_apron=0
 var hotel:MeshInstance3D
 var saved:Material
 var side_saved:Material
+var attic_saved:Material
+var ashlar_saved:Material
 var old_shell:ArrayMesh
 var open_shell:ArrayMesh
 var masked:StandardMaterial3D
@@ -28,7 +32,7 @@ func rect(a,b,low,high,z,tint):
 func pier(a,b):
  if b-a<.002:return
  var z=front(b)
- var tint=TRIM if a>=9.24 and b<=15.31 else PLASTER
+ var tint=TRIM if b<=15.31 else PLASTER
  rect(a,b,.80,7.084,z,tint)
  var plinth=2.27 if b<14. else 2.118
  for i in 4:
@@ -46,15 +50,33 @@ func bay(row,index):
  # The bottom of the glass is above the door kick plate. Bring the
  # threshold down to the sloping pavement, about 0.6 m lower.
  var low=1.54+(.0165*row[0]) if entry else row[2]
+ if index==1:low=1.997
  var top=row[3]
  var rise=row[4]
  var face=front(b)
  var inner=-.211 if index not in [1,3] else -.286
  var crown=top-.057
  var spring=crown-rise
- var tint=TRIM if index==3 else PLASTER
+ var tint=TRIM if index<=3 else PLASTER
  var x=.5*(a+b)
- if entry:
+ if index==5:
+  # Flush, paired painted kick panels in front of the former stone sill.
+  # The top rail wraps around its leading edge, not the glass above it.
+  var d=.202
+  tile(-x,low-.054,b-a,.122,-.251,face+.149,.011,STONE)
+  tile(-x,(low+2.572)*.5,b-a-.041,2.572-low,inner,d,.015,TEAL)
+  tile(-x,2.558,b-a-.015,.067,inner-.02,d+.042,.011,OAK)
+  for sign_x in [-1.,1.]:
+   var centre=x+sign_x*.493
+   rect(centre-.408,centre+.408,low+.087,2.46,d+.023,OAK)
+   rect(centre-.358,centre+.358,low+.137,2.41,d+.041,TEAL)
+   rect(centre-.352,centre+.352,low+.119,low+.149,d+.052,BRASS)
+   var latch=x+sign_x*.089
+   for y in [2.713,3.124]:tile(-latch,y,.039,.037,inner,inner+.205,.004,BRASS)
+   rect(latch-.016,latch+.016,2.695,3.143,inner+.222,BRASS)
+  rect(x-.037,x+.037,low+.014,2.566,d+.054,OAK)
+  rect(x-.036,x+.036,2.566,spring,inner+.099,OAK)
+ elif entry:
   var leaf=.5*(a+b)
   rect(a,b,low-.03,row[2]+.074,inner+.039,TEAL)
   for side in [-1.,1.]:
@@ -95,7 +117,6 @@ func bay(row,index):
   rect(x-.033,x+.033,low,spring,inner+.046,OAK)
   rect(a,b,low+.322,low+.341,inner+.057,BRASS)
   if index==5:
-   rect(a,b,low+.658,low+.755,inner+.103,OAK)
    rect(a,b,spring-.182,spring-.131,inner+.097,BRASS)
  # Narrow pier returns close steps between non-coplanar bays.
  for side in [a,b]:
@@ -130,6 +151,20 @@ func open_bays():
   uv[k].y-=(6.989-q.y)*.5
   q.y=6.989
   v[k]=local.affine_inverse()*q
+ # The middle arch still contains a separate strip of plaster across
+ # the opening at shin height. It is split into three adjacent quads.
+ var keep=PackedInt32Array()
+ for j in range(0,ids.size(),3):
+  var cut=true
+  for k in range(j,j+3):
+   var q=local*v[ids[k]]
+   if -q.x<18.53 or -q.x>20.65 or q.y>2.47 or q.y<1.28 or q.z<.29 or q.z>.35:
+    cut=false
+    break
+  if cut:removed_apron+=1
+  else:keep.append_array(ids.slice(j,j+3))
+ if removed_apron!=6:return false
+ arrays[Mesh.ARRAY_INDEX]=keep
  arrays[Mesh.ARRAY_VERTEX]=v
  arrays[Mesh.ARRAY_TEX_UV]=uv
  open_shell=ArrayMesh.new()
@@ -191,6 +226,7 @@ func setup(world,room=null):
   rect(row[0],row[1],5.113,5.211,-.157,OAK)
   rect(row[0],row[1],2.239,2.504,-.152,TEAL)
 
+ hotel_threshold()
  return_wall()
  upper_windows()
  var signs=[[19.62,6.31,2.249,.664,Vector4(1632,54,1861,135)],
@@ -207,27 +243,43 @@ func setup(world,room=null):
  begin(lettering)
  for row in signs:signboard(row[0],row[1],row[2],row[3],row[4])
  batch.commit(mesh)
+ var relief=finish(.84,.01)
+ relief.vertex_color_use_as_albedo=false
+ relief.albedo_texture=hotel.mesh.surface_get_material(19).albedo_texture
+ relief.texture_filter=BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+ relief.cull_mode=BaseMaterial3D.CULL_DISABLED
+ begin(relief)
+ carved_panels()
+ batch.commit(mesh)
  batch=null
  detail=MeshInstance3D.new()
  detail.name="TW_Walowa_Shops"
  detail.mesh=mesh
  detail.hide()
  world.get_node("K63").add_child(detail)
+ build_steps(detail)
 
 func enable(active:bool):
  if not detail:return
  var original=hotel.get_surface_override_material(20)
  if active and original!=masked:
   saved=original
+  attic_saved=hotel.get_surface_override_material(19)
+  ashlar_saved=hotel.get_surface_override_material(24)
   side_saved=hotel.get_surface_override_material(21)
   hotel.mesh=open_shell
   hotel.set_surface_override_material(20,masked)
   hotel.set_surface_override_material(21,masked)
+  hotel.set_surface_override_material(19,masked)
+  hotel.set_surface_override_material(24,masked)
  elif not active and original==masked:
   hotel.mesh=old_shell
   hotel.set_surface_override_material(20,saved)
   hotel.set_surface_override_material(21,side_saved)
+  hotel.set_surface_override_material(19,attic_saved)
+  hotel.set_surface_override_material(24,ashlar_saved)
  if rooms_fit:room_node.mesh=rooms_fit if active else rooms_old
+ steps.collision_layer=1 if active else 0
  detail.visible=active
 
 # Side return on Plac Sobieskiego. Use the narrow arched lights in the
@@ -336,12 +388,6 @@ func fit_rooms(room):
  var local=HOTEL.affine_inverse()*room_node.global_transform
  var inv=local.affine_inverse()
  var by_id={}
- var wall=hotel.mesh.surface_get_arrays(19)[Mesh.ARRAY_VERTEX]
- var wall_space=HOTEL.affine_inverse()*hotel.global_transform
- var stations=[]
- for raw in wall:
-  var q=wall_space*raw
-  if q.z>-.10 and q.y>7.05:stations.append(Vector2(-q.x,q.z))
  for i in v.size():
   var key=Vector2i(a[Mesh.ARRAY_TEX_UV2][i]*256)
   if key.y!=6 or key.x<127 or key.x>140:continue
@@ -354,46 +400,224 @@ func fit_rooms(room):
   var limits=AABB(local*v[by_id[id][0]],Vector3.ZERO)
   for i in by_id[id]:limits=limits.expand(local*v[i])
   var centre=limits.get_center()
-  # Only the six openings beyond the first break are cut on surface 19.
-  if -centre.x<15.32:continue
-  var left=-limits.end.x-.018
-  var right=-limits.position.x+.018
-  var z=-1.
-  for station in stations:
-   if absf(station.x-left)<.046 or absf(station.x-right)<.046:
-    z=maxf(z,station.y)
-  if z<.025 or z>.6 or absf(centre.z+.398)>.033:
-   push_error("Unexpected W1 frontage at "+str(id)+" "+str(z)+" "+str(centre))
-   return
-  var glass=z-.159
+  # Match the seven axes on the surveyed front, keeping the real
+  # room address and appearance behind each new aperture.
+  var column=0
+  for k in AXES.size():
+   if absf(AXES[k]+centre.x)<absf(AXES[column]+centre.x):column=k
+  var x=AXES[column]
+  var first=centre.y<11.9
+  var balcony=first and column==3
+  var sill=(7.309 if balcony else 7.968) if first else 12.59
+  var top=10.315 if first else 14.932
+  var radius=.67 if balcony else .564
+  var z=wall_z(x)
+  var glass=z-.144
   for i in by_id[id]:
    var q=local*v[i]
    q.z=glass
+   q.x=-x+signf(q.x-centre.x)*radius
+   q.y=top if q.y>centre.y else sill
    v[i]=inv*q
-  upper.append([left,right,limits.position.y-.021,limits.end.y+.021,z])
+  upper.append([x,radius,sill,top,z,first,balcony])
  a[Mesh.ARRAY_VERTEX]=v
  rooms_fit=ArrayMesh.new()
  rooms_fit.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,a)
  rooms_fit.surface_set_material(0,rooms_old.surface_get_material(0))
  fitted_bays=upper.size()
 
+# Centres measured from the hotel's own front elevation, with the
+# central room shifted onto the axis of the surviving iron balcony.
+const AXES=[2.92,5.878,8.805,12.074,16.989,20.081,22.871]
+const STUCCO=Color(.598,.692,.682)
+const LIME=Color(.804,.763,.702)
+const WALNUT=Color(.276,.142,.094)
+func wall_z(x):
+ return .244+.0189*x
+
 func upper_windows():
+ if upper.size()!=14:return
+ for index in 8:
+  var left=0. if index==0 else AXES[index-1]+.91
+  var right=23.96 if index==7 else AXES[index]-.91
+  var z=wall_z(right)+.062
+  # Projecting, coursed piers, with a reveal on both edges.
+  for i in 23:
+   var y=7.059+i*.395
+   tile(-(left+right)*.5,y+.197,right-left,.394,z-.231,z,.009,STUCCO*(1.+.026*cos(index*14.+i*3.1)))
+  for side in [left,right]:
+   tile(-side,11.603,.035,9.087,z-.265,z+.008,.006,STUCCO)
  for row in upper:
-  var a=row[0]
-  var b=row[1]
+  var x=row[0]
+  var r=row[1]
   var y=row[2]
   var top=row[3]
-  var face=row[4]
-  var glass=face-.159
-  var centre=.5*(a+b)
-  var tint=Color(.47,.412,.397)
-  for side in [a,b]:
-   tile(-side,(y+top)*.5,.088,top-y+.09,glass-.024,face+.067,.014,tint)
-   rect(side-.047,side+.047,y,top,glass+.038,OAK)
-  rect(a-.139,b+.139,y-.11,y+.005,face+.17,tint*1.22)
-  rect(a-.117,b+.117,top-.011,top+.077,face+.092,tint)
-  rect(a+.031,b-.031,top-.076,top,glass+.046,OAK)
-  rect(a+.027,b-.027,y,y+.047,glass+.044,OAK)
-  rect(centre-.019,centre+.019,y+.032,top-.44,glass+.052,OAK)
-  rect(a,b,top-.465,top-.413,glass+.06,OAK)
-  rect(a+.052,b-.052,top-.409,top-.396,glass+.05,BRASS)
+  var z=row[4]
+  var glass=z-.144
+  var first=row[5]
+  var balcony=row[6]
+  var low=7.06 if first else 12.315
+  var hi=12.315 if first else 16.15
+  var spring=top-.272
+  var base=Color(.715,.687,.648)
+  rect(x-.915,x+.915,low,y,z,base)
+  rect(x-.915,x+.915,top,hi,z,base)
+  for sign_x in [-1.,1.]:
+   var side=x+sign_x*r
+   tile(-x-sign_x*(r+.915)*.5,(top+y)*.5,.915-r,top-y,z-.234,z,.008,base)
+   tile(-side,(spring+y)*.5,.08,spring-y,glass-.021,z+.031,.009,LIME)
+   tile(-side-sign_x*.083,(spring+y)*.5,.085,spring-y,z-.024,z+.057,.012,LIME)
+   tile(-side+sign_x*.044,(spring+y)*.5,.055,spring-y,glass-.012,glass+.051,.007,WALNUT)
+   tile(-side-sign_x*.091,y+.127,.192,.254,z-.012,z+.103,.019,LIME)
+   if not balcony:tile(-side-sign_x*.078,y-.212,.118,.218,z-.025,z+.147,.015,LIME*.82)
+  for k in 18:
+   var a=PI*k/18.
+   var b=PI*(k+1)/18.
+   var t=Vector3(-x+r*cos(a),spring+.272*sin(a),z)
+   var u=Vector3(-x+r*cos(b),spring+.272*sin(b),z)
+   var back=Vector3.FORWARD*.16
+   var h=Vector3.UP*.097+Vector3.BACK*.077
+   quad(t,u,Vector3(u.x,top+.012,z),Vector3(t.x,top+.012,z),base)
+   quad(t,t+back,u+back,u,LIME*.66)
+   quad(t,t+h,u+h,u,LIME)
+   var bead=Vector3.UP*.046
+   var inset=Vector3.FORWARD*.107
+   quad(t+inset,u+inset,u+inset-bead,t+inset-bead,WALNUT)
+  # Arched head above the first-floor medallion and a small upper key.
+  if first:
+   for i in 22:
+    var a=PI*i/22.
+    var b=PI*(i+1)/22.
+    var centre=Vector3(-x,top+.388,z+.014)
+    var t=centre+Vector3(.746*cos(a),.487*sin(a),0)
+    var u=centre+Vector3(.746*cos(b),.487*sin(b),0)
+    var bead=Vector3.UP*.125+Vector3.BACK*.139
+    quad(t,u,u+bead,t+bead,LIME*.88)
+    quad(t,u,u+Vector3.FORWARD*.07,t+Vector3.FORWARD*.07,LIME*.57)
+   for side in [-1.,1.]:
+    tile(-x+side*.785,top+.435,.259,.123,z,z+.185,.021,LIME)
+  else:
+   tile(-x,top+.189,.297,.357,z-.011,z+.128,.026,LIME)
+   # Low iron guards across the upper lights.
+   for i in 9:tile(-x+(i-4.)*.135,y+.171,.017,.336,z+.033,z+.071,.004,IRON)
+   for h in [.036,.333]:tile(-x,y+h,1.228,.022,z+.027,z+.08,.004,IRON)
+  tile(-x,y-.059,1.803,.118,glass-.02,z+.194,.012,LIME)
+  rect(x-r,x+r,y,y+.074,glass+.062,WALNUT)
+  rect(x-r,x+r,top-.923,top-.839,glass+.076,WALNUT)
+  rect(x-.038,x+.038,y+.03,top-.876,glass+.065,WALNUT)
+  if balcony:
+   for sign_x in [-1.,1.]:
+    tile(-x+sign_x*.319,y+.341,.603,.676,glass,glass+.081,.019,WALNUT)
+    tile(-x+sign_x*.319,y+.341,.48,.523,glass+.054,glass+.102,.017,WALNUT*.8)
+ for j in 12:
+  var x=.998+1.995*j
+  var z=wall_z(x)
+  for level in [[7.107,.12,.19],[16.171,.129,.143],[16.299,.12,.206],[16.7,.704,.097],[17.114,.144,.183],[17.278,.207,.242],[17.433,.118,.327]]:
+   tile(-x,level[0],1.998,level[1],z-.301,z+level[2],.013,LIME if level[0]!=16.7 else STUCCO)
+  for k in 5:tile(-x+(k-2.)*.399,17.146,.179,.236,z+.119,z+.298,.017,LIME)
+ for x in [.514,23.827]:
+  var z=wall_z(x)+.175
+  tile(-x,12.21,.1,10.359,z-.167,z,.016,TEAL)
+  for i in 5:tile(-x,7.465+i*2.166,.149,.061,z-.171,z+.028,.011,IRON)
+
+# Project only the original clean, local ornament samples onto shallow
+# reliefs. No lamp, cable, railing, window or balcony is in these UVs.
+func carving(x,y,w,h,z,src):
+ for i in 12:
+  for j in 10:
+   for t in [Vector2.ZERO,Vector2.RIGHT,Vector2.ONE,Vector2.ZERO,Vector2.ONE,Vector2.DOWN]:
+    var uv=(Vector2(i,j)+t)/Vector2(12.,10.)
+    var q=uv*2.-Vector2.ONE
+    var d=maxf(0.,1.-q.length_squared())
+    batch.set_normal(HOTEL.basis*Vector3(-q.x*.109,-q.y*.109,1.).normalized())
+    batch.set_uv((Vector2(src.x,src.y)+Vector2(src.z-src.x,src.w-src.y)*uv)/Vector2(2048.,930.))
+    batch.add_vertex(HOTEL*Vector3(-x-q.x*w*.5,y-q.y*h*.5,z+.072*d))
+func carved_panels():
+ for x in AXES:
+  carving(x,10.666,.666,.573,wall_z(x)+.08,Vector4(704,576,758,628))
+  carving(x,15.14,.383,.548,wall_z(x)+.142,Vector4(720,164,751,214))
+  carving(x,12.378,1.756,.208,wall_z(x)+.069,Vector4(667,444,805,462))
+ for x in [10.426,14.611]:
+  var w=1.36 if x<12. else 1.65
+  carving(x,14.234,w,2.965,wall_z(x)+.156,Vector4(833,171,981,416))
+ for j in 2:
+  for k in 6:
+   var x=2.59+1.408*k+j*12.98
+   carving(x,16.71,1.394,.593,wall_z(x)+.147,Vector4(446,72,566,135))
+
+# Four stone treads at the former Hotel Krakowski. The left plinth
+# follows the street grade rather than a constant world-space height.
+const AXIS=4.981
+const LANDING=1.997
+const HANDRAIL=Color(.125,.122,.11)
+func spindle(a:Vector3,b:Vector3,r:float):
+ var across=Vector3.RIGHT*r
+ var along=(b-a).normalized().cross(across)
+ for i in 10:
+  var t=TAU*i/10.
+  var u=TAU*(i+1)/10.
+  var e=across*cos(t)+along*sin(t)
+  var f=across*cos(u)+along*sin(u)
+  quad(a+e,a+f,b+f,b+e,HANDRAIL)
+
+func hotel_threshold():
+ for j in 4:
+  var y=LANDING-.164*j
+  var end=.813+.301*j
+  var run=1. if j==0 else .312
+  for half in [-1.,1.]:
+   tile(-AXIS+half*.404,y-.122,.807,.204,end-run,end,.008,Color(.431,.405,.363))
+   tile(-AXIS+half*.404,y-.029,.807,.058,end-run,end+.027,.007,Color(.713,.676,.624))
+  if j==3:tile(-AXIS,y-.247,1.614,.19,end-run,end-.006,.007,BRICK)
+ for side in [-1.,1.]:
+  var x=-AXIS+side*.748
+  for i in 4:
+   var y=LANDING-.164*i
+   var z=.701+.301*i
+   spindle(Vector3(x,y-.04,z),Vector3(x,y+.882,z),.021)
+   tile(x,y+.031,.093,.069,z-.044,z+.044,.01,HANDRAIL)
+   tile(x,y+.768,.058,.081,z-.029,z+.029,.007,HANDRAIL)
+  for h in [.303,.566,.877]:
+   var start=Vector3(x,LANDING+h,.701)
+   var finish=start+Vector3(0,-.492,.903)
+   var r=.032 if h>.8 else .012
+   spindle(start,finish,r)
+   spindle(start,Vector3(x,start.y,.106),r)
+   spindle(finish,finish+Vector3(0,0,.131),r)
+ # Rough sandstone bond, cut off at each opening and the stairs.
+ for span in [[.0,1.356],[1.356,3.085],[3.085,4.421],[5.542,7.176],[7.176,9.245],[9.245,10.891]]:
+  var a=span[0]
+  var b=span[1]
+  var face=front(b)+.083
+  var high=2.406 if a<7. else 2.358
+  for row in 6:
+   var left=a
+   var y=high-row*.184
+   while b-left>.012:
+    var r=sin(left*37.+row*13.)
+    var right=minf(left+.36+.139*r,b)
+    if right>b-.14:right=b
+    var c=Color(.639,.585,.502)*(.89+.133*r+.063*cos(row*52.+left))
+    tile(-.5*(left+right),y-.092,right-left-.004,.179,face-.088,face+.018+.012*r,.012,c)
+    left=right
+  tile(-.5*(a+b),high+.031,b-a,.059,face-.082,face+.064,.008,Color(.752,.713,.63))
+
+func build_steps(parent):
+ steps=StaticBody3D.new()
+ steps.name="Hotel entrance"
+ steps.collision_layer=0
+ parent.add_child(steps)
+ steps.global_transform=HOTEL
+ # The collision follows the nosings for smooth ascent with the walker.
+ for section in [[-.24,.736,LANDING,LANDING,1.59,0.],[.736,1.898,LANDING,1.303,1.59,0.],[.111,1.660,2.929,2.363,.062,-.75],[.111,1.660,2.929,2.363,.062,.75]]:
+  var shape=ConvexPolygonShape3D.new()
+  var points=PackedVector3Array()
+  for side in [-1.,1.]:
+   var x=-AXIS+section[5]+side*section[4]*.5
+   for end in 2:
+    points.append(Vector3(x,1.17,section[end]))
+    points.append(Vector3(x,section[end+2],section[end]))
+  shape.points=points
+  var piece=CollisionShape3D.new()
+  piece.shape=shape
+  steps.add_child(piece)

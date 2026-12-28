@@ -26,7 +26,8 @@ func setup(coating:ShaderMaterial):
  rail=flags.duplicate()
  rail.set_shader_parameter("rail_only",true)
  # Share the player's live footprint mask even if the material was duplicated.
- rail.set_shader_parameter("prints",ground.get_shader_parameter("prints"))
+ for layer in [rail,walkway]:
+  layer.set_shader_parameter("prints",ground.get_shader_parameter("prints"))
 
 func bind_square(world,paving):
  for entry in [[paving,0,flags],[world.get_node("City/Street stonework"),1,walkway]]:

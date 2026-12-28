@@ -43,8 +43,11 @@ void vertex(){
     // The displaced windrow already has its full thickness. A 24 mm
     // normal offset on a steep face would push a ghost edge over the setts.
     if(relief_pass && square_detail && !walkway && !rail_only && UV2.x<-.95)lift=.0008;
-    // Slabs at grade .075 also pass underneath the entire wet strip.
-    // Keep their coat at .086, below the .091 mortar and .095 kerb.
+    // Slabs at grade .075 continue underneath both the square flags
+    // (.082) and the setts (.091). Keep the extra film below both so
+    // only one layer receives the footprints at the overlap.
+    if(relief_pass && walkway)lift=.005;
+
     if(relief_pass && square_detail && !walkway && !rail_only && UV2.x>1.5){
         // The centre grid shares the flagstone datum at its perimeter.
         // Settle compacted tracks, raise the kicked-up powder, and displace
@@ -90,11 +93,12 @@ void fragment(){
     if(rail_only && UV2.x>.01)discard;
     if(apron && !rail_only && UV2.x<1.5 && grid_edge(q)>.012)discard;
     vec2 p=wp.xz;
-    // Stonework spans the district. Confine the extra layer to the palace
-    // footpath facing the tram.
+    // Slabs at Krakowska and Batorego share surface 1 with the palace
+    // pavement. The detailed winter pass covers this continuous mesh.
+    // Keep the limited footprint for the previous comparison profile.
     vec2 facade=p-vec2(-.5,6.17);
     vec2 pavement=vec2(dot(facade,vec2(.908136,-.418674)),dot(facade,vec2(-.418674,-.908136)));
-    if(walkway && !rear_slab && (abs(pavement.x-21.)>21. || abs(pavement.y-10.)>10.))discard;
+    if(walkway && !relief_pass && (abs(pavement.x-21.)>21. || abs(pavement.y-10.)>10.))discard;
     float broad=drift(p*.49+drift(p*.22)*1.6);
     float ridge=drift(p*vec2(4.1,1.3)+broad);
     // Attenuate detail below one screen pixel before taking height derivatives.
@@ -169,12 +173,25 @@ void fragment(){
             if(walkway){spread=1.;}
         }
     }
+    // Dirty, partly transparent snow extends beyond the raised drifts.
+    // Bind this skirt to the stone strip and the surveyed bench frames.
+    if(relief_pass && rail_only){
+        vec2 seat=q-vec2(-25.031,-1.347);
+        if(q.x>0.)seat=q-(q.x>14.?vec2(18.745,-1.878):
+            (q.y>-.89?vec2(9.328,.077):vec2(10.660,-2.017)));
+        float run=abs(seat.x+.062*crust);
+        float back=abs(seat.y+.22+.086*crust+.103*(ridge-.5));
+        float shelf=(1.-smoothstep(.61,1.27,run))*(1.-smoothstep(.14,.49,back));
+        float flecks=smoothstep(.24,.79,patch+.35*crust);
+        spread=max(spread,shelf*(.16+.63*flecks));
+        slush=max(slush,shelf*.72);
+    }
     if(windrow){
         // Wet snow becomes translucent where the opaque bed meets stone.
         // Cut back the last few millimetres with world-locked grain.
         float ice=clamp(UV2.y+.27*crust+.17*(frost-.5),0.,1.);
         slush=max(slush*.50,1.-ice);
-        spread=smoothstep(.0,.73,ice)*(.54+.46*ice);
+        spread=smoothstep(-.22,.72,ice)*(.65+.35*ice);
     }
     vec3 n=normalize(cross(dFdx(wp),dFdy(wp)));
     vec3 grad=dFdx(relief)*cross(dFdy(wp),n)+dFdy(relief)*cross(n,dFdx(wp));
@@ -286,7 +303,6 @@ void fragment(){
         zone*=1.-smoothstep(8.,10.,abs(pavement.y-10.));
         if(rear_slab){
             float tail=(1.-smoothstep(8.7,13.4,abs(q.x)))*(1.-smoothstep(1.5,3.05,abs(q.y-2.6)));
-            zone=max(zone,tail);
             // The broad granite slabs sit behind the rails. Cover the
             // coarse shelter cutout with a thin damp film below the body,
             // grading into churned snow just outside the timber footings.
@@ -305,7 +321,28 @@ void fragment(){
             EMISSION=mix(EMISSION,vec3(.070,.076,.092)*dusk_shadow,under);
             ALPHA=max(ALPHA,.994*under);
         }
-        ALPHA*=zone;
+        if(!relief_pass)ALPHA*=zone;
+    }
+    // Setts on the two streets have a zero grade offset. Slabs (+75 mm)
+    // and the square have separate coatings and keep pedestrian tracks.
+    if(relief_pass && square_contacts && !square_detail && !walkway){
+        float datum=wp.y-dot(p,vec2(.014596,-.026497));
+        float road=1.-smoothstep(.002,.006,abs(datum-.011));
+        float corridor=(1.-smoothstep(31.,46.,abs(p.x)))*(1.-smoothstep(20.,32.,abs(p.y)));
+        // Surveyed centre lines, in metres. Compressed wheel paths become
+        // narrow wet strips interspersed with wind-blown snow at the bends.
+        float line=.88*(p.y-.77+.54*p.x-.05*max(.0,p.x))+.11*sin(p.x*.62);
+        float turn=.86*(p.x-.59*p.y-.57)+.08*sin(p.y*.82);
+        float rut=abs(abs(line-.53)-.763);
+        float fork=abs(abs(turn)-.756)+.52*smoothstep(-3.,.0,p.y);
+        float width=.095+.057*(ridge-.5)+.058*crust;
+        float blur=clamp(pixel*.58,.011,.26);
+        float tyre=1.-smoothstep(width-blur,width+.046+blur,min(rut,fork));
+        float track=road*corridor*tyre*(1.-smoothstep(.18,.63,pixel))*(.77+.22*crust);
+        ALBEDO*=1.-.33*track;
+        ALPHA*=1.-.49*track;
+        ROUGHNESS=mix(ROUGHNESS,.32,track);
+        SPECULAR=mix(SPECULAR,.51,track);
     }
     // The lantern spans three different meshes. Share the occlusion term
     // on all of them so it continues from the footpath across the kerb.

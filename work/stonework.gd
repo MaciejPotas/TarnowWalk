@@ -359,16 +359,78 @@ func surround(x,r,spring):
   quad(C,B,p+u*outer+back,p+v*outer+back,STONE)
   quad(D,C,p+v*outer+back,p+v*r+back,STONE)
 
+# City/Targowa 1 DC6D, detail53 stone. Six shallow triangular strips
+# stand at z=.132, from 10.424 to 10.675/10.785. The inset panels cover
+# each entire strip, including its ends, without changing the source mesh.
+# Hotel Gal entrance and 2015 panorama, from the left towards the palace:
+# raking, segmental, raking, segmental, raking, straight.
+func targowa_crown(x:float,arched:bool):
+ var span=1.145
+ var rise=.466 if arched else .479
+ var radius=(span*span+rise*rise)/(2.*rise)
+ var steps=24 if arched else 2
+ # Section through the recess, fillet, soffit, fascia and drip edge.
+ var profile=[
+  [0.,.144,STONE*.65],[-.118,.144,STONE*.65],
+  [-.109,.185,STONE*.61],[-.081,.195,PALE*.90],
+  [-.067,.231,SHADOW],[-.016,.246,STONE*.99],
+  [.001,.311,STONE*.60],[.054,.311,PALE],
+  [.079,.295,PALE*.94],[.079,.001,PALE*.77]]
+ var prev=[]
+ for i in range(steps+1):
+  var dx=span*(2.*i/steps-1.)
+  var h=rise*(1.-absf(dx)/span)
+  if arched:h=sqrt(radius*radius-dx*dx)-radius+rise
+  var section=[]
+  for j in profile.size():
+   var y=10.408 if j==0 else 10.556+h+profile[j][0]
+   section.append(Vector3(x+dx,y,profile[j][1]))
+  if i>0:
+   for j in range(1,profile.size()):
+    quad(prev[j-1],section[j-1],section[j],prev[j],profile[j][2])
+  prev=section
+ for d in [-1.,1.]:
+  tile(x+d*1.114,10.509,.093,.268,.002,.314,.007,STONE)
+
+func targowa_bracket(x:float):
+ # Small stepped corbels set directly over the stone jambs.
+ tile(x,10.165,.134,.422,.079,.218,.019,STONE)
+ tile(x,10.272,.168,.184,.128,.269,.017,PALE*.87)
+ tile(x,10.354,.208,.073,.131,.301,.009,PALE)
+ tile(x,10.135,.069,.235,.215,.239,.010,PALE*.84)
+
 func targowa():
  tile(8.792,16.267,17.572,.105,.056,.179,.014,PALE)
  tile(8.792,16.045,17.572,.076,.085,.162,.015,STONE)
+ # A projecting cornice, closely spaced dentils and the upper string
+ # with its smaller brackets; the roof's existing snow lip sits above.
+ tile(8.792,16.302,17.579,.121,.133,.281,.018,PALE*.95)
+ tile(8.792,16.191,17.576,.048,.095,.224,.011,STONE)
+ tile(8.792,15.797,17.564,.048,.004,.119,.009,STONE)
+ tile(8.792,11.488,17.576,.102,.017,.177,.015,STONE)
+ tile(8.792,11.567,17.569,.059,.065,.201,.011,PALE)
+ for i in 64:
+  tile((i+.5)*17.584/64.,16.12,.148,.154,.068,.207,.013,PALE*.86)
+ for i in 21:
+  var station=(i+.5)*17.584/21.
+  tile(station,11.357,.106,.183,.015,.142,.019,STONE)
+  tile(station,11.414,.161,.073,.044,.176,.012,PALE*.83)
  for x in [1.811,4.537,7.350,10.322,13.153,15.808]:
+  tile(x,10.424,2.273,.095,.055,.267,.015,PALE*.88)
+  if x==1.811:
+   tile(x,10.537,2.243,.209,.002,.162,.013,STONE)
+   tile(x,10.668,2.294,.126,.003,.295,.018,PALE)
+   tile(x,10.609,2.249,.055,.073,.246,.008,STONE)
+   for i in 13:tile(x+(i-6)*.148,10.541,.069,.101,.148,.205,.007,PALE*.77)
+  else:
+   targowa_crown(x,x in [7.350,13.153])
   for y in [7.082,12.197]:
    tile(x,y-.054,2.022,.075,.132,.238,.012,PALE)
    for side in [-1.,1.]:
     tile(x+.938*side,y+1.609,.107,3.213,.069,.17,.020,STONE)
    tile(x,y+3.291,2.048,.082,.077,.20,.016,PALE*.91)
   for side in [-1.,1.]:
+   targowa_bracket(x+side*.917)
    tile(x+side*.949,11.31,.084,1.19,.020,.110,.011,STONE)
 
 func joinery():
@@ -431,7 +493,7 @@ func joinery():
  tile(15.255,1.055,.292,.012,-.072,-.062,.003,IRON)
 
 # DB survey: jambs and projection of the pilasters from surfaces 8 and 9.
-# The profiles and acanthus fans are estimated from the frontal view.
+# The profiles and scrollwork are estimated from the frontal view.
 func moulded_band(cx:float,cy:float,radius:float,width:float,depth:float,start:float,end:float):
  var segments=ceili(24.*(end-start)/PI)
  var centre=Vector3(cx,cy,depth)
@@ -449,6 +511,17 @@ func moulded_band(cx:float,cy:float,radius:float,width:float,depth:float,start:f
   quad(a+back,a,d,d+back,STONE*.64)
   quad(b,b+back,c+back,c,STONE*(.93+.18*sin(u)))
 
+# Curved leaves have twisted faces. Each of the two triangular cuts
+# needs its own normal, unlike a flat ashlar face.
+func carved_face(a:Vector3,b:Vector3,c:Vector3,d:Vector3,tint:Color):
+ batch.set_color(tint)
+ for tri in [[a,b,c],[a,c,d]]:
+  var normal=(tri[1]-tri[0]).cross(tri[2]-tri[0]).normalized()
+  batch.set_normal(basis.basis*normal)
+  for p in tri:
+   batch.set_uv(Vector2(p.x+p.z,p.y+p.z)*.59)
+   batch.add_vertex(basis*p)
+
 func petal(x,y,angle,h,w,z):
  var axis=Vector3(cos(angle),sin(angle),0.)
  var across=Vector3(-axis.y,axis.x,0.)
@@ -459,10 +532,57 @@ func petal(x,y,angle,h,w,z):
  var right=mid-across*w
  var crest=mid+Vector3.BACK*(w*.78)
  # A narrow base and rounded tip. Each leaf catches light on one edge.
- quad(p+across*w*.12,p,crest,left,STONE*.9)
- quad(left,crest,tip,tip+across*w*.24,PALE*.9)
- quad(p,p-across*w*.12,right,crest,PALE*.74)
- quad(crest,right,tip-across*w*.24,tip,STONE*1.12)
+ carved_face(p+across*w*.12,p,crest,left,STONE*.9)
+ carved_face(left,crest,tip,tip+across*w*.24,PALE*.9)
+ carved_face(p,p-across*w*.12,right,crest,PALE*.74)
+ carved_face(crest,right,tip-across*w*.24,tip,STONE*1.12)
+
+# Paired scrolls and a small central cartouche within the recessed lunette.
+# Keep clear space above the ornament, as on the Sanguszko Palace facade.
+func palace_scroll(x:float,sign_x:float):
+ var p=Vector3(x+sign_x*.277,7.88,.124)
+ var inner:Vector3
+ var outer:Vector3
+ for k in 21:
+  var a=k*TAU/18.-PI*.5
+  var r=.145-.0055*k
+  var axis=Vector3(cos(a)*sign_x,sin(a),0.)
+  var tip=p+axis*(r+.018)
+  var foot=p+axis*(r-.018)
+  if k:
+   if sign_x>0.:
+    quad(inner,outer,tip,foot,PALE*.87)
+    quad(outer,outer-Vector3.BACK*.037,tip-Vector3.BACK*.037,tip,STONE)
+   else:
+    quad(outer,inner,foot,tip,PALE*.87)
+    quad(tip,tip-Vector3.BACK*.037,outer-Vector3.BACK*.037,outer,STONE)
+  inner=foot
+  outer=tip
+ tile(x+sign_x*.194,7.728,.196,.041,.086,.128,.008,STONE*1.12)
+ tile(x+sign_x*.425,7.753,.226,.041,.086,.118,.008,PALE*.82)
+ petal(x+sign_x*.384,7.763,PI*.5-sign_x*.765,.164,.035,.117)
+ petal(x+sign_x*.111,7.779,PI*.5-sign_x*.234,.203,.026,.128)
+
+func palace_lunette(x:float):
+ # The back is a dark, shallow segment above the existing stone lintel.
+ for i in 28:
+  var u=.662*(i/14.-1.)
+  var v=.662*((i+1)/14.-1.)
+  var a=Vector3(x+u,7.622,.089)
+  var b=Vector3(x+v,7.622,.089)
+  var c=Vector3(x+v,7.496+sqrt(.685*.685-v*v),.089)
+  var d=Vector3(x+u,7.496+sqrt(.685*.685-u*u),.089)
+  quad(a,b,c,d,SHADOW*.79)
+ moulded_band(x,7.496,.855,.103,.201,.102,PI-.102)
+ moulded_band(x,7.496,.772,.056,.171,.112,PI-.112)
+ moulded_band(x,7.496,.702,.046,.183,.141,PI-.141)
+ for side in [-1.,1.]:palace_scroll(x,side)
+ tile(x,7.862,.188,.207,.086,.137,.031,STONE)
+ tile(x,7.888,.124,.129,.125,.154,.021,PALE*.73)
+ tile(x,7.985,.223,.060,.094,.153,.009,PALE*.86)
+ tile(x,8.048,.084,.085,.089,.133,.022,STONE*1.12)
+ tile(x,7.690,.136,.047,.099,.149,.007,PALE*.74)
+ tile(x,8.332,.138,.294,.141,.233,.021,PALE*.87)
 
 func detailed_stone():
  # The narrow rusticated strips at both end bays change width by course.
@@ -489,13 +609,9 @@ func detailed_stone():
    tile(x+sign_x*.642,7.26,.158,.487,.117,.198,.018,PALE*.76)
   moulded_band(x,7.967,.246,.061,.266,0.,TAU)
   for i in 10:petal(x,7.967,i*TAU/10.,.192,.042,.142)
- # Recessed fans over the three windows on the first floor.
+ # Three lunettes directly above the balcony and balustrades.
  for x in [15.259,18.409,21.757]:
-  moulded_band(x,7.455,.829,.089,.201,.137,PI-.137)
-  moulded_band(x,7.455,.716,.036,.158,.183,PI-.183)
-  for j in 9:
-   petal(x,7.532,.298+.318*j,.504-.074*cos(j*1.37),.066,.099)
-  tile(x,8.321,.122,.31,.141,.233,.021,PALE*.87)
+  palace_lunette(x)
  # The four full-height capitals have projecting abaci and carved leaves.
  for x in [13.685,16.740,20.080,23.53]:
   for row in [[6.524,.083,.792,.319],[6.701,.169,.863,.356],[6.828,.086,.937,.413],[11.643,.077,.736,.315],[11.956,.118,.872,.369],[12.046,.058,.976,.414]]:
