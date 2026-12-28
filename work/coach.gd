@@ -301,6 +301,15 @@ func badge(shape,y,scale,z,color,id):
 func running_gear():
  # Both driving axles bear on the original tram rails. Leave air visible
  # between the side frames, springs and the wheel webs.
+ # Protect the underbody at the ends. A curved valance and its return
+ # close the view down the length of the rail bed from eye height.
+ for end in SIDES:
+  bar(end*4.538,1.361,0,.172,.507,1.148,IRON)
+  bar(end*4.619,1.292,0,.044,.052,1.157,STEEL)
+  for side in SIDES:
+   beam(Vector3(end*4.58,1.36,.541*side),Vector3(end*4.056,1.36,.995*side),.116,IRON)
+   for y in [1.209,1.488]:
+    disc(Vector3(end*4.628,y,.429*side),.034,.021,STEEL,PI*.5)
  bar(0,1.644,0,8.29,.095,2.025,IRON)
  bar(0,1.645,0,9.245,.087,1.087,IRON)
  bar(0,1.418,0,3.321,.246,.812,IRON)

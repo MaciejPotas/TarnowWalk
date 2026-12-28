@@ -69,13 +69,17 @@ func run():
  var front=detail.shop
  var reflected=a.window_mat.get_shader_parameter("square_view")
  check(reflected and reflected.get_size()==Vector2(2048,1024),"Baked skyline and tram texture bound")
+ check(front.hotel.mesh==front.open_shell and front.open_shell.get_surface_count()==front.old_shell.get_surface_count(),"W1 preserves every surface")
+ var skin=front.hotel.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+ for id in [428,429,432]:
+  check((front.hotel.global_transform*skin[id]).y>6.97,"W1 wall clears occupied shop bay")
  check(front.detail.visible and front.detail.mesh.get_surface_count()==2,"W1 stone and signage batches")
  check(front.hotel.get_active_material(20)==front.masked,"W1 photo replaced with geometry")
- check(detail.seats.detail.visible and detail.seats.snow.visible,"Bench frames with snow")
+ check(detail.seats.detail.is_visible_in_tree() and detail.seats.snow.is_visible_in_tree(),"Bench frames with snow")
  var saved=detail.fields.duplicate()
  press(a,KEY_F9)
- check(front.hotel.get_surface_override_material(20)==front.saved and not front.detail.visible,"F9 restores W1")
- check(not detail.seats.detail.visible and not detail.seats.snow.visible,"F9 hides extra bench details")
+ check(front.hotel.mesh==front.old_shell and front.hotel.get_surface_override_material(20)==front.saved and not front.detail.visible,"F9 restores W1")
+ check(not detail.seats.detail.is_visible_in_tree() and not detail.seats.snow.is_visible_in_tree(),"F9 hides extra bench details")
  check(not detail.enabled and not detail.soft_sun and not detail.stonework.detail.visible and not detail.banks.details.visible,"F9 restores previous geometry")
  check(detail.coach.surfaces.all(func(s):return detail.coach.tram.get_active_material(s[0])!=s[2]),"Restored coach materials")
  check(a.plaza.enabled and a.quick_dusk and not a.window_mat.get_shader_parameter("winter_glass"),"Previous profile retains twilight")

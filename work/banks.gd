@@ -39,7 +39,9 @@ func setup(world,flags=null):
  var trim=StandardMaterial3D.new()
  trim.vertex_color_use_as_albedo=true
  trim.albedo_texture=wood_fibre()
- trim.texture_filter=BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+ # Petals and frost share the plain strip in this atlas. Their UV
+ # footprint has no anisotropy axis, so use ordinary trilinear filtering.
+ trim.texture_filter=BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
  trim.roughness=.72
  trim.metallic_specular=.25
  # Petals and leaves are thin, folded sheets, visible from both sides.
@@ -240,6 +242,37 @@ func windrow():
     var k:=iz*NX+ix
     for i in [k-NX-1,k-NX,k-1,k-1,k-NX,k]:surface.add_index(i)
 
+ # The 75 mm pavement step drops towards the roadway on opposite
+ # sides. Follow its surveyed bend, without changing player collision.
+ var offset=kerb_bank(NX*NZ,1.)
+ kerb_bank(offset,-1.)
+
+func kerb_bank(offset:int,side:float):
+ const N=584
+ const PROFILE=[[-.264,.038],[-.119,.075],[-.038,.095],[.038,.104],[.101,.078],[.198,.029],[.372,-.041]]
+ var stride=PROFILE.size()
+ for i in N:
+  var x=-26.+45.*i/(N-1)
+  var edge=(2.604 if side>0 else 8.198)+.00365*x-.069*maxf(.0,x-14.)
+  var drift=noise.get_noise_2d(x*.53,12.*side)
+  var gaps=noise.get_noise_2d(x*.23,4.*side)
+  var ends=smoothstep(-26.,-24.,x)*(1.-smoothstep(17.,19.,x))
+  var crust=ends*smoothstep(-.40,.15,gaps+.25*drift)
+  for j in stride:
+   var section=PROFILE[j if side>0 else stride-1-j]
+   var z=edge+side*section[0]*(1.+.42*drift+.21*gaps)
+   var grit=noise.get_noise_2d(x*5.4,z*6.7)
+   var lump=(.017*drift+.034*grit+.035*gaps)*crust
+   var pt=Vector3(x,0.,z)
+   var w=FRAME*pt
+   pt.y=.014596*w.x-.026497*w.z+section[1]+lump-.163*(1.-crust)
+   surface.set_color(Color(.57,.63,.77)*(.93+.19*grit+.08*drift))
+   surface.add_vertex(pt)
+   if i>0 and j>0:
+    var k=offset+i*stride+j
+    for v in [k-stride-1,k-1,k-stride,k-stride,k-1,k]:surface.add_index(v)
+ return offset+N*stride
+
 # Snow pushed against each bench foot and the edges of the cleared
 # strip. The cap and apron are separate contours, to vary the lean and
 # expose patches of the slushy stone between the settled clumps.
@@ -316,13 +349,14 @@ func wood_fibre():
 
 func quad(a:Vector3,b:Vector3,c:Vector3,d:Vector3,colour:Color,normal:Vector3):
  surface.set_normal(normal.normalized())
- surface.set_color(colour)
- surface.set_uv(Vector2(.5,.88))
- for p in [a,b,c,a,c,d]:surface.add_vertex(p)
+ surface.set_color(colour.clamp())
+ for p in [a,b,c,a,c,d]:
+  surface.set_uv(Vector2(.5+p.x*.027,.908+p.z*.016))
+  surface.add_vertex(p)
 
 func grain_strip(a:Vector3,b:Vector3,normal:Vector3,col:Color,uv:Vector2):
  var step=Vector3.UP*.025
- surface.set_color(col)
+ surface.set_color(col.clamp())
  surface.set_normal(normal)
  for k in [0,1,2,0,2,3]:
   var up=k>=2
@@ -374,27 +408,74 @@ func planter(x):
     var r=tangent*.009
     var h=Vector3.UP*.009
     quad(pin-r-h,pin+r-h,pin+r+h,pin-r+h,Color(.36,.245,.149),normal+.3*Vector3.UP)
+ soil_cover(centre)
  for i in 10:
   for j in 4:
-   var dx=(i-4.5)*.167+rng.randf_range(-.034,.034)
-   var dz=(j-1.5)*.173+rng.randf_range(-.039,.039)
-   var h=1.677+.085*(1.-absf(dz)*2.8)+rng.randf_range(-.039,.044)
-   sprig(centre+Vector3(dx,h,dz),rng.randf_range(.75,1.22))
+   var dx=(i-4.5)*.167+rng.randf_range(-.055,.055)
+   var dz=(j-1.5)*.173+rng.randf_range(-.063,.063)
+   var h=1.685+.093*(1.-absf(dz)*2.8)+rng.randf_range(-.056,.059)
+   sprig(centre+Vector3(dx,h,dz),rng.randf_range(.64,1.32))
+
+# A connected cap replaces isolated polygons around individual stems.
+# The buried skirt follows the inside lip of each measured planter.
+func soil_cover(centre:Vector3):
+ const NX=37
+ const NZ=17
+ var points=PackedVector3Array()
+ var tints=PackedColorArray()
+ for j in NZ:
+  for i in NX:
+   var x=.87*(2.*i/(NX-1)-1.)
+   var z=.397*(2.*j/(NZ-1)-1.)
+   var wave=noise.get_noise_2d((centre.x+x)*3.3,z*3.1)
+   var grit=noise.get_noise_2d((centre.x+x)*16.,z*14.)
+   var margin=minf(.87-absf(x),.397-absf(z))
+   var y=1.667+.030*wave+.015*grit-.078*(1.-smoothstep(.0,.051,margin))
+   var shade=clampf(.78+.14*grit+.18*wave+.14*smoothstep(.15,.38,absf(z)),.52,1.)
+   points.append(centre+Vector3(x,y,z))
+   tints.append(Color(.73,.82,.96)*shade)
+   if i==0 or j==0:continue
+   var k=j*NX+i
+   for idx in [k-NX-1,k-NX,k-1,k-1,k-NX,k]:
+    var point=points[idx]
+    surface.set_color(tints[idx])
+    surface.set_uv(Vector2(.5+point.x*.027,.908+point.z*.016))
+    var sx=noise.get_noise_2d(point.x*5.,point.z*6.)
+    var sz=noise.get_noise_2d(point.x*6.,point.z*7.+5.)
+    surface.set_normal(Vector3(.33*sx,1.,.33*sz).normalized())
+    surface.add_vertex(point)
+
+# Snow is caught on upturned rosettes in patches. Vary the overhang and
+# the broken edges independently, with a darker sheltered underside.
+func frost_cap(p:Vector3,r:float,h:float,phase:float):
+ var tint=Color(.84,.9,.99)*rng.randf_range(.8,1.05)
+ var last=Vector3.ZERO
+ var first=Vector3.ZERO
+ var crown=p+Vector3.UP*h
+ for j in 9:
+  var a=phase+TAU*j/8.
+  var edge=Vector3(cos(a),0.,sin(a))*r*rng.randf_range(.78,1.20)
+  edge.y=rng.randf_range(-.29,.21)*h
+  if j==0:first=edge
+  elif j==8:edge=first
+  if j>0:
+   var direction=Vector3(edge.x+last.x,0.,edge.z+last.z).normalized()
+   var shoulder=p+(edge+last)*.30+Vector3.UP*h*.82
+   var a1=p+last
+   var b1=p+edge
+   var lower=Vector3.DOWN*h*.64
+   surface.set_uv(Vector2(.5,.91))
+   surface.set_color(tint.clamp())
+   for point in [a1,b1,shoulder,shoulder,b1,crown,a1,shoulder,crown]:
+    var lean=.0 if point==crown else (.23 if point==shoulder else .58)
+    surface.set_normal((Vector3.UP+direction*lean).normalized())
+    surface.add_vertex(point)
+   quad(a1,b1,b1+lower,a1+lower,tint*.74,direction+Vector3.UP*.12)
+  last=edge
 
 func sprig(p:Vector3,size:float):
  var phase=rng.randf_range(0.,TAU)
- var green=Color(.058,.123,.064)*rng.randf_range(.55,1.15)
- # Crust on the soil below the leaves, with an irregular exposed margin.
- var centre_snow=Vector3(p.x,1.653+.009*cos(phase),p.z)
- for j in 5:
-  var angle=phase+j*TAU/5.
-  var mid=Vector3(cos(angle),0.,sin(angle))
-  var side=mid.cross(Vector3.UP)
-  var edge=centre_snow+mid*.096
-  var margin=side*.071
-  var recess=Vector3.DOWN*(.018+.009*sin(angle))
-  var tint=Color(.52,.61,.79)*(.87+.09*sin(angle))
-  quad(centre_snow,edge-margin+recess,edge+mid*.019+recess,edge+margin+recess,tint,Vector3.UP+mid*.23)
+ var green=Color(.088,.169,.104)*rng.randf_range(.55,1.15)
  # Low evergreen needles and curled winter rosettes.
  for i in 8:
   var theta=phase+i*2.39996
@@ -409,7 +490,7 @@ func sprig(p:Vector3,size:float):
   if i%3==0:
    var cap=Vector3.UP*.007
    quad(mid-width*.74+cap,tip.lerp(mid,.22)-width*.36+cap,tip+cap,mid+width*.77+cap,Color(.64,.74,.92),Vector3.UP-axis*.67)
- var red=Color(.54,.046,.048).lerp(Color(.91,.18,.17),rng.randf())
+ var red=Color(.63,.064,.073).lerp(Color(.96,.225,.173),rng.randf())
  var centre=p+Vector3.UP*.045
  var stem=Vector3(p.x,1.615,p.z)
  for axis in [Vector3.LEFT,Vector3.FORWARD]:
@@ -427,3 +508,13 @@ func sprig(p:Vector3,size:float):
    var col=red*rng.randf_range(.70,1.24)
    if i%4==0 and ring==0:col=Color(.84,.9,.98)
    quad(centre-Vector3.UP*.025,mid-edge,end,mid+edge,col,Vector3.UP-axis*.46)
+ # Thin caps bridge only some blossoms, leaving dark curled foliage
+ # between them. The second offset lobe catches light at the rim.
+ var cap_seed=rng.state
+ if rng.randf()<.59:
+  var radial=Vector3(cos(phase),0.,sin(phase))
+  var cap=centre+radial*.018+Vector3.UP*.024
+  frost_cap(cap,.052*size,.021*size,phase)
+  if rng.randf()<.41:
+   frost_cap(cap+radial*.043-Vector3.UP*.008,.032*size,.014*size,phase+.36)
+ rng.state=cap_seed

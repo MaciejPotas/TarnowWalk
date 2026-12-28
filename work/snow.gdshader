@@ -220,11 +220,29 @@ void fragment(){
             ALPHA=mix(ALPHA,clamp(.40+cover*.91-.26*slush-.14*pressure,.05,.996)*spread,mask);
         }
         // Diffuse fill from the evening sky, attenuated at contact points.
-        float open_sky=1.-max(shade,.87*contact);
+        // The circular brick tree pit is flush with the sloped square.
+        float roots=length(p-vec2(20.526,-26.48))+.072*chalk+.038*wind;
+        float soil=1.-smoothstep(.76,1.08,roots);
+        float canopy=1.-smoothstep(.54,2.52,roots);
+        ALBEDO*=1.-mask*(.46*soil+.105*canopy);
+        float open_sky=(1.-max(shade,.87*contact))*(1.-.56*soil-.12*canopy);
         EMISSION+=vec3(.135,.142,.156)*clean*mask*dusk_shadow*open_sky;
+        // Partly thawed grit and hollows along the two measured kerbs
+        // on the palace side of the road. Fade out at the crossings.
+        if(q.y>1.92 && q.y<8.93 && q.x> -29. && q.x<20.){
+            float near_kerb=q.y-(2.604+.00365*q.x-.069*max(.0,q.x-14.));
+            float far_kerb=8.198+.00365*q.x-.070*max(.0,q.x-14.)-q.y;
+            float kerb=min(near_kerb,far_kerb)+.097*chalk+.061*wind;
+            float length_mask=smoothstep(-29.,-26.,q.x)*(1.-smoothstep(17.,20.,q.x));
+            float brine=(1.-smoothstep(.0,.32,abs(kerb-.085)))*length_mask;
+            float grit=smoothstep(.04,.31,chalk+.17*wind+.11*mash);
+            ALBEDO*=1.-brine*(.094+.19*grit);
+            ROUGHNESS=mix(ROUGHNESS,.44,brine*(.43+.54*grit));
+            ALPHA*=1.-.22*brine*grit;
+        }
         if(apron){
             float bounce=exp(-1.35*abs(q.y+1.42))*(1.-smoothstep(3.2,5.6,abs(q.x)));
-            EMISSION+=vec3(.24,.114,.042)*bounce*dusk_shadow*(1.-contact)*grain_light;
+            EMISSION+=vec3(.287,.159,.059)*bounce*dusk_shadow*(1.-contact)*grain_light;
         }
         if(dusk_shadow>.001 && mask>.001){
             float spill=display_spill(pavement)*dusk_shadow*mask;
@@ -266,12 +284,12 @@ void fragment(){
             float track_shade=1.-smoothstep(.0,.33,timber);
             float apron_shade=1.-smoothstep(.0,.75,base);
             float under=tail*max(step_shade,max(apron_shade,track_shade));
-            ALBEDO=mix(ALBEDO,vec3(.19,.21,.24)*(1.+crust*.38),under);
+            ALBEDO=mix(ALBEDO,vec3(.31,.33,.365)*(1.+crust*.38),under);
             ROUGHNESS=mix(ROUGHNESS,.76,under);
             SPECULAR*=1.-under;
-            AO=1.-.59*under;
-            AO_LIGHT_AFFECT=.80;
-            EMISSION=mix(EMISSION,vec3(.018,.021,.029)*dusk_shadow,under);
+            AO=1.-.47*under;
+            AO_LIGHT_AFFECT=.64;
+            EMISSION=mix(EMISSION,vec3(.070,.076,.092)*dusk_shadow,under);
             ALPHA=max(ALPHA,.994*under);
         }
         ALPHA*=zone;

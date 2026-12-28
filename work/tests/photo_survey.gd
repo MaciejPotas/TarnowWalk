@@ -17,7 +17,12 @@ const VIEWS=[
  ["14-extra",[32,2.62,-16],[24,3,-19],65],
  ["15-lantern-back",[32.8,2.55,-18.95],[23.4,1.45,-7.5],62],
  ["16-wet-edge",[21.4,1.4,-17.65],[18.1,.81,-15.6],59],
- ["17-walowa-axis",[39,3.08,-30],[46,4.2,-74],67]]
+ ["17-walowa-axis",[39,3.08,-30],[46,4.2,-74],67],
+ ["18-linden",[14.17,2.31,-23.25],[20.54,4.22,-26.47],60],
+ ["19-linden-base",[18.80,2.44,-25.10],[20.52,1.65,-26.49],59],
+ ["20-planter",[24.48,2.77,-20.71],[24.078,1.59,-18.815],62],
+ ["21-hotel",[35.80,3.01,-26.14],[38.8,4.08,-35.80],71],
+ ["22-snowfall",[18.15458,2.61375,-23.43695],[0,0,0],73]]
 func _initialize():call_deferred("run")
 func run():
  var out=OS.get_environment("PHOTO_OUT")
@@ -38,11 +43,19 @@ func run():
  for row in VIEWS:
   if selection.size() and not row[0].left(2) in selection:continue
   cam.global_position=Vector3(row[1][0],row[1][1],row[1][2])
-  if row==VIEWS[0]:cam.global_rotation=a.study.VIEW
+  if row==VIEWS[0] or row[0]=="22-snowfall":cam.global_rotation=a.study.VIEW
   else:cam.look_at(Vector3(row[2][0],row[2][1],row[2][2]))
   cam.fov=row[3]
   cam.reset_physics_interpolation()
   a.update_light(0.,a.study.settings,cam,true)
+  if row[0]=="22-snowfall":
+   a.flakes.global_position=cam.global_position+Vector3.UP*7.
+   a.flakes.use_fixed_seed=true
+   a.flakes.seed=6322
+   a.flakes.preprocess=4.6
+   a.flakes.emitting=true
+   a.flakes.show()
+   a.flakes.restart(true)
   var start=Time.get_ticks_usec()
   var passes=24 if root.use_taa else 3
   for i in passes:await RenderingServer.frame_post_draw
@@ -52,7 +65,7 @@ func run():
    quit(1)
    return
   var rec=a.study.renderer_info(a)
-  rec.merge({"msaa":root.msaa_3d,"id":row[0],"fov":cam.fov,"position":row[1],"rotation_rad":[cam.rotation.x,cam.rotation.y,cam.rotation.z],"settings":a.study.settings,"mean_ms":ms,"draw_calls":Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME),"video_bytes":Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED),"static_bytes":Performance.get_monitor(Performance.MEMORY_STATIC),"actual_size":[frame.get_width(),frame.get_height()]})
+  rec.merge({"snowfall":a.flakes.visible and a.flakes.emitting,"msaa":root.msaa_3d,"id":row[0],"fov":cam.fov,"position":row[1],"rotation_rad":[cam.rotation.x,cam.rotation.y,cam.rotation.z],"settings":a.study.settings,"mean_ms":ms,"draw_calls":Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME),"video_bytes":Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED),"static_bytes":Performance.get_monitor(Performance.MEMORY_STATIC),"actual_size":[frame.get_width(),frame.get_height()]})
   log.store_line(JSON.stringify(rec))
   log.flush()
   print("SURVEY ",row[0]," ",ms," ms ",frame.get_size())

@@ -13,6 +13,8 @@ const BRICK=Color(.239,.222,.202)
 const TEAL=Color(.088,.168,.17)
 var hotel:MeshInstance3D
 var saved:Material
+var old_shell:ArrayMesh
+var open_shell:ArrayMesh
 var masked:StandardMaterial3D
 
 func front(x):
@@ -87,11 +89,43 @@ func signboard(x,y,w,h,src):
   batch.set_uv(coords[i]/Vector2(2048,460))
   batch.add_vertex(HOTEL*positions[i])
 
+# The first four shop windows also sit behind two solid wall triangles.
+# Recess the base of that quad to just inside the cornice. All six indices
+# belong exclusively to these two faces. Preserve the upper UV scale,
+# mesh coordinate frame, other 40 surfaces and separately authored collision.
+func open_bays():
+ old_shell=hotel.mesh
+ var arrays=old_shell.surface_get_arrays(0)
+ var v=arrays[Mesh.ARRAY_VERTEX]
+ var uv=arrays[Mesh.ARRAY_TEX_UV]
+ var ids=arrays[Mesh.ARRAY_INDEX]
+ var local=HOTEL.affine_inverse()*hotel.global_transform
+ for k in [428,429,432]:
+  if k>=v.size() or ids.count(k)!=1:return false
+  var q=local*v[k]
+  var right=k!=429
+  var start=Vector3(-15.32,1.220,.238) if right else Vector3(0.,.863,-.046)
+  if q.distance_to(start)>.03:return false
+  uv[k].y-=(6.989-q.y)*.5
+  q.y=6.989
+  v[k]=local.affine_inverse()*q
+ arrays[Mesh.ARRAY_VERTEX]=v
+ arrays[Mesh.ARRAY_TEX_UV]=uv
+ open_shell=ArrayMesh.new()
+ for i in old_shell.get_surface_count():
+  open_shell.add_surface_from_arrays(old_shell.surface_get_primitive_type(i),arrays if i==0 else old_shell.surface_get_arrays(i))
+  open_shell.surface_set_material(i,old_shell.surface_get_material(i))
+  open_shell.surface_set_name(i,old_shell.surface_get_name(i))
+ return true
+
 func setup(world):
  if detail:return
  hotel=world.get_node("Walowa/Retained hotel wings")
  if hotel.mesh.surface_get_material(20).resource_name!="hotel_ground":
   push_error("Unexpected W1 frontage, preserving original")
+  return
+ if not open_bays():
+  push_error("Unsupported W1 wall topology")
   return
  masked=StandardMaterial3D.new()
  masked.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA
@@ -106,7 +140,7 @@ func setup(world):
  noise.fractal_octaves=5
  var stone=noise.get_seamless_image(256,256)
  var grain=stone.get_data()
- for i in grain.size():grain[i]=188+int(grain[i]*.32)
+ for i in grain.size():grain[i]=190+int(grain[i]*.213)
  stone.set_data(256,256,false,Image.FORMAT_L8,grain)
  stone.convert(Image.FORMAT_RGB8)
  stone.generate_mipmaps()
@@ -128,10 +162,18 @@ func setup(world):
   rect(x-.057,x+.057,1.56,6.835,front(x)+.089,IRON)
   for y in [2.41,4.633,6.627]:
    rect(x-.078,x+.078,y,y+.073,front(x)+.112,TEAL)
+ # The double door has a heavy lower rail, handles and a fanlight.
+ for row in [BAYS[1],BAYS[3]]:
+  var x=(row[0]+row[1])*.5
+  rect(x-.034,x+.034,2.30,5.148,-.178,OAK)
+  rect(row[0],row[1],5.113,5.211,-.157,OAK)
+  rect(row[0],row[1],2.239,2.504,-.152,TEAL)
+  for side in [-.112,.112]:
+   rect(x+side-.017,x+side+.017,3.015,3.472,-.125,BRASS)
  var signs=[[19.62,6.31,2.249,.664,Vector4(1632,54,1861,135)],
             [17.783,5.787,1.189,.859,Vector4(1413,118,1516,194)],
             [11.788,6.443,1.525,.683,Vector4(915,26,1041,92)],
-            [4.966,6.432,1.67,.708,Vector4(124,54,350,120)]]
+            [4.966,6.432,1.67,.708,Vector4(4,54,179,121)]]
  for row in signs:
   tile(-row[0],row[1],row[2]+.075,row[3]+.075,front(row[0]),front(row[0])+.19,.023,TEAL)
  batch.commit(mesh)
@@ -154,7 +196,9 @@ func enable(active:bool):
  var original=hotel.get_surface_override_material(20)
  if active and original!=masked:
   saved=original
+  hotel.mesh=open_shell
   hotel.set_surface_override_material(20,masked)
  elif not active and original==masked:
+  hotel.mesh=old_shell
   hotel.set_surface_override_material(20,saved)
  detail.visible=active

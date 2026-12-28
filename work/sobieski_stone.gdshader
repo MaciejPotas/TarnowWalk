@@ -146,28 +146,36 @@ void fragment(){
             bench=min(bench,length(abs(tram-vec2(-25.031,-1.360))-seats));
             float foot=1.-smoothstep(.032,.19,bench);
             shade=max(shade,max(foot*.93,smoothstep(.04,.57,baked.r)*.63));
-            AO=1.-.69*shade;
-            AO_LIGHT_AFFECT=.84;
+            AO=1.-.49*shade;
+            AO_LIGHT_AFFECT=.62;
             ALBEDO*=(1.+frost*.69)*(1.-.55*ballast)*(1.-.38*baked.r-.15*dusk_shadow*baked.g);
             wet*=1.-max(shade,.86*baked.g);
             EMISSION*=1.-.87*shade;
-            EMISSION+=vec3(.014,.017,.024)*shade*dusk_shadow*(1.-.52*ballast);
+            EMISSION+=vec3(.047,.054,.072)*shade*dusk_shadow*(1.-.26*ballast);
+            float bounce=exp(-2.31*abs(abs(tram.y)-1.18))*(1.-smoothstep(3.2,5.1,abs(tram.x)));
+            EMISSION+=vec3(.116,.059,.019)*bounce*dusk_shadow*(1.-.72*shade);
             // Under-resolved bevels average towards the broad wet face.
             // Keep the grazing sky term below independent of the direct
             // highlights. This avoids duplicate reflections in Compatibility.
             ROUGHNESS=clamp(ROUGHNESS+.17*frost+.076*rake+.09*unresolved+.52*shade,.17,.97);
-            SPECULAR=mix(.065,.19,film)*(1.-shade);
+            SPECULAR=mix(.105,.268,film)*(1.-shade);
             // Cool, low-frequency sky reflection remains in the water
             // between the warmer window and lantern reflections.
             float grazing=1.-clamp(ray.y,0.,1.);
-            float fresnel=.021+.176*pow(grazing,4.);
+            float fresnel=.032+.195*pow(grazing,4.);
             float sky=film*fresnel*(1.-shade)*(1.-baked.r)*(1.-.77*seam);
-            EMISSION+=vec3(.27,.37,.49)*sky*dusk_shadow;
+            EMISSION+=vec3(.325,.383,.489)*sky*dusk_shadow;
+            // Accept diffuse sky and snow bounce across a rough reflection
+            // cone even outside the narrow direct lantern lobes.
+            float broad=(.78+.22*grazing)*(.87+.22*film+.29*frost+.16*level);
+            broad*=(1.-.61*shade)*(1.-.29*seam);
+            vec3 overcast=OUTPUT_IS_SRGB?vec3(.103,.109,.121):vec3(.038,.044,.057);
+            EMISSION+=overcast*broad*dusk_shadow;
         }
         vec3 reflected=visible*wet*(vec3(.72,.39,.166)*shops*twilight+vec3(1.41,.83,.31)*lamps);
         if(relief_pass){
             // Preserve a warm core as the two lantern lobes overlap.
-            reflected*=1./(1.+reflected.r*.49);
+            reflected*=1.14/(1.+reflected.r*.43);
         }
         EMISSION+=reflected;
     }

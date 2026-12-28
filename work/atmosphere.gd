@@ -177,9 +177,9 @@ func snow_material(id):
 func add_lamp(p):
 	var l=OmniLight3D.new();add_child(l);l.position=p;l.light_color=Color("#ffbc7b");l.omni_range=10.;l.omni_attenuation=1.55;l.shadow_enabled=false;l.hide();lamps.append(l)
 func make_snow():
-	flakes=GPUParticles3D.new();add_child(flakes);flakes.emitting=false;flakes.lifetime=4.6;flakes.preprocess=1.8;flakes.amount=3100;flakes.local_coords=false;flakes.visibility_aabb=AABB(Vector3(-20,-20,-20),Vector3(40,40,40))
+	flakes=GPUParticles3D.new();add_child(flakes);flakes.emitting=false;flakes.lifetime=4.6;flakes.preprocess=1.8;flakes.amount=4900;flakes.local_coords=false;flakes.visibility_aabb=AABB(Vector3(-20,-20,-20),Vector3(40,40,40))
 	var proc=ParticleProcessMaterial.new();proc.emission_shape=ParticleProcessMaterial.EMISSION_SHAPE_BOX;proc.emission_box_extents=Vector3(12,.4,12);proc.direction=Vector3(.14,-1,.06);proc.spread=13;proc.initial_velocity_min=1.9;proc.initial_velocity_max=2.9;proc.gravity=Vector3(.12,-.58,.05);proc.scale_min=.22;proc.scale_max=1.05;flakes.process_material=proc
-	var quad=QuadMesh.new();quad.size=Vector2(.062,.062)
+	var quad=QuadMesh.new();quad.size=Vector2(.074,.074)
 	flake_mat.shader=preload("res://citylife/flakes.gdshader");flake_mat.set_shader_parameter("shelter",preload("res://citylife/assets/shelter.png"));quad.material=flake_mat;flakes.draw_pass_1=quad;flakes.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 func seasonal(v):
 	if quick_dusk:v=study.twilight(v)
@@ -228,7 +228,7 @@ func seasonal(v):
 		festive.visible=v.christmas==1
 		for m in garlands:m.visible=festive.visible and FESTIVE_RULES.data.public.garlands
 	var snowing=snow and v.weather>=2
-	flakes.amount_ratio=([.16,.54,1.][v.quality])*(.5 if v.weather==2 else 1.)
+	flakes.amount_ratio=([.16,.54,1.][v.quality])*(.81 if v.weather==2 else 1.)
 	flakes.emitting=snowing;flakes.visible=snowing
 	window_mat.set_shader_parameter("density",v.window_pct*.01)
 	for room in window_nodes:room.visible=v.interiors==1
