@@ -92,3 +92,11 @@ Zrzuty pochodzą z Viewport. Na potrzeby szybszej rejestracji nieruchomych kamer
 W 64m średnia po sprostowaniu oceny architektury wynosi 77,80, minimum 68, podobieństwo 81. W 50 i 51 śnieg pokrywa płytki, potwierdzają to 59 i 60. Na 50 pozostała ostra ukośna krawędź cienia, na 56 i 57 pasy przy granicy kamieni. W 01 poprawka nie zmieniła kolorów ani światła. Porównanie kadrów 01, 13, 22, 44, 49, 50, 51 w 64l oraz 64m z progiem zmiany >2 jednostek w co najmniej jednym kanale dało 0, 80, 0, 0, 648, 3494 i 4322 zmienionych pikseli.
 
 Sprostowanie do oceny 64l. Na [zbliżeniu](https://s.inyourpocket.com/img/background/5650-800x1024.jpg) piony rur oddzielają oba ostatnie okna Targowej od dekoracji pałacu. [Pełna elewacja](https://www.hotelgaltarnow.pl/images/cafe-tramwaj.jpg) i [druga perspektywa](https://mir-s3-cdn-cf.behance.net/project_modules/max_1200/198caf27742283.5636a015e23f6.png) potwierdzają kolejność od lewej. Trójkąt, łuk, trójkąt, łuk, trójkąt, gzyms prosty. Zachować formę skrajnego gzymsu.
+
+## WIP64n | 28.12.2026
+
+[Raport C](AUDIT-64n.md). FAIL, 78,13/100, minimum 69, podobieństwo 83. 70 widoków i 57 próbek ruchu, w tym 10 nowych kamer bez odpowiednika w poprzedniej wersji.
+
+W ujęciu 01 mediany RGB nieba po lewej zmieniły się z 107/124/163 w M do 113/127/163 przy 115/128/161 we wzorcu. Śnieg z 118/135/173 przez próbę 121/140/176 do 110/130/166 przy celu 111/130/165. Mediany Y′ w trzech oknach wagonu z 43,6/64,8/54,6 przez 52,2/69,1/64,4 do 55,4/62,0/62,4 przy 56/60/64. W prawej szybie p95 wynosi jednak 135 przy 114. Okno pałacu 91,9 przy 105, bruk 74,4 przy 85. Te próbki opisują miejscową jasność, nie są miarą realizmu.
+
+Zmalały skoki luminancji w 50, 56 i 57. Widoczne pogorszenia w 30 i 03. Testy po trasach nie mierzą stabilności czasowej Forward+ ani pracy obu GPU.

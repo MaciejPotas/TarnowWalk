@@ -104,3 +104,10 @@ W 64l wprowadzono ciągły lokal za pięcioma oknami przy Targowej 1, zmieniono 
 Targowa 1. Przekroje trójkątów na powierzchni 1 chodnika wskazują wysokość y = 0,82965 + 0,024543 x - 0,017695 z w lokalnych osiach elewacji z dodatnim z do wnętrza. Błąd dopasowania w próbkach poniżej 0,08 mm. W pierwszej próbie pozostał odsłonięty wąski pas po wyższej stronie. Druga próba prowadzi pokrywę do lica ramy. Wejście ma osobne cofnięcie. Nie zmieniano kolizji.
 
 Sprawdzono 53 ujęcia i 3 trasy po 19 próbek. Po ustaleniu nowych kamer wykonano również siedem prób na tym samym PCK, używając zewnętrznego skryptu rozszerzonego o widoki 54-60. Rejestracja i ustawienia jak w 64k i 64l. Na 50 przecięcie promieni z chodnikiem dla granicy jasności daje x od 5,495 do 5,507 m w układzie tramwaju. Zbiega się z końcem obszaru oceniania cienia, a nie z granicą nowej maski.
+
+## WIP64n | 28.12.2026
+
+- Śnieg. Generator wypieka na 4,8 m mapę 512 × 512 z wysokością skorupy, dwiema składowymi nachylenia i przesłanianiem z 8 kierunków i 4 promieni. Dwie różnie zorientowane skale z mipmapami. Kontrola roztopów w koleinach, styków przy ławkach i końca cienia pałacu nad Targową. Korekta barwy nieba nad horyzontem.
+- Wagon. Do wspólnej geometrii trafiły rolety, klosze, naczynia, patery, butelki i wazony. Skorygowano lokalne oświetlenie porcelany i odbicia w tylnej szybie.
+- Targowa 1. Profilowanie sześciu nadokienników, wsporników i wnęk. Detale zależą od rozmiaru w pikselach. Po kontroli widoku 54 obniżono szczyt o 82 mm. Ostatnie okno zachowuje płaskie zwieńczenie.
+- Poprawiono test zestawu map. Kontroluje nazwy pięciu pól i ich mipmapy. [1043/1043](TEST-64n.json), [niezależna ocena](AUDIT-64n.md) negatywna. Dalsza praca na ujęciach 61-70.

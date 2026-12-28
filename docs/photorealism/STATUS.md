@@ -1,5 +1,13 @@
 # IN PROGRESS
 
+## WIP64n
+
+[Kod 4ef1df99](https://github.com/MaciejPotas/TarnowWalk/commit/4ef1df993a7135400012698e13b4143e4d69408b). SHA-256 PCK `b2054f252313fd7a7c65e86041d68361b7b01340c6293603959f95bc2c5abfd0`. [Kontrole w 23 skryptach (1043)](TEST-64n.json). [Widoki (60)](VIEWS-64n.jsonl), [pomiary obrazu](METRICS-64n.json), [tramwaj](MOTION-64n.jsonl), [schody](HOTEL-64n.jsonl) i [Batorego](SIDE-64n.jsonl). Na każdej trasie 19 próbek, we wszystkich gracz na podłożu. [Ocena C](AUDIT-64n.md) FAIL, średnia 78,13, minimum 69, podobieństwo 83. Linux, Godot 4.8, Compatibility, llvmpipe. Brak testu Windows, Intel Arc, RTX 500 Ada i sprzętowego Forward+.
+
+[Dodatkowe kamery 61-70](EXTRA-64n.jsonl) zostały dołączone skryptem zewnętrznym przy tym samym PCK. [Bez F8](BENCH-64n.json) i [z F8](BENCH-64n-F8.json) w 960 × 540 po 4 klatkach rozgrzewki, 12 odstępów, bez zapisu PNG. Mediana 2067,47 i 1920,59 ms, p95 2410,86 i 2262,49 ms. Zmiana bias mipmap z 0 do +0,45, TAA wyłączone w obu próbach. Renderowanie programowe, krótkie przebiegi i zmienne obciążenie nie pozwalają ocenić wydajności kart ani wpływu F8 na czas klatki na laptopie.
+
+TarnowWalk-6.5.3-WIP64n-Photo01-Windows-x64.zip, 288277795 B, SHA-256 `fd433e6ad14d0bff05e7ef843eb589f8bb956a2b6f0a4f007b6b299443a4fa8e`. CRC archiwum poprawne. Rozpakowane EXE i PCK identyczne bajtowo z odpowiednimi plikami przed kompresją. EXE Godot 4.7.2 bez próby uruchomienia na Windows.
+
 ## WIP64m
 
 [Kod a83d6e1f](https://github.com/MaciejPotas/TarnowWalk/commit/a83d6e1f088f406d7628a92c46eb4df89c9edc18). SHA-256 PCK `114fafd362b5848000f08a5572369b9e03623b2634126578e860a8878efd8c4a`. [Kontrole w 23 skryptach (1025)](TEST-64m.json). [Widoki (53)](VIEWS-64m.jsonl) i [siedem dodatkowych](EXTRA-64m.jsonl), [pomiary obrazu](METRICS-64m.json), [tramwaj](MOTION-64m.jsonl), [schody](HOTEL-64m.jsonl) i [Batorego](SIDE-64m.jsonl). Na każdej trasie 19 próbek, we wszystkich gracz na podłożu. [Ocena C](AUDIT-64m.md) FAIL, średnia 77,80, minimum 68, podobieństwo 81. Linux, Godot 4.8, Compatibility, llvmpipe. Brak testu Windows, Intel Arc, RTX 500 Ada i sprzętowego Forward+.

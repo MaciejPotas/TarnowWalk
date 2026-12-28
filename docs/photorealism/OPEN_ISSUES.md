@@ -1,3 +1,11 @@
+# Po WIP64n
+
+- P1. 61-67, 07 i 27. Rozmyta płaskorzeźba, jasne kliny w spoinach i przerwa na dole łuku. Trzy podobne wnętrza bez przekonujących cieni. Sprawdzić model i przesunięcie perspektywy w ujęciach skośnych, porównać 01.
+- P1. 30. Regularne punkty na śniegu stały się wyraźniejsze. 12 i 36. Pozostały trójkątne końce pasów. 68-70 i trasa hotelowa. Zbadać styk stopni i podłoża, spoiny i zacienienie pod poręczami.
+- P1. 03 i spacer 140-170. Butelki i półka zasłaniają ekspres. Ograniczyć skrajne światła prawej szyby bez utraty jasności środka.
+- P1. 53, 54 i dalsze ulice. Nieczytelne bryły w oknie i zbyt mały odstęp nad naczółkiem. Sprawdzić fasady za głównym placem także pod kątem.
+- Otwarte pozostają testy sprzętowe i oba niezależne odbiory.
+
 # Po WIP64m
 
 - P1. Skraj cienia przy sklepie w 50 przy x = 590-660, y = 455-497. Sprawdzić tłumienie za narożnikiem pałacu oraz styk z parterem w 49-51, 59 i 60.
