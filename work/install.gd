@@ -6,6 +6,7 @@ static func apply(world:Node):
  var folder=Node3D.new()
  folder.name="K63"
  world.add_child(folder)
+ preload("res://k63/backdrop.gd").apply(world,folder)
  preload("res://k63/portals.gd").apply(world,folder)
  var plan=JSON.parse_string(FileAccess.get_file_as_string("res://k63/layout.json"))
  var data=FileAccess.open("res://k63/layout.bin",FileAccess.READ)

@@ -38,3 +38,9 @@ Testy WIP63i wykonano w Godot 4.8 bez GPU. Łącznie 171 sprawdzeń w test.sh or
 Zmienione siatki zachowują szkielet i wagi postaci. Zmieniono linię ramion, talię i łydki, położenie dodatków oraz kształt maski i narożników samochodów. Korekta obręczy i wypełnienia nadkoli uwzględnia położenie osi.
 
 F8 włącza próbny profil stabilności obrazu. W Forward+ włącza TAA, na pozostałych ścieżkach wybiera FXAA. Zwiększenie parametru texture_mipmap_bias może zmiękczyć drobne tekstury. Drugie naciśnięcie przywraca poprzedni stan. Porównuj w ruchu na tej samej trasie, w tej samej rozdzielczości, przy stałej porze dnia. Sprawdź też smużenie za autami. F6 nadal odpowiada za profil fotograficzny.
+
+## WIP63k - zabudowa w tle
+
+Dziesięć ścian budynków tła otrzymało podziały okien, obramowania, parapety i gzymsy. Położenie pochodzi z siatki miasta. Układ okien i kolory są przybliżone. Modele nie zmieniają kolizji ani wejść.
+
+W Godot 4.8 bez GPU przeszło 194 sprawdzeń, w tym 17 profilu zdjęciowego, 45 zimy i modeli, 120 na trasie i 12 na schodach. Widoki kontrolne z siatek sceny umożliwiają ocenę kształtów. Weryfikacja migotania, wyglądu materiałów i płynności wymaga uruchomienia gry z GPU.

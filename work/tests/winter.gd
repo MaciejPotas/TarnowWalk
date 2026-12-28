@@ -13,6 +13,10 @@ func run():
  c.settings.change("time",3)
  c.apply(true)
  for i in 110:await physics_frame
+ var walls=current_scene.find_children("TW_Facade_*","MeshInstance3D",true,false)
+ check(walls.size()==10,"ten backdrop elevations")
+ for wall in walls:
+  check(wall.mesh.get_surface_count()==1 and wall.mesh.get_faces().size()>150 and wall.global_transform.basis.determinant()>.99,wall.name)
  var a=c.environment
  var vp=a.get_viewport()
  var start_filter=[vp.texture_mipmap_bias,vp.use_taa,vp.screen_space_aa]
