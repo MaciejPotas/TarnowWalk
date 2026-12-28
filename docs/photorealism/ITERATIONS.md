@@ -60,3 +60,9 @@ Porównanie śladów butów w trybie Compatibility. Rozstęp percentyli 95 i 5 j
 - Na Targowej 14 trójkątów warstwy asfaltu leżało 24 mm powyżej kamienia. Dodano ten sam materiał śniegu i koleiny, skorygowano przejście przy krawędzi mapy światła i położenie maski śniegu przy narożniku.
 
 C w pierwszych 10 ujęciach 64g potwierdził cztery odsłonięte okna i szyld w 36, cofnięte wejście i zniknięcie klina asfaltu. W 36 i 37 pozostały cienkie linie w poprzek śniegu, w 37 zbyt ostry koniec bruku. W 12 i 37 boczna ściana ma wciąż inne proporcje niż na fotografii. Na 19 próbkach dojścia do banku nadal widać kanciaste wyposażenie przedsionka. Brak końcowej oceny wizualnej tej rewizji.
+
+## WIP64h
+
+Wysoka część pierzei Katedralnej ma siedem okien i kominowe zakończenia. Rozmiar otworów i układ za narożnikiem są przybliżone. W 36 i 37 kontrolować linię styku śniegu z płytami i proporcje okien poniżej. Obrzeża mają osobny materiał z pasmem śniegu prowadzonym po konturze kamieni. Przebudowano światłocień chmur. Na tablicy kawiarni po obu stronach są napisy i filiżanka. To dekoracja, nie zapis bieżącej oferty. Po pierwszym sprawdzeniu 38 i 39 usunięto wiersz schowany za stopniem. W 39 kwiaty nadal częściowo przesłaniają dół napisu. Zarejestrowano te same nowe kamery na pakiecie 64g, korzystając ze skryptu 64h.
+
+Wstępny przegląd C potwierdza czytelność tablicy i ujawnia powtarzalność śniegu na kwiatach, płaską granicę bruku przy ławkach, jasną stolarkę i zbyt przejrzysty wagon. Weryfikacja ruchu na 64g w 1920 x 1080 nie wykazała przyczyny zgłoszonego migotania.

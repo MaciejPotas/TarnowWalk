@@ -1,3 +1,10 @@
+# WIP64h po odrzuceniu 64g
+
+- P1. 05, 14 i 22. Prześwity przez obie szyby wagonu. Sprawdzić ruch odbicia względem ramy, zachować widoczność lamp.
+- P1. 12, 36, 37. Śnieg przy ławkach ma geometryczny koniec, przy kamienicy zbyt wyraźną linię. Efes ma w środku typowe półki zamiast sali. Sprawdzić rolety, stoliki i cegłę z [galerii lokalu](https://efestarnow.pl/?strona=galeria).
+- P1. 24, 28 i 29. Wejście do Tatrzańskiej, dach i dekoracja wnętrza. Zweryfikować drzwi i prześwit od strony placu.
+- P2. 20, 25 i 39. Zbyt równe czapy śniegu na kwiatach. Ocenić po zmianie profilu płatków.
+
 # WIP64g w kontroli po odrzuceniu 64f
 
 - P1. W przejściu bez opadów, klatki 120-170, nakrapiana krawędź przy Katedralnej. Sprawdzić bliźniacze ujęcia w 1920 x 1080. Oddzielić aliasing od nałożonych powierzchni.

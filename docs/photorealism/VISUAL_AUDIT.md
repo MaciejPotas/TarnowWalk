@@ -56,3 +56,7 @@ P0 oznacza problem krytyczny, P1 istotny. Przyczyny to hipotezy postawione na po
 | P1, 01-02, 11, niebo i krawędzie | Smugi chmur zbiegają się promieniście. Na cienkich detalach ostre schodki. | Projekcja nieba i rozdzielczość próbki, potencjalny brak wygładzania. | Zróżnicowana struktura chmur, barwa bliżej horyzontu, stabilne kontury. Powtórzyć 01 w 960 × 540 oraz wyższej rozdzielczości i nagrać obrót o 180° z aktywnym opadem. |
 
 Przy kolejnej ocenie zachować 14 pozycji i ustawień. Dodać przejście wzdłuż szyn oraz widok z niskiego punktu po drugiej stronie wagonu. Sprawdzić, czy ograniczenie czerwieni nie wygasza wnętrz wagonu, czy mniejszy kontrast śniegu nie usuwa czytelności śladów i czy zniknięcie trójkątów pod podwoziem utrzymuje się poza kadrem 14.
+
+## [WIP64g](AUDIT-64g.md)
+
+C odrzucił wersję po 37 kadrach i obu spacerach. 1109/1500. Najniższa ocena 63, podobieństwo 80. W próbkach HD bez opadów na Katedralnej widać drobne ramy pod ostrym kątem. Nie ma rozstrzygnięcia co powoduje przeskoki na laptopie.

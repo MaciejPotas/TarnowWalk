@@ -1,8 +1,12 @@
 # IN PROGRESS
 
+## WIP64h
+
+[Kod gry 71be9212](https://github.com/MaciejPotas/TarnowWalk/commit/71be92121a6dad2a678ddc6055fdfacac30f87de). SHA-256 pakietu 0f120f3f74299c6f159e1c2db53ff0cb24387eb1707eab732d80ebcee4fd00dd. [971 kontroli w 20 skryptach](TEST-64h.json), Godot 4.8, Linux. [10 ujęć kontrolnych](FIRST-64h.jsonl). Na [trasie tramwajowej](MOTION-64h.jsonl) i [przy banku](HOTEL-64h.jsonl) kamera zgodna z 64g, 2 x 19 próbek, kontakt z podłożem zachowany. Trwa ocena C. Brak testu na Windows i docelowych GPU. Ostatnie archiwum Windows to 64g.
+
 ## WIP64g
 
-Kandydat [1af5ec7b](https://github.com/MaciejPotas/TarnowWalk/commit/1af5ec7b6a84ebb2ac74ef85d0035d831d9ecff8), SHA-256 pakietu 07ccb57cf501887cfc3f6934e947b2aab75a8a05589314069079650c8052c960. Trwa ocena wizualna. Przeszło [945 kontroli w 19 skryptach](TEST-64g.json). Na [trasie po schodach do banku](HOTEL-64g.jsonl) odnotowano kontakt z podłożem we wszystkich 19 próbkach. W 07 na PCK 64g mediana koloru kamienia ponownie wynosi RGB 127/112/119. sobieski_walk obejmuje 87 kontroli, katedralna_entry 31, plac_roads 11. Testy na Linuksie. Brak wyniku na Windows, Intel Arc i RTX 500 Ada. Zapisano [spacer w stronę wagonu](MOTION-64g.jsonl) i [10 widoków](FIRST-64g.jsonl). W 19 próbkach podejścia do wagonu pozycja i obrót kamery są zgodne z 64f.
+Kandydat [1af5ec7b](https://github.com/MaciejPotas/TarnowWalk/commit/1af5ec7b6a84ebb2ac74ef85d0035d831d9ecff8), SHA-256 pakietu 07ccb57cf501887cfc3f6934e947b2aab75a8a05589314069079650c8052c960. [Ocena C](AUDIT-64g.md) FAIL, średnia 73,93, minimum 63, podobieństwo 80. [37 widoków](VIEWS-64g.jsonl) i [6 próbek HD bez opadu](MOTION-64g-HD.jsonl) z identycznym położeniem i obrotem jak w spacerze 960 x 540. Przeszło [945 kontroli w 19 skryptach](TEST-64g.json). Na [trasie po schodach do banku](HOTEL-64g.jsonl) odnotowano kontakt z podłożem we wszystkich 19 próbkach. W 07 na PCK 64g mediana koloru kamienia ponownie wynosi RGB 127/112/119. sobieski_walk obejmuje 87 kontroli, katedralna_entry 31, plac_roads 11. Testy na Linuksie. Brak wyniku na Windows, Intel Arc i RTX 500 Ada. Zapisano [spacer w stronę wagonu](MOTION-64g.jsonl) i [10 widoków](FIRST-64g.jsonl). W 19 próbkach podejścia do wagonu pozycja i obrót kamery są zgodne z 64f.
 
 Archiwum TarnowWalk-6.5.3-WIP64g-Photo01-Windows-x64.zip ma 293014352 bajtów, SHA-256 02273976d501d938156d85f05e2a4390e2fd59c65da665585a3fd10e8c4194ab. Zweryfikowano CRC, sumy plików i zgodność rozpakowanego EXE oraz PCK z wejściem. Test działania na Linux Xorg, Compatibility, llvmpipe. Oryginalny Windows EXE z wersji bazowej, bez testu uruchomienia na Windows.
 
