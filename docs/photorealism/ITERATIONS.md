@@ -66,3 +66,9 @@ C w pierwszych 10 ujęciach 64g potwierdził cztery odsłonięte okna i szyld w 
 Wysoka część pierzei Katedralnej ma siedem okien i kominowe zakończenia. Rozmiar otworów i układ za narożnikiem są przybliżone. W 36 i 37 kontrolować linię styku śniegu z płytami i proporcje okien poniżej. Obrzeża mają osobny materiał z pasmem śniegu prowadzonym po konturze kamieni. Przebudowano światłocień chmur. Na tablicy kawiarni po obu stronach są napisy i filiżanka. To dekoracja, nie zapis bieżącej oferty. Po pierwszym sprawdzeniu 38 i 39 usunięto wiersz schowany za stopniem. W 39 kwiaty nadal częściowo przesłaniają dół napisu. Zarejestrowano te same nowe kamery na pakiecie 64g, korzystając ze skryptu 64h.
 
 Wstępny przegląd C potwierdza czytelność tablicy i ujawnia powtarzalność śniegu na kwiatach, płaską granicę bruku przy ławkach, jasną stolarkę i zbyt przejrzysty wagon. Weryfikacja ruchu na 64g w 1920 x 1080 nie wykazała przyczyny zgłoszonego migotania.
+
+## WIP64i
+
+Na podstawie zdjęć od placu i [od Batorego](https://www.flickr.com/photos/sieczu/15358195579/) powstały dwa wejścia Tatrzańskiej, dach z dachówkami, okap, cokół, jaśniejsze słupki i zamknięcie lewej połaci. Zachowano wszystkie przęsła i oryginalną geometrię przeszkleń. Na zdjęciach weranda wydaje się krótsza, szczegółowe wymiary drzwi są przybliżone. Wnętrza to rekonstrukcja wirtualna z dwunastoma stolikami z nakryciami i sześcioma roślinami. Rośliny w skrzynkach przed tramwajem mają inny profil śniegu na płatkach. W widokach 40-42 kontrolować oba wejścia i połączenie z elewacją.
+
+W trakcie równoległych testów system przerwał dwa procesy graficzne. Wznowiono brakujące ujęcia 34-35 z 64h oraz 25, 28, 29, 39-42 z 64i przy niezmienionych pakietach i tych samych ustawieniach. Do porównań czasu klatki nie używać równoległych pomiarów. Sterownik llvmpipe ostrzega o niedostępnym V-Sync i wygładzaniu ekranowym w Compatibility. Przegląd ramek testowych w 64i nie wyjaśnia objawów z laptopa.

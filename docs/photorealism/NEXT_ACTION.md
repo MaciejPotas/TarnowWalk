@@ -1,6 +1,6 @@
 # Następna czynność
 
-Dokończyć ocenę C dla 39 ujęć WIP64h i obu tras. W 64i sprawdzić donice w 20, 25 i 39 oraz Tatrzańską z dwóch dodatkowych pozycji od strony wejścia. Oddzielnie zbadać prześwit i odbicia w wagonie. Uruchomić Stabilnosc-Sobieski.bat i Forward+ na obu GPU, gdy będą dostępne.
+Dokończyć ocenę C dla 42 kamer i obu tras WIP64i. Przetestować zmianę świateł na szybach wagonu oraz nowe ramy na Targowej przy obu stanach F9. Sprawdzić ciągłość listwy i słupka w 41-42, pełne boczne drzwi z chodnikiem, cień latarni 21 oraz obszar pod okapem werandy. Nadal wymagane pomiary z obu kart i test Windows.
 
 Z katalogu repozytorium po zbudowaniu PCK uruchom ze środowiskiem graficznym
 

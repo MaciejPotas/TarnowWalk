@@ -1,8 +1,14 @@
 # IN PROGRESS
 
+## WIP64i
+
+[Kod gry 177f497c](https://github.com/MaciejPotas/TarnowWalk/commit/177f497cc2065d7ab077e115d55a55003c438a21). SHA-256 pakietu 2c44830a8a8427d10332b261f8f16e1e4e28bb29efc1160d141fcd05403a7136. [991 kontroli w 21 skryptach](TEST-64i.json), Godot 4.8, Linux. [11 ujęć kontrolnych](FIRST-64i.jsonl) zestawiono z 64h, w tym [trzy nowe kamery](EXTRA-64h.jsonl) powtórzone na starszym pakiecie. Trwa pełna ocena C. Brak testu na Windows i kartach docelowych.
+
+Archiwum TarnowWalk-6.5.3-WIP64i-Photo01-Windows-x64.zip ma 292956935 bajtów, SHA-256 350ee07250977841b80f5d15ab8e016359d8d0b127194e07352fe1619c2a4edd. CRC oraz zgodność rozpakowanego EXE i PCK z wejściem sprawdzone. Windows EXE z wersji bazowej. Test gry z tego pakietu PCK na Linuksie w Godot 4.8, Xorg, Compatibility, llvmpipe. Bez wniosków o FPS na laptopie.
+
 ## WIP64h
 
-[Kod gry 71be9212](https://github.com/MaciejPotas/TarnowWalk/commit/71be92121a6dad2a678ddc6055fdfacac30f87de). SHA-256 pakietu 0f120f3f74299c6f159e1c2db53ff0cb24387eb1707eab732d80ebcee4fd00dd. [971 kontroli w 20 skryptach](TEST-64h.json), Godot 4.8, Linux. [10 ujęć kontrolnych](FIRST-64h.jsonl). Na [trasie tramwajowej](MOTION-64h.jsonl) i [przy banku](HOTEL-64h.jsonl) kamera zgodna z 64g, 2 x 19 próbek, kontakt z podłożem zachowany. Trwa ocena C. Brak testu na Windows i docelowych GPU. Ostatnie archiwum Windows to 64g.
+[Kod gry 71be9212](https://github.com/MaciejPotas/TarnowWalk/commit/71be92121a6dad2a678ddc6055fdfacac30f87de). SHA-256 pakietu 0f120f3f74299c6f159e1c2db53ff0cb24387eb1707eab732d80ebcee4fd00dd. [971 kontroli w 20 skryptach](TEST-64h.json), Godot 4.8, Linux. [10 ujęć kontrolnych](FIRST-64h.jsonl). Na [trasie tramwajowej](MOTION-64h.jsonl) i [przy banku](HOTEL-64h.jsonl) kamera zgodna z 64g, 2 x 19 próbek, kontakt z podłożem zachowany. [Ocena C](AUDIT-64h.md) FAIL, średnia 74,40, minimum 65, podobieństwo 82. [39 widoków](VIEWS-64h.jsonl). Brak testu na Windows i docelowych GPU. Dla 64h udostępniono wyłącznie porównanie obrazów.
 
 ## WIP64g
 

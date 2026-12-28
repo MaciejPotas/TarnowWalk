@@ -1,3 +1,11 @@
+# WIP64i po odrzuceniu 64h
+
+- P1. 41 i 42. Biała listwa na dwóch wysokościach nad bocznym wejściem, jasny słupek przecina nową ramę. Wykonać ujęcie drzwi od Batorego aż do progu.
+- P1. 01, 05, 14 i 22. Wysoka jasność i prześwit przez wagon pozostają. Zbadać lokalne odbicia i światła, zmierzyć wycinki z audytu H.
+- P1. 13. Wnęki i kolor stolarki w kamienicy Targowa 1 na [zdjęciu Hotel Gal](https://www.hotelgaltarnow.pl/images/cafe-tramwaj.jpg) są inne niż w modelu. Różnicy między zdjęciem dziennym a renderem o zmierzchu nie traktować jako pomiaru jasności tynku.
+- P1. 21. Kontakt podstawy latarni z podłożem. W 40-42 cień pod okapem przy cokole i drzwiach.
+- P2. 29. Słabo widoczne połączenie górnych liści ze środkiem rośliny.
+
 # WIP64h po odrzuceniu 64g
 
 - P1. 05, 14 i 22. Prześwity przez obie szyby wagonu. Sprawdzić ruch odbicia względem ramy, zachować widoczność lamp.

@@ -60,3 +60,7 @@ Przy kolejnej ocenie zachować 14 pozycji i ustawień. Dodać przejście wzdłu�
 ## [WIP64g](AUDIT-64g.md)
 
 C odrzucił wersję po 37 kadrach i obu spacerach. 1109/1500. Najniższa ocena 63, podobieństwo 80. W próbkach HD bez opadów na Katedralnej widać drobne ramy pod ostrym kątem. Nie ma rozstrzygnięcia co powoduje przeskoki na laptopie.
+
+## [WIP64h](AUDIT-64h.md)
+
+C odrzucił wersję po 39 kadrach i obu spacerach. 1116/1500. Minimum 65, podobieństwo 82. W trzech sąsiednich wycinkach szyb wagonu mediana jasności wynosi 93, 116 i 102, we wzorcu 56, 60 i 64. Na bruku 74 wobec 85. Oceniać zmiany lokalnie bez globalnej korekcji ekspozycji.
