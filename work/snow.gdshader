@@ -26,15 +26,21 @@ void fragment(){
     vec2 p=wp.xz;
     float broad=drift(p*.49+drift(p*.22)*1.6);
     float ridge=drift(p*vec2(4.1,1.3)+broad);
-    float frost=drift(p*25.);
+    // Attenuate detail below one screen pixel before taking height derivatives.
+    float pixel=max(length(dFdx(p)),length(dFdy(p)));
+    float frost=mix(drift(p*25.),.5,smoothstep(.009,.042,pixel));
+    ridge=mix(ridge,.5,smoothstep(.058,.30,pixel));
     float patch=.44*broad+.32*ridge+.24*frost;
     float opacity=smoothstep(.03,.70,patch+.37*cover)*smoothstep(.40,.87,wn.y);
     float near_detail=1.-smoothstep(4.,24.,length(wp-CAMERA_POSITION_WORLD));
+    float crust=(drift(p*7.8+ridge)-.5)*(1.-smoothstep(.026,.13,pixel));
+    float relief=.55*broad+.29*ridge+.09*frost+.15*crust;
     vec3 n=normalize(cross(dFdx(wp),dFdy(wp)));
-    vec3 grad=dFdx(patch)*cross(dFdy(wp),n)+dFdy(patch)*cross(n,dFdx(wp));
-    NORMAL=normalize(NORMAL-(mat3(VIEW_MATRIX)*grad)*near_detail*.004/max(.000001,length(cross(dFdx(wp),dFdy(wp)))));
-    ALBEDO=mix(vec3(.42,.49,.59),vec3(.92,.93,.95),patch);
-    ROUGHNESS=.96-.29*frost;
+    vec3 grad=dFdx(relief)*cross(dFdy(wp),n)+dFdy(relief)*cross(n,dFdx(wp));
+    NORMAL=normalize(NORMAL-(mat3(VIEW_MATRIX)*grad)*near_detail*.015/max(.000001,length(cross(dFdx(wp),dFdy(wp)))));
+    ALBEDO=mix(vec3(.39,.46,.58),vec3(.94,.955,.98),clamp(patch+.12*crust,.0,1.));
+    ROUGHNESS=.92-.24*frost;
+    SPECULAR=.28+.13*frost;
     ALPHA=opacity*min(.98,cover*1.12);
     vec3 local=wp-print_center;
     vec2 uv=local.xz/print_span+vec2(.5);

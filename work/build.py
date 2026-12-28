@@ -8,12 +8,12 @@ def build(src,out):
  b,e,items=read_index(src)
  old=items.copy()
  del items['citylife/atmosphere.gd.remap']
- new={'citylife/atmosphere.gd':(ROOT/'atmosphere.gd').read_bytes(),'override.cfg':b'[application]\nconfig/version="6.5.3-WIP63l-Photo01"\n'}
- for key in ["snow","flakes","interior","carpaint"]:new["citylife/"+key+".gdshader"]=(ROOT/(key+".gdshader")).read_bytes()
+ new={'citylife/atmosphere.gd':(ROOT/'atmosphere.gd').read_bytes(),'override.cfg':b'[application]\nconfig/version="6.5.3-WIP63m-Photo01"\n'}
+ for key in ["snow","flakes","interior","carpaint","mist","residential","wet"]:new["citylife/"+key+".gdshader"]=(ROOT/(key+".gdshader")).read_bytes()
  new["k63/street.gd"]=(ROOT/"street.gd").read_bytes()
  new["k63/model_detail.gd"]=(ROOT/"model_detail.gd").read_bytes()
  new["k63/tracks.gd"]=(ROOT/"tracks.gd").read_bytes()
- for key in ['install.gd','clip.gd','recorder.gd','backdrop.gd','portals.gd','windows.gd','layout.bin','layout.json','signs.dat']:new['k63/'+key]=(ROOT/key).read_bytes()
+ for key in ['install.gd','clip.gd','lamplight.gd','recorder.gd','backdrop.gd','portals.gd','windows.gd','layout.bin','layout.json','signs.dat']:new['k63/'+key]=(ROOT/key).read_bytes()
  with open(src,'rb') as f,open(out,'wb') as g:
   copy_bytes(f,g,e)
   for k,v in new.items():items[k]=write_resource(g,b,v)

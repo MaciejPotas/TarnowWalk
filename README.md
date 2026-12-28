@@ -52,3 +52,13 @@ F7 rozpoczyna i kończy zapis samego obrazu gry. Film AVI (MJPEG) trafia do fold
 Plik ma 24 klatki na sekundę. Odczyt ekranu może obniżyć wydajność. Kompresja JPEG przebiega w osobnym wątku. Przy opóźnieniach rejestrator powtarza klatki, żeby zachować tempo. Nie rejestruje pulpitu, mikrofonu ani dźwięku gry. Nie wysyła plików. F9 i F12 pozostają dostępne do zrzutów.
 
 Test zapisu wykonaj poleceniem `bash run.sh recording`. Test tworzy dwusekundowy plik w katalogu danych użytkownika lub we wskazanym istniejącym folderze CLIP_TEST_DIR. Używa obrazu testowego generowanego w pamięci.
+
+## WIP63m - zimowy wieczór
+
+Włącz zimę, noc, opady i wnętrza. Przy Krakowskiej obejrzyj klosze latarni, mokrą jezdnię i oświetlenie witryn. F6 przełącza profil fotograficzny. F8 pozwala ocenić stabilność krawędzi. Do porównania nagraj krótki spacer wzdłuż tej samej elewacji, raz przy wyłączonym F8 i raz przy włączonym.
+
+- Poświata zależy od pogody, pory dnia i odległości od 51 kloszy. Światła architektoniczne kościoła są pominięte.
+- W nocy zmienia się kolor nieba, mgły i oświetlenia wnętrz. Dziesięć elewacji w tle korzysta z ustawienia gęstości oświetlonych okien.
+- Dziewięć siatek asfaltu na Krakowskiej ma zmienną szorstkość i mikrorzeźbę przy opadach. Po zmianie na suchą pogodę wracają materiały bazowe.
+- Płatki reagują na światła, zachowują zmienną skalę i miękną blisko kamery. Drobne ziarno pokrywy śnieżnej wygasa wraz ze wzrostem powierzchni zajmowanej przez piksel.
+- W Godot 4.8 na Linuksie bez GPU przeszły 223 sprawdzenia (17 profilu, 13 rejestratora, 61 zimy i modeli, 120 trasy, 12 schodów). Dekodowanie AVI zweryfikowano przez FFmpeg. Przechwycenie klatki z karty, wygląd shaderów, jakość obrazu w ruchu i wydajność wymagają oceny w grze na Windows.

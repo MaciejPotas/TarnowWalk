@@ -1,12 +1,31 @@
 shader_type spatial;
-render_mode unshaded,cull_disabled,depth_draw_never;
+render_mode cull_disabled,depth_draw_never,shadows_disabled;
 uniform sampler2D shelter : filter_nearest,repeat_disable;
 uniform float darkness=0.;
+uniform bool photographic=true;
 varying vec3 wp;
-void vertex(){MODELVIEW_MATRIX=VIEW_MATRIX*mat4(vec4(INV_VIEW_MATRIX[0].xyz,0.),vec4(INV_VIEW_MATRIX[1].xyz,0.),vec4(INV_VIEW_MATRIX[2].xyz,0.),MODEL_MATRIX[3]);wp=(MODEL_MATRIX*vec4(VERTEX,1.)).xyz;}
+varying float soft;
+void vertex(){
+    // Retain the per-particle size when turning the quad toward the camera.
+    vec3 center=MODEL_MATRIX[3].xyz;
+    float dist=length(center-CAMERA_POSITION_WORLD);
+    soft=1.-smoothstep(.24,2.4,dist);
+    float size=photographic?length(MODEL_MATRIX[0].xyz)*(1.+1.8*soft):1.;
+    MODELVIEW_MATRIX=VIEW_MATRIX*mat4(vec4(INV_VIEW_MATRIX[0].xyz*size,0.),vec4(INV_VIEW_MATRIX[1].xyz*size,0.),vec4(INV_VIEW_MATRIX[2].xyz,0.),MODEL_MATRIX[3]);
+    MODELVIEW_NORMAL_MATRIX=mat3(1.);
+    wp=center;
+}
 void fragment(){
     float h=texture(shelter,(wp.xz+vec2(180.,250.))/vec2(512.,384.)).r*80.-10.;
     if(wp.x> -179. && h>wp.y+.32)discard;
-    float dist=length(wp-CAMERA_POSITION_WORLD);ALPHA=(1.-smoothstep(.035,.5,length(UV-vec2(.5))))*smoothstep(.25,1.2,dist)*(1.-smoothstep(11.,19.,dist))*.72;
-    ALBEDO=mix(vec3(.8,.85,.9),vec3(.52,.55,.64),darkness);
+    float dist=length(wp-CAMERA_POSITION_WORLD);
+    vec2 p=UV-.5;
+    p.x+=p.y*.15;
+    p.y*=photographic?.76:1.;
+    float fade=smoothstep(.22,1.,dist)*(1.-smoothstep(10.,17.,dist));
+    float alpha=(1.-smoothstep(.02,.46,length(p)))*fade;
+    if(alpha<.004)discard;
+    ALPHA=alpha*(photographic?.87-.62*soft:.72);
+    ALBEDO=photographic?vec3(.86,.91,1.):vec3(0.);
+    EMISSION=photographic?mix(vec3(.29,.32,.38),vec3(.115,.12,.145),darkness):mix(vec3(.8,.85,.9),vec3(.52,.55,.64),darkness);
 }

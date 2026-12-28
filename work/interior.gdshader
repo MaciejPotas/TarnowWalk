@@ -198,7 +198,12 @@ void fragment(){
             smoothstep(-0.15,0.62,reflected.y));
         float haze_band = exp(-abs(reflected.y-0.18)*5.0);
         sky_glass = exterior + vec3(0.24,0.25,0.25)*haze_band;
-        room *= mix(0.94,1.0,darkness);
+        // Warm light behind the glazing, modulated by each room's occupancy.
+        float warm=fract(seed*17.53);
+        vec3 tungsten=mix(vec3(1.,.51,.19),vec3(1.,.83,.56),warm);
+        float falloff=1.-.34*smoothstep(.35,2.4,abs(surface.z));
+        room *= mix(.94,1.,darkness);
+        room += tungsten*occ*darkness*falloff*(.11+.42*fract(seed*41.7))*form;
     }
     ALBEDO=mix(room,sky_glass*mix(1.,.16,darkness),fresnel)*mix(vec3(1.),COLOR.rgb,step(.5,UV2.y));
 }

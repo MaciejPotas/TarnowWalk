@@ -18,7 +18,11 @@ const GLASS=[Color("405364"),Color("56636a"),Color("36434a"),Color("796857"),Col
 static func quad(st,a,b,c,d,color):
  st.set_color(color)
  st.set_normal((c-a).cross(b-a).normalized())
- for v in [a,b,c,a,c,d]:st.add_vertex(v)
+ var points=[a,b,c,d]
+ var coords=[Vector2.DOWN,Vector2.ZERO,Vector2.RIGHT,Vector2.ONE]
+ for j in [0,1,2,0,2,3]:
+  st.set_uv(coords[j])
+  st.add_vertex(points[j])
 
 static func panel(st,x,y,w,h,z,color,depth=0.0):
  var a=Vector3(x-w*.5,y-h*.5,z)
@@ -50,6 +54,7 @@ static func apply(_world,folder):
   var frame=[Color("b8ad96"),Color("795644"),Color("eee3cb")][style]
   var st=SurfaceTool.new()
   st.begin(Mesh.PRIMITIVE_TRIANGLES)
+  st.set_uv2(Vector2.ZERO)
   panel(st,w*.5,.59,w,1.18,.06,stone.darkened(.39),.072)
   panel(st,w*.5,h-.36,w,.38,.07,stone.darkened(.18),.08)
   panel(st,w*.5,h-.11,w,.2,.29,stone,.31)
@@ -64,7 +69,10 @@ static func apply(_world,folder):
     panel(st,x,y,width+.32,height+.29,.064,stone,.075)
     panel(st,x,y,width+.12,height+.12,.09,Color("3c3836"))
     panel(st,x,y,width,height,.115,frame)
+    var seed=1+posmod(59*id+29*i+37*floor_id+11*i*floor_id,97)
+    st.set_uv2(Vector2(1,seed/98.))
     panel(st,x,y,width-.16,height-.16,.14,shade)
+    st.set_uv2(Vector2.ZERO)
     panel(st,x,y,.077,height-.12,.164,frame)
     panel(st,x,y+height*.19,width-.12,.075,.18,frame)
     panel(st,x,y-height*.5-.13,width+.5,.14,.26,stone,.28)

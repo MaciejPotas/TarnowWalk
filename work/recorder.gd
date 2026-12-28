@@ -35,10 +35,19 @@ func notice(msg):
  set_process(true)
  print(msg)
 
+func output_dir():
+ return OS.get_executable_path().get_base_dir()
+
+func resolution():
+ return Vector2i(get_viewport().get_texture().get_size())
+
+func read_frame():
+ return get_viewport().get_texture().get_image()
+
 func start():
  var stem="TarnowWalk_"+Time.get_datetime_string_from_system().replace(":","-")
- var size=Vector2i(get_viewport().get_texture().get_size())
- fallback=not clip.begin(OS.get_executable_path().get_base_dir(),stem,size)
+ var size=resolution()
+ fallback=not clip.begin(output_dir(),stem,size)
  if fallback and not clip.begin(OS.get_user_data_dir(),stem,size):
   notice("Błąd zapisu nagrania. Sprawdź uprawnienia i wolne miejsce.")
   return
@@ -77,7 +86,7 @@ func capture():
  if not collect() or slot>=Clip.LIMIT:
   stop()
   return
- var image=get_viewport().get_texture().get_image()
+ var image=read_frame()
  if image==null or image.is_empty() or worker.start(Clip.encode.bind(image,clip.pixels))!=OK:
   stop("Przerwano przechwytywanie. ")
   return

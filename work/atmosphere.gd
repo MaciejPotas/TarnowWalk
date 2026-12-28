@@ -15,6 +15,11 @@ var coating=ShaderMaterial.new()
 var exposed=ShaderMaterial.new()
 var absent=ShaderMaterial.new()
 var lamps=[]
+var lamp_mist=preload("res://k63/lamplight.gd").new()
+var residential=ShaderMaterial.new()
+var wet_road=ShaderMaterial.new()
+var road_surfaces=[]
+var background=[]
 var festive
 var litter
 var flakes
@@ -80,6 +85,10 @@ func setup(root):
 	env.sky.radiance_size=Sky.RADIANCE_SIZE_64
 	sky=env.sky.sky_material;daylight_dir=sun.rotation
 	photo.prepare(env,sun,sky)
+	residential.shader=preload("res://citylife/residential.gdshader")
+	wet_road.shader=preload("res://citylife/wet.gdshader")
+	for wall in root.get_parent().get_node("K63").find_children("TW_Facade_*","MeshInstance3D",true,false):
+		background.append([wall,wall.material_override])
 	var shader=Shader.new();shader.code="shader_type spatial; render_mode unshaded, shadows_disabled; void fragment(){discard;}"
 	absent.shader=shader
 	coating.shader=COVER;coating.set_shader_parameter("shelter",preload("res://citylife/assets/shelter.png"))
@@ -95,6 +104,8 @@ func setup(root):
 			var id=m.resource_name.to_lower()
 			if i==0 and id=="bark" and mesh.name.begins_with("Linden"):street.crown(mesh)
 			photo.register(mesh,i,m,id)
+			if id=="asphalt" and mesh.name.begins_with("asphalt650_"):
+				road_surfaces.append([mesh,i])
 			if id.begins_with("foliage") or id=="leaf":leaf_surfaces.append([mesh,i,m])
 			if snow_material(id):snow_surfaces.append([mesh,i,m])
 	photo.refresh_materials()
@@ -118,9 +129,11 @@ func setup(root):
 		if m.name.begins_with("holiday"):garlands.append(m)
 	for q in preload("res://world/krakowska.json").data.lights:add_lamp(Vector3(q[0],q[1],q[2]))
 	litter=load("res://citylife/assets/litter.glb").instantiate();add_child(litter);preload("res://citylife/pigment.gd").apply(litter);litter.hide()
+	var singles=lamps.size()
 	for q in preload("res://citylife/map.json").data.lamps:
 		var p=Vector3(q[0],0,-q[1]);p.y=city.floor_at(p,p.x*.0146-p.z*.0265,3.8)+3.83
 		if p.is_finite():add_lamp(p)
+	lamp_mist.build(self,lamps,lamps.size(),singles)
 	# Warm architectural wash at the outer walls. Locations are artistic lighting decisions.
 	for p in [Vector3(224,0,-78),Vector3(251,0,-84),Vector3(206,0,-103),Vector3(277,0,-94)]:
 		p.y=city.floor_at(p,8.,5.)+2.8
@@ -134,11 +147,18 @@ func snow_material(id):
 func add_lamp(p):
 	var l=OmniLight3D.new();add_child(l);l.position=p;l.light_color=Color("#ffbc7b");l.omni_range=10.;l.omni_attenuation=1.55;l.shadow_enabled=false;l.hide();lamps.append(l)
 func make_snow():
-	flakes=GPUParticles3D.new();add_child(flakes);flakes.emitting=false;flakes.lifetime=4.6;flakes.preprocess=1.8;flakes.amount=1650;flakes.local_coords=false;flakes.visibility_aabb=AABB(Vector3(-20,-20,-20),Vector3(40,40,40))
+	flakes=GPUParticles3D.new();add_child(flakes);flakes.emitting=false;flakes.lifetime=4.6;flakes.preprocess=1.8;flakes.amount=3100;flakes.local_coords=false;flakes.visibility_aabb=AABB(Vector3(-20,-20,-20),Vector3(40,40,40))
 	var proc=ParticleProcessMaterial.new();proc.emission_shape=ParticleProcessMaterial.EMISSION_SHAPE_BOX;proc.emission_box_extents=Vector3(12,.4,12);proc.direction=Vector3(.14,-1,.06);proc.spread=13;proc.initial_velocity_min=1.9;proc.initial_velocity_max=2.9;proc.gravity=Vector3(.12,-.58,.05);proc.scale_min=.22;proc.scale_max=1.05;flakes.process_material=proc
 	var quad=QuadMesh.new();quad.size=Vector2(.062,.062)
 	flake_mat.shader=preload("res://citylife/flakes.gdshader");flake_mat.set_shader_parameter("shelter",preload("res://citylife/assets/shelter.png"));quad.material=flake_mat;flakes.draw_pass_1=quad;flakes.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 func seasonal(v):
+	for row in background:row[0].material_override=residential if photo.enabled and v.interiors==1 else row[1]
+	for rec in road_surfaces:
+		if photo.enabled and v.weather>=2:rec[0].set_surface_override_material(rec[1],wet_road)
+		elif rec[0].get_surface_override_material(rec[1])==wet_road:rec[0].set_surface_override_material(rec[1],null)
+	wet_road.set_shader_parameter("water",1. if v.weather==3 else .79)
+	residential.set_shader_parameter("occupancy",clampf(v.window_pct*.01,0.,1.))
+	flake_mat.set_shader_parameter("photographic",photo.enabled)
 	if last_season!=v.season:
 		last_season=v.season;litter.visible=v.season==1
 		for rec in leaf_surfaces:
@@ -169,7 +189,7 @@ func seasonal(v):
 		festive.visible=v.christmas==1
 		for m in garlands:m.visible=festive.visible and FESTIVE_RULES.data.public.garlands
 	var snowing=snow and v.weather>=2
-	flakes.amount_ratio=([.28,.56,1.][v.quality])*(.5 if v.weather==2 else 1.)
+	flakes.amount_ratio=([.16,.54,1.][v.quality])*(.5 if v.weather==2 else 1.)
 	flakes.emitting=snowing;flakes.visible=snowing
 	window_mat.set_shader_parameter("density",v.window_pct*.01)
 	for room in window_nodes:room.visible=v.interiors==1
@@ -209,15 +229,23 @@ func update_light(dt,v,cam,immediate=false):
 			env.ambient_light_color=env.ambient_light_color.lerp(Color("#c5d5e5"),.21*(1.-dark))
 			env.ambient_light_energy=lerpf(.403,.175,dark)
 			env.fog_density*=lerpf(.72,.93,dark)
-			env.glow_intensity=.22+.24*dark
+			var snow_night=cold*dark*cloudy
+			sky.sky_horizon_color=horizon.lerp(Color("#725c58"),snow_night*.64)
+			sky.ground_horizon_color=sky.sky_horizon_color
+			sky.sky_top_color=sky.sky_top_color.lerp(top.lerp(Color("#413943"),.75),snow_night*t)
+			env.fog_light_color=sky.sky_horizon_color
+			env.ambient_light_color=env.ambient_light_color.lerp(Color("#ab9ea1"),snow_night*.38)
+			env.glow_intensity=.22+.32*dark
 			env.glow_hdr_threshold=1.16-.24*dark
 			env.adjustment_saturation=.985
 	window_mat.set_shader_parameter("darkness",dark);window_mat.set_shader_parameter("schedule",elapsed*.005)
 	flake_mat.set_shader_parameter("darkness",dark)
+	residential.set_shader_parameter("night",smoothstep(.1,.94,dark))
 	if cam:flakes.global_position=cam.global_position+Vector3.UP*7.
 	slow-=dt
 	if slow<=0 or immediate:
 		slow=.25
+		lamp_mist.refresh(photo.enabled,dark,v.weather)
 		for l in lamps:
 			l.visible=dark>.001
 			l.light_energy=(1.68 if l.position.distance_to(Vector3(-630,-10,340))<43. else 3.12)*smoothstep(0.,1.,dark)
