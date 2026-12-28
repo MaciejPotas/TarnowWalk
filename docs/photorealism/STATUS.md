@@ -1,5 +1,13 @@
 # IN PROGRESS
 
+## WIP64g
+
+Kandydat [1af5ec7b](https://github.com/MaciejPotas/TarnowWalk/commit/1af5ec7b6a84ebb2ac74ef85d0035d831d9ecff8), SHA-256 pakietu 07ccb57cf501887cfc3f6934e947b2aab75a8a05589314069079650c8052c960. Trwa kontrola techniczna i wizualna. Pierwsze dziesięć skryptów przeszło bez błędów. Na [trasie po schodach do banku](HOTEL-64g.jsonl) odnotowano kontakt z podłożem we wszystkich 19 próbkach. W 07 na PCK 64g mediana koloru kamienia ponownie wynosi RGB 127/112/119. sobieski_walk obejmuje 87 kontroli, katedralna_entry 31, plac_roads 11. Testy na Linuksie. Brak wyniku na Windows, Intel Arc i RTX 500 Ada. Ostatnie udostępnione archiwum Windows to 64f.
+
+W [eksperymencie na PCK 64f bez płatków](MOTION-64f-CLEAR.jsonl) porównano 19 par z identycznym położeniem, obrotem, kątem widzenia i dystansem. C potwierdził obecność drobnych punktów na krawędzi fasady niezależnie od opadu. Skrypt testowy z 64g uruchomiono zewnętrznie na 64f.
+
+## WIP64f
+
 WIP64f e3d1e65cf4702250f8e49f6c048309e37764a0c5. PCK afe9a14c53a93baf9a34b2bb79c68afd78fe468e3c02a9dd5530c82cdc536718. [894 kontrole w 17 skryptach](TEST-64f.json), z uwzględnieniem powtórki poniżej. Pierwszy test sobieski_walk zakładał trzy powierzchnie hotelu mimo dodanej osobnej tablicy. Powtórzono na tym samym pakiecie z kontrolą czterech powierzchni, rodzaju materiału, mipmap, liczby trójkątów szyldu i pozostałych napisów. 78 sprawdzeń sobieski_walk przeszło. W [pierwszych 11 ujęciach](FIRST-64f.jsonl) porównano wersję 64e i 64f z tych samych kamer, w tym [dwie dodatkowe pozycje](EXTRA-64e.jsonl) uruchomione z zewnętrznego skryptu na PCK 64e. Zarejestrowano [komplet 37 widoków](VIEWS-64f.jsonl). [Ocena C](AUDIT-64f.md) po [przejściu do tramwaju](MOTION-64f.jsonl) i [wejściu po schodach](HOTEL-64f.jsonl). FAIL 72,53, minimum 63, podobieństwo 79. Obie trasy po 19 próbek, bez pomiaru płynności.
 
 Archiwum TarnowWalk-6.5.3-WIP64f-Photo01-Windows-x64.zip ma 293004376 bajtów, SHA-256 90df63926d10df34f9fa2518b1d6e33b1f0c72724f4faaf59b5725f09e078ee7. Sprawdzono CRC i tożsamość rozpakowanego PCK i EXE z plikami wejściowymi. Test sceny na Linux Xorg w Godot 4.8, OpenGL llvmpipe. Działanie EXE na Windows, Forward+, Intel Arc i RTX 500 Ada pozostaje niezweryfikowane.

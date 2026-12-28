@@ -1,6 +1,6 @@
 # Następna czynność
 
-Kontynuować po odrzuceniu 64f przez C. Wydzielić witrynę E2C1 z geometrii pałacu, sprawdzić wpływ na światło 07. W 14 promień przez piksel (782,497) trafia w powierzchnię 2 obiektu Tram apron and square paving, wapienną listwę pod wagonem. W próbie z innym materiałem szyny kolor tego piksela nie zmienił się. Sprawdzić osobny cień listwy. Poprawić wejście i proporcje okien Katedralnej 4 z 36 oraz 37 na podstawie zdjęcia Hotel Gal. Ujęcie 14, sprawdzić materiał główki szyny na powierzchni 0 tramwaju i odbicie pałacu. Sprawdzić ślady butów 01, 08 i 22 oraz ciągłość cokołu 27. Zmienić powtarzalną falę śniegu na dachu tramwaju, obejrzeć 03, 04 i 05. Na obu GPU wykonać Stabilnosc-Sobieski.bat. Do trasy przy wagonie dodać przejście do banku przez Hotel-Sobieski.bat lub z parametrami -- --sobieski-high --hotel-walk w photo_walk.gd.
+Na WIP64g dokończyć 19 testów i ocenę C dla 37 widoków i obu spacerów. Przejrzeć 36 i 37 pod kątem widoczności całego szyldu i czterech okien. W 11, 12 i 36 skontrolować granice śniegu. Powtórzyć pomiar ciepłego światła w 07 i sprawdzić cień podwozia w 14. Wykonać 120-170 trasy przy wagonie bez opadów w 1920 x 1080 z opcją --no-flakes, sprawdzić aliasing fasady z tożsamych pozycji. Następnie osobno przebudować wejście i dach werandy w 24 i 28. Na obu GPU wykonać Stabilnosc-Sobieski.bat i sprawdzić sprzętowy Forward+.
 
 Z katalogu repozytorium po zbudowaniu PCK uruchom ze środowiskiem graficznym
 
