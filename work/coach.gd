@@ -37,6 +37,9 @@ var detail:MeshInstance3D
 var surfaces=[]
 var trims:ShaderMaterial
 var shades:ShaderMaterial
+var cafe_before:Mesh
+var cafe_after:ArrayMesh
+var porcelain:ShaderMaterial
 var cafe:MeshInstance3D
 var enabled=false
 var last=-1.
@@ -68,6 +71,7 @@ func setup(world,square_view=null):
  border.set_shader_parameter("limestone",limestone.albedo_texture)
  border.set_shader_parameter("base_roughness",limestone.roughness)
  cafe=world.get_node_or_null("K63/TW_Cafe_Tables")
+ porcelain=finish(12)
  shades=finish(6)
  trims=finish(5)
  var glazing=ShaderMaterial.new()
@@ -99,6 +103,8 @@ func setup(world,square_view=null):
  arrange_square(world)
  lantern()
  ceiling()
+ blind()
+ service()
  # Preserve the index contract of the seasonal roof, glazing and paint
  # passes. Keep the original rail profile, roof meshes and trolley bow.
  rebuilt=ArrayMesh.new()
@@ -174,7 +180,9 @@ func enable(active:bool):
  if barriers.shape!=shape:barriers.shape=shape
  detail.visible=active
  snow.visible=active and tram.get_active_material(6).next_pass!=null
- if is_instance_valid(cafe):cafe.set_surface_override_material(1,shades if active else null)
+ if is_instance_valid(cafe):
+  var service_target=cafe_after if active else cafe_before
+  if cafe.mesh!=service_target:cafe.mesh=service_target
  var target=rebuilt if active else imported
  if tram.mesh!=target:
   var overrides=[]
@@ -197,6 +205,7 @@ func light(blue,dark):
  if menu:menu.get_active_material(0).set_shader_parameter("lamps",energy)
  trims.set_shader_parameter("evening",energy)
  shades.set_shader_parameter("evening",energy)
+ porcelain.set_shader_parameter("evening",energy)
  for e in surfaces:e[2].set_shader_parameter("evening",energy)
 
 # Every wall uses local X along its sill, +Z out to the street.
@@ -645,7 +654,7 @@ func ceiling():
     p=q
  for x in [-2.49,-.83,.83,2.49]:
   bar(x,3.978,0,.038,.057,1.021,WOOD,7)
-  disc(Vector3(x,3.419,0),.172,.028,LIGHT)
+  disc(Vector3(x,3.422,0),.154,.019,LIGHT)
   disc(Vector3(x,3.458,0),.18,.020,GOLD)
   disc(Vector3(x,3.561,0),.064,.024,BRONZE)
   # Join each existing pendant stem (top at 3.894) to its ceiling rose.
@@ -654,7 +663,7 @@ func ceiling():
   disc(Vector3(x,3.926,0),.057,.017,GOLD)
   diffuser(x)
  for p in [Vector2(-2.127,-.702),Vector2(.812,-.702),Vector2(4.157,-.644)]:
-  disc(Vector3(p.x,2.835,p.y),.132,.014,LIGHT)
+  disc(Vector3(p.x,2.835,p.y),.119,.014,LIGHT)
   disc(Vector3(p.x,2.974,p.y),.073,.012,GOLD)
   disc(Vector3(p.x,2.731,p.y),.092,.024,GOLD)
 
@@ -666,13 +675,13 @@ func diffuser(x):
  var origin=Vector3(x,3.416,0.)
  shell.set_color(LIGHT)
  shell.set_normal(Vector3.DOWN)
- shell.add_vertex(origin+Vector3.DOWN*.069)
+ shell.add_vertex(origin+Vector3.DOWN*.085)
  for row in range(1,6):
   var a=row*PI*.1
   for k in 18:
    var r=Vector3(cos(k*TAU/18.),0.,sin(k*TAU/18.))
-   shell.set_normal((r*sin(a)*.069+Vector3.DOWN*cos(a)*.136).normalized())
-   shell.add_vertex(origin+r*sin(a)*.136+Vector3.DOWN*cos(a)*.069)
+   shell.set_normal((r*sin(a)*.085+Vector3.DOWN*cos(a)*.144).normalized())
+   shell.add_vertex(origin+r*sin(a)*.144+Vector3.DOWN*cos(a)*.085)
   var base=start+1+(row-1)*18
   for k in 18:
    var p=base+k
@@ -682,6 +691,147 @@ func diffuser(x):
    else:
     for j in [p-18,q,p,p-18,q-18,q]:shell.add_index(j)
  counts[TRIM]+=91
+
+# The original tables are owned by the winter profile. Add the serving
+# pieces to a copy of that batch, so they disappear with their supports
+# and the comparison profile keeps the complete original mesh.
+const TABLES=14
+const CHINA=Color(.99,.88,.68,.81)
+const SILVER=Color(.80,.76,.69,.66)
+const HONEY=Color(.87,.51,.22,.46)
+const CHOCOLATE=Color(.39,.14,.08,.46)
+const TOP=2.716
+
+func service():
+ if not is_instance_valid(cafe):return
+ cafe_before=cafe.mesh
+ cafe_after=ArrayMesh.new()
+ var batch=SurfaceTool.new()
+ batch.begin(Mesh.PRIMITIVE_TRIANGLES)
+ builders[TABLES]=batch
+ counts[TABLES]=0
+ # Turned dessert stands at opposite ends, clear of the cups and vases.
+ for centre in [Vector3(1.69,TOP,-.698),Vector3(-1.35,TOP,.435)]:
+  disc(centre+Vector3.UP*.009,.068,.018,SILVER,0.,12,TABLES)
+  disc(centre+Vector3.UP*.143,.007,.268,GOLD,0.,8,TABLES)
+  disc(centre+Vector3.UP*.279,.017,.024,GOLD,0.,8,TABLES)
+  for j in 2:
+   var y=.075+j*.117
+   var r=.106-j*.024
+   disc(centre+Vector3.UP*y,r,.012,CHINA,0.,18,TABLES)
+   disc(centre+Vector3.UP*(y+.007),r+.002,.004,GOLD,0.,18,TABLES)
+   for i in 4-j:
+    var angle=j*1.35+i*TAU/(4-j)
+    var p=centre+Vector3(cos(angle)*r*.58,y+.009,sin(angle)*r*.58)
+    var h=.037+.014*sin(angle*1.7)
+    disc(p+Vector3.UP*h*.5,.033,h,HONEY if i%2 else CHOCOLATE,0.,9,TABLES)
+    disc(p+Vector3.UP*(h+.004),.032,.009,CHINA,0.,9,TABLES)
+    disc(p+Vector3.UP*(h+.013),.011,.011,Color(.89,.124,.08,.46),0.,7,TABLES)
+ # Porcelain pot, turned foot, lid and two-piece handle.
+ for p in [Vector3(-.109,TOP,-.616),Vector3(1.819,TOP,.455)]:
+  disc(p+Vector3.UP*.008,.061,.016,GOLD,0.,12,TABLES)
+  var body=SphereMesh.new()
+  body.radius=.083
+  body.height=.158
+  body.radial_segments=14
+  body.rings=6
+  append(body,p+Vector3.UP*.087,CHINA,Basis.IDENTITY,TABLES)
+  disc(p+Vector3.UP*.149,.063,.012,GOLD,0.,14,TABLES)
+  disc(p+Vector3.UP*.159,.055,.011,CHINA,0.,14,TABLES)
+  disc(p+Vector3.UP*.175,.016,.026,GOLD,0.,10,TABLES)
+  beam(p+Vector3(.048,.061,0.),p+Vector3(.114,.145,0.),.021,CHINA,TABLES)
+  beam(p+Vector3(.112,.144,0.),p+Vector3(.136,.161,0.),.016,CHINA,TABLES)
+  var handle=TorusMesh.new()
+  handle.inner_radius=.028
+  handle.outer_radius=.042
+  handle.rings=12
+  handle.ring_segments=6
+  append(handle,p+Vector3(-.09,.098,0.),CHINA,Basis(Vector3.RIGHT,PI*.5),TABLES)
+ # Extra bottles on the service counter, with cream paper labels.
+ for i in 3:
+  var h=.234+.041*sin(i*3.86)
+  var p=Vector3(-4.243+i*.114,TOP,-.573)
+  var dye=[Color(.18,.37,.27,.68),Color(.61,.26,.075,.68),Color(.43,.076,.085,.68)][i]
+  disc(p+Vector3.UP*(h*.5),.041,h,dye,0.,12,TABLES)
+  disc(p+Vector3.UP*(h*.52),.042,.082,CHINA,0.,12,TABLES)
+  disc(p+Vector3.UP*(h+.037),.018,.086,dye,0.,10,TABLES)
+  disc(p+Vector3.UP*(h+.085),.02,.026,GOLD,0.,10,TABLES)
+ var old=cafe_before.surface_get_arrays(0)
+ var fresh=batch.commit_to_arrays()
+ var added:PackedInt32Array=fresh[Mesh.ARRAY_INDEX]
+ var base=old[Mesh.ARRAY_VERTEX].size()
+ for i in added.size():added[i]+=base
+ for index in [Mesh.ARRAY_VERTEX,Mesh.ARRAY_NORMAL,Mesh.ARRAY_COLOR]:
+  old[index].append_array(fresh[index])
+ old[Mesh.ARRAY_INDEX].append_array(added)
+ # Tangents are auto-expanded by the renderer for the original mesh.
+ # Regenerate them for the new vertex count when uploading the batch.
+ old[Mesh.ARRAY_TANGENT]=null
+ cafe_after.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,old)
+ cafe_after.surface_set_material(0,porcelain)
+ cafe_after.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,shade_mesh())
+ cafe_after.surface_set_material(1,shades)
+
+# Curved fabric on the original turned bases. Ring normals follow the
+# radius as it rolls under the piping. The fine fold is averaged by the
+# fragment material once its angular pitch falls below a screen pixel.
+func shade_mesh():
+ var cloth=SurfaceTool.new()
+ cloth.begin(Mesh.PRIMITIVE_TRIANGLES)
+ var section=[Vector2(.123,.122),Vector2(.134,.126),Vector2(.131,.137),
+  Vector2(.116,.155),Vector2(.095,.191),Vector2(.082,.226),
+  Vector2(.076,.257),Vector2(.071,.267)]
+ var count=0
+ for lamp in [Vector2(-2.127,-.702),Vector2(.812,-.702),Vector2(4.157,-.644)]:
+  var centre=Vector3(lamp.x,TOP,lamp.y)
+  for j in section.size():
+   var ring=section[j]
+   var dr=section[mini(j+1,section.size()-1)]-section[maxi(j-1,0)]
+   for k in 40:
+    var radial=Vector3(cos(k*TAU/40.),0.,sin(k*TAU/40.))
+    var rib=k%2==0
+    var radius=ring.x+(.002 if rib else -.002)
+    cloth.set_normal((radial*dr.y-Vector3.UP*dr.x).normalized())
+    cloth.set_color(Color(1. if rib else 0.,float(j)/7.,0.))
+    cloth.add_vertex(centre+radial*radius+Vector3.UP*ring.y)
+    if j>0:
+     var a=count+k
+     var b=count+(k+1)%40
+     for index in [a-40,b-40,b,a-40,b,a]:cloth.add_index(index)
+   count+=40
+ return cloth.commit_to_arrays()
+
+# Roller blinds sit behind the heads of the two wide windows. The
+# millwork faces inwards, like the fluted piers of the saloon.
+func blind():
+ for s in SIDES:
+  var z=.921*s
+  for x in [-1.365,1.365]:
+   var y=3.588 if x*s>0. else 3.613
+   beam(Vector3(x-1.071,y,z),Vector3(x+1.071,y,z),.034,Color(.83,.667,.43,.89))
+   for side in SIDES:
+    var xx=x+1.061*side
+    bar(xx,y+.042,z,.025,.129,.072,BRONZE)
+    disc(Vector3(xx,y,z+s*.038),.014,.012,GOLD,PI*.5,8)
+   var end=x+signf(x)*.998
+   beam(Vector3(end,y,z),Vector3(end,3.407,z),.0042,GOLD)
+   disc(Vector3(end,3.394,z),.011,.031,BRONZE,0.,8)
+  for i in 9:
+   bar((i-4)*.03,3.186,.963*s,.014,.924,.021,Color(.29,.084,.029,.88))
+  for y in [2.767,3.196,3.616]:
+   bar(0.,y,.951*s,.274,.012,.017,BRONZE)
+  # Counter end has a slim overhead cup rail and a turned brass guard.
+  if s<0.:bar(-4.408,3.379,0.,.162,.026,1.003,WOOD,7)
+  else:bar(-4.323,3.381,0.,.012,.024,1.002,GOLD)
+  beam(Vector3(-4.381,3.39,.462*s),Vector3(-4.381,3.737,.462*s),.009,GOLD)
+  beam(Vector3(-4.325,3.391,.462*s),Vector3(-4.325,3.446,.462*s),.009,BRONZE)
+ beam(Vector3(-4.325,3.442,-.462),Vector3(-4.325,3.442,.462),.008,GOLD)
+ for k in 6:
+  var at=Vector3(-4.407,3.393,-.343+k*.137)
+  for j in (2 if k%3==0 else 1):
+   var base=at+Vector3.UP*(j*.06)
+   disc(base+Vector3.UP*.035,.045,.07,Color(.95,.816,.65,.89),0.,12)
+   disc(base+Vector3.UP*.068,.046,.006,GOLD,0.,12)
 
 # Join each pair of successive snow profiles. A common inward offset
 # along each rounded corner keeps the lip continuous across all eight

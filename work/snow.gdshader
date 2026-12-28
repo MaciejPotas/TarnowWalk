@@ -17,6 +17,7 @@ varying vec3 wn;
 uniform bool relief_pass=false;
 uniform sampler2D visibility_map : filter_linear_mipmap_anisotropic,repeat_disable,hint_default_black;
 uniform sampler2D micro_map : filter_linear_mipmap_anisotropic,repeat_enable;
+uniform sampler2D powder_map : filter_linear_mipmap_anisotropic,repeat_enable;
 uniform float dusk_shadow=0.;
 uniform float restaurant_lit=0.;
 uniform vec4 display_mask=vec4(0.);
@@ -68,7 +69,9 @@ void vertex(){
         float ploughed=max(track.y,pressed.y)*(1.-compressed);
         // The base grid already contains wind folds. Leave a thin layer
         // above the slab in a trough even under a freshly loaded heel.
-        float relief=.015+dot(crust,vec2(.023,.026))+.020*ploughed-.026*compressed;
+        float crust_depth=textureLod(powder_map,pos/4.8,1.85).a-.5;
+        float relief=.015+dot(crust,vec2(.013,.019))+.021*ploughed-.030*compressed;
+        relief+=.040*crust_depth*(1.-compressed);
         lift+=clamp(relief,-.009,.039)*smoothstep(0.,.42,grid_edge(q));
     }
     // A normal offset separates the vertical side from the chamfer.
@@ -287,11 +290,15 @@ void fragment(){
         outer_strip=fringe;
         if(fringe>.0){
             float corner=max(smoothstep(21.3,24.5,q.x),smoothstep(30.,33.8,-q.x));
-            float gap=strip_margin(q)+.29*crust+.25*(ridge-.5)+.39*(broad-.5);
+            // The outermost paving stones are cut from a different mesh.
+            // Keep the joint covered and let the rim thin over the heads.
+            float joint=strip_margin(q);
+            float gap=joint+.39*crust+.32*(ridge-.5)+.47*(broad-.5);
             float rim=1.-smoothstep(.067,.49+.16*flecks,gap);
-            float lay=fringe*max(corner,rim*(.64+.36*flecks));
+            float soft_edge=1.-smoothstep(.105,.47,joint);
+            float lay=fringe*max(corner,mix(rim*(.64+.36*flecks),1.,soft_edge));
             spread=max(spread,lay);
-            slush=max(slush,.59*lay*(1.-corner));
+            slush=max(slush,.55*lay*(1.-corner)*(1.-soft_edge));
         }
     }
     if(windrow){
@@ -354,28 +361,44 @@ void fragment(){
         vec4 packed_snow=texture(micro_map,vec2(.8*p.x-.6*p.y,.6*p.x+.8*p.y)/6.7);
         float wind=(packed_snow.g-.5)*.8+(packed_snow.r-.5)*.6;
         float mash=smoothstep(.35,.85,.66*packed_snow.b+.34*micro.b);
+        // Use the measured grade for the bed and filtered powder slopes
+        // for its broken top layer. The two samples have different scales,
+        // directions and wind exposure, both fixed to world coordinates.
+        vec4 snow_a=texture(powder_map,p/4.8);
+        mat2 prevailing=mat2(vec2(.8,.6),vec2(-.6,.8));
+        vec4 snow_b=texture(powder_map,(prevailing*p)/8.71);
+        float exposure=clamp(.61+1.15*wind-.66*chalk,.11,.95);
+        vec2 drift_slope=mix(transpose(prevailing)*(snow_b.rg-.5),snow_a.rg-.5,exposure);
+        float cavity=mix(snow_b.b,snow_a.b,exposure);
+        float kicked=mix(snow_b.a,snow_a.a,exposure)-.5;
         float pressure=max(compression,packed_lane);
         float pushed=max(kicked_up,lip)*(1.-pressure);
         // The principal contrast comes from displaced snow and cavities.
         // Diffuse sky prevents a uniformly blue shadow in the foreground.
-        float cave=clamp(.408*compression+.369*packed_lane+.16*slush,.0,.54);
-        float grain_light=clamp(1.+.13*wind+.35*chalk-.039*mash+.097*(micro.a-.5),.80,1.19);
+        float cave=clamp(.481*compression+.47*packed_lane+.16*slush,.0,.59);
+        float loose=coat*(1.-.49*pressure)*(1.-.54*slush)*(.76+.24*smoothstep(.04,.44,pressure+pushed));
+        float sheltered=clamp((cavity-.24)*.63-.23*kicked,-.091,.38);
+        float grain_light=clamp(1.+.068*wind+.17*chalk-.022*mash+.056*(micro.a-.5),.80,1.19);
         vec3 clean=vec3(.84,.868,.97)*grain_light;
-        clean*=1.+pushed*.11+.047*bank;
+        clean*=vec3(.959,.972,.965)*(1.+pushed*.19+.047*bank);
+        clean*=1.-loose*sheltered;
+        // Diffuse blue-hour fill is weaker on the open bed than by the lanterns.
+        clean*=1.-dusk_shadow*vec3(.063,.048,.057)*(1.-.72*slush);
         clean*=1.-.62*contact;
         clean*=1.-vec3(.98,.96,.85)*cave;
         clean=mix(clean,clean*vec3(.84,.80,.72),slush*.64+pressure*.16);
-        float micro_height=.008*chalk+.012*wind-.0047*mash+.012*pushed-.016*pressure;
+        float micro_height=.005*chalk+.008*wind-.003*mash+.016*pushed-.020*pressure;
         // Wet granular patches retain local clots of powder; thin gaps
         // between the clots show darker water at the stone interface.
         micro_height+=slush*(.006*wind+.011*chalk-.004*mash);
         vec3 dp=dFdx(wp),dq=dFdy(wp);
         vec3 slope=dFdx(micro_height)*cross(dq,n)+dFdy(micro_height)*cross(n,dp);
         vec3 detail=mat3(VIEW_MATRIX)*slope/max(.000001,length(cross(dp,dq)));
-        NORMAL=normalize(NORMAL-coat*clamp(detail,vec3(-.43),vec3(.43)));
+        vec3 granules=mat3(VIEW_MATRIX)*vec3(drift_slope.x,0.,drift_slope.y);
+        NORMAL=normalize(NORMAL-coat*clamp(detail,vec3(-.43),vec3(.43))-loose*granules*1.50);
         vec3 sky=mat3(VIEW_MATRIX)*normalize(vec3(-.54,.72,.44));
         float sky_dot=dot(NORMAL,sky);
-        clean*=clamp(1.+.42*(sky_dot-.72),.69,1.15);
+        clean*=clamp(1.+.55*(sky_dot-.72),.64,1.19);
         ALBEDO=mix(ALBEDO,clean,coat);
         ALBEDO*=vec3(1.)-vec3(.84,.79,.71)*shade;
         if(square_detail){
@@ -483,7 +506,10 @@ void fragment(){
         float turn=.86*(p.x-.59*p.y-.57)+.08*sin(p.y*.82);
         float rut=abs(abs(line-.53)-.763);
         float fork=abs(abs(turn)-.756)+.52*smoothstep(-3.,.0,p.y);
-        float width=.095+.057*(ridge-.5)+.058*crust;
+        // Intermittent compression, wheel drift and asymmetrical shoulders.
+        // Match the same pair of ruts on the two different road surfaces.
+        float thaw=clamp(.54+.83*(broad-.5)+.58*(ridge-.5)+.54*crust,.0,1.);
+        float width=.064+.073*thaw+.056*crust+.021*(frost-.5);
         float blur=clamp(pixel*.58,.011,.26);
         float tyre=1.-smoothstep(width-blur,width+.046+blur,min(rut,fork));
         // The Targowa lane crosses both the original setts and the
@@ -495,7 +521,13 @@ void fragment(){
         float length_gate=smoothstep(-1.,2.,along)*(1.-smoothstep(25.,31.,along));
         float tread=1.-smoothstep(width-blur,width+.046+blur,abs(abs(across)-.77));
         float track=max(road*corridor*tyre,max(road,tarmac)*length_gate*tread);
-        track*=(1.-smoothstep(.18,.63,pixel))*(.77+.22*crust);
+        float crush=clamp(.32+.73*thaw+.25*crust,.24,.98);
+        float side_strip=(road*corridor>.01)?min(rut,fork):10.;
+        if(tarmac>.0 || length_gate>.0)side_strip=min(side_strip,abs(abs(across)-.77));
+        float splash=(1.-smoothstep(width+.04,width+.22,side_strip))*
+            smoothstep(.49,.84,patch+.36*crust);
+        track=max(track*crush,splash*.61*max(road*corridor,tarmac*length_gate));
+        track*=1.-smoothstep(.18,.63,pixel);
         ALBEDO*=1.-.33*track;
         ALPHA*=1.-.49*track;
         ROUGHNESS=mix(ROUGHNESS,.32,track);
@@ -504,7 +536,11 @@ void fragment(){
     // The lantern spans three different meshes. Share the occlusion term
     // on all of them so it continues from the footpath across the kerb.
     if(square_contacts && abs(pavement.x-21.)<21. && abs(pavement.y-6.)<7. && wp.y<1.6){
-        float wall=1.-smoothstep(.0,1.5,abs(pavement.y));
+        // End contact at the actual D658 corner, not at the outer
+        // bounds of the lamp/bin evaluation box on the next building.
+        float run=clamp(pavement.x,.04,37.94);
+        float wall=1.-smoothstep(.0,1.5,length(pavement-vec2(run,0.)));
+        wall*=smoothstep(.0,.56,pavement.x);
         float lamp=1.-smoothstep(.0,.57,length(p-vec2(23.4,-7.5)));
         float bins=min(distance(p,vec2(15.194,-9.937)),distance(p,vec2(17.162,-5.751)));
         float base=1.-smoothstep(.10,.59,bins);
@@ -560,6 +596,17 @@ void fragment(){
         EMISSION*=1.-.48*thaw;
         ALPHA*=1.-.32*thaw;
         ROUGHNESS=mix(ROUGHNESS,.57,thaw);
+    }
+    if(slab && store_uv.x>-.82 && store_uv.x<18.42 && abs(store_uv.y)<1.02){
+        // Short damp band beneath the shop windows and recessed door.
+        float outline=max(.0,max(-store_uv.x,store_uv.x-17.584));
+        float reveal=(1.-smoothstep(.78,1.11,abs(store_uv.x-8.581)))*.32;
+        float distance_to_shop=length(vec2(outline,store_uv.y-reveal));
+        float damp=1.-smoothstep(.0,.74,distance_to_shop+.092*crust+.16*(ridge-.5));
+        ALBEDO*=1.-.33*damp;
+        EMISSION*=1.-.42*damp;
+        ALPHA*=1.-.22*damp;
+        ROUGHNESS=mix(ROUGHNESS,.55,damp);
     }
     if(frontage){
         // Damp thaw line beneath each reveal. Fade into the dry film

@@ -51,15 +51,15 @@ def cloud_bytes():
     facing=field(p-.074,q+.039,73,6507)
     edge=np.clip(.38+2.8*(.47*facing+.15*wisps-volume),0.,1.)
     rim=np.exp(-((volume+.044)/.074)**2)*(.33+.67*edge)
-    glow=np.exp(-((angle-.208)/.161)**2)*sun*(.57+.45*rim+.17*thin)
+    glow=np.exp(-((angle-.208)/.176)**2)*sun*(.57+.45*rim+.17*thin)
     light=np.clip(1.02*cloud+.41*wisps+.24*thin+.296*high+.175*rim-.057,-.37,.45)
     # Retain a colder base in the blue gaps and soften the wisps near
     # the horizon. Everything is baked once, no extra shader reads.
     pole = np.minimum(1.,y*5.)
     alpha = np.clip(.63+.19*breaks+.13*glow,.0,.96)*pole
     top = sky[:HEIGHT//2]
-    top[:,:,0] = np.clip(6+265*light+194*glow,0,255)
-    top[:,:,1] = np.clip(29+207*light+71*glow,0,255)
+    top[:,:,0] = np.clip(6+265*light+221*glow,0,255)
+    top[:,:,1] = np.clip(29+207*light+84*glow,0,255)
     top[:,:,2] = np.clip(54+166*light-23*glow,0,255)
     top[:,:,3] = 255*alpha
     return sky.tobytes()

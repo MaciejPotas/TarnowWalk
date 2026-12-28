@@ -22,16 +22,24 @@ void fragment(){
     float z=dot(p,vec2(-.428232,-.903669));
     float y=wp.y-(wp.y>11.?12.220:7.104);
     float rail=abs(y-2.288);
+    float axis=min(min(abs(s-1.811),abs(s-4.537)),min(abs(s-7.35),abs(s-10.322)));
+    axis=min(axis,min(abs(s-13.153),abs(s-15.808)));
     bool horizontal=rail<.069 || y<.11 || y>3.048;
     vec2 grain=horizontal?vec2(y,s):vec2(s,y);
     float pitch=grain.x*277.+sin(grain.y*5.+grain.x*3.)*1.14;
     float fine=sin(pitch)*(1.-smoothstep(.42,3.,fwidth(pitch)));
     float value=.94+.055*fine+.051*cos(s*3.1+wp.y*.75);
     float edge=1.-smoothstep(.02,.136,z+.226);
-    float top=smoothstep(2.40,3.16,y);
+    float top=smoothstep(2.48,3.16,y);
     float lip=(1.-smoothstep(.04,.19,2.29-y))*step(y,2.244);
-    float occ=clamp(.24*edge+.41*top+.28*lip,0.,.86);
-    vec3 oak=mix(vec3(.58,.397,.264),vec3(.78,.614,.425),smoothstep(.026,.06,rail)*.54);
+    float side=smoothstep(.745,.86,axis);
+    // Narrow shadow inside the stone rebate and a bevel picking up sky
+    // across the oak transom. Fade the bead past a one-pixel footprint.
+    float aa=max(fwidth(y),.001);
+    float bead=(1.-smoothstep(.006,.009+aa,abs(rail-.033)))*(1.-smoothstep(.017,.062,aa));
+    float occ=clamp(.26*edge+.47*top+.31*lip+.28*side,.0,.82);
+    vec3 oak=mix(vec3(.68,.468,.292),vec3(.85,.687,.467),smoothstep(.022,.056,rail)*.47);
+    oak*=1.+.21*bead*sign(y-2.288);
     ALBEDO=(OUTPUT_IS_SRGB?oak:pow(oak,vec3(2.2)))*value*(1.-occ);
     SPECULAR=.29;
     ROUGHNESS=.49+.18*edge+.06*fine;

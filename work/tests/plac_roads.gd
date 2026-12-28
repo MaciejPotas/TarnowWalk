@@ -17,6 +17,12 @@ func run():
  var street=current_scene.get_node("City/Street stonework")
  var apron=a.square.paving
  var field=a.snowfield
+ var crystal=a.detail.fields.powder
+ check(crystal!=null and crystal.get_width()==512 and crystal.get_height()==512,"Powder slope and cavity map")
+ var same=true
+ for receiver in a.detail.snow_layers:
+  same=same and receiver.get_shader_parameter("powder_map")==crystal
+ check(same,"Shared grain slopes across the kerb, stone, flags and asphalt")
  var layer=street.get_active_material(4)
  var mesh=street.mesh.surface_get_arrays(4)
  check(street.mesh.surface_get_material(4).resource_name=="Targowa asphalt","Targowa surface index")

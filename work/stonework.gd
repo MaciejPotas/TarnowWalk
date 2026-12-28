@@ -14,6 +14,7 @@ const IRON=Color(.027,.031,.039)
 const SHOP_BAYS=[[6.239,.539,1.042,3.267],[9.302,.510,1.101,3.306],[12.421,.539,1.022,3.267],[24.842,.539,1.042,3.227],[28.189,.539,.962,3.147],[31.308,.624,.923,3.127]]
 const PILLARS=[[3.658,5.700],[6.778,8.792],[9.812,11.882],[12.96,14.293],[16.221,17.384],[19.596,20.702],[22.857,24.303],[25.381,27.65],[28.728,30.684],[31.932,34.286]]
 var detail:MeshInstance3D
+var targowa_trim:MeshInstance3D
 var batch:SurfaceTool
 var basis=PALACE
 var glow:StandardMaterial3D
@@ -107,9 +108,19 @@ func setup(world):
  begin(masonry)
  facade()
  palace_stacks()
- basis=TARGOWA
- targowa()
  batch.commit(mesh)
+ # Keep limestone separate from the dark stone shared by the palace
+ # and the phone shop. Its own AABB gets the correct nearby lights.
+ basis=TARGOWA
+ var relief=ShaderMaterial.new()
+ relief.shader=Shader.new()
+ relief.shader.code=DC6D_LIME
+ relief.set_shader_parameter("grain",masonry.albedo_texture)
+ begin(relief)
+ targowa()
+ targowa_trim=MeshInstance3D.new()
+ targowa_trim.name="TW_Targowa_Limestone"
+ targowa_trim.mesh=batch.commit()
  basis=PALACE
  var fittings=finish(.47,.21)
  begin(fittings)
@@ -170,6 +181,7 @@ func setup(world):
  detail.name="TW_Sobieski_Stonework"
  detail.mesh=mesh
  detail.hide()
+ detail.add_child(targowa_trim)
  world.get_node("K63").add_child(detail)
 
 func enable(active:bool):
@@ -448,23 +460,72 @@ func surround(x,r,spring):
   quad(C,B,p+u*outer+back,p+v*outer+back,STONE)
   quad(D,C,p+v*outer+back,p+v*r+back,STONE)
 
-# City/Targowa 1 DC6D, detail53 stone. Six shallow triangular strips
-# stand at z=.132, from 10.424 to 10.675/10.785. The inset panels cover
-# each entire strip, including its ends, without changing the source mesh.
-# Hotel Gal entrance and 2015 panorama, from the left towards the palace:
-# raking, segmental, raking, segmental, raking, straight.
+# DC6D carved limestone, independent of the palace wall and the windows.
+# The returns and undercuts of the moulding receive less diffuse sky.
+const DC6D_CALCITE=Color(.931,.894,.817)
+const DC6D_LIMESTONE=Color(.761,.715,.64)
+const DC6D_RECESS=Color(.48,.434,.385)
+const DC6D_REED=Color(.608,.561,.489)
+const DC6D_LIME="""
+shader_type spatial;
+uniform sampler2D grain : repeat_enable, filter_linear_mipmap_anisotropic;
+varying vec3 wp;
+void vertex(){ wp=(MODEL_MATRIX*vec4(VERTEX,1.)).xyz; }
+float drip(float y,float edge,float scale){
+    float d=edge-y;
+    return exp(-max(.0,d)/scale)*smoothstep(-.012,.025,d);
+}
+void fragment(){
+    vec2 p=wp.xz-vec2(34.,-9.76);
+    float s=dot(p,vec2(.903669,-.428232));
+    float z=dot(p,vec2(-.428232,-.903669));
+    float y=wp.y;
+    vec2 uv=vec2(s+.57*z,y-.74*z);
+    float cell=texture(grain,uv*.77).r-.595;
+    float grit=texture(grain,uv*2.82).r-.595;
+    float wash=texture(grain,uv*vec2(.84,.192)).r-.595;
+    float weather=.982+cell*1.56+grit*.84+wash*1.8;
+    float edge=1.-smoothstep(.10,.305,z);
+    float shelf=.35*drip(y,10.72,.126)+.28*drip(y,11.455,.162)+
+                .31*drip(y,15.48,.117)+.32*drip(y,16.297,.213);
+    float shade=min(.52,edge*(.161+shelf)+.19*drip(y,10.342,.105));
+    // Reduce subpixel contrast on the tiny fillets at a distance.
+    // Use projected metres per pixel, so closeups and higher resolution
+    // retain the sharper folded profile. Never switch geometry or alpha.
+    float pixel=2.*length(wp-CAMERA_POSITION_WORLD)/max(.001,abs(PROJECTION_MATRIX[1][1])*VIEWPORT_SIZE.y);
+    float small=smoothstep(.019,.065,pixel);
+    float frieze=smoothstep(9.92,10.36,y)*(1.-smoothstep(11.25,11.58,y));
+    float soften=small*mix(.18,.56,frieze);
+    vec3 limestone=mix(COLOR.rgb,vec3(.55,.53,.502),soften);
+    vec3 lime=OUTPUT_IS_SRGB?limestone:limestone*limestone;
+    vec3 wall=mat3(VIEW_MATRIX)*vec3(-.428232,0.,-.903669);
+    NORMAL=normalize(mix(NORMAL,wall,soften*.49));
+    ALBEDO=lime*weather*(1.-shade);
+    ROUGHNESS=clamp(.801+grit*1.1,.68,.94);
+    SPECULAR=.24;
+    AO=1.-shade;
+    AO_LIGHT_AFFECT=.52;
+}
+"""
+
+# In Your Pocket 5650-800x1024.jpg resolves the two bays next to the
+# palace. The right end has a straight cornice and a framed relief.
+# The Hotel Gal view confirms three triangular and two segmental caps.
+# Coordinates in this reversed basis run from the palace outwards.
 func targowa_crown(x:float,arched:bool):
- var span=1.145
- var rise=.466 if arched else .479
+ var span=1.154
+ var rise=.316 if arched else .337
  var radius=(span*span+rise*rise)/(2.*rise)
  var steps=24 if arched else 2
- # Section through the recess, fillet, soffit, fascia and drip edge.
+ # Sweep a folded section along the two rakes or around the segment.
+ # The tympanum is recessed 19 cm behind the projecting lip.
  var profile=[
-  [0.,.144,STONE*.65],[-.118,.144,STONE*.65],
-  [-.109,.185,STONE*.61],[-.081,.195,PALE*.90],
-  [-.067,.231,SHADOW],[-.016,.246,STONE*.99],
-  [.001,.311,STONE*.60],[.054,.311,PALE],
-  [.079,.295,PALE*.94],[.079,.001,PALE*.77]]
+  [.0,.175,DC6D_REED],[-.125,.175,DC6D_LIMESTONE*.86],
+  [-.109,.222,DC6D_RECESS],[-.084,.228,DC6D_CALCITE],
+  [-.072,.257,DC6D_LIMESTONE],[-.054,.258,DC6D_RECESS],
+  [-.035,.307,DC6D_REED],[-.004,.325,DC6D_CALCITE],
+  [.002,.374,DC6D_RECESS],[.052,.374,DC6D_CALCITE],
+  [.072,.356,DC6D_LIMESTONE],[.072,.001,DC6D_LIMESTONE]]
  var prev=[]
  for i in range(steps+1):
   var dx=span*(2.*i/steps-1.)
@@ -472,55 +533,90 @@ func targowa_crown(x:float,arched:bool):
   if arched:h=sqrt(radius*radius-dx*dx)-radius+rise
   var section=[]
   for j in profile.size():
-   var y=10.408 if j==0 else 10.556+h+profile[j][0]
+   var y=10.724 if j==0 else 10.891+h+profile[j][0]
    section.append(Vector3(x+dx,y,profile[j][1]))
   if i>0:
    for j in range(1,profile.size()):
     quad(prev[j-1],section[j-1],section[j],prev[j],profile[j][2])
   prev=section
  for d in [-1.,1.]:
-  tile(x+d*1.114,10.509,.093,.268,.002,.314,.007,STONE)
+  tile(x+d*1.126,10.838,.069,.254,.006,.38,.008,DC6D_LIMESTONE)
+ tile(x,10.786,2.242,.042,.162,.263,.007,DC6D_CALCITE)
+
+func targowa_panel(x,y,width,height):
+ # Recessed centre, backed by an actual canted frame.
+ tile(x,y,width,height,.16,.218,.019,DC6D_CALCITE)
+ tile(x,y,width-.055,height-.054,.207,.232,.009,DC6D_RECESS)
+ tile(x,y,width-.097,height-.095,.224,.24,.009,DC6D_LIMESTONE)
 
 func targowa_bracket(x:float):
- # Small stepped corbels set directly over the stone jambs.
- tile(x,10.165,.134,.422,.079,.218,.019,STONE)
- tile(x,10.272,.168,.184,.128,.269,.017,PALE*.87)
- tile(x,10.354,.208,.073,.131,.301,.009,PALE)
- tile(x,10.135,.069,.235,.215,.239,.010,PALE*.84)
+ # A console with a narrower tail and a three-step capital.
+ tile(x,10.237,.153,.786,.069,.219,.019,DC6D_LIMESTONE)
+ tile(x,10.196,.109,.601,.214,.253,.016,DC6D_CALCITE)
+ tile(x,10.221,.049,.52,.248,.268,.009,DC6D_REED)
+ tile(x,9.94,.131,.091,.164,.278,.018,DC6D_LIMESTONE)
+ tile(x,10.548,.175,.16,.168,.298,.019,DC6D_LIMESTONE)
+ tile(x,10.633,.237,.073,.14,.335,.009,DC6D_CALCITE)
+ for i in 5:
+  tile(x,10.024+.085*i,.092,.032,.246,.288,.007,DC6D_LIMESTONE)
+
+func targowa_frieze(x:float,straight:bool):
+ # Enclose the old shallow triangular strips on surface 2. Clear the
+ # original opening up to y=10.294. The leading face is at z=.179.
+ tile(x,10.542,2.246,.44,.009,.179,.008,DC6D_REED)
+ tile(x,10.349,1.975,.107,.041,.271,.013,DC6D_CALCITE)
+ tile(x,10.421,1.791,.048,.161,.236,.009,DC6D_LIMESTONE)
+ targowa_panel(x,10.558,1.153,.219)
+ for side in [-1.,1.]:
+  var station=x+side*.716
+  targowa_panel(station,10.558,.223,.219)
+  tile(station,10.558,.078,.078,.229,.264,.021,DC6D_CALCITE)
+  targowa_bracket(x+side*.942)
+ tile(x,10.682,2.219,.053,.138,.276,.009,DC6D_LIMESTONE)
+ for j in 17:
+  tile(x+(j-8)*.119,10.737,.077,.075,.178,.259,.006,DC6D_CALCITE*.89)
+ tile(x,10.768,2.291,.054,.107,.298,.008,DC6D_CALCITE)
+ if straight:
+  tile(x,10.826,2.309,.076,.067,.346,.016,DC6D_LIMESTONE)
+  tile(x,10.898,2.346,.091,.058,.399,.012,DC6D_CALCITE)
+  tile(x,10.956,2.351,.036,.101,.411,.006,DC6D_REED)
+  # A shallow swag hangs between the two bosses in the flat panel.
+  for j in 13:
+   var u=(j-6)/6.
+   tile(x+.418*u,10.526+.064*u*u,.083,.045,.233,.267,.011,DC6D_CALCITE)
+ else:
+  targowa_crown(x,x in [7.350,13.153])
 
 func targowa():
- tile(8.792,16.267,17.572,.105,.056,.179,.014,PALE)
- tile(8.792,16.045,17.572,.076,.085,.162,.015,STONE)
- # A projecting cornice, closely spaced dentils and the upper string
- # with its smaller brackets; the roof's existing snow lip sits above.
- tile(8.792,16.302,17.579,.121,.133,.281,.018,PALE*.95)
- tile(8.792,16.191,17.576,.048,.095,.224,.011,STONE)
- tile(8.792,15.797,17.564,.048,.004,.119,.009,STONE)
- tile(8.792,11.488,17.576,.102,.017,.177,.015,STONE)
- tile(8.792,11.567,17.569,.059,.065,.201,.011,PALE)
+ tile(8.792,16.267,17.572,.105,.056,.179,.014,DC6D_CALCITE)
+ tile(8.792,16.045,17.572,.076,.085,.162,.015,DC6D_LIMESTONE)
+ tile(8.792,16.302,17.579,.121,.133,.281,.018,DC6D_CALCITE*.95)
+ tile(8.792,16.191,17.576,.048,.095,.224,.011,DC6D_LIMESTONE)
+ tile(8.792,15.797,17.564,.048,.004,.119,.009,DC6D_LIMESTONE)
+ tile(8.792,11.488,17.576,.102,.017,.177,.015,DC6D_LIMESTONE)
+ tile(8.792,11.567,17.569,.059,.065,.201,.011,DC6D_CALCITE)
  for i in 64:
-  tile((i+.5)*17.584/64.,16.12,.148,.154,.068,.207,.013,PALE*.86)
+  tile((i+.5)*17.584/64.,16.12,.148,.154,.068,.207,.013,DC6D_CALCITE*.86)
  for i in 21:
   var station=(i+.5)*17.584/21.
-  tile(station,11.357,.106,.183,.015,.142,.019,STONE)
-  tile(station,11.414,.161,.073,.044,.176,.012,PALE*.83)
+  tile(station,11.357,.106,.183,.015,.142,.019,DC6D_LIMESTONE)
+  tile(station,11.414,.161,.073,.044,.176,.012,DC6D_CALCITE*.83)
  for x in [1.811,4.537,7.350,10.322,13.153,15.808]:
-  tile(x,10.424,2.273,.095,.055,.267,.015,PALE*.88)
-  if x==1.811:
-   tile(x,10.537,2.243,.209,.002,.162,.013,STONE)
-   tile(x,10.668,2.294,.126,.003,.295,.018,PALE)
-   tile(x,10.609,2.249,.055,.073,.246,.008,STONE)
-   for i in 13:tile(x+(i-6)*.148,10.541,.069,.101,.148,.205,.007,PALE*.77)
-  else:
-   targowa_crown(x,x in [7.350,13.153])
+  targowa_frieze(x,x==1.811)
   for y in [7.082,12.197]:
-   tile(x,y-.054,2.022,.075,.132,.238,.012,PALE)
+   tile(x,y-.054,2.022,.075,.132,.238,.012,DC6D_CALCITE)
+   tile(x,y-.136,1.91,.083,.013,.158,.014,DC6D_REED)
+   tile(x,y-.188,1.843,.037,.021,.131,.007,DC6D_LIMESTONE)
    for side in [-1.,1.]:
-    tile(x+.938*side,y+1.609,.107,3.213,.069,.17,.020,STONE)
-   tile(x,y+3.291,2.048,.082,.077,.20,.016,PALE*.91)
-  for side in [-1.,1.]:
-   targowa_bracket(x+side*.917)
-   tile(x+side*.949,11.31,.084,1.19,.020,.110,.011,STONE)
+    # The return runs down to the oak frame outside the clear glass.
+    tile(x+.934*side,y+1.609,.148,3.213,.066,.15,.014,DC6D_LIMESTONE)
+    tile(x+.864*side,y+1.607,.054,3.194,-.127,.187,.007,DC6D_CALCITE)
+    tile(x+.95*side,y+1.615,.035,3.187,.137,.174,.008,DC6D_REED)
+    tile(x+.993*side,y+1.608,.045,3.214,.023,.163,.007,DC6D_CALCITE*.92)
+    tile(x+.932*side,y+.147,.176,.177,.072,.191,.011,DC6D_LIMESTONE)
+   if y>11.:
+    tile(x,y+3.263,2.051,.109,.048,.215,.013,DC6D_CALCITE)
+    tile(x,y+3.344,2.119,.052,.044,.244,.009,DC6D_LIMESTONE)
 
 # Course ends follow the inner face of the stepped soffit. The original
 # handle tips sit at -.119 and the transom of the shop is at -.148. This

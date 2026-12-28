@@ -47,6 +47,8 @@ func load_fields():
  fields["palace"]=texture("palace.rg",1600,768,Image.FORMAT_RG8)
  fields["targowa"]=texture("targowa.rg",800,768,Image.FORMAT_RG8)
  fields["micro"]=texture("micro.rgba",512,512,Image.FORMAT_RGBA8)
+ fields["powder"]=texture("powder.rgba",512,512,Image.FORMAT_RGBA8)
+ for material in snow_layers:material.set_shader_parameter("powder_map",fields.powder)
  for rec in surfaces:
   rec[0].set_shader_parameter("visibility_map",fields[rec[1]])
   rec[0].set_shader_parameter("micro_map",fields.micro)

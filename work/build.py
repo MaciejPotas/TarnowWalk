@@ -3,7 +3,7 @@ from mirror import reflection_field
 from compose_pck import *
 from hashlib import sha256
 from twilight import cloud_bytes
-from bake import bake, micro_surface
+from bake import bake, micro_surface, powder_surface
 import sys, re
 ROOT=Path(__file__).parent
 def build(src,out):
@@ -24,6 +24,7 @@ def build(src,out):
  new.update(bake(ROOT.parent/'dump'))
  new['k63/square_view.rgba']=reflection_field(ROOT.parent/'dump')
  new["k63/micro.rgba"]=micro_surface()
+ new["k63/powder.rgba"]=powder_surface()
  new["k63/dusk.rgba"]=cloud_bytes()
  new["k63/street.gd"]=(ROOT/"street.gd").read_bytes()
  new["k63/model_detail.gd"]=(ROOT/"model_detail.gd").read_bytes()

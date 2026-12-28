@@ -209,8 +209,37 @@ void fragment(){
     float film=clamp(.17*condensation+.024*wet,0.,.21);
     vec4 far_row=skyline(R);
     if(exterior<.5){
-        ALPHA=clamp(.355+.137*evening+film+.18*grazing,.31,.73);
-        EMISSION=evening*vec3(.025,.013,.008);
+        // Seen through the front pane, the rear glass reflects the
+        // saloon. Restrict each source to its own reflected half-ray.
+        // Opals have a broad shoulder on the cool, misted rear sheet.
+        float glow=0.;
+        float core=0.;
+        for(int i=0;i<4;i++){
+            vec3 centre=vec3(-2.49+1.66*float(i),3.407,0.)-pane;
+            float t=dot(centre,bounced);
+            vec3 miss=t*bounced-centre;
+            float r2=dot(miss,miss);
+            float gain=step(.0,t)/(1.+.42*dot(centre,centre));
+            glow+=gain*exp(-r2*3.47);
+            core+=gain*exp(-r2*78.);
+        }
+        float low=light_path(bounced,vec3(-2.127,2.904,-.702)-pane,5.1)
+            +light_path(bounced,vec3(.812,2.904,-.702)-pane,5.1)
+            +light_path(bounced,vec3(4.157,2.904,-.644)-pane,5.1);
+        // At the cut corners the sill lamp and the counter lamp are
+        // close to the glass. Their spread falls off in world metres.
+        vec3 cab=vec3(abs(pane.x)-4.18,pane.y-3.055,pane.z+.265);
+        float return_light=1./(1.+2.35*dot(cab,cab));
+        vec3 warm=vec3(1.,.618,.339);
+        // Deep door reveals sit below the header and the last
+        // stanchion, outside the pool from the pendant. Let reflected
+        // bulbs through there but attenuate indirect light on the leaf.
+        float recess=smoothstep(1.92,2.59,abs(pane.x))*(1.-smoothstep(3.41,3.87,abs(pane.x)));
+        float cab_end=smoothstep(3.59,4.14,abs(pane.x));
+        vec3 spill=vec3(.054,.048,.042)+warm*(.118*glow+(.30+.137*cab_end)*return_light);
+        vec3 local=spill*(1.-.81*recess)+warm*(.516*core+.329*low);
+        ALPHA=clamp(.355+.132*evening+film+.18*grazing+.091*evening*recess,.31,.73);
+        EMISSION=evening*(OUTPUT_IS_SRGB?local:local*local);
     }else{
         bool road=bounced.z<0.;
         vec4 near_row=frontage(R,cone,road);
@@ -237,16 +266,20 @@ void fragment(){
         // Closest approach to the actual opal pendants and the three
         // shades, including the offset light on the cab counter.
         float pend=clamp(floor((pane.x-ray.x*pane.z*ray.z/max(.005,ray.z*ray.z))/1.66)+.5,-1.5,1.5)*1.66;
-        float radiance=light_path(ray,vec3(pend,3.437,0.)-pane,6.25)
-            +light_path(ray,vec3(-2.127,2.896,-.702)-pane,7.66)
-            +light_path(ray,vec3(.812,2.896,-.702)-pane,7.66)
-            +light_path(ray,vec3(4.157,2.896,-.644)-pane,7.66);
-        float hot=clamp(radiance*1.35,0.,1.);
-        float fresnel=.43+.435*grazing;
+        float radiance=light_path(ray,vec3(pend,3.385,0.)-pane,7.91)
+            +light_path(ray,vec3(-2.127,2.896,-.702)-pane,8.14)
+            +.81*light_path(ray,vec3(.812,2.896,-.702)-pane,8.32)
+            +light_path(ray,vec3(4.157,2.896,-.644)-pane,8.14);
+        float hot=clamp(radiance*1.28,0.,1.);
+        float fresnel=.453+.438*grazing;
+        // The small departure from the optical normal is fixed in each
+        // sheet, so soft reflections stay with the street as we move.
         vec3 reflection=OUTPUT_IS_SRGB?sqrt(max(scene,vec3(0.))):scene;
-        float density=.408+.165*evening+film+.246*grazing;
+        float density=.408+.105*evening+film+.274*grazing;
+        float angles=smoothstep(3.22,4.29,abs(pane.x));
+        density-=evening*.044*angles;
         ALPHA=mix(clamp(density,.34,.81),.327,hot);
         EMISSION=reflection*fresnel*(1.-.19*condensation)
-            +evening*(vec3(1.,.452,.13)*radiance*.96+vec3(1.,.605,.244)*beam);
+            +evening*(vec3(1.,.436,.123)*radiance*.605+vec3(1.,.605,.244)*beam);
     }
 }

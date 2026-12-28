@@ -14,6 +14,21 @@ float speckle(vec2 p){
     f=f*f*(3.-2.*f);
     return mix(mix(k.x,k.y,f.x),mix(k.z,k.w,f.x),f.y);
 }
+// Shade geometry in the car frame. The camera, normals, tabletops
+// and fixtures are all in this same metric space.
+vec3 to_coach(vec3 v){
+    return vec3(dot(v.xz,vec2(.89801,-.43996)),v.y,dot(v.xz,vec2(.43996,.89801)));
+}
+vec2 china_light(vec3 p,vec3 n,vec3 v,vec3 lum,float radius){
+    vec3 delta=lum-p;
+    float r2=dot(delta,delta);
+    vec3 l=delta*inversesqrt(max(.00001,r2));
+    float cone=smoothstep(-.32,.08,l.y);
+    float weight=radius*radius/(radius*radius+r2);
+    float broad=.25+.75*max(0.,dot(n,l));
+    float highlight=pow(max(0.,dot(n,normalize(l+v+vec3(.00001)))),42.);
+    return vec2(broad,highlight)*weight*cone;
+}
 void fragment(){
     vec2 delta=world_pos.xz-vec2(27.983,-18.802);
     float x=dot(delta,vec2(.89801,-.43996));
@@ -101,6 +116,11 @@ void fragment(){
         ROUGHNESS=.47+.12*runoff;
         SPECULAR=.217;
         EMISSION=lamp*(.032+.13*pool);
+        // Spill reaches inner faces and the milled brass lip, not paint.
+        float inset=1.-smoothstep(.939,1.017,abs(z));
+        float cab=smoothstep(3.43,4.22,abs(x));
+        float trim=smoothstep(2.62,2.733,y)*(1.-smoothstep(3.59,3.8,y));
+        EMISSION+=lamp*inset*trim*(.054+.123*cab+.031*runoff);
     }else if(layer<3.5){
         ALBEDO=COLOR.rgb*patina;
         METALLIC=.27;
@@ -113,6 +133,10 @@ void fragment(){
         ROUGHNESS=mix(.46,.29,metal)+.11*mottle;
         float undercarriage=smoothstep(1.46,1.72,y);
         EMISSION=lamp*COLOR.rgb*(.035+.16*metal+.47*pool)*undercarriage;
+        float window=smoothstep(2.615,2.72,y)*(1.-smoothstep(3.64,3.76,y));
+        float ends=smoothstep(3.18,4.35,abs(x));
+        float bevel=pow(1.-clamp(abs(dot(NORMAL,mat3(VIEW_MATRIX)*V)),0.,1.),2.);
+        EMISSION+=lamp*metal*window*(.037+.168*ends+.18*bevel)*COLOR.rgb;
         if(y<1.65){
             // A narrow strip of light from the wet paving reaches the
             // faces of springs, outer wheel treads and cast-iron feet.
@@ -150,15 +174,38 @@ void fragment(){
             ROUGHNESS=.49+.07*coarse;
             EMISSION+=lamp*(.033+.067*exp(-3.9*pendant*pendant))*shade;
         }
+        if(COLOR.a>.86 && COLOR.a<.92){
+            // Fluted inner pillars, linen rollers and stacked cups.
+            METALLIC=0.;
+            float falloff=.25+.75*exp(-1.26*pow(abs(mod(x,1.66)-.83),2.));
+            if(x< -4.26)falloff=1.;
+            float trim_heat=x< -4.26?1.:.43;
+            ALBEDO*=.71+.29*trim_heat;
+            EMISSION+=lamp*(.105+.32*falloff)*COLOR.rgb*trim_heat;
+            ROUGHNESS=.48;
+        }
         if(COLOR.a>.97){
             METALLIC=0.;
-            EMISSION=vec3(2.85,1.14,.26)*evening;
+            // Opal is brightest through its centre and amber near
+            // the brass rim. The lower poles face away from the lamps.
+            float front=clamp(dot(NORMAL,mat3(VIEW_MATRIX)*V),0.,1.);
+            float bowl=1.-smoothstep(3.382,3.416,y);
+            float heat=(.71*front+.29*bowl);
+            if(y>3.407)heat*=.63;
+            ALBEDO=vec3(.62,.27,.078);
+            EMISSION=mix(vec3(.714,.191,.027),vec3(1.84,1.05,.362),heat)*evening;
         }
     }else if(layer<6.5){
-        float band=mix(.5,.5+.5*cos(table*146.),detail);
-        float heat=.61+.46*exp(-190.*(y-2.887)*(y-2.887));
-        ALBEDO=vec3(.87,.41,.13)*(.79+.20*band);
-        EMISSION=evening*heat*vec3(2.74,1.11,.261)*(.67+.41*band);
+        // Vary the optical path through the skirt and its seams with
+        // the eye direction. Preserve warmer light along the lower lip.
+        float fold=mix(.5,COLOR.r,1.-smoothstep(.34,1.11,fwidth(COLOR.r)));
+        float front=clamp(dot(NORMAL,mat3(VIEW_MATRIX)*V),0.,1.);
+        float lip=smoothstep(.04,.25,COLOR.g)*(1.-smoothstep(.86,1.,COLOR.g));
+        float heat=(.41+.59*front)*(.79+.21*lip)*(.88+.21*fold);
+        float paper=exp(-288.*(y-2.889)*(y-2.889));
+        ALBEDO=vec3(.63,.302,.073)*(.75+.23*fold);
+        vec3 amber=mix(vec3(1.21,.48,.085),vec3(1.83,.986,.323),paper);
+        EMISSION=evening*heat*amber;
         ROUGHNESS=.78;
     }else if(layer<7.5){
         ALBEDO=vec3(.705,.515,.32)*patina;
@@ -195,7 +242,7 @@ void fragment(){
         SPECULAR=.203;
         NORMAL=mat3(VIEW_MATRIX)*normalize(n+vec3(mottle,dust-.5,crust-.5)*.177);
         EMISSION=vec3(.058,.071,.089)*air*(.7+.3*exposed);
-    }else{
+    }else if(layer<11.5){
         // Embedded rail. Its web and the exposed tread collect different
         // amounts of moisture. Wheels block the light from the pavement.
         vec3 n=mat3(INV_VIEW_MATRIX)*NORMAL;
@@ -210,6 +257,39 @@ void fragment(){
         ROUGHNESS=.67-.20*tread+.09*mottle;
         SPECULAR=.22;
         EMISSION=evening*access*(vec3(.023,.026,.038)+tread*vec3(.034,.042,.053))*patina;
+    }else{
+        // Service surface only. Illuminate the flanks, not just the
+        // horizontal faces hidden below the sill from street height.
+        vec3 p=vec3(x,y,z);
+        vec3 n=to_coach(mat3(INV_VIEW_MATRIX)*NORMAL);
+        vec3 view_car=to_coach(V);
+        vec3 dye=COLOR.rgb;
+        ALBEDO=pow(dye,vec3(2.2));
+        if(OUTPUT_IS_SRGB)ALBEDO=pow(dye,vec3(1.81818));
+        float porcelain=smoothstep(.64,.86,dye.r)*smoothstep(.55,.78,dye.g);
+        float steel=1.-smoothstep(.04,.11,abs(COLOR.a-.69));
+        float counter=1.-smoothstep(-3.85,-3.38,x);
+        float shoulder=smoothstep(2.63,2.815,y);
+        vec2 light_sum=vec2(0.);
+        for(int i=0;i<4;i++){
+            light_sum+=china_light(p,n,view_car,vec3(-2.49+1.66*float(i),3.411,0.),.58);
+        }
+        light_sum+=1.46*china_light(p,n,view_car,vec3(-2.127,2.905,-.702),.36);
+        light_sum+=.77*china_light(p,n,view_car,vec3(.812,2.905,-.702),.34);
+        light_sum+=1.36*china_light(p,n,view_car,vec3(4.157,2.905,-.644),.36);
+        light_sum+=counter*1.72*china_light(p,n,view_car,vec3(-4.37,3.348,0.),.56);
+        float edge=pow(1.-clamp(dot(n,view_car),0.,1.),3.);
+        float curve=.46+.54*max(0.,dot(n,vec3(-.44,.52,-.72)));
+        float trim=.20+porcelain*.67+steel*.39;
+        float glint=trim*(.12*edge+.84*light_sum.y);
+        float bounce=(.083+.175*curve+.16*counter)*shoulder;
+        vec3 diffuse=dye*(bounce+.612*light_sum.x);
+        vec3 local=diffuse*vec3(1.,.693,.405)+glint*vec3(1.,.843,.63);
+        float projected=smoothstep(2.56,2.716,y);
+        EMISSION=evening*projected*(OUTPUT_IS_SRGB?local:local*local);
+        ROUGHNESS=clamp(.476-.185*porcelain-.108*steel+.035*runoff,.17,.63);
+        METALLIC=.37*steel;
+        SPECULAR=.34+.29*porcelain;
     }
     if(OUTPUT_IS_SRGB){
         ALBEDO=pow(max(ALBEDO,vec3(0.)),vec3(.55));

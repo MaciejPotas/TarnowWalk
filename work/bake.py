@@ -187,3 +187,40 @@ def micro_surface():
     clumps=layer(31,68)*.48+layer(5,18)*.32+layer(121,48)*.2
     fine=np.stack([pebble,clumps,.75*fissure+.25*pebble,rng.random((size,size))],axis=2)
     return (np.clip(fine,0.,1.)*255.).astype('u1').tobytes()
+
+
+def powder_surface():
+    """Tileable 4.8 m patch of compacted powder at 9.375 mm/texel.
+
+    Encode the two horizontal slopes, cavity and height separately. Mips
+    average slopes, so close detail settles into the snow as it recedes.
+    """
+    n = 512
+    rng = np.random.default_rng(128052)
+    freq = np.fft.fftfreq(n)
+    u, v = freq[None, :], freq[:, None]
+
+    def wind_field(sx, sy):
+        f = np.fft.fft2(rng.standard_normal((n, n)))
+        field = np.fft.ifft2(f*np.exp(-19.7392*((sx*u)**2+(sy*v)**2))).real
+        return field/field.std()
+
+    ridges = wind_field(8.7, 3.2)
+    rolled = wind_field(3.0, 1.65)
+    fine = wind_field(1.03, .76)
+    # A thin crust breaks up in the lee of larger, wind-packed ripples.
+    broken = np.clip(.46+.22*wind_field(20., 14.)-.19*ridges, .06, 1.)
+    fragments = np.maximum(0., .86*rolled+.45*fine-.65)
+    pockets = np.clip(-.53*ridges-.56*rolled-.3*fine-.79, 0., 1.)
+    height = .0028*ridges+.0014*rolled+.00081*fine
+    height += broken*(.0069*fragments-.0093*pockets)
+    dx, dz = [(np.roll(height, -1, k)-np.roll(height, 1, k))*(n/9.6)
+              for k in (1, 0)]
+    # Fraction of the sky blocked by nearby banks. Sample eight azimuths.
+    blocked = np.zeros_like(height)
+    for i, j in [(1,0),(1,1),(0,1),(-1,1),(-1,0),(-1,-1),(0,-1),(1,-1)]:
+        rays = [(np.roll(height, (r*i, r*j), (0,1))-height)*
+                (n/(r*4.8*np.hypot(i, j))) for r in (1, 3, 7, 14)]
+        blocked += np.clip(np.maximum.reduce(rays), 0., 1.)/8.
+    channels = (.5+dx*.6, .5+dz*.6, 1.76*blocked, .5+height*25.)
+    return (np.clip(np.stack(channels, axis=2), 0., 1.)*255.+.5).astype('u1').tobytes()

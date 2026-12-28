@@ -33,6 +33,18 @@ func run():
  check(detail.coach.detail.visible and detail.coach.detail.mesh.get_surface_count()==1,"Single batch for brass and surrounds")
  check(detail.banks.details.visible and detail.banks.details.mesh.get_surface_count()==2,"Two batches for snowbanks and planters")
  check(detail.coach.surfaces.all(func(s):return detail.coach.tram.get_active_material(s[0])==s[2]),"Coach overrides active")
+ var cafe=detail.coach.cafe
+ var service=detail.coach.cafe_after
+ var original_tables=detail.coach.cafe_before
+ check(cafe.is_visible_in_tree() and cafe.mesh==service and service.get_surface_count()==2,"Cafe service uses original batch count")
+ check(cafe.get_active_material(0)==detail.coach.porcelain and cafe.get_active_material(1)==detail.coach.shades,"Service and shades bound to coach")
+ var first=original_tables.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+ var next=service.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+ check(next.size()>first.size()+200 and next.slice(0,first.size())==first,"Preserved furniture and added table settings")
+ var supported=true
+ for v in next.slice(first.size()):
+  supported=supported and v.y>=2.7159 and v.y<3.41 and absf(v.z)<.88
+ check(supported,"Serving pieces remain above tabletops inside the car")
  var edging=detail.coach.paving
  var shadow=detail.coach.border
  check(edging.get_active_material(2)==shadow and shadow.shader.get_shader_uniform_list().size()==7,"Limestone tread shadow bound")
@@ -62,7 +74,7 @@ func run():
  check(glazing.shader.get_shader_uniform_list().size()==2,"Glazing shader compiled")
  check(glazing.get_shader_parameter("square_view")!=null and glazing.get_shader_parameter("square_view")==a.window_mat.get_shader_parameter("square_view"),"Tram shares the facade reflection map")
  check(detail.coach.trims.shader.get_shader_uniform_list().size()==3,"Coach shader compiled")
- check(detail.fields.size()==4 and detail.surfaces.size()==14 and detail.snow_layers.size()==5,"Shared maps for two facades and the street")
+ check(detail.fields.size()==5 and detail.fields.has_all(["ground","targowa","palace","micro","powder"]) and detail.surfaces.size()==14 and detail.snow_layers.size()==5,"Shared maps for two facades and the street")
  for k in detail.fields:
   var tex=detail.fields[k].get_image()
   check(tex.has_mipmaps() and tex.get_mipmap_count()>=9,"Filtered map "+str(k))
@@ -159,6 +171,7 @@ func run():
  press(a,KEY_F9)
  check(is_equal_approx(a.sun.shadow_opacity,a.day_shadow_strength),"Restore directional shadow when leaving the detail profile")
  check(edging.get_surface_override_material(2)==detail.coach.border_before,"F9 restores paving border")
+ check(cafe.mesh==original_tables and cafe.get_active_material(1)==a.plaza.cafe.shades,"F9 restores seats and table lamps")
  check(not chalk.is_visible_in_tree(),"Chalk follows coach visibility")
  check(not front_detail.visible,"F9 hides the detached phone mesh")
  check(tram.get_active_material(0)==detail.coach.imported.surface_get_material(0),"F9 restores the original rail")
@@ -175,6 +188,7 @@ func run():
  check(detail.coach.surfaces.all(func(s):return detail.coach.tram.get_active_material(s[0])!=s[2]),"Restored coach materials")
  check(a.plaza.enabled and a.quick_dusk and not a.window_mat.get_shader_parameter("winter_glass"),"Previous profile retains twilight")
  press(a,KEY_F9)
+ check(cafe.mesh==service and cafe.get_active_material(0)==detail.coach.porcelain,"F9 reuses previous service mesh")
  check(rims.position.length()>1.79,"Reopening the detailed profile restores snow alignment")
  check(front.detail.visible and front.hotel.get_active_material(20)==front.masked,"F9 reopens W1")
  check(shop_front.get_active_material(8)==shop_sign,"F9 reuses E2C1 sign")
