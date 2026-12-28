@@ -1,6 +1,6 @@
 # IN PROGRESS
 
-Ostatnia w pełni oceniona wersja WIP63v na gałęzi tarnow-walk/winter. Commit `152530b4987a62aaeb6d0c48411a231e4b488d50`. SHA-256 pakietu PCK `a3a05327f9dc70c36456996e6450e5e6456dc9b07469844fdaa52471b362063c`. Wynik niezależnej kontroli [FAIL](AUDIT-63v.md), średnia 60,33, minimum 41, zgodność 70. Drugi odbiór dopiero po uzyskaniu akceptacji C.
+Aktualna wersja źródeł WIP63x w commicie `407883cdff76cb55e5a882631c4de6b9134421a1`. Ostatnia pełna ocena W ma średnią 61,07, minimum 48 i podobieństwo 67. Lokalna kontrola W3 pozytywna tylko w sprawie obrysu nad stopniami. Wobec spadku podobieństwa w W zachowujemy jako porównanie WIP63v na gałęzi tarnow-walk/winter. Commit `152530b4987a62aaeb6d0c48411a231e4b488d50`. SHA-256 pakietu PCK `a3a05327f9dc70c36456996e6450e5e6456dc9b07469844fdaa52471b362063c`. Wynik niezależnej kontroli [FAIL](AUDIT-63v.md), średnia 60,33, minimum 41, zgodność 70. Drugi odbiór dopiero po uzyskaniu akceptacji C.
 
 ## Kontrola wersji V
 

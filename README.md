@@ -2,17 +2,17 @@
 
 Źródła nakładki do gry Tarnów Walk. Gałąź robocza to `tarnow-walk/winter`. Zmiany obejmują rekonstrukcję Krakowskiej, materiały, pogodę, oświetlenie i dodatki do animowanych modeli. Bazowa scena, modele i animacje wymagają osobnego pakietu gry. To nie jest samodzielny projekt edytora Godot.
 
-## Plac Sobieskiego - WIP63v
+## Plac Sobieskiego - WIP63x
 
 [Stan prac](docs/photorealism/STATUS.md) | [Oceny wizualne](docs/photorealism/VISUAL_AUDIT.md) | [Odtworzenie kamer](docs/photorealism/NEXT_ACTION.md)
 
 W Windows uruchom `Spacer-Sobieski.bat`. F5 przywraca ustawienia pogody, F6 przełącza profil fotograficzny, F7 zapisuje AVI, F8 zmienia stabilizację obrazu, F9 przełącza zestaw detali. `Porownaj-Sobieski.bat` porównuje dwa tryby tego samego pakietu. Prawdziwe porównanie rewizji wymaga dwóch różnych PCK.
 
-`Widoki-Sobieski.bat` zapisuje 24 ujęcia, w tym ujęcie 22 z aktywnym opadem. `Trasa-Sobieski.bat` zapisuje 19 próbek spaceru gracza, a `Pomiar-Sobieski.bat` mierzy czas klatek bez zapisu PNG. Wyniki pozostają w oddzielnych katalogach w screenshots. W razie ograniczeń eksportowanego EXE uruchom odpowiedni skrypt w standardowym Godocie za pomocą `--main-pack` według opisu w NEXT_ACTION.md. Starsze rozdziały poniżej dotyczą historii projektu.
+`Widoki-Sobieski.bat` zapisuje 29 ujęć, w tym ujęcie 22 z aktywnym opadem. `Trasa-Sobieski.bat` zapisuje 19 próbek spaceru gracza, a `Pomiar-Sobieski.bat` mierzy czas klatek bez zapisu PNG. Wyniki pozostają w oddzielnych katalogach w screenshots. W razie ograniczeń eksportowanego EXE uruchom odpowiedni skrypt w standardowym Godocie za pomocą `--main-pack` według opisu w NEXT_ACTION.md. Starsze rozdziały poniżej dotyczą historii projektu.
 
 ## Budowanie
 
-Wymagany Linux, Bash, g++ z obsługą C++17, Python 3.11+, NumPy, Pillow, fonty Liberation i Godot 4.8 dostępny jako godot. Rozpakuj wydanie Windows WIP63u Photo01 do win. Z katalogu głównego uruchom kolejno
+Wymagany Linux, Bash, g++ z obsługą C++17, Python 3.11+, NumPy, Pillow, fonty Liberation i Godot 4.8 dostępny jako godot. Rozpakuj wydanie Windows WIP63x Photo01 do win. Z katalogu głównego uruchom kolejno
 
 ```bash
 python work/recover.py win/TarnowWalk.pck base.pck

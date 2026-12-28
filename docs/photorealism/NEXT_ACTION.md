@@ -1,6 +1,6 @@
 # Następna czynność
 
-Przetestuj kandydata W w 01-24, uzupełnij o 25 przy przesuniętej donicy i 26 przy bocznej ścianie hotelu. Zachowaj wszystkie kamery V i porównaj ruch na tej samej trasie. Najpierw niezależna ocena względem wzorca i zdjęć. W razie pogorszenia zachowaj 152530b4 jako ostatni lepszy punkt odniesienia.
+Oceń 29 ujęć X oraz 19 próbek spaceru. Po niezależnym porównaniu ze wzorcem zweryfikuj różnice względem W i V. W Y sprawdź styki śniegu z brukiem w 09, 16, 20 i 25, przekroje obramowań oraz niebo w 01, 06 i 22. Uzupełnij kamery o nasadę drzewa z poziomu bruku i okna hotelu pod kątem prostym.
 
 Z katalogu repozytorium po zbudowaniu PCK uruchom ze środowiskiem graficznym
 
