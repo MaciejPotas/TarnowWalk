@@ -1,0 +1,252 @@
+shader_type spatial;
+render_mode cull_disabled;
+uniform sampler2D stone : source_color,filter_linear_mipmap_anisotropic,repeat_enable;
+uniform sampler2D slabs : source_color,filter_linear_mipmap_anisotropic,repeat_enable;
+uniform sampler2D powder : filter_linear_mipmap_anisotropic,repeat_enable;
+uniform bool winter=true;
+uniform float water=.74;
+varying vec2 p;
+varying float grade;
+void vertex(){grade=(MODEL_MATRIX*vec4(VERTEX,1.)).y;p=(MODEL_MATRIX*vec4(VERTEX,1.)).xz;}
+// Crossing axes surveyed in OSM, see docs/v660/furniture.csv.
+const vec4 zebra[10]=vec4[](
+ vec4(183.842,69.666,0.756403,0.654106),
+ vec4(-352.51,36.339,-0.206820,-0.978379),
+ vec4(-111.294,213.489,0.336461,0.941697),
+ vec4(-98.397,227.587,0.997746,-0.067100),
+ vec4(226.331,48.55,0.939889,-0.341479),
+ vec4(197.024,80.732,0.556715,0.830703),
+ vec4(61.934,-394.233,-0.186780,0.982402),
+ vec4(340.513,6.7,0.935162,-0.354220),
+ vec4(53.698,-228.724,-0.048195,0.998838),
+ vec4(183.306,80.796,0.655577,-0.755128));
+float strip(float x,float halfwidth,float aa){
+ return 1.-smoothstep(halfwidth-aa,halfwidth+aa,abs(x));
+}
+void fragment(){
+ vec4 grain=texture(powder,p/4.8);
+ vec4 drift=texture(powder,mat2(vec2(.8,.6),vec2(-.6,.8))*p/12.6);
+ // Road directions continue towards the distant scenery. The measured
+ // endpoints still delimit the public traversal tests and survey network.
+ float margin=UV.x;
+ // Connections with the avenue at the head of Brodzinskiego and
+ // Goldhammera. These continue across the non-colliding skyline skirt.
+ if(p.y< -392. && p.x>137. && p.x<498.){
+  float avenue=3.63-abs(p.y+410.26-.056*(p.x-270.));
+  float gold=3.57-abs(p.x-315.622+.194*(p.y+407.628));
+  float west=3.03-abs(p.x-252.868+.062*(p.y+412.019));
+  float corridor=max(avenue,max(gold,west));
+  float blend=smoothstep(-401.,-393.,p.y);
+  margin=mix(max(margin,corridor),margin,blend);
+ }
+ if(p.y< -420.0 && abs(p.x-76.0)<63.0){
+  float run=-421.916-p.y;
+  float axis=68.757+run*.221;
+  float width=3.12-abs(p.x-axis);
+  margin=mix(margin,width,smoothstep(-1.0,2.1,run));
+ }
+ if(p.x>549.0 && abs(p.y+181.0)<86.0){
+  float run=p.x-550.12;
+  float axis=-153.22-run*.235;
+  // Beyond the surveyed eastern cut, let the strip turn south of the
+  // distant housing instead of terminating on the skyline.
+  float bend=clamp((p.x-723.)/137.,0.,1.);
+  axis+=46.*bend*bend;
+  float width=4.13-abs(p.y-axis);
+  margin=mix(margin,width,smoothstep(-1.0,2.1,run));
+ }
+ if(abs(p.y-320.0)<23.0 && abs(p.x-414.52)<118.0){
+  float thru=3.41-abs(p.y-319.14+.16*(p.x-414.52));
+  float approach=2.86-abs(p.x-414.52+.033*(p.y-312.71));
+  margin=max(margin,min(approach,min(p.y-308.0,319.14-p.y)));
+  margin=max(margin,min(thru,111.0-abs(p.x-414.52)));
+ }
+ float lane=smoothstep(-.08,.12,margin);
+ float edge=smoothstep(.02,.08,abs(margin));
+ vec3 paving=texture(slabs,p/2.1).rgb;
+ vec3 blocks=texture(stone,p/2.8).rgb;
+ vec3 road=mix(vec3(.066,.070,.075)*(.74+.52*grain.a),blocks,smoothstep(1.25,1.75,UV.y));
+ float pix=clamp(max(length(dFdx(p)),length(dFdy(p))),.003,.25);
+ float paint=0.;
+ float warning=0.;
+ float rib=0.;
+ float seam=0.;
+ vec2 bumps=vec2(0.);
+ if(margin> -1.08){
+  for(int i=0;i<zebra.length();i++){
+   vec2 offset=p-zebra[i].xy;
+   if(dot(offset,offset)>23.)continue;
+   vec2 axis=zebra[i].zw;
+   vec2 uv=vec2(dot(offset,axis),dot(offset,vec2(-axis.y,axis.x)));
+   float band=strip(fract(uv.y+.5)-.5,.249,pix);
+   // Clip in the gap between stripes, even with a wide screen footprint.
+   paint=max(paint,strip(uv.x,2.,pix)*strip(uv.y,2.49,pix)*band);
+   vec2 panel=vec2(uv.x,abs(uv.y)-3.752);
+   float pad=strip(panel.x,1.8,pix)*strip(panel.y,.30,pix)*smoothstep(.15,.23,-margin);
+   if(pad>.0){
+    vec2 joint=abs(fract(panel/.3)-.5);
+    seam=pad*strip(.5-max(joint.x,joint.y),.013,min(.41,pix/.30));
+    vec2 cell=fract(panel/.06)-.5;
+    float bump=strip(length(cell),.207,min(.33,pix/.06));
+    float visible=1.-smoothstep(.012,.053,pix);
+    warning=pad;
+    rib=pad*bump*visible;
+    bumps=rib*(axis*cell.x+vec2(-axis.y,axis.x)*cell.y*sign(uv.y));
+   }
+  }
+ }
+ vec2 hatch=mat2(vec2(.993,.118),vec2(-.118,.993))*(p-vec2(427.57,-36.05));
+ float zone=strip(hatch.x,.89,pix)*strip(hatch.y,6.9,pix)*smoothstep(.15,.31,UV.x);
+ float stroke=strip(fract(hatch.y*.793+.56*hatch.x)-.5,.117,pix);
+ paint=max(paint,zone*max(stroke,smoothstep(.72,.79,abs(hatch.x))));
+ float wear=smoothstep(.13,.5,grain.a*.64+drift.a*.36);
+ road=mix(road,vec3(.69,.67,.61),paint*wear);
+ float grassland=max(smoothstep(383.,417.,p.x),smoothstep(258.,293.,p.x)*smoothstep(17.,42.,p.y));
+ grassland=max(grassland,(1.0-smoothstep(-410.,-374.,p.y))*(1.0-smoothstep(82.,126.,abs(p.x-76.))));
+ float verges=smoothstep(2.2,4.9,-margin)*grassland;
+ // Seasonal margins for the distant tree line at the end of the square.
+ float north=(1.-smoothstep(-444.,-411.,p.y))*smoothstep(134.,175.,p.x)*(1.-smoothstep(441.,482.,p.x));
+ verges=max(verges,north*smoothstep(2.61,7.19,-margin));
+ // Utility gate to Piłsudskiego and the seven properties opposite
+ // Szewska. Same pass as terrain, without a second layer of geometry.
+ if(abs(p.x-61.)<12. && abs(p.y+429.)<5.){
+  vec2 foot=p-vec2(54.09,-429.141);
+  vec2 end=vec2(17.351,2.788);
+  vec2 delta=foot-end*clamp(dot(foot,end)/dot(end,end),0.,1.);
+  float path=length(delta);
+  path=min(path,max(abs(foot.x)-.425,abs(foot.y+.371)-.716));
+  verges*=smoothstep(.963,1.083,path);
+ }
+ // P6 tenements. Single-pass paving at the thresholds keeps steps
+ // grounded without introducing a second coplanar surface.
+ if(p.x>565. && p.x<704. && p.y< -113. && p.y> -277.){
+  float axis=-153.22-(p.x-550.12)*.235;
+  float offset=p.y-axis;
+  float pavement=1.-smoothstep(12.1,12.37,abs(offset));
+  float along=1.-smoothstep(52.,53.7,abs(p.x-633.));
+  float south=abs(offset-27.);
+  float north=abs(offset+25.);
+  float west=abs(p.x-(596.+.09*(p.y+220.)));
+  float east=abs(p.x-644.);
+  float courtyard=1.-smoothstep(.0,.21,max(min(west,east)-2.51,abs(p.y+218.5)-26.21));
+  float ring=1.-smoothstep(.0,.22,max(min(north,south)-5.73,abs(p.x-630.)-33.));
+  float service=1.-smoothstep(.0,.19,max(abs(p.y+245.)-3.1,abs(p.x-620.)-39.));
+  float outer=1.-smoothstep(.0,.21,max(abs(p.y+261.)-3.14,abs(p.x-620.)-42.8));
+  float lane0=1.-smoothstep(.0,.19,max(min(abs(p.x-578.),abs(p.x-659.))-3.01,abs(p.y+218.5)-45.17));
+  verges*=1.-max(max(pavement*along,ring),max(max(courtyard,service),max(outer,lane0)));
+ }
+ if(abs(p.x-416.)<78. && abs(p.y-333.)<24.){
+  float width=100.;
+  float verge=p.y-319.14+.16*(p.x-414.52);
+  if(verge>0.0 && verge<23.0){
+   float x=p.x-.079*(verge-18.0);
+   width=min(min(abs(x-354.34),abs(x-378.61)),min(abs(x-396.98),abs(x-413.908)));
+   width=min(width,min(abs(x-434.26),min(abs(x-457.56),abs(x-485.44))));
+   float apron=smoothstep(12.1,14.7,verge)*(1.-smoothstep(19.2,22.95,verge));
+   verges*=smoothstep(1.34,1.694,width)*(1.-apron);
+
+  }
+ }
+ float snow_clear=0.;
+ // Skwer Szczepanika, sloping east to the young lindens. The
+ // perimeter, crossing paths and central stone forecourt stay flush.
+ if(p.x>248.0 && p.x<313. && p.y< -349. && p.y> -412.){
+  vec2 qpark=p-vec2(276.,-374.);
+  float east=298.-.176*(p.y+355.)-p.x;
+  float south=-355.-.104*(p.x-255.)-p.y;
+  float west=p.x-256.4+.064*(p.y+351.);
+  float lawn=smoothstep(.15,.43,min(min(east,south),min(west,p.y+398.)));
+  float walk1=abs(qpark.x-.65*qpark.y+5.);
+  float walk2=abs(qpark.x+.87*qpark.y-2.);
+  float axis=abs(qpark.x-.088*qpark.y+1.6);
+  float circle=length(qpark*vec2(.89,1.));
+  float garden=lawn*smoothstep(1.37,1.56,min(min(walk1,walk2),axis));
+  garden*=smoothstep(8.7,8.94,circle)*smoothstep(2.61,3.55,-margin);
+  verges=max(verges,garden);
+  float snow_walk=max(1.-smoothstep(1.09,1.64,min(min(walk1,walk2),axis)),1.-smoothstep(8.44,9.,circle));
+  snow_clear=clamp(snow_walk*lawn*(.51+.45*grain.a+.24*(drift.a-.5)),0.,1.);
+
+  paving=mix(paving,blocks*.832,(1.-smoothstep(8.49,8.78,circle)));
+  paving=mix(paving,vec3(.303,.278,.234),strip(circle-7.9,.135,pix));
+ }
+ paving=mix(paving,vec3(.072,.112,.057)*(.35+grain.a+drift.a),verges);
+ vec3 mat_pad=vec3(.632,.425,.142)*(.78+.36*grain.a+.24*rib-.5*seam);
+ paving=mix(paving,mat_pad,warning);
+ vec3 base=mix(paving,road,lane)*(.81+.38*drift.a);
+ // Granite kerbs with worn joints and a wet gutter, evaluated in the same
+ // pass as the ground to avoid coplanar markings or duplicate decals.
+ float curb=strip(margin+.092,.103,pix)*smoothstep(.15,.55,UV.y);
+ float gutter=strip(margin-.18,.182,pix)*step(.3,UV.y);
+ float joints=strip(fract((p.x+p.y*.73)*.894)-.5,.014,pix);
+ base=mix(base,vec3(.323,.325,.31)*(.71+.49*grain.a)*(1.-.56*joints),curb*.98);
+ base=mix(base,blocks*.526,gutter*.89);
+ 
+ float channels=1.-smoothstep(.19,.42,abs(margin-1.25));
+ float cover=winter?smoothstep(.18,.67,.40+1.6*(grain.a-.5)+1.2*(drift.a-.5)+.28*(1.-lane)-.31*channels):0.;
+ // The roof keeps the centre of Burek dry. Meltwater and snow remain at both ends.
+ vec2 q=mat2(vec2(.904752,.425939),vec2(-.425939,.904752))*(p-vec2(182.39,116.1));
+ float shelter=1.-smoothstep(-1.4,.15,max(abs(q.x)-21.,abs(q.y)-5.25));
+ // Covered Basztowa footway, with two narrow melt zones at its portals.
+ vec2 alley=mat2(vec2(.99608,.08847),vec2(-.08847,.99608))*(p-vec2(221.0385,-185.85));
+ float dry=(1.-smoothstep(6.6,8.48,abs(alley.y)))*(1.-smoothstep(1.02,1.22,abs(alley.x)));
+ cover*=(1.-shelter)*(1.-dry)*(1.-.53*curb)*(1.-.79*gutter)*(1.-.472*paint);
+ cover=max(cover,winter?.32*verges:0.);
+ base=mix(base,blocks*.73,dry);
+ base=mix(base,mix(paving,blocks,smoothstep(1.35,1.58,abs(q.y)))*(.76+.31*drift.a),shelter);
+ // The north-bank pavement distance field also spans the sloping bank.
+ // Use its real 1.38 m half-width; beyond the kerb restore the floodplain
+ // grass, softened where it touches stone and dry summer mud.
+ float bank=smoothstep(2.42,3.8,UV.y);
+ float corridor=smoothstep(251.,269.,p.x)*(1.-smoothstep(617.,633.,p.x));
+ corridor*=smoothstep(94.,109.,p.y)*(1.-smoothstep(220.,239.,p.y));
+ float level=-12.25+.0012*(p.x-447.)-.0006*(p.y-171.);
+ float floodplain=corridor*(1.-smoothstep(2.53,3.27,grade-level));
+ float shore=smoothstep(.145,.53,-UV.x+(.075*grain.a-.039));
+ bank=max(bank,shore*floodplain*smoothstep(1.11,1.94,UV.y));
+ base=mix(base,mix(vec3(.051,.088,.025),vec3(.112,.097,.043),smoothstep(.425,.71,drift.a))*(.24+grain.a+drift.a),bank);
+ float mud=bank*(1.-smoothstep(.064,.41,grade-level+(drift.a-.5)*.24));
+ base=mix(base,vec3(.113,.079,.049)*(.51+grain.a*.84),mud);
+ float pavers=floodplain*smoothstep(1.7,1.94,UV.y)*(1.-smoothstep(2.05,2.4,UV.y));
+ float trim=pavers*(1.-smoothstep(.067,.119,abs(UV.x-.118)));
+ base=mix(base,blocks*vec3(1.02,.31,.217)*(.82+.41*grain.a),trim);
+ cover*=1.-snow_clear;
+ cover*=1.-bank*.67;
+ cover*=1.-trim*.54;
+ // Square at Bernardynska. Granite bands and the recessed 6 by 6 m basin.
+ vec2 court=mat2(vec2(.943087,.332545),vec2(-.332545,.943087))*(p-vec2(352.466,-17.229));
+ if(abs(court.x-2.)<16.48 && abs(court.y)<15.66){
+  float border=max(abs(court.y+.386)-14.819,abs(court.x-3.68)-13.071);
+  float mask_stone=1.-smoothstep(-.105,.124,border);
+  float grass=(1.-smoothstep(1.11,1.176,abs(court.x-6.391)))*(1.-smoothstep(6.191,6.249,abs(court.y-7.333)));
+  grass*=smoothstep(.781,.861,abs(court.y-9.));
+  grass=max(grass,(1.-smoothstep(1.,1.1,abs(court.x-11.81)))*(1.-smoothstep(8.06,8.107,abs(court.y-4.483))));
+  float return_path=1.-smoothstep(1.3,1.581,abs(court.x-16.36));
+  mask_stone=max(mask_stone,return_path*(1.-smoothstep(4.5,4.69,abs(court.y+10.372))));
+  edge=mix(1.,edge,smoothstep(1.,2.,border));
+  vec2 bed=court-vec2(-3.717,4.527);
+  float mask=1.-smoothstep(2.94,3.012,max(abs(bed.x),abs(bed.y)));
+  vec2 slabs_uv=court*vec2(.833333,1.666667);
+  slabs_uv.x+=.5*mod(floor(slabs_uv.y),2.);
+  vec2 slab_edge=abs(fract(slabs_uv)-.5);
+  float grout=1.-smoothstep(.0,.014+pix,.5-max(slab_edge.x,slab_edge.y));
+  float seam_band=strip(max(abs(bed.x),abs(bed.y))-3.01,.102,pix);
+  float noise=fract(sin(dot(floor(slabs_uv),vec2(5.43,13.43)))*876.);
+  vec3 slab=mix(vec3(.44,.411,.354),vec3(.183,.172,.158),mask);
+  slab*=(.57+.56*grain.a+.23*noise)*(1.-.53*grout);
+  slab=mix(slab,vec3(.07,.051,.041),max(seam_band,strip(border,.147,pix)));
+  slab=mix(slab,vec3(.081,.138,.049)*(.49+grain.a),grass);
+  base=mix(base,slab,mask_stone);
+  cover=mix(cover*(.64-.32*mask),max(cover,.58*float(winter)),grass)*mask_stone+(1.-mask_stone)*cover;
+ }
+ // Water collects first at drains and in irregular hollows between setts.
+ float wet=water*(.72+.28*smoothstep(.33,.66,drift.a+gutter*.35));
+ float pool=wet*smoothstep(.59,.79,drift.a+.078*grain.a+.24*gutter)*(1.-curb)*(1.-bank);
+ base*=1.-wet*.177-pool*.158;
+ ALBEDO=mix(base,vec3(.75,.81,.89)*(.94-.28*grain.b),cover)*mix(.5,1.,edge);
+ ROUGHNESS=mix(clamp(.61+.158*drift.a-.422*wet-.163*pool-.099*gutter+.16*curb,.109,.938),.86,cover);
+ ROUGHNESS=mix(ROUGHNESS,.965,bank)*(1.-mud*.38);
+ SPECULAR=mix(.5,.018,bank);
+ vec2 slope=((grain.rg-.5)*.49+(drift.rg-.5)*.13)*(1.-.78*pool*(1.-cover));
+ slope-=bumps*1.72;
+ NORMAL=normalize(NORMAL+mat3(VIEW_MATRIX)*vec3(-slope.x,0.,-slope.y));
+}

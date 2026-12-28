@@ -1,0 +1,117 @@
+extends RefCounted
+
+static func build(d):
+ var rows=JSON.parse_string(FileAccess.get_file_as_string("res://v660/infill.json"))
+ var shifted=JSON.parse_string(FileAccess.get_file_as_string("res://v660/rebase.json"))
+ preload("res://v660/rebase.gd").trim(d,shifted)
+ rows.append_array(shifted)
+ var count=0
+ var snow=d.material("c2cbd2",.89)
+ var regular=d.material("79675b",.73)
+ var ochre=d.roof_material("d58148")
+ var red=d.roof_material("c43834")
+ var pitched=[d.roof_material("903c2e"),d.roof_material("804837"),d.roof_material("635955"),d.roof_material("745144")]
+ var materials=[d.material("bfae9b",.92),d.material("c1b6a4",.9),d.material("c9b398",.88)]
+ for pair in rows:
+  var row=pair[0]
+  var polygons=pair[1]
+  var grade=[]
+  for p in row[1]:grade.append(d.height(p[0],p[1]))
+  grade.sort()
+  var datum=grade[grade.size()/2]
+  row[2]=datum
+  d.block(row)
+  if row[0] in ["D706","D709"]:preload("res://v660/walowa.gd").roofline(d,row[0],datum)
+  if row[0]=="DAD2":
+   # Main elevation is set back at first floor level behind the annex.
+   for wall in [[-224.35,-148.15,-222.57,-129.58,6],[-223.63,-129.49,-223.02,-123.85,2]]:
+    var u=Vector3(wall[0],datum,wall[1])
+    var v=Vector3(wall[2],datum,wall[3])
+    var axis=(v-u).normalized()
+    var plane=Vector3(-axis.z,0.,axis.x)
+    var yaw=atan2(-axis.z,axis.x)
+    for floor_no in 3:
+     for j in wall[4]:
+      var center=u.lerp(v,(j+.5)/wall[4])+Vector3.UP*(6.539+3.99*floor_no)
+      d.box(center+plane*.072,Vector3(1.589,2.184,.174),d.trim,yaw)
+      d.box(center+plane*.183,Vector3(1.291,1.966,.081),d.panes[int((j*2+floor_no)%5==0)],yaw)
+      d.box(center+plane*.254,Vector3(.059,1.969,.057),d.metal,yaw)
+      d.box(center+plane*.253+Vector3.UP*.38,Vector3(1.283,.048,.048),d.metal,yaw)
+      d.box(center+plane*.217-Vector3.UP*1.065,Vector3(1.727,.141,.49),d.trim,yaw)
+  if row[0]=="osm-1036649351":
+   # Small corner pavilion. Keep the angled shopfront facing the sidewalk.
+   var a=Vector3(-465.414,datum,260.154)
+   var b=Vector3(-462.564,datum,258.222)
+   var axis=(b-a).normalized()
+   var front=Vector3(-axis.z,0.,axis.x)
+   var angle=atan2(-axis.z,axis.x)
+   var c=(a+b)*.5
+   d.box(c+Vector3.UP*2.881-front*.398,Vector3(3.62,.172,1.08),d.metal,angle)
+   d.box(c+Vector3.UP*2.976-front*.398,Vector3(3.64,.06,1.09),snow,angle)
+   d.box(c+Vector3.UP*1.611-front*.304,Vector3(2.94,1.54,.065),d.panes[1],angle)
+   for i in 4:
+    d.box(c+Vector3.UP*1.611-front*.371+axis*(i*.978-1.467),Vector3(.058,1.62,.115),regular,angle)
+   for y in [.826,2.411]:
+    d.box(c+Vector3.UP*y-front*.355,Vector3(3.18,.081,.187),regular,angle)
+   d.box(c+Vector3.UP*2.611-front*.38,Vector3(2.837,.052,.045),d.lit,angle)
+  if polygons.is_empty():continue
+  var body=d.get_node_or_null("Lot_"+row[0])
+  if not body:continue
+  var mesh=ArrayMesh.new()
+  for category in ["Wall","Roof"]:
+   var st=SurfaceTool.new()
+   st.begin(Mesh.PRIMITIVE_TRIANGLES)
+   var added=0
+   for face in polygons:
+    if face[0]!=category:continue
+    var world=PackedVector3Array()
+    for v in face[1]:
+     world.append(Vector3(v[0],v[2]+datum,v[1]))
+    var normal=Vector3.ZERO
+    for i in world.size():normal+=(world[i-1]-world[0]).cross(world[i]-world[0])
+    if normal.length_squared()<.000001:continue
+    normal=normal.normalized()
+    if category=="Roof" and normal.y<0.:normal=-normal
+    var axis=normal.abs().max_axis_index()
+    var plane=PackedVector2Array()
+    for v in world:plane.append(Vector2(v[(axis+1)%3],v[(axis+2)%3]))
+    var triangles=Geometry2D.triangulate_polygon(plane)
+    if category=="Roof":
+     # SurfaceTool expects clockwise front faces. The projected polygon
+     # triangulator does not preserve the survey's exterior winding.
+     for tri in range(0,triangles.size(),3):
+      var u=world[triangles[tri]]
+      var v1=world[triangles[tri+1]]
+      var v2=world[triangles[tri+2]]
+      if (v1-u).cross(v2-u).dot(normal)>0.:
+       var tmp=triangles[tri+1]
+       triangles[tri+1]=triangles[tri+2]
+       triangles[tri+2]=tmp
+    for idx in triangles:
+     var v=world[idx]
+     st.set_normal(normal)
+     st.set_uv(plane[idx]*.23)
+     st.add_vertex(v)
+     added+=1
+   if added:
+    st.commit(mesh)
+    var style=absi(hash(row[0]))
+    var finish=materials[style%3]
+    if category=="Roof":
+     finish=snow
+     if row[4]-row[3]>2.64:finish=pitched[style%pitched.size()]
+     if row[0]=="D706":finish=ochre
+     if row[0]=="D709":finish=red
+    mesh.surface_set_material(mesh.get_surface_count()-1,finish)
+  if not mesh.get_surface_count():continue
+  var node=MeshInstance3D.new()
+  node.mesh=mesh
+  node.name="Envelope"
+  body.add_child(node)
+  count+=1
+ print("TW660 additional lots ",rows.size()," surveyed shells ",count)
+ var timer=Timer.new()
+ timer.wait_time=.58
+ timer.timeout.connect(func():snow.albedo_color=Color("c2cbd2") if d.winter else regular.albedo_color)
+ d.add_child(timer)
+ timer.start()

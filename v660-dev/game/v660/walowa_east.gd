@@ -1,0 +1,548 @@
+extends RefCounted
+
+# Façades on the measured DABB and DABA outlines, reference photographs F104/105.
+# Store fit-outs are indicative. Heights follow the local LoD2 eaves.
+var d
+var basis
+var yaw
+var width
+var origin
+var cream
+var ash
+var stone
+var white
+var sage
+var peach
+var soot
+var walnut
+var zinc
+var red
+var roof
+var pale
+var metal
+var clear_glass
+var merchandise
+var datum
+func front(a,b):
+ var v=b-a
+ width=v.length()
+ yaw=atan2(-v.y,v.x)
+ basis=Basis(Vector3.UP,yaw)
+ origin=Vector3(a.x,datum,a.y)
+func pos(x,y,z):
+ return origin+basis*Vector3(x,y,z)
+func box(x,y,z,w,h,depth,m,tilt=0.):
+ d.box(pos(x,y,z),Vector3(w,h,depth),m,yaw,Color.WHITE,0.,tilt)
+func band(y,z,h,m,depth):
+ box(width*.5,y,z,width+.03,h,depth,m)
+func text(x,y,z,word,size):
+ var label=Label3D.new()
+ label.text=word
+ label.modulate=Color("fce3a2")
+ label.font_size=72
+ label.pixel_size=size/72.
+ label.position=pos(x,y,z)
+ label.outline_size=0
+ label.rotation.y=yaw
+ label.visibility_range_end=47.
+ d.add_child(label)
+func arc(x,y,z,rx,ry,r,depth,m,lo=0.,span=PI,n=17):
+ var last=Vector2(x+rx*cos(lo),y+ry*sin(lo))
+ for i in range(1,n+1):
+  var a=lo+span*i/n
+  var pt=Vector2(x+rx*cos(a),y+ry*sin(a))
+  var mid=(pt+last)*.5
+  box(mid.x,mid.y,z,pt.distance_to(last)+r*.268,r,depth,m,(pt-last).angle())
+  last=pt
+func window(x,y,z,w,h,frame,lit):
+ # Flat spring with segmental transom. Side mouldings stop at the spring.
+ var top=y+h*.5
+ box(x,y,z,w+.181,h+.154,.134,cream)
+ box(x,y,z+.064,w,h,.107,frame)
+ box(x,y,z+.139,w-.174,h-.115,.056,d.panes[int(lit)])
+ box(x,y-.258,z+.197,.063,h-.613,.061,frame)
+ box(x,top-.539,z+.207,w,.086,.073,frame)
+ box(x,y-h*.5-.093,z+.106,w+.378,.115,.41,zinc)
+ for k in 13:
+  var dx=(k-6)*w/13.
+  var rise=.245*sqrt(maxf(.0,1.-4.*dx*dx/(w*w)))
+  box(x+dx,top+rise*.5-.028,z+.137,w/13.+.002,rise+.047,.058,d.glass)
+ arc(x,top,z+.186,w*.5,.239,.088,.086,frame)
+ arc(x,top,z+.071,w*.5+.086,.354,.081,.133,cream)
+func cartouche(x,y,z,sz):
+ for side in [-1,1]:
+  arc(x+side*sz*.23,y+.057,z,sz*.227,.158,.057,.082,white,-.784,4.87,10)
+  box(x+side*.182*sz,y-.182,z+.021,.431*sz,.092,.101,cream,.631*side)
+  box(x+.33*side*sz,y+.181,z,.397*sz,.067,.071,white,.264*side)
+ box(x,y,z+.062,.233,.233,.147,cream,.786)
+ box(x,y-.383,z,.107,.232,.115,white)
+func retail(x,w,z,entry,kind):
+ var pt=pos(x,0.,0.)
+ var bottom=d.height(pt.x,pt.z)-datum
+ var high=3.155-bottom
+ var middle=bottom+high*.5
+ box(x,middle,z,w+.17,high+.11,.167,cream)
+ box(x,middle,z+.098,w,high,.139,walnut)
+ box(x,middle+.062,z+.184,w-.176,high-.347,.064,d.panes[int(kind==2)])
+ var panels=2 if w<2.1 else 3
+ box(x,middle+.074,z+.418,w-.075,high-.375,.012,clear_glass)
+ for j in range(1,panels):box(x+w*(float(j)/panels-.5),middle,z+.258,.069,high,.062,walnut)
+ box(x,2.411,z+.258,w,.103,.067,walnut)
+ box(x,bottom+.206,z+.229,w,.419,.103,walnut if entry else stone)
+ if entry:
+  for s in [-1,1]:
+   box(x+s*.11,bottom+1.246,z+.337,.042,.431,.073,metal)
+   box(x+s*.353,bottom+.634,z+.273,.513,.352,.062,walnut)
+  box(x,bottom+.029,z+.168,w+.183,.102,.382,stone)
+ else:
+  if kind==6 or kind==3:
+   # Counter display with shallow oak cases, stacked boxes and tins.
+   box(x,bottom+.61,z+.283,w-.203,.394,.156,walnut)
+   box(x,bottom+.825,z+.289,w-.178,.062,.183,stone)
+   for i in 3:
+    var px=x+(i-1)*w*.251
+    var y=bottom+.876
+    for j in (3 if i==1 else 1):
+     var tint=[sage,peach,cream][(i+j+kind)%3]
+     box(px,y+.112,z+.289,w*.199,.224,.141,tint)
+     box(px,y+.212,z+.294,w*.209,.032,.155,walnut)
+     box(px,y+.114,z+.364,.096,.073,.011,white)
+     box(px,y+.114,z+.373,.056,.021,.013,soot)
+     y+=.235
+    for j in [-1,0,1]:
+     var c=pos(px+j*.109,y,z+.291)
+     merchandise.tube(c,c+Vector3.UP*.163,.049,Color("94704d") if j!=0 else Color("7c9485"),2,16)
+     merchandise.tube(c+Vector3.UP*.16,c+Vector3.UP*.178,.052,Color("d5bd85"),2,16)
+   for j in [-1,1]:
+    box(x+j*w*.334,2.24,z+.276,.013,.284,.016,soot)
+    box(x+j*w*.334,2.094,z+.278,.271,.098,.141,metal)
+    box(x+j*w*.334,2.036,z+.28,.257,.027,.132,d.lit)
+   return
+  for k in 2:
+   var y=bottom+.72+k*.704
+   box(x,y,z+.241,w-.181,.061,.14,walnut)
+   var count=4+(kind+k)%4
+   for j in count:
+    var dx=(j+.5-count*.5)*(w-.30)/count
+    var rise=.235+.076*((j+kind+k)%3)
+    var center=pos(x+dx,y+.035,z+.302)
+    var color=[Color("503029"),Color("516549"),Color("c27833"),Color("353935")][(j+kind+k)%4]
+    # Bottles with foil tops, paper labels and a turned shoulder.
+    var up=Vector3.UP*rise
+    merchandise.tube(center,center+up*.687,.061,color,0,12)
+    merchandise.tube(center+up*.674,center+up*.788,.043,color,0,12)
+    merchandise.tube(center+up*.759,center+up*.987,.021,color,0,12)
+    merchandise.tube(center+up*.848,center+up,.026,Color("d8b576"),2,12)
+    merchandise.tube(center+up*.165,center+up*.552,.0625,Color("ebcc95") if j%2 else Color("af633d"),1,12)
+    box(x+dx,y+.035+rise*.378,z+.368,.064,.043,.012,soot)
+    box(x+dx,y-.016,z+.354,.091,.052,.025,white)
+  box(x,2.362,z+.265,w-.121,.038,.057,d.lit)
+
+func build(parent):
+ d=parent
+ clear_glass=ShaderMaterial.new()
+ clear_glass.shader=preload("res://v660/shops.gdshader")
+ clear_glass.set_shader_parameter("powder",d.a.detail.fields.powder)
+ merchandise=preload("res://v660/models.gd").new()
+ cream=d.material("eedbc1",.88)
+ white=d.material("f5edda",.81)
+ ash=d.material("bcc2be",.92)
+ pale=d.material("d7d2ab",.87)
+ sage=d.material("b3ad82",.87)
+ peach=d.material("d49876",.89)
+ stone=d.material("bc9576",.84)
+ walnut=d.material("523125",.58)
+ zinc=d.material("766e65",.427,.361)
+ soot=d.material("3c3934",.64)
+ metal=d.material("9f845c",.36,.637)
+ red=d.material("84232b",.73)
+ roof=d.material("944744",.485,.324)
+ hungarian_square()
+ gate23()
+ number24()
+ number30()
+ number32()
+ advertising_column()
+func number30():
+ datum=3.213
+ var ends=[[310.97,-241.22],[314.83,-239.71],[314.69,-239.44],[316.93,-238.54],[327.22,-234.37],[327.35,-234.64],[331.38,-233.05]]
+ for k in [0,2,3,5]:
+  front(Vector2(ends[k][0],ends[k][1]),Vector2(ends[k+1][0],ends[k+1][1]))
+  band(1.528,.116,4.42,peach,.153)
+  band(7.955,.118,8.514,ash,.163)
+  for level in [3.733,7.98,11.771]:
+   band(level,.186,.181,cream,.312)
+   band(level+.127,.227,.072,white,.398)
+  for j in 7:band(.103+.536*j,.197,.025,stone,.022)
+  var projecting=k==3
+  if projecting:
+   box(4.642,7.896,.545,7.211,8.31,.862,ash)
+   for y in [3.887,4.032,8.009,11.692,11.89]:
+    box(4.642,y,.983,7.27,.147,.289,cream)
+   for x in [2.841,6.443]:
+    arc(x,2.586,.871,1.77,1.186,.112,.313,white)
+    for side in [-1,1]:
+     box(x+1.693*side,2.507,.878,.177,.379,.369,cream)
+     box(x+1.693*side,2.716,.896,.306,.13,.433,white)
+    retail(x,1.93,.217,false,int(x))
+    cartouche(x,7.231,1.084,1.24)
+    for side in [-1,1]:
+     box(x+.851*side,7.564,1.024,1.824,.111,.103,white,-.296*side)
+     for floor_i in 2:window(x+side*.711,5.384+3.983*floor_i,1.025,1.115,2.161,walnut,floor_i==1 and side==1)
+   for floor_i in 2:window(9.557,5.384+3.983*floor_i,.238,1.16,2.161,walnut,false)
+   cartouche(9.557,7.172,.322,.98)
+   arc(4.642,11.855,.926,1.416,1.363,.171,.392,cream)
+   arc(4.642,11.855,.903,1.157,1.149,.074,.332,white)
+   for j in 24:
+    var dx=(j-11.5)*.117
+    var rise=1.38*sqrt(1.-dx*dx/2.016)
+    box(4.642+dx,11.84+rise*.5,.714,.121,rise,.311,ash)
+   for i in 12:
+    box(4.642,12.465,1.031,.513,.103,.071,soot,i*PI/12.)
+   arc(4.642,12.465,1.083,.347,.466,.073,.12,white,0.,TAU,24)
+   box(4.642,12.464,1.112,.042,.874,.046,cream)
+   box(4.642,12.464,1.112,.561,.042,.046,cream)
+   for side in [-1,1]:
+    arc(4.642+side*.545,12.317,1.024,.199,.313,.048,.137,cream,-1.2,4.783,13)
+   box(8.829,1.203,.251,1.313,2.874,.212,walnut)
+   box(8.829,1.439,.383,1.156,2.264,.062,d.panes[0])
+   box(8.829,2.087,.436,1.175,.064,.06,walnut)
+   box(9.281,1.18,.493,.045,.477,.076,metal)
+   for s in [-1,1]:box(8.829+s*.661,1.195,.465,.101,2.726,.143,cream)
+   arc(8.829,2.634,.537,.667,.681,.094,.186,cream)
+   for side in [-1,1]:box(8.829+side*.672,2.599,.541,.145,.247,.233,white)
+  else:
+   var mid=width*.5
+   var bays=1 if k==2 else 2
+   for i in bays:
+    var x=mid+(i-(bays-1)*.5)*1.489
+    for level in 2:window(x,5.384+3.983*level,.247,1.177,2.18,walnut,(i+k+level)%4==0)
+   cartouche(mid,7.161,.374,1.29)
+   if k!=2:
+    for side in [-1,1]:
+     box(mid+side*(mid-.215),7.938,.284,.422,8.162,.237,white)
+     for i in 16:box(mid+side*(mid-.215),4.09+.482*i,.408,.419,.022,.021,ash)
+     box(mid+side*1.126,6.874,.286,.413,.088,.106,cream)
+     box(mid+side*.526,7.391,.303,1.197,.082,.141,white,-.388*side)
+   retail(mid,width-.968,.239,k==0,k)
+   if k==0:
+    box(mid,3.407,.422,3.063,.564,.153,red)
+    text(mid,3.435,.51,"RESTAURACJA",.168)
+   if k==5:
+    box(mid,3.352,.434,2.964,.42,.161,soot)
+    text(mid,3.363,.525,"YAYOI RAMEN",.187)
+   if k==2:box(.077,5.857,.398,.129,12.46,.136,soot)
+  band(12.103,.261,.142,zinc,.514)
+  d.box(pos(width*.5,12.84,-.166),Vector3(width,1.933,.116),roof,yaw,Color.WHITE,-.562)
+
+func number32():
+ datum=2.633
+ var pts=[Vector2(331.55,-233.41),Vector2(342.39,-229.09),Vector2(342.23,-228.67),Vector2(348.07,-226.3),Vector2(348.75,-227.04),Vector2(349.95,-234.77),Vector2(349.67,-234.82),Vector2(352.63,-253.07)]
+ for k in range(7):
+  front(pts[k],pts[k+1])
+  var mid=width*.5
+  band(1.539,.112,4.489,stone,.188)
+  band(7.753,.127,8.231,pale,.178)
+  for level in [3.483,4.33,7.199,8.027,11.632]:
+   band(level,.222,.102,zinc if level==4.33 else cream,.27)
+   band(level+.091,.236,.071,white,.323)
+  for j in 3:band(.053+j*.22,.207,.21,peach,.042)
+  for i in range(ceili(width/.494)):
+   var x=(i+.5)*width/ceili(width/.494)
+   box(x,11.251,.239,.159,.537,.177,cream)
+   box(x,11.072,.317,.215,.136,.212,white)
+   box(x,11.441,.318,.341,.13,.256,cream)
+  if width<1.6:
+   band(5.762,.225,2.38,sage,.047)
+   continue
+  var count=[6,0,2,0,3,0,7][k]
+  for j in count:
+   var x=(j+.5)*width/count
+   if k==2:x=mid+(j-.5)*1.674
+   for level in 2:
+    window(x,5.699+3.683*level,.247,1.218,2.141,cream,(level*3+k+j)%5==1)
+    if level==1:arc(x,10.451,.368,.782,.529,.068,.096,white)
+   box(x,7.616,.223,.341,.522,.173,cream,.111)
+   for i in 3:box(x+(i-1)*.086,7.596,.327,.044,.289,.106,white,-.074)
+   for side in [-1,1]:
+    box(x+side*.466,4.041,.307,.163,.388,.166,cream)
+    box(x+side*.466,3.911,.374,.207,.085,.136,white)
+   if k>2:
+    if j==2 and k==6:retail(x,1.431,.115,true,j)
+    else:window(x,1.982,.216,1.115,2.097,walnut,false)
+  for side in [-1,1]:
+   var x=mid+side*(mid-.372)
+   for j in 6:box(x,.858+j*.443,.261,.662,.429,.186,cream)
+   if k in [2,4]:
+    box(x,6.057,.278,.453,3.71,.123,sage)
+    for s in [-1,1]:box(x+.164*s,6.017,.347,.063,3.04,.073,white)
+    arc(x,7.515,.356,.169,.241,.052,.079,white)
+  if k==0:
+   retail(2.312,3.15,.269,false,1)
+   retail(5.973,1.623,.267,true,2)
+   retail(9.143,2.71,.281,false,3)
+   box(7.391,2.492,.263,.421,.328,.085,soot)
+   text(7.391,2.492,.313,"32",.165)
+   for j in 3:box(2.309+(j-1)*.834,3.307,.347,.713,.411,.113,cream)
+  if k==2:
+   retail(mid,3.438,.223,true,1)
+   box(mid,3.453,.711,width+.077,.243,1.414,cream)
+   box(mid,3.297,.857,width+.052,.123,1.013,white)
+   box(mid,3.484,1.435,2.73,.361,.056,walnut)
+   text(mid,3.485,1.479,"OK COFFEE",.224)
+   for side in [-1,1]:
+    for j in 4:box(mid+side*(mid-.553),3.051+.068*j,.584,.276+.087*j,.088,.514+.176*j,cream)
+   box(mid,12.227,-.042,2.28,1.622,.434,soot)
+   window(mid,12.286,.249,1.316,1.084,cream,false)
+   arc(mid,12.878,.248,1.183,.762,.173,.323,zinc)
+
+func number24():
+ datum=5.072
+ var brick=ShaderMaterial.new()
+ brick.shader=preload("res://v660/masonry.gdshader")
+ brick.set_shader_parameter("powder",d.a.detail.fields.powder)
+ var points=[Vector2(250.98,-268.42),Vector2(249.94,-252.93),Vector2(251.44,-251.53),Vector2(264.42,-249.51)]
+ for i in 3:
+  front(points[i],points[i+1])
+  var mid=width*.5
+  var bays=[5,1,4][i]
+  band(1.688,.109,5.221,d.material("d8b979",.87),.165)
+  band(9.557,.122,10.614,brick,.165)
+  for level in [4.243,5.29,8.35,10.511,14.392,14.791]:
+   band(level,.217,.151,stone if level!=4.243 else roof,.208)
+  band(.081,.221,.313,stone,.113)
+  band(14.947,.256,.108,soot,.475)
+  for j in ceili(width/.363):
+   box((j+.5)*width/ceili(width/.363),14.427,.294,.171,.221,.208,stone)
+  var n=ceili(width/.91)
+  for j in n:
+   var x=(j+.5)*width/n
+   arc(x,13.775,.223,width/n*.5,.442,.089,.147,brick)
+   if (j%3==1 and i!=1) or (i==1 and j==1):
+    for k in 6:box(x,13.815,.227,.466,.102,.107,soot,k*PI/6.)
+    arc(x,13.815,.297,.25,.25,.076,.129,brick,0.,TAU,19)
+  for j in bays:
+   var x=(j+.5)*width/bays
+   if i==1:
+    box(x,1.336,.281,1.374,2.733,.251,walnut)
+    box(x,2.132,.418,1.061,.723,.062,d.glass)
+    for k in 6:box(x+(k-2.5)*.177,2.129,.462,.035,.747,.032,zinc)
+    box(x,3.319,.268,.673,.572,.164,soot)
+    text(x,3.32,.361,"24",.189)
+   else:
+    box(x,2.133,.249,1.402,2.492,.166,walnut)
+    box(x,2.133,.352,1.258,2.321,.066,d.panes[0])
+    box(x,2.873,.391,1.327,.105,.113,walnut)
+    box(x,.818,.287,1.558,.144,.498,zinc)
+    for k in 9:box(x+(k-4)*.154,2.121,.492,.02,2.456,.029,soot)
+    for k in 8:box(x,1.066+k*.304,.492,1.361,.027,.039,soot)
+    box(x,4.841,.213,1.438,.792,.064,cream)
+   var h=3.276 if i==1 else 2.441
+   for k in 2:
+    var y=[6.786,11.816][k]-(.395 if i==1 else .0)
+    if k==1:window(x,y,.231,1.293,h,white,j%4==2)
+    else:
+     box(x,y,.219,1.342,h+.113,.126,soot)
+     box(x,y,.315,1.227,h-.086,.074,d.panes[int(j==1)])
+     box(x,y,.384,.069,h,.064,white)
+     box(x,y+.252*h,.382,1.213,.094,.069,white)
+     box(x,y+h*.5+.197,.253,1.594,.186,.23,stone)
+    if i==1:
+     var sill=y-h*.5-.073
+     box(x,sill,.467,1.728,.167,.919,zinc)
+     for edge in [-1,1]:box(x+.766*edge,sill+.872,.638,.037,.053,.513,soot)
+     for a in range(-2,3):
+      arc(x+a*.277,sill+.512,.922,.128,.26,.024,.038,soot,0.,TAU,14)
+     for y1 in [.178,.865]:
+      for segment in 17:
+       var a=PI*segment/17.
+       var b=PI*(segment+1)/17.
+       var u=Vector3(x+.779*cos(a),sill+y1,.74+.421*sin(a))
+       var v=Vector3(x+.779*cos(b),sill+y1,.74+.421*sin(b))
+       var pt=(u+v)*.5
+       d.box(pos(pt.x,pt.y,pt.z),Vector3(u.distance_to(v)+.012,.045,.049),soot,yaw+atan2(u.z-v.z,v.x-u.x))
+       if y1<.3:box(pt.x,sill+.523,pt.z,.023,.692,.027,soot)
+   if i==2 and j==0:
+    box(x+.767,3.836,.912,.054,.074,1.59,soot)
+    box(x+.767,3.579,1.579,.052,.517,.049,soot)
+    box(x+.767,3.258,1.579,.29,.492,.289,d.lit)
+    for dy in [-.291,.291]:box(x+.767,3.258+dy,1.579,.343,.09,.336,soot)
+
+func gate23():
+ # Wrought double door, narrow iron bands, 6 oval grilles and a paired diamond base.
+ datum=4.82
+ front(Vector2(193.18,-232.22),Vector2(179.49,-228.54))
+ var x=width*.305
+ var step=pos(x,0.,.511)
+ origin.y=d.height(step.x,step.z)
+ var black=d.material("28262a",.522,.612)
+ var iron=d.material("564e4d",.431,.523)
+ var backing=d.material("49403a",.823)
+ box(x,1.546,.184,1.842,3.456,.212,cream)
+ box(x,1.587,.319,1.342,3.148,.125,black)
+ box(x,.046,.387,1.786,.139,.634,zinc)
+ for side in [-1,1]:
+  var middle=x+side*.315
+  box(middle,1.616,.396,.601,2.978,.059,backing)
+  box(middle,.414,.43,.582,.564,.052,black)
+  for y in [.152,.674,1.902,2.462,3.128]:box(middle,y,.455,.605,.041,.045,iron)
+  for k in range(-1,2):
+   var u=middle+.136*k
+   box(u,1.315,.438,.019,1.131,.031,black)
+   arc(u,1.517,.486,.056,.091,.013,.024,iron,0.,TAU,11)
+   box(u,2.176,.427,.02,.531,.036,black)
+   arc(u,2.256,.465,.045,.112,.014,.026,black,0.,TAU,11)
+  for s in [-1,1]:
+   box(middle+.264*s,1.636,.469,.036,3.036,.051,iron)
+   box(middle+.25*s,1.189,.476,.018,.905,.036,black)
+   for t in [-1,1]:
+    box(middle+s*.076,.414+t*.076,.486,.219,.013,.034,iron,-s*t*.7854)
+   for y in [.82,2.258,2.553,3.026]:box(middle+.256*s,y,.504,.039,.039,.026,zinc,.7854)
+  for h in [.768,2.476,2.557]:
+   for j in 10:
+    var dx=(j+.5)/10.
+    box(x+side*dx*.606,h+.121*cos(dx*PI*.86),.484,.072,.026,.067,iron,-side*.424*sin(dx*PI*.86))
+ arc(x,2.894,.482,.149,.154,.032,.073,iron,0.,TAU,21)
+ for i in 12:
+  var a=TAU*i/12.
+  box(x+.162*cos(a),2.894+.162*sin(a),.524,.092,.032,.039,zinc,a+.895)
+ box(x,2.316,.538,.219,.16,.042,black)
+ text(x,2.331,.563,"23",.112)
+ box(x-.071,1.284,.572,.026,.34,.079,zinc)
+ for side in [-1,1]:
+  var cx=x+side*1.531
+  var lime=d.material("6ec676",.591)
+  box(cx,1.616,.284,1.295,3.308,.178,white)
+  box(cx,1.583,.399,1.149,2.807,.075,soot)
+  box(cx,1.531,.452,1.109,2.423,.04,lime if side<0 else white)
+  box(cx,2.687,.514,1.129,.496,.143,lime if side<0 else soot)
+  box(cx,.226,.503,1.118,.117,.107,zinc)
+  if side<0:
+   for i in 12:
+    var theta=TAU*i/12.
+    arc(cx+.207*cos(theta),1.752+.206*sin(theta),.516,.064,.123,.023,.021,white,0.,TAU,10)
+   box(cx,2.69,.598,.294,.099,.022,white)
+   box(cx,2.69,.595,.099,.279,.022,white)
+  else:
+   box(cx-.339,1.054,.497,.104,.164,.062,zinc)
+   box(cx-.339,1.082,.538,.066,.081,.027,cream)
+  box(cx,1.507,.528,1.097,2.23,.01,clear_glass)
+
+func hungarian_square():
+ # The corner seen behind the square is a single low, stepped street wing.
+ # Surveyed eave is 10.5 m, ridge ranges from 11.48 m to 13.13 m in world space.
+ datum=1.18
+ front(Vector2(359.27,-217.91),Vector2(395.68,-200.38))
+ var mint=d.material("aeb6a1",.889)
+ var ivory=d.material("efdbb1",.881)
+ var plinth=d.material("574d48",.82)
+ var stain=d.material("844129",.514)
+ band(1.724,.112,5.206,mint,.164)
+ band(6.854,.123,5.106,ivory,.176)
+ band(.019,.206,1.176,plinth,.134)
+ for i in 7:band(.693+.515*i,.197,.025,ash,.067)
+ for y in [4.119,4.264,8.845,9.112,9.285]:
+  band(y,.233,.125,white,.289)
+ band(9.419,.305,.154,soot,.236)
+ var spacing=width/13.
+ for i in 13:
+  var x=spacing*(i+.5)
+  for level in 2:
+   var y=6.565 if level else 2.28
+   var pt=pos(x,0.,.547)
+   var grade=d.height(pt.x,pt.z)-datum
+   var entry=level==0 and i in [2,6,9,12]
+   var w=1.186 if level else (1.66 if entry else 1.382)
+   var h=2.632 if level else 2.093
+   if entry:
+    h=3.325-grade
+    y=grade+h*.5
+   var z=.234
+   box(x,y,z,w+.278,h+.236,.163,white)
+   box(x,y,z+.124,w+.05,h+.034,.142,walnut)
+   box(x,y,z+.225,w-.086,h-.116,.065,d.panes[int((i+level)%6==4)])
+   box(x,y+h*.236,z+.279,w,.092,.046,stain)
+   box(x,y,z+.288,.083,h,.05,stain)
+   if entry:
+    box(x,grade+.276,.524,w,.484,.063,stain)
+    box(x,grade+.049,.388,w+.236,.109,.686,stone)
+    box(x+.124,grade+1.238,.57,.033,.441,.061,metal)
+    box(x,3.664,.342,w+.117,.301,.141,soot)
+    for side in [-1,1]:
+     box(x+side*(w*.5+.132),y,.351,.117,h,.161,cream)
+     box(x+side*.4,grade+.316,.569,.536,.29,.041,walnut)
+   else:
+    box(x,y-h*.5-.098,z+.125,w+.339,.122,.412,zinc)
+    if level:
+     for side in [-1,1]:box(x+.381*side,6.239,.509,.024,1.879,.052,walnut)
+     box(x,8.038,.262,w+.345,.124,.198,cream)
+  if i in [0,5,10]:
+   box(x-spacing*.424,4.424,.334,.123,9.831,.154,soot)
+   for j in 5:box(x-spacing*.424,.73+1.81*j,.342,.166,.074,.189,zinc)
+  if i in [1,3,7,9]:
+   d.wall_lamp(pos(x+.828,3.63,.304),basis.x,basis.z,yaw)
+ # Roof tiles, vents and sheet-metal water table. Approximate dormers follow
+ # the published square photograph. A small pitch change follows the ridge.
+ var terracotta=d.roof_material("994331")
+ for part in 2:
+  var run=22.317 if part==0 else width-22.31
+  var x=run*.5+22.31*part
+  var slope=.314 if part==0 else .282
+  var rise=1.24 if part==0 else 2.78
+  var length=rise/sin(slope)
+  d.box(pos(x,9.36+rise*.5,.41-cos(slope)*length*.5),Vector3(run,.165,length),terracotta,yaw,Color.WHITE,slope)
+  box(x,9.38+rise,.398-cos(slope)*length,run,.234,.279,roof)
+ for x in [3.58,12.42,19.86,28.61,35.42]:
+  box(x,10.158,-1.91,.714,.692,.698,walnut)
+  box(x,10.172,-1.531,.536,.447,.072,d.glass)
+  box(x,10.183,-1.47,.049,.46,.046,stain)
+  box(x,10.528,-2.262,.998,.108,1.92,zinc)
+ for x in [6.931,17.634,26.728,38.867]:
+  var y=10.667 if x<22.3 else 11.13
+  box(x,y,-3.123,.628,1.852,.694,stone)
+  box(x,y+.934,-3.123,.773,.176,.834,soot)
+  for j in [-1,1]:box(x+j*.148,y+.698,-2.76,.152,.118,.053,soot)
+
+
+func advertising_column():
+ # Free-standing poster drum by the return into Kupiecka. Independent of windows.
+ var mesh=preload("res://v660/models.gd")
+ var m=merchandise
+ var axis=Vector3.UP
+ var p=Vector3(350.018,0.,-224.751)
+ p.y=preload("res://v660/promenade.gd").floor_sample(d,p)
+ var green=Color("2e5b46")
+ var bronze=Color("433b36")
+ var linen=Color("e2d9bf")
+ m.tube(p-axis*.1,p+axis*.233,.577,bronze,2,36)
+ m.tube(p+axis*.151,p+axis*2.821,.531,linen,1,36)
+ for h in [.269,2.624,2.731,2.812]:
+  m.ring(p+axis*h,axis,.558,.034,bronze,2,36)
+ var colors=[Color("b34233"),Color("cba035"),Color("276987"),Color("3c4436"),Color("aa3259"),Color("dadaca")]
+ for i in 12:
+  var frame=Basis(axis,i*TAU/12.)
+  for j in 4:
+   var y=.589+.586*j
+   var center=p+frame*Vector3(0.,y,.544)
+   var n=(i*3+j*5)%6
+   var ink=colors[(n+3)%6] if n==5 else linen
+   m.box(center,Vector3(.279,.537,.015),colors[n],1,0.,frame)
+   for k in 6:
+    m.box(center+frame*Vector3(-.013,.185-k*.026,.012),Vector3(.191-.025*((i+j+k)%3),.015,.007),ink,1,0.,frame)
+   m.tube(center+frame*Vector3(0.,-.072,.011),center+frame*Vector3(0.,-.072,.019),.102,colors[(n+1)%6],1,16)
+   m.box(center+frame*Vector3(.034,-.196,.021),Vector3(.171,.025,.008),ink,1,0.,frame)
+ var cap=[[2.793,.688],[2.852,.704],[2.889,.658],[2.954,.589],[3.32,.419],[3.443,.275],[3.521,.072],[3.568,.026]]
+ for j in range(1,cap.size()):
+  var u=cap[j-1]
+  var v=cap[j]
+  for i in 32:
+   var a=Vector3(sin(i*TAU/32.),0.,cos(i*TAU/32.))
+   var b=Vector3(sin((i+1)*TAU/32.),0.,cos((i+1)*TAU/32.))
+   var low=p+axis*u[0]
+   var high=p+axis*v[0]
+   m.layer(2).quad(low+a*u[1],low+b*u[1],high+b*v[1],high+a*v[1],a+b+axis,green)
+ m.tube(p+axis*3.48,p+axis*3.63,.042,bronze,2,12)
+ m.ring(p+axis*3.61,axis,.044,.036,bronze,2,14)
+ var node=mesh._add(d,"Kupiecka",m.bake()["shell"],87.)
+ node.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+ d.barrier(p+axis*1.35,Vector3(1.09,2.76,1.09))
