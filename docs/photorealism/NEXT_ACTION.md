@@ -1,6 +1,6 @@
 # Następna czynność
 
-Dokończyć ocenę C dla 42 kamer i obu tras WIP64i. Przetestować zmianę świateł na szybach wagonu oraz nowe ramy na Targowej przy obu stanach F9. Sprawdzić ciągłość listwy i słupka w 41-42, pełne boczne drzwi z chodnikiem, cień latarni 21 oraz obszar pod okapem werandy. Nadal wymagane pomiary z obu kart i test Windows.
+Dokończyć 22 skrypty kontrolne, 45 widoków, obie trasy i ocenę C dla WIP64j. Sprawdzić efekt w 13, 14, 21, 29, 34, 40-45. W 64k poprawić kontakt mebli z podłogą w 29 i 42. Powtórzyć test zdjęć i ruchu. Nie zamykać odbioru przed właściwym testem Windows na obu GPU.
 
 Z katalogu repozytorium po zbudowaniu PCK uruchom ze środowiskiem graficznym
 

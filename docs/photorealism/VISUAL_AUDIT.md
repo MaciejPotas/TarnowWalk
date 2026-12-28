@@ -64,3 +64,13 @@ C odrzucił wersję po 37 kadrach i obu spacerach. 1109/1500. Najniższa ocena 6
 ## [WIP64h](AUDIT-64h.md)
 
 C odrzucił wersję po 39 kadrach i obu spacerach. 1116/1500. Minimum 65, podobieństwo 82. W trzech sąsiednich wycinkach szyb wagonu mediana jasności wynosi 93, 116 i 102, we wzorcu 56, 60 i 64. Na bruku 74 wobec 85. Oceniać zmiany lokalnie bez globalnej korekcji ekspozycji.
+
+## [WIP64i](AUDIT-64i.md)
+
+42 kadry, 38 próbek spaceru. FAIL, 1125/1500. Minimum 65, podobieństwo 82. Boczna ściana przecina przeszklenie, niedostateczne cienie przy meblach i na stopie latarni. Na 17 wspólnych ujęciach brak zmian pikseli.
+
+## WIP64j, pomiar częściowy
+
+W 01 mediana Y' w trzech szybach 46,11 / 62,64 / 53,58. Wzorzec 56,21 / 59,56 / 64,33. Średni błąd bezwzględny tych trzech próbek zmniejszył się z 43,4 do 8,0 poziomów. Na fragmencie bruku pozostaje 74,40 wobec 85,44. Miarą nie ocenia się geometrii, kolorystyki ani ruchu. Prostokąty wzorca i gry mają różne rozmiary i odpowiadają sobie jedynie w przybliżeniu.
+
+W 21 C zmierzył pod stopą latarni Y' 197 wobec 220 na wcześniejszym obrazie. W obszarach bocznych 227 i 225. W 14 nadal czytelne lampy i sprzęty na ciemnym tle. Jest to przegląd częściowy.

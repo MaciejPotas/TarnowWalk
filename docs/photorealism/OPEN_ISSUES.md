@@ -1,3 +1,10 @@
+# WIP64j po odrzuceniu 64i
+
+- P1. Skontrolować cienie 21, 34, 40 i geometrię 41-43 po korekcie. W 41 na fotografii w tle pozostaje znak w bramie.
+- P1. 29 i 42. Brak cieni kontaktowych pod stolikami, dwie nogi w modelu krzesła. Opracować wersję z czterema podporami, cieniem na posadzce i węższymi spoinami w oddali.
+- P1. 13. Brak różnic między lokalami. Zidentyfikować przeznaczenie lokali z fotografii. Nie utrwalać powtarzalnych półek i wazonów w każdym oknie.
+- P2. 01. Lewa i prawa szyba ciemniejsze o ok. 10 poziomów Y' względem wzorca. Sprawdzić również zbliżenie i tył, aby uniknąć korekty pod jeden kadr.
+
 # WIP64i po odrzuceniu 64h
 
 - P1. 41 i 42. Biała listwa na dwóch wysokościach nad bocznym wejściem, jasny słupek przecina nową ramę. Wykonać ujęcie drzwi od Batorego aż do progu.

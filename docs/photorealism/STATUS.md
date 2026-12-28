@@ -1,8 +1,12 @@
 # IN PROGRESS
 
+## WIP64j
+
+[Kod gry 6b9209f6](https://github.com/MaciejPotas/TarnowWalk/commit/6b9209f6f1a85d48b11d4485ee4e2175b61bf515). SHA-256 pakietu 8f5de34ad2851978deccfb69f579f908353c17b55f18130aa86646906baffc3b. Trwa kontrola techniczna i wizualna. Pierwsze testy na pakiecie po poprawce kompilacji materiału śniegu obejmują 11 kontroli Targowej i 22 kontrole werandy. [Pomiar szkła i bruku](GLASS-64j.json) w 01 z tego samego ustawienia kamery co w 64i. Brak oceny łącznej, Windows, kart sprzętowych i pomiarów Forward+. Ostatnie udostępnione archiwum Windows to 64i.
+
 ## WIP64i
 
-[Kod gry 177f497c](https://github.com/MaciejPotas/TarnowWalk/commit/177f497cc2065d7ab077e115d55a55003c438a21). SHA-256 pakietu 2c44830a8a8427d10332b261f8f16e1e4e28bb29efc1160d141fcd05403a7136. [991 kontroli w 21 skryptach](TEST-64i.json), Godot 4.8, Linux. [11 ujęć kontrolnych](FIRST-64i.jsonl) zestawiono z 64h, w tym [trzy nowe kamery](EXTRA-64h.jsonl) powtórzone na starszym pakiecie. Trwa pełna ocena C. Brak testu na Windows i kartach docelowych.
+[Kod gry 177f497c](https://github.com/MaciejPotas/TarnowWalk/commit/177f497cc2065d7ab077e115d55a55003c438a21). SHA-256 pakietu 2c44830a8a8427d10332b261f8f16e1e4e28bb29efc1160d141fcd05403a7136. [991 kontroli w 21 skryptach](TEST-64i.json), Godot 4.8, Linux. [11 ujęć kontrolnych](FIRST-64i.jsonl) zestawiono z 64h, w tym [trzy nowe kamery](EXTRA-64h.jsonl) powtórzone na starszym pakiecie. [Ocena C](AUDIT-64i.md) FAIL, średnia 75,00, minimum 65, podobieństwo 82. Pełne [42 widoki](VIEWS-64i.jsonl), [trasa do wagonu](MOTION-64i.jsonl) i [wejście do banku](HOTEL-64i.jsonl), po 19 próbek, z zachowaniem pozycji kamery i kontaktu z podłożem. Brak testu na Windows i kartach docelowych.
 
 Archiwum TarnowWalk-6.5.3-WIP64i-Photo01-Windows-x64.zip ma 292956935 bajtów, SHA-256 350ee07250977841b80f5d15ab8e016359d8d0b127194e07352fe1619c2a4edd. CRC oraz zgodność rozpakowanego EXE i PCK z wejściem sprawdzone. Windows EXE z wersji bazowej. Test gry z tego pakietu PCK na Linuksie w Godot 4.8, Xorg, Compatibility, llvmpipe. Bez wniosków o FPS na laptopie.
 
