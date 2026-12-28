@@ -1,0 +1,30 @@
+{
+  "checks": {
+    "coach_entry": 12,
+    "hotel_entry": 12,
+    "hotel_route": 7,
+    "mipmaps": 46,
+    "photographic_profile": 17,
+    "plac_banks": 17,
+    "plac_planters": 8,
+    "plac_snow": 15,
+    "plac_windows": 392,
+    "plaza": 20,
+    "recording": 13,
+    "route": 14,
+    "route20": 120,
+    "sobieski": 50,
+    "sobieski_walk": 78,
+    "stairs20": 12,
+    "winter": 61
+  },
+  "commit": "e3d1e65cf4702250f8e49f6c048309e37764a0c5",
+  "forward_plus": null,
+  "headless": "Godot 4.8 Linux",
+  "rerun": [
+    "sobieski_walk"
+  ],
+  "sha256": "afe9a14c53a93baf9a34b2bb79c68afd78fe468e3c02a9dd5530c82cdc536718",
+  "total": 894,
+  "windows": null
+}

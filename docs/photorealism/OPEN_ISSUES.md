@@ -1,7 +1,8 @@
 # WIP64e i WIP64f w trakcie oceny
 
+- P1. Katedralna 4, ujęcia 36 i 37. Cofnąć wejście za schody, rozdzielić drzwi i dwa okna wystawowe, skrócić okna piętra i zbliżyć do siebie środkową parę. Zweryfikować dłuższą ścianę na tle zabudowy oraz klin na jezdni. W 05 sprawdzić migotanie przy lewym skraju elewacji.
 - P1. W 01, 08 i 22 w 64e pojedyncze odciski butów są za słabe. W 04 zbyt regularny rytm śniegu na dachu. W 14 szyba przepuszcza za dużo światła, pod szyną widoczny jasny pas.
-- P1. W 35 ślad sfotografowanego słupa na cokole i na szyldzie. W 32 smuga na tablicy banku. Zmiany 64f wymagają ponownego obejrzenia.
+- P1. W 35 ślad sfotografowanego słupa na cokole i na szyldzie. W 32 smuga na tablicy banku. C potwierdził w pierwszej partii WIP64f ciągły cokół i brak pasa na tablicy. Sprawdzić również w ruchu.
 - P1. Kanciaste elementy za drzwiami banku widoczne na trasie, odbicia w szybach od strony placu i zewnętrzne drzwi restauracji. [Pełny raport 64d](AUDIT-64d.md).
 - P1. Windows x64, wydajność i stabilność obrazu w sprzętowym Forward+ na obu GPU nadal niezweryfikowane.
 
