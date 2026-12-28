@@ -1,5 +1,13 @@
 # IN PROGRESS
 
+## WIP64o
+
+[Kod 6f7d8274](https://github.com/MaciejPotas/TarnowWalk/commit/6f7d8274b2492acf7641353244f4e27df0a7a447). SHA-256 PCK `a8eaea24320c200d1f1ff3ac952d86a8b1c264329278a44dc6952d64af33891d`. [Kontrole w 24 skryptach (1064)](TEST-64o.json). [Widoki (70)](VIEWS-64o.jsonl), [pomiary obrazu](METRICS-64o.json), [tramwaj](MOTION-64o.jsonl), [schody](HOTEL-64o.jsonl) i [Batorego](SIDE-64o.jsonl). Na każdej trasie 19 próbek, we wszystkich gracz na podłożu. [Ocena C](AUDIT-64o.md) FAIL, średnia 78,87, minimum 68, podobieństwo 82. Linux, Godot 4.8, Compatibility, llvmpipe. Brak testu Windows, Intel Arc, RTX 500 Ada i sprzętowego Forward+.
+
+[Trzy dodatkowe kamery witryny przy Batorego](EXTRA-64o.jsonl) zostały dołączone skryptem zewnętrznym przy tym samym PCK po pierwszej ocenie 70 ujęć. [Bez F8](BENCH-64o.json) i [z F8](BENCH-64o-F8.json) w 960 × 540 po 4 klatkach rozgrzewki, 12 odstępów, bez zapisu PNG. Mediana 2543,99 i 1899,28 ms, p95 2733,86 i 2245,99 ms. Szczyt pamięci renderera 892388714 B. Zmiana bias mipmap z 0 do +0,45, TAA wyłączone w obu próbach. Renderowanie programowe, krótkie przebiegi i zmienne obciążenie nie pozwalają ocenić wydajności kart ani wpływu F8 na czas klatki na laptopie. Sterownik nie obsługuje przełączania synchronizacji pionowej, a Compatibility nie obsługuje wygładzania krawędzi w przestrzeni ekranu.
+
+TarnowWalk-6.5.3-WIP64o-Photo01-Windows-x64.zip, 288289421 B, SHA-256 `5075f910ad5f5bdb8cb1e37be2b9d5632eaeb286c5df2ed1b40f3738aedf6bc0`. Sprawdzono CRC i zgodność rozpakowanych EXE oraz PCK z wejściem. Plik wykonywalny Windows Godot 4.7.2 nie został uruchomiony na laptopie.
+
 ## WIP64n
 
 [Kod 4ef1df99](https://github.com/MaciejPotas/TarnowWalk/commit/4ef1df993a7135400012698e13b4143e4d69408b). SHA-256 PCK `b2054f252313fd7a7c65e86041d68361b7b01340c6293603959f95bc2c5abfd0`. [Kontrole w 23 skryptach (1043)](TEST-64n.json). [Widoki (60)](VIEWS-64n.jsonl), [pomiary obrazu](METRICS-64n.json), [tramwaj](MOTION-64n.jsonl), [schody](HOTEL-64n.jsonl) i [Batorego](SIDE-64n.jsonl). Na każdej trasie 19 próbek, we wszystkich gracz na podłożu. [Ocena C](AUDIT-64n.md) FAIL, średnia 78,13, minimum 69, podobieństwo 83. Linux, Godot 4.8, Compatibility, llvmpipe. Brak testu Windows, Intel Arc, RTX 500 Ada i sprzętowego Forward+.

@@ -1,6 +1,6 @@
 # Następna czynność
 
-WIP64o. Zbudować przestrzenną dekorację między łukami, rozdzielić wnętrza pałacu i sprawdzić cokół hotelu. Porównać 70 widoków i trzy trasy z N, wykonać nowy audyt względem wariantu 2. Do trzeciej trasy w poleceniu poniżej dodać po nazwie skryptu `-- --sobieski-high --batorego-walk --no-flakes` i zmienić PHOTO_OUT. Windows i obie karty wymagają osobnego sprawdzenia.
+WIP64p. Usunąć kolizje Targowej i kropki na śniegu, odsłonić wyposażenie kawiarni, opracować witrynę Batorego. Zweryfikować 73 widoki oraz trzy trasy względem O i wariantu 2, sprawdzić też pod kątem parter przy placu. Do trzeciej trasy w poleceniu poniżej dodać po nazwie skryptu `-- --sobieski-high --batorego-walk --no-flakes` i zmienić PHOTO_OUT. Windows i obie karty wymagają osobnego sprawdzenia.
 
 Z katalogu repozytorium po zbudowaniu PCK uruchom ze środowiskiem graficznym
 

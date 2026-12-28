@@ -111,3 +111,10 @@ Sprawdzono 53 ujęcia i 3 trasy po 19 próbek. Po ustaleniu nowych kamer wykonan
 - Wagon. Do wspólnej geometrii trafiły rolety, klosze, naczynia, patery, butelki i wazony. Skorygowano lokalne oświetlenie porcelany i odbicia w tylnej szybie.
 - Targowa 1. Profilowanie sześciu nadokienników, wsporników i wnęk. Detale zależą od rozmiaru w pikselach. Po kontroli widoku 54 obniżono szczyt o 82 mm. Ostatnie okno zachowuje płaskie zwieńczenie.
 - Poprawiono test zestawu map. Kontroluje nazwy pięciu pól i ich mipmapy. [1043/1043](TEST-64n.json), [niezależna ocena](AUDIT-64n.md) negatywna. Dalsza praca na ujęciach 61-70.
+
+## WIP64o | 28.12.2026
+
+- W parterze przy placu zamiana powtarzalnych ekspozycji na biura z meblami, książkami, planami, zegarem i oświetleniem. Układ jest interpretacją funkcji budynku. Po pomiarze pierwszej wersji zmniejszono blask i poprawiono cienie mebli.
+- Cztery wsporniki i dwa zdobione klucze łuków w jednej dodatkowej powierzchni. Po stwierdzeniu prześwitów w 67 dodano zaprawę w 42 stykach kamieni i zamknięto oparcia łuku przy bankomacie. Po 27 wprowadzono warstwę za płytami na czterech filarach. Wymiary wgłębień dekoracji oszacowane ze zdjęcia. Obrys otworów pierwotnego modelu zachowany.
+- Cienie pod ośmioma stopami poręczy i w narożach stopni, zaprawa w cokole, styk śniegu ze schodami. Zmierzona trzecia krawędź muru przy Katedralnej zastępuje poszarpaną granicę opartą na rzadkiej siatce. Kolizje i geometria stopni bez zmian.
+- [1064 kontrole w 24 skryptach](TEST-64o.json), [niezależna ocena](AUDIT-64o.md). Zachować N jako punkt odniesienia dla szyb. Następna iteracja ma przywrócić czytelność wnętrz także pod kątem.

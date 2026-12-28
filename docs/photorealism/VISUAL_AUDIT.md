@@ -100,3 +100,9 @@ Sprostowanie do oceny 64l. Na [zbliżeniu](https://s.inyourpocket.com/img/backgr
 W ujęciu 01 mediany RGB nieba po lewej zmieniły się z 107/124/163 w M do 113/127/163 przy 115/128/161 we wzorcu. Śnieg z 118/135/173 przez próbę 121/140/176 do 110/130/166 przy celu 111/130/165. Mediany Y′ w trzech oknach wagonu z 43,6/64,8/54,6 przez 52,2/69,1/64,4 do 55,4/62,0/62,4 przy 56/60/64. W prawej szybie p95 wynosi jednak 135 przy 114. Okno pałacu 91,9 przy 105, bruk 74,4 przy 85. Te próbki opisują miejscową jasność, nie są miarą realizmu.
 
 Zmalały skoki luminancji w 50, 56 i 57. Widoczne pogorszenia w 30 i 03. Testy po trasach nie mierzą stabilności czasowej Forward+ ani pracy obu GPU.
+
+## WIP64o | 28.12.2026
+
+[Raport C](AUDIT-64o.md). Ocena negatywna. 70 widoków i 57 próbek ruchu. Podczas pracy nad następną wersją dołożono 3 ujęcia kontrolne tej samej wersji przy Batorego, nieuwzględnione w punktacji.
+
+Mediana Y′ w pierwszym oknie pałacu w 01 wynosiła 91,9 w N, w pierwszej próbie 117,2 i po korekcie 104,2 przy 105,3 we wzorcu. Percentyle 5 i 95 to 67 i 184 przy 32 i 170, nadal brakuje cieni. W 67 na etapie strojenia przy prawej podstawie łuku na obszarze 26 × 23 od (595,475) liczba pikseli o luminancji co najmniej 72 spadła z 534 do zera. W 36 mały klin z lewej zniknął. W 10 i 15 pod kątem widać więcej pustej ściany. Różne trasy oraz godziny nie zastąpią próby na GPU docelowego laptopa.

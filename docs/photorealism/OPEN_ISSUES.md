@@ -1,3 +1,11 @@
+# Po WIP64o
+
+- P1. W 10 i 15 za oknami pod ostrym kątem widać gładkie ściany. Sprawdzić zawartość wnętrz i kontrast szyb również od strony latarni, zachować widok na wprost w 61-64. W 15 zbadać prześwity przy bramie, w 67 asymetrię podstaw łuku.
+- P1. 03-05 i ruch 140-170. Odsłonić ekspres, zróżnicować materiały zastawy. 24/29/35/49 i 53. Powtarzalne ekspozycje i abstrakcyjne owalne bryły. Weryfikacja 53 także z trzech nowych kamer 71-73.
+- P1. 54-55. Pomiar przekrojów gzymsu wykazał kolizje przy czterech naczółkach. Skorygować rytm i osadzenie wsporników. 33 oraz 42/43/48. Szwy cokołu i listwy.
+- P2. 30. Skok jasności przy wygaszaniu śladów. 12. Trójkąt na styku kostki. Sprawdzić też ślady obuwia i obrys drzew w ruchu.
+- Nadal wymagane próby sprzętowe i dwa niezależne odbiory.
+
 # Po WIP64n
 
 - P1. 61-67, 07 i 27. Rozmyta płaskorzeźba, jasne kliny w spoinach i przerwa na dole łuku. Trzy podobne wnętrza bez przekonujących cieni. Sprawdzić model i przesunięcie perspektywy w ujęciach skośnych, porównać 01.
