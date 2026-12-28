@@ -2,6 +2,23 @@
 
 Źródła nakładki do gry Tarnów Walk. Gałąź robocza to `tarnow-walk/winter`. Zmiany obejmują rekonstrukcję Krakowskiej, materiały, pogodę, oświetlenie i dodatki do animowanych modeli. Bazowa scena, modele i animacje wymagają osobnego pakietu gry. To nie jest samodzielny projekt edytora Godot.
 
+## Jak sprawdzić grafikę
+
+Do grania wystarczy rozpakować cały ZIP i otworzyć TarnowWalk.exe. Zostaw plik PCK obok niego. Spacer-Sobieski.bat uruchamia ten sam program przy tramwaju, z zimowym zmierzchem i wysoką jakością. Nadal można swobodnie chodzić. Żaden test nie jest wymagany do uruchomienia gry.
+
+Jeśli obraz drży w ruchu, nagraj przez F7 ten sam fragment przed i po F8. Dla każdej próby zacznij spacer od nowa i włącz F8 tylko w drugiej. Unikaj zmiany pogody i rozdzielczości. Drugie naciśnięcie F7 kończy nagranie. Porównaj okna, gzymsy i krawędzie chodnika.
+
+Do osobnej próby płynności służy Stabilnosc-Sobieski.bat. Uruchom go przy zamkniętej grze. Folder z wynikami otworzy się po obu przejściach. Skrypt zapisuje czasy klatek bez nagrywania obrazu. W każdym podfolderze znajduje się benchmark.json. Przy porównywaniu kart na laptopie sprawdź pole `adapter` w każdym pliku.
+
+Opcjonalne sprawdzenie danych przez Node.js z katalogu źródeł, po podstawieniu rzeczywistej ścieżki zamiast KATALOG_PARY.
+
+```sh
+node work/tests/timing_pair.cjs "KATALOG_PARY/01-Zwykly/benchmark.json" "KATALOG_PARY/02-Stabilizacja/benchmark.json"
+node work/tests/test_timing_pair.cjs
+```
+
+Dodatnia wartość `p95_delta_ms` oznacza dłuższy czas klatki w 95. percentylu po F8. Pole `filtersChanged` pokazuje, czy parametry filtrów rzeczywiście się zmieniły. Pojedyncza para nie rozstrzyga o przyczynie różnic. Ocena migotania wymaga obejrzenia obrazu w ruchu.
+
 ## Plac Sobieskiego - WIP64x
 
 Kadry 140-142 to dodatkowe kamery techniczne nad pałacem do kontroli obróbek kominów i śniegu na dachu. Ujęcia 143-145 pokazują śnieg na placu, 146 i 147 uchwyty pod telefonami w witrynie. W tramwaju zachowano numer, godło, wejście i układ okien. Lampki na słupkach są interpretacją wystroju. Kolor nieba, śnieg na placu oraz odbicie światła na mokrych płytach można porównać w 01, 08 i 22.
@@ -89,7 +106,7 @@ Testy WIP63i wykonano w Godot 4.8 bez GPU. Łącznie 171 sprawdzeń w test.sh or
 
 Zmienione siatki zachowują szkielet i wagi postaci. Zmieniono linię ramion, talię i łydki, położenie dodatków oraz kształt maski i narożników samochodów. Korekta obręczy i wypełnienia nadkoli uwzględnia położenie osi.
 
-F8 włącza próbny profil stabilności obrazu. W Forward+ włącza TAA, na pozostałych ścieżkach wybiera FXAA. Zwiększenie parametru texture_mipmap_bias może zmiękczyć drobne tekstury. Drugie naciśnięcie przywraca poprzedni stan. Porównuj w ruchu na tej samej trasie, w tej samej rozdzielczości, przy stałej porze dnia. Sprawdź też smużenie za autami. F6 nadal odpowiada za profil fotograficzny.
+F8 włącza próbny profil stabilności obrazu. W Forward+ włącza TAA, w Mobile wybiera FXAA. W Compatibility zmienia wyłącznie dobór mipmap. Zwiększenie parametru texture_mipmap_bias może zmiękczyć drobne tekstury. Drugie naciśnięcie przywraca poprzedni stan. Porównuj w ruchu na tej samej trasie, w tej samej rozdzielczości, przy stałej porze dnia. Sprawdź też smużenie za autami. F6 nadal odpowiada za profil fotograficzny.
 
 ## WIP63k - zabudowa w tle
 

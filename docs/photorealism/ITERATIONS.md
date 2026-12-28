@@ -173,3 +173,34 @@ Sprawdzono 53 ujęcia i 3 trasy po 19 próbek. Po ustaleniu nowych kamer wykonan
 - Schody dawnego hotelu. Wprowadzono spoiny głębokości 5 mm na bocznych ściankach. Sondy sprawdzają powierzchnię okładziny i cofnięcie zaprawy między 3 i 7 mm. Ujęcia 135 i 136 odsłaniają urządzenia za słupkiem przedsionka, 137-139 oba boki schodów i ostatni stopień.
 - Tatrzańska. Różne nakrycia, kształty naczyń, mosiężne mocowania lamp i niższa paproć w miejscu powtórzonej palmy. To interpretacja wystroju sali. Układ witryn nie uległ zmianie.
 - Test pakietu sprawdza nagłówek PE x64, identyfikator wersji w PCK i zgodność punktów wejścia ze źródłami. Nie uruchamia programów Windows.
+
+## WIP64x | 28.12.2026 | Zapis przed zakończeniem recenzji ruchu
+
+[Kod gry ed81b29c](https://github.com/MaciejPotas/TarnowWalk/commit/ed81b29c3c466610d8ccd317a09f7368e6202f67). PCK `e4143394b9c86ea21ccb5d0d90af352773aa8fb5eb4bb1d18c88efde7fbea681`. ZIP Windows x64 WIP64x Photo01 ma 288312023 B, SHA-256 `5fbe636a6d881833c2e47fdb714a146559bafddd80b58161a13c4fdeefdae52c`. CRC oraz porównanie rozpakowanego programu i danych z wejściem poprawne. Zweryfikowano dziewięć skrótów do wspólnego EXE i zgodność skryptów w PCK. Nie uruchomiono Windows ani sprzętowego Forward+.
+
+- Godot 4.8 Linux, Compatibility, llvmpipe. 1221 kontroli w 25 skryptach, cztery dodatkowe próby obrazu restauracji. 147 widoków i trzy trasy po 19 próbek, gracz na podłożu. Pozycje, kąty i dystanse na trasach zgodne z W. Porównanie HTML zawiera 33 pary.
+- Ocena C przed przerwaniem dostępu do renderów obejmowała 147 widoków i 9 z 57 próbek ruchu. Wstępnie 85,60/100, minimum 78, podobieństwo 91. Wynik ujemny. Pozostałe 48 próbek i porównanie regresji z W wymagają dokończenia. W 127 widoczne płaskie cienie pod obramowaniem, w 145 puste partery pomiędzy salonem a Tatrzańską. W 143-145 ślady pieszych mało wyraźne. W 141 uproszczone tło z kamery technicznej.
+- W kolejnej iteracji sprawdzić odblaski szyb w 101 oraz wzdłuż Batorego, przejście śniegu w cień przed progiem w ruchu 080-120, szyby i wyposażenie przedsionka banku w 117-119, 135-136 i 148-149 oraz dach i elewację Targowej 2 w 01, 12, 13 i 150-152. Zmiany opadu porównać w 22 oraz z kamery gracza.
+- Analiza par pomiarowych działa poza grą. Funkcję porównującą sprawdzono w silniku JS V8 na dwóch zapisach W z llvmpipe. Testy obejmują także syntetyczne dane 180 klatek i odrzucenie 24 uszkodzonych lub nieporównywalnych par. To sprawdzenie obliczeń, bez pomiaru czasu na sprzęcie użytkownika.
+
+### Wstępne noty niezależnego recenzenta C
+
+Suma 1284/1500. Status niezaliczony. W 000-080 trasy tramwajowej widoczna paralaksa między wagonem i elewacją. Panel sterowania zakrywa lewy dolny narożnik. Próbki co dziesięć kroków nie wystarczą do diagnozy migotania. W 22 włączono opad, pozostałe kamery statyczne pracowały bez opadu. Rozdzielczości 960 × 540 i 768 × 432 w ruchu.
+
+| Kategoria | Ocena | Przykłady |
+| --- | ---: | --- |
+| Architektura | 91 | 27, 83, 104 i 106-109. Różne wysokości arkad, do sprawdzenia dwie rury na styku sąsiednich budynków. |
+| Geometria | 91 | 65-69 i 123-127. Uproszczone wsporniki i mocowanie oznaczenia placu. |
+| Materiały | 79 | 87 i 126-127. Podwójne cienie profili, w 110-112 rozciągnięta kora. |
+| Światło | 88 | Zbyt równomierne wypełnienie w 71-73, 100, 117 i 129-130. |
+| Cienie | 80 | 19 i 30. Zbyt szeroka obwódka na śniegu. |
+| Śnieg | 82 | 143-145. Potrzebne czytelniejsze odciski pięty i przodu buta. |
+| Nawierzchnie | 86 | 57, 78-79. Rozmyta granica kamienia i pokrywy śniegu. |
+| Szyby i odbicia | 82 | 71-73 i 101-102. Słabo widoczne tafle. W 146 ziarniste smugi. |
+| Wnętrza | 90 | Powtarzające się mapy biura i grafiki produktów. |
+| Tramwaj | 93 | 03, 05 i 14. Mało śladów użytkowania na lakierze i podwoziu. |
+| Roślinność | 78 | 92-93 i 110-114. Podobne liście i płatki, regularne kępki wokół pnia. |
+| Atmosfera | 92 | 01, 22 i 132-134. Dobre zestawienie barw, jednostajne boczne pierzeje. |
+| Naturalność | 82 | 70 i 145. Uproszczone dojścia i sąsiednie ekspozycje. |
+| Ograniczenie powtarzalności | 79 | 73, 97, 108, 129-130 i 147. Powtarzające się grafiki i oprawy. |
+| Podobieństwo | 91 | 01. Zbieżność głównych linii kadru. Zbyt równe światło okien i mało wyraźne ślady na placu. |
