@@ -2,7 +2,7 @@
 
 Źródła nakładki do gry Tarnów Walk. Gałąź robocza to `tarnow-walk/winter`. Zmiany obejmują rekonstrukcję Krakowskiej, materiały, pogodę, oświetlenie i dodatki do animowanych modeli. Bazowa scena, modele i animacje wymagają osobnego pakietu gry. To nie jest samodzielny projekt edytora Godot.
 
-## Plac Sobieskiego - WIP64a
+## Plac Sobieskiego - WIP64b
 
 [Stan prac](docs/photorealism/STATUS.md) | [Oceny wizualne](docs/photorealism/VISUAL_AUDIT.md) | [Odtworzenie kamer](docs/photorealism/NEXT_ACTION.md)
 
@@ -118,7 +118,7 @@ Kontrole wersji na Linuksie po zbudowaniu test.pck
 
 ```bash
 export CLIP_TEST_DIR="$(mktemp -d)"
-for t in sobieski plac_windows plac_snow recording photographic_profile winter route20 mipmaps stairs20
+for t in plac_banks hotel_entry coach_entry sobieski plac_windows plac_snow recording photographic_profile winter route20 mipmaps stairs20 plaza route
 do
   bash run.sh "$t" || exit 1
 done

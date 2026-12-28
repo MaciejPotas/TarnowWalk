@@ -1,4 +1,14 @@
-# Kolejka po kontroli Y
+# Kolejka po kontroli 64a
+
+- P0 z 63z w 21 i 31 zamknięte w oglądanych kadrach 64a. Wymaga kontroli przy każdej zmianie geometrii hotelu.
+- P1. W 07 i 27 trójkąty bruku przy ścianie. Siatka płyt w 27 jest ciągła, wysokość względem spadku placu wynosi 74,8-74,9 mm. Sprawdzić pikselową maskę schronienia na tle płaszczyzny cokołu. W 11 ocenić krawędź pokrywy na skrzyżowaniu.
+- P1. Poprawić w 31-34 obrysy reliefów i powrót balustrady, w 32 sprawdzić nadproże banku i rury spustowe oraz boczne powierzchnie schodów. Ścieżka przy tramwaju nie obejmuje tego miejsca.
+- P1. W 05, 14 i 15 zweryfikować odbicia w ruchu. W 09, 20 i 25 poprawić rant donic i kształty roślin. Ocenę w 28 powtórzyć przy łączeniu daszku z budynkiem.
+- P1. Osobno potwierdzić na obu GPU działanie EXE, F8 i stabilność przy powolnym obrocie kamery.
+
+## Historia
+
+### Kolejka po kontroli Y
 
 - P0. Podwójne elementy fasady w W1, widoczne w 31 na piętrach. Ocenić od nowa 31 i 34 w 64a, w tym styk reliefów z tynkiem.
 - P1. Skontrolować drzwi sklepu i dostęp do podestu w 17, 21, 32 i 33. W 32 szyld banku nie pasuje do powtarzalnej ekspozycji wazonów w oknach.

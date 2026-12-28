@@ -1,6 +1,6 @@
 # Następna czynność
 
-Zachować niezależność oceny Z i 64a. W 64b skorygować zenit i kontrast nieba oraz wnętrza banku, sprawdzić 01, 11, 27, 31-34. Kontrolować zbieżność geometrii i kolizji w hotel_entry, powrót do modelu podstawowego F9 w sobieski_walk oraz błękit w sobieski. Odtworzyć spacer i profil pomiarowy bez F8 oraz z F8. Przed akceptacją wymagane są oba GPU w Windows.
+Zakończyć niezależne porównanie WIP64b ze wzorcem i dopiero potem z 64a. Sprawdzić 01, 11, 27, 31-34. W 64c uzupełnić balustradę i cokół W1, osobną trasę na schody, nowy przekrój roślin w donicach oraz maskę osadu przed pałacem. Zachować identyczną trasę ruchu przy tramwaju. Osobno przetestować działanie F8 na obu GPU.
 
 Z katalogu repozytorium po zbudowaniu PCK uruchom ze środowiskiem graficznym
 

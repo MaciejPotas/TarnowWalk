@@ -1,8 +1,12 @@
 # IN PROGRESS
 
-Źródła 64a `f2f1fb1675e17b0c590cc985b4b57fb2f10496fe` na gałęzi tarnow-walk/winter. Ujęcia kontrolne 01, 11 i 31-34 pochodzą z tego samego PCK co pozostałe kamery. Nowe pozycje kontrolują schody, wejście do sklepu oraz całe piętra W1. Test schodów zaliczony, test proporcji błękitu nieba niezaliczony. Nie rozpoczynać drugiego odbioru.
+Źródła 64b `3116b9f4183432d43c16aff9bbfb4e81636686c7` na gałęzi tarnow-walk/winter. Testy techniczne zaliczone w 15 skryptach, 845 sprawdzeń. Przywrócono wynik F5, zachowując pierwotny warunek barwy zenitu. Sprawdzone PCK `6f1e501b78fcc691a52778e7fdd426c856d214d3133d5907ba959c71c13d5eae`. ZIP Windows x64 `ecb40ac568dad7a934b57a8877aa01b52547db8f69b907dcee3d71709d0c3cbf` przeszedł kontrolę CRC, PCK i EXE porównano bajtowo po rozpakowaniu. Uruchomiono PCK na Linuksie. Windows i oba docelowe GPU niezweryfikowane. W toku kontrola wizualna.
 
-Źródła Z `553cb348407e74c8dcfff3481767af5ca0c3e003`. 820 sprawdzeń w 14 skryptach, kontrola wizualna w toku.
+## Kontrola wersji 64a i 63z
+
+- WIP64a `f2f1fb1675e17b0c590cc985b4b57fb2f10496fe`. [Ocena C](AUDIT-64a.md) po [34 kadrach](VIEWS-64a.jsonl) oraz [19 próbkach spaceru](MOTION-64a.jsonl). FAIL 66,93, minimum 53, podobieństwo 72. Usunięcie podwójnego obrazu fasady widoczne w 21 i 31. Regresja w 07 i 27. Testy techniczne 844 zaliczone, jeden błąd koloru nieba.
+- WIP63z `553cb348407e74c8dcfff3481767af5ca0c3e003`. [Ocena C](AUDIT-63z.md) po [31 kadrach](VIEWS-63z.jsonl) oraz [19 próbkach](MOTION-63z.jsonl). FAIL 65,47, minimum 53, podobieństwo 71. Zaliczone 820 sprawdzeń w 14 skryptach.
+- Godot 4.8, Linux Xorg, programowy OpenGL, MSAA 2x, bez TAA. Żadna z tych wersji nie kwalifikuje się do odbioru końcowego.
 
 ## Kontrola wersji Y
 
