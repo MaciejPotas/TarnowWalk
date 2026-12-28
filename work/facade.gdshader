@@ -42,13 +42,26 @@ void fragment(){
     vec2 local=vec2(s,y);
     vec3 stone=texture(stone_map,UV).rgb;
     if(relief_pass && palace && !moulding && !pale_stone){
-        // The imported middle floor contains a photographed lamp post.
-        // Borrow the matching pier one bay along. Leave the cornice and
-        // every piece of the modelled window reveal untouched.
-        float mask=1.-smoothstep(.405,.585,abs(s-29.73));
-        mask*=smoothstep(4.245,4.396,y)*(1.-smoothstep(8.13,8.35,y));
-        mask*=1.-smoothstep(.007,.031,abs(z));
-        vec3 pier=texture(stone_map,UV+vec2(3.233/38.,0.)).rgb;
+        // D658 surface 5 is a flat photograph behind the dressed
+        // stone. The pictured jamb is still at s=27.32..27.62, even
+        // though the paired modelled returns were moved 216 mm.
+        // Match the horizontal courses at exactly the same UV.y.
+        float bay=smoothstep(26.77,27.04,s)*(1.-smoothstep(29.20,29.45,s));
+        float lower=smoothstep(4.79,4.96,y)*(1.-smoothstep(7.90,8.15,y));
+        // Upstairs the smooth panel starts just before the old jamb.
+        // Preserve the panel and photographed keystone above the lintel.
+        float upper=smoothstep(27.08,27.28,s)*(1.-smoothstep(27.79,27.85,s));
+        upper*=smoothstep(9.03,9.23,y)*(1.-smoothstep(11.25,11.38,y));
+        float pole=smoothstep(29.01,29.26,s)*(1.-smoothstep(30.19,30.36,s));
+        pole*=smoothstep(4.245,4.396,y)*(1.-smoothstep(8.13,8.35,y));
+        float mask=max(max(bay*lower,upper),pole)*(1.-smoothstep(.007,.031,abs(z)));
+        // Keep the donor inside the exposed plaster between 25.9 and
+        // 27.0 m. Flip at the opening, under glass, not on the masonry.
+        float donor=25.94+max(.684*(28.27-s),.508*(s-28.27));
+        // Keep the bracket at 26.71 m out of the donor under the sill.
+        donor=26.515-abs(donor-26.515);
+        donor=mix(donor,27.209+.09*(s-27.46),smoothstep(8.6,8.96,y));
+        vec3 pier=texture(stone_map,UV+vec2((s-donor)/38.001,0.)).rgb;
         stone=mix(stone,pier,mask);
     }
     if(pale_stone){stone=vec3(.22,.21,.19);}
@@ -95,21 +108,14 @@ void fragment(){
         // The bays near the central pediment are not evenly spaced.
         axis=min(min(abs(s-2.412),abs(s-6.202)),min(abs(s-9.303),abs(s-12.256)));
         axis=min(axis,min(abs(s-15.259),min(abs(s-18.409),abs(s-21.757))));
-        // The two fitted lantern jambs in stonework.gd move by .216 m.
-        // The sill and head retain their west end and move by half that
-        // distance at the centre. Project back into the pre-fit AO field.
-        float lantern=abs(s-28.057);
-        if(relief_pass && s>26.74 && s<29.59 && y>4.5 && y<11.85){
-            float cap=min(min(abs(y-5.148),abs(y-7.602)),min(abs(y-9.237),abs(y-11.236)));
-            float horizontal=1.-smoothstep(.08,.27,cap);
-            float inside=1.-smoothstep(.89,1.40,abs(s-28.165));
+        // Fitted jambs and both horizontal returns all move 216 mm.
+        // Shift the baked occlusion by the same amount at every edge.
+        if(relief_pass){
+            float inside=1.-smoothstep(.89,1.40,abs(s-28.273));
             inside*=smoothstep(4.5,4.91,y)*(1.-smoothstep(11.45,11.85,y));
-            float centre=mix(28.273,28.165,horizontal);
-            float width=mix(.78,.89,horizontal);
-            float source=(s-centre)*(.78/width);
-            lantern_shift=inside*(s-28.057-source);
-            lantern=abs(s-lantern_shift-28.057);
+            lantern_shift=.216*inside;
         }
+        float lantern=abs(s-lantern_shift-28.057);
         axis=min(axis,min(min(abs(s-24.858),lantern),min(abs(s-31.306),abs(s-35.49))));
         float crown=(s>13.19 && s<23.874)?13.:12.504;
         shadow=.49*overhang(y,crown,.77)+.48*overhang(y,4.312,.60);
@@ -149,7 +155,13 @@ void fragment(){
         float streak=(1.-smoothstep(.015,.205+.09*wash,abs(axis-.84)))*water;
         float weathering=.952+.082*wash-.21*streak;
         tint*=weathering;
-        lift*=mix(1.,mix(1.05,.814,upper),twilight);
+        // Preserve the storefront. Confine the lamp correction to
+        // the chalk render between the first-floor windows above it.
+        vec2 beam=(vec2(s,y)-vec2(10.49,6.37))*vec2(.221,.223);
+        float lamp_patch=exp(-dot(beam,beam));
+        float first=smoothstep(6.23,7.236,y)*(1.-smoothstep(9.542,11.31,y));
+        lift*=mix(1.,mix(1.05,.717,upper),twilight);
+        lift*=1.-twilight*first*(.189+.267*lamp_patch);
     }
     ALBEDO=stone*tint*lift*patina*mix(vec3(1.),vec3(.14,.20,.30),occ);
     ALBEDO+=vec3(.069,.076,.094)*rim;

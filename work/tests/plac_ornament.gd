@@ -20,12 +20,22 @@ func run():
  check(relief.mesh.surface_get_material(0).shader.get_shader_uniform_list().size()==1,"D658 grain shader compiled")
  var vertices=stone.PALACE.affine_inverse()*relief.global_transform*relief.mesh.get_faces()
  var facade=stone.PALACE.affine_inverse()*stone.detail.global_transform*stone.detail.mesh.get_faces()
+ for height in [.015,.273,.748,2.38,4.196]:
+  var sealed=true
+  for offset in [-.162,-.134,-.103,-.057,-.014]:
+   sealed=sealed and depth(facade,offset,height)>(.466 if offset<-.123 else .043)
+  check(sealed,"Krakowska 2 backing and party joint at "+str(height))
  for x in [13.628,16.804,20.149,23.58]:
   var filled=true
   for j in range(1,5):
    if depth(facade,x,.934+.332*j)<.136:filled=false
   check(filled,"Mortar behind the courses on pier "+str(x))
  var solid=true
+ for height in [.015,.273,.748,2.38,4.196]:
+  var sealed=true
+  for offset in [-.162,-.134,-.103,-.057,-.014]:
+   sealed=sealed and depth(facade,offset,height)>(.466 if offset<-.123 else .043)
+  check(sealed,"Krakowska 2 backing and party joint at "+str(height))
  for x in [13.628,16.804,20.149,23.58]:
   var cap=depth(vertices,x,4.157)
   var stem=depth(vertices,x,3.376)
@@ -187,9 +197,34 @@ func run():
    if before[i]==after[i]:continue
    var prior=to_bay*before[i]
    var shift=to_bay*after[i]-prior
-   if prior.x<27.36 or prior.x>28.8 or absf(shift.x-.216)>.002:aligned=false
+   if prior.x<27.315 or prior.x>28.8 or absf(shift.x-.216)>.002:aligned=false
    moved+=1
   check(aligned and moved>0,"Front and return aligned on surface %d"%layer)
+ var caps=a.plaza.ledges.caps
+ var snow_mesh=caps.mesh
+ check(caps.is_visible_in_tree() and snow_mesh.get_surface_count()==1,"Winter roof shares the ledge draw call")
+ check_roof(stone,caps)
+ var corner=depth(facade,24.171,13.483)
+ check(corner>.184 and corner<.30,"Apron corner turns into the projecting pediment")
+ var metal=depth(facade,24.334,13.081)
+ check(metal>.01 and metal<.07,"Western valley flashing stays behind the pediment and covers the backing wall")
+ var ledge_faces=stone.PALACE.affine_inverse()*caps.global_transform*caps.mesh.get_faces()
+ var folded=surface_height(ledge_faces,24.327,-.36,13.92)
+ check(folded>13.53 and folded<13.68,"Snow cap over the folded western valley return")
+ var balanced=true
+ for y in [5.148,7.602,9.237,11.236]:
+  for side in [-1.,1.]:
+   if depth(facade,28.273+side*.684,y-.068)<.185:balanced=false
+   if depth(facade,28.273+side*.812,y-.068)>.096:balanced=false
+   if surface_height(ledge_faces,28.273+side*.501,.147,y+.14)<y+.002:balanced=false
+ check(balanced,"Lantern sill, head and snow share the opening axis on both floors")
+ var untouched=true
+ for layer in [5,7,14,19]:
+  var original=stone.d658_before.surface_get_arrays(layer)
+  var fitted=stone.d658_aligned.surface_get_arrays(layer)
+  for attribute in [Mesh.ARRAY_VERTEX,Mesh.ARRAY_TEX_UV]:
+   if original[attribute]!=fitted[attribute]:untouched=false
+ check(untouched,"No destructive changes to photographic masonry, roof, oak or animated glass")
  var joints=true
  for row in stone.ARCADE:
   for k in range(1,15):
@@ -198,6 +233,7 @@ func run():
  check(joints,"Dark mortar beyond all bright archived joints")
  check(depth(vertices,15.257,3.97)>.25 and depth(vertices,21.779,3.97)>.25,"Flutes on exposed keys")
  a.study.apply_stage(a,false)
+ check(caps.mesh==a.plaza.ledges.base_mesh and caps.mesh!=snow_mesh,"F9 restores the reference ledges without the pitched snow layer")
  check(stone.d658_wall.mesh==stone.d658_before,"F9 restores D658 facade")
  # apply_stage rebuilds the seasonal material. Compare the source
  # texture and winter layer even when Godot allocated a new wrapper.
@@ -215,8 +251,10 @@ func run():
  var dry=a.study.settings.duplicate()
  dry.season=0
  a.seasonal(dry)
+ check(not caps.is_visible_in_tree(),"No pitched snow in summer")
  check(stone.d658_wall.get_active_material(12)==lettering and lettering.next_pass!=a.coating,"Clear winter layer on summer plate")
  a.seasonal(a.study.settings)
+ check(caps.is_visible_in_tree() and caps.mesh==snow_mesh,"Season change restores the same pitched snow mesh")
  check(lettering.next_pass==a.coating,"Return to winter restores snow without replacing lettering")
  quit(1 if failures else 0)
 
@@ -243,3 +281,50 @@ func depth(vertices:PackedVector3Array,x:float,y:float)->float:
   var hit=Geometry3D.segment_intersects_triangle(start,end,a,b,c)
   if hit!=null:end.z=hit.z
  return end.z
+
+# The visible band over the main cornice is the full D658 front roof
+# pitch, seen edge-on. Measure clearance against its source triangles.
+func surface_height(mesh:PackedVector3Array,x:float,z:float,start_y:float)->float:
+ var start=Vector3(x,start_y,z)
+ var stop=start+Vector3.DOWN*1.1
+ for i in range(0,mesh.size(),3):
+  var a=mesh[i]
+  var b=mesh[i+1]
+  var c=mesh[i+2]
+  if x<minf(a.x,minf(b.x,c.x)) or x>maxf(a.x,maxf(b.x,c.x)):continue
+  if z<minf(a.z,minf(b.z,c.z)) or z>maxf(a.z,maxf(b.z,c.z)):continue
+  var p=Geometry3D.segment_intersects_triangle(start,stop,a,b,c)
+  if p!=null:stop.y=p.y
+ return stop.y
+
+func check_roof(stone,cap):
+ var source=stone.d658_before.surface_get_arrays(7)
+ var plane=stone.PALACE.affine_inverse()*stone.d658_wall.global_transform
+ var verts=plane*source[Mesh.ARRAY_VERTEX]
+ var roof=PackedVector3Array()
+ if source[Mesh.ARRAY_INDEX]!=null and source[Mesh.ARRAY_INDEX].size()>0:
+  for i in source[Mesh.ARRAY_INDEX]:roof.append(verts[i])
+ else:roof=verts
+ var all_faces=stone.PALACE.affine_inverse()*cap.global_transform*cap.mesh.get_faces()
+ var snow=PackedVector3Array()
+ for i in range(0,all_faces.size(),3):
+  if all_faces[i].y<11.95:continue
+  for k in 3:snow.append(all_faces[i+k])
+ var continuous=true
+ for x in [1.01,4.91,8.314,11.86,25.19,27.327,30.265,33.08,36.191]:
+  for z in [-.186,-1.23,-3.06,-4.76,-6.49,-7.75]:
+   var start=12.72+.01473*x-.641*z
+   var bed=surface_height(roof,x,z,start)
+   var top=surface_height(snow,x,z,start)
+   if top-bed<.019 or top-bed>.218 or bed<start-.65:
+    print("Pitch ",x,", ",z," tile ",bed,", snow ",top)
+    continuous=false
+ check(continuous,"Snow rests on the imported D658 roof from eaves to upper rows")
+ var rake=true
+ for side in [[12.995,13.541,18.459,15.904],[18.459,15.904,24.12,13.541]]:
+  for t in [.015,.33,.717,.986]:
+   var x=lerpf(side[0],side[2],t)
+   var y=lerpf(side[1],side[3],t)
+   var crown=surface_height(snow,x,.286,y+.35)
+   if crown<y+.044 or crown>y+.16:rake=false
+ check(rake,"Both sloped pediment caps land on the carved 375 mm crown")

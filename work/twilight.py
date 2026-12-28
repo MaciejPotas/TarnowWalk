@@ -65,9 +65,29 @@ def cloud_bytes():
     light = light*(.73+.54*rise)
     light += .12*rise*field(p*.67,q*.47,54,372)
     light *= 1.-.18*sun
+    # Sky behind the clouds deepens away from the setting sun.
+    # A thin upper deck moderates the white edge of the low clouds.
+    # All fields are periodic in azimuth, including the sun-facing falloff.
+    upper=np.clip((angle-.24)/.28,0.,1.)
+    upper=upper*upper*(3.-2.*upper)
+    shelter=(.5-.5*np.cos(lon-1.855))**.81
+    band=upper*(1.-np.minimum(1.,np.abs(angle-.52)*.69))
+    cold_sky=shelter*band
+    stream=field(p+.076*warp,q*1.36,171,3271)
+    streak=field(.67*p+.31*q,.17*p+1.53*q,286,9625)
+    filament=.48*stream+.28*streak+.24*thin
+    trough=np.clip(.51-.9*cloud-.38*wisps,.0,1.)
+    depth=upper*(.052+.11*sun)*trough
+    alpha=np.minimum(.97,alpha+pole*(.485*cold_sky+depth))
+    light=light*(1.+.67*upper*sun-.58*cold_sky)+.11*filament*upper
+    light+=upper*(.056-.325*cold_sky-.124*sun)
+    # Sunlight diffused through the high, thinner sheet.
+    scatter = (.5+.5*np.cos(lon-2.36))**8
+    light+=upper*scatter*(.271+.038*breaks+.081*filament-.53*light)
+    glow*=1.-.087*upper
     top = sky[:HEIGHT//2]
-    top[:,:,0] = np.clip(4+209*light+315*glow-20*rise,0,255)
-    top[:,:,1] = np.clip(24+200*light+117*glow+6*rise,0,255)
-    top[:,:,2] = np.clip(49+158*light-42*glow+3*rise,0,255)
+    top[:,:,0] = np.clip(4+209*light+315*glow-22*rise,0,255)
+    top[:,:,1] = np.clip(24+200*light+117*glow+7*rise,0,255)
+    top[:,:,2] = np.clip(49+158*light-42*glow+7*rise,0,255)
     top[:,:,3] = 255*alpha
     return sky.tobytes()

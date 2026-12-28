@@ -173,6 +173,7 @@ func setup(world):
  masonry.texture_filter=BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
  begin(masonry)
  facade()
+ krakowska_return()
  palace_stacks()
  batch.commit(mesh)
  # Spandrels share the grain map but need their own contact shading.
@@ -401,7 +402,39 @@ func palace_stacks():
   palace_course(x,-.104,w+.126,.437,y-.244,y-.14,PALE*.84)
   palace_course(x,-.104,w+.195,.499,y-.156,y-.11,STONE)
 
+# The western return of D658/3 sits 52 cm beyond the decorative
+# pediment and 10 cm behind its front face. Follow the actual wedge
+# at the valley with a folded apron tucked under the carved edge.
+func valley_apron():
+ var zinc=Color(.352,.373,.404)
+ var a=Vector3(24.133,12.445,.019)
+ var b=Vector3(24.723,12.445,.019)
+ var c=Vector3(24.723,13.403,.019)
+ var d=Vector3(24.133,13.586,.019)
+ var back=Vector3.FORWARD*1.387
+ quad(a,b,c,d,zinc*.85)
+ quad(b,b+back,c+back+Vector3.DOWN*.077,c+Vector3.DOWN*.077,zinc*.73)
+ # The folded corner bridges the offset of the projecting cornice.
+ var mitre=Vector3(24.111,13.54,.377)
+ var toe=Vector3(24.27,13.528,.061)
+ var drop=Vector3.DOWN*.106
+ quad(mitre+drop,toe+drop,toe,mitre,zinc*.85)
+ quad(mitre,toe,toe-Vector3.BACK*.105,mitre-Vector3.BACK*.356,zinc)
+ # The small standing seam and drip turn down over the corner.
+ palace_course(24.677,.023,.024,.044,12.449,13.412,zinc*.91)
+ for x in [24.211,24.45]:
+  var h=13.586-(x-24.133)*.31
+  palace_course(x,.022,.021,.028,12.449,h,zinc*.81)
+ var hem=Vector3(0.,-.077,.0)
+ var fold=Vector3.BACK*.045
+ quad(d+fold+hem,c+fold+hem,c+fold,d+fold,zinc*.77)
+ quad(d+fold,c+fold,c+back,d+back,zinc*1.21)
+ quad(c+hem+fold,c+hem+back,c+back,c+fold,zinc*.68)
+ quad(d+hem,d+fold+hem,d+fold,d,zinc*.68)
+ quad(d+hem,c+hem,c+fold+hem,d+fold+hem,zinc*.51)
+
 func palace_coping():
+ valley_apron()
  var zinc=Color(.154,.161,.173)
  for spec in STACKS:
   var x=spec[0]
@@ -493,16 +526,10 @@ func facade():
  tile(18.533,12.823,10.64,.125,.339,.447,.016,STONE)
  for j in 33:
   tile(13.292+j*.327,12.906,.154,.080,.365,.442,.010,PALE*.9)
- for x in [2.412,6.202,9.303,12.256,15.259,18.409,21.757,24.858,28.057,31.306,35.490]:
-  # This sill carries the original snow strip at its west end.
-  if d658_aligned and x==28.057:
-   for level in [[5.148,7.602],[9.237,11.236]]:
-    tile(28.165,level[0]-.067,1.694,.087,.13,.212,.013,PALE*.93)
-    tile(28.165,level[1]-.068,1.694,.09,.12,.193,.013,PALE*.85)
-    tile(28.273,level[1]+.04,.205,.226,.138,.212,.036,PALE*.86)
-    for side in [-1,1]:
-     tile(28.273+side*.665,(level[1]+level[0]-.248)*.5,.076,level[1]-level[0]-.248,.09,.151,.018,STONE*.85)
-   continue
+ for bay in [2.412,6.202,9.303,12.256,15.259,18.409,21.757,24.858,28.057,31.306,35.490]:
+  var x=bay
+  # Both horizontal returns and their snow now share the opening axis.
+  if d658_aligned and bay==28.057:x=28.273
   var half_width=.787 if x in [2.412,18.409,35.490] else .738
   for levels in [[5.148,7.602],[9.237,11.236]]:
    var sill=levels[0]
@@ -624,7 +651,14 @@ void fragment(){
     vec3 lime=OUTPUT_IS_SRGB?limestone:limestone*limestone;
     vec3 wall=mat3(VIEW_MATRIX)*vec3(-.428232,0.,-.903669);
     NORMAL=normalize(mix(NORMAL,wall,soften*.49));
-    ALBEDO=lime*weather*(1.-shade);
+    // The highest direct-light return is on the dressed jambs axially
+    // above the wall lamp. Extinction is confined to this stone batch.
+    vec2 beam=(vec2(s,y)-vec2(10.49,6.37))*vec2(.237,.257);
+    float lit=exp(-dot(beam,beam));
+    float high=smoothstep(10.69,12.37,y);
+    float ledge=1.-smoothstep(.14,.269,z);
+    float patina=.925-.143*ledge-.256*lit+.023*high;
+    ALBEDO=lime*weather*(1.-shade)*patina;
     ROUGHNESS=clamp(.801+grit*1.1,.68,.94);
     SPECULAR=.24;
     AO=1.-shade;
@@ -1530,9 +1564,14 @@ func d658_fit_window(world):
   for i in vertices.size():
    var p=to_bay*vertices[i]
    if p.x<27.3 or p.x>28.81 or p.y<4.96 or p.y>11.25:continue
-   # The left end of each sill stays under its existing snow ridge.
-   if absf(p.x-27.319)<.003:continue
-   if minf(absf(p.x-28.796),minf(absf(p.x-27.368),minf(absf(p.x-27.566),minf(absf(p.x-28.55),absf(p.x-28.747)))))>.003:continue
+   # Move the 27.319 m end as well. Leaving it at the old position
+   # gave a 265 mm projection on one side and 49 mm on the other.
+   var belongs=false
+   for edge in [27.319,27.368,27.566,28.55,28.747,28.796]:
+    if absf(p.x-edge)<.003:
+     belongs=true
+     break
+   if not belongs:continue
    p.x+=.216
    vertices[i]=from_bay*p
    count+=1
@@ -1568,3 +1607,19 @@ func d658_lantern_reveals():
   tile(28.273,(lower+sill)*.5,.98,lower-sill,.015,.089,.009,cream*.91)
   tile(28.273,(upper+lintel)*.5,.98,lintel-upper,.015,.086,.011,cream*.82)
   tile(28.273,upper+.039,.976,.078,.073,.133,.008,cream*.94)
+
+# Krakowska 2 shares the party wall at x=0 with D658. Its imported
+# plaster ends at (-.142,.485). Return it behind the downpipe to
+# the masonry at z=.033, without extending into the pavement.
+func krakowska_return():
+ var render=Color(.864,.592,.478)
+ var granite=Color(.445,.382,.364)
+ var recess=Color(.223,.195,.184)
+ tile(-.073,2.13,.14,4.76,-.04,.061,.003,recess)
+ # Solid backing to the sheet of render. The front stops inside
+ # the existing plaster so it cannot make a second coplanar face.
+ tile(-.209,2.126,.164,4.764,-.036,.479,.004,render*.93)
+ tile(-.142,2.097,.03,4.498,.435,.486,.003,render)
+ tile(-.222,.063,.20,.469,-.034,.519,.006,granite)
+ tile(-.221,.31,.20,.033,.046,.528,.004,granite*1.14)
+ tile(-.225,4.218,.16,.076,.039,.546,.004,render*1.08)

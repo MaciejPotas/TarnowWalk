@@ -459,6 +459,11 @@ void fragment(){
         glow=vec3(.094,.042,.016)*(.54+.46*exp(-abs(p.y-3.68)*2.1));
     }
     glow+=metal*vec3(.245,.126,.048)*(.573+.632*glint+.93*lip);
+    // Patinated centre of the pull. A narrow bright arris survives
+    // grazing views, while the broad face silhouettes against the room.
+    float arris=smoothstep(.78,.97,lip);
+    glow*=1.-pull*(.84-.68*arris);
+    oak*=1.-pull*(.42-.35*arris);
     ALBEDO=mix(oak,stone,vault);
     EMISSION=mix(glow,return_light,vault)*room_light*(OUTPUT_IS_SRGB?1.:.52);
     ROUGHNESS=mix(.845,.288,metal);

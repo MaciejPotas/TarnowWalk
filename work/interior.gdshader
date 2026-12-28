@@ -2423,6 +2423,14 @@ void fragment(){
         // Neighbours share a layout and rank. Vary their occupancy by the
         // per-opening accent, keeping the shop displays on later than flats.
         float score=storefront ? .70*rank : fract(rank+4.02*variation-2.*seed);
+        bool upper_dc=targowa && !storefront && winter_glass;
+        if(upper_dc){
+            // Mix the original schedules with a shared threshold in the
+            // suites next to the palace. Leave a dimmer eastern stair.
+            bool suite=layout==105 || layout==113 || layout==119;
+            float shared_threshold=suite?.207:(layout==80?.826:mix(.146,.866,smoothstep(.71,.91,variation)));
+            score=mix(score,shared_threshold,suite?.604:(layout==107 || layout==80?.63:.0));
+        }
         float on=kind==7 ? 0. : 1.-step(density*(storefront?1.:.84),score);
         float warm=fract(seed*5.87+variation*.63);
         vec3 lamp=mix(vec3(1.,.361,.088),vec3(1.,.607,.252),warm);
@@ -2754,25 +2762,102 @@ void fragment(){
             interior*=mix(vec3(.67,.70,.70),vec3(1.48,1.08,.72),on);
             if(display_room && !gallery && !batorego && !phones && !dc_shop && !district && !efes && !bank_entry)interior+=on*lamp*(.038+.055*sill)*form;
             interior+=on*visible*lamp*exp(-r2*65.)*.26;
-            if(targowa && !storefront){
-                // Targowa 1. In the top lights the ceiling is screened
-                // by the transom. Look through the lower casements onto
-                // a partly drawn curtain, 18 cm behind this window.
+            if(upper_dc){
+                // The original desk in 119, reading chair in 107,
+                // shelving in 113 and two side tables in 105 survive.
+                // Add a small pool of tungsten light near the sill,
+                // using the same fitted coordinate frame as the furniture.
+                bool reading=layout==107;
+                bool desk=layout==119;
+                bool coffee_table=layout==105;
+                bool library=layout==113;
+                bool tall=library && variation<.71;
+                vec3 task=desk?vec3(.302,.572,.338):(coffee_table?vec3(.727,.362,.588):
+                    (reading?vec3(.614,.286,.161):(tall?vec3(.687,.263,.173):vec3(.246,.219,.146))));
+                bool practical=desk || coffee_table || reading || library;
+                vec3 diff=task-surface;
+                vec3 metric=diff*vec3(1.,aspect,1.);
+                float distance_sq=dot(metric,metric);
+                float lamp_wash=.158+.842*max(.0,dot(n,normalize(metric)));
+                vec3 amber_light=vec3(1.,.51,.179);
+                vec3 sill_bounce=vec3(.0);
+                if(practical){
+                    sill_bounce=(.008+fabric)*amber_light*lamp_wash*(.121/(.034+distance_sq));
+                    if(coffee_table && object_id==19){
+                        float roundness=clamp(dot(n,-rd),.0,1.);
+                        sill_bounce+=vec3(1.,.577,.241)*(.629+.853*roundness);
+                    }
+                }
+                // A fabric shade, brass stem and weighted foot at a single
+                // physical depth. The existing desk top supports one lamp.
+                // Occlude the beam behind the original furniture and drapes.
+                vec2 shade_q=(UV+rd.xy*task.z/rd.z-task.xy)*vec2(1.,aspect);
+                float aa=clamp(pixel*.59,.001,.076);
+                float plane=hit*rd.z;
+                float light_cover=step(task.z-(coffee_table?.145:.014),plane)*(drape?.0:1.);
+                float reach=(desk?.144:task.y-.016)*aspect;
+                float shade_width=(tall?.068:(library?.089:.079))-(tall?.066:.287)*shade_q.y;
+                float shade=1.-smoothstep(-aa,aa,max(abs(shade_q.x)-shade_width,abs(shade_q.y)-.078));
+                float line=1.-smoothstep(.0,.009+aa,abs(shade_q.x));
+                float post=line*(1.-smoothstep(.46*reach,.50*reach+aa,abs(shade_q.y+.5*reach)))*min(1.,.011/aa);
+                float foot=1.-smoothstep(-aa,aa,max(abs(shade_q.x)-.070,abs(shade_q.y+reach)-.015));
+                float shine_tip=1.-smoothstep(.002,.016+aa,abs(shade_q.y+.069));
+                float r=dot(shade_q,shade_q);
+                // Bias warm transmission towards the bottom lights.
+                // Preserve both the slats and the existing ceiling lamps.
                 float pane=smoothstep(.70-.45*pixel,.736+.45*pixel,UV.y);
                 float band=1.-smoothstep(.018,.069+pixel,abs(UV.y-.724));
                 float slide=UV.x+.109*rd.x/rd.z;
                 float gather=fract(variation*8.351);
                 float u=mix(slide,1.-slide,step(.52,gather));
-                float hem=mix(.035,.28,fract(variation*4.92));
+                float hem=mix(.035,.249,fract(variation*4.92));
                 float curtain_edge=1.-smoothstep(hem-pixel,hem+pixel,u);
-                float folds=.5+.5*cos(u*102.)*(1.-smoothstep(.006,.041,pixel));
+                float folds=.5+.5*cos(u*102.)*(1.-smoothstep(.014,.053,pixel));
                 float edge_light=exp(-19.*abs(u-hem))*.042;
                 vec3 linen=vec3(.016,.022,.028)+lamp*on*(.048+.073*folds+edge_light);
                 interior=mix(interior,linen,.81*curtain_edge*(1.-pane));
-                interior*=mix(.68,.35,pane)*(1.-.39*band);
-                interior+=on*visible*lamp*disc*.72;
-                outside*=mix(.62,.95,gather);
-                shine=clamp(shine*(.68+.17*gather)+.083*pane,.04,.74);
+                interior*=mix(.418,.129,pane)*(1.-.49*band);
+                // Retain warm highlights in the shades. The rear wall and
+                // the undersides of the bookcase receive only indirect light.
+                if(desk || library){
+                    float occlusion=library && (object_id==10 || object_id==11)?.364:1.;
+                    float veil=smoothstep(.04,.39,interior.r);
+                    interior*=mix(.747,tall?.386:.489,veil)*occlusion*vec3(1.,.839,.771);
+                    sill_bounce*=.721;
+                }
+                interior*=.73+.27*form;
+                interior+=on*(sill_bounce+.59*visible*lamp*disc);
+                if(practical){
+                    if(coffee_table){
+                        // Amber scatter across the lace and the face of the globe.
+                        float veil=exp(-19.*r)*step(task.z-.28,plane);
+                        interior+=on*amber_light*.294*veil;
+                    }else{
+                        vec3 brass=vec3(.015,.009,.006)+on*amber_light*(.074+.277*line);
+                        interior=mix(interior,brass,max(post,foot)*light_cover);
+                        float pleat=cos(shade_q.x*226.)*(1.-smoothstep(.007,.03,pixel));
+                        float curved=exp(-53.*shade_q.x*shade_q.x);
+                        vec3 lampcloth=vec3(.045,.037,.029)+on*vec3(1.,.492,.145)*
+                            (.85+.51*shine_tip+.67*exp(-r*193.)+.151*pleat)*(.521+.61*curved);
+                        if(tall)lampcloth*=mix(vec3(.311,.132,.066),vec3(1.,.631,.414),curved);
+                        interior=mix(interior,lampcloth,shade*light_cover);
+                    }
+                    interior+=on*light_cover*amber_light*(.31*exp(-r*57.)+.095*exp(-r*10.));
+                }
+                // A cool reflection grows in the top light behind the
+                // lintel. Retain the opposite roof and shop silhouette.
+                float sky=smoothstep(.012,.662,reflected.y);
+                float facing2=clamp(dot(face,eye),.0,1.);
+                vec3 blue=mix(vec3(.062,.113,.191),vec3(.132,.223,.412),sky);
+                outside=mix(outside,blue,.59*(1.-.64*row.a));
+                outside*=mix(.58,.93,gather)+.074*pane;
+                // Reflected blue-hour belt, with the strongest return
+                // along the low western sky between the opposing roofs.
+                float horizon_angle=reflected.y+.103*reflected.x;
+                float gleam=exp(-92.*pow(abs(horizon_angle-.294),2.));
+                outside+=vec3(.031,.058,.103)*gleam*(1.-row.a);
+                if(desk || library)outside*=.754;
+                shine=clamp(.17+.16*pane+.061*sky+.49*pow(1.-facing2,2.),.07,.75);
                 reveal*=1.-.42*smoothstep(.825,.99,UV.y);
             }
         }

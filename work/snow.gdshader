@@ -574,6 +574,16 @@ void fragment(){
         ROUGHNESS=mix(ROUGHNESS,.32,track);
         SPECULAR=mix(SPECULAR,.51,track);
     }
+    // Ambient contact inside the return at Krakowska 2. Fade along
+    // both frontages so the shadow cannot end at a mesh boundary.
+    if(square_contacts && abs(pavement.x)<1.9 && abs(pavement.y)<1.5 && wp.y<.59){
+        float rim=ground_segment(pavement,vec2(-.121,.519),vec2(-1.72,.437));
+        float corner=ground_segment(pavement,vec2(-.121,.519),vec2(-.121,.05));
+        float pier=ground_segment(pavement,vec2(-.121,.05),vec2(.55,.05));
+        float edge=min(min(rim,corner),pier);
+        float contact=(1.-smoothstep(.0,.62,edge))*(1.-smoothstep(.43,1.66,abs(pavement.x)));
+        ALBEDO*=1.-(.34+.245*(1.-smoothstep(.0,.119,edge)))*contact;
+    }
     // The lantern spans three different meshes. Share the occlusion term
     // on all of them so it continues from the footpath across the kerb.
     if(square_contacts && abs(pavement.x-21.)<21. && abs(pavement.y-6.)<7. && wp.y<1.6){

@@ -40,6 +40,10 @@ void fragment(){
     float occ=clamp(.26*edge+.47*top+.31*lip+.28*side,.0,.82);
     vec3 oak=mix(vec3(.68,.468,.292),vec3(.85,.687,.467),smoothstep(.022,.056,rail)*.47);
     oak*=1.+.21*bead*sign(y-2.288);
+    // A dark varnished return, with a narrow polished edge on the bead.
+    vec2 beam=(vec2(s,y)-vec2(10.49,-.77))*vec2(.231,.293);
+    float oil_patch=exp(-dot(beam,beam))*(1.-step(11.,wp.y));
+    oak*=vec3(.684,.727,.82)*(.978-.202*oil_patch+.107*bead);
     ALBEDO=(OUTPUT_IS_SRGB?oak:pow(oak,vec3(2.2)))*value*(1.-occ);
     SPECULAR=.29;
     ROUGHNESS=.49+.18*edge+.06*fine;
