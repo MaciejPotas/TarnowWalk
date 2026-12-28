@@ -1,5 +1,13 @@
 # IN PROGRESS
 
+## WIP64t
+
+[Kod e584b3c3](https://github.com/MaciejPotas/TarnowWalk/commit/e584b3c3f91c709758ddef06556ca9067a57401f). SHA-256 PCK `937c1e58555ab70d833ed253aa1f94816c76368864bc397c56f4efb500a4deef`. [Kontrole w 25 skryptach (1162)](TEST-64t.json). [Widoki (116)](VIEWS-64t.jsonl), [pomiary obrazu](METRICS-64t.json), [tramwaj](MOTION-64t.jsonl), [schody](HOTEL-64t.jsonl) i [Batorego](SIDE-64t.jsonl). Na każdej trasie 19 próbek, we wszystkich gracz na podłożu. [Ocena C](AUDIT-64t.md) FAIL, średnia 83,53, minimum 76, podobieństwo 85. Linux, Godot 4.8, Compatibility, llvmpipe. Brak testu Windows, Intel Arc, RTX 500 Ada i sprzętowego Forward+.
+
+[Dziewięć dodatkowych kamer](EXTRA-64t.jsonl) przy przedsionku banku, schodach, progu i tabliczce placu Sobieskiego, na tym samym PCK. Wersja skryptu użyta w porównaniach bez TAA pobiera jedną klatkę statyczną, trzy przy opadzie. Skrypt w archiwum pobiera trzy klatki niezależnie od opadu. Proces Godota przy pierwszej serii zakończył się kodem 137 po 87. ujęciu. Wznowiono rejestrację na identycznym PCK, zachowując pozycję, obrót, ustawienia i profil. Oba obrazy nr 87 okazały się identyczne piksel po pikselu. Każdy z 116 widoków występuje w raporcie raz. [Bez F8](BENCH-64t.json) i [z F8](BENCH-64t-F8.json) w 960 × 540 po 4 klatkach rozgrzewki, 12 odstępów. Mediany wyniosły 1805,59 i 2014,06 ms, p95 1972,61 i 2541,79 ms. Maksymalny odczyt zajętości pamięci renderera 894738146 B. Korekta mipmap 0,00 i 0,45, TAA wyłączone w obu próbach. Zmienna liczba równoległych procesów i renderer programowy wykluczają ocenę wydajności kart laptopa na podstawie tych czasów.
+
+TarnowWalk-6.5.3-WIP64t-Photo01-Windows-x64.zip, 288362506 B, SHA-256 `5ee5b2f0baccc945fd1d5a9bebed100b8e28ba2ee5229526f5e0760d035ce7f2`. Sprawdzono CRC i zgodność rozpakowanego EXE oraz PCK z wejściem. Do uruchomienia gry na Windows służy TarnowWalk.exe z sąsiednim plikiem PCK. Spacer-Sobieski.bat wywołuje go z parametrem --sobieski-walk. Godot 4.7.2 na Windows wciąż wymaga oddzielnej próby.
+
 ## WIP64s
 
 [Kod 8bb315dc](https://github.com/MaciejPotas/TarnowWalk/commit/8bb315dc1528ea6b4e9660d213bf5325d13f353d). SHA-256 PCK `51aacd6baf2f2ec8e0a46fac470eba0084d8918cb3fdfa723c21e81c0e283c4b`. [Kontrole w 25 skryptach (1137)](TEST-64s.json). [Widoki (105)](VIEWS-64s.jsonl), [pomiary obrazu](METRICS-64s.json), [tramwaj](MOTION-64s.jsonl), [schody](HOTEL-64s.jsonl) i [Batorego](SIDE-64s.jsonl). Na każdej trasie 19 próbek, we wszystkich gracz na podłożu. [Ocena C](AUDIT-64s.md) FAIL, średnia 78,53, minimum 69, podobieństwo 82. Linux, Godot 4.8, Compatibility, llvmpipe. Brak testu Windows, Intel Arc, RTX 500 Ada i sprzętowego Forward+.

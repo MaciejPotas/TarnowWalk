@@ -1,6 +1,6 @@
 # Następna czynność
 
-WIP64t. Zweryfikować 116 kamer oraz trzy trasy. Wrócić do proporcji środkowego łuku pałacu, cieni na piętrze, wejścia do Efesu, śniegu na lipie i donicach. Usunąć jasne punkty w 23 i przywrócić szczegóły mapy w 97. Porównać próg w 75 i schody w 77 z trasą hotelową. Na Windows porównać tę samą trasę z F8 i bez F8, oddzielnie od pomiaru czasu klatek.
+WIP64u. Poprawić próg, kamień schodów banku, cień na śniegu, wyposażenie przedsionka i czytelność tabliczki. Sprawdzić 125 kamer oraz trzy trasy, w tym podejście do schodów i lewy oraz prawy skraj spocznika. Następnie wrócić do obrysu okna przy latarni, połaci dachu i światła kamienicy za tramwajem. Na Windows porównać tę samą trasę z F8 i bez F8.
 
 Z katalogu repozytorium po zbudowaniu PCK uruchom ze środowiskiem graficznym
 

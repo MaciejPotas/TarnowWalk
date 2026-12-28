@@ -1,3 +1,11 @@
+# Po WIP64t
+
+- P1. Ujęcia 74, 75 i 120. Sprawdzić podparcie płyty sklepu na całej szerokości. W 77, 121 i 122 oraz hotel 050-090 porównać wysokość dolnej podstopnicy z brukiem i szerokość cienia przy podstawie.
+- P1. Widoki 32, 117-119 i hotel 160-180. Wypełnić przedsionek, dopasować szkło i uchwyty do rzeczywistej płaszczyzny drzwi. Powtórzyć wejście bez zmiany toru gracza i sprawdzić przełączanie F9 oraz pory roku.
+- P1. Tabliczka w 104 pozostaje mało czytelna. Zachować rozmiar i osadzenie na filarze, sprawdzić napis z obu stron w 123 i 125. Zbadać jasną szczelinę w 105 i 124.
+- P1. Drugi kontur opaski w 10 i 87, jasne piętra kamienicy za tramwajem, nakładanie się odbić i wnętrz przy Efesie, werandzie i w galerii. Sprawdzić także skrajne elementy wagonu w 39 i 114, regularność śniegu w 30.
+- Odbiór Windows na obu GPU oraz dwa pozytywne odbiory wizualne pozostają otwarte. [Pełna niezależna ocena](AUDIT-64t.md).
+
 # Po WIP64s
 
 - P1. Skorygować środkowe łuki i cień górnego okna w 27 i 87. Obejrzeć 106-109 od dołu i pod kątem. Utrzymać proporcje obu wjazdów, zachować czytelność tabliczki w 104 i zbadać zakończenie tynku w 105.

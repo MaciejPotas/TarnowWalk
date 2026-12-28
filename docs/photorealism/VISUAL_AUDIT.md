@@ -132,3 +132,9 @@ W 94-96 i 104-105 sprawdzono wysokość półkoli w bramach po obu stronach pał
 [Niezależna ocena S](AUDIT-64s.md) przed porównaniem z R nie osiąga wymaganych progów. W parze R i S boczne wjazdy mają właściwsze proporcje, w 01 widać więcej detali wnętrza, a 100-103 pokazują różne urządzenia i okucia. Nie przyjęto tych zmian jako nowego wzorca dla całości.
 
 Regresje lokalne obejmują 40 jasnych pikseli powyżej Y′ 150 na parapecie w 23, spadek kontrastu mapy w 97 i mniejsze napisy w 104. Zachowano R jako punkt porównania. Na potrzeby następnej próby wykonano 11 nowych widoków S. W 106-109 można sprawdzić środkowe arkady i spód balkonu, w 110-112 styk obrzeża lipy ze śniegiem, w 113-114 roślinność pod kątem i w 115-116 ościeże Efesu.
+
+## WIP64t | 28.12.2026
+
+[Niezależna ocena T](AUDIT-64t.md) dotyczy 116 kamer i 57 próbek ruchu. Powtórzenie ujęcia 87 po wznowieniu renderowania dało identyczny obraz. W 106 i 109 zniknął jasny prześwit pod balkonem. W 27 na skrajach cokołu przy x=355 i 602 średnia zielonego kanału na wysokości y=400-449 spadła z 55 i 50 w pierwszej próbie do 27 i 24 w kolejnej.
+
+Kontrola S i T w 960 × 540. W 23 w obszarze (102,407)-(168,423) liczba pikseli o Y′ powyżej 150 spadła z 40 do 0, w 97 odchylenie Y′ w obszarze (485,219)-(535,281) wzrosło z 7,23 do 16,55. W 30 w punkcie (475,459) odsłonięty kamień RGB 76,77,90 przykrył śnieg RGB 105,122,147. W 92 w wycinku (380,100)-(730,250) z 6240 jasnych pikseli powyżej 150 zostało 2805. W 91 w prawej szybie, (650,107)-(793,371), ten sam próg przekroczyło 3401 pikseli zamiast 979. Są to miary lokalnych zmian, nie oceny realizmu.
