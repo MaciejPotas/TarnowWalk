@@ -72,6 +72,40 @@ func phone_fittings():
   for side in [-1.,1.]:
    tile(cx+side*(w*.5-.039),(4.10+bottom)*.5,.045,4.10-bottom,.038,.086,.004,IRON)
  tile(-.71,1.275,1.469,.044,.035,.291,.006,IRON)
+ # E2C1 surfaces 26, 28 and 29. The original metal block on the
+ # right of the door is retained as the central pull bracket.
+ var silver=Color(.462,.493,.515)
+ var rubber=Color(.012,.017,.024)
+ for x in [-1.337,-.083]:
+  tile(x,2.526,.054,2.47,.038,.073,.005,IRON)
+  tile(x+.021,2.526,.011,2.47,.072,.077,.001,silver*.62)
+ for y in [1.357,3.745]:
+  tile(-.71,y,1.285,.083,.045,.079,.005,IRON)
+  tile(-.71,y+.036,1.283,.009,.076,.084,.002,silver*.76)
+ tile(-.71,1.412,1.191,.094,.021,.063,.002,silver*.55)
+ tile(-1.146,2.337,.068,.871,.014,.032,.006,IRON)
+ for y in [1.993,2.679]:
+  tile(-1.146,y,.055,.057,.032,.114,.006,silver)
+ tile(-1.146,2.336,.04,.81,.079,.131,.009,silver)
+ tile(-1.157,2.337,.008,.794,.13,.133,.001,Color(.765,.79,.829))
+ for y in [1.53,2.495,3.519]:
+  tile(-.065,y,.039,.137,.072,.098,.006,silver)
+ for span in WINDOWS:
+  var cx=-(span[0]+span[1])*.5
+  var w=span[1]-span[0]
+  var y=span[2]
+  for side in [-1.,1.]:
+   tile(cx+side*(w*.5-.072),(y+4.066)*.5,.015,4.066-y,.016,.046,.002,rubber)
+  tile(cx,4.039,w-.11,.034,.023,.055,.004,rubber)
+  if y>1.3:
+   # Drip edge and folded ends over the existing sill.
+   tile(cx,y+.028,w-.106,.019,.05,.255,.002,silver*.69)
+   tile(cx,y+.013,w-.078,.024,.239,.303,.003,silver*.5)
+   for side in [-1.,1.]:
+    tile(cx+side*(w*.5-.045),y+.041,.016,.044,.059,.289,.003,IRON)
+ # Thin flashing above the sign with a dark return underneath.
+ tile(-1.789,4.961,8.81,.033,.223,.412,.005,silver*.54)
+ tile(-1.789,4.938,8.76,.018,.247,.397,.003,rubber)
  for y in [4.298,4.905]:
   tile(-1.789,y,8.729,.028,.231,.356,.004,IRON)
  for x in [-2.552,6.13]:
@@ -140,7 +174,7 @@ func setup(world):
  var fittings=finish(.47,.21)
  begin(fittings)
  joinery()
- d658_west_oak()
+ for centre in [WEST_GATE,EAST_GATE]:d658_oak(centre)
  palace_coping()
  # Both 12-sided street bins taper from 23 to 16 cm. Rims, stand-offs
  # and vertical iron ribs share the metal draw call with the door fittings.
@@ -367,7 +401,7 @@ func palace_coping():
 func facade():
  detailed_stone()
  recessed_bays()
- d658_west_gate()
+ for centre in [WEST_GATE,EAST_GATE]:d658_gate(centre)
  d658_lantern_reveals()
  # Granite skirt and rustic courses. Stop precisely at the imported cuts.
  # This also hides baked pedestrians in the old photographic plinth.
@@ -1191,109 +1225,223 @@ func d658_spandrels():
   d658_bracket(x)
 
 
-# Western carriage entrance. The D658 portal_stone41 survey gives an
-# opening 34.286..36.725, spring 1.868, crown 3.088, rear leaf at -.235.
-# A ring of dark rusticated stone covers the old pale triangular cut-outs.
-const D658_GATE=35.5055
-func d658_west_gate():
- var centre=Vector3(D658_GATE,1.868,.0)
- var grey=Color(.444,.453,.485)
+# The western gate (left in the frontal Commons view, "Pałac Sanguszków
+# w Tarnowie - 1.jpg") has a segmental head. The measured rise is about
+# 8 pixels across a 64-pixel clear span. Keep the surveyed jamb stations,
+# depth and threshold. The walk conceals the door below about y=.75.
+const WEST_GATE=35.5055
+const EAST_GATE=2.4385
+const GATE_HALF=1.191
+const GATE_RISE=.298
+const GATE_SPRING=3.010
+const GATE_RADIUS=(GATE_HALF*GATE_HALF+GATE_RISE*GATE_RISE)/(2.*GATE_RISE)
+const GATE_TOP=GATE_SPRING+GATE_RISE
+const GATE_COURSES=11
+
+# u runs from -1 to 1; stone joints radiate from a centre well below the
+# spring line. Extension follows the radius, not the vertical direction.
+func gate_point(centre:float,u:float,z:float,extension:float=.0)->Vector3:
+ var a=u*2.*atan(GATE_RISE/GATE_HALF)
+ var r=GATE_RADIUS+extension
+ return Vector3(centre+r*sin(a),GATE_TOP-GATE_RADIUS+r*cos(a),z)
+
+func gate_head(centre:float,u:float,z:float,y:float)->Vector3:
+ var a=u*2.*atan(GATE_RISE/GATE_HALF)
+ return Vector3(centre+(y-GATE_TOP+GATE_RADIUS)*tan(a),y,z)
+
+func d658_gate(centre:float):
+ var grey=Color(.465,.468,.482)
  # Continue the alternating corner blocks to the parcel boundary.
- tile(37.51,2.184,.966,3.966,.044,.107,.008,grey*.58)
+ var east=centre==EAST_GATE
+ var corner=.015 if east else 37.985
+ var turn=1. if east else -1.
+ tile(corner+turn*.471,2.131,.949,4.075,.044,.107,.008,grey*.58)
  for j in 10:
   var width=.768 if j%2==0 else .646
-  tile(37.985-width*.5,1.107+j*.323,width,.32,.076,.172,.016,PALE*(.736+.06*cos(2.7*j)))
- tile(33.66,4.032,.663,.241,.043,.115,.011,grey*.85)
- var last=Vector3(D658_GATE-1.534,1.868,.113)
- var cap=Vector3(last.x,3.586,last.z)
- for j in 17:
-  var angle=PI*(1.-j/15.)
-  var low=Vector3(D658_GATE+1.534,1.868,.113)
-  if j<16:low=centre+Vector3(1.356*cos(angle),1.356*sin(angle),.113)
-  var high=Vector3(low.x,cap.y,.113)
-  quad(last,low,high,cap,grey*.88)
-  last=low
-  cap=high
- tile(D658_GATE,3.751,3.069,.335,.043,.115,.013,grey*.94)
- tile(D658_GATE,4.032,3.071,.239,.045,.112,.011,grey*.91)
- for j in 15:
-  var a=PI*j/15.
-  var b=PI*(j+1)/15.
-  var u=Vector3(cos(a),sin(a),0.)
-  var v=Vector3(cos(b),sin(b),0.)
-  var base=centre+Vector3.BACK*.144
-  quad(base+u*1.209,base+u*1.521,base+v*1.521,base+v*1.209,grey*.45)
-  var aa=a+.004
-  var bb=b-.004
-  u=Vector3(cos(aa),sin(aa),0.)
-  v=Vector3(cos(bb),sin(bb),0.)
-  var depth=.214 if j==7 else .174+.006*cos(j*3.)
-  var r=1.641 if j==7 else 1.533
-  var face=centre+Vector3.BACK*depth
-  var A=face+u*1.207
-  var B=face+u*r
-  var C=face+v*r
-  var D=face+v*1.207
-  var rear=Vector3.FORWARD*(depth-.081)
-  var tone=grey*(.98+.10*cos(j*2.813))
-  quad(A,B,C,D,tone)
-  quad(B,A,A+rear,B+rear,tone*.62)
-  quad(C,B,B+rear,C+rear,tone*.94)
-  quad(D,C,C+rear,D+rear,tone*.62)
-  quad(A,D,D+rear,A+rear,tone*.70)
- # Recessed stone lining, returned to the dark oak. The old opening
- # has 14 facets, so the new inner edge is drawn inside their chords.
- for j in 42:
-  var a=PI*j/42.
-  var b=PI*(j+1)/42.
-  var u=Vector3(cos(a),sin(a),0.)
-  var v=Vector3(cos(b),sin(b),0.)
-  var p=centre+u*1.191+Vector3.BACK*.132
-  var q=centre+v*1.191+Vector3.BACK*.132
-  var back=Vector3.FORWARD*.306
-  quad(p,q,q+back,p+back,grey*.63)
-  var lip=Vector3.BACK*.026
-  quad(p,p+u*.026+lip,q+v*.026+lip,q,grey*.83)
+  tile(corner+turn*width*.5,1.107+j*.323,width,.32,.076,.172,.016,PALE*(.736+.06*cos(2.7*j)))
+ tile(centre+turn*1.845,4.032,.663,.241,.043,.115,.011,grey*.85)
+ if east:
+  # Lower grade by Krakowska. Tie the dressed sill at .268 into a
+  # return under both jambs so there is no daylight under the threshold.
+  tile(2.07,.037,4.133,.347,-.126,.138,.008,STONE*.45)
+  tile(centre,.229,2.442,.086,-.113,.318,.007,STONE*.69)
+  tile(centre,.367,2.453,.209,-.119,.173,.006,STONE*.56)
+  tile(centre,.486,2.445,.061,-.119,.183,.006,STONE*.73)
+  tile(.45,.568,.902,.723,.049,.153,.009,grey*.84)
+  tile(.45,.914,.902,.069,.065,.187,.008,PALE*.67)
+ tile(centre,4.093,3.493,.151,.044,.154,.009,grey*.91)
+ # A continuous joint bed behind the radial blocks, including the two
+ # shoulders up to the adjacent courses. Its front clears the old .135 m
+ # plaster and returns all the way to the oak leaf at -.143 m.
+ var n=4*GATE_COURSES
+ for i in n:
+  var a=2.*i/n-1.
+  var b=2.*(i+1)/n-1.
+  var l=gate_point(centre,a,.144)
+  var r=gate_point(centre,b,.144)
+  quad(l,r,Vector3(r.x,4.043,.144),Vector3(l.x,4.043,.144),grey*.45)
+  var rear=Vector3.FORWARD*.323
+  quad(r,l,l+rear,r+rear,grey*.58)
+  quad(l,r,gate_point(centre,b,.165,.029),gate_point(centre,a,.165,.029),grey*.93)
  for side in [-1.,1.]:
-  var station=D658_GATE+1.365*side
-  tile(station,1.068,.339,1.626,.015,.142,.004,grey*.49)
-  for j in 5:
-   tile(station,.422+.323*j,.338,.325,.125,.178,.009,grey*(1.+.065*cos(j*2.3)))
-  tile(station,1.857,.355,.053,.054,.184,.007,grey*1.13)
-  tile(D658_GATE+1.209*side,1.069,.037,1.623,-.183,.154,.005,grey*.81)
+  var width=.438 if east and side<0. else .525
+  var station=centre+(1.194+width*.5)*side
+  tile(centre+1.467*side,3.522,.552,1.043,.043,.143,.002,grey*.56)
+  tile(station,1.637,width+.001,2.78,.015,.142,.004,grey*.49)
+  for j in range(-2 if east else 0,7):
+   var h=.320
+   tile(station,.772+(j+.5)*h,width,h+.002,.124,.179,.008,grey*(1.+.065*cos(j*2.3)))
+  tile(station,2.993,width+.014,.053,.054,.184,.007,grey*1.14)
+  tile(centre+1.207*side,1.64,.036,2.766,-.183,.154,.003,grey*.81)
+ # Bevelled voussoirs. Each has four segments across its underside,
+ # a vertical return at each joint and a narrow shadow against the bed.
+ for j in GATE_COURSES:
+  var start=2.*j/GATE_COURSES-1.+.004
+  var end=2.*(j+1)/GATE_COURSES-1.-.004
+  var key=j==5
+  var depth=.221 if key else .183+.005*cos(j*3.)
+  var top=4.064 if key else 4.008
+  var tone=grey*(1.17 if key else .99+.093*cos(j*2.813))
+  for k in 4:
+   var a=lerpf(start,end,k*.25)
+   var b=lerpf(start,end,(k+1)*.25)
+   var A=gate_point(centre,a,depth,.021)
+   var B=gate_point(centre,b,depth,.021)
+   var C=gate_head(centre,b,depth,top)
+   var D=gate_head(centre,a,depth,top)
+   var rear=Vector3.FORWARD*(depth-.121)
+   quad(A,B,C,D,tone)
+   quad(B,A,A+rear,B+rear,tone*.67)
+   quad(D,C,C+rear,D+rear,tone*.97)
+   if k==0:quad(A,D,D+rear,A+rear,tone*.62)
+   if k==3:quad(C,B,B+rear,C+rear,tone*.62)
+ # Seat the fan into the upper jamb courses without a void between
+ # the outer wedge and the edge of the adjoining masonry.
+ for side in [-1.,1.]:
+  for k in 3:
+   var y0=3.016+k*.333
+   var y1=y0+.325
+   var l=gate_head(centre,side,.174,y0)
+   var u=gate_head(centre,side,.174,y1)
+   var jamb=centre+side*1.745
+   var p=Vector3(jamb,y0,l.z)
+   var q=Vector3(jamb,y1,l.z)
+   if side>0:quad(l,p,q,u,grey*.87)
+   else:quad(p,l,u,q,grey*.87)
 
-func d658_west_oak():
- # Panel the existing double door up to its curved head. No alteration
- # to the threshold, original brass handle or collision geometry.
- var wood=Color(.149,.111,.094)
- var front=Vector3(D658_GATE,1.868,-.143)
- tile(D658_GATE,1.068,2.411,1.607,-.198,-.143,.007,wood)
- for j in 30:
-  var a=PI*j/30.
-  var b=PI*(j+1)/30.
-  var u=Vector3(cos(a),sin(a),0.)
-  var v=Vector3(cos(b),sin(b),0.)
-  var lo=u*1.208
-  var hi=v*1.208
-  # The apex of the panel is behind the soffit of the arch.
-  var axis=Vector3.FORWARD*.008
-  quad(front+lo,front+hi,front+hi*.001+axis,front+lo*.001+axis,wood)
-  var lip=Vector3.BACK*.027
-  quad(front+u*1.112+lip,front+u*1.193+lip,front+v*1.193+lip,front+v*1.112+lip,wood*1.29)
- tile(D658_GATE,1.648,.053,2.762,-.166,-.089,.007,wood*1.4)
+# A continuous raised oak field, cut into slightly curved vertical
+# strips. The perimeter slopes to the panel, the recessed moulding
+# reduces the sky along the edges. No overlay or extra material pass.
+func gate_field(cx:float,y:float,h:float,wood:Color):
+ var seed=cx*4.29+y*.86
+ var knots=[-.5,-.478,-.407,-.339,-.273,-.199,-.163,-.142,-.068,.011,.078,.099,.149,.206,.257,.337,.419,.478,.5]
+ var levels=[-.5,-.473,-.393,-.22,.025,.201,.364,.473,.5]
+ var previous=[]
+ for j in levels.size():
+  var row=[]
+  for k in knots.size():
+   var dx=knots[k]
+   var dy=levels[j]
+   var free_edge=minf(.5-absf(dx),.5-absf(dy))
+   var crown=smoothstep(.0,.021,free_edge)
+   var wave=.004*sin(dy*9.+seed+dx*3.)+.005*cos(dy*4.+dx*5.+seed)
+   var z=-.115+.014*crown
+   var p=Vector3(cx+.769*dx+crown*wave,y+h*dy,z)
+   var light=(.93+.126*sin(k*2.7+seed)+.053*cos(k+dy*5.))*(.69+.38*smoothstep(.0,.13,free_edge))
+   row.append([p,wood*light])
+  if j>0:
+   for k in range(1,row.size()):
+    var a=previous[k-1]
+    var b=previous[k]
+    var c=row[k]
+    var d=row[k-1]
+    batch.set_normal(basis.basis*(b[0]-a[0]).cross(c[0]-a[0]).normalized())
+    for item in [a,b,c,a,c,d]:
+     batch.set_color(item[1])
+     batch.set_uv(Vector2(item[0].x,item[0].y))
+     batch.add_vertex(basis*item[0])
+  previous=row
+
+func d658_oak(centre:float):
+ # Double oak leaf in the existing recess. Square rails, inset panels
+ # and a shallow fan beneath the curved head are based on the visible
+ # proportions of the two end doors; the fine mouldings are estimates.
+ var wood=Color(.213,.147,.111)
+ tile(centre,1.792,2.412,3.06,-.198,-.143,.007,wood)
+ for j in 44:
+  var a=j/22.-1.
+  var b=(j+1)/22.-1.
+  quad(gate_point(centre,a,-.117,-.085),gate_point(centre,b,-.117,-.085),
+   gate_point(centre,b,-.117,-.006),gate_point(centre,a,-.117,-.006),wood*1.35)
+  quad(gate_point(centre,a,-.106,-.092),gate_point(centre,b,-.106,-.092),
+   gate_point(centre,b,-.106,-.076),gate_point(centre,a,-.106,-.076),wood*1.59)
+ for k in range(-5,6):
+  var top=gate_point(centre,k/6.,-.13,-.09)
+  var height=top.y-2.902
+  tile(top.x,2.902+height*.5,.014,height,-.147,-.129,.003,wood*.58)
+ tile(centre,1.742,.074,2.956,-.166,-.089,.007,wood*1.42)
+ tile(centre,1.743,.017,2.946,-.094,-.078,.003,wood*1.82)
  for side in [-1.,1.]:
-  var x=D658_GATE+side*.595
-  # The paved walk conceals the door below y=.75 in this bay.
-  for row in [[1.382,.921],[2.107,.388]]:
-   tile(x,row[0],.973,row[1],-.153,-.136,.023,wood*1.47)
-   tile(x,row[0],.906,row[1]-.073,-.142,-.131,.011,wood*.75)
-   tile(x,row[0],.842,row[1]-.128,-.134,-.126,.023,wood*1.11)
-  tile(x,2.407,1.126,.089,-.159,-.103,.009,wood*1.42)
-  tile(x,.852,1.131,.083,-.166,-.089,.009,wood*1.34)
-  tile(x,1.902,1.122,.048,-.153,-.099,.007,wood*1.23)
- # Thin escutcheon at the surveyed brass handle.
- tile(34.774,1.27,.064,.235,-.138,-.121,.006,BRASS*.48)
- tile(34.774,1.31,.037,.091,-.127,-.079,.009,BRASS)
+  var x=centre+side*.595
+  tile(x+side*.53,1.84,.084,2.11,-.157,-.102,.008,wood*1.22)
+  if centre==EAST_GATE:
+   tile(x,.666,.969,.253,-.154,-.128,.014,wood*1.41)
+   tile(x,.666,.882,.165,-.136,-.114,.016,wood*.93)
+  for row in [[1.124,.421],[1.943,1.069],[2.671,.243]]:
+   tile(x,row[0],.963,row[1],-.153,-.130,.017,wood*1.7)
+   tile(x,row[0],.903,row[1]-.061,-.14,-.125,.009,wood*.64)
+   tile(x,row[0],.849,row[1]-.113,-.13,-.112,.022,wood*1.28)
+   if row[1]>.40:gate_field(x,row[0],row[1]-.185,wood*1.22)
+   else:tile(x,row[0],.769,row[1]-.185,-.119,-.107,.008,wood*1.06)
+  for y in [.852,1.372,2.512,2.875]:
+   tile(x,y,1.121,.072,-.157,-.099,.008,wood*1.46)
+   tile(x,y+.024,1.11,.013,-.106,-.089,.003,wood*1.72)
+ # Keep the existing handle station and brass escutcheon.
+ var handle_y=1.384 if centre==EAST_GATE else 1.27
+ tile(centre-.7315,handle_y,.064,.235,-.138,-.098,.006,BRASS*.48)
+ tile(centre-.7315,handle_y+.04,.037,.091,-.106,-.065,.009,BRASS)
+ tile(centre-.69,handle_y+.04,.116,.027,-.077,-.048,.006,BRASS*1.55)
+ if centre==EAST_GATE:
+  # D658 surface 12 is the original enamel sign. Fit its steel back
+  # and two stand-offs to the stone without touching the lettering.
+  tile(.626,3.218,1.11,.29,.198,.221,.004,IRON)
+  for station in [.198,1.035]:tile(station,3.218,.06,.181,.106,.206,.003,IRON)
+
+# The archived semicircle included a bright return in both portal_stone41
+# and cut reveal. Fit these layers to a slightly higher, shallow intrados
+# behind the new bed. Keep every UV, index, lower threshold and collider.
+func d658_fit_gate(fitted:Dictionary,to_bay:Transform3D):
+ if d658_before.get_surface_count()<14:return
+ var from_bay=to_bay.affine_inverse()
+ var sign=d658_before.surface_get_arrays(12)
+ var plate=sign[Mesh.ARRAY_VERTEX]
+ for i in plate.size():
+  var p=to_bay*plate[i]
+  if p.x<.07 or p.x>1.53 or absf(p.z-.465)>.003:continue
+  # Keep the square plate on the pier, clear of the arch itself.
+  p.x=.626+.76*(p.x-.8)
+  p.y=3.218+.76*(p.y-3.218)
+  p.z=.225
+  plate[i]=from_bay*p
+ sign[Mesh.ARRAY_VERTEX]=plate
+ fitted[12]=sign
+ for surface in [0,1,3,6,13]:
+  var data=d658_before.surface_get_arrays(surface)
+  var vertices=data[Mesh.ARRAY_VERTEX]
+  for i in vertices.size():
+   var p=to_bay*vertices[i]
+   var east=absf(p.x-EAST_GATE)<1.37
+   if not east and absf(p.x-WEST_GATE)>1.37:continue
+   if p.z<-.241 or p.z>.14:continue
+   # Two arch centres differ in height by 318 mm in the source.
+   var old=p.y-(.318 if east else .0)
+   if surface==1 or surface==13:
+    if old<1.866 or old>3.218:continue
+   elif absf(old-3.088)>.002:continue
+   p.y=GATE_TOP+.062+(old-3.088)*.25
+   vertices[i]=from_bay*p
+  data[Mesh.ARRAY_VERTEX]=vertices
+  fitted[surface]=data
 
 # Surfaces 8 and 9 include the front faces and the matching side returns.
 # On this one axis the right jamb had been set 216 mm
@@ -1322,6 +1470,7 @@ func d658_fit_window(world):
   if count==0:return
   data[Mesh.ARRAY_VERTEX]=vertices
   fitted_surfaces[surface_index]=data
+ d658_fit_gate(fitted_surfaces,to_bay)
  var replacement=ArrayMesh.new()
  for i in d658_before.get_surface_count():
   var arrays=fitted_surfaces[i] if i in fitted_surfaces else d658_before.surface_get_arrays(i)

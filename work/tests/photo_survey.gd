@@ -93,7 +93,19 @@ const VIEWS=[
  ["90-efes-east",[62.773,3.67,-37.458],[64.239,3.962,-34.251],56],
  ["91-efes-door",[60.704,3.67,-37.227],[62.824,3.962,-32.589],56],
  ["92-roses-west",[25.86,2.52,-20.56],[25.69,1.696,-19.70],42],
- ["93-roses-east",[30.68,2.36,-23.25],[30.37,1.68,-21.89],51]]
+ ["93-roses-east",[30.68,2.36,-23.25],[30.37,1.68,-21.89],51],
+ ["94-gate-right",[32.8575,1.89,-11.5211],[32.0071,2.74,-8.8276],60],
+ ["95-gate-left",[29.0042,1.96,-9.7997],[31.6413,2.68,-8.6656],60],
+ ["96-gate-joint",[30.6091,2.76,-11.1672],[31.7353,3.271,-8.7244],40],
+ ["97-office-two-left",[23.802,2.13,-8.447],[25.188,2.08,-5.438],56],
+ ["98-office-two-centre",[25.218,2.13,-9.1],[25.188,2.08,-5.438],56],
+ ["99-office-two-right",[27.252,2.13,-10.038],[25.188,2.08,-5.438],56],
+ ["100-phones-display",[19.07,2.83,-32.09],[19.474,2.51,-34.49],53],
+ ["101-phones-door",[14.44,2.88,-31.49],[15.11,2.565,-33.95],58],
+ ["102-phones-side",[21.52,2.88,-32.16],[18.82,2.82,-34.24],62],
+ ["103-phones-left",[12.58,2.82,-31.75],[12.68,2.62,-33.87],54],
+ ["104-gate-east",[-.324,1.66,.7262],[1.7108,2.2,5.1398],55],
+ ["105-gate-east-side",[2.6756,1.71,1.6888],[1.6942,2.17,5.1254],65]]
 func _initialize():call_deferred("run")
 func run():
  var out=OS.get_environment("PHOTO_OUT")
@@ -112,7 +124,7 @@ func run():
  RenderingServer.render_loop_enabled=true
  var log=FileAccess.open(out.path_join("views.jsonl"),FileAccess.WRITE)
  for row in VIEWS:
-  if selection.size() and not row[0].left(2) in selection:continue
+  if selection.size() and not row[0].get_slice("-",0) in selection:continue
   cam.global_position=Vector3(row[1][0],row[1][1],row[1][2])
   if row==VIEWS[0] or row[0]=="22-snowfall":cam.global_rotation=a.study.VIEW
   else:cam.look_at(Vector3(row[2][0],row[2][1],row[2][2]))

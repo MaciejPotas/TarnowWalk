@@ -167,6 +167,26 @@ func run():
  var front_detail=detail.stonework.storefront
  check(front_detail.visible and front_detail.mesh.get_surface_count()==2,"Phone detail uses its own light list")
  check(front_detail.get_aabb().size.z<2. and detail.stonework.detail.get_aabb().position.z> -33.,"Shop stays outside palace bounds")
+ # The handle returns must connect to the E2C1 door and the
+ # jambs must stay either side of the glass, including after F9.
+ var fittings=front_detail.mesh.surface_get_arrays(1)[Mesh.ARRAY_VERTEX]
+ var phone_frame=detail.stonework.E2C1.affine_inverse()
+ var anchors=[false,false]
+ var hinges=[false,false,false]
+ var rails=[false,false]
+ for vertex in fittings:
+  var p=phone_frame*vertex
+  if absf(p.x+1.146)<.036 and p.z>.11:
+   if absf(p.y-1.993)<.031:anchors[0]=true
+   if absf(p.y-2.679)<.031:anchors[1]=true
+  if absf(p.x+.065)<.022 and p.z>.096:
+   for j in 3:
+    if absf(p.y-[1.53,2.495,3.519][j])<.071:hinges[j]=true
+  if p.z>.07 and p.z<.077 and absf(p.y-2.526)<1.24:
+   for j in 2:
+    if absf(p.x-[-1.337,-.083][j])<.029:rails[j]=true
+ check(not anchors.has(false) and not hinges.has(false),"Two handle brackets and three door hinges")
+ check(not rails.has(false),"Metal jambs at both edges of the E2C1 door")
  var saved=detail.fields.duplicate()
  press(a,KEY_F9)
  check(is_equal_approx(a.sun.shadow_opacity,a.day_shadow_strength),"Restore directional shadow when leaving the detail profile")

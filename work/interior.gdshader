@@ -337,7 +337,23 @@ vec3 showroom(vec3 point,vec3 look,float pixel,float on){
     vec3 white=vec3(.81,.8,.745),ink=vec3(.102,.12,.15),wood=vec3(.53,.34,.206);
     vec3 ember=vec3(.96,.333,.04);
     vec3 tint=white;
-    if(n.y>.5)tint=vec3(.418,.377,.34);
+    float blur=clamp(pixel*max(1.,h)*.59,.002,.083);
+    // Stagger the porcelain courses and darken the contact with
+    // display islands. Use the same coordinates from all three panes.
+    if(n.y>.5){
+        vec2 st=wall.xz/vec2(.62,.92);
+        st.x+=mod(floor(st.y),2.)*.5;
+        float variation=display_rand(floor(st));
+        vec2 gap=abs(fract(st+.5)-.5)*vec2(.62,.92);
+        float grout=1.-smoothstep(.0,.004+blur,min(gap.x,gap.y));
+        tint=vec3(.461,.424,.399)*(.91+.14*variation-.27*grout);
+        for(int i=0;i<3;i++){
+            vec2 c=i==0?vec2(4.79,1.19):(i==1?vec2(-1.61,1.44):vec2(2.32,4.35));
+            vec2 outside=max(abs(wall.xz-c)-vec2(.98,.37),vec2(0.));
+            tint*=.46+.54*smoothstep(.0,.64,length(outside));
+        }
+    }
+
     if(abs(n.y)<.5){
         float x=abs(n.x)>.5?wall.z:wall.x;
         tint=wall.y<.14?ink:mix(white,wood,.22);
@@ -347,9 +363,38 @@ vec3 showroom(vec3 point,vec3 look,float pixel,float on){
             if(x>-.72 && x<.45 && wall.y>1.17 && wall.y<2.34)tint=ember;
         }
     }
+    if(abs(n.x)>.5 && wall.z>.71 && wall.z<5.43 && wall.y>.62 && wall.y<2.31){
+        // Recessed display panels in the short walls. Each panel
+        // has a different product silhouette and a raised oak rail.
+        float side=step(.0,n.x);
+        vec2 board=vec2(wall.z,wall.y)-vec2(1.48+side*.36,1.51);
+        float slot=floor((board.x+.72)/1.56);
+        board.x-=slot*1.56;
+        vec2 rect=abs(board)-vec2(.55,.729);
+        float edge=max(rect.x,rect.y);
+        vec3 paper=mix(vec3(.156,.18,.214),vec3(.823,.79,.701),step(.5,mod(slot+side,2.)));
+        vec2 q=mat2(vec2(.96,-.28),vec2(.28,.96))*board;
+        q.y-=.056;
+        float body=length(max(abs(q)-vec2(.13,.281),vec2(.0)));
+        vec3 art=mix(paper,ink,1.-smoothstep(.046-blur,.046+blur,body));
+        if(slot==1.){
+            float disc=length(board+vec2(.0,.018));
+            art=mix(paper,ink,smoothstep(.272,.29,disc)*(1.-smoothstep(.341,.355,disc)));
+            art=mix(art,vec3(.11,.166,.243),1.-smoothstep(.16,.18,disc));
+            art=mix(art,ember,1.-smoothstep(.02,.04,abs(board.x+board.y*.56)));
+        }
+        vec3 panel=mix(vec3(.143,.267,.33),ember,smoothstep(.055,.37,length(q-vec2(.073,.092))));
+        if(slot!=1.)art=mix(art,panel,1.-smoothstep(.028-blur,.028+blur,body));
+        if(board.y<-.46 && board.y>-.51 && abs(board.x)<.337)art=ember;
+        art=mix(art,ink,smoothstep(-.032-blur,-.032+blur,edge));
+        tint=mix(tint,art,1.-smoothstep(-blur,blur,edge));
+    }
     // Suspended light strips and a wall of accessories at the back.
     for(int i=0;i<2;i++){
         float z=1.27+float(i)*2.65;
+        for(int k=0;k<3;k++){
+            display_item(o,d,vec3(-1.08+3.68*float(k),3.125,z),vec3(.009,.232,.009),ink,false,h,n,tint);
+        }
         display_item(o,d,vec3(2.56,2.868,z),vec3(4.17,.055,.12),ink,false,h,n,tint);
         display_item(o,d,vec3(2.56,2.795,z),vec3(4.14,.02,.1),vec3(.89,.83,.68),false,h,n,tint);
     }
@@ -361,30 +406,79 @@ vec3 showroom(vec3 point,vec3 look,float pixel,float on){
             float order=display_rand(tile);
             center.y+=.026*(order-.5);
             float type=fract(dot(tile,vec2(.4721,.773)));
-            if(order>.21 && tile.x!=6.){
+            if(order>.21 && tile.x!=6. && tile.x<=12. && tile.y<4.){
             vec2 half_pack=vec2(.088+.042*order,.116+.047*order);
             display_item(o,d,vec3(center,5.99),vec3(half_pack,.036),type>.73?ember:(type>.43?ink:white),false,h,n,tint);
-            display_item(o,d,vec3(center,5.948),vec3(half_pack*vec2(.63,.68),.012),type>.43?white:ink,false,h,n,tint);
+            vec3 face=type>.43?white:ink;
+            vec3 accent=type>.67?vec3(.137,.16,.22):vec3(.67,.42,.26);
+            display_item(o,d,vec3(center+vec2(.0,.014),5.947),vec3(half_pack*vec2(.65,.683),.011),face,false,h,n,tint);
+            display_item(o,d,vec3(center+vec2(.0,.009),5.93),vec3(.041,.074,.009),accent,type>.48,h,n,tint);
+            display_item(o,d,vec3(center+vec2(.0,-.091),5.927),vec3(.043,.008,.01),white,false,h,n,tint);
             }
             display_item(o,d,vec3(4.17,(.6225+tile.y*.425)-.196,5.93),vec3(2.36,.018,.116),wood,false,h,n,tint);
         }
     }
+    // A dark floor mat behind the threshold. Leave the entrance clear.
+    display_item(o,d,vec3(.69,.009,.544),vec3(.74,.009,.481),vec3(.21,.225,.249),false,h,n,tint);
     for(int i=0;i<3;i++){
         vec3 c=i==0?vec3(4.79,.93,1.19):(i==1?vec3(-1.61,.91,1.44):vec3(2.32,1.07,4.35));
         vec3 m;
         if(intersect_box(o,d,c,vec3(1.26,1.09,.65),m)>h)continue;
-        display_item(o,d,c-vec3(0.,.51,0.),vec3(.987,.51,.378),wood,false,h,n,tint);
+        display_item(o,d,vec3(c.x,.071,c.z),vec3(.928,.071,.32),ink,false,h,n,tint);
+        float apron=(c.y-.163)*.5;
+        float old=h;
+        display_item(o,d,vec3(c.x,.118+apron,c.z),vec3(.987,apron+.021,.378),wood,false,h,n,tint);
+        if(h<old){
+            vec3 p=o+d*h-c;
+            float grain=p.x+.018*sin(p.y*6.+p.x);
+            float aa=1.-smoothstep(.003,.046,pixel*h);
+            float joint=1.-smoothstep(.0,.008+pixel*h,abs(fract((p.x+.984)/.492+.5)-.5)*.492);
+            tint*=.90+aa*(.023*sin(grain*128.)+.037*sin(grain*47.))-.31*joint;
+            tint*=.68+.32*smoothstep(.075,.22,-p.y);
+        }
+        display_item(o,d,c-vec3(0.,.086,.0),vec3(1.174,.022,.467),ink,false,h,n,tint);
         display_item(o,d,c-vec3(0.,.25,.39),vec3(.987,.031,.019),ember,false,h,n,tint);
         display_item(o,d,c,vec3(1.24,.071,.51),white,false,h,n,tint);
         for(int j=0;j<4;j++){
-            vec3 b=c+vec3(-.84+float(j)*.555,.086,-.14);
+            float seed=display_rand(vec2(float(j),float(i)+1.));
+            vec3 b=c+vec3(-.84+float(j)*.555,.086,-.14+.24*(seed-.5));
+            if(i==2 && j==1)continue;
             display_item(o,d,b,vec3(.098,.014,.078),ink,false,h,n,tint);
-            if(j!=2)display_item(o,d,b+vec3(.156,.007,-.021),vec3(.035,.007,.057),white,false,h,n,tint);
+            display_item(o,d,b+vec3(.0,-.008,-.148),vec3(.061,.007,.043),white,false,h,n,tint);
+            display_item(o,d,b+vec3(.0,.0001,-.15),vec3(.033,.002,.011),ink,false,h,n,tint);
             display_item(o,d,b+vec3(0.,.066,.04),vec3(.018,.056,.02),white,false,h,n,tint);
-            vec3 size=j==2?vec3(.149,.105,.018):vec3(.056,.102,.018);
-            display_item(o,d,b+vec3(0.,.148,.01),size,ink,false,h,n,tint);
-            display_item(o,d,b+vec3(0.,.148,-.011),size-vec3(.009,.013,.014),
-                         j==1?vec3(1.32,.45,.16):vec3(.314,.675,1.06),false,h,n,tint);
+            bool wide=(i==0 && j==2) || (i==1 && j==0) || (i==2 && j==3);
+            vec3 size=wide?vec3(.137,.093,.011):vec3(.047,.094,.009);
+            vec3 device=b+vec3(0.,.139,.01);
+            vec3 q=o-device;
+            float angle=(seed-.54)*.6;
+            mat2 rot=mat2(vec2(cos(angle),sin(angle)),vec2(-sin(angle),cos(angle)));
+            vec3 ray=d;
+            q.xz=rot*q.xz;
+            ray.xz=rot*d.xz;
+            float hit=intersect_box(q,ray,vec3(0.),size,m);
+            if(hit<h){
+                h=hit;
+                n=m;
+                n.xz=transpose(rot)*m.xz;
+                vec3 pos=q+h*ray;
+                vec2 uv=pos.xy/size.xy;
+                float r=length(max(abs(pos.xy)-size.xy+vec2(.012),vec2(.0)));
+                tint=vec3(.085,.109,.137);
+                if(m.z<-.5 && r<.006){
+                    float day=smoothstep(-.63,.93,uv.y);
+                    vec3 bg=mix(vec3(.021,.132,.206),vec3(.357,.678,.93),day);
+                    vec3 band=j==1?vec3(.621,.263,.683):(j==0?vec3(1.,.294,.047):vec3(.069,.619,.699));
+                    if(j==1)bg=mix(vec3(.43,.149,.48),vec3(.984,.544,.134),day);
+                    if(j==3)bg=mix(vec3(.013,.113,.124),vec3(.107,.342,.26),day);
+                    float curve=(j==1?-.61:.29)*uv.x+.19*sin(uv.x*3.+seed*9.)-.21;
+                    bg=mix(band,bg,smoothstep(curve-.04,curve+.04,uv.y));
+                    if(uv.y<-.69 && abs(uv.x)<.69)bg*=.28;
+                    if(uv.y>.66 && abs(uv.x+.28)<.4)bg+=.169;
+                    tint=(j==3 && i==0) || seed<.086?vec3(.152,.178,.207):bg;
+                    tint+=vec3(.118,.132,.149)*smoothstep(.03,.38,uv.y-.44*uv.x);
+                }
+            }
         }
     }
     vec3 p=o+d*h;
@@ -393,6 +487,13 @@ vec3 showroom(vec3 point,vec3 look,float pixel,float on){
     float contact=.6+.4*smoothstep(.0,.32,min(p.y,6.17-p.z));
     vec3 result=tint*tint*(vec3(.044,.075,.132)+on*vec3(1.,.693,.436)*incidence*
                    (.46+.63/(1.+falloff*falloff)))*contact;
+    // Wide pool of warm light under the fitting and a long cool return
+    // on the front edge of the counters, attenuated under the shelves.
+    float table_shadow=1.-smoothstep(.0,.28,abs(p.z-5.94));
+    result*=1.-.26*table_shadow*smoothstep(.09,.16,p.y);
+    float cone=exp(-.32*pow(abs(p.x-4.9),2.))+.72*exp(-.38*pow(abs(p.x+1.58),2.));
+    result*=.78+.48*cone;
+    if(n.z<-.7 && p.y<1.17)result+=vec3(.002,.005,.009);
     // Soft reflected ribbons around the luminaires. Project the tube
     // onto the actual ray. A cabinet or wall blocks it at the hit depth.
     if(d.y>.025){
@@ -407,7 +508,7 @@ vec3 showroom(vec3 point,vec3 look,float pixel,float on){
             result+=on*vec3(1.,.82,.64)*(.094*bloom+2.6*diffuser);
         }
     }
-    if(tint.b>1. || tint.r>1.2)result+=on*tint*.45;
+    if(tint.b>1. || tint.r>1.2)result+=on*tint*.38;
     return result;
 }
 
@@ -1257,7 +1358,9 @@ vec3 palace_office(vec3 point,vec3 look,float pixel,float on){
                     if(random>.39 && abs(rise-height*.96)<.006)dye+=brass*.33*foil;
                 }
                 dye=mix(dye,mix(oak,walnut,.55),.49*smoothstep(.009,.058,aa));
-                recess=.91-.43*smoothstep(.16,.405,rise);
+                // An overhanging rail keeps the upper spine and rear board
+                // in shade while the lower gilding catches the task lamp.
+                recess=.98-.74*smoothstep(.123,.405,rise);
             }
             if(abs(y-.022)<.053 || y>1.786)dye=oak;
             if(abs(y-.051)<.009 || abs(y-1.84)<.009)dye=brass;
@@ -1339,6 +1442,22 @@ vec3 palace_office(vec3 point,vec3 look,float pixel,float on){
         display_item(o,d,desk,vec3(1.12,.042,.503),oak,false,h,n,dye);
         display_item(o,d,desk+vec3(0.,.047,.015),vec3(.943,.006,.339),hall?leather:ink,false,h,n,dye);
         display_item(o,d,desk-vec3(0.,.143,.337),vec3(1.034,.112,.104),walnut,false,h,n,dye);
+        // The narrow fall-front drawer sits under a projecting lip.
+        // Tapered runners at both ends leave its centre in deep shadow.
+        if(study){
+            display_item(o,d,desk-vec3(0.,.147,.447),vec3(.632,.094,.013),walnut*.511,false,h,n,dye);
+            vec3 lid=o+h*d-desk;
+            if(abs(lid.z+.46)<.0006){
+                float bevel=max(abs(lid.x)-.592,abs(lid.y+.147)-.065);
+                float rim=1.-smoothstep(.004,.012+aa*.39,abs(bevel));
+                float curl=sin(lid.y*129.+.51*sin(lid.x*14.)+.224*sin(lid.x*31.));
+                dye*=.924+.115*curl*(1.-smoothstep(.008,.025,aa));
+                dye+=oak*rim*(.34-.223*sign(lid.y+.147));
+            }
+            display_item(o,d,desk-vec3(0.,.228,.464),vec3(.636,.011,.014),oak*.795,false,h,n,dye);
+            display_item(o,d,desk-vec3(0.,.131,.468),vec3(.052,.031,.009),brass,true,h,n,dye);
+            display_item(o,d,desk-vec3(0.,.134,.479),vec3(.011,.017,.007),ink,false,h,n,dye);
+        }
         for(int j=0;j<2;j++){
             vec3 leg=desk+vec3(.834*float(2*j-1),-.429,0.);
             display_item(o,d,leg,vec3(.194,.422,.425),walnut,false,h,n,dye);
@@ -1472,22 +1591,49 @@ vec3 palace_office(vec3 point,vec3 look,float pixel,float on){
                 }
             }
         }
-        // A narrow cork notice board next to the study entrance.
-        // Overlapping folios are pinned above the top of the flat files.
-        if(study && intersect_box(o,d,vec3(.086,2.378,1.258),vec3(.092,.592,.674),tmp)<h){
-            display_item(o,d,vec3(.049,2.378,1.258),vec3(.046,.568,.642),walnut,false,h,n,dye);
-            display_item(o,d,vec3(.097,2.378,1.258),vec3(.015,.515,.59),oak*.89,false,h,n,dye);
-            for(int j=0;j<4;j++){
-                float col=mod(float(j),2.);
-                vec3 centre=vec3(.115+.004*float(j),2.136+.442*floor(float(j)*.5)+.058*col,
-                                 1.058+.423*col-.09*floor(float(j)*.5));
-                display_item(o,d,centre,vec3(.003,.229,.173),j==1?vec3(.446,.552,.54):paper*.918,false,h,n,dye);
-                display_item(o,d,centre+vec3(.005,.186,0.),vec3(.016),brass,true,h,n,dye);
+        // A wall-mounted letter rack faces the second opening at a
+        // steep angle. Its open pigeonholes are 24 cm deep, with dark
+        // backs and staggered packets. No flat image on the window.
+        if(study && intersect_box(o,d,vec3(.16,2.369,1.173),vec3(.16,.684,.647),tmp)<h){
+            vec3 c=vec3(.032,2.373,1.173);
+            display_item(o,d,c,vec3(.03,.636,.595),walnut*.44,false,h,n,dye);
+            // The top half holds a pair of pinned memoranda.
+            display_item(o,d,c+vec3(.038,.342,0.),vec3(.016,.271,.575),vec3(.394,.229,.117),false,h,n,dye);
+            for(int j=0;j<2;j++){
+                float sign_u=float(2*j-1);
+                display_item(o,d,c+vec3(.044,.334,.567*sign_u),vec3(.061,.32,.034),oak,false,h,n,dye);
+                display_item(o,d,c+vec3(.118,-.272,.566*sign_u),vec3(.137,.337,.036),walnut,false,h,n,dye);
+                vec3 centre=c+vec3(.057,.317+.043*sign_u,.248*sign_u);
+                display_item(o,d,centre,vec3(.003,.22,.174),j==0?vec3(.301,.471,.417):paper*.85,false,h,n,dye);
+                display_item(o,d,centre+vec3(.009,.186,0.),vec3(.015),brass,true,h,n,dye);
                 vec3 offset=o+h*d-centre;
                 if(abs(offset.x-.003)<.0008 && abs(offset.z)<.135 && abs(offset.y)<.137){
                     float stroke=abs(fract(offset.y*26.)-.5);
-                    dye*=1.-.41*(1.-smoothstep(.096,.19,stroke))*(1.-smoothstep(.004,.036,aa));
+                    dye*=1.-.49*(1.-smoothstep(.096,.19,stroke))*(1.-smoothstep(.004,.036,aa));
+                    if(offset.y>.065)dye*=.64;
                 }
+            }
+            display_item(o,d,c+vec3(.036,.636,0.),vec3(.084,.035,.622),walnut,false,h,n,dye);
+            display_item(o,d,c+vec3(.128,-.274,-.045),vec3(.133,.318,.021),oak,false,h,n,dye);
+            for(int j=0;j<3;j++){
+                vec3 ledge=c+vec3(.122,.063-.337*float(j),0.);
+                display_item(o,d,ledge,vec3(.153,.024,.611),walnut,false,h,n,dye);
+                display_item(o,d,ledge+vec3(.149,.0,.0),vec3(.012,.009,.606),oak,false,h,n,dye);
+                if(j==0)continue;
+                for(int k=0;k<2;k++){
+                    float a=float(2*k-1);
+                    if(k==0 && j==2)continue;
+                    float thick=k==0?.096:(j==1?.038:.065);
+                    vec3 folder=ledge+vec3(.057+.024*a,.024+thick,.275*a-.037);
+                    display_item(o,d,folder,vec3(.124,thick,.182),k==0?vec3(.381,.182,.098):paper*.79,false,h,n,dye);
+                    display_item(o,d,folder+vec3(0.,thick,0.),vec3(.126,.009,.187),j==1?leather:ink,false,h,n,dye);
+                    display_item(o,d,folder+vec3(.123,0.,-.042),vec3(.006,thick,.013),k==0?paper:walnut,false,h,n,dye);
+                }
+            }
+            vec3 at=o+d*h-c;
+            if(abs(at.z)<.548 && at.y<.043 && at.y>-.595){
+                float under=mod(.063-at.y,.337);
+                recess=.28+.72*smoothstep(.094,.255,at.x)*smoothstep(.0,.123,under);
             }
         }
     }
@@ -1598,6 +1744,15 @@ vec3 palace_office(vec3 point,vec3 look,float pixel,float on){
     // Warm bounce reaches dark cabinet fronts. Compress the diffuse
     // shoulder locally, leaving opal bulbs and the street glass intact.
     if(study)lit=1.36*lit/(1.+.461*lit);
+    // Indirect light falls off rapidly under the knee hole. The two
+    // desk pedestals occlude most of the reflected light from the walls.
+    if(!small){
+        vec3 u=p-desk;
+        float knee=(1.-smoothstep(.48,.823,abs(u.x)))*(1.-smoothstep(-.297,-.149,u.y));
+        float near_leg=1.-smoothstep(.12,1.31,abs(u.z-.061*cos(u.x*4.)));
+        lit*=1.-.538*knee*near_leg;
+        result*=1.-.43*knee*near_leg;
+    }
     if(metal){
         vec3 mirror=reflect(d,n);
         float highlight=pow(max(0.,dot(mirror,normalize(vec3(.33,.56,-.63)))),18.);
@@ -1606,7 +1761,69 @@ vec3 palace_office(vec3 point,vec3 look,float pixel,float on){
         lit+=vec3(1.,.691,.417)*(.95*highlight+.13*pow(1.-facing,3.));
         lit+=vec3(.323,.364,.396)*strip;
     }
-    return result+on*(lit+emission*(study?.82:1.));
+    // Differing light pools at the three desks. Keep the opal sources
+    // separate from the diffuse shoulder, especially above the archive.
+    float level=dot(lit,vec3(.261,.676,.063));
+    float penumbra=smoothstep(.014,.146,level);
+    lit*=mix(.21,study?1.306:1.101,penumbra);
+    if(study)lit*=1.-.408*smoothstep(.192,.568,level);
+    if(p.y<.501){
+        // Very low sheen on the varnished boards beneath the desk.
+        // Leave the plank joints visible in its shadow.
+        lit+=dye*dye*vec3(.215,.154,.091)*(.46+.54*access);
+    }
+    if(hall)lit*=vec3(1.,.945,.849);
+    if(west)lit*=vec3(.91,.982,1.046);
+    return result+on*(lit+emission*(study?.662:1.));
+}
+
+// Measured shop fronts opposite D658. The recessed return intersects
+// the line of sight ahead of the low-detail skyline in square_view.
+// Trace the same glass planes as the cafe tram, with the point of
+// incidence on the palace as origin. Lighting is an approximation.
+vec3 palace_frontage(vec3 impact,vec3 ray,float cone,vec3 street){
+    vec2 p=impact.xz-vec2(25.1582,-29.9772);
+    vec2 axis=vec2(.93022,-.36701);
+    vec2 normal=vec2(-axis.y,axis.x);
+    float incidence=-dot(normal,ray.xz);
+    float t=dot(normal,p)/max(incidence,.01);
+    float x=dot(p+t*ray.xz,axis);
+    bool hotel=x>=.0;
+    if(!hotel){
+        p=impact.xz-vec2(11.77,-33.684);
+        axis=vec2(.99830,-.05827);
+        normal=vec2(-axis.y,axis.x);
+        incidence=-dot(normal,ray.xz);
+        t=dot(normal,p)/max(incidence,.01);
+        x=dot(p+t*ray.xz,axis);
+    }
+    float y=impact.y+t*ray.y;
+    float edge=min(min(x,(hotel?24.07:13.13)-x),min(y-(hotel?1.83:1.04),(hotel?7.08:5.02)-y));
+    if(t<.001 || edge<-.14 || incidence<.07)return street;
+    vec2 bay;
+    if(hotel){
+        bay=x<10.25?(x<3.89?vec2(2.22,.866):(x<6.56?vec2(4.981,.553):vec2(8.211,1.035))):
+            (x<14.14?vec2(11.786,.891):(x<18.04?vec2(16.162,.854):(x<21.26?vec2(19.589,1.023):vec2(22.905,.866))));
+    }else{
+        bay=x<1.46?vec2(.736,.741):(x<4.96?vec2(3.28,.727):(x<10.?vec2(7.52,1.39):vec2(11.28,.543)));
+    }
+    vec2 q=vec2(x-bay.x,y-(hotel?4.:2.846));
+    float h=hotel?(bay.x<10.?1.54:1.805):1.28;
+    float blur=clamp(.032+t*cone/max(.15,incidence),.048,.43);
+    float limit=max(abs(q.x)-bay.y,abs(q.y)-h);
+    if(hotel && bay.x>15. && q.y>h-.85)
+        limit=length(vec2(q.x*.85/bay.y,q.y-h+.85))-.85;
+    float panel=1.-smoothstep(-blur,blur,limit);
+    float stiles=smoothstep(.012,.048+.79*blur,min(abs(q.x),abs(q.y-.45*h)));
+    float frame=1.-smoothstep(.057,.122+blur,abs(limit-.101));
+    float foot=smoothstep(.08,.51,q.y+h);
+    vec2 cluster=vec2(q.x*.91,q.y-.24*h);
+    float spread=exp(-dot(cluster,cluster)*1.6);
+    float light=(.44+.31*cos(2.45*bay.x))*(.36+.8*spread)*foot*stiles;
+    vec3 pane=vec3(.009,.017,.029)+vec3(.865,.355,.107)*light;
+    vec3 masonry=mix(street,vec3(.046,.068,.103)*(.86+.93*frame),.71);
+    float mask=smoothstep(-.123,.192,edge)*smoothstep(.07,.291,incidence);
+    return mix(street,mix(masonry,pane,panel),mask);
 }
 
 // The bank has a waiting area and a counter, with an unobstructed
@@ -2129,6 +2346,37 @@ void fragment(){
             outside=(outside*(1.-car.a)+car.rgb)*hood;
             outside*=mix(.62,.95,fract(variation*3.664));
             shine=clamp(shine,.045,.84);
+            if(phones){
+                // The north-facing panes look across the square to
+                // the D658 elevation. Project onto its surveyed plane.
+                vec2 axis=vec2(.908136,-.418674);
+                vec2 away=vec2(axis.y,-axis.x);
+                float forward=-dot(away,reflected.xz);
+                float depth=dot(wp.xz-vec2(-.5,6.17),away)/max(.08,forward);
+                vec3 hit=wp+depth*reflected;
+                float along=dot(hit.xz-vec2(-.5,6.17),axis);
+                vec3 street=mix(vec3(.067,.091,.157),vec3(.135,.249,.398),
+                    smoothstep(.02,.53,reflected.y));
+                float lintel=13.12+max(.0,3.54-.57*abs(along-18.49));
+                float roof=step(.02,along)*step(along,37.92)*step(.09,forward);
+                float aa=clamp(pixel*depth*.47,.041,.405);
+                float column=abs(mod(along-4.59,3.159)-1.5795);
+                float y=hit.y-.024*along;
+                float dy=min(abs(y-2.08),min(abs(y-6.15),abs(y-10.08)));
+                float bay=(1.-smoothstep(.59-aa,.59+aa,column))*
+                    (1.-smoothstep(1.03-aa,1.03+aa,dy));
+                float rim=min(abs(y-4.33),abs(y-8.19));
+                vec3 brick=mix(vec3(.046,.068,.103),vec3(.019,.032,.054),bay);
+                brick+=vec3(.045,.054,.062)*(1.-smoothstep(.08,.14+aa,rim));
+                brick+=vec3(.267,.109,.029)*bay*on*
+                    smoothstep(.3,.72,cos(1.45*floor(along/3.159)+floor(y/4.)));
+                street=mix(street,brick,roof*(1.-smoothstep(lintel-aa,lintel+aa,hit.y)));
+                street=mix(street,vec3(.081,.115,.172),1.-smoothstep(-.8,.22,hit.y));
+                float angle=1.-clamp(dot(face,eye),0.,1.);
+                shine=.144+.536*pow(angle,1.92)+.047*(1.-sill);
+                outside=(street*(1.-car.a)+1.21*car.rgb)*hood;
+                outside+=amber*(2.45*highlight+.086*haze);
+            }
             if(efes){
                 vec3 street=mix(vec3(.032,.051,.089),vec3(.183,.259,.412),
                     smoothstep(-.18,.489,reflected.y));
@@ -2143,13 +2391,20 @@ void fragment(){
                 // frame as the other openings in this elevation.
                 float facing=clamp(dot(face,eye),0.,1.);
                 float edge_angle=1.-facing;
-                float shininess=.197+.528*pow(edge_angle,1.29)+.046*(1.-on);
+                float shininess=.129+.674*pow(edge_angle,1.62)+.082*(1.-on);
                 float reflected_street=clamp(row.a+car.a,0.,1.);
                 // Keep masonry cooler than the room. Windows interrupt
                 // the street reflection with a darker, narrower return.
                 float pane=1.-smoothstep(.019,.046,row.r);
                 vec3 tint_glass=vec3(1.37,1.61,1.86)-vec3(.527)*pane*(1.-car.a);
-                vec3 view=outside*mix(vec3(1.),tint_glass,reflected_street);
+                vec3 street=outside*mix(vec3(1.),tint_glass,reflected_street);
+                float beam=max(.00058,pixel*facing/max(1.,length(CAMERA_POSITION_WORLD-wp)));
+                vec3 view=palace_frontage(wp,reflected,beam,street);
+                // The old atlas has all cafe windows glowing like open
+                // lamps. Re-establish the darker timber and red paint
+                // ahead of the distant frontage, independently of the sky.
+                vec3 trolley=car.rgb*vec3(.312,.393,.493);
+                view=view*(1.-car.a)+trolley*hood;
                 // Square lamp in front of the main entrance. Its pole
                 // and two opals stand in front of both atlas layers.
                 vec2 to_post=vec2(23.4,-7.50)-wp.xz;
@@ -2160,7 +2415,22 @@ void fragment(){
                 float pole=(1.-smoothstep(.056-blur,.056+blur,separation))*step(.0,run)
                     *smoothstep(.53,.69,y_post)*(1.-smoothstep(4.44,4.52,y_post));
                 view=mix(view,vec3(.014,.019,.027),.88*pole);
-                view+=amber*hood*reflected_street*(2.61*highlight+.129*haze);
+                // Project the brass ribs and top rim of the two lamps.
+                // The opal tapers from .096 to .161 over a .301 m rise.
+                vec3 head=(dot(first,reflected)>dot(second,reflected)
+                    ?vec3(23.95,4.384,-7.50):vec3(22.85,3.764,-7.50))-wp;
+                float reach=dot(head,reflected);
+                vec3 miss=reach*reflected-head;
+                float across=dot(miss.xz,normalize(vec2(-reflected.z,reflected.x)+vec2(.00001)));
+                float half_width=.1285+.216*miss.y;
+                float boundary=max(abs(across)-half_width,abs(miss.y)-.1505);
+                float soft=.017+beam*max(.001,reach);
+                float frost=(1.-smoothstep(-soft,soft,boundary))*step(.0,reach);
+                float rib=1.-smoothstep(.006,.009+soft,abs(abs(across)-.48*half_width));
+                float cap=1.-smoothstep(.011,.026+soft,max(abs(across)-.171,abs(miss.y-.165)));
+                float heel=1.-smoothstep(.006,.019+soft,max(abs(across)-.115,abs(miss.y+.166)));
+                view*=1.-.52*max(cap,heel)*step(.0,reach);
+                view+=amber*hood*(frost*(4.32-2.27*rib)+.68*highlight+.219*haze);
                 // The opal pendants reflect in the coach windows, each
                 // at its measured position beyond the near bodywork.
                 vec2 tram=wp.xz-vec2(27.983,-18.802);
@@ -2170,9 +2440,17 @@ void fragment(){
                 float station=dot(tram+travel*reflected.xz,down);
                 float pendant=1.66*clamp(floor(station/1.66)+.5,-1.5,1.5);
                 vec2 cone=vec2(station-pendant,wp.y+travel*reflected.y-3.385);
-                float room_light=exp(-dot(cone,cone)*26.)*car.a;
-                view+=vec3(1.,.559,.197)*room_light*1.04;
-                shine=clamp(shininess+.043*(1.-sill)+.074*pole,.18,.69);
+                float radius2=dot(cone,cone);
+                float room_light=(exp(-radius2*57.)+exp(-radius2*8.5)*.24)*car.a;
+                view+=vec3(1.,.559,.197)*room_light*2.13;
+                // The lower pane sees the dark reveal and the return
+                // below the sill. The skylight remains in the upper sash.
+                float foot=smoothstep(.014,.32,UV.y);
+                shine=clamp(shininess+.044*(1.-sill)+.074*pole,.098,.71);
+                shine*=.392+.608*foot;
+                float margin=smoothstep(.017,.073,min(gap.x,gap.y));
+                reveal*=.313+.687*margin;
+                shine*=.49+.51*margin;
                 outside=view;
             }
             interior*=mix(vec3(.67,.70,.70),vec3(1.48,1.08,.72),on);
