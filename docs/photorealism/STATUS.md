@@ -1,6 +1,12 @@
 # IN PROGRESS
 
-Aktualna wersja źródeł WIP63x w commicie `407883cdff76cb55e5a882631c4de6b9134421a1`. Ostatnia pełna ocena W ma średnią 61,07, minimum 48 i podobieństwo 67. Lokalna kontrola W3 pozytywna tylko w sprawie obrysu nad stopniami. Wobec spadku podobieństwa w W zachowujemy jako porównanie WIP63v na gałęzi tarnow-walk/winter. Commit `152530b4987a62aaeb6d0c48411a231e4b488d50`. SHA-256 pakietu PCK `a3a05327f9dc70c36456996e6450e5e6456dc9b07469844fdaa52471b362063c`. Wynik niezależnej kontroli [FAIL](AUDIT-63v.md), średnia 60,33, minimum 41, zgodność 70. Drugi odbiór dopiero po uzyskaniu akceptacji C.
+Źródła Y `5fe0c041c89efd1970a4b9d87f524889feaf7294` na gałęzi tarnow-walk/winter. Pełny odbiór Y w toku. Ostatni kompletny przegląd dotyczy X `407883cdff76cb55e5a882631c4de6b9134421a1`. Niezależna ocena [FAIL](AUDIT-63x.md), średnia 64,73, minimum 52, podobieństwo 70. Drugi odbiór dopiero po uzyskaniu akceptacji C.
+
+## Kontrola wersji X
+
+- Linux, Godot 4.8, Compatibility, Xorg, llvmpipe. 803 sprawdzenia w 13 skryptach. PCK i EXE są identyczne po rozpakowaniu archiwum. Podczas kontroli uruchomiono PCK. Nie potwierdzono działania EXE, sprzętowego Forward+, Intel Arc i RTX 500 Ada. Ostrzeżenia dotyczą VSync i wygładzania ekranowego. Zrzuty z MSAA 2x, bez TAA.
+- [29 ujęć](VIEWS-63x.jsonl) i [19 próbek](MOTION-63x.jsonl). Odległość od startu 7,129 m. Profile trasy X i W dają zgodne pozycje, podczas gdy V miało inną kolizję przy starym położeniu donicy. Obrazy 960 x 540 oraz spacer 768 x 432 pochodzą z silnika. Test nie rozstrzyga o stabilności tekstur między próbkami.
+- [Pomiar kontrolny](BENCH-63x.json). Programowy OpenGL, okno 960 x 540, wymuszony zegar symulacji, 4 klatki rozgrzewki i 12 mierzonych odstępów bez pobierania PNG. Współbieżne obciążenie. Mediana 4349,38 ms, P95 6468,52 ms. Pamięć zgłoszona przez renderer 871 497 255 B, statyczna 130 399 698 B. Nie używać do szacowania FPS na laptopie.
 
 ## Kontrola wersji V
 
