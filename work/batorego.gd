@@ -276,6 +276,20 @@ func return_wall():
   snow((row[0]+row[1])*.5,row[1]-row[0],row[2]+.043,.255,.077)
 
 func flashing():
+ # Bridge both open runs between the original lintel (3.551),
+ # the projecting fascia (3.801..4.031) and the copper drip at 4.100.
+ # Keep the new returns behind the face of the sign (z=.894).
+ var mid=LENGTH*.5
+ var bronze=Color(.255,.193,.161)
+ block(mid,3.825,LENGTH,.59,-.068,.527,.008,bronze*.79)
+ block(mid,3.558,LENGTH,.049,.491,.57,.007,bronze*1.21)
+ block(mid,3.744,LENGTH,.063,.496,.611,.011,bronze)
+ block(mid,3.792,LENGTH,.076,.476,.866,.012,bronze*.88)
+ block(mid,4.063,LENGTH,.118,.461,.857,.008,bronze*.91)
+ # The final three bays on the square have a shorter pitch.
+ for x in [.087,3.294,6.588,9.882,13.176,16.47,19.764,23.058,26.303,29.547,LENGTH-.087]:
+  block(x,3.628,.16,.135,.501,.605,.009,bronze)
+  block(x,3.712,.162,.09,.499,.694,.012,bronze*1.12)
  # The shallow copper shop roof meets the existing sign at y=4.09 m.
  for j in 71:
   var a=LENGTH*j/71.

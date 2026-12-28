@@ -29,11 +29,16 @@ func run():
  if rooms.is_compressed():rooms.decompress()
  var panes={}
  var ground={}
+ var salon={}
  for node in a.window_nodes[0].find_children("*","MeshInstance3D",true,false):
   var data=node.mesh.surface_get_arrays(0)
   var vertices=node.global_transform*data[Mesh.ARRAY_VERTEX]
   for j in vertices.size():
    var key=Vector2i(data[Mesh.ARRAY_TEX_UV2][j]*256)
+   if key.y==4 and key.x>=51 and key.x<=53:
+    if not salon.has(key):salon[key]=[]
+    salon[key].append(vertices[j])
+    check("E2C1" in node.name,"Unexpected showroom aperture "+str(key))
    if (key.y==4 and key.x>=241 and key.x<=250) or (key.y==5 and key.x>=96 and key.x<=101):
     if not ground.has(key):ground[key]=[]
     ground[key].append(vertices[j].y)
@@ -44,6 +49,10 @@ func run():
    check(("D658" if palace else "DC6D") in node.name,"Unexpected window "+str(key)+" on "+node.name)
    if not panes.has(key):panes[key]={}
    panes[key][Vector2i(data[Mesh.ARRAY_TEX_UV][j])]=vertices[j]
+ check(salon.size()==3,"Shared showroom includes two panes and one door")
+ for key in salon:
+  for point in salon[key]:
+   check(point.y<4.8 and absf(point.z+33.824+.0583*(point.x-14.33))<.2,"Showroom front line "+str(key))
  check(ground.size()==16,"Sixteen Batorego storefront apertures")
  for key in ground:check(ground[key].min()<.6 and ground[key].max()<5.2,"Batorego ground floor "+str(key))
  check(panes.size()==46,"Expected 46 panes in the two elevations")

@@ -91,7 +91,8 @@ func bay(row,index):
    rect(mid-w,mid+w,low+.09,row[2]-.069,inner+.064,OAK)
    rect(mid-w+.04,mid+w-.04,low+.13,row[2]-.109,inner+.087,TEAL)
   tile(-x,low-.065,b-a-.01,.133,inner-.02,face+.063,.014,STONE)
-  rect(x-.037,x+.037,low+.01,spring,inner+.105,OAK)
+  # Both door leaves meet the underside of the transom. Leave the fanlight clear.
+  rect(x-.037,x+.037,low+.01,5.148,inner+.108,OAK)
   for side in [-1.,1.]:
    rect(x+side*.079-.02,x+side*.079+.02,low+.935,low+1.395,inner+.163,BRASS)
  rect(a,b,.8,low-.083,face,BRICK)
@@ -235,8 +236,6 @@ func setup(world,room=null):
    spindle(Vector3(-x,y-.032,z),Vector3(-x,y+.032,z),.073)
  # Transoms at the two entrances.
  for row in [BAYS[1],BAYS[3]]:
-  var x=(row[0]+row[1])*.5
-  rect(x-.034,x+.034,2.30,5.148,-.178,OAK)
   rect(row[0],row[1],5.113,5.211,-.157,OAK)
   rect(row[0],row[1],2.239,2.504,-.152,TEAL)
 
@@ -742,6 +741,29 @@ func spindle(a:Vector3,b:Vector3,r:float):
   var f=across*cos(u)+along*sin(u)
   quad(a+e,a+f,b+f,b+e,HANDRAIL)
 
+func handgrip(start:Vector3,finish:Vector3):
+ # One continuous tube with common section rings at each turn.
+ var path=[Vector3(start.x,start.y,.106),start,finish]
+ for i in 9:
+  var angle=PI*i/8.
+  path.append(finish+Vector3(0.,.062*(cos(angle)-1.),.034+.062*sin(angle)))
+ path.append(finish+Vector3.DOWN*.124)
+ var across=Vector3.RIGHT*.032
+ var last=[]
+ for j in path.size():
+  var prev=(path[j]-path[maxi(0,j-1)]).normalized()
+  var next=(path[mini(path.size()-1,j+1)]-path[j]).normalized()
+  var along=(prev+next).normalized().cross(across)
+  var ring=[]
+  for i in 10:
+   var theta=TAU*i/10.
+   ring.append(path[j]+across*cos(theta)+along*sin(theta))
+  if j>0:
+   for i in 10:
+    var k=(i+1)%10
+    quad(last[i],last[k],ring[k],ring[i],HANDRAIL)
+  last=ring
+
 func hotel_threshold():
  for j in 4:
   var y=LANDING-.164*j
@@ -758,14 +780,14 @@ func hotel_threshold():
     var h=minf(.164,hi-lo)
     tile(sx,hi-h*.5,.087,h,end-run,end-.028,.006,Color(.407,.384,.359)*(.87+.09*sin(hi*9.+j)))
     hi-=h
-  for half in [-1.,1.]:
-   tile(-AXIS+half*.396,y-.127,.792,.205,end-run,end,.008,Color(.431,.405,.363))
-   tile(-AXIS+half*.404,y-.029,.807,.058,end-run,end+.027,.007,Color(.713,.676,.624))
-   # The tile primitive tapers along its full depth. Use a horizontal
-   # tread as well so the walking surface stays level behind the bevel.
-   var a=Vector3(-AXIS+half*.404-.399,y+.001,end-run)
-   var b=a+Vector3.BACK*(run+.019)
-   quad(a,b,b+Vector3.RIGHT*.798,a+Vector3.RIGHT*.798,Color(.628,.59,.539))
+  # One full-width stone for each tread and riser. Two bevels against
+  # each other previously left a sightline through the stair centre.
+  tile(-AXIS,y-.127,1.584,.205,end-run,end,.008,Color(.431,.405,.363))
+  tile(-AXIS,y-.029,1.615,.058,end-run,end+.027,.007,Color(.713,.676,.624))
+  # Carry the horizontal tread all the way to the front bevel.
+  var a=Vector3(-AXIS-.803,y+.001,end-run)
+  var b=Vector3(a.x,y+.001,end+.019)
+  quad(a,b,b+Vector3.RIGHT*1.606,a+Vector3.RIGHT*1.606,Color(.628,.59,.539))
   if j==3:tile(-AXIS,y-.247,1.579,.19,end-run,end-.006,.007,BRICK)
  for side in [-1.,1.]:
   var x=-AXIS+side*.748
@@ -778,10 +800,10 @@ func hotel_threshold():
   for h in [.303,.566,.877]:
    var start=Vector3(x,LANDING+h,.701)
    var finish=start+Vector3(0,-.492,.903)
-   var r=.032 if h>.8 else .012
-   spindle(start,finish,r)
-   spindle(start,Vector3(x,start.y,.106),r)
-   spindle(finish,finish+Vector3(0,0,.131),r)
+   # The two thin rails meet the end posts. Only the handgrip
+   # returns to the wall and bends back into the bottom post.
+   if h>.8:handgrip(start,finish)
+   else:spindle(start,finish,.012)
  # Rough sandstone bond, cut off at each opening and the stairs.
  for span in [[.0,1.356],[1.356,3.085],[3.085,4.421],[5.542,7.176],[7.176,9.245],[9.245,10.891]]:
   var a=span[0]
