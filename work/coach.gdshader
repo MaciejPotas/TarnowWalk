@@ -50,7 +50,7 @@ void fragment(){
         // The small undulations in sheet metal bend specular highlights
         // without moving the body or markings at the panel joints.
         vec3 ripple=vec3(runoff-.5,mottle,dust-.5);
-        lacquer=normalize(lacquer+.065*ripple);
+        lacquer=normalize(lacquer+.037*ripple);
         NORMAL=mat3(VIEW_MATRIX)*lacquer;
         vec3 R=reflect(-V,lacquer);
         float band=smoothstep(-.19,.25,R.y+.08*mottle);
@@ -60,7 +60,25 @@ void fragment(){
         float gloss=pow(max(0.,dot(R,streetlamp)),118.);
         float fleck=smoothstep(.72,.925,dust)*detail;
         EMISSION+=lamp*(.28*gloss+.039*fleck+.031*runoff*pool);
-        ROUGHNESS+=.12*fleck;
+        // The large, slightly bowed side panels carry a blurred image of
+        // the street on the same planes as the glass above. The enamel
+        // keeps a red base even at grazing incidence.
+        vec2 ray=vec2(dot(R.xz,vec2(.89801,-.43996)),dot(R.xz,vec2(.43996,.89801)));
+        bool palace=ray.y>0.;
+        float slope=palace?.019:.415;
+        float plane=palace?10.81:-16.84;
+        float div=ray.y-slope*ray.x;
+        float reach=(plane-z+slope*x)/(abs(div)<.001?.001:div);
+        vec2 hit=vec2(x,y)+vec2(ray.x,R.y)*clamp(reach,0.,45.);
+        vec2 bay=(hit-vec2(palace?1.18:.25,1.))/(palace?vec2(2.94,3.8):vec2(2.42,3.46));
+        vec2 uv=abs(fract(bay)-.5);
+        float light=(1.-smoothstep(.05,.46,uv.x))*(1.-smoothstep(.10,.48,uv.y));
+        light*=smoothstep(.57,.84,speckle(floor(bay)*3.147));
+        light*=smoothstep(.01,2.,reach)*(1.-smoothstep(25.,45.,reach))*
+               smoothstep(.5,1.8,hit.y)*(1.-smoothstep(11.,14.,hit.y));
+        EMISSION+=lamp*light*(.062+.17*rim);
+        EMISSION+=vec3(.033,.048,.077)*(1.-smoothstep(-.26,-.04,R.y))*(.4+rim);
+        ROUGHNESS+=.12*fleck-.038*shade;
     }else if(layer<1.5){
         ALBEDO=COLOR.rgb*patina*(.73+.27*runoff);
         ROUGHNESS=.28+.18*runoff;
@@ -88,10 +106,20 @@ void fragment(){
             ROUGHNESS+=.14+.09*runoff;
             SPECULAR=.28;
         }
-        if(layer>4.5 && layer<5.5 && y>3.74 && abs(z)<.86 && COLOR.a<.5){
-            ALBEDO*=.66;
-        }
         EMISSION=lamp*COLOR.rgb*(.035+.16*metal+.47*pool)*undercarriage;
+        if(layer>4.5 && COLOR.a>.34 && COLOR.a<.40){
+            // Smooth painted coves flank the beaded crown. Filter the
+            // shallow longitudinal grooves as the viewer crosses a bay.
+            float course=z/.03;
+            float resolve=1.-smoothstep(.21,.73,fwidth(course));
+            float bead=pow(.5+.5*cos(course*6.2831853),5.)*resolve;
+            float centre=step(3.96,y);
+            float shade=smoothstep(.0,.105,abs(abs(z)-.518));
+            float pendant=abs(mod(x,1.66)-.83);
+            ALBEDO*=mix(.67,.90,shade)*(1.-.28*centre*bead);
+            ROUGHNESS=.49+.07*coarse;
+            EMISSION+=lamp*(.033+.067*exp(-3.9*pendant*pendant))*shade;
+        }
         if(COLOR.a>.97){
             METALLIC=0.;
             EMISSION=vec3(2.85,1.14,.26)*evening;
@@ -120,6 +148,10 @@ void fragment(){
         ALBEDO=vec3(.029,.032,.038)*patina;
         ROUGHNESS=.18;
         EMISSION=lamp*(.255+.246*spot)*patina;
+        if(y<4.){
+            ALBEDO=vec3(.075,.107,.136);
+            EMISSION=mix(vec3(.104,.154,.215),vec3(.139,.099,.063),evening)*(.63+.38*spot);
+        }
     }
     if(OUTPUT_IS_SRGB){
         ALBEDO=pow(max(ALBEDO,vec3(0.)),vec3(.55));

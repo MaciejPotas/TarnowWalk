@@ -152,6 +152,142 @@ void display_item(vec3 origin,vec3 ray,vec3 c,vec3 h,vec3 color,bool round_piece
         swatch=color;
     }
 }
+// The two elevations of Krakowska 1 look into the same L-shaped veranda.
+// Work in metres along Batorego and into the building. A ray can cross
+// several bays. Only test furniture whose bounding box the ray enters.
+vec3 tatrzanska(vec3 point,vec3 look,float pixel,float on){
+    vec2 ux=vec2(-.4637,-.886);
+    vec2 uz=vec2(ux.y,-ux.x);
+    vec2 offset=point.xz-vec2(-13.21701,-6.29687);
+    vec3 o=vec3(dot(offset,ux),point.y,dot(offset,uz));
+    vec3 d=vec3(dot(look.xz,ux),look.y,dot(look.xz,uz));
+    vec3 limit=mix(vec3(-.32,.08,-.28),vec3(32.83,3.8,12.42),step(vec3(0.),d));
+    vec3 t=(limit-o)/(sign(d+vec3(.0000001))*max(abs(d),vec3(.00001)));
+    float h=min(t.x,min(t.y,t.z));
+    vec3 n=-sign(d)*step(t,vec3(h+.00001));
+    vec3 nn;
+    float inner=intersect_box(o,d,vec3(19.,1.9,8.8),vec3(14.55,2.,4.23),nn);
+    if(inner<h){h=inner;n=nn;}
+    vec3 p=o+h*d;
+    vec3 wood=vec3(.421,.213,.13);
+    vec3 cream=vec3(.94,.89,.764);
+    vec3 tint=cream*.86;
+    if(abs(n.y)<.5){
+        float u=abs(n.x)>.5?p.z:p.x;
+        float panel=abs(fract(u*1.35)-.5);
+        if(p.y<1.12)tint=wood*(.71+.28*smoothstep(.35,.47,panel));
+        if(abs(p.y-1.11)<.042 || abs(p.y-3.52)<.091)tint=wood*1.28;
+        // Walnut door surrounds and recessed glazed double doors.
+        float a=abs(mod(u+.18,6.52)-1.64);
+        float arch=length(vec2(a,max(0.,p.y-2.06)));
+        if(arch<1.15){
+            tint=wood*.89;
+            if(arch<1.01 && a>.053 && p.y>.61 && abs(p.y-2.13)>.05){
+                tint=mix(vec3(.18,.22,.24),vec3(.57,.50,.386),smoothstep(.0,.84,a));
+                if(abs(a-.56)<.021)tint=wood;
+            }
+        }
+        if(n.x>.5 || n.z>.5)tint*=.44;
+    }else if(n.y>.5){
+        vec2 tile=fract(p.xz*1.9);
+        float joint=min(min(tile.x,tile.y),min(1.-tile.x,1.-tile.y));
+        tint=mix(vec3(.55,.278,.175),cream*.77,step(.91,abs(p.z-2.51)));
+        tint*=.64+.36*smoothstep(.0,.037,joint);
+    }else{
+        tint*=mix(1.,.51,step(.965,fract(p.x/3.28)));
+    }
+    // A single patisserie counter inside the corner, behind the entry aisle.
+    display_item(o,d,vec3(6.91,.54,3.58),vec3(2.64,.46,.41),wood,false,h,n,tint);
+    display_item(o,d,vec3(6.91,1.,3.58),vec3(2.71,.045,.47),cream,false,h,n,tint);
+    display_item(o,d,vec3(6.91,1.43,3.58),vec3(2.63,.023,.41),wood*1.44,false,h,n,tint);
+    for(int i=0;i<4;i++){
+        float x=4.33+1.72*float(i);
+        display_item(o,d,vec3(x,1.225,3.18),vec3(.024,.199,.025),wood*1.35,false,h,n,tint);
+        display_item(o,d,vec3(x+.51,1.126,3.47),vec3(.302,.091,.219),i%2==0?cream:wood*1.51,true,h,n,tint);
+    }
+    // Tall potted evergreens in the gaps beside the service doors.
+    for(int i=0;i<5;i++){
+        vec3 root=vec3(3.82+6.52*float(i),.08,3.8);
+        if(i==0)root=vec3(3.7,.08,6.11);
+        vec3 r=o-root;
+        if(intersect_box(r,d,vec3(0.,1.1,0.),vec3(.62,1.18,.54),nn)>=h)continue;
+        display_item(r,d,vec3(0.,.26,0.),vec3(.246,.26,.24),wood*1.41,false,h,n,tint);
+        display_item(r,d,vec3(0.,.89,0.),vec3(.038,.42,.04),wood,false,h,n,tint);
+        for(int leaf=0;leaf<7;leaf++){
+            float a=float(leaf)*2.46+float(i);
+            vec3 c=vec3(.241*cos(a),1.01+.138*float(leaf),.206*sin(a));
+            vec3 green=mix(vec3(.185,.319,.208),vec3(.44,.596,.254),fract(a*.194));
+            display_item(r,d,c,vec3(.285,.308,.213),green,true,h,n,tint);
+        }
+    }
+    // Three tables along Krakowska leave the passages at z=1.1 and 7.8
+    // clear. Stagger the pairs along the square instead of centring them
+    // on each window. All chair backs, seats and linen occupy real depth.
+    for(int i=0;i<12;i++){
+        float j=float(i);
+        vec3 c=vec3(4.87+3.28*j+.34*sin(j*4.),0.,1.27+.336*cos(.9+j*2.7));
+        if(i>=9)c=vec3(1.38,0.,i==9?3.47:(i==10?5.71:10.46));
+        vec3 r=o-c;
+        if(i>=9)r=r.zyx;
+        vec3 v=i>=9?d.zyx:d;
+        if(intersect_box(r,v,vec3(0.,.77,0.),vec3(1.21,.72,.92),nn)>=h)continue;
+        float w=i%3==0?.64:.50;
+        float previous=h;
+        display_item(r,v,vec3(0.,.757,0.),vec3(w,.195,.41),cream*1.26,false,h,n,tint);
+        display_item(r,v,vec3(0.,.34,0.),vec3(.083,.26,.083),wood,false,h,n,tint);
+        if(h<previous && n.y<.5){
+            vec3 fold=r+h*v;
+            tint*=.83+.14*sin(26.*(fold.x+fold.z)+fold.y*1.8);
+        }
+        for(int k=0;k<2;k++){
+            float side=k==0?-1.:1.;
+            float a=side*(w+.225);
+            float b=k==0?-.26:.21;
+            vec3 back=vec3(a,1.035,b);
+            display_item(r,v,back,vec3(.255,.32,.066),wood,true,h,n,tint);
+            float frame=h;
+            display_item(r,v,back-vec3(0.,0.,.032),vec3(.203,.266,.057),vec3(.957,.834,.606),true,h,n,tint);
+            if(h<frame)tint*=.78+.22*smoothstep(-.36,.18,cos(74.*(r.x+h*v.x)));
+            display_item(r,v,vec3(a,.523,b+.17),vec3(.239,.051,.23),wood,false,h,n,tint);
+            for(int leg=0;leg<2;leg++)
+                display_item(r,v,vec3(a+.152*(2.*float(leg)-1.),.422,b),vec3(.023,.349,.023),wood,false,h,n,tint);
+            display_item(r,v,vec3(side*w*.58,1.06,.054),vec3(.049,.114,.055),cream*1.19,true,h,n,tint);
+        }
+        if(i%3!=1){
+            display_item(r,v,vec3(0.,1.044,0.),vec3(.063,.106,.064),vec3(.26,.39,.27),false,h,n,tint);
+            display_item(r,v,vec3(0.,1.199,0.),vec3(.143,.126,.118),vec3(.335,.50,.241),true,h,n,tint);
+            display_item(r,v,vec3(-.051,1.291,-.03),vec3(.092,.077,.081),vec3(.91,.464,.214),true,h,n,tint);
+        }
+        if(i>=9 && h<previous)n=n.zyx;
+    }
+    p=o+d*h;
+    vec3 lighting=vec3(.055,.067,.088);
+    vec3 emission=vec3(0.);
+    // Shared pendants, including their cords and the occlusion by furniture.
+    for(int i=0;i<9;i++){
+        float j=float(i);
+        vec3 lamp=vec3(2.31+4.68*j,2.4+.16*cos(j*3.),1.92+.48*sin(j*4.));
+        if(i>=7)lamp=vec3(2.62,2.46,i==7?5.81:10.45);
+        vec3 amber=mix(vec3(1.,.633,.325),vec3(1.,.821,.623),fract(.617*j+.1));
+        vec3 u=lamp-p;
+        float r2=dot(u,u);
+        float direct=max(0.,dot(n,u)*inversesqrt(r2+.001));
+        lighting+=on*amber*(.23+direct)*2.12/(1.38+r2);
+        float depth=dot(lamp-o,d);
+        if(depth<.02 || depth>h+.12)continue;
+        vec3 q=o+depth*d-lamp;
+        float blur=clamp(pixel*(1.31+depth),.003,.24);
+        float radius=length(q*vec3(1.,1.26,1.));
+        float shade=1.-smoothstep(.158-blur,.158+blur,radius);
+        float cord=abs(dot((lamp-o).xz,vec2(d.z,-d.x)))/max(.001,length(d.xz));
+        if(q.y>.05)lighting*=1.-.49*(1.-smoothstep(.001,.009+blur,cord));
+        emission+=on*amber*(shade*3.48+.38*exp(-radius*radius*9.));
+    }
+    float ambient=.77+.23*smoothstep(.15,.83,p.y);
+    lighting+=on*vec3(.164,.127,.106)*exp(-abs(p.y-1.05)*2.9);
+    return tint*tint*lighting*ambient+emission;
+}
+
 void shop_room(vec3 origin,vec3 ray,float id,float aspect,float pixel,bool door,
                inout float distance_hit,inout vec3 normal,inout vec3 swatch){
     vec3 wall=origin+ray*distance_hit;
@@ -340,9 +476,9 @@ void fragment(){
         if(t<hit){solid=true;object_id=j;hit=t;n=nn;tint=texelFetch(furnishings,ivec2(j*3+2,layout),0).rgb;}
     }
 
-    if(display_room){
+    if(display_room && !batorego){
         float wall_hit=hit;
-        shop_room(ro,rd,float(address.x),aspect,max(footprint.x,footprint.y),(targowa && address.x==189) || (batorego && (address.x==98 || address.x==101)) || (hotel && (address.x==177 || address.x==179 || address.x==181)),hit,n,tint);
+        shop_room(ro,rd,float(address.x),aspect,max(footprint.x,footprint.y),(targowa && address.x==189) || (hotel && (address.x==177 || address.x==179 || address.x==181)),hit,n,tint);
         solid=hit<wall_hit;
     }
     float active_room=1.-step(density,rank);
@@ -435,13 +571,6 @@ void fragment(){
         // main arch. Illuminate that actual object instead of adding a pendant.
         bool opal=layout==118 && !display_room;
         if(display_room)source=vec3(.31+.37*fract(float(address.x)*.377),.65+.088*fract(variation*8.),.29+.15*variation);
-        if(batorego){
-            float group=floor(float(address.x-96)/3.);
-            warm=fract(group*.618+.29);
-            lamp=mix(vec3(1.,.426,.176),vec3(.95,.777,.531),warm);
-            source.z=.34+.39*fract(group*.72+.117);
-            source.y=.59+.219*warm;
-        }
         if(opal){source=vec3(.731,.642,.587);}
         vec3 delta=source-surface;
         float range2=dot(delta,delta);
@@ -451,7 +580,6 @@ void fragment(){
         vec3 fabric=mix(tint*tint,tint,.24);
         vec3 interior=fabric*(vec3(.057,.084,.144)*form);
         float strength=(storefront?1.04:1.39)*(.76+.46*fract(variation*3.4));
-        if(batorego)strength*=.57+.56*warm;
         float indirect=.052+.09*form;
         if(drape){illumination*=.58;}
         interior+=on*lamp*strength*fabric*(indirect+.98*illumination);
@@ -464,7 +592,6 @@ void fragment(){
         float disc=1.-smoothstep(radius-.58*pixel,radius+.58*pixel,sqrt(r2));
         disc*=min(1.,4.*radius*radius/(pixel*pixel));
         float visible=opal?0.:step(source.z,hit*rd.z)*(storefront?1.:step(.4,variation));
-        if(batorego && address.x%3!=1)visible=0.;
         float cord=step(0.,q.y)*(1.-smoothstep(.0,.006+pixel,abs(q.x)))*min(1.,.007/pixel);
         interior*=1.-.72*cord*visible;
         interior+=on*visible*(lamp*.17*exp(-r2*43.)+mix(lamp,vec3(1.),.32)*disc*2.7);
@@ -480,6 +607,14 @@ void fragment(){
             float slat=1.-smoothstep(.16-.5*span,.16+.5*span+.001,abs(fract(curtain.y*23.)-.5));
             slat=mix(slat,.32,smoothstep(.38,1.,span));
             interior=mix(interior,vec3(.017,.024,.035)+on*lamp*.135,.88*slat);
+        }
+        if(batorego){
+            // A single occupancy switch and lighting state for this restaurant.
+            on=step(.24,density);
+            interior=tatrzanska(wp,-eye,pixel,on);
+            glow=0.;
+            visible=0.;
+            solid=true;
         }
         vec2 gap=min(UV,1.-UV)*vec2(1.,aspect);
         float reveal=.55+.45*smoothstep(.0,.127,min(gap.x,gap.y));
@@ -527,7 +662,7 @@ void fragment(){
             outside*=mix(.62,.95,fract(variation*3.664));
             shine=clamp(shine,.045,.84);
             interior*=mix(vec3(.67,.70,.70),vec3(1.48,1.08,.72),on);
-            if(display_room)interior+=on*lamp*(.038+.055*sill)*form;
+            if(display_room && !batorego)interior+=on*lamp*(.038+.055*sill)*form;
             interior+=on*visible*lamp*exp(-r2*65.)*.26;
         }
         glass=mix(glass,mix(interior*reveal,outside,shine),blue_hour);

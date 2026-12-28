@@ -17,6 +17,7 @@ var detail:MeshInstance3D
 var batch:SurfaceTool
 var basis=PALACE
 var glow:StandardMaterial3D
+var sash:ShaderMaterial
 
 func setup(world):
  if is_instance_valid(detail):return
@@ -74,6 +75,14 @@ func setup(world):
  tile(15.255,1.825,.41,.026,-.112,-.091,.005,BRASS)
  tile(15.255,1.571,.343,.193,-.126,-.107,.018,BRASS)
  batch.commit(mesh)
+ sash=ShaderMaterial.new()
+ sash.shader=preload("res://citylife/sash.gdshader")
+ begin(sash)
+ window_light(18.49-.262,1.793,.442,1.384,-.092)
+ window_light(18.49+.262,1.793,.442,1.384,-.092)
+ window_light(18.49,2.938,1.013,.598,-.093)
+ window_light(15.255,2.837,.585,.623,-.136)
+ batch.commit(mesh)
  batch=null
  detail=MeshInstance3D.new()
  detail.name="TW_Sobieski_Stonework"
@@ -84,7 +93,14 @@ func setup(world):
 func enable(active:bool):
  if detail:detail.visible=active
 
+func window_light(x:float,y:float,width:float,height:float,z:float):
+ for uv in [Vector2.ZERO,Vector2.RIGHT,Vector2.ONE,Vector2.ZERO,Vector2.ONE,Vector2.DOWN]:
+  batch.set_normal(PALACE.basis.z)
+  batch.set_uv(uv)
+  batch.add_vertex(PALACE*Vector3(x+width*(uv.x-.5),y+height*(uv.y-.5),z))
+
 func light(blue,dark):
+ if sash:sash.set_shader_parameter("light_state",Vector2(blue,dark))
  if glow:glow.emission_energy_multiplier=.86*blue+.27*dark
 
 func finish(rough,metal):
@@ -345,6 +361,14 @@ func joinery():
  tile(x,2.593,1.155,.079,-.112,-.055,.009,PALE*.81)
  tile(x,1.821,.052,1.52,-.109,-.061,.007,STONE)
  tile(x,3.291,1.201,.055,-.112,-.049,.011,STONE)
+ # Beads, hinges and two discrete brass latches at hand height.
+ for side in [-1.,1.]:
+  tile(x+side*.494,1.793,.021,1.419,-.091,-.073,.003,PALE*.79)
+  tile(x+side*.056,1.632,.023,.129,-.09,-.03,.004,BRASS)
+  for y in [1.209,2.396]:
+   tile(x+side*.521,y,.036,.088,-.078,-.048,.005,IRON)
+ for y in [1.078,2.512,2.646,3.251]:
+  tile(x,y,1.026,.03,-.106,-.074,.005,STONE)
  # The adjacent machine remains in its existing recessed opening.
  tile(15.255,1.422,1.886,2.187,-.233,-.222,.008,Color(.051,.057,.074))
  tile(15.255,1.393,.706,1.705,-.217,-.187,.023,IRON)
@@ -355,3 +379,13 @@ func joinery():
  tile(15.255,2.362,.708,.111,-.202,-.154,.019,OAK)
  tile(15.255,2.837,.708,.819,-.216,-.181,.026,IRON)
  tile(15.255,2.837,.593,.632,-.18,-.147,.021,Color(.085,.108,.13))
+ # A steel edge and a recessed keypad under the screen.
+ for d in [-1.,1.]:
+  tile(15.255+d*.333,1.435,.033,1.615,-.168,-.112,.006,Color(.31,.36,.38))
+ tile(15.255,1.274,.375,.145,-.101,-.071,.009,Color(.25,.28,.31))
+ for col in 4:
+  for row in 3:
+   var key=Color(.43,.48,.52) if col<3 else Color(.43,.24+.12*row,.13)
+   tile(15.133+.078*col,1.237+.038*row,.057,.024,-.072,-.054,.003,key)
+ tile(15.255,1.043,.356,.049,-.129,-.072,.009,Color(.27,.29,.31))
+ tile(15.255,1.055,.292,.012,-.072,-.062,.003,IRON)

@@ -29,7 +29,7 @@ func run():
  check(a.refine and a.quick_dusk and a.dark>.7 and a.flakes.emitting,"New winter look starts with snowfall")
  check(a.sun.shadow_opacity<a.day_shadow_strength*.26,"Winter twilight softens the distant roof shadow")
  check(initial==city.settings.values,"Showcase preserves menu choices")
- check(detail.stonework.detail.visible and detail.stonework.detail.mesh.get_surface_count()==3,"Stonework in three batches")
+ check(detail.stonework.detail.visible and detail.stonework.detail.mesh.get_surface_count()==4,"Stonework and reflective lower sashes in four batches")
  check(detail.coach.detail.visible and detail.coach.detail.mesh.get_surface_count()==1,"Single batch for brass and surrounds")
  check(detail.banks.details.visible and detail.banks.details.mesh.get_surface_count()==2,"Two batches for snowbanks and planters")
  check(detail.coach.surfaces.all(func(s):return detail.coach.tram.get_active_material(s[0])==s[2]),"Coach overrides active")
@@ -84,6 +84,9 @@ func run():
  check(not ghost,"No stationary snow trapped over entrance")
  var front=detail.shop
  var reflected=a.window_mat.get_shader_parameter("square_view")
+ check(detail.stonework.sash.shader.get_shader_uniform_list().size()==2,"Palace glass compiled")
+ check(detail.stonework.sash.get_shader_parameter("square_view")==reflected,"Palace and shop glass share a reflection field")
+ check(detail.stonework.detail.mesh.surface_get_arrays(3)[Mesh.ARRAY_VERTEX].size()==24,"Four glazed lights")
  check(reflected and reflected.get_size()==Vector2(2048,1024),"Baked skyline and tram texture bound")
  check(front.hotel.mesh==front.open_shell and front.open_shell.get_surface_count()==front.old_shell.get_surface_count(),"W1 preserves every surface")
  var skin=front.hotel.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]

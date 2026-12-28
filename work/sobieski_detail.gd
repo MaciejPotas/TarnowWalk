@@ -24,6 +24,7 @@ func setup(world,env):
  seats.setup(world)
  coach.setup(world)
  stonework.setup(world)
+ stonework.sash.set_shader_parameter("square_view",env.window_mat.get_shader_parameter("square_view"))
  banks.setup(world,env.snowfield.flags)
  for row in env.plaza.masonry:
   surfaces.append([row[3],"palace" if row[3].get_shader_parameter("palace") else "targowa"])

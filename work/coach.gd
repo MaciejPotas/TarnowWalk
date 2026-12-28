@@ -535,36 +535,128 @@ func lantern():
    disc(Vector3(.381*s,4.347,.217*t),.046,.076,CREAM)
    disc(Vector3(.381*s,4.387,.217*t),.061,.012,STEEL)
 
-func ceiling():
- # A single eight-sided headliner reaches into the diagonal reveals.
- # The former two rectangular panels left a triangle open in each corner.
+# The imported roof starts at 4.027 m and the window rail tops at 3.70.
+# Sweep a cream cove from a recessed, timber-lined light well out to the
+# window rail. Mitre the ends to match the four diagonal cab windows.
+func cove(t:float):
+ var a=3.074+.973*t
+ var b=3.144+1.476*t
+ var c=.518+.495*t
+ var d=.448+.079*t
+ var y=3.872-.156*t*t
+ return [Vector3(b,y,d),Vector3(a,y,c),Vector3(-a,y,c),Vector3(-b,y,d),
+         Vector3(-b,y,-d),Vector3(-a,y,-c),Vector3(a,y,-c),Vector3(b,y,-d)]
+
+# Vertex normals follow the changing tangent, with separate normals
+# either side of a mitre. Clockwise when seen from the seating below.
+func lining_strip(a,b,c,d,na,nb,nc,nd,tint):
  var liner:SurfaceTool=builders[8]
- var rim=[Vector2(4.62,.527),Vector2(4.047,1.013),Vector2(-4.047,1.013),Vector2(-4.62,.527),
-          Vector2(-4.62,-.527),Vector2(-4.047,-1.013),Vector2(4.047,-1.013),Vector2(4.62,-.527)]
- for p in rim:
-  liner.set_normal(Vector3.DOWN)
-  liner.set_color(CREAM)
-  liner.add_vertex(Vector3(p.x,3.86,p.y))
- for i in range(1,7):
-  for j in [0,i+1,i]:liner.add_index(counts[8]+j)
- counts[8]+=8
+ # Layer five also holds the surrounds. Reserve this alpha band for
+ # the lining so the beading cannot bleed onto the outer roof.
+ liner.set_color(Color(tint,.37))
+ for pair in [[a,na],[b,nb],[c,nc],[d,nd]]:
+  liner.set_normal(pair[1])
+  liner.add_vertex(pair[0])
+ for j in [0,2,1,0,3,2]:liner.add_index(counts[8]+j)
+ counts[8]+=4
+
+func ceiling():
+ var well=cove(0.)
+ var rim=cove(1.)
+ var bend=Vector3.DOWN*.312
+ var drop=Vector3.DOWN*.006
+ for i in 8:
+  var j=(i+1)%8
+  var di=rim[i]-well[i]
+  var dj=rim[j]-well[j]
+  di.y=0.
+  dj.y=0.
+  var previous=well
+  var ni=di.cross(well[j]-well[i]).normalized()
+  var nj=ni
+  for k in range(1,11):
+   var t=k*.1
+   var arc=cove(t)
+   var edge=arc[j]-arc[i]
+   var ei=(di+bend*t).cross(edge).normalized()
+   var ej=(dj+bend*t).cross(edge).normalized()
+   lining_strip(previous[i],arc[i],arc[j],previous[j],ni,ei,ej,nj,CREAM)
+   if i%2==0:
+    beam(previous[i]+drop,arc[i]+drop,.013,WOOD,7)
+    beam(previous[j]+drop,arc[j]+drop,.013,WOOD,7)
+   previous=arc
+   ni=ei
+   nj=ej
+  beam(rim[i]+drop,rim[j]+drop,.036,WOOD,7)
+  beam(well[i]+drop,well[j]+drop,.036,WOOD,7)
+  beam(well[i]+drop*6.,well[j]+drop*6.,.009,BRONZE)
+ # Slim beaded lining in the crown. The longitudinal beads live in the
+ # material so their shadows fade smoothly at a subpixel pitch.
+ for j in 12:
+  var z0=(j-6)*.09
+  var z1=(j-5)*.09
+  var a=Vector3(-3.16,4.004-.093*z0*z0,z0)
+  var b=Vector3(-3.16,4.004-.093*z1*z1,z1)
+  var span=Vector3.RIGHT*6.32
+  var na=Vector3(0.,-1.,-.186*z0).normalized()
+  var nb=Vector3(0.,-1.,-.186*z1).normalized()
+  lining_strip(a,a+span,b+span,b,na,na,nb,nb,CREAM)
  for s in SIDES:
-  for t in SIDES:
-   beam(Vector3(4.028*s,3.841,.971*t),Vector3(4.584*s,3.841,.505*t),.021,WOOD,7)
-  bar(0,3.816,s*.848,8.058,.064,.069,WOOD,7)
-  bar(0,3.787,s*.851,8.062,.019,.081,GOLD,3)
-  for i in 9:
-   bar(0,3.852,s*(i+.5)*.09,8.077,.018,.081,CREAM,8)
+  bar(3.128*s,3.933,0,.137,.16,1.083,WOOD,7)
+  bar(0,3.932,s*.528,6.253,.156,.068,WOOD,7)
+  bar(0,3.975,s*.492,6.239,.022,.031,DARK)
+  # Ten interior lights align with the external clerestory bays.
+  for i in 10:
+   var x=(i-4.5)*.615
+   bar(x,3.933,s*.489,.461,.068,.015,Color.WHITE,12)
+   for d in SIDES:
+    bar(x+.237*d,3.933,s*.48,.017,.081,.021,DARK)
+  for x in [-2.49,-.83,.83,2.49]:
+   var p=Vector3(x,3.865,.518*s)
+   for k in range(1,9):
+    var t=k*.125
+    var q=Vector3(x,3.865-.156*t*t,(.518+.495*t)*s)
+    beam(p,q,.009,BRONZE)
+    p=q
  for x in [-2.49,-.83,.83,2.49]:
-  bar(x,3.819,0,.037,.053,1.732,WOOD,7)
+  bar(x,3.978,0,.038,.057,1.021,WOOD,7)
   disc(Vector3(x,3.419,0),.172,.028,LIGHT)
   disc(Vector3(x,3.458,0),.18,.020,GOLD)
   disc(Vector3(x,3.561,0),.064,.024,BRONZE)
-  disc(Vector3(x,3.785,0),.076,.042,BRONZE)
+  # Join each existing pendant stem (top at 3.894) to its ceiling rose.
+  disc(Vector3(x,3.917,0),.023,.107,BRONZE)
+  disc(Vector3(x,3.948,0),.079,.029,BRONZE)
+  disc(Vector3(x,3.926,0),.057,.017,GOLD)
+  diffuser(x)
  for p in [Vector2(-2.127,-.702),Vector2(.812,-.702),Vector2(4.157,-.644)]:
   disc(Vector3(p.x,2.835,p.y),.132,.014,LIGHT)
   disc(Vector3(p.x,2.974,p.y),.073,.012,GOLD)
   disc(Vector3(p.x,2.731,p.y),.092,.024,GOLD)
+
+# A spun opal bowl seats inside the existing brass pendant. Share the
+# lower pole and omit the concealed upper hemisphere.
+func diffuser(x):
+ var shell:SurfaceTool=builders[TRIM]
+ var start=counts[TRIM]
+ var origin=Vector3(x,3.416,0.)
+ shell.set_color(LIGHT)
+ shell.set_normal(Vector3.DOWN)
+ shell.add_vertex(origin+Vector3.DOWN*.069)
+ for row in range(1,6):
+  var a=row*PI*.1
+  for k in 18:
+   var r=Vector3(cos(k*TAU/18.),0.,sin(k*TAU/18.))
+   shell.set_normal((r*sin(a)*.069+Vector3.DOWN*cos(a)*.136).normalized())
+   shell.add_vertex(origin+r*sin(a)*.136+Vector3.DOWN*cos(a)*.069)
+  var base=start+1+(row-1)*18
+  for k in 18:
+   var p=base+k
+   var q=base+(k+1)%18
+   if row==1:
+    for j in [start,q,p]:shell.add_index(j)
+   else:
+    for j in [p-18,q,p,p-18,q-18,q]:shell.add_index(j)
+ counts[TRIM]+=91
 
 func snow_lip(width,y,z,height):
  var steps=ceili(width/.094)

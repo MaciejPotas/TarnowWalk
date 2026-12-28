@@ -27,7 +27,9 @@ void fragment(){
     float face=abs(dot(N,view_dir));
     float wet=mist(vec2(pane.x+pane.z,pane.y)*vec2(17.,8.));
     float frost=mist(vec2(pane.x+pane.z,pane.y)*vec2(69.,37.));
-    float edges=1.-smoothstep(.0,.118+.057*wet,min(pane.y-2.68,3.69-pane.y));
+    float bottom=pane.y-2.68;
+    float edges=1.-smoothstep(.0,.089+.076*wet,min(bottom,3.69-pane.y));
+    float condensation=edges*(.39+.61*frost)+.18*(wet-.5);
     float grazing=pow(max(0.,1.-face),3.);
     vec3 R=reflect(view_dir,N);
     // Intersect the two measured street fronts in carriage coordinates.
@@ -39,7 +41,7 @@ void fragment(){
     float denominator=bounced.z-slope*bounced.x;
     float dist=(wall-pane.z+slope*pane.x)/(abs(denominator)<.001?.001:denominator);
     vec3 hit=pane+bounced*clamp(dist,0.,65.);
-    vec2 loc=hit.xy+vec2(.124,.087)*(wet-.5);
+    vec2 loc=hit.xy+vec2(.146,.093)*(wet-.5);
     float block=smoothstep(palace?-37.:-26.,palace?-36.:-25.,loc.x)
             *(1.-smoothstep(palace?18.:6.,palace?19.:7.,loc.x))*step(.02,dist);
     float ridge=palace && loc.x>1.43?16.4:13.;
@@ -49,7 +51,7 @@ void fragment(){
     float aperture=(1.-smoothstep(.172,.307,opening.x))*(1.-smoothstep(.205,.346,opening.y));
     float glazing=block*aperture*(1.-sky)*(1.-smoothstep(28.,53.,dist));
     float lit=smoothstep(.57,.84,mist(floor(grid)*3.147));
-    vec3 glass=mix(vec3(.023,.037,.06),vec3(.099,.157,.235),grazing+.32*sky+.09*frost);
+    vec3 glass=mix(vec3(.021,.034,.054),vec3(.117,.187,.274),grazing+.39*sky+.09*frost);
     float radiance=0.;
     if(ray.z*pane.z<0. && abs(ray.z)>.065){
         vec3 table=pane+ray*((-.702-pane.z)/ray.z);
@@ -61,10 +63,18 @@ void fragment(){
                 +halo(table,vec2(4.157,2.88),5.8);
     }
     ALBEDO=OUTPUT_IS_SRGB?pow(glass,vec3(.69)):glass;
-    ROUGHNESS=.083+.134*edges+.036*frost;
+    ROUGHNESS=.094+.205*condensation+.032*frost;
     SPECULAR=.62;
     EMISSION=glass*(.24+.52*sky)+evening*vec3(1.,.45,.113)*(.038+1.19*radiance);
-    EMISSION+=glazing*lit*evening*vec3(.355,.179,.063);
-    EMISSION+=block*(1.-sky)*(1.-aperture)*vec3(.045,.054,.072);
-    ALPHA=clamp(.199+.164*edges+.399*grazing+.064*evening+.034*wet+.08*glazing,.18,.70);
+    float transom=smoothstep(.011,.038,opening.x)*smoothstep(.012,.034,abs(opening.y-.093));
+    EMISSION+=glazing*lit*evening*vec3(.492,.274,.114)*(.58+.42*transom);
+    EMISSION+=block*(1.-sky)*(1.-aperture)*vec3(.058,.071,.098);
+    // Narrow highlights follow the reflected ray through the entire turn,
+    // including the angled corner windows. Only the street-facing sheet
+    // carries the exterior lamp reflection.
+    vec3 to_lamp=vec3(23.95,4.384,-7.5)-world_pos;
+    float glint=max(0.,dot(R,normalize(to_lamp)));
+    float beam=.76*pow(glint,223.)+.16*pow(glint,31.);
+    EMISSION+=vec3(1.,.616,.281)*evening*beam*(FRONT_FACING?1.:0.);
+    ALPHA=clamp(.19+.181*condensation+.508*grazing+.063*evening+.034*wet+.093*glazing,.18,.73);
 }
