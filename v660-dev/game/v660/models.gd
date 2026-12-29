@@ -33,6 +33,8 @@ const BEAM = 4
 const STOP = 5
 const POWDER = 6
 const WINDSCREEN = 7
+const DIAL_INK = 8
+const DIAL_RED = 9
 const DARK_GLASS = Color(.174,.244,.287,.42)
 static var library = {}
 static var materials = {}
@@ -87,6 +89,14 @@ void fragment() {
  var m=StandardMaterial3D.new()
  m.vertex_color_use_as_albedo=true
  m.vertex_color_is_srgb=true
+ # Keep the dial scale readable in shadow without using brake-light intensity.
+ if kind in [DIAL_INK,DIAL_RED]:
+  m.roughness=.68
+  m.emission_enabled=true
+  m.emission=Color(.86,.95,1.) if kind==DIAL_INK else Color(1.,.07,.03)
+  m.emission_energy_multiplier=.24 if kind==DIAL_INK else .42
+  materials[kind]=m
+  return m
  m.roughness=[.242,.727,.252,.093,.162,.178,.887][kind]
  m.metallic=[.43,.017,.84,.21,.23,.23,0.][kind]
  if kind==PAINT:
@@ -850,9 +860,9 @@ func faces():
  group="brake"
  box(Vector3(0.,h-.071,l-.022 if idx==7 else roof_b+.029),Vector3(.42,.025,.031),RED,STOP)
 
-func instrument_num(o:Vector3,value:int,scale_m:float):
+func instrument_num(o:Vector3,value:int,scale_m:float,ink:int=METAL):
  var digits=str(value)
- var display=layer(METAL)
+ var display=layer(ink)
  for i in digits.length():
   var bits=DIGITS[int(digits[i])]
   for y in 5:
@@ -918,9 +928,9 @@ func cabin_detail():
    var theta=PI*(1.249-mark*1.492/28.)
    var v=Vector3(cos(theta),sin(theta),0.)
    var pos=diag+Vector3.BACK*.045
-   tube(pos+v*.061,pos+v*(.049 if mark%4==0 else .056),.00164,CHROME if mark<25 else RED,METAL,5)
+   tube(pos+v*.061,pos+v*(.049 if mark%4==0 else .056),.00164,CHROME if mark<25 else RED,DIAL_INK if mark<25 else DIAL_RED,5)
    if mark%4==0:
-    instrument_num(pos+v*.039,int(mark*(5. if s<0. else .25)),.00225)
+    instrument_num(pos+v*.039,int(mark*(5. if s<0. else .25)),.00225,DIAL_INK)
   group="speed" if s<0. else "rpm"
   tube(Vector3.ZERO,Vector3(.058,0.,0.),.00271,RED,STOP,9)
   group="interior"

@@ -1,12 +1,10 @@
 # Tarnów Walk 3D 6.6.0-dev
 
-## W660C02+wheel01 - źródła z 29.12.2026
+## W660C04 - Windows x64 - 29.12.2026
 
-Zmieniono kamerę testową przedniego koła. `restore660.py` sprawdza tę zmianę względem ostatniego eksportu. Plik `manifest660.json` nadal opisuje wyłącznie W660C02. Nowego PCK i wyników Windows jeszcze nie ma. [Test kadrowania](qa/wheel01.md).
+W660C03 zawiera poprawkę kamery koła z 9a57ef4. W660C04 dodaje podświetlenie podziałek i cyfr zegarów. Obie paczki sprawdzono oddzielnie w Godot 4.8 na Linuksie bez obrazu. Uruchomienie EXE i odbiór graficzny na Windows pozostają otwarte. [Wyniki i instrukcja testów](qa/W660C04.md).
 
-## W660C02 - 29.12.2026
-
-W tym katalogu obowiązuje [manifest660.json](manifest660.json). Po pobraniu repozytorium wykonaj z katalogu v660-dev polecenie `python game/restore660.py`. Przywraca teren i sprawdza aktualny zestaw plików. Starsze pliki restore.py i manifest.json w katalogu nadrzędnym dotyczą wydania 010e11b i zgłoszą różnice w aktualnych źródłach. [Wyniki i zakres testów](qa/W660C02.md).
+W tym katalogu obowiązuje [manifest660.json](manifest660.json). Po pobraniu repozytorium wykonaj z katalogu v660-dev polecenie `python game/restore660.py`. Przywraca teren i sprawdza aktualny zestaw plików. Starsze pliki restore.py i manifest.json w katalogu nadrzędnym dotyczą wydania 010e11b i zgłoszą różnice w aktualnych źródłach. [Archiwalne wyniki W660C02](qa/W660C02.md).
 
 Nakładka źródłowa na oryginalny eksport Godot 4.7.2 dla Windows x64. Projekt w toku, bez odbioru końcowego. Nie wymaga instalacji edytora. Uruchamiaj polecenia z katalogu nadrzędnego zawierającego game, base oraz qa. Wymagany Python 3.11 lub nowszy.
 

@@ -1,10 +1,10 @@
 {
-  "revision": "W660C02",
+  "revision": "W660C04",
   "campaign": null,
   "files": {
     "CREDITS.txt": "43a82c3b87d0ea6c190b8bd4de8adeb21f471cf0b66154cb300ffa8b9d9ec8ae",
     "TarnowWalk.exe": "d34d36f3be1a6c49c56525ae86469b92e4f417ddf0b43cf00dd80c385c4b0562",
-    "TarnowWalk.pck": "3264ba043a8759898a855064f9637d97a5ae8dcbc4b62acc483b315cab3f3438",
+    "TarnowWalk.pck": "660b91e62cd11d616a475859aada01299616409d0860bef5da5e7a4fc42dbc86",
     "licenses/41-fidelity.json": "ac4da4b747a4337efc4c700b98dc5e963a665cc17850f754c4bc29e32db7463d",
     "licenses/50-evidence.json": "cf4a63fc4a6659d8b23d6e113b5d048a340458fba2451c3683d5a3d7b53a8fac",
     "licenses/52-surfaces.json": "791597f225fa0c92226af47c658213cbc5cffed53eeaad063189eb56e157ada8",
@@ -21,7 +21,7 @@
     "licenses/W6-52.json": "2577512c699433ee732fadf62a1116bc1813d5cb0dba3c2d3cced9b62b5130a3",
     "licenses/Walowa.txt": "403e2909bca3e755c6a5e6630063dd06deb0dbb91800e8d78de5481b9c232a92"
   },
-  "archive": "6cc253b76e1718322c1cab7b608eef292896cba247cf299737dafb67a768a69f",
+  "archive": "6bf44782074d3aed466ead813cc5dc0b0649a23d5a8828bda883b1bdb8669d91",
   "source": {
     "k63/arch.gd": "e2b160e6071025f7a2d4372d7c4a0e180c832862d0951aa299b88aebfd62c059",
     "k63/backdrop.gd": "dc403128bdc36119cae94f66cf69b0ff4410632f8edc66ac39061aebcbea8ba4",
@@ -96,7 +96,7 @@
     "v660/facets.json": "2733d7cb5474bbc35031f80be3151965477f53557475468f77798114b05eaf04",
     "v660/fieldstone.gdshader": "15e4f8f8f8ef6e7223aff4be2b7cb8034a02ddae9c0cb2ae3e3c1dcd3b49cc6a",
     "v660/fixtures.gd": "6c002dfe89fcd267a9de99b6d6817533abb412ab46c6818b3b98302dfb8a72b1",
-    "v660/fleet_views.gd": "2ed8832ac2ce8cab47342f39716931b31e4ee2a8c691877332ee7a57a6764995",
+    "v660/fleet_views.gd": "04ca5749e0a120a92b9ea488331475c50a9479bc8e7918e0c64928c24138b0ef",
     "v660/foundations.json": "4cc37d4f76d3edb2207807693915a85b9a5c2fcfd22dc95d2e9e7ace242ff618",
     "v660/frontages.json": "485fe9075ed1b9bcf2cddc9a82793362b41021030e076d238723dd2aca37954b",
     "v660/gold.gd": "83ae83837961086861e819b1f7e329b6b70d82b2161d4a595a01e89e259ee8f1",
@@ -113,7 +113,7 @@
     "v660/lime.gdshader": "1878a8fbaeaaee291e72f5dfe5efb2a6700daf7f02f1c6a8078d41eb317dd974",
     "v660/masonry.gdshader": "2eb4143f6b6c84f728f524e6f596bcf0f0e32ce504b758c38a646dd1b3099cca",
     "v660/mobility.gd": "bbec8e720c149a8b35c76648f25fc10bd3e709b3a1bab74e71c89c6ec431d22c",
-    "v660/models.gd": "b5574f01082fb1f6aabb89e76edbc46e30678f605a8b9b3c661944598641504a",
+    "v660/models.gd": "d566483216613b1a20e749b8a33b76d6afeb9f5b231390ca21ee68f3673b0d9f",
     "v660/motion_academy.gd": "d225e15d9f3e616311d86bea474c1e5e01c4902febd28eb2eed10921ed970e72",
     "v660/motion_ashlar.gdshader": "679fbcf5d7c102c35642bf83df44f634a65bf49fcb95e09a2f2a5ea1893bfbef",
     "v660/motion_backing.gd": "bab28f479ab245b4283656ea417f4b0085237ffe97bbaaa367e4d56962b8a11b",
@@ -176,52 +176,5 @@
     "v660/west.gd": "59ccca84bdc41e42f3de76e1ee365b2da3a32d6d6d1d51ec8355261cc3dd52ac",
     "v660/west_fill.json": "ee2e8781c42c2b99ee3d384623e4e18026754b856e036a486e4c6d597276b35f",
     "v660/yards.gd": "eb57b2ff65ba566766be94da7e82c11f5a70d0bf57d8b0b0fcb56e986a170373"
-  },
-  "checks": {
-    "exit": true,
-    "startup": true,
-    "telemetry": true,
-    "fullscreen": true,
-    "renderer": true,
-    "all_starts": true,
-    "controls": true
-  },
-  "cadence": [
-    {
-      "id": "car_30",
-      "limit": 30,
-      "measured_fps": 29.9846079012773,
-      "distance": 1.6990538455866
-    },
-    {
-      "id": "board_30",
-      "limit": 30,
-      "measured_fps": 30.0012750541898,
-      "distance": 1.36344061128329
-    },
-    {
-      "id": "car_60",
-      "limit": 60,
-      "measured_fps": 56.5808052946321,
-      "distance": 1.6990538455866
-    },
-    {
-      "id": "board_60",
-      "limit": 60,
-      "measured_fps": 56.2391553540503,
-      "distance": 1.36344061128329
-    },
-    {
-      "id": "car_120",
-      "limit": 120,
-      "measured_fps": 56.7803219444254,
-      "distance": 1.6990538455866
-    },
-    {
-      "id": "board_120",
-      "limit": 120,
-      "measured_fps": 55.8506935905911,
-      "distance": 1.36344061128329
-    }
-  ]
+  }
 }
