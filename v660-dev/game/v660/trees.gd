@@ -742,6 +742,7 @@ func settle(d):
  print("TW_GROVES stems=",block.get_child_count()," crowns=",crown_count)
  retaining(d,lifeline)
  north_trees(d,templates,lifeline)
+ courtyard_trees(d,templates,lifeline)
  load("res://v660/edgeview.gd").new().unfold(d)
 
 # Follow the exact diagonal and vertex elevations used by district.terrain.
@@ -1257,3 +1258,19 @@ func seat_planter(item:MeshInstance3D):
  rebuilt.surface_set_material(0,item.mesh.surface_get_material(0))
  item.mesh=rebuilt
  print("TW_K20_SEATED ",faces)
+
+func courtyard_trees(d,templates,ring):
+ # No. 9 Waryńskiego. The lawn between the two stair wings has
+ # one mature tree and two younger specimens. Use the seasonal canopy.
+ for rec in [[431.18,-256.106,2.186],[441.219,-252.256,1.217],[424.89,-258.786,1.071]]:
+  var foot=rooted(d,Vector3(rec[0],0.,rec[1]))
+  var basis=Basis(Vector3.UP,rec[1]).scaled(Vector3.ONE*rec[2])
+  for part in ["Trunk","Twigs","Canopy"]:
+   var tree=MeshInstance3D.new()
+   tree.mesh=templates[0][part]
+   tree.name="Warynskiego_"+str(int(rec[0]))+"_"+part
+   tree.transform=Transform3D(basis,foot-Vector3.UP*.28)
+   if part=="Canopy":seasonal_canopy.add_child(tree)
+   else:ring.add_child(tree)
+   tree.visibility_range_end=181.
+  d.barrier(foot+Vector3.UP*1.637,Vector3(.387*rec[2],3.682,.387*rec[2]))

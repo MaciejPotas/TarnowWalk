@@ -22,7 +22,8 @@ func shot(id:String):
  for i in 3:await t.process_frame
  await RenderingServer.frame_post_draw
  var img=get_viewport().get_texture().get_image()
- if img.save_jpg(dir+"/"+id+".jpg",.94)!=OK:bad+=1
+ # This controls QA storage only. Keep the unscaled full-screen image and rendering profile.
+ if img.save_jpg(dir+"/"+id+".jpg",.89)!=OK:bad+=1
  record(id)
  log.flush()
 func check(id,ok):

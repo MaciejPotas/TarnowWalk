@@ -84,7 +84,7 @@ func install(parent:Node3D):
  for group in meshes:
   var part=MeshInstance3D.new()
   part.mesh=meshes[group]
-  if group in ["Podium","Service","Context"]:
+  if group in ["Podium","Service","Context","Survey_E191"]:
    for index in part.mesh.get_surface_count():
     if part.mesh.surface_get_material(index)==Geometry._material(1):
      var aged=ShaderMaterial.new()
@@ -365,8 +365,8 @@ func sides():
   for j in 4:
    var p=Vector3(x,.171+j*.171,-59.851+j*1.035)
    rod(p,p+Vector3.UP*1.049,.045,GLINT,2)
- block(0.,-.178,-56.92,53.42,.372,36.847,Color(.343,.337,.33))
- solid(Vector3(0.,-.178,-56.92),Vector3(53.42,.372,36.847))
+ block(0.,-.178,-54.78,53.42,.372,32.567,Color(.343,.337,.33))
+ solid(Vector3(0.,-.178,-54.78),Vector3(53.42,.372,32.567))
  # Keep the eastern service gate open for OSM footway 1036649386.
  for x in [-21.,-15.,-9.,-3.,3.,9.]:
   block(x,1.443,-70.812,6.014,2.941,.398,GLINT)
@@ -591,44 +591,103 @@ func neighbor(a:Vector2,b:Vector2,storeys:int,bays:int,tint:Color,balconies:bool
  var width=delta.length()
  var base=(a+b)*.5
  matrix=Transform3D(Basis(Vector3.UP,-delta.angle()),Vector3(base.x,0.,base.y))
- var height=storeys*2.916+.182
+ var height=storeys*3.431+.182
  block(0.,height*.5-.24,.055,width,height+.48,.163,tint)
- var blocker=StaticBody3D.new()
- root.add_child(blocker)
- blocker.transform=matrix
- var wall=CollisionShape3D.new()
- var shape=BoxShape3D.new()
- shape.size=Vector3(width,height+.48,.235)
- wall.shape=shape
- wall.position=Vector3(0.,height*.5-.24,.055)
- blocker.add_child(wall)
- block(0.,.528,.163,width,1.146,.177,tint.darkened(.211))
+ # The full registered E191 mesh owns the collisions, including both long walls.
+ # Door side from Powstańców Warszawy 6. The courtyard retains balconies.
+ var yellow=Color("e9be55")
+ var lead=Color("857b74")
+ block(0.,1.911,.149,width,3.349,.106,yellow)
+ block(0.,-.102,.163,width,1.327,.177,lead)
+ for s in SIDES:rod(Vector3(s*(width*.5-.219),-.621,.353),Vector3(s*(width*.5-.219),height,.353),.071,RUSSET,2)
  block(0.,height,.178,width+.164,.166,.423,GLINT,2)
  for level in storeys:
-  var y=1.589+level*2.916
+  var y=1.946+level*3.431
   for j in bays:
    var x=width*((j+.5)/bays-.5)
    var open=balconies and j%4 in [1,2] and level>0
    var size=1.914 if open else 1.53
    var lit=rng.randf()<.276
-   block(x,y,.179,size+.12,1.847,.127,FRAME)
-   block(x,y,.23,size,1.763,.085,Color(.997,.711,.44) if lit else GLINT.darkened(.341*rng.randf()),0)
-   block(x,y,.285,.059,1.784,.053,SIGN)
-   block(x,y-.931,.313,size+.211,.086,.311,SIGN)
-   if lit:block(x,y+.701,.291,size*.761,.034,.027,WHITE,4)
+   if not balconies and j in [3,8] and level>0:
+    for side in SIDES:
+     var sy=y-.478+side*.857
+     block(x,sy,.207,1.788,.983,.226,lead)
+     block(x,sy,.321,1.605,.844,.104,SIGN)
+     block(x,sy,.392,1.481,.752,.073,GLINT,2)
+     block(x,sy,.442,.057,.78,.073,SIGN)
+     block(x,sy-.449,.441,1.851,.087,.262,BRONZE)
+    continue
+   if level==0 and j not in [3,8]:
+    for s in SIDES:
+     block(x+s*.398,.003,.302,.517,.498,.097,FRAME)
+     block(x+s*.398,.003,.362,.424,.402,.043,GLINT,2)
+   if not balconies and j in [1,2,4,7,9,11]:
+    size=2.054
+    block(x,y,.193,size+.514,2.214,.149,CREAM if level==0 else yellow)
+   block(x,y,.252,size+.12,1.847,.13,FRAME)
+   block(x,y,.315,size,1.763,.085,Color(.997,.711,.44) if lit else GLINT.darkened(.341*rng.randf()),0)
+   if size>2.:
+    for s in SIDES:block(x+s*size/6.,y,.381,.06,1.788,.062,SIGN)
+   else:block(x,y,.381,.059,1.784,.053,SIGN)
+   if level!=0 or j not in [3,8]:block(x,y-.931,.313,size+.211,.086,.311,SIGN)
+   if lit:block(x,y+.701,.37,size*.761,.034,.027,WHITE,4)
+   if m.group=="Survey_E191":
+    # Recessed reveals, narrow vents and concrete balcony end returns.
+    for s in SIDES:
+     block(x+s*(size*.5+.057),y,.292,.107,1.862,.211,tint.lightened(.086))
+    if balconies:block(x,y+.543,.387,size,.047,.061,FRAME)
+    block(x,y+.972,.262,size+.349,.127,.317,tint.lightened(.118))
+    if open:
+     for k in 16:
+      block(x+(k-7.5)*.164,y-.581,1.301,.029,.882,.042,tint.darkened(.29))
+     block(x,y-.106,1.326,2.822,.059,.089,GLINT,2)
+     block(x,y-1.153,1.236,2.779,.127,.201,tint.darkened(.35))
+    elif level==0 and j in [3,8]:
+     # Survey has the apartment plinth above the pavement at the store.
+     var world_pos=root.transform*matrix*Vector3(x,0.,1.363)
+     var street=root.get_parent().height(world_pos.x,world_pos.z)-root.position.y
+     var steps=maxi(1,ceili(-street/.138))
+     var rise=-street/steps
+     var reach=steps*.31+.268
+     for k in steps:
+      var tread=.478+(steps-1-k)*.31
+      var top=street+rise*(k+1)
+      var slab=top-street+.183
+      block(x,top-slab*.5,tread+.154,1.896,slab,.322,Color("696662"))
+      block(x,top-.026,tread+.148,1.932,.057,.379,Color("b8b2a7"))
+      for s in SIDES:
+       block(x+s*.963,top+.036,tread+.158,.106,.161,.327,FRAME)
+       block(x+s*.963,top+.126,tread+.158,.114,.027,.328,SNOW,6)
+     block(x,-.119,.343,1.926,.237,.278,FRAME)
+     var pitch=atan2(-street,reach)
+     var slope=Basis(Vector3.RIGHT,pitch)
+     solid(matrix*(Vector3(x,street*.5,.442+reach*.5)-slope.y*.087),Vector3(2.013,.177,reach/cos(pitch)),matrix.basis*slope)
+     block(x,1.267,.373,1.454,2.537,.152,FRAME)
+     for s in SIDES:
+      block(x+s*.311,.265,.471,.569,.416,.055,GLINT,2)
+      block(x+s*.311,.109,.503,.539,.106,.032,WHITE,2)
+     block(x,1.45,.463,1.198,1.902,.074,GLINT,2)
+     block(x,1.516,.514,.054,1.897,.038,SIGN)
+     block(x+.453,1.331,.556,.036,.499,.077,WHITE,2)
+     block(x,2.747,.802,2.077,.141,1.659,GLINT,2)
+     block(x,2.823,.802,2.101,.061,1.661,SNOW,6)
+     for s in SIDES:block(x+.896*s,2.509,.717,.049,.043,1.121,GLINT,2,Basis(Vector3.RIGHT,-.32))
+     block(x,2.653,1.39,.687,.047,.119,WHITE,4)
    if open:
     block(x,y-1.144,.618,2.712,.171,1.221,CREAM)
     block(x,y-.591,1.227,2.716,.969,.119,tint.darkened(.201))
     block(x,y-.082,1.227,2.741,.054,.139,SNOW,6)
     for s in SIDES:block(x+1.291*s,y-.594,.618,.061,1.057,1.127,GLINT,2)
-  if level>0:block(0.,y-1.447,.214,width,.113,.154,tint.darkened(.129))
+  if level==1:block(0.,y-1.762,.214,width,.113,.154,tint.darkened(.129))
  matrix=Transform3D.IDENTITY
 
 func service_context():
  # DB2A, DE02 and E190 have walls and openings on the registered
  # footprints via courtyards.gd. Retain the two missing E191 elevations.
- neighbor(Vector2(5.94,-125.75),Vector2(5.24,-82.92),5,13,Color(.692,.744,.683),true)
- neighbor(Vector2(15.2,-82.9),Vector2(15.98,-125.04),5,13,Color(.692,.744,.683),true)
+ m.group="Survey_E191"
+ neighbor(Vector2(5.94,-125.75),Vector2(5.24,-82.92),5,13,Color("ece1c7"),true)
+ neighbor(Vector2(15.2,-82.9),Vector2(15.98,-125.04),5,13,Color("ece1c7"),false)
+ m.group="Context"
  # The surveyed DBDF / D8E7 yard follows native ground along way 926328141.
  block(-19.525,-.314,-9.434,9.279,.742,23.572,Color(.361,.352,.334))
  solid(Vector3(-19.525,-.314,-9.434),Vector3(9.279,.742,23.572))

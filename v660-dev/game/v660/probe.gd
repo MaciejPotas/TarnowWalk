@@ -97,6 +97,7 @@ func run(env):
     if faces.size():walls.store_line(JSON.stringify([key,code,faces]))
   walls.close()
  if "--inspect" in OS.get_cmdline_user_args():
+  if "--expanded" in OS.get_cmdline_user_args():await check_hotel()
   world.get_node("Interface").choose_start(false)
   for i in 12:await tree.physics_frame
   preload("res://v660/inspect.gd").run(env,OS.get_executable_path().get_base_dir())
@@ -152,3 +153,53 @@ func run(env):
   await RenderingServer.frame_post_draw
   get_viewport().get_texture().get_image().save_png(path+"/spawn.png")
  tree.quit()
+
+func check_hotel():
+ # Replay five paths in both directions using the actual player shape and floor settings.
+ var actors=[]
+ var approach=Vector3(.06177,0.,.31194).normalized()
+ var x0=Vector3(-726.7158,-13.252,303.22)
+ var x1=Vector3(-720.6143,-13.252,302.0117)
+ var starts=[]
+ var results=[]
+ for k in 5:
+  var actor=CharacterBody3D.new()
+  actor.collision_layer=0
+  actor.collision_mask=a.walker.collision_mask
+  actor.floor_snap_length=a.walker.floor_snap_length
+  actor.floor_max_angle=a.walker.floor_max_angle
+  var foot=0.
+  for original in a.walker.get_children():
+   if not original is CollisionShape3D or original.disabled:continue
+   var part=CollisionShape3D.new()
+   part.shape=original.shape
+   part.transform=original.transform
+   actor.add_child(part)
+   var extent=part.transform*part.shape.get_debug_mesh().get_aabb()
+   foot=minf(foot,extent.position.y)
+  if actor.get_child_count()==0:
+   push_error("Hotel traversal requires the actual player collision shape")
+   return
+  add_child(actor)
+  var start=x0.lerp(x1,.116+k*.192)-approach*.878
+  actor.global_position=start+Vector3.UP*(.023-foot)
+  actors.append(actor)
+  starts.append(start)
+  results.append({"high":-20.,"climb":0.,"end_m":0.,"air":0,"foot":foot})
+ for tick in 260:
+  await get_tree().physics_frame
+  for k in actors.size():
+   var actor=actors[k]
+   var rec=results[k]
+   var distance=(actor.global_position-starts[k]).dot(approach)
+   var direction=clampf((3.533 if tick<150 else 0.)-distance,-.043,.043)
+   actor.velocity=approach*direction*60.-Vector3.UP*1.391
+   actor.move_and_slide()
+   var top=actor.global_position.y+rec.foot
+   rec.high=maxf(rec.high,top)
+   rec.climb=maxf(rec.climb,distance)
+   if tick>3 and not actor.is_on_floor():rec.air+=1
+   rec.end_m=distance
+   rec.end_y=top
+ for actor in actors:actor.queue_free()
+ print("TW660 hotel traversal ",JSON.stringify(results))

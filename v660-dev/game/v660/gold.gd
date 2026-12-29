@@ -116,7 +116,13 @@ func pizzeria(count,facade):
   var w=1.462 if not blank else 1.109
   for level in 2:
    var y=6.565+level*4.211
-   sash(x,y,w,2.774,false)
+   var paired=facade==0 and i in [0,count-1]
+   if paired:
+    for s in S:sash(x+s*.581,y,1.027,2.774,false)
+    box(x,y,.228,.141,2.932,.161,WHITE)
+    w=2.215
+   else:
+    sash(x,y,w,2.774,false)
    box(x,y-1.566,.141,w+.374,.086,.388,CUT)
    for sign0 in S:
     var post=x+sign0*(w*.5+.188)
@@ -154,6 +160,12 @@ func pizzeria(count,facade):
    box(L-1.639,4.592,.257,2.738,.493,.228,Color("982f22"))
    plaque(L-1.639,4.592,.382,"ŻAK",.251,CASING)
    canopy(half,L-.617,3.414,2.631)
+   for i in 4:
+    var lamp=(i+.5)*L/4.
+    box(lamp,2.991,1.302,.481,.073,.161,GRAPHITE,2)
+    d.box(pt(lamp,2.948,1.302),Vector3(.428,.048,.128),d.lit,f.basis.get_euler().y)
+    display_light(lamp,2.844,1.302,3.22,.912)
+   display_light(half-1.42,4.306,.962,4.64,.742)
    downpipe(.127,14.814)
  else:
   box(half,3.918,.237,3.598,.547,.325,Color("8b3025"))
@@ -231,7 +243,7 @@ func offices(count,facet):
   return
  var width=L/count
  var upper=count
- var prows=3 if facet==0 else (2 if facet==5 else 1)
+ var prows=4 if facet==0 else (2 if facet==5 else 1)
  for i in range(prows+1):
   var x=clampf(i*L/prows,.174,L-.174)
   stucco_post(x,facet)

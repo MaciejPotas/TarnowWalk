@@ -325,6 +325,13 @@ func number24():
    var x=(j+.5)*width/bays
    if i==1:
     box(x,1.336,.281,1.374,2.733,.251,walnut)
+    for s in [-1,1]:
+     box(x+s*.311,.881,.418,.542,1.522,.074,soot)
+     for y in [.493,1.236]:
+      box(x+s*.311,y,.461,.454,.664,.068,walnut)
+      box(x+s*.311,y,.513,.333,.554,.044,soot)
+     box(x+s*.101,1.177,.594,.043,.359,.081,metal)
+    box(x,.024,.386,1.695,.118,.673,stone)
     box(x,2.132,.418,1.061,.723,.062,d.glass)
     for k in 6:box(x+(k-2.5)*.177,2.129,.462,.035,.747,.032,zinc)
     box(x,3.319,.268,.673,.572,.164,soot)
@@ -448,59 +455,62 @@ func gate23():
    box(cx-.339,1.082,.538,.066,.081,.027,cream)
   box(cx,1.507,.528,1.097,2.23,.01,clear_glass)
 
+ # Three storeys on the survey frontage above the surviving grille.
+ for h in [3.528,3.911,8.483,12.884,13.139]:
+  band(h,.186,.143,cream,.382)
+ for j in 5:
+  var u=width*(j+.5)/5.
+  if j not in [0,1,2]:retail(u,2.489,.154,j==4,3)
+  for level in 2:
+   var y=5.998+level*4.426
+   var is_bay=j==2
+   window(u,y-(.299 if is_bay else 0.),.211,1.602,3.529 if is_bay else 2.682,walnut,(j+level)%4==2)
+   for side in [-1,1]:
+    box(u+side*.977,y,.319,.164,3.171,.173,cream)
+    box(u+side*.959,y+1.636,.321,.278,.288,.283,white)
+   if is_bay:
+    d.balcony(pos(u,y-1.998,.218),basis.x,basis.z,yaw,2.88)
+    for side in [-1,1]:
+     box(u+side*1.142,y-2.207,.697,.171,.312,1.081,stone)
+    for k in 10:arc(u+(k-4.5)*.291,y-1.516,1.322,.135,.316,.018,.024,iron,.0,TAU,12)
+   else:cartouche(u,y+1.932,.356,.911)
+ for k in 39:box((k+.5)*width/39.,12.717,.253,.164,.191,.231,white)
+ for j in 4:
+  for side in [-1,1]:
+   arc(x+.302*side,2.778+.071*j,.491,.311,.117,.023,.042,iron,.0,PI,14)
+
 func hungarian_square():
  # The corner seen behind the square is a single low, stepped street wing.
  # Surveyed eave is 10.5 m, ridge ranges from 11.48 m to 13.13 m in world space.
  datum=1.18
  front(Vector2(359.27,-217.91),Vector2(395.68,-200.38))
- var mint=d.material("aeb6a1",.889)
- var ivory=d.material("efdbb1",.881)
- var plinth=d.material("574d48",.82)
- var stain=d.material("844129",.514)
- band(1.724,.112,5.206,mint,.164)
+ var stain=walnut
+ var ivory=d.material("e4bf94",.881)
+ var plinth=d.material("7a7169",.82)
+ band(1.724,.112,5.206,white,.164)
  band(6.854,.123,5.106,ivory,.176)
- band(.019,.206,1.176,plinth,.134)
- for i in 7:band(.693+.515*i,.197,.025,ash,.067)
- for y in [4.119,4.264,8.845,9.112,9.285]:
-  band(y,.233,.125,white,.289)
+ band(.457,.206,1.668,plinth,.134)
+ for y in [4.119,4.264,8.845,9.112,9.285]:band(y,.233,.125,white,.289)
  band(9.419,.305,.154,soot,.236)
- var spacing=width/13.
- for i in 13:
+ var spacing=width/8.
+ for i in 8:
   var x=spacing*(i+.5)
-  for level in 2:
-   var y=6.565 if level else 2.28
-   var pt=pos(x,0.,.547)
-   var grade=d.height(pt.x,pt.z)-datum
-   var entry=level==0 and i in [2,6,9,12]
-   var w=1.186 if level else (1.66 if entry else 1.382)
-   var h=2.632 if level else 2.093
-   if entry:
-    h=3.325-grade
-    y=grade+h*.5
-   var z=.234
-   box(x,y,z,w+.278,h+.236,.163,white)
-   box(x,y,z+.124,w+.05,h+.034,.142,walnut)
-   box(x,y,z+.225,w-.086,h-.116,.065,d.panes[int((i+level)%6==4)])
-   box(x,y+h*.236,z+.279,w,.092,.046,stain)
-   box(x,y,z+.288,.083,h,.05,stain)
-   if entry:
-    box(x,grade+.276,.524,w,.484,.063,stain)
-    box(x,grade+.049,.388,w+.236,.109,.686,stone)
-    box(x+.124,grade+1.238,.57,.033,.441,.061,metal)
-    box(x,3.664,.342,w+.117,.301,.141,soot)
-    for side in [-1,1]:
-     box(x+side*(w*.5+.132),y,.351,.117,h,.161,cream)
-     box(x+side*.4,grade+.316,.569,.536,.29,.041,walnut)
-   else:
-    box(x,y-h*.5-.098,z+.125,w+.339,.122,.412,zinc)
-    if level:
-     for side in [-1,1]:box(x+.381*side,6.239,.509,.024,1.879,.052,walnut)
-     box(x,8.038,.262,w+.345,.124,.198,cream)
-  if i in [0,5,10]:
-   box(x-spacing*.424,4.424,.334,.123,9.831,.154,soot)
-   for j in 5:box(x-spacing*.424,.73+1.81*j,.342,.166,.074,.189,zinc)
-  if i in [1,3,7,9]:
-   d.wall_lamp(pos(x+.828,3.63,.304),basis.x,basis.z,yaw)
+  for side in [-1,1]:
+   var u=x+side*.941
+   box(u,6.389,.268,1.512,2.641,.161,white)
+   box(u,6.389,.384,1.265,2.467,.088,d.panes[int((i+side)==3)])
+   box(u,6.389,.467,.083,2.496,.077,white)
+   box(u,6.962,.467,1.272,.111,.077,white)
+   box(u,4.993,.358,1.743,.151,.449,soot)
+  var entry=i in [1,3,6]
+  var w=2.081 if entry else 3.338
+  retail(x,w,.236,entry,(i+2)%7)
+  box(x,3.586,.319,w+.216,.427,.246,red if i in [2,3] else soot)
+  if i%2==0:
+   d.wall_lamp(pos(x+1.972,3.778,.292),basis.x,basis.z,yaw)
+  if i in [0,4,7]:
+   box(x-spacing*.473,4.424,.334,.123,9.831,.154,soot)
+   for k in 5:box(x-spacing*.473,.73+1.81*k,.342,.166,.074,.189,zinc)
  # Roof tiles, vents and sheet-metal water table. Approximate dormers follow
  # the published square photograph. A small pitch change follows the ridge.
  var terracotta=d.roof_material("994331")
