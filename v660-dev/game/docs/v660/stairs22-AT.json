@@ -1,0 +1,409 @@
+{
+  "pass_stairs22": true,
+  "checks": {
+    "body": true,
+    "levels": true,
+    "rails": true,
+    "closed_door": true,
+    "walk": true,
+    "right_levels": true,
+    "right_closed_door": true,
+    "right_walk": true
+  },
+  "levels": [
+    {
+      "level": 0,
+      "expected_y": 0.849,
+      "tests": 9,
+      "mesh_ok": 9,
+      "collision_ok": 9
+    },
+    {
+      "level": 1,
+      "expected_y": 0.692,
+      "tests": 9,
+      "mesh_ok": 9,
+      "collision_ok": 9
+    },
+    {
+      "level": 2,
+      "expected_y": 0.535,
+      "tests": 9,
+      "mesh_ok": 9,
+      "collision_ok": 9
+    },
+    {
+      "level": 3,
+      "expected_y": 0.378,
+      "tests": 9,
+      "mesh_ok": 9,
+      "collision_ok": 9
+    },
+    {
+      "level": 4,
+      "expected_y": 0.221,
+      "tests": 9,
+      "mesh_ok": 9,
+      "collision_ok": 9
+    },
+    {
+      "level": 5,
+      "expected_y": 0.064,
+      "tests": 9,
+      "mesh_ok": 9,
+      "collision_ok": 9
+    }
+  ],
+  "sweeps_ok": 12,
+  "rail_issues": [],
+  "doors": [
+    {
+      "body": "OldTownEast/MarketContact_22",
+      "nx": 0.0,
+      "ny": 0.0,
+      "nz": 1.0,
+      "x": -0.25,
+      "y": 1.52000045776367,
+      "z": 0.400001525878906
+    },
+    {
+      "body": "OldTownEast/MarketContact_22",
+      "nx": 0.0,
+      "ny": 0.0,
+      "nz": 1.0,
+      "x": 0.0,
+      "y": 1.52000045776367,
+      "z": 0.399993896484375
+    },
+    {
+      "body": "OldTownEast/MarketContact_22",
+      "nx": 0.0,
+      "ny": 0.0,
+      "nz": 1.0,
+      "x": 0.25,
+      "y": 1.52000045776367,
+      "z": 0.400001525878906
+    }
+  ],
+  "attempts": [
+    {
+      "lane": 0.0,
+      "valid_start": true,
+      "controls": true,
+      "straight": true,
+      "stable_landing": true,
+      "arrival_tick": 104,
+      "last": {
+        "contacts": [
+          "OldTownEast/Rynek22Stair0"
+        ],
+        "forward": false,
+        "grounded": true,
+        "jump": false,
+        "lane": 0.0,
+        "tick": 204,
+        "under": {
+          "body": "OldTownEast/Rynek22Stair0",
+          "nx": 0.0,
+          "ny": 1.0,
+          "nz": 0.0,
+          "x": -0.0004425048828125,
+          "y": 0.848999977111816,
+          "z": 0.711502075195313
+        },
+        "x": -0.000457763671875,
+        "y": 0.848078727722168,
+        "z": 0.711509704589844
+      },
+      "nearest_z": 0.711509704589844,
+      "peak_y": 0.854599952697754,
+      "first_rise_m": 0.1351135864257813,
+      "last_contacts": [
+        "OldTownEast/MarketContact_22",
+        "OldTownEast/Rynek22Stair0"
+      ],
+      "sampled_support": [
+        "OldTownEast/Rynek22Stair0",
+        "OldTownEast/Rynek22Stair1",
+        "OldTownEast/Rynek22Stair2",
+        "OldTownEast/Rynek22Stair3",
+        "OldTownEast/Rynek22Stair4",
+        "OldTownEast/Rynek22Stair5"
+      ],
+      "success": true
+    },
+    {
+      "lane": -0.25,
+      "valid_start": true,
+      "controls": true,
+      "straight": true,
+      "stable_landing": true,
+      "arrival_tick": 101,
+      "last": {
+        "contacts": [
+          "OldTownEast/Rynek22Stair0"
+        ],
+        "forward": false,
+        "grounded": true,
+        "jump": false,
+        "lane": -0.25,
+        "tick": 204,
+        "under": {
+          "body": "OldTownEast/Rynek22Stair0",
+          "nx": 0.0,
+          "ny": 1.0,
+          "nz": 0.0,
+          "x": -0.250350952148438,
+          "y": 0.848999977111816,
+          "z": 0.7122802734375
+        },
+        "x": -0.250350952148438,
+        "y": 0.848942756652832,
+        "z": 0.7122802734375
+      },
+      "nearest_z": 0.7122802734375,
+      "peak_y": 0.854708671569824,
+      "first_rise_m": 0.1342099800109863,
+      "last_contacts": [
+        "OldTownEast/Rynek22Stair0"
+      ],
+      "sampled_support": [
+        "OldTownEast/Rynek22Stair0",
+        "OldTownEast/Rynek22Stair1",
+        "OldTownEast/Rynek22Stair2",
+        "OldTownEast/Rynek22Stair3",
+        "OldTownEast/Rynek22Stair4",
+        "OldTownEast/Rynek22Stair5"
+      ],
+      "success": true
+    },
+    {
+      "lane": 0.25,
+      "valid_start": true,
+      "controls": true,
+      "straight": true,
+      "stable_landing": true,
+      "arrival_tick": 104,
+      "last": {
+        "contacts": [
+          "OldTownEast/Rynek22Stair0"
+        ],
+        "forward": false,
+        "grounded": true,
+        "jump": false,
+        "lane": 0.25,
+        "tick": 204,
+        "under": {
+          "body": "OldTownEast/Rynek22Stair0",
+          "nx": 0.0,
+          "ny": 1.0,
+          "nz": 0.0,
+          "x": 0.249618530273438,
+          "y": 0.848999977111816,
+          "z": 0.711784362792969
+        },
+        "x": 0.2496337890625,
+        "y": 0.848947525024414,
+        "z": 0.711784362792969
+      },
+      "nearest_z": 0.711784362792969,
+      "peak_y": 0.854682922363281,
+      "first_rise_m": 0.1360181465148926,
+      "last_contacts": [
+        "OldTownEast/MarketContact_22",
+        "OldTownEast/Rynek22Stair0"
+      ],
+      "sampled_support": [
+        "OldTownEast/Rynek22Stair0",
+        "OldTownEast/Rynek22Stair1",
+        "OldTownEast/Rynek22Stair2",
+        "OldTownEast/Rynek22Stair3",
+        "OldTownEast/Rynek22Stair4",
+        "OldTownEast/Rynek22Stair5"
+      ],
+      "success": true
+    }
+  ],
+  "right": {
+    "checks": {
+      "right_levels": true,
+      "right_closed_door": true,
+      "right_walk": true
+    },
+    "levels": [
+      {
+        "level": 0,
+        "expected_y": 0.184,
+        "body": "OldTownEast/@StaticBody3D@6649",
+        "mesh_ok": 9,
+        "collision_ok": 9,
+        "riser_ok": 3,
+        "success": true
+      },
+      {
+        "level": 1,
+        "expected_y": 0.055,
+        "body": "OldTownEast/@StaticBody3D@6651",
+        "mesh_ok": 9,
+        "collision_ok": 9,
+        "riser_ok": 3,
+        "success": true
+      }
+    ],
+    "doors": [
+      {
+        "body": "OldTownEast/MarketContact_22",
+        "nx": 0.0,
+        "ny": 0.0,
+        "nz": 1.0,
+        "x": 1.52587890625e-05,
+        "y": 1.52000045776367,
+        "z": 0.399993896484375
+      },
+      {
+        "body": "OldTownEast/MarketContact_22",
+        "nx": 0.0,
+        "ny": 0.0,
+        "nz": 1.0,
+        "x": -0.249984741210938,
+        "y": 1.52000045776367,
+        "z": 0.400001525878906
+      },
+      {
+        "body": "OldTownEast/MarketContact_22",
+        "nx": 0.0,
+        "ny": 0.0,
+        "nz": 1.0,
+        "x": 0.250015258789063,
+        "y": 1.52000045776367,
+        "z": 0.400001525878906
+      }
+    ],
+    "attempts": [
+      {
+        "lane": 0.0,
+        "valid_start": true,
+        "controls": true,
+        "straight": true,
+        "stable_landing": true,
+        "arrival_tick": 79,
+        "door_contact": true,
+        "contact_ticks_top_bottom": [
+          66,
+          58
+        ],
+        "nearest_z": 0.711509704589844,
+        "last": {
+          "contacts": [
+            "OldTownEast/@StaticBody3D@6649"
+          ],
+          "forward": false,
+          "grounded": true,
+          "jump": false,
+          "lane": 0.0,
+          "tick": 204,
+          "under": {
+            "body": "OldTownEast/@StaticBody3D@6649",
+            "nx": 0.0,
+            "ny": 1.0,
+            "nz": 0.0,
+            "x": -0.000701904296875,
+            "y": 0.184000015258789,
+            "z": 0.711524963378906
+          },
+          "x": -0.0006866455078125,
+          "y": 0.183250427246094,
+          "z": 0.711509704589844
+        },
+        "last_contacts": [
+          "OldTownEast/@StaticBody3D@6649",
+          "OldTownEast/MarketContact_22"
+        ],
+        "success": true
+      },
+      {
+        "lane": -0.25,
+        "valid_start": true,
+        "controls": true,
+        "straight": true,
+        "stable_landing": true,
+        "arrival_tick": 79,
+        "door_contact": true,
+        "contact_ticks_top_bottom": [
+          66,
+          58
+        ],
+        "nearest_z": 0.711555480957031,
+        "last": {
+          "contacts": [
+            "OldTownEast/@StaticBody3D@6649"
+          ],
+          "forward": false,
+          "grounded": true,
+          "jump": false,
+          "lane": -0.25,
+          "tick": 204,
+          "under": {
+            "body": "OldTownEast/@StaticBody3D@6649",
+            "nx": 0.0,
+            "ny": 1.0,
+            "nz": 0.0,
+            "x": -0.250625610351563,
+            "y": 0.184000015258789,
+            "z": 0.711555480957031
+          },
+          "x": -0.250625610351563,
+          "y": 0.183872222900391,
+          "z": 0.711555480957031
+        },
+        "last_contacts": [
+          "OldTownEast/@StaticBody3D@6649",
+          "OldTownEast/MarketContact_22"
+        ],
+        "success": true
+      },
+      {
+        "lane": 0.25,
+        "valid_start": true,
+        "controls": true,
+        "straight": true,
+        "stable_landing": true,
+        "arrival_tick": 79,
+        "door_contact": true,
+        "contact_ticks_top_bottom": [
+          72,
+          56
+        ],
+        "nearest_z": 0.711746215820313,
+        "last": {
+          "contacts": [
+            "OldTownEast/@StaticBody3D@6649"
+          ],
+          "forward": false,
+          "grounded": true,
+          "jump": false,
+          "lane": 0.25,
+          "tick": 204,
+          "under": {
+            "body": "OldTownEast/@StaticBody3D@6649",
+            "nx": 0.0,
+            "ny": 1.0,
+            "nz": 0.0,
+            "x": 0.24945068359375,
+            "y": 0.184000015258789,
+            "z": 0.711746215820313
+          },
+          "x": 0.24945068359375,
+          "y": 0.183382511138916,
+          "z": 0.711746215820313
+        },
+        "last_contacts": [
+          "OldTownEast/@StaticBody3D@6649",
+          "OldTownEast/MarketContact_22"
+        ],
+        "success": true
+      }
+    ]
+  },
+  "production_pck": "557f6dd77ce946ffd59cd6f572e7d46ff29211822d88c5e9d8b10fdff23d212f"
+}

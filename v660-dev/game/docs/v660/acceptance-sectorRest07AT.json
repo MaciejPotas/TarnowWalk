@@ -1,0 +1,17 @@
+{
+  "pck": "557f6dd77ce946ffd59cd6f572e7d46ff29211822d88c5e9d8b10fdff23d212f",
+  "batch": "sectorRest07AT",
+  "reviews": {
+    "architecture": "0286a9e756b881afc5394b2786716221e1411706f0611a7236f24a9b5572deab",
+    "visual": "9ce0fb753f76621f330dc118992c944483fc122a445455f7c1838db76e56d0e4",
+    "technical": "93bb90561f15f3771ee7de139e7adf4e5aee4d3b902458f973a7bc6ad40b3c86"
+  },
+  "buildings": [
+    {
+      "id": "0EFD",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Kaczkowskiego 6. W pięciu ujęciach potwierdziłem dwa półkoliste balkony na ścięciu, układ pięciu i czterech osi oraz okna w wysokim cokole na spadku. Zgodne z fotografią narożnika, do dopracowania faktura boni."
+    }
+  ]
+}

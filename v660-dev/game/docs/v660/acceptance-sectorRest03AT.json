@@ -1,0 +1,17 @@
+{
+  "pck": "557f6dd77ce946ffd59cd6f572e7d46ff29211822d88c5e9d8b10fdff23d212f",
+  "batch": "sectorRest03AT",
+  "reviews": {
+    "architecture": "3fb0eb4500144d71de2caf4fb4d826a73c3b171a023d5a14aac6745f82bfdf46",
+    "visual": "603d453e2343375816d9fd668966d9eba19031a27150378073badb354a3d6ede",
+    "technical": "4340644c9e8864cf38d8db6ec46e399d09ba57607d821106f7b262c428c4a5d5"
+  },
+  "buildings": [
+    {
+      "id": "11AD",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Urszulańska 27. Cztery osie, balkony z metalową balustradą kolejno nad wejściem na trzech piętrach, boniowany parter, zagłębione okna piwnic z kratami. Przy drzwiach są tablica i numer 27. Pozostaje dopracowanie faktury pionowych podziałów."
+    }
+  ]
+}

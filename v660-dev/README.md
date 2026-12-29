@@ -10,17 +10,28 @@ W katalogu base umieść z WIP64l pliki TarnowWalk.exe, TarnowWalk.pck,
 CREDITS.txt i katalogi licenses oraz music. Wykonaj w v660-dev z Pythonem 3.11 lub nowszym
 
 ```powershell
-python restore.py
+python -B game/restore660.py
 python game/build660.py base run
 Get-FileHash run/TarnowWalk.pck
 ```
 
-Skrypt restore.py odtwarza dane terenu z archiwum XZ i sprawdza każdą sumę SHA-256 źródeł gry.
+Skrypt game/restore660.py odtwarza dane terenu z archiwum XZ i sprawdza każdą sumę SHA-256 źródeł gry.
 Nie nadpisuje istniejącego terenu. Własne poprawki wprowadzaj po pierwszym odtworzeniu.
-Porównaj wynik PCK z polem files w [manifeście](manifest.json).
+Porównaj wynik PCK z polem files w [manifeście](game/manifest660.json).
 Do gry uruchom run/TarnowWalk.exe. [Opis sterowania i testów](game/README.md).
 
-## Wynik testów
+## AT + wheel01
+
+Wariant domyślny łączy poprawki AT ze zmianą kamery testowej z gałęzi winter. Oba warianty przeszły kompilację i weryfikację plików. W celu odtworzenia dokładnego pakietu AT, na którym powstały zdjęcia, wykonaj osobno
+
+```powershell
+python -B game/build660.py base audit-AT --audit-at
+Get-FileHash audit-AT/TarnowWalk.pck
+```
+
+Porównaj wynik z polem audit_at.pck w [manifeście](game/manifest660.json). [Podsumowanie](game/docs/v660/STATUS.md) obejmuje 985 wpisów i 5037 kadrów. 136 wpisów ma pełny odbiór. Ostateczny odbiór gry pozostaje otwarty. Kod z łatki AU3 pozostaje poza grą. Pliki restore.py i manifest.json w tym katalogu dotyczą historycznej rewizji 010e11b.
+
+## Wynik wcześniejszych testów 010e11b
 
 Lokalna rewizja 010e11ba9f576cab1670a52f7380a38c1d7d61a4, Windows x64.
 Wypakowany ZIP przeszedł 17 prób w trybie pełnoekranowym Forward+ na najwyższym profilu,

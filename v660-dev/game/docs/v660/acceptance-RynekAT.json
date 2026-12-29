@@ -1,0 +1,233 @@
+{
+  "pck": "557f6dd77ce946ffd59cd6f572e7d46ff29211822d88c5e9d8b10fdff23d212f",
+  "batch": "RynekAT",
+  "reviews": {
+    "architecture": "ca8ce67c1e5b997835d4fb913e40e1acd775704be71d114bc1dc06d0f30eee20",
+    "visual": "74532ad7667208bf520fc79387005254fae4c7a472721cf4c5b542ddec8805da",
+    "technical": "83d3425ac179e68bede4755db6139c45b40c4071fe3e672b45a6aa04b08eea13"
+  },
+  "buildings": [
+    {
+      "id": "1290",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Krakowska 10. Dworek z łamanym dachem, parą okien w wystawce, żółtymi opaskami i wejściem od ogrodu."
+    },
+    {
+      "id": "DC2E",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Rynek 7. Wejście w drugiej osi, trzy dolne kraty, balustrady i okrągłe otwory pod okapem są widoczne na modelu."
+    },
+    {
+      "id": "DC2F",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Rynek 8. Sześć osi, jasny pas płycin, zaakcentowane nadproże i żółty parter z bramą."
+    },
+    {
+      "id": "DC30",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Rynek 9. Sprawdzone pięć osi, położenie balkonu nad łukiem wejścia i attyka z tralkami."
+    },
+    {
+      "id": "D7A7",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Rynek 10. Widać cztery osie okienne, asymetrycznie osadzony balkon i wejście do browaru."
+    },
+    {
+      "id": "DC61",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Rynek 12. Zachowany czteroosiowy układ pięter z gzymsem i dwie różne witryny obok łukowego portalu."
+    },
+    {
+      "id": "D7A8",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Rynek 13. Oba dostępne podcienia, podziały okien, balustrady i pas zdobień skontrolowane w perspektywie i pod łukami."
+    },
+    {
+      "id": "DC62",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Rynek 16. Wyróżnia się koroną łukową nad środkowymi osiami i pasem rozet, poniżej zielona markiza i brama."
+    },
+    {
+      "id": "DDB3",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Rynek 17. Ciągła balustrada, pięć osi i wyróżnione nadproża trzech środkowych okien, widoczna stolarka w boniowanym parterze."
+    },
+    {
+      "id": "D8DC",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Rynek 18. Obejrzane trzy osie nad zamurowanymi arkadami, szczyty i narożna wieżyczka od placu Rybnego."
+    },
+    {
+      "id": "D7CD",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Rynek 20. Zachowane arkady, godło ze słoniem, wnęki attyki i charakterystyczna dekoracja okien."
+    },
+    {
+      "id": "D7CF",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Rynek 22. Wejścia ze stopniami i poręczami, wysoki cokół z oknami, pięć osi, środkowy balkon i trójkątny szczyt. Oba dojścia sprawdzone w ruchu."
+    },
+    {
+      "id": "D7D0",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Rynek 23. Obie lukarny, otwory pod dachem i szeroka witryna obok osobnego wejścia tworzą rozpoznawalny front."
+    },
+    {
+      "id": "DE03",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Świt. Sprawdzony napis, poziome przeszklenia, cofnięte wejście, układ reklam oraz trzon i występ po przeciwnej stronie obiektu."
+    },
+    {
+      "id": "DAC2",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Goldhammera 1. Rozpoznawalny narożnik z wykuszem, łukowe zdobienia, boniowany dół oraz balkon na krótszej elewacji."
+    },
+    {
+      "id": "D64B",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Wałowa 24. Ceglane piętra, jasny parter, narożny balkon i ponumerowane wejście na ścięciu skontrolowane od obu ulic."
+    },
+    {
+      "id": "D658",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Plac Sobieskiego 5. Sprawdzono centralny fronton, trzy łuki pod balkonem i rytm zdobionych osi po obu stronach."
+    },
+    {
+      "id": "DABA",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Wałowa 32. Potwierdzono narożnik z ciemnymi witrynami, zgrupowane skrajne okna oraz lukarnę."
+    },
+    {
+      "id": "DABB",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Wałowa 30. Widoczne arkadowe obramienia pawilonu środkowego i pary okien po bokach."
+    },
+    {
+      "id": "D99D",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Wałowa 12. Zaokrąglony wykusz z kopułą, łuk portalu i balkony skrzydeł odpowiadają zdjęciom."
+    },
+    {
+      "id": "D650",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Wałowa 22. Gęsty fryz, zróżnicowane nadokienniki i wejście przychodni nad wyraźnym cokołem."
+    },
+    {
+      "id": "DCF2",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Wekslarska 1. Sprawdzono trzy okna, drzwi gospody z daszkiem, kraty w romby i oświetlenie po obu stronach."
+    },
+    {
+      "id": "DCF1",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Wekslarska 3. Niska fasada z dwoma lokalami, wejściem i oknami w grupach 2+1+2."
+    },
+    {
+      "id": "DCF0",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Wekslarska 5. Wyższa bryła z pionowymi osiami i profilowanymi nadprożami pomiędzy dwoma niższymi domami."
+    },
+    {
+      "id": "DCEF",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Wekslarska 7. Drzwi z wachlarzem, dwa łuki boczne z kratami oraz trzy otwory piętra."
+    },
+    {
+      "id": "D719",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Katedra. Widoczne ceglane przybudówki, przypory i wysokie okna, schodkowy szczyt, zegar, strzelisty hełm i uskokowy portal. Detale maswerków uproszczone."
+    },
+    {
+      "id": "0755",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Bernardyńska 13. Widoczny uskok dachu przy niższym prezbiterium, sygnaturka i podziały jasnej nawy."
+    },
+    {
+      "id": "DB75",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Szeroka przy Bernardyńskiej. Pięć osi, ścięty narożnik z balkonem i boniowany parter. Oceniono narożną część elewacji."
+    },
+    {
+      "id": "DB76",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Bernardyńska. Część wspólnej fasady z bramą w łuku, oknami piwnic i wysuniętymi gzymsami pięter."
+    },
+    {
+      "id": "E14A",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Szeroka. Siedem osi nad witrynami, środkowy balkon i boczne portale w łukach. Numer nierozstrzygnięty."
+    },
+    {
+      "id": "D651",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Wałowa 20. Pięć osi, czerwony napis księgarni na białym tle, cztery węższe witryny z książkami i parapety nad kratami okien piwnicy. Po obniżeniu opaski litery nie stykają się z drzwiami."
+    },
+    {
+      "id": "E191",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Powstańców Warszawy 6. Pięć kondygnacji, piony ciemnych okien klatek, pas żółtego przyziemia, okna piwnicy oraz schody. Na elewacji od ulicy nie ma nadmiarowych balkonów. Potwierdzone 279 próbek dachu i 108 ścian."
+    },
+    {
+      "id": "DF82",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Kościół Świętej Rodziny. Front z dwiema wieżami i trzema portalami, wysokie okno i obie tablice. W zbliżeniu nowy profil czterech odsłoniętych stopni, potwierdzony pomiarem."
+    },
+    {
+      "id": "E1CB",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Pasaż Tertila. Dwustronny widok oficyny od strony bramy, metalowe kraty, pomost i głębokie sklepione wnęki po przeciwnej stronie arkad."
+    },
+    {
+      "id": "D64A",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Wałowa 26. Narożnik z jasnym belkowaniem, biały rytm dwóch pięter oraz witryny pod wspólną zieloną markizą obok ceglanej elewacji."
+    },
+    {
+      "id": "D7CA",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Plac Katedralny 1. Wejście z rozetami i kratą, załamanie elewacji przy placu oraz zachodni balkon pod zdobionym szczytem. Kadr boczny uzupełniają cztery ujęcia dodatkowe."
+    },
+    {
+      "id": "D7D2",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Rynek 3. Muzeum. Sprawdziłem asymetrię arkad, podział obu krat, trzy osie okienne nad nimi i trzy lukarny. Profil wysuniętego cokołu i cofniętego trzonu ma potwierdzenie w 16 przekrojach filaru."
+    }
+  ]
+}

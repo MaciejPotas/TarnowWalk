@@ -1,0 +1,71 @@
+{
+  "pck": "557f6dd77ce946ffd59cd6f572e7d46ff29211822d88c5e9d8b10fdff23d212f",
+  "batch": "sectorCathedralAT",
+  "reviews": {
+    "architecture": "0381e0d5e31dda57c122c9bac6e74a28e01e7bc2503bc06a2a3ed9bddf12f287",
+    "visual": "fc31ceacfe2f54ca1767abb3a6ea4ef84c8e2ef46be4b513aab26241271b9837",
+    "technical": "a410a75c1176dea50a0394e4efa4c7c12ce005763ff2b8af4e425ae0f838cd7e"
+  },
+  "buildings": [
+    {
+      "id": "D892",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Wielkie Schody 1. Nierówny rytm trzech osi piętra, kraty po bokach drzwi, schodki, latarnia i tablica z krzyżem odpowiadają elewacji przy schodach."
+    },
+    {
+      "id": "D945",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Wielkie Schody 3. Trzy łuki odcinkowe, środkowa witryna na podmurówce, drzwi po prawej i stopnie dochodzące do podniesionego progu."
+    },
+    {
+      "id": "E15E",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Wielkie Schody 7. Sześć okien piętra i żółte płyciny, pochyła linia chodnika, kraty i dwa odmienne otwory przy wejściu. Fragment frontu przybliżony."
+    },
+    {
+      "id": "E161",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Kopernika 8. Pion ciemnego szkła przy wejściu pomiędzy węższym skrzydłem a dwiema parami okien. Widać też przejście w wyższy korpus i małe okno piwniczne."
+    },
+    {
+      "id": "E162",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Kopernika 10. Żółte płyciny, duże białe podziały okien, łącznik i zadaszenie nad stopniami ograniczonymi z dwóch stron balustradami."
+    },
+    {
+      "id": "E165",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Kopernika 6. Pięć osi, brama z lewej, osobne płyciny i małe okrągłe okno w podwyższeniu na osi środkowej."
+    },
+    {
+      "id": "E166",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Kopernika 4. Dwie osie w wyższej części, brama na styku i zróżnicowane podziały pozostałych okien. Zachowany podział wspólnego muru z nr 6."
+    },
+    {
+      "id": "E170",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Kanonia II przy Placu Katedralnym 4. Lewa brama z nadświetlem i jodełką, prostokątna krata, numer 4, latarnia przy spuście po prawej i dwie lukarny. Do dopracowania odstęp między środkowymi osiami."
+    },
+    {
+      "id": "D718",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Plac Katedralny 6. Para kratowanych okien obok drewnianych drzwi z łukowym nadświetlem. Po prawej duża przeszklona księgarnia Biblos z regałami i dwuczęściowym szyldem. Zachowany prześwit od strony placu."
+    },
+    {
+      "id": "DC4C",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Koci Zamek. Ujęcie z lewej i detal potwierdzają uskokowe obramienie przejścia, kratę, ostrą linię szczytu i sekwencję niższego wykusza, arkad i wysokiej wielobocznej partii z parą okien. Głębokość wnęki przybliżona."
+    }
+  ]
+}

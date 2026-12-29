@@ -1,0 +1,986 @@
+etap,id,architektura,wyglad,status,rendery,odniesienie,obserwacje
+RynekAT,D647,,83,NOT VERIFIED,qa/RynekAT/views/D647-*.jpg,,Pokazać samą galerię na wprost
+RynekAT,D64A,82,82,PASS,qa/RynekAT/views/D64A-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Walowa_24.jpg | https://commons.wikimedia.org/wiki/File:Ulica_Wa%C5%82owa_w_Tarnowie_1.jpg,"Podkreślić trójkątne i łukowe naczółki piętra, ukośne ścięcie z balkonem oraz drobne otwory pod okapem. Wypełnić puste pola witryn Wałowa 26. Narożnik z jasnym belkowaniem, biały rytm dwóch pięter oraz witryny pod wspólną zieloną markizą obok ceglanej elewacji."
+RynekAT,D64B,84,83,PASS,qa/RynekAT/views/D64B-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Walowa_24.jpg,"Pogłębić ząbkowanie gzymsu, uzupełnić okrągłe motywy pod okapem oraz zróżnicować kraty parteru. Rozjaśnić płyciny drzwi Wałowa 24. Ceglane piętra, jasny parter, narożny balkon i ponumerowane wejście na ścięciu skontrolowane od obu ulic."
+RynekAT,D650,82,83,PASS,qa/RynekAT/views/D650-*.jpg,https://1.bp.blogspot.com/-sqnfmXBlE28/Xu-4OMFxGBI/AAAAAAAAGZQ/4QLupc0XT9cwYq1GKg5PBG0NuGCVEJqyQCLcBGAsYHQ/s1600/005.png | https://commons.wikimedia.org/wiki/File:Uk%C5%82ad_urbanistyczny_miasta_Tarnowa_-_ul._Wa%C5%82owa_-_5..JPG | https://commons.wikimedia.org/wiki/File:Ulica_Wa%C5%82owa_w_Tarnowie_4.jpg,"Pogłębić trójkątne i prostokątne nadokienniki. Ujednolicić jasny odcień ściany przy ziemi. Dodać kontrast tablicy obok wejścia Wałowa 22. Gęsty fryz, zróżnicowane nadokienniki i wejście przychodni nad wyraźnym cokołem."
+RynekAT,D651,84,86,PASS,qa/RynekAT/views/D651-*.jpg,https://commons.wikimedia.org/wiki/File:Uk%C5%82ad_urbanistyczny_miasta_Tarnowa_-_ul._Wa%C5%82owa_-_5..JPG | https://obk.pik.org.pl/print/102 | https://obk.pik.org.pl/imgsizer/IMG_20230310_1245185512.jpg?e=1&h=166&m=crop&s=Kf4GcT8hE26Zwtc70y3Vm0Gn7Qo&v=afiiWg&w=283,"Uwydatnić jasne stopniowane obramienia okien parteru i podnieść kadr detalu o wysokość napisu. Objąć całą nazwę sklepu detalem Wałowa 20. Pięć osi, czerwony napis księgarni na białym tle, cztery węższe witryny z książkami i parapety nad kratami okien piwnicy. Po obniżeniu opaski litery nie stykają się z drzwiami."
+RynekAT,D887,83,84,PENDING TECHNICAL REVIEW,qa/RynekAT/views/D887-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Rynek_4_1.jpg,"Pogłębić konsole pod gzymsem i kartusze, wydobyć podziały pilastrów. Przybliżyć drobne obramienia okien"
+RynekAT,DABA,82,83,PASS,qa/RynekAT/views/DABA-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Walowa_32.jpg,"Wzmocnić załamanie gzymsu i wąskie obramienia ślepych pól na ścięciu. Rozdzielić podziały witryn od pilastrów. Jaśniej pokazać zawartość wystawy Wałowa 32. Potwierdzono narożnik z ciemnymi witrynami, zgrupowane skrajne okna oraz lukarnę."
+RynekAT,DABB,83,85,PASS,qa/RynekAT/views/DABB-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Walowa_30.jpg,Podwyższyć falisty szczyt i lepiej wyodrębnić głowice pod łukami oraz płaskorzeźby między oknami. Urealnić ciemne szkło sąsiedniej witryny Wałowa 30. Widoczne arkadowe obramienia pawilonu środkowego i pary okien po bokach.
+RynekAT,DB75,82,81,PASS,qa/RynekAT/views/DB75-*.jpg,https://neodom.pl/storage/media/images/full/20240507093948_1.jpg | https://neodom.pl/storage/media/images/full/20240221131018_1.JPG,"Zwiększyć wysięg wsporników balkonu, odtworzyć tablicę nad wejściem i rozrzeźbić frontony okien. Rozwinąć wnękę drzwi Szeroka przy Bernardyńskiej. Pięć osi, ścięty narożnik z balkonem i boniowany parter. Oceniono narożną część elewacji."
+RynekAT,DB76,81,82,PASS,qa/RynekAT/views/DB76-*.jpg,https://neodom.pl/storage/media/images/full/20240507093948_1.jpg | https://neodom.pl/storage/media/images/full/20240221131018_1.JPG,"Pogłębić przejazd bramny, zwęzić naświetle i zróżnicować trójkątne naczółki piętra. Pokazać przyziemie od końca spadku Bernardyńska. Część wspólnej fasady z bramą w łuku, oknami piwnic i wysuniętymi gzymsami pięter."
+RynekAT,DC2E,84,83,PASS,qa/RynekAT/views/DC2E-*.jpg,https://commons.wikimedia.org/wiki/File:Kamienica_Rynek_7_w_Tarnowie.jpg,"Wyostrzyć profil gzymsów i zwornik, zachować rozkład otworów. Przybliżyć szyld i tablicę Rynek 7. Wejście w drugiej osi, trzy dolne kraty, balustrady i okrągłe otwory pod okapem są widoczne na modelu."
+RynekAT,DC2F,83,82,PASS,qa/RynekAT/views/DC2F-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Rynek_8.jpg,"Dodać boczne wsporniki pod gzymsami i grubszą opaskę najwyższego piętra. Uwydatnić drugi lokal Rynek 8. Sześć osi, jasny pas płycin, zaakcentowane nadproże i żółty parter z bramą."
+RynekAT,DC30,83,83,PASS,qa/RynekAT/views/DC30-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Rynek_9_1.jpg,"Wzmocnić kontrast trzech sterczyn i wyodrębnić balkon środkowy od niskich balustrad. Podświetlić ciemne drzwi Rynek 9. Sprawdzone pięć osi, położenie balkonu nad łukiem wejścia i attyka z tralkami."
+RynekAT,DCEF,82,81,PASS,qa/RynekAT/views/DCEF-*.jpg,https://3.bp.blogspot.com/-cgLg8OkZkLo/VQ8o_wp4ZDI/AAAAAAAAD3Q/1mjYhGX4OK4/s1600/0.JPG,"Obniżyć nasycenie tynku, spłycić szerokość białych opasek i skorygować ornament krat w skrajnych wnękach. W kadrze detalu zawrzeć też próg Wekslarska 7. Drzwi z wachlarzem, dwa łuki boczne z kratami oraz trzy otwory piętra."
+RynekAT,DCF0,81,81,PASS,qa/RynekAT/views/DCF0-*.jpg,https://3.bp.blogspot.com/-cgLg8OkZkLo/VQ8o_wp4ZDI/AAAAAAAAD3Q/1mjYhGX4OK4/s1600/0.JPG | https://s.inyourpocket.com/gallery/125174.jpg,Zwiększyć głębokość gzymsu między parterem i piętrem. Uzupełnić podpory parapetów i ciemny cokół. Wydobyć z cienia drzwi Wekslarska 5. Wyższa bryła z pionowymi osiami i profilowanymi nadprożami pomiędzy dwoma niższymi domami.
+RynekAT,DCF1,81,83,PASS,qa/RynekAT/views/DCF1-*.jpg,https://s.inyourpocket.com/gallery/125174.jpg,"Zróżnicować kolor i obramienia obu lokali, dodać mocniejszy profil pod oknami piętra. Urozmaicić szybę po prawej Wekslarska 3. Niska fasada z dwoma lokalami, wejściem i oknami w grupach 2+1+2."
+RynekAT,DCF2,84,86,PASS,qa/RynekAT/views/DCF2-*.jpg,https://s.inyourpocket.com/gallery/125174.jpg,"Zwęzić obramienie drzwi. Dodać deskowanie i jaśniejszy brzeg daszku oraz wyraźny cokół. Pokazać próg pod daszkiem Wekslarska 1. Sprawdzono trzy okna, drzwi gospody z daszkiem, kraty w romby i oświetlenie po obu stronach."
+RynekAT,DDB3,82,82,PASS,qa/RynekAT/views/DDB3-*.jpg,"https://commons.wikimedia.org/wiki/File:2018_Tarn%C3%B3w,_Rynek_16_i_17,_Kamienice_01.jpg","Wyodrębnić konsole pod gzymsem, poprawić rozstaw otworów poniżej balkonu i zróżnicować stolarkę. Doprecyzować drzwi biura Rynek 17. Ciągła balustrada, pięć osi i wyróżnione nadproża trzech środkowych okien, widoczna stolarka w boniowanym parterze."
+RynekAT,DDB4,84,82,PENDING TECHNICAL REVIEW,qa/RynekAT/views/DDB4-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Rynek_15_2.jpg,Oddzielić profilowane gzymsiki od tła i wyróżnić relief w płycinach. Uwydatnić wyroby w witrynach
+RynekAT,D719,85,90,PASS,qa/RynekAT/views/D719-*.jpg,https://commons.wikimedia.org/wiki/File:Tarn%C3%B3w_-_Bazylika_katedralna_01.jpg,"Podkreślić rytm schodków szczytu oraz gzyms i arkadki pod zegarem. Zwiększyć plastyczność maswerków od wschodu. Pokazać cokół po stronie prezbiterium Katedra. Widoczne ceglane przybudówki, przypory i wysokie okna, schodkowy szczyt, zegar, strzelisty hełm i uskokowy portal. Detale maswerków uproszczone."
+RynekAT,D7CA,85,87,PASS,qa/RynekAT/views/D7CA-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_pl_Katedralny_1.jpg | https://commons.wikimedia.org/wiki/File:Pierzeja_p%C3%B3%C5%82nocna_Rynku_w_Tarnowie.jpg,"Pogłębić nierówne poziome bonie na zachodzie i wyprowadzić wystający daszek nad szczytem. Skorygować ciemne prawe drzwi od Rynku pod obramienie widoczne na fotografii. Uwydatnić napis przy bocznym wejściu Plac Katedralny 1. Wejście z rozetami i kratą, załamanie elewacji przy placu oraz zachodni balkon pod zdobionym szczytem. Kadr boczny uzupełniają cztery ujęcia dodatkowe."
+RynekAT,D7CC,83,82,PENDING TECHNICAL REVIEW,qa/RynekAT/views/D7CC-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Rynek_19_2.jpg | https://commons.wikimedia.org/wiki/File:Pierzeja_p%C3%B3%C5%82nocna_Rynku_w_Tarnowie.jpg,"Wzmocnić rysunek kamiennych pasów przypory, obramowania otworów attyki i jasne pinakle. Zróżnicować powierzchnię filarów"
+RynekAT,D7CD,82,85,PASS,qa/RynekAT/views/D7CD-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Rynek_20_1.jpg | https://commons.wikimedia.org/wiki/File:Pierzeja_p%C3%B3%C5%82nocna_Rynku_w_Tarnowie.jpg | https://commons.wikimedia.org/wiki/File:Tarnow_kamienice_Rynek_20_21.jpg,"Wzmocnić szare i bordowe tony godła oraz rozbudować malowane obramienia okien. Rozjaśnić tło medalionu Rynek 20. Zachowane arkady, godło ze słoniem, wnęki attyki i charakterystyczna dekoracja okien."
+RynekAT,D7CE,85,84,PENDING TECHNICAL REVIEW,qa/RynekAT/views/D7CE-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_kamienice_Rynek_20_21.jpg | https://commons.wikimedia.org/wiki/File:Pierzeja_p%C3%B3%C5%82nocna_Rynku_w_Tarnowie.jpg,"Uspokoić kontrast boniowania i pogłębić centralny podział parteru, dopracować profil górnej krawędzi. Uzupełnić głębię przy kratach"
+RynekAT,D7CF,84,82,PASS,qa/RynekAT/views/D7CF-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_Rynek_kamienice_22_23.jpg | https://commons.wikimedia.org/wiki/File:Pierzeja_p%C3%B3%C5%82nocna_Rynku_w_Tarnowie.jpg,"Wyraźniej odciąć ceglany pas piętra i czerwone boczne połacie, dodać drobny metalowy ornament balustrady. Rozjaśnić skrzydło i pokazać styk podestu z progiem od prawej Rynek 22. Wejścia ze stopniami i poręczami, wysoki cokół z oknami, pięć osi, środkowy balkon i trójkątny szczyt. Oba dojścia sprawdzone w ruchu."
+RynekAT,D7D0,82,85,PASS,qa/RynekAT/views/D7D0-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_Rynek_kamienice_22_23.jpg | https://commons.wikimedia.org/wiki/File:Pierzeja_p%C3%B3%C5%82nocna_Rynku_w_Tarnowie.jpg,"Powiększyć przeszklenie lukarn, uwypuklić wsporniki gzymsu i wtórny podział szyb. Doświetlić bramę po lewej Rynek 23. Obie lukarny, otwory pod dachem i szeroka witryna obok osobnego wejścia tworzą rozpoznawalny front."
+RynekAT,D7D1,84,83,PENDING TECHNICAL REVIEW,qa/RynekAT/views/D7D1-*.jpg,https://upload.wikimedia.org/wikipedia/commons/6/65/Ratusz_w_Tarnowie1.jpg | https://upload.wikimedia.org/wikipedia/commons/b/b6/Tarnow_Rynek_20080708_4153.jpg | https://www.rmfclassic.pl/scratch/classic2013/static-images/c0/dd2fb77e08987f95.jpg | https://upload.wikimedia.org/wikipedia/commons/f/f1/Ratusz_w_Tarnowie_-_01.jpg | https://www.malopolska.pl/sites/default/files/2025/12/62696/10428.jpg,"Powiększyć sylwetki maszkaronów i ażurowe zakończenia grzebienia, wzmocnić ramy i profil otworów od północy. Opracować puste boczne tynki"
+RynekAT,D7D2,83,83,PASS,qa/RynekAT/views/D7D2-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Rynek_3.jpg,"Wzmocnić piaskową barwę ściany, jasne klucze i uskokowe obramienia okien. Zwiększyć czytelność nazwy muzeum Rynek 3. Muzeum. Sprawdziłem asymetrię arkad, podział obu krat, trzy osie okienne nad nimi i trzy lukarny. Profil wysuniętego cokołu i cofniętego trzonu ma potwierdzenie w 16 przekrojach filaru."
+RynekAT,D889,84,84,PENDING TECHNICAL REVIEW,qa/RynekAT/views/D889-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_Pasaz_Tertila.jpg,"Uwypuklić cofnięte balkony na końcu pasażu, ciemne opaski i zaokrąglone naroża. Zróżnicować górne okna. Zdjąć dolny poziom szerzej w osi"
+RynekAT,DAC2,82,82,PASS,qa/RynekAT/views/DAC2-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Goldhammera_1.jpg | https://commons.wikimedia.org/wiki/File:Ulica_Wa%C5%82owa_w_Tarnowie_2.jpg,"Poszerzyć występ narożny i wspornik pod nim, pogłębić fryz pod okapem, uwidocznić lukarnę narożną. Doświetlić portal Goldhammera 1. Rozpoznawalny narożnik z wykuszem, łukowe zdobienia, boniowany dół oraz balkon na krótszej elewacji."
+RynekAT,DC61,83,82,PASS,qa/RynekAT/views/DC61-*.jpg,https://commons.wikimedia.org/wiki/File:Kamienica_przy_Rynku_12_w_Tarnowie.jpg,Wysunąć białe narożne bonie i pogłębić ramę wejścia. Skorygować przesłonięcie latarnią Rynek 12. Zachowany czteroosiowy układ pięter z gzymsem i dwie różne witryny obok łukowego portalu.
+RynekAT,DC62,83,85,PASS,qa/RynekAT/views/DC62-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Rynek_16.jpg,"Dodać wyraźny profil łuku, drobne zagłębienia w rozetach i narożne wazy. Doświetlić prawą bramę Rynek 16. Wyróżnia się koroną łukową nad środkowymi osiami i pasem rozet, poniżej zielona markiza i brama."
+RynekAT,DD20,85,84,PENDING TECHNICAL REVIEW,qa/RynekAT/views/DD20-*.jpg,https://commons.wikimedia.org/wiki/File:Kamienica_Ratajewiczowska_w_Tarnowie_%284%29.jpg,Dodać wyraźniejsze ukośne deskowanie drzwi. Dopracować kratę o drobniejszych oczkach i dekoracyjne spody parapetów. Pokazać balkon bez drzewa
+RynekAT,DDE5,81,76,REJECTED,qa/RynekAT/views/DDE5-*.jpg,https://commons.wikimedia.org/wiki/File:Kamienica_Rynek_11_w_Tarnowie.jpg,Dodać miejscowe odspojenia tynku na piętrze i wydobyć gzyms nad drzwiami. Dopracować kratę i zagłębienie wejścia
+RynekAT,DF82,85,88,PASS,qa/RynekAT/views/DF82-*.jpg,"https://pl.fotoomnia.com/thumbnails/720/19682b47c98467e2ac6cb8588d5f8aa7.jpg | https://commons.wikimedia.org/wiki/File:Tarn%C3%B3w,_ulica_Krakowska,_kostel,_%C4%8Deln%C3%AD_pohled.JPG","Pogłębić uskokowe obramienia wejść i dodać detale narożnych sterczyn wież. Pokazać przejście przy plebanii z osi łuku. Rozjaśnić ciemne wrota Kościół Świętej Rodziny. Front z dwiema wieżami i trzema portalami, wysokie okno i obie tablice. W zbliżeniu nowy profil czterech odsłoniętych stopni, potwierdzony pomiarem."
+RynekAT,D8DC,84,82,PASS,qa/RynekAT/views/D8DC-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Rynek_18.jpg | https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Rynek_18_2.jpg | https://commons.wikimedia.org/wiki/File:Tarnow_III.JPG | https://s.inyourpocket.com/gallery/249164.jpg,"Rozjaśnić zbyt czerwoną ścianę na łososiowo, uwydatnić białe narożniki, naczółki i cztery sterczyny przy szczycie. Ożywić długie szare zaślepienia łuków Rynek 18. Obejrzane trzy osie nad zamurowanymi arkadami, szczyty i narożna wieżyczka od placu Rybnego."
+RynekAT,D99D,80,87,PASS,qa/RynekAT/views/D99D-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Walowa_12_1.jpg | https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Walowa_12_2.jpg,"Podnieść i ocieplić barwę kopuły, zróżnicować reliefy podokienne i wprowadzić ażurowe esownice w balustradach. Wzmocnić czytelność podziału kopuły Wałowa 12. Zaokrąglony wykusz z kopułą, łuk portalu i balkony skrzydeł odpowiadają zdjęciom."
+RynekAT,DD51,83,86,PENDING TECHNICAL REVIEW,qa/RynekAT/views/DD51-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Rynek_2_1.jpg | https://www.dioblina.eu/files/dioblina/styles/fullscreen/public/ugl/0/0/78/tarnow-rynek-z-katedra-w-tle-24966.jpg,"Zastąpić jednolite, wąskie listwy wokół okien zróżnicowanymi profilami. Dodać refleksy na drzwiach"
+RynekAT,E1CB,81,86,PASS,qa/RynekAT/views/E1CB-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_Pasaz_Tertila.jpg | https://photos.wikimapia.org/p/00/06/60/44/77_big.jpg,"Przywrócić bardziej nieregularny tynk nad witrynami, węziej obramować okna piętra oraz odróżnić ich głębokość od wnęk arkad. Pokazać boczne portale w całości Pasaż Tertila. Dwustronny widok oficyny od strony bramy, metalowe kraty, pomost i głębokie sklepione wnęki po przeciwnej stronie arkad."
+RynekAT,E148,81,80,PENDING TECHNICAL REVIEW,qa/RynekAT/views/E148-*.jpg,https://neodom.pl/storage/media/images/full/20240507093948_1.jpg | https://neodom.pl/storage/media/images/full/20240221131018_1.JPG,Zaznaczyć jasne płyciny i zielonkawy kolor piętra. Skorygować szerokość prawego wejścia po pozyskaniu zdjęcia frontalnego. Wyróżnić główne wejście
+RynekAT,E149,81,83,PENDING TECHNICAL REVIEW,qa/RynekAT/views/E149-*.jpg,https://neodom.pl/storage/media/images/full/20240507093948_1.jpg | https://neodom.pl/storage/media/images/full/20240221131018_1.JPG,"Zmniejszyć wysokość pasa szyldowego i wydobyć podokienniki, sprawdzić ukośną połać oraz linię okapu. Urozmaicić piętro nad witrynami"
+RynekAT,E14A,82,83,PASS,qa/RynekAT/views/E14A-*.jpg,https://neodom.pl/storage/media/images/full/20240507093948_1.jpg | https://neodom.pl/storage/media/images/full/20240221131018_1.JPG,"Wzmocnić dekorację nad parami okien i ciemnoszary ton boniowania, zwęzić pionowe podziały witryn. Jaśniej pokazać asortyment Szeroka. Siedem osi nad witrynami, środkowy balkon i boczne portale w łukach. Numer nierozstrzygnięty."
+RynekAT,D7A7,83,82,PASS,qa/RynekAT/views/D7A7-*.jpg,https://commons.wikimedia.org/wiki/File:Kamienica_Rynek_10_w_Tarnowie_-_1.jpg,"Pogłębić kamienne obramienia i zaznaczyć odrębne ściany ponad skrajnymi połaciami. Jaśniej wydzielić wejście Rynek 10. Widać cztery osie okienne, asymetrycznie osadzony balkon i wejście do browaru."
+RynekAT,D7A8,83,83,PASS,qa/RynekAT/views/D7A8-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Rynek_13_1.jpg,"Wyostrzyć złote rozety, rozróżnić podziały okien na piętrach oraz usunąć nadmierną symetrię wnęk parteru. Pokazać całą górę bez drzewa Rynek 13. Oba dostępne podcienia, podziały okien, balustrady i pas zdobień skontrolowane w perspektywie i pod łukami."
+RynekAT,E154,83,85,PENDING TECHNICAL REVIEW,qa/RynekAT/views/E154-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Rynek_14.jpg,Uzupełnić drobne wzory w pasie kraty i kapitele nad pasami gwiazd. Wydobyć głębię zasłoniętych okien
+RynekAT,0755,82,84,PASS,qa/RynekAT/views/0755-*.jpg,https://visittarnow.com/images/zdjecia/Bernardyni1.jpg,"Wzmocnić ramy pilastrów i łukowe nadproża. Podkreślić podział blachy na połaciach oraz prześwity latarni. Pokazać cały dół bez auta Bernardyńska 13. Widoczny uskok dachu przy niższym prezbiterium, sygnaturka i podziały jasnej nawy."
+RynekAT,DE03,85,87,PASS,qa/RynekAT/views/DE03-*.jpg,https://cdn.galleries.smcloud.net/thumbs/gf-KSjf-c63o-FGwb_centrum-handlowe-swit-w-tarnowie-15-j.jpg | https://cdn.galleries.smcloud.net/thumbs/gf-jpu5-t8gx-rmvr_centrum-handlowe-swit-w-tarnowie-15-j.jpg,"Wydobyć pionowe żebra za logo i zaokrąglenie tylnego trzonu, dodać kratki wentylacyjne i czytelny komin ponad tylną krawędzią. Uszczegółowić puste pasy zaplecza Świt. Sprawdzony napis, poziome przeszklenia, cofnięte wejście, układ reklam oraz trzon i występ po przeciwnej stronie obiektu."
+RynekAT,1290,83,86,PASS,qa/RynekAT/views/1290-*.jpg,https://muzeum.tarnow.pl/sites/default/files/inline-images/muzeum_etnograficzne1000_0.jpg | https://1.bp.blogspot.com/-hhdBwPzlZAA/V-ErzNo3oxI/AAAAAAAAz9k/8QrF7cSN3skbirnAG7pghS7NZYp_Uh5fQCLcB/s1600/IMG_9388.JPG,"Zróżnicować grupy kominów i zakończenia przewodów, uwidocznić gont i uskoki dachu. Rozbić gładką nawierzchnię dziedzińca Krakowska 10. Dworek z łamanym dachem, parą okien w wystawce, żółtymi opaskami i wejściem od ogrodu."
+RynekAT,D658,84,89,PASS,qa/RynekAT/views/D658-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_pl_Sobieskiego_5_2.jpg | https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_pl_Sobieskiego_5_3.jpg | https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_pl_Sobieskiego_5_4.jpg | https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_pl_Sobieskiego_5_5.jpg | https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_pl_Sobieskiego_5_6.jpg | https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_pl_Sobieskiego_5_7.jpg | https://commons.wikimedia.org/wiki/File:Tarnow_plac_Sobieskiego_5_1.jpg,"Wydobyć z głębi głowice pilastrów i zwieńczenia skrajnych osi. Zróżnicować odcień tynku i boniowania. Doprecyzować ciemną środkową bramę Plac Sobieskiego 5. Sprawdzono centralny fronton, trzy łuki pod balkonem i rytm zdobionych osi po obu stronach."
+RynekAT,osm-213811939,81,74,REJECTED,qa/RynekAT/views/osm-213811939-*.jpg,https://commons.wikimedia.org/wiki/File:Kamienica_Rynek_6_w_Tarnowie.jpg,"Zróżnicować rozmiary kwiatów i szerokości smug, pogłębić boniowanie narożnika i uwydatnić ościeża. Dodać grubość desek i mocowania"
+RynekAT,osm-910126414,82,86,PENDING TECHNICAL REVIEW,qa/RynekAT/views/osm-910126414-*.jpg,https://bwa.tarnow.pl/uploads/site/filemanager/zwiedzanie/mca/Wa%C5%82owa%2025%20fot.%20Przemys%C5%82aw%20Sroka.webp | https://tarnow.pl/var/ezwebin_site/storage/images/5/5/1/6/1896155-1-pol-PL/PSR_6302.jpg,"Dodać widok z osi schodów. Sprawdzić wysokość stożka i iglicy, urozmaicić fakturę ceglanej ściany. Dopracować styk z murem"
+RynekAT,osm-913610792,82,82,PENDING TECHNICAL REVIEW,qa/RynekAT/views/osm-913610792-*.jpg,https://bwa.tarnow.pl/uploads/site/filemanager/zwiedzanie/mca/Wa%C5%82owa%2025%20fot.%20Przemys%C5%82aw%20Sroka.webp | https://tarnow.pl/var/ezwebin_site/storage/images/5/5/1/6/1896155-1-pol-PL/PSR_6302.jpg,"Rozjaśnić przeszklenie i podmurówkę, wzmocnić poziome żaluzje pod okapem oraz podział kamiennych płyt. Wzmocnić kontrast oznakowania przy drzwiach"
+RynekAT,DC6E,82,79,REJECTED,qa/RynekAT/views/DC6E-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_III.JPG | https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Rynek_18_2.jpg | https://bobraz.pl/res/photos/17/tarnow-rybna-1_2548_l.webp,"Pod oknami obu pięter dodać dekorowane płyciny, nad dolnym rzędem profilowane daszki i wyraźne wsporniki. Wzmocnić gzyms, listwy oraz woluty szczytów. Przesunąć zbliżenie na wejście na końcu arkad"
+RynekAT,E191,83,81,PASS,qa/RynekAT/views/E191-*.jpg,https://www.mr.nieruchomosci.pl/_pop.php?akcja=drukuj&id_oferty=305 | https://www.mr.nieruchomosci.pl/oferta/mieszkanie-w-centrum-przy-ulicy-powstancow-warszawy/210,"Pogłębić wnęki okien i poszerzyć żółte obramienia przy klatkach. Sprawdzić stopnie i położenie balkonów po drugiej stronie na osobnych zdjęciach. Zróżnicować przeszklenia klatek Powstańców Warszawy 6. Pięć kondygnacji, piony ciemnych okien klatek, pas żółtego przyziemia, okna piwnicy oraz schody. Na elewacji od ulicy nie ma nadmiarowych balkonów. Potwierdzone 279 próbek dachu i 108 ścian."
+RynekAT,DECF,,81,NOT VERIFIED,qa/RynekAT/views/DECF-*.jpg,,Pokazać bok stopni w świetle
+RynekAT,D888,85,85,PENDING TECHNICAL REVIEW,qa/RynekAT/views/D888-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Kazimierza_Wlk_2_1.jpg | https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Kazimierza_Wlk_2_2.jpg,Zaokrąglić wykusz pod balkonem i uwydatnić spadek ciemnej połaci po obu stronach szczytu. Pogłębić wnękę wejścia. Rozjaśnić dolny pas szyb obok przejścia
+sectorFixAT,DCF8,85,83,PASS,qa/sectorFixAT/views/DCF8-*.jpg,https://www.mzb.tarnow.pl/uploads/z15_po_polnoc.jpg | https://www.mzb.tarnow.pl/uploads/z15_po_poludnie.jpg,Odtworzyć podziały witryny i drobny napis nad nazwą sklepu oraz mocniej wysunąć gzyms. Rozjaśnić witrynę Żydowska 15 / Kręta 6. Wąska dwukondygnacyjna fasada z lampą i podziałem witryny Ania. Po drugiej stronie domu ciemne drzwi i okno z kratą. Gzyms jest płytszy niż na zdjęciu.
+sectorFixAT,DCF9,83,80,PASS,qa/sectorFixAT/views/DCF9-*.jpg,https://www.mzb.tarnow.pl/uploads/z13_po_polnoc.jpg | https://www.mzb.tarnow.pl/uploads/z13_po_poludnie.jpg,Dodać przestrzenne litery i lampę nad wejściem. Doprecyzować ciemną stolarkę przyziemia. Doświetlić ekspozycję Żydowska 13 / Kręta 4. Dwie pary otworów na obu piętrach i osobny front od Krętej z trzema kratami. Pion załamania i wejście czytelne w zbliżeniu i skosie.
+sectorFixAT,DCFA,84,81,PASS,qa/sectorFixAT/views/DCFA-*.jpg,https://www.mzb.tarnow.pl/uploads/z11_po_polnoc.jpg | https://www.mzb.tarnow.pl/uploads/z9_11_po_poludnie.jpg,"Pogłębić wnęki wejścia i środkowego okna, dodać małą skrzynkę obok bramy i uprościć wzór balustrady. Ująć bliżej balustradę Żydowska 11 / Kręta 2. Łuk bramy, ukośne deski, wąskie okno, dwa rzędy okien pięter. Z drugiej strony balkon i okucia w przyziemiu. Cofnięcie bramy przybliżone."
+sectorFixAT,twWR10,80,76,REJECTED,qa/sectorFixAT/views/twWR10-*.jpg,https://www.mmtarnow.com/2012/06/ulica-ludwika-warynskiego.html | https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh2ADPsg7Mph2IOCKLn6IiZN_0no3__oxY8OgBnHY1RbI2vHJI-gzDhRRxA_RzhpoykqH0MAYOJU6pInzCcHtMr8mnSRKqAbd26ge47xwlJWIX5O8BNW-ajAx95mg_HgXgcUHZIuQdvoMc/s1600/004.JPG,"Zweryfikować pozycję numeru, pogłębić wnęki okien i uwydatnić otwory piwniczne. Pokazać drzwi od narożnika"
+sectorFixAT,DD3E,,75,REJECTED,qa/sectorFixAT/views/DD3E-*.jpg,,Zbliżyć próg z boku
+sectorFixAT,twKU1,81,83,PASS,qa/sectorFixAT/views/twKU1-*.jpg,https://www.mmtarnow.com/2012/07/ulica-kupiecka.html | https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi-7cQHO0jSJJfpH5B50kI3sxToYxaw6mWpECQUaZmb0-GbMaJj3O_K2v7ourMy0C05fxnYzEU_RgkzP3L-ueU3x4nDaPSrOM-0aCmXXwoa8D724n4zXxlu81hxVe0ry5TpM4CE-HqDGqU/s1600/DSC01463.JPG,"Wzmocnić profil drzwi i potwierdzić rozstaw skrajnych otworów na ujęciu wprost. Pokazać próg Kupiecka 1. Pięć osi, dwa krótkie balkony, jasne obramienie dwuskrzydłowej bramy, tabliczka i ciemne przyziemie. Skrajna oś przybliżona."
+sectorFixAT,twKU3,83,80,PASS,qa/sectorFixAT/views/twKU3-*.jpg,https://www.mmtarnow.com/2012/07/ulica-kupiecka.html | https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi-7cQHO0jSJJfpH5B50kI3sxToYxaw6mWpECQUaZmb0-GbMaJj3O_K2v7ourMy0C05fxnYzEU_RgkzP3L-ueU3x4nDaPSrOM-0aCmXXwoa8D724n4zXxlu81hxVe0ry5TpM4CE-HqDGqU/s1600/DSC01463.JPG,"Pogłębić relief opaski drzwiowej i dodać ślady zużycia tynku. Ująć całe skrzydła Kupiecka 3. Z obu stron widać różnicę w wysokości parteru, okna po obu stronach portalu i zwornik nad dwuskrzydłowymi drzwiami."
+sectorFixAT,twKU5,82,87,PASS,qa/sectorFixAT/views/twKU5-*.jpg,https://www.mmtarnow.com/2012/07/ulica-kupiecka.html | https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi-7cQHO0jSJJfpH5B50kI3sxToYxaw6mWpECQUaZmb0-GbMaJj3O_K2v7ourMy0C05fxnYzEU_RgkzP3L-ueU3x4nDaPSrOM-0aCmXXwoa8D724n4zXxlu81hxVe0ry5TpM4CE-HqDGqU/s1600/DSC01463.JPG | https://www.mmtarnow.com/2012/06/ulica-ludwika-warynskiego.html | https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj3a-xwX3fIW0wFISnK97wtl4rhqHRzJyjY49ogYUEMJbFj88RtH-ueffSvIMUtwdswxFX1Ht-xaT1XaUZyA1AbcwzFDpPD0MXNBzjgllj423HA0_1ARmbFBOiVuQNragaLldwEKBKsZck/s1600/DSC04957.JPG,"Sprawdzić aktualną treść szyldu FARBY na dłuższej elewacji. Uwydatnić profile łuków. Zbliżyć górne profile Kupiecka 5. Na dwóch elewacjach widoczne półkoliste nadświetla, kraty oraz okrągłe okno przy drzwiach. Napis na długiej ścianie przybliżony."
+sectorFixAT,twWR9,81,82,PASS,qa/sectorFixAT/views/twWR9-*.jpg,https://www.mmtarnow.com/2012/06/ulica-ludwika-warynskiego.html | https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj3a-xwX3fIW0wFISnK97wtl4rhqHRzJyjY49ogYUEMJbFj88RtH-ueffSvIMUtwdswxFX1Ht-xaT1XaUZyA1AbcwzFDpPD0MXNBzjgllj423HA0_1ARmbFBOiVuQNragaLldwEKBKsZck/s1600/DSC04957.JPG | https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjShBkR7waf0ctEsvPXPi-mIbcL3rR3ANSgKypeqnYpIIj6VY8LwelTiPQQR0WlkKQ_11qZukqa42k9-2H31AAZeA3O6J-7tdkIAhLlgUIAkKYh9tbAuNx-55mlqKkr6Wc97ePz7zIVFc0/s1600/003.JPG | https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh2ADPsg7Mph2IOCKLn6IiZN_0no3__oxY8OgBnHY1RbI2vHJI-gzDhRRxA_RzhpoykqH0MAYOJU6pInzCcHtMr8mnSRKqAbd26ge47xwlJWIX5O8BNW-ajAx95mg_HgXgcUHZIuQdvoMc/s1600/004.JPG,"Odtworzyć stromy dach widoczny na zdjęciach od dziedzińca, zachować wysokie kominy. Ująć styk stopnia z gruntem Waryńskiego 9. Dwa ramiona otwartego dziedzińca, podziały poziome i piony okien klatek schodowych z trzema kominami. Spadek dachu słabo widoczny od placu."
+sectorFixAT,DD3F,84,83,PASS,qa/sectorFixAT/views/DD3F-*.jpg,https://opencaching.pl/upload/37178DD5-C483-C28C-D135-99AE4B604697.jpg | https://opencaching.pl/upload/1F1C14F0-03DD-21E1-3CA1-BDD88AF8013C.jpg | https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2a/90/98/d3/caption.jpg?h=1200&s=1&w=1200 | https://www.hotelscombined.com/rimg/himg/b3/6d/30/leonardo-1189219-44735s_O-686377.jpg?crop=true&height=1215&width=2160,"Dodać kremową wstęgę i ochrowy krąg z czarną linią po prawej od schodów, czerwony pochwyt i podział krótkiego okna. Przenieść napis na czarny pas i dodać logo na górze. Sprawdzić tablicę i pokazać próg za poręczą Hotel Tarnovia. Na obu stronach czytelne pasy okien, uskoki w mozaice, wąskie przeszklenia i klatka nad zadaszeniem. Osiem stopni i wejście są odsłonięte. Kolor szyldu i wzór mozaiki przybliżone."
+sectorFixAT,D88F,84,85,PASS,qa/sectorFixAT/views/D88F-*.jpg,https://upload.wikimedia.org/wikipedia/commons/c/c4/Plac_Kazimierza_Wielkiego_z_domem_Tertila_w_Tarnowie.jpg | https://commons.wikimedia.org/wiki/File:Tarnow_20080708_4162.jpg | https://www.mmtarnow.com/2020/10/plac-kazimierza-wielkiego.html | https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjAvXswHMsj7cl8TtuaJobCJfRBtDMo_4P0b4tHYMG9rVCsIwD0O2Fh7Sbtnh36JPSbi2En2iyUhQyua-NtFmISK-EOYecqZtm0g4-8ajrsdkXNK9B7ohzxFLylsv2l8_2ozIT2X9WzNxQn_XWXtXb-Rz2NzvtsDDeu9IpFK7PJuH-5b4Kh2_dwFP-krZg/s1600/01.webp | https://www.swiatobrazu.pl/picture/i/06v/2t7/sje/5249e_s_660_0_0_0_0_0_0_06v2t7sje7254d250hes3budk59qmq5ens75ppeun6pgahc1pgjii3lszl8d24he.jpeg,"Podkreślić głowice pilastrów i skrócić proporcje witryn. Pokazać próg i uchwyty Plac Kazimierza Wielkiego 3a. Jasne pilastry, brama i rząd półkolistych nadświetli. Po usunięciu pełnych okręgów linię drzwi i szprosy widać także pod kątem."
+sectorFixAT,E190,84,85,PASS,qa/sectorFixAT/views/E190-*.jpg,https://www.it.tarnow.pl/atrakcje/szlaki-tematyczne/galicyjskim-szlakiem-po-tarnowie-2/ | https://ca.pinterest.com/pin/tarnw-architektura-arch-augustyn-tarkowski-dom-dla-hj-konckich-ul-powstacw-warszawy-4-rok-1906--318348267403591180/ | https://i.pinimg.com/736x/cc/b9/21/ccb9217dd6d7eaf496d9420aaedc63a6.jpg,"Wydobyć profil obramowania szczytu oraz nachylenie dachu za nim. Odsłonić bok tarasu Dom Konckich. Rozróżnialne dwie kondygnacje loggii, kolumny, okrągłe okienko oraz podniesiony szczyt z oknem w łuku. Barwy przybliżone według ujęcia archiwalnego."
+sectorFixAT,DD3D,,74,REJECTED,qa/sectorFixAT/views/DD3D-*.jpg,,Pokazać pełny dach
+sectorFixAT,D773,82,80,PENDING TECHNICAL REVIEW,qa/sectorFixAT/views/D773-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Wlk_Schody_1.jpg | https://commons.wikimedia.org/wiki/File:Tarnow_20080708_4162.jpg,Pogłębić wnękę bramy i zróżnicować kraty. Odsłonić lewy widok
+sectorFixAT,DECB,82,84,PENDING TECHNICAL REVIEW,qa/sectorFixAT/views/DECB-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_Krakowska_04.jpg,Na widocznym końcu dodać granatowoszary cokół oraz zróżnicować pilastry i ramy. Do liczenia osi całej kamienicy potrzebne szersze zdjęcie. Zbliżyć oznaczenie nad bramą
+sectorFixAT,twL14,80,82,PENDING TECHNICAL REVIEW,qa/sectorFixAT/views/twL14-*.jpg,"https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Lwowska_12_2.jpg | https://commons.wikimedia.org/wiki/File:Ulica_Lwowska_w_Tarnowie.jpg | https://commons.wikimedia.org/wiki/File:Tarn%C3%B3w,_centrum_m%C4%9Bsta,_ulica_Lwowska.JPG",Zmniejszyć kontrast między pasem przyziemia a piętrem. Balkony z prawej wymagają odrębnego zdjęcia. Ująć boczną bramę
+sectorFixAT,DC43,81,80,PASS,qa/sectorFixAT/views/DC43-*.jpg,"https://www.mmtarnow.com/2014/06/ulica-sw-ducha_22.html | https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi68rPy6tVi5Cq2cMjt1wBOuW1tjMKDY7OPaSlz9zfKf68f18tvKz60CgPW4qqpXSA_UXzcm04IAhyphenhyphen9vxJIiZ1wmy9TRGmuqPzpk7kbovxFP-2ZPhxdgttkWsadU_Yo7vOqChBDzwrvA9Q/s1600/2.JPG | https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhmXqEemIHMKcu_8e6adHbHugvfhYdVRh8bwJUvrb5b0Gh5cZNkpqWdQRUTDYrCjtZfxdSzBvoPgxIchgBcq65cfhLDsamm5Tyq2_h4vAhWyrq_hJ9d1KjxqvgRJGx_fKSSzynd9NdGU7E/s1600/3.JPG | https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjLgTt2WGMdq7ue69zEkBasY-AF4O6rvQDBVOJc1AO4zCuWeaSN292f66CCXTr97wfzUYORNO-zhObvJU701nq5FlyKveXdNBKTKidXy_PDQTkAiNpBttWS4nvdA80_QNsYATN04kAcUbY/s1600/5.JPG | https://nasz-tarnow.pl/directory/znamirowskisolak-kancelarie-adwokackie/ | https://www.biedronka.pl/pl/shop,id,505","Dopracować ościeża, różnice głębokości witryn i linię gzymsu. Ponownie potwierdzić szyldy po pozyskaniu aktualnego ujęcia. Poszerzyć detal o próg Świętego Ducha 7. Osobne drzwi i szerokie witryny schodzą do ulicy na różnych wysokościach. Sprawdzono ościeża, mniejszą tablicę po prawej i oznaczenie przy drzwiach. Treść szyldów szacunkowa."
+sectorFixAT,E4BE,84,81,PASS,qa/sectorFixAT/views/E4BE-*.jpg,"https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Krakowska_13.jpg | https://commons.wikimedia.org/wiki/File:UlicaKrakowska-WidokNaP%C3%B3%C5%82nocnyWsch%C3%B3d-POL,_Tarn%C3%B3w.jpg","Pogłębić wysunięcie pod wieżą i obramienie przejścia. Zróżnicować profil otworów pięter względem parteru. Skierować detal na wejście Krakowska 13. Zaokrąglona podstawa i jasny narożnik z małym balkonem, wyróżnionym dachem wieży i lukarnami. Skosy pokazują obie pierzeje mimo drzewa na środku."
+sectorFixAT,E9B7,,75,REJECTED,qa/sectorFixAT/views/E9B7-*.jpg,,Pokazać drzwi na wprost
+sectorFixAT,DD40,,77,REJECTED,qa/sectorFixAT/views/DD40-*.jpg,,Zbliżyć portal na wprost
+sectorFixAT,D7D4,81,84,PENDING TECHNICAL REVIEW,qa/sectorFixAT/views/D7D4-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Sowinskiego_2_1.jpg,"Uwydatnić ślimacznice szczytu i łuk nad drzwiami balkonowymi, zmniejszyć czarne otwory w cokole. Doświetlić ciemne przyziemie"
+sectorFixAT,DC4D,83,86,PASS,qa/sectorFixAT/views/DC4D-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_ul_Krakowska_9_Hotel_Bristol.JPG | https://e-play.pl/nowe-kasyno-w-tarnowie/ | https://e-play.pl/wp-content/uploads/2023/12/win-casino-tarnow.jpg,"Podświetlić szyldy, powiększyć zadaszenia i pokazać stopnie przed drzwiami. Podnieść detal, żeby włączyć całe szyldy kasyna i hotelu Krakowska 9. Obie bramy z wysokimi przeszkleniami, pas łuków, zróżnicowane obramienia pięter i pionowe podziały żółtego frontu są czytelne z ulicy."
+sectorFixAT,E193,81,81,PASS,qa/sectorFixAT/views/E193-*.jpg,https://i.st-nieruchomosci-online.pl/k33rmzl/mieszkanie-tarnow.jpg | https://tarnow.nieruchomosci-online.pl/mieszkania%2Cw-centrum/,"Wydobyć ciemne krawędzie parapetów i zmniejszyć kontrast pasa klatki. Widok frontu na zdjęciu zasłania drzewo. Opracować gładkie piony Krasińskiego 4. Widoczne okna pięciu poziomów, zielonkawy pas na szczycie i oznaczenie ulicy. Potwierdzone oba dojścia od zachodu i brak dodatkowego progu od północnego wschodu."
+sectorFixAT,E0B1,84,85,PASS,qa/sectorFixAT/views/E0B1-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Rybna_2.jpg,"Zmniejszyć skalę wzoru rombów, wyodrębnić mniejsze kwadraty cegieł i głębszy profil drzwi. Doświetlić lokale Rybna 2. Trzy poziomy, sześć osi, charakterystyczne romby, stolarka wejścia i latarnia widoczne na ujęciach."
+sectorFixAT,DDE6,83,74,REJECTED,qa/sectorFixAT/views/DDE6-*.jpg,https://mzb.tarnow.pl/strona/39-zydowska | https://www.mzb.tarnow.pl/uploads/z5_7_po_polnoc.JPG,Ocieplić tynk i uwydatnić drobne uskoki oraz wspornik środkowego gzymsu. Doświetlić głębię otworów
+sectorFixAT,DB91,84,90,PASS,qa/sectorFixAT/views/DB91-*.jpg,https://www.kinomarzenie.pl/kontakt | https://tarnow.pl/var/ezwebin_site/storage/images/_aliases/widen_900_filter/5/0/2/1/1461205-1-pol-PL/tckpl_20190308_001.jpg | https://image.bilety24.pl/original/building/kino-marzenie-tarnow.jpg,"Dodać podziały ściany nad neonem i uwydatnić ukośne wsporniki daszku. Ominąć drzewo w prawym skosie Staszica 4. Kino Marzenie. Potwierdzono ryzalit z frontonem i medalionem, trzy wejścia w parterze z gablotami oraz świetlny napis na niższym skrzydle. Napis z giętych rurek sprawdzony pod skosem."
+sectorFixAT,E08C,86,84,PASS,qa/sectorFixAT/views/E08C-*.jpg,https://www.mzb.tarnow.pl/uploads/z6_po_poludnie.JPG,Dodać wyraźniejszą różnicę szerokości łuku i prostokątnych otworów. Odtworzyć małe tabliczki przy drzwiach. Objąć próg Żydowska 6. Para krat rombowych po każdej stronie wejścia z wachlarzem w łuku. Nad nimi dwa węższe i jedno szersze okno oraz rząd otworów strychowych.
+sectorFixAT,E0B2,82,81,PENDING TECHNICAL REVIEW,qa/sectorFixAT/views/E0B2-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Rybna_2.jpg | https://bobraz.pl/obrazy/artysci/fotograf-pawel-karczewski/tarnow-ulica-rybna-stare-miasto | https://bobraz.pl/res/photos/17/tarnow-rybna-1_2548_l.webp,Wydobyć głębsze nadokienniki i szorstką ciemniejszą podmurówkę. Uczytelnić podziały bramy
+sectorFixAT,D63C,81,82,PASS,qa/sectorFixAT/views/D63C-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Targowa_12_1.jpg | https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Targowa_12_2.jpg,"Urozmaicić fakturę tynku i zaznaczyć nierówne ubytki pod parapetami. Doświetlić ceglaną górę Taras 5a. Widać kontynuację ceglanego skrzydła z indywidualnym układem łuków parteru, ubytkami tynku, gzymsem i białymi podziałami okien."
+sectorFixAT,osm-213811713,85,86,PASS,qa/sectorFixAT/views/osm-213811713-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Targowa_12_1.jpg | https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Targowa_12_2.jpg | https://fotokresy.pl/1742933%2Cfoto.html,Wysunąć balustradę i rozrzeźbić poziome ciosy oraz klucze łuków. Ująć detal górnego fryzu Targowa 12. Cała galeria łukowych witryn z kamiennymi zwornikami oraz ciągła balustrada nad nimi widoczne od strony ulicy.
+sectorFixAT,D721,82,83,PASS,qa/sectorFixAT/views/D721-*.jpg,https://commons.wikimedia.org/wiki/File:Kamienica_Tarn%C3%B3w_ul_Sowi%C5%84skiego.jpg | https://commons.wikimedia.org/wiki/File:Tarn%C3%B3w_Ul_Sowi%C5%84skiego_kamienica.jpg | https://www.radiokrakow.pl/data/article/3636786/b024662b70bc654254ebeb1711b6567f499edc3a6def8ce12c48e745bebf1cb7tpl0437.jpg,"Przyciemnić metal i uwydatnić wsporniki pod płytami balkonów. Pokazać pełne skrzydła Sowińskiego 13. Układ dwóch wykuszy z balkonami, łuki na środkowej kondygnacji, międzyosiowy przejazd i wejście rozpoznawalne z chodnika."
+sectorFixAT,D722,83,86,PASS,qa/sectorFixAT/views/D722-*.jpg,https://www.radiokrakow.pl/data/article/3636786/b024662b70bc654254ebeb1711b6567f499edc3a6def8ce12c48e745bebf1cb7tpl0437.jpg | https://d-art.ppstatic.pl/kadry/k/r/1/82/21/60d327dfd5db9_o_medium.jpg | https://tarnow.net.pl/uploads/articles/ORGINAL/f8208ab925967193407ab1d24a044786002.jpg | https://www.it.tarnow.pl/object/dom-jana-szczepanika-ulica-sowinskiego/,"Wydłużyć smukły dach wieży, dodać mocniejsze profile opasek łukowych i węższy balkon po lewej. Zbliżyć wejście od narożnika Sowińskiego 11. Świtezianka. Wieżyczka z oknami, loggie, podniesiony szczyt nad dwiema osiami i okna piwnicy. Podziały bocznej elewacji przybliżone."
+sectorFixAT,DA65,83,87,PASS,qa/sectorFixAT/views/DA65-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_Kosciuszki_przedszkole.jpg,"Wzmocnić pasy nad oknami i głębokość wejścia, oddzielić kolor zworników od cegły. Doświetlić płyciny Kościuszki 9. Dwa piętra okien z łukami odcinkowymi, schodkowy ryzalit z rozetą i chorągiewką, dwa kominy. Obie ściany przybudówki widoczne w pomiarze po korekcie terenu."
+sectorFixAT,0F77,83,84,PASS,qa/sectorFixAT/views/0F77-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Bema_13.jpg,"Pogłębić kamienne obramienie przejścia i zwornik, zmniejszyć rozstaw poziomych boni. Włączyć dolną część bramy do detalu Bema 13. Trzy kondygnacje, siedem osi, kraty w boniowanym parterze i wejście przy lewej krawędzi. Łuk portalu nieco wyższy niż na zdjęciu."
+sectorFixAT,12DA,83,84,PASS,qa/sectorFixAT/views/12DA-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Bema_14.jpg,"Zastąpić skośne listwy na skrzydłach pionowymi szkłami i dodać tablice obok. Ująć cały pas nad portalem Bema 14. Dwa poziomy z siedmioma osiami, centralne wejście, szyld, dwa kartusze, żółte pilastry i niewielka sygnaturka. Herby uproszczone."
+sectorFixAT,E08B,84,79,REJECTED,qa/sectorFixAT/views/E08B-*.jpg,https://mzb.tarnow.pl/strona/39-zydowska | https://www.mzb.tarnow.pl/uploads/z2_po_poludnie.jpg | https://www.mzb.tarnow.pl/uploads/z2_po_zachod.jpg | https://www.mzb.tarnow.pl/uploads/z4_po_polnoc.jpg,Wzmocnić detale rynny na narożniku i rozjaśnić podziały szyb optyka. Wypełnić ekspozycje
+sectorFixAT,D63D,82,80,PASS,qa/sectorFixAT/views/D63D-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_Wielkie_Schody.jpg | https://commons.wikimedia.org/wiki/File:Wielkie_Schody_w_Tarnowie.jpg,"Podkreślić odcięcie cokołu i profil skrajnych opasek przy bocznych oknach. Ująć bliżej drzwi przy narożniku Taras 2. Ujęcia przy schodach oraz od ulicy łączą łososiowy cokół, narożną opaskę i boczne wejście z lampą i poręczą. Zachowanych sześć kontaktów."
+sectorFixAT,D63B,82,84,PENDING TECHNICAL REVIEW,qa/sectorFixAT/views/D63B-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Targowa_12_1.jpg | https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Targowa_12_2.jpg,Złagodzić regularny wzór ubytków tynku i zwiększyć głębokość balustrady wykusza. Pokazać styk ryzalitu z podłożem bez obcięcia dołu kadru
+sectorFixAT,E4C0,82,87,PASS,qa/sectorFixAT/views/E4C0-*.jpg,"https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Krakowska_13.jpg | https://commons.wikimedia.org/wiki/File:UlicaKrakowska-WidokNaP%C3%B3%C5%82nocnyWsch%C3%B3d-POL,_Tarn%C3%B3w.jpg | https://commons.wikimedia.org/wiki/File:Tarnow_Krakowska_nowa_1.jpg","Pogłębić profil nadproży i ościeża drzwi. Sprawdzić liternictwo na współczesnym zdjęciu lokali. Poszerzyć widok apteki Krakowska 15. Wyraźne podziały okien, wejścia, balkon oraz obniżona dwuwierszowa tablica gabinetów. Bez nałożenia liter. Nazwy przybliżone."
+sectorFixAT,E0D4,84,86,PASS,qa/sectorFixAT/views/E0D4-*.jpg,https://www.inyourpocket.com/tarnow/soprano_86932v | https://s.inyourpocket.com/gallery/124938.jpg,"Dodać boczny wysięgnik przy bramie i wzmocnić rysunek jasnych bloków między witrynami. Piekarnia poza zakresem źródła. Zbliżyć nadproże i klamkę Mościckiego 6. Łuk i oba skrzydła, jasne obramienie okien, drewniana tabliczka SOPRANO i dwa oświetlone menu widoczne na ujęciu od lewej."
+sectorFixAT,twL03,83,84,PASS,qa/sectorFixAT/views/twL03-*.jpg,"https://commons.wikimedia.org/wiki/File:Uk%C5%82ad_urbanistyczny_miasta_Tarnowa_-_ul._Lwowska_-_1..JPG | https://commons.wikimedia.org/wiki/File:Tarn%C3%B3w,_centrum_m%C4%9Bsta,_ulica_Lwowska.JPG | https://commons.wikimedia.org/wiki/File:Ulica_Lwowska_w_Tarnowie.jpg","Rozdzielić nadokienniki ozdobną listwą, poszerzyć fryz z prostokątnymi polami i zaznaczyć boniowanie skrajów. Przybliżyć balustradę Lwowska 3. Trzy osie, łuki na niższym piętrze, balkon pośrodku i czerwony pas nad witrynami. Potrzeba więcej szczegółów pod okapem."
+sectorFixAT,twL04,82,86,PASS,qa/sectorFixAT/views/twL04-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Lwowska_4_2.jpg | https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Lwowska_4.jpg | https://commons.wikimedia.org/wiki/File:Ulica_Lwowska_w_Tarnowie.jpg,"Dodać wyraźne kartusze przy skrajnych górnych parach oraz poziome bonie na pionach po bokach przejazdu. Przesunąć latarnię w kontroli poza fasadę Lwowska 4. Dziewięć osi 2+2+1+2+2, pilastry, kartusze, brama w osi symetrii i cztery sklepy. Detal rzeźbiarski uproszczony."
+sectorFixAT,twL01,84,84,PASS,qa/sectorFixAT/views/twL01-*.jpg,"https://commons.wikimedia.org/wiki/File:Uk%C5%82ad_urbanistyczny_miasta_Tarnowa_-_ul._Lwowska_-_1..JPG | https://commons.wikimedia.org/wiki/File:Tarn%C3%B3w,_centrum_m%C4%9Bsta,_ulica_Lwowska.JPG | https://commons.wikimedia.org/wiki/File:Ulica_Lwowska_w_Tarnowie.jpg",Zróżnicować szerokości witryn i dodać pionowe murowane wstawki. Doprecyzować ciemne pola i obróbkę okapu. Ująć pełne nadproże Lwowska 1. Siedem osi i płyciny nad witrynami. Brama oddziela książki po lewej od obuwia po prawej.
+sectorFixAT,twL02,84,85,PASS,qa/sectorFixAT/views/twL02-*.jpg,"https://commons.wikimedia.org/wiki/File:Ulica_Lwowska_w_Tarnowie.jpg | https://commons.wikimedia.org/wiki/File:Uk%C5%82ad_urbanistyczny_miasta_Tarnowa_-_ul._Lwowska_-_3..JPG | https://commons.wikimedia.org/wiki/File:Tarn%C3%B3w,_centrum_m%C4%9Bsta,_ulica_Lwowska.JPG","Wysunąć okap na narożniku oraz podkreślić spadek i czerwony kolor dachu. Pogłębić przejazd pod łukiem. Doświetlić skrzydła Lwowska 2. Ciemne ramy, pięć okien, brama w drugiej osi, osobne podziały cokołu. Okap i płyciny przechodzą przez narożnik, szczyt uproszczony."
+sectorFixAT,twL05,85,85,PASS,qa/sectorFixAT/views/twL05-*.jpg,https://audiowalks.centropa.org/wp-content/uploads/2022/09/tarnow-fudem-audioguide-109.jpg | https://audiowalks.centropa.org/pl/stacja/9-lwowska-street-7-madritsch/ | https://commons.wikimedia.org/wiki/File:Uk%C5%82ad_urbanistyczny_miasta_Tarnowa_-_ul._Lwowska_-_1..JPG | https://k20.targeo.pl/i/cache/static/budyneksat/lw/tarnow%2B33-100%2Clwowska%2C7.jpg,"Pogłębić wnękę prawego wejścia, rozjaśnić opaski i zróżnicować podziały witryn po prawej. Podnieść kontrast prawego szyldu i odsunąć latarnię od napisu Lwowska. Zdjęcie Centropy potwierdza po cztery osie okien po obu stronach rury spustowej oraz prostokątne otwory pod gzymsem. Widać jubilera, piekarnię, wydzielone wejścia i witryny. Ocena dotyczy elewacji, granice parceli pozostają przybliżone."
+sectorFixAT,twL06,81,80,PASS,qa/sectorFixAT/views/twL06-*.jpg,"https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Lwowska_4_2.jpg | https://commons.wikimedia.org/wiki/File:Tarn%C3%B3w,_centrum_m%C4%9Bsta,_ulica_Lwowska.JPG | https://commons.wikimedia.org/wiki/File:Uk%C5%82ad_urbanistyczny_miasta_Tarnowa_-_ul._Lwowska_-_3..JPG | https://commons.wikimedia.org/wiki/File:Ulica_Lwowska_w_Tarnowie.jpg","Podkreślić odrębne podokienniki i szerszy występ nad oknami, rozjaśnić przyziemie. Nazwa lokalu niepotwierdzona. Wzmocnić czytelność napisu Lwowska 6. Drobne otwory pod okapem, wysoka stolarka, dodatkowe wejście i węższa lewa witryna. Układ sklepu szacowany na podstawie zdjęcia ukośnego."
+sectorFixAT,twL08,80,84,PASS,qa/sectorFixAT/views/twL08-*.jpg,"https://commons.wikimedia.org/wiki/File:Ulica_Lwowska_w_Tarnowie.jpg | https://commons.wikimedia.org/wiki/File:Tarn%C3%B3w,_centrum_m%C4%9Bsta,_ulica_Lwowska.JPG | https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Lwowska_10.jpg","Podkreślić dach czerwonym okapem i ograniczyć liczbę powtórzeń logo. Do weryfikacji szerokości potrzebne zdjęcie wprost. Ominąć latarnię na froncie Lwowska 8. Niski dom z podcieniem rynny, fioletowy pas i wydzielone prawe drzwi z oznaczeniem PLAY. Urządzenia za szybami odpowiadają oznaczeniu lokalu."
+sectorFixAT,twL10,85,84,PASS,qa/sectorFixAT/views/twL10-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Lwowska_10.jpg | https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Lwowska_12_2.jpg,"Wysunąć parapety i nadproża, wprowadzić wyraźniejszy poziomy pas pomiędzy ceglanymi kondygnacjami. Doświetlić środkowe drzwi Lwowska 10. Ceglana góra i jasne przyziemie, cztery osie, profilowane gzymsy, obie wystawy z pieczywem. Czytelny szyld."
+sectorFixAT,twL12,84,87,PASS,qa/sectorFixAT/views/twL12-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Lwowska_12_2.jpg | https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Lwowska_12.jpg | https://commons.wikimedia.org/wiki/File:Ulica_Lwowska_w_Tarnowie.jpg,"Dopracować głowice pod balkonem i rzeźbiony relief w płycinach. Przyziemie na zdjęciu mniej nasycone. Zbliżyć balustradę Lwowska 12. Pięć arkad i osobna brama, parapet w czwartej arkadzie, balkon po prawej i cztery naczółki. Obrys wspólnego muru z nr 14 jest przybliżony."
+sectorFixAT,D88E,84,86,PASS,qa/sectorFixAT/views/D88E-*.jpg,https://www.mmtarnow.com/2020/10/plac-kazimierza-wielkiego.html | https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjAvXswHMsj7cl8TtuaJobCJfRBtDMo_4P0b4tHYMG9rVCsIwD0O2Fh7Sbtnh36JPSbi2En2iyUhQyua-NtFmISK-EOYecqZtm0g4-8ajrsdkXNK9B7ohzxFLylsv2l8_2ozIT2X9WzNxQn_XWXtXb-Rz2NzvtsDDeu9IpFK7PJuH-5b4Kh2_dwFP-krZg/s1600/01.webp | https://www.swiatobrazu.pl/picture/i/06v/2t7/sje/5249e_s_660_0_0_0_0_0_0_06v2t7sje7254d250hes3budk59qmq5ens75ppeun6pgahc1pgjii3lszl8d24he.jpeg | https://visittarnow.com/images/zdjecia/Plac_kazimierza3.jpg | https://1.bp.blogspot.com/-Dujz2og6RQY/X3Y7PEF33eI/AAAAAAAAHc8/-H7eDz2GF2UKpJfpYBBQ9JaSgM3EixDyQCLcBGAsYHQ/s640/003.jpg,"Dodać wyraźniejszą różnicę szerokości otworów po obu stronach wejścia i pogłębić gzyms. Prawy szyld nieczytelny na zdjęciach. Zbliżyć wzór balustrady Plac Kazimierza Wielkiego 3. Pięć osi, pierwsza szersza, pojedynczy kuty balkon środkowy nad parterem, wyraźny podział lokali i czerwony napis Kantor po lewej."
+sectorFixAT,D88C,84,87,PASS,qa/sectorFixAT/views/D88C-*.jpg,https://www.mmtarnow.com/2020/10/plac-kazimierza-wielkiego.html | https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjAvXswHMsj7cl8TtuaJobCJfRBtDMo_4P0b4tHYMG9rVCsIwD0O2Fh7Sbtnh36JPSbi2En2iyUhQyua-NtFmISK-EOYecqZtm0g4-8ajrsdkXNK9B7ohzxFLylsv2l8_2ozIT2X9WzNxQn_XWXtXb-Rz2NzvtsDDeu9IpFK7PJuH-5b4Kh2_dwFP-krZg/s1600/01.webp | https://www.swiatobrazu.pl/picture/i/06v/2t7/sje/5249e_s_660_0_0_0_0_0_0_06v2t7sje7254d250hes3budk59qmq5ens75ppeun6pgahc1pgjii3lszl8d24he.jpeg | https://visittarnow.com/images/zdjecia/Plac_kazimierza3.jpg | https://1.bp.blogspot.com/-Dujz2og6RQY/X3Y7PEF33eI/AAAAAAAAHc8/-H7eDz2GF2UKpJfpYBBQ9JaSgM3EixDyQCLcBGAsYHQ/s640/003.jpg,"Rozwinąć obramienie środkowego okna, wydobyć bonie i złocisty kursywny szyld nad dwiema witrynami. Niepewne pełne brzmienie napisu. Doświetlić wnękę bramy Plac Kazimierza 4. Dwa mniejsze balkony flankują środkowy łuk piętro niżej, po obu stronach są pary okien. W różowym parterze zielony szyld i dwie grupy witryn."
+sectorFixAT,DB86,81,85,PASS,qa/sectorFixAT/views/DB86-*.jpg,https://www.mmtarnow.com/2020/10/plac-kazimierza-wielkiego.html | https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjAvXswHMsj7cl8TtuaJobCJfRBtDMo_4P0b4tHYMG9rVCsIwD0O2Fh7Sbtnh36JPSbi2En2iyUhQyua-NtFmISK-EOYecqZtm0g4-8ajrsdkXNK9B7ohzxFLylsv2l8_2ozIT2X9WzNxQn_XWXtXb-Rz2NzvtsDDeu9IpFK7PJuH-5b4Kh2_dwFP-krZg/s1600/01.webp | https://www.swiatobrazu.pl/picture/i/06v/2t7/sje/5249e_s_660_0_0_0_0_0_0_06v2t7sje7254d250hes3budk59qmq5ens75ppeun6pgahc1pgjii3lszl8d24he.jpeg,"Wysunąć konsole gzymsu, podkreślić widoczną na zdjęciu pochyłą połać. Dopracować drewniane skrzydła drzwi i zróżnicować nadproża parteru. Pokazać górne opaski z bliska Plac Kazimierza 5. Zachowany skręt dwóch płaszczyzn pałacu, pasy jasnych opasek w łososiowym tynku, dwie osie na krótkiej ścianie. Drzwi przy załamaniu szarego parteru."
+sectorFixAT,D655,82,85,PASS,qa/sectorFixAT/views/D655-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Batorego_3_1.jpg,"Podwyższyć pionowy profil portalu, zaznaczyć jasne prostokąty nad górnym rzędem okien oraz cień pod górną płytą balkonu. Zbliżyć górne balkony Batorego 3. Szeroki środkowy balkon nad dwiema bocznymi grupami. W pochyłym przyziemiu krata i szyld Stefek, schodki do podzielonego nadświetla, otwór piwnicy. Gzyms nie wchodzi już w drzwi."
+sectorFixAT,112A,83,86,PASS,qa/sectorFixAT/views/112A-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_dom_Narutowicza_22.jpg,"Zwęzić dołem środkowy filar, poprawić trapezowe obramienie okna poddasza i skontrolować kąt dachu. Doświetlić wnękę przy kolumnach Narutowicza 22. Łuk nad środkowym oknem i cofnięta loggia wsparta na słupach po prawej. Wejście pod balkonem i boczne okna przy odrębnym gzymsie, brak uchwytów ponad dachem."
+sectorCenterAT,0F78,82,76,REJECTED,qa/sectorCenterAT/views/0F78-*.jpg,https://zseg.tarnow.pl/wp-content/uploads/2024/05/szk01.jpg,"Powiązać okna szerszym pasem nad boniowanym parterem, wyostrzyć profil gzymsów i zworników. Uwydatnić drzwi"
+sectorCenterAT,0F7E,84,82,PASS,qa/sectorCenterAT/views/0F7E-*.jpg,https://zseg.tarnow.pl/wp-content/uploads/2024/05/szk01.jpg,"Dodać wyraźniejsze poziome łączenia parapetów i tablicę powyżej wejścia. Rozjaśnić kraty. Dodać kontrast przeszklonym drzwiom ZSEG przy Bema. Podparte zadaszenie dwóch wejść, asymetryczne przeszklenia na czterech kondygnacjach, tablica szkoły i kraty od ulicy."
+sectorCenterAT,DBAC,82,80,PASS,qa/sectorCenterAT/views/DBAC-*.jpg,https://investmap.pl/_i/gallery/201/73/650441_x800.jpg | https://investmap.pl/_i/gallery/200/72/650440_1200x.jpg | https://investmap.pl/_i/gallery/199/71/650439_1200x.jpg,"Odtworzyć gęstą sieć urządzeń, kanałów i nadbudów dachowych z widoku lotniczego. Poszerzyć zadaszenie wejścia i pas bocznej klatki. Uwidocznić hol za szkłem Legionów 7a. Widoczne pięć segmentów okien, ciemny pion przy bocznej ścianie i przeszklone wejście z daszkiem. Wyposażenie dachu częściowe."
+sectorCenterAT,E813,67,75,REJECTED,qa/sectorCenterAT/views/E813-*.jpg,https://investmap.pl/_i/gallery/201/73/650441_x800.jpg | https://investmap.pl/_i/gallery/200/72/650440_1200x.jpg | https://investmap.pl/_i/gallery/199/71/650439_1200x.jpg,"Oddzielić część przy zachodniej ścianie na około 1/3 długości, cofnąć od parkingu i obniżyć dach nad tą częścią. Zostawić dwa widoczne wejścia. Uzupełnić detale techniczne przy wejściu"
+sectorCenterAT,D706,83,82,PASS,qa/sectorCenterAT/views/D706-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_Walowa_6.jpg | https://commons.wikimedia.org/wiki/File:Tarnow_Walowa_2.jpg | https://commons.wikimedia.org/wiki/File:Ulica_Wa%C5%82owa_w_Tarnowie_-_1.jpg | https://upload.wikimedia.org/wikipedia/commons/9/96/Uk%C5%82ad_urbanistyczny_miasta_Tarnowa_-_ul._Wa%C5%82owa_-_5..JPG | https://investmap.pl/_i/gallery/199/71/650439_1200x.jpg,"Rozjaśnić łuk przejazdu, wzmocnić ramy i podokienniki środkowej trójki, zweryfikować kraty na zdjęciu z bliska. Doświetlić przestrzeń za kratą Wałowa 18. Czerwone przyziemie, okna piwnicy, ciemna brama z numerem 18 i łukowym obramieniem. Widoczne dwa końce gzymsu i kominy."
+sectorCenterAT,D709,84,83,PASS,qa/sectorCenterAT/views/D709-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_Walowa_6.jpg | https://commons.wikimedia.org/wiki/File:Tarnow_Walowa_2.jpg | https://commons.wikimedia.org/wiki/File:Ulica_Wa%C5%82owa_w_Tarnowie_-_1.jpg | https://visittarnow.com/images/zdjecia/Walowa2.jpg,"Dodać roślinny rysunek kutego balkonu i wsporniki. Poszerzyć opaski i zróżnicować kolory stolarki. Pokazać wyposażenie witryny Wałowa 16. Wąskie okna strychowe, miętowy pas galerii oraz balkon pośrodku górnego rzędu okien. Witryny i drzwi rozdzielone."
+sectorCenterAT,D70A,81,87,PASS,qa/sectorCenterAT/views/D70A-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Walowa_12_1.jpg | https://commons.wikimedia.org/wiki/File:Ulica_Wa%C5%82owa_w_Tarnowie_-_2.jpg | https://commons.wikimedia.org/wiki/File:Ulica_Wa%C5%82owa_w_Tarnowie_3.jpg | https://visittarnow.com/images/zdjecia/Walowa2.jpg | https://commons.wikimedia.org/wiki/File:Tarnow_Walowa_5.jpg,"Zaokrąglić wykusz i balustradę, przedłużyć żłobienia nad narożnym oknem oraz rozbić geometryczny fryz na mniejsze pola. Pokazać jasną stronę narożnika szerzej Wałowa 14. Żółta i łososiowa ściana, wysunięte przeszklenie, ciemna stolarka i numer 14 przy drzwiach, górne pola z rombem."
+sectorCenterAT,D712,82,85,PASS,qa/sectorCenterAT/views/D712-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_Walowa_panorama.jpg | https://commons.wikimedia.org/wiki/File:Tarnow_Walowa_5.jpg | https://upload.wikimedia.org/wikipedia/commons/e/eb/Ulica_Wa%C5%82owa_w_Tarnowie_noc%C4%85_%282021%29.jpg,Poszerzyć okna i wykonać ażurowe esownice balustrady. Sprawdzić wysokość ściany ponad gzymsem względem panoramy. Rozjaśnić próg pod balkonem Wałowa 11. Nad wejściem jest balkon z odrębnymi drzwiami i grupami wysokich okien. Witryny obuwnicze z dwóch stron. Balustrada uproszczona.
+sectorCenterAT,DB95,81,84,PASS,qa/sectorCenterAT/views/DB95-*.jpg,https://upload.wikimedia.org/wikipedia/commons/9/96/Uk%C5%82ad_urbanistyczny_miasta_Tarnowa_-_ul._Wa%C5%82owa_-_5..JPG | https://commons.wikimedia.org/wiki/File:Ulica_Wa%C5%82owa_w_Tarnowie_-_2.jpg | https://commons.wikimedia.org/wiki/File:Ulica_Wa%C5%82owa_w_Tarnowie_3.jpg | https://investmap.pl/_i/gallery/200/72/650440_1200x.jpg,"Dodać woluty nad najwyższymi oknami i ażurowe wsporniki balkonów. Wzmocnić profile boni ze szczególnym uwzględnieniem skrajnych pasów przy lokalu Rossmann. Doświetlić drugą bramę Wałowa 19. Dwa piętra zielonego tynku, białe opaski, brama pod balkonem i różne witryny księgarni oraz drogerii. Wsporniki balkonów i boniowanie uproszczone."
+sectorCenterAT,D70B,,74,REJECTED,qa/sectorCenterAT/views/D70B-*.jpg,,Zróżnicować ościeża
+sectorCenterAT,D677,,71,REJECTED,qa/sectorCenterAT/views/D677-*.jpg,,Rozwinąć wejście i cokół
+sectorCenterAT,E022,,66,REJECTED,qa/sectorCenterAT/views/E022-*.jpg,,Uwidocznić użytkową funkcję parteru
+sectorCenterAT,E19A,,69,REJECTED,qa/sectorCenterAT/views/E19A-*.jpg,,Opracować obramienia
+sectorCenterAT,DF7D,,72,REJECTED,qa/sectorCenterAT/views/DF7D-*.jpg,,Opracować jednakowe powtarzalne osie
+sectorCenterAT,DF7E,,73,REJECTED,qa/sectorCenterAT/views/DF7E-*.jpg,,Dopracować zwieńczenie
+sectorCenterAT,DD66,,76,REJECTED,qa/sectorCenterAT/views/DD66-*.jpg,,Urozmaicić piętro
+sectorCenterAT,0F7F,83,85,PENDING TECHNICAL REVIEW,qa/sectorCenterAT/views/0F7F-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_budynek_Bandrowskiego_6_1.jpg | https://commons.wikimedia.org/wiki/File:Tarnow_budynek_Bandrowskiego_6_2.jpg | https://commons.wikimedia.org/wiki/File:Tarnow_Bandrowskiego_6_detal.jpg,Odtworzyć głowę w hełmie i wywinięte ornamenty na tle cegieł pod szczytem. Dopracować zworniki. Opracować gładkie pudło na dachu
+sectorCenterAT,DAC9,,68,REJECTED,qa/sectorCenterAT/views/DAC9-*.jpg,,Wydzielić wejścia klatek
+sectorCenterAT,DDB5,82,84,PASS,qa/sectorCenterAT/views/DDB5-*.jpg,"https://commons.wikimedia.org/wiki/File:Plac_Ofiar_Katynia_w_Tarnowie,_kamienica_Pi%C5%82sudskiego_3.jpg","Wzmocnić ramy i podziały okien na łuku wykusza oraz łukowate zamknięcia górnych otworów. Oświetlić ciemne skrzydła Piłsudskiego 3. Dwa podniesione szczyty, narożny balkon przy zaokrąglonym wykuszu i profilowane czerwone podziały elewacji widoczne od strony placu."
+sectorCenterAT,E16F,83,83,PASS,qa/sectorCenterAT/views/E16F-*.jpg,https://commons.wikimedia.org/wiki/File:Pa%C5%82acyk_Kanonicki_w_Tarnowie_-_1.jpg,"Wyeksponować dach na rąbek oraz kominy, zastąpić koła na bramie gwiaździstymi okuciami, pogłębić profil gzymsu. Wydobyć z cienia wejście za ogrodzeniem Plac Katedralny 3. Widać obie boczne ściany, pięć osi nad cofniętym wejściem i bramę z okrągłymi medalionami, na murku z cegły."
+sectorCenterAT,DDC1,81,75,REJECTED,qa/sectorCenterAT/views/DDC1-*.jpg,https://investmap.pl/_i/gallery/201/73/650441_x800.jpg | https://investmap.pl/_i/gallery/200/72/650440_1200x.jpg,Sprawdzić odległość drzwi od narożnika i położenie krótkiego komina. Kratę i wykończenie drzwi zweryfikować osobno w kadrze ulicznym. Ożywić płaską żółtą ścianę
+sectorCenterAT,D72A,,77,REJECTED,qa/sectorCenterAT/views/D72A-*.jpg,,Uwydatnić obramienie wrót
+sectorCenterAT,DC60,84,84,PASS,qa/sectorCenterAT/views/DC60-*.jpg,https://visittarnow.com/images/zdjecia/Fontanna_przy_Bernardyskiej.jpg | https://visittarnow.com/images/zdjecia/Bernardyni1.jpg,"Przesunąć bramę nieco w lewo, powiększyć podgrodzie i zróżnicować dachy wież. Zaznaczyć odbicia na szklanych polach pergoli. Odsunąć perspektywę od dołu muralu Bernardyńska 16. Na szczycie od strony skweru widoczne pierścienie murów i brama na osi drogi. Wieże i herb nad przeszkloną pergolą czytelne także na zdjęciu kontrolnym. Rysunek jest autorską interpretacją."
+sectorCenterAT,DC34,,69,REJECTED,qa/sectorCenterAT/views/DC34-*.jpg,,Rozwinąć oprawę cokołu
+sectorCenterAT,D76F,,69,REJECTED,qa/sectorCenterAT/views/D76F-*.jpg,,Dodać głębię parteru
+sectorCenterAT,osm-1000027218,,72,REJECTED,qa/sectorCenterAT/views/osm-1000027218-*.jpg,,Pokazać wejście od podwórza
+sectorCenterAT,DD15,82,78,REJECTED,qa/sectorCenterAT/views/DD15-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_Walowa_4.jpg | https://commons.wikimedia.org/wiki/File:Ulica_Wa%C5%82owa_w_Tarnowie_2.jpg | https://commons.wikimedia.org/wiki/File:Ulica_Wa%C5%82owa_w_Tarnowie_1.jpg,"Rozdzielić czerwone i czarne kasetony różnymi rozmiarami, dodać cofnięte wejścia i szary pas cokołu. Sprawdzić oznakowanie nad każdą witryną"
+sectorCenterAT,D7C9,,74,REJECTED,qa/sectorCenterAT/views/D7C9-*.jpg,,Skierować kamerę od końca przejścia w stronę progu
+sectorCenterAT,DDDE,80,82,PASS,qa/sectorCenterAT/views/DDDE-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Walowa_23.jpg | https://investmap.pl/_i/gallery/200/72/650440_1200x.jpg | https://investmap.pl/_i/gallery/201/73/650441_x800.jpg,"Wyprofilować faliste pasy kutej kraty i dodać stopień. Pozyskać zdjęcie górnych balkonów przed oceną całej elewacji. Wyróżnić boczne pola parteru Wałowa 23. Wąska ciemna oś z bramą między dwoma lokalami. Zbliżenie pokazuje numer i ażurowe skrzydła, widoki boczne układ obramień pięter."
+sectorCenterAT,E3B3,82,80,PENDING TECHNICAL REVIEW,qa/sectorCenterAT/views/E3B3-*.jpg,https://s.inyourpocket.com/gallery/162989.jpg | https://tarnow.pl/var/ezwebin_site/storage/images/_aliases/widen_900_filter/4/0/5/6/1936504-1-pol-PL/TPL_4612%20%281%29.jpg | https://s.inyourpocket.com/gallery/162987.jpg,"Pogrubić szare słupy, odtworzyć podwójne numery stanowisk oraz belki i przewody wzdłuż osi dachu. Urozmaicić ekspozycję półek"
+sectorCenterAT,E3B4,82,76,REJECTED,qa/sectorCenterAT/views/E3B4-*.jpg,https://s.inyourpocket.com/gallery/162989.jpg | https://tarnow.pl/var/ezwebin_site/storage/images/_aliases/widen_900_filter/4/0/5/6/1936504-1-pol-PL/TPL_4612%20%281%29.jpg | https://s.inyourpocket.com/gallery/162987.jpg,"Dodać ciemniejsze drewniane okładziny, wydłużyć stoły z poprzecznymi deskami i zagęścić boczne odciągi kratownic. Pokazać stoisko omijając podporę"
+sectorCenterAT,DDC3,83,82,PENDING TECHNICAL REVIEW,qa/sectorCenterAT/views/DDC3-*.jpg,https://s.inyourpocket.com/gallery/162989.jpg | https://tarnow.pl/var/ezwebin_site/storage/images/_aliases/widen_900_filter/4/0/5/6/1936504-1-pol-PL/TPL_4612%20%281%29.jpg | https://s.inyourpocket.com/gallery/162990.jpg,"Zagęścić konstrukcję nośną i stoły, dodać wyraźniejszą fakturę dachówek na pasie pawilonów. Urozmaicić skrzynki"
+sectorCenterAT,E424,81,73,REJECTED,qa/sectorCenterAT/views/E424-*.jpg,https://s.inyourpocket.com/gallery/162989.jpg | https://tarnow.pl/var/ezwebin_site/storage/images/_aliases/widen_900_filter/4/0/5/6/1936504-1-pol-PL/TPL_4612%20%281%29.jpg,"Zastosować pary numerów ze strzałkami, mocniej wyodrębnić pokrycie z dachówki i dodać deskowane blaty na stalowych ramach. Oznaczyć konkretne stanowisko"
+sectorCenterAT,E2B5,82,80,PENDING TECHNICAL REVIEW,qa/sectorCenterAT/views/E2B5-*.jpg,https://s.inyourpocket.com/gallery/162989.jpg | https://tarnow.pl/var/ezwebin_site/storage/images/_aliases/widen_900_filter/4/0/5/6/1936504-1-pol-PL/TPL_4612%20%281%29.jpg,"Zagęścić rozmieszczenie stołów i podpór, dodać szersze okapy budek i boczne przewody pod kratownicą. Przesunąć kadr poza słup lokalu"
+sectorCathedralAT,osm-1032365483,80,79,REJECTED,qa/sectorCathedralAT/views/osm-1032365483-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Krakowska_8.jpg,"Dodać wyraźne żebra i połysk połaci, drobniejsze podziały witryn i jaśniejszą boczną roletę. Szyld i zaplecze wymagają zbliżenia. Pokazać towary przez szyby"
+sectorCathedralAT,osm-1225949162,,70,REJECTED,qa/sectorCathedralAT/views/osm-1225949162-*.jpg,,Opracować podbitkę
+sectorCathedralAT,osm-213811649,,72,REJECTED,qa/sectorCathedralAT/views/osm-213811649-*.jpg,,Zaznaczyć okucie i próg
+sectorCathedralAT,osm-229322837,,80,NOT VERIFIED,qa/sectorCathedralAT/views/osm-229322837-*.jpg,,Rozjaśnić stronę krótką
+sectorCathedralAT,DDB6,82,74,REJECTED,qa/sectorCathedralAT/views/DDB6-*.jpg,https://tarnow.pl/var/ezwebin_site/storage/images/4/5/8/2/1682854-1-pol-PL/TOP_0807.jpg | https://tarnow.pl/var/ezwebin_site/storage/images/_aliases/large/media/images/top_4040/478409-1-pol-PL/TOP_4040.jpg | https://tarnowpl.umt.tarnow.pl/Dla-mieszkancow/Aktualnosci/Miasto/Pomniki-do-renowacji,Pokazać cały front 4+5+4 z narożnikiem i sprawdzić obecność drugiego popiersia. Pogłębić nadproża i narożne bonie. Pokazać z bliska łuk po lewej
+sectorCathedralAT,E170,83,83,PASS,qa/sectorCathedralAT/views/E170-*.jpg,https://commons.wikimedia.org/wiki/File:Budynek_S%C4%85du_Biskupiego_w_Tarnowie_-_1.jpg,"Wysunąć podest i pokazać płaskie stopnie. Wzmocnić profil gzymsu pod dachem. Doświetlić przejście przy ścianie Kanonia II przy Placu Katedralnym 4. Lewa brama z nadświetlem i jodełką, prostokątna krata, numer 4, latarnia przy spuście po prawej i dwie lukarny. Do dopracowania odstęp między środkowymi osiami."
+sectorCathedralAT,D717,81,69,REJECTED,qa/sectorCathedralAT/views/D717-*.jpg,https://commons.wikimedia.org/wiki/File:Kamienica_przy_ulicy_Katedralnej_1_w_Tarnowie_-_2.jpg | https://tarnow.pl/var/ezwebin_site/storage/images/4/7/9/8/1378974-1-pol-PL/plac%20katedralny.jpg,Ująć od placu dwie lukarny oraz wejście z tablicą. Przy ulicy zweryfikować z bliższego zdjęcia podziały skrzydeł i krat. Ustawić dwa prawe ujęcia bliżej osi przejścia i obniżyć je do poziomu drzwi
+sectorCathedralAT,D718,84,85,PASS,qa/sectorCathedralAT/views/D718-*.jpg,https://commons.wikimedia.org/wiki/File:Kamienica_przy_placu_Katedralnym_6_w_Tarnowie_-_4.jpg | https://commons.wikimedia.org/wiki/File:Kamienica_przy_placu_Katedralnym_6_w_Tarnowie_-_2.jpg | https://commons.wikimedia.org/wiki/File:Kamienica_przy_placu_Katedralnym_6_w_Tarnowie_-_5.jpg | https://tarnow.pl/var/ezwebin_site/storage/images/4/7/9/8/1378974-1-pol-PL/plac%20katedralny.jpg,Sprawdzić połać od placu z szerszego kadru. Zmniejszyć wysokość szyldu sklepu i rozjaśnić pas nad portalem. Przesunąć lewy skos bliżej księgarni Plac Katedralny 6. Para kratowanych okien obok drewnianych drzwi z łukowym nadświetlem. Po prawej duża przeszklona księgarnia Biblos z regałami i dwuczęściowym szyldem. Zachowany prześwit od strony placu.
+sectorCathedralAT,E162,83,81,PASS,qa/sectorCathedralAT/views/E162-*.jpg,https://nabor.pcss.pl/image/Thumbnail/70859 | https://nabor.pcss.pl/image/Thumbnail/71293,"Podkreślić pionowe żebra i ciągłe pasy parapetów na fasadzie, dopracować stopnie względem skarpy. Dopracować mały szyld Kopernika 10. Żółte płyciny, duże białe podziały okien, łącznik i zadaszenie nad stopniami ograniczonymi z dwóch stron balustradami."
+sectorCathedralAT,DC4C,81,82,PASS,qa/sectorCathedralAT/views/DC4C-*.jpg,https://images.polskaniezwykla.pl/user/original/647137.jpg | https://s.inyourpocket.com/gallery/233244.jpg,"Cofnąć drzwi za portal, poszerzyć dolne okno obok niego i podkreślić jasny łuk nad kratą. Na zdjęciu medalion nad przejściem leży we wnęce arkady. Skierować światło na ciemną bramę Koci Zamek. Ujęcie z lewej i detal potwierdzają uskokowe obramienie przejścia, kratę, ostrą linię szczytu i sekwencję niższego wykusza, arkad i wysokiej wielobocznej partii z parą okien. Głębokość wnęki przybliżona."
+sectorCathedralAT,E166,84,80,PASS,qa/sectorCathedralAT/views/E166-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Kopernika_4.jpg,"Zróżnicować rozmiary otworów cokołu. Dodać jasne poprzeczki w wąskich oknach i prostsze skrzydła bramy z wysokim nadświetlem. Doświetlić parter Kopernika 4. Dwie osie w wyższej części, brama na styku i zróżnicowane podziały pozostałych okien. Zachowany podział wspólnego muru z nr 6."
+sectorCathedralAT,E165,82,81,PASS,qa/sectorCathedralAT/views/E165-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Kopernika_6.jpg,"Pogłębić środkowy ryzalit, podkreślić jaśniejszy fryz z miejscowymi ubytkami. Zwęzić opaskę bramy. Dodać światło nad bramą Kopernika 6. Pięć osi, brama z lewej, osobne płyciny i małe okrągłe okno w podwyższeniu na osi środkowej."
+sectorCathedralAT,E161,82,82,PASS,qa/sectorCathedralAT/views/E161-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Kopernika_8.jpg,"Rozjaśnić szprosy przeszklenia, zróżnicować tynk cokołu. Zastąpić wzorzyste drzwi prostszą stolarką. Uwydatnić numer przy wejściu Kopernika 8. Pion ciemnego szkła przy wejściu pomiędzy węższym skrzydłem a dwiema parami okien. Widać też przejście w wyższy korpus i małe okno piwniczne."
+sectorCathedralAT,DDB7,,67,REJECTED,qa/sectorCathedralAT/views/DDB7-*.jpg,,Zróżnicować przyziemie
+sectorCathedralAT,E15E,81,80,PASS,qa/sectorCathedralAT/views/E15E-*.jpg,https://commons.wikimedia.org/wiki/File:Wielkie_Schody_w_Tarnowie.jpg | https://commons.wikimedia.org/wiki/File:Tarnow_Wielkie_Schody.jpg | https://zabytek.pl/en/obiekty/dom-%28kamienica%29-857083,"Uwidocznić kratę po lewej. Podkreślić jaśniejsze ramy okien na piętrze i płaskorzeźbiony detal pod parapetami. Doświetlić ciemne skrzydła Wielkie Schody 7. Sześć okien piętra i żółte płyciny, pochyła linia chodnika, kraty i dwa odmienne otwory przy wejściu. Fragment frontu przybliżony."
+sectorCathedralAT,E15F,,69,REJECTED,qa/sectorCathedralAT/views/E15F-*.jpg,,Opracować oprawę parteru
+sectorCathedralAT,DB77,,73,REJECTED,qa/sectorCathedralAT/views/DB77-*.jpg,,Rozwinąć wejście
+sectorCathedralAT,DB78,,74,REJECTED,qa/sectorCathedralAT/views/DB78-*.jpg,,Urozmaicić stojące obok okna
+sectorCathedralAT,DB79,,73,REJECTED,qa/sectorCathedralAT/views/DB79-*.jpg,,Podkreślić bramę na prawo
+sectorCathedralAT,DB7A,80,75,REJECTED,qa/sectorCathedralAT/views/DB7A-*.jpg,https://s2.adresowa.pl/oi/6d/1c/3055a2_400c_big-dom-tarnow.jpg | https://zabytek.pl/en/obiekty/dom-%28kamienica%29-911232,Uwidocznić poziomą poprzeczkę w przeszkleniu oraz dodać mocniejszy profil między piętrami. Pozostałe osie poza zakresem zdjęcia. Odsunąć słup od krawędzi szkła
+sectorCathedralAT,D892,83,81,PASS,qa/sectorCathedralAT/views/D892-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Wlk_Schody_1.jpg | https://www.mmtarnow.com/2020/10/ulica-krotka.html,"Zaokrąglić narożnik przy okapie. Poszerzyć jasne opaski, dodać uskok rury spustowej przy gzymsie i niższą kratę w lewym otworze. Doświetlić pola po obu bokach Wielkie Schody 1. Nierówny rytm trzech osi piętra, kraty po bokach drzwi, schodki, latarnia i tablica z krzyżem odpowiadają elewacji przy schodach."
+sectorCathedralAT,D945,83,81,PASS,qa/sectorCathedralAT/views/D945-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Wlk_Schody_1.jpg,"Zwęzić okna na piętrze, odtworzyć profil podokienników i pogłębić gzyms wieńczący. Rozjaśnić dół lewych drzwi Wielkie Schody 3. Trzy łuki odcinkowe, środkowa witryna na podmurówce, drzwi po prawej i stopnie dochodzące do podniesionego progu."
+sectorCathedralAT,D946,80,76,REJECTED,qa/sectorCathedralAT/views/D946-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Wlk_Schody_1.jpg,Zastosować drobniejsze podziały balustrady. Zweryfikować jasny wielobok za tarasem. Do rozstrzygnięcia liczby osi oraz drzwi potrzeba szerszego zdjęcia. Pokazać drzwi z progu
+sectorKrakowskaAT,DEC4,83,82,PASS,qa/sectorKrakowskaAT/views/DEC4-*.jpg,"https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Krakowska_35_3.jpg | https://commons.wikimedia.org/wiki/File:TARN%C3%93W,_AB-045.jpg","Odtworzyć żłobienia lizen i mniejsze tablice rozdzielające reklamy. Uzupełnić wystawę pod szyldem Krakowska 33. Ceglany front z pięcioma osiami. Łuki przyziemia, niebieski pas reklam oraz pionowy napis po prawej widoczne na detalu i z obu stron."
+sectorKrakowskaAT,DEC5,82,82,PASS,qa/sectorKrakowskaAT/views/DEC5-*.jpg,"https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Krakowska_35_3.jpg | https://commons.wikimedia.org/wiki/File:TARN%C3%93W,_AB-045.jpg","Wzmocnić wsporniki i detal nadproży piętra. Wprowadzić ekspozycję w przeszklonym salonie Krakowska 31. Rozdzielone witryny z odmiennymi szyldami, wejście pośrodku i balkon na jasnym piętrze. Skrajna część z prawej oszacowana."
+sectorKrakowskaAT,DECC,82,81,PASS,qa/sectorKrakowskaAT/views/DECC-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_Krakowska_04.jpg | https://commons.wikimedia.org/wiki/File:Tarnow_Krakowska_49.jpg,"Zwiększyć głębokość wnęk i cień pod górnym okapem. Doprecyzować oznaczenie głównych drzwi Krakowska 51. Bryła wystaje ponad obu sąsiadów. Widać poziome pasy balkonów, wysunięty okap, podziały witryn i wycofane wejście. Szczegóły lokali przybliżone."
+sectorKrakowskaAT,DF81,,72,REJECTED,qa/sectorKrakowskaAT/views/DF81-*.jpg,,Pokazać próg i drogę do drzwi od strony dziedzińca
+sectorKrakowskaAT,D825,81,85,PENDING TECHNICAL REVIEW,qa/sectorKrakowskaAT/views/D825-*.jpg,https://investmap.pl/_i/gallery/200/72/650440_1200x.jpg | https://investmap.pl/_i/gallery/201/73/650441_x800.jpg,Rozjaśnić ochrowe tło i zróżnicować profil zwieńczenia. Układ witryn sprawdzić na fotografii z ulicy. Wydobyć z cienia górne kondygnacje
+sectorKrakowskaAT,D827,,72,REJECTED,qa/sectorKrakowskaAT/views/D827-*.jpg,,Pokazać detal drzwi
+sectorKrakowskaAT,DB16,83,81,PASS,qa/sectorKrakowskaAT/views/DB16-*.jpg,"https://misjonarzetarnow.pl/wp-content/uploads/2024/10/DST_1513-768x512.jpg | https://commons.wikimedia.org/wiki/File:Tarn%C3%B3w,_ulica_Krakowska,_kostel,_%C4%8Deln%C3%AD_pohled.JPG","Przyciemnić podniebienie łuku, odtworzyć podwójny ceglany fryz pod okapem oraz kominy nad parą lukarn. Pokazać od strony kościoła gzyms na zwieńczeniu muru. Ożywić gładką ścianę przejścia Krakowska 41. Dwie pary okien, łukowy przejazd, ceglane lukarny oraz stopniowany szczyt. Widok w osi bramy i z dziedzińca jest zgodny z próbami prześwitu i pomiarami posadzki. Nie weryfikowano jazdy pojazdem."
+sectorKrakowskaAT,DD4D,84,81,PASS,qa/sectorKrakowskaAT/views/DD4D-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Krakowska_25_2.jpg,"Pogłębić wnękę pod wykuszem i zaznaczyć jasne poziome podziały okien. Poprawić czytelność witryny pod drzewem Krakowska 25. Trzy zaokrąglone wykusze, żółty tynk, podział stolarki i osobne przeszklenia handlowe u dołu. Potwierdzony narożnik przy uliczce."
+sectorKrakowskaAT,DD4E,,68,REJECTED,qa/sectorKrakowskaAT/views/DD4E-*.jpg,,Podkreślić wejście
+sectorKrakowskaAT,DD4F,81,81,PENDING TECHNICAL REVIEW,qa/sectorKrakowskaAT/views/DD4F-*.jpg,"https://commons.wikimedia.org/wiki/File:TARN%C3%93W,_AB-050.jpg | https://commons.wikimedia.org/wiki/File:TARN%C3%93W,_AB-051.jpg","Powiększyć nadświetle, umieścić herb z jeźdźcem i litery urzędu, dodać tablicę po lewej i cztery uchwyty flag. Rozsunąć kadr do siedmiu osi. Ominąć pień w lewym skraju frontu"
+sectorKrakowskaAT,DD53,,69,REJECTED,qa/sectorKrakowskaAT/views/DD53-*.jpg,,Opracować połać i oprawę drzwi
+sectorKrakowskaAT,DE09,,76,REJECTED,qa/sectorKrakowskaAT/views/DE09-*.jpg,,Uzupełnić puste wystawy
+sectorKrakowskaAT,DE0A,83,73,REJECTED,qa/sectorKrakowskaAT/views/DE0A-*.jpg,https://nostalgikon.pl/albums/bg/53fb0735-9b0c-4ef5-8282-0fefc0a82adf.jpg | https://cdn.galleries.smcloud.net/thumbs/gf-KSjf-c63o-FGwb_centrum-handlowe-swit-w-tarnowie-15-j.jpg,Dodać wyrazistsze podziały witryn i silniejszy cień pod płytami. Osobno sprawdzić część boczną za narożnymi balkonami. Doświetlić wejście wieżowca
+sectorKrakowskaAT,DE0B,81,82,PASS,qa/sectorKrakowskaAT/views/DE0B-*.jpg,"https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Krakowska_35_1.jpg | https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Krakowska_35_3.jpg | https://commons.wikimedia.org/wiki/File:TARN%C3%93W,_AB-045.jpg","Podwyższyć hełm wieżyczki, dopracować kamienny portal narożny i dodać małe sterczyny szczytu. Opracować wnętrza pustych okien Krakowska 35. Narożna wieżyczka i podwyższony szczyt na tle cegły, pod nimi łuki witryn z półkolistymi nadświetlami. Hełm niższy niż w źródle."
+sectorKrakowskaAT,DECD,82,83,PASS,qa/sectorKrakowskaAT/views/DECD-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_Krakowska_49.jpg | https://commons.wikimedia.org/wiki/File:Tarnow_Krakowska.jpg,"Dodać pionowe zwisy roślinne, poszerzyć skrajne witryny pralni. Wypełnić pustą wystawę z prawej Krakowska 49. Dwa poziomy z balkonami, górny rząd bez nich i wąska brama wśród szyldów usług. Dawne oznaczenia lokali."
+sectorKrakowskaAT,DECE,82,84,PASS,qa/sectorKrakowskaAT/views/DECE-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_Krakowska_47.jpg | https://commons.wikimedia.org/wiki/File:Tarnow_Krakowska.jpg,"Zróżnicować fakturę pionowych pasów i kształty konsol pod balkonami. Doświetlić środkową bramę Krakowska 47. Długie piętro nad lokalami, układ balustrad na tle trzech kondygnacji wysokich okien. Widać środkowe wejście i zróżnicowane podziały sklepów."
+sectorKrakowskaAT,E10D,81,79,REJECTED,qa/sectorKrakowskaAT/views/E10D-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_Krakowska_02.jpg,Doprecyzować ciemnoczerwone obramowanie połaci i zagęścić ornament balustrady. Sprawdzić witryny po prawej osobno. Uzupełnić towary na prawo
+sectorKrakowskaAT,E1C9,,69,REJECTED,qa/sectorKrakowskaAT/views/E1C9-*.jpg,,Pokazać wejście zamiast samych okien
+sectorKrakowskaAT,D6B6,84,87,PASS,qa/sectorKrakowskaAT/views/D6B6-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_szkola_miejska_4.jpg | https://commons.wikimedia.org/wiki/File:Tarnow_szkola_miejska_1.jpg | https://commons.wikimedia.org/wiki/File:Tarnow_szkola_miejska_3.jpg,"Dodać wyraźniej wysuniętą balustradę i środkowy łukowy naczółek pod oknem ostatniej kondygnacji. Umieścić godło po prawej od tablicy i wyprofilować konsole z maskami. Pokazać w zbliżeniu górną krawędź balustrady nad wejściem Kopernika 5. Ryzalit szkoły z trzema łukami wejściowymi, wyższym środkowym portalem, datą 1874 i tablicami. W skrzydłach czytelne zmiany rytmu i poziomu nadproży."
+sectorKrakowskaAT,D76E,82,82,PASS,qa/sectorKrakowskaAT/views/D76E-*.jpg,https://www.mzb.tarnow.pl/uploads/z4_po_poludnie.jpg | https://www.mzb.tarnow.pl/uploads/z4_po_polnoc.jpg,Odwzorować drobniejsze podziały górnych okien i pion rury przy prawej krawędzi. Oświetlić płaszczyznę drzwi Żydowska 4. Wąski pomarańczowy front z dwoma oknami na każdym piętrze. Ujęcie z bliska potwierdza wejście po lewej i ciemną podstawę pod witryną.
+sectorAdditionalAT,CD2C,82,85,PASS,qa/sectorAdditionalAT/views/CD2C-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Krakowska_26.jpg | https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Krakowska_30_2.jpg,"Pogrubić zieleń ram i zwiększyć kontrast liter. Centralny podział lokalu wymaga pełnego zdjęcia. Zdjąć cały front bez latarni Krakowska 28. Niski front, układ cukierni z zielonymi ostrołukami, witryna i szyld nad lokalem obok. Dwie strony widoczne na sąsiednich fotografiach."
+sectorAdditionalAT,1243,80,77,REJECTED,qa/sectorAdditionalAT/views/1243-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Krakowska_34.jpg,"Obniżyć górny szyld w stosunku do ściany szczytowej, zaznaczyć ciemny okap nad wejściem. Usunąć zasłonięcie latarnią"
+sectorAdditionalAT,1244,84,83,PASS,qa/sectorAdditionalAT/views/1244-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Krakowska_34.jpg | https://upload.wikimedia.org/wikipedia/commons/b/bc/Tarnow_kamienica_Krakowska_32_2.jpg,"Wyodrębnić jaśniejszy parter banku od ciemnych boni po stronie apteki. Pogłębić łuk bramy i podcięcia gzymsów. Rozjaśnić wnętrze bramy Krakowska 34. Dziewięć osi z łukami i trójkątnymi naczółkami, brama między apteką a historycznymi witrynami banku."
+sectorAdditionalAT,DDB2,83,79,REJECTED,qa/sectorAdditionalAT/views/DDB2-*.jpg,https://mzb.tarnow.pl/strona/39-zydowska | https://www.mzb.tarnow.pl/uploads/z3_przed_polnoc.JPG | https://www.mzb.tarnow.pl/uploads/z3_po_polnoc.jpg,Pogłębić wnękę nad stopniami i rozjaśnić dolne skrzynki między drzwiami. Przeszklić górę prawego skrzydła. Pokazać całe wejście w detalu
+sectorAdditionalAT,E168,81,76,REJECTED,qa/sectorAdditionalAT/views/E168-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_Walowa_panorama.jpg,"Poszerzyć ciemne ramy, wzmocnić gzyms i pas pod witrynami. Ograniczyć wielkość rombów parteru. Doprecyzować lokal"
+sectorAdditionalAT,E169,84,84,PASS,qa/sectorAdditionalAT/views/E169-*.jpg,https://commons.wikimedia.org/wiki/File:Ulica_Wa%C5%82owa_w_Tarnowie_-_4.jpg | https://www.pokarmlove.com.pl/blog/sofa-tarnow/ | https://images.happycow.net/venues/1024/85/13/hcmp85135_347654.jpeg,"Dodać woluty w balustradzie oraz jasne zworniki i delikatny fryz pod okapem. Wyodrębnić różowy tynk parteru. Rozjaśnić prawą wystawę Wałowa 15. Siedem osi, balkon nad wejściem, dwa pola przy szyldzie SOFA i różne szerokości witryn."
+sectorAdditionalAT,D891,80,82,PASS,qa/sectorAdditionalAT/views/D891-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Wlk_Schody_1.jpg | https://www.mmtarnow.com/2020/10/ulica-krotka.html | https://commons.wikimedia.org/wiki/File:Tarnow_20080708_4162.jpg,"Pogłębić gzyms parteru i cokół pod szybami. Sprawdzić stolarkę z ujęcia prostopadłego. Uzupełnić ekspozycję Krótka 4. Dwa skosy potwierdzają położenie wąskiego frontu, drewniany portal na osi i wysunięty szyld przy przeszklonej witrynie."
+sectorAdditionalAT,E172,83,78,REJECTED,qa/sectorAdditionalAT/views/E172-*.jpg,https://commons.wikimedia.org/wiki/File:Ulica_Wa%C5%82owa_w_Tarnowie_-_3.jpg,"Rozbudować środkową balustradę i konsole pod balkonami, dodać jasne ceglane zworniki i podziały witryn. Wyróżnić drzwi"
+sectorAdditionalAT,E08E,81,80,PENDING TECHNICAL REVIEW,qa/sectorAdditionalAT/views/E08E-*.jpg,https://mzb.tarnow.pl/strona/39-zydowska | https://www.mzb.tarnow.pl/uploads/z4_po_polnoc.jpg,Rozjaśnić kraty i podziały ram. Otwór przy ziemi od strony nr 4 powinien być mniejszy i z wyraźnym rombowym wzorem kraty. Rozjaśnić przyziemie
+sectorAdditionalAT,D8A3,60,74,REJECTED,qa/sectorAdditionalAT/views/D8A3-*.jpg,https://kncn.pl/dom-handlowy-w-centrum-tarnowa-na-sprzedaz/ | https://kncn.pl/wp-content/uploads/2024/08/Oskar_wejscie-glowne_budynek-bez-reklam_KNC-1920x1080.jpg,Dodać schody w dół od lewej krawędzi witryny i niski płaski daszek. Wymodelować kamienne murki oraz ciemne balustrady. Uwydatnić pionowe łączenia blach i obróbkę przy gruncie
+sectorAdditionalAT,D656,81,75,REJECTED,qa/sectorAdditionalAT/views/D656-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Batorego_3_1.jpg,"Poszerzyć szarą wyprawę wokół okna, zwęzić profil balustrady. Do oceny pozostałych przęseł potrzebna jest osobna fotografia. Podkreślić głębokość wnęk"
+sectorAdditionalAT,E174,83,81,PASS,qa/sectorAdditionalAT/views/E174-*.jpg,https://commons.wikimedia.org/wiki/File:Ulica_Wa%C5%82owa_w_Tarnowie_-_3.jpg | https://apartamenty-walowa-4.lesser-poland-hotels.com/data/Photos/OriginalPhoto/3031/303116/303116232/apartamenty-walowa-4-tarnow-photo-3.JPEG,"Poszerzyć widoczne ościeża przejazdu, dodać zaokrąglone podziały żelaznej bramy i tkaninę nad wejściem obok. Odtworzyć podziały witryny z lewej. Zróżnicować wciąż puste boczne pola witryn Wałowa 4. Wejście do pizzerii cofnięte w murze, pionowy szyld sklepu rowerowego, przeszklony lokal z markizą po prawej. Zgodny rytm okien piętra i mniejszych otworów tuż pod okapem. Przekroje wnęki sprawdzone w silniku."
+sectorAdditionalAT,DD1B,83,74,REJECTED,qa/sectorAdditionalAT/views/DD1B-*.jpg,https://commons.wikimedia.org/wiki/File:Zesp%C3%B3%C5%82_zabudowy_Muzeum_Diecezjalnego_w_Tarnowie_-_1.jpg,Wysunąć wsporniki latarń oraz nadproże drzwi i zaznaczyć różnicę w wysokości kolejnych parapetów. Przybliżyć łuk w przejściu
+sectorAdditionalAT,12D7,82,81,PENDING TECHNICAL REVIEW,qa/sectorAdditionalAT/views/12D7-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Krakowska_2_1.jpg | https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Krakowska_2_2.jpg | https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Krakowska_2_4.jpg,"Dodać wyraźne żłobienia filarów, trójkątny naczółek nad parą okien i większy kontrast koloru parteru. Ująć osobno centralne balkony. Doświetlić ciemne pola"
+sectorAdditionalAT,E86E,84,84,PASS,qa/sectorAdditionalAT/views/E86E-*.jpg,https://kncn.pl/dom-handlowy-w-centrum-tarnowa-na-sprzedaz/ | https://kncn.pl/wp-content/uploads/2024/08/Oskar_wejscie-glowne_budynek-bez-reklam_KNC-1920x1080.jpg,"Rozjaśnić dolne przeszklenia i dodać poziome żaluzje za szybami. Wyodrębnić listwy nad dachem na tle nieba. Wyróżnić klamki i ościeża Urszulańska 5. Front Oskara z czerwonymi słupami, szyldem i stalową kratownicą nad schodami, po prawej pochylnia. Tylko ten segment, oddzielna ściana D8A3 wymaga poprawy."
+sectorAdditionalAT,D8AC,83,78,REJECTED,qa/sectorAdditionalAT/views/D8AC-*.jpg,"https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Krakowska_27.jpg | https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Krakowska_27_2.jpg | https://commons.wikimedia.org/wiki/File:Krakowska_Street,_Tarn%C3%B3w_(fragm.).jpg","Pogłębić uskok wykusza, dodać relief płycin i większy łamany daszek nad szczytem. Rozjaśnić szprosy witryn. Doposażyć puste lokale"
+sectorAdditionalAT,E0E6,81,75,REJECTED,qa/sectorAdditionalAT/views/E0E6-*.jpg,"https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Krakowska_13.jpg | https://commons.wikimedia.org/wiki/File:UlicaKrakowska-WidokNaP%C3%B3%C5%82nocnyWsch%C3%B3d-POL,_Tarn%C3%B3w.jpg | https://commons.wikimedia.org/wiki/File:Tarnow_Krakowska_nowa_1.jpg | https://commons.wikimedia.org/wiki/File:Tarnow_Krakowska_03.jpg",Zaznaczyć głębsze ościeża pod wspólnym gzymsem. Zweryfikować drzwi i napisy na zdjęciu z bliska. Poprawić kontrast oznakowania
+sectorAdditionalAT,1247,84,82,PASS,qa/sectorAdditionalAT/views/1247-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Krakowska_32_1.jpg | https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Krakowska_32_2.jpg | https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Krakowska_34.jpg,"Dodać kute spirale balustrady, mocniejsze łuki ozdobne nad oknami i łańcuchy między słupkami. Pokazać drzwi bez lampy Krakowska 32A. Pięć osi, środkowy balkon pod naczółkiem, szyld galerii, zielony pas lokalu i skrajne wejście."
+sectorAdditionalAT,1248,80,80,PENDING TECHNICAL REVIEW,qa/sectorAdditionalAT/views/1248-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Krakowska_32_2.jpg,Zwiększyć wysięg wsporników pod parapetem i rozjaśnić środkowe szprosy. Uzupełnić źródło o kadr z narożnika. Pokazać górę bez latarni
+sectorAdditionalAT,1249,83,83,PASS,qa/sectorAdditionalAT/views/1249-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Krakowska_30_2.jpg,"Pogłębić obramienie drzwi i dodać kamienne konsole pod parapetami. Pokazać osobno boczny ciąg okien. Wypełnić zaślepione pole wyżej Krakowska 30. Narożnik z balkonem nad wejściem, dwa okna na froncie i parter z podziałami obok bistro."
+sectorAdditionalAT,124B,84,81,PASS,qa/sectorAdditionalAT/views/124B-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Krakowska_22.jpg,"Zróżnicować obramienia otworów piwnicznych oraz jasność tynku po obu stronach linii podziału z sąsiadem. Rozjaśnić okno po lewej Krakowska 22. Pięć osi ceglanego segmentu, trójkątne naczółki, napis pasmanterii i środkowe drzwi z numerem."
+sectorAdditionalAT,113E,84,82,PASS,qa/sectorAdditionalAT/views/113E-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Krakowska_26.jpg,"Podkreślić wsporniki, rozjaśnić pasy nad piętrem, dodać detale dawnych szyldów. Doświetlić szyldy Krakowska 26. Balkon na osi bramy, pięć okien powyżej jasnego przyziemia, dwa odmienne szyldy sklepowe po bokach."
+sectorAdditionalAT,0EFE,83,82,PASS,qa/sectorAdditionalAT/views/0EFE-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Kaczkowskiego_4.jpg,"Pogłębić narożne bonie i nadproża, urozmaicić fakturę szarej podstawy. Sprawdzić stopnie od strony prawego wejścia. Pokazać detal portalu Kaczkowskiego 4. Dwa ryzality z tympanonami. Pośrodku blenda i trzy łukowe okna oraz pojedyncze okno z lewej."
+sectorAdditionalAT,0F37,83,80,PASS,qa/sectorAdditionalAT/views/0F37-*.jpg,"https://commons.wikimedia.org/wiki/File:TARN%C3%93W,_AB-052.jpg | https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Krakowska_22.jpg","Dodać widok ścięcia narożnika z balkonami. Zróżnicować kamienne opaski, podkreślić płaskorzeźby między kondygnacjami. Poprawić czytelność tablic Kaczkowskiego 1. Siedem osi ceglanych pięter nad kremową podstawą, ciemne poziome gzymsy i obramienia wejścia. Prawy skos ponownie czytelny."
+sectorAdditionalAT,CEA3,82,84,PASS,qa/sectorAdditionalAT/views/CEA3-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Krakowska_6_1.jpg | https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Krakowska_6_2.jpg,"Zwiększyć wysięg wsporników balkonu, odtworzyć profilowane zwieńczenia z kartuszami. Zmienić głębokość boni przy parterze. Przybliżyć bramę obok Krakowska 6. Łuk bramy, balkon, dwie grupy po cztery otwory i odrębne oznakowanie sąsiednich lokali. Relief masek uproszczony."
+sectorAdditionalAT,E173,82,76,REJECTED,qa/sectorAdditionalAT/views/E173-*.jpg,https://commons.wikimedia.org/wiki/File:Ul._Wa%C5%82owa_w_Tarnowie_-_widok_ze_scholasterii.jpg | https://commons.wikimedia.org/wiki/File:Ulica_Wa%C5%82owa_w_Tarnowie_-_3.jpg,"Wzmocnić ramy i podokienniki, dodać dekorację między parami okien oraz kontrastowe szyldy przyziemia. Uzupełnić lokal i oznakowanie"
+sectorAdditionalAT,DC47,84,81,PASS,qa/sectorAdditionalAT/views/DC47-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Krakowska_3_2.jpg,"Wyodrębnić głębszy szczyt skrajnego przęsła, dopracować kamienny ornament nad łukami. Po lewej na parterze przywrócić szersze witryny. Uzupełnić ciemne witryny Krakowska 3. Kontrola pokazuje oba balkony, środkowe wysokie okno i zwieńczenie prawej części. Widać pełny rytm parteru od strony ulicy."
+sectorAdditionalAT,D72B,81,84,PASS,qa/sectorAdditionalAT/views/D72B-*.jpg,https://tarnow.ikc.pl/wp-content/uploads/2024/07/Monika-Batko-Hotel-Krakowski_w-1024x683.jpg,"Poszerzyć i obniżyć stopnie drugiego wejścia, zmniejszyć wysokość poręczy. Zaostrzyć modelunek reliefów i girland, zaznaczyć kamienny cokół od lewej oraz czerwone pokrycie dachu. Pokazać stopnie z boku Dawny Hotel Krakowski. W siedmiu osiach odrębne schody drugiego wejścia, balkon nad apteką w osi czwartej i boczne łuki lokalu od strony Wałowej. Na piętrze zachowane płaskorzeźby."
+sectorAdditionalAT,DB93,82,79,REJECTED,qa/sectorAdditionalAT/views/DB93-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Krakowska_5.jpg,"Podwyższyć tympanon, poszerzyć skrajne witryny i zwiększyć wysięg balustrady. Rozwinąć środkowe wejście"
+sectorAdditionalAT,1291,84,85,PASS,qa/sectorAdditionalAT/views/1291-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Krakowska_8.jpg,"Zróżnicować głębokość wejść do lokali i podkreślić profilowane nadproża piętra. Zweryfikować aktualne nazwy punktów handlowych. Urozmaicić powierzchnię przejazdu Krakowska 8. Żółte tło, szczyt z okienkiem, siedem osi i przejazd na osi fasady. Widok w głębi i pomiar 148 próbek potwierdzają ciągłość przejścia."
+sectorAdditionalAT,12D5,80,83,PENDING TECHNICAL REVIEW,qa/sectorAdditionalAT/views/12D5-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Krakowska_2_2.jpg | https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Krakowska_6_2.jpg,Zwiększyć kontrast ram i poziomych pasów. Zweryfikować balkony i portal frontalną fotografią. Wypełnić bok witryny
+sectorBemaAT,D1C1,,77,REJECTED,qa/sectorBemaAT/views/D1C1-*.jpg,,Opracować krawędź szczytu
+sectorBemaAT,D277,85,88,PASS,qa/sectorBemaAT/views/D277-*.jpg,https://www.bema20.pl/o-nas/ | https://www.bema20.pl/wp-content/uploads/2022/09/Bema20-z-zewnatrz-1024x683.jpg | https://www.bema20.pl/wp-content/uploads/2022/09/Bema20-po-2WS.jpg | https://www.openstreetmap.org/way/221182792,"Dodać wyraźny pionowy uchwyt na lewym skraju prawego pola, rozjaśnić drewno i stopnie. Potwierdzić położenie witryny na szerszym zdjęciu z ulicy. Zbliżyć ekspozycję w środku Bema 20. Witryna Galerii Bema20 ma trzy wysokie przeszklenia, ramy drewniane, kamienne progi, prawe drzwi z pionowym uchwytem, dwie donice i środkowy plakat. Umiejscowienie w środkowej części obrysu przybliżone."
+sectorBemaAT,CEA4,81,85,PENDING TECHNICAL REVIEW,qa/sectorBemaAT/views/CEA4-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Bema_14.jpg | https://www.openstreetmap.org/way/221183096,"Doprecyzować znak nad drzwiami i mały poziomy szyld, zwęzić obramowanie przyziemia. Dla całego frontu potrzebne ujęcie wprost. Włączyć cały emblemat do detalu"
+sectorBemaAT,D707,,74,REJECTED,qa/sectorBemaAT/views/D707-*.jpg,,Ująć wjazd od ulicy
+sectorBemaAT,D878,,69,REJECTED,qa/sectorBemaAT/views/D878-*.jpg,,Sprawdzić poziom terenu
+sectorBemaAT,D933,,80,NOT VERIFIED,qa/sectorBemaAT/views/D933-*.jpg,,Pokazać narożnik od drzwi
+sectorBemaAT,D935,,76,REJECTED,qa/sectorBemaAT/views/D935-*.jpg,,Przenieść detal na drzwi
+sectorBemaAT,D938,,74,REJECTED,qa/sectorBemaAT/views/D938-*.jpg,,Ująć stronę od drzwi
+sectorBemaAT,D93A,,75,REJECTED,qa/sectorBemaAT/views/D93A-*.jpg,,Skierować detal na balustradę
+sectorBemaAT,DB6A,,72,REJECTED,qa/sectorBemaAT/views/DB6A-*.jpg,,Ująć dostęp z boku
+sectorBemaAT,E09D,,77,REJECTED,qa/sectorBemaAT/views/E09D-*.jpg,,Odsunąć lewy skos
+sectorBemaAT,E09E,,85,NOT VERIFIED,qa/sectorBemaAT/views/E09E-*.jpg,,Odsunąć skosy zza narożników
+sectorBemaAT,E09F,,77,REJECTED,qa/sectorBemaAT/views/E09F-*.jpg,,Pokazać przejście przy uskoku
+sectorBemaAT,D400,,84,NOT VERIFIED,qa/sectorBemaAT/views/D400-*.jpg,,Pokazać cały próg
+sectorBemaAT,D64C,81,89,PASS,qa/sectorBemaAT/views/D64C-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Walowa_24.jpg,"Sprawdzić położenie dolnego balkonu na zdjęciu na wprost. Nadać wnękom mocniejszy żółty kolor, zróżnicować łuki przyziemia i odtworzyć profilowane zwieńczenia nad oknami. Pokazać bliżej balustrady Brodzińskiego obok Wałowej 24. Pięć osi nad ciemnymi arkadami, dwa piętra z balkonami i opaskami, medaliony pod dachem i pas niskich okien. Położenie dolnego balkonu do dokładniejszego ustalenia."
+sectorBemaAT,D64D,,73,REJECTED,qa/sectorBemaAT/views/D64D-*.jpg,,Przenieść detal na drzwi
+sectorBemaAT,D70D,49,75,REJECTED,qa/sectorBemaAT/views/D70D-*.jpg,https://investmap.pl/_i/gallery/201/73/650441_x800.jpg | https://investmap.pl/_i/gallery/200/72/650440_1200x.jpg | https://investmap.pl/_i/gallery/199/71/650439_1200x.jpg,"Zróżnicować szerokości okien, odtworzyć przestrzenny podział części balkonowej i pełniejsze pasy podokienne. Do lokalizacji drzwi potrzebny kadr z ulicy. Odsunąć front"
+sectorBemaAT,D70E,42,71,REJECTED,qa/sectorBemaAT/views/D70E-*.jpg,https://investmap.pl/_i/gallery/201/73/650441_x800.jpg | https://investmap.pl/_i/gallery/200/72/650440_1200x.jpg | https://investmap.pl/_i/gallery/199/71/650439_1200x.jpg,"Odtworzyć balkony od Legionów, wydzielić pion klatki oraz różne szerokości otworów. Oś wejścia sprawdzić wprost od ulicy. Pokazać dostęp"
+sectorBemaAT,D70F,,74,REJECTED,qa/sectorBemaAT/views/D70F-*.jpg,,Zbliżyć portal
+sectorBemaAT,DABC,26,81,REJECTED,qa/sectorBemaAT/views/DABC-*.jpg,https://audiowalks.centropa.org/wp-content/uploads/2022/09/tarnow-fudem-audioguide-050.jpg | https://audiowalks.centropa.org/wp-content/uploads/2022/09/tarnow-fudem-audioguide-051.jpg | https://oldskulltattoo.pl/ | https://www.it.tarnow.pl/object/ulica-goldhammera/,"Zachodnią ścianę ułożyć w siedmiu osiach, nad bramą w czwartej dodać kamienny balkon i łukowy naczółek. Nad bocznymi oknami trójkąty. Cofnąć wejście przy południowym narożniku. Od Waryńskiego grupować okna parami. Objąć stopę drzwi i poziom chodnika w detalu"
+sectorBemaAT,DAC1,28,78,REJECTED,qa/sectorBemaAT/views/DAC1-*.jpg,https://audiowalks.centropa.org/wp-content/uploads/2022/09/tarnow-fudem-audioguide-051.jpg | https://www.it.tarnow.pl/object/ulica-goldhammera/ | https://audiowalks.centropa.org/station/5-2-winery-at-goldhammera-street/,"Obniżyć o kondygnację, zdjąć balkony, wprowadzić rdzawy boniowany cokół, pionowe lizeny i osobny pas niskich okien najwyższej kondygnacji. Ustalić szerszym zdjęciem położenie pozostałych otworów. Zbliżyć drzwi"
+sectorBemaAT,DDB8,,81,NOT VERIFIED,qa/sectorBemaAT/views/DDB8-*.jpg,,Odsunąć prawy kadr zza przeszkody
+sectorBemaAT,D4CF,,74,REJECTED,qa/sectorBemaAT/views/D4CF-*.jpg,,Dopracować krawędź dachu
+sectorBemaAT,D4D1,83,77,REJECTED,qa/sectorBemaAT/views/D4D1-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Bema_14.jpg | https://www.openstreetmap.org/way/221183097,"Zwęzić obramowanie fryzu, przyciemnić tynk górnej części i zaznaczyć pionowy uskok przed rynną. Resztę frontu udokumentować na osobnej fotografii. Ująć szerzej obie strony ozdobnego pasa przy rynnach"
+sectorBemaAT,D71A,,69,REJECTED,qa/sectorBemaAT/views/D71A-*.jpg,,Sprawdzić domknięcie połaci na uskoku
+sectorBemaAT,D71B,,68,REJECTED,qa/sectorBemaAT/views/D71B-*.jpg,,Ująć drugą stronę
+sectorBemaAT,D71C,,77,REJECTED,qa/sectorBemaAT/views/D71C-*.jpg,,Doświetlić skrzydła
+sectorBemaAT,DAC7,,69,REJECTED,qa/sectorBemaAT/views/DAC7-*.jpg,,Pokazać bok domu
+sectorBemaAT,DAC8,,75,REJECTED,qa/sectorBemaAT/views/DAC8-*.jpg,,Rozsunąć skosy
+sectorBemaAT,DACA,,72,REJECTED,qa/sectorBemaAT/views/DACA-*.jpg,,Ująć drzwi
+sectorBemaAT,DACB,,74,REJECTED,qa/sectorBemaAT/views/DACB-*.jpg,,Pokazać dojście
+sectorBemaAT,DACC,,77,REJECTED,qa/sectorBemaAT/views/DACC-*.jpg,,Sprawdzić urwanie połaci
+sectorBemaAT,DCFF,,68,REJECTED,qa/sectorBemaAT/views/DCFF-*.jpg,,Dopracować okap i wnęki
+sectorBemaAT,DD00,,79,REJECTED,qa/sectorBemaAT/views/DD00-*.jpg,,Odsłonić kontrolę zza białego muru
+sectorBemaAT,DD01,,77,REJECTED,qa/sectorBemaAT/views/DD01-*.jpg,,Skierować detal na próg
+sectorBemaAT,DD04,,76,REJECTED,qa/sectorBemaAT/views/DD04-*.jpg,,Objąć całą ścianę wjazdu
+sectorBemaAT,DDB9,83,79,REJECTED,qa/sectorBemaAT/views/DDB9-*.jpg,https://www.wsd.tarnow.pl/seminarium/aktualnosci-art/451-zakonczenie-jubileuszu-200-lecia-seminarium | https://rdn.pl/wp-content/uploads/2021/09/wyzsze-seminarnium-duchowne-facebook-1024x768.jpg | https://wf1.xcdn.pl/files/21/09/11/357792_8TCV_IMG_4050_83.jpg.webp,Pokazać głębię podcienia zamiast ciemnych pól. Obniżyć ich górną granicę i sprawdzić stożek na szerszej wieży z dalszej kamery. Pokazać przyziemie baszty od frontu wraz z wejściem i doświetlić ościeża
+sectorBemaAT,E3BC,,66,REJECTED,qa/sectorBemaAT/views/E3BC-*.jpg,,Sprawdzić połać i dojście
+sectorBemaAT,E3BD,,78,REJECTED,qa/sectorBemaAT/views/E3BD-*.jpg,,Ująć bok przy okapie
+sectorBemaAT,E929,,70,REJECTED,qa/sectorBemaAT/views/E929-*.jpg,,Pokazać wejście
+sectorBemaAT,E9F7,,76,REJECTED,qa/sectorBemaAT/views/E9F7-*.jpg,,Objąć bok i próg
+sectorBemaAT,D668,,78,REJECTED,qa/sectorBemaAT/views/D668-*.jpg,,Podkreślić nadproże
+sectorBemaAT,D669,,77,REJECTED,qa/sectorBemaAT/views/D669-*.jpg,,Ująć próg
+sectorBemaAT,D71D,,70,REJECTED,qa/sectorBemaAT/views/D71D-*.jpg,,Odsłonić front
+sectorBemaAT,D71E,,73,REJECTED,qa/sectorBemaAT/views/D71E-*.jpg,,Pokazać dostęp
+sectorBemaAT,D71F,,71,REJECTED,qa/sectorBemaAT/views/D71F-*.jpg,,Ująć dostęp z boku lub od podwórza
+sectorBemaAT,D720,,78,REJECTED,qa/sectorBemaAT/views/D720-*.jpg,,Powiązać widoki przez narożnik
+sectorRest01AT,1129,,72,REJECTED,qa/sectorRest01AT/views/1129-*.jpg,,Urozmaicić tynk
+sectorRest01AT,CEA6,,73,REJECTED,qa/sectorRest01AT/views/CEA6-*.jpg,,Wyróżnić próg
+sectorRest01AT,E198,,68,REJECTED,qa/sectorRest01AT/views/E198-*.jpg,,Ominąć lewą kratę w kadrze
+sectorRest01AT,DEC9,,69,REJECTED,qa/sectorRest01AT/views/DEC9-*.jpg,,Pokazać stronę wejścia
+sectorRest01AT,E747,,71,REJECTED,qa/sectorRest01AT/views/E747-*.jpg,,Doświetlić stolarkę
+sectorRest01AT,E9B5,,70,REJECTED,qa/sectorRest01AT/views/E9B5-*.jpg,,Sprawdzić tylny spadek gruntu
+sectorRest01AT,osm-221182804,,71,REJECTED,qa/sectorRest01AT/views/osm-221182804-*.jpg,,Uwidocznić styk ze śniegiem
+sectorRest01AT,osm-221182839,,70,REJECTED,qa/sectorRest01AT/views/osm-221182839-*.jpg,,Podkreślić cokół
+sectorRest01AT,osm-1034601496,,69,REJECTED,qa/sectorRest01AT/views/osm-1034601496-*.jpg,,Doświetlić właściwe wejście
+sectorRest01AT,osm-1034601498,,70,REJECTED,qa/sectorRest01AT/views/osm-1034601498-*.jpg,,Podkreślić złącze dachu
+sectorRest01AT,osm-1034601499,,71,REJECTED,qa/sectorRest01AT/views/osm-1034601499-*.jpg,,Dodać detale okuć
+sectorRest01AT,osm-1034601521,,70,REJECTED,qa/sectorRest01AT/views/osm-1034601521-*.jpg,,Uwydatnić próg
+sectorRest01AT,osm-1036392811,,74,REJECTED,qa/sectorRest01AT/views/osm-1036392811-*.jpg,,Dodać różnice bram
+sectorRest01AT,osm-1036649359,,74,REJECTED,qa/sectorRest01AT/views/osm-1036649359-*.jpg,,Podkreślić parapet
+sectorRest01AT,osm-1037212970,,69,REJECTED,qa/sectorRest01AT/views/osm-1037212970-*.jpg,,Objąć kadr bez ścian bocznych
+sectorRest01AT,osm-1445886827,,69,REJECTED,qa/sectorRest01AT/views/osm-1445886827-*.jpg,,Pokazać całość boku
+sectorRest01AT,osm-221182696,,68,REJECTED,qa/sectorRest01AT/views/osm-221182696-*.jpg,,Wyodrębnić drzwi
+sectorRest01AT,osm-221182899,,70,REJECTED,qa/sectorRest01AT/views/osm-221182899-*.jpg,,Podkreślić zadaszenie
+sectorRest01AT,osm-221182951,,69,REJECTED,qa/sectorRest01AT/views/osm-221182951-*.jpg,,Doprecyzować próg
+sectorRest01AT,osm-221182959,,65,REJECTED,qa/sectorRest01AT/views/osm-221182959-*.jpg,,Ująć stronę od drzwi
+sectorRest01AT,osm-221183016,,68,REJECTED,qa/sectorRest01AT/views/osm-221183016-*.jpg,,Odsunąć kadr zza przybudówki
+sectorRest01AT,osm-1034298916,,64,REJECTED,qa/sectorRest01AT/views/osm-1034298916-*.jpg,,Pokazać wejście
+sectorRest01AT,osm-1034298918,,60,REJECTED,qa/sectorRest01AT/views/osm-1034298918-*.jpg,,Odsłonić narożnik
+sectorRest01AT,osm-1034298929,,74,REJECTED,qa/sectorRest01AT/views/osm-1034298929-*.jpg,,Dodać uchwyty
+sectorRest01AT,osm-1034601497,,65,REJECTED,qa/sectorRest01AT/views/osm-1034601497-*.jpg,,Pokazać połączenie z wejściem
+sectorRest01AT,D4D0,,70,REJECTED,qa/sectorRest01AT/views/D4D0-*.jpg,,Odsunąć pień z osi
+sectorRest01AT,E937,,65,REJECTED,qa/sectorRest01AT/views/E937-*.jpg,,Dodać głębię wnętrz
+sectorRest01AT,E86F,80,77,REJECTED,qa/sectorRest01AT/views/E86F-*.jpg,https://i.st-nieruchomosci-online.pl/hv465kl/lokal-tarnow.jpg | https://kncn.pl/wp-content/uploads/2024/08/Oskar_wejscie-glowne_budynek-bez-reklam_KNC-1920x1080.jpg | https://www.openstreetmap.org/way/221182560,"Przy wejściu obniżyć jasny pas szyldu i zróżnicować kolor paneli. Dodać detale pod okapem i na słupkach, pogłębić wnękę. Rozjaśnić stolarkę i uczytelnić oznaczenie nad wejściem"
+sectorRest01AT,D74F,,71,REJECTED,qa/sectorRest01AT/views/D74F-*.jpg,,Uwydatnić cokół
+sectorRest01AT,DF83,,77,REJECTED,qa/sectorRest01AT/views/DF83-*.jpg,,Zróżnicować ciemne wrota
+sectorRest01AT,E052,,61,REJECTED,qa/sectorRest01AT/views/E052-*.jpg,,Pokazać drugą stronę
+sectorRest01AT,11FC,,71,REJECTED,qa/sectorRest01AT/views/11FC-*.jpg,,Dodać okucia
+sectorRest01AT,11FD,,76,REJECTED,qa/sectorRest01AT/views/11FD-*.jpg,,Zróżnicować segmenty
+sectorRest01AT,1245,,65,REJECTED,qa/sectorRest01AT/views/1245-*.jpg,,Wyodrębnić wejście
+sectorRest01AT,124A,,68,REJECTED,qa/sectorRest01AT/views/124A-*.jpg,,Przybliżyć drzwi
+sectorRest01AT,124C,,67,REJECTED,qa/sectorRest01AT/views/124C-*.jpg,,Uzupełnić wnętrze
+sectorRest01AT,0EFF,,65,REJECTED,qa/sectorRest01AT/views/0EFF-*.jpg,,Pokazać drzwi
+sectorRest01AT,E0D7,,70,REJECTED,qa/sectorRest01AT/views/E0D7-*.jpg,,Dodać oprawę
+sectorRest01AT,DC6F,,71,REJECTED,qa/sectorRest01AT/views/DC6F-*.jpg,,Doprecyzować próg
+sectorRest01AT,DA5D,,72,REJECTED,qa/sectorRest01AT/views/DA5D-*.jpg,,Rozwinąć okap
+sectorRest01AT,osm-221182870,,67,REJECTED,qa/sectorRest01AT/views/osm-221182870-*.jpg,,Przybliżyć końcową bramę
+sectorRest01AT,DB7C,,68,REJECTED,qa/sectorRest01AT/views/DB7C-*.jpg,,Uwidocznić próg
+sectorRest01AT,D1B0,,76,REJECTED,qa/sectorRest01AT/views/D1B0-*.jpg,,Pokazać całe wejście
+sectorRest01AT,D278,,66,REJECTED,qa/sectorRest01AT/views/D278-*.jpg,,Przybliżyć strefę wejścia
+sectorRest01AT,CEA5,,61,REJECTED,qa/sectorRest01AT/views/CEA5-*.jpg,,Odsłonić cały front
+sectorRest01AT,CD2E,,78,REJECTED,qa/sectorRest01AT/views/CD2E-*.jpg,,Doświetlić drzwi
+sectorRest01AT,D649,,66,REJECTED,qa/sectorRest01AT/views/D649-*.jpg,,Zdjąć drzwi z bliska
+sectorRest01AT,E15B,,69,REJECTED,qa/sectorRest01AT/views/E15B-*.jpg,,Uwydatnić parter
+sectorRest01AT,D3FF,,77,REJECTED,qa/sectorRest01AT/views/D3FF-*.jpg,,Doświetlić bramę
+sectorRest01AT,D7C8,,69,REJECTED,qa/sectorRest01AT/views/D7C8-*.jpg,,Zróżnicować stolarkę
+sectorRest01AT,DA02,,68,REJECTED,qa/sectorRest01AT/views/DA02-*.jpg,,Przenieść detal na drzwi
+sectorRest01AT,DC31,,70,REJECTED,qa/sectorRest01AT/views/DC31-*.jpg,,Wydzielić parter
+sectorRest01AT,DC32,,60,REJECTED,qa/sectorRest01AT/views/DC32-*.jpg,,Ustalić kadr z wejściem
+sectorRest01AT,DC33,,60,REJECTED,qa/sectorRest01AT/views/DC33-*.jpg,,Pokazać szerszy kontekst
+sectorRest01AT,DCF3,,69,REJECTED,qa/sectorRest01AT/views/DCF3-*.jpg,,Doświetlić drzwi
+sectorRest01AT,DCF4,,67,REJECTED,qa/sectorRest01AT/views/DCF4-*.jpg,,Skupić detal na wejściu
+sectorRest01AT,DCF7,56,70,REJECTED,qa/sectorRest01AT/views/DCF7-*.jpg,https://commons.wikimedia.org/wiki/File:Ulica_%C5%BBydowska_w_Tarnowie_-_widok_z_Domu_Florenckiego.jpg | https://www.mzb.tarnow.pl/uploads/z15_po_polnoc.jpg,"Przywrócić witrynę, wąską stolarkę, szyld i kamienny cokół przy sąsiedzie nr 15. Rozjaśnić opaski, wyrównać gzyms. Odróżnić portale"
+sectorRest01AT,E167,52,59,REJECTED,qa/sectorRest01AT/views/E167-*.jpg,https://commons.wikimedia.org/wiki/File:Budynek_Miejskiej_Kasy_Oszcz%C4%99dno%C5%9Bciowej_w_Tarnowie_-_2.jpg | https://commons.wikimedia.org/wiki/File:Walowa_Street.jpg,"Odtworzyć podziały w grupach 3, 2, 3, 3. W cokole wykonać boniowanie, otwory, drzwi oraz krótką balustradę przy stopniach. Dodać rzeźby i relief przy tympanonie, zmienić cel kamery zbliżeniowej. Sprawdzić głębokość fundamentu i pokazać portal"
+sectorRest01AT,E16A,70,77,REJECTED,qa/sectorRest01AT/views/E16A-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_Walowa_panorama.jpg | https://commons.wikimedia.org/wiki/File:Ulica_Wa%C5%82owa_w_Tarnowie_-_4.jpg,"Zweryfikować skrajną oś przed zmianą rytmu. Poszerzyć ciemne ramy witryn, dodać ozdobniejsze wsporniki i gęstszy podział balustrady. Doposażyć lokal"
+sectorRest01AT,E16B,,72,REJECTED,qa/sectorRest01AT/views/E16B-*.jpg,,Pokazać próg bez skrótu
+sectorRest01AT,E16C,,67,REJECTED,qa/sectorRest01AT/views/E16C-*.jpg,,Uwydatnić bramę
+sectorRest01AT,E16E,,69,REJECTED,qa/sectorRest01AT/views/E16E-*.jpg,,Pokazać zbliżenie wejścia
+sectorRest01AT,D7CB,,70,REJECTED,qa/sectorRest01AT/views/D7CB-*.jpg,,Urozmaicić parter
+sectorRest01AT,D88A,85,84,PASS,qa/sectorRest01AT/views/D88A-*.jpg,https://tarnow.pl/var/ezwebin_site/storage/images/7/5/1/9/1289157-1-pol-PL/zImage4.jpg | https://tarnow.pl/var/ezwebin_site/storage/images/4/1/8/8/1248814-2-pol-PL/PlacKazimierza-koniecremontu.jpg | https://tarnow.pl/Miasto/Rozwoj/Rewitalizacja-miasta/Galeria/Remont-ulicy-Katedralnej | https://www.mmtarnow.com/2020/10/plac-kazimierza-wielkiego.html | https://1.bp.blogspot.com/-Vp0r48KyQ5k/X3Y7PJ4vtvI/AAAAAAAAHc4/1IW1Cu7Qc1Uo-VdgmlxkOhrIydknu1niQCLcBGAsYHQ/w640-h480/004.jpg,"Pod balkonami powiększyć ażurowe esowate wsporniki i rozjaśnić obramienia okien. Zwęzić skrajne słupki witryn, dodać tablicę nad drzwiami od placu. Rozjaśnić regały i objąć balkon wraz z bramą od placu bez drzew Katedralna 2. Dwa zdjęcia miejskie i pięć kadrów AT potwierdzają ustawienie dwóch szerokich balkonów na trzech środkowych osiach od placu oraz osobny krótki balkon i łuki nad witrynami na długiej elewacji. Zgodne boniowanie, pas cokołu i układ parteru. 11 bezpośrednich trafień oraz osobny pomiar 18 punktów przy podejściach."
+sectorRest01AT,D947,47,71,REJECTED,qa/sectorRest01AT/views/D947-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Targowa_12_1.jpg | https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Targowa_12_2.jpg,"Zachować kratę, otworzyć witrynę od strony nr 12, dodać mocny okap i parapety na wspólnych gzymsach. Potwierdzić resztę osi osobnym zdjęciem. Podkreślić portal"
+sectorRest01AT,DC38,,72,REJECTED,qa/sectorRest01AT/views/DC38-*.jpg,,Uwydatnić klamkę
+sectorRest01AT,DC39,,68,REJECTED,qa/sectorRest01AT/views/DC39-*.jpg,,Urozmaicić skrajne drzwi
+sectorRest01AT,DC41,,65,REJECTED,qa/sectorRest01AT/views/DC41-*.jpg,,Objąć kadrem wejście
+sectorRest01AT,DCFB,,66,REJECTED,qa/sectorRest01AT/views/DCFB-*.jpg,,Przybliżyć drzwi
+sectorRest01AT,DC6D,,70,REJECTED,qa/sectorRest01AT/views/DC6D-*.jpg,,Wyposażyć wnętrza
+sectorRest01AT,D828,,73,REJECTED,qa/sectorRest01AT/views/D828-*.jpg,,Pokazać przejście
+sectorRest01AT,D648,,69,REJECTED,qa/sectorRest01AT/views/D648-*.jpg,,Dodać oprawę drzwi
+sectorRest02AT,DB74,,62,REJECTED,qa/sectorRest02AT/views/DB74-*.jpg,,Ominąć narożniki
+sectorRest02AT,DC37,,71,REJECTED,qa/sectorRest02AT/views/DC37-*.jpg,,Rozwinąć obramienia
+sectorRest02AT,E16D,,59,REJECTED,qa/sectorRest02AT/views/E16D-*.jpg,,Odsłonić pełne piętra
+sectorRest02AT,E9E5,,68,REJECTED,qa/sectorRest02AT/views/E9E5-*.jpg,,Zróżnicować okna
+sectorRest02AT,D890,,64,REJECTED,qa/sectorRest02AT/views/D890-*.jpg,,Pokazać całą fasadę
+sectorRest02AT,DC3C,,64,REJECTED,qa/sectorRest02AT/views/DC3C-*.jpg,,Pokazać bramę
+sectorRest02AT,DC3D,,60,REJECTED,qa/sectorRest02AT/views/DC3D-*.jpg,,Wycofać kamerę
+sectorRest02AT,DC3F,,62,REJECTED,qa/sectorRest02AT/views/DC3F-*.jpg,,Skierować detal na drzwi
+sectorRest02AT,DCFD,,68,REJECTED,qa/sectorRest02AT/views/DCFD-*.jpg,,Przybliżyć drzwi
+sectorRest02AT,D7DA,,63,REJECTED,qa/sectorRest02AT/views/D7DA-*.jpg,,Wskazać wejście
+sectorRest02AT,E6DF,,73,REJECTED,qa/sectorRest02AT/views/E6DF-*.jpg,,Dodać oprawę progu
+sectorRest02AT,E92C,,79,REJECTED,qa/sectorRest02AT/views/E92C-*.jpg,,Doposażyć wnętrza
+sectorRest02AT,DD16,,64,REJECTED,qa/sectorRest02AT/views/DD16-*.jpg,,Objąć też dół
+sectorRest02AT,E253,,63,REJECTED,qa/sectorRest02AT/views/E253-*.jpg,,Zbliżyć kamerę
+sectorRest02AT,E195,,70,REJECTED,qa/sectorRest02AT/views/E195-*.jpg,,Pokazać całą oś
+sectorRest02AT,E196,,68,REJECTED,qa/sectorRest02AT/views/E196-*.jpg,,Wyróżnić dostęp
+sectorRest02AT,E199,,76,REJECTED,qa/sectorRest02AT/views/E199-*.jpg,,Skierować detal na parter wejściowy
+sectorRest02AT,E4AB,,61,REJECTED,qa/sectorRest02AT/views/E4AB-*.jpg,,Ustawić zbliżenie na wejście do właściwego segmentu
+sectorRest02AT,E32B,,68,REJECTED,qa/sectorRest02AT/views/E32B-*.jpg,,Skierować detal w lewo
+sectorRest02AT,D749,,66,REJECTED,qa/sectorRest02AT/views/D749-*.jpg,,Pokazać wejście
+sectorRest02AT,DD43,,65,REJECTED,qa/sectorRest02AT/views/DD43-*.jpg,,Pokazać dostęp od ulicy
+sectorRest02AT,DEC6,,59,REJECTED,qa/sectorRest02AT/views/DEC6-*.jpg,,Pokazać cały obiekt
+sectorRest02AT,DEC7,,64,REJECTED,qa/sectorRest02AT/views/DEC7-*.jpg,,Odsłonić wejście
+sectorRest02AT,DEC8,,79,REJECTED,qa/sectorRest02AT/views/DEC8-*.jpg,,Wydobyć z cienia dół
+sectorRest02AT,DC94,,73,REJECTED,qa/sectorRest02AT/views/DC94-*.jpg,,Zróżnicować bramy
+sectorRest02AT,E091,,70,REJECTED,qa/sectorRest02AT/views/E091-*.jpg,,Uwydatnić detale
+sectorRest02AT,11F8,,71,REJECTED,qa/sectorRest02AT/views/11F8-*.jpg,,Urozmaicić stolarkę
+sectorRest02AT,0506,,62,REJECTED,qa/sectorRest02AT/views/0506-*.jpg,,Wycelować w drzwi
+sectorRest02AT,1242,,55,REJECTED,qa/sectorRest02AT/views/1242-*.jpg,,Pokazać stronę od wejścia i połączenie z niskim murem przy drzewie
+sectorRest02AT,074F,,67,REJECTED,qa/sectorRest02AT/views/074F-*.jpg,,Odsunąć widok od ściany
+sectorRest02AT,0750,,71,REJECTED,qa/sectorRest02AT/views/0750-*.jpg,,Uwydatnić drzwi
+sectorRest02AT,128B,,65,REJECTED,qa/sectorRest02AT/views/128B-*.jpg,,Objąć wejście po prawej
+sectorRest02AT,1140,,68,REJECTED,qa/sectorRest02AT/views/1140-*.jpg,,Pokazać bramę w detalu
+sectorRest02AT,0D77,,68,REJECTED,qa/sectorRest02AT/views/0D77-*.jpg,,Pokazać detal drzwi
+sectorRest02AT,0D7B,,68,REJECTED,qa/sectorRest02AT/views/0D7B-*.jpg,,Podkreślić różnice
+sectorRest02AT,0E38,,66,REJECTED,qa/sectorRest02AT/views/0E38-*.jpg,,Przybliżyć bramę
+sectorRest02AT,0EF9,,66,REJECTED,qa/sectorRest02AT/views/0EF9-*.jpg,,Pokazać portal
+sectorRest02AT,0F02,,65,REJECTED,qa/sectorRest02AT/views/0F02-*.jpg,,Zlokalizować wejście
+sectorRest02AT,0671,,74,REJECTED,qa/sectorRest02AT/views/0671-*.jpg,,Wzbogacić cokół
+sectorRest02AT,0F7A,,65,REJECTED,qa/sectorRest02AT/views/0F7A-*.jpg,,Opracować parter
+sectorRest02AT,DCFC,,71,REJECTED,qa/sectorRest02AT/views/DCFC-*.jpg,,Rozwinąć próg
+sectorRest02AT,CEA1,,61,REJECTED,qa/sectorRest02AT/views/CEA1-*.jpg,,Zdjąć na wprost
+sectorRest02AT,CEA8,,63,REJECTED,qa/sectorRest02AT/views/CEA8-*.jpg,,Pokazać wejście
+sectorRest02AT,E84A,,68,REJECTED,qa/sectorRest02AT/views/E84A-*.jpg,,Pokazać drzwi
+sectorRest02AT,D401,,66,REJECTED,qa/sectorRest02AT/views/D401-*.jpg,,Dodać oprawę portalu
+sectorRest02AT,D4D4,,59,REJECTED,qa/sectorRest02AT/views/D4D4-*.jpg,,Przenieść kamerę na stronę budynku przed płot
+sectorRest02AT,D7D3,,65,REJECTED,qa/sectorRest02AT/views/D7D3-*.jpg,,Zdjąć stronę drzwi
+sectorRest02AT,DF38,,71,REJECTED,qa/sectorRest02AT/views/DF38-*.jpg,,Rozróżnić portale
+sectorRest02AT,E9F3,,70,REJECTED,qa/sectorRest02AT/views/E9F3-*.jpg,,Doświetlić próg
+sectorRest02AT,E9F4,,74,REJECTED,qa/sectorRest02AT/views/E9F4-*.jpg,,Zróżnicować dolne otwory
+sectorRest02AT,D7D7,,68,REJECTED,qa/sectorRest02AT/views/D7D7-*.jpg,,Uwydatnić cokół
+sectorRest02AT,D7DB,,65,REJECTED,qa/sectorRest02AT/views/D7DB-*.jpg,,Pokazać główne drzwi z bliska
+sectorRest02AT,E86A,,71,REJECTED,qa/sectorRest02AT/views/E86A-*.jpg,,Uwydatnić detale drzwi
+sectorRest02AT,E931,,68,REJECTED,qa/sectorRest02AT/views/E931-*.jpg,,Wycentrować detal na progu
+sectorRest02AT,DD19,,68,REJECTED,qa/sectorRest02AT/views/DD19-*.jpg,,Wyróżnić wejście
+sectorRest02AT,E010,,68,REJECTED,qa/sectorRest02AT/views/E010-*.jpg,,Zdjąć na wprost
+sectorRest02AT,E011,,71,REJECTED,qa/sectorRest02AT/views/E011-*.jpg,,Urozmaicić przyziemie
+sectorRest02AT,E012,,69,REJECTED,qa/sectorRest02AT/views/E012-*.jpg,,Szerzej pokazać dół
+sectorRest02AT,E0D1,,78,REJECTED,qa/sectorRest02AT/views/E0D1-*.jpg,,Skierować front na schody
+sectorRest02AT,E0D2,,69,REJECTED,qa/sectorRest02AT/views/E0D2-*.jpg,,Opracować cokół
+sectorRest02AT,E870,,70,REJECTED,qa/sectorRest02AT/views/E870-*.jpg,,Dodać uchwyt
+sectorRest02AT,D679,,70,REJECTED,qa/sectorRest02AT/views/D679-*.jpg,,Wydzielić parter
+sectorRest02AT,D67A,,73,REJECTED,qa/sectorRest02AT/views/D67A-*.jpg,,Doprecyzować klamki
+sectorRest02AT,D67B,,61,REJECTED,qa/sectorRest02AT/views/D67B-*.jpg,,Przybliżyć całą oficynę
+sectorRest02AT,D7F4,,72,REJECTED,qa/sectorRest02AT/views/D7F4-*.jpg,,Oświetlić próg
+sectorRest02AT,DF5C,,68,REJECTED,qa/sectorRest02AT/views/DF5C-*.jpg,,Objąć cały portal
+sectorRest02AT,E0D6,,69,REJECTED,qa/sectorRest02AT/views/E0D6-*.jpg,,Skupić detal na drzwiach
+sectorRest02AT,E0D8,,67,REJECTED,qa/sectorRest02AT/views/E0D8-*.jpg,,Uwidocznić próg
+sectorRest02AT,E0D9,,66,REJECTED,qa/sectorRest02AT/views/E0D9-*.jpg,,Pokazać wejście
+sectorRest02AT,D68F,,69,REJECTED,qa/sectorRest02AT/views/D68F-*.jpg,,Pokazać próg
+sectorRest02AT,D690,,69,REJECTED,qa/sectorRest02AT/views/D690-*.jpg,,Wyróżnić wejście
+sectorRest02AT,D691,,71,REJECTED,qa/sectorRest02AT/views/D691-*.jpg,,Dodać głębię ram
+sectorRest03AT,DC7A,,70,REJECTED,qa/sectorRest03AT/views/DC7A-*.jpg,,Dodać listwy szczytu
+sectorRest03AT,DC7D,,69,REJECTED,qa/sectorRest03AT/views/DC7D-*.jpg,,Uwydatnić próg
+sectorRest03AT,DC7E,,74,REJECTED,qa/sectorRest03AT/views/DC7E-*.jpg,,Przybliżyć drzwi
+sectorRest03AT,DDF6,,69,REJECTED,qa/sectorRest03AT/views/DDF6-*.jpg,,Wyprostować widok
+sectorRest03AT,DDF7,,59,REJECTED,qa/sectorRest03AT/views/DDF7-*.jpg,,Zbliżyć kamerę do osi wejścia po drugiej stronie ulicy
+sectorRest03AT,DEB9,,69,REJECTED,qa/sectorRest03AT/views/DEB9-*.jpg,,Ominąć bliski mur
+sectorRest03AT,DEBF,,72,REJECTED,qa/sectorRest03AT/views/DEBF-*.jpg,,Wzbogacić obramienia
+sectorRest03AT,DEC1,,73,REJECTED,qa/sectorRest03AT/views/DEC1-*.jpg,,Pokazać jeden długi bok od frontu
+sectorRest03AT,DF76,,68,REJECTED,qa/sectorRest03AT/views/DF76-*.jpg,,Pokazać wejście
+sectorRest03AT,DF77,,68,REJECTED,qa/sectorRest03AT/views/DF77-*.jpg,,Pokazać drzwi z bliska
+sectorRest03AT,DF78,,69,REJECTED,qa/sectorRest03AT/views/DF78-*.jpg,,Objąć próg
+sectorRest03AT,DF7C,,73,REJECTED,qa/sectorRest03AT/views/DF7C-*.jpg,,Urozmaicić górne piętra
+sectorRest03AT,DC7F,,68,REJECTED,qa/sectorRest03AT/views/DC7F-*.jpg,,Doprecyzować dach
+sectorRest03AT,DF80,,64,REJECTED,qa/sectorRest03AT/views/DF80-*.jpg,,Pokazać drzwi
+sectorRest03AT,E7E6,,76,REJECTED,qa/sectorRest03AT/views/E7E6-*.jpg,,Doświetlić próg
+sectorRest03AT,E96B,,70,REJECTED,qa/sectorRest03AT/views/E96B-*.jpg,,Pokazać pełne skrzydła
+sectorRest03AT,D6A9,,65,REJECTED,qa/sectorRest03AT/views/D6A9-*.jpg,,Pokazać wejście
+sectorRest03AT,D760,,64,REJECTED,qa/sectorRest03AT/views/D760-*.jpg,,Zlokalizować drzwi
+sectorRest03AT,D761,,73,REJECTED,qa/sectorRest03AT/views/D761-*.jpg,,Urozmaicić piony
+sectorRest03AT,E10E,,71,REJECTED,qa/sectorRest03AT/views/E10E-*.jpg,,Wyróżnić portal
+sectorRest03AT,DBDE,,68,REJECTED,qa/sectorRest03AT/views/DBDE-*.jpg,,Przesunąć detal na wejście
+sectorRest03AT,DBE3,,71,REJECTED,qa/sectorRest03AT/views/DBE3-*.jpg,,Rozwinąć oprawę
+sectorRest03AT,E055,,71,REJECTED,qa/sectorRest03AT/views/E055-*.jpg,,Dodać oprawę
+sectorRest03AT,DB2A,,80,NOT VERIFIED,qa/sectorRest03AT/views/DB2A-*.jpg,,Doprecyzować górne balustrady
+sectorRest03AT,E748,,65,REJECTED,qa/sectorRest03AT/views/E748-*.jpg,,Skierować detal z wnęki na drzwi
+sectorRest03AT,E74A,,65,REJECTED,qa/sectorRest03AT/views/E74A-*.jpg,,Przybliżyć wejście
+sectorRest03AT,E9A6,,64,REJECTED,qa/sectorRest03AT/views/E9A6-*.jpg,,Wycofać kamerę
+sectorRest03AT,E82A,,69,REJECTED,qa/sectorRest03AT/views/E82A-*.jpg,,Obniżyć detal
+sectorRest03AT,0FF3,,67,REJECTED,qa/sectorRest03AT/views/0FF3-*.jpg,,Ominąć bliskie ościeże
+sectorRest03AT,0FF5,,71,REJECTED,qa/sectorRest03AT/views/0FF5-*.jpg,,Dodać okucia
+sectorRest03AT,0FF6,,68,REJECTED,qa/sectorRest03AT/views/0FF6-*.jpg,,Dopracować dach
+sectorRest03AT,1169,,69,REJECTED,qa/sectorRest03AT/views/1169-*.jpg,,Pokazać próg
+sectorRest03AT,0FFD,,72,REJECTED,qa/sectorRest03AT/views/0FFD-*.jpg,,Dodać oprawę
+sectorRest03AT,0FFE,,65,REJECTED,qa/sectorRest03AT/views/0FFE-*.jpg,,Pokazać bramę
+sectorRest03AT,10B5,,67,REJECTED,qa/sectorRest03AT/views/10B5-*.jpg,,Zróżnicować piony
+sectorRest03AT,10B6,,69,REJECTED,qa/sectorRest03AT/views/10B6-*.jpg,,Opracować parter
+sectorRest03AT,10B7,,68,REJECTED,qa/sectorRest03AT/views/10B7-*.jpg,,Wyróżnić klatki
+sectorRest03AT,1031,,69,REJECTED,qa/sectorRest03AT/views/1031-*.jpg,,Przybliżyć wejście
+sectorRest03AT,06A4,,64,REJECTED,qa/sectorRest03AT/views/06A4-*.jpg,,Wyprostować widok bramy
+sectorRest03AT,06A5,,65,REJECTED,qa/sectorRest03AT/views/06A5-*.jpg,,Pokazać wejście
+sectorRest03AT,06A6,,61,REJECTED,qa/sectorRest03AT/views/06A6-*.jpg,,Odsunąć kamerę
+sectorRest03AT,128F,,67,REJECTED,qa/sectorRest03AT/views/128F-*.jpg,,Pokazać wejście
+sectorRest03AT,10F0,,70,REJECTED,qa/sectorRest03AT/views/10F0-*.jpg,,Pokazać dół drzwi
+sectorRest03AT,113D,36,68,REJECTED,qa/sectorRest03AT/views/113D-*.jpg,https://www.mmtarnow.com/2020/04/gabriel-morvay-1934-1988-artysta-malarz.html | https://1.bp.blogspot.com/-vHjldQhBwPQ/XqXi7TXHEyI/AAAAAAAAGKI/qIyEfN2dVGUZ8TAqAx-hE0pw4A0warBGwCLcBGAsYHQ/s1600/20200420_165626.jpg,"Ustalić liczbę osi w dalszej części pierzei. Przy styku z nr 27 obniżyć koronę ściany, przywrócić łuk w parterze i nadokiennik. Zdjęcie nie pozwala ustalić położenia drzwi ani liczby okien całej fasady. Wycentrować detal"
+sectorRest03AT,11AD,84,81,PASS,qa/sectorRest03AT/views/11AD-*.jpg,https://www.mmtarnow.com/2020/04/gabriel-morvay-1934-1988-artysta-malarz.html | https://1.bp.blogspot.com/-vHjldQhBwPQ/XqXi7TXHEyI/AAAAAAAAGKI/qIyEfN2dVGUZ8TAqAx-hE0pw4A0warBGwCLcBGAsYHQ/s1600/20200420_165626.jpg,"Podkreślić bruzdy między oknami i mocniej zaznaczyć jasne obramienie witryn oraz niską tablicę po lewej od drzwi. Doświetlić pole drzwi Urszulańska 27. Cztery osie, balkony z metalową balustradą kolejno nad wejściem na trzech piętrach, boniowany parter, zagłębione okna piwnic z kratami. Przy drzwiach są tablica i numer 27. Pozostaje dopracowanie faktury pionowych podziałów."
+sectorRest03AT,11B5,,70,REJECTED,qa/sectorRest03AT/views/11B5-*.jpg,,Wzbogacić ramę
+sectorRest03AT,0F38,,71,REJECTED,qa/sectorRest03AT/views/0F38-*.jpg,,Urozmaicić stolarkę
+sectorRest03AT,0F39,,70,REJECTED,qa/sectorRest03AT/views/0F39-*.jpg,,Wzmocnić cokół
+sectorRest03AT,0F3A,,70,REJECTED,qa/sectorRest03AT/views/0F3A-*.jpg,,Centrować detal
+sectorRest03AT,0F3C,,71,REJECTED,qa/sectorRest03AT/views/0F3C-*.jpg,,Uwidocznić bramę
+sectorRest03AT,11F7,,69,REJECTED,qa/sectorRest03AT/views/11F7-*.jpg,,Wyróżnić główną
+sectorRest03AT,D1B1,,64,REJECTED,qa/sectorRest03AT/views/D1B1-*.jpg,,Pokazać dostęp
+sectorRest03AT,D1C2,,69,REJECTED,qa/sectorRest03AT/views/D1C2-*.jpg,,Zbliżyć wrota
+sectorRest03AT,CD2D,,62,REJECTED,qa/sectorRest03AT/views/CD2D-*.jpg,,Odsłonić całe skrzydło
+sectorRest03AT,E164,,68,REJECTED,qa/sectorRest03AT/views/E164-*.jpg,,Odsłonić cały parter
+sectorRest03AT,D653,,64,REJECTED,qa/sectorRest03AT/views/D653-*.jpg,,Ominąć przeszkodę
+sectorRest03AT,D654,,67,REJECTED,qa/sectorRest03AT/views/D654-*.jpg,,Zdjąć od strony wejścia
+sectorRest03AT,D711,,68,REJECTED,qa/sectorRest03AT/views/D711-*.jpg,,Pokazać całą kratę
+sectorRest03AT,D407,,71,REJECTED,qa/sectorRest03AT/views/D407-*.jpg,,Uwidocznić uchwyty
+sectorRest03AT,D65B,,78,REJECTED,qa/sectorRest03AT/views/D65B-*.jpg,,Doświetlić skrajną bramę
+sectorRest03AT,D65C,,64,REJECTED,qa/sectorRest03AT/views/D65C-*.jpg,,Obniżyć detal
+sectorRest03AT,D65D,,76,REJECTED,qa/sectorRest03AT/views/D65D-*.jpg,,Doprecyzować bramę
+sectorRest03AT,D949,,74,REJECTED,qa/sectorRest03AT/views/D949-*.jpg,,Doświetlić wnętrza
+sectorRest03AT,E175,,63,REJECTED,qa/sectorRest03AT/views/E175-*.jpg,,Przesunąć zbliżenie za drzewo w stronę progu
+sectorRest03AT,DA16,,70,REJECTED,qa/sectorRest03AT/views/DA16-*.jpg,,Wydobyć okucia
+sectorRest03AT,DC48,,70,REJECTED,qa/sectorRest03AT/views/DC48-*.jpg,,Pokazać dolną krawędź
+sectorRest03AT,E6E8,,69,REJECTED,qa/sectorRest03AT/views/E6E8-*.jpg,,Uwydatnić drzwi
+sectorRest03AT,E880,,63,REJECTED,qa/sectorRest03AT/views/E880-*.jpg,,Odsłonić środek fasady
+sectorRest03AT,D8DB,,67,REJECTED,qa/sectorRest03AT/views/D8DB-*.jpg,,Oświetlić kratę
+sectorRest03AT,E345,,66,REJECTED,qa/sectorRest03AT/views/E345-*.jpg,,Przesunąć lewy skos
+sectorRest03AT,D99E,,65,REJECTED,qa/sectorRest03AT/views/D99E-*.jpg,,Pokazać styk z bramą
+sectorRest03AT,E431,,64,REJECTED,qa/sectorRest03AT/views/E431-*.jpg,,Pokazać wejście
+sectorRest04AT,1294,,69,REJECTED,qa/sectorRest04AT/views/1294-*.jpg,,Uwydatnić dół krat
+sectorRest04AT,1295,,64,REJECTED,qa/sectorRest04AT/views/1295-*.jpg,,Odsłonić front
+sectorRest04AT,1296,,68,REJECTED,qa/sectorRest04AT/views/1296-*.jpg,,Przybliżyć bramę w całości
+sectorRest04AT,113F,,65,REJECTED,qa/sectorRest04AT/views/113F-*.jpg,,Pokazać wejście
+sectorRest04AT,12D6,,66,REJECTED,qa/sectorRest04AT/views/12D6-*.jpg,,Wycentrować detal na nich
+sectorRest04AT,12D8,,64,REJECTED,qa/sectorRest04AT/views/12D8-*.jpg,,Pokazać drzwi
+sectorRest04AT,12D9,,70,REJECTED,qa/sectorRest04AT/views/12D9-*.jpg,,Przybliżyć bramę
+sectorRest04AT,E0A8,,60,REJECTED,qa/sectorRest04AT/views/E0A8-*.jpg,,Wycofać kamerę
+sectorRest04AT,osm-221182520,,63,REJECTED,qa/sectorRest04AT/views/osm-221182520-*.jpg,,Przybliżyć wejście
+sectorRest04AT,osm-221182580,,64,REJECTED,qa/sectorRest04AT/views/osm-221182580-*.jpg,,Pokazać dostęp od ulicy
+sectorRest04AT,osm-221183206,,70,REJECTED,qa/sectorRest04AT/views/osm-221183206-*.jpg,,Ująć drzwi na przeciwległej ścianie
+sectorRest04AT,osm-1034601500,,62,REJECTED,qa/sectorRest04AT/views/osm-1034601500-*.jpg,,Pokazać stronę wejścia
+sectorRest04AT,osm-1036649350,,81,NOT VERIFIED,qa/sectorRest04AT/views/osm-1036649350-*.jpg,,Rozjaśnić szkło przy drzwiach
+sectorRest04AT,osm-1036649358,,69,REJECTED,qa/sectorRest04AT/views/osm-1036649358-*.jpg,,Pokazać cały cokół i próg z bliska
+sectorRest04AT,osm-1064438696,,58,REJECTED,qa/sectorRest04AT/views/osm-1064438696-*.jpg,,Pokazać zaplecze z wejściem i dopracować krawędź zamknięcia
+sectorRest04AT,osm-213811823,,61,REJECTED,qa/sectorRest04AT/views/osm-213811823-*.jpg,,Odsłonić dostęp
+sectorRest04AT,osm-221182514,,67,REJECTED,qa/sectorRest04AT/views/osm-221182514-*.jpg,,Pokazać drzwi
+sectorRest04AT,osm-999704095,,69,REJECTED,qa/sectorRest04AT/views/osm-999704095-*.jpg,,Pokazać próg z bliska
+sectorRest04AT,osm-999704096,,67,REJECTED,qa/sectorRest04AT/views/osm-999704096-*.jpg,,Skorygować detal
+sectorRest04AT,osm-213811527,,68,REJECTED,qa/sectorRest04AT/views/osm-213811527-*.jpg,,Pokazać pełne drzwi
+sectorRest04AT,osm-213811558,,71,REJECTED,qa/sectorRest04AT/views/osm-213811558-*.jpg,,Uwydatnić próg
+sectorRest04AT,osm-213811574,82,85,PENDING TECHNICAL REVIEW,qa/sectorRest04AT/views/osm-213811574-*.jpg,https://investmap.pl/_i/gallery/201/73/650441_x800.jpg | https://investmap.pl/_i/gallery/200/72/650440_1200x.jpg | https://investmap.pl/_i/gallery/199/71/650439_1200x.jpg,Poszerzyć kadr o pełną wysokość szczytu i mocniej podkreślić krzywiznę łukowych zwieńczeń okien. Zweryfikować drzwi z poziomu ulicy. Pokazać cały górny gzyms i dodać światło do witryn
+sectorRest04AT,osm-213811614,82,80,PASS,qa/sectorRest04AT/views/osm-213811614-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_Walowa_6.jpg | https://commons.wikimedia.org/wiki/File:Tarnow_Walowa_2.jpg | https://commons.wikimedia.org/wiki/File:Ulica_Wa%C5%82owa_w_Tarnowie_-_1.jpg,"Rozjaśnić ościeża łuku i wzmocnić ramy trzech okien pośrodku. Pokazać całą połać na ujęciu kontrolnym. Rozjaśnić wnętrze Wałowa 18. Drugi zapis D706 w OSM. Sprawdzono stronę od ulicy, podział żółtego tynku, środkową grupę trzech okien, zakratowaną bramę i czerwone przyziemie. Przy liczeniu fizycznych budynków uwzględnić raz."
+sectorRest04AT,osm-213811670,,66,REJECTED,qa/sectorRest04AT/views/osm-213811670-*.jpg,,Pokazać wejście
+sectorRest04AT,osm-213811792,,72,REJECTED,qa/sectorRest04AT/views/osm-213811792-*.jpg,,Wydobyć okucia
+sectorRest04AT,osm-221182955,,66,REJECTED,qa/sectorRest04AT/views/osm-221182955-*.jpg,,Objąć wejście
+sectorRest04AT,osm-998250831,,64,REJECTED,qa/sectorRest04AT/views/osm-998250831-*.jpg,,Usunąć zasłonięcie prawe
+sectorRest04AT,osm-1009182532,,73,REJECTED,qa/sectorRest04AT/views/osm-1009182532-*.jpg,,Skierować jeden skos w stronę wejścia
+sectorRest04AT,osm-1011074811,,65,REJECTED,qa/sectorRest04AT/views/osm-1011074811-*.jpg,,Zbliżyć drzwi
+sectorRest04AT,osm-1095487153,,65,REJECTED,qa/sectorRest04AT/views/osm-1095487153-*.jpg,,Obniżyć detal
+sectorRest04AT,CEA2,,81,NOT VERIFIED,qa/sectorRest04AT/views/CEA2-*.jpg,,Wzmocnić czytelność ekspozycji
+sectorRest04AT,E15C,,71,REJECTED,qa/sectorRest04AT/views/E15C-*.jpg,,Obniżyć detal
+sectorRest04AT,E15D,,71,REJECTED,qa/sectorRest04AT/views/E15D-*.jpg,,Ominąć gałęzie
+sectorRest04AT,E3A8,,70,REJECTED,qa/sectorRest04AT/views/E3A8-*.jpg,,Podkreślić próg
+sectorRest04AT,02A6,,70,REJECTED,qa/sectorRest04AT/views/02A6-*.jpg,,Zdjąć próg
+sectorRest04AT,02A7,,67,REJECTED,qa/sectorRest04AT/views/02A7-*.jpg,,Ominąć pień
+sectorRest04AT,DB72,,72,REJECTED,qa/sectorRest04AT/views/DB72-*.jpg,,Dodać okucia
+sectorRest04AT,DB73,,69,REJECTED,qa/sectorRest04AT/views/DB73-*.jpg,,Urozmaicić dół
+sectorRest04AT,DC35,,71,REJECTED,qa/sectorRest04AT/views/DC35-*.jpg,,Objąć próg
+sectorRest04AT,DC36,,70,REJECTED,qa/sectorRest04AT/views/DC36-*.jpg,,Przybliżyć ją
+sectorRest04AT,DCF5,,71,REJECTED,qa/sectorRest04AT/views/DCF5-*.jpg,,Objąć dolną część
+sectorRest04AT,DCF6,,69,REJECTED,qa/sectorRest04AT/views/DCF6-*.jpg,,Wyprostować detal
+sectorRest04AT,E0A7,,62,REJECTED,qa/sectorRest04AT/views/E0A7-*.jpg,,Zmienić oba skosy
+sectorRest04AT,DAC3,,64,REJECTED,qa/sectorRest04AT/views/DAC3-*.jpg,,Sprawdzić dostęp
+sectorRest04AT,DAC4,,70,REJECTED,qa/sectorRest04AT/views/DAC4-*.jpg,,Wyróżnić bramę
+sectorRest04AT,DB7B,,70,REJECTED,qa/sectorRest04AT/views/DB7B-*.jpg,,Pokazać przyziemie bez auta
+sectorRest04AT,DC3B,,65,REJECTED,qa/sectorRest04AT/views/DC3B-*.jpg,,Obniżyć detal
+sectorRest04AT,DC3E,,68,REJECTED,qa/sectorRest04AT/views/DC3E-*.jpg,,Przesunąć detal na drzwi
+sectorRest04AT,DCFE,,68,REJECTED,qa/sectorRest04AT/views/DCFE-*.jpg,,Doprecyzować prawą bramę
+sectorRest04AT,DDBA,,70,REJECTED,qa/sectorRest04AT/views/DDBA-*.jpg,,Zmniejszyć skrót
+sectorRest04AT,E0B3,,69,REJECTED,qa/sectorRest04AT/views/E0B3-*.jpg,,Przesunąć detal z okna
+sectorRest04AT,E0B4,,77,REJECTED,qa/sectorRest04AT/views/E0B4-*.jpg,,Przenieść front na stronę wejścia przed płot
+sectorRest04AT,DD07,,64,REJECTED,qa/sectorRest04AT/views/DD07-*.jpg,,Pokazać wejście
+sectorRest04AT,E7A1,,70,REJECTED,qa/sectorRest04AT/views/E7A1-*.jpg,,Urozmaicić tynk
+sectorRest04AT,D72C,,71,REJECTED,qa/sectorRest04AT/views/D72C-*.jpg,,Przesunąć zbliżenie w prawo
+sectorRest04AT,D72D,,70,REJECTED,qa/sectorRest04AT/views/D72D-*.jpg,,Urozmaicić stolarkę
+sectorRest04AT,DD17,,75,REJECTED,qa/sectorRest04AT/views/DD17-*.jpg,,Doprecyzować cokół
+sectorRest04AT,DD1C,,58,REJECTED,qa/sectorRest04AT/views/DD1C-*.jpg,,Odsłonić większą ścianę
+sectorRest04AT,DC5F,,70,REJECTED,qa/sectorRest04AT/views/DC5F-*.jpg,,Zróżnicować bramy
+sectorRest04AT,DC66,,73,REJECTED,qa/sectorRest04AT/views/DC66-*.jpg,,Pokazać wejście
+sectorRest04AT,DD1D,,64,REJECTED,qa/sectorRest04AT/views/DD1D-*.jpg,,Pokazać wejście
+sectorRest04AT,E194,,81,NOT VERIFIED,qa/sectorRest04AT/views/E194-*.jpg,,Wypełnić wystawy
+sectorRest04AT,E197,,67,REJECTED,qa/sectorRest04AT/views/E197-*.jpg,,Pokazać drzwi
+sectorRest04AT,E4AC,,74,REJECTED,qa/sectorRest04AT/views/E4AC-*.jpg,,Rozjaśnić kratę
+sectorRest04AT,DBAB,,66,REJECTED,qa/sectorRest04AT/views/DBAB-*.jpg,,Ominąć sąsiedni mur
+sectorRest04AT,DDE4,,72,REJECTED,qa/sectorRest04AT/views/DDE4-*.jpg,,Dodać oprawę cokołu
+sectorRest04AT,E7C8,,72,REJECTED,qa/sectorRest04AT/views/E7C8-*.jpg,,Pokazać długi bok
+sectorRest04AT,DDF4,,77,REJECTED,qa/sectorRest04AT/views/DDF4-*.jpg,,Pokazać wejście bez cięcia
+sectorRest04AT,DDF5,,75,REJECTED,qa/sectorRest04AT/views/DDF5-*.jpg,,Przybliżyć wejście
+sectorRest04AT,E4BF,,79,REJECTED,qa/sectorRest04AT/views/E4BF-*.jpg,,Przybliżyć oznakowanie bez cięcia
+sectorRest04AT,D6A7,,68,REJECTED,qa/sectorRest04AT/views/D6A7-*.jpg,,Przybliżyć portal
+sectorRest04AT,DD41,,70,REJECTED,qa/sectorRest04AT/views/DD41-*.jpg,,Pokazać próg
+sectorRest05AT,DD42,,68,REJECTED,qa/sectorRest05AT/views/DD42-*.jpg,,Zdjąć wejście
+sectorRest05AT,DE02,,80,NOT VERIFIED,qa/sectorRest05AT/views/DE02-*.jpg,,Podkreślić portal
+sectorRest05AT,DE04,,68,REJECTED,qa/sectorRest05AT/views/DE04-*.jpg,,Objąć próg
+sectorRest05AT,DE05,,63,REJECTED,qa/sectorRest05AT/views/DE05-*.jpg,,Zdjąć przeciwległy bok
+sectorRest05AT,DE06,,73,REJECTED,qa/sectorRest05AT/views/DE06-*.jpg,,Doświetlić wnętrze
+sectorRest05AT,DE07,,73,REJECTED,qa/sectorRest05AT/views/DE07-*.jpg,,Ominąć pień
+sectorRest05AT,DE08,,80,NOT VERIFIED,qa/sectorRest05AT/views/DE08-*.jpg,,Uzupełnić ekspozycję
+sectorRest05AT,D9A4,,68,REJECTED,qa/sectorRest05AT/views/D9A4-*.jpg,,Ująć je w zbliżeniu
+sectorRest05AT,D9A6,,69,REJECTED,qa/sectorRest05AT/views/D9A6-*.jpg,,Pokazać całą bramę
+sectorRest05AT,D9AB,86,85,PASS,qa/sectorRest05AT/views/D9AB-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Nowy_Swiat_3.jpg,"Pogłębić loggie i poszerzyć owalne otwory, wyprofilować falę środkowego zwieńczenia i zaznaczyć czerwoną połać. Rozdzielić wywieszki obok drzwi. Podświetlić płyciny Nowy Świat 3. Dwa ceglane skrzydła, jasne podziały i kwadratowe płyciny, dwie zaokrąglone loggie, masywne wsporniki i dwa owalne otwory pod falistym szczytem. Do dopracowania głębokość loggii i kolor pokrycia."
+sectorRest05AT,E2B6,,81,NOT VERIFIED,qa/sectorRest05AT/views/E2B6-*.jpg,,Doświetlić wystawę
+sectorRest05AT,E810,,50,REJECTED,qa/sectorRest05AT/views/E810-*.jpg,,Przenieść kamerę kontrolną na zewnątrz i znaleźć stronę z widocznym wejściem
+sectorRest05AT,E9B3,,70,REJECTED,qa/sectorRest05AT/views/E9B3-*.jpg,,Zdjąć próg bez skrótu
+sectorRest05AT,E08A,,71,REJECTED,qa/sectorRest05AT/views/E08A-*.jpg,,Obniżyć zbliżenie
+sectorRest05AT,E08D,,71,REJECTED,qa/sectorRest05AT/views/E08D-*.jpg,,Pokazać próg
+sectorRest05AT,E08F,,69,REJECTED,qa/sectorRest05AT/views/E08F-*.jpg,,Zbliżyć portal
+sectorRest05AT,E090,,68,REJECTED,qa/sectorRest05AT/views/E090-*.jpg,,Zdjąć drzwi
+sectorRest05AT,D7A6,,69,REJECTED,qa/sectorRest05AT/views/D7A6-*.jpg,,Przybliżyć portal
+sectorRest05AT,E092,,73,REJECTED,qa/sectorRest05AT/views/E092-*.jpg,,Urozmaicić przyziemie
+sectorRest05AT,E093,,72,REJECTED,qa/sectorRest05AT/views/E093-*.jpg,,Podkreślić wejście
+sectorRest05AT,E094,,71,REJECTED,qa/sectorRest05AT/views/E094-*.jpg,,Skorygować prawy skos
+sectorRest05AT,0688,,73,REJECTED,qa/sectorRest05AT/views/0688-*.jpg,,Urozmaicić stolarkę
+sectorRest05AT,0742,,72,REJECTED,qa/sectorRest05AT/views/0742-*.jpg,,Przybliżyć front
+sectorRest05AT,11F9,,72,REJECTED,qa/sectorRest05AT/views/11F9-*.jpg,,Wycentrować detal
+sectorRest05AT,11FE,,81,NOT VERIFIED,qa/sectorRest05AT/views/11FE-*.jpg,,Urozmaicić najniższe witryny
+sectorRest05AT,11FF,,77,REJECTED,qa/sectorRest05AT/views/11FF-*.jpg,,Wydobyć z cienia bramę
+sectorRest05AT,1200,,82,NOT VERIFIED,qa/sectorRest05AT/views/1200-*.jpg,,Przybliżyć szyldy
+sectorRest05AT,0507,,72,REJECTED,qa/sectorRest05AT/views/0507-*.jpg,,Odsunąć detal od załamania
+sectorRest05AT,0508,,69,REJECTED,qa/sectorRest05AT/views/0508-*.jpg,,Zdjąć drzwi
+sectorRest05AT,0509,,70,REJECTED,qa/sectorRest05AT/views/0509-*.jpg,,Zbliżyć portal
+sectorRest05AT,068F,,67,REJECTED,qa/sectorRest05AT/views/068F-*.jpg,,Podkreślić wejście
+sectorRest05AT,0690,,70,REJECTED,qa/sectorRest05AT/views/0690-*.jpg,,Centrować detal na bramie
+sectorRest05AT,0691,,70,REJECTED,qa/sectorRest05AT/views/0691-*.jpg,,Obniżyć zbliżenie
+sectorRest05AT,0692,,72,REJECTED,qa/sectorRest05AT/views/0692-*.jpg,,Wyróżnić portal
+sectorRest05AT,0693,,68,REJECTED,qa/sectorRest05AT/views/0693-*.jpg,,Obniżyć kamerę
+sectorRest05AT,0743,,68,REJECTED,qa/sectorRest05AT/views/0743-*.jpg,,Zdjąć wejście z bliska
+sectorRest05AT,074E,,71,REJECTED,qa/sectorRest05AT/views/074E-*.jpg,,Zróżnicować bramy
+sectorRest05AT,1120,,58,REJECTED,qa/sectorRest05AT/views/1120-*.jpg,,Skierować kamerę w stronę drzwi po lewej od poziomego przeszklenia
+sectorRest05AT,1246,,66,REJECTED,qa/sectorRest05AT/views/1246-*.jpg,,Pokazać drzwi
+sectorRest05AT,0751,,69,REJECTED,qa/sectorRest05AT/views/0751-*.jpg,,Przybliżyć próg
+sectorRest05AT,0752,,68,REJECTED,qa/sectorRest05AT/views/0752-*.jpg,,Pokazać całe wejście
+sectorRest05AT,0753,,70,REJECTED,qa/sectorRest05AT/views/0753-*.jpg,,Podkreślić drzwi
+sectorRest05AT,0754,,72,REJECTED,qa/sectorRest05AT/views/0754-*.jpg,,Doprecyzować stopień
+sectorRest05AT,0756,,67,REJECTED,qa/sectorRest05AT/views/0756-*.jpg,,Ominąć drzewo
+sectorRest05AT,0757,,65,REJECTED,qa/sectorRest05AT/views/0757-*.jpg,,Skupić front na bramie
+sectorRest05AT,0758,,71,REJECTED,qa/sectorRest05AT/views/0758-*.jpg,,Obniżyć detal
+sectorRest05AT,0815,,70,REJECTED,qa/sectorRest05AT/views/0815-*.jpg,,Objąć próg z bliska
+sectorRest05AT,0816,,74,REJECTED,qa/sectorRest05AT/views/0816-*.jpg,,Rozwinąć wejście
+sectorRest05AT,128C,82,83,PASS,qa/sectorRest05AT/views/128C-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_Krakowska_03.jpg,"Pogłębić wnęki okien i stopniowanie jasnego gzymsu, zebrać frontalne zdjęcie banku. Oświetlić szyld Krakowska 18. Zielony wyższy korpus, boczne balkony i niższy środkowy, jasne opaski oraz łuk przy banku na tle domu nr 16. Fotografia ulicy nie rozstrzyga wszystkich detali szyldu."
+sectorRest05AT,128D,83,83,PASS,qa/sectorRest05AT/views/128D-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_Krakowska_03.jpg,"Zwiększyć wysięg gzymsów pod lukarnami. Mocniej zaznaczyć kute sploty balustrad. Ominąć drzewo na froncie Krakowska 16. Dwa wygięte balkony i niewielkie szczyty ponad piętrem. Jasna elewacja między nr 14 i 18, wejście z wachlarzem i duża lewa witryna. Oddzielny wpis OSM nie ma własnego odbioru."
+sectorRest05AT,128E,80,87,PENDING TECHNICAL REVIEW,qa/sectorRest05AT/views/128E-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_Krakowska_03.jpg,Podkreślić ciemne obramienie witryn oraz zaokrąglone naczółki. Lewy skraj wymaga odrębnej fotografii. Wykonać skos przy kasetonie bez słupa na pierwszym planie
+sectorRest05AT,1292,,65,REJECTED,qa/sectorRest05AT/views/1292-*.jpg,,Wskazać wejście
+sectorRest05AT,10EC,,80,NOT VERIFIED,qa/sectorRest05AT/views/10EC-*.jpg,,Ożywić wnętrza sklepu
+sectorRest05AT,0D78,,71,REJECTED,qa/sectorRest05AT/views/0D78-*.jpg,,Obniżyć nieznacznie oś detalu
+sectorRest05AT,0D79,,65,REJECTED,qa/sectorRest05AT/views/0D79-*.jpg,,Pokazać wejście
+sectorRest05AT,0D7A,,73,REJECTED,qa/sectorRest05AT/views/0D7A-*.jpg,,Przybliżyć próg
+sectorRest05AT,0E31,,68,REJECTED,qa/sectorRest05AT/views/0E31-*.jpg,,Doprecyzować skrzydła
+sectorRest05AT,0E32,,60,REJECTED,qa/sectorRest05AT/views/0E32-*.jpg,,Odsunąć lewy skos
+sectorRest05AT,0E33,,66,REJECTED,qa/sectorRest05AT/views/0E33-*.jpg,,Pokazać drzwi
+sectorRest05AT,0E34,,64,REJECTED,qa/sectorRest05AT/views/0E34-*.jpg,,Wycentrować front
+sectorRest05AT,0E35,,69,REJECTED,qa/sectorRest05AT/views/0E35-*.jpg,,Uwydatnić konkretny portal
+sectorRest05AT,0E36,,68,REJECTED,qa/sectorRest05AT/views/0E36-*.jpg,,Przybliżyć bramę
+sectorRest05AT,0E37,,60,REJECTED,qa/sectorRest05AT/views/0E37-*.jpg,,Pokazać drugą stronę
+sectorRest05AT,0E39,,65,REJECTED,qa/sectorRest05AT/views/0E39-*.jpg,,Zdjąć wejście
+sectorRest05AT,0EF8,,68,REJECTED,qa/sectorRest05AT/views/0EF8-*.jpg,,Uwydatnić ramy i portal
+sectorRest05AT,0EFA,,66,REJECTED,qa/sectorRest05AT/views/0EFA-*.jpg,,Pokazać dostęp
+sectorRest05AT,0EFB,,71,REJECTED,qa/sectorRest05AT/views/0EFB-*.jpg,,Doprecyzować próg
+sectorRest05AT,0F00,,76,REJECTED,qa/sectorRest05AT/views/0F00-*.jpg,,Pokazać drzwi w całości
+sectorRest05AT,0F01,,70,REJECTED,qa/sectorRest05AT/views/0F01-*.jpg,,Wyróżnić wejścia
+sectorRest05AT,0670,,66,REJECTED,qa/sectorRest05AT/views/0670-*.jpg,,Odsunąć kadr
+sectorRest05AT,0F79,,72,REJECTED,qa/sectorRest05AT/views/0F79-*.jpg,,Objąć stopień
+sectorRest05AT,0F7B,,69,REJECTED,qa/sectorRest05AT/views/0F7B-*.jpg,,Przesunąć detal ku drzwiom
+sectorRest06AT,0694,,69,REJECTED,qa/sectorRest06AT/views/0694-*.jpg,,Przybliżyć lewe drzwi
+sectorRest06AT,CBA6,,67,REJECTED,qa/sectorRest06AT/views/CBA6-*.jpg,,Zmniejszyć skrót
+sectorRest06AT,CF61,,71,REJECTED,qa/sectorRest06AT/views/CF61-*.jpg,,Uwidocznić stopień
+sectorRest06AT,D1AF,,69,REJECTED,qa/sectorRest06AT/views/D1AF-*.jpg,,Wyprostować skos detalu
+sectorRest06AT,D1B2,,65,REJECTED,qa/sectorRest06AT/views/D1B2-*.jpg,,Zdjąć drzwi
+sectorRest06AT,D279,,62,REJECTED,qa/sectorRest06AT/views/D279-*.jpg,,Sprawdzić grunt i dostęp
+sectorRest06AT,CEA7,,58,REJECTED,qa/sectorRest06AT/views/CEA7-*.jpg,,Ominąć żółty narożnik
+sectorRest06AT,CEA9,,72,REJECTED,qa/sectorRest06AT/views/CEA9-*.jpg,,Wyróżnić portal
+sectorRest06AT,CD2B,,68,REJECTED,qa/sectorRest06AT/views/CD2B-*.jpg,,Przenieść detal na drzwi
+sectorRest06AT,CEBA,,65,REJECTED,qa/sectorRest06AT/views/CEBA-*.jpg,,Pokazać wejście
+sectorRest06AT,D3FE,,68,REJECTED,qa/sectorRest06AT/views/D3FE-*.jpg,,Przybliżyć bramę
+sectorRest06AT,DF37,,72,REJECTED,qa/sectorRest06AT/views/DF37-*.jpg,,Wyróżnić osie pięter
+sectorRest06AT,E6C1,,64,REJECTED,qa/sectorRest06AT/views/E6C1-*.jpg,,Ująć dostęp
+sectorRest06AT,D4D2,,72,REJECTED,qa/sectorRest06AT/views/D4D2-*.jpg,,Pokazać pełne skrzydła
+sectorRest06AT,DF41,,69,REJECTED,qa/sectorRest06AT/views/DF41-*.jpg,,Zbliżyć wejście
+sectorRest06AT,DF43,,70,REJECTED,qa/sectorRest06AT/views/DF43-*.jpg,,Pokazać drzwi w zbliżeniu
+sectorRest06AT,DFF7,,68,REJECTED,qa/sectorRest06AT/views/DFF7-*.jpg,,Skierować detal na wejście
+sectorRest06AT,E3B9,,68,REJECTED,qa/sectorRest06AT/views/E3B9-*.jpg,,Zbliżyć wejście
+sectorRest06AT,E542,,64,REJECTED,qa/sectorRest06AT/views/E542-*.jpg,,Rozwinąć przyziemie
+sectorRest06AT,E543,,72,REJECTED,qa/sectorRest06AT/views/E543-*.jpg,,Wyróżnić piętra
+sectorRest06AT,E9F5,,71,REJECTED,qa/sectorRest06AT/views/E9F5-*.jpg,,Uwidocznić próg
+sectorRest06AT,E9F8,,68,REJECTED,qa/sectorRest06AT/views/E9F8-*.jpg,,Skupić detal na drzwiach
+sectorRest06AT,D7D5,,69,REJECTED,qa/sectorRest06AT/views/D7D5-*.jpg,,Pokazać dostęp od spadku
+sectorRest06AT,D7D6,,72,REJECTED,qa/sectorRest06AT/views/D7D6-*.jpg,,Dodać okucia
+sectorRest06AT,DA10,,69,REJECTED,qa/sectorRest06AT/views/DA10-*.jpg,,Zróżnicować parter
+sectorRest06AT,DA14,,65,REJECTED,qa/sectorRest06AT/views/DA14-*.jpg,,Pokazać rozwiązanie spadku
+sectorRest06AT,DB92,52,76,REJECTED,qa/sectorRest06AT/views/DB92-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_ul_Krakowska_9_Hotel_Bristol.JPG | https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Krakowska_5.jpg,"Odtworzyć brązowe bonie przyziemia, rozjaśnić piętra i dodać mocny gzyms nad oknami pierwszego piętra. Zdjęcia nie potwierdzają środkowego wykusza ani pełnej liczby osi. Rozjaśnić witryny"
+sectorRest06AT,DF44,,67,REJECTED,qa/sectorRest06AT/views/DF44-*.jpg,,Przybliżyć bramę
+sectorRest06AT,DF45,,67,REJECTED,qa/sectorRest06AT/views/DF45-*.jpg,,Przesunąć detal na drzwi
+sectorRest06AT,E86B,,69,REJECTED,qa/sectorRest06AT/views/E86B-*.jpg,,Odróżnić wejścia
+sectorRest06AT,E86C,,67,REJECTED,qa/sectorRest06AT/views/E86C-*.jpg,,Pokazać drzwi
+sectorRest06AT,E86D,,39,REJECTED,qa/sectorRest06AT/views/E86D-*.jpg,,Sprawdzić dostęp i wykończyć krawędzie ściany
+sectorRest06AT,D676,,71,REJECTED,qa/sectorRest06AT/views/D676-*.jpg,,Obniżyć zbliżenie
+sectorRest06AT,D678,31,73,REJECTED,qa/sectorRest06AT/views/D678-*.jpg,https://podrozezmataszkami.pl/2022/04/13/kamienica-przy-ulicy-krasinskiego-8-w-tarnowie/ | https://i0.wp.com/podrozezmataszkami.pl/wp-content/uploads/2022/04/p1090371.jpg?resize=401%2C600&ssl=1,"Odjąć jedną kondygnację w obu częściach. Zastąpić drzwi u podstawy wieży odcinkowym oknem. Na piętrze po obu stronach okna dodać popiersia, nad nimi potrójne okno i ceglany gzyms. Oddzielić od ulicy boczne wejście ogrodzeniem. Wzbogacić oprawę"
+sectorRest06AT,D8A8,,62,REJECTED,qa/sectorRest06AT/views/D8A8-*.jpg,,Pokazać wejście i próg
+sectorRest06AT,DDD5,85,86,PENDING TECHNICAL REVIEW,qa/sectorRest06AT/views/DDD5-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_Krakowska_06.jpg | https://commons.wikimedia.org/wiki/File:Tarnow_ul_Krakowska_9_Hotel_Bristol.JPG | https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Nowy_Swiat_3.jpg | https://www.credit-agricole.pl/kontakt/oddzial/2030-tarnow-krakowska,"Rozjaśnić pasy, dodać stiukowe rozety pomiędzy oknami na górze i nieregularny kamień na cokole. Doświetlić środkowe skrzydła drzwi i ująć próg z boku"
+sectorRest06AT,E00F,,66,REJECTED,qa/sectorRest06AT/views/E00F-*.jpg,,Zbliżyć skrajną bramę
+sectorRest06AT,E013,,63,REJECTED,qa/sectorRest06AT/views/E013-*.jpg,,Skorygować środek frontu
+sectorRest06AT,E0CF,,67,REJECTED,qa/sectorRest06AT/views/E0CF-*.jpg,,Odsłonić oba skosy
+sectorRest06AT,E0D3,,71,REJECTED,qa/sectorRest06AT/views/E0D3-*.jpg,,Objąć całe wejście
+sectorRest06AT,E0D5,,70,REJECTED,qa/sectorRest06AT/views/E0D5-*.jpg,,Obniżyć zbliżenie
+sectorRest06AT,E18F,,65,REJECTED,qa/sectorRest06AT/views/E18F-*.jpg,,Zdjąć wejście
+sectorRest06AT,E192,,71,REJECTED,qa/sectorRest06AT/views/E192-*.jpg,,Dodać oprawę
+sectorRest06AT,E24E,,64,REJECTED,qa/sectorRest06AT/views/E24E-*.jpg,,Odsłonić dostęp
+sectorRest06AT,D967,,74,REJECTED,qa/sectorRest06AT/views/D967-*.jpg,,Skupić zbliżenie na wejściu
+sectorRest06AT,E0DA,,68,REJECTED,qa/sectorRest06AT/views/E0DA-*.jpg,,Przybliżyć drzwi po lewej
+sectorRest06AT,E0E1,,69,REJECTED,qa/sectorRest06AT/views/E0E1-*.jpg,,Opracować głębię drzwi
+sectorRest06AT,E0E2,,70,REJECTED,qa/sectorRest06AT/views/E0E2-*.jpg,,Pokazać próg
+sectorRest06AT,D693,,70,REJECTED,qa/sectorRest06AT/views/D693-*.jpg,,Przesunąć detal
+sectorRest06AT,D74B,,67,REJECTED,qa/sectorRest06AT/views/D74B-*.jpg,,Opracować parter
+sectorRest06AT,DC7B,,40,REJECTED,qa/sectorRest06AT/views/DC7B-*.jpg,,Sprawdzić obrys i pokazać stronę od drzwi
+sectorRest06AT,DC7C,,70,REJECTED,qa/sectorRest06AT/views/DC7C-*.jpg,,Wycelować w próg
+sectorRest06AT,DD38,,73,REJECTED,qa/sectorRest06AT/views/DD38-*.jpg,,Dodać głębię
+sectorRest06AT,DD39,,67,REJECTED,qa/sectorRest06AT/views/DD39-*.jpg,,Pokazać bok
+sectorRest06AT,DD3A,,64,REJECTED,qa/sectorRest06AT/views/DD3A-*.jpg,,Zbliżyć wejście
+sectorRest06AT,DDF8,,68,REJECTED,qa/sectorRest06AT/views/DDF8-*.jpg,,Przybliżyć bramę
+sectorRest06AT,DDF9,,71,REJECTED,qa/sectorRest06AT/views/DDF9-*.jpg,,Wyróżnić wejście
+sectorRest06AT,DDFA,,65,REJECTED,qa/sectorRest06AT/views/DDFA-*.jpg,,Przesunąć front przed wejście
+sectorRest06AT,DDFB,,70,REJECTED,qa/sectorRest06AT/views/DDFB-*.jpg,,Objąć cokół
+sectorRest06AT,DDFC,,70,REJECTED,qa/sectorRest06AT/views/DDFC-*.jpg,,Odróżnić skrzydła
+sectorRest06AT,DEB8,,72,REJECTED,qa/sectorRest06AT/views/DEB8-*.jpg,,Opracować portal
+sectorRest06AT,DEBA,,63,REJECTED,qa/sectorRest06AT/views/DEBA-*.jpg,,Obrócić kamerę na budynek
+sectorRest06AT,DEBB,,61,REJECTED,qa/sectorRest06AT/views/DEBB-*.jpg,,Skierować detal na drzwi
+sectorRest06AT,DEBC,,71,REJECTED,qa/sectorRest06AT/views/DEBC-*.jpg,,Pokazać próg
+sectorRest06AT,DEBD,,68,REJECTED,qa/sectorRest06AT/views/DEBD-*.jpg,,Przesunąć detal na wejście
+sectorRest06AT,DEBE,,67,REJECTED,qa/sectorRest06AT/views/DEBE-*.jpg,,Zbliżyć drzwi
+sectorRest06AT,DEC0,,69,REJECTED,qa/sectorRest06AT/views/DEC0-*.jpg,,Pokazać główne wejście
+sectorRest06AT,DF79,,69,REJECTED,qa/sectorRest06AT/views/DF79-*.jpg,,Objąć próg w detalu
+sectorRest06AT,DF7A,,65,REJECTED,qa/sectorRest06AT/views/DF7A-*.jpg,,Pokazać dostęp
+sectorRest06AT,DF7B,,71,REJECTED,qa/sectorRest06AT/views/DF7B-*.jpg,,Obniżyć kadr
+sectorRest06AT,DF7F,,38,REJECTED,qa/sectorRest06AT/views/DF7F-*.jpg,,Pokazać obiekt od przeciwnej strony z widoczną granicą sąsiada
+sectorRest06AT,E33C,,65,REJECTED,qa/sectorRest06AT/views/E33C-*.jpg,,Pokazać stronę drzwi
+sectorRest07AT,E96A,,62,REJECTED,qa/sectorRest07AT/views/E96A-*.jpg,,Przesunąć kadr na bok
+sectorRest07AT,DDFD,,71,REJECTED,qa/sectorRest07AT/views/DDFD-*.jpg,,Wzbogacić ramę
+sectorRest07AT,DDFE,,67,REJECTED,qa/sectorRest07AT/views/DDFE-*.jpg,,Uwidocznić wejście
+sectorRest07AT,DDFF,,72,REJECTED,qa/sectorRest07AT/views/DDFF-*.jpg,,Doprecyzować okucia
+sectorRest07AT,DE01,,68,REJECTED,qa/sectorRest07AT/views/DE01-*.jpg,,Przybliżyć drzwi
+sectorRest07AT,DEC2,,67,REJECTED,qa/sectorRest07AT/views/DEC2-*.jpg,,Przesunąć kadr poza ścianę
+sectorRest07AT,E4CA,,73,REJECTED,qa/sectorRest07AT/views/E4CA-*.jpg,,Zróżnicować klatki
+sectorRest07AT,E4CB,,68,REJECTED,qa/sectorRest07AT/views/E4CB-*.jpg,,Zdjąć bramę
+sectorRest07AT,E4CC,,69,REJECTED,qa/sectorRest07AT/views/E4CC-*.jpg,,Przybliżyć front
+sectorRest07AT,E650,,70,REJECTED,qa/sectorRest07AT/views/E650-*.jpg,,Doprecyzować dach
+sectorRest07AT,D768,,64,REJECTED,qa/sectorRest07AT/views/D768-*.jpg,,Odsunąć kamerę
+sectorRest07AT,D8E7,,71,REJECTED,qa/sectorRest07AT/views/D8E7-*.jpg,,Skupić zbliżenie na wejściu
+sectorRest07AT,DA60,,66,REJECTED,qa/sectorRest07AT/views/DA60-*.jpg,,Pokazać bramę
+sectorRest07AT,DA69,,70,REJECTED,qa/sectorRest07AT/views/DA69-*.jpg,,Przenieść detal na drzwi
+sectorRest07AT,DBDF,,70,REJECTED,qa/sectorRest07AT/views/DBDF-*.jpg,,Pokazać próg
+sectorRest07AT,E056,,66,REJECTED,qa/sectorRest07AT/views/E056-*.jpg,,Zbliżyć wejście
+sectorRest07AT,DA6F,,69,REJECTED,qa/sectorRest07AT/views/DA6F-*.jpg,,Zbliżyć wejście
+sectorRest07AT,DA70,,69,REJECTED,qa/sectorRest07AT/views/DA70-*.jpg,,Wyróżnić właściwe drzwi
+sectorRest07AT,E749,,65,REJECTED,qa/sectorRest07AT/views/E749-*.jpg,,Obniżyć detal
+sectorRest07AT,E5BD,,53,REJECTED,qa/sectorRest07AT/views/E5BD-*.jpg,,Ustawić kamery w dziedzińcu poniżej okapu
+sectorRest07AT,E5C0,,72,REJECTED,qa/sectorRest07AT/views/E5C0-*.jpg,,Objąć próg
+sectorRest07AT,E8F1,,69,REJECTED,qa/sectorRest07AT/views/E8F1-*.jpg,,Przybliżyć wejście
+sectorRest07AT,103B,,68,REJECTED,qa/sectorRest07AT/views/103B-*.jpg,,Zdjąć wejście
+sectorRest07AT,10F1,,72,REJECTED,qa/sectorRest07AT/views/10F1-*.jpg,,Dodać oprawę
+sectorRest07AT,10F2,,68,REJECTED,qa/sectorRest07AT/views/10F2-*.jpg,,Skierować detal na portal
+sectorRest07AT,10F8,,68,REJECTED,qa/sectorRest07AT/views/10F8-*.jpg,,Urozmaicić okna
+sectorRest07AT,1160,,73,REJECTED,qa/sectorRest07AT/views/1160-*.jpg,,Centrować na drzwiach
+sectorRest07AT,0FF2,,68,REJECTED,qa/sectorRest07AT/views/0FF2-*.jpg,,Pokazać cały próg
+sectorRest07AT,0FF4,,68,REJECTED,qa/sectorRest07AT/views/0FF4-*.jpg,,Objąć bok
+sectorRest07AT,0FF7,,71,REJECTED,qa/sectorRest07AT/views/0FF7-*.jpg,,Zróżnicować wejścia
+sectorRest07AT,0FF8,,71,REJECTED,qa/sectorRest07AT/views/0FF8-*.jpg,,Opracować nadproże
+sectorRest07AT,1168,,71,REJECTED,qa/sectorRest07AT/views/1168-*.jpg,,Objąć dół
+sectorRest07AT,116A,,69,REJECTED,qa/sectorRest07AT/views/116A-*.jpg,,Pokazać próg
+sectorRest07AT,10B8,,67,REJECTED,qa/sectorRest07AT/views/10B8-*.jpg,,Odsunąć front
+sectorRest07AT,1032,,69,REJECTED,qa/sectorRest07AT/views/1032-*.jpg,,Przybliżyć wejście
+sectorRest07AT,1033,,62,REJECTED,qa/sectorRest07AT/views/1033-*.jpg,,Pokazać długi bok
+sectorRest07AT,06A2,,71,REJECTED,qa/sectorRest07AT/views/06A2-*.jpg,,Urozmaicić stolarkę
+sectorRest07AT,06A3,,69,REJECTED,qa/sectorRest07AT/views/06A3-*.jpg,,Rozwinąć przyziemie
+sectorRest07AT,1127,,64,REJECTED,qa/sectorRest07AT/views/1127-*.jpg,,Obniżyć kamerę
+sectorRest07AT,1128,,69,REJECTED,qa/sectorRest07AT/views/1128-*.jpg,,Pokazać próg
+sectorRest07AT,112B,,65,REJECTED,qa/sectorRest07AT/views/112B-*.jpg,,Przybliżyć klatkę
+sectorRest07AT,112D,,72,REJECTED,qa/sectorRest07AT/views/112D-*.jpg,,Uwidocznić cokół
+sectorRest07AT,10EE,,70,REJECTED,qa/sectorRest07AT/views/10EE-*.jpg,,Zdjąć próg
+sectorRest07AT,10EF,,45,REJECTED,qa/sectorRest07AT/views/10EF-*.jpg,,Sprawdzić geometrię i pokazać bok
+sectorRest07AT,11AA,,68,REJECTED,qa/sectorRest07AT/views/11AA-*.jpg,,Przybliżyć bramę
+sectorRest07AT,11AC,,71,REJECTED,qa/sectorRest07AT/views/11AC-*.jpg,,Doświetlić ościeża
+sectorRest07AT,11B4,,68,REJECTED,qa/sectorRest07AT/views/11B4-*.jpg,,Skierować detal na oba progi
+sectorRest07AT,0EFC,80,80,PENDING TECHNICAL REVIEW,qa/sectorRest07AT/views/0EFC-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Kaczkowskiego_6.jpg | game/docs/v660/osm_address_candidates.csv,"Pogłębić podcień, wzmocnić pas między piętrami i rozjaśnić ościeża. Liczba i pozycja wejść w dalszej części wymagają zdjęcia z ul. Bema. Doświetlić ościeża i zmienić układ powtarzanych regałów"
+sectorRest07AT,0EFD,86,85,PASS,qa/sectorRest07AT/views/0EFD-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Kaczkowskiego_6.jpg | https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Kaczkowskiego_4.jpg,"Zróżnicować parter na dwóch ulicach. Od Kaczkowskiego pogłębić brązowe bonie, od Bema wydzielić czerwony pas muru za pierwszą osią. Wzmocnić występ gzymsu. Przybliżyć stopę portalu i uczytelnić jasną tabliczkę przy narożniku Kaczkowskiego 6. W pięciu ujęciach potwierdziłem dwa półkoliste balkony na ścięciu, układ pięciu i czterech osi oraz okna w wysokim cokole na spadku. Zgodne z fotografią narożnika, do dopracowania faktura boni."
+sectorRest07AT,0F3B,,68,REJECTED,qa/sectorRest07AT/views/0F3B-*.jpg,,Przybliżyć drzwi
+sectorRest07AT,0F3D,,69,REJECTED,qa/sectorRest07AT/views/0F3D-*.jpg,,Zdjąć lewą bramę
+sectorRest07AT,0FBA,,70,REJECTED,qa/sectorRest07AT/views/0FBA-*.jpg,,Wyróżnić klatkę
+sectorRest07AT,0FBB,,67,REJECTED,qa/sectorRest07AT/views/0FBB-*.jpg,,Przenieść detal na drzwi
+sectorRest07AT,0FBC,,71,REJECTED,qa/sectorRest07AT/views/0FBC-*.jpg,,Wydobyć okucia
+sectorRest07AT,0FBD,,72,REJECTED,qa/sectorRest07AT/views/0FBD-*.jpg,,Obniżyć detal
+sectorRest07AT,0FBE,,70,REJECTED,qa/sectorRest07AT/views/0FBE-*.jpg,,Skupić kadr na progu
+sectorRest07AT,DB29,,71,REJECTED,qa/sectorRest07AT/views/DB29-*.jpg,,Zdjąć lewą bramę
+sectorRest07AT,CBA7,,66,REJECTED,qa/sectorRest07AT/views/CBA7-*.jpg,,Pokazać wejście
+sectorRest07AT,E3A2,80,76,REJECTED,qa/sectorRest07AT/views/E3A2-*.jpg,https://www.tarnow.pl/var/ezwebin_site/storage/images/_aliases/widen_900_filter/7/1/3/4/1284317-1-pol-PL/katedralna%201.jpg | https://tarnow.pl/var/ezwebin_site/storage/images/4/1/8/8/1248814-2-pol-PL/PlacKazimierza-koniecremontu.jpg,"Dociągnąć cokół pod prawą częścią, zwęzić bramę, podnieść łuk. Dodać białe pilastry między oknami i konsole balkonu. Dodać lewy skos od ulicy"
+sectorRest07AT,D652,,72,REJECTED,qa/sectorRest07AT/views/D652-*.jpg,,Uwidocznić drzwi w świetle
+sectorRest07AT,D713,,62,REJECTED,qa/sectorRest07AT/views/D713-*.jpg,,Odszukać front
+sectorRest07AT,D657,,64,REJECTED,qa/sectorRest07AT/views/D657-*.jpg,,Ominąć drzewo
+sectorRest07AT,D659,,71,REJECTED,qa/sectorRest07AT/views/D659-*.jpg,,Dodać ekspozycję
+sectorRest07AT,D65A,,65,REJECTED,qa/sectorRest07AT/views/D65A-*.jpg,,Odsłonić wejście
+sectorRest07AT,D714,77,77,REJECTED,qa/sectorRest07AT/views/D714-*.jpg,https://commons.wikimedia.org/wiki/File:Ulica_Wa%C5%82owa_w_Tarnowie_(2021).jpg,Na styku z nr 1 wysunąć ciemnoczerwony okap nad białe obramienie. Sprawdzić środek i lewą stronę kolejnym ujęciem z ulicy. Wydobyć towary
+sectorRest07AT,D715,66,77,REJECTED,qa/sectorRest07AT/views/D715-*.jpg,https://commons.wikimedia.org/wiki/File:Uk%C5%82ad_urbanistyczny_miasta_Tarnowa_-_ul._Wa%C5%82owa_-_1..JPG | https://commons.wikimedia.org/wiki/File:Ulica_Wa%C5%82owa_w_Tarnowie_(2021).jpg | https://tarnow.pl/var/ezwebin_site/storage/images/4/9/9/8/1858994-1-pol-PL/TP9_4330.jpg,"Odtworzyć ciemną markizę nad całą wystawą, wyższy cokół, narożne balkony i miętowe tło z białymi gzymsami. Doświetlić drzwi"
+sectorRest07AT,D716,,70,REJECTED,qa/sectorRest07AT/views/D716-*.jpg,,Pokazać próg
+sectorRest07AT,D88B,85,78,REJECTED,qa/sectorRest07AT/views/D88B-*.jpg,https://tarnow.pl/var/ezwebin_site/storage/images/4/9/9/8/1858994-1-pol-PL/TP9_4330.jpg | https://commons.wikimedia.org/wiki/File:Ulica_Wa%C5%82owa_w_Tarnowie_(2021).jpg | https://kobieta.onet.pl/wiadomosci/tarnow-miastem-widmem-co-z-tego-ze-tanio-nie-ma-pracy-to-nie-ma-ludzi/skpwcpq,"Przyciemnić litery do koloru bordo, zmniejszyć rozmiar napisu i podkreślić skrajne pilastry. Wyraźniej zaznaczyć ciemny okap. Usunąć zdublowany kaseton i pokazać schody bez pieszego"
+sectorRest07AT,D88D,,67,REJECTED,qa/sectorRest07AT/views/D88D-*.jpg,,Odsunąć prawy skos
+sectorRest07AT,D94A,,72,REJECTED,qa/sectorRest07AT/views/D94A-*.jpg,,Rozjaśnić lokale
+sectorRest07AT,D94B,,71,REJECTED,qa/sectorRest07AT/views/D94B-*.jpg,,Wypełnić wystawy
+sectorRest07AT,DB7E,,74,REJECTED,qa/sectorRest07AT/views/DB7E-*.jpg,,Dodać światło sklepu
+sectorRest08AT,DB84,,75,REJECTED,qa/sectorRest08AT/views/DB84-*.jpg,,Ożywić wnętrza
+sectorRest08AT,DB85,,82,NOT VERIFIED,qa/sectorRest08AT/views/DB85-*.jpg,,Zdjąć szyld
+sectorRest08AT,DC3A,,71,REJECTED,qa/sectorRest08AT/views/DC3A-*.jpg,,Doświetlić wystawy
+sectorRest08AT,DC40,,39,REJECTED,qa/sectorRest08AT/views/DC40-*.jpg,,Sprawdzić ścianę od strony płyt chodnikowych i obrys przy sąsiedniej witrynie
+sectorRest08AT,DC42,,60,REJECTED,qa/sectorRest08AT/views/DC42-*.jpg,,Pokazać wejście
+sectorRest08AT,DE79,57,74,REJECTED,qa/sectorRest08AT/views/DE79-*.jpg,https://commons.wikimedia.org/wiki/File:Ulica_Wa%C5%82owa_w_Tarnowie_(marzec_2021).jpg | https://commons.wikimedia.org/wiki/File:Uk%C5%82ad_urbanistyczny_miasta_Tarnowa_-_ul._Wa%C5%82owa_-_3..JPG,"Przywrócić środkowy przejazd, napis po prawej, niski cokół i trójkątne nadokienniki po obu stronach łukowego. Uzupełnić ekspozycję"
+sectorRest08AT,DA17,,63,REJECTED,qa/sectorRest08AT/views/DA17-*.jpg,,Pokazać dostęp
+sectorRest08AT,DB87,,70,REJECTED,qa/sectorRest08AT/views/DB87-*.jpg,,Rozjaśnić lokal
+sectorRest08AT,DB88,,71,REJECTED,qa/sectorRest08AT/views/DB88-*.jpg,,Uwidocznić drzwi
+sectorRest08AT,DB89,,63,REJECTED,qa/sectorRest08AT/views/DB89-*.jpg,,Pokazać rzeczywiste wejście
+sectorRest08AT,DC44,,68,REJECTED,qa/sectorRest08AT/views/DC44-*.jpg,,Obniżyć detal
+sectorRest08AT,DC45,,72,REJECTED,qa/sectorRest08AT/views/DC45-*.jpg,,Pokazać wyposażenie
+sectorRest08AT,DC4A,,67,REJECTED,qa/sectorRest08AT/views/DC4A-*.jpg,,Ominąć pień
+sectorRest08AT,DDC2,,71,REJECTED,qa/sectorRest08AT/views/DDC2-*.jpg,,Wyróżnić wejście
+sectorRest08AT,DB94,,62,REJECTED,qa/sectorRest08AT/views/DB94-*.jpg,,Sprawdzić geometrię
+sectorRest08AT,DC67,66,76,REJECTED,qa/sectorRest08AT/views/DC67-*.jpg,https://commons.wikimedia.org/wiki/File:Kamienica_przy_pl._Sobieskiego_3_w_Tarnowie.jpg | https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Zbiegniewicza_1.jpg,"Domknąć zaokrąglenie pod gzymsem. Wysunąć daszek, a pod nim dodać kutą balustradę i wysoki kamienny cokół, wzmocnić kolumny przejazdu. Doświetlić prześwit"
+sectorRest08AT,D6B0,,75,REJECTED,qa/sectorRest08AT/views/D6B0-*.jpg,,Uzupełnić wystawy
+sectorRest08AT,DD50,,61,REJECTED,qa/sectorRest08AT/views/DD50-*.jpg,,Odsłonić oba skosy
+sectorRest08AT,DD52,,71,REJECTED,qa/sectorRest08AT/views/DD52-*.jpg,,Rozwinąć witryny
+sectorRest08AT,E1CA,,77,REJECTED,qa/sectorRest08AT/views/E1CA-*.jpg,,Doświetlić wnętrze
+sectorRest08AT,D772,85,81,PASS,qa/sectorRest08AT/views/D772-*.jpg,https://tarnow.pl/var/ezwebin_site/storage/images/4/1/8/8/1248814-2-pol-PL/PlacKazimierza-koniecremontu.jpg | https://www.tarnow.pl/var/ezwebin_site/storage/images/_aliases/widen_900_filter/7/1/3/4/1284317-1-pol-PL/katedralna%201.jpg | https://www.mmtarnow.com/2020/10/plac-kazimierza-wielkiego.html | https://1.bp.blogspot.com/-7J_D0nwTyzk/X3Y7P5pMxAI/AAAAAAAAHdA/wIwBZ72jgRMixIMjrCkqb6CWVr6Ny_-_gCLcBGAsYHQ/s640/005.jpg,"Poszerzyć lewą bramę, przyciemnić jej wypełnienie, odsunąć od lica ściany. Pokazać w ujęciu kontrolnym stromy grafitowy dach z kominem. Doświetlić ościeża i pokazać styk progu ze spadkiem od góry ulicy Katedralna 3. W zdjęciu placu i w pięciu kadrach AT zgodne są żółta elewacja o sześciu osiach, dwie kondygnacje z rombami między oknami, kraty oraz obniżenie sąsiedniej zabudowy po prawej. Wszystkie próbki trafiają w bryłę. Dalsza korekta proporcji lewego otworu wymaga zdjęcia bez samochodów."
+sectorRest08AT,D9AD,,73,REJECTED,qa/sectorRest08AT/views/D9AD-*.jpg,,Urozmaicić wnętrza
+sectorRest08AT,E5C4,,52,REJECTED,qa/sectorRest08AT/views/E5C4-*.jpg,,Przenieść kamery za pnie
+sectorRest08AT,E2C1,61,72,REJECTED,qa/sectorRest08AT/views/E2C1-*.jpg,https://cdn.galleries.smcloud.net/t/galleries/gf-nntj-Augr-p6YL_plac-sobieskiego-w-tarnowie-1920x1080-nocrop.jpg,"Odtworzyć podział 3+3+3, wyższy cokół, zaokrąglenie po lewej i szersze witryny. Pokazać połać z oknami dachowymi. Wypełnić sąsiednie szyby"
+sectorRest08AT,1293,,71,REJECTED,qa/sectorRest08AT/views/1293-*.jpg,,Przenieść zbliżenie nieco w prawo na bramę
+sectorRest08AT,DB25,,84,NOT VERIFIED,qa/sectorRest08AT/views/DB25-*.jpg,,Podświetlić oznakowanie
+sectorRest08AT,DA71,,72,REJECTED,qa/sectorRest08AT/views/DA71-*.jpg,,Wypełnić wystawy
+sectorRest08AT,D708,,72,REJECTED,qa/sectorRest08AT/views/D708-*.jpg,,Wyróżnić właściwą
+sectorRest08AT,E160,,68,REJECTED,qa/sectorRest08AT/views/E160-*.jpg,,Zdjąć wejście
+sectorRest08AT,D70C,44,72,REJECTED,qa/sectorRest08AT/views/D70C-*.jpg,https://investmap.pl/_i/gallery/201/73/650441_x800.jpg | https://investmap.pl/_i/gallery/200/72/650440_1200x.jpg | https://investmap.pl/_i/gallery/199/71/650439_1200x.jpg,Wyodrębnić balkonowy pion i obniżyć okap względem sąsiada od północy. Zbliżenie z ulicy potrzebne do ustalenia drzwi i dokładnego przebiegu dachu. Zróżnicować kondygnacje
+sectorRest08AT,DDDF,,69,REJECTED,qa/sectorRest08AT/views/DDDF-*.jpg,,Objąć cokół
+sectorRest08AT,DC95,,66,REJECTED,qa/sectorRest08AT/views/DC95-*.jpg,,Zbliżyć bramę
+sectorRest08AT,D770,,69,REJECTED,qa/sectorRest08AT/views/D770-*.jpg,,Skupić kadr na progu
+sectorRest08AT,osm-221182498,,56,REJECTED,qa/sectorRest08AT/views/osm-221182498-*.jpg,,Odsunąć front
+sectorRest08AT,osm-221182648,81,77,REJECTED,qa/sectorRest08AT/views/osm-221182648-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Krakowska_27_2.jpg | https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Krakowska_27.jpg,"Przyciemnić bramę i otaczający ją parter, nadać dolnej balustradzie lekki łuk i dołożyć tabliczkę 29. Nie potwierdzono nazwy lokalu. Podnieść napis nad wysuniętą krawędź gzymsu"
+sectorRest08AT,osm-229322992,,60,REJECTED,qa/sectorRest08AT/views/osm-229322992-*.jpg,,Pokazać wejście od dziedzińca
+sectorRest08AT,osm-942539756,,68,REJECTED,qa/sectorRest08AT/views/osm-942539756-*.jpg,,Pokazać drzwi
+sectorRest08AT,osm-1036095918,,70,REJECTED,qa/sectorRest08AT/views/osm-1036095918-*.jpg,,Pokazać cokół
+sectorRest08AT,osm-1036385755,,63,REJECTED,qa/sectorRest08AT/views/osm-1036385755-*.jpg,,Pokazać dłuższy bok
+sectorRest08AT,osm-1036649351,,76,REJECTED,qa/sectorRest08AT/views/osm-1036649351-*.jpg,,Odsłonić drzwi
+sectorRest08AT,osm-1036649354,67,82,REJECTED,qa/sectorRest08AT/views/osm-1036649354-*.jpg,https://cdn.galleries.smcloud.net/thumbs/gf-KSjf-c63o-FGwb_centrum-handlowe-swit-w-tarnowie-15-j.jpg,"Dodać deski, owalny szyld i wyraźnie wystający spadzisty dach z odwodnieniem. Oceniono wyłącznie kiosk. Zdjąć skośnie z bliższej odległości"
+sectorRest08AT,osm-1064438692,,65,REJECTED,qa/sectorRest08AT/views/osm-1064438692-*.jpg,,Pokazać drugą stronę
+sectorRest08AT,osm-1377050598,,69,REJECTED,qa/sectorRest08AT/views/osm-1377050598-*.jpg,,Doprecyzować dach
+sectorRest08AT,osm-1464925038,,61,REJECTED,qa/sectorRest08AT/views/osm-1464925038-*.jpg,,Odsłonić wejście
+sectorRest08AT,osm-1570125472,,62,REJECTED,qa/sectorRest08AT/views/osm-1570125472-*.jpg,,Zdjąć boczny dostęp
+sectorRest08AT,osm-213811542,,69,REJECTED,qa/sectorRest08AT/views/osm-213811542-*.jpg,,Odsłonić pełny front
+sectorRest08AT,osm-221182618,83,83,PASS,qa/sectorRest08AT/views/osm-221182618-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_Krakowska_03.jpg,"Pogłębić gzyms i sploty balustrad, odbiór dotyczy tej samej kamienicy co 128D. Ominąć latarnię Drugi wpis Krakowskiej 16. Osobna próba obrysu OSM i ujęcia boczne pokazują oba wygięte balkony pod szczytami, szeroką witrynę i ciemną bramę z nadświetlem. Fizycznie to ten sam obiekt co 128D."
+sectorRest08AT,osm-221182652,,78,REJECTED,qa/sectorRest08AT/views/osm-221182652-*.jpg,,Wzmocnić kontrast oznaczeń
+sectorRest08AT,osm-221183009,,78,REJECTED,qa/sectorRest08AT/views/osm-221183009-*.jpg,,Uzupełnić boczne pola
+sectorRest08AT,osm-1000027256,,71,REJECTED,qa/sectorRest08AT/views/osm-1000027256-*.jpg,,Pokazać próg
+sectorRest08AT,osm-1032365459,,75,REJECTED,qa/sectorRest08AT/views/osm-1032365459-*.jpg,,Doprecyzować styk podpór
+sectorRest08AT,osm-1032365472,,69,REJECTED,qa/sectorRest08AT/views/osm-1032365472-*.jpg,,Przesunąć zbliżenie
+sectorRest08AT,osm-213811661,,70,REJECTED,qa/sectorRest08AT/views/osm-213811661-*.jpg,,Pokazać cały portal
+sectorRest08AT,osm-213811694,,66,REJECTED,qa/sectorRest08AT/views/osm-213811694-*.jpg,,Skupić zbliżenie na wejściu
+sectorRest08AT,osm-213811942,,64,REJECTED,qa/sectorRest08AT/views/osm-213811942-*.jpg,,Objąć parter
+sectorRest08AT,osm-229258342,,71,REJECTED,qa/sectorRest08AT/views/osm-229258342-*.jpg,,Objąć próg
+sectorRest08AT,osm-683574750,,69,REJECTED,qa/sectorRest08AT/views/osm-683574750-*.jpg,,Pokazać całe drzwi
+sectorRest08AT,osm-924935615,,65,REJECTED,qa/sectorRest08AT/views/osm-924935615-*.jpg,,Przybliżyć wejście
+sectorRest08AT,osm-998250815,,71,REJECTED,qa/sectorRest08AT/views/osm-998250815-*.jpg,,Skierować detal na drzwi
+sectorRest08AT,osm-998250816,,70,REJECTED,qa/sectorRest08AT/views/osm-998250816-*.jpg,,Wyróżnić próg
+sectorRest08AT,osm-998250842,,70,REJECTED,qa/sectorRest08AT/views/osm-998250842-*.jpg,,Obniżyć detal
+sectorRest08AT,osm-998250843,,58,REJECTED,qa/sectorRest08AT/views/osm-998250843-*.jpg,,Przenieść front na stronę drzwi
+sectorRest08AT,osm-1009182514,,65,REJECTED,qa/sectorRest08AT/views/osm-1009182514-*.jpg,,Doświetlić obrys
+sectorRest08AT,osm-1009182516,,77,REJECTED,qa/sectorRest08AT/views/osm-1009182516-*.jpg,,Pokazać wejście
+sectorRest08AT,osm-1009182527,,70,REJECTED,qa/sectorRest08AT/views/osm-1009182527-*.jpg,,Obniżyć zbliżenie do wysokości klamek
+sectorRest08AT,osm-1009182533,,72,REJECTED,qa/sectorRest08AT/views/osm-1009182533-*.jpg,,Doświetlić środek
+sectorRest08AT,osm-1009182539,,82,NOT VERIFIED,qa/sectorRest08AT/views/osm-1009182539-*.jpg,,Dodać różnice w towarze
+sectorRest08AT,osm-1010792219,,72,REJECTED,qa/sectorRest08AT/views/osm-1010792219-*.jpg,,Objąć próg z bliska
+sectorRest08AT,osm-1011074812,,65,REJECTED,qa/sectorRest08AT/views/osm-1011074812-*.jpg,,Zbliżyć bramę
+sectorRest08AT,D723,,54,REJECTED,qa/sectorRest08AT/views/D723-*.jpg,,Sprawdzić zakrycie pięter
+sectorRest08AT,D724,,69,REJECTED,qa/sectorRest08AT/views/D724-*.jpg,,Obniżyć detal drzwi
+sectorRest08AT,D7D9,,65,REJECTED,qa/sectorRest08AT/views/D7D9-*.jpg,,Zbliżyć kamerę
+sectorRest09AT,DA15,,70,REJECTED,qa/sectorRest09AT/views/DA15-*.jpg,,Zróżnicować parter
+sectorRest09AT,DA18,,62,REJECTED,qa/sectorRest09AT/views/DA18-*.jpg,,Obniżyć kamerę do progu
+sectorRest09AT,DA19,,71,REJECTED,qa/sectorRest09AT/views/DA19-*.jpg,,Przesunąć zbliżenie w lewo i objąć próg
+sectorRest09AT,DA1A,,69,REJECTED,qa/sectorRest09AT/views/DA1A-*.jpg,,Zdjąć bramę
+sectorRest09AT,DA1B,,70,REJECTED,qa/sectorRest09AT/views/DA1B-*.jpg,,Zdjąć wejście na wprost
+sectorRest09AT,DACD,,67,REJECTED,qa/sectorRest09AT/views/DACD-*.jpg,,Wprowadzić głębię
+sectorRest09AT,DAD0,,65,REJECTED,qa/sectorRest09AT/views/DAD0-*.jpg,,Ująć styk wejścia z gruntem od strony podwórza
+sectorRest09AT,DAD2,,71,REJECTED,qa/sectorRest09AT/views/DAD2-*.jpg,,Przybliżyć portal
+sectorRest09AT,DB90,,63,REJECTED,qa/sectorRest09AT/views/DB90-*.jpg,,Skierować front na długi bok
+sectorRest09AT,DC49,,63,REJECTED,qa/sectorRest09AT/views/DC49-*.jpg,,Odsłonić front
+sectorRest09AT,DDC4,,62,REJECTED,qa/sectorRest09AT/views/DDC4-*.jpg,,Sprawdzić górne ściany
+sectorRest09AT,DA1C,,64,REJECTED,qa/sectorRest09AT/views/DA1C-*.jpg,,Ominąć przeszkodę
+sectorRest09AT,DA1D,,80,NOT VERIFIED,qa/sectorRest09AT/views/DA1D-*.jpg,,Doprecyzować okucia
+sectorRest09AT,DA1E,,79,REJECTED,qa/sectorRest09AT/views/DA1E-*.jpg,,Pokazać schodek
+sectorRest09AT,DD1A,,63,REJECTED,qa/sectorRest09AT/views/DD1A-*.jpg,,Sprawdzić ukośną ścianę i wejście
+sectorRest09AT,DDD2,,67,REJECTED,qa/sectorRest09AT/views/DDD2-*.jpg,,Pokazać wejście
+sectorRest09AT,DD21,,70,REJECTED,qa/sectorRest09AT/views/DD21-*.jpg,,Ominąć sąsiedni okap
+sectorRest09AT,DD22,,68,REJECTED,qa/sectorRest09AT/views/DD22-*.jpg,,Pokazać drzwi bez skrótu
+sectorRest09AT,DF68,,67,REJECTED,qa/sectorRest09AT/views/DF68-*.jpg,,Pokazać wejście
+sectorRest09AT,E01B,,79,REJECTED,qa/sectorRest09AT/views/E01B-*.jpg,,"Wyrównać podejście przy stopniach, sprawdzić oznaczenia obu klatek"
+sectorRest09AT,E023,,61,REJECTED,qa/sectorRest09AT/views/E023-*.jpg,,Opuścić kamerę
+sectorRest09AT,E7C7,,73,REJECTED,qa/sectorRest09AT/views/E7C7-*.jpg,,Zbliżyć drzwi
+sectorRest09AT,DEAA,,65,REJECTED,qa/sectorRest09AT/views/DEAA-*.jpg,,Sprawdzić styk połaci
+sectorRest09AT,DF69,,65,REJECTED,qa/sectorRest09AT/views/DF69-*.jpg,,Zdjąć drugi bok
+sectorRest09AT,E4B8,,69,REJECTED,qa/sectorRest09AT/views/E4B8-*.jpg,,Obniżyć detal
+sectorRest09AT,DBC1,,69,REJECTED,qa/sectorRest09AT/views/DBC1-*.jpg,,Pokazać dostęp
+sectorRest09AT,DC74,,73,REJECTED,qa/sectorRest09AT/views/DC74-*.jpg,,Obniżyć detal
+sectorRest09AT,DC75,,63,REJECTED,qa/sectorRest09AT/views/DC75-*.jpg,,Przenieść kamerę
+sectorRest09AT,DBC2,,68,REJECTED,qa/sectorRest09AT/views/DBC2-*.jpg,,Zbliżyć próg
+sectorRest09AT,DBC3,,70,REJECTED,qa/sectorRest09AT/views/DBC3-*.jpg,,Pokazać całe wejście
+sectorRest09AT,DECA,,72,REJECTED,qa/sectorRest09AT/views/DECA-*.jpg,,Doprecyzować dach
+sectorRest09AT,D6AD,,66,REJECTED,qa/sectorRest09AT/views/D6AD-*.jpg,,Odszukać wejście
+sectorRest09AT,D6AF,,72,REJECTED,qa/sectorRest09AT/views/D6AF-*.jpg,,Dodać oprawę
+sectorRest09AT,DA5C,,63,REJECTED,qa/sectorRest09AT/views/DA5C-*.jpg,,Opuścić kamerę
+sectorRest09AT,DA5F,,66,REJECTED,qa/sectorRest09AT/views/DA5F-*.jpg,,Pokazać drzwi
+sectorRest09AT,DC91,,75,REJECTED,qa/sectorRest09AT/views/DC91-*.jpg,,Ominąć słup na froncie
+sectorRest09AT,D8F1,44,67,REJECTED,qa/sectorRest09AT/views/D8F1-*.jpg,https://investmap.pl/_i/gallery/201/73/650441_x800.jpg | https://investmap.pl/_i/gallery/200/72/650440_1200x.jpg | https://investmap.pl/_i/gallery/199/71/650439_1200x.jpg,Wyodrębnić najwyższą kondygnację w połaci z oknami i odtworzyć balkony. Brak dowodu co do osi drzwi. Zdjąć portal
+sectorRest09AT,D9A3,,66,REJECTED,qa/sectorRest09AT/views/D9A3-*.jpg,,Ominąć ścianę w kontroli
+sectorRest09AT,D9A7,,69,REJECTED,qa/sectorRest09AT/views/D9A7-*.jpg,,Uwydatnić drzwi
+sectorRest09AT,D9A9,,67,REJECTED,qa/sectorRest09AT/views/D9A9-*.jpg,,Przybliżyć wejście
+sectorRest09AT,D9AC,,81,NOT VERIFIED,qa/sectorRest09AT/views/D9AC-*.jpg,,Wydobyć z cienia balustrady
+sectorRest09AT,DB23,,72,REJECTED,qa/sectorRest09AT/views/DB23-*.jpg,,Pokazać dolne mocowania
+sectorRest09AT,E80E,,55,REJECTED,qa/sectorRest09AT/views/E80E-*.jpg,,Ustawić front niżej
+sectorRest09AT,E20C,,67,REJECTED,qa/sectorRest09AT/views/E20C-*.jpg,,Wyodrębnić dostęp
+sectorRest09AT,DF17,,63,REJECTED,qa/sectorRest09AT/views/DF17-*.jpg,,Pokazać dostęp
+sectorRest09AT,E095,,64,REJECTED,qa/sectorRest09AT/views/E095-*.jpg,,Pokazać dostęp
+sectorRest09AT,E09B,,71,REJECTED,qa/sectorRest09AT/views/E09B-*.jpg,,Doświetlić wejście
+sectorRest09AT,E156,,79,REJECTED,qa/sectorRest09AT/views/E156-*.jpg,,Sprawdzić okna stykające się ze stokiem
+sectorRest09AT,E157,,61,REJECTED,qa/sectorRest09AT/views/E157-*.jpg,,Zdjąć wejście
+sectorRest09AT,E158,,65,REJECTED,qa/sectorRest09AT/views/E158-*.jpg,,Odszukać drzwi
+sectorRest09AT,E159,,66,REJECTED,qa/sectorRest09AT/views/E159-*.jpg,,Zbliżyć wejście
+sectorRest09AT,E15A,,67,REJECTED,qa/sectorRest09AT/views/E15A-*.jpg,,Pokazać próg
+sectorRest09AT,1161,,65,REJECTED,qa/sectorRest09AT/views/1161-*.jpg,,Obniżyć detal
+sectorRest09AT,11F6,12,67,REJECTED,qa/sectorRest09AT/views/11F6-*.jpg,"https://repozytorium.ur.edu.pl/server/api/core/bitstreams/a2b7d030-968b-43d3-be95-27491efd3db2/content#page=77 | https://commons.wikimedia.org/wiki/File:Zabytkowy_zesp%C3%B3%C5%82_klasztorny_urszulanek_w_Tarnowie,_budynek_klauzury,_ul._Bema_(-)_3_pavw.JPG | https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Bema_13.jpg","Odtworzyć boczną ścianę z wnękami i krzyżem przy internacie, zachodni front ze skośnym przeszkleniem, cofniętym wejściem i szerokimi stopniami. Wymagany widok od zachodu. Przybliżyć wejście"
+sectorRest09AT,11FA,29,81,REJECTED,qa/sectorRest09AT/views/11FA-*.jpg,"https://commons.wikimedia.org/wiki/File:Tarnow_urszulanki_kolb1312.JPG | https://commons.wikimedia.org/wiki/File:Zabytkowy_zesp%C3%B3%C5%82_klasztorny_urszulanek_w_Tarnowie,_budynek_klauzury,_ul._Bema_(-)_1_pavw.JPG | https://commons.wikimedia.org/wiki/File:Zabytkowy_zesp%C3%B3%C5%82_klasztorny_urszulanek_w_Tarnowie,_budynek_klauzury,_ul._Bema_(-)_3_pavw.JPG","Usunąć balkony i drzwi. Dodać ciemne bonie z kratami parteru, oliwkowe piętra i trójkątne naczółki osi 2, 3, 10 i 11 na pierwszym piętrze. Rozwinąć wnękę"
+sectorRest09AT,11FB,33,67,REJECTED,qa/sectorRest09AT/views/11FB-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_urszulanki_kolb1312.JPG,"Przywrócić mur z daszkiem i łukowym przejściem, powyżej po lewej blendę, po prawej okulus z promienistą kratą. Zdjąć drzwi"
+sectorRest09AT,11AE,,68,REJECTED,qa/sectorRest09AT/views/11AE-*.jpg,,Przybliżyć drzwi
+sectorRest09AT,11AF,,68,REJECTED,qa/sectorRest09AT/views/11AF-*.jpg,,Skupić detal na wejściu
+sectorRest09AT,11B0,,53,REJECTED,qa/sectorRest09AT/views/11B0-*.jpg,,Przenieść kamerę bliżej budynku na niższy odcinek stoku
+sectorRest09AT,11B1,,66,REJECTED,qa/sectorRest09AT/views/11B1-*.jpg,,Pokazać dostęp
+sectorRest09AT,11B2,,65,REJECTED,qa/sectorRest09AT/views/11B2-*.jpg,,Wskazać wejście
+sectorRest09AT,11B3,,65,REJECTED,qa/sectorRest09AT/views/11B3-*.jpg,,Ominąć znak i pokazać drzwi
+sectorRest09AT,12DB,,66,REJECTED,qa/sectorRest09AT/views/12DB-*.jpg,,Wyodrębnić główne wejście
+sectorRest09AT,12DC,,66,REJECTED,qa/sectorRest09AT/views/12DC-*.jpg,,Skorygować kontrolę
+sectorRest09AT,12DD,,71,REJECTED,qa/sectorRest09AT/views/12DD-*.jpg,,Pokazać próg
+sectorRest09AT,12DE,,67,REJECTED,qa/sectorRest09AT/views/12DE-*.jpg,,Pokazać stopień
+sectorRest09AT,D8DD,,62,REJECTED,qa/sectorRest09AT/views/D8DD-*.jpg,,Wycelować front prostopadle
+sectorRest09AT,twL02w,,66,REJECTED,qa/sectorRest09AT/views/twL02w-*.jpg,,Wskazać główne wejście
+sectorRest09AT,twL07,48,75,REJECTED,qa/sectorRest09AT/views/twL07-*.jpg,https://commons.wikimedia.org/wiki/File:Uk%C5%82ad_urbanistyczny_miasta_Tarnowa_-_ul._Lwowska_-_1..JPG | https://audiowalks.centropa.org/wp-content/uploads/2022/09/tarnow-fudem-audioguide-109.jpg | https://commons.wikimedia.org/wiki/File:Ulica_Lwowska_w_Tarnowie.jpg | https://k20.targeo.pl/i/cache/static/budyneksat/lw/tarnow%2B33-100%2Clwowska%2C7.jpg,"Dodać czwartą oś, łukowe witryny i ciągły gzyms zamiast trójkątnego szczytu. Wyrównać okap ze spadkiem pierzei. Wyróżnić bramę"
+sectorRest09AT,twL09,32,76,REJECTED,qa/sectorRest09AT/views/twL09-*.jpg,https://commons.wikimedia.org/wiki/File:Uk%C5%82ad_urbanistyczny_miasta_Tarnowa_-_ul._Lwowska_-_1..JPG | https://commons.wikimedia.org/wiki/File:Ulica_Lwowska_w_Tarnowie.jpg | https://k20.targeo.pl/i/cache/static/budyneksat/lw/tarnow%2B33-100%2Clwowska%2C7.jpg,"Przywrócić trzy wąskie osie, trzy piętra ponad lokalami handlowymi i wyrównać górną krawędź. Pokazać próg"
+sectorRest09AT,twL11,42,75,REJECTED,qa/sectorRest09AT/views/twL11-*.jpg,https://commons.wikimedia.org/wiki/File:Uk%C5%82ad_urbanistyczny_miasta_Tarnowa_-_ul._Lwowska_-_1..JPG | https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Lwowska_15.jpg | https://k20.targeo.pl/i/cache/static/budyneksat/lw/tarnow%2B33-100%2Clwowska%2C7.jpg,"Obniżyć jasną elewację, dodać szerokie witryny, zdobione obramienia i dach opadający do ulicy. Doprecyzować drzwi"
+sectorRest09AT,twL13,36,69,REJECTED,qa/sectorRest09AT/views/twL13-*.jpg,https://commons.wikimedia.org/wiki/File:Uk%C5%82ad_urbanistyczny_miasta_Tarnowa_-_ul._Lwowska_-_1..JPG | https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Lwowska_15.jpg | https://k20.targeo.pl/i/cache/static/budyneksat/lw/tarnow%2B33-100%2Clwowska%2C7.jpg,"Wykonać ścięcie, łukowe otwory, boniowany cokół, bramę i dwa balkony od Lwowskiej oraz mały balkon w narożniku. Zweryfikować przypisanie nr 15 do obrysu. Zbliżyć portal"
+sectorRest10AT,twS02,,75,REJECTED,qa/sectorRest10AT/views/twS02-*.jpg,,Pokazać próg
+sectorRest10AT,twS04,,71,REJECTED,qa/sectorRest10AT/views/twS04-*.jpg,,Przesunąć detal na bramę
+sectorRest10AT,twS06,,70,REJECTED,qa/sectorRest10AT/views/twS06-*.jpg,,Dodać oprawę drzwi
+sectorRest10AT,twL01e,,66,REJECTED,qa/sectorRest10AT/views/twL01e-*.jpg,,Odsłonić bramę
+sectorRest10AT,twL03e,,67,REJECTED,qa/sectorRest10AT/views/twL03e-*.jpg,,Zdjąć drzwi na wprost
+sectorRest10AT,twSZ40,,75,REJECTED,qa/sectorRest10AT/views/twSZ40-*.jpg,,Objąć dół wejścia
+sectorRest10AT,twSZ41,,70,REJECTED,qa/sectorRest10AT/views/twSZ41-*.jpg,,Przesunąć front przed dom
+sectorRest10AT,twSZ42,,76,REJECTED,qa/sectorRest10AT/views/twSZ42-*.jpg,,Ominąć okno w lewym skosie
+sectorRest10AT,twSZ43,,74,REJECTED,qa/sectorRest10AT/views/twSZ43-*.jpg,,Pokazać stopień
+sectorRest10AT,twSZ44,,74,REJECTED,qa/sectorRest10AT/views/twSZ44-*.jpg,,Uwydatnić bramę
+sectorRest10AT,twSZ45,,71,REJECTED,qa/sectorRest10AT/views/twSZ45-*.jpg,,Obniżyć detal
+sectorRest10AT,twSZ46,,70,REJECTED,qa/sectorRest10AT/views/twSZ46-*.jpg,,Zdjąć całe drzwi
+sectorRest10AT,twSZ47,,76,REJECTED,qa/sectorRest10AT/views/twSZ47-*.jpg,,Pokazać drugi bok
+sectorRest10AT,twSZ48,,68,REJECTED,qa/sectorRest10AT/views/twSZ48-*.jpg,,Przybliżyć dostęp
+sectorRest10AT,twSZ49,,77,REJECTED,qa/sectorRest10AT/views/twSZ49-*.jpg,,Objąć cały balkon na prawym skosie
+sectorRest10AT,twSZ50,,75,REJECTED,qa/sectorRest10AT/views/twSZ50-*.jpg,,Ominąć słup
+sectorRest10AT,twSZ51,,76,REJECTED,qa/sectorRest10AT/views/twSZ51-*.jpg,,Przybliżyć duże drzwi
+sectorRest10AT,twSZ52,,74,REJECTED,qa/sectorRest10AT/views/twSZ52-*.jpg,,Skupić zbliżenie na wejściu
+sectorRest10AT,twSZ53,,72,REJECTED,qa/sectorRest10AT/views/twSZ53-*.jpg,,Odsunąć lampę z osi widoku
+sectorRest10AT,twSZ54,,70,REJECTED,qa/sectorRest10AT/views/twSZ54-*.jpg,,Pokazać drzwi w zbliżeniu
+sectorRest10AT,twSZ55,,68,REJECTED,qa/sectorRest10AT/views/twSZ55-*.jpg,,Przenieść front w lewo
+sectorRest10AT,twB24E,,60,REJECTED,qa/sectorRest10AT/views/twB24E-*.jpg,,Przesunąć kamerę w stronę wejścia i skierować ją prostopadle do elewacji
+sectorRest10AT,twPR6,,76,REJECTED,qa/sectorRest10AT/views/twPR6-*.jpg,,Doprecyzować schodek
+sectorRest10AT,twB24,41,74,REJECTED,qa/sectorRest10AT/views/twB24-*.jpg,https://commons.wikimedia.org/wiki/File:Tarnow_dawny_klasztor_bernardynow_2.jpg | https://commons.wikimedia.org/wiki/File:Tarnow_kosciol_bernardynow_kolb1230.JPG | https://mzc.tarnow.pl/kontakt/ | https://commons.wikimedia.org/wiki/File:Zesp%C3%B3%C5%82_klasztorny_bernardyn%C3%B3w.jpg | https://commons.wikimedia.org/wiki/Category:Former_Bernardine_monastery_complex_in_Tarn%C3%B3w | https://k20.targeo.pl/i/cache/static/budyneksat/fr/tarnow%2B33-100%2Cfranciszkanska%2C6.jpg,"Podwyższyć zachodni korpus o kondygnację, zwęzić rytm do rzeczywistej długości jaśniejszej części i rozdzielić okna pilastrami. Na krótszej zachodniej fasadzie pięć osi, fronton nad trzema środkowymi i napis MIEJSKI ZARZĄD CMENTARZY. Zmierzyć połączenie z częścią ceglaną. Urozmaicić stolarkę"
+sectorRest10AT,twB24a,25,71,REJECTED,qa/sectorRest10AT/views/twB24a-*.jpg,https://www.it.tarnow.pl/wp-content/uploads/2020/05/Klasztor-Bernardyn%C3%B3w-w-Tarnowie-2.jpg | https://www.it.tarnow.pl/wp-content/uploads/2020/05/Stary-Ko%C5%9Bci%C3%B3%C5%82-Bernardyn%C3%B3w-Tarn%C3%B3w-4.jpg | https://commons.wikimedia.org/wiki/File:Zesp%C3%B3%C5%82_klasztorny_bernardyn%C3%B3w.jpg | https://commons.wikimedia.org/wiki/Category:Former_Bernardine_monastery_complex_in_Tarn%C3%B3w | https://k20.targeo.pl/i/cache/static/budyneksat/fr/tarnow%2B33-100%2Cfranciszkanska%2C6.jpg,"Zweryfikować granicę z twB24 na ortofotomapie. Cofnąć ceglaną część, odtworzyć cztery osie na długiej ścianie, przypory, ostrołukowe blendy i wieloboczne zamknięcie z dachem krytym dachówką. Zbliżyć portal"
+sectorRest10AT,twB24b,,68,REJECTED,qa/sectorRest10AT/views/twB24b-*.jpg,,Ominąć pień
+sectorRest10AT,twB19,,72,REJECTED,qa/sectorRest10AT/views/twB19-*.jpg,,Skupić detal na wejściu
+sectorRest10AT,twB21,,73,REJECTED,qa/sectorRest10AT/views/twB21-*.jpg,,Opracować próg
+sectorRest10AT,twB21w,,69,REJECTED,qa/sectorRest10AT/views/twB21w-*.jpg,,Przybliżyć bramę
+sectorRest10AT,twF07,,73,REJECTED,qa/sectorRest10AT/views/twF07-*.jpg,,Wydobyć okucia
+sectorRest10AT,twF09,,72,REJECTED,qa/sectorRest10AT/views/twF09-*.jpg,,Pokazać drzwi
+sectorRest10AT,twF05,,70,REJECTED,qa/sectorRest10AT/views/twF05-*.jpg,,Przybliżyć próg
+sectorRest10AT,twF06,,72,REJECTED,qa/sectorRest10AT/views/twF06-*.jpg,,Pokazać bramę
+sectorRest10AT,twF06w,,70,REJECTED,qa/sectorRest10AT/views/twF06w-*.jpg,,Przenieść detal na drzwi
+sectorRest10AT,twF08,,76,REJECTED,qa/sectorRest10AT/views/twF08-*.jpg,,Przybliżyć balustradę
+sectorRest10AT,twF08w,,68,REJECTED,qa/sectorRest10AT/views/twF08w-*.jpg,,Wskazać wejście
+sectorRest10AT,twPR1,,72,REJECTED,qa/sectorRest10AT/views/twPR1-*.jpg,,Wydobyć głębię
+sectorRest10AT,twPR2,,68,REJECTED,qa/sectorRest10AT/views/twPR2-*.jpg,,Odsunąć lewy brzeg
+sectorRest10AT,twPR3,,72,REJECTED,qa/sectorRest10AT/views/twPR3-*.jpg,,Zbliżyć drzwi
+sectorRest10AT,twPR4,,70,REJECTED,qa/sectorRest10AT/views/twPR4-*.jpg,,Pokazać próg
+sectorRest10AT,twPR5,,70,REJECTED,qa/sectorRest10AT/views/twPR5-*.jpg,,Skupić detal na wejściu
+sectorRest10AT,twSZ56,,76,REJECTED,qa/sectorRest10AT/views/twSZ56-*.jpg,,"Cofnąć kamerę, by odsłonić ramy wejścia"
+sectorRest10AT,twSZ57,,80,NOT VERIFIED,qa/sectorRest10AT/views/twSZ57-*.jpg,,Obniżyć detal
+sectorRest10AT,twSZ58,,79,REJECTED,qa/sectorRest10AT/views/twSZ58-*.jpg,,Pokazać próg bez skrótu
+sectorRest10AT,twSZ59,,80,NOT VERIFIED,qa/sectorRest10AT/views/twSZ59-*.jpg,,Ominąć drzewo w skosie
+sectorRest10AT,twSZ60,,81,NOT VERIFIED,qa/sectorRest10AT/views/twSZ60-*.jpg,,Przesunąć detal ku portalowi
+sectorRest10AT,twSZ61,,78,REJECTED,qa/sectorRest10AT/views/twSZ61-*.jpg,,Pokazać drzwi z progiem na wprost
+sectorRest10AT,twSZ62,,79,REJECTED,qa/sectorRest10AT/views/twSZ62-*.jpg,,Zbliżyć wejście
+sectorRest10AT,D710,,68,REJECTED,qa/sectorRest10AT/views/D710-*.jpg,,Odsunąć front
+sectorRest10AT,D9C6,,75,REJECTED,qa/sectorRest10AT/views/D9C6-*.jpg,,Pokazać okucia drzwi
+sectorRest10AT,0CBB,,65,REJECTED,qa/sectorRest10AT/views/0CBB-*.jpg,,Ominąć drzewa
+sectorRest10AT,twLE01,,79,REJECTED,qa/sectorRest10AT/views/twLE01-*.jpg,,Doświetlić drzwi
+sectorRest10AT,twLE02,,76,REJECTED,qa/sectorRest10AT/views/twLE02-*.jpg,,Wyróżnić bramę
+sectorRest10AT,twLE03,,76,REJECTED,qa/sectorRest10AT/views/twLE03-*.jpg,,Wycentrować zbliżenie
+sectorRest10AT,twLE04,,67,REJECTED,qa/sectorRest10AT/views/twLE04-*.jpg,,Ominąć drzewa w skosach
+sectorRest10AT,twLE05,,73,REJECTED,qa/sectorRest10AT/views/twLE05-*.jpg,,Zbliżyć główne wejście
+sectorRest10AT,twLE06,,78,REJECTED,qa/sectorRest10AT/views/twLE06-*.jpg,,Przybliżyć portal
+sectorRest10AT,twLE07,,79,REJECTED,qa/sectorRest10AT/views/twLE07-*.jpg,,Doświetlić środkowe drzwi
+sectorRest10AT,twLE09,,74,REJECTED,qa/sectorRest10AT/views/twLE09-*.jpg,,Przesunąć zbliżenie w lewo i objąć próg
+sectorRest10AT,twLE10,,71,REJECTED,qa/sectorRest10AT/views/twLE10-*.jpg,,Pokazać wejście
+sectorRest10AT,twLE11,,73,REJECTED,qa/sectorRest10AT/views/twLE11-*.jpg,,Objąć próg w detalu
+sectorRest10AT,twLE12,,70,REJECTED,qa/sectorRest10AT/views/twLE12-*.jpg,,Przybliżyć drzwi
+sectorRest10AT,twLE13,,76,REJECTED,qa/sectorRest10AT/views/twLE13-*.jpg,,Zdjąć całą oprawę
+sectorRest10AT,twWR6,,70,REJECTED,qa/sectorRest10AT/views/twWR6-*.jpg,,Skupić detal na drzwiach
+sectorRest10AT,twWR8,,69,REJECTED,qa/sectorRest10AT/views/twWR8-*.jpg,,Pokazać wejście
+sectorRest10AT,twWR4,,74,REJECTED,qa/sectorRest10AT/views/twWR4-*.jpg,,Pokazać próg
+sectorRest10AT,twGH01,,82,NOT VERIFIED,qa/sectorRest10AT/views/twGH01-*.jpg,,Podświetlić płaszczyznę drzwi
+sectorRest10AT,twGH02,,78,REJECTED,qa/sectorRest10AT/views/twGH02-*.jpg,,Pokazać wejście w całości
+sectorRest10AT,twGH03,,73,REJECTED,qa/sectorRest10AT/views/twGH03-*.jpg,,Przybliżyć drzwi
+sectorRest10AT,twGH04,,75,REJECTED,qa/sectorRest10AT/views/twGH04-*.jpg,,Pokazać próg
+sectorRest10AT,twGH05,,73,REJECTED,qa/sectorRest10AT/views/twGH05-*.jpg,,Odsłonić prawy skos
+sectorRest10AT,twGH06,,72,REJECTED,qa/sectorRest10AT/views/twGH06-*.jpg,,Rozwinąć ramę

@@ -1,0 +1,22 @@
+{
+  "gugik_id": "ID-1263-289CB8DD-DECF-049C-E053-CC2BA8C00B14",
+  "survey_sha256": "214fbf259c1386df016cf32c0f5476218b6f4165fb4927c7357447ac7cbb3afb",
+  "baseline_sha256": "7bb6237ef17d19ed4de1910c68c62a19edbf1768a1e9aa1e8bb60ea2a60d151a",
+  "previous_m": 4.18231391906738,
+  "measured_m": 6.07999801635742,
+  "expected_m": 6.079999999999984,
+  "coverage": 0.999812935038712,
+  "changed_triangles": {
+    "collider": 8,
+    "roof": 2,
+    "wall": 8
+  },
+  "unchanged_shared_mesh_triangles": 181,
+  "roof_and_wall_rays": 24,
+  "verified_neighbors": [
+    "DECE",
+    "DDF4"
+  ],
+  "building_issues": [],
+  "other_issues": {}
+}

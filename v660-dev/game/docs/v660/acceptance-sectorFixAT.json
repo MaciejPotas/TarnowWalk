@@ -1,0 +1,257 @@
+{
+  "pck": "557f6dd77ce946ffd59cd6f572e7d46ff29211822d88c5e9d8b10fdff23d212f",
+  "batch": "sectorFixAT",
+  "reviews": {
+    "architecture": "4fc905cf3688d317a47ced85046f9410f32a366f4a88da8211f172c32c7470a2",
+    "visual": "39f418ed7c2c1245d724646f53746b0f1bbd66d3c1cbb180c78aaad05de9c0aa",
+    "technical": "e7cbfc5aab9c1c00c27cfb3b840b627c6406177596e002ae5f0eb35d7c331941"
+  },
+  "buildings": [
+    {
+      "id": "DC4D",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Krakowska 9. Obie bramy z wysokimi przeszkleniami, pas łuków, zróżnicowane obramienia pięter i pionowe podziały żółtego frontu są czytelne z ulicy."
+    },
+    {
+      "id": "E193",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Krasińskiego 4. Widoczne okna pięciu poziomów, zielonkawy pas na szczycie i oznaczenie ulicy. Potwierdzone oba dojścia od zachodu i brak dodatkowego progu od północnego wschodu."
+    },
+    {
+      "id": "E0B1",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Rybna 2. Trzy poziomy, sześć osi, charakterystyczne romby, stolarka wejścia i latarnia widoczne na ujęciach."
+    },
+    {
+      "id": "DB91",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Staszica 4. Kino Marzenie. Potwierdzono ryzalit z frontonem i medalionem, trzy wejścia w parterze z gablotami oraz świetlny napis na niższym skrzydle. Napis z giętych rurek sprawdzony pod skosem."
+    },
+    {
+      "id": "E08C",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Żydowska 6. Para krat rombowych po każdej stronie wejścia z wachlarzem w łuku. Nad nimi dwa węższe i jedno szersze okno oraz rząd otworów strychowych."
+    },
+    {
+      "id": "D63C",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Taras 5a. Widać kontynuację ceglanego skrzydła z indywidualnym układem łuków parteru, ubytkami tynku, gzymsem i białymi podziałami okien."
+    },
+    {
+      "id": "osm-213811713",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Targowa 12. Cała galeria łukowych witryn z kamiennymi zwornikami oraz ciągła balustrada nad nimi widoczne od strony ulicy."
+    },
+    {
+      "id": "D722",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Sowińskiego 11. Świtezianka. Wieżyczka z oknami, loggie, podniesiony szczyt nad dwiema osiami i okna piwnicy. Podziały bocznej elewacji przybliżone."
+    },
+    {
+      "id": "DA65",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Kościuszki 9. Dwa piętra okien z łukami odcinkowymi, schodkowy ryzalit z rozetą i chorągiewką, dwa kominy. Obie ściany przybudówki widoczne w pomiarze po korekcie terenu."
+    },
+    {
+      "id": "0F77",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Bema 13. Trzy kondygnacje, siedem osi, kraty w boniowanym parterze i wejście przy lewej krawędzi. Łuk portalu nieco wyższy niż na zdjęciu."
+    },
+    {
+      "id": "12DA",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Bema 14. Dwa poziomy z siedmioma osiami, centralne wejście, szyld, dwa kartusze, żółte pilastry i niewielka sygnaturka. Herby uproszczone."
+    },
+    {
+      "id": "D63D",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Taras 2. Ujęcia przy schodach oraz od ulicy łączą łososiowy cokół, narożną opaskę i boczne wejście z lampą i poręczą. Zachowanych sześć kontaktów."
+    },
+    {
+      "id": "E4C0",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Krakowska 15. Wyraźne podziały okien, wejścia, balkon oraz obniżona dwuwierszowa tablica gabinetów. Bez nałożenia liter. Nazwy przybliżone."
+    },
+    {
+      "id": "E0D4",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Mościckiego 6. Łuk i oba skrzydła, jasne obramienie okien, drewniana tabliczka SOPRANO i dwa oświetlone menu widoczne na ujęciu od lewej."
+    },
+    {
+      "id": "twL03",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Lwowska 3. Trzy osie, łuki na niższym piętrze, balkon pośrodku i czerwony pas nad witrynami. Potrzeba więcej szczegółów pod okapem."
+    },
+    {
+      "id": "twL04",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Lwowska 4. Dziewięć osi 2+2+1+2+2, pilastry, kartusze, brama w osi symetrii i cztery sklepy. Detal rzeźbiarski uproszczony."
+    },
+    {
+      "id": "twL01",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Lwowska 1. Siedem osi i płyciny nad witrynami. Brama oddziela książki po lewej od obuwia po prawej."
+    },
+    {
+      "id": "twL02",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Lwowska 2. Ciemne ramy, pięć okien, brama w drugiej osi, osobne podziały cokołu. Okap i płyciny przechodzą przez narożnik, szczyt uproszczony."
+    },
+    {
+      "id": "twL06",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Lwowska 6. Drobne otwory pod okapem, wysoka stolarka, dodatkowe wejście i węższa lewa witryna. Układ sklepu szacowany na podstawie zdjęcia ukośnego."
+    },
+    {
+      "id": "twL08",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Lwowska 8. Niski dom z podcieniem rynny, fioletowy pas i wydzielone prawe drzwi z oznaczeniem PLAY. Urządzenia za szybami odpowiadają oznaczeniu lokalu."
+    },
+    {
+      "id": "twL10",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Lwowska 10. Ceglana góra i jasne przyziemie, cztery osie, profilowane gzymsy, obie wystawy z pieczywem. Czytelny szyld."
+    },
+    {
+      "id": "twL12",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Lwowska 12. Pięć arkad i osobna brama, parapet w czwartej arkadzie, balkon po prawej i cztery naczółki. Obrys wspólnego muru z nr 14 jest przybliżony."
+    },
+    {
+      "id": "D88E",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Plac Kazimierza Wielkiego 3. Pięć osi, pierwsza szersza, pojedynczy kuty balkon środkowy nad parterem, wyraźny podział lokali i czerwony napis Kantor po lewej."
+    },
+    {
+      "id": "D88C",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Plac Kazimierza 4. Dwa mniejsze balkony flankują środkowy łuk piętro niżej, po obu stronach są pary okien. W różowym parterze zielony szyld i dwie grupy witryn."
+    },
+    {
+      "id": "DB86",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Plac Kazimierza 5. Zachowany skręt dwóch płaszczyzn pałacu, pasy jasnych opasek w łososiowym tynku, dwie osie na krótkiej ścianie. Drzwi przy załamaniu szarego parteru."
+    },
+    {
+      "id": "D655",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Batorego 3. Szeroki środkowy balkon nad dwiema bocznymi grupami. W pochyłym przyziemiu krata i szyld Stefek, schodki do podzielonego nadświetla, otwór piwnicy. Gzyms nie wchodzi już w drzwi."
+    },
+    {
+      "id": "112A",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Narutowicza 22. Łuk nad środkowym oknem i cofnięta loggia wsparta na słupach po prawej. Wejście pod balkonem i boczne okna przy odrębnym gzymsie, brak uchwytów ponad dachem."
+    },
+    {
+      "id": "twKU1",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Kupiecka 1. Pięć osi, dwa krótkie balkony, jasne obramienie dwuskrzydłowej bramy, tabliczka i ciemne przyziemie. Skrajna oś przybliżona."
+    },
+    {
+      "id": "twKU3",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Kupiecka 3. Z obu stron widać różnicę w wysokości parteru, okna po obu stronach portalu i zwornik nad dwuskrzydłowymi drzwiami."
+    },
+    {
+      "id": "twKU5",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Kupiecka 5. Na dwóch elewacjach widoczne półkoliste nadświetla, kraty oraz okrągłe okno przy drzwiach. Napis na długiej ścianie przybliżony."
+    },
+    {
+      "id": "twWR9",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Waryńskiego 9. Dwa ramiona otwartego dziedzińca, podziały poziome i piony okien klatek schodowych z trzema kominami. Spadek dachu słabo widoczny od placu."
+    },
+    {
+      "id": "D88F",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Plac Kazimierza Wielkiego 3a. Jasne pilastry, brama i rząd półkolistych nadświetli. Po usunięciu pełnych okręgów linię drzwi i szprosy widać także pod kątem."
+    },
+    {
+      "id": "DD3F",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Hotel Tarnovia. Na obu stronach czytelne pasy okien, uskoki w mozaice, wąskie przeszklenia i klatka nad zadaszeniem. Osiem stopni i wejście są odsłonięte. Kolor szyldu i wzór mozaiki przybliżone."
+    },
+    {
+      "id": "E190",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Dom Konckich. Rozróżnialne dwie kondygnacje loggii, kolumny, okrągłe okienko oraz podniesiony szczyt z oknem w łuku. Barwy przybliżone według ujęcia archiwalnego."
+    },
+    {
+      "id": "DC43",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Świętego Ducha 7. Osobne drzwi i szerokie witryny schodzą do ulicy na różnych wysokościach. Sprawdzono ościeża, mniejszą tablicę po prawej i oznaczenie przy drzwiach. Treść szyldów szacunkowa."
+    },
+    {
+      "id": "DCF8",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Żydowska 15 / Kręta 6. Wąska dwukondygnacyjna fasada z lampą i podziałem witryny Ania. Po drugiej stronie domu ciemne drzwi i okno z kratą. Gzyms jest płytszy niż na zdjęciu."
+    },
+    {
+      "id": "DCFA",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Żydowska 11 / Kręta 2. Łuk bramy, ukośne deski, wąskie okno, dwa rzędy okien pięter. Z drugiej strony balkon i okucia w przyziemiu. Cofnięcie bramy przybliżone."
+    },
+    {
+      "id": "D721",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Sowińskiego 13. Układ dwóch wykuszy z balkonami, łuki na środkowej kondygnacji, międzyosiowy przejazd i wejście rozpoznawalne z chodnika."
+    },
+    {
+      "id": "DCF9",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Żydowska 13 / Kręta 4. Dwie pary otworów na obu piętrach i osobny front od Krętej z trzema kratami. Pion załamania i wejście czytelne w zbliżeniu i skosie."
+    },
+    {
+      "id": "E4BE",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Krakowska 13. Zaokrąglona podstawa i jasny narożnik z małym balkonem, wyróżnionym dachem wieży i lukarnami. Skosy pokazują obie pierzeje mimo drzewa na środku."
+    },
+    {
+      "id": "twL05",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Lwowska. Zdjęcie Centropy potwierdza po cztery osie okien po obu stronach rury spustowej oraz prostokątne otwory pod gzymsem. Widać jubilera, piekarnię, wydzielone wejścia i witryny. Ocena dotyczy elewacji, granice parceli pozostają przybliżone."
+    }
+  ]
+}

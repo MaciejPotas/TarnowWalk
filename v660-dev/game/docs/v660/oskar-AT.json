@@ -1,0 +1,384 @@
+{
+  "criteria": "oskar.v2",
+  "ok": true,
+  "checks": {
+    "panels": true,
+    "closure": true,
+    "roof": true,
+    "roof_collision": true,
+    "roof_underside": true,
+    "posts": true,
+    "headroom": true,
+    "geometry": true,
+    "exposed": true,
+    "walks": true
+  },
+  "levels": [
+    {
+      "level": 0,
+      "expected_y": -4.936,
+      "body": "OldTownEast/@StaticBody3D@7857",
+      "mesh": 15,
+      "collision": 15,
+      "exposed": 15,
+      "noses": 5,
+      "built": true,
+      "clear": true,
+      "min_ground_gap_m": 0.92384182357788,
+      "front_rises_m": [
+        0.08799969100951976,
+        0.08799969100951976,
+        0.08799969100951976,
+        0.08799969100951976,
+        0.08799969100951976
+      ]
+    },
+    {
+      "level": 1,
+      "expected_y": -5.024,
+      "body": "OldTownEast/@StaticBody3D@7859",
+      "mesh": 15,
+      "collision": 15,
+      "exposed": 15,
+      "noses": 5,
+      "built": true,
+      "clear": true,
+      "min_ground_gap_m": 0.8172437438964799,
+      "front_rises_m": [
+        0.08799998855590996,
+        0.08799998855590996,
+        0.08799998855590996,
+        0.08799998855590996,
+        0.08799998855590996
+      ]
+    },
+    {
+      "level": 2,
+      "expected_y": -5.112,
+      "body": "OldTownEast/@StaticBody3D@7861",
+      "mesh": 15,
+      "collision": 15,
+      "exposed": 15,
+      "noses": 5,
+      "built": true,
+      "clear": true,
+      "min_ground_gap_m": 0.7103133087158202,
+      "front_rises_m": [
+        0.0880002861022895,
+        0.0880002861022895,
+        0.0880002861022895,
+        0.0880002861022895,
+        0.0880002861022895
+      ]
+    },
+    {
+      "level": 3,
+      "expected_y": -5.2,
+      "body": "OldTownEast/@StaticBody3D@7863",
+      "mesh": 15,
+      "collision": 15,
+      "exposed": 15,
+      "noses": 5,
+      "built": true,
+      "clear": true,
+      "min_ground_gap_m": 0.6033838272094698,
+      "front_rises_m": [
+        0.08800010681151971,
+        0.08800010681151971,
+        0.08800010681151971,
+        0.08800010681151971,
+        0.08800010681151971
+      ]
+    },
+    {
+      "level": 4,
+      "expected_y": -5.288,
+      "body": "OldTownEast/@StaticBody3D@7865",
+      "mesh": 15,
+      "collision": 15,
+      "exposed": 15,
+      "noses": 5,
+      "built": true,
+      "clear": true,
+      "min_ground_gap_m": 0.49619589996337954,
+      "front_rises_m": [
+        0.08799992752074992,
+        0.08799992752074992,
+        0.08799992752074992,
+        0.08799992752074992,
+        0.08799992752074992
+      ]
+    },
+    {
+      "level": 5,
+      "expected_y": -5.3759999999999994,
+      "body": "OldTownEast/@StaticBody3D@7867",
+      "mesh": 15,
+      "collision": 15,
+      "exposed": 15,
+      "noses": 5,
+      "built": true,
+      "clear": true,
+      "min_ground_gap_m": 0.38880865478516036,
+      "front_rises_m": [
+        0.08800022506714011,
+        0.08800022506714011,
+        0.08800022506714011,
+        0.08800022506714011,
+        0.08800022506714011
+      ]
+    },
+    {
+      "level": 6,
+      "expected_y": -5.464,
+      "body": "OldTownEast/@StaticBody3D@7869",
+      "mesh": 15,
+      "collision": 15,
+      "exposed": 15,
+      "noses": 5,
+      "built": true,
+      "clear": true,
+      "min_ground_gap_m": 0.28125022506713915,
+      "front_rises_m": [
+        0.08800004577636944,
+        0.08800004577636944,
+        0.08800004577636944,
+        0.08800004577636944,
+        0.08800004577636944
+      ]
+    },
+    {
+      "level": 7,
+      "expected_y": -5.552,
+      "body": "OldTownEast/@StaticBody3D@7871",
+      "mesh": 15,
+      "collision": 15,
+      "exposed": 15,
+      "noses": 5,
+      "built": true,
+      "clear": true,
+      "min_ground_gap_m": 0.1746263961792005,
+      "front_rises_m": [
+        0.08799986648560054,
+        0.08799986648560054,
+        0.08799986648560054,
+        0.08799986648560054,
+        0.08799986648560054
+      ]
+    },
+    {
+      "level": 8,
+      "expected_y": -5.64,
+      "body": "OldTownEast/@StaticBody3D@7873",
+      "mesh": 15,
+      "collision": 15,
+      "exposed": 15,
+      "noses": 5,
+      "built": true,
+      "clear": true,
+      "min_ground_gap_m": 0.06581054687500032,
+      "front_rises_m": [
+        0.06525360107421996,
+        0.06232486724853992,
+        0.06211744308472067,
+        0.0636328315734902,
+        0.07450901031493995
+      ]
+    }
+  ],
+  "door": "OldTownEast/@StaticBody3D@7855",
+  "canopy": {
+    "post_caps": [
+      {
+        "side": -1,
+        "z": 1.209,
+        "top": -1.7979998588562,
+        "interval": [
+          -1.8060365102829208,
+          -1.7905030057170797
+        ],
+        "fitted": true
+      },
+      {
+        "side": -1,
+        "z": 3.996,
+        "top": -1.7979998588562,
+        "interval": [
+          -1.8060365102829208,
+          -1.7905030057170797
+        ],
+        "fitted": true
+      },
+      {
+        "side": 1,
+        "z": 1.209,
+        "top": -1.7979998588562,
+        "interval": [
+          -1.8060562299328808,
+          -1.790598102067119
+        ],
+        "fitted": true
+      },
+      {
+        "side": 1,
+        "z": 3.996,
+        "top": -1.7979998588562,
+        "interval": [
+          -1.8060562299328808,
+          -1.790598102067119
+        ],
+        "fitted": true
+      }
+    ],
+    "roof_mesh": 105,
+    "roof_physics": 105,
+    "roof_hits": 105,
+    "roof_underside": 30,
+    "roof_bodies": 18,
+    "roof_failures": [],
+    "min_clearance_m": 3.7105505466461204
+  },
+  "walks": [
+    {
+      "ok": true,
+      "lane": -0.442,
+      "checks": {
+        "capsule": true,
+        "clock": true,
+        "start": true,
+        "input": true,
+        "corridor": true,
+        "grounded": true,
+        "wall": true,
+        "ascending": true,
+        "contact": true,
+        "arrival": true,
+        "stable": true
+      },
+      "contact_ticks": [
+        60,
+        67,
+        76,
+        85,
+        93,
+        102,
+        110,
+        119,
+        127
+      ],
+      "support_ticks": [
+        65,
+        73,
+        82,
+        90,
+        99,
+        107,
+        116,
+        124,
+        133
+      ],
+      "door_tick": 152,
+      "last_xyz": [
+        -0.442138671875,
+        -4.93516683578491,
+        1.37361145019531
+      ],
+      "unsupported": []
+    },
+    {
+      "ok": true,
+      "lane": 0.0,
+      "checks": {
+        "capsule": true,
+        "clock": true,
+        "start": true,
+        "input": true,
+        "corridor": true,
+        "grounded": true,
+        "wall": true,
+        "ascending": true,
+        "contact": true,
+        "arrival": true,
+        "stable": true
+      },
+      "contact_ticks": [
+        60,
+        67,
+        76,
+        85,
+        93,
+        102,
+        110,
+        119,
+        127
+      ],
+      "support_ticks": [
+        65,
+        73,
+        82,
+        90,
+        99,
+        107,
+        116,
+        125,
+        133
+      ],
+      "door_tick": 152,
+      "last_xyz": [
+        1.52587890625e-05,
+        -4.93516874313354,
+        1.37350463867188
+      ],
+      "unsupported": []
+    },
+    {
+      "ok": true,
+      "lane": 0.442,
+      "checks": {
+        "capsule": true,
+        "clock": true,
+        "start": true,
+        "input": true,
+        "corridor": true,
+        "grounded": true,
+        "wall": true,
+        "ascending": true,
+        "contact": true,
+        "arrival": true,
+        "stable": true
+      },
+      "contact_ticks": [
+        60,
+        67,
+        76,
+        85,
+        93,
+        102,
+        110,
+        119,
+        127
+      ],
+      "support_ticks": [
+        65,
+        73,
+        82,
+        90,
+        99,
+        107,
+        116,
+        124,
+        133
+      ],
+      "door_tick": 152,
+      "last_xyz": [
+        0.442138671875,
+        -4.93594408035278,
+        1.37535095214844
+      ],
+      "unsupported": []
+    }
+  ],
+  "production_pck": "557f6dd77ce946ffd59cd6f572e7d46ff29211822d88c5e9d8b10fdff23d212f",
+  "rise": 0.088,
+  "data_sha256": "6225180924a99b833a3b8b01120721e1e0f77ccd185d026fc146413bb9e17f4c"
+}
