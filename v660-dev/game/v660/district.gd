@@ -359,7 +359,15 @@ func block(row):
    continue
   faces.append_array(PackedVector3Array([a0,b0,c0,a0,c0,d0]))
   box(mid+Vector3.UP*(low+high)*.5+front*.016,Vector3(l,high-low,.11),plaster,yaw,wall_color)
+  if row.size()==10 and row[9]=="yard660":
+   var service=preload("res://v660/yards.gd")
+   if i not in service.FACES[row[0]]:continue
+   if levels==1:
+    service.panel(self,row[0],i,mid,axis,front,l,yaw,high,levels)
+    continue
   if row[0]=="0755" and i in [0,1,2,18]:continue
+  if row[0]=="osm-221182870" and i in [0,4,5]:continue
+  if row[0]=="E3A8" and i in [0,1,7]:continue
   # Preserve the survey segments for collision and roof geometry. On
   # courtyard returns only expose bays on the unshared part of a wall.
   if row[0].begins_with("twLE") or row[0].begins_with("twGH"):
@@ -377,6 +385,8 @@ func block(row):
   if row[0]=="DD15" and i in [4,5]:continue
   if row[0]=="D64B" and i in [3,4,5,6]:continue
   if row[0]=="D64D" and i==2:continue
+  # The rear wing of Kapitulna 9 shares both party walls. No blind windows.
+  if row[0]=="D72C" and i in [9,10] and preload("res://v660/museum.gd").HAS_ANNEX:continue
   if row[0]=="D64A" and i in [2,3,4,5]:continue
   if row[0]=="DAC2" and i in range(2,13):continue
   if row[0]=="DABB" and i in [4,5,6,7,8,9,10]:continue

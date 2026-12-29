@@ -31,6 +31,7 @@ vehicle_reviews={}
 release_records={}
 release_images={}
 for ledger in sorted(audit.glob('*/decisions.csv')):
+ if ledger.parent.name.startswith('wallAudit'):continue  # Diagnostic views, no scores
  decisions=csvdata(ledger)
  kind=fleet_proof.classify(ledger,decisions)
  if kind=='empty':continue
@@ -53,11 +54,16 @@ for ledger in sorted(audit.glob('*/decisions.csv')):
       and len(shots)>=5 and all(h and digest(audit/path)==h for path,h in shots.items())):
    certified[stage,dec['id']]=dec
 observations=csvdata(audit/'visual.csv')
+observed={(r['etap'],r['id']) for r in observations}
+for scores in sorted(audit.glob('fleet*/scores.csv')):
+ for r in csvdata(scores):
+  if r['etap']==scores.parent.name and (r['etap'],r['id']) not in observed:observations.append(r)
 for path in sorted(audit.glob('city*/buildings.csv')):
  for row in csvdata(path):
   observations.append(dict(etap=path.parent.name,id=row['id'],architektura=row['architektura'],wyglad=row['wyglad'],status=row['status'],rendery=row['id']+'-*.jpg',odniesienie=row['odniesienie'],obserwacje=' / '.join(v for v in list(row.values())[6:] if v)))
 # Preserve the evaluator's chronological log, including interleaved city/visual reviews.
 def sequence(r):
+ if re.fullmatch(r'fleet[0-9]+',r['etap']):return 400000+int(r['etap'][5:])
  m=re.fullmatch(r'(city|visual|axes|environment|sky|rider|fleet)([A-Z]+)(?:_(\d+|[A-Z]+)(\d+)?)?',r['etap'])
  if re.fullmatch(r'(museum|grove)\d+',r['etap']):return 1350+int(re.search(r'\d+',r['etap'])[0])
  if not m:raise ValueError(r['etap'])
@@ -129,6 +135,8 @@ if campaign:
  for name,h in freeze['files'].items():
   if name.startswith(('v660/','k63/','citylife/')) and manifest['source'].get(name)!=h:raise ValueError('Source mismatch '+name)
  evidence_path=folder/'evidence.json'
+ if not evidence_path.exists():
+  evidence_path=audit/('independent-'+campaign)/'evidence.json'
 evidence=json.loads(evidence_path.read_bytes()) if evidence_path.exists() else {}
 if campaign:
  if evidence and (evidence.get('freeze_sha256')!=digest(frozen) or evidence.get('revision')!=freeze['revision']):raise ValueError('Incompatible route evidence')
@@ -174,12 +182,15 @@ aliases=json.loads((root/'v660/aliases.json').read_bytes())
 measurements={}
 probe_sha=''
 for file in sorted(qa.glob('structures*/parcels.jsonl'),key=lambda p:p.stat().st_mtime,reverse=True):
+ if build and digest(file.parent/'TarnowWalk.pck')!=build:continue
  rows=lines(file)
  if any(s in read(file.parent/'probe.log') for s in ('ERROR:', 'WARNING:')):continue
  if len(rows)!=len(buildings) or 'TW660 measured '+str(len(buildings)) not in read(file.parent/'probe.log'):continue
  measurements={r['id']:r for r in rows}
  probe_sha=digest(file.parent/'TarnowWalk.pck')
  break
+yard_file=run.parent/'snapshot/game/v660/west_fill.json'
+yards={lot[0]:lot for lot,faces in json.loads(yard_file.read_bytes())} if yard_file.is_file() else {}
 for r in buildings:
  k=r['id'].split('-')[3] if r['id'].startswith('ID-') else r['id']
  record=last.get(k,{})
@@ -191,7 +202,7 @@ for r in buildings:
   r.update(floors="1",height_m="3.138" if k in ["osm-1009182516","osm-1009182539"] else "3.405",roof="flat",facade="Parterowy pawilon. Wysokość modelu szacunkowa")
  if k=="osm-1032365459":r.update(floors="1",height_m="3.15",roof="canopy",reference="https://www.openstreetmap.org/way/1032365459",facade="Wiata samochodowa. Podpory i materiały oszacowane")
  if k=="osm-1032365483":r.update(floors="1",height_m="4.34",roof="pitched",scene_node="K63/Kiosk_1",reference="https://www.openstreetmap.org/way/1032365483",facade="Kiosk przy muzeum")
- if k=="osm-1225949162":r.update(floors="1",height_m="3.1",roof="canopy",facade="Zadaszenie na słupach")
+ if k=="osm-1225949162":r.update(floors="1",height_m="3.1",roof="canopy",facade="Wiata parkingowa przy tylnej ścianie domu Wałowa 3",reference="https://www.openstreetmap.org/way/1225949162")
  if k=="0F7E":r.update(address="Generała Józefa Bema 9/11",reference="https://zseg.tarnow.pl/wp-content/uploads/2024/05/szk01.jpg",facade="ZSEG, skrzydło wschodnie i wejście",floors="4")
  if k=="0F78":r.update(reference="https://zseg.tarnow.pl/wp-content/uploads/2024/05/szk01.jpg",facade="Skrzydło zachodnie, 7 osi łukowych od Bema")
  if k in ["DB75","DB76","E14A","E148","E149"]:r.update(reference="https://neodom.pl/storage/media/images/full/20240507093948_1.jpg",facade="Pierzeja Szerokiej od Bernardyńskiej")
@@ -211,6 +222,13 @@ for r in buildings:
   r.update(address="Zakątek Spycimira Leliwity - dawny obrys",scene_node="City/Survey backdrop 2 2",implementation="RESEARCH",reference="https://tarnow.pl/Dla-mieszkancow/Aktualnosci/Miasto/Nowe-nazwy-na-mapie-Tarnowa",issues="Rozbiórka. Zweryfikować granicę placu i porównać z półbasztą.")
  r['physical_id']=aliases.get(k,k)
  probe=measurements.get(k,{})
+ if k in yards:
+  lot=yards[k]
+  if lot[6]=='OSM':
+   use='Garaże' if k in ('osm-1036392811','osm-1034298929') else 'Oficyna mieszkalna' if k=='osm-221183016' else 'Zabudowa podwórza'
+   r.update(floors=str(lot[5]),height_m=str(lot[4]),roof='flat (estimated)',reference='https://www.openstreetmap.org/way/'+k[4:],facade=use+'. Obrys OSM. Wysokość, liczba kondygnacji i wykończenie szacunkowe.')
+  else:
+   r.update(floors=str(lot[5]),height_m=str(lot[4]),roof='GML LoD2',facade='Bryła i dach wg GUGiK. Podziały i kolorystyka do porównania z fotografią.')
  if probe.get('node','').startswith('OldTownEast/Lot_'):
   r.update(scene_node=probe['node'],implementation='IN PROGRESS')
  for field in ('samples','ground','contacts'):
@@ -225,7 +243,7 @@ for r in buildings:
  r['accepted_pck']=seal.get('pck_sha256','')
  r['accepted_stage']=seal.get('audit_stage','')
  r['release_match']=bool(seal and build==r['accepted_pck'])
- if seal and r['release_match'] and not (probe_sha==build and r['probe_flags']):
+ if seal and r['release_match'] and probe and probe_sha==build and not r['probe_flags']:
   r['validation']='PASS'
  elif record.get('status')=='PASS':
   review.append(dict(id=k,status='NOT VERIFIED',action='repeat independent decision on release binary',previous_pck=r['accepted_pck']))
@@ -248,10 +266,25 @@ def parse_logs(where,glob,pat):
  return results
 independent=parse_logs(audit/'rerun/bin','*.log',r'RESULT (\d+) FAILED (\d+)')
 dev=parse_logs(qa/'motion/bin','motion-*-*-*.log',r'CHECKS \w+ passed=(\d+) failed=(\d+)')
+control={}
+if campaign:
+ bundle=qa/'motion/frozen'/campaign/'regression.json'
+ if bundle.exists():
+  control=json.loads(bundle.read_bytes())
+  if control['revision']!=freeze['revision'] or control['campaign']!=campaign:raise ValueError('Different controller revision')
+  cases=control['cases']
+  if control['status']=='PASS':
+   if (len(cases)!=46 or len({r['case'] for r in cases})!=46 or sum(r['frames'] for r in cases)!=control['frames']
+       or sum(r['passed'] for r in cases)!=control['passed'] or control['passed']!=control['expected']
+       or any(r['problems'] for r in cases) or control.get('missing') or control.get('issues')):
+    raise ValueError('Invalid controller evidence')
+  control['ledger_sha256']=digest(bundle)
+control_line=(f"Sterowanie w tej samej wersji źródeł. {control['status']}, {control['passed']}/{control['expected']} asercji w {len(control['cases'])} scenariuszach i {control['frames']} krokach." if control else "Brak raportu sterowania dla tej wersji źródeł.")
 telemetry=lines(run/'captures/telemetry.jsonl')
 rec=telemetry[-1] if telemetry else {}
 results={'release':'6.6.0-dev','status':'OPEN','build_sha256':build,'source':'MaciejPotas/TarnowWalk '+baseline+' + local overlay','log':logname,'adapter':rec.get('adapter'),'renderer':rec.get('renderer'),'size':rec.get('size'),'display_mode':rec.get('fullscreen'),'quality':rec.get('quality'),'smoke':dict(checks),'smoke_complete':smoke_ok,'engine_issues':issues,'developer_harness':dev,'independent_harness':independent,'route_results':list(test_rows.values()),'history':trace_rows,'captures':{k:str(v.relative_to(workspace)) for k,v in photos.items()},'capture_counts':dict(views),'scope_confirmed':False,'independent_final_review':'NOT VERIFIED','mandatory_suite':'NOT VERIFIED','release_allowed':False}
 results['spatial_aliases']=aliases
+results['frozen_controller']=control
 results['alignments_changed_after_export']=sorted(changed_sections)
 results['geometry_probe']=measurements
 results['geometry_pck']=probe_sha
@@ -296,6 +329,7 @@ Cel aktywny. Brak akceptacji wydania.
 - W badanym eksporcie jest {package_n} obrysów. Niezależny PASS powiązany z tym eksportem ma {accepted}/{package_n}. We wszystkich sprawdzonych wersjach potwierdzono {len(set(k for stage,k in certified))} różnych obiektów.
 - Test uruchomienia i wyboru lokalizacji w profilu wysokim {'PASS' if smoke_ok else 'FAIL'}, {sum(v=='PASS' for k,v in checks)}/17. {rec.get('adapter','')} {rec.get('renderer','')}.
 - Grafika w badanym eksporcie. Zaliczone kategorie {graphics_pass}/26. Zarejestrowano {len(graphics)} ocen z tego pakietu.
+- {control_line}
 - Testy kontrolera na osobnych kompilacjach. Niezależne asercje zaliczone {sumup(independent)[0]}, błędne {sumup(independent)[1]}. Deweloperskie zaliczone {sumup(dev)[0]}, błędne {sumup(dev)[1]}.
 - Macierz punktów wejścia i trybów {menu_ok}/39. Kontrole miejsc postojowych {parking_ok}/10. Ostatnie wyniki zarejestrowano oddzielnie dla każdej próby.
 - Próby tras z ruchem gracza {source_note}. Zaliczone {tested}/{total_expected}, błędne {fail}, bez wyniku {total_expected-tested-fail}. Zaliczone w zakończonych przebiegach dla wybranej rewizji {current}. Wartości historyczne nie stanowią odbioru bieżącego eksportu.
@@ -352,6 +386,7 @@ doc+=f'<div class="metrics"><article><b>{accepted} / {package_n}</b>PASS w badan
 doc+='<h2>Obszar i stan kontroli</h2>'+map_svg+'<p>Zielone obrysy oznaczają niezależny PASS na sprawdzanym pakiecie. Jasny błękit oznacza zebrane kadry, szary brak pełnego zestawu, czerwony odrzucenie. Zielone linie oznaczają komplet prób wymaganych trybów w obu kierunkach na rewizji z ostatniego skanu. Niebieskie łączą wyniki różnych rewizji, pomarańczowe wskazują błędną próbę, żółte brakujące wyniki. Kursorem można wskazać budynek lub trasę.</p><p>Źródła geometrii obejmują GUGiK LoD2 CC BY 4.0 i © OpenStreetMap contributors ODbL 1.0. Zasięg przyjęty z danych projektu i planu Starówki. P1-P10 to szkice z planu. Dokładne krawędzie obrazu i ciągłość zabudowy wymagają osobnego sprawdzenia.</p>'
 doc+='<h2>Testy funkcjonalne</h2><p>'+e(rec.get('adapter',''))+' / '+e(rec.get('renderer',''))+' / '+e(rec.get('size',''))+'</p>'+table_html(['Próba w eksporcie','Wynik'],checks)
 doc+='<p>Kontrole pomocnicze uruchomiono na osobnych pakietach testowych. Wyniki niezależnych testów i zespołu implementacji są oddzielne. Bez testu całej trasy jej wynik pozostaje nieznany.</p>'+table_html(['Rodzaj','Plik','Zaliczone','Błędne'],[[label,r['log'],r['passed'],r['failed']] for label,group in [('Niezależne',independent),('Deweloperskie',dev)] for r in group])
+doc+='<p>'+e(control_line)+'</p>'
 doc+=metrics.details(table_html,manifest,telemetry,links,streets,buildings)
 doc+='<h2>Weryfikacja miejsc startu</h2>'+table_html(['Miejsce','Tryb','Wynik','Rewizja'],[[r['street'],r['mode'],r['status'],r['revision']] for r in menu])
 doc+='<h2>Postój</h2>'+table_html(['ID','Kontakt kół','Wolne drzwi','Wynik','Rewizja'],[[r['id'],r['wheels'],r['doors'],r['status'],r['revision']] for r in parking])

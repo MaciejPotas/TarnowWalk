@@ -4,6 +4,9 @@ extends RefCounted
 # whose exposed part has no aperture in the existing triangle survey.
 static func build(d):
  var rows=JSON.parse_string(FileAccess.get_file_as_string("res://v660/facets.json"))
+ var facets_count=rows.size()
+ var floors=JSON.parse_string(FileAccess.get_file_as_string("res://v660/motion_thresholds.json")).openings
+ var risers=d.material("897f70",.82)
  rows.append_array(JSON.parse_string(FileAccess.get_file_as_string("res://v660/elevations.json")))
  var trims=[d.material("b2a898",.88),d.material("bca68d",.86),d.material("d7cdb5",.87)]
  var doors=[d.material("61574a",.64),d.material("574136",.57),d.material("405256",.59)]
@@ -14,8 +17,10 @@ static func build(d):
  preload("res://v660/school.gd").new().build(d)
  var done=0
  var entrance={}
- for r in rows:
-  if r[0] in replaced:continue
+ for row_i in rows.size():
+  var r=rows[row_i]
+  var references=floors.get(("f"+str(row_i)) if row_i<facets_count else ("e"+str(row_i-facets_count)),{})
+  if r[0] in replaced or r[0]=="D74F":continue
   # School complex and Goldhammera 4,6. Their fronts are rebuilt in
   # szczepanik.gd. Omit only the adjoining party walls on the east edge.
   if r[0]=="E09D" and (r[5]>.7 or r[6]<-.91):continue
@@ -34,7 +39,8 @@ static func build(d):
   var yaw=atan2(-axis.z,axis.x)
   var length=u.distance_to(v)
   var floor_y=d.height(mid.x,mid.z)
-  var high=r[8]
+  # Low roof of the service wing joins the A483 gable at 12.47 m.
+  var high=12.49 if r[0]=="D7C9" else r[8]
   var height=high-floor_y
   if height<2.32 or absf(floor_y-r[7])>3.:continue
   var lower=minf(r[7],minf(d.height(u.x,u.z),d.height(v.x,v.z)))-.36
@@ -68,7 +74,7 @@ static func build(d):
     d.box(spout+Vector3.UP*(floor_y+.248)+front*.11,Vector3(.106,.38,.103),zinc,yaw,Color.WHITE,-.62)
    for side in [-1,1]:
     d.box(location+axis*side*length*.5-front*(span*.5-.219),Vector3(.191,high-lower,span),trims[2],yaw)
-   d.box(mid-front*(span*.5+.011)+Vector3.UP*high,Vector3(length+.39,.282,span+.38),zinc,yaw)
+   if r[0]!="D7C9":d.box(mid-front*(span*.5+.011)+Vector3.UP*high,Vector3(length+.39,.282,span+.38),zinc,yaw)
   var depth=floor_y-lower+.41
   var style=absi(hash(r[0]))
   var frame=doors[style%3]
@@ -99,12 +105,23 @@ static func build(d):
    for i in bays:
     var x=(i+.5)*spacing-length*.5
     var c=mid+axis*x+Vector3.UP*y
+    var dimensions=references.get(str(i),null) if level==0 else null
     var first_entry=i==0
     if estate or apartment:first_entry=i==bays/2 or (estate and bays>13 and absi(i-bays/2)==7)
     if level==0 and first_entry and length>4.68 and (not entrance.has(r[0]) or estate):
      entrance[r[0]]=true
      var w=2.62 if low and spacing>3.1 else 1.53
      var h=minf(rowsize*.843,2.624)
+     if dimensions!=null:
+      assert(dimensions[0]==1)
+      c.y=dimensions[1]
+      h=dimensions[2]
+      var base_height=c.y-dimensions[3]+.106
+      d.box(c+front*.295-Vector3.UP*(base_height*.5),Vector3(w+.214,base_height,.565),risers,yaw)
+      if base_height>.25:
+       var curb=d.barrier(c+front*.295-Vector3.UP*(base_height*.5),Vector3(w+.214,base_height,.565))
+       curb.name="EntrySill_"+r[0]+"_"+str(row_i)+"_"+str(i)
+       curb.rotation.y=yaw
      d.box(c+Vector3.UP*h*.5+front*.111,Vector3(w+.24,h+.17,.224),border,yaw)
      d.box(c+Vector3.UP*h*.5+front*.245,Vector3(w,h,.14),frame,yaw)
      for j in 12:
@@ -123,6 +140,10 @@ static func build(d):
      w=spacing*.816
      h=rowsize*.715
     var pos=c+Vector3.UP*rowsize*(.64 if low else .499)
+    if dimensions!=null:
+     assert(dimensions[0]==0)
+     h=dimensions[2]
+     pos.y=dimensions[1]+h*.5
     d.box(pos+front*.041,Vector3(w+.213,h+.221,.164),border,yaw)
     d.box(pos+front*.142,Vector3(w+.032,h+.032,.107),frame,yaw)
     d.box(pos+front*.217,Vector3(w-.133,h-.135,.044),d.panes[int((style+i+level*3)%5==0)],yaw)

@@ -268,6 +268,31 @@ func run(q,start:int,count:int):
     face=Vector3(-41.343,0.,-22.006)
     p=Vector3([-42.245,-45.148,-40.601,-42.31,-43.117][j],0.,[-25.93,-24.12,-27.774,-24.939,-26.394][j])
     r[6]=7.15
+   # Courtyard photographs must face an exposed service side. The nearest
+   # road often gives a view through the party wall of a neighbouring yard.
+   var yard_shots={
+    "osm-1036392811":[-436.22,325.59,-.837,.547,9.69,3.13],
+    "osm-1034298929":[-214.39,205.77,-.301,-.954,4.52,3.13],
+    "osm-221183016":[-220.,203.66,.318,.948,6.081,9.39],
+    "osm-221182804":[-407.66,282.73,-.974,.226,8.5,3.13],
+    "E747":[-142.87,190.45,.271,.963,6.7,3.51],
+    "E9B5":[-476.46,392.31,.259,.966,8.22,4.14],
+    "11FD":[-172.615,160.04,.43,.903,7.618,3.48],
+    "11FC":[-196.63,168.13,-.996,.085,5.641,3.41],
+    "D74F":[-260.66,102.445,-.87,.494,5.323,2.99],
+    "osm-1036649359":[-573.77,240.764,-.969,.245,4.276,3.13],
+    "osm-1037212970":[-377.94,173.835,-.322,-.947,3.865,2.67],
+    "osm-1445886827":[-320.598,133.573,-.245,-.969,3.092,2.67]}
+   if r[0]=="E9B5" and j in [1,4]:
+    yard_shots["E9B5"]=[-479.395,381.375,-.259,-.966,8.1,6.99]
+   if yard_shots.has(r[0]):
+    var st=yard_shots[r[0]]
+    face=Vector3(st[0],0.,st[1])
+    var out=Vector3(st[2],0.,st[3])
+    var turn=out.cross(Vector3.UP)
+    var slide=[0.,-1.,1.,.317,rng.randf_range(-.764,.764)][j]
+    p=face+out*st[4]*(.5 if j==3 else 1.)+turn*slide*minf(3.21,st[4]*.316)
+    r[6]=st[5]
    var ray=PhysicsRayQueryParameters3D.create(p+Vector3.UP*13.,p-Vector3.UP*24.,1)
    var hit=space.intersect_ray(ray)
    var key="views/"+r[0]+"-"+["front","left","right","detail","control"][j]

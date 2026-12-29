@@ -147,6 +147,13 @@ void fragment(){
 
   }
  }
+ // East of Szeroka the grass mask previously ran through the street
+ // frontage. Keep the slope between the two kerbs paved up to the walls.
+ if(p.x>392. && p.x<449. && p.y> -167. && p.y< -34.){
+  float tract=abs(p.x-(419.0+.138*(p.y+124.56)));
+  float ends=smoothstep(-167.,-154.,p.y)*(1.-smoothstep(-52.,-34.,p.y));
+  verges*=1.-ends*(1.-smoothstep(10.1,13.2,tract));
+ }
  float snow_clear=0.;
  // Skwer Szczepanika, sloping east to the young lindens. The
  // perimeter, crossing paths and central stone forecourt stay flush.
@@ -180,6 +187,29 @@ void fragment(){
  float joints=strip(fract((p.x+p.y*.73)*.894)-.5,.014,pix);
  base=mix(base,vec3(.323,.325,.31)*(.71+.49*grain.a)*(1.-.56*joints),curb*.98);
  base=mix(base,blocks*.526,gutter*.89);
+ // Targowa. OSM 1009182540 defines the two spans of street-side parking.
+ // The seven parallel spaces are an estimate within the surveyed outline.
+ if(p.x>132.0 && p.x<174.0 && p.y>36.0 && p.y<69.0){
+  float parking_line=0.0;
+  for(int section=0;section<2;section++){
+   vec2 axis_p=section==0?vec2(.82987215,.55795359):vec2(.78548091,.61888589);
+   vec2 start_p=section==0?vec2(133.48,37.895):vec2(156.995,53.705);
+   float pitch_p=section==0?6.28:6.05;
+   float count_p=section==0?4.0:3.0;
+   float u=dot(p-start_p,axis_p)-(section==0?1.16:1.12);
+   float v=dot(p-start_p,vec2(-axis_p.y,axis_p.x))-.10;
+   float stroke_p=strip(abs(v)-1.138,.056,pix);
+   float cap_p=strip(abs(u-.5*pitch_p*count_p)-.5*pitch_p*count_p,.056,pix);
+   float split_p=strip((fract(u/pitch_p+.5)-.5)*pitch_p,.056,pix);
+   float arm_p=smoothstep(.48-pix,.48+pix,abs(v));
+   float span_p=strip(u-.5*pitch_p*count_p,.5*pitch_p*count_p+.056,pix);
+   float cross_p=max(cap_p,split_p*arm_p)*strip(v,1.194,pix);
+   parking_line=max(parking_line,span_p*max(stroke_p,cross_p));
+  }
+  base=mix(base,vec3(.813,.784,.708)*(.85+.23*grain.a),parking_line*wear);
+  paint=max(paint,parking_line);
+ }
+
  
  float channels=1.-smoothstep(.19,.42,abs(margin-1.25));
  float cover=winter?smoothstep(.18,.67,.40+1.6*(grain.a-.5)+1.2*(drift.a-.5)+.28*(1.-lane)-.31*channels):0.;
@@ -217,6 +247,8 @@ void fragment(){
  if(abs(court.x-2.)<16.48 && abs(court.y)<15.66){
   float border=max(abs(court.y+.386)-14.819,abs(court.x-3.68)-13.071);
   float mask_stone=1.-smoothstep(-.105,.124,border);
+  float terrace=max(abs(court.x-10.711)-6.944,abs(court.y+8.968)-6.314);
+  mask_stone=max(mask_stone,1.-smoothstep(-.035,.13,terrace));
   float grass=(1.-smoothstep(1.11,1.176,abs(court.x-6.391)))*(1.-smoothstep(6.191,6.249,abs(court.y-7.333)));
   grass*=smoothstep(.781,.861,abs(court.y-9.));
   grass=max(grass,(1.-smoothstep(1.,1.1,abs(court.x-11.81)))*(1.-smoothstep(8.06,8.107,abs(court.y-4.483))));

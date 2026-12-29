@@ -2,6 +2,71 @@ extends RefCounted
 
 # Probe actual visible geometry and physics by independently sampling street elevations.
 # Results are technical evidence only. They are never visual or architectural PASS.
+static func section(space,query):
+ var origin=Vector3(150.636,7.6,-52.845)
+ var axis=Vector3(35.077,0.,-7.246).normalized()
+ var cross_axis=Vector3(-axis.z,0.,axis.x)
+ var profile=[]
+ for x in [-13.5,-8.,-4.,-1.,1.3,5.,7.7,11.5]:
+  for side in [-1.,1.]:
+   query.from=origin+axis*x
+   query.to=query.from+cross_axis*side*4.5
+   var result=space.intersect_ray(query)
+   profile.append([x,side,query.from.distance_to(result.position) if result else -1.,str(result.collider.get_path()) if result else ""])
+ return profile
+
+static func area(poly):
+ var value=0.
+ for i in poly.size():value+=poly[i-1].cross(poly[i])
+ return absf(value)*.5
+
+# Adjacent buildings in the western survey are merged into one draw call.
+# Split by triangle interior, not by high vertices shared with a taller wall.
+static func roof_sample(assets,outline,limits,d):
+ var highest=-INF
+ var levels=[]
+ var coverage=0.
+ var source=""
+ for tuple in assets:
+  var b=tuple[1]
+  var rect=Rect2(Vector2(b.position.x,b.position.z),Vector2(b.size.x,b.size.z))
+  if not rect.intersects(limits):continue
+  var n=tuple[0]
+  var path=str(d.get_parent().get_path_to(n))
+  # Window ledges from a taller neighbour can project above this lot.
+  # Match roof batches, never the trim and fascia draw calls.
+  if path.begins_with("Krakowska/"):
+   if not path.begins_with("Krakowska/roof650_"):continue
+  elif not path.begins_with("OldTownEast/"):continue
+  var transform=n.global_transform
+  for surface in n.mesh.get_surface_count():
+   var arrays=n.mesh.surface_get_arrays(surface)
+   var cloud=arrays[Mesh.ARRAY_VERTEX]
+   var ix=arrays[Mesh.ARRAY_INDEX]
+   if ix==null or ix.is_empty():ix=PackedInt32Array(range(cloud.size()))
+   for j in range(0,ix.size()-2,3):
+    var u=transform*cloud[ix[j]]
+    var v=transform*cloud[ix[j+1]]
+    var w=transform*cloud[ix[j+2]]
+    var m=(u+v+w)/3.
+    var p=Vector2(m.x,m.z)
+    if not limits.has_point(p):continue
+    var normal=(v-u).cross(w-u)
+    if absf(normal.y)<.27 or absf(normal.y)<.24*normal.length():continue
+    if not Geometry2D.is_point_in_polygon(p,outline):continue
+    var floor_y=d.height(m.x,m.z)
+    if m.y-floor_y<.1:continue
+    levels.append(floor_y)
+    coverage+=absf(normal.y)*.5
+    var h=maxf(u.y,maxf(v.y,w.y))
+    if h>highest:
+     highest=h
+     source=path
+ if levels.is_empty():return {}
+ levels.sort()
+ var grade=levels[levels.size()/2]
+ return {"mesh":source,"top":highest,"grade":grade,"height":highest-grade,"coverage":coverage/area(outline)}
+
 static func run(env,path):
  var world=env.city.get_parent()
  var space=env.get_world_3d().direct_space_state
@@ -9,6 +74,12 @@ static func run(env,path):
  var plan=JSON.parse_string(FileAccess.get_file_as_string("res://v660/parcels.json"))
  var output=FileAccess.open(path+"/parcels.jsonl",FileAccess.WRITE)
  var aliases=JSON.parse_string(FileAccess.get_file_as_string("res://v660/aliases.json"))
+ var survey_rings={}
+ for row in plan:
+  if row[0] not in aliases.values():continue
+  var boundary=PackedVector2Array()
+  for pt in row[1]:boundary.append(Vector2(pt[0],pt[1]))
+  survey_rings[row[0]]=boundary
  var asset_log=FileAccess.open(path+"/utility.csv",FileAccess.WRITE)
  asset_log.store_line("x,z,y,path")
  for xi in range(157,219,2):
@@ -20,15 +91,41 @@ static func run(env,path):
     asset_log.store_csv_line(PackedStringArray([str(xi),str(zi),str(roof_hit.position.y),str(roof_hit.collider.get_path())]))
  asset_log.close()
  var assets=[]
+ var roof_assets=[]
  for n in world.find_children("*","MeshInstance3D",true,false):
   if not n.mesh or not n.is_visible_in_tree():continue
   var b=n.global_transform*n.get_aabb()
+  # Flat roofs can be a single horizontal plane and are absent from
+  # the tall-wall search. Retain them separately for height measurements.
+  if b.size.x>=.5 and b.size.z>=.5:roof_assets.append([n,b])
   if b.size.y<1.6 or b.size.x>155 or b.size.z>155:continue
   assets.append([n,b])
  for item in plan:
   var key=item[0]
   var outline=PackedVector2Array()
   for point in item[1]:outline.append(Vector2(point[0],point[1]))
+  var mapped=""
+  var roof_reading={}
+  var common=0.
+  var raw_outline=outline.duplicate()
+  if key in ["osm-221182498","osm-229322992","osm-221182514","osm-221183009"] and aliases.has(key) and survey_rings.has(aliases[key]):
+   # These alternate OSM rings are offset from the same registered GML
+   # building. Measure physical walls on the survey if both areas match.
+   var measured=survey_rings[aliases[key]]
+   for part in Geometry2D.intersect_polygons(outline,measured):common+=area(part)
+   common/=maxf(area(measured),area(outline))
+   if common>.89:
+    mapped=aliases[key]
+    outline=measured
+  if key=="osm-221182870":
+   # OSM combines the western E3A8 wing with its eastern extension. Probe
+   # the six actual service-wing faces, including all three party returns.
+   var fill=JSON.parse_string(FileAccess.get_file_as_string("res://v660/infill.json"))
+   for entry in fill:
+    if entry[0][0]!=key:continue
+    mapped=key+"+E3A8"
+    outline=PackedVector2Array()
+    for pt in entry[0][1]:outline.append(Vector2(pt[0],pt[1]))
   var limits=Rect2(outline[0],Vector2.ZERO)
   for point in outline:limits=limits.expand(point)
   var matches=[]
@@ -119,14 +216,29 @@ static func run(env,path):
      break
     query.exclude=omit
     if direct:break
-   if direct:exact+=1
-   else:gaps.append(i)
+   # A 36 cm deep masonry foundation can contain both ray ends.
+   # Require both its address and its orientation at the surveyed midpoint.
+   if not direct and item[2].begins_with("Rynek/"):
+    var needle=PhysicsPointQueryParameters3D.new()
+    needle.position=seam
+    needle.collision_mask=1
+    for hit_part in space.intersect_point(needle):
+     var footing=hit_part.collider
+     if footing.get_meta("address","")!=item[2]:continue
+     if absf(footing.global_basis.z.dot(delta.normalized()))<.985:continue
+     var hit_name=str(world.get_path_to(footing))
+     ownership[hit_name]=ownership.get(hit_name,0)+1
+     direct=true
+     break
    var exterior=center+normal*.88
    query.from=Vector3(exterior.x,16.,exterior.y)
    query.to=Vector3(exterior.x,-19.,exterior.y)
    var hit=space.intersect_ray(query)
    visited+=1
-   if not hit or hit.normal.y<.56:continue
+   if not hit or hit.normal.y<.56:
+    if direct:exact+=1
+    else:gaps.append(i)
+    continue
    floors+=1
    query.from=hit.position+Vector3.UP*1.41
    query.to=query.from-Vector3(normal.x,0,normal.y)*1.8
@@ -143,6 +255,13 @@ static func run(env,path):
     if distance<.66:walls+=1
     var id=str(world.get_path_to(wall.collider))
     collision_names[id]=collision_names.get(id,0)+1
+    # The coarse terrain sample under this kiosk differs from the walkable
+    # apron. Cast from the real approach at 1.41 m and require its own body.
+    if key=="osm-1032365483" and not direct and id=="K63/KioskBody" and distance<.12 and absf(wall.normal.y)<.05:
+     ownership[id]=ownership.get(id,0)+1
+     direct=true
+   if direct:exact+=1
+   else:gaps.append(i)
   for tuple in assets:
    var b=tuple[1]
    var rect=Rect2(Vector2(b.position.x,b.position.z),Vector2(b.size.x,b.size.z))
@@ -169,7 +288,7 @@ static func run(env,path):
     if not rect.grow(.35).encloses(limits):continue
     var shell=tuple[0]
     var node_path=str(world.get_path_to(shell))
-    if not node_path.get_slice("/",0) in ["approaches","Rynek","OldTownEast","Walowa","City"]:continue
+    if not node_path.get_slice("/",0) in ["approaches","Rynek","OldTownEast","Walowa","City","Krakowska"]:continue
     var hits={}
     var high=-INF
     var low=INF
@@ -182,12 +301,15 @@ static func run(env,path):
       var v=transform*corner
       var pt=Vector2(v.x,v.z)
       if not local_limits.has_point(pt):continue
+      var belongs=false
       for j in outline.size():
        if pt.distance_squared_to(outline[j])>.36*.36:continue
        hits[j]=true
-       low=minf(low,v.y)
-       high=maxf(high,v.y)
+       belongs=true
        break
+      if not belongs and not Geometry2D.is_point_in_polygon(pt,outline):continue
+      low=minf(low,v.y)
+      high=maxf(high,v.y)
      if not shell.get_active_material(surface):missing=true
     var ratio=float(hits.size())/outline.size()
     if hits.size()>=3 and ratio>=.6 and high-low>=1.8:
@@ -211,8 +333,17 @@ static func run(env,path):
   if visited==0 or floors<visited:issues.append("CHECK_GROUND")
   var post_count=0
   var clear_span_count=0
+  var back_wall=false
+  var widths=[]
+  if key in ["D888","D889"]:
+   widths=section(space,query)
+   for station in widths:
+    if station[2]<1.44:issues.append("PASSAGE_CLEARANCE")
+    elif station[0]<0. and station[2]>1.78:issues.append("PASSAGE_WALL")
+    elif station[0]>0. and station[2]>3.12:issues.append("ARCADE_WALL")
   if key=="osm-1225949162":
-   # Open Bema gate, building=roof. Four posts, four unobstructed bays.
+   # OSM parking roof 1225949162 shares 11368996912/13 with
+   # Walowa 3. Require three open bays and the wall D714[2..3].
    for i in outline.size():
     var point=outline[i]
     var anchor=Vector3(point.x,0.,point.y)
@@ -228,11 +359,24 @@ static func run(env,path):
     var across=(point-end).normalized().orthogonal()
     query.from=ray+Vector3(across.x,0.,across.y)*.36
     query.to=2.*ray-query.from
-    if not space.intersect_ray(query):clear_span_count+=1
-   if post_count!=4 or clear_span_count!=4:issues.append("CHECK_GATE")
+    var obstacle=space.intersect_ray(query)
+    if i==2:
+     if obstacle and str(world.get_path_to(obstacle.collider))=="City/District walls":
+      var pp=Vector2(obstacle.position.x,obstacle.position.z)
+      var projected=Geometry2D.get_closest_point_to_segment(pp,Vector2(57.085,-89.218),Vector2(69.585,-88.548))
+      back_wall=projected.distance_to(pp)<.035 and absf(obstacle.normal.y)<.05
+    elif not obstacle:clear_span_count+=1
+    else:print("TW_GATE obstacle ",i," ",obstacle.position," ",obstacle.collider.get_path())
+   if post_count!=4 or clear_span_count!=3 or not back_wall:issues.append("CHECK_GATE")
   elif key!="D647":
    if walls==0 or exact==0:issues.append("CHECK_COLLIDER")
-   if exact*2<visited:issues.append("CHECK_WALL_COVERAGE")
+   if key=="D888":
+    # The upper footprint bridges the through-passage. Require all three
+    # exterior returns and the actual recessed wall on both sides.
+    for edge_index in [0,6,7]:
+     if edge_index in gaps:issues.append("CHECK_PASSAGE_RETURN")
+    if widths.size()!=16:issues.append("MISSING_PASSAGE_PROFILE")
+   elif exact*2<visited:issues.append("CHECK_WALL_COVERAGE")
   if material_issues.size():issues.append("CHECK_MATERIAL")
   if key=="D647":
    # D647 is an obsolete footprint rather than the height of today's square.
@@ -271,7 +415,21 @@ static func run(env,path):
   elif item[3]>0. and not bounds.is_empty():
    var height_error=INF
    for dims in bounds:height_error=minf(height_error,absf(dims[3]-item[3]))
+   if key=="D7C9":
+    # The low porch and upper return at Katedralny 1 are distinct.
+    # Measure both roof planes in world coordinates relative to the
+    # surveyed datum. The wall in A483 meets the high return at the NW.
+    var upper=world.get_node_or_null("OldTownEast/Katedralny_1_Return")
+    if upper and upper.is_visible_in_tree() and upper.mesh:
+     var ext=upper.global_transform*upper.get_aabb()
+     roof_reading={"mesh":str(upper.get_path()),"top":ext.end.y,"grade":8.91,"height":ext.end.y-8.91,"low_return":ext.position.y}
+     if absf(ext.position.y-12.47)>.11:issues.append("MISSING_PORCH_ROOF")
+     height_error=absf(roof_reading.height-item[3])
+    else:issues.append("MISSING_GABLE")
+   elif not references.is_empty() and height_error>maxf(item[3]*.28,1.8):
+    roof_reading=roof_sample(roof_assets,outline,limits,district)
+    if roof_reading.get("coverage",0.)>=.55:height_error=absf(roof_reading.height-item[3])
    if height_error>maxf(item[3]*.28,1.8):issues.append("CHECK_HEIGHT")
-  output.store_line(JSON.stringify({"id":key,"node":item[2],"exists":selected!=null,"samples":visited,"ground":floors,"gate_posts":post_count,"open_bays":clear_span_count,"contacts":walls,"direct_contacts":exact,"verified_bodies":ownership,"unverified_edges":gaps,"colliders":collision_names,"extra_layers":references,"wall_offset_m":discrepancy,"bbox_candidates":matches,"model_sizes":bounds,"survey_size":[limits.size.x,limits.size.y,item[3]],"materials":material_issues,"issues":issues}))
+  output.store_line(JSON.stringify({"id":key,"node":item[2],"exists":selected!=null,"samples":visited,"ground":floors,"roof_measurement":roof_reading,"passage_sections":widths,"registered_wall":mapped,"common_fraction":common,"source_edges":raw_outline.size(),"gate_posts":post_count,"parking_back_wall":back_wall,"open_bays":clear_span_count,"contacts":walls,"direct_contacts":exact,"verified_bodies":ownership,"unverified_edges":gaps,"colliders":collision_names,"extra_layers":references,"wall_offset_m":discrepancy,"bbox_candidates":matches,"model_sizes":bounds,"survey_size":[limits.size.x,limits.size.y,item[3]],"materials":material_issues,"issues":issues}))
  output.close()
  print("TW660 measured ",plan.size()," parcels")

@@ -145,7 +145,7 @@ def wait_for_ram():
         if reservation.is_file() and time.time()<float(reservation.read_text(encoding='ascii')):
             time.sleep(3)
             continue
-        if (not ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(state)) or state[2]>=7_000_000_000) and claim_launch():return
+        if (not ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(state)) or (state[2]>=7_000_000_000 and state[4]>=6_500_000_000)) and claim_launch():return
         time.sleep(8)
     raise RuntimeError('Insufficient memory budget for another full city instance')
 def worker(worker_id):

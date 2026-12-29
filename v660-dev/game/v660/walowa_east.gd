@@ -377,13 +377,18 @@ func gate23():
  origin.y=d.height(step.x,step.z)
  var black=d.material("28262a",.522,.612)
  var iron=d.material("564e4d",.431,.523)
- var backing=d.material("49403a",.823)
+ var backing=d.material("625958",.823)
+ var wire=d.material("302e2c",.58,.317)
  box(x,1.546,.184,1.842,3.456,.212,cream)
  box(x,1.587,.319,1.342,3.148,.125,black)
  box(x,.046,.387,1.786,.139,.634,zinc)
  for side in [-1,1]:
   var middle=x+side*.315
   box(middle,1.616,.396,.601,2.978,.059,backing)
+  for j in 34:
+   box(middle+(j-16.5)*.016,1.904,.431,.0036,2.403,.002,wire)
+  for j in 96:
+   box(middle,.737+.0245*j,.433,.531,.004,.002,wire)
   box(middle,.414,.43,.582,.564,.052,black)
   for y in [.152,.674,1.902,2.462,3.128]:box(middle,y,.455,.605,.041,.045,iron)
   for k in range(-1,2):
@@ -408,6 +413,12 @@ func gate23():
   box(x+.162*cos(a),2.894+.162*sin(a),.524,.092,.032,.039,zinc,a+.895)
  box(x,2.316,.538,.219,.16,.042,black)
  text(x,2.331,.563,"23",.112)
+ text(x,2.272,.565,"UL. WAŁOWA",.023)
+ for side in [-1,1]:
+  box(x+side*.107,2.319,.565,.006,.154,.009,cream)
+  box(x,2.318+side*.077,.565,.218,.007,.008,cream)
+ for j in range(10):
+  arc(x+.003,1.021+j*.108,.521,.026,.057,.007,.017,zinc,0.,TAU,11)
  box(x-.071,1.284,.572,.026,.34,.079,zinc)
  for side in [-1,1]:
   var cx=x+side*1.531
@@ -424,6 +435,15 @@ func gate23():
    box(cx,2.69,.598,.294,.099,.022,white)
    box(cx,2.69,.595,.099,.279,.022,white)
   else:
+   # The surviving right panel of the doorway is unlettered in F102.
+   # Preserve the vents, service door, latch and electrical cabinet plate.
+   for j in 13:
+    box(cx-.527+j*.087,2.947,.56,.008,.086,.009,iron,.15*sin(j))
+   box(cx-.371,1.784,.539,.118,.145,.013,cream)
+   box(cx-.371,1.784,.547,.093,.122,.009,white)
+   for j in 4:box(cx-.371,1.755+j*.02,.553,.063,.003,.006,iron)
+   box(cx-.311,.348,.555,.244,.092,.017,d.material("dfc256",.81))
+   box(cx-.311,.352,.569,.137,.018,.009,soot)
    box(cx-.339,1.054,.497,.104,.164,.062,zinc)
    box(cx-.339,1.082,.538,.066,.081,.027,cream)
   box(cx,1.507,.528,1.097,2.23,.01,clear_glass)

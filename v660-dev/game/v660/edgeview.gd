@@ -254,20 +254,20 @@ func skyline():
              [225.,-491.,23.,13.,2],[275.,-478.,15.,20.,3],
              [278.,-511.,17.,24.,3],[281.,-538.,17.,15.,3],
              [305.,-479.,14.,21.,4],[308.,-507.,15.,24.,4],
-             [312.,-533.,15.,22.,4],[336.,-472.,17.,26.,5],
+             [312.,-533.,15.,22.,4],[349.,-494.,14.,20.,5],
              [366.,-463.,41.,17.,5],[400.,-476.,17.,33.,5],
              [449.,-471.,24.,31.,4],[471.,-485.,14.,21.,4],
-             [476.,-523.,31.,15.,4],[364.,-556.,54.,19.,4],
-             [372.,-586.,34.,18.,4],[491.,-489.,15.,16.,3],
+             [476.,-523.,31.,15.,4],[378.,-556.,42.,19.,4],
+             [379.,-585.,32.,18.,4],[491.,-489.,15.,16.,3],
              [514.,-472.,16.,14.,3],[536.,-493.,18.,16.,3]]:
   skyline_house(row,-.082)
  # Further west, the treeline ends at the rear courtyards. Retain the
  # two through-street sightlines up to the edge of the survey.
  m.group="Beyond_Courts"
  for row in [[132.,-471.,24.,16.,3],[152.,-466.,15.,12.,3],[167.,-492.,17.,13.,3],
-             [252.,-541.,21.,17.,3],[246.,-579.,44.,18.,4],
-             [288.,-584.,26.,15.,3],[330.,-584.,38.,13.,4],
-             [371.,-607.,71.,15.,3],[413.,-581.,37.,19.,2],
+             [238.,-541.,21.,17.,3],[230.,-579.,44.,18.,4],
+             [288.,-584.,26.,15.,3],[319.,-584.,38.,13.,4],
+             [399.,-607.,65.,15.,3],[413.,-581.,37.,19.,2],
              [392.,-520.,26.,21.,4],[420.,-510.,16.,21.,4]]:
   skyline_house(row,.044)
  m.group="Beyond_Lwowska"
@@ -276,6 +276,7 @@ func skyline():
              [837.,-222.,19.,16.,4],[848.,-201.,17.,16.,3],[852.,-238.,14.,12.,4],
              [743.,-72.,23.,17.,4],[721.,-122.,21.,12.,3],[736.,-144.,21.,17.,3],[731.,-165.,12.,12.,2],[779.,-168.,31.,15.,3],[733.,-239.,29.,15.,4],[765.,-247.,14.,12.,4],[774.,-277.,28.,13.,4],[732.,-292.,15.,11.,3],[743.,-316.,25.,13.,4]]:
   skyline_house(row,-1.785)
+ extension_trim()
 
 func skyline_house(row,angle):
  var x=row[0]
@@ -664,3 +665,68 @@ static func detail(d0,id,base,front,axis,w,h,yaw,entry,floor_no,slot):
   if slot%2==(code%2):
    d0.box(base-Vector3.UP*(h*.5+.193)+front*.338,Vector3(w*.891,.176,.296),d0.plaster,yaw,tone)
    d0.box(base-Vector3.UP*(h*.5+.086)+front*.338,Vector3(w*.928,.065,.331),d0.plaster,yaw,tone.lightened(.168))
+
+# Continue the northern sidewalks to the city limit. The road intersections
+# use the same surveyed axes as paving.gdshader. Leave the actual openings clear.
+func curb_level(x,z):
+ var p=Vector3(x,0.,z)
+ if z>=-450.:
+  p.y=preload("res://v660/promenade.gd").floor_sample(d,p)
+ else:
+  var f0=floori(x)
+  var j=(-z-450.)*.0625
+  var j0=floori(j)
+  for s in 2:
+   var i=f0+s+211
+   var h=d.height(f0+s,-450.)
+   var rise=lerpf(sin(minf(j0*.274,1.571)),sin(minf((j0+1)*.274,1.571)),j-j0)*(1.87+.381*sin(i*.038)+.183*cos(i*.197))
+   p.y+=(h+rise)*((x-f0) if s else (1.-x+f0))
+ return p
+
+func basalt(a,b):
+ var v=b-a
+ var segments=ceili(v.length()/1.063)
+ for k in segments:
+  var p=a.lerp(b,k/float(segments))
+  var q=a.lerp(b,(k+1.)/segments)
+  var u=curb_level(p.x,p.y)
+  var w=curb_level(q.x,q.y)
+  var diff=w-u
+  var yaw=atan2(-diff.z,diff.x)
+  var pitch=atan2(diff.y,Vector2(diff.x,diff.z).length())
+  f=Transform3D(Basis(Vector3.UP,yaw)*Basis(Vector3.BACK,pitch),(w+u)*.5)
+  var tone=Color("908779").darkened((k*7%11)*.016)
+  box(0.,-.032,.0,diff.length()-.009,.202,.176,tone)
+  box(0.,.016,.134,diff.length()-.005,.048,.118,Color("69635a"))
+  box(0.,.03,-.104,diff.length()-.012,.067,.069,Color("776e64"))
+
+func extension_trim():
+ m.group="NorthCurbs"
+ # Corner lines are broken around both avenues.
+ for s in S:
+  for edge in [[-400.12,-407.88],[-416.43,-495.]]:
+   var p=edge[0]
+   var q=edge[1]
+   basalt(Vector2(252.868-.062*(p+412.019)+3.115*s,p),Vector2(252.868-.062*(q+412.019)+3.115*s,q))
+  for edge in [[-400.12,-403.53],[-411.98,-495.]]:
+   var p=edge[0]
+   var q=edge[1]
+   basalt(Vector2(315.622-.194*(p+407.628)+3.636*s,p),Vector2(315.622-.194*(q+407.628)+3.636*s,q))
+  for edge in [[201.,248.93],[256.879,310.72],[320.36,372.]]:
+   var p=edge[0]
+   var q=edge[1]
+   basalt(Vector2(p,-410.26+.056*(p-270.)+3.717*s),Vector2(q,-410.26+.056*(q-270.)+3.717*s))
+ # Continue the view beyond the simulated terrain with subdued distant ridges.
+ # This horizon remains outside the world barrier and has no collision.
+ m.group="DistantSlope"
+ for layer0 in 3:
+  var last=Vector3.ZERO
+  for i in 121:
+   var x=-160.+i*7.5
+   var z=-663.-layer0*51.-8.*cos(.37*i)
+   var h=7.6+layer0*6.2+3.43*sin(x*.053+layer0)+1.2*sin(x*.113-layer0)+.73*sin(i*.914)
+   var point=Vector3(x,h,z)
+   if i:
+    var shade=Color("717d70").lerp(Color("acb8b8"),layer0*.32)
+    m.layer(1).quad(last,point,Vector3(x,-18.,z),Vector3(last.x,-18.,last.z),Vector3.BACK,shade)
+   last=point

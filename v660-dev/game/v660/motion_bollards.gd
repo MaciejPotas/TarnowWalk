@@ -39,7 +39,37 @@ static func _move(vertices:PackedVector3Array,world:Transform3D,counts:Array,fee
 		vertices[i]=inverse*(p+foot-base)
 		counts[j]+=1
 
+# Terrain samples and visible Public triangles use the same height data.
+# Patch only the measured boundary of City/Walk surface, after district
+# setup has read the lattice and before it constructs either world mesh.
+static func _ramp(world):
+	var city=world.get_node_or_null("OldTownEast")
+	if city==null or city.has_meta("city_join") or city.get("data")==null:return
+	if city.data.size()!=3*city.W*city.H or city.W<1:return
+	var table=JSON.parse_string(FileAccess.get_file_as_string("res://v660/motion_join.json"))
+	var changed:=0
+	var mismatch:=0
+	for p in table.points:
+		var x:int=int(p[0])-city.X
+		var z:int=int(p[1])-city.Z
+		if x<0 or z<0 or x>=city.W or z>=city.H:
+			mismatch+=1
+			continue
+		var i:int=3*(z*city.W+x)
+		if absf(city.data[i]-float(p[3]))<.00001:continue
+		if absf(city.data[i]-float(p[2]))>.00001:
+			mismatch+=1
+			continue
+		city.data[i]=float(p[3])
+		changed+=1
+	city.set_meta("city_join",changed)
+	if mismatch:push_warning("Recheck City edge, samples changed %d"%mismatch)
+	preload("res://v660/motion_grand.gd").new().build(city)
+	preload("res://v660/motion_pavement.gd").build(world,city)
+	print("CITY_JOIN ",changed,"/",table.points.size()," changed_baseline=",mismatch)
+
 static func relocate(world):
+	_ramp(world)
 	var furniture:MeshInstance3D=world.get_node("City/Benches planters and lanterns")
 	var body:CollisionShape3D=world.get_node("City/Street furniture/CollisionShape3D")
 	if furniture.has_meta("tw660_bollards"):return

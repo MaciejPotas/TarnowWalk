@@ -535,10 +535,13 @@ func forecourt_details():
   matrix=Transform3D(Basis(Vector3.UP,PI*.5-a),center+Vector3(cos(a),0.,sin(a))*4.404)
   label(0.,1.293,.022,"KAWA",.175,.855,SIGN)
   matrix=Transform3D.IDENTITY
- for k in 16:
-  var theta=k*TAU/16.
-  var p=center+Vector3(sin(theta)*4.117,1.368,cos(theta)*4.117)
-  solid(p,Vector3(1.685,2.797,.342),Basis(Vector3.UP,theta))
+ # Match the 28 actual glass panels. The outer plane follows each chord
+ # and a shallow inward return covers the seams between adjacent boxes.
+ for k in 28:
+  var theta=(k+.5)*TAU/28.
+  var dir=Vector3(cos(theta),0.,sin(theta))
+  var p=center+dir*(4.391*cos(PI/28.)-.046)+Vector3.UP*1.358
+  solid(p,Vector3(8.782*sin(PI/28.)+.008,2.753,.092),Basis(Vector3.UP,PI*.5-theta))
  for k in 9:
   var theta=k*TAU/9.
   var p=center+Vector3(sin(theta)*3.096,.0,cos(theta)*3.096)
@@ -622,12 +625,8 @@ func neighbor(a:Vector2,b:Vector2,storeys:int,bays:int,tint:Color,balconies:bool
  matrix=Transform3D.IDENTITY
 
 func service_context():
- neighbor(Vector2(31.14,-105.25),Vector2(30.22,-36.86),5,22,Color(.724,.747,.598),true)
- neighbor(Vector2(30.22,-36.86),Vector2(43.38,-36.89),5,4,Color(.713,.725,.598),false)
- neighbor(Vector2(1.94,-68.57),Vector2(15.46,-68.66),3,4,Color(.815,.754,.681),false)
- neighbor(Vector2(2.71,-82.91),Vector2(1.94,-68.57),3,4,Color(.811,.784,.687),false)
- neighbor(Vector2(-21.09,-20.96),Vector2(-23.62,-51.9),5,9,Color(.763,.694,.589),true)
- neighbor(Vector2(-31.96,-20.19),Vector2(-21.09,-20.96),4,3,Color(.713,.704,.64),false)
+ # DB2A, DE02 and E190 have walls and openings on the registered
+ # footprints via courtyards.gd. Retain the two missing E191 elevations.
  neighbor(Vector2(5.94,-125.75),Vector2(5.24,-82.92),5,13,Color(.692,.744,.683),true)
  neighbor(Vector2(15.2,-82.9),Vector2(15.98,-125.04),5,13,Color(.692,.744,.683),true)
  # The surveyed DBDF / D8E7 yard follows native ground along way 926328141.

@@ -79,5 +79,10 @@ static func run(qa,d):
    r._camera_tick(0.,true)
    r.camera.reset_physics_interpolation()
    await qa.shot(prefix+stage[0]+"-external")
+   if stage[0] in ["drain","sewer"]:
+    # Keep the transition frame. A later shot from the same camera must
+    # also be reviewed for black facades and delayed lighting updates.
+    for j in 18:await qa.t.process_frame
+    await qa.shot(prefix+stage[0]+"-external-late")
  qa.log.close()
  qa.t.quit(1 if qa.bad else 0)

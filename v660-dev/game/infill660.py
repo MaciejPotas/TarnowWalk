@@ -23,6 +23,17 @@ if rebase:
  # pedestrian height. Restore measured envelopes at their new local grade.
  keys.update('D70F D4CF DACA DACC DC49 DEAA E4B8 DBC1 DC74 DBC2 DBC3 DECA E80E 1161 12DD'.split())
 def code(k):return k.split('-')[3] if k.startswith('ID-') else k
+if '--repair' in sys.argv:
+ # Low horizon grades and detached blocks with facades but no supporting
+ # mesh. Build from the original measured rings, not nearby ray hits.
+ keys=set('D71A DAC9 E9F7 D724 DA15 DA19 E023 E20C 11AF 0F77 D70B D677 E022 E19A DF7D DF7E DD66 0F7F'.split())
+west='--west' in sys.argv
+if west:
+ # Keep existing occupied and fitted envelopes (notably Strusinska 6).
+ # The other yard footprints were missing or below the walkable grade.
+ keys=set("1129 CEA6 E198 DEC9 E747 E9B5".split())
+ keys.update("D74F 11FC 11FD 0EFF E0D7 DC6F DA5D".split())
+ keys.update("osm-"+n for n in "221182804 221182839 1034601496 1034601498 1034601499 1034601521 1036392811 1036649359 1037212970 1445886827 221182696 221182899 221182951 221182959 221183016 1034298916 1034298918 1034298929 1034601497".split())
 details={}
 for k,xyz,surfaces in json.load(gzip.open(gis/'horizon.json.gz'))['buildings']:
  if code(k) in keys:details[code(k)]=(xyz[2],surfaces)
@@ -63,6 +74,15 @@ for row in inventory:
   area=abs(sum(a*d-b*c for (a,b),(c,d) in zip(p,p[1:]+p[:1])))*.5
   levels=levels or (1 if area<45 else 2 if area<85 else 3)
   h=eave=levels*3.28
+ if west:
+  if poly:levels=max(1,round(eave/3.5))
+  else:
+   # Heights are explicitly estimates. The long pair of garage rows and
+   # the small outbuildings stay single-storey irrespective of floor area.
+   levels={'osm-221182839':3,'osm-221183016':3}.get(k,1)
+   h=eave=levels*3.13 if area>16 else 2.67
+  if k=='E0D7':levels=2
+  if k=='DA5D':levels=0 # two eave heights on the same courtyard wing
  # Use actual measured eaves for each long edge. Avoid propagating a one-storey
  # yard lean-to to the entire street elevation of the same GML object.
  trim=[]
@@ -82,10 +102,11 @@ for row in inventory:
  if k=='D8E7':trim=[max(y,5.58) for y in trim]
  if k=='osm-221182870':
   # The old service annex occupies the west wing. Keep only the eastern extension here.
-  p=[[-27.87,127.32],[-19.166,124.868],[-17.705,132.945],[-26.53,134.56]]
+  p=[[-27.87,127.32],[-19.166,124.868],[-17.705,132.945],[-28.77,135.02],[-29.46,131.26],[-27.2,130.84]]
   levels=1
   h=eave=3.51
   trim=[h]*len(p)
  additional.append([[k,p,0,eave,h,levels,'Survey' if poly else 'OSM',row['address'],trim],poly])
 print(len(additional),'additional parcels',sum(bool(r[1]) for r in additional),'surveyed envelopes')
-(assets/('rebase.json' if rebase else 'infill.json')).write_text(json.dumps(additional,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
+if west and {r[0] for r,_ in additional}!=keys:raise ValueError('incomplete western inventory')
+(assets/('west_fill.json' if west else 'repairs.json' if '--repair' in sys.argv else 'rebase.json' if rebase else 'infill.json')).write_text(json.dumps(additional,ensure_ascii=False,separators=(',',':')),encoding='utf-8')

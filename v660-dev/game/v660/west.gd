@@ -31,7 +31,7 @@ func west(district,world):
    6:ruin()
    7:tourism()
  m.group="Rynek_05"
- wing(Vector2(208.188,-39.699),Vector2(204.949,-38.623),6.1297,false)
+ wing(Vector2(204.949,-38.623),Vector2(208.188,-39.699),6.1297,false)
  wing(Vector2(208.188,-39.699),Vector2(207.352,-42.034),6.1297,false)
  m.group="Rynek_06"
  wing(Vector2(212.322,-31.412),Vector2(215.714,-17.866),5.61858,true)

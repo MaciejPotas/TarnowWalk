@@ -10,7 +10,17 @@ work = src.parent/'qa'/'streets'
 parser = argparse.ArgumentParser()
 parser.add_argument('--base', type=Path, default=src.parent/'base')
 parser.add_argument('--frozen',help='Use a previously frozen campaign source bundle within the QA root.')
+parser.add_argument('--campus-roads',action='store_true',help='Supplementary OSM centre lines inside the west edge of City.')
+parser.add_argument('--school-preview',action='store_true',help='Build a candidate SP3 and raw terrain package for supplemental physics tests only.')
+parser.add_argument('--school',action='store_true',help='Measure the western SP3 path omitted by the original clipping rectangle.')
+parser.add_argument('--test-pilot',action='store_true',help='Use the current driver in a supplementary frozen run.')
+parser.add_argument('--museum-preview',action='store_true')
+parser.add_argument('--joint-preview',action='store_true')
+parser.add_argument('--join-preview',help='Test a candidate City seam correction. Supplementary runs only.')
 parser.add_argument('--supplementary',action='store_true',help='Use a frozen source package for separate probes without entering the full regression totals.')
+parser.add_argument('--sync-preview',action='store_true')
+parser.add_argument('--prior-motion',type=int,help='Control only: previous frozen movement on the current street test')
+parser.add_argument('--trace-crossers',action='store_true')
 parser.add_argument('--prefix-run',help='Reproduce a frozen route order through the named ID using the corrected driver. Requires --supplementary and --through.')
 parser.add_argument('--through',help='Last way to exercise when replaying an exact initial sequence.')
 parser.add_argument('--ids', nargs='+')
@@ -53,8 +63,60 @@ stage=tempfile.TemporaryDirectory(prefix='prepare-',dir=work)
 packer.root=Path(stage.name)
 for folder in ('k63','citylife','v660'):
     shutil.copytree(src/folder,packer.root/folder,dirs_exist_ok=True)
+if opts.museum_preview:
+    import apron
+    apron.museum(packer.root)
+if opts.joint_preview:
+    if not opts.frozen or not opts.supplementary:raise SystemExit('Separate preview requires --frozen --supplementary')
+    import apron
+    apron.proposal(packer.root)
+if opts.sync_preview:
+    if not opts.frozen or not opts.supplementary:raise SystemExit('Separate preview requires --frozen --supplementary')
+    current=Path(__file__).resolve().parents[2]/'v660'/'mobility.gd'
+    shutil.copy2(current,packer.root/'v660'/'mobility.gd')
+if opts.prior_motion:
+    if not opts.frozen or not opts.supplementary or opts.sync_preview:raise SystemExit('Separate before/after study only')
+    prev=base/'campaigns'/str(opts.prior_motion)
+    candidate=prev/'src'/'v660'/'mobility.gd'
+    if sha(candidate)!=json.loads((prev/'freeze.json').read_bytes())['files']['v660/mobility.gd']:raise SystemExit('Incorrect control hash')
+    shutil.copy2(candidate,packer.root/'v660'/'mobility.gd')
+if opts.school_preview:
+    if not opts.frozen or not opts.supplementary or opts.join_preview:raise SystemExit('Separate preview requires --frozen --supplementary')
+    from school_grade import proposal
+    proposal(packer.root,base/'clearance'/'1798491982409310500')
+if opts.join_preview:
+    from grade_join import join
+    assert opts.supplementary and opts.frozen and opts.join_preview.isdecimal()
+    update=join(packer.root,base/'clearance'/opts.join_preview)
 shutil.copy2(src/'qa'/'streets'/'pilot.gd',packer.root/'v660'/'probe.gd')
+if opts.test_pilot:
+    if not opts.frozen or not opts.supplementary:raise SystemExit('Use --test-pilot only with --supplementary --frozen')
+    shutil.copy2(Path(__file__).with_name('pilot.gd'),packer.root/'v660'/'probe.gd')
 ways=json.loads((packer.root/'v660'/'ways.json').read_text(encoding='utf-8'))
+if opts.campus_roads:
+    if not opts.frozen or not opts.supplementary:raise SystemExit('Use --supplementary --frozen')
+    roads={
+        '1524548541':['Stanisława Staszica','residential',[[-114.162,-42.635],[-114.608,-48.371],[-120.868,-71.516]],''],
+        '190237326':['','residential',[[-114.608,-48.371],[-111.567,-54.988],[-109.594,-56.797],[-107.386,-57.811],[-101.96,-57.711]],''],
+        '1443037299':['Stefana Batorego','residential',[[-120.868,-71.516],[-123.847,-76.606],[-149.918,-101.181],[-174.45,-126.609]],'']
+    }
+    ways.update(roads)
+    opts.ids=list(roads)
+if opts.school:
+    if not opts.frozen or not opts.supplementary:raise SystemExit('Use a supplementary frozen run')
+    key='999267226'
+    # district.osm projected by survey660.proj. The two connector
+    # nodes must coincide with the other two ways in the active release.
+    path=[[-107.737,-66.706],[-107.397,-67.949],[-100.223,-101.833],[-99.249,-106.428],[-95.907,-122.224],[-101.418,-127.681],[-104.059,-136.771]]
+    assert path[3]==ways['999267228'][2][0] and path[4]==ways['999267227'][2][0]
+    ways[key]=['','footway',path,'']
+    ways['999267235']=['','footway',[path[2],[-125.193,-117.856],[-124.795,-141.723]],'']
+    opts.ids=[key,'999267227','999267228','999267235']
+    if (packer.root/'v660'/'motion_school.gd').exists():
+        # Separate straight approach over the measured run of six steps.
+        # This is a geometric test, not an OSM road.
+        ways['SchoolSteps']=['SP 3','steps',[[-124.806,-139.759],[-118.472,-139.611]],'paving_stones']
+        opts.ids.append('SchoolSteps')
 if opts.passages:
     ways=linked(ways)
     opts.all=not bool(opts.ids)
@@ -116,6 +178,7 @@ folder=out/route_id
 folder.mkdir()
 manifest(folder,packer.root,'encounters' if opts.encounters else 'menu' if opts.menu else 'parking' if opts.parking else 'passages' if opts.passages else 'routes',
          'none' if opts.menu or opts.parking else 'reverse' if opts.reverse else 'forward')
+if opts.join_preview:(folder/'grade.json').write_text(json.dumps(update,indent=2),encoding='utf8')
 preserve(folder,packer.root)
 stage.cleanup()
 if frozen:
@@ -125,6 +188,7 @@ if opts.prefix_run:
         'driver':sha(folder/'pilot.gd'),'through':opts.through,'cases':len(tasks)},indent=2),encoding='utf8')
 log=folder/'engine.log'
 cmd=[str(out/'TarnowWalk.exe'),'--headless','--fullscreen','--fixed-fps','60','--log-file',str(log),'--','--tw-probe','--expanded','--results='+route_id]
+if opts.trace_crossers:cmd.append('--trace-crossers')
 if opts.detail:cmd.append('--motion-detail')
 print(folder,'cases',len(tasks),flush=True)
 # Fail closed on a dependency error even when some gameplay remains usable.

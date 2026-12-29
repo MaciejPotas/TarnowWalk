@@ -48,7 +48,10 @@ def export(key):
             if run['engine']=='error':c.update(status='FAIL',issue='ENGINE_ERROR')
             if kind in ('routes','passages'):
                 trace=p/c['trace']
-                if not trace.exists() or not trace.stat().st_size:c.update(status='FAIL',issue='NO_TRACE')
+                if not trace.exists() or not trace.stat().st_size:
+                    # A blocked departure has both a primary reason and a
+                    # zero-length trace. Preserve both, with no change to FAIL.
+                    c.update(status='FAIL',issue=c.get('issue') or 'NO_TRACE',trace_reason='NO_TRACE')
                 elif c['status']=='PASS' and min(c['furthest_m'],c['distance_m'])<c['length_m']*.9:c.update(status='FAIL',issue='SHORT_TRAVERSAL')
             for k in ('direction','revision','test_revision','run','engine','current','current_test'):c[k]=run[k]
             collected[kind].append(c)

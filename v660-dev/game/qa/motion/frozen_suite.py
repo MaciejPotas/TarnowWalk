@@ -15,6 +15,8 @@ results=[]
 audit=[sys.executable,'-B',str(Path(__file__).with_name('regression.py')),args.campaign,'--meeting']
 folder.mkdir(parents=True,exist_ok=True)
 for selection in checks:
+    window=src.parent/'qa'/'streets'/'render_until.txt'
+    while window.is_file() and time.time()<float(window.read_text(encoding="ascii")):time.sleep(4)
     proc=subprocess.run(cmd+selection)
     with (folder/'batches.jsonl').open('a',encoding='utf8') as f:
         f.write(json.dumps({'selection':selection,'exit':proc.returncode,'time':time.time_ns()})+'\n')

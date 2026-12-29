@@ -46,7 +46,9 @@ packer.root=Path(stage.name)
 for folder in ('k63','citylife','v660'):
     shutil.copytree(production/folder, packer.root/folder, dirs_exist_ok=True)
 shutil.copy2(Path(__file__).with_name('checks.gd'), packer.root/'v660'/'probe.gd')
-out = work/'bin'
+# All frozen controls use one ordered PCK with identical production files
+# and a single immutable checks.gd. Each case still gets its own manifest.
+out = (src.parent/'qa'/'motion'/'frozen'/opts.frozen/'bin') if frozen else work/'bin'
 packer.build(opts.base.resolve(), out)
 attempt=work/'attempts'/str(time.time_ns())
 attempt.mkdir(parents=True)

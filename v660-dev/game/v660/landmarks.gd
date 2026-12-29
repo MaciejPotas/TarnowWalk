@@ -30,6 +30,7 @@ func build(district,world):
  nave()
  town()
 func foundations():
+ preload("res://v660/motion_foundations.gd").new().build(d)
  for row in JSON.parse_string(FileAccess.get_file_as_string("res://v660/foundations.json")):
   # Rynek 4 has two surveyed meshes. The Rynek mesh begins at the
   # first floor (10.46 m). A609 and its glazed gallery already include
@@ -52,7 +53,10 @@ func foundations():
    var m=(p+q)*.5+Vector3.UP*(low+sill-.55)*.5
    var size=Vector3(length+.08,sill-low+.88,.36)
    d.box(m,size,brick,orientation)
-   d.barrier(m,size).rotation.y=orientation
+   var footing=d.barrier(m,size)
+   footing.rotation.y=orientation
+   footing.name="Foundation_"+row[0].get_file().replace(" ","_")+"_"+str(i)
+   footing.set_meta("address",row[0])
    d.box(m+Vector3.UP*(sill-m.y+.12),Vector3(length+.08,.22,.46),stone,orientation)
 func piece(x,y,z,w,h,depth,m,tilt=0.):
  d.box(base+frame*Vector3(x,y,z),Vector3(w,h,depth),m,yaw,Color.WHITE,0,tilt)
