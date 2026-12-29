@@ -1,0 +1,128 @@
+{
+  "release": "6.6.0-dev",
+  "status": "OPEN",
+  "release_allowed": false,
+  "scope": "AT building review only. Raw captures, earlier campaign logs and other evaluations remain local.",
+  "local_building_campaign": {
+    "pck": "557f6dd77ce946ffd59cd6f572e7d46ff29211822d88c5e9d8b10fdff23d212f",
+    "tag": "AT",
+    "groups": {
+      "RynekAT": {
+        "rendered": 56,
+        "visual": 56,
+        "architecture": 54,
+        "both": 51
+      },
+      "sectorFixAT": {
+        "rendered": 54,
+        "visual": 54,
+        "architecture": 50,
+        "both": 47
+      },
+      "sectorCenterAT": {
+        "rendered": 34,
+        "visual": 34,
+        "architecture": 21,
+        "both": 15
+      },
+      "sectorCathedralAT": {
+        "rendered": 23,
+        "visual": 23,
+        "architecture": 15,
+        "both": 10
+      },
+      "sectorKrakowskaAT": {
+        "rendered": 20,
+        "visual": 20,
+        "architecture": 14,
+        "both": 12
+      },
+      "sectorAdditionalAT": {
+        "rendered": 31,
+        "visual": 31,
+        "architecture": 31,
+        "both": 20
+      },
+      "sectorBemaAT": {
+        "rendered": 47,
+        "visual": 47,
+        "architecture": 9,
+        "both": 3
+      },
+      "sectorRest01AT": {
+        "rendered": 72,
+        "visual": 72,
+        "architecture": 6,
+        "both": 1
+      },
+      "sectorRest02AT": {
+        "rendered": 72,
+        "visual": 72,
+        "architecture": 0,
+        "both": 0
+      },
+      "sectorRest03AT": {
+        "rendered": 72,
+        "visual": 72,
+        "architecture": 2,
+        "both": 1
+      },
+      "sectorRest04AT": {
+        "rendered": 72,
+        "visual": 72,
+        "architecture": 2,
+        "both": 2
+      },
+      "sectorRest05AT": {
+        "rendered": 72,
+        "visual": 72,
+        "architecture": 4,
+        "both": 4
+      },
+      "sectorRest06AT": {
+        "rendered": 72,
+        "visual": 72,
+        "architecture": 3,
+        "both": 1
+      },
+      "sectorRest07AT": {
+        "rendered": 72,
+        "visual": 72,
+        "architecture": 6,
+        "both": 2
+      },
+      "sectorRest08AT": {
+        "rendered": 72,
+        "visual": 72,
+        "architecture": 8,
+        "both": 2
+      },
+      "sectorRest09AT": {
+        "rendered": 72,
+        "visual": 72,
+        "architecture": 8,
+        "both": 0
+      },
+      "sectorRest10AT": {
+        "rendered": 72,
+        "visual": 72,
+        "architecture": 2,
+        "both": 0
+      }
+    },
+    "repeated": {},
+    "unique_captures": 985,
+    "verified": 136,
+    "technical": 985,
+    "parcels": 985,
+    "physical": 972,
+    "smoke": 17,
+    "surveyed_over_time": 985,
+    "ground": 8357,
+    "sweeps": 3265,
+    "probe_flags": {},
+    "named_meshes": 835,
+    "status": "OPEN",
+    "failed_test": null
+  }
+}

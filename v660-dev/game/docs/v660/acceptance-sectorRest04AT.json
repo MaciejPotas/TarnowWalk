@@ -1,0 +1,17 @@
+{
+  "pck": "557f6dd77ce946ffd59cd6f572e7d46ff29211822d88c5e9d8b10fdff23d212f",
+  "batch": "sectorRest04AT",
+  "reviews": {
+    "architecture": "de1d459e872fc72fe8683c7776d0074f12d3887cf12a5747a77e30e4b1ca5dbd",
+    "visual": "42fd154d9941ed5253e075aee5f54558815b98306ca6ce69234a08b58e12a61e",
+    "technical": "c46cd624204dd1b05f37ae598a1c2c0f6dfa9b677acd00caca061644d16fc102"
+  },
+  "buildings": [
+    {
+      "id": "osm-213811614",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Wałowa 18. Drugi zapis D706 w OSM. Sprawdzono stronę od ulicy, podział żółtego tynku, środkową grupę trzech okien, zakratowaną bramę i czerwone przyziemie. Przy liczeniu fizycznych budynków uwzględnić raz."
+    }
+  ]
+}

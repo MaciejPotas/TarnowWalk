@@ -1,0 +1,107 @@
+{
+  "pck": "557f6dd77ce946ffd59cd6f572e7d46ff29211822d88c5e9d8b10fdff23d212f",
+  "batch": "sectorAdditionalAT",
+  "reviews": {
+    "architecture": "f1556f5191935bfcd4481aa908116410d0177768b0476f9547c3700d58c76169",
+    "visual": "3b74f1b1144c8a11bf7a764f17f3b9f77cd24e5adca8b42b7fb101962efd6884",
+    "technical": "477b303ba771734b7a2ae16ffe413a27ab7d1dd09aa5eaf52bba3f8a7ec279a8"
+  },
+  "buildings": [
+    {
+      "id": "1244",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Krakowska 34. Dziewięć osi z łukami i trójkątnymi naczółkami, brama między apteką a historycznymi witrynami banku."
+    },
+    {
+      "id": "1247",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Krakowska 32A. Pięć osi, środkowy balkon pod naczółkiem, szyld galerii, zielony pas lokalu i skrajne wejście."
+    },
+    {
+      "id": "1249",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Krakowska 30. Narożnik z balkonem nad wejściem, dwa okna na froncie i parter z podziałami obok bistro."
+    },
+    {
+      "id": "1291",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Krakowska 8. Żółte tło, szczyt z okienkiem, siedem osi i przejazd na osi fasady. Widok w głębi i pomiar 148 próbek potwierdzają ciągłość przejścia."
+    },
+    {
+      "id": "E169",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Wałowa 15. Siedem osi, balkon nad wejściem, dwa pola przy szyldzie SOFA i różne szerokości witryn."
+    },
+    {
+      "id": "E86E",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Urszulańska 5. Front Oskara z czerwonymi słupami, szyldem i stalową kratownicą nad schodami, po prawej pochylnia. Tylko ten segment, oddzielna ściana D8A3 wymaga poprawy."
+    },
+    {
+      "id": "124B",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Krakowska 22. Pięć osi ceglanego segmentu, trójkątne naczółki, napis pasmanterii i środkowe drzwi z numerem."
+    },
+    {
+      "id": "113E",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Krakowska 26. Balkon na osi bramy, pięć okien powyżej jasnego przyziemia, dwa odmienne szyldy sklepowe po bokach."
+    },
+    {
+      "id": "0EFE",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Kaczkowskiego 4. Dwa ryzality z tympanonami. Pośrodku blenda i trzy łukowe okna oraz pojedyncze okno z lewej."
+    },
+    {
+      "id": "CEA3",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Krakowska 6. Łuk bramy, balkon, dwie grupy po cztery otwory i odrębne oznakowanie sąsiednich lokali. Relief masek uproszczony."
+    },
+    {
+      "id": "D72B",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Dawny Hotel Krakowski. W siedmiu osiach odrębne schody drugiego wejścia, balkon nad apteką w osi czwartej i boczne łuki lokalu od strony Wałowej. Na piętrze zachowane płaskorzeźby."
+    },
+    {
+      "id": "DC47",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Krakowska 3. Kontrola pokazuje oba balkony, środkowe wysokie okno i zwieńczenie prawej części. Widać pełny rytm parteru od strony ulicy."
+    },
+    {
+      "id": "0F37",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Kaczkowskiego 1. Siedem osi ceglanych pięter nad kremową podstawą, ciemne poziome gzymsy i obramienia wejścia. Prawy skos ponownie czytelny."
+    },
+    {
+      "id": "D891",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Krótka 4. Dwa skosy potwierdzają położenie wąskiego frontu, drewniany portal na osi i wysunięty szyld przy przeszklonej witrynie."
+    },
+    {
+      "id": "CD2C",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Krakowska 28. Niski front, układ cukierni z zielonymi ostrołukami, witryna i szyld nad lokalem obok. Dwie strony widoczne na sąsiednich fotografiach."
+    },
+    {
+      "id": "E174",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Wałowa 4. Wejście do pizzerii cofnięte w murze, pionowy szyld sklepu rowerowego, przeszklony lokal z markizą po prawej. Zgodny rytm okien piętra i mniejszych otworów tuż pod okapem. Przekroje wnęki sprawdzone w silniku."
+    }
+  ]
+}

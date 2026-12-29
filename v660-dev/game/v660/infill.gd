@@ -3,6 +3,11 @@ extends RefCounted
 static func build(d):
  var rows=JSON.parse_string(FileAccess.get_file_as_string("res://v660/infill.json"))
  var shifted=JSON.parse_string(FileAccess.get_file_as_string("res://v660/rebase.json"))
+ shifted.append_array(JSON.parse_string(FileAccess.get_file_as_string("res://v660/repairs.json")))
+ var yards=JSON.parse_string(FileAccess.get_file_as_string("res://v660/west_fill.json"))
+ preload("res://v660/yards.gd").retire_sunken_shop(d)
+ for pair in yards:pair[0].append("yard660")
+ shifted.append_array(yards)
  preload("res://v660/rebase.gd").trim(d,shifted)
  rows.append_array(shifted)
  var count=0
@@ -19,8 +24,14 @@ static func build(d):
   for p in row[1]:grade.append(d.height(p[0],p[1]))
   grade.sort()
   var datum=grade[grade.size()/2]
+  # The rear is three metres higher than the road at E9B5. Use the
+  # upper landing for the eave and actual pavement heights on each bay.
+  if row[0]=="E9B5":datum=grade[-1]
   row[2]=datum
   d.block(row)
+  if row[0]=="11AD":preload("res://v660/urszulanska.gd").new().renew(d,datum)
+  if row[0]=="D6B6":preload("res://v660/municipal_school.gd").new().rebuild(d,row,datum)
+  if row[0] in ["D4D4","DC7E","E9F4","E0D1","CEA8","DBDE"]:preload("res://v660/setbacks.gd").new().attach(d,row[0],datum)
   if row[0] in ["D706","D709"]:preload("res://v660/walowa.gd").roofline(d,row[0],datum)
   if row[0]=="DAD2":
    # Main elevation is set back at first floor level behind the annex.

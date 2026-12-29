@@ -56,6 +56,8 @@ static func run(qa,c,space):
    var p=Vector3(spot[1],district.height(spot[1],spot[2])+1.65,spot[2])
    await take(qa,c,prefix+spot[0],p,Vector3(spot[3],p.y-1.65+spot[5],spot[4]),spot[6])
   await take(qa,c,prefix+"roofs",Vector3(218.,26.,-78.),Vector3(187.,22.,-62.),61.)
+  await take(qa,c,prefix+"terraces",Vector3(370.6,26.,3.1),Vector3(354.3,1.8,-19.),66.)
+  await take(qa,c,prefix+"spillway",Vector3(358.29,5.25,-20.47),Vector3(352.7,4.81,-31.42),66.)
   for key in ["Sewer","Drain","Bench","Lantern"]:
    var fixture=district.find_child(key,true,false)
    if not fixture:

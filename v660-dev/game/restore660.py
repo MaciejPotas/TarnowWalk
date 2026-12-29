@@ -6,7 +6,8 @@ from pathlib import Path
 
 root = Path(__file__).resolve().parent
 release = json.loads((root / "manifest660.json").read_bytes())
-files = release["source"]
+files = release["source"].copy()
+label = release["revision"]
 terrain = "v660/terrain.bin"
 if not (root / terrain).exists():
     data = lzma.decompress((root.parent / "terrain.bin.xz").read_bytes())
@@ -15,6 +16,11 @@ if not (root / terrain).exists():
     with (root / terrain).open("xb") as f:
         f.write(data)
 
+audit = root / "qa/vehicles/AT/fleet_views.gd"
+if hashlib.sha256(audit.read_bytes()).hexdigest() != release["audit_at"]["fleet_sha256"]:
+    raise SystemExit("Incorrect AT audit overlay")
+if hashlib.sha256((audit.parent / "models.gd").read_bytes()).hexdigest() != release["audit_at"]["models_sha256"]:
+    raise SystemExit("Incorrect AT audit models")
 actual = {}
 for group in ("citylife", "k63", "v660"):
     for path in (root / group).rglob("*"):
@@ -24,4 +30,4 @@ for group in ("citylife", "k63", "v660"):
 changed = sorted(k for k in files.keys() | actual.keys() if files.get(k) != actual.get(k))
 if changed:
     raise SystemExit("Unexpected, missing or modified files: " + ", ".join(changed))
-print(release["revision"], len(actual), "assets verified")
+print(label, len(actual), "assets verified")

@@ -1,0 +1,450 @@
+{
+  "recorded_checks_ok": true,
+  "schema": "grand.v2",
+  "frames_per_walk": 145,
+  "capsule_source": "measured",
+  "production_pck": "557f6dd77ce946ffd59cd6f572e7d46ff29211822d88c5e9d8b10fdff23d212f",
+  "probe_sha256": "bfd36b5f650f6ed00af9345ffe66742f75272a9ceda9781bb683effbb559d569",
+  "contacts_sha256": "4da33ce7b066ffc7cace0c0861c1f1419444203bb04f8db0ef16e58d8da4de19",
+  "assessor_sha256": "5395dfe28e6b37d421a5b2b8fd6e45def0bd58ec740c426af8cd2e692526615c",
+  "mesh_collision_mm_ok": 200,
+  "approaches_ok": 12,
+  "direct_contact_all_lanes": true,
+  "closure_contacts_not_logged": [],
+  "airborne_samples": [],
+  "scope": "Recorded ground, collision planes and frontal approaches only",
+  "unconfirmed": [
+    "Descent and diagonal access",
+    "Full width of the chapel base in front of the bottom step",
+    "Appearance, interiors and whole-building acceptance"
+  ],
+  "bays": {
+    "D945_1": {
+      "grid": {
+        "panel_ok": true,
+        "mesh_collision_mm_ok": 50,
+        "max_delta_m": 0.0,
+        "problems": [],
+        "ok": true
+      },
+      "walks": [
+        {
+          "lane": 0.0,
+          "ok": true,
+          "checks": {
+            "start": true,
+            "controls": true,
+            "corridor": true,
+            "closure_ray": true,
+            "arrival": true,
+            "final_support": true,
+            "no_jump": true,
+            "front_contact": true
+          },
+          "stairs": null,
+          "radius_m": 0.310000002384186,
+          "height_m": 1.78999996185303,
+          "frames": 145,
+          "closure_contact_count": 64,
+          "last_xyz": [
+            -0.048943,
+            4.118367,
+            0.604462
+          ],
+          "closure_contact_tick": 56,
+          "closure_ray_m": 0.293014526367188,
+          "clearance_m": 0.001462,
+          "unsupported_ticks": []
+        },
+        {
+          "lane": -0.16,
+          "ok": true,
+          "checks": {
+            "start": true,
+            "controls": true,
+            "corridor": true,
+            "closure_ray": true,
+            "arrival": true,
+            "final_support": true,
+            "no_jump": true,
+            "front_contact": true
+          },
+          "stairs": null,
+          "radius_m": 0.310000002384186,
+          "height_m": 1.78999996185303,
+          "frames": 145,
+          "closure_contact_count": 65,
+          "last_xyz": [
+            -0.160915,
+            4.117962,
+            0.605133
+          ],
+          "closure_contact_tick": 55,
+          "closure_ray_m": 0.292999267578125,
+          "clearance_m": 0.002133,
+          "unsupported_ticks": []
+        },
+        {
+          "lane": 0.16,
+          "ok": true,
+          "checks": {
+            "start": true,
+            "controls": true,
+            "corridor": true,
+            "closure_ray": true,
+            "arrival": true,
+            "final_support": true,
+            "no_jump": true,
+            "front_contact": true
+          },
+          "stairs": null,
+          "radius_m": 0.310000002384186,
+          "height_m": 1.78999996185303,
+          "frames": 145,
+          "closure_contact_count": 69,
+          "last_xyz": [
+            0.108353,
+            4.118524,
+            0.604599
+          ],
+          "closure_contact_tick": 52,
+          "closure_ray_m": 0.293014526367188,
+          "clearance_m": 0.001599,
+          "unsupported_ticks": []
+        }
+      ],
+      "direct_contact_lanes": 3,
+      "ok": true
+    },
+    "D945_2": {
+      "grid": {
+        "panel_ok": true,
+        "mesh_collision_mm_ok": 50,
+        "max_delta_m": 0.0,
+        "problems": [],
+        "ok": true
+      },
+      "walks": [
+        {
+          "lane": 0.0,
+          "ok": true,
+          "checks": {
+            "start": true,
+            "controls": true,
+            "corridor": true,
+            "closure_ray": true,
+            "arrival": true,
+            "final_support": true,
+            "no_jump": true,
+            "front_contact": true
+          },
+          "stairs": null,
+          "radius_m": 0.310000002384186,
+          "height_m": 1.78999996185303,
+          "frames": 145,
+          "closure_contact_count": 73,
+          "last_xyz": [
+            -0.053648,
+            4.47796,
+            0.785599
+          ],
+          "closure_contact_tick": 48,
+          "closure_ray_m": 0.4739990234375,
+          "clearance_m": 0.001599,
+          "unsupported_ticks": []
+        },
+        {
+          "lane": -0.16,
+          "ok": true,
+          "checks": {
+            "start": true,
+            "controls": true,
+            "corridor": true,
+            "closure_ray": true,
+            "arrival": true,
+            "final_support": true,
+            "no_jump": true,
+            "front_contact": true
+          },
+          "stairs": null,
+          "radius_m": 0.310000002384186,
+          "height_m": 1.78999996185303,
+          "frames": 145,
+          "closure_contact_count": 70,
+          "last_xyz": [
+            -0.160006,
+            4.478158,
+            0.785233
+          ],
+          "closure_contact_tick": 50,
+          "closure_ray_m": 0.474014282226563,
+          "clearance_m": 0.001233,
+          "unsupported_ticks": []
+        },
+        {
+          "lane": 0.16,
+          "ok": true,
+          "checks": {
+            "start": true,
+            "controls": true,
+            "corridor": true,
+            "closure_ray": true,
+            "arrival": true,
+            "final_support": true,
+            "no_jump": true,
+            "front_contact": true
+          },
+          "stairs": null,
+          "radius_m": 0.310000002384186,
+          "height_m": 1.78999996185303,
+          "frames": 145,
+          "closure_contact_count": 74,
+          "last_xyz": [
+            0.160011,
+            4.477567,
+            0.785889
+          ],
+          "closure_contact_tick": 47,
+          "closure_ray_m": 0.474014282226563,
+          "clearance_m": 0.001889,
+          "unsupported_ticks": []
+        }
+      ],
+      "direct_contact_lanes": 3,
+      "ok": true
+    },
+    "D945_3": {
+      "grid": {
+        "panel_ok": true,
+        "mesh_collision_mm_ok": 50,
+        "max_delta_m": 0.0,
+        "problems": [],
+        "ok": true
+      },
+      "walks": [
+        {
+          "lane": 0.0,
+          "ok": true,
+          "checks": {
+            "start": true,
+            "controls": true,
+            "corridor": true,
+            "closure_ray": true,
+            "arrival": true,
+            "final_support": true,
+            "no_jump": true,
+            "front_contact": true
+          },
+          "stairs": null,
+          "radius_m": 0.310000002384186,
+          "height_m": 1.78999996185303,
+          "frames": 145,
+          "closure_contact_count": 69,
+          "last_xyz": [
+            -0.020809,
+            4.718465,
+            0.604782
+          ],
+          "closure_contact_tick": 52,
+          "closure_ray_m": 0.292999267578125,
+          "clearance_m": 0.001782,
+          "unsupported_ticks": []
+        },
+        {
+          "lane": -0.16,
+          "ok": true,
+          "checks": {
+            "start": true,
+            "controls": true,
+            "corridor": true,
+            "closure_ray": true,
+            "arrival": true,
+            "final_support": true,
+            "no_jump": true,
+            "front_contact": true
+          },
+          "stairs": null,
+          "radius_m": 0.310000002384186,
+          "height_m": 1.78999996185303,
+          "frames": 145,
+          "closure_contact_count": 67,
+          "last_xyz": [
+            -0.21302,
+            4.71945,
+            0.604141
+          ],
+          "closure_contact_tick": 53,
+          "closure_ray_m": 0.293014526367188,
+          "clearance_m": 0.001141,
+          "unsupported_ticks": []
+        },
+        {
+          "lane": 0.16,
+          "ok": true,
+          "checks": {
+            "start": true,
+            "controls": true,
+            "corridor": true,
+            "closure_ray": true,
+            "arrival": true,
+            "final_support": true,
+            "no_jump": true,
+            "front_contact": true
+          },
+          "stairs": null,
+          "radius_m": 0.310000002384186,
+          "height_m": 1.78999996185303,
+          "frames": 145,
+          "closure_contact_count": 69,
+          "last_xyz": [
+            0.143354,
+            4.718012,
+            0.604752
+          ],
+          "closure_contact_tick": 52,
+          "closure_ray_m": 0.292999267578125,
+          "clearance_m": 0.001752,
+          "unsupported_ticks": []
+        }
+      ],
+      "direct_contact_lanes": 3,
+      "ok": true
+    },
+    "D892": {
+      "grid": {
+        "panel_ok": true,
+        "mesh_collision_mm_ok": 50,
+        "max_delta_m": 0.0,
+        "problems": [],
+        "ok": true
+      },
+      "walks": [
+        {
+          "lane": 0.0,
+          "ok": true,
+          "checks": {
+            "start": true,
+            "controls": true,
+            "corridor": true,
+            "closure_ray": true,
+            "arrival": true,
+            "final_support": true,
+            "no_jump": true,
+            "ascent": true
+          },
+          "stairs": {
+            "ok": true,
+            "step_contact_ticks": [
+              23,
+              32,
+              41
+            ],
+            "under_axis_ticks": [
+              28,
+              37,
+              46
+            ],
+            "approach_base_tick": 19
+          },
+          "radius_m": 0.310000002384186,
+          "height_m": 1.78999996185303,
+          "frames": 145,
+          "closure_contact_count": 73,
+          "last_xyz": [
+            2.3e-05,
+            5.880085,
+            0.861725
+          ],
+          "closure_contact_tick": 47,
+          "closure_ray_m": 0.549484252929688,
+          "clearance_m": 0.002225,
+          "unsupported_ticks": []
+        },
+        {
+          "lane": -0.16,
+          "ok": true,
+          "checks": {
+            "start": true,
+            "controls": true,
+            "corridor": true,
+            "closure_ray": true,
+            "arrival": true,
+            "final_support": true,
+            "no_jump": true,
+            "ascent": true
+          },
+          "stairs": {
+            "ok": true,
+            "step_contact_ticks": [
+              23,
+              32,
+              41
+            ],
+            "under_axis_ticks": [
+              28,
+              37,
+              46
+            ],
+            "approach_base_tick": 19
+          },
+          "radius_m": 0.310000002384186,
+          "height_m": 1.78999996185303,
+          "frames": 145,
+          "closure_contact_count": 73,
+          "last_xyz": [
+            -0.160629,
+            5.880083,
+            0.86142
+          ],
+          "closure_contact_tick": 47,
+          "closure_ray_m": 0.54949951171875,
+          "clearance_m": 0.00192,
+          "unsupported_ticks": []
+        },
+        {
+          "lane": 0.16,
+          "ok": true,
+          "checks": {
+            "start": true,
+            "controls": true,
+            "corridor": true,
+            "closure_ray": true,
+            "arrival": true,
+            "final_support": true,
+            "no_jump": true,
+            "ascent": true
+          },
+          "stairs": {
+            "ok": true,
+            "step_contact_ticks": [
+              23,
+              32,
+              41
+            ],
+            "under_axis_ticks": [
+              28,
+              37,
+              46
+            ],
+            "approach_base_tick": 19
+          },
+          "radius_m": 0.310000002384186,
+          "height_m": 1.78999996185303,
+          "frames": 145,
+          "closure_contact_count": 73,
+          "last_xyz": [
+            0.160019,
+            5.879312,
+            0.860428
+          ],
+          "closure_contact_tick": 47,
+          "closure_ray_m": 0.549468994140625,
+          "clearance_m": 0.000928,
+          "unsupported_ticks": []
+        }
+      ],
+      "direct_contact_lanes": 3,
+      "ok": true
+    }
+  }
+}

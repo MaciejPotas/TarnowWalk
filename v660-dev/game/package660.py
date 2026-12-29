@@ -7,7 +7,7 @@ game=Path(__file__).resolve().parent
 workspace=game.parent
 parser=argparse.ArgumentParser()
 parser.add_argument('revision',type=str)
-parser.add_argument('--stage',choices=['prepare','play','cadence','sources','all'],default='all')
+parser.add_argument('--stage',choices=['prepare','play','rescore','cadence','sources','all'],default='all')
 parser.add_argument('--campaign',help='Use the exact source snapshot of a driving campaign')
 args=parser.parse_args()
 if args.campaign and not args.campaign.isdecimal():raise SystemExit('Expected campaign number')
@@ -69,11 +69,23 @@ def play():
  start=time.perf_counter()
  proc=subprocess.run([str(root/'TarnowWalk.exe'),'--fullscreen','--log-file',str(root/(revision+'.log')),'--quit-after','2400','--','--qa660','--all-places'],cwd=root,env=env,timeout=300)
  duration=time.perf_counter()-start
+ (target/'launch.json').write_text(json.dumps({'seconds':duration,'exit':proc.returncode}))
+ rescore()
+def rescore():
+ data=json.loads(manifest.read_bytes())
+ if any(sha(root/p)!=h for p,h in data['files'].items()):raise ValueError('Unpacked files changed')
+ log=root/(revision+'.log')
+ history=log.read_text(encoding="utf-8")
+ if 'QA660 END failures=0' not in history or 'ERROR:' in history:raise ValueError('Launch was not successful')
+ launch=target/'launch.json'
+ # Older uninstrumented launches only have engine telemetry and file timestamps.
+ measured=json.loads(launch.read_bytes()) if launch.exists() else {}
+ duration=measured.get('seconds')
  subprocess.run([sys.executable,'-X','utf8',str(game/'report660.py'),str(root),revision],check=True)
  result=json.loads((game/'docs/v660/validation_results.json').read_bytes())
  rows=[json.loads(line) for line in (root/'captures/telemetry.jsonl').read_text(encoding='utf8').splitlines()]
  images=[p.name for p in (root/'captures').glob('*.jpg') if p.stat().st_size>10000]
- checks={'exit':proc.returncode==0,'startup':result['smoke_complete'],'telemetry':bool(rows),
+ checks={'exit':measured.get('exit')==0,'startup':result['smoke_complete'],'telemetry':bool(rows),
  'fullscreen':all(r['fullscreen']==3 and r['quality']==r['profile']==2 for r in rows),
  'renderer':all(r['renderer']=='forward_plus' for r in rows),
  'all_starts':all('place%02d.jpg'%i in images for i in range(13)),
@@ -151,6 +163,7 @@ def sources():
  if report['build_sha256']!=sha(root/'TarnowWalk.pck'):raise ValueError("Mismatched report")
  evidence.extend(workspace/p for p in report['captures'].values())
  archive(target/'TarnowWalk-6.6.0-dev-Review.zip',evidence,workspace)
+if args.stage=='rescore':rescore()
 if args.stage in ('prepare','all'):prepare()
 if args.stage in ('play','all'):play()
 if args.stage in ('cadence','all'):cadence()

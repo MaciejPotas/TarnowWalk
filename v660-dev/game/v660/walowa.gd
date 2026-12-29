@@ -89,12 +89,12 @@ func build(district):
    solid(edge,2.7,.169,.145,3.019,.096,ivory)
   cornice(4.272,ivory)
   cornice(9.459,ivory)
-  var bays=4 if j==1 else 2
+  var bays=3 if j==1 else 2
   for i in bays:
    var x=(i+.5)*width/bays
    var point=f*Vector3(x,0.,0.)
    var level=d.height(point.x,point.z)-f.origin.y
-   if i==2 and j==1:
+   if i==1 and j==1:
     var recess=d.material("352c22",.873)
     var passage=d.material("9d692c",.904)
     solid(x,1.994,.254,2.78,4.012,.151,ochre)
@@ -127,55 +127,125 @@ func build(district):
     solid(x+.849*side,6.715,.176,.122,2.849,.169,ivory)
     solid(x+.812*side,8.053,.237,.275,.211,.342,trim)
    solid(x,9.081,.213,.478,.303,.132,ochre)
-  if j==1:d.balcony(f*Vector3(width*.5,4.857,.215),f.basis.x,f.basis.z,yaw,4.689)
+   if j==1:
+    for side in [-1,1]:
+     solid(x+side*1.491,6.821,.159,.177,4.796,.205,ivory)
+    for k in 27:
+     var a=(k+.5)*PI/27.
+     solid(x+1.471*cos(a),8.127+.974*sin(a),.219,.151,.117,.209,ivory,a-PI*.5)
+    solid(x,9.124,.273,.241,.282,.242,trim)
  # Ground floor at Wałowa 16. The gallery and the clothing display share the frontage.
  set_front(Vector2(129.015,-225.778),Vector2(155.015,-237.138))
- solid(width*.5,1.697,.147,width,3.83,.288,d.plaster)
- for i in 10:
-  var x=width*(i+.5)/10.
-  if i==3 or i==6:
-   door(x,1.754,2.733)
-  elif i==0 or i>8:
-   pane(x,1.956,1.591,1.821,wood,false,3)
-  else:
-   solid(x,1.707,.326,2.641,2.58,.155,wood)
-   solid(x,1.719,.43,2.425,2.408,.076,shop)
-   for j in 2:
-    solid(x+(j-.5)*1.084,1.514,.502,.843,1.266,.074,trim)
-    solid(x+(j-.5)*1.084,1.514,.549,.681,1.053,.045,book[(j+i)%7])
-    solid(x+(j-.5)*1.084,1.452,.575,.464,.463,.03,book[(j+i+3)%7],.54)
-   solid(x,2.869,.533,2.373,.062,.157,d.lit)
- solid(width*.283,3.167,.444,10.56,.547,.495,olive)
- lettering(width*.283,3.163,.728,"GALERIA   ARTEKA",.31,"ebdfc9")
- lettering(width*.364,2.409,.424,"16",.168,"414139")
- cornice(3.486,trim)
+ var sage=d.material("c2c8a9",.84)
+ solid(width*.5,1.697,.147,width,3.83,.288,sage)
  solid(width*.5,7.156,.098,width,6.659,.146,ivory)
- for i in 10:
-  var x=width*(i+.5)/10.
-  pane(x,6.376,1.49,2.821,wood,i%4==0,2)
-  solid(x,8.166,.218,2.141,.163,.412,trim)
+ for edge in [.025,.216,.784,.975]:
+  for j in 10:solid(width*edge,.142+j*.403,.248,.917,.384,.227,trim)
+  solid(width*edge,6.489,.174,.866,4.362,.226,trim)
+ for i in 7:
+  var x=width*[.108,.277,.386,.5,.614,.723,.892][i]
+  var wide=i in [0,6]
+  var w=2.492 if wide else 1.472
+  if i in [0,3]:
+   door(x,1.805,3.049)
+  elif wide or i==1:
+   solid(x,1.694,.337,w+.486,2.733,.196,wood)
+   solid(x,1.716,.464,w+.279,2.472,.083,shop)
+   for j in 2:
+    var u=x+(j-.5)*(w*.476)
+    solid(u,1.612,.517,w*.416,1.307,.073,trim)
+    solid(u,1.612,.561,w*.361,1.144,.052,book[(j+i)%7])
+    solid(u,1.583,.604,.473,.315+.284*j,.032,book[(j+i+3)%7],.14*(i-j))
+   solid(x,2.834,.571,w+.243,.067,.159,d.lit)
+  else:
+   solid(x,2.039,.306,1.684,2.284,.164,trim)
+   solid(x,2.039,.408,1.526,2.121,.092,wood)
+   solid(x,2.039,.487,1.363,1.973,.091,d.panes[int(i==4)])
+   solid(x,2.039,.56,.056,2.082,.054,wood)
+   solid(x,2.457,.551,1.483,.073,.064,wood)
+   solid(x,.892,.402,1.833,.127,.533,trim)
+  pane(x,6.276 if i!=3 else 5.994,w,2.821 if i!=3 else 3.49,wood,i%4==0,2)
+  solid(x,8.166,.218,w+.614,.163,.412,trim)
   for side in [-1,1]:
-   solid(x+side*.861,6.613,.219,.147,3.109,.206,trim)
-   solid(x+side*.864,7.938,.347,.256,.354,.257,white)
+   solid(x+side*(w*.5+.116),6.613,.219,.147,3.109,.206,trim)
+   solid(x+side*(w*.5+.116),8.053,.347,.256,.354,.257,white)
   solid(x,9.485,.19,.542,.433,.237,tile)
   solid(x,9.485,.321,.441,.326,.047,iron)
+ d.balcony(f*Vector3(width*.5,4.281,.215),f.basis.x,f.basis.z,yaw,3.712)
+ solid(width*.192,3.366,.444,7.636,.533,.495,olive)
+ lettering(width*.192,3.376,.728,"GALERIA   ARTEKA",.31,"ebdfc9")
+ lettering(width*.151,2.41,.349,"16",.168,"414139")
  for y in [4.215,8.747,9.952]:cornice(y,trim)
  # The bookseller at Wałowa 20.
  set_front(Vector2(180.64,-245.7),Vector2(194.68,-247.8))
- solid(width*.5,1.792,.11,width,4.203,.142,tile)
- for i in 12:solid(width*.5,.301+i*.286,.18,width,.018,.052,trim)
+ # Set the threshold from the lintel centreline. The stone base
+ # spans all four window wells on the sloping pavement.
+ var sill_site=f*Vector3(width*.5,0.,.572)
+ f.origin.y=d.height(sill_site.x,sill_site.z)+.037
+ var stone_base=d.material("703b32",.772)
+ var pointing=d.material("552e29",.944)
+ var yellow_wall=d.material("e3bc87",.874)
+ solid(width*.5,1.792,.11,width,4.203,.142,yellow_wall)
+ for i in 8:solid(width*.5,1.+i*.276,.18,width,.024,.038,trim)
+ for side in [-1,1]:
+  var x=width*.5+side*(width+2.104)*.25
+  var run_length=(width-2.104)*.5
+  solid(x,.031,.217,run_length,1.721,.145,stone_base)
+  solid(x,.887,.284,run_length,.098,.183,trim)
+  for n in 10:solid(x+(n-4.5)*run_length/10.,.341,.292,.012,1.,.017,pointing)
+  solid(x,.489,.293,run_length,.017,.024,pointing)
  for i in 5:
   var x=width*(i+.5)/5.
-  if i==2:door(x,1.827,2.86)
+  if i==2:door(x,1.827,2.741)
   else:
-   solid(x,1.657,.216,2.542,2.54,.236,olive)
-   solid(x,1.646,.371,2.361,2.317,.081,shop)
-   for j in 3:
-    solid(x,.562+j*.641,.432,2.37,.047,.155,wood)
-    for k in 8:
-     var h=.264+.037*((i*5+k+j*3)%7)
-     solid(x+(k-3.5)*.274,.59+j*.641+h*.5,.437,.223,h,.064,book[(i+2*j+3*k)%7],.047*(k%3-1))
-   solid(x,2.751,.48,2.352,.058,.094,d.lit)
+   var site=f*Vector3(x,0.,.526)
+   var vent_y=maxf(.431,d.height(site.x,site.z)-f.origin.y+.313)
+   solid(x,vent_y,.317,.949,.462,.137,pointing)
+   solid(x,vent_y,.387,.818,.368,.036,iron)
+   for bar in 6:solid(x+(bar-2.5)*.135,vent_y,.429,.027,.384,.029,stone_base)
+   solid(x,1.982,.216,1.851,2.108,.239,white)
+   solid(x,1.982,.336,1.563,2.029,.073,wood)
+   solid(x,1.982,.371,1.412,1.917,.081,shop)
+   solid(x,1.004,.37,1.977,.124,.417,iron)
+   solid(x,2.413,.419,1.463,.086,.091,white)
+   for side in [-1,1]:
+    solid(x+side*.844,1.986,.354,.047,2.061,.072,trim)
+    solid(x+side*.367,2.176,.427,.011,.425,.013,brass)
+    solid(x+side*.367,1.985,.457,.176,.09,.024,ivory)
+   for j in 2:
+    solid(x,1.141+j*.446,.432,1.357,.047,.155,wood)
+    var floor_y=1.168+j*.446
+    var stack=(j+i)%2==0
+    var cursor=-.639
+    var copies=10 if stack else 13
+    for k in copies:
+     var spine=.044+.009*((k*3+i+2*j)%5)
+     var rise=.186+.018*((i*5+k+j*3)%9)
+     var pos=x+cursor+spine*.5
+     var material=book[(i+2*j+3*k)%7]
+     var depth=.478+.009*(k%3)
+     solid(pos,floor_y+rise*.5,depth,spine,rise,.128,material)
+     solid(pos,floor_y+rise*.72,depth+.066,spine*.78,.014,.009,ivory)
+     if k%3!=0:solid(pos,floor_y+.041,depth+.067,spine*.96,.013,.008,trim)
+     cursor+=spine+.008
+    if stack:
+     for k in 5:
+      var pos=x+.424+.028*cos(i+2*k)
+      solid(pos,floor_y+.034+k*.057,.493,.338,.036,.134,ivory)
+      solid(pos,floor_y+.058+k*.057,.493,.354,.013,.15,book[(i+j+k)%7])
+    else:
+     solid(x+.501,floor_y+.161,.483,.202,.315,.107,book[(i+j)%7],.098)
+     for k in 3:solid(x+.491,floor_y+.242-.028*k,.542,.13-.023*k,.014,.01,ivory,.098)
+   solid(x,2.824,.394,1.322,.044,.094,d.lit)
+   if i in [1,3]:
+    var lamp=OmniLight3D.new()
+    lamp.position=f*Vector3(x,2.707,1.081)
+    lamp.light_color=Color("ffdaa6")
+    lamp.light_energy=.828
+    lamp.omni_range=3.699
+    lamp.distance_fade_enabled=true
+    lamp.distance_fade_begin=27.
+    d.add_child(lamp)
   for k in 2:
    var y=6.113+4.752*k
    pane(x,y,1.479,2.476,white,(i+2*k)%5==0,2)
@@ -183,9 +253,10 @@ func build(district):
    solid(x,y+1.456,.219,2.124,.126,.384,trim)
    if k==0:
     for side in [-1,1]:solid(x+.464*side,y+1.696,.241,1.102,.092,.225,trim,-side*.329)
- solid(width*.5,3.204,.444,width,.594,.431,olive)
- lettering(width*.5,3.197,.699,"KSIĘGARNIA   WSPÓŁCZESNA",.336,"ecdfc3")
- lettering(width*.5+1.201,2.471,.493,"20",.149,"f5e7c4")
+ solid(width*.5,3.244,.402,width,.416,.192,white)
+ lettering(width*.5,3.278,.672,"K S I Ę G A R N I A    W S P Ó Ł C Z E S N A",.274,"9a2c31")
+ solid(width*.5+1.438,2.172,.273,.574,.371,.156,wood)
+ lettering(width*.5+1.438,2.174,.367,"20",.182,"f5e7c4")
  cornice(3.571,trim)
  cornice(8.242,trim)
  cornice(13.247,trim)
@@ -436,7 +507,23 @@ func eleven():
    solid(x,7.292,.411,w+.172,.234,.291,olive)
  solid(width*.5,7.548,.353,width,.391,.246,olive)
  lettering(3.191,7.554,.491,"O B U W I E",.241,"f9e4b6")
- lettering(12.733,7.554,.491,"G A L A N T E R I A",.241,"f9e4b6")
+ lettering(14.708,7.554,.491,"G A L A N T E R I A",.223,"f9e4b6")
  d.balcony(f*Vector3(10.764,7.944,.153),f.basis.x,f.basis.z,yaw,2.941)
  for side in [-1,1]:
-  solid(10.764+side*1.107,7.652,.604,.159,.193,.998,sill)
+  solid(10.764+side*1.107,7.652,.604,.213,.354,1.138,sill)
+  solid(10.764+side*1.107,7.511,.544,.208,.311,1.025,trim)
+  solid(10.764+side*1.602,8.468,.749,.051,1.059,1.074,iron)
+  for k in 7:solid(10.764+side*1.602,8.468,.29+k*.141,.024,1.018,.027,iron)
+ solid(10.764,9.685,.264,1.691,3.426,.176,trim)
+ solid(10.764,9.685,.399,1.487,3.327,.13,wood)
+ for s in [-1,1]:
+  solid(10.764+s*.357,9.913,.474,.633,2.663,.077,shop)
+  solid(10.764+s*.36,8.319,.479,.586,.399,.081,olive)
+ solid(10.764,10.597,.532,1.41,.071,.061,wood)
+ for j in 35:
+  solid((j+.5)*width/35.,12.193,.276,.214,.181,.367,trim)
+ for y in [7.871,12.432]:cornice(y,trim)
+ for j in 6:
+  var x=1.316+j*2.883
+  solid(x,11.816,.219,1.691,.152,.358,trim)
+  for s in [-1,1]:solid(x+s*.628,11.659,.268,.127,.211,.229,sill)

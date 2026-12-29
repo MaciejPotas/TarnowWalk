@@ -36,6 +36,20 @@ def terrain(root):
     data=(root/'v660'/'terrain.bin').read_bytes()
     X,Z,W,H=struct.unpack_from('<4i',data)
     if len(data)!=16+W*H*12:raise ValueError("Incomplete terrain")
+    join=root/'v660'/'motion_join.json'
+    if join.is_file():
+        import json,hashlib
+        delta=json.loads(join.read_bytes())
+        changed=bytearray(data)
+        for x,z,before,after in delta['points']:
+            target=16+12*((z-Z)*W+x-X)
+            if not (16<=target<len(changed)):raise ValueError('Join outside grid')
+            current=struct.unpack_from('<f',changed,target)[0]
+            if abs(current-after)<.00001:continue
+            if abs(current-before)>.00001:raise ValueError('New terrain, remeasure boundaries')
+            struct.pack_into('<f',changed,target,after)
+        if hashlib.sha256(changed).hexdigest()!=delta['result']:raise ValueError('Applied terrain mismatch')
+        data=changed
     def y(x,z):
         x-=X; z-=Z
         u,v=math.floor(x),math.floor(z)

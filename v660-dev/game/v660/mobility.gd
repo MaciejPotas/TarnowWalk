@@ -731,10 +731,11 @@ func _pedestrian_clearance():
 	var launch := maxf(0.,direction*throttle)*4.5 if not braking else 0.
 	var advance := clampf(1.05+absf(speed)*1.65+launch,1.05,11.5)
 	if mode==SKATE:
-		# People can crowd a rider after an actual collision, especially
-		# next to a railing. Only ask those within a step to make room.
+		# A walker needs time to sidestep an approaching rider. Shorten
+		# the forecast when carving, and avoid moving people behind us.
 		direction=1.
-		advance=.77
+		var look_ahead:=lerpf(.94,.48,absf(steering))
+		advance=clampf(.42+maxf(0.,speed)*look_ahead,.77,4.4)
 	for person in environment.city.people.actors:
 		if not is_instance_valid(person) or not person.is_visible_in_tree() or person.seat_mix>.1:
 			continue
@@ -744,6 +745,7 @@ func _pedestrian_clearance():
 		if absf(local.y)>.75 or absf(local.x)>width+.36:
 			continue
 		var along:float=-local.z*direction
+		if mode==SKATE and along<-.2:continue
 		if along< -size.z*.5-.52 or along>size.z*.5+advance:
 			continue
 		if person.escape_time>.05 and person.escape_goal.is_finite():
@@ -994,9 +996,40 @@ func _walk_step(dt:float):
 func _exit_tree():
 	traffic_priority.release()
 
+# CityLife can reactivate an actor and set its layer during this very
+# frame. Spatial notifications for the reparented collision body would
+# otherwise reach the server after the controller's move. Synchronize only
+# freshly streamed actors before performing any steering or motion queries.
+var _people_last:={}
+var actor_syncs:=0
+func _sync_people():
+	var current:={}
+	for person in environment.city.people.actors:
+		if not is_instance_valid(person) or not person.is_visible_in_tree():continue
+		var point:Vector3=person.global_position
+		var key:int=person.get_instance_id()
+		current[key]=point
+		if _people_last.has(key) and point.distance_squared_to(_people_last[key])<.16:continue
+		for child in person.get_children():
+			if not child is StaticBody3D or (child.collision_layer&2)==0:continue
+			var rid:RID=child.get_rid()
+			var expected:Transform3D=child.global_transform
+			var previous:Transform3D=PhysicsServer3D.body_get_state(rid,PhysicsServer3D.BODY_STATE_TRANSFORM)
+			if previous.origin.distance_squared_to(expected.origin)<.000001:continue
+			child.force_update_transform()
+			var updated:Transform3D=PhysicsServer3D.body_get_state(rid,PhysicsServer3D.BODY_STATE_TRANSFORM)
+			if updated.origin.distance_squared_to(expected.origin)>.000001:
+				PhysicsServer3D.body_set_state(rid,PhysicsServer3D.BODY_STATE_TRANSFORM,expected)
+			actor_syncs+=1
+			if "--trace-crossers" in OS.get_cmdline_user_args():
+				var final:Transform3D=PhysicsServer3D.body_get_state(rid,PhysicsServer3D.BODY_STATE_TRANSFORM)
+				print("ACTOR_SYNC ",Engine.get_physics_frames()," ",person.name," previous ",previous.origin," expected ",expected.origin," actual ",final.origin," rider ",player.global_position)
+	_people_last=current
+
 func _physics_process(dt:float):
 	if not active or get_tree().paused:
 		return
+	_sync_people()
 	traffic_priority.tick(self)
 	if snow != _winter():
 		snow = _winter()
@@ -1017,7 +1050,7 @@ func _physics_process(dt:float):
 			if Engine.get_physics_frames()%3==0:_pedestrian_clearance()
 		else:
 			_skating(dt,throttle_in,brake_in,turn)
-			if grounded and collisions>0 and throttle_in>.5 and absf(speed)<.35 and Engine.get_physics_frames()%6==0:
+			if grounded and (speed>.50 or throttle_in>.5) and Engine.get_physics_frames()%6==0:
 				_pedestrian_clearance()
 		_step(dt)
 		stalled = stalled+dt if throttle_in > .5 and body.velocity.length() < .08 else 0.

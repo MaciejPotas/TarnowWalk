@@ -14,9 +14,6 @@ const PROFILES = [
  [1.86,1.405,4.68,2.86,.340,.931,-1.53,-.42,.62,1.98,.769,.184,"edeae1"],
  [1.96,2.17,4.84,3.04,.351,1.015,-1.93,-1.32,2.23,2.31,.909,.151,"d1d6d7"]
 ]
-# Keep gauge faces, moving needles and helm geometry on shared datums.
-const CLUSTER_RISE = .062
-const HELM_DROP = .025
 const SIDES = [-1.0,1.0]
 const GLASS_TONE=Color(.199,.322,.371)
 const TRIM = Color(.082,.101,.117)
@@ -36,6 +33,8 @@ const BEAM = 4
 const STOP = 5
 const POWDER = 6
 const WINDSCREEN = 7
+const DIAL_INK = 8
+const DIAL_RED = 9
 const DARK_GLASS = Color(.174,.244,.287,.42)
 static var library = {}
 static var materials = {}
@@ -50,6 +49,20 @@ static func wheelbase(index:int)->float:
 static func cockpit(index:int)->Vector3:
  var p=PROFILES[index]
  return Vector3(-p[0]*.226,minf(p[1]-.215,p[5]+.403),p[7]+.361)
+
+# Cluster and column share one datum with their animated meshes. Keep the
+# full 140 km/h sweep above the apparent rim, including in the low coupé.
+static func dash_line(i:int)->float:
+ var belt0=PROFILES[i][5]
+ return belt0+.013+maxf(0.,cockpit(i).y-belt0-.3)*.65
+
+static func column(i:int)->Vector3:
+ var eye=cockpit(i)
+ return Vector3(eye.x,dash_line(i)-.107,eye.z-.385)
+
+static func cluster(i:int,s:float)->Vector3:
+ var eye=cockpit(i)
+ return Vector3(eye.x+s*.082,dash_line(i)+.134,eye.z-.549)
 
 static func _material(kind:int)->Material:
  if materials.has(kind):return materials[kind]
@@ -76,6 +89,14 @@ void fragment() {
  var m=StandardMaterial3D.new()
  m.vertex_color_use_as_albedo=true
  m.vertex_color_is_srgb=true
+ # Keep the dial scale readable in shadow without using brake-light intensity.
+ if kind in [DIAL_INK,DIAL_RED]:
+  m.roughness=.68
+  m.emission_enabled=true
+  m.emission=Color(.86,.95,1.) if kind==DIAL_INK else Color(1.,.07,.03)
+  m.emission_energy_multiplier=.24 if kind==DIAL_INK else .42
+  materials[kind]=m
+  return m
  m.roughness=[.242,.727,.252,.093,.162,.178,.887][kind]
  m.metallic=[.43,.017,.84,.21,.23,.23,0.][kind]
  if kind==PAINT:
@@ -417,8 +438,45 @@ func windshield(end:float,t:float,x:float):
  var p=corner(1.,end,t)
  p.x*=x
  p.z+=end*(1.-x*x)*(.0 if idx==7 and end>0. else (.070 if idx!=4 else .030))*sin(t*PI)
- p.y+=.037*(1.-x*x)
+ if idx==7 and end>0.:
+  # Flush cargo doors follow the rear face down to the bumper. The
+  # lateral shoulder rounds into the wraparound corner lamp recess.
+  var outer=smoothstep(.72,1.,absf(x))
+  p.z=lerpf(l+.004-t*.035,p.z,outer)
+  p.y-=.039*(1.-t)*(1.-outer)
+ else:
+  p.y+=.037*(1.-x*x)
  return p
+
+# Swept elbow with shared ring normals. The turn is tangent to the last
+# pillar segment at the base and to the longitudinal rail at the crown.
+func shoulder_joint(side:float,sign0:float,flange:float):
+ var apex=corner(side,sign0,1.)
+ var lift=(apex-corner(side,sign0,5./6.)).normalized()
+ var rail=-sign0*Vector3.BACK
+ var start=apex-lift*.057
+ var finish=apex+rail*.057
+ var axis=lift.cross(rail).normalized()
+ var prev=[]
+ var old_ns=[]
+ for j in 9:
+  var t=j*.125
+  var q=start.lerp(apex,t).lerp(apex.lerp(finish,t),t)
+  var tangent=lift.lerp(rail,t).normalized()
+  var radial=tangent.cross(axis)
+  var radius0=lerpf(flange,.043,t)
+  var row=[]
+  var ns=[]
+  for k in 16:
+   var a=TAU*k/16.
+   var n=axis*cos(a)+radial*sin(a)
+   row.append(q+n*radius0)
+   ns.append(n)
+  if j:
+   for k in 16:
+    layer(PAINT).quad(prev[k-1],prev[k],row[k],row[k-1],ns[k],paint,[old_ns[k-1],old_ns[k],ns[k],ns[k-1]])
+  prev=row
+  old_ns=ns
 
 func cabin():
  group="shell"
@@ -437,16 +495,23 @@ func cabin():
    layer(WINDSCREEN).quad(a,b,flank(s,u,door_top),flank(s,t,door_end),Vector3.RIGHT*s,DARK_GLASS)
    if idx==7:
     layer(PAINT).quad(flank(s,t,front),flank(s,u,front),c,d,Vector3.RIGHT*s,paint)
-   tube(a,b.lerp(a,.11) if j==5 else b,.041,paint,PAINT,12,false)
-   tube(c.lerp(d,.2) if j==5 else c,d,.061 if idx in [1,3,5,7] else .045,paint,PAINT,12,false)
+   var forward0=(b-a).normalized()
+   var back0=(c-d).normalized()
+   var rear_size=.061 if idx in [1,3,5,7] else .046
+   tube(a-forward0*.008,b+forward0*(-.054 if j==5 else .008),.043,paint,PAINT,16)
+   tube(d-back0*.009,c+back0*(-.054 if j==5 else .009),rear_size,paint,PAINT,16)
+   if j==5:
+    shoulder_joint(s,-1.,.043)
+    shoulder_joint(s,1.,rear_size)
    var post=front+(.188 if idx==0 else (.103 if idx==6 else .0))
    var post0=flank(s,.051 if j==0 else t,post)
    var post1=flank(s,.943 if j==5 else u,post)
-   tube(post0,post1,.039,TRIM,MATTE,12,true)
+   var post_axis=(post1-post0).normalized()
+   tube(post0-post_axis*.009,post1+post_axis*.009,.039,TRIM,MATTE,12,true)
    if idx in [1,3,5]:
     tube(flank(s,t,rear+.19*(1.-t)),flank(s,u,rear+.19*(1.-u)),.023,TRIM,MATTE,6,false)
   tube(corner(s,-1.,0.),corner(s,1.,0.),.042,paint,PAINT)
-  tube(corner(s,-1.,1.),corner(s,1.,1.),.043,paint,PAINT)
+  tube(corner(s,-1.,1.)+Vector3.BACK*.054,corner(s,1.,1.)-Vector3.BACK*.054,.043,paint,PAINT,16)
   tube(corner(s,-1.,.082),corner(s,1.,.082),.012,TRIM,MATTE)
   tube(corner(s,-1.,.064),corner(s,1.,.064),.009,ALLOY,METAL)
   # Triangular opaque sail panels at the rear edge of each window.
@@ -497,8 +562,8 @@ func cabin():
     var d=windshield(end,u,x)
     var opaque=idx==7 and end>0.
     layer(PAINT if opaque else WINDSCREEN).quad(a,b,c,d,Vector3.BACK*end,paint if opaque else DARK_GLASS)
-    if j==0:tube(a,b,.026,TRIM,MATTE,6,false)
-    if j==5:tube(c,d,.023,paint,PAINT,6,false)
+    if j==0 and not opaque:tube(a.lerp(b,-.031),b.lerp(a,-.031),.026,TRIM,MATTE,10)
+    if j==5:tube(c.lerp(d,-.042),d.lerp(c,-.042),.028,paint,PAINT,12)
    var a=windshield(-1.,1.,x)
    var b=windshield(-1.,1.,xx)
    var c=windshield(1.,1.,xx)
@@ -536,13 +601,21 @@ func cabin():
    var o=Vector3.BACK*.003
    tube(windshield(1.,j/6.,0.)+o,windshield(1.,(j+1)/6.,0.)+o,.007,TRIM,MATTE,6,false)
   tube(Vector3(0.,sill+.07,l+.006),Vector3(0.,belt-.063,l+.006),.008,TRIM)
-  tube(Vector3(0.,belt-.063,l+.006),windshield(1.,0.,0.)+Vector3.BACK*.015,.009,TRIM)
+  tube(Vector3(0.,belt-.063,l+.006),windshield(1.,0.,0.)+Vector3.BACK*.003,.007,TRIM)
+  for j in 12:
+   var a=windshield(1.,0.,j/6.-1.)
+   var b=windshield(1.,0.,(j+1)/6.-1.)
+   layer(PAINT).quad(a,b,b-Vector3.UP*.046,a-Vector3.UP*.046,Vector3.BACK,paint)
   for s in SIDES:
    tube(Vector3(.346*s,sill+.059,l+.009),Vector3(.346*s,belt-.061,l+.009),.004,paint.darkened(.41))
   for s in SIDES:
    for yr in [1.223,1.899]:
     box(Vector3(s*crown*.896,yr,2.307-(yr-1.223)*.078),Vector3(.108,.047,.045),ALLOY,METAL,.017)
-  box(Vector3(.119,1.186,2.321),Vector3(.154,.061,.046),TRIM,MATTE,.012)
+  box(Vector3(.119,1.186,l+.021),Vector3(.154,.061,.046),TRIM,MATTE,.012)
+  for s in SIDES:
+   tube(Vector3(.641*s,sill+.062,l+.006),Vector3(.641*s,belt-.063,l+.006),.005,TRIM)
+   tube(Vector3(.641*s,belt-.063,l+.006),Vector3(.641*s,h-.146,l-.031),.005,TRIM)
+   tube(Vector3(.641*s,h-.146,l-.031),Vector3(.0,h-.146,l-.031),.005,TRIM)
   box(Vector3(0.,1.183,-.441),Vector3(1.746,1.684,.072),LEATHER,MATTE,.032)
 
 # Registration glyphs are original 3x5 stamped dies. All codes fictional.
@@ -745,12 +818,20 @@ func faces():
   group="detail"
   box(Vector3(s*w*.652,sill+.129,-l-.037),Vector3(.154,.059,.034),TRIM,MATTE,.016)
   box(Vector3(s*w*.652,sill+.129,-l-.057),Vector3(.107,.027,.019),ALLOY,METAL)
-  var base=flank(s,.162,roof_a-.073)
-  var mirror=base+Vector3(s*.207,.028,.041)
-  tube(base,mirror,.027,TRIM)
-  tube(base,flank(s,.018,roof_a-.099),.039,TRIM)
-  tube(base,corner(s,-1.,.165),.036,TRIM)
-  box(mirror,Vector3(.220,.127,.143),paint,PAINT,.052)
+  # Door sail and folding mount are anchored at the inclined pillar.
+  var joint=corner(s,-1.,.142)
+  var foot=corner(s,-1.,.014)
+  var tail_mount=foot+Vector3.BACK*.273
+  var base=joint+Vector3(s*.018,-.015,.057)
+  var outer=joint+Vector3(s*.009,.0,.118)
+  layer(MATTE).quad(foot,joint,outer,tail_mount,Vector3.RIGHT*s,TRIM)
+  layer(MATTE).quad(foot,joint,outer,tail_mount,Vector3.LEFT*s,LEATHER)
+  tube(outer,tail_mount,.012,TRIM)
+  tube(joint,outer,.012,TRIM)
+  var mirror=base+Vector3(s*.164,.031,.064)
+  tube(base+Vector3.LEFT*s*.018,mirror,.023,TRIM,MATTE,12)
+  box(base,Vector3(.047,.046,.102),TRIM,MATTE,.019)
+  box(mirror,Vector3(.226,.111,.125),paint,PAINT,.035)
   var glass_center=mirror+Vector3.BACK*.075
   var rot=Basis(Vector3.UP,-s*.174)
   box(mirror+Vector3.BACK*.061,Vector3(.199,.109,.037),TRIM,MATTE,.018,rot)
@@ -777,11 +858,11 @@ func faces():
   tube(path+Vector3(-.269,.012,-.015),path+Vector3(.201,.036,-.007),.009,TRIM)
   tube(path+Vector3(.093,.016,-.016),windshield(-1.,.016,s*.17),.009,TRIM)
  group="brake"
- box(Vector3(0.,h-.071,roof_b+.029),Vector3(.42,.025,.031),RED,STOP)
+ box(Vector3(0.,h-.071,l-.022 if idx==7 else roof_b+.029),Vector3(.42,.025,.031),RED,STOP)
 
-func instrument_num(o:Vector3,value:int,scale_m:float):
+func instrument_num(o:Vector3,value:int,scale_m:float,ink:int=METAL):
  var digits=str(value)
- var display=layer(METAL)
+ var display=layer(ink)
  for i in digits.length():
   var bits=DIGITS[int(digits[i])]
   for y in 5:
@@ -795,9 +876,19 @@ func instrument_num(o:Vector3,value:int,scale_m:float):
 func cabin_detail():
  group="interior"
  var eye=cockpit(idx)
- var y=belt+.013+maxf(0.,eye.y-belt-.3)*.65
+ var y=dash_line(idx)
  var z=eye.z-.574
- box(Vector3(0.,y-.142,z-.149),Vector3(w*1.72,.322,.357),TRIM,MATTE,.064)
+ var rise0=[.008,.023,.004,.013,.011,.036,.0,.052][idx]
+ var dash_base=Color("2d2c2d") if idx in [0,4] else (Color("383532") if idx in [2,3] else TRIM)
+ box(Vector3(0.,y-.142,z-.149),Vector3(w*1.72,.322,.357),dash_base,MATTE,.064)
+ # Glovebox fronts, passenger airbag lid, pull and contrast seam.
+ var flap_w=w*(.576 if idx in [0,4] else (.749 if idx in [5,7] else .673))
+ var edge0=Vector3(w*.481,y-.026+rise0,z+.023)
+ box(edge0,Vector3(flap_w,.105,.093),dash_base.lightened(.053),MATTE,.037)
+ box(edge0+Vector3(.0,-.139,.021),Vector3(flap_w,.141,.04),dash_base,MATTE,.018)
+ box(edge0+Vector3(.0,-.103,.046),Vector3(.172,.028,.017),ALLOY,METAL,.007)
+ if idx in [2,3,5,6]:
+  for n in 19:box(edge0+Vector3((n-9)*flap_w*.047,.034,.045),Vector3(.014,.0025,.004),Color("9d8b7b"))
  box(Vector3(0.,y-.015,(z+cowl)*.5-.005),Vector3(w*1.71,.053,z-cowl+.035),TRIM,MATTE,.022)
  box(Vector3(0.,y-.294,z+.077),Vector3(.317,.433,.192),LEATHER,MATTE,.036)
  box(Vector3(0.,y-.447,eye.z),Vector3(.266,.173,.941),TRIM,MATTE,.05)
@@ -811,7 +902,9 @@ func cabin_detail():
  if idx in [0,1,7]:
   box(Vector3(0.,y+.022,z+.034),Vector3(.267,.115,.057),LEATHER,MATTE,.021)
   box(Vector3(0.,y+.024,z+.062),Vector3(.162,.069,.009),GLASS_TONE,PAINT)
-  instrument_num(Vector3(0.,y+.024,z+.068),1061,.006)
+  instrument_num(Vector3(-.017,y+.024,z+.068),106,.006)
+  box(Vector3(.023,y+.012,z+.068),Vector3(.007,.007,.002),CHROME,METAL)
+  instrument_num(Vector3(.041,y+.024,z+.068),1,.006)
   for s in SIDES:
    var knob_pos=Vector3(s*.106,y+.023,z+.062)
    tube(knob_pos,knob_pos+Vector3.BACK*.011,.016,ALLOY,METAL,12)
@@ -828,21 +921,39 @@ func cabin_detail():
    for a in SIDES:tube(Vector3(x+a*.058,belt+.101,seat_z+.023),Vector3(x+a*.058,belt+.177,seat_z+.027),.009,ALLOY,METAL)
   box(Vector3(s*w*.692,y-.014,z+.038),Vector3(.143,.054,.047),VOID)
   for n in 3:box(Vector3(s*w*.692,y-.031+.015*n,z+.064),Vector3(.139,.004,.006),LEATHER)
-  var diag=Vector3(eye.x+s*.082,y+.062+CLUSTER_RISE,z+.025)
+  var diag=cluster(idx,s)
   tube(diag,diag+Vector3.BACK*.041,.076,VOID,MATTE,24)
   ring(diag+Vector3.BACK*.043,Vector3.BACK,.063,.003,ALLOY,METAL,20)
   for mark in 29:
    var theta=PI*(1.249-mark*1.492/28.)
    var v=Vector3(cos(theta),sin(theta),0.)
    var pos=diag+Vector3.BACK*.045
-   tube(pos+v*.061,pos+v*(.049 if mark%4==0 else .056),.0014,CHROME if mark<25 else RED,METAL,5)
+   tube(pos+v*.061,pos+v*(.049 if mark%4==0 else .056),.00164,CHROME if mark<25 else RED,DIAL_INK if mark<25 else DIAL_RED,5)
    if mark%4==0:
-    instrument_num(pos+v*.039,int(mark*(5. if s<0. else .25)),.00166)
+    instrument_num(pos+v*.039,int(mark*(5. if s<0. else .25)),.00225,DIAL_INK)
   group="speed" if s<0. else "rpm"
-  tube(Vector3.ZERO,Vector3(.058,0.,0.),.002,RED,STOP,7)
+  tube(Vector3.ZERO,Vector3(.058,0.,0.),.00271,RED,STOP,9)
   group="interior"
   tube(diag+Vector3.BACK*.048,diag+Vector3.BACK*.054,.008,ALLOY,METAL)
- box(Vector3(eye.x,y+.043+CLUSTER_RISE*.5,z-.025),Vector3(.371,.182+CLUSTER_RISE,.183),TRIM,MATTE,.063)
+ var center=cluster(idx,.0)
+ box(center+Vector3(.0,-.078,-.059),Vector3(.317,.144,.171),TRIM,MATTE,.023)
+ if idx==4:
+  for side0 in SIDES:
+   var bezel=cluster(idx,side0)
+   tube(bezel-Vector3.BACK*.104,bezel+Vector3.BACK*.016,.083,Color("463425"),MATTE,32)
+   ring(bezel+Vector3.BACK*.019,Vector3.BACK,.081,.005,ALLOY,METAL,32)
+ elif idx in [0,1,6]:
+  box(center+Vector3(0.,-.01,-.05),Vector3(.362,.181,.159),TRIM,MATTE,.052)
+  for n in 18:
+   var a=PI*n/18.
+   var b=PI*(n+1)/18.
+   var hood=center+Vector3(0.,0.,.019)
+   tube(hood+Vector3(.179*cos(a),.084*sin(a),.0),hood+Vector3(.179*cos(b),.084*sin(b),.0),.009,paint if idx==0 else LEATHER,MATTE,10)
+ else:
+  box(center+Vector3(0.,-.011,-.051),Vector3(.373,.185,.153),TRIM,MATTE,.033)
+  box(center+Vector3(0.,.083,-.050),Vector3(.36,.019,.157),LEATHER,MATTE,.009)
+  for s in SIDES:
+   box(center+Vector3(s*.183,.007,.014),Vector3(.005,.103,.015),ALLOY,METAL,.002)
  if idx in [2,3,5,6]:
   box(Vector3(0.,y+.061,z+.022),Vector3(.248,.154,.052),VOID,MATTE,.018)
   box(Vector3(0.,y+.063,z+.049),Vector3(.222,.122,.009),Color(.071,.169,.207),PAINT)
@@ -871,7 +982,7 @@ func cabin_detail():
   box(Vector3((j-2)*.051,y-.301,z+.188),Vector3(.042,.027,.016),TRIM,MATTE,.005)
   box(Vector3((j-2)*.051,y-.301,z+.197),Vector3(.011,.005,.003),AMBER,METAL)
  box(Vector3(0.,y-.214,z+.184),Vector3(.046,.037,.023),RED,PAINT,.006)
- var wheel=Vector3(eye.x,y-.049-HELM_DROP,eye.z-.385)
+ var wheel=column(idx)
  tube(wheel,Vector3(eye.x,y-.092,z),.049,TRIM)
  var pivot=Vector3(0.,.345,.938).normalized()
  group="steering"
@@ -1100,13 +1211,11 @@ static func _build(i:int)->Node3D:
    var extra=_add(shell_node,part,meshes[part],{"detail":27.,"interior":19.,"steering":12.}.get(part,58.))
    if part in ["beam","brake","tail"]:extra.hide()
    if part=="steering":
-    var eye=cockpit(i)
-    extra.position=Vector3(eye.x,PROFILES[i][5]-.036-HELM_DROP+maxf(0.,eye.y-PROFILES[i][5]-.3)*.65,eye.z-.385)
+    extra.position=column(i)
     extra.rotation.x=-.352
-  var sight=cockpit(i)
   for needle in ["speed","rpm"]:
    var dial=_add(shell_node,needle,meshes[needle],5.)
-   dial.position=Vector3(sight.x+(-.082 if needle=="speed" else .082),PROFILES[i][5]+.075+CLUSTER_RISE+maxf(0.,sight.y-PROFILES[i][5]-.3)*.65,sight.z-.501)
+   dial.position=cluster(i,-1. if needle=="speed" else 1.)+Vector3.BACK*.048
    dial.rotation.z=PI*1.249
   for j in 2:
    var lamp=SpotLight3D.new()

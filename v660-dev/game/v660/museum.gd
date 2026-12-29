@@ -15,6 +15,7 @@ func courtyard(district):
  d=district
  rng.seed=202122
  for index in REAR.size():
+  if HAS_ANNEX and index==0:continue
   var row=REAR[index]
   var a=Vector3(row[1],0.,row[2])
   var b=Vector3(row[3],0.,row[4])
@@ -104,6 +105,10 @@ func courtyard(district):
  square()
  garden_strip()
  kapitulna_eaves()
+ if HAS_ANNEX:
+  annex_9()
+  clay_k11()
+  cap_katedralny()
  var parts=m.bake()
  for group in parts:
   var item=MeshInstance3D.new()
@@ -378,3 +383,249 @@ func garden_strip():
    if i==0:
     m.tube(b,b+Vector3.UP*.061,.01,stalk.lightened(.214),1,4)
 
+
+# D7CD survey, ID-1263-289CB8DD-D7CD-049C-E053-CC2BA8C00B14.
+# Height offset ties the six remaining roof planes to the roof of Rynek 20.
+# OSM 213811898 confirms the courtyard wing at Kapitulna 9.
+const HAS_ANNEX=true
+const COURT_D7CD=[[236.685, -170.918, 17.9278], [237.645, -167.408, 18.0078], [243.895, -144.558, 18.4078], [247.865, -130.028, 19.5078], [240.245, -127.538, 19.4678], [235.815, -141.648, 18.3278], [232.915, -150.858, 17.9478], [237.685, -152.478, 18.2678], [232.445, -166.638, 18.0378], [232.315, -167.258, 18.0978], [231.675, -170.108, 17.6778]]
+const PITCH_D7CD=[[[237.215, -152.318, 17.9178], [233.145, -150.938, 18.1178], [238.205, -148.208, 21.0278], [240.055, -150.918, 19.4678]], [[236.685, -170.918, 17.9278], [231.675, -170.108, 17.6778], [231.875, -169.208, 18.2478], [234.735, -167.438, 19.6978], [236.695, -170.868, 17.9578]], [[232.445, -166.638, 18.0378], [237.685, -152.478, 18.2678], [237.215, -152.318, 17.9178], [240.055, -150.918, 19.4678], [234.735, -167.438, 19.6978], [231.875, -169.208, 18.2478], [232.315, -167.258, 18.0978]], [[233.145, -150.938, 18.1178], [232.915, -150.858, 17.9478], [235.655, -142.148, 18.1978], [238.565, -146.918, 21.0378], [238.205, -148.208, 21.0278]], [[243.845, -144.728, 18.3778], [237.645, -167.408, 18.0078], [236.695, -170.868, 17.9578], [234.735, -167.438, 19.6978], [240.055, -150.918, 19.4678], [238.205, -148.208, 21.0278], [238.565, -146.918, 21.0378]], [[243.875, -144.638, 18.3378], [243.845, -144.728, 18.3778], [238.565, -146.918, 21.0378], [235.655, -142.148, 18.1978], [235.695, -142.038, 18.0978]]]
+
+func annex_9():
+ var pier=StaticBody3D.new()
+ pier.name="Kapitulna_9_D7CD"
+ d.add_child(pier)
+ var faces=PackedVector3Array()
+ var limestone=Color("dfd0b4")
+ var gutter=Color("62645e")
+ var openings={0:2,6:3,7:2,8:5,10:1}
+ m.group="Kapitulna_9"
+ # The two main-market walls and arcade are still on Rynek/Market walls.
+ # The registered setback of wall 4 is inside the main block, well behind
+ # the arcade. Close the inner partition without crossing the passage.
+ for i in [0,1,2,4,6,7,8,9,10]:
+  var left=COURT_D7CD[i]
+  var right=COURT_D7CD[i-1]
+  var a=Vector3(left[0],left[2],left[1])
+  var b=Vector3(right[0],right[2],right[1])
+  var axis=Vector3(b.x-a.x,0.,b.z-a.z)
+  var g=minf(d.height(a.x,a.z),d.height(b.x,b.z))
+  var low=g-1.42
+  var p=Vector3(a.x,low,a.z)
+  var q=Vector3(b.x,low,b.z)
+  L=axis.length()
+  f=Transform3D(Basis(Vector3.UP,atan2(-axis.z,axis.x)),Vector3(a.x,g,a.z))
+  var inward=-f.basis.z*.072 if i in [1,2] else Vector3.ZERO
+  faces.append_array(PackedVector3Array([p+inward,q+inward,b+inward,p+inward,b+inward,a+inward]))
+  if i in [1,2]:
+   # D72C covers the adjacent face on the common line.
+   m.layer(1).quad(p+inward,q+inward,b+inward,a+inward,-f.basis.z,limestone)
+   continue
+  m.layer(1).quad(p,q,b,a,f.basis.z,limestone)
+  if i==4:continue
+  var top=minf(a.y,b.y)-g
+  # The hip falls steeply into the small north-east valley.
+  # Wall caps overlap the metal drip under the measured vertices.
+  m.tube(a,b,.082,gutter,2,12)
+  m.tube(a-Vector3.UP*.09,b-Vector3.UP*.09,.102,ROCK,1,10)
+  box(L*.5,top-.662,-.073,L,1.219,.142,limestone)
+  step_band(L*.5,top-.425,.078,L+.026,LIME)
+  box(L*.5,-.295,.062,L,1.619,.141,Color("998878"))
+  box(L*.5,.549,.081,L,.093,.198,ROCK)
+  for level in [1,2]:
+   step_band(L*.5,(top-.56)*level/3.,.067,L,LIME)
+  if not openings.has(i):continue
+  var pace=L/openings[i]
+  for j in openings[i]:
+   var x=pace*(j+.5)
+   var point=pt(x,0.,.48)
+   var grade0=preload("res://v660/promenade.gd").floor_sample(d,point)-g
+   var w=.694 if i==10 else minf(pace*.438,1.19)
+   for level in 3:
+    if i==10 and level==0:continue
+    var hh=(top-.569)/3.
+    var y=hh*(level+.532)
+    if level==0 and ((i==0 and j==1) or (i==8 and j==2)):
+     door(x,grade0+.015,.194,1.383,minf(2.38,hh-.236),DARK_OAK,true)
+     box(x,grade0+.031,.199,1.621,.101,.485,ROCK)
+     if i==0:signboard(x-.911,grade0+1.929,.264,.337,"9",.164,BLUE,IVORY)
+     else:iron_lamp(x+.969,grade0+2.464,.669)
+     continue
+    var sh=1.637 if level==1 else 1.423
+    sash(x,y,w,sh,DARK_OAK if i==0 else WOOD,2,false,.153)
+    box(x,y-sh*.5-.087,.177,w+.316,.102,.318,ROCK)
+    box(x,y+sh*.5+.116,.156,w+.317,.103,.247,LIME)
+    if level==1:
+     arc(x,y+sh*.5+.151,.197,w*.639,.19,.075,LIME)
+    elif level==0:
+     for t in 5:box(x+(t-2)*w*.197,y,.33,.02,sh+.071,.032,IRON,2)
+     box(x,y-.371,.329,w+.173,.023,.052,IRON,2)
+  var u0=.177 if i!=6 else L-.177
+  beam(Vector3(u0,.311,.183),Vector3(u0,top-.13,.183),.067,gutter,2,12)
+  beam(Vector3(u0,.317,.183),Vector3(u0,.209,.312),.07,IRON,2,10)
+  for j in 4:box(u0,.694+j*2.235,.186,.166,.057,.165,IRON,2)
+ var hit=CollisionShape3D.new()
+ hit.shape=ConcavePolygonShape3D.new()
+ hit.shape.set_faces(faces)
+ hit.shape.backface_collision=true
+ pier.add_child(hit)
+ var pitch=SurfaceTool.new()
+ pitch.begin(Mesh.PRIMITIVE_TRIANGLES)
+ var count=0
+ for outline in PITCH_D7CD:
+  var polygon=PackedVector2Array()
+  for v in outline:polygon.append(Vector2(v[0],v[1]))
+  var indices=Geometry2D.triangulate_polygon(polygon)
+  if indices.is_empty():continue
+  count+=1
+  for k in indices:
+   var p=outline[k]
+   pitch.add_vertex(Vector3(p[0],p[2],p[1]))
+ var roof=MeshInstance3D.new()
+ roof.name="Pitch"
+ pitch.generate_normals()
+ roof.mesh=pitch.commit()
+ roof.mesh.surface_set_material(0,d.roof_material("825844"))
+ pier.add_child(roof)
+ m.tube(Vector3(234.735,19.698,-167.438),Vector3(240.055,19.468,-150.918),.102,gutter,2,9)
+ m.tube(Vector3(238.205,21.028,-148.208),Vector3(238.565,21.038,-146.918),.101,gutter,2,9)
+ print("TW_ANNEX_D7CD planes=",count," walls=",int(faces.size()/6))
+
+# D72C tiles are a subset of a batched survey mesh. Preserve its exact
+# normals and vertices and split just the matching roof triangles by index.
+const K11_SURVEY=[Vector3(236.685,19.77,-170.918),Vector3(236.695,19.81,-170.878),Vector3(237.645,19.89,-167.408),Vector3(240.715,19.38,-156.198),Vector3(240.715,20.15,-156.198),Vector3(240.985,19.26,-156.248),Vector3(240.985,20.42,-156.248),Vector3(241.855,19.2,-153.498),Vector3(242.965,19.23,-149.038),Vector3(243.165,24.49,-165.138),Vector3(243.165,26.25,-165.138),Vector3(243.375,19.38,-146.458),Vector3(243.895,20.23,-144.558),Vector3(243.975,17.94,-156.838),Vector3(243.975,20.27,-156.838),Vector3(244.285,24.73,-161.728),Vector3(244.505,24.11,-161.088),Vector3(244.505,24.43,-161.088),Vector3(244.735,18.17,-151.868),Vector3(244.915,26.18,-165.388),Vector3(245.205,19.74,-172.388),Vector3(245.415,17.98,-157.128),Vector3(245.415,20.2,-157.128),Vector3(245.655,24.43,-161.368),Vector3(245.895,24.0,-160.388),Vector3(246.015,19.19,-154.548),Vector3(246.235,18.06,-147.208),Vector3(246.235,19.44,-147.208),Vector3(246.535,18.16,-152.308),Vector3(246.605,24.34,-167.658),Vector3(247.045,19.18,-150.088),Vector3(247.165,26.14,-165.798),Vector3(247.625,18.04,-147.578),Vector3(247.625,19.45,-147.578),Vector3(248.105,20.32,-145.508),Vector3(248.295,24.45,-162.008),Vector3(248.525,24.01,-161.018)]
+func is_k11_vertex(v:Vector3):
+ if v.x<236.65 or v.x>248.55 or v.z< -172.41 or v.z> -144.52 or v.y<17.91:return false
+ for p in K11_SURVEY:
+  if v.distance_squared_to(p)<.000245:return true
+ return false
+
+func clay_k11():
+ var source=d.get_parent().get_node("City/Survey backdrop 3 2")
+ var rebuilt=ArrayMesh.new()
+ var count=0
+ var plates=SurfaceTool.new()
+ plates.begin(Mesh.PRIMITIVE_TRIANGLES)
+ for i in source.mesh.get_surface_count():
+  var row=source.mesh.surface_get_arrays(i)
+  var xyz=row[Mesh.ARRAY_VERTEX]
+  var order=row[Mesh.ARRAY_INDEX]
+  if order==null or order.is_empty():order=PackedInt32Array(range(xyz.size()))
+  var keep=PackedInt32Array()
+  for k in range(0,order.size(),3):
+   var a=source.global_transform*xyz[order[k]]
+   var take=false
+   if is_k11_vertex(a):
+    var b=source.global_transform*xyz[order[k+1]]
+    var c=source.global_transform*xyz[order[k+2]]
+    var n=(b-a).cross(c-a)
+    if absf(n.normalized().y)>.7 and is_k11_vertex(b) and is_k11_vertex(c):
+     take=true
+     count+=1
+     plates.add_vertex(a)
+     plates.add_vertex(b)
+     plates.add_vertex(c)
+   if not take:
+    keep.append(order[k])
+    keep.append(order[k+1])
+    keep.append(order[k+2])
+  if keep.is_empty():continue
+  if keep.size()<order.size():row[Mesh.ARRAY_INDEX]=keep
+  rebuilt.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,row)
+  var j=rebuilt.get_surface_count()-1
+  rebuilt.surface_set_material(j,source.mesh.surface_get_material(i))
+  rebuilt.surface_set_name(j,source.mesh.surface_get_name(i))
+ if count==36:
+  plates.generate_normals()
+  source.mesh=rebuilt
+  var pitch=MeshInstance3D.new()
+  pitch.name="Kapitulna_11_Clay"
+  pitch.mesh=plates.commit()
+  pitch.mesh.surface_set_material(0,d.roof_material("865143"))
+  d.add_child(pitch)
+ print("TW_K11 clay ",count,"/36")
+ m.group="Kapitulna_11"
+ # Ridges, folded metal valleys and vents follow the existing mesh.
+ for edge in [[244.915,26.187,-165.388,247.165,26.157,-165.798],[244.915,26.187,-165.388,244.285,24.761,-161.728],[240.715,20.177,-156.198,240.985,20.461,-156.248],[241.855,19.233,-153.498,246.015,19.226,-154.548],[242.975,19.261,-149.038,247.045,19.211,-150.088]]:
+  m.tube(Vector3(edge[0],edge[1],edge[2]),Vector3(edge[3],edge[4],edge[5]),.084,Color("824535"),1,9)
+ for row in [[242.96,26.09,-165.54],[245.29,20.98,-149.77],[253.08,23.551,-153.41],[237.917,20.906,-155.23]]:
+  var c=Vector3(row[0],row[1],row[2])
+  d.box(c-Vector3.UP*1.736,Vector3(.581,3.519,.737),d.plaster,.193,BRICK)
+  d.box(c,Vector3(.722,.106,.875),d.metal,.193)
+  for s in S:
+   d.box(c+Vector3(.276*s,-.211,-.054*s),Vector3(.064,.168,.346),d.metal,.193)
+  for i in 8:
+   d.box(c-Vector3.UP*(.418+i*.098),Vector3(.598,.016,.762),d.plaster,.193,Color("a78870"))
+ # Narrow inner court of No.19. These faces are concave and have no
+ # public passage. Keep the through access and daylight at both ends.
+ court_bays(250.465,-159.618,253.415,-147.098,8.48,20.401,5,4,true,"D7CC")
+ court_bays(251.023,-146.166,248.114,-145.506,8.48,20.362,1,4,false,"D7CC")
+ court_bays(253.501,-145.345,251.356,-144.866,8.48,20.311,1,4,false,"D7CC")
+ court_bays(248.295,-162.008,250.105,-162.438,8.48,22.214,1,4,false,"D7CC")
+
+func court_bays(ax,az,bx,bz,bottom,top,n,levels,entry,code):
+ m.group=code+"_Courtyard"
+ var start=Vector3(ax,bottom,az)
+ var dir=Vector3(bx-ax,.0,bz-az)
+ f=Transform3D(Basis(Vector3.UP,atan2(-dir.z,dir.x)),start)
+ L=dir.length()
+ var pitch=L/n
+ var rise=(top-bottom)/levels
+ var window_w=minf(pitch*.456,1.173)
+ var window_h=rise*.508
+ step_band(L*.5,top-bottom-.184,.113,L,LIME)
+ box(L*.5,.087,.089,L,.375,.235,ROCK)
+ for j in levels:
+  if j:box(L*.5,j*rise,.093,L,.085,.207,Color("c5b197"))
+  for k in n:
+   var y=(j+.555)*rise
+   var x=(k+.5)*pitch
+   if j==0 and k==0 and entry:
+    door(x,.036,.101,1.284,2.371,DARK_OAK,true)
+    box(x,.043,.178,1.512,.141,.49,ROCK)
+    continue
+   sash(x,y,window_w,window_h,DARK_OAK if code=="D7CC" else WOOD,2,false,.119)
+   box(x,y-window_h*.5-.076,.177,window_w+.218,.104,.334,ROCK)
+   box(x,y+window_h*.5+.077,.156,window_w+.337,.087,.217,LIME)
+ if n>=3:
+  beam(Vector3(.123,.042,.163),Vector3(.123,top-bottom,.163),.058,SLATE,2,9)
+  for j in levels:box(.123,.373+j*rise,.17,.161,.044,.143,IRON,2)
+
+func cap_katedralny():
+ # D7C9 survey, tied at the existing A483 vertex (188.855,23.12,-131.838).
+ # The high western gable is already in A483. Preserve that strip.
+ var pitch=SurfaceTool.new()
+ pitch.begin(Mesh.PRIMITIVE_TRIANGLES)
+ for row in [[[200.265,12.72,-130.998],[199.835,12.61,-132.308],[201.455,12.6,-132.818],[201.105,12.51,-133.958],[200.675,12.51,-133.888],[200.335,12.51,-133.828],[193.935,12.48,-132.708],[191.885,12.47,-132.358],[191.515,12.81,-127.898]],[[190.245,22.51,-126.378],[200.775,22.63,-129.408],[200.265,21.96,-130.998],[191.515,22.08,-127.898]]]:
+  var polygon=PackedVector2Array()
+  for p in row:polygon.append(Vector2(p[0],p[2]))
+  for k in Geometry2D.triangulate_polygon(polygon):
+   pitch.add_vertex(Vector3(row[k][0],row[k][1],row[k][2]))
+ # The west gable meets the sloping high return 2.606 m behind
+ # the eave. Fill the wedge above the low porch, with 22 mm cover
+ # onto A483 and a folded apron against the adjacent vertical face.
+ var west=Vector3(191.256,22.228,-132.263)
+ var east=Vector3(191.904,22.095,-132.359)
+ var corner=Vector3(191.663,22.228,-129.514)
+ var toe=Vector3(191.675,22.022,-129.519)
+ var lip=Vector3(191.904,21.995,-132.359)
+ var heel=Vector3(191.256,22.166,-132.263)
+ for vertex in [west,east,corner,east,lip,corner,corner,lip,toe,west,heel,east,east,heel,lip,corner,toe,west,west,toe,heel]:
+  pitch.add_vertex(vertex)
+ var roof=MeshInstance3D.new()
+ roof.name="Katedralny_1_Return"
+ pitch.generate_normals()
+ roof.mesh=pitch.commit()
+ roof.mesh.surface_set_material(0,d.roof_material("84483b"))
+ d.add_child(roof)
+ m.group="Katedralny_1_Yard"
+ for edge in [[200.265,21.96,-130.998,191.515,22.08,-127.898],[191.515,22.08,-127.898,191.885,22.03,-132.358],[201.105,12.51,-133.958,201.455,12.60,-132.818],[191.885,22.03,-132.358,191.275,22.25,-132.258]]:
+  var p=Vector3(edge[0],edge[1],edge[2])
+  var q=Vector3(edge[3],edge[4],edge[5])
+  var down=-Vector3.UP*15.
+  var normal=Vector3.UP.cross(q-p).normalized()
+  m.layer(1).quad(p,q,q+down,p+down,normal,Color("d9c6a9"))
+  m.layer(1).quad(p,q,q+down,p+down,-normal,Color("d9c6a9"))
+  m.tube(p,q,.076,SLATE,2,10)
+ court_bays(200.265,-130.998,191.515,-127.898,12.92,21.956,4,3,false,"D7C9")
+ court_bays(191.515,-127.898,191.885,-132.358,12.92,22.03,2,3,false,"D7C9")

@@ -1,0 +1,17 @@
+{
+  "pck": "557f6dd77ce946ffd59cd6f572e7d46ff29211822d88c5e9d8b10fdff23d212f",
+  "batch": "sectorRest01AT",
+  "reviews": {
+    "architecture": "a8d7d9545f128f7ec6e7072b75c0be5492a99b6e7b2e89ce15a81c7b903c9d52",
+    "visual": "d41dd508ca418172affb4e5a609ecaf0c5e932fd3bd7c7e1c0dd73b993df6a64",
+    "technical": "bbb76d3b79ff6590ad266e937c6920e109e19a9a589cc60ab2ea93cb708c9bb8"
+  },
+  "buildings": [
+    {
+      "id": "D88A",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Katedralna 2. Dwa zdjęcia miejskie i pięć kadrów AT potwierdzają ustawienie dwóch szerokich balkonów na trzech środkowych osiach od placu oraz osobny krótki balkon i łuki nad witrynami na długiej elewacji. Zgodne boniowanie, pas cokołu i układ parteru. 11 bezpośrednich trafień oraz osobny pomiar 18 punktów przy podejściach."
+    }
+  ]
+}

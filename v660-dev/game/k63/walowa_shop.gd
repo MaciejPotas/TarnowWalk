@@ -138,41 +138,62 @@ func bay(row,index):
   tile(-side,(7.08+spring)*.5,.034,7.08-spring,-.01,face+.016,.006,tint)
 
 # The old atlas crop included the street lamp in front of the wordmark.
-# Rasterise clean strokes at startup and mip-filter the whole enamel plate.
-const BANK_ART="""<svg width="244" height="62" viewBox="0 0 244 62" xmlns="http://www.w3.org/2000/svg">
-<rect width="244" height="62" fill="#aa1122"/>
-<rect x="2" y="2" width="240" height="58" fill="#c81526"/>
-<rect x="11" y="11" width="40" height="40" rx="8" fill="#fff3dc"/>
-<path fill="none" stroke="#bc1023" stroke-width="5.6" d="M37 39 A12 12 0 1 1 42 27 L24 34"/>
-<g fill="none" stroke="#fff9ee" stroke-width="4.10" stroke-linecap="round" stroke-linejoin="round">
-<path d="M64 34 H80 C80 20 62 20 62 34 C62 43 70 47 78 42"/>
-<path d="M86 25 V36 Q86 44 93 44 Q102 44 102 35 V25 M102 35 V44"/>
-<path d="M109 25 V44 M109 34 Q110 24 120 25"/>
-<ellipse cx="132.5" cy="34.5" rx="9" ry="10"/>
-<path d="M148 16 V44 M148 34 C148 21 165 20 165 34 C165 48 148 47 148 34"/>
-<path d="M187 32 C187 21 171 23 171 34 C171 48 187 47 187 35 M187 25 V44"/>
-<path d="M194 44 V25 M194 33 C194 23 210 21 210 32 V44"/>
-<path d="M217 16 V44 M217 36 L231 25 M223 32 L232 44"/>
-</g></svg>"""
+# July 2024 elevation. The pharmacy is in the fourth bay below the
+# balcony. The narrower door up the stone steps is a separate entrance.
+const PHARMACY=11.7855
+const DIRECTORY=14.265
+func dispensary():
+ var d=front(PHARMACY)
+ tile(-PHARMACY,6.375,2.52,.715,d-.012,d+.184,.022,Color(.81,.758,.68))
+ for s in [-1.,1.]:
+  tile(-PHARMACY+s*1.262,6.375,.092,.744,d-.022,d+.24,.009,TRIM)
+  tile(-PHARMACY+s*1.26,6.638,.138,.093,d-.02,d+.251,.013,TRIM)
+ var panel=front(DIRECTORY)
+ tile(-DIRECTORY,4.031,1.005,2.354,panel-.022,panel+.158,.012,IRON)
+ tile(-DIRECTORY,4.031,.941,2.293,panel+.132,panel+.194,.009,Color(.78,.032,.093))
+ for y in [4.23,3.55,3.149]:
+  tile(-DIRECTORY,y,.714,.016,panel+.189,panel+.199,.002,TRIM)
+ # Sign projecting out from the pier. Both sides can be read from the pavement.
+ var x=-14.82
+ var z=front(-x)
+ tile(x,5.963,.155,.532,z-.033,z+.083,.012,IRON)
+ for h in [5.81,6.068]:
+  tile(x,h,.059,.044,z+.065,z+.618,.005,IRON)
+ tile(x,5.934,.131,.706,z+.676,z+.919,.014,TEAL)
+ tile(x,5.934,.133,.237,z+.444,z+1.151,.011,TEAL)
+ for s in [-1.,1.]:
+  var green=Color(.071,.82,.328)
+  tile(x+s*.071,5.934,.017,.644,z+.702,z+.892,.006,green)
+  tile(x+s*.072,5.934,.018,.193,z+.475,z+1.119,.005,green)
+ # The two shallow display frames flank the rainwater pipe on the left.
+ for row in [[9.55,.411],[10.326,.596]]:
+  var face=front(row[0])
+  tile(-row[0],4.024,row[1],2.322,face-.026,face+.159,.009,TEAL)
+  tile(-row[0],4.024,row[1]-.045,2.264,face+.153,face+.174,.007,PALE)
+  for y in [4.97,4.192,3.216]:
+   tile(-row[0],y,row[1]-.05,.129,face+.165,face+.192,.005,Color(.146,.285,.476))
 
-func bank_plate(mesh:ArrayMesh):
- var art=Image.new()
- if art.load_svg_from_string(BANK_ART,3.)!=OK:
-  push_error("Could not rasterise the bank plate")
-  return
- art.generate_mipmaps()
- var texture=ImageTexture.create_from_image(art)
- var enamel=StandardMaterial3D.new()
- enamel.albedo_texture=texture
- enamel.texture_filter=BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
- enamel.emission_enabled=true
- enamel.emission_texture=texture
- enamel.emission=Color.WHITE
- enamel.emission_energy_multiplier=.24
- enamel.roughness=.45
- begin(enamel)
- signboard(AXIS,6.273,2.24,.57,Vector4(0,0,2048,460))
- batch.commit(mesh)
+func pharmacy_words():
+ var font=ThemeDB.fallback_font
+ var positions=[]
+ for row in [["ZIKO APTEKA",PHARMACY,6.368,2.213,.21,Color(.759,.016,.063)],
+             ["ZIKO",DIRECTORY,4.873,.738,.211,Color.WHITE],
+             ["APTEKA",DIRECTORY,4.554,.772,.21,Color.WHITE]]:
+  var word=Label3D.new()
+  word.text=row[0]
+  word.font=font
+  word.font_size=96
+  word.outline_size=4
+  word.outline_modulate=row[5]
+  word.modulate=row[5]
+  word.pixel_size=row[3]/font.get_string_size(row[0],HORIZONTAL_ALIGNMENT_LEFT,-1.,96).x
+  word.double_sided=false
+  word.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+  word.transform=Transform3D(Basis(-HOTEL.basis.x,Vector3.UP,HOTEL.basis.z),
+    HOTEL*Vector3(-row[1],row[2],front(row[1])+row[4]))
+  detail.add_child(word)
+  positions.append(snappedf(-(HOTEL.affine_inverse()*word.position).x,.001))
+ print("TW660 Hotel D72B ",JSON.stringify(positions))
 
 func signboard(x,y,w,h,src):
  var d=front(x)+.194
@@ -310,14 +331,8 @@ func setup(world,room=null):
  hotel_threshold()
  return_wall()
  upper_windows()
- var signs=[[19.62,6.31,2.249,.664,Vector4(1632,54,1861,135)],
-            [17.783,5.787,1.189,.859,Vector4(1413,118,1516,194)],
-            [11.788,6.443,1.525,.683,Vector4(915,26,1041,92)]]
- var rail_z=front(AXIS)
- tile(-AXIS,6.273,2.315,.648,rail_z-.021,rail_z+.18,.013,Color(.139,.061,.055))
- tile(-AXIS,6.598,2.354,.029,rail_z-.012,rail_z+.222,.006,IRON)
- for dx in [-.82,.82]:
-  tile(-AXIS+dx,6.64,.071,.232,rail_z-.053,rail_z+.11,.008,IRON)
+ dispensary()
+ var signs=[[19.62,6.31,2.249,.664,Vector4(1632,54,1861,135)]]
  for row in signs:
   tile(-row[0],row[1],row[2]+.075,row[3]+.075,front(row[0]),front(row[0])+.19,.023,TEAL)
  batch.commit(mesh)
@@ -335,7 +350,6 @@ func setup(world,room=null):
  begin(relief)
  carved_panels()
  batch.commit(mesh)
- bank_plate(mesh)
  batch=null
  detail=MeshInstance3D.new()
  detail.name="TW_Walowa_Shops"
@@ -343,6 +357,7 @@ func setup(world,room=null):
  detail.hide()
  world.get_node("K63").add_child(detail)
  build_steps(detail)
+ pharmacy_words()
 
 func enable(active:bool):
  if not detail:return

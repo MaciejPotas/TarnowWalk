@@ -1,0 +1,23 @@
+{
+  "pck": "557f6dd77ce946ffd59cd6f572e7d46ff29211822d88c5e9d8b10fdff23d212f",
+  "batch": "sectorRest08AT",
+  "reviews": {
+    "architecture": "346101392c89f8edf95d503d8f7ef335ee872e9ba90c7f739ef98bf0da9db108",
+    "visual": "7c4575da05cdf00a1d1cb8d8c0e75d6a36be544443f2352a6eacefa9f4e3737b",
+    "technical": "f54140ec0e41a149bb2a6ca67032ee56a9c04e4d4b1eac69f19f414c8a220021"
+  },
+  "buildings": [
+    {
+      "id": "osm-221182618",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Drugi wpis Krakowskiej 16. Osobna próba obrysu OSM i ujęcia boczne pokazują oba wygięte balkony pod szczytami, szeroką witrynę i ciemną bramę z nadświetlem. Fizycznie to ten sam obiekt co 128D."
+    },
+    {
+      "id": "D772",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Katedralna 3. W zdjęciu placu i w pięciu kadrach AT zgodne są żółta elewacja o sześciu osiach, dwie kondygnacje z rombami między oknami, kraty oraz obniżenie sąsiedniej zabudowy po prawej. Wszystkie próbki trafiają w bryłę. Dalsza korekta proporcji lewego otworu wymaga zdjęcia bez samochodów."
+    }
+  ]
+}
