@@ -18,6 +18,28 @@ func follow(actor:Node3D,p:Vector3,q:Vector3,fov:float,id:String):
  rig.make_current()
  await qa.shot("fleet/"+id)
 
+# Follow the model's slope, but not the rim's spin. Axle1 is the
+# right front wheel visible from +X. Keep the same camera for both shots.
+const WHEEL_FOV = 54.0
+
+static func wheel_eye(axle:Node3D) -> Vector3:
+ return axle.position+Vector3(1.09,.12,.125)
+
+static func wheel_fits(camera:Camera3D, rim:MeshInstance3D) -> bool:
+ # A 5% inset on each edge corresponds to +/-0.9 in normalized coordinates.
+ var projection=camera.get_camera_projection()
+ var points=rim.mesh.get_faces()
+ if points.is_empty():return false
+ var world=rim.global_transform
+ var view=camera.get_camera_transform().affine_inverse()*world
+ for vertex in points:
+  var point=view*vertex
+  if -point.z<=camera.near or -point.z>=camera.far:return false
+  var clip=projection*Vector4(point.x,point.y,point.z,1.)
+  if not clip.is_finite() or maxf(absf(clip.x),absf(clip.y))>.9*clip.w:
+   return false
+ return true
+
 func climate(season):
  var a=qa.hub.a
  var v=a.city.settings.values
@@ -91,7 +113,7 @@ func run(controller):
   await qa.tick(3)
   qa.check(tag+"mode",ride.mode==1 and ride.body==parked)
   if ride.mode!=1 or ride.body!=parked:continue
-  var ax=model.get_node("Axle0")
+  var ax=model.get_node("Axle1")
   var neutral=ax.basis
   ride.command(KEY_L)
   Input.action_press("forward")
@@ -103,11 +125,14 @@ func run(controller):
   await follow(parked,eye+eye_side,eye+Vector3(.0,-.133,-.145),37.,tag+"pilot")
   qa.check(tag+"driving",model.get_node("shell/Motorist/Face").is_visible_in_tree() and ride.speed>.25)
   await qa.tick(5)
-  await follow(parked,Vector3(1.896,.516,ax.position.z+.125),Vector3(-ax.position.x,.328,ax.position.z),54.,tag+"wheel")
+  var rim=ax.get_node("wheel")
+  await follow(model,wheel_eye(ax),ax.position,WHEEL_FOV,tag+"wheel")
+  qa.check(tag+"wheel_frame",wheel_fits(rig,rim))
   qa.check(tag+"spinning",not ax.basis.is_equal_approx(neutral))
   var old=ax.basis
   await qa.tick(4)
   await qa.shot("fleet/"+tag+"wheel_b")
+  qa.check(tag+"wheel_frame_b",wheel_fits(rig,rim))
   qa.check(tag+"motion",not ax.basis.is_equal_approx(old) and absf(ride.speed)>.3)
   ride.camera.make_current()
   ride.command(KEY_C)

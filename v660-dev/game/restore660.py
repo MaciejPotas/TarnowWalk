@@ -6,7 +6,13 @@ from pathlib import Path
 
 root = Path(__file__).resolve().parent
 release = json.loads((root / "manifest660.json").read_bytes())
-files = release["source"]
+files = release["source"].copy()
+label = release["revision"]
+# Unpackaged source changes. Keep the last Windows manifest and its
+# evidence intact. Retire this delta when the next export is recorded.
+if label == "W660C02":
+    label += "+wheel01 (source only)"
+    files["v660/fleet_views.gd"] = "04ca5749e0a120a92b9ea488331475c50a9479bc8e7918e0c64928c24138b0ef"
 terrain = "v660/terrain.bin"
 if not (root / terrain).exists():
     data = lzma.decompress((root.parent / "terrain.bin.xz").read_bytes())
@@ -24,4 +30,4 @@ for group in ("citylife", "k63", "v660"):
 changed = sorted(k for k in files.keys() | actual.keys() if files.get(k) != actual.get(k))
 if changed:
     raise SystemExit("Unexpected, missing or modified files: " + ", ".join(changed))
-print(release["revision"], len(actual), "assets verified")
+print(label, len(actual), "assets verified")

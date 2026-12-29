@@ -1,5 +1,9 @@
 # Tarnów Walk 3D 6.6.0-dev
 
+## W660C02+wheel01 - źródła z 29.12.2026
+
+Zmieniono kamerę testową przedniego koła. `restore660.py` sprawdza tę zmianę względem ostatniego eksportu. Plik `manifest660.json` nadal opisuje wyłącznie W660C02. Nowego PCK i wyników Windows jeszcze nie ma. [Test kadrowania](qa/wheel01.md).
+
 ## W660C02 - 29.12.2026
 
 W tym katalogu obowiązuje [manifest660.json](manifest660.json). Po pobraniu repozytorium wykonaj z katalogu v660-dev polecenie `python game/restore660.py`. Przywraca teren i sprawdza aktualny zestaw plików. Starsze pliki restore.py i manifest.json w katalogu nadrzędnym dotyczą wydania 010e11b i zgłoszą różnice w aktualnych źródłach. [Wyniki i zakres testów](qa/W660C02.md).

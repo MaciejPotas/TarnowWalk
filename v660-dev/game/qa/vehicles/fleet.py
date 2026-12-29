@@ -16,7 +16,7 @@ def validate(out, include_context=False):
     ids.update(f"skate_{suffix}" for suffix in "roll roll_b air trucks land".split())
     expected = {"fleet_display","fleet_climate_0","fleet_climate_2","skate_mode","board_rolling",
                 "skate_ollie","skate_travel","skate_dismount"}
-    expected.update(f"car{i}_{s}" for i in range(8) for s in "snow summer mode driving spinning motion cockpit distance".split())
+    expected.update(f"car{i}_{s}" for i in range(8) for s in "snow summer mode driving spinning motion wheel_frame wheel_frame_b cockpit distance".split())
     frames = [json.loads(row) for row in (out / "captures/telemetry.jsonl").read_text(encoding="utf-8").splitlines()]
     issues = []
     actual = {f.stem for f in photos.glob("*.jpg") if f.stat().st_size>10000}
