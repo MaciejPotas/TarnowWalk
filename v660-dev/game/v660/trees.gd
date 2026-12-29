@@ -826,7 +826,9 @@ func undergrowth(d,records,lifeline):
   geo.group="Herbs"
   for r in groups[key]:
    var p=Vector3(r[0],d.height(r[0],r[1]),r[1])
-   rosette(d,p,r[2],r[3]=="R" or r[3]=="S")
+   # Imported riparian groups use letters, hand-placed square groups use integers.
+   var damp=r[3] is String and r[3] in ["R","S"]
+   rosette(d,p,r[2],damp)
   var obj=MeshInstance3D.new()
   obj.name="Meadow_%d_%d"%[key.x,key.y]
   obj.mesh=geo.bake()["Herbs"]

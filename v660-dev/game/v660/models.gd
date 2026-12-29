@@ -14,6 +14,9 @@ const PROFILES = [
  [1.86,1.405,4.68,2.86,.340,.931,-1.53,-.42,.62,1.98,.769,.184,"edeae1"],
  [1.96,2.17,4.84,3.04,.351,1.015,-1.93,-1.32,2.23,2.31,.909,.151,"d1d6d7"]
 ]
+# Keep gauge faces, moving needles and helm geometry on shared datums.
+const CLUSTER_RISE = .062
+const HELM_DROP = .025
 const SIDES = [-1.0,1.0]
 const GLASS_TONE=Color(.199,.322,.371)
 const TRIM = Color(.082,.101,.117)
@@ -825,7 +828,7 @@ func cabin_detail():
    for a in SIDES:tube(Vector3(x+a*.058,belt+.101,seat_z+.023),Vector3(x+a*.058,belt+.177,seat_z+.027),.009,ALLOY,METAL)
   box(Vector3(s*w*.692,y-.014,z+.038),Vector3(.143,.054,.047),VOID)
   for n in 3:box(Vector3(s*w*.692,y-.031+.015*n,z+.064),Vector3(.139,.004,.006),LEATHER)
-  var diag=Vector3(eye.x+s*.082,y+.062,z+.025)
+  var diag=Vector3(eye.x+s*.082,y+.062+CLUSTER_RISE,z+.025)
   tube(diag,diag+Vector3.BACK*.041,.076,VOID,MATTE,24)
   ring(diag+Vector3.BACK*.043,Vector3.BACK,.063,.003,ALLOY,METAL,20)
   for mark in 29:
@@ -839,7 +842,7 @@ func cabin_detail():
   tube(Vector3.ZERO,Vector3(.058,0.,0.),.002,RED,STOP,7)
   group="interior"
   tube(diag+Vector3.BACK*.048,diag+Vector3.BACK*.054,.008,ALLOY,METAL)
- box(Vector3(eye.x,y+.043,z-.025),Vector3(.371,.182,.183),TRIM,MATTE,.063)
+ box(Vector3(eye.x,y+.043+CLUSTER_RISE*.5,z-.025),Vector3(.371,.182+CLUSTER_RISE,.183),TRIM,MATTE,.063)
  if idx in [2,3,5,6]:
   box(Vector3(0.,y+.061,z+.022),Vector3(.248,.154,.052),VOID,MATTE,.018)
   box(Vector3(0.,y+.063,z+.049),Vector3(.222,.122,.009),Color(.071,.169,.207),PAINT)
@@ -868,7 +871,7 @@ func cabin_detail():
   box(Vector3((j-2)*.051,y-.301,z+.188),Vector3(.042,.027,.016),TRIM,MATTE,.005)
   box(Vector3((j-2)*.051,y-.301,z+.197),Vector3(.011,.005,.003),AMBER,METAL)
  box(Vector3(0.,y-.214,z+.184),Vector3(.046,.037,.023),RED,PAINT,.006)
- var wheel=Vector3(eye.x,y-.049,eye.z-.385)
+ var wheel=Vector3(eye.x,y-.049-HELM_DROP,eye.z-.385)
  tube(wheel,Vector3(eye.x,y-.092,z),.049,TRIM)
  var pivot=Vector3(0.,.345,.938).normalized()
  group="steering"
@@ -1098,12 +1101,12 @@ static func _build(i:int)->Node3D:
    if part in ["beam","brake","tail"]:extra.hide()
    if part=="steering":
     var eye=cockpit(i)
-    extra.position=Vector3(eye.x,PROFILES[i][5]-.036+maxf(0.,eye.y-PROFILES[i][5]-.3)*.65,eye.z-.385)
+    extra.position=Vector3(eye.x,PROFILES[i][5]-.036-HELM_DROP+maxf(0.,eye.y-PROFILES[i][5]-.3)*.65,eye.z-.385)
     extra.rotation.x=-.352
   var sight=cockpit(i)
   for needle in ["speed","rpm"]:
    var dial=_add(shell_node,needle,meshes[needle],5.)
-   dial.position=Vector3(sight.x+(-.082 if needle=="speed" else .082),PROFILES[i][5]+.075+maxf(0.,sight.y-PROFILES[i][5]-.3)*.65,sight.z-.501)
+   dial.position=Vector3(sight.x+(-.082 if needle=="speed" else .082),PROFILES[i][5]+.075+CLUSTER_RISE+maxf(0.,sight.y-PROFILES[i][5]-.3)*.65,sight.z-.501)
    dial.rotation.z=PI*1.249
   for j in 2:
    var lamp=SpotLight3D.new()
