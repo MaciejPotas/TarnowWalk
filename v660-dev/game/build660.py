@@ -15,7 +15,27 @@ def config(b):
  d[b'application/config/version']=string("6.6.0-dev")
  d[b'application/config/name']=string("Tarnów Walk 3D 660")
  return b'ECFG'+u(len(d))+b''.join(block(k)+block(v) for k,v in d.items())
-def build(base,out):
+def check_inheritance(root):
+ import re
+ names={}
+ parents={}
+ for path in (root/'v660').glob('*.gd'):
+  code=path.read_text(encoding='utf-8-sig')
+  names[path.name]=set(re.findall(r'^(?:var|const) (\w+)',code,re.M))
+  base=re.search(r'^extends "res://v660/([^"]+)"',code,re.M)
+  if base:parents[path.name]=base.group(1)
+ for path in parents:
+  seen={path}
+  parent=path
+  while parent in parents:
+   parent=parents[parent]
+   if parent in seen:raise ValueError('cycle in script inheritance: '+path)
+   seen.add(parent)
+   common=names[path] & names[parent]
+   if common:raise ValueError(f'{path} shadows {parent} members: {sorted(common)}')
+
+def build(base,out,*,audit_at=False):
+ check_inheritance(root)
  assert base.resolve()!=out.resolve()
  out.mkdir(exist_ok=True,parents=True)
  src=base/'TarnowWalk.pck'
@@ -30,6 +50,10 @@ def build(base,out):
    items[name]=struct.unpack('<QQ16sI',f.read(36))
   g.write(h)
   changes={p.relative_to(root).as_posix():p.read_bytes() for sub in ('k63','citylife','v660') for p in (root/sub).rglob('*') if p.is_file()}
+  if audit_at:
+   # The live AT inspection predates the winter wheel camera and dial backlight.
+   for k in ('fleet_views.gd','models.gd'):
+    changes['v660/'+k]=(root/'qa/vehicles/AT'/k).read_bytes()
   changes['override.cfg']=b'[application]\nconfig/version="6.6.0-dev"\n[display]\nwindow/size/mode=3\n'
   for name in sorted(items.keys()|changes.keys()):
    if name in changes:data=changes[name]
@@ -54,4 +78,12 @@ def build(base,out):
   if name=='music' and not (base/name).is_dir():(out/name).mkdir(exist_ok=True)
   elif not (out/name).exists():shutil.copytree(base/name,out/name)
  print('Built',len(items),'resources',len(changes),'overrides')
-if __name__=='__main__':build(*map(Path,sys.argv[1:]))
+if __name__=='__main__':
+ import argparse
+ parser=argparse.ArgumentParser()
+ parser.add_argument('base',type=Path)
+ parser.add_argument('out',type=Path)
+ parser.add_argument('--audit-at',action='store_true',help='exact AT inspection build, before wheel01')
+ args=parser.parse_args()
+ build(args.base,args.out,audit_at=args.audit_at)
+

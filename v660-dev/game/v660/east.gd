@@ -28,6 +28,7 @@ func install(district,world):
   h=r[6]
   tint=WALL[i]
   m.group="Rynek_%d"%address
+  grades[m.group]=f.origin.y
   clear_obsolete(world.get_node("Rynek/Rynek %d"%address))
   var y0=4.874 if i<2 else -.563
   box(L*.5,(h+y0)*.5,-.043,L,h-y0,.114,tint)
@@ -50,12 +51,7 @@ func install(district,world):
    var idx=1.317+j*.42
    beam(Vector3(idx,h-.38,-2.015),Vector3(idx,h+1.191,-2.015),.084,STOUT)
    beam(Vector3(idx,h+1.127,-2.015),Vector3(idx,h+1.235,-2.015),.119,IRON)
- var meshes=m.bake()
- for group in meshes:
-  var item=MeshInstance3D.new()
-  item.name=group
-  item.mesh=meshes[group]
-  d.add_child(item)
+ install_fronts()
 
 func rainwater(x):
  beam(Vector3(x,-.171,.317),Vector3(x,h,.317),.082,STOUT,2)
@@ -190,15 +186,17 @@ func arcades():
     var dx=k*w*.094
     var upper=spring+sqrt(w*w-dx*dx)
     box(cx+dx,(upper+2.301)*.5,-.129,.018,upper-2.301,.023,IRON)
-  # Small café tables stay within the covered bays.
-  var p=Vector3(cx+.083,.0,-1.272)
-  beam(p,p+Vector3.UP*.716,.042,IRON,2)
-  beam(p+Vector3.UP*.683,p+Vector3.UP*.757,.419,WOOD,1,18)
-  for s in S:
-   var q=p+Vector3(.661*s,0.,0.)
-   beam(q,q+Vector3.UP*.421,.062,IRON)
-   beam(q+Vector3.UP*.406,q+Vector3.UP*.465,.232,WOOD,1,12)
-   box(q.x+.227*s,.637,q.z,.042,.394,.43,WOOD)
+  # Keep the whole approach to the door free. Only the display
+  # window bay contains the small table and two chairs.
+  if i==1:
+   var p=Vector3(cx+.083,.0,-1.272)
+   beam(p,p+Vector3.UP*.716,.042,IRON,2)
+   beam(p+Vector3.UP*.683,p+Vector3.UP*.757,.419,WOOD,1,18)
+   for s in S:
+    var q=p+Vector3(.661*s,0.,0.)
+    beam(q,q+Vector3.UP*.421,.062,IRON)
+    beam(q+Vector3.UP*.406,q+Vector3.UP*.465,.232,WOOD,1,12)
+    box(q.x+.227*s,.637,q.z,.042,.394,.43,WOOD)
   var lamp=OmniLight3D.new()
   lamp.position=pt(cx,3.376,-1.416)
   lamp.light_color=Color("ffe2ad")
@@ -416,7 +414,15 @@ func travel():
   var w=1.261 if i!=2 else 1.447
   if i in [1,2,3]:
    var offset=.294 if i in [1,2] else .15
-   door(x,offset,.316,w,2.553,DARK_OAK if i==2 else STOUT,true)
+   if i==2:door(x,offset,.316,w,2.553,DARK_OAK,true)
+   else:
+    box(x,offset+1.276,.389,w+.146,2.636,.164,ROCK)
+    box(x,offset+1.276,.513,w,2.551,.159,STOUT)
+    arc(x,offset+2.55,.518,w*.51,w*.51,.097,ROCK)
+    for side in S:
+     box(x+side*.267,offset+.348,.618,.474,.546,.087,DARK_OAK)
+     box(x+side*.267,offset+.348,.671,.342,.394,.071,STOUT)
+    box(x-.514,offset+1.051,.689,.048,.314,.087,GILD,2)
    if i!=2:
     box(x,1.897,.621,w*.712,1.676,.039,Color("304047"))
     box(x,1.899,.654,.044,1.659,.033,STOUT)
@@ -437,6 +443,7 @@ func travel():
    else:box(x,.049,.512,w+.253,.184,.491,ROCK)
   else:
    display(x,.237,w,2.037,.747)
+   display_light(x,2.173,.931,2.096,.804)
    dot(x,2.758,.391,w*.51,STOUT,.139)
    arc(x,2.778,.455,w*.529,w*.537,.079,IVORY)
   box(x,3.541,.367,.256,.373,.241,IVORY)

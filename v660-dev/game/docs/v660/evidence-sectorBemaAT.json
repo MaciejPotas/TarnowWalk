@@ -1,0 +1,493 @@
+{
+  "pck": "557f6dd77ce946ffd59cd6f572e7d46ff29211822d88c5e9d8b10fdff23d212f",
+  "batch": "sectorBemaAT",
+  "order": "revisit",
+  "start": 772,
+  "count": 47,
+  "scores": {
+    "architecture": {
+      "D277": 85,
+      "CEA4": 81,
+      "D64C": 81,
+      "D70D": 49,
+      "D70E": 42,
+      "DABC": 26,
+      "DAC1": 28,
+      "D4D1": 83,
+      "DDB9": 83
+    },
+    "visual": {
+      "CEA4": 85,
+      "D1C1": 77,
+      "D277": 88,
+      "D400": 84,
+      "D4CF": 74,
+      "D4D1": 77,
+      "D64C": 89,
+      "D64D": 73,
+      "D668": 78,
+      "D669": 77,
+      "D707": 74,
+      "D70D": 75,
+      "D70E": 71,
+      "D70F": 74,
+      "D71A": 69,
+      "D71B": 68,
+      "D71C": 77,
+      "D71D": 70,
+      "D71E": 73,
+      "D71F": 71,
+      "D720": 78,
+      "D878": 69,
+      "D933": 80,
+      "D935": 76,
+      "D938": 74,
+      "D93A": 75,
+      "DABC": 81,
+      "DAC1": 78,
+      "DAC7": 69,
+      "DAC8": 75,
+      "DACA": 72,
+      "DACB": 74,
+      "DACC": 77,
+      "DB6A": 72,
+      "DCFF": 68,
+      "DD00": 79,
+      "DD01": 77,
+      "DD04": 76,
+      "DDB8": 81,
+      "DDB9": 79,
+      "E09D": 77,
+      "E09E": 85,
+      "E09F": 77,
+      "E3BC": 66,
+      "E3BD": 78,
+      "E929": 70,
+      "E9F7": 76
+    }
+  },
+  "both_scores_80": [
+    "CEA4",
+    "D277",
+    "D64C"
+  ],
+  "sheets": {
+    "architecture": "4807fee3823bfbd2dceb751a742997d3e05a623313707c5fa0a33baf2e60f902",
+    "visual": "175b9a88adc8a780c289597659501b9ff0ed72d26c33bf1023bd0a8346f4443f"
+  },
+  "captures": {
+    "D1C1-front.jpg": "cec6f58ada3a52738e56a926d5c1d6fd74db46774a188bc11fcf62b9dd1e7c91",
+    "D1C1-left.jpg": "c5d55c07597ed2751d121623bbfec710640b185cbfecea77ada59a7eedff193e",
+    "D1C1-right.jpg": "1fc73d0584edfb4680ff6986b8c001e6dc14bce2e5f501429fcf179f5fa55dc7",
+    "D1C1-detail.jpg": "6393c7f7cf415ae8c6f4b8c9a116f88282e085cb33c175e4597db195109729af",
+    "D1C1-control.jpg": "d45fee6e22d91918a79f0deb0e15a1fc7477973e7ebba0dc8d2968faa53844ed",
+    "D277-front.jpg": "497ce910d24220503907d35dc17d7ca7712938d84d1d5fbc48949a3b83eee5f7",
+    "D277-left.jpg": "9aa7f0252550b34b100e947d8c0ac7c72b0dff919d0a4694640683ce76b4db4b",
+    "D277-right.jpg": "6bd60da713b2788f8dad100fe44ca25d62eaafbc22d63578e6f9af49b170dd4d",
+    "D277-detail.jpg": "630f9e0d0c03c9edfa5e667d7c8a7d77b13453bf656a2b8e34180bf93e513780",
+    "D277-control.jpg": "c8266ebc5cc997cd578a68bafe0cb13d52615d3cba375a7b56b8412b932dd775",
+    "CEA4-front.jpg": "b9528cc2a36668ad572ab4e644e4ccc782c6ccf2eedffe67bd61aa738ca2c0ad",
+    "CEA4-left.jpg": "e37032026e1c72021ce9b651a315b45dbddcd2fb391c0e4efa785f3b6d42a781",
+    "CEA4-right.jpg": "ced58f41a458f536e2bb1829b420966f4939c8c8ad6abf1b678eb0a7eb94516f",
+    "CEA4-detail.jpg": "fa8d2dc91d716dd852ff9594f69b519dc07767607f7480f95a0172b7ec93fdd1",
+    "CEA4-control.jpg": "b466129e3381381d1f4d27fb0bf68554e5532b05ffe6e3a458e595f4617b970d",
+    "D707-front.jpg": "a914643546b38c6ddcfa8eed044ff924cb62aa0eac0451c2f4798cf8609cbe30",
+    "D707-left.jpg": "a3078ba2ce17c22d272567a92014f5c104fa60555b689c470f5bcfdc20687936",
+    "D707-right.jpg": "837d228a0fc63cc0d99b3ee9fbca06fed078101484a40f29fa427574499d39c7",
+    "D707-detail.jpg": "58bd4300f20e8e2f51064cea21f66a088cd7279c462ffd71c827f59e56935ef0",
+    "D707-control.jpg": "b139246d04de5b1bdc50d35c8e6830fed013440aa0b27fad1a7c9b99c0c691d5",
+    "D878-front.jpg": "ed63dd3de324d54b8bc6c856d68ab886dc7266622c3137ab4d45fe963a3aaaf8",
+    "D878-left.jpg": "49fb63d1533dd53efab85f372fbe095c9b01788851fbca7b01b5b1dca10c8cc5",
+    "D878-right.jpg": "67d4538d5b94003f6d34d9b6a014c264fd20ccbc242fb1ca28e9eb5fc2c4cc58",
+    "D878-detail.jpg": "3a1b1192df2e9c56977d309e867e1664439bf2a196b06e1285490130163f24ce",
+    "D878-control.jpg": "2dfdd2b26b850af241dd821f9ab7d5e6b5c562f9936da833202b420e1c3d73c2",
+    "D933-front.jpg": "678465d7be33cca2d9d123e19d223fa8d054fed02712498ed67aafddbb17dad2",
+    "D933-left.jpg": "03deaa70a03182089b4b979b6b034adc06da494d112364a0e285be10900ca0c9",
+    "D933-right.jpg": "7936069053dd8fb1162576016c0264ce2090d2df7413babb2bbb5ae2acd5ff73",
+    "D933-detail.jpg": "8a089f82cb50a4694a5d35e66ccf9311b814213cc03b88fa7f0e38d011d08bdf",
+    "D933-control.jpg": "feb107981f1ec1d8ff0fa271e61aa759c7dc06544f8e5657bba2d355ae914fc6",
+    "D935-front.jpg": "01228d72e45f4027c9f5db8d75ba04e8fe0ba3a9f26a1297af620c9a610f2c2c",
+    "D935-left.jpg": "316285ad12f62ee3929ccae6f7ba7370b66aa198e0cfbe902a4e2eb0c1858388",
+    "D935-right.jpg": "a10f3ad2107a1690d9ba205137dd1b7b6d8f378b7d762d6d74e349cb56028452",
+    "D935-detail.jpg": "c13536503530b71ddeca205997c64ab545ff466cd64b494c54df543b28cd0377",
+    "D935-control.jpg": "78bb8dcfce4e8384ec9217696f54d362a6487e3837fea46af79d5dcafaa4d742",
+    "D938-front.jpg": "398666d4d30cd4d7f901c61ffe44f3ecc3133d8598478cafa3b7009266da5731",
+    "D938-left.jpg": "815821e27b181acd4330cc686f3ded09d2fb827a7475ac744c65d53ac4e97582",
+    "D938-right.jpg": "9e25412cd3d2f871d9aeb773eb65a1b5c89a72d33e4844e625c625b76a48a1f6",
+    "D938-detail.jpg": "cb5e757585ab65f625319a917211d69f3728fe2d4b1b6dd7918775d6a2788692",
+    "D938-control.jpg": "c0d12ed1cf736f3fd3201f90db6dff6ebfeb75562930b34fc644148b0038a87d",
+    "D93A-front.jpg": "ceb3e30b23f86e8aabaf70d029abb165a930aa01d31dc9910bc04cbe8c038363",
+    "D93A-left.jpg": "1924544a98a2c849d255380ad8aa583c4862d8c64b7bce1ca71d60f4755b8ff9",
+    "D93A-right.jpg": "de520e75326cb30ebdff100b139eb1cd1c48e19730745615f4952d5db9c1d27c",
+    "D93A-detail.jpg": "17495a1aee2257e19f558422fa3fa5788ef150343c24fa440e5950d3c69a7fc4",
+    "D93A-control.jpg": "894e0c887e0456a42943dd15bf8f8da57745a7a2b97316893c8f654d72911a95",
+    "DB6A-front.jpg": "90128cc5ede0d528b1d15cb0760b5ced034f411ce7afa1c9a3e5759028512bb6",
+    "DB6A-left.jpg": "249393b95a0e63b702288bc08b6fa5506bcc9e5aa26fc078fab99aa04d44fc1d",
+    "DB6A-right.jpg": "f3324a47f73f5c5ec7f4ccf8a684f8cfdb94062db26a240ce69aaa9d5da9df93",
+    "DB6A-detail.jpg": "26a35535595788811988bf3d09d0f7406c476afb75bd15e83f5cd9eb168be785",
+    "DB6A-control.jpg": "49e140485345ca68cbe3d8e27ae3a2f58c6063370125a158f944e7b1ec830527",
+    "E09D-front.jpg": "2dd0508f7b2f43f520d535e23c729ca5e52507002903988a341410f80947c297",
+    "E09D-left.jpg": "2a57f79b47c7052207d46afc1a8190b5ae4531f7cbc2b55dd7dd332c76e84d64",
+    "E09D-right.jpg": "290c73923e294426db1377fa20814ba65c7c607fb5242feb879f677483f4da8b",
+    "E09D-detail.jpg": "076a18642ab42d59d20486ce02a325e0e4c44c45130cc5369c8f921d716c4989",
+    "E09D-control.jpg": "c3842a7a02fccee8e35ee41139c9055d6568e83ad669107f6393ecea37c12e3c",
+    "E09E-front.jpg": "0bbc8ebe9ed3cdcae85ffedc254746433ece71ebd2181e1feee878305c198733",
+    "E09E-left.jpg": "00086a9eb33d05f5c7e809c17bf9b30c90504ff03b63aac7591b0cc92ed9749d",
+    "E09E-right.jpg": "1ba97e336a41bfea5ef787f6fa64665a92b81691787b0e8a8cc8446b4bea8880",
+    "E09E-detail.jpg": "8e7b1391fa48a6e23c31bc1ecc5eba93f386cc1c9facb5bede1ad7a04a1da1e2",
+    "E09E-control.jpg": "4cd94f8962b73fa5ec181ea045ca4dcbf3988ac83bccaf08e92ae16bdcafeb9a",
+    "E09F-front.jpg": "0a4dc135c6aa61ec09e0c03ef3ffbd47a92d91eba049ffcc9b3112e7323253ec",
+    "E09F-left.jpg": "dd9a3960bd26180360e80130dcf2b24ed1e95d4a1ce58c446796c8a99e07c7e4",
+    "E09F-right.jpg": "8a78b42af6e6012ecc41267a2fc3e0b549aa59b13dc7dd87b00af62ebeb46756",
+    "E09F-detail.jpg": "21fd99d81474acf52fc5cf0bb5d06afc1d295cf76fe2ea5ac5dcf4df4e5b603a",
+    "E09F-control.jpg": "9491bbd81ef34ef0f30059cb8e620feab99f72ef5f1c51255ea18d476210ce15",
+    "D400-front.jpg": "d1f029607bc3e11987e8309cf996fb953402e444700d28492604b096bd3fbc24",
+    "D400-left.jpg": "6424419a27f7e5825d157d155b35a14ebc93f3b9d01d7822f30e756b2bd062d6",
+    "D400-right.jpg": "ca79a9a23fe6e497453f3c3f61a432e5d03c7d65de30b4f697250453573793d8",
+    "D400-detail.jpg": "e98c993bcf874b06195992581b8a45600a4dbf64df1af2a55249c2a674db4972",
+    "D400-control.jpg": "1ff4aa28ce169281634f2ab07650327316e0663c1cd9bc893bff6bb2e273c402",
+    "D64C-front.jpg": "3e8161bb6d0aba6bff0cd0b582610eefa036db98a75569cad7eddefd781b14a4",
+    "D64C-left.jpg": "0ebb52ea4b76a5076bd915e4ceb04ce88de1daa38e0b51c47ae3b2ea028f4f03",
+    "D64C-right.jpg": "284f0ada85bb1ef27987d40b46b1e422420fa87b03aca0c96384772b428ec36d",
+    "D64C-detail.jpg": "e3f44f71f56c6613092c5f66b42496c8d5fe43f6770ef016f9cdda7c6791640a",
+    "D64C-control.jpg": "766345cf0526b1013ea0668f133f17768f9cbc9703fc651b5b9dabf89eb5ebb1",
+    "D64D-front.jpg": "04e2a4af3f805c35f67599f361f323282b6481e69528712316efec466f781180",
+    "D64D-left.jpg": "51cd7f41bbceb4221ac4cc525be4881f71f2da05b2f300d6783258884f91cbf6",
+    "D64D-right.jpg": "229207a25434dc50501e8d70550eb13b6fe389f1347345414cd3013c4be59078",
+    "D64D-detail.jpg": "1cc7dc3c237a0e307d10570cd0106b7a24dd3672028b52b643749d3e3dd35fca",
+    "D64D-control.jpg": "de40c1267dd922dd4a114871ce957cb269c8fce9e448508033cefa12ff7ab20f",
+    "D70D-front.jpg": "8898faa0004904417fe56c44eb326e0146553d4718b174791d80337abf30def2",
+    "D70D-left.jpg": "84c4aef9a7bb7a5ce1bad84a1a8dae2da87f6fca9c1fbdf66df7633489764e8a",
+    "D70D-right.jpg": "9acc42fa245f482c1bf22c62234e408089d719cd47db93afd7677a493a4ce1a3",
+    "D70D-detail.jpg": "baa05fb2f97c548c70723d0510adcb05c25969de0e8c80e100866761e05f79c9",
+    "D70D-control.jpg": "87ce700ffdcdf3674477ea44206f90ca48ab4a039a0e622fa1ec4ef95a2d4cea",
+    "D70E-front.jpg": "9ae164cc58e211f0e6fa8da82f0c811f33480aed4f14b4ea9a9aed1306906708",
+    "D70E-left.jpg": "c9d2fd8fb66aee6a7d09ba22ceede0b47229b353033acbbb932619a6a40a8e66",
+    "D70E-right.jpg": "0a48528bab174581a60eb2f32e1ec1d8a41fbe8a9350dfbd045dfa5bccd77e41",
+    "D70E-detail.jpg": "2515bcf66f75dd4bb82d81f485314e1b506b8920497bb6acd49af45359dddd95",
+    "D70E-control.jpg": "7ee63838e362c2d23cd0bfda9c93687eecb983c11c9183f96691f5fd2a3c8d4a",
+    "D70F-front.jpg": "a1a1c42add36ef57ac71cc5433ba770565ce0db939bf27d84202a05150169e3c",
+    "D70F-left.jpg": "0405473b3a20e26ca9ec29cce7a5647a0634b3974ce5528febddd41ab9e332fb",
+    "D70F-right.jpg": "b00fd5f0d6462bebecf6e04c437fee4c582db37d854f1ce221227c8678310575",
+    "D70F-detail.jpg": "2e1051695cbf929c3a62074c53be0f0cbe197d28c661184148c04dc2b2e05dcb",
+    "D70F-control.jpg": "9313c13bf5be88bba80c3f04f2ac3e66f0fe2092e53e9d8313356a54a0f62848",
+    "DABC-front.jpg": "f4cb3dbc9fa4cd930ac6ed149dcab7cb1ac109414f12c788fdc459847fea10d2",
+    "DABC-left.jpg": "38d92b782e846976a59309250172f112c945088d25991585195c6ab84b6ac67a",
+    "DABC-right.jpg": "df5b29c11706901214b054f2dedfe148a2a6bbfa1140be5cc10f5982cee89cf2",
+    "DABC-detail.jpg": "1c95004eca2c8e2e073ecddc199249795c6e898c12662cd8ed27a1f324a227dc",
+    "DABC-control.jpg": "c9c075604765edfe2f2491924b0154b267f53661814a06be21dbfe5c10507f3e",
+    "DAC1-front.jpg": "8c95d803b3ab8d71f6de08b4b761b52ff3b357635b056faed213f5378abb805a",
+    "DAC1-left.jpg": "4384b13b62c52b94f70b31f9f852e8012a9688236f197935e932807c2332e98f",
+    "DAC1-right.jpg": "96e27e05478cada9a8bdc9bf50393d057493bafe9e6a8f579401dc3da3218904",
+    "DAC1-detail.jpg": "8b17a0d8105c75b9e6a8f11b93899a42a46f6fac29375209233960afaa3256cc",
+    "DAC1-control.jpg": "fac28f44a3a8f1bcc275cd220743cdfa62cc1a65cc09471f11f6af2132bf36b3",
+    "DDB8-front.jpg": "b3b9984a4db28422f4c935083b9ca3c66d66a049278bb89e160d791a79edbb08",
+    "DDB8-left.jpg": "58eb7ba63889e5fadc1dfdda0b1cd8e4638e270c80d9fc32e92e439c5ad4439b",
+    "DDB8-right.jpg": "5e5eb8328d5c30ba7ac8bfaa6fd343f70d7bf946482ff69d6127a552762dd6a8",
+    "DDB8-detail.jpg": "1881372e7dc4082b24f354604a5d9efc90e06d477604178238e1fc5913334684",
+    "DDB8-control.jpg": "7f21d7ae2d1fd16dd15057df921446341514bea80b1a794de942beb56412850a",
+    "D4CF-front.jpg": "2fa26eb72fb796596bfb1d3f5cf34f461634a781e978bd3f724bd9bb2c3e1675",
+    "D4CF-left.jpg": "3f4a67a2cecc3f3158d8f226ffe49787045cfe157c8e03d1a90ffd6e59f71702",
+    "D4CF-right.jpg": "12a77505455b4c0f5546b53f8731f8b888057e06efcafc0c5c768084d0a4d958",
+    "D4CF-detail.jpg": "fedda14e9503ba5c56cab31c3438af306e90535f82072f8d1ed3b2c5791cac1e",
+    "D4CF-control.jpg": "113100e4754eedf39e995ce621ef3d1c153285e3006dcdc97556f9143fa76ba4",
+    "D4D1-front.jpg": "654b7253bfec18a726db391e8efa9cc881c8bbf89329bb253ccefb52dd4ecc4c",
+    "D4D1-left.jpg": "a4d765dc4db79bf7a4b9d1fcb935594fd7eeceecb5d3b2d0ca152c2b991d5e83",
+    "D4D1-right.jpg": "1849e399ceb6b7d3663d72d6217e977d20d8f25fd223574dd87eaf1338df9923",
+    "D4D1-detail.jpg": "ad1f9cbb1c0e111516163868883da49ff6b2ff3b0ee3a816d35005cab23b1c01",
+    "D4D1-control.jpg": "a376081324801e0d1dfa2eed2f528632817069058974d76a9100c09cd90662c4",
+    "D71A-front.jpg": "439b4b58704b01d96a9b5325d3a49ac0481608c718b4632d6e76066cccdf8d0b",
+    "D71A-left.jpg": "25d206c8403670ff151dd94aca1788038cb67be0348db86d5f7b36cec39f1960",
+    "D71A-right.jpg": "9552614afbadffd13b80ed99eea4dc8ad9ec09a9899a1fec89b87dfdefa68c72",
+    "D71A-detail.jpg": "de690a119ed344bd6c0393d20e1bad7fd8db126420a8f72c1b4c2799353da346",
+    "D71A-control.jpg": "2ba635fe1ef946a1d85adb1d194cbe5fcea6c93efe928388f599e4c7f014b232",
+    "D71B-front.jpg": "df751f9cabcc6fb8ad59a5d14f920f8dc9b401c85de8cc45a548f62c56aad0ef",
+    "D71B-left.jpg": "c1a82dc59067c0391ef73cd1db742b9ab4380d72483dc561951fb1f3120dc01f",
+    "D71B-right.jpg": "b4bbcd2faec53275681d01d56b6c3916a44ad792bb05fd0aab41ae6d997bd410",
+    "D71B-detail.jpg": "e33dac415e078bed31eab42739ff6e3c0ad28bd8244d027549d6e24029732cfb",
+    "D71B-control.jpg": "f60d0683df25e600882adb1b95733934835fa250b5d56afd9668e2f077c69ebe",
+    "D71C-front.jpg": "c036bee554f5469dd74baf60d5804055c62b944b1785d27247cda12471fe4d31",
+    "D71C-left.jpg": "1b77ddcb6d7f922fc7b70c00727a81ca118ef2ee24120c9b9854b9ccfa17877a",
+    "D71C-right.jpg": "e65cf2492e982c83d01dfa4c8deda2afcb7f49724aa5e4a29e78bd00bbb8580a",
+    "D71C-detail.jpg": "cf6074e9b650ce17328bfeb0aa47356fcf8c3f1e8ed636c3baba9506c0d0deaa",
+    "D71C-control.jpg": "16ff95e4cd9d338f607ea4b2f4ffa72da6d865377ba84951a61b864c55caddba",
+    "DAC7-front.jpg": "d11afc0e6d27cd11e60502e5de4d1e6e7b9e7821c85b578683b77ac9eb2178c0",
+    "DAC7-left.jpg": "6a7f29c34772d306aa6928ae747754f578e77090c92d9b8ecd9915a304203ef4",
+    "DAC7-right.jpg": "6f6f5e9c0ce68470ab395f9330e5b804d434040bae3775086180803e87e1fe82",
+    "DAC7-detail.jpg": "b322c2c7a0a3b99055a7d3856363438cb2a5793237f91ef6573843ccc681a756",
+    "DAC7-control.jpg": "a48a5d23bc4df8e1e8b71cf975c38f55a0342b8055e2b8007980a943bc805c73",
+    "DAC8-front.jpg": "ebe9fe69135ffcab334d9c873cfc2f88cc06f066dccca4737dc31551a77a3280",
+    "DAC8-left.jpg": "ffb8949f43dfc497b873c54e6b975eb67967b19866d5581d367b929700d434f5",
+    "DAC8-right.jpg": "1e827683dc5ad9fafb543310a3c54121ee0ff9126a31a7e80f043e767e4e2ab5",
+    "DAC8-detail.jpg": "f4342f1ea028e247f21cfb5b2d19dc1fd5586e3bc7cb50ea67256bc2aa9ecd3c",
+    "DAC8-control.jpg": "3a6229cbe6f289391b88bb0d796e7589148993bfdeb6eeaef3e0e68c06fd2fd4",
+    "DACA-front.jpg": "aa70ca44af3049c916aeea6f0360da371985202f822a96fec5246015e24b6546",
+    "DACA-left.jpg": "939bc2006572ce2be4d6b7512442c2ecf2e9540940af4fcba1bb5cf56b76b4cc",
+    "DACA-right.jpg": "e13a11474563083b545110bdef401932db7b368731b9fe4408271bb169e625c7",
+    "DACA-detail.jpg": "d45d91b761000b65a710eb732da6914f25703aebfc3ebd107d854667d378a49f",
+    "DACA-control.jpg": "31643378449789660c49572c7438571d6bcdebc3647c6425d91082f5cb5dc76c",
+    "DACB-front.jpg": "3682d684185a7c57cdc7bccdd8cb23b8545d408e52585c9f08a8d629bdddad6b",
+    "DACB-left.jpg": "aef9c48cd2705677ea5f7058f823eb47141259ae2484afe7c3a5710f33a51082",
+    "DACB-right.jpg": "d1bacaf6cba2864dc8eaecca206a07866e7720b761cb2225dcb6baded5daabeb",
+    "DACB-detail.jpg": "0fc13ceda47e08fb3fae134efd9b3664910b13e88646e36fb2c136cee8423397",
+    "DACB-control.jpg": "3454c0605d2edadbf8b3452056499eba5a1bb2540afddeb9fdc5d631d234f8cf",
+    "DACC-front.jpg": "dcdf90744f88ae2bee38fdd85bc83d6c05413358c9d4c7eb9650691222c91544",
+    "DACC-left.jpg": "861be6a87a65e3959a85c2a13f90998fb23deefb14ffe5cde5374c1a98084795",
+    "DACC-right.jpg": "cced73064a9e758686b8d842d5476c3f008a7f0393c86af65b410c54406b8699",
+    "DACC-detail.jpg": "c6e6e751b68d3579a09ef9e5d78df6316cc68554299480134c3a3165969655a1",
+    "DACC-control.jpg": "ad7670effb769d6ba4130ac57e4493ebc2cea6081938bf3b8cc9b05187c41030",
+    "DCFF-front.jpg": "f3f67f3406d72875e1e6826f53915bf4ba4caedb9140f0a172e54ef544683e57",
+    "DCFF-left.jpg": "0fb158d4d0bc667c461f8e250eacd9fe39065c7ea21e283e3c70ceaf88e528a9",
+    "DCFF-right.jpg": "00bf4f9f33a0e3916da7d7faacc9a05414dd974e438d95dec9c90b67307088c5",
+    "DCFF-detail.jpg": "b2cb3a25a5453ea040c6c479603b40158179f21ac19ad3cb2914576e5f9e2bd8",
+    "DCFF-control.jpg": "7132d7ce5e8b41b82cc36d0acabdced4a496a507d2cfd232871e4d52a0e6e7a4",
+    "DD00-front.jpg": "7df17c6a532b2f0b2b63ce6c84165fbd6b352175d394483943706280ed40d57b",
+    "DD00-left.jpg": "b6eb8a628ef0dbd1b457c092fd4ab8024b7a6aa2158539c40f2181d1cfdb3051",
+    "DD00-right.jpg": "897650813e450cdbf874326c98c51916e43f00dcc49238266e18b214503f3fb8",
+    "DD00-detail.jpg": "2bb49a4ec6401660d3a3bd0d875fadafcaca906346c2539d17385114bffe7909",
+    "DD00-control.jpg": "a1db5a98e2b657a901a8f1e5107006d5ff53c6094aa030cff1227f0622b9e264",
+    "DD01-front.jpg": "ee7585a4cf88b2dbd37f2c169981c75ad3a3dd18ce177a76a2340dc626a8e4c6",
+    "DD01-left.jpg": "0fd559b341f2706466f64de68ea23ec45c2e41048dfe93f8a06383ba96164fce",
+    "DD01-right.jpg": "196198c17488bc0944e50f6253f3308a4619e527e8b39f827476b2c8995c50f9",
+    "DD01-detail.jpg": "0044bf6c9f9b3051bac9c1678b2f5919f3e5b4548d9e8ba48e54c853e920fdf1",
+    "DD01-control.jpg": "b7a868224ebae6f4a431e896cb49b005fb759b457dfee94643baffa3eacdb9b6",
+    "DD04-front.jpg": "8d53ada1a8702763236027d9203b5ce54b67cf4d24c2467807d22d1e73f98f88",
+    "DD04-left.jpg": "bcac0e9c5ccbd86c9d6964e6f4c43397705c4cbd6ef4f099479674fa9a0f667f",
+    "DD04-right.jpg": "fd51c5919d848582ac810194ab1d887a61164acec60349d2bd1cc6e287dd7342",
+    "DD04-detail.jpg": "bdfa7f7f06064a012b443194ca15a7359aacc6b53088acc96ae1994475286c67",
+    "DD04-control.jpg": "def00f18012897303880a6137d88006756f665efb978146bc1825b00052af97c",
+    "DDB9-front.jpg": "05a9b44277a46d6212baf186472405d6180755a48851dc67d30a54032efde7c2",
+    "DDB9-left.jpg": "95b0c0dbb7afa62131f22552874f5177d413a416b3b623482b5a90a9896ed223",
+    "DDB9-right.jpg": "921c283f6fdf545edd0e52c7a5ec12a7e12287f0e913eee58de1f47d20dbf8d1",
+    "DDB9-detail.jpg": "ce820706067b874a5e196406daed1eb63d378ac6cdaedc4b70c66ef8d4da491b",
+    "DDB9-control.jpg": "6f24c45b1a8532b7d0e12d4481ba3f54c0329239922b67a5eaa5bceaf06f74de",
+    "E3BC-front.jpg": "574a677db95dc53ba3e275a903473ae0be1feabaee9c874d021888bf6ffd6984",
+    "E3BC-left.jpg": "de929d7d96e09cf0262d6f7290ccb600e588ff8e96f89b80f7aa4410d44b0b12",
+    "E3BC-right.jpg": "0300c10c7ab9f1eb851ecbea174a6e9728d649a9ff59df93d1fbfbbf118b7ec5",
+    "E3BC-detail.jpg": "89513efd4340e738804b8cd38b0c15c1d869c0698a281d3eb6f6e8bbfb4b6cf3",
+    "E3BC-control.jpg": "b6652cbfd240e4b98599206a092f102b68a43c91d801af4c4e074552e57ff088",
+    "E3BD-front.jpg": "966811a1b5bed3172acc28c6bc9e4ceffd32dd1f3308ac21db3c48097d096ee1",
+    "E3BD-left.jpg": "1676b16a9acdb0c52ce7147c23cd09472524748c39abae36d1d3fb3db3aacbeb",
+    "E3BD-right.jpg": "dbcb88623f10ffe8e1c68c30ee17132c7660c5d93b0a81fcdf1f0a73f3341fed",
+    "E3BD-detail.jpg": "94b7578aeb3645a593535463846d5fa3d7a83cf3fbdb33f07bbf6637ec4cb41d",
+    "E3BD-control.jpg": "7d7a3452713b7c4d7e7477feba761828ac50b0f08b61672517b268cf10537a07",
+    "E929-front.jpg": "6b228b2c7706273a5c828fa1cd8678db18d9ff1981be0b3300c8ac17b483ea6d",
+    "E929-left.jpg": "5393d18954e3333f75b3b30224c4b0c56c09202ae9312211e8454ded684a0b44",
+    "E929-right.jpg": "b8a70cac847bc74e1255c5c2a53a540a3be4a85b094d4bb2e68b3b7e0a535e38",
+    "E929-detail.jpg": "bc1cf01f201ff75619fd093170b645c83637143ca35d88c44d2390a2624d5a4c",
+    "E929-control.jpg": "638915a585bfd71c182da67d3397341776e1fb53dc9d14bf47f5f7948f7b283a",
+    "E9F7-front.jpg": "3f3d8b7d26439c40b7600d72f2b0fe47b8c152a33be043bf54a649d1b1ed0b8d",
+    "E9F7-left.jpg": "d767ccfe5de1e65ff4696a8f681e8cb224b154e283d86032d79e19d3927bc305",
+    "E9F7-right.jpg": "5a310fed20b9f82d944e5a2f11d839d358a8f37071c6e88da367021c9a08ff91",
+    "E9F7-detail.jpg": "3a3d078a8f78dfa7d306fd00ce10bc4fea050db10dd736d8d4408332dc391bb7",
+    "E9F7-control.jpg": "5ad7fae27359e25e6df95277a4fcc7ff8f33f6337ae80f3a71a430530d5d4c0d",
+    "D668-front.jpg": "6ba617723995502bac59bb69794597cd142e3b12e13cdb56d66bb34314b77abb",
+    "D668-left.jpg": "b0505b60e0a8d409a51406e26c7ea3d9979d63aca020de6736362f76878f5436",
+    "D668-right.jpg": "41a408d22303797d7246d9c632a1d508f1f5d2282e7c780423b7ee33f7c00825",
+    "D668-detail.jpg": "84fb47e8dd543c3cb0e99094e8cf5906d43db37334d9d65494d92633a3e350bd",
+    "D668-control.jpg": "2ef658dfb47c6ff171fcc74e8006e435b65403449e3ccbd23c95c84f2a914f3f",
+    "D669-front.jpg": "7f489efdf8396bccf54db1d911b72040df200437cc0d9236d1d0e5adbc6e24f9",
+    "D669-left.jpg": "8f360079e4cf1267ad5882802466b69fa6e7a4e4db5ea25353d4c640069d693f",
+    "D669-right.jpg": "6fd09e0a0d552a2c624942acf17188a1c9fb23f433678def0ff47ff185c16f75",
+    "D669-detail.jpg": "326317addba24cfae631fc4f267574db67fe15da508292f96f7ddbb2e7e7ea8d",
+    "D669-control.jpg": "97f862bd60f09adf1f9d33eac15425324f2cadc5ffe2c6e850d7a976023458b6",
+    "D71D-front.jpg": "744eccfe4b7306959cc9ae7341677fa08df4a1bc19b9e9ef7a910b86b7399b92",
+    "D71D-left.jpg": "c80d267852f0c62b218bc5502a45bf045cc0cbb71f9646442a89a0f86749709f",
+    "D71D-right.jpg": "9f78dc1580b7fc07d7996ff5877d0797de5bf0449a7d4d2262c11909202ad350",
+    "D71D-detail.jpg": "64636055a8876626d06b266965a6091015cfffc50f4d38bfaa800c9111768861",
+    "D71D-control.jpg": "ab03951b12304f9f6ac731ace7e1bc75303e932adf59723d99aa392f0ff7c3ef",
+    "D71E-front.jpg": "d6794d22249cfedf880d753e05b8d887c6b1601acab306e78f84d27593ac987f",
+    "D71E-left.jpg": "0973c6af56cc45ed7b0b80266c3aba03d59a5ea854b88e58bba379a1dbf64b56",
+    "D71E-right.jpg": "2c79f13dd22cca187424ef145c17d864b4ffbe4abcc6654fb15c82eb2f877b0f",
+    "D71E-detail.jpg": "94b38f50f9020968a55850c4650b52e43db7d2f1eecb1745b1df0b0ccceb109a",
+    "D71E-control.jpg": "b598792e8463dac2d19aae39ca3fe720880b45949e26fc629b732146939792a1",
+    "D71F-front.jpg": "d7794dd4542fa233d64a83e833aa19316fa8ee0d302e0bfc18a081f8288e0005",
+    "D71F-left.jpg": "8278e9c5d48487b77f67ef7c4f24ce947c83f70ad9a96c84909bb3839b51b3f6",
+    "D71F-right.jpg": "7d0d23a9f35180d7931f9e7b87bef24e4a3d84f18dcd39f68152b78d2e68044a",
+    "D71F-detail.jpg": "e59fae09ec3d1aa4c48c2aa508080624f6980b4b49623dd5993cf21f7b17dbbd",
+    "D71F-control.jpg": "b33c3ae2eaa6df3cab990ba0c3f8dbcdf40f24aa72500eedf74f051d8322f18f",
+    "D720-front.jpg": "8db1954c6e4ed0d57fb88793b69d12f34c752c5027b57f8ebad48311fcfb5408",
+    "D720-left.jpg": "f98b98160694a2e3178aedd822f2e26f6020251fc72aeb4dbd0eaa764a594ef4",
+    "D720-right.jpg": "89b5a27910529362ba7d566d6c0571f88048c2f6a0b9ca37c0fcd2d4ff294488",
+    "D720-detail.jpg": "8992d019cf332a6312cd75fac216bb5990848933ec64ad0c3a811975d70c05f2",
+    "D720-control.jpg": "b27eb9feaf4e9e690627d38582f8449f2bba9261b6268d0fb90c4a1ef5f9fd46"
+  },
+  "camera_overlaps": {},
+  "camera_clearance": {
+    "radius_m": 1.2,
+    "near": {
+      "views/D400-front": {
+        "0F78": 1.1146
+      },
+      "views/D669-front": {
+        "DB23": 0.92
+      },
+      "views/D669-left": {
+        "DB23": 0.3017
+      },
+      "views/D669-right": {
+        "D71B": 0.6985
+      },
+      "views/D70D-front": {
+        "E159": 0.95
+      },
+      "views/D70D-left": {
+        "E159": 1.0141
+      },
+      "views/D70D-right": {
+        "E159": 0.8858
+      },
+      "views/D70E-control": {
+        "E159": 0.2529
+      },
+      "views/D70E-front": {
+        "E159": 0.9499
+      },
+      "views/D70E-left": {
+        "E159": 1.0238
+      },
+      "views/D70E-right": {
+        "E159": 0.8761
+      },
+      "views/D71A-front": {
+        "D71C": 0.8122
+      },
+      "views/D71A-left": {
+        "D71C": 0.6839
+      },
+      "views/D71C-front": {
+        "DAD2": 0.9497
+      },
+      "views/D71C-left": {
+        "DAD2": 0.9485
+      },
+      "views/D71D-front": {
+        "D71F": 0.7393
+      },
+      "views/D71D-left": {
+        "D71F": 1.1196,
+        "DAD2": 0.9182
+      },
+      "views/D71E-control": {
+        "D71F": 1.1928
+      },
+      "views/D71E-front": {
+        "D71F": 0.9659,
+        "D720": 0.9498
+      },
+      "views/D71E-left": {
+        "D720": 0.8624
+      },
+      "views/D71E-right": {
+        "D71F": 0.9024
+      },
+      "views/D71F-control": {
+        "D71E": 1.0602
+      },
+      "views/D71F-front": {
+        "D71E": 0.9504
+      },
+      "views/D71F-right": {
+        "D71E": 0.947
+      },
+      "views/D720-front": {
+        "D723": 0.549
+      },
+      "views/D720-right": {
+        "D723": 0.9181
+      },
+      "views/D935-front": {
+        "D938": 0.9502
+      },
+      "views/D935-left": {
+        "D878": 1.0538
+      },
+      "views/D935-right": {
+        "D938": 0.9068
+      },
+      "views/D938-control": {
+        "D935": 0.115
+      },
+      "views/D938-front": {
+        "D935": 0.9504
+      },
+      "views/D938-left": {
+        "D935": 0.9912
+      },
+      "views/D938-right": {
+        "D935": 0.9096
+      },
+      "views/D93A-front": {
+        "DB6A": 0.9503
+      },
+      "views/D93A-right": {
+        "DB6A": 0.9781
+      },
+      "views/DABC-control": {
+        "E09D": 1.1966
+      },
+      "views/DABC-front": {
+        "E09D": 0.9501
+      },
+      "views/DABC-right": {
+        "E09E": 0.9509
+      },
+      "views/DAC1-left": {
+        "E09E": 0.8865
+      },
+      "views/DAC1-right": {
+        "DABC": 0.9157
+      },
+      "views/DAC7-front": {
+        "DAC8": 0.9492
+      },
+      "views/DAC7-right": {
+        "DAC8": 1.0968
+      },
+      "views/DACA-front": {
+        "D9AC": 0.9497
+      },
+      "views/DACA-left": {
+        "D9AC": 1.0024
+      },
+      "views/DACA-right": {
+        "D9AC": 0.8969
+      },
+      "views/DCFF-left": {
+        "D8DD": 0.804
+      },
+      "views/DD01-control": {
+        "D8DD": 0.378
+      },
+      "views/DD01-front": {
+        "D8DD": 0.9484
+      },
+      "views/DD01-left": {
+        "D8DD": 0.7622
+      },
+      "views/DD01-right": {
+        "D8DD": 1.1345
+      },
+      "views/DD04-detail": {
+        "DD53": 1.1392
+      },
+      "views/DDB8-right": {
+        "DC95": 0.2665
+      },
+      "views/E09D-left": {
+        "E09B": 0.3895
+      },
+      "views/E09D-right": {
+        "DC91": 0.8864
+      },
+      "views/E09E-left": {
+        "DABC": 0.3006
+      },
+      "views/E09E-right": {
+        "DAC1": 0.3946
+      }
+    },
+    "repeated_stations": {}
+  },
+  "release": "NOT VERIFIED"
+}

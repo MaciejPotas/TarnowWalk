@@ -46,7 +46,7 @@ func paint(ink,x,y,z,em,material):
 	item.rotation.y=yaw
 	city.add_child(item)
 
-func bay(x:float,sill:float,height:float,w:float,grille:bool=false,warm:bool=false):
+func bay(x:float,sill:float,height:float,w:float,grille:bool=false,warm:bool=false,rectangular:bool=false):
 	var y:=sill+height*.5
 	part(x,y,.147,w+.429,height+.443,.221,shadow)
 	part(x,y,.199,w+.377,height+.37,.158,frame_white)
@@ -62,8 +62,9 @@ func bay(x:float,sill:float,height:float,w:float,grille:bool=false,warm:bool=fal
 	if grille:
 		for i in 8:
 			part(x-w*.5+(i+.5)*w/8.,y,.388,.02,height*.992,.019,black)
-		for y0 in [-.27,.0,.27]:
+		for y0 in ([-.375,-.25,-.125,0.,.125,.25,.375] if rectangular else [-.27,.0,.27]):
 			part(x,y+height*y0,.391,w,.026,.031,black)
+		if rectangular:return
 		for s in [-1,1]:
 			part(x,y,.404,.027,sqrt(w*w+height*height),.028,black,atan2(s*w,height))
 
@@ -80,6 +81,7 @@ func return_wall(a:Vector2,b:Vector2,corner:bool):
 	part(x,5.328,.037,length+.39,.848,.34,lime)
 	var block=city.barrier(origin+frame*Vector3(x,10.879,.084),Vector3(length-.144,12.477,.245))
 	block.rotation.y=yaw
+	if not corner:block.name="BiblosNorth"
 	for spec in [[11.392,.119,.367],[11.521,.157,.407],[11.637,.084,.466],[17.893,.149,.408],[18.012,.128,.546],[18.147,.167,.677],[18.352,.203,.852]]:
 		part(x,spec[0],.076,length+spec[2]*.59,spec[1],spec[2],frame_white if spec[0]!=11.521 else sand)
 	part(x,11.525,.311,length+.381,.038,.077,walnut)
@@ -96,8 +98,8 @@ func return_wall(a:Vector2,b:Vector2,corner:bool):
 		part(xx,h+.042,.171,span+.004,.097,.238,shadow)
 	if corner:
 		for i in 5:bay(1.476+i*2.844,12.595,3.139,1.618,false,i==1)
-		bay(1.452,7.902,2.719,1.336,true)
-		bay(4.014,7.969,2.696,1.316,true)
+		bay(1.452,7.902,2.719,1.336,true,false,true)
+		bay(4.014,7.969,2.696,1.316,true,false,true)
 		for s in [5.768,8.976]:
 			part(s,12.019,.211,.119,.143,.342,black)
 			part(s,12.042,.388,.185,.107,.116,walnut)
@@ -116,7 +118,10 @@ func return_wall(a:Vector2,b:Vector2,corner:bool):
 					var y:float=s[0]+s[1]*.5
 					part(xx,y,.147,s[2]+.429,s[1]+.443,.221,shadow)
 					part(xx,y,.199,s[2]+.377,s[1]+.37,.158,frame_white)
-					part(xx,y,.242,s[2]+.041,s[1]+.022,.113,lime)
+					part(xx,y,.184,s[2]+.041,s[1]+.022,.202,lime)
+					for sg in [-1,1]:
+						part(xx+sg*(s[2]*.5+.044),y,.327,.108,s[1]+.112,.235,frame_white if s[0]>11. else lime)
+					part(xx,s[0]+s[1]+.044,.327,s[2]+.183,.123,.241,frame_white if s[0]>11. else lime)
 					part(xx,s[0]-.067,.318,s[2]+.252,.082,.258,shadow)
 					part(xx,s[0]-.011,.354,s[2]+.332,.058,.244,walnut)
 				continue
@@ -136,7 +141,7 @@ func return_wall(a:Vector2,b:Vector2,corner:bool):
 				part(xx+.144,foot+1.247,.456,.063,.361,.073,brass)
 				part(xx,foot-.088,.273,1.755,.225,.514,sand)
 			else:
-				bay(xx,bottom,h,lower,true,false)
+				bay(xx,bottom,h,lower,true,false,true)
 			if i==4:
 				part(xx,6.982,.283,.694,.261,.084,black)
 				for j in 7:part(xx+(j-3)*.094,6.982,.343,.018,.272,.038,walnut)
@@ -144,6 +149,8 @@ func return_wall(a:Vector2,b:Vector2,corner:bool):
 				part(xx,5.739,.215,.539,.717,.196,shadow)
 				part(xx,5.739,.324,.469,.644,.058,sand)
 				part(xx+.169,5.76,.366,.022,.079,.047,walnut)
+		lantern(.263,11.538)
+		lantern(20.116,11.511)
 		# Put the drains between adjacent bays, clear of the glass.
 		for i in 3:
 			var u:float=[7.403,22.*length/ceili(length/.782),32.459][i]
@@ -151,6 +158,24 @@ func return_wall(a:Vector2,b:Vector2,corner:bool):
 			part(u,toe+.112,.21,.171,.217,.364,walnut)
 			part(u,(18.118+toe)*.5,.306,.122,18.118-toe,.114,walnut)
 			for j in 6:part(u,7.33+j*1.854,.266,.155,.066,.247,black)
+
+func lantern(x:float,sill:float):
+	# A projecting iron bracket at the east corner and one beyond the drain.
+	part(x,sill-.12,.324,.132,.59,.19,black)
+	part(x,sill,.682,.075,.075,.923,black)
+	part(x,sill-.23,.634,.064,.057,.612,black,.19)
+	part(x,sill+.11,1.083,.116,.256,.113,black)
+	for k in 6:
+		var s:=float(k)/5.
+		var size:=.213+.132*s
+		part(x,sill+.285+.103*k,1.083,size,.119,size,frame_white)
+		for a in [-1,1]:
+			for b in [-1,1]:
+				part(x+a*size*.5,sill+.285+.103*k,1.083+b*size*.5,.029,.127,.032,black)
+	for k in 4:
+		part(x,sill+.872+.054*k,1.083,.496-.11*k,.068,.496-.11*k,black)
+	part(x,sill+.222,1.083,.304,.062,.295,black)
+	part(x,sill+1.116,1.083,.068,.177,.067,black)
 
 func entrance():
 	var x:=6.861

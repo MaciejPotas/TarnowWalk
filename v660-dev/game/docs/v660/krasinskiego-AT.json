@@ -1,0 +1,355 @@
+{
+  "ok": true,
+  "northeast": {
+    "handover": [],
+    "points": 55,
+    "expected": 55,
+    "matched": 55,
+    "y_min": -11.388614654541,
+    "y_max": -11.3397579193115,
+    "relief": 0.04885673522949929,
+    "peak_error_m": 0.0,
+    "in_range": 55,
+    "nominal_all": true,
+    "within_road_limit": 55,
+    "overlying": [],
+    "issues": [],
+    "ok": true
+  },
+  "id": "ID-1263-289CB8DD-E193-049C-E053-CC2BA8C00B14",
+  "base_y": -11.675999999999988,
+  "target_y": [
+    -11.4,
+    -11.2
+  ],
+  "road_anchor_y": -11.112,
+  "nominal_all": false,
+  "faces": {
+    "E": {
+      "ok": true,
+      "ground": {
+        "handover": [],
+        "points": 231,
+        "expected": 231,
+        "matched": 231,
+        "y_min": -11.3352947235107,
+        "y_max": -11.1300373077393,
+        "relief": 0.2052574157713991,
+        "peak_error_m": 0.0,
+        "in_range": 132,
+        "nominal_all": false,
+        "within_road_limit": 231,
+        "overlying": [],
+        "issues": [],
+        "ok": true
+      },
+      "wall": {
+        "mesh_triangles": 2,
+        "plinth_triangles": 2,
+        "wall_bodies": [
+          "OldTownEast/@StaticBody3D@7828"
+        ],
+        "stations": 77,
+        "design_y": 4.393,
+        "survey_top_y": [
+          4.434000000000026,
+          4.3940000000000055
+        ],
+        "max_eave_difference": 0.04100000000002613,
+        "issues": [],
+        "ok": true
+      },
+      "windows": {
+        "expected": 60,
+        "casements_by_floor": [
+          12,
+          12,
+          12,
+          12,
+          12
+        ],
+        "wall_hits": 60,
+        "sill_points": 36,
+        "min_sill_clearance": 1.5469705505371003,
+        "issues": [],
+        "ok": true
+      },
+      "portals": {
+        "rows": [],
+        "ok": true
+      }
+    },
+    "S": {
+      "ok": true,
+      "ground": {
+        "handover": [
+          {
+            "u": 10.410142214053721,
+            "d": 1.327,
+            "xz": [
+              -431.852264404297,
+              209.366943359375
+            ],
+            "public": -11.2149543762207,
+            "legacy": {
+              "Krakowska/ground650650_6": -11.2149085998535
+            },
+            "hits": [
+              {
+                "body": "Krakowska/ground650650_6/ground650650_6_col",
+                "ny": 0.999884903430939,
+                "nz": -0.00245245662517846,
+                "x": 10.4101257324219,
+                "y": -11.2149085998535,
+                "z": 1.32701110839844
+              }
+            ]
+          },
+          {
+            "u": 10.8943348751725,
+            "d": 1.327,
+            "xz": [
+              -431.374420166016,
+              209.288681030273
+            ],
+            "public": -11.2076930999756,
+            "legacy": {
+              "Krakowska/ground650650_6": -11.2076568603516
+            },
+            "hits": [
+              {
+                "body": "Krakowska/ground650650_6/ground650650_6_col",
+                "ny": 0.999884903430939,
+                "nz": -0.00245245662517846,
+                "x": 10.8943786621094,
+                "y": -11.2076568603516,
+                "z": 1.32699584960938
+              }
+            ]
+          }
+        ],
+        "points": 69,
+        "expected": 69,
+        "matched": 69,
+        "y_min": -11.2453002929688,
+        "y_max": -11.1181697845459,
+        "relief": 0.12713050842289952,
+        "peak_error_m": 0.0,
+        "in_range": 19,
+        "nominal_all": false,
+        "within_road_limit": 69,
+        "overlying": [],
+        "issues": [],
+        "ok": true,
+        "original_pavement": true
+      },
+      "wall": {
+        "mesh_triangles": 2,
+        "plinth_triangles": 2,
+        "wall_bodies": [
+          "OldTownEast/@StaticBody3D@7826"
+        ],
+        "stations": 23,
+        "design_y": 4.393,
+        "survey_top_y": [
+          4.754000000000019,
+          4.434000000000026
+        ],
+        "max_eave_difference": 0.3610000000000193,
+        "issues": [],
+        "ok": true
+      },
+      "windows": {
+        "expected": 5,
+        "casements_by_floor": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "wall_hits": 5,
+        "sill_points": 3,
+        "min_sill_clearance": 1.8360803985596021,
+        "issues": [],
+        "ok": true
+      },
+      "portals": {
+        "rows": [],
+        "ok": true
+      }
+    },
+    "W": {
+      "ok": true,
+      "ground": {
+        "handover": [],
+        "points": 231,
+        "expected": 231,
+        "matched": 231,
+        "y_min": -11.3406238555908,
+        "y_max": -11.1278591156006,
+        "relief": 0.21276473999020062,
+        "peak_error_m": 0.0,
+        "in_range": 156,
+        "nominal_all": false,
+        "within_road_limit": 231,
+        "overlying": [
+          [
+            11.150159646806244,
+            0.396,
+            "OldTownEast/@StaticBody3D@7834",
+            -8.82420635223389
+          ],
+          [
+            11.150159646806244,
+            0.759,
+            "OldTownEast/@StaticBody3D@7836",
+            -11.0098686218262
+          ],
+          [
+            11.64572229777541,
+            0.396,
+            "OldTownEast/@StaticBody3D@7834",
+            -8.82420635223389
+          ],
+          [
+            11.64572229777541,
+            0.759,
+            "OldTownEast/@StaticBody3D@7836",
+            -11.0098686218262
+          ],
+          [
+            12.141284948744577,
+            0.396,
+            "OldTownEast/@StaticBody3D@7834",
+            -8.82420635223389
+          ],
+          [
+            12.141284948744577,
+            0.759,
+            "OldTownEast/@StaticBody3D@7836",
+            -11.0098686218262
+          ],
+          [
+            12.636847599713743,
+            0.396,
+            "OldTownEast/@StaticBody3D@7834",
+            -8.82420635223389
+          ],
+          [
+            12.636847599713743,
+            0.759,
+            "OldTownEast/@StaticBody3D@7836",
+            -11.0098686218262
+          ],
+          [
+            27.00816447781957,
+            0.396,
+            "OldTownEast/@StaticBody3D@7841",
+            -8.73994159698486
+          ],
+          [
+            27.00816447781957,
+            0.759,
+            "OldTownEast/@StaticBody3D@7843",
+            -10.9299421310425
+          ],
+          [
+            27.503727128788736,
+            0.396,
+            "OldTownEast/@StaticBody3D@7841",
+            -8.73994159698486
+          ],
+          [
+            27.503727128788736,
+            0.759,
+            "OldTownEast/@StaticBody3D@7843",
+            -10.9299421310425
+          ],
+          [
+            27.999289779757902,
+            0.396,
+            "OldTownEast/@StaticBody3D@7841",
+            -8.73994159698486
+          ],
+          [
+            27.999289779757902,
+            0.759,
+            "OldTownEast/@StaticBody3D@7843",
+            -10.9299421310425
+          ],
+          [
+            28.494852430727068,
+            0.396,
+            "OldTownEast/@StaticBody3D@7841",
+            -8.73994159698486
+          ],
+          [
+            28.494852430727068,
+            0.759,
+            "OldTownEast/@StaticBody3D@7843",
+            -10.9299421310425
+          ]
+        ],
+        "issues": [],
+        "ok": true
+      },
+      "wall": {
+        "mesh_triangles": 2,
+        "plinth_triangles": 2,
+        "wall_bodies": [
+          "OldTownEast/@StaticBody3D@7832"
+        ],
+        "stations": 77,
+        "design_y": 4.659,
+        "survey_top_y": [
+          4.713999999999999,
+          4.754000000000019
+        ],
+        "max_eave_difference": 0.09500000000001929,
+        "issues": [],
+        "ok": true
+      },
+      "windows": {
+        "expected": 58,
+        "casements_by_floor": [
+          10,
+          12,
+          12,
+          12,
+          12
+        ],
+        "wall_hits": 58,
+        "sill_points": 30,
+        "min_sill_clearance": 1.5487253112793002,
+        "issues": [],
+        "ok": true
+      },
+      "portals": {
+        "rows": [
+          {
+            "u": 12.019872099257132,
+            "levels": [
+              -11.0098686218262,
+              -11.1363687515259,
+              -11.268253326416
+            ],
+            "ok": true
+          },
+          {
+            "u": 27.817418286852217,
+            "levels": [
+              -10.9299421310425,
+              -11.0564422607422,
+              -11.1850700378418
+            ],
+            "ok": true
+          }
+        ],
+        "ok": true
+      }
+    }
+  },
+  "production_pck": "557f6dd77ce946ffd59cd6f572e7d46ff29211822d88c5e9d8b10fdff23d212f",
+  "data_sha256": "21e1aa887f2863a5ff7e136989861dd71f3f969f81d7de109e3fac0b2e7e5854"
+}

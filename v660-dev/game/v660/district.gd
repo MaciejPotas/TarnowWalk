@@ -53,6 +53,7 @@ var tile
 var metal
 var batches={}
 var sparse_indices={}
+var street_correction={}
 func setup(env):
  a=env
  name="OldTownEast"
@@ -64,6 +65,85 @@ func setup(env):
  W=dims[2]
  H=dims[3]
  data=f.get_buffer(f.get_length()-16).to_float32_array()
+ street_correction=preload("res://v660/strusinska_grade.gd").correct(self)
+ # DD3F. The grass crest obscured even the roof of the low hotel
+ # connector. Match the retained wall650_1793, leaving both streets alone.
+ var wing_changes=0
+ var wing=[Vector2(-759.21,355.44),Vector2(-764.76,342.62),Vector2(-727.87,316.58),Vector2(-733.33,308.73),Vector2(-733.54,307.86),Vector2(-719.35,305.05),Vector2(-719.57,303.91),Vector2(-678.94,296.22)]
+ for z in range(272,371):
+  for x in range(-784,-663):
+   var k=3*((z-Z)*W+x-X)
+   if data[k+2]<0.:continue
+   var point=Vector2(x,z)
+   var dist=INF
+   for i in range(1,wing.size()):
+    dist=minf(dist,point.distance_to(Geometry2D.get_closest_point_to_segment(point,wing[i-1],wing[i])))
+   if dist>=22.:continue
+   var original=data[k]
+   # The first riser at z=302.01 has base -13.241. The full front
+   # including both ends must stay open below the glazed shop sill.
+   var grade=-12.894-.358*(1.-smoothstep(8.,23.,point.distance_to(Vector2(-723.66,304.176))))
+   if original<=grade:continue
+   data[k]=lerpf(grade,original,smoothstep(5.15,22.,dist))
+   street_correction[Vector2i(x,z)]=original-data[k]
+   wing_changes+=1
+ print("TW660 Tarnovia yard ",wing_changes)
+ # The loading apron ends under its fence. Blend the northern pavement
+ # into it to keep a single walkable surface in front of E190.
+ for z in range(160,170):
+  for x in range(-575,-513):
+   var k=3*((z-Z)*W+x-X)
+   if data[k+2]<0. or data[k]>=-12.272:continue
+   var w=smoothstep(-574.,-570.,x)*smoothstep(514.,517.,-x)*smoothstep(160.9,165.6,z)
+   if w<=0.:continue
+   var before=data[k]
+   data[k]=lerpf(before,-12.272,w)
+   street_correction[Vector2i(x,z)]=before-data[k]
+ # Kościuszki 9, DA65 and DD40. The old DEM rises above the annex.
+ # Blend between the GUGiK ground rings and the preserved southern
+ # sidewalk before building the collision mesh and infill foundations.
+ var annex_changes=0
+ var peak_annex=0.
+ for z in range(214,273):
+  for x in range(-682,-576):
+   var k=3*((z-Z)*W+x-X)
+   if data[k+2]<0.:continue
+   var weight=smoothstep(-682.,-659.,x)*smoothstep(576.,600.,-x)*smoothstep(214.,227.,z)*smoothstep(-273.,-254.,-z)
+   var grade=lerpf(-12.901,-12.678,smoothstep(-645.,-598.,x))
+   if weight<=0. or data[k]<=grade:continue
+   var old=data[k]
+   data[k]=lerpf(old,grade,weight)
+   var diff=old-data[k]
+   if diff<=0.:continue
+   street_correction[Vector2i(x,z)]=diff
+   annex_changes+=1
+   peak_annex=maxf(peak_annex,diff)
+ print("TW660 Kosciuszki correction ",annex_changes," ",peak_annex)
+ # E810, Krótka 3. Outlier samples up to 2.9 m above the adjoining
+ # lanes formed spikes through the masonry. Use the two unchanged strips
+ # at z=-37 and -28. Terrain triangles and collision use the same vertices.
+ var fixed=0
+ var max_rise=0.
+ for x in range(158,173):
+  var near_k=3*((-37-Z)*W+x-X)
+  var far_k=near_k+27*W
+  for j in range(1,9):
+   var k=near_k+3*W*j
+   var grade=lerpf(data[near_k],data[far_k],j/9.)
+   if data[k]>grade+.115:
+    data[k]=grade
+    fixed+=1
+   max_rise=maxf(max_rise,data[k]-grade)
+ print("TW660 E810 DEM ",fixed," ",max_rise)
+ # Krakowska church steps. Remove positive DEM spikes only within the surveyed
+ # stair and landing strip, following the pavement's gradient at the same X.
+ for x in range(-619,-600):
+  var base_y=height(x,356)
+  for z in range(358,373):
+   var depth=.589*(x+609.52205)+.808*(z-365.8926)
+   if depth< -3.60 or depth>1.40:continue
+   var k=3*((z-Z)*W+x-X)
+   if data[k]>base_y+.001:data[k]=base_y
  mat.shader=preload("res://v660/paving.gdshader")
  mat.set_shader_parameter("stone",preload("res://world/district_setts.jpg"))
  mat.set_shader_parameter("slabs",preload("res://world/district_walk41.jpg"))
@@ -81,6 +161,8 @@ func setup(env):
  for n in world.get_node("Krakowska").find_children("terrain650_*","MeshInstance3D",true,false):
   if (n.global_transform*n.get_aabb()).end.x>X:n.material_override=distant
  preload("res://v660/grade.gd").align(self,world)
+ preload("res://v660/decf.gd").build(self,world)
+ preload("res://v660/church_steps.gd").rebuild(world)
  preload("res://v660/motion_bollards.gd").relocate(world)
  var stones=world.get_node("Rynek/Market stones")
  for i in stones.mesh.get_surface_count():
@@ -91,6 +173,7 @@ func setup(env):
    stones.set_surface_override_material(i,joint)
  for z in range(0,H-1,48):
   for x in range(0,W-1,48):terrain(x,z)
+ tarnovia_entrance()
  # Continuous ground now joins both sides of the former walking corridor.
  for n in world.get_node("WalkBoundary").get_children():
   if n is CollisionShape3D and n.position.x>X+1:n.disabled=true
@@ -155,11 +238,30 @@ func setup(env):
  preload("res://v660/burek.gd").build(self)
  preload("res://v660/landmarks.gd").new().build(self,world)
  preload("res://v660/north.gd").build(self,world)
+ load("res://v660/square.gd").new().streets(self)
+ load("res://v660/kopernika.gd").new().streets(self)
+ load("res://v660/schody.gd").new().streets(self)
+ load("res://v660/zydowska.gd").new().streets(self)
+ load("res://v660/kreta.gd").new().streets(self)
+ load("res://v660/walowa21.gd").new().streets(self)
+ load("res://v660/targowa.gd").new().streets(self)
+ load("res://v660/sowinskiego.gd").new().streets(self)
+ load("res://v660/rybna.gd").new().streets(self)
+ load("res://v660/setbacks.gd").new().attach(self,"D656",.645)
+ load("res://v660/marzenie.gd").new().streets(self)
+ load("res://v660/glowackiego.gd").new().streets(self)
+ load("res://v660/shop_letters.gd").new().streets(self)
+ load("res://v660/narutowicza.gd").new().streets(self)
+ load("res://v660/kazimierza.gd").new().streets(self)
+ load("res://v660/service_yards.gd").new().streets(self)
+ load("res://v660/krasinskiego.gd").new().streets(self)
+ load("res://v660/oskar.gd").new().streets(self)
  if ResourceLoader.exists("res://v660/trees.gd"):load("res://v660/trees.gd").build(world,self)
  flush()
  if ResourceLoader.exists("res://v660/swit.gd") and load("res://v660/swit.gd").can_instantiate():
   for i in 3:world.get_node("K63/TW_Facade_%02d"%i).hide()
   load("res://v660/swit.gd").build(self)
+  preload("res://v660/e191.gd").build(self)
  for lamp in find_children("*","OmniLight3D",true,false):
   night_lights.append([lamp,lamp.light_energy])
  print("TW660 sectors loaded ",count," footprints")
@@ -188,6 +290,9 @@ func _process(_dt):
   for jets in summer_fountains:jets.visible=not winter
   mat.set_shader_parameter("winter",winter)
   for roof in roof_materials:roof.set_shader_parameter("winter",winter)
+func grade_delta(x,z):
+ return street_correction.get(Vector2i(roundi(x),roundi(z)),0.)
+
 func height(x,z):
  return data[3*(clampi(roundi(x)-X,0,W-1)+W*clampi(roundi(z)-Z,0,H-1))]
 func terrain(x0,z0):
@@ -250,6 +355,26 @@ func terrain(x0,z0):
  add_child(n)
  n.create_trimesh_collision()
  n.get_child(0).get_child(0).shape.backface_collision=true
+func tarnovia_entrance():
+ # Eight risers of the imported mesh are visible only. Ramp through
+ # the tread centres, extending half a tread beyond the bottom nose.
+ var a0=Vector3(-726.7158,-13.252,303.22)
+ var b0=Vector3(-720.6143,-13.252,302.0117)
+ var axis=(b0-a0).normalized()
+ var forward=axis.cross(Vector3.UP)
+ var frame=Basis(axis,Vector3.UP,forward)
+ var unit=Vector2(.06177,.31194).length()
+ var start=(a0+b0)*.5-forward*unit*.56
+ var finish=(a0+b0)*.5+forward*unit*7.+Vector3.UP*1.2451
+ var pitch=atan2(1.2451,unit*7.56)
+ var tilted=frame*Basis(Vector3.RIGHT,-pitch)
+ var ramp=barrier((start+finish)*.5-tilted.y*.139,Vector3(a0.distance_to(b0),.278,start.distance_to(finish)))
+ ramp.name="Tarnovia_Ramp"
+ ramp.basis=tilted
+ var landing=barrier(finish+forward*.485-Vector3.UP*.628,Vector3(a0.distance_to(b0),1.256,.972))
+ landing.name="Tarnovia_Landing"
+ landing.basis=frame
+
 func barrier(p,size):
  var body=StaticBody3D.new()
  var shape=CollisionShape3D.new()
@@ -294,6 +419,8 @@ func flush():
   add_child(mesh)
  batches.clear()
 
+const M18=preload("res://v660/moscickiego.gd")
+var entrance_points={}
 func block(row):
  var kiosks=preload("res://v660/kiosks.gd")
  kiosks.configure(row)
@@ -309,9 +436,12 @@ func block(row):
  for i in pts.size():signed_area+=pts[i-1].cross(pts[i])
  var base=row[2] if row[6]!="OSM" else height(pts[0].x,pts[0].y)
  var top=base+maxf(2.5,row[3])
+ # Single arcaded terrace in front of Taras 5/5a. The OSM footprint has
+ # no measured height. A three-storey default hid both historic facades.
+ if row[0]=="osm-213811713":top=3.553
  var regular_levels=int(row[5]) if row[5]>0 else clampi(roundi(row[3]/3.55),1,6)
  var wall_color=Color(["cdafa0","dbc89d","c4c5b7","caaf87","cab99c","cbb7ad","b5b4ac","c5b596"][seed_id%8])
- var styles={"D650":["e5d6b3",2],"D651":["e7be68",3],"D706":["e6d9af",2],"D709":["e2dcc8",2],"DDE6":["e4cc86",3],"DD17":["dbbcb0",3],"D828":["e3d6af",3],"DCF9":["cdb5a8",3],"DCFA":["eedda4",3],"DDB2":["d8ccae",3],"D76E":["dedacd",2],"E08C":["e6dfc9",2],"DB79":["d6a195",3],"DB78":["dec8b6",3],"DB77":["efd9aa",2]}
+ var styles={"D650":["e5d6b3",2],"D651":["e7be68",3],"D706":["e6d9af",2],"D709":["e2dcc8",2],"DDE6":["e3cbcc",3],"DD17":["dbbcb0",3],"D828":["e3d6af",3],"DCF9":["cdb5a8",3],"DCFA":["eedda4",3],"DDB2":["edddbf",2],"D76E":["dedacd",2],"E08C":["e6dfc9",2],"DB79":["d6a195",3],"DB78":["dec8b6",3],"DB77":["efd9aa",2]}
  if row[6]=="PLAN":
   wall_color=Color(row[9])
   if row[10] in ["stone","cornice"]:styles[row[0]]=[row[9],regular_levels]
@@ -365,6 +495,29 @@ func block(row):
    if levels==1:
     service.panel(self,row[0],i,mid,axis,front,l,yaw,high,levels)
     continue
+  # Survey edges and their solid walls remain. The street elevations
+  # and two returns shared between neighbours have individual joinery.
+  if preload("res://v660/lwowska.gd").FACE.get(row[0],-1)==i:continue
+  if i in preload("res://v660/kupiecka.gd").EDGES.get(row[0],[]):continue
+  if i in preload("res://v660/kreta.gd").FACES_K.get(row[0],[]):continue
+  if row[0]=="11AD" and i in [2,3]:continue
+  if row[0]=="D825" and i==2:continue
+  if row[0]=="112A" and i==0:continue
+  if row[0]=="osm-213811713":continue
+  if row[0]=="E0D1" and i in [0,4]:continue
+  if row[0]=="E08E" and i in [0,4]:continue
+  if row[0]=="E0B1" and i==12:continue
+  if row[0]=="E0B2" and i==1:continue
+  if row[0]=="E08C" and i==2:continue
+  if row[0]=="D63B" and i==3:continue
+  if row[0]=="D63C" and i in [3,4]:continue
+  if row[0] in ["DDB2","DDE6"] and i==0:continue
+  if row[0]=="D76E" and i in [0,4]:continue
+  if row[0]=="D892" and i in [1,2,3]:continue
+  if row[0]=="E15E" and i in [0,1,2]:continue
+  if row[0]=="E166" and i in [0,1,2,7]:continue
+  if row[0]=="E165" and i in [0,1,2,16,17,18,19]:continue
+  if row[0]=="E161" and i in [0,6,7,8,9,10,11]:continue
   if row[0]=="0755" and i in [0,1,2,18]:continue
   if row[0]=="osm-221182870" and i in [0,4,5]:continue
   if row[0]=="E3A8" and i in [0,1,7]:continue
@@ -383,14 +536,18 @@ func block(row):
   if row[0] in ["E3B3","E3B4","E424","DDC3","E2B5"]:continue
   if row[0] in ["DCF0","DCF1","DCEF"] and front.z<-.83:continue
   if row[0]=="DD15" and i in [4,5]:continue
+  if row[0]=="DDDE" and i==1:continue
   if row[0]=="D64B" and i in [3,4,5,6]:continue
   if row[0]=="D64D" and i==2:continue
   # The rear wing of Kapitulna 9 shares both party walls. No blind windows.
   if row[0]=="D72C" and i in [9,10] and preload("res://v660/museum.gd").HAS_ANNEX:continue
+  if row[0]=="DC6E" and i in [0,1,2]:continue
   if row[0]=="D64A" and i in [2,3,4,5]:continue
   if row[0]=="DAC2" and i in range(2,13):continue
   if row[0]=="DABB" and i in [4,5,6,7,8,9,10]:continue
   if row[0]=="DABA" and i in [3,4,5,6,7,8,9]:continue
+  if row[0]=="0F77" and i in [7,8]:continue
+  if row[0]=="0F7F" and i in range(9,20):continue
   if row[0]=="D709" and i==2:continue
   if row[0]=="D706" and front.z>.84 and mid.z> -246.:continue
   if row[0]=="D651" and front.z>.87 and mid.z> -249.:continue
@@ -400,9 +557,20 @@ func block(row):
   if row[0]=="osm-213811823" and i in [0,1,2,3,6]:continue
   if row[0]=="osm-999704095" and i in [0,3,4]:continue
   if row[0]=="osm-999704096" and i in [3,4,5,6]:continue
+  if row[0]=="D6B6":
+   if i in range(1,16):continue
+   levels=3
+  if i in M18.PARTY.get(row[0],[]):continue
   if l<2.1:continue
+  var main_street=i in M18.STREET.get(row[0],[])
+  var primary=M18.ENTRIES.get(row[0],-1)==i
+  if main_street:
+   for ledge in [[.39,.136,.283],[.534,.043,.245]]:
+    box(mid+Vector3.UP*(high-ledge[0])+front*.17,Vector3(l,ledge[1],ledge[2]),trim,yaw)
   box(mid+Vector3.UP*(high-.17)+front*.105,Vector3(l+.08,.26,.23),trim,yaw)
-  box(mid+Vector3.UP*(y+.17)+front*.095,Vector3(l,.61,.16),plaster,yaw,wall_color.darkened(.41))
+  if row[0]=="DF7E" and i==1:
+   M18.foundation(self,mid,axis,front,l,y,yaw)
+  else:box(mid+Vector3.UP*(y+.17)+front*.095,Vector3(l,.61,.16),plaster,yaw,wall_color.darkened(.41))
   var close_street=mid.x>250. or mid.z>23. or mid.z< -168.
   if close_street and l>4.2 and high-y>3.97:
    var edge_pos=mid-axis*(l*.5-.24)
@@ -421,6 +589,36 @@ func block(row):
    pitch=(high-y)/levels
   var bays=maxi(1,roundi(l/rng.randf_range(2.65,3.8)))
   var door=clampi(seed_id%bays,0,bays-1)
+  if main_street:
+   bays=3 if primary and row[0]=="DF7E" else (4 if primary else 2)
+   door=1 if primary else -1
+  if row[0]=="DB7A" and i==5:
+   # Bernardyńska 4. Only the portion touching No. 2 is documented.
+   # Keep the existing axes and the uninterrupted surveyed street wall.
+   var lime4=material("f4f0e5",.91)
+   var base4=material("86594c",.861)
+   var dark4=material("453934",.653)
+   var bottom4=minf(low,y-.484)
+   box(mid+Vector3.UP*(bottom4+y+pitch)*.5+front*.083,Vector3(l,pitch+y-bottom4,.045),lime4,yaw)
+   box(mid+Vector3.UP*(bottom4+y+.522)*.5+front*.113,Vector3(l,y+.522-bottom4,.139),base4,yaw)
+   box(mid+Vector3.UP*(y+.554)+front*.164,Vector3(l,.058,.094),lime4,yaw)
+   # The photograph shows a single deep transom, dark wood and a white
+   # lintel under the eaves. Use a threshold tied to the sloping street.
+   door=0
+   var center4=mid-axis*(l*.5-l/(2.*bays))
+   var y4=preload("res://v660/promenade.gd").floor_sample(self,center4+front*.52)
+   var lid4=y+pitch-.212
+   var head4=y4+2.151
+   var frame4=center4+Vector3.UP*lerpf(head4,lid4,.5)
+   box(frame4+front*.229,Vector3(1.622,lid4-head4+.082,.156),dark4,yaw)
+   box(frame4+front*.325,Vector3(1.452,lid4-head4-.089,.046),panes[0],yaw)
+   box(center4+Vector3.UP*head4+front*.312,Vector3(1.655,.114,.145),lime4,yaw)
+   box(center4+Vector3.UP*(lid4+.062)+front*.266,Vector3(1.786,.113,.197),lime4,yaw)
+   for side4 in [-1,1]:
+    box(center4+axis*side4*.797+Vector3.UP*(head4+y4)*.5+front*.209,Vector3(.107,head4-y4,.189),dark4,yaw)
+   box(center4+axis*.138+Vector3.UP*(y4+.945)+front*.33,Vector3(.062,.371,.097),metal,yaw)
+   print("TW660 Bernardynska 4 ",JSON.stringify([bays,y4,head4,lid4]))
+  if row[0]=="DF7E" and i==1:door=-1
   if row[0]=="DDDE" and i==1:
    bays=5
    door=1
@@ -456,8 +654,16 @@ func block(row):
     box(pos+front*.246,Vector3(.058,h,.046),metal,yaw)
     box(pos+front*.244+Vector3.UP*h*.19,Vector3(w,.055,.047),metal,yaw)
     var gateway=row[0].begins_with("twLE") or row[0].begins_with("twSZ") and int(row[0].substr(4))>=56
+    if entry:
+     if not entrance_points.has(row[0]):entrance_points[row[0]]=[]
+     entrance_points[row[0]].append([pos,front,axis,h])
     if gateway and floor_num==0:
      load("res://v660/edgeview.gd").detail(self,row[0],pos,front,axis,w,h,yaw,entry,floor_num,j)
+    elif primary and entry:M18.portal(self,row[0],pos,front,axis,w,h,yaw)
+    elif main_street and floor_num==1:
+     box(pos+Vector3.UP*(h*.5+.173)+front*.16,Vector3(w+.46,.116,.281),trim,yaw)
+     for side in [-1,1]:
+      box(pos+axis*side*(w*.5-.027)+Vector3.UP*(h*.5+.063)+front*.18,Vector3(.095,.167,.148),trim,yaw)
     elif entry:decorated_door(pos,front,axis,w,h,yaw,wall_color)
     if row[0] in styles and not entry:
      box(pos+Vector3.UP*(h*.5+.196)+front*.17,Vector3(w+.43,.127,.275),trim,yaw)

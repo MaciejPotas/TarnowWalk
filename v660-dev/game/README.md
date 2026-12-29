@@ -1,10 +1,20 @@
 # Tarnów Walk 3D 6.6.0-dev
 
-## W660C04 - Windows x64 - 29.12.2026
+## AT + W660C04 - 29.12.2026
 
-W660C03 zawiera poprawkę kamery koła z 9a57ef4. W660C04 dodaje podświetlenie podziałek i cyfr zegarów. Obie paczki sprawdzono oddzielnie w Godot 4.8 na Linuksie bez obrazu. Uruchomienie EXE i odbiór graficzny na Windows pozostają otwarte. [Wyniki i instrukcja testów](qa/W660C04.md).
+[Podsumowanie etapu](docs/v660/STATUS.md) i [raport budynków](docs/v660/buildings.html) dotyczą AT. Odbiór uzyskało 136 z 985 wpisów (134 z 972 obiektów). Plik HTML można otworzyć lokalnie. Podglądy obrazów wymagają folderów z kadrami. W repozytorium są oceny i sumy kontrolne z AT. Zdjęcia, poprzednie serie audytów i surowe logi testów pozostają lokalne. Projekt jest w toku.
 
-W tym katalogu obowiązuje [manifest660.json](manifest660.json). Po pobraniu repozytorium wykonaj z katalogu v660-dev polecenie `python game/restore660.py`. Przywraca teren i sprawdza aktualny zestaw plików. Starsze pliki restore.py i manifest.json w katalogu nadrzędnym dotyczą wydania 010e11b i zgłoszą różnice w aktualnych źródłach. [Archiwalne wyniki W660C02](qa/W660C02.md).
+Uruchom w katalogu v660-dev z pakietem bazowym WIP64l opisanym poniżej. Pierwsze polecenie przywraca teren i sprawdza 194 zasoby. Drugi krok buduje zintegrowane źródła z [kamerą wheel01](qa/wheel01.md) i [podświetleniem zegarów C04](qa/W660C04.md). Trzeci odtwarza oddzielny pakiet sprzed obu zmian, zgodny z wynikami kontroli AT. Kompilacja nie otwiera okna gry.
+
+```powershell
+python -B game/restore660.py
+python -B game/build660.py base run
+python -B game/build660.py base audit-AT --audit-at
+```
+
+[Manifest](manifest660.json) podaje obie sumy SHA-256. Oba warianty zbudowano. Kontrola 5037 kadrów obejmuje wyłącznie AT. Zintegrowany wariant wymaga jeszcze uruchomienia na GPU. Dla nowego oznaczenia domyślne wykonanie qa/capture_districts.py łączy wszystkie 17 sektorów fotograficznych w jedną sesję. Test startów i osiem prób pomiarowych są osobne. Użyj --per-sector do odtworzenia starszego trybu.
+
+[AU3](qa/drafts/AU3.patch) zawiera rozpoczęte prace nad następnym etapem. Nie jest ładowany w czasie gry. [Zakres i otwarte kwestie](docs/v660/NEXT_ACTION.md).
 
 Nakładka źródłowa na oryginalny eksport Godot 4.7.2 dla Windows x64. Projekt w toku, bez odbioru końcowego. Nie wymaga instalacji edytora. Uruchamiaj polecenia z katalogu nadrzędnego zawierającego game, base oraz qa. Wymagany Python 3.11 lub nowszy.
 

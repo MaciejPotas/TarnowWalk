@@ -38,11 +38,11 @@ survey[17]=[[x+.5,z] for x,z in survey[17]]
 for i in [50,52,53]:survey[i]=[[x+1.93,z] for x,z in survey[i]]
 # Northern courtyard, south-side street fronts and wings along Szeroka.
 for i,(key,address,levels,h,rise,paint,style) in enumerate([
-('L02','Lwowska 2',3,11.9,3.8,'e1c4a0','cornice'),('L02w','',2,7.6,2.4,'cead99','yard'),
+('L02','Lwowska 2',2,8.36,4.27,'eed49e','cornice'),('L02w','',2,7.6,2.4,'cead99','yard'),
 ('L04','Lwowska 4',3,12.6,3.5,'bf9a84','stone'),('L06','Lwowska 6',2,8.2,2.4,'dcc084','stone'),
-('L08','Lwowska 8',3,11.7,2.8,'cd9a82','cornice'),('L10','Lwowska 10',3,12.1,3.5,'dfc8a9','stone'),
-('L14','Lwowska 14',4,14.4,2.7,'ddab90','modern'),('L12','Lwowska 12',4,14.2,2.8,'d8a788','modern'),
-('L01','Lwowska 1',3,11.8,2.7,'d5b29f','stone'),('L03','Lwowska 3',2,8.2,2.8,'cabb9d','cornice'),
+('L08','Lwowska 8',2,6.69,2.03,'dbb58c','cornice'),('L10','Lwowska 10',3,12.1,3.5,'a05c44','stone'),
+('L14','Lwowska 14',4,14.4,2.7,'ddab90','modern'),('L12','Lwowska 12',3,12.41,2.86,'e2ac93','stone'),
+('L01','Lwowska 1',3,11.8,2.7,'d5b29f','stone'),('L03','Lwowska 3',3,12.09,2.8,'dabba5','cornice'),
 ('L05','Lwowska 5',3,12.3,3.3,'dbc8a7','cornice'),('L07','Lwowska 7',3,11.5,3.2,'c8b599','stone'),
 ('L09','Lwowska 9',2,8.3,2.5,'bc9281','stone'),('L11','Lwowska 11',3,11.2,3.2,'d9d4bf','cornice'),
 ('L13','Lwowska 13',4,14.4,2.1,'d7bcac','modern'),('S02','',2,7.5,3.2,'d3c7ac','stone'),
@@ -78,6 +78,12 @@ band('PR2','',1,3.2,1.9,'c8b7b0','yard',(419.9,98.6),(419.6,119.),6.2,fr)
 band('PR3','',2,7.9,2.9,'dad4bf','stone',(432.4,125.3),(436.2,140.9),-19.8,fr)
 band('PR4','',1,3.2,1.6,'bbada0','yard',(460.7,107.8),(486.4,105.6),10.6,fr)
 band('PR5','',2,7.4,2.1,'d7bc99','yard',(466.1,121.),(489.3,118.1),13.9,fr)
+# The aerial L10 outline contained nos. 10 and 12. The six-bay front
+# extends further east than the preliminary split. This is still a visual
+# estimate, shared exactly by both parcels, not a cadastral measurement.
+for r in lots:
+    if r[0]=='twL12':r[1][1:3]=[[515.46,-174.66],[521.12,-158.26]]
+    if r[0]=='twL14':r[1][3:5]=[[521.12,-158.26],[515.46,-174.66]]
 # Keep uncertain street numbers out of the verified address field.
 confirmed={'twSZ50','twL14','twL02','twL06','twL10','twL11','twL03','twF07','twF08','twB19','twB24'}
 for row in lots:

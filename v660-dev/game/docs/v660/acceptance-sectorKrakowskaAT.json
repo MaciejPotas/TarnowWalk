@@ -1,0 +1,71 @@
+{
+  "pck": "557f6dd77ce946ffd59cd6f572e7d46ff29211822d88c5e9d8b10fdff23d212f",
+  "batch": "sectorKrakowskaAT",
+  "reviews": {
+    "architecture": "0bd7d262ad6b19ddb71865079538400236bb34a5bb50fe2da160bd9bad1cfe2b",
+    "visual": "18ff9e1ad2dfe2d54870c48c4ded1f9efde1a02526f58649394e8aa04cc050f1",
+    "technical": "f2ef621073951b994e069c536a8b388361ad1090e6c34c0a8c79d48c0c25fc9e"
+  },
+  "buildings": [
+    {
+      "id": "DEC4",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Krakowska 33. Ceglany front z pięcioma osiami. Łuki przyziemia, niebieski pas reklam oraz pionowy napis po prawej widoczne na detalu i z obu stron."
+    },
+    {
+      "id": "DEC5",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Krakowska 31. Rozdzielone witryny z odmiennymi szyldami, wejście pośrodku i balkon na jasnym piętrze. Skrajna część z prawej oszacowana."
+    },
+    {
+      "id": "DECC",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Krakowska 51. Bryła wystaje ponad obu sąsiadów. Widać poziome pasy balkonów, wysunięty okap, podziały witryn i wycofane wejście. Szczegóły lokali przybliżone."
+    },
+    {
+      "id": "DD4D",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Krakowska 25. Trzy zaokrąglone wykusze, żółty tynk, podział stolarki i osobne przeszklenia handlowe u dołu. Potwierdzony narożnik przy uliczce."
+    },
+    {
+      "id": "DE0B",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Krakowska 35. Narożna wieżyczka i podwyższony szczyt na tle cegły, pod nimi łuki witryn z półkolistymi nadświetlami. Hełm niższy niż w źródle."
+    },
+    {
+      "id": "DECD",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Krakowska 49. Dwa poziomy z balkonami, górny rząd bez nich i wąska brama wśród szyldów usług. Dawne oznaczenia lokali."
+    },
+    {
+      "id": "DECE",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Krakowska 47. Długie piętro nad lokalami, układ balustrad na tle trzech kondygnacji wysokich okien. Widać środkowe wejście i zróżnicowane podziały sklepów."
+    },
+    {
+      "id": "D76E",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Żydowska 4. Wąski pomarańczowy front z dwoma oknami na każdym piętrze. Ujęcie z bliska potwierdza wejście po lewej i ciemną podstawę pod witryną."
+    },
+    {
+      "id": "DB16",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Krakowska 41. Dwie pary okien, łukowy przejazd, ceglane lukarny oraz stopniowany szczyt. Widok w osi bramy i z dziedzińca jest zgodny z próbami prześwitu i pomiarami posadzki. Nie weryfikowano jazdy pojazdem."
+    },
+    {
+      "id": "D6B6",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Kopernika 5. Ryzalit szkoły z trzema łukami wejściowymi, wyższym środkowym portalem, datą 1874 i tablicami. W skrzydłach czytelne zmiany rytmu i poziomu nadproży."
+    }
+  ]
+}

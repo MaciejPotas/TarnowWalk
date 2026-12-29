@@ -15,14 +15,39 @@ static func build(d):
  var snow=d.material("c2c7ca",.81)
  var replaced=JSON.parse_string(FileAccess.get_file_as_string("res://v660/rebase.json")).map(func(entry):return entry[0][0])
  preload("res://v660/school.gd").new().build(d)
- var done=0
+ var done=preload("res://v660/kosciuszki.gd").new().streets(d)
+ done+=preload("res://v660/switezianka.gd").new().streets(d)
+ done+=preload("res://v660/bema.gd").new().streets(d)
+ preload("res://v660/konckich.gd").new().streets(d)
+ for item in JSON.parse_string(FileAccess.get_file_as_string("res://v660/extended.json")):
+  if item[0]=="DDB9":done+=preload("res://v660/seminary.gd").new().build(d,item)
+ done+=preload("res://v660/kaczkowskiego.gd").new().streets(d)
+ var restored=[]
+ var openings={}
+ var adjusted=[]
  var entrance={}
  for row_i in rows.size():
   var r=rows[row_i]
+  if preload("res://v660/kaczkowskiego.gd").owns(r):continue
   var references=floors.get(("f"+str(row_i)) if row_i<facets_count else ("e"+str(row_i-facets_count)),{})
   if r[0] in replaced or r[0]=="D74F":continue
+  if r[0]=="E190" and (r[5]>.9 or r[6]>.9):continue
+  # DD3F has six original 2.37 m tall lights in rooms650_1693.
+  # Keep both the short return and the other end of the building.
+  if r[0]=="DD3F" and is_equal_approx(r[1],-677.93):continue
+  if r[0] in ["12DA","D277","CEA4"] and r[6]<-.9:continue
+  if r[0]=="DDB9":continue
+  if r[0]=="D64C" and r[5]<-.99:continue
+  if r[0]=="D721" and r[5]<-.99:continue
+  if r[0]=="D722" and (r[5]<-.99 or r[6]>.99):continue
+  if r[0]=="DA65" and r[6]>.91:continue
+  if r[0]=="E193" and (r[6]>.91 or (absf(r[5])>.91 and absf(r[4]-r[2])>30.)):continue
+  if r[0]=="D7D4" and r[6]>.7 and r[2]>36.:continue
+  if r[0] in ["E86E","D8A3"]:continue
   # School complex and Goldhammera 4,6. Their fronts are rebuilt in
   # szczepanik.gd. Omit only the adjoining party walls on the east edge.
+  # The street elevation of Krakowska 14 already exists in the imported mesh.
+  if r[0]=="128E" and r[9]=="apartment":continue
   if r[0]=="E09D" and (r[5]>.7 or r[6]<-.91):continue
   if r[0]=="E09E" and r[5]>.95:continue
   if r[0]=="DC91" and (r[6]<-.91 or r[5]>.98 and r[1]>272.):continue
@@ -42,7 +67,16 @@ static func build(d):
   # Low roof of the service wing joins the A483 gable at 12.47 m.
   var high=12.49 if r[0]=="D7C9" else r[8]
   var height=high-floor_y
-  if height<2.32 or absf(floor_y-r[7])>3.:continue
+  # r[7] describes the pre-correction terrain. Compare a like-for-like
+  # height before rejecting a row, then position every opening on the live mesh.
+  var delta=d.grade_delta(mid.x,mid.z)
+  var original_y=floor_y+delta
+  var mismatch=absf(floor_y-r[7])>3.
+  if height<2.32 or (mismatch and absf(original_y-r[7])>3.):continue
+  var corrected=absf(delta)>.001 or absf(d.grade_delta(u.x,u.z))>.001 or absf(d.grade_delta(v.x,v.z))>.001
+  var facet_key=("f"+str(row_i)) if row_i<facets_count else ("e"+str(row_i-facets_count))
+  var emitted=0
+  if corrected:adjusted.append(facet_key+":"+r[0])
   var lower=minf(r[7],minf(d.height(u.x,u.z),d.height(v.x,v.z)))-.36
   if r[0] in ["DF7D","DECB","DE02"]:
    var depth_to_grade=high-lower
@@ -50,6 +84,7 @@ static func build(d):
    var wall=Vector3(length,depth_to_grade,.082)
    d.box(center,wall,d.plaster,yaw,Color("d4bf9e") if r[0]=="DECB" else Color("cdc7b7"))
    d.barrier(center,wall).rotation.y=yaw
+   if r[0]=="DECB" and length>33.:continue
   if r[0] in ["D7C9","osm-213811649"]:
    # Return behind the service wing of Katedralny 1. Its GML parcel lies
    # across (and partially between) Rynek 24 and the former A483 mesh.
@@ -86,12 +121,11 @@ static func build(d):
   var estate=r[9]=="estate"
   var apartment=r[9]=="apartment"
   if estate:levels=roundi(height/3.03)
-  if r[0]=="DECB" and height>14.:levels=5
+  if r[0]=="DECB" and height>14.:levels=4
   if r[0]=="E0D9":levels=2
   var rowsize=height/levels
   var bays=maxi(1,roundi(length/(3.65 if service else 2.98 if house else 3.39)))
   if estate:bays=roundi(length/2.945)
-  if r[0]=="DECB" and length>33.:bays=11
   var spacing=length/bays
   var base=mid+Vector3.UP*(lower+depth*.5)
   d.box(base+front*.048,Vector3(length,depth,.159),ledge,yaw)
@@ -106,9 +140,40 @@ static func build(d):
     var x=(i+.5)*spacing-length*.5
     var c=mid+axis*x+Vector3.UP*y
     var dimensions=references.get(str(i),null) if level==0 else null
+    if r[0]=="D4D1" and r[6]<-.87 and i==bays-1:continue
+    if r[0]=="D400" and r[6]<-.99 and level==0 and i==2:continue
     var first_entry=i==0
     if estate or apartment:first_entry=i==bays/2 or (estate and bays>13 and absi(i-bays/2)==7)
-    if level==0 and first_entry and length>4.68 and (not entrance.has(r[0]) or estate):
+    # Both E193 portals belong to the custom western elevation. The
+    # short NE return is a window bay, not a third stair in the pavement.
+    var entry=r[0]!="E193" and level==0 and first_entry and length>4.68 and (not entrance.has(r[0]) or estate)
+    # Cached openings refer to the former street. Recalculate both jambs,
+    # including windows on rows for which no threshold was previously needed.
+    if level==0 and corrected:
+     var half=.891 if entry else (.934 if estate else .737)
+     var pavement=c+front*.627
+     var center_y=preload("res://v660/promenade.gd").floor_sample(d,pavement)
+     var left_y=preload("res://v660/promenade.gd").floor_sample(d,pavement-axis*half)
+     var right_y=preload("res://v660/promenade.gd").floor_sample(d,pavement+axis*half)
+     var highest=maxf(center_y,maxf(left_y,right_y))
+     var lowest=minf(center_y,minf(left_y,right_y))
+     var top=floor_y+rowsize-.287
+     if entry:
+      var door_y=highest+.069
+      var clear=minf(2.56,top-door_y)
+      if clear<1.867:
+       print("TW660 threshold too low ",r[0]," ",facet_key," ",i)
+       continue
+      dimensions=[1,door_y,clear,lowest,highest]
+      if !d.entrance_points.has(r[0]):d.entrance_points[r[0]]=[]
+      d.entrance_points[r[0]].append([Vector3(c.x,door_y+clear*.5,c.z),front,axis,clear])
+     else:
+      var base_y=maxf(highest+.618,floor_y+rowsize*(.433 if low else .231))
+      var span=minf(top-base_y,minf(1.882,rowsize*(.39 if low else .555)))
+      if span<.632:continue
+      dimensions=[0,base_y,span,lowest,highest]
+    if entry:
+     emitted+=1
      entrance[r[0]]=true
      var w=2.62 if low and spacing>3.1 else 1.53
      var h=minf(rowsize*.843,2.624)
@@ -118,7 +183,7 @@ static func build(d):
       h=dimensions[2]
       var base_height=c.y-dimensions[3]+.106
       d.box(c+front*.295-Vector3.UP*(base_height*.5),Vector3(w+.214,base_height,.565),risers,yaw)
-      if base_height>.25:
+      if base_height>.25 or corrected:
        var curb=d.barrier(c+front*.295-Vector3.UP*(base_height*.5),Vector3(w+.214,base_height,.565))
        curb.name="EntrySill_"+r[0]+"_"+str(row_i)+"_"+str(i)
        curb.rotation.y=yaw
@@ -144,6 +209,7 @@ static func build(d):
      assert(dimensions[0]==0)
      h=dimensions[2]
      pos.y=dimensions[1]+h*.5
+    emitted+=1
     d.box(pos+front*.041,Vector3(w+.213,h+.221,.164),border,yaw)
     d.box(pos+front*.142,Vector3(w+.032,h+.032,.107),frame,yaw)
     d.box(pos+front*.217,Vector3(w-.133,h-.135,.044),d.panes[int((style+i+level*3)%5==0)],yaw)
@@ -161,5 +227,12 @@ static func build(d):
    var edge=mid+axis*(length*.5-.264)+front*.164
    d.box(edge+Vector3.UP*(floor_y+height*.5),Vector3(.105,height,.103),zinc,yaw)
    for j in range(1,int(height),2):d.box(edge+Vector3.UP*(floor_y+j),Vector3(.149,.067,.153),d.metal,yaw)
+  if mismatch:
+   var key=facet_key+":"+r[0]
+   openings[key]=emitted
+   if emitted>0:restored.append(key)
   done+=1
+ print("TW660 grade openings ",JSON.stringify(openings))
+ print("TW660 grade restored ",JSON.stringify(restored))
+ print("TW660 grade adjusted ",JSON.stringify(adjusted))
  print("TW660 exposed elevations ",done)

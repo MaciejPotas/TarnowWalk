@@ -1,0 +1,177 @@
+{
+  "vertices": 96,
+  "peak": [
+    -601.0,
+    -12.513199806213379,
+    358.0
+  ],
+  "peak_error_m": 0.00013456340111734494,
+  "max_abs_error_m": 0.00013456340111734494,
+  "treads": {
+    "-12.421": {
+      "area_m2": 3.631670633330941,
+      "terrain": {
+        "overlap_m2": 0.46373569733950604,
+        "above_m2": 0.0,
+        "max_y_minus_tread_m": -0.12659979248046938
+      },
+      "sidewalk": {
+        "overlap_m2": 3.6316706333309225,
+        "above_m2": 0.0,
+        "max_y_minus_tread_m": -0.07104125183541221
+      }
+    },
+    "-12.324": {
+      "area_m2": 3.6317412555217743,
+      "terrain": {
+        "overlap_m2": 1.4031587595415007,
+        "above_m2": 0.0,
+        "max_y_minus_tread_m": -0.2235997924804689
+      },
+      "sidewalk": {
+        "overlap_m2": 3.631741255521781,
+        "above_m2": 0.0,
+        "max_y_minus_tread_m": -0.16962181762440842
+      }
+    },
+    "-12.226": {
+      "area_m2": 3.6319124856963754,
+      "terrain": {
+        "overlap_m2": 2.7304278489953524,
+        "above_m2": 0.0,
+        "max_y_minus_tread_m": -0.3215997924804679
+      },
+      "sidewalk": {
+        "overlap_m2": 3.63191248569644,
+        "above_m2": 0.0,
+        "max_y_minus_tread_m": -0.26920017466367874
+      }
+    },
+    "-12.129": {
+      "area_m2": 3.631033604964614,
+      "terrain": {
+        "overlap_m2": 3.5364521802809983,
+        "above_m2": 0.0,
+        "max_y_minus_tread_m": -0.4197890704534952
+      },
+      "sidewalk": {
+        "overlap_m2": 3.6310336049645047,
+        "above_m2": 0.0,
+        "max_y_minus_tread_m": -0.3677802215318291
+      }
+    }
+  },
+  "production_pck": "557f6dd77ce946ffd59cd6f572e7d46ff29211822d88c5e9d8b10fdff23d212f",
+  "ramp": {
+    "samples": 200,
+    "max_center_error_m": 0.0003800430297999924,
+    "max_increment_m": 0.012206077575699581
+  },
+  "line_of_sight": [
+    {
+      "pixel": [
+        1672,
+        690
+      ],
+      "expected": "Krakowska/brick650_1492",
+      "first": "Krakowska/brick650_1492",
+      "position": [
+        -606.3586626111783,
+        -11.328341002477092,
+        361.7790171251516
+      ]
+    },
+    {
+      "pixel": [
+        1730,
+        774
+      ],
+      "expected": "Krakowska/brick650_1492",
+      "first": "Krakowska/brick650_1492",
+      "position": [
+        -605.9912355196141,
+        -11.772686418113956,
+        362.18846427713237
+      ]
+    },
+    {
+      "pixel": [
+        593,
+        930
+      ],
+      "expected": "Krakowska/stairs650_8",
+      "first": "Krakowska/stairs650_8",
+      "position": [
+        -610.2102425215613,
+        -12.398559658939377,
+        366.8768196268063
+      ]
+    },
+    {
+      "pixel": [
+        794,
+        893
+      ],
+      "expected": "Krakowska/stairs650_8",
+      "first": "Krakowska/stairs650_8",
+      "position": [
+        -609.6879881772626,
+        -12.293632899932785,
+        366.0135680237683
+      ]
+    },
+    {
+      "pixel": [
+        1171,
+        896
+      ],
+      "expected": "Krakowska/stairs650_8",
+      "first": "Krakowska/stairs650_8",
+      "position": [
+        -608.1185581743446,
+        -12.29484621585578,
+        364.8695119978288
+      ]
+    },
+    {
+      "pixel": [
+        1522,
+        909
+      ],
+      "expected": "Krakowska/stairs650_8",
+      "first": "Krakowska/stairs650_8",
+      "position": [
+        -606.6531617385856,
+        -12.323999404907227,
+        363.93342246218964
+      ]
+    },
+    {
+      "pixel": [
+        87,
+        888
+      ],
+      "expected": "Krakowska/stairs650_8",
+      "first": "Krakowska/stairs650_8",
+      "position": [
+        -612.7130975591384,
+        -12.294557976452712,
+        368.2187601068981
+      ]
+    },
+    {
+      "pixel": [
+        1603,
+        868
+      ],
+      "expected": "Krakowska/stairs650_8",
+      "first": "Krakowska/stairs650_8",
+      "position": [
+        -606.449815853889,
+        -12.211836040724531,
+        363.17044854563335
+      ]
+    }
+  ],
+  "pass_df82": true
+}

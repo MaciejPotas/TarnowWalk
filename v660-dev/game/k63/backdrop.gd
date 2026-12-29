@@ -43,6 +43,11 @@ static func apply(_world,folder):
  mat.vertex_color_is_srgb=true
  mat.roughness=.85
  for id in WALLS.size():
+  # E9B5 now uses the surveyed service court and a raised roof. Its
+  # three former facades are 5.2 metres below the new floor datum.
+  # E9B7 now starts at -6.30. The upper panes of the old three-storey
+  # layout cut its two-storey facade and the plinth on the north and west.
+  if id in [5,6,7,8,9] and not "--baseline-geometry" in OS.get_cmdline_user_args():continue
   var row=WALLS[id]
   var origin=Vector3(row[0],row[4],row[1])
   var axis=Vector3(row[2],row[4],row[3])-origin

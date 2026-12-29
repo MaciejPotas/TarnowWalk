@@ -1,0 +1,397 @@
+extends "res://v660/schody.gd"
+
+# MZB: Żydowska 2 (S, W), 3 (N), 4 (N, S), 5-7 (N).
+# The upper joinery is set independently for each historic elevation.
+const BISQUE=Color("dfbeae")
+const ALMOND=Color("eddccd")
+const APRICOT=Color("d9916a")
+const ROSE=Color("e3cbcc")
+const CARVED=Color("bc9e90")
+const EBONY=Color("302927")
+const LATTE=Color("d3b59b")
+
+func streets(district):
+ d=district
+ rng.seed=204055
+ address=2
+ address=8
+ m.group="Plac_Rybny_8_E08E"
+ grades[m.group]=6.83
+ school_front()
+ address=2
+ m.group="Zydowska_2_E08B"
+ grades[m.group]=7.19
+ number_two()
+ address=3
+ m.group="Zydowska_3_DDB2"
+ grades[m.group]=6.576
+ number_three()
+ address=4
+ m.group="Zydowska_4_D76E"
+ grades[m.group]=6.916
+ number_four()
+ address=5
+ m.group="Zydowska_5_DDE6"
+ grades[m.group]=6.339
+ number_five()
+ address=6
+ m.group="Krotka_6_D773"
+ grades[m.group]=5.674
+ short_six()
+ number_six()
+ install_fronts()
+
+func level(x,z=.689):
+ var site=pt(x,0.,z)
+ return d.height(site.x,site.z)
+
+func wall(top,split,tone,base,z=.164,flush_barrier=false):
+ var bottom=level(L*.5)-1.68
+ box(L*.5,(top+split)*.5,z,L+.004,top-split,.151,tone)
+ box(L*.5,(split+bottom)*.5,z,L+.004,split-bottom,.151,base)
+ step_band(L*.5,top-.084,z+.105,L,ALMOND)
+ box(L*.5,top+.033,z+.214,L+.058,.066,.328,EBONY)
+ box(L*.5,split,z+.122,L,.125,.213,CARVED)
+ box(L*.5,split+.081,z+.188,L,.049,.21,ALMOND)
+ d.barrier(pt(.5*L,(bottom+split)*.5,z),Vector3(L,split-bottom,.151 if flush_barrier else z*2.+.181)).basis=f.basis
+
+func downpipe(x,y):
+ var low=level(x)+.048
+ beam(Vector3(x,low,.57),Vector3(x,low+1.952,.57),.086,EBONY,2)
+ beam(Vector3(x,low+1.952,.57),Vector3(x+.184,low+2.146,.567),.061,ASHLAR_BASE,2)
+ beam(Vector3(x+.184,low+2.146,.567),Vector3(x+.184,y,.567),.061,ASHLAR_BASE,2)
+ var clip=low+2.571
+ while clip+.05<y:
+  box(x+.184,clip,.476,.164,.043,.262,EBONY,2)
+  clip+=2.262
+
+# Curved head clipped to the spring line. Never draw the lower half
+# of a disc through the glazing of the rectangular sash below.
+func fan_head(x,y,z,r,c,kind=1):
+ var layer=m.layer(kind)
+ for i in 24:
+  var a=PI*i/24.
+  var b=PI*(i+1)/24.
+  var u=x+r*cos(a)
+  var v=x+r*cos(b)
+  layer.quad(pt(u,y,z),pt(u,y+r*sin(a),z),pt(v,y+r*sin(b),z),pt(v,y,z),f.basis.z,c)
+
+func plain_sash(x,y,w,b,wood,z=.323):
+ box(x,y,z-.063,w+.205,b+.211,.123,CARVED)
+ box(x,y,z,w+.039,b+.047,.133,wood)
+ d.box(pt(x,y,z+.077),Vector3(w-.11,b-.123,.036),d.panes[1 if rng.randf()<.096 else 0],f.basis.get_euler().y)
+ box(x,y,z+.12,.057,b,.067,wood)
+ box(x,y+b*.238,z+.123,w,.076,.071,wood)
+ box(x,y-b*.5-.027,z+.106,w+.206,.072,.191,ASHLAR_BASE)
+
+func hatch(x,foot,head,w=1.18,bars=false):
+ var b=head-foot
+ var y=(head+foot)*.5
+ box(x,y,.278,w+.105,b+.092,.092,ASHLAR_BASE)
+ box(x,y,.342,w,b,.075,EBONY)
+ box(x,y,.394,w-.101,b-.097,.038,Color("28292e"),2)
+ if bars:grill(x,foot,.472,w,b)
+ else:
+  for j in 7:box(x,foot+(j+.5)*b/7.,.434,w-.057,b/7.-.022,.056,Color("37363a"),2)
+  box(x,y,.472,.049,b,.041,IRON,2)
+ box(x,foot-.048,.349,w+.162,.096,.292,ROCK)
+
+func portal(x,w,head,rise,steps,tone,arch=false,z=.361,glazed=false):
+ var floor_y=maxf(level(x-w*.44),maxf(level(x),level(x+w*.44)))
+ var foot=floor_y+rise
+ var b=head-foot
+ if glazed:
+  # Glass and handles share one frame, with no solid leaf behind them.
+  var mid=foot+b*.5
+  box(x,mid,z,w+.237,b+.14,.148,ROCK)
+  box(x,mid,z+.098,w,b,.133,tone)
+  for s in S:
+   var leaf=x+s*w*.25
+   box(leaf,mid+.078,z+.181,w*.427,b-.316,.05,Color("3a4243"),2)
+   for j in 3:box(leaf,foot+b*(.315+j*.21),z+.21,w*.434,.043,.041,tone)
+   box(x+s*.092,foot+b*.442,z+.263,.043,.363,.067,GILD,2)
+ else:
+  door(x,foot,z,w,b,tone,arch)
+ var back=d.barrier(pt(x,(head+foot)*.5,z+.091),Vector3(w+.162,b,.234))
+ back.basis=f.basis
+ for j in steps:
+  var lip=foot-j*rise/steps
+  var depth=.324*(j+1)+.165
+  var pos=z+depth*.5
+  box(x,lip-.227,pos,w+.209,.454,depth,ROCK)
+  box(x,lip-.037,pos+.012,w+.233,.074,depth+.024,LIME)
+  d.barrier(pt(x,lip-.227,pos+.012),Vector3(w+.233,.454,depth+.024)).basis=f.basis
+
+func number_two():
+ # The southern wall fronts Żydowska. Six windows with the last four
+ # closer together. The wall across the corner faces the narrow alley.
+ plane(Vector2(274.845,-136.238),Vector2(289.435,-140.178))
+ wall(20.475,12.113,ALMOND,BISQUE)
+ step_band(L*.5,16.186,.341,L,LATTE)
+ for x in [1.32,4.501,7.728,9.685,11.776,13.859]:
+  plain_sash(x,14.01,1.203,2.213,IVORY)
+  plain_sash(x,18.022,1.224,2.159,IVORY)
+  step_band(x,15.479,.359,1.464,ALMOND)
+  box(x,19.914,.254,.553,.226,.083,ASHLAR_BASE)
+ for x in [4.12,8.981]:hatch(x,level(x)+.261,level(x)+.763,.627)
+ portal(7.38,1.102,10.44,.199,2,EBONY)
+ portal(11.04,1.346,10.427,.126,1,CHERRY,false,.361,true)
+ hatch(13.594,7.739,10.464,1.275,true)
+ downpipe(L-.331,20.614)
+ beam(Vector3(11.82,11.502,.186),Vector3(11.82,11.502,1.292),.032,IRON,2)
+ box(11.82,10.926,1.041,.121,1.09,.513,EBONY)
+ box(11.82,10.926,1.041,.147,.977,.421,IVORY)
+ var original=f
+ for s in S:
+  f=original*Transform3D(Basis(Vector3.UP,s*PI*.5),Vector3(11.82+s*.08,10.926,1.041))
+  for j in 5:plaque(0.,.333-.165*j,.002,"OPTYK"[j],.124,EBONY)
+ f=original
+ display_light(11.82,10.746,1.389,3.911,1.09)
+ display_light(7.389,10.673,1.012,3.319,.695)
+ # Fish Square. The two sides of the front are visible in MZB 2 and 4.
+ # The location of the middle grilles is a reconstruction.
+ plane(Vector2(283.425,-163.238),Vector2(268.935,-159.018))
+ wall(21.159,12.102,ALMOND,BISQUE)
+ for i in 6:
+  var x=L*(i+.54)/6.
+  plain_sash(x,14.264,1.266,2.196,IVORY)
+  plain_sash(x,18.303,1.266,2.24,IVORY)
+  box(x,20.46,.259,.601,.233,.103,ASHLAR_BASE)
+  if i==3:portal(x,1.479,10.814,.209,2,EBONY)
+  else:hatch(x,8.392,10.729,1.37)
+  if i in [0,2,4]:hatch(x,level(x)+.143,level(x)+.574,.73)
+ for u in [2.478,10.031]:
+  iron_lamp(u,11.212,1.028)
+  display_light(u,10.882,1.081,4.264,.858)
+ downpipe(L-.457,21.221)
+ for side in 2:
+  var mid=Vector2(272.285,-144.298)
+  if side==0:plane(Vector2(268.935,-159.018),mid)
+  else:plane(mid,Vector2(274.265,-136.558))
+  var top=21.143 if side==0 else 20.48
+  wall(top,12.102,ALMOND,Color("c68e73"))
+  step_band(.5*L,16.13,.321,L,LATTE)
+  var count=4 if side==0 else 2
+  for i in count:
+   var x=L*(i+.53)/count
+   plain_sash(x,14.206,1.213,2.175,IVORY)
+   plain_sash(x,18.035,1.224,2.087,IVORY)
+   step_band(x,15.632,.321,1.557,ALMOND)
+   if side==0:
+    if i==0:portal(x,1.329,10.527,.226,2,EBONY)
+    elif i==1:hatch(x,8.238,10.451,1.598,true)
+    else:portal(x,1.416,10.074,.146,1,CHERRY,true)
+   else:portal(x,1.611,9.981,.138,1,EBONY,true)
+  downpipe(L-.338,top)
+ plane(Vector2(274.265,-136.558),Vector2(274.845,-136.238))
+ wall(20.495,12.102,ALMOND,BISQUE)
+
+func number_three():
+ plane(Vector2(299.815,-135.498),Vector2(292.035,-134.108))
+ wall(17.141,11.842,Color("f3e5cb"),Color("e8d5bc"))
+ for j in 8:box(L*.5,7.174+j*.576,.239,L,.026,.041,CARVED)
+ for x in [1.257,3.578,6.426]:
+  plain_sash(x,14.476,1.287,2.336,EBONY)
+  step_band(x,13.164,.314,1.387,LATTE)
+ hatch(1.257,7.554,10.278,1.013,true)
+ portal(3.578,1.114,10.317,.397,4,CHERRY)
+ portal(6.426,1.439,9.883,.157,1,CHERRY)
+ box(6.426,10.281,.406,1.452,.678,.102,CHERRY)
+ box(6.426,10.281,.471,1.309,.557,.043,Color("69634f"),2)
+ for x in [4.689,5.327]:hatch(x,6.992,7.622,.488)
+ box(2.404,9.086,.301,.501,.412,.092,Color("90352d"))
+ signboard(7.481,10.798,.34,.362,"3",.16,LIME,STOUT)
+ iron_lamp(7.292,11.223,1.027)
+ downpipe(.099,17.196)
+
+func number_four():
+ plane(Vector2(289.435,-140.178),Vector2(293.845,-141.258))
+ wall(17.409,10.867,Color("dba277"),APRICOT)
+ for x in [1.107,3.358]:
+  for y in [12.417,15.419]:plain_sash(x,y,1.177,1.907,CHERRY)
+ portal(1.091,1.182,9.808,.158,1,EBONY)
+ plain_sash(3.323,8.633,1.212,2.044,EBONY)
+ box(3.323,7.123,.281,1.225,.571,.116,EBONY)
+ signboard(1.083,10.192,.331,.392,"4",.165,LIME,EBONY)
+ plane(Vector2(287.085,-163.938),Vector2(283.425,-163.238))
+ wall(17.411,10.181,APRICOT,Color("d3885e"))
+ for x in [1.01,2.683]:
+  for y in [11.397,13.663,15.919]:plain_sash(x,y,.954,1.548,CHERRY)
+ portal(1.01,1.061,9.597,.136,1,EBONY)
+ plain_sash(2.683,8.738,1.021,1.45,CHERRY)
+ downpipe(L-.337,17.456)
+
+func number_five():
+ plane(Vector2(309.255,-137.348),Vector2(299.815,-135.498))
+ wall(16.936,10.017,ROSE,Color("cfb0ad"))
+ step_band(.5*L,13.615,.331,L,CARVED)
+ step_band(.5*L,9.848,.37,L,ALMOND)
+ for x in [4.086,6.359]:hatch(x,6.532,7.034,.671)
+ for j in 6:box(.5*L,6.557+j*.529,.246,L,.022,.029,CARVED)
+ for j in 4:
+  var x=[1.193,4.086,6.359,8.522][j]
+  plain_sash(x,11.648,1.114,1.711,IVORY)
+  plain_sash(x,15.094,1.02,1.626,IVORY)
+  step_band(x,12.983,.33,1.526,CARVED)
+  for s in S:
+   beam(Vector3(x,12.813,.512),Vector3(x+.614*s,12.586,.512),.038,ALMOND)
+  if j==0 or j==3:portal(x,1.366 if j==0 else 1.073,9.189,.137,1,DARK_OAK)
+  else:hatch(x,7.124,9.233,1.063,true)
+  if j%2==1:box(x,16.453,.269,.588,.184,.076,ASHLAR_BASE)
+ downpipe(.047,17.057)
+
+func short_six():
+ # South side of Krótka. The main wall and roof of A585 stay in place.
+ plane(Vector2(174.565,-24.608),Vector2(158.255,-23.018))
+ wall(16.714,10.083,Color("edd6cc"),Color("dfc1b6"),.329)
+ box(.5*L,5.598,.414,L,1.659,.137,ASHLAR_BASE)
+ step_band(.5*L,16.117,.433,L,IVORY)
+ for k in 43:box((k+.5)*L/43.,16.341,.619,.13,.245,.178,ALMOND)
+ for i in 5:
+  var x=L*(i+.5)/5.
+  sash(x,12.972,1.434,2.422,IVORY,2,true,.562)
+  box(x,11.147,.443,1.726,.554,.123,Color("dfbcb3"))
+  if i!=2:
+   sash(x,8.087,1.435,2.396,IVORY,2,false,.564)
+   grill(x,6.912,.812,1.466,1.768)
+ var centre=.5*L
+ portal(centre,2.398,8.316,.17,2,CHERRY,true,.57)
+ arc(centre,8.316,.711,1.356,1.356,.181,ALMOND)
+ box(centre,9.673,.741,.317,.367,.226,LIME)
+ for s in S:
+  box(centre+s*1.35,7.044,.627,.218,2.689,.202,ALMOND)
+  box(centre+s*1.35,8.257,.684,.371,.181,.254,LIME)
+ signboard(centre+1.916,8.949,.551,.447,"6",.173,LIME,EBONY)
+ iron_lamp(centre-1.833,8.953,1.025)
+ downpipe(.095,16.759)
+ downpipe(L-.38,16.759)
+ foundations_short_six()
+
+func foundations_short_six():
+ # Survey A585 is level per wall, while the rear yard falls more than
+ # 3 m. Do not duplicate the three party walls backed by Taras 5/5a.
+ var caps={2:4.377,3:4.377,4:4.377,5:4.298,6:4.21,7:4.172,8:4.172,9:4.172,10:4.1672,11:4.0728,15:3.6955}
+ var lots=JSON.parse_string(FileAccess.get_file_as_string("res://v660/parcels.json"))
+ var ring=lots.filter(func(row):return row[0]=="D773")[0][1]
+ var bodies=0
+ for i in caps:
+  var a=ring[i-1]
+  var b=ring[i]
+  var u=Vector2(a[0],a[1])
+  var v=Vector2(b[0],b[1])
+  var along=(v-u).normalized()
+  var normal=Vector2(along.y,-along.x)
+  var low=INF
+  var count=ceili(u.distance_to(v)*5.)
+  for j in count+1:
+   var p=u.lerp(v,float(j)/count)
+   for side in [-.24,0.,.24]:
+    var test=p+normal*side
+    low=minf(low,d.height(test.x,test.y)-.359)
+  var top=caps[i]+.043
+  if low>=top:continue
+  var mid=(u+v)*.5-normal*.051
+  var t=Transform3D(Basis(Vector3.UP,-along.angle()),Vector3(mid.x,(top+low)*.5,mid.y))
+  var size=Vector3(u.distance_to(v)+.02,top-low,.156)
+  m.box(t.origin,size,Color("947767") if i<10 else Color("8b7364"),1,0.,t.basis)
+  var body=d.barrier(t.origin,size)
+  body.name="Krotka6_Base_"+str(i)
+  body.basis=t.basis
+  bodies+=1
+  if i in [10,11]:
+   for k in range(1,floori(size.y/.321)):
+    var joint=t*Vector3(0.,size.y*.5-k*.321,.084)
+    m.box(joint,Vector3(size.x,.014,.025),Color("675548"),1,0.,t.basis)
+ print("TW660 Krotka foundations ",bodies)
+
+
+# Plac Rybny 8, beside Żydowska 4 in the MZB north photograph.
+# Join two surveyed wall planes at their common low point. The east bays
+# are inferred. Leave the LiDAR valley and both roof pitches intact.
+func school_front():
+ for part in 2:
+  var west=part==1
+  if west:plane(Vector2(293.505,-165.798),Vector2(287.085,-163.938))
+  else:plane(Vector2(300.895,-167.658),Vector2(293.505,-165.798))
+  var a=17.434 if west else 20.334
+  var b=20.304 if west else 17.434
+  var span=Vector2(L,b-a)
+  var mid=(a+b)*.5
+  box(.5*L,7.47,.164,L,5.396,.159,Color("d6a177"))
+  box(.5*L,13.775,.164,L,7.288,.159,Color("ece1c6"))
+  d.barrier(pt(.5*L,8.007,.161),Vector3(L,5.413,.391)).basis=f.basis
+  box(.5*L,10.157,.274,L,.134,.198,LIME)
+  box(.5*L,10.066,.249,L,.064,.123,CARVED)
+  for k in 48:
+   var u=(k+.5)/48.
+   var top=lerpf(a,b,u)
+   box(u*L,(top+17.25)*.5,.164,L/48.+.005,top-17.25,.159,Color("ece1c6"))
+  box(.5*L,mid-.086,.228,span.length()+.054,.182,.264,Color("554f49"),2,span.angle())
+  var count=2 if west else 3
+  for k in count:
+   var x=L*(k+.5)/count
+   var low=level(x)
+   for y in [11.758,14.686,17.625]:
+    if y+1.002>lerpf(a,b,x/L)-.099:continue
+    var upper=y>17.
+    var h=1.264 if upper else 1.736
+    plain_sash(x,y,1.116 if upper else 1.223,h,IVORY,.296)
+    if upper and west and k==1:
+     dot(x+1.018,y-.729,.311,.189,ROCK,.066)
+     dot(x+1.018,y-.729,.361,.147,EBONY,.079)
+     box(x,y+.281,.474,1.076,.054,.047,IVORY)
+    if !upper:
+     if west:plaque(x,y+.594,.456,"LO i GM",.144,EBONY)
+     box(x,y-.855,.445,1.141,.053,.129,EBONY,2)
+     for j in 8:box(x+(j-3.5)*.145,y-.623,.466,.022,.447,.031,IRON,2)
+     box(x,y-.399,.466,1.091,.028,.052,IRON,2)
+   if !west and k==1:portal(x,1.367,9.658,.192,2,EBONY)
+   else:hatch(x,low+.477,9.138,1.066,true)
+  if west:
+   # The last attic window and grille appear at the left of the MZB
+   # photograph of the adjoining ochre house (Żydowska 4 north).
+   box(L*.5,10.229,.321,L,.063,.177,IVORY)
+   box(L-.681,20.301,.245,1.39,.102,.286,EBONY,2)
+   for j in 17:
+    var x=L-1.389+j*.081
+    var y=lerpf(a,b,x/L)
+    box(x,.5*(20.278+y-.23),.24,.088,20.278-y+.23,.204,Color("ece1c6"))
+   var axis=L*.75
+   var bottom=level(axis)+.477
+   for sign_x in S:
+    for k in range(-2,8):
+     var y=bottom+.414*k
+     var u=maxf(-.535,(bottom-y)/1.52)
+     var v=minf(.535,(9.138-y)/1.52)
+     if v-u>.032:beam(Vector3(axis+u*sign_x,y+1.52*u,.558),Vector3(axis+v*sign_x,y+1.52*v,.558),.019,IRON,2)
+  if !west:downpipe(.152,19.914)
+
+# MZB, south facade Żydowska 6, 19.09.2019.
+func number_six():
+ m.group="Zydowska_6_E08C"
+ grades[m.group]=6.178
+ plane(Vector2(293.845,-141.258),Vector2(305.745,-144.078))
+ wall(15.149,9.714,Color("dfd8cc"),Color("e2dacf"))
+ box(L*.5,9.715,.243,L,.23,.17,Color("e2dacf"))
+ for x in [1.341,3.892,9.786]:
+  var w=2.153 if x>8. else 1.601
+  plain_sash(x,12.034,w,2.182,EBONY,.294)
+  for y in [11.673,12.015,12.391]:
+   box(x,y,.442,w,.048,.045,EBONY,2)
+  box(x,13.682,.282,w+.557,.129,.229,ASHLAR_BASE)
+  for s in S:box(x+s*.486,14.515,.274,.682,.397,.109,EBONY)
+ for x in [.952,3.117,8.438,10.943]:
+  var low=level(x)+.976
+  plain_sash(x,low+.798,.886,1.596,EBONY,.305)
+  for sign_x in S:
+   for j in range(-2,7):
+    var y=low+j*.534
+    var u=maxf(-.652,(low-.14-y)/1.689)
+    var v=minf(.652,(low+1.752-y)/1.689)
+    if v>u:beam(Vector3(x+sign_x*u,y+u*1.689,.493),Vector3(x+sign_x*v,y+v*1.689,.493),.019,IRON,2)
+ var x=5.568
+ portal(x,1.162,8.766,.114,1,EBONY,true)
+ for vx in [2.468,9.638]:hatch(vx,level(vx)+.149,level(vx)+.478,.451)
+ box(4.264,9.462,.374,.806,.437,.089,Color("386035"))
+ plaque(4.264,9.467,.443,"6",.253,IVORY)
+ downpipe(L-.154,15.116)

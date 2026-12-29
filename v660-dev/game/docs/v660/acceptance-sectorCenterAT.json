@@ -1,0 +1,77 @@
+{
+  "pck": "557f6dd77ce946ffd59cd6f572e7d46ff29211822d88c5e9d8b10fdff23d212f",
+  "batch": "sectorCenterAT",
+  "reviews": {
+    "architecture": "dab23f043f5d04640f69e833028101122b5d8daacfd883b77340e3326d638bd0",
+    "visual": "7cae3e438a6b87017deee4221fdc78e5d659527742e2c67d1c553ef8e05421fc",
+    "technical": "d41336b4b956b4cb5dcd7c4bb1f9dac2f50dfc298d63b2eab409656d317e0161"
+  },
+  "buildings": [
+    {
+      "id": "0F7E",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "ZSEG przy Bema. Podparte zadaszenie dwóch wejść, asymetryczne przeszklenia na czterech kondygnacjach, tablica szkoły i kraty od ulicy."
+    },
+    {
+      "id": "D706",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Wałowa 18. Czerwone przyziemie, okna piwnicy, ciemna brama z numerem 18 i łukowym obramieniem. Widoczne dwa końce gzymsu i kominy."
+    },
+    {
+      "id": "D709",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Wałowa 16. Wąskie okna strychowe, miętowy pas galerii oraz balkon pośrodku górnego rzędu okien. Witryny i drzwi rozdzielone."
+    },
+    {
+      "id": "D712",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Wałowa 11. Nad wejściem jest balkon z odrębnymi drzwiami i grupami wysokich okien. Witryny obuwnicze z dwóch stron. Balustrada uproszczona."
+    },
+    {
+      "id": "DDB5",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Piłsudskiego 3. Dwa podniesione szczyty, narożny balkon przy zaokrąglonym wykuszu i profilowane czerwone podziały elewacji widoczne od strony placu."
+    },
+    {
+      "id": "E16F",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Plac Katedralny 3. Widać obie boczne ściany, pięć osi nad cofniętym wejściem i bramę z okrągłymi medalionami, na murku z cegły."
+    },
+    {
+      "id": "DBAC",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Legionów 7a. Widoczne pięć segmentów okien, ciemny pion przy bocznej ścianie i przeszklone wejście z daszkiem. Wyposażenie dachu częściowe."
+    },
+    {
+      "id": "DB95",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Wałowa 19. Dwa piętra zielonego tynku, białe opaski, brama pod balkonem i różne witryny księgarni oraz drogerii. Wsporniki balkonów i boniowanie uproszczone."
+    },
+    {
+      "id": "DC60",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Bernardyńska 16. Na szczycie od strony skweru widoczne pierścienie murów i brama na osi drogi. Wieże i herb nad przeszkloną pergolą czytelne także na zdjęciu kontrolnym. Rysunek jest autorską interpretacją."
+    },
+    {
+      "id": "D70A",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Wałowa 14. Żółta i łososiowa ściana, wysunięte przeszklenie, ciemna stolarka i numer 14 przy drzwiach, górne pola z rombem."
+    },
+    {
+      "id": "DDDE",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Wałowa 23. Wąska ciemna oś z bramą między dwoma lokalami. Zbliżenie pokazuje numer i ażurowe skrzydła, widoki boczne układ obramień pięter."
+    }
+  ]
+}

@@ -1,0 +1,528 @@
+{
+  "wall_rays": 108,
+  "valid_solid_wall_rays": 108,
+  "wall_first_contacts": 108,
+  "pck": "557f6dd77ce946ffd59cd6f572e7d46ff29211822d88c5e9d8b10fdff23d212f",
+  "gugik": "ID-1263-289CB8DD-E191-049C-E053-CC2BA8C00B14",
+  "grade": -12.8999996185303,
+  "ring_grades": [
+    -12.8999996185303,
+    -12.8999996185303,
+    -12.8999996185303,
+    -12.8999996185303,
+    -12.7957286834717,
+    -12.8999996185303,
+    -12.8999996185303,
+    -12.8999996185303
+  ],
+  "source_base": 199.04,
+  "roof_footprint_m2": 574.6193500000002,
+  "roof_rays": 279,
+  "valid_roof_rays": 279,
+  "roof_sources": {
+    "OldTownEast/E191_Solid": 279
+  },
+  "surfaces": [
+    {
+      "expected_m2": 187.65476106861834,
+      "observed_m2": 187.6540311068558,
+      "overlaps_m2": 2.3994216323275318e-14,
+      "sources": {
+        "OldTownEast/E191_Envelope": 2
+      },
+      "nearby_triangles": {
+        "OldTownEast/E191_Envelope": 2,
+        "OldTownEast/E191_Reveals": 232
+      },
+      "edge_start_xz": [
+        -530.01,
+        95.44
+      ],
+      "edge_end_xz": [
+        -539.97,
+        96.83
+      ],
+      "physics_sources": {
+        "OldTownEast/E191_Solid": 9
+      },
+      "solid_hits": 9,
+      "surface": "wall_0"
+    },
+    {
+      "expected_m2": 158.82665695115537,
+      "observed_m2": 158.82655680277384,
+      "overlaps_m2": 1.614313188595646e-14,
+      "sources": {
+        "OldTownEast/E191_Envelope": 2
+      },
+      "nearby_triangles": {
+        "OldTownEast/E191_Envelope": 4,
+        "OldTownEast/E191_Reveals": 241
+      },
+      "edge_start_xz": [
+        -528.82,
+        103.98
+      ],
+      "edge_end_xz": [
+        -530.01,
+        95.44
+      ],
+      "physics_sources": {
+        "OldTownEast/E191_Solid": 9
+      },
+      "solid_hits": 9,
+      "surface": "wall_1"
+    },
+    {
+      "expected_m2": 135.30685533462463,
+      "observed_m2": 135.30679670307995,
+      "overlaps_m2": 0.0,
+      "sources": {
+        "OldTownEast/E191_Envelope": 2
+      },
+      "nearby_triangles": {
+        "OldTownEast/DH_Swit_DE03/Survey_E191": 2,
+        "OldTownEast/E191_Envelope": 2,
+        "OldTownEast/E191_Reveals": 233
+      },
+      "edge_start_xz": [
+        -527.81,
+        111.27
+      ],
+      "edge_end_xz": [
+        -528.82,
+        103.98
+      ],
+      "physics_sources": {
+        "OldTownEast/E191_Solid": 9
+      },
+      "solid_hits": 9,
+      "surface": "wall_2"
+    },
+    {
+      "expected_m2": 775.58678735168,
+      "observed_m2": 775.5867660412,
+      "overlaps_m2": 0.0,
+      "sources": {
+        "OldTownEast/E191_Envelope": 2
+      },
+      "nearby_triangles": {
+        "OldTownEast/DH_Swit_DE03/Survey_E191": 574,
+        "OldTownEast/E191_Envelope": 2,
+        "OldTownEast/E191_Reveals": 25
+      },
+      "edge_start_xz": [
+        -527.83,
+        153.41
+      ],
+      "edge_end_xz": [
+        -527.81,
+        111.27
+      ],
+      "physics_sources": {
+        "OldTownEast/E191_Solid": 9
+      },
+      "solid_hits": 9,
+      "surface": "wall_3"
+    },
+    {
+      "expected_m2": 185.64124684078706,
+      "observed_m2": 185.64032598418734,
+      "overlaps_m2": 7.921451661791806e-15,
+      "sources": {
+        "OldTownEast/E191_Envelope": 2
+      },
+      "nearby_triangles": {
+        "Krakowska/wall650_1297": 5,
+        "OldTownEast/DH_Swit_DE03/Survey_E191": 8,
+        "OldTownEast/E191_Envelope": 2,
+        "OldTownEast/E191_Reveals": 32
+      },
+      "edge_start_xz": [
+        -537.78,
+        153.57
+      ],
+      "edge_end_xz": [
+        -527.83,
+        153.41
+      ],
+      "physics_sources": {
+        "OldTownEast/E191_Solid": 9
+      },
+      "solid_hits": 9,
+      "surface": "wall_4"
+    },
+    {
+      "expected_m2": 806.9186076102596,
+      "observed_m2": 806.9184352042575,
+      "overlaps_m2": 0.0,
+      "sources": {
+        "OldTownEast/E191_Envelope": 2
+      },
+      "nearby_triangles": {
+        "OldTownEast/DH_Swit_DE03/Survey_E191": 782,
+        "OldTownEast/E191_Envelope": 2,
+        "OldTownEast/E191_Reveals": 39
+      },
+      "edge_start_xz": [
+        -537.86,
+        110.74
+      ],
+      "edge_end_xz": [
+        -537.78,
+        153.57
+      ],
+      "physics_sources": {
+        "OldTownEast/E191_Solid": 9
+      },
+      "solid_hits": 9,
+      "surface": "wall_5"
+    },
+    {
+      "expected_m2": 123.40142886758834,
+      "observed_m2": 123.40142602976951,
+      "overlaps_m2": 0.0,
+      "sources": {
+        "OldTownEast/E191_Envelope": 2
+      },
+      "nearby_triangles": {
+        "OldTownEast/DH_Swit_DE03/Survey_E191": 2,
+        "OldTownEast/E191_Envelope": 2,
+        "OldTownEast/E191_Reveals": 250
+      },
+      "edge_start_xz": [
+        -538.85,
+        104.26
+      ],
+      "edge_end_xz": [
+        -537.86,
+        110.74
+      ],
+      "physics_sources": {
+        "OldTownEast/E191_Solid": 9
+      },
+      "solid_hits": 9,
+      "surface": "wall_6"
+    },
+    {
+      "expected_m2": 141.71291552388595,
+      "observed_m2": 141.7128791059769,
+      "overlaps_m2": 6.6737180981451666e-15,
+      "sources": {
+        "OldTownEast/E191_Envelope": 2
+      },
+      "nearby_triangles": {
+        "OldTownEast/E191_Envelope": 4,
+        "OldTownEast/E191_Reveals": 201
+      },
+      "edge_start_xz": [
+        -539.97,
+        96.83
+      ],
+      "edge_end_xz": [
+        -538.85,
+        104.26
+      ],
+      "physics_sources": {
+        "OldTownEast/E191_Solid": 9
+      },
+      "solid_hits": 9,
+      "surface": "wall_7"
+    },
+    {
+      "expected_m2": 7.171064985237632,
+      "observed_m2": 7.171055673927928,
+      "overlaps_m2": 0.0,
+      "sources": {
+        "OldTownEast/E191_Envelope": 2
+      },
+      "nearby_triangles": {
+        "OldTownEast/E191_Envelope": 2
+      },
+      "edge_start_xz": [
+        -535.87,
+        134.36
+      ],
+      "edge_end_xz": [
+        -531.31,
+        133.91
+      ],
+      "physics_sources": {
+        "OldTownEast/E191_Solid": 9
+      },
+      "solid_hits": 9,
+      "surface": "wall_8"
+    },
+    {
+      "expected_m2": 6.185897640803623,
+      "observed_m2": 6.185895402485674,
+      "overlaps_m2": 0.0,
+      "sources": {
+        "OldTownEast/E191_Envelope": 2
+      },
+      "nearby_triangles": {
+        "OldTownEast/E191_Envelope": 2
+      },
+      "edge_start_xz": [
+        -531.31,
+        133.91
+      ],
+      "edge_end_xz": [
+        -531.71,
+        129.9
+      ],
+      "physics_sources": {
+        "OldTownEast/E191_Solid": 9
+      },
+      "solid_hits": 9,
+      "surface": "wall_9"
+    },
+    {
+      "expected_m2": 7.491815495759224,
+      "observed_m2": 7.491737419584119,
+      "overlaps_m2": 0.0,
+      "sources": {
+        "OldTownEast/E191_Envelope": 2
+      },
+      "nearby_triangles": {
+        "OldTownEast/E191_Envelope": 2
+      },
+      "edge_start_xz": [
+        -531.71,
+        129.9
+      ],
+      "edge_end_xz": [
+        -536.27,
+        130.35
+      ],
+      "physics_sources": {
+        "OldTownEast/E191_Solid": 9
+      },
+      "solid_hits": 9,
+      "surface": "wall_10"
+    },
+    {
+      "expected_m2": 6.709784737418925,
+      "observed_m2": 6.709781968095845,
+      "overlaps_m2": 0.0,
+      "sources": {
+        "OldTownEast/E191_Envelope": 2
+      },
+      "nearby_triangles": {
+        "OldTownEast/E191_Envelope": 2
+      },
+      "edge_start_xz": [
+        -536.27,
+        130.35
+      ],
+      "edge_end_xz": [
+        -535.87,
+        134.36
+      ],
+      "physics_sources": {
+        "OldTownEast/E191_Solid": 9
+      },
+      "solid_hits": 9,
+      "surface": "wall_11"
+    },
+    {
+      "expected_m2": 18.46560000000005,
+      "observed_m2": 18.465505285718677,
+      "overlaps_m2": 0.0,
+      "sources": {
+        "OldTownEast/E191_Envelope": 2
+      },
+      "missing_xyz": [],
+      "above_opening_m2": 0,
+      "surface": "roof_upper"
+    },
+    {
+      "expected_m2": 556.1537500000002,
+      "observed_m2": 556.1518833619612,
+      "overlaps_m2": 1.7279719322082924e-12,
+      "sources": {
+        "OldTownEast/E191_Envelope": 12
+      },
+      "missing_xyz": [],
+      "above_opening_m2": 9.4714281581777e-05,
+      "surface": "roof_main"
+    }
+  ],
+  "errors": [],
+  "all_meshes_including_adjacent_and_trim": {
+    "wall_0": {
+      "expected_m2": 187.65476106861834,
+      "observed_m2": 187.66177797940026,
+      "overlaps_m2": 0.007743946329011169,
+      "sources": {
+        "OldTownEast/E191_Envelope": 2,
+        "OldTownEast/E191_Reveals": 7
+      }
+    },
+    "wall_1": {
+      "expected_m2": 158.82665695115537,
+      "observed_m2": 158.82847947697448,
+      "overlaps_m2": 0.0019226410183744264,
+      "sources": {
+        "OldTownEast/E191_Envelope": 2,
+        "OldTownEast/E191_Reveals": 1
+      }
+    },
+    "wall_2": {
+      "expected_m2": 135.30685533462463,
+      "observed_m2": 135.30679670307995,
+      "overlaps_m2": 0.0,
+      "sources": {
+        "OldTownEast/E191_Envelope": 2
+      }
+    },
+    "wall_3": {
+      "expected_m2": 775.58678735168,
+      "observed_m2": 775.5867660412,
+      "overlaps_m2": 0.0,
+      "sources": {
+        "OldTownEast/E191_Envelope": 2
+      }
+    },
+    "wall_4": {
+      "expected_m2": 185.64124684078706,
+      "observed_m2": 312.99782098392643,
+      "overlaps_m2": 127.35749129023912,
+      "sources": {
+        "Krakowska/wall650_1297": 3,
+        "OldTownEast/E191_Envelope": 2,
+        "OldTownEast/E191_Reveals": 7
+      }
+    },
+    "wall_5": {
+      "expected_m2": 806.9186076102596,
+      "observed_m2": 806.9184352042575,
+      "overlaps_m2": 0.0,
+      "sources": {
+        "OldTownEast/E191_Envelope": 2
+      }
+    },
+    "wall_6": {
+      "expected_m2": 123.40142886758834,
+      "observed_m2": 123.40142602976951,
+      "overlaps_m2": 0.0,
+      "sources": {
+        "OldTownEast/E191_Envelope": 2
+      }
+    },
+    "wall_7": {
+      "expected_m2": 141.71291552388595,
+      "observed_m2": 141.7148000171625,
+      "overlaps_m2": 0.0019208839114533615,
+      "sources": {
+        "OldTownEast/E191_Envelope": 2,
+        "OldTownEast/E191_Reveals": 1
+      }
+    },
+    "wall_8": {
+      "expected_m2": 7.171064985237632,
+      "observed_m2": 7.171055673927928,
+      "overlaps_m2": 0.0,
+      "sources": {
+        "OldTownEast/E191_Envelope": 2
+      }
+    },
+    "wall_9": {
+      "expected_m2": 6.185897640803623,
+      "observed_m2": 6.185895402485674,
+      "overlaps_m2": 0.0,
+      "sources": {
+        "OldTownEast/E191_Envelope": 2
+      }
+    },
+    "wall_10": {
+      "expected_m2": 7.491815495759224,
+      "observed_m2": 7.491737419584119,
+      "overlaps_m2": 0.0,
+      "sources": {
+        "OldTownEast/E191_Envelope": 2
+      }
+    },
+    "wall_11": {
+      "expected_m2": 6.709784737418925,
+      "observed_m2": 6.709781968095845,
+      "overlaps_m2": 0.0,
+      "sources": {
+        "OldTownEast/E191_Envelope": 2
+      }
+    },
+    "roof_upper": {
+      "expected_m2": 18.46560000000005,
+      "observed_m2": 18.465505285718677,
+      "overlaps_m2": 0.0,
+      "sources": {
+        "OldTownEast/E191_Envelope": 2
+      }
+    },
+    "roof_main": {
+      "expected_m2": 556.1537500000002,
+      "observed_m2": 566.7785093630749,
+      "overlaps_m2": 11.28784468494753,
+      "sources": {
+        "OldTownEast/E191_Envelope": 12,
+        "OldTownEast/E191_Reveals": 81
+      }
+    }
+  },
+  "other_first_contacts": [],
+  "scene": {
+    "Krakowska/roof650_7": {
+      "triangles": 6,
+      "min_y": -2.265899896621704,
+      "max_y": 1.3740999698638916
+    },
+    "Krakowska/wall650_1297": {
+      "triangles": 9,
+      "min_y": -14.415899276733398,
+      "max_y": 1.3740999698638916
+    },
+    "OldTownEast/Public_336_528": {
+      "triangles": 960,
+      "min_y": -12.97499942779541,
+      "max_y": -12.899999618530273
+    },
+    "OldTownEast/Public_336_576": {
+      "triangles": 870,
+      "min_y": -12.899999618530273,
+      "max_y": -12.659799575805664
+    },
+    "OldTownEast/Lot_E6C1/Envelope": {
+      "triangles": 5,
+      "min_y": -12.899999618530273,
+      "max_y": -9.949999809265137
+    },
+    "OldTownEast/Konckich_E190": {
+      "triangles": 1592,
+      "min_y": -14.348699569702148,
+      "max_y": -2.312999963760376
+    },
+    "OldTownEast/DH_Swit_DE03/Survey_E191": {
+      "triangles": 22792,
+      "min_y": -13.083000183105469,
+      "max_y": 5.140000343322754
+    },
+    "OldTownEast/E191_Envelope": {
+      "triangles": 38,
+      "min_y": -12.899999618530273,
+      "max_y": 7.569999694824219
+    },
+    "OldTownEast/E191_Reveals": {
+      "triangles": 5184,
+      "min_y": -11.769499778747559,
+      "max_y": 6.053999900817871
+    }
+  },
+  "assessor_sha256": "101d50db3497d1465623b47f2a57fd45f2e445e7d6312ddb60c893ce8667e2ce",
+  "inputs_sha256": {
+    "manifest.json": "d371a6a4c31273ac932314cc02c722211a2fb526d068dab69bf3fdf06325062c",
+    "source.json": "4fd93b4f22de7d2732c0fc36fcf63ffbcdf52a527f0a0d5e035d99a87b7a2813",
+    "scene.json": "88319b0b104671ac7fbaf875399eef1d97f98680b7f4d2cfcbcc6b93df9504f6",
+    "faces.bin": "175445d71f401674e7fa13b2ea4a89de1b98d14a4e3f096a749a99e610b85f5d",
+    "engine.log": "66dd65f434d934ad7ca7915b3e1bd0f3be07e1fd0b062321ef82bc1903f36862"
+  }
+}

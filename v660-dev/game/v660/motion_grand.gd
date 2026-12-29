@@ -141,9 +141,9 @@ func _step(s:float,end:float,y:float,w:float):
 		var xx:float=-w*.5
 		for i in n:
 			var width:=w/n+rng.randf_range(-.107,.107) if i+1<n else w*.5-xx
-			_block(xx+width*.5,y-.018,sz,width-.0038,.036,len_z-.004,cap,"",0.,rng.randf_range(.85,1.0))
+			_block(xx+width*.5,y-.018,sz,width-.0038,.036,len_z,cap,"",0.,rng.randf_range(.85,1.0))
 			xx+=width
-	_block(0.,y-.027,s+.008,w-.003,.039,.024,trim)
+	_block(0.,y-.027,s+.012,w-.003,.039,.024,trim)
 
 func _run(groups:Array,start:float,depth:float,rest:float,low:float,rise:float,w:float,south:bool):
 	var count:=0
@@ -315,6 +315,17 @@ func build(city):
 			_block(i*3.273,-4.28+r*.393,9.71,.054,.369,14.77,salmon)
 		_block(i*3.241,-3.768,9.71,.104,2.02,14.76,stone)
 		_block(i*3.245,-2.729,9.71,.123,.082,14.76,cap)
+		if i<0.:
+			# Taras 2 on the lower flight, west side. Keep the handrail
+			# outside the stone bands, with a continuous pale cap.
+			var rust=d.material("b07e67",.96)
+			_block(-3.218,-3.375,9.71,.112,2.904,14.735,bronze)
+			for course in 7:
+				_block(-3.191,-4.579+course*.391,9.71,.101,.355,14.699,rust)
+			_block(-3.159,-1.908,9.71,.168,.203,14.742,trim)
+			_block(-3.147,-1.77,9.71,.189,.096,14.782,cap)
+			for offset in [2.611,16.809]:
+				_block(-3.198,2.157,offset,.138,7.673,.517,plaster)
 		for s in [1.61,16.722]:
 			var h:float=(-4.195 if s==1.61 else -2.386)+.878
 			_tube(_at(i*3.073,h,s),_at(i*3.073,h-.906,s),.028,steel)
@@ -390,7 +401,7 @@ func _north_lots():
 	var ivory=d.material("ede4cf",.81)
 	var glass=d.material("3a505e",.23,.26)
 	var oak=d.material("8b5a3d",.71)
-	var walls=[d.material("bfcabf",.87),d.material("a15c4c",.89)]
+	var walls=[d.material("bfcabf",.87),d.material("dfab94",.89)]
 	var k:=0
 	for row in JSON.parse_string(FileAccess.get_file_as_string("res://v660/parcels.json")):
 		if row[0] not in ["D945","D946"]:continue
@@ -422,12 +433,40 @@ func _north_lots():
 			_block(l*.5,base+.175,-.034,l+.012,.416,.132,stone)
 			for j in 3:_block(l*.5,eave-.024-.092*j,-.063,l+.038,.104,.333-.048*j,dark if j==0 else ivory)
 			_block(l*.5,base+3.321,-.074,l+.011,.123,.189,ivory)
-			var bays:=2 if k==0 else 4
+			if k==0:
+				_three_bays(l,base,ivory,glass,oak)
+				continue
+			var lower=d.material("926755",.88)
+			_block(l*.5,base+1.477,-.042,l,3.456,.056,lower)
+			_block(l*.5,base+3.217,-.125,l,.079,.246,trim)
+			# Short terrace return visible above the salmon wall from Krótka.
+			var rail:=l*.421
+			_block(l-.5*rail,eave+.041,-.052,rail,.139,.422,trim)
+			for j in 17:
+				var rail_x:float=l-rail*j/16.
+				_block(rail_x,eave+.474,-.117,.027,.811,.027,steel)
+				if j%4==0:_block(rail_x,eave+.478,-.117,.066,.949,.066,dark)
+			for bar_level in [.162,.733,.878]:
+				_block(l-.5*rail,eave+bar_level,-.117,rail+.029,.041,.063,steel)
+			var bays:=4
 			for r in bays:
 				var x:=l*(r+.5)/bays
-				_window(x,base+(4.868 if k==0 else 5.263),ivory,glass,false)
+				_window(x,base+5.263,ivory,glass,false)
 				if r==bays-1:
-					_portal(x,base+.146 if k==0 else base+.347,oak,ivory)
+					# The high edge of the pavement rises above the shell base.
+					var threshold:=base+.647
+					for j in 7:
+						var sample:=_at(x+(j-3)*.227,0.,-.546)
+						threshold=maxf(threshold,d.height(sample.x,sample.z)+.094)
+					var rise:=threshold-(base+.3395)
+					_block(x,base+1.572+rise*.5,-.104,1.416,2.616-rise,.106,ivory)
+					_block(x,base+1.552+rise*.5,-.173,1.174,2.427-rise,.118,oak,"Oak")
+					for side in [-1,1]:
+						_block(x+side*.281,base+1.916+rise*.5,-.246,.463,1.358-rise,.045,glass)
+						_block(x+side*.281,base+.758+rise,-.246,.436,.637,.043,dark)
+						_block(x+side*.281,base+2.18,-.279,.477,.049,.048,oak)
+					_block(x,threshold-.346,-.397,1.494,.692,.927,trim,"Threshold")
+					_block(x,base+2.935,-.194,1.663,.145,.383,ivory)
 				else:
 					_window(x,base+1.731,ivory,glass,true)
 			_tube(_at(.06,base-1.042,-.24),_at(.06,eave,-.24),.057,dark)
@@ -472,3 +511,59 @@ func _landing():
 	var support=d.barrier(_at(0.,y0+.0205-.081,heel+.5*run+.0019),Vector3(5.959,.162,len_s+.004))
 	support.name="GrandLanding"
 	support.rotation=Vector3(pitch,yaw,0.)
+
+# Wielkie Schody 3. Each threshold meets a different part of the upper flight.
+# The shallow brick arches share a spring line. Their doors do not share a sill.
+func _three_bays(length:float,base:float,ivory,glass,oak):
+	var sage=d.material("b2c4b8",.86)
+	_block(.5*length,base+1.216,-.076,length,4.027,.121,sage)
+	for i in 3:
+		var x:float=(i+.5)*length/3.
+		var y:=base+4.897
+		_block(x,y,-.133,1.027,2.067,.129,ivory)
+		_block(x,y,-.214,.877,1.921,.075,glass)
+		_block(x,y+.358,-.266,.886,.071,.061,ivory)
+		_block(x,y,-.266,.062,1.933,.062,ivory)
+		_block(x,y-1.071,-.218,1.242,.107,.414,trim)
+		var foot:float=[4.119,4.478,4.719][i]
+		var spring:=base+2.661
+		var height:=spring-foot
+		var wood=oak if i==2 else steel
+		_block(x,foot+height*.5,-.177,1.212,height,.11,wood)
+		for s in [-1,1]:
+			var u:float=x+s*.28
+			_block(u,foot+.507,-.235,.479,.827,.035,dark)
+			_block(u,foot+.505,-.269,.403,.748,.042,wood)
+			_block(u,foot+.5*height+.35,-.234,.444,height-1.459,.056,glass if i<2 else dark)
+			_block(u,foot+.5*height+.35,-.274,.036,height-1.488,.047,wood)
+			_block(x+s*.651,foot+.5*height,-.168,.111,height,.189,sage)
+			_ball(x+s*.079,foot+1.087,-.326,.034,.049,.043,bronze)
+		for j in 17:
+			var u:float=.073*(j-8)
+			var dy:=.227*sqrt(maxf(.0,1.-u*u/.408))
+			_block(x+u,spring+dy*.5-.018,-.177,.075,dy+.056,.112,wood)
+			_block(x+u,spring+dy+.031,-.184,.079,.089,.147,ivory)
+		# The middle bay is glazed above a low masonry breast.
+		if i==1:
+			_block(x,foot+.393,-.274,1.218,.786,.118,sage)
+			_block(x,foot+.808,-.338,1.311,.092,.271,trim)
+			_block(x,foot+.962,-.259,1.155,.217,.092,glass)
+			_block(x,foot+1.052,-.311,1.198,.064,.069,oak)
+		# The sashes close in front of the cadastral wall. Keep the
+		# projecting display sill solid above the walkable landing.
+		var leaf_depth:float=.474 if i==1 else .293
+		var closed=d.barrier(_at(x,foot+height*.5,-leaf_depth*.5),Vector3(1.235,height,leaf_depth))
+		closed.name="GrandBay_%d"%i
+		closed.rotation.y=yaw
+		# Each coping and its collision share a plane, including their edges.
+		_block(x,foot-.408,-.441,1.443,.684,.895,stone)
+		_block(x,foot-.036,-.441,1.455,.072,.895,cap,"Sill")
+		_block(x,foot-.349,-1.042,1.448,.392,.316,stone)
+		_block(x,foot-.175,-1.042,1.448,.064,.316,cap,"Apron")
+		# Two shallow risers connect the crossfall to the existing apron.
+		if i!=1:
+			_block(x,foot-.107,-1.042,1.448,.072,.316,trim,"HalfStep")
+			_block(x,foot-.261,-1.356,1.448,.236,.312,stone,"Extension")
+			_block(x,foot-.351,-1.667,1.448,.276,.31,trim,"Toe")
+	_block(length*.5,base+3.263,-.188,length,.157,.391,ivory)
+	_tube(_at(.065,3.825,-.264),_at(.065,base+6.641,-.264),.059,dark)

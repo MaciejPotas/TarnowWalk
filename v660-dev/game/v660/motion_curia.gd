@@ -18,6 +18,8 @@ func _remove_split_shell():
 	# Match the two triangles of each old wall by both horizontal
 	# endpoints and both heights. Nearby buildings share these points.
 	var legacy:=[
+		[121.669,-115.418,119.763,-109.996,4.953,10.653],
+		[119.763,-109.996,143.536,-105.133,4.953,10.653],
 		[119.763,-109.996,120.498,-103.932,5.045,11.306],
 		[120.498,-103.932,123.104,-82.458,4.644,11.017],
 		[120.498,-103.932,132.525,-104.418,5.045,11.306],
@@ -39,7 +41,7 @@ func _remove_split_shell():
 	for j in range(0,triangles.size(),3):
 		var matched:=false
 		var point:Vector3=hit.global_transform*triangles[j]
-		if point.x>119.7 and point.x<145.4 and point.z< -82.4 and point.z> -110.1:
+		if point.x>119.7 and point.x<145.4 and point.z< -82.4 and point.z> -115.45:
 			for i in legacy.size():
 				var wall:Array=legacy[i]
 				var pair:=0
@@ -85,7 +87,7 @@ func _shell():
 					var b=ring[(j+1)%ring.size()]
 					_polygon([[a[0],.85,a[2]],a,b,[b[0],.85,b[2]]],stone,false,id=="D717")
 			elif entry[0]=="Wall":
-				_polygon(ring,base,false,id=="D717" and i<13)
+				_polygon(ring,base,false,(id=="D717" and i<13) or (id=="D718" and i==8))
 			else:
 				_polygon(ring,copper if id=="D718" else red_tile,true)
 	# Flashing from the two sloped eaves to the continuous cornice.

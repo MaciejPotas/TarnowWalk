@@ -157,8 +157,8 @@ func wall():
    var face=.385+.435*j+.216*(row%2)
    d.box(pos(face+.21,4.267+.114*row,-15.4),Vector3(.417,.097,.022),brick,YAW,Color.WHITE.darkened(.07+.22*absf(sin(row*25.39+j*73.395))))
  # Pergola and ashlar planters against the western party wall.
- for i in 8:
-  var z=2.031+1.251*i
+ for i in 10:
+  var z=2.031+.973*i
   var y=grade(-8.689,z)
   block(-8.689,(y+4.792)*.5,z,.124,4.792-y,.146,oak)
   block(-9.079,4.84,z,1.473,.151,.146,oak)
@@ -167,24 +167,6 @@ func wall():
 func relief():
  # Original pen-line skyline for the west wall, composed from local roof types.
  block(-9.556,7.524,7.211,.488,11.967,12.531,limestone)
- for r in 3:
-  var count=14+3*r
-  for i in count:
-   var z=2.579+9.54*(i+.5)/count
-   var y=6.779+.418*r+.031*i
-   var h=.252+.061*((i*13+r*7)%7)
-   var x=-9.294+.014*(2-r)
-   var w=8.94/count
-   if i==count/2 and r==2:h=2.071
-   if i==4 and r==2:h=1.695
-   if i==16 and r==2:h=1.803
-   for side in [-1,1]:
-    block(x,y+h*.5,z+side*w*.5,.014,h,.018,bronze)
-    var rise=.277 if h<1.46 else 1.063
-    d.box(pos(x,y+h+rise*.5,z+side*w*.25),Vector3(.013,sqrt(rise*rise+w*w*.25),.018),bronze,YAW,Color.WHITE,-side*atan(w*.5/rise))
-    block(x,y+h*.619,z+side*w*.199,.017,.103,.057,bronze)
-   block(x,y+h,z,.012,.021,w,bronze)
-   block(x,y,z,.014,.026,w,bronze)
  # Low masonry gable under the sloped coping.
  for j in 87:
   var offset=(j-43)*.144
@@ -192,16 +174,11 @@ func relief():
   block(-9.553,13.48+h*.5,7.211+offset,.491,h+.054,.145,limestone)
  for side in [-1,1]:
   d.box(pos(-9.529,15.309,7.211+side*3.191),Vector3(.699,.184,7.358),after,YAW,Color.WHITE,side*.509)
- for j in 50:
-  var a=TAU*j/50.
-  d.box(pos(-9.263,6.389+.479*sin(a),11.544+.479*cos(a)),Vector3(.021,.028,.075),bronze,YAW,Color.WHITE,-a-PI*.5)
-  if j%2==0:
-   d.box(pos(-9.262,6.389+.359*sin(a),11.544+.359*cos(a)),Vector3(.024,.024,.122),bronze,YAW,Color.WHITE,-a)
- for j in 113:
-  var z=2.761+.073*j
-  for k in 2:
-   var y=6.273+.031*z+sin(z*1.387)*.163+.122*k
-   d.box(pos(-9.248,y,z),Vector3(.015,.018,.081),bronze,YAW,Color.WHITE,-.031-.226*cos(z*1.387))
+ for dz in [-2.289,-.73,.411,3.253]:
+  var y=17.023-.558*absf(dz)
+  block(-9.656,y+.134,7.211+dz,.48,.812,.268,brick)
+  block(-9.656,y+.556,7.211+dz,.606,.112,.379,granite)
+ preload("res://v660/panorama.gd").new().build(self)
 func build(parent):
  d=parent
  limestone=d.material("d7cdb5",.84)

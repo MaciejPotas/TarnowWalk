@@ -16,6 +16,11 @@ if not (root / terrain).exists():
     with (root / terrain).open("xb") as f:
         f.write(data)
 
+audit = root / "qa/vehicles/AT/fleet_views.gd"
+if hashlib.sha256(audit.read_bytes()).hexdigest() != release["audit_at"]["fleet_sha256"]:
+    raise SystemExit("Incorrect AT audit overlay")
+if hashlib.sha256((audit.parent / "models.gd").read_bytes()).hexdigest() != release["audit_at"]["models_sha256"]:
+    raise SystemExit("Incorrect AT audit models")
 actual = {}
 for group in ("citylife", "k63", "v660"):
     for path in (root / group).rglob("*"):

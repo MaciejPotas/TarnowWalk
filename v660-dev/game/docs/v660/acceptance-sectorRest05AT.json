@@ -1,0 +1,29 @@
+{
+  "pck": "557f6dd77ce946ffd59cd6f572e7d46ff29211822d88c5e9d8b10fdff23d212f",
+  "batch": "sectorRest05AT",
+  "reviews": {
+    "architecture": "a9ece923d3920095fd259a7f6ed78c558b15b8d8be570f838cbc3dddee605df1",
+    "visual": "67d1d5e2dec1bb777f154a02298aa319f7f96e1f215422f8c71d6d8fad038592",
+    "technical": "cb145cac615dca808d10f5fee59196a33b1f4b752b1f21722de4de713c0cac13"
+  },
+  "buildings": [
+    {
+      "id": "128C",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Krakowska 18. Zielony wyższy korpus, boczne balkony i niższy środkowy, jasne opaski oraz łuk przy banku na tle domu nr 16. Fotografia ulicy nie rozstrzyga wszystkich detali szyldu."
+    },
+    {
+      "id": "128D",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Krakowska 16. Dwa wygięte balkony i niewielkie szczyty ponad piętrem. Jasna elewacja między nr 14 i 18, wejście z wachlarzem i duża lewa witryna. Oddzielny wpis OSM nie ma własnego odbioru."
+    },
+    {
+      "id": "D9AB",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Nowy Świat 3. Dwa ceglane skrzydła, jasne podziały i kwadratowe płyciny, dwie zaokrąglone loggie, masywne wsporniki i dwa owalne otwory pod falistym szczytem. Do dopracowania głębokość loggii i kolor pokrycia."
+    }
+  ]
+}

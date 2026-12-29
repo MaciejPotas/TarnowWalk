@@ -1,0 +1,23 @@
+{
+  "pck": "557f6dd77ce946ffd59cd6f572e7d46ff29211822d88c5e9d8b10fdff23d212f",
+  "batch": "sectorBemaAT",
+  "reviews": {
+    "architecture": "4807fee3823bfbd2dceb751a742997d3e05a623313707c5fa0a33baf2e60f902",
+    "visual": "175b9a88adc8a780c289597659501b9ff0ed72d26c33bf1023bd0a8346f4443f",
+    "technical": "1241fbe335a51f535bbd30483ac77f453dcf2db2e92abf82a55781d1405db88c"
+  },
+  "buildings": [
+    {
+      "id": "D64C",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Brodzińskiego obok Wałowej 24. Pięć osi nad ciemnymi arkadami, dwa piętra z balkonami i opaskami, medaliony pod dachem i pas niskich okien. Położenie dolnego balkonu do dokładniejszego ustalenia."
+    },
+    {
+      "id": "D277",
+      "individual_facade": true,
+      "landmarks": true,
+      "reason": "Bema 20. Witryna Galerii Bema20 ma trzy wysokie przeszklenia, ramy drewniane, kamienne progi, prawe drzwi z pionowym uchwytem, dwie donice i środkowy plakat. Umiejscowienie w środkowej części obrysu przybliżone."
+    }
+  ]
+}
