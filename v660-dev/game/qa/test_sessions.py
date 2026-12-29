@@ -15,7 +15,7 @@ class Sessions(unittest.TestCase):
         plan = list(groups("DEMO"))
         self.assertEqual(len(plan), 17)
         self.assertEqual(sum(p[3] for p in plan), 1)
-        with tempfile.TemporaryDirectory() as tmp, patch("capture_districts.qa", Path(tmp)), \
+        with tempfile.TemporaryDirectory(dir=Path(__file__).resolve().parents[2]) as tmp, patch("capture_districts.qa", Path(tmp)), \
                 patch("capture_districts.capture") as capture, patch("capture_districts.partition"):
             series(Path(tmp), "DEMO", "hash")
             self.assertEqual(capture.call_count, 2)
@@ -25,7 +25,7 @@ class Sessions(unittest.TestCase):
             self.assertEqual(capture.call_args_list[1].args[-1], "--all-places")
 
     def setUp(self):
-        tmp = tempfile.TemporaryDirectory()
+        tmp = tempfile.TemporaryDirectory(dir=Path(__file__).resolve().parents[2])
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name)
         self.src = self.root / "all"

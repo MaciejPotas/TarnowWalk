@@ -22,7 +22,7 @@ def example(prefix):
 
 class DeltaTests(unittest.TestCase):
     def setUp(self):
-        tmp=tempfile.TemporaryDirectory(dir=pack.PROJECT/'qa')
+        tmp=tempfile.TemporaryDirectory(dir=pack.PROJECT)
         self.addCleanup(tmp.cleanup)
         home=Path(tmp.name)
         base=home/'base.pck'
