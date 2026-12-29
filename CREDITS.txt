@@ -1,0 +1,472 @@
+TARNÓW WALK 3D 4.1  |  ASSET AND DATA CREDITS
+
+GEOGRAPHIC INPUTS
+Official building surfaces: Główny Urząd Geodezji i Kartografii (GUGiK), Poland.
+Tarnów city county 1263, CityGML LoD2, 2017. CC BY 4.0.
+https://creativecommons.org/licenses/by/4.0/
+https://opendata.geoportal.gov.pl/InneDane/Budynki3D/LOD2/1263_gml.zip
+Adaptations: cropped and selected buildings, registered local coordinates, translated local bases,
+tessellated roofs and walls, collision meshes, secondary colours, interpolated ground and batched context.
+County WMS identifies this archive and the 2024 LoD1 alternative as CC BY 4.0.
+Archival SHA-256 (LoD2 ZIP): 89a741e51c8e11a559389effa41225dfc79ef007c68aae6b01791615ca4dc95b
+
+Map data © OpenStreetMap contributors, ODbL 1.0.
+https://www.openstreetmap.org/copyright
+https://opendatacommons.org/licenses/odbl/1-0/
+Downloaded 18 November 2026 via https://api.openstreetmap.org/api/0.6/map?bbox=20.9790,50.0095,20.9870,50.0140
+SHA-256 (full OSM API response): edc0eaee6c4255aadf532fc17330566616350ced632c00c514dd83e4a6059d67
+Cropped ways and feature points, projected coordinates, estimated road widths, surface triangulation
+and address/footprint joins. district.osm, the combined district.json and address-linked register
+are available as data under ODbL 1.0. The separate CityGML source retains its CC BY 4.0 terms.
+
+PHOTOGRAPHS AND TEXTURE ADAPTATIONS
+
+krakowska2.jpg | Andrzej Otrębski | Taken on 1 May 2014, 17:00:30 | CC BY-SA 3.0
+https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Krakowska_2_1.jpg
+https://creativecommons.org/licenses/by-sa/3.0
+Adaptations: krakowska2 (Perspective rectification, upper-storey crop and resampling.)
+
+palace.jpg | Kacper Szymański | 2022-09-09 14:02:10 | CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Pa%C5%82ac_Sanguszk%C3%B3w_w_Tarnowie_-_1.jpg
+https://creativecommons.org/licenses/by-sa/4.0
+Adaptations: palace (Perspective rectification, upper-storey crop and resampling.) palace_ground (Lower facade crop and viewpoint correction, historical retail signage.)
+
+krakowska3.jpg | Andrzej Otrębski | Taken on 26 July 2020, 07:35:32 | CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Krakowska_3_2.jpg
+https://creativecommons.org/licenses/by-sa/4.0
+Adaptations: krakowska3 (Perspective rectification, upper-storey crop and resampling.) krakowska3_ground (Lower facade crop and viewpoint correction, historical retail signage.)
+
+hotel.jpg | Andrzej O | 2011-04-23 | CC BY-SA 3.0
+https://commons.wikimedia.org/wiki/File:Tarnow_plac_Sobieskiego_2.jpg
+https://creativecommons.org/licenses/by-sa/3.0
+Adaptations: hotel (Perspective rectification, upper-storey crop and resampling.) hotel_ground (Lower facade crop and viewpoint correction, historical retail signage.)
+
+hotel_return.jpg | Andrzej Otrębski | Taken on 21 October 2013, 16:37:42 | CC BY-SA 3.0
+https://commons.wikimedia.org/wiki/File:Tarnow_plac_Sobieskiego_tramwaj.jpg
+https://creativecommons.org/licenses/by-sa/3.0
+Adaptations: hotel_side (Perspective correction of the short western return seen behind the cafe car.)
+
+krakowska2_ground.jpg | Andrzej Otrębski | Taken on 1 August 2020, 16:51:25 | CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Krakowska_2_4.jpg
+https://creativecommons.org/licenses/by-sa/4.0
+Adaptations: krakowska2_ground (Rectified 2020 shopfronts. Historical signage.)
+
+The composite Krakowska 2 ground floor combines the 2014 and 2020 Otrębski photographs.
+The window_sand module derives from Krakowska 3, window_silver from the former hotel,
+and display from the unsigned glass of the 2020 Krakowska 2 photograph. These crops also
+appear in secondary buildings as representative modular details. All photo-derived textures
+and their assembled art adaptations are offered under CC BY-SA 4.0. Originals retain the
+individual source licences above. Signs belong to the historic photographic records.
+https://creativecommons.org/licenses/by-sa/4.0/
+
+ADDITIONAL VISUAL REFERENCES
+
+Aparat.tarnowski | 2023-07-28 17:21:43 | CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Zabytkowy_Tramwaj_w_Tarnowie.jpg
+https://creativecommons.org/licenses/by-sa/4.0
+Visual reference for the glazed vestibules, cream clerestory, red body and number 7. No image pixels embedded.
+
+Jeffpola | 2012-09-21 14:56:21 | CC BY-SA 3.0
+https://commons.wikimedia.org/wiki/File:Uk%C5%82ad_urbanistyczny_miasta_Tarnowa_-_ul._Krakowska-pl._Sobieskiego_-_5..JPG
+https://creativecommons.org/licenses/by-sa/3.0
+Reference for pale rendered walls, rectangular windows and raised middle parapet. The 0.3 upper-wing texture uses a retouched crop as recorded below.
+
+Tarnowskie Centrum Informacji, Kawiarnia Cafe Tramwaj. Factual reference for the cafe car,
+its red livery, original rails, undercarriage and lights. Page revised 12 March 2026.
+https://www.it.tarnow.pl/object/kawiarnia-cafe-tramwaj/
+No tourist-office or street-view photographs are redistributed as textures.
+
+ORIGINAL WORK AND SOFTWARE
+Project scripts: MIT, see Code-MIT.txt in licenses (docs/licenses in the editable project).
+Original walker, trim, furniture, landscaping, UV arrangements, generated material tiles
+and synthetic audio: Tarnów Walk 3D contributors, CC BY 4.0. The photo adaptations,
+OSM-derived data and third-party inputs retain the terms identified above.
+Godot 4.7.2 Standard and bundled component notices: licenses/Godot.txt.
+Blender 4.3.2 was used as an authoring tool. No Blender executable is distributed.
+DejaVu Serif was used to rasterise lettering. Included font notices: licenses/DejaVu.txt.
+Runtime titles use an available system font. The file names and addresses identify
+the depicted places. No endorsement by the city, the photographers or any business is implied.
+
+MILESTONE 0.2 PHOTOGRAPHS, TEXTURE DERIVATIVES AND AUDIT IMAGES
+
+Each photographic adaptation retains the Creative Commons license listed under its source.
+Historical shop signs retain their photographed dates. Reference pages accessed 18 November 2026.
+
+Andrzej Otrębski | Taken on 1 May 2014, 17:00:30 | CC BY-SA 3.0
+https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Krakowska_2_1.jpg
+https://creativecommons.org/licenses/by-sa/3.0
+Resized comparison photograph at station 01.
+docs/review/real/01.jpg
+
+Kacper Szymański | 2022-09-12 14:12:33 | CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Kamienica_przy_ul._Krakowskiej_2_w_Tarnowie_-_1.jpg
+https://creativecommons.org/licenses/by-sa/4.0
+Resized comparison photograph at station 02. 2022 frontage rectified into central facade and entrance textures. Local foliage removal using the same elevation. Mesh balustrades and corbels approximate the photograph.
+docs/review/real/02.jpg, source/photos/central_balconies.jpg, source/textures/k2_center.jpg, source/textures/k2_entry.jpg
+
+Kacper Szymański | 2022-09-09 14:02:10 | CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Pa%C5%82ac_Sanguszk%C3%B3w_w_Tarnowie_-_1.jpg
+https://creativecommons.org/licenses/by-sa/4.0
+Resized comparison photograph at station 03. 2022 roof outline traced onto three survey-aligned pediments. The diffuse material is a rescaled original.
+docs/review/real/03.jpg, source/textures/palace_relief.jpg
+
+Andrzej Otrębski | 2020-08-01 16:54:31 | CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_pl_Sobieskiego_5_5.jpg
+https://creativecommons.org/licenses/by-sa/4.0/
+Resized comparison photograph at station 04.
+docs/review/real/04.jpg
+
+Andrzej Otrębski | Taken on 26 July 2020, 07:35:32 | CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Krakowska_3_2.jpg
+https://creativecommons.org/licenses/by-sa/4.0
+Resized comparison photograph at station 05. Right-hand attic opening traced and rescaled from the 2020 reference. Three balcony positions interpreted.
+docs/review/real/05.jpg, source/textures/k3_attic.jpg
+
+Andrzej O | 2011-04-23 | CC BY-SA 3.0
+https://commons.wikimedia.org/wiki/File:Tarnow_plac_Sobieskiego_2.jpg
+https://creativecommons.org/licenses/by-sa/3.0
+Resized comparison photograph at station 06. Perspective-corrected side elevation and street level for the first 19.18 m of the hotel eastern return.
+docs/review/real/06.jpg, source/textures/hotel_east.jpg, source/textures/hotel_east_ground.jpg
+
+Andrzej Otrębski | Taken on 21 October 2013, 16:37:42 | CC BY-SA 3.0
+https://commons.wikimedia.org/wiki/File:Tarnow_plac_Sobieskiego_tramwaj.jpg
+https://creativecommons.org/licenses/by-sa/3.0
+Resized comparison photograph at station 07.
+docs/review/real/07.jpg
+
+Kacper Szymański | 2022-10-14 11:29:08 | CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Kamienica_przy_pl._Sobieskiego_3_w_Tarnowie.jpg
+https://creativecommons.org/licenses/by-sa/4.0
+Resized comparison photograph at station 08. Upper brick facade warped in strips over the real round frontage. Repeated lower arch crops, sign removal and image scaling.
+docs/review/real/08.jpg, source/photos/sobieskiego3.jpg, source/textures/rounded_front.jpg, source/textures/wing_arch.jpg, source/textures/arc_arch.jpg
+
+Jeffpola | 2012-09-21 14:56:52 | CC BY-SA 3.0
+https://commons.wikimedia.org/wiki/File:Uk%C5%82ad_urbanistyczny_miasta_Tarnowa_-_ul._Krakowska-pl._Sobieskiego_-_6..JPG
+https://creativecommons.org/licenses/by-sa/3.0
+2012 porch opening, rails and columns. One entrance crop is rectified and reused on the return.
+source/photos/portico.jpg, source/textures/portico.jpg, docs/review/supporting/portico-2012.jpg
+
+MOs810 | 2023-11-06 14:58:24 | CC BY 4.0
+https://commons.wikimedia.org/wiki/File:A_memento_of_the_tram_tracks_on_Krakowska_Street_in_Tarn%C3%B3w_05.jpg
+https://creativecommons.org/licenses/by/4.0
+Resized comparison reference for tram glazing, red paint, sloping stays and roof collector.
+docs/review/supporting/tram-2023.jpg
+
+Aparat.tarnowski | 2023-07-28 17:21:43 | CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Zabytkowy_Tramwaj_w_Tarnowie.jpg
+https://creativecommons.org/licenses/by-sa/4.0
+Side glazing, clerestory, wood framing, roof mechanism and number. Resized reference only.
+docs/review/supporting/tram-side.jpg
+
+DentArt | 2018-07-26 11:16:51 | CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Tabor_Pami%C4%99ci_Rom%C3%B3w.jpg
+https://creativecommons.org/licenses/by-sa/4.0
+Occluded storefronts adjacent to the palace. Resized photographic evidence only.
+docs/review/supporting/targowa-2018.jpg
+
+Jeffpola | 2012-09-21 14:56:21 | CC BY-SA 3.0
+https://commons.wikimedia.org/wiki/File:Uk%C5%82ad_urbanistyczny_miasta_Tarnowa_-_ul._Krakowska-pl._Sobieskiego_-_5..JPG
+https://creativecommons.org/licenses/by-sa/3.0
+Stepped middle group and bay rhythm on the adjoining square frontage. Resized reference only.
+docs/review/supporting/sobieskiego2.jpg
+
+Główny Urząd Geodezji i Kartografii (GUGiK) | Flight date unavailable in the returned WMS image | GUGiK open orthophotography, free for any use per the official dataset page
+https://mapy.geoportal.gov.pl/wss/service/PZGIK/ORTO/WMS/HighResolution?service=WMS&version=1.1.1&request=GetMap&layers=Raster&styles=&srs=EPSG%3A2180&bbox=642096.7146213592%2C240119.35196226742%2C642256.7146213592%2C240229.35196226742&width=1600&height=1100&format=image%2Fjpeg
+https://www.geoportal.gov.pl/pl/dane/ortofotomapa-orto/
+North-up 1600 x 1100 reference raster in EPSG:2180. Requested pixel spacing 0.10 m. Included in the audit, with separately drawn analysis overlay.
+docs/review/supporting/orthophoto.jpg
+
+
+MILESTONE 0.3 ADAPTATIONS
+
+Andrzej Otrębski | Taken on 1 May 2014, 17:00:30 | CC BY-SA 3.0
+https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Krakowska_2_1.jpg
+https://creativecommons.org/licenses/by-sa/3.0
+Wing material crossfade with September 2022.
+
+Kacper Szymański | 2022-09-12 14:12:33 | CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Kamienica_przy_ul._Krakowskiej_2_w_Tarnowie_-_1.jpg
+https://creativecommons.org/licenses/by-sa/4.0
+Built curved and triangular window heads, projecting jambs and corner stones. Neighbouring wing texture feathered.
+
+Kacper Szymański | 2022-09-09 14:02:10 | CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Pa%C5%82ac_Sanguszk%C3%B3w_w_Tarnowie_-_1.jpg
+https://creativecommons.org/licenses/by-sa/4.0
+Projected central balcony, pediment returns and pilasters. Roof swatch rectified and tiled.
+
+Andrzej Otrębski | 2020-08-01 16:54:31 | CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_pl_Sobieskiego_5_5.jpg
+https://creativecommons.org/licenses/by-sa/4.0/
+Full-size original for station 04 and visual verification.
+
+Andrzej Otrębski | Taken on 26 July 2020, 07:35:32 | CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Krakowska_3_2.jpg
+https://creativecommons.org/licenses/by-sa/4.0
+Registration investigation only.
+
+Andrzej O | 2011-04-23 | CC BY-SA 3.0
+https://commons.wikimedia.org/wiki/File:Tarnow_plac_Sobieskiego_2.jpg
+https://creativecommons.org/licenses/by-sa/3.0
+Rectified corner relief on hotel, physical cornice and sills.
+
+Andrzej Otrębski | Taken on 21 October 2013, 16:37:42 | CC BY-SA 3.0
+https://commons.wikimedia.org/wiki/File:Tarnow_plac_Sobieskiego_tramwaj.jpg
+https://creativecommons.org/licenses/by-sa/3.0
+Station 07 compares tram angle and hotel depth.
+
+Kacper Szymański | 2022-10-14 11:29:08 | CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Kamienica_przy_pl._Sobieskiego_3_w_Tarnowie.jpg
+https://creativecommons.org/licenses/by-sa/4.0
+Early curved glazed canopy reference.
+
+Jeffpola | 2012-09-21 14:56:52 | CC BY-SA 3.0
+https://commons.wikimedia.org/wiki/File:Uk%C5%82ad_urbanistyczny_miasta_Tarnowa_-_ul._Krakowska-pl._Sobieskiego_-_6..JPG
+https://creativecommons.org/licenses/by-sa/3.0
+Early portico opening and canopy supports.
+
+MOs810 | 2023-11-06 14:58:24 | CC BY 4.0
+https://commons.wikimedia.org/wiki/File:A_memento_of_the_tram_tracks_on_Krakowska_Street_in_Tarn%C3%B3w_05.jpg
+https://creativecommons.org/licenses/by/4.0
+Transverse collector, end glass, boarding fittings and public paving colour/grain.
+
+Aparat.tarnowski | 2023-07-28 17:21:43 | CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Zabytkowy_Tramwaj_w_Tarnowie.jpg
+https://creativecommons.org/licenses/by-sa/4.0
+Compare side window divisions and replica details.
+
+DentArt | 2018-07-26 11:16:51 | CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Tabor_Pami%C4%99ci_Rom%C3%B3w.jpg
+https://creativecommons.org/licenses/by-sa/4.0
+Evidence for generic shops beside palace.
+
+Jeffpola | 2012-09-21 14:56:21 | CC BY-SA 3.0
+https://commons.wikimedia.org/wiki/File:Uk%C5%82ad_urbanistyczny_miasta_Tarnowa_-_ul._Krakowska-pl._Sobieskiego_-_5..JPG
+https://creativecommons.org/licenses/by-sa/3.0
+Only the three upper bays on LoD2 wall 4. Foreground lamp and historic branding retouched.
+
+Główny Urząd Geodezji i Kartografii (GUGiK) | Flight date unavailable in the returned WMS image | GUGiK open orthophotography, free for any use per the official dataset page
+https://mapy.geoportal.gov.pl/wss/service/PZGIK/ORTO/WMS/HighResolution?service=WMS&version=1.1.1&request=GetMap&layers=Raster&styles=&srs=EPSG%3A2180&bbox=642096.7146213592%2C240119.35196226742%2C642256.7146213592%2C240229.35196226742&width=1600&height=1100&format=image%2Fjpeg
+https://www.geoportal.gov.pl/pl/dane/ortofotomapa-orto/
+Two paving boundaries traced in a 960 x 660 working preview at 6 pixels per metre.
+
+The respective attribution and share-alike terms also apply to the modified photographic materials and image crops. The comparison images contain these credited materials. See source/fidelity_manifest.json for the per-file mapping.
+
+0.3 combined krakowska2.jpg photographic material: CC BY-SA 4.0. Sources are Andrzej Otrębski (2014) and Kacper Szymański (2022), attributed above. Other single-source photographic crops and adaptations carry the source licence identified in the per-file manifest.
+
+MILESTONE 4.0 SOURCES AND ADAPTATIONS
+
+Kacper Szymański | 2022-09-09 14:02:10 | CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Pa%C5%82ac_Sanguszk%C3%B3w_w_Tarnowie_-_1.jpg
+https://creativecommons.org/licenses/by-sa/4.0
+Lower masonry grain, rectified masonry envelope with local plinth retouching and physically reconstructed arched bays. Upper window axes from the registration.
+
+Andrzej O | 2011-04-23 | CC BY-SA 3.0
+https://commons.wikimedia.org/wiki/File:Tarnow_plac_Sobieskiego_2.jpg
+https://creativecommons.org/licenses/by-sa/3.0
+2011 historical street-level menu cases and two valance crops, recessed sashes and shop modules.
+
+Jeffpola | 2012-09-21 14:56:52 | CC BY-SA 3.0
+https://commons.wikimedia.org/wiki/File:Uk%C5%82ad_urbanistyczny_miasta_Tarnowa_-_ul._Krakowska-pl._Sobieskiego_-_6..JPG
+https://creativecommons.org/licenses/by-sa/3.0
+2012 ochre Batorego return, historical plaque and glazing only.
+
+Jeffpola | 2012-09-21 14:56:14 | CC BY-SA 3.0
+https://commons.wikimedia.org/wiki/File:Uk%C5%82ad_urbanistyczny_miasta_Tarnowa_-_ul._Krakowska-pl._Sobieskiego_-_4..JPG
+https://creativecommons.org/licenses/by-sa/3.0
+Upper central bay layout and screen at Sobieskiego 2, high-pass foreground stone grain used in new road and sidewalk tiles.
+
+Andrzej Otrębski | 2012-08-18 14:45:46 | CC BY-SA 3.0
+https://commons.wikimedia.org/wiki/File:Tarnow_Sobieskiego_kamienica.jpg
+https://creativecommons.org/licenses/by-sa/3.0/
+Sobieskiego 2 east wing, dated insurance and telecom fascia, display and entrance crops used behind dimensional frames. Former hotel and low connector as scale references.
+
+4.1 ARCHITECTURAL CORRECTION
+
+The full source/derivative mapping is source/fidelity_manifest.json. Pixel coordinates and retouching operations are in tools/materials_41.py. Rectangle coordinates for fitted openings are in source/frontage_traces_41.json. The 2012 signs indicate their photographed period. The user-submitted F9 screenshots and comments are credited to the player; no third-party photo licence is assigned to those files.
+
+Jeffpola (2012, CC BY-SA 3.0): the Batorego photograph supplies the paired lights, plaster, architraves, period glazing, iron trim and a partial view of the first window of the white west wing. Two views of the square supply the central elevation, screen and the eastern window axes. Small occlusions were locally retouched. The shaded west upper bay is an interpretation wherever occluded.
+
+Andrzej Otrębski (2012, CC BY-SA 3.0): east ground-storey row, display crops and a contour mask of the historic signage. Andrzej O (2011, CC BY-SA 3.0): rectified hotel return, repaired occlusions, fabrics, supports and entrance backgrounds. The period signs have no claim to present-day occupancy.
+
+Kacper Szymański (2022, CC BY-SA 4.0): portal stone and recessed portico texture, party wall, facet-projected pediment and sill faces. MOs810 (2023, CC BY 4.0): flag grain and matched paving relief. The 4.1 walk and street pavement textures and relief maps incorporate both MOs810 and Jeffpola; those combined adaptations are distributed under CC BY-SA 4.0. Earlier source-specific adaptations retain the licences and URLs recorded in the manifest.
+
+The tourism-office listing https://www.it.tarnow.pl/object/restauracja-kawiarnia-tatrzanska/ corroborates the restaurant address. It contributed no image pixels. Archived photographs from the same block are used where new full-image downloads were inaccessible.
+
+
+Wałowa 5.0 | Attribution and adaptations
+
+© OpenStreetMap contributors. Database licensed under ODbL 1.0, https://www.openstreetmap.org/copyright. GUGiK CityGML 2017, attribution and source per geodata/sources.json. The adaptation is a local model with an interpolated ground grade.
+
+The following photographs were obtained from Wikimedia Commons. Photo-based texture plates, homographies, recolorings, glass/stone/paving derivatives and reproductions of these works retain their respective source licences. The editable project includes copies, authors, licence links and pixel traces. Sign lettering is redrawn. Primary business websites are referenced only.
+
+R00 | Tarnow kamienica Walowa 2.jpg
+Andrzej Otrębski | Taken on 26 July 2020, 07:37:49 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0
+https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Walowa_2.jpg
+
+R01 | Tarnow kamienica Walowa 12 1.jpg
+Andrzej Otrębski | Taken on 26 June 2019, 13:37:07 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0
+https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Walowa_12_1.jpg
+
+R03 | Tarnow Walowa panorama.jpg
+Andrzej Otrębski | Taken on 19 August 2009, 15:04:47 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0
+https://commons.wikimedia.org/wiki/File:Tarnow_Walowa_panorama.jpg
+
+R08 | Układ urbanistyczny miasta Tarnowa - ul. Wałowa - 1..JPG
+Jeffpola | 2012-09-21 14:58:50 | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0
+https://commons.wikimedia.org/wiki/File:Uk%C5%82ad_urbanistyczny_miasta_Tarnowa_-_ul._Wa%C5%82owa_-_1..JPG
+
+R10 | Układ urbanistyczny miasta Tarnowa - ul. Wałowa - 2..JPG
+Jeffpola | 2012-09-21 15:00:16 | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0
+https://commons.wikimedia.org/wiki/File:Uk%C5%82ad_urbanistyczny_miasta_Tarnowa_-_ul._Wa%C5%82owa_-_2..JPG
+
+R12 | Układ urbanistyczny miasta Tarnowa - ul. Wałowa - 3..JPG
+Jeffpola | 2012-09-21 15:00:46 | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0
+https://commons.wikimedia.org/wiki/File:Uk%C5%82ad_urbanistyczny_miasta_Tarnowa_-_ul._Wa%C5%82owa_-_3..JPG
+
+R14 | Układ urbanistyczny miasta Tarnowa - ul. Wałowa - 4..JPG
+Jeffpola | 2012-09-21 15:03:28 | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0
+https://commons.wikimedia.org/wiki/File:Uk%C5%82ad_urbanistyczny_miasta_Tarnowa_-_ul._Wa%C5%82owa_-_4..JPG
+
+R43 | Budynek Miejskiej Kasy Oszczędnościowej w Tarnowie - 1.jpg
+Kacper Szymański | 2022-09-12 13:39:35 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0
+https://commons.wikimedia.org/wiki/File:Budynek_Miejskiej_Kasy_Oszcz%C4%99dno%C5%9Bciowej_w_Tarnowie_-_1.jpg
+
+R44 | Sala Lustrzana w Tarnowie.jpg
+Aparat.tarnowski | 2024-03-10 16:11:58 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0
+https://commons.wikimedia.org/wiki/File:Sala_Lustrzana_w_Tarnowie.jpg
+
+R45 | Tarnow I LO 2.jpg
+Andrzej Otrębski | Taken on 26 July 2020, 17:48:31 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0
+https://commons.wikimedia.org/wiki/File:Tarnow_I_LO_2.jpg
+
+R46 | Tarnow Walowa Kasa Oszczednosci 2.jpg
+Andrzej Otrębski | Taken on 19 August 2009, 14:56:40 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0
+https://commons.wikimedia.org/wiki/File:Tarnow_Walowa_Kasa_Oszczednosci_2.jpg
+
+R47 | Ulica Wałowa w Tarnowie - 4.jpg
+Kacper Szymański | 2022-09-20 13:37:14 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0
+https://commons.wikimedia.org/wiki/File:Ulica_Wa%C5%82owa_w_Tarnowie_-_4.jpg
+
+R51 | Ławeczka Poetów w Tarnowie (2021).jpg
+Jamnik z Tarnowa | 2021-03-06 12:56:25 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0
+https://commons.wikimedia.org/wiki/File:%C5%81aweczka_Poet%C3%B3w_w_Tarnowie_(2021).jpg
+
+R53 | Plac i pomnik Władysława Łokietka w Tarnowie.jpg
+Jamnik z Tarnowa | 2021-03-06 12:57:04 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0
+https://commons.wikimedia.org/wiki/File:Plac_i_pomnik_W%C5%82adys%C5%82awa_%C5%81okietka_w_Tarnowie.jpg
+
+R62 | Ulica Wałowa w Tarnowie - 3.jpg
+Kacper Szymański | 2022-09-13 08:03:02 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0
+https://commons.wikimedia.org/wiki/File:Ulica_Wa%C5%82owa_w_Tarnowie_-_3.jpg
+
+R71 | Tarnow Walowa 5.jpg
+Andrzej Otrębski | 2020-12-26 14:10:52 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0
+https://commons.wikimedia.org/wiki/File:Tarnow_Walowa_5.jpg
+
+R06 | PL Tarnów Wałowa I.JPG
+No machine-readable author provided. Bast assumed (based on copyright claims). | 19 December 2005 (original upload date) | CC BY-SA 3.0 | http://creativecommons.org/licenses/by-sa/3.0/
+https://commons.wikimedia.org/wiki/File:PL_Tarn%C3%B3w_Wa%C5%82owa_I.JPG
+
+R68 | Tarnow Walowa 2.jpg
+Andrzej Otrębski | Taken on 5 September 2012, 14:35:37 | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0
+https://commons.wikimedia.org/wiki/File:Tarnow_Walowa_2.jpg
+
+R73 | Plac Ofiar Katynia i I Liceum Ogólnokształcące im. K. Brodzińskiego w Tarnowie.jpg
+Jamnik z Tarnowa | 2021-03-06 12:55:56 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0
+https://commons.wikimedia.org/wiki/File:Plac_Ofiar_Katynia_i_I_Liceum_Og%C3%B3lnokszta%C5%82c%C4%85ce_im._K._Brodzi%C5%84skiego_w_Tarnowie.jpg
+
+R74 | Budynek I Liceum Ogólnokształcącego w Tarnowie - 1.jpg
+Kacper Szymański | 2021-08-20 12:06:50 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0
+https://commons.wikimedia.org/wiki/File:Budynek_I_Liceum_Og%C3%B3lnokszta%C5%82c%C4%85cego_w_Tarnowie_-_1.jpg
+
+R77 | Tarnow pomnik Wladyslawa Lokietka.jpg
+Andrzej Otrębski | Taken on 24 August 2013, 14:54:13 | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0
+https://commons.wikimedia.org/wiki/File:Tarnow_pomnik_Wladyslawa_Lokietka.jpg
+
+
+
+TARNÓW WALK 5.1 | ADDITIONAL ADAPTATIONS
+Cropped shop glass and material samples, perspective correction, colour balancing, selective fascia removal and 3D reconstruction. See source/walowa/traces51.json, evidence.json and docs/v51 for per-photo author, date, URL and licence. Derived crops inherit the licence of the corresponding photograph. No pixels from the Pokarmlove article are distributed. Original meshes for doors, display cases, cornices and drainage were authored for this reconstruction.
+
+TARNÓW WALK 5.2 | THREE FRONTAGES
+Surface samples, perspective corrections, local masonry reconstruction and fixed upper-street reflection: R10 (Wałowa 4), R62 (Wałowa 6), R03/R47 (Wałowa 15). Full attribution, dates and source licences are in docs/licenses/Walowa.txt. Adaptations retain the licence of each source. See source/walowa/surfaces52.json and the three *-52.json address records. The W6 and Sofa upper plates remove photographed railings reconstructed in geometry. The historical Sofa entrance described in the Pokarmlove article published 21 November 2020 is linked for observation only. No pixels from that article are redistributed.
+
+Tarnów Walk 5.3 | Fotografie i pochodne
+K05 | Tarnow kamienica Krakowska 5.jpg | Andrzej Otrębski | Taken on 26 July 2020, 07:34:19 | CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0 | https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Krakowska_5.jpg
+K06 | Tarnow kamienica Krakowska 6 1.jpg | Andrzej Otrębski | Taken on 1 May 2014, 16:58:02 | CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0 | https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Krakowska_6_1.jpg
+K08 | Tarnow kamienica Krakowska 8.jpg | Andrzej Otrębski | 2014-09-07 12:14:39 | CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0 | https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Krakowska_8.jpg
+B03 | Tarnow kamienica Batorego 3 1.jpg | Andrzej Otrębski | Taken on 5 September 2020, 18:29:02 | CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0 | https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Batorego_3_1.jpg
+PS5 | Tarnow plac Sobieskiego 5 1.jpg | Andrzej O | 2011-04-23 | CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0 | https://commons.wikimedia.org/wiki/File:Tarnow_plac_Sobieskiego_5_1.jpg
+K02v | Tarnow Krakowska 02.jpg | Andrzej Otrębski | Taken on 26 July 2020, 07:29:51 | CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0 | https://commons.wikimedia.org/wiki/File:Tarnow_Krakowska_02.jpg
+K03v | Tarnow Krakowska 03.jpg | Andrzej Otrębski | Taken on 1 August 2020, 16:45:37 | CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0 | https://commons.wikimedia.org/wiki/File:Tarnow_Krakowska_03.jpg
+K09 | Tarnow ul Krakowska 9 Hotel Bristol.JPG | Csp77 | 2012-09-07 16:48:09 | CC BY-SA 3.0 pl https://creativecommons.org/licenses/by-sa/3.0/pl/deed.en | https://commons.wikimedia.org/wiki/File:Tarnow_ul_Krakowska_9_Hotel_Bristol.JPG
+K06b | Tarnow kamienica Krakowska 6 2.jpg | Andrzej Otrębski | Taken on 9 July 2018, 16:48:19 | CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0 | https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Krakowska_6_2.jpg
+PS2 | Tarnow plac Sobieskiego 2.jpg | Andrzej O | 2011-04-23 | CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0 | https://commons.wikimedia.org/wiki/File:Tarnow_plac_Sobieskiego_2.jpg
+TG | Tarnow Targowa.jpg | Andrzej Otrębski | Taken on 25 February 2021, 12:06:55 | CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0 | https://commons.wikimedia.org/wiki/File:Tarnow_Targowa.jpg
+KT | Ulica Katedralna w Tarnowie.jpg | Jamnik z Tarnowa | 2021-03-06 12:58:48 | CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0 | https://commons.wikimedia.org/wiki/File:Ulica_Katedralna_w_Tarnowie.jpg
+TG2 | Tarnow ulica Targowa (Burek).jpg | Unknown authorUnknown author | 1900 | Public domain  | https://commons.wikimedia.org/wiki/File:Tarnow_ulica_Targowa_(Burek).jpg
+A09 | Tarnow kamienica Szantrochow 1.jpg | Andrzej Otrębski | Taken on 26 July 2020, 17:39:27 | CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0 | https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Szantrochow_1.jpg
+A10 | Tarnow kamienica Szantrochow 2.jpg | Andrzej Otrębski | Taken on 26 July 2020, 17:46:14 | CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0 | https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Szantrochow_2.jpg
+A11 | Tarnow kamienica Szantrochow 3.jpg | Andrzej Otrębski | Taken on 26 July 2020, 17:43:00 | CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0 | https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Szantrochow_3.jpg
+A12 | Tarnow kamienica Szantrochow 4.jpg | Andrzej Otrębski | Taken on 26 July 2020, 17:43:11 | CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0 | https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Szantrochow_4.jpg
+A13 | Tarnow kamienica Szantrochow 5.jpg | Andrzej Otrębski | Taken on 26 July 2020, 17:44:05 | CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0 | https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Szantrochow_5.jpg
+A14 | Tarnow kamienica Walowa 12 2.jpg | Andrzej Otrębski | Taken on 26 June 2019, 13:37:31 | CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0 | https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Walowa_12_2.jpg
+A25 | Tarnow3 - Camille.JPG | Camille M. | 2007-07-12 | CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0 | https://commons.wikimedia.org/wiki/File:Tarnow3_-_Camille.JPG
+A26 | Tarnów, centrum města, okružní pěší zóna II.JPG | I would appreciate being notified if you use my work outside Wikimedia.
+More of my work can be found in my personal gallery. | 2008-12-15 | CC BY-SA 3.0 http://creativecommons.org/licenses/by-sa/3.0/ | https://commons.wikimedia.org/wiki/File:Tarn%C3%B3w,_centrum_m%C4%9Bsta,_okru%C5%BEn%C3%AD_p%C4%9B%C5%A1%C3%AD_z%C3%B3na_II.JPG
+A27 | Tarnów, centrum města, okružní pěší zóna.JPG | I would appreciate being notified if you use my work outside Wikimedia.
+More of my work can be found in my personal gallery. | 2008-12-15 | CC BY-SA 3.0 http://creativecommons.org/licenses/by-sa/3.0/ | https://commons.wikimedia.org/wiki/File:Tarn%C3%B3w,_centrum_m%C4%9Bsta,_okru%C5%BEn%C3%AD_p%C4%9B%C5%A1%C3%AD_z%C3%B3na.JPG
+A31 | Układ urbanistyczny miasta Tarnowa - ul. Wałowa - 1.JPG | Jeff031908 | 2012-09-21 14:58:50 | CC BY-SA 3.0 pl https://creativecommons.org/licenses/by-sa/3.0/pl/deed.en | https://commons.wikimedia.org/wiki/File:Uk%C5%82ad_urbanistyczny_miasta_Tarnowa_-_ul._Wa%C5%82owa_-_1.JPG
+B32 | Tarnow Krakowska kamienice.jpg | Andrzej Otrębski | 2014-09-07 12:04:42 | CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0 | https://commons.wikimedia.org/wiki/File:Tarnow_Krakowska_kamienice.jpg
+B34 | Tarnow Krakowska nowa 1.jpg | Andrzej Otrębski | Taken on 5 September 2012, 13:56:08 | CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0 | https://commons.wikimedia.org/wiki/File:Tarnow_Krakowska_nowa_1.jpg
+B35 | Tarnow Krakowska nowa 2.jpg | Andrzej Otrębski | Taken on 5 September 2012, 13:59:27 | CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0 | https://commons.wikimedia.org/wiki/File:Tarnow_Krakowska_nowa_2.jpg
+S00 | PL Tarnów Plac Sobieskiego.JPG | No machine-readable author provided. Bast assumed (based on copyright claims). | 19 December 2005 (original upload date) | CC BY-SA 3.0 http://creativecommons.org/licenses/by-sa/3.0/ | https://commons.wikimedia.org/wiki/File:PL_Tarn%C3%B3w_Plac_Sobieskiego.JPG
+S02 | Tarnow Sobieskiego.jpg | Andrzej Otrębski | Taken on 18 August 2012, 14:45:28 | CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0 | https://commons.wikimedia.org/wiki/File:Tarnow_Sobieskiego.jpg
+S05 | Tarnow plac Sobieskiego tramwaj.jpg | Andrzej Otrębski | Taken on 21 October 2013, 16:37:42 | CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0 | https://commons.wikimedia.org/wiki/File:Tarnow_plac_Sobieskiego_tramwaj.jpg
+G00 | Tarnów, centrum města, ulice,.JPG | I would appreciate being notified if you use my work outside Wikimedia.
+More of my work can be found in my personal gallery. | 2008-12-15 | CC BY-SA 3.0 http://creativecommons.org/licenses/by-sa/3.0/ | https://commons.wikimedia.org/wiki/File:Tarn%C3%B3w,_centrum_m%C4%9Bsta,_ulice,.JPG
+Kadrowanie, rektyfikacja, retusz oznaczeń, korekcja tonalna, pochodne materiałów i mapy normalnych w 5.3. Licencja pochodnej odpowiada licencji fotografii źródłowej. Zdjęcia prasowe oraz zdjęcia z Fotopolski wykorzystano wyłącznie do obserwacji geometrii.
+
+TARNÓW WALK 3D 6.0
+The newly added square uses © OpenStreetMap contributors, ODbL 1.0, and
+2017 GUGiK CityGML LoD2 for county 1263. The geographical download snapshot
+and the list of adaptations are recorded in docs/v60/Evidence-Manifest.json.
+The geometric and photographic source records identify author, photograph date,
+source and licence individually. Market 21 diamond-ashlar plaster is cropped
+from N21. The derived ornament retains CC BY-SA 3.0. See the included
+Evidence-Manifest.json under licenses in the Windows package. Photographs
+illustrate their capture dates. Current tenants require separate verification.
+
+
+Tarnów Walk 6.1. Fotografie porównawcze i detale elewacji
+Q1: File:Plac Kazimierza Wielkiego (Tarnów).jpg | DentArt | 2019-05-02 09:44:55 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0 | https://commons.wikimedia.org/wiki/File:Plac_Kazimierza_Wielkiego_(Tarn%C3%B3w).jpg
+Q2: File:Plac Kazimierza Wielkiego z domem Tertila w Tarnowie.jpg | Kacper Szymański | 2021-08-20 12:36:52 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0 | https://commons.wikimedia.org/wiki/File:Plac_Kazimierza_Wielkiego_z_domem_Tertila_w_Tarnowie.jpg
+Q5: File:Casimir the Great Square in Tarnów.jpg | DentArt | 2017-04-19 13:22:42 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0 | https://commons.wikimedia.org/wiki/File:Casimir_the_Great_Square_in_Tarn%C3%B3w.jpg
+DT: File:Tarnów pl. Kazimierza Wielkiego 2 kamienica Tadeusza Tertila A 362.jpg | Janusz Krzyżek | 2022-08-10 11:39:19 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0 | https://commons.wikimedia.org/wiki/File:Tarn%C3%B3w_pl._Kazimierza_Wielkiego_2_kamienica_Tadeusza_Tertila_A_362.jpg
+PORT: File:Tarnów pl. Kazimierza Wielkiego 2 kamienica Tadeusza Tertila A 362 portal.jpg | Janusz Krzyżek | 2022-08-10 11:46:37 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0 | https://commons.wikimedia.org/wiki/File:Tarn%C3%B3w_pl._Kazimierza_Wielkiego_2_kamienica_Tadeusza_Tertila_A_362_portal.jpg
+COL: File:Tarnów pl. Kazimierza Wielkiego 2 kamienica Tadeusza Tertila A 362 kolumna.jpg | Janusz Krzyżek | 2022-08-10 11:44:45 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0 | https://commons.wikimedia.org/wiki/File:Tarn%C3%B3w_pl._Kazimierza_Wielkiego_2_kamienica_Tadeusza_Tertila_A_362_kolumna.jpg
+WINDOW: File:Tarnów pl. Kazimierza Wielkiego 2 kamienica Tadeusza Tertila A 362 okno.jpg | Janusz Krzyżek | 2022-08-10 11:43:01 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0 | https://commons.wikimedia.org/wiki/File:Tarn%C3%B3w_pl._Kazimierza_Wielkiego_2_kamienica_Tadeusza_Tertila_A_362_okno.jpg
+P1: File:Tarnów pl. Kazimierza Wielkiego 2 kamienica Tadeusza Tertila A 362 pasaż.jpg | Janusz Krzyżek | 2022-08-10 11:41:13 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0 | https://commons.wikimedia.org/wiki/File:Tarn%C3%B3w_pl._Kazimierza_Wielkiego_2_kamienica_Tadeusza_Tertila_A_362_pasa%C5%BC.jpg
+P2: File:Tarnow Pasaz Tertila.jpg | Andrzej Otrębski | Taken on 25 July 2020, 17:59:35 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0 | https://commons.wikimedia.org/wiki/File:Tarnow_Pasaz_Tertila.jpg
+P3: File:Pasaż Tertila - panoramio.jpg | *fiedler* | Taken on 23 May 2014 | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0 | https://commons.wikimedia.org/wiki/File:Pasa%C5%BC_Tertila_-_panoramio.jpg
+K1: File:Tarnow 20080708 4162.jpg | Jakub Hałun | 2008-07-08 | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0 | https://commons.wikimedia.org/wiki/File:Tarnow_20080708_4162.jpg
+K2: File:PL Tarnów Star.JPG | No machine-readable author provided. Bast assumed (based on copyright claims). | 19 December 2005 (original upload date) | CC BY-SA 3.0 | http://creativecommons.org/licenses/by-sa/3.0/ | https://commons.wikimedia.org/wiki/File:PL_Tarn%C3%B3w_Star.JPG
+C6: File:Kamienica przy placu Katedralnym 6 w Tarnowie - 2.jpg | Kacper Szymański | 2023-06-09 09:41:29 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0 | https://commons.wikimedia.org/wiki/File:Kamienica_przy_placu_Katedralnym_6_w_Tarnowie_-_2.jpg
+S5: File:Plac Katedralny w Tarnowie - 5.jpg | Kacper Szymański | 2023-06-21 08:01:49 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0 | https://commons.wikimedia.org/wiki/File:Plac_Katedralny_w_Tarnowie_-_5.jpg
+S7: File:Plac Katedralny w Tarnowie - 7.jpg | Kacper Szymański | 2023-06-29 10:27:58 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0 | https://commons.wikimedia.org/wiki/File:Plac_Katedralny_w_Tarnowie_-_7.jpg
+S9: File:Plac Katedralny w Tarnowie - 9.jpg | Kacper Szymański | 2023-07-04 12:00:31 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0 | https://commons.wikimedia.org/wiki/File:Plac_Katedralny_w_Tarnowie_-_9.jpg
+S10: File:Plac Katedralny w Tarnowie - 10.jpg | Kacper Szymański | 2023-07-04 14:24:07 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0 | https://commons.wikimedia.org/wiki/File:Plac_Katedralny_w_Tarnowie_-_10.jpg
+E2: File:Kamienica przy Rynku 2 w Tarnowie - 4.jpg |  |  | link only |  | https://commons.wikimedia.org/wiki/File%3AKamienica_przy_Rynku_2_w_Tarnowie_-_4.jpg
+F1: File:Kamienica przy ulicy Katedralnej 1 w Tarnowie - 1.jpg | Kacper Szymański | 2023-07-04 09:34:27 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0 | https://commons.wikimedia.org/wiki/File:Kamienica_przy_ulicy_Katedralnej_1_w_Tarnowie_-_1.jpg
+F2: File:Ulica Katedralna w Tarnowie.jpg | Jamnik z Tarnowa | 2021-03-06 12:58:48 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0 | https://commons.wikimedia.org/wiki/File:Ulica_Katedralna_w_Tarnowie.jpg
+Kadry PORT i WINDOW zostały przycięte do dekoracji, szyby, zwornika i tabliczki. Materiały pochodne zachowują licencję zdjęcia. Fotografie odzwierciedlają daty zapisane przy źródłach.
+
+
+Tarnów Walk 3D 6.4 | City life asset provenance
+
+Project-authored resident meshes, skeletons, clothing, vehicle shells, unbranded liveries, room diagrams, original decorations and animations may be used under the project MIT license (see Code-MIT.txt). No external character, traffic, mocap, photo likeness or seasonal model collection was used. The generators, palettes and rig definitions are in tools/*64.py and game/citylife. Room contours, snow shelter, road alignment and architecture derive from the existing licensed project and geographic data. The original geographic, photographic and other notices and licenses continue to apply. User recordings are reference evidence, not redistributed as source footage.
+
+6.5.0 - Krakowska. GUGiK LoD2 2017, 1263, CC BY 4.0, processed mesh,
+modified roofs and interpreted details. © OpenStreetMap contributors,
+https://www.openstreetmap.org/copyright (ODbL 1.0).
+Data and modifications are described in 6.5.0_Data_Sources.md.

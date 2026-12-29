@@ -1,0 +1,1155 @@
+diff --git a/work/tests/photo_survey.gd b/work/tests/photo_survey.gd
+--- a/work/tests/photo_survey.gd
++++ b/work/tests/photo_survey.gd
+@@ -147,7 +147,12 @@
+  ["144-tracks",[16.82,1.359,-20.71],[18.743,.958,-21.989],55],
+  ["145-apron",[21.97,1.86,-20.22],[19.65,1.115,-21.802],56],
+  ["146-phones-low",[19.24,2.38,-32.691],[19.17,2.365,-35.23],38],
+- ["147-phones-high",[18.19,3.015,-32.555],[19.09,2.254,-35.176],47]]
++ ["147-phones-high",[18.19,3.015,-32.555],[19.09,2.254,-35.176],47],
++ ["148-bank-reader",[30.04215,3.577,-31.62223],[28.29215,3.317,-33.37823],36],
++ ["149-bank-brochures",[29.756,3.627,-31.503],[29.75108,3.542,-33.92761],38],
++ ["150-targowa-face",[56.059,2.77,-13.816],[66.822,7.8,-14.488],68],
++ ["151-targowa-eave",[65.304,10.8,-5.091],[67.957,12.48,-12.794],54],
++ ["152-targowa-roof",[60.04,17.1,-16.224],[70.597,15.78,-16.27],61]]
+ func _initialize():call_deferred("run")
+ func run():
+  var out=OS.get_environment("PHOTO_OUT")
+diff --git a/work/snow.gdshader b/work/snow.gdshader
+--- a/work/snow.gdshader
++++ b/work/snow.gdshader
+@@ -676,10 +676,15 @@
+         // inside of the building. Doors and pilasters project past it.
+         float edge_side=max(-side_uv.x,side_uv.x-12.43);
+         float edge_front=max(-veranda.x,veranda.x-32.79);
+-        float opening=max(1.-smoothstep(.85,.89,abs(side_uv.x-5.033)),
+-                          1.-smoothstep(.79,.83,abs(side_uv.x-11.112)));
+-        float base=mix(.038*smoothstep(6.43,6.46,side_uv.x),.083,opening);
+-        float side_dist=length(vec2(max(0.,edge_side),side_uv.y-base));
++        // A 83 mm stone nose projects past the door. Measure distance
++        // to the ends as well as the front. Avoid projecting the jambs
++        // as a pair of straight edges onto the snow.
++        float jamb=min(abs(side_uv.x-5.033)-.855,abs(side_uv.x-11.112)-.795);
++        float nose_dist=length(vec2(max(.0,jamb),max(.0,side_uv.y-.083)));
++        float base=.038*smoothstep(6.43,6.46,side_uv.x);
++        float side_dist=length(vec2(max(0.,edge_side),side_uv.y-base));
++        if(side_uv.y>.0)side_dist=min(side_dist,nose_dist);
++        float opening=1.-smoothstep(-.19,.25+.33*side_dist,jamb);
+         float post=abs(mod(veranda.x+1.647,3.294)-1.647);
+         float front_plane=veranda.x<3.294?.645:.541;
+         front_plane+=(veranda.x<3.4?.143:.071)*(1.-smoothstep(.12,.141,post));
+@@ -702,7 +707,7 @@
+             vec4 stations=vec4(1.226,3.097,7.588,9.32);
+             vec4 dist=(side_uv.x-stations)/(.66+.245*side_dist);
+             float light=dot(exp(-dist*dist),vec4(.77,.85,1.,.73));
+-            light+=.71*opening;
++            light+=.51*opening;
+             light*=float(side_uv.y>.0)*exp(-.63*side_dist*side_dist);
+             float window=1.-.48*exp(-post*post*5.);
+             light+=float(veranda.y>.45)*window*exp(-.73*front_dist*front_dist);
+diff --git a/work/atmosphere.gd b/work/atmosphere.gd
+--- a/work/atmosphere.gd
++++ b/work/atmosphere.gd
+@@ -233,6 +233,9 @@
+ 		festive.visible=v.christmas==1
+ 		for m in garlands:m.visible=festive.visible and FESTIVE_RULES.data.public.garlands
+ 	var snowing=snow and v.weather>=2
++	var dense_snow=v.quality==2 and photo.enabled and detail.enabled and snowing
++	var count=7600 if dense_snow else 4900
++	if flakes.amount!=count:flakes.amount=count
+ 	flakes.amount_ratio=([.16,.54,1.][v.quality])*(.81 if v.weather==2 else 1.)
+ 	flakes.emitting=snowing;flakes.visible=snowing
+ 	window_mat.set_shader_parameter("density",v.window_pct*.01)
+diff --git a/work/tests/winter.gd b/work/tests/winter.gd
+--- a/work/tests/winter.gd
++++ b/work/tests/winter.gd
+@@ -25,7 +25,16 @@
+  check(a.lamp_mist.glow.get_shader_parameter("strength")>.5,"night lamp strength")
+  check(a.residential.get_shader_parameter("night")>.5,"background occupancy at night")
+  check(a.road_surfaces.size()==9 and a.road_surfaces.all(func(r):return r[0].get_active_material(r[1])==a.wet_road),"nine wet road meshes")
+- check(a.flakes.amount==4900 and a.flakes.process_material.scale_min<a.flakes.process_material.scale_max and a.flake_mat.get_shader_parameter("photographic"),"lit variable-size particles")
++ var weather=c.settings.values.duplicate()
++ for tier in [0,1,2]:
++  weather.quality=tier
++  a.seasonal(weather)
++  var expected=7600 if tier==2 and a.detail.enabled and a.photo.enabled else 4900
++  check(a.flakes.amount==expected,"Snow capacity for tier "+str(tier))
++  check(absf(a.flakes.amount_ratio-[.16,.54,1.][tier]*.81)<.0001,"Snow density for tier "+str(tier))
++ a.seasonal(c.settings.values)
++ var initial_count=7600 if c.settings.values.quality==2 and a.detail.enabled and a.photo.enabled else 4900
++ check(a.flakes.amount==initial_count and a.flakes.process_material.scale_min<a.flakes.process_material.scale_max and a.flake_mat.get_shader_parameter("photographic"),"lit variable-size particles")
+  var vp=a.get_viewport()
+  var start_filter=[vp.texture_mipmap_bias,vp.use_taa,vp.screen_space_aa]
+  var key=InputEventKey.new()
+diff --git a/work/flakes.gdshader b/work/flakes.gdshader
+--- a/work/flakes.gdshader
++++ b/work/flakes.gdshader
+@@ -5,13 +5,20 @@
+ uniform bool photographic=true;
+ varying vec3 wp;
+ varying float soft;
+-void vertex(){
+-    // Retain the per-particle size when turning the quad toward the camera.
+-    vec3 center=MODEL_MATRIX[3].xyz;
+-    float dist=length(center-CAMERA_POSITION_WORLD);
+-    soft=1.-smoothstep(.24,2.4,dist);
+-    float flake_size=length(MODEL_MATRIX[0].xyz);
+-    float size=photographic?(.29+.92*flake_size)*(1.+1.48*soft+.27*smoothstep(4.5,12.,dist)):.84;
++varying float crystal;
++varying float trail;
++void vertex(){
++    // Retain the per-particle size when turning the quad toward the camera.
++    vec3 center=MODEL_MATRIX[3].xyz;
++    float dist=length(center-CAMERA_POSITION_WORLD);
++    soft=1.-smoothstep(.24,2.4,dist);
++    float flake_size=length(MODEL_MATRIX[0].xyz);
++    // Variations stay with a particle, including while the camera turns.
++    // The projected fall direction follows the wind rather than the screen.
++    crystal=clamp((flake_size-.22)/.83,0.,1.);
++    vec3 fall=mat3(VIEW_MATRIX)*vec3(.39,-2.62,.17);
++    trail=clamp(-fall.x/max(abs(fall.y),.69),-.51,.51);
++    float size=photographic?(.285+.82*flake_size)*(1.+.97*soft+.23*smoothstep(4.5,12.,dist)):.84;
+     MODELVIEW_MATRIX=VIEW_MATRIX*mat4(vec4(INV_VIEW_MATRIX[0].xyz*size,0.),vec4(INV_VIEW_MATRIX[1].xyz*size,0.),vec4(INV_VIEW_MATRIX[2].xyz,0.),MODEL_MATRIX[3]);
+     MODELVIEW_NORMAL_MATRIX=mat3(1.);
+     wp=center;
+@@ -21,12 +28,21 @@
+     if(wp.x> -179. && h>wp.y+.32)discard;
+     float dist=length(wp-CAMERA_POSITION_WORLD);
+     vec2 p=UV-.5;
+-    p.x+=p.y*.15;
+-    p.y*=photographic?.89:1.;
+-    float fade=smoothstep(.22,1.,dist)*(1.-smoothstep(10.,17.,dist));
+-    float alpha=(1.-smoothstep(.02,.46,length(p)))*fade;
+-    if(alpha<.004)discard;
+-    ALPHA=alpha*(photographic?.634-.495*soft:.72);
++    p.x+=p.y*(photographic?trail:.15);
++    p.y*=photographic?mix(.72+.18*crystal,1.,soft):1.;
++    float fade=smoothstep(.22,1.,dist)*(1.-smoothstep(10.,17.,dist));
++    // Integrate small flakes over at least one pixel. Preserve energy
++    // when the projected diameter is too small to cover a pixel.
++    float pixel=max(length(dFdx(UV)),length(dFdy(UV)));
++    float smoothing=photographic?clamp(.24*pixel-.03,.0,.15):.0;
++    float alpha=(1.-smoothstep(.02,.46+smoothing,length(p)))*fade;
++    if(photographic){
++        float tilt=sin(31.*crystal+5.*soft);
++        float coverage=mix(.73,1.,crystal)*(.97+.17*tilt);
++        alpha*=coverage/(1.+3.*smoothing);
++    }
++    if(alpha<.004)discard;
++    ALPHA=alpha*(photographic?.601-.483*soft:.72);
+     ALBEDO=photographic?vec3(.86,.91,1.):vec3(0.);
+     // Cool diffuse skylight on airborne ice is brighter than the
+     // shadowed snow below. Warm the flakes close to the twin lanterns.
+diff --git a/work/stonework.gd b/work/stonework.gd
+--- a/work/stonework.gd
++++ b/work/stonework.gd
+@@ -19,6 +19,7 @@
+ var d658_before:Mesh
+ var d658_aligned:ArrayMesh
+ var targowa_trim:MeshInstance3D
++var bay_trim:MeshInstance3D
+ var batch:SurfaceTool
+ var basis=PALACE
+ var glow:StandardMaterial3D
+@@ -69,6 +70,162 @@
+   for side in [-1.,1.]:
+    tile(cx+side*(width*.5-.007),(4.13+bottom)*.5,.018,4.13-bottom,.024,.219,.004,render*.77)
+
++# The visible house across the lane is Targowa 2 (DB85), not the
++# Katedralna corner. Work from survey surfaces 3, 8, 12 and 17. Local
++# station increases towards the corner, depth is positive onto Targowa.
++const DB85=Transform3D(Basis(Vector3(-.382921,0,-.923781),Vector3.UP,Vector3(-.923781,0,.382921)),Vector3(69.885,0,-7.098))
++const BAY_AXES=[1.629,3.987,6.624,9.261,11.759,14.008]
++# Estimates from the Hotel Gal street view and the wider square panorama
++# (Behance 198caf27742283). Only two brick heads clear this lower ridge.
++const BAY_POTS=[[6.448,-7.105,.718,.581,17.886],[11.216,-7.131,1.121,.642,17.787]]
++
++static func bay_ridge(s:float)->Vector2:
++ var a=Vector2(17.074,-7.447)
++ var b=Vector2(16.974,-7.363)
++ var c=Vector2(17.014,-7.511)
++ if s<10.111:return a.lerp(b,(s-.442)/9.669)
++ return b.lerp(c,(s-10.111)/4.171)
++
++static func bay_bed(s:float,z:float)->float:
++ var crest=bay_ridge(s)
++ if z<crest.y:return crest.x+.612*(z-crest.y)
++ return lerpf(12.674-.00494*s,crest.x,z/crest.y)
++
++# Flush plaster between mouldings, with continuous grain across the lintels.
++func bay_panel(x1:float,x2:float,bottom:float,top:float,tone:Color):
++ quad(Vector3(x1,bottom,.097),Vector3(x2,bottom,.097),Vector3(x2,top,.097),Vector3(x1,top,.097),tone)
++
++const BAY_SHOPS=[[.892,4.103,1.894,5.867],[5.026,7.229,1.609,6.302],[7.927,10.471,1.894,5.867],[11.402,14.877,1.894,5.867]]
++
++func bay_masonry():
++ basis=DB85
++ var stucco=Color(.874,.754,.656)
++ var limestone=Color(.979,.921,.824)
++ # DB85/2 has a tiled horizontal stain through the centre of every pier.
++ # Retain all original glazing, the four different stall widths and
++ # the taller shop entrance. The sill below it must remain traversable.
++ var last_pier=.0
++ for span in BAY_SHOPS:
++  var left=span[0]-.059
++  var right=span[1]+.059
++  bay_panel(last_pier,left,1.205,6.968,stucco)
++  bay_panel(left,right,1.205,span[2]-.033,stucco*.89)
++  bay_panel(left,right,span[3],6.968,stucco)
++  var cx=.5*(left+right)
++  var width=right-left
++  var height=span[3]-span[2]
++  for x in [left,right]:
++   tile(x,span[2]+height*.5,.123,height+.039,.094,.239,.01,limestone*.948)
++  tile(cx,span[3]+.029,width+.127,.084,.053,.209,.008,stucco*.87)
++  tile(cx,span[3]+.179,width+.243,.098,.091,.283,.011,limestone)
++  last_pier=right
++ bay_panel(last_pier,15.512,1.205,6.968,stucco)
++ bay_panel(.0,15.512,6.968,7.832,stucco)
++ bay_panel(.0,15.512,11.507,11.864,stucco)
++ bay_panel(.0,15.512,12.044,12.266,stucco)
++ # Leave the 370 x 180 mm ventilation slots on DB85/4 visible.
++ last_pier=.0
++ var last_slot=.0
++ for x in BAY_AXES:
++  bay_panel(last_pier,x-.803,7.832,11.507,stucco)
++  last_pier=x+.803
++  bay_panel(last_slot,x-.185,11.864,12.044,stucco)
++  last_slot=x+.185
++ bay_panel(last_pier,15.512,7.832,11.507,stucco)
++ bay_panel(last_slot,15.512,11.864,12.044,stucco)
++ quad(Vector3(14.135,12.501,.037),Vector3(15.511,12.501,.037),Vector3(15.511,13.392,.037),Vector3(14.135,13.482,.037),stucco*.94)
++ # The cream rebates already have working panes and mullions. Add the
++ # missing recessed head, a return on each leg and a stone drip lip.
++ for x in BAY_AXES:
++  for side in [-1.,1.]:
++   tile(x+.816*side,9.711,.093,3.584,.034,.185,.009,limestone)
++   tile(x+.882*side,9.711,.041,3.578,.039,.127,.005,stucco*.84)
++   tile(x+.774*side,9.711,.018,3.578,-.036,.148,.003,stucco*.74)
++  tile(x,11.511,1.746,.109,-.044,.192,.011,limestone)
++  tile(x,11.591,1.825,.061,.045,.214,.008,stucco)
++  tile(x,7.801,1.715,.091,.046,.179,.008,stucco*.81)
++  tile(x,7.892,1.856,.085,.044,.293,.012,limestone)
++ for band in [[6.858,.085,.202,.77],[7.026,.082,.241,1.],[12.186,.066,.213,.87],[12.328,.137,.203,.69],[12.401,.062,.293,.87],[12.546,.074,.318,1.]]:
++  tile(7.756,band[0],15.509,band[1],.046,band[2],.009,limestone*band[3])
++ # Two masonry stacks. Stagger the short corner bricks and recess the
++ # joints, with a darker wash immediately under the oversailing crown.
++ for pot in BAY_POTS:
++  var s=pot[0]
++  var z=pot[1]
++  var w=pot[2]
++  var d=pot[3]
++  var top=pot[4]
++  var base=bay_bed(s,z)-.48
++  var clay=Color(.594,.274,.149)
++  palace_course(s,z,w,d,base,top-.128,Color(.409,.321,.254))
++  for k in 15:
++   var y=top-.215-.085*k
++   if y<base:break
++   var span=w+.02
++   var cuts=ceili(span/.273)
++   var run=span/cuts
++   var left=-span*.5
++   for i in range(cuts+1):
++    var end=minf(span*.5,run*(i+1.-.5*(k%2))-span*.5)
++    if end-left>.05:
++     var tint=clay*(.853+.094*sin(i*3.411+k*11.41+s)+.083*sin(k*2.7))
++     palace_course(s+.5*(left+end),z,end-left-.008,d+.021,y,y+.078,tint)
++    left=end
++  palace_course(s,z,w+.117,d+.119,top-.157,top-.055,clay*.89)
++
++func bay_fittings():
++ basis=DB85
++ var zinc=Color(.205,.188,.186)
++ var oxide=Color(.349,.151,.093)
++ for x in BAY_AXES:
++  for sign_x in [-1.,1.]:
++   tile(x+.181*sign_x,11.954,.026,.199,.067,.111,.003,zinc)
++   tile(x,11.954+.084*sign_x,.364,.023,.067,.114,.003,zinc)
++  for k in 4:tile(x+(k-1.5)*.069,11.954,.015,.173,.068,.103,.002,zinc*.69)
++ # Half-round rainwater gutter, back flashing and dark hanging brackets.
++ var fold=[Vector2(.016,12.668),Vector2(.185,12.601),Vector2(.29,12.59),Vector2(.36,12.616),Vector2(.385,12.671),Vector2(.384,12.724),Vector2(.363,12.738),Vector2(.344,12.724),Vector2(.347,12.701)]
++ for j in range(1,fold.size()):
++  var a=Vector3(.003,fold[j-1].y,fold[j-1].x)
++  var b=Vector3(.003,fold[j].y,fold[j].x)
++  var length=Vector3.RIGHT*15.501
++  quad(a,a+length,b+length,b,zinc*(.678+j*.044))
++ for i in 16:
++  var x=.251+i*.997
++  tile(x,12.592,.038,.16,.163,.391,.009,zinc*.69)
++ var step=Vector3(1.386,-.09,.0)
++ var apron=Vector3(14.127,13.398,.062)
++ quad(apron,apron+step,apron+step+Vector3.UP*.096,apron+Vector3.UP*.096,zinc*.85)
++ # Seams in the standing metal roof, exposed in the dry season.
++ for i in 27:
++  var u=(i+.5)/27.
++  var x=14.127*u
++  var r=.442+13.84*u
++  var h=bay_ridge(r)
++  var a=Vector3(x,bay_bed(x,0.),0.)
++  var b=Vector3(r,h.x,h.y)
++  var up=Vector3(.0,.051,.021)
++  var side=Vector3.RIGHT*.027
++  quad(a-side,a+up,b+up,b-side,oxide)
++  quad(a+up,a+side,b+side,b+up,oxide*.7)
++ # Zinc apron wraps the shaft and follows the measured change of
++ # slope. The last fold runs into the brickwork on every side.
++ for pot in BAY_POTS:
++  palace_course(pot[0],pot[1],pot[2]+.143,pot[3]+.143,pot[4]-.065,pot[4],zinc)
++  var corners=[Vector2(-1,1),Vector2(1,1),Vector2(1,-1),Vector2(-1,-1)]
++  for side in 4:
++   var last=[]
++   for j in 9:
++    var p=corners[side].lerp(corners[(side+1)%4],j/8.)
++    var row=[]
++    for fold_at in [[.128,-.036],[.116,.038],[.036,.066],[.036,.212],[.053,.222],[.053,.249],[-.008,.254]]:
++     var x=pot[0]+p.x*(pot[2]*.5+fold_at[0])
++     var z=pot[1]+p.y*(pot[3]*.5+fold_at[0])
++     row.append(Vector3(x,bay_bed(x,z)+fold_at[1],z))
++    if j>0:
++     for k in range(1,row.size()):
++      quad(last[k-1],row[k-1],row[k],last[k],zinc*(.79+.14*sin(k*4.)))
++    last=row
++
+ func phone_fittings():
+  basis=E2C1
+  # Casing, display window rebates and threshold. The existing sign stays
+@@ -248,6 +405,25 @@
+  begin(fittings)
+  phone_fittings()
+  batch.commit(shop_mesh)
++ # Separate local light list for Targowa 2 across the lane. Use the same
++ # grain at a higher base reflectance for the pale render and window rims.
++ var stucco=finish(.92,.0)
++ for i in grain.size():grain[i]=221+int((grain[i]-135)*.83)
++ stone.set_data(192,192,false,Image.FORMAT_L8,grain)
++ stone.convert(Image.FORMAT_RGB8)
++ stone.generate_mipmaps()
++ stucco.albedo_texture=ImageTexture.create_from_image(stone)
++ stucco.texture_filter=BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
++ var bay_mesh=ArrayMesh.new()
++ begin(stucco)
++ bay_masonry()
++ batch.commit(bay_mesh)
++ begin(fittings)
++ bay_fittings()
++ batch.commit(bay_mesh)
++ bay_trim=MeshInstance3D.new()
++ bay_trim.name="TW_Targowa2"
++ bay_trim.mesh=bay_mesh
+  batch=null
+  storefront=MeshInstance3D.new()
+  storefront.name="TW_Phone_Front"
+@@ -260,6 +436,7 @@
+  detail.mesh=mesh
+  detail.hide()
+  detail.add_child(targowa_trim)
++ detail.add_child(bay_trim)
+  detail.add_child(palace_brackets)
+  world.get_node("K63").add_child(detail)
+
+diff --git a/work/ledge_snow.gd b/work/ledge_snow.gd
+--- a/work/ledge_snow.gd
++++ b/work/ledge_snow.gd
+@@ -36,6 +36,7 @@
+   for height in [7.602,11.236]:
+    if fitted:palace_frost(center,half_width,height,false)
+    else:ridge(center-half_width,center+half_width,height,.232,.064)
++ if fitted:bay_snow()
+  facade(Vector3(34.,0,-9.760),Vector3(-.428232,0,-.903669))
+  ridge(0.,17.584,6.282,.127,.067)
+  ridge(0.,17.584,16.403,.296,.141)
+@@ -324,3 +325,78 @@
+   roof_sample(x,y+h*.32,.085+.326*bend,-.31,1.08,.88)
+   roof_sample(x,y-.026,.055+.303*bend,-.31,2.52,.62)
+   if i>0:roof_strip(first,count-first)
++
++# DB85 is one house beyond Targowa 1. Its high front pitch ends at a
++# narrow lower return against Katedralna 4, with a step at the left verge.
++func bay_snow():
++ var frame=PALACE_STONE.DB85
++ facade(frame.origin,frame.basis.z)
++ var noise=FastNoiseLite.new()
++ noise.seed=0xdb85
++ noise.frequency=1.
++ noise.fractal_octaves=3
++ noise.fractal_gain=.43
++ for spec in PALACE_STONE.BAY_POTS:stack_frost(spec,noise)
++ const COLS=68
++ const CUTS=39
++ for i in range(COLS+1):
++  var first=count
++  var u=i/float(COLS)
++  var foot=14.127*u
++  var peak=.442+13.84*u
++  var line=PALACE_STONE.bay_ridge(peak)
++  var rim=.11+.038*noise.get_noise_2d(peak*1.41,.7)
++  roof_sample(peak,line.x-.151,line.y-.179,.0,-1.13,.53)
++  roof_sample(peak,line.x+rim*.71,line.y-.095,.0,-.54,.87)
++  roof_sample(peak,line.x+rim*1.31,line.y+.028,.0,.04,.983)
++  roof_sample(peak,line.x+rim*.81,line.y+.104,.0,.43,.936)
++  for j in range(CUTS+1):
++   var t=j/float(CUTS)
++   var z=lerpf(line.y+.225,.0,t)
++   var x=lerpf(peak,foot,t)
++   # Bury the upper slope in its abutting masonry. Leaving this edge
++   # at the eave centre exposed a sawtooth along DB85/8 triangle 6.
++   if i==COLS and z> -6.13:x+=.054*smoothstep(-6.13,-5.75,z)
++   if i>0 and i<COLS and j>0 and j<CUTS:
++    x+=(.048 if j%2==0 else -.048)+.032*noise.get_noise_2d(x*4.52,z*2.07)
++    z+=.029*noise.get_noise_2d(z*7.53,x*7.91)
++   var broad=noise.get_noise_2d(.37*x,.55*z)
++   var curl=noise.get_noise_2d(x*.84+z*.13,z*1.7+.83*broad)
++   var fine=noise.get_noise_2d(x*3.13+curl,z*4.24-broad)
++   var depth=.137+.052*broad+.029*curl+.012*fine
++   var tint=.77+.141*broad+.098*curl+.052*fine-.11*(1.-smoothstep(-7.21,-4.88,z))
++   if z< -5.8:
++    for pot in PALACE_STONE.BAY_POTS:
++     var delta=Vector2(maxf(.0,absf(x-pot[0])-pot[2]*.5),maxf(.0,absf(z-pot[1])-pot[3]*.5))
++     var damp=1.-smoothstep(.0,.54,delta.length())
++     depth-=.046*damp
++     tint*=1.-.41*damp
++   var y=PALACE_STONE.bay_bed(x,z)+clampf(depth,.081,.217)
++   roof_sample(x,y,z,-.006+curl*.071,.536+fine*.063,clampf(tint,.34,.969))
++  roof_sample(foot,12.729,.147,.0,.73,.789)
++  roof_sample(foot,12.609,.105,.0,1.91,.533)
++  if i>0:roof_strip(first,count-first,true)
++ # The left-hand step is an existing narrow shed, 880 mm higher at
++ # its eaves than the main slope. Its snow turns over its own edge.
++ for i in 9:
++  var u=i/8.
++  var first=count
++  for j in 28:
++   var z=-6.107*(1.-j/27.)
++   var x=lerpf(14.127,15.513,u)-z*lerpf(.021,.039,u)
++   var y=14.383-.0637*x-.116*z
++   var gust=noise.get_noise_2d(x*2.,z*1.7)
++   roof_sample(x,y+.122+.038*gust,z,-.063,.118,.79+.122*gust)
++  var edge=lerpf(14.127,15.513,u)
++  var lip=13.484-.09*u
++  roof_sample(edge,lip+.067,.052,-.063,.61,.88)
++  roof_sample(edge,lip-.039,.041,-.063,1.76,.66)
++  roof_sample(edge,lip-.054,-.031,-.063,2.77,.46)
++  if i>0:roof_strip(first,count-first)
++ for span in PALACE_STONE.BAY_SHOPS:
++  ridge(span[0]-.16,span[1]+.16,span[3]+.228,.281,.064)
++ ridge(.005,15.51,12.707,.393,.117)
++ ridge(.01,15.497,7.067,.239,.062)
++ for x in PALACE_STONE.BAY_AXES:
++  ridge(x-.903,x+.903,7.934,.291,.083)
++  ridge(x-.897,x+.897,11.621,.211,.065)
+diff --git a/work/tests/plac_targowa2.gd b/work/tests/plac_targowa2.gd
+new file mode 100644
+--- /dev/null
++++ b/work/tests/plac_targowa2.gd
+@@ -0,0 +1,115 @@
++extends SceneTree
++
++var failures=0
++
++func check(ok,msg):
++ print("PASS " if ok else "FAIL ",msg)
++ if not ok:failures+=1
++
++func _initialize():call_deferred("run")
++
++func run():
++ change_scene_to_file("res://world/walk.tscn")
++ for i in 12:await process_frame
++ var a=current_scene.get_node("CityLife").environment
++ a.study.prepare(a)
++ a.study.apply_stage(a,true)
++ var stone=a.detail.stonework
++ var original=current_scene.get_node("City/Targowa 2 DB85")
++ var source=original.mesh
++ var trim=stone.bay_trim
++ var caps=a.plaza.ledges.caps
++ var fitted=caps.mesh
++ var to_bay=stone.DB85.affine_inverse()
++ var faces=to_bay*trim.global_transform*trim.mesh.get_faces()
++ check(trim.is_visible_in_tree() and trim.mesh.get_surface_count()==2,"DB85 masonry and sheet metal in two draws")
++ check(caps.is_visible_in_tree() and fitted.get_surface_count()==1,"DB85 snow shares the winter batch")
++ var snow=PackedVector3Array()
++ var all_faces=to_bay*caps.global_transform*fitted.get_faces()
++ for i in range(0,all_faces.size(),3):
++  var p=all_faces[i]
++  if p.y>5.85 and p.x>-.1 and p.x<15.9 and p.z> -8.1 and p.z<.7:
++   for k in 3:snow.append(all_faces[i+k])
++ var panes=local(source,12,to_bay*original.global_transform)
++ var vents=local(source,4,to_bay*original.global_transform)
++ for x in [1.629,3.987,6.624,9.261,11.759,14.008]:
++  var clear=true
++  for shift in [-.63,.41,.69]:
++   clear=clear and absf(depth(panes,x+shift,10.36)+.179)<.008 and depth(faces,x+shift,10.36)<-.25
++  check(clear,"Unobstructed DB85 first floor glass at "+str(x))
++  check(absf(depth(vents,x,11.943)-.075)<.005 and depth(faces,x,11.943)<-.25,"Original attic vent still open at "+str(x))
++  check(depth(faces,x,11.528)>.186 and depth(faces,x+.817,9.85)>.178,"Joined reveal and head at "+str(x))
++  var seat=surface_height(faces,x,.186,8.131)
++  var cap=surface_height(snow,x,.186,8.131)
++  check(absf(seat-7.934)<.012 and cap-seat>.016 and cap-seat<.125,"Snow on supported DB85 sill at "+str(x))
++ var shops=local(source,19,to_bay*original.global_transform)
++ for lot in [[2.497,5.867],[6.127,6.302],[9.199,5.867],[13.139,5.867]]:
++  var x=lot[0]
++  var y=lot[1]
++  var seat=surface_height(faces,x,.186,y+.42)
++  var lip=surface_height(snow,x,.186,y+.42)
++  check(absf(depth(shops,x,4.314)+(.378 if y>6. else .208))<.006 and depth(faces,x,4.314)<-.25,"Preserved original ground floor pane at "+str(x))
++  check(absf(seat-y-.228)<.009 and lip-seat>.008 and lip-seat<.119,"Supported shopfront cap at "+str(x))
++ var tile=local(source,8,to_bay*original.global_transform)
++ var sound=true
++ for x in [.68,1.22,5.104,8.304,9.182,13.47,13.94]:
++  for z in [-.204,-1.74,-3.49,-4.76,-5.93,-6.802]:
++   var start=12.99-.590*z
++   var bed=surface_height(tile,x,z,start)
++   var top=surface_height(snow,x,z,start)
++   if bed<start-.618 or top-bed<.056 or top-bed>.242:
++    print("DB85 depth ",x," ",z," ",[bed,top])
++    sound=false
++ check(sound,"42 survey points over the existing DB85 pitch")
++ var wing=surface_height(tile,14.842,-1.83,14.1)
++ var frost=surface_height(snow,14.842,-1.83,14.1)
++ check(wing>13.51 and frost-wing>.044 and frost-wing<.21,"DB85 high side return follows its own pitch")
++ for x in [6.448,11.216]:
++  var coping=surface_height(faces,x,-7.105,18.18)
++  var ice=surface_height(snow,x,-6.803,18.18)
++  check(coping>17.72 and ice>coping+.009 and ice<coping+.098,"DB85 chimney snow seats on the cap at "+str(x))
++ a.study.apply_stage(a,false)
++ check(not trim.is_visible_in_tree() and caps.mesh!=fitted and original.mesh==source,"F9 restores the unaltered Targowa 2 shell")
++ a.study.apply_stage(a,true)
++ check(trim.is_visible_in_tree() and original.mesh==source and caps.mesh==fitted,"F9 restores DB85 without rebuilding")
++ var dry=a.study.settings.duplicate()
++ dry.season=0
++ a.seasonal(dry)
++ check(not caps.is_visible_in_tree() and trim.is_visible_in_tree(),"Bare folded metal and masonry in summer")
++ a.seasonal(a.study.settings)
++ check(caps.is_visible_in_tree() and caps.mesh==fitted,"Winter returns on the same roof")
++ quit(1 if failures else 0)
++
++func local(mesh,id,frame):
++ var src=mesh.surface_get_arrays(id)
++ var v=frame*src[Mesh.ARRAY_VERTEX]
++ var out=PackedVector3Array()
++ if src[Mesh.ARRAY_INDEX]!=null and src[Mesh.ARRAY_INDEX].size()>0:
++  for i in src[Mesh.ARRAY_INDEX]:out.append(v[i])
++ else:out=v
++ return out
++
++func depth(vertices:PackedVector3Array,x:float,y:float)->float:
++ var start=Vector3(x,y,.59)
++ var end=Vector3(x,y,-.48)
++ for i in range(0,vertices.size(),3):
++  var a=vertices[i]
++  var b=vertices[i+1]
++  var c=vertices[i+2]
++  if x<minf(a.x,minf(b.x,c.x)) or x>maxf(a.x,maxf(b.x,c.x)):continue
++  var hit=Geometry3D.segment_intersects_triangle(start,end,a,b,c)
++  if hit!=null:end.z=hit.z
++ return end.z
++
++func surface_height(mesh:PackedVector3Array,x:float,z:float,start_y:float)->float:
++ var start=Vector3(x,start_y,z)
++ var stop=start+Vector3.DOWN*1.1
++ for i in range(0,mesh.size(),3):
++  var a=mesh[i]
++  var b=mesh[i+1]
++  var c=mesh[i+2]
++  if x<minf(a.x,minf(b.x,c.x)) or x>maxf(a.x,maxf(b.x,c.x)):continue
++  if z<minf(a.z,minf(b.z,c.z)) or z>maxf(a.z,maxf(b.z,c.z)):continue
++  var p=Geometry3D.segment_intersects_triangle(start,stop,a,b,c)
++  if p!=null:stop.y=p.y
++ return stop.y
+diff --git a/work/interior.gdshader b/work/interior.gdshader
+--- a/work/interior.gdshader
++++ b/work/interior.gdshader
+@@ -496,6 +496,18 @@
+         if(on_top && h==counter_hit)tint*=1.-contact_shadow;
+     }
+     vec3 p=o+d*h;
++    // Ribbed entry mat. Fade the ribs before subpixel repetitions
++    // become visible. Keep a rubber band and the contact on the tiles.
++    if(n.y>.9 && p.y<.024){
++        vec2 edge=abs(p.xz-vec2(.69,.544))-vec2(.74,.481);
++        float dst=max(edge.x,edge.y);
++        float footprint=pixel*h/max(.11,abs(d.y));
++        if(dst<.0){
++            float ridges=cos(p.z*193.)*(1.-smoothstep(.009,.028,footprint));
++            float centre=1.-smoothstep(-.043,-.027,dst);
++            tint*=.59+centre*(.54+.19*ridges+.088*cos(p.x*31.+p.z*37.));
++        }else tint*=.71+.29*smoothstep(.0,.062,dst);
++    }
+     float falloff=abs(p.z-clamp(round((p.z-1.27)/2.65),0.,1.)*2.65-1.27);
+     float incidence=.48+.52*max(dot(n,normalize(vec3(.24,2.8-p.y,-.71))),0.);
+     float contact=.6+.4*smoothstep(.0,.32,min(p.y,6.17-p.z));
+@@ -2027,7 +2039,11 @@
+                 if(abs(next_room.x)<1.02 && abs(next_room.y-1.752)<.639)
+                     tint=vec3(.448,.566,.631)*(.78+.176*cos(next_room.y*76.));
+                 vec2 counter=p.xy+d.xy*1.257/d.z;
+-                if(abs(counter.x-.286)<.87 && counter.y<1.102)tint=counter.y<1.06?oak:ivory;
++                if(abs(counter.x-.286)<.87 && counter.y<1.102){
++                    float groove=1.-smoothstep(.0,.089,abs(fract(counter.x*5.8)-.5));
++                    tint=counter.y<1.06?oak*(.81+.188*cos(12.*counter.x)-.27*groove):ivory;
++                    tint*=.64+.36*smoothstep(.0,.188,1.06-counter.y)+.41*step(1.059,counter.y);
++                }
+                 if(abs(counter.x-.332)<.243 && abs(counter.y-1.318)<.157)tint=ink;
+                 if(abs(counter.x-.332)<.031 && abs(counter.y-1.126)<.052)tint=steel;
+                 tint=mix(tint,ivory,.097+.43*float(abs(p.y-1.391)<.029)+.17*smoothstep(.13,.49,abs(p.x)));
+@@ -2039,17 +2055,84 @@
+             tint*=.72+.28*smoothstep(.14,.211,length(v+vec2(.019,.032)));
+             if(r<.166){
+                 tint=r>.146?ink:ivory;
+-                if((abs(v.y+.376*v.x)<.009 && v.x>-.092 && v.x<.012) ||
+-                   (abs(v.x-.425*v.y)<.007 && v.y>-.011 && v.y<.12))tint=ink;
+-                if(r>.123 && r<.138 && cos(12.*atan(v.y,v.x))>.75)tint=ink;
+-            }
+-        }else if(abs(p.z-1.517)<.373 && abs(p.y-1.755)<.476){
+-            vec2 q=abs(p.zy-vec2(1.517,1.755));
+-            tint=q.x>.354 || q.y>.456?oak:(p.y>1.832?(p.x>.0?wine:oak):ivory);
+-            if(q.x<.254 && q.y<.079)tint=steel*(.62+.23*cos(211.*p.y));
+-            if(length(p.zy-vec2(1.476,1.995))<.089)tint=ivory;
+-            if(q.x<.171 && abs(p.y-2.146)<.017)tint=ivory;
+-        }
++                // 18.8 h in the blue-hour preset = 18:48. Use clock
++                // angles including the hour hand's 48 minute advance.
++                vec2 minute=vec2(-.951057,.309017);
++                vec2 hour=vec2(-.406737,-.913545);
++                if(length(v-minute*clamp(dot(v,minute),-.021,.124))<.007 ||
++                   length(v-hour*clamp(dot(v,hour),.0,.084))<.011)tint=ink;
++                if(r<.012)tint=wine;
++                if(r>.123 && r<.138 && cos(12.*atan(v.y,v.x))>.75)tint=ink;
++                if(r>.151)tint+=steel*(.211+.144*cos(28.*v.x+9.*v.y));
++            }
++        }
++    }
++    // The print is on a raised frame, including a narrow metal lip.
++    // These are illustrative designs, with no offers, text or branding.
++    float side=d.x<0.?-1.:1.;
++    vec3 frame_c=vec3(1.084*side,1.755,1.517);
++    float previous=h;
++    display_item(o,d,frame_c,vec3(.022,.476,.373),ink,false,h,n,tint);
++    if(h<previous){
++        vec2 q=(o+h*d-frame_c).zy*vec2(-side,1.);
++        vec2 inset=vec2(.373,.476)-abs(q);
++        float edge=min(inset.x,inset.y);
++        float feather=clamp(aa*.76,.002,.023);
++        vec3 paper=vec3(.984,.947,.867);
++        if(edge<.021 || abs(n.x)<.5){
++            tint=edge<.009?ink:steel;
++        }else if(q.y<-.151){
++            // Two columns of offset rules and small type below the
++            // illustration. Fade into print density at street distance.
++            float col=q.x<.0?q.x+.161:q.x-.161;
++            float line=(-q.y-.236)/.0238;
++            float extent=.118-.054*fract(floor(line)*.713+side*col*.11);
++            float weight=1.-smoothstep(.091,.189+feather*5.,abs(fract(line)-.5));
++            weight=mix(weight,.268,smoothstep(.005,.022,feather));
++            tint=paper;
++            if(q.y<-.24 && q.y>-.381 && col<extent && col>-.118)
++                tint=mix(tint,ink,.785*weight);
++            if(abs(q.y+.208)<.014 && col>-.12 && col<.065)
++                tint=mix(side>.0?wine:ink,paper,.13+.14*cos(col*221.));
++            if(abs(q.y+.409)<.008 && q.x>-.285 && q.x<.104)tint=steel;
++        }else if(side<.0){
++            // A small print of gabled houses and a clock tower.
++            tint=mix(vec3(.992,.599,.263),vec3(.28,.321,.472),smoothstep(.015,.438,q.y));
++            tint=mix(tint,vec3(1.31,1.195,.81),1.-smoothstep(.066,.066+feather,length(q-vec2(.151,.259))));
++            float bay=floor(q.x/.127);
++            float u=abs(fract(q.x/.127)-.5);
++            float attic=.087+.091*fract(.453*bay);
++            if(q.y<attic-.168*u)tint=vec3(.489,.275,.232)*(.88+.064*bay);
++            if(q.y<attic-.072){
++                tint=mix(vec3(.82,.47,.25),vec3(.444,.247,.204),fract(.67*bay));
++                if(abs(u-.238)<.09 && fract((attic-q.y)*16.)<.48)tint=ink;
++            }
++            vec2 tower=q-vec2(-.091,.089);
++            if(abs(tower.x)<.045 && tower.y<.173){
++                tint=tower.x>.023?wine:vec3(.88,.592,.352);
++                if(abs(tower.y-.127)<.018 || tower.y<-.039)tint=ink;
++                if(abs(length(tower-vec2(.0,.067))-.026)<.007)tint=ink;
++            }
++            if(tower.y>.166 && tower.y<.314-2.21*abs(tower.x))tint=ink;
++            if(q.y<-.053+.058*cos(4.49*q.x))tint=vec3(.156,.167,.214);
++            if(q.y<-.114 && q.x<.126 && abs(q.x)>.041)tint=paper;
++        }else{
++            // Overlapping cards printed on a curved two-colour field.
++            tint=mix(wine,vec3(.967,.216,.126),smoothstep(-.07,.23,q.x+.39*q.y));
++            if(length(q-vec2(.297,-.28))<.536)tint=vec3(.469,.036,.088);
++            vec2 back=mat2(vec2(.976,-.218),vec2(.218,.976))*(q-vec2(-.063,.192));
++            if(length(max(abs(back)-vec2(.182,.111),vec2(.0)))<.019)
++                tint=abs(back.y-.056)<.021?ink:vec3(.912,.718,.424);
++            vec2 card=mat2(vec2(.964,.266),vec2(-.266,.964))*(q-vec2(.039,.065));
++            if(length(max(abs(card)-vec2(.197,.114),vec2(.0)))<.021){
++                tint=mix(vec3(.019,.151,.198),vec3(.126,.383,.409),smoothstep(-.22,.16,card.x-card.y));
++                if(abs(card.y-.042)<.029 && abs(card.x+.13)<.039)tint=vec3(1.07,.828,.515);
++                if(abs(card.y+.047)<.009 && abs(card.x)<.169 && fract(card.x*11.)>.18)tint=paper*(.88+.12*cos(card.x*369.));
++                if(abs(card.y+.093)<.007 && abs(card.x+.118)<.052)tint=steel;
++            }
++        }
++        // Glazing reflects the bright panel opposite the print.
++        tint+=vec3(.148,.171,.183)*exp(-38.*pow(abs(q.y-.267*d.z-.29*q.x),2.));
+     }
+     // Projecting closer, lock rail, pull and narrow door stops.
+     display_item(o,d,vec3(.519,1.129,2.352),vec3(.028,1.129,.045),ink,false,h,n,tint);
+@@ -2058,29 +2141,102 @@
+     display_item(o,d,vec3(.412,1.074,2.267),vec3(.019,.276,.018),steel,false,h,n,tint);
+     for(int j=0;j<2;j++)
+         display_item(o,d,vec3(.412,.845+.457*float(j),2.321),vec3(.026,.019,.058),ink,false,h,n,tint);
+-    // Terminal with a recessed LCD, hood, ticket slot and projecting keypad.
+-    display_item(o,d,vec3(-.795,.797,1.781),vec3(.243,.797,.194),steel,false,h,n,tint);
+-    display_item(o,d,vec3(-.795,1.532,1.541),vec3(.249,.052,.079),wine,false,h,n,tint);
+-    display_item(o,d,vec3(-.795,1.307,1.566),vec3(.211,.163,.032),ink,false,h,n,tint);
+-    display_item(o,d,vec3(-.795,1.034,1.483),vec3(.211,.036,.129),ink,false,h,n,tint);
+-    p=o+d*h;
+-    vec2 panel=p.xy-vec2(-.795,1.307);
+-    if(abs(panel.x)<.189 && abs(panel.y)<.131 && abs(p.z-1.534)<.002){
+-        tint=vec3(.189,.663,1.27)*(.665+.43*panel.y);
+-        if(panel.y>.082 || (abs(panel.x)<.139 && abs(panel.y+.031)<.067))
+-            tint=panel.y>.082?vec3(1.39):vec3(.687,1.081,1.235);
+-        if(abs(abs(panel.x)-.071)<.053 && abs(panel.y+.023)<.027)tint=panel.x>.0?wine:vec3(.136,.316,.538);
+-        face_light=.55;
+-    }else if(abs(panel.x)<.218 && abs(p.y-1.07)<.002 && p.z<1.59){
+-        vec2 key=(p.xz-vec2(-.795,1.471))*vec2(21.,24.);
+-        if(abs(key.x)<1.5 && abs(key.y)<2. && max(abs(fract(key.x+.5)-.5),abs(fract(key.y)-.5))<.404)tint=steel;
+-    }else if(abs(p.z-1.587)<.002 && abs(panel.x)<.243){
+-        if(p.y<.921)tint=steel*(.647+.071*cos(p.x*19.56));
+-        if(p.y<.078 || abs(p.y-.34)<.005)tint=ink;
+-        if(abs(panel.x)<.146 && abs(p.y-.214)<.071)tint*=.54+.39*cos(p.y*175.);
+-        if(abs(p.y-.799)<.026 && abs(panel.x)<.119)tint=ink;
+-        if(abs(p.y-.754)<.039 && abs(panel.x)<.085)tint=ivory;
+-        if(abs(p.y-.939)<.013)tint=wine;
++    // Freestanding terminal. Keep its 49 cm shell and all controls
++    // left of the 1.09 m clear aisle between the two door leaves.
++    display_item(o,d,vec3(-.795,.797,1.781),vec3(.243,.797,.194),steel,false,h,n,tint);
++    display_item(o,d,vec3(-.795,1.541,1.561),vec3(.249,.052,.109),wine,false,h,n,tint);
++    // Inclined LCD and brushed bezel, recessed between two cheeks.
++    vec3 panel_c=vec3(-.844,1.321,1.556);
++    vec3 origin=o-panel_c;
++    vec3 ray=d;
++    origin.z-=.137*origin.y;
++    ray.z-=.137*ray.y;
++    previous=h;
++    display_item(origin,ray,vec3(.0),vec3(.174,.155,.026),ink,false,h,n,tint);
++    if(h<previous){
++        n=normalize(vec3(n.x,n.y-.137*n.z,n.z));
++        vec2 uv=origin.xy+ray.xy*h;
++        vec2 extent=vec2(.148,.111)-abs(uv);
++        float edge=min(extent.x,extent.y);
++        if(edge>.0){
++            // An idle screen with a tilted card, chip and contactless
++            // arcs. The sloped LCD picks up a strip of overhead light.
++            float slope=uv.x+.58*uv.y;
++            tint=mix(vec3(.029,.157,.298),vec3(.126,.528,.667),smoothstep(-.176,.145,slope));
++            if(length(uv-vec2(.114,-.216))<.179)tint*=1.285;
++            if(uv.y>.081)tint=vec3(.933,1.12,1.22);
++            if(uv.y>.092 && uv.x<-.059)tint=wine;
++            vec2 card=mat2(vec2(.973,-.23),vec2(.23,.973))*(uv+vec2(.035,.002));
++            if(length(max(abs(card)-vec2(.065,.037),vec2(.0)))<.009){
++                tint=vec3(1.24,1.566,1.742)*(.917+.973*card.x);
++                if(abs(card.x+.042)<.015 && abs(card.y-.009)<.012)tint=vec3(1.25,.79,.288);
++                if(abs(card.x)<.06 && abs(card.y+.022)<.004 && fract(card.x*31.)>.22)tint=ink;
++            }
++            vec2 wave=uv-vec2(.039,.006);
++            float r=length(wave);
++            if(wave.x>abs(wave.y)*1.12 && r>.022 && r<.072)
++                tint=mix(tint,vec3(1.37,1.68,1.721),smoothstep(.35,.78,cos(366.*(r-.03))));
++            if(abs(uv.y+.086)<.006 && abs(uv.x)<.052)tint=ivory*(.88+.12*cos(uv.x*413.));
++            tint+=vec3(.137,.19,.243)*exp(-64.*abs(uv.y-.081-.18*d.y));
++            tint*=.843+.157*smoothstep(.0,.014,edge);
++            face_light=.913;
++        }else{
++            float trim=1.-smoothstep(.0,.005,abs(edge+.012));
++            tint=ink*(.885+.531*smoothstep(-.09,.042,uv.y))+steel*.56*trim;
++        }
++    }
++    // A projecting reader to the right of the screen and a metal
++    // shutter beneath the keyboard. No insert protrudes into the aisle.
++    display_item(o,d,vec3(-.604,1.272,1.551),vec3(.047,.063,.042),ink,false,h,n,tint);
++    display_item(o,d,vec3(-.604,1.262,1.501),vec3(.042,.023,.013),steel,false,h,n,tint);
++    display_item(o,d,vec3(-.795,.891,1.572),vec3(.168,.052,.034),ink,false,h,n,tint);
++    display_item(o,d,vec3(-.795,.895,1.532),vec3(.147,.023,.012),steel,false,h,n,tint);
++    // A sloped keyboard shelf. The side cheeks overlap its ends.
++    vec3 keyboard=vec3(-.795,1.041,1.478);
++    origin=o-keyboard;
++    ray=d;
++    origin.y-=.162*origin.z;
++    ray.y-=.162*ray.z;
++    previous=h;
++    display_item(origin,ray,vec3(.0),vec3(.207,.037,.13),ink,false,h,n,tint);
++    if(h<previous){
++        n=normalize(vec3(n.xy,n.z-.162*n.y));
++        vec3 panel=origin+ray*h;
++        if(n.y>.5){
++            tint=steel*(.686+.32*cos(19.*panel.x));
++            vec2 key=(panel.xz-vec2(-.024,.012))*vec2(23.,23.);
++            if(abs(key.x)<2.06 && abs(key.y)<2.058){
++                vec2 button=fract(key)-.5;
++                bool action=key.x>1.;
++                tint=ink;
++                if(max(abs(button.x),abs(button.y))<.4){
++                    tint=action?(key.y>1.?wine:(key.y>0.?vec3(.932,.616,.098):vec3(.134,.538,.296))):ivory;
++                    tint*=.66+.44*smoothstep(-.41,.2,button.y);
++                }
++            }
++        }
++    }
++    for(int k=0;k<2;k++){
++        float x=-.795+(k==0?-.218:.218);
++        display_item(o,d,vec3(x,1.065,1.469),vec3(.014,.075,.121),steel,false,h,n,tint);
++    }
++    p=o+d*h;
++    vec2 panel=p.xy-vec2(-.795,1.307);
++    if(abs(p.z-1.452)<.002 && abs(panel.x)<.25 && p.y>1.487){
++        float bevel=smoothstep(.001,.025,min(.249-abs(panel.x),.052-abs(p.y-1.541)));
++        tint=wine*(.542+.634*bevel+.186*cos(30.*panel.x));
++        if(abs(p.y-1.507)<.007 && abs(panel.x)<.19)tint=ink;
++        if(abs(p.y-1.509)<.004 && abs(panel.x-.166)<.009)tint=vec3(.107,1.02,.504);
++    }else if(abs(p.z-1.488)<.002 && abs(p.x+.604)<.043 && abs(p.y-1.262)<.024){
++        tint=abs(p.y-1.262)<.009?ink:vec3(.186,1.134,.706);
++    }else if(abs(p.z-1.52)<.002 && abs(p.y-.895)<.024 && abs(panel.x)<.15){
++        tint=p.y<.887?ink:steel*(.76+7.*(p.y-.89));
++    }else if(abs(p.z-1.587)<.002 && abs(panel.x)<.243){
++        tint=steel*(.733+.137*cos(p.x*19.56));
++        if(p.y<.078 || abs(p.y-.34)<.005 || abs(panel.x)>.229)tint=ink;
++        if(abs(panel.x)<.146 && abs(p.y-.214)<.071)tint*=.54+.39*cos(p.y*175.);
++        if(abs(p.y-1.128)<.012 && abs(panel.x+.086)<.094)tint=ink;
++        if(abs(p.y-.788)<.009)tint=wine;
+     }
+     // Free-standing stepped pockets, each carrying three folded leaflets.
+     display_item(o,d,vec3(.798,.033,1.405),vec3(.222,.033,.239),ink,false,h,n,tint);
+@@ -2089,18 +2245,42 @@
+         vec3 tray=vec3(.798,.761+.271*float(j),1.209+.097*float(j));
+         display_item(o,d,vec3(tray.x,tray.y,(tray.z+1.414)*.5),vec3(.199,.018,(1.596-tray.z)*.5),steel,false,h,n,tint);
+         display_item(o,d,tray+vec3(0.,.064,-.074),vec3(.198,.047,.009),ink,false,h,n,tint);
+-        display_item(o,d,tray+vec3(0.,.137,.003),vec3(.175,.119,.052),ivory,false,h,n,tint);
+-        vec3 page=o+d*h-tray;
+-        if(abs(page.z+.049)<.002 && abs(page.x)<.175 && abs(page.y-.137)<.119){
+-            float column=floor(1.5+page.x/.117);
+-            float u=abs(page.x-.117*(column-1.));
+-            float tone=mod(column+2.*float(j),3.);
+-            vec3 cover=tone<1.?wine:(tone<2.?vec3(.119,.374,.387):oak);
+-            tint=page.y<.195?cover:ivory;
+-            if(u>.053)tint=ink;
+-            if(u<.039 && abs(page.y-.223)<.009)tint=cover;
+-            if(u<.031 && abs(page.y-.148)<.009)tint=ivory;
+-            tint*=1.33+.18*step(.173,page.y);
++        // Folded paper leans back against the rack. Shear the page
++        // space together with the ray so that the eye sees the fore-edge.
++        origin=o-tray;
++        ray=d;
++        origin.z-=.18*(origin.y-.035);
++        ray.z-=.18*ray.y;
++        previous=h;
++        display_item(origin,ray,vec3(.0,.137,-.025),vec3(.174,.119,.024),ivory,false,h,n,tint);
++        if(h>=previous)continue;
++        n=normalize(vec3(n.x,n.y-.18*n.z,n.z));
++        vec3 page=origin+ray*h;
++        if(abs(page.z+.049)<.002 && abs(page.x)<.175 && abs(page.y-.137)<.119){
++            float column=clamp(floor(1.5+page.x/.117),0.,2.);
++            float u=abs(page.x-.117*(column-1.));
++            float tone=j==1?2.-column:mod(column+2.*float(j),3.);
++            vec3 cover=tone<1.?wine:(tone<2.?vec3(.119,.374,.387):oak);
++            float tx=page.x-.117*(column-1.);
++            if(tone<1.){
++                float band=length(vec2(tx-.029,page.y-.191));
++                tint=mix(wine,vec3(.874,.289,.147),smoothstep(.0,.069,band));
++                if(band<.034)tint=ivory;
++                if(abs(tx+.011)<.033 && abs(page.y-.125)<.007)tint=ivory;
++            }else if(tone<2.){
++                float peak=abs(tx+.021)*.738;
++                tint=page.y<.183-peak?cover:ivory;
++                if(page.y<.201-abs(tx-.041))tint=vec3(.179,.586,.563);
++                if(abs(page.y-.224)<.009 && u<.037)tint=cover;
++            }else{
++                float fold=page.y-.171-.63*tx;
++                tint=fold<.005?ivory:oak;
++                if(abs(fold-.021)<.009)tint=vec3(.993,.678,.377);
++                if(abs(page.y-.224)<.006 && u<.033)tint=ivory;
++                if(abs(page.y-.123)<.006 && u<.027)tint=ink;
++            }
++            if(u>.053)tint=ink;
++            tint*=1.12+.213*smoothstep(.096,.168,page.y);
+         }
+     }
+     p=o+d*h;
+@@ -2111,8 +2291,8 @@
+     vec3 distances=vec3(1.103-abs(p.x),min(p.y,3.287-p.y),2.38-p.z);
+     vec3 edges=distances+abs(n);
+     float contact=.515+.485*smoothstep(.0,.284,min(edges.x,min(edges.y,edges.z)));
+-    vec3 screen=vec3(-.795,1.307,1.534);
+-    bool terminal=p.x> -1.042 && p.x<-.548 && p.z>1.349 && p.z<1.977 && p.y<1.601;
++    vec3 screen=vec3(-.844,1.321,1.53);
++    bool terminal=p.x> -1.045 && p.x<-.545 && p.z>1.346 && p.z<1.977 && p.y<1.601;
+     bool stand=p.x<1.024 && p.x>.571 && p.z>1.099 && p.z<1.649 && p.y<1.563;
+     if(terminal){
+         float overhang=1.-smoothstep(.0,.226,1.03-p.y);
+@@ -2120,6 +2300,13 @@
+         if(p.y<1.008)contact*=1.-.56*overhang;
+         if(p.y<1.479)contact*=1.-.62*hood;
+     }
++    if(stand){
++        float row=mod(p.y-.761,.271);
++        if(row>.018 && row<.111){
++            float shine=.33+.49*exp(-49.*pow(abs(p.x-.761-.113*d.x),2.));
++            tint+=steel*shine*(.18+.79*smoothstep(.091,.118,row));
++        }
++    }
+     if(stand && p.y<1.29){
+         float lip=mod(p.y-.761,.271);
+         contact*=.31+.69*smoothstep(.0,.117,.271-lip);
+@@ -2137,6 +2324,12 @@
+         float gap=max(frame.x,frame.y);
+         if(p.y<1.28)contact*=.51+.49*smoothstep(-.031,.127,gap);
+     }
++    if(abs(p.x)>.998 && p.y>1.26 && p.y<2.31){
++        // Ample clearance between the glass frame and the print, with
++        // a short shadow cast past the edge of the projecting frame.
++        vec2 border=abs(p.zy-vec2(1.537,1.727))-vec2(.373,.476);
++        if(abs(p.x)>1.096)contact*=.46+.54*smoothstep(-.018,.044,max(border.x,border.y));
++    }
+     float wash=exp(-6.421*pow(abs(p.z-1.561),2.)-2.172*pow(abs(p.y-2.154),2.));
+     float bounce=exp(-2.2*abs(p.z-2.38)-1.51*abs(p.y-1.734));
+     vec3 light=vec3(.159,.153,.143)+vec3(3.42,3.12,2.73)*power;
+@@ -2153,14 +2346,21 @@
+         light+=vec3(.327,.394,.425)*daylight;
+         float metal=abs(tint.x-steel.x)<.001 || abs(tint.x-ink.x)<.001?.153:.033;
+         spec+=vec3(.78,.883,1.)*metal*(glint*.63+satin*.64+.12)*(.659+.341*n.y);
+-        if(terminal && n.y>.55)
+-            spec+=vec3(.082,.212,.367)*exp(-35.*dot(p-screen,p-screen));
+-    }else if(abs(p.x)>1.09){
+-        light+=vec3(.329,.396,.445)*daylight;
+-        if(abs(p.y-1.755)<.465 && abs(p.z-1.517)<.373)
+-            spec+=vec3(.074,.116,.14)*exp(-11.*pow(abs(p.y-1.632-.74*d.y),2.));
+-    }
+-    light+=vec3(.418,.824,1.42)*face_light;
++        if(terminal){
++            if(n.y>.55)spec+=vec3(.082,.212,.367)*exp(-35.*dot(p-screen,p-screen));
++            if(p.y>1.481 && p.z<1.552){
++                float band=exp(-44.*abs(p.x+.812-.23*d.x));
++                spec+=vec3(.26,.17,.142)*(.774*band+.55*smoothstep(1.558,1.593,p.y));
++            }
++            if(abs(p.x+.604)<.048 && abs(p.y-1.262)<.036)
++                spec+=vec3(.031,.28,.184)*exp(-96.*abs(p.y-1.275));
++        }
++    }else if(abs(p.x)>1.09){
++        light+=vec3(.329,.396,.445)*daylight;
++        if(abs(p.y-1.755)<.465 && abs(p.z-1.517)<.373)
++            spec+=vec3(.074,.116,.14)*exp(-11.*pow(abs(p.y-1.632-.74*d.y),2.));
++    }
++    light+=vec3(.492,.831,1.103)*face_light;
+     vec3 base=mix(tint*tint,tint,.14);
+     return contact*(base*vec3(.044,.075,.103)+on*(base*light+spec));
+ }
+@@ -2409,6 +2609,10 @@
+     bool dc_shop=display_room && targowa;
+     bool district=display_room && palace;
+     bool bank_entry=display_room && hotel && address.x==177;
++    // This pane is parallel to HOTEL. Within a metre of the glass,
++    // a derivative of world position loses enough precision to scatter
++    // the opposite windows by several pixels. Use its measured plane.
++    if(bank_entry)face=normalize(vec3(.384615,0.,.923077));
+     bool efes=display_room && address.y==1 && address.x>=196 && address.x<=198;
+     float bulb=0.;
+     bool high_room=layout>=96 && layout<=99;
+@@ -2486,6 +2690,12 @@
+     float exposure=mix(.79,(.085+occ*(.60+.29*fract(seed*12.))),darkness);
+     if(kind==4 || kind==5){exposure+=.10*(1.-darkness);}
+     vec3 room=pow(tint,vec3(2.2))*form*exposure*mix(vec3(1.),mix(vec3(1.22,.91,.59),vec3(.90,.98,1.13),fract(seed*7.)),occ);
++    // Use the surveyed normals of the two flat storefronts. Tiny
++    // variations in the derivative of world position become conspicuous
++    // when projected across the street, especially on close approaches.
++    bool return_pane=batorego && address.y==5;
++    if(detailed && return_pane)face=normalize(vec3(.47693,0.,.87895));
++    if(detailed && phones)face=normalize(vec3(.05827,0.,.99830));
+     float fresnel=.085+.25*pow(1.-clamp(dot(face,eye),0.,1.),3.);
+     vec3 reflected=reflect(-eye,face);
+     vec3 sky_glass=mix(vec3(.071,.085,.089),vec3(.30,.40,.49),smoothstep(-.18,.63,reflected.y));
+@@ -2703,14 +2913,49 @@
+                 float rim=min(abs(y-4.33),abs(y-8.19));
+                 vec3 brick=mix(vec3(.046,.068,.103),vec3(.019,.032,.054),bay);
+                 brick+=vec3(.045,.054,.062)*(1.-smoothstep(.08,.14+aa,rim));
+-                brick+=vec3(.267,.109,.029)*bay*on*
+-                    smoothstep(.3,.72,cos(1.45*floor(along/3.159)+floor(y/4.)));
+-                street=mix(street,brick,roof*(1.-smoothstep(lintel-aa,lintel+aa,hit.y)));
+-                street=mix(street,vec3(.081,.115,.172),1.-smoothstep(-.8,.22,hit.y));
+-                float angle=1.-clamp(dot(face,eye),0.,1.);
+-                shine=.144+.536*pow(angle,1.92)+.047*(1.-sill);
+-                outside=(street*(1.-car.a)+1.21*car.rgb)*hood;
+-                outside+=amber*(2.45*highlight+.086*haze);
++                brick+=vec3(.358,.165,.053)*bay*on*
++                    smoothstep(.3,.72,cos(1.45*floor(along/3.159)+floor(y/4.)));
++                street=mix(street,brick,roof*(1.-smoothstep(lintel-aa,lintel+aa,hit.y)));
++                street=mix(street,vec3(.081,.115,.172),1.-smoothstep(-.8,.22,hit.y));
++                float angle=1.-clamp(dot(face,eye),0.,1.);
++                shine=.189+.526*pow(angle,1.92)+.051*(1.-sill);
++                outside=(street*(1.-car.a)+1.21*car.rgb)*hood;
++                outside+=amber*(2.45*highlight+.086*haze);
++            }
++            if(return_pane){
++                // Look across the pavement at the three storefronts of
++                // Krakowska 2. Plane and clear openings from rooms650_100,
++                // mapped into STREET. The lighting inside is approximate.
++                vec2 axis=vec2(.87895,-.47693);
++                vec2 normal=vec2(.47693,.87895);
++                vec2 rel=wp.xz-vec2(-24.4078,-.0695);
++                vec2 slope=vec2(dot(reflected.xz,axis),reflected.y);
++                float forward=dot(reflected.xz,normal);
++                float local_x=dot(rel,axis);
++                float t=(17.002-.026*local_x-dot(rel,normal))/max(.05,forward+.026*slope.x);
++                vec2 hit=vec2(local_x,wp.y)+t*slope;
++                vec2 bay=hit.x<7.04?vec2(4.48,2.05):(hit.x<10.64?vec2(8.855,1.295):vec2(13.45,2.31));
++                vec2 coord=hit-vec2(bay.x,1.58);
++                float aa=clamp(pixel*t*.67,.061,.46);
++                float opening=max(abs(coord.x)-bay.y,abs(coord.y)-1.58);
++                float pane=1.-smoothstep(-aa,aa,opening);
++                float frame=smoothstep(.021,.071+aa,min(abs(coord.x),abs(coord.y-.76)));
++                vec3 block=vec3(.041,.060,.094)+vec3(.067,.080,.098)*
++                    (1.-smoothstep(.085,.138+aa,abs(hit.y-4.21)));
++                float pool=exp(-dot(coord*vec2(.51,.89),coord*vec2(.51,.89)));
++                vec3 room=vec3(.017,.029,.057)+on*frame*vec3(.57,.231,.067)*(.24+.87*pool);
++                float facade=smoothstep(.17,.57,forward)*smoothstep(-.8,.7,hit.y)
++                    *(1.-smoothstep(13.8,14.4,hit.y))*smoothstep(-11.,-6.,hit.x)*(1.-smoothstep(17.,20.,hit.x));
++                vec3 lane=mix(vec3(.084,.123,.19),vec3(.158,.24,.397),smoothstep(.03,.46,reflected.y));
++                outside=mix(lane,mix(block,room,pane),facade)*hood;
++                // The recessed door also reflects the inside of its jamb.
++                vec2 q=vec2(local_x,wp.y)+slope*(.084-dot(rel,normal))/max(forward,.04);
++                float jamb=min(abs(q.x-5.033)-.693,abs(q.x-11.112)-.633);
++                float door=1.-smoothstep(.76,.81,min(abs(local_x-5.033),abs(local_x-11.112)));
++                float shade=door*smoothstep(-.019,.021,max(jamb,.095-q.y));
++                outside=mix(outside,vec3(.019,.024,.034),shade);
++                reveal*=1.-.25*shade;
++                shine=.168+.49*pow(1.-clamp(dot(face,eye),0.,1.),1.81);
+             }
+             if(bank_entry){
+                 // Reflect the returning stone jambs and the two existing
+diff --git a/work/tests/bank_probe.py b/work/tests/bank_probe.py
+new file mode 100644
+--- /dev/null
++++ b/work/tests/bank_probe.py
+@@ -0,0 +1,128 @@
++"""Check the bank prints, reader and wall clock on actual game captures.
++
++Run python -B work/tests/bank_probe.py frames/static [frames/walk-hotel]
++with NumPy and Pillow. Use the same camera file as for the hotel stairs.
++Coordinates are in metres in the vestibule, not image rectangles.
++"""
++import argparse
++import json
++import math
++from pathlib import Path
++import numpy as np
++from PIL import Image
++
++
++class View:
++    def __init__(self, path, meta):
++        self.pos = np.asarray(meta['position'])
++        self.pitch, self.yaw, _ = meta['rotation_rad']
++        self.width, self.height = meta['actual_size']
++        self.focal = .5 * self.height / math.tan(.5 * math.radians(meta['fov']))
++        with Image.open(path) as image:
++            if image.size != (self.width, self.height):
++                raise ValueError(f'Native resolution required for {path}')
++            self.rgb = np.asarray(image.convert('RGB'), dtype=np.float32)
++
++    def sample(self, x, y, z):
++        x = x + 4.981
++        z = z + .398
++        dx = 25.142 + .923077*x - .384615*z - self.pos[0]
++        dy = 1.997 + y - self.pos[1]
++        dz = -30.016 - .384615*x - .923077*z - self.pos[2]
++        right = dx*math.cos(self.yaw) - dz*math.sin(self.yaw)
++        forward = -dx*math.sin(self.yaw) - dz*math.cos(self.yaw)
++        up = dy*math.cos(self.pitch) - forward*math.sin(self.pitch)
++        depth = dy*math.sin(self.pitch) + forward*math.cos(self.pitch)
++        if np.min(depth) <= 0:
++            raise ValueError('Camera does not face the vestibule')
++        # Convert pinhole image coordinates to pixel centres.
++        u = np.floor(.5*self.width + right*self.focal/depth).astype(int)
++        v = np.floor(.5*self.height - up*self.focal/depth).astype(int)
++        if u.min()<0 or u.max()>=self.width or v.min()<0 or v.max()>=self.height:
++            raise ValueError('Object outside selected view')
++        return self.rgb[v, u]
++
++
++def reader(view):
++    # The green slot lies 42 mm in front of the centre of the inclined LCD.
++    x, y = np.meshgrid(np.linspace(-.036, .036, 23), np.linspace(-.022, .022, 19))
++    slot = view.sample(x-.604, y+1.262, 1.488)
++    green = np.percentile(slot[..., 1]-np.maximum(slot[..., 0],slot[..., 2]), 82)
++    x, y = np.meshgrid(np.linspace(-.136, .136, 41), np.linspace(-.068, .068, 29))
++    lcd = view.sample(x-.844, y+1.321, 1.530+.137*y)
++    luminance = lcd @ [.2126, .7152, .0722]
++    # The pale tilted card has a dark field and a chip. Require both a
++    # substantial paper area and contrast with the surrounding stand-by art.
++    white = np.mean(luminance>180)
++    contrast = np.percentile(luminance, 93)-np.percentile(luminance, 12)
++    return np.array([green, white, contrast])
++
++
++def print_contrast(view, side):
++    # Distinguish the sunlit roofs and the two cards from a plain flat
++    # panel. Measure both luminance variation and real ink coverage.
++    z, y = np.meshgrid(np.linspace(-.23, .23, 41), np.linspace(.027, .328, 37))
++    panel = view.sample(1.062*side, 1.755+y, 1.517-side*z)
++    light = panel @ [.2126, .7152, .0722]
++    contrast = np.percentile(light, 81)-np.percentile(light, 19)
++    rb = panel[..., 0]-panel[..., 2]
++    # The left print contains an orange sky, the right one a teal card.
++    ink = np.mean(rb>82) if side<0 else np.mean(rb< -9)
++    return contrast, ink
++
++
++def clock(view):
++    # Equal radius on the face. The 18:48 hands cover the first two
++    # directions and leave the top-right and lower right clear.
++    offsets = []
++    for x, y in [(-.951057, .309017), (-.406737, -.913545), (.45, .893), (.66, -.751)]:
++        r = np.linspace(.035, .077, 13)
++        t = np.linspace(-.006, .006, 5)[:, None]
++        face = view.sample(.804+x*r-y*t, 2.026+y*r+x*t, 2.38)
++        offsets.append(np.median(face @ [.2126, .7152, .0722]))
++    return min(offsets[2:])-max(offsets[:2])
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument('static', type=Path)
++    parser.add_argument('walk', type=Path, nargs='?')
++    args = parser.parse_args()
++    survey = {}
++    for line in (args.static/'views.jsonl').read_text().splitlines():
++        v = json.loads(line)
++        number = v['id'].split('-')[0]
++        if number in ('117', '135', '136'):
++            survey[number] = View(args.static/(v['id']+'.png'), v)
++    if len(survey) != 3:
++        parser.error('Expected all three views 117, 135 and 136')
++    checks = []
++
++    for k in ('117', '135'):
++        stats = reader(survey[k])
++        checks.append((np.all(stats > [22, .051, 52]), f'{k} reader, LCD white fraction, contrast {stats.round(2)}'))
++    for k, side in [('135', -1.), ('136', 1.)]:
++        contrast, ink = print_contrast(survey[k], side)
++        checks.append((contrast>31 and ink>.134, f'{k} wall print contrast {contrast:.1f}, ink {ink:.2f}'))
++    hands = clock(survey['136'])
++    checks.append((hands>31, f'136 clock at 18:48, hand contrast {hands:.1f}'))
++
++    if args.walk:
++        seen = []
++        for line in (args.walk/'motion.jsonl').read_text().splitlines():
++            v = json.loads(line)
++            if v.get('route') == 'hotel' and v['tick'] in (150,160,170,180):
++                frame = View(args.walk/f"walk-{v['tick']:03}.png", v)
++                stats = reader(frame)
++                print(v['tick'], stats.round(2))
++                if np.all(stats > [18, .04, 49]):
++                    seen.append(v['tick'])
++        checks.append((len(set(seen))>=3, f'Reader and screen through the walk {seen}'))
++
++    for ok,note in checks:
++        print('PASS' if ok else 'FAIL', note)
++    return int(any(not ok for ok,_ in checks))
++
++
++if __name__ == '__main__':
++    raise SystemExit(main())

@@ -1,0 +1,1013 @@
+extends "res://v660/west.gd"
+
+# Joint street elevation. Coordinates in local metres projected from the
+# Rynek 6.0 survey and the shared D7CA cadastral perimeter at Plac Katedralny.
+const MORE=[
+ [251.793,5.561791,-45.897,17.239340,-2.8043046,"DC2F",16.,8],
+ [265.038,5.511772,-50.442,14.003109,-2.8110347,"DC30",13.18,9],
+ [278.698,5.466963,-55.31,14.501484,-2.7992552,"D7A7",12.65,10],
+ [285.868,5.437454,-58.181,7.723441,-2.7607256,"DDE5",13.05,11],
+ [298.425,5.419873,-63.542,13.653519,-2.7380857,"DC61",14.96,12],
+ [213.852,7.617201,-118.859,13.351232,.3179609,"D7CF",11.05,22],
+ [206.626,7.652229,-116.231,7.689048,.3488154,"D7D0",10.25,23],
+ [185.215,7.705097,-109.298,22.504,.313034,"D7CA",14.81,24]]
+
+func district_fronts(district,world):
+ d=district
+ rng.seed=1196522
+ for r in MORE:
+  f=Transform3D(Basis(Vector3.UP,r[4]),Vector3(r[0],r[1],r[2]))
+  address=r[7]
+  L=r[3]
+  h=r[6]
+  m.group="Rynek_%02d"%address
+  var base=world.get_node("Rynek/Rynek %02d"%address)
+  clear_obsolete(base)
+  match address:
+   8:dom_eight()
+   9:efes()
+   10:brewery()
+   11:damaged_house()
+   12:pizzeria()
+   22:brick_house()
+   23:dumplings()
+   24:cathedral_square()
+ wekslarska()
+ wekslarska_seven()
+ rear_house()
+ var meshes=m.bake()
+ for group in meshes:
+  var item=MeshInstance3D.new()
+  item.name=group
+  item.mesh=meshes[group]
+  d.add_child(item)
+
+# For the shared fronts these controls start and end on a surveyed wall.
+# The built-in aperture and detail routines retain the street-facing +Z axis.
+func wall_field(color:Color,depth=.138):
+ box(L*.5,h*.5-.231,depth-.136,L,h+.392,.272,color)
+ box(L*.5,.135,depth+.029,L,.868,.121,ROCK)
+ rainwater(L-.084)
+
+func glass_arch(x,y,z,w,tall,frame:Color):
+ var r=w*.5
+ var rise=r*.891
+ var top=y+tall-rise
+ sash(x,(top+y)*.5,w,top-y,frame,2,false,z)
+ for k in 18:
+  var a=PI*k/18.
+  var b=PI*(k+1)/18.
+  var p=Vector3(x,top,z+.116)
+  var aa=p+Vector3(r*cos(a),rise*sin(a),.0)
+  var bb=p+Vector3(r*cos(b),rise*sin(b),.0)
+  m.layer(1).quad(f*aa,f*bb,pt(bb.x,top-.026,z+.116),pt(aa.x,top-.026,z+.116),f.basis.z,Color("3e4650"))
+ arc(x,top,z+.136,r,rise,.068,frame)
+ arc(x,top,z+.061,r+.123,rise+.103,.093,LIME)
+ box(x,top+rise+.094,z+.148,.199,.294,.164,LIMESTONE)
+ beam(Vector3(x,top,z+.139),Vector3(x,top+rise,z+.139),.027,frame)
+ 
+func attic_pane(x,y,z,w):
+ box(x,y,z,w+.14,.507,.126,LIME)
+ box(x,y,z+.064,w,.398,.086,STOUT)
+ for s in S:box(x+s*w*.216,y,z+.112,w*.37,.294,.037,SLATE)
+
+func brick_house():
+ h=9.36
+ wall_field(Color("e6cd9f"))
+ box(L*.5,6.462,.197,L,3.825,.148,Color("ad7b5f"))
+ # Small scale masonry bonds, warm rubbed headers and pale mortar.
+ for j in 35:
+  var y=4.559+.11*j
+  box(L*.5,y,.273,L,.012,.014,LIMESTONE)
+  for k in 41:
+   var x=L*(k+.227+.51*(j%2))/41.
+   box(x,y+.051,.272,.009,.099,.012,LIMESTONE)
+   if (j*23+k*5)%9==0 and k>0:
+    box(x-.158,y+.056,.278,.303,.092,.012,Color("a3644b").lightened(rng.randf_range(.0,.196)))
+ for y in [4.485,8.489]:step_band(L*.5,y,.291,L,LIME)
+ var x=L*.5
+ for j in 5:
+  var u=L*(.108+.198*j)
+  sash(u,6.547,1.279,2.117,DARK_OAK,2,false,.381)
+  for s in S:
+   for t in 5:box(u+.791*s,5.644+.446*t,.452,.191,.421,.139,ROCK)
+  box(u,7.823,.453,1.884,.201,.291,LIME)
+  box(u,7.814,.518,.179,.335,.167,ROCK)
+  if j==2:
+   box(u,5.042,.449,1.306,.984,.113,DARK_OAK)
+   for s in S:box(u+.306*s,5.096,.528,.513,.801,.093,WOOD)
+  if j in [0,4]:
+   door(u,.173,.206,1.294,3.113,STOUT)
+   for k in 3:box(u,.113-k*.087,.516+k*.191,1.687,.197,.384,ROCK)
+   continue
+  for k in 2:
+   var v=1.054+k*1.951
+   sash(u,v,1.034,1.307,STOUT,2,false,.185)
+   grill(u,v-.659,.389,1.169,1.332)
+  box(u,1.991,.301,1.586,.303,.351,ROCK)
+  for k in 24:
+   dot(u+rng.randf_range(-.679,.666),2.182+rng.randf_range(-.071,.068),.395,.078,[PATINA,Color("566939"),Color("334533")][k%3],.168)
+ box(x,4.417,.837,2.983,.211,1.318,ROCK)
+ grill(x,4.531,1.452,2.884,.986,true)
+ for s in S:
+  for k in 7:box(x+s*1.43,5.053,.452+.162*k,.039,.94,.037,IRON)
+  box(x+s*1.43,5.511,.907,.049,.051,1.147,IRON)
+  beam(Vector3(x+s*1.079,3.743,.171),Vector3(x+s*1.079,4.317,1.199),.064,IRON)
+ for u in [L*.211,L*.81]:iron_lamp(u,3.09,.698)
+ signboard(L-.574,3.54,.271,.348,"22",.125,LIME,DARK)
+ # The large central dormer, tiled shoulders and attic lights belong to 22.
+ box(x,8.945,-.668,L,.844,1.509,Color("b0765b"))
+ for u in [1.435,L-1.426]:attic_pane(u,8.966,.234,1.039)
+ for i in 12:
+  var depth=.289*i
+  var axis=f.basis*Basis(Vector3.RIGHT,.672)
+  m.box(pt(x,9.357+.785*depth,.162-depth),Vector3(L,.074,.419),TERRA.darkened(.031*(i%3)),1,0.,axis)
+ for j in 68:
+  var u=L*(j+.5)/68.
+  beam(Vector3(u,9.403,.171),Vector3(u,11.904,-3.015),.025,TERRA)
+ x=7.327
+ box(x,9.844,.195,8.678,2.697,.59,IVORY)
+ for k in 3:
+  var u=x+(k-1)*2.693
+  sash(u,9.784,1.285,1.543,STOUT,2,false,.594)
+ var apex=Vector3(x,13.61,.425)
+ for s in S:
+  var end=Vector3(x+s*4.378,11.169,.425)
+  var mid=Vector3(x,11.127,.425)
+  m.layer(1).quad(f*end,f*mid,f*apex,f*(apex+Vector3.RIGHT*.002*s),f.basis.z,LIME)
+  beam(end,apex,.112,TERRA)
+  m.box(pt(x+s*2.174,12.398,-1.677),Vector3(5.112,.177,4.394),TERRA,1,0.,f.basis*Basis(Vector3.BACK,-s*.51))
+  box(x+s*4.268,9.781,-1.164,.132,2.865,3.376,IVORY)
+ step_band(x,11.129,.479,8.769,ROCK)
+ sash(x,12.125,.997,.797,STOUT,2,false,.579)
+ for u in [1.029,L-.739]:
+  m.box(pt(u,10.139,-.722),Vector3(1.012,.094,.595),SLATE,1,0.,f.basis*Basis(Vector3.RIGHT,.669))
+ # The side wall of 21 projects eight metres in front of this house.
+ # Preserve the route beneath the lateral arcade from the market.
+ var main=f
+ f=Transform3D(Basis(Vector3.UP,-1.24651),Vector3(226.535,7.362,-123.038))
+ var span=8.008
+ box(span*.5,7.808,.081,span,5.727,.211,IVORY)
+ for y in [4.966,9.793,10.421]:step_band(span*.5,y,.198,span,LIME)
+ for k in 13:
+  var y=5.193+.343*k
+  var left=.326 if k%2==0 else .609
+  box(left*.5,y,.197,left,.328,.156,ROCK)
+  box(span-left*.5,y,.197,left,.328,.156,ROCK)
+  box(span*.5,y-.163,.179,span,.012,.038,LIMESTONE)
+ for u in [2.993,5.975]:
+  sash(u,7.281,.895,1.773,DARK_OAK,2,false,.269)
+  step_band(u,8.498,.263,1.387,LIME)
+  grill(u,6.359,.482,.996,1.808)
+ for k in 4:
+  var u=span*(k+.5)/4.
+  box(u,11.719,.041,1.944,2.488,.341,Color("d9cdb7"))
+  box(u,11.67,.236,1.619,2.237,.116,LIMESTONE)
+  box(u,11.627,.303,1.318,1.944,.086,IVORY)
+  box(u-.921,11.79,.188,.161,2.497,.251,LIME)
+ step_band(span*.5,12.933,.233,span,LIME)
+ f=main
+ 
+func dumplings():
+ wall_field(Color("e6dfce"))
+ for y in [4.12,8.685,9.991]:step_band(L*.5,y,.195,L,LIME)
+ for i in 3:
+  var x=L*(.167+i*.333)
+  sash(x,6.569,1.303,1.829,DARK_OAK,2,false,.199)
+  box(x,5.501,.371,1.681,.136,.346,DARK)
+  step_band(x,7.822,.198,1.864,LIME)
+  for j in 3:
+   var u=x+(j-1)*.434
+   attic_pane(u,9.331,.21,.305)
+ door(L*.166,.086,.221,1.386,2.746,STOUT)
+ box(L*.166,.093,.494,1.692,.171,.623,ROCK)
+ var x=L*.649
+ display(x,.174,4.362,2.081,.523)
+ awning(x,3.491,4.767,1.097,Color("353843"),.411)
+ plaque(x,2.989,1.195,"PIEROGARNIA",.162,LIME)
+ for k in 3:
+  var u=x+(k-1)*1.408
+  box(u,1.678,.512,1.333,1.872,.057,Color("3c4651"),2)
+  box(u+.672,1.648,.559,.067,2.023,.081,STOUT)
+  box(u,2.396,.563,1.378,.083,.061,STOUT)
+  box(u,1.724,.577,.688,.824,.055,Color("744f32"))
+  box(u,1.724,.609,.647,.777,.021,Color("28312b"))
+  plaque(u,1.921,.638,["PIEROGI","MENU","ZUPY"][k],.092,IVORY)
+  for j in 4:
+   box(u,1.795-.102*j,.632,.459-.04*((k+j)%3),.011,.011,LIME)
+ # Gray seam roof following the survey rise over the first 9.2 m.
+ var left=Vector3(0.,10.244,.073)
+ var right=Vector3(L,10.244,.073)
+ var rear_l=Vector3(.442,12.582,-9.327)
+ var rear_r=Vector3(8.421,12.582,-9.126)
+ m.layer(1).quad(f*left,f*right,f*rear_r,f*rear_l,f.basis*Vector3(0.,.968,.239),Color("504640"))
+ for j in 18:
+  var v=j/17.
+  beam(left.lerp(right,v),rear_l.lerp(rear_r,v),.019,Color("3c3431"),1,6)
+ for s in S:
+  var u=x+s*2.206
+  box(u,.328,.714,.572,.739,.692,STOUT)
+  profile(u,.619,.737,[[0.,.28],[.31,.389],[.72,.303],[1.312,.113],[1.479,.009]],Color("425234"))
+  box(u,.348,1.061,.47,.379,.049,ROCK)
+ signboard(.381,3.364,.217,.289,"23",.124,LIME,STOUT)
+ for j in 34:
+  var u=L*(j+.5)/34.
+  box(u,9.805,.257,.117,.127,.148,ROCK)
+
+func cathedral_square():
+ # The main elevation crosses the division between two legacy meshes:
+ # A483, 11.91 m on the west, and Rynek 24, 10.60 m on the east.
+ var main=f
+ chapter_front([.101,.258,.431,.621,.851],true)
+ # Folded metal seams, rising to the shared roof ridge.
+ for k in 46:
+  var u=L*(k+.5)/46.
+  var pos=pt(u,16.196,-3.881)
+  m.box(pos,Vector3(L/46.+.006,.095,9.011),Color("865048").lightened(.011*(k%3)),1,0.,f.basis*Basis(Vector3.RIGHT,.331))
+  beam(Vector3(u-L/92.,14.793,.386),Vector3(u-L/92.,17.69,-8.133),.026,Color("78463b"))
+ for r in [[180.994,-122.534,185.216,-109.3,4],[180.476,-127.458,180.994,-122.534,1],[181.277,-141.004,180.476,-127.458,4]]:
+  var delta=Vector2(r[2]-r[0],r[3]-r[1])
+  L=delta.length()
+  f=Transform3D(Basis(Vector3.UP,atan2(-delta.y,delta.x)),Vector3(r[0],main.origin.y,r[1]))
+  var axes=[]
+  for i in r[4]:axes.append((i+.5)/r[4])
+  chapter_front(axes,false)
+ f=main
+ 
+func chapter_front(axes,front):
+ wall_field(Color("ebdebd"),.339)
+ for y in [4.514,8.493,14.538]:step_band(L*.5,y,.439,L,LIME)
+ for i in int(L/.258):
+  box(.147+i*.258,14.212,.427,.139,.174,.198,ROCK)
+ for i in axes.size():
+  var x=axes[i]*L
+  var pair=front and i==4
+  if pair:
+   box(x,6.528,.422,3.079,3.764,.181,Color("ddc7a6"))
+   for k in 9:box(x,4.672+.439*k,.526,3.079,.024,.048,LIMESTONE)
+  sash(x,6.568,1.587 if pair else 1.173,2.273,WOOD,3,false,.564)
+  box(x,7.883,.659,.284,.426,.169,LIME)
+  if pair:box(x,7.967,.604,2.401,.211,.242,ROCK)
+  if front:
+   box(x,5.374,.636,1.926,.117,.459,ROCK)
+   for s in S:box(x+s*.637,5.146,.568,.161,.355,.315,ROCK)
+   if not pair:
+    for s in S:box(x+s*.724,6.536,.612,.123,2.19,.175,LIMESTONE)
+   for k in ([-.836,.836] if pair else [0.]):
+    box(x+k,9.882,.621,1.802,.126,.347,SLATE)
+    for s in S:
+     box(x+k+s*.679,11.027,.641,.12,2.131,.186,LIMESTONE)
+     box(x+k+s*.676,12.091,.661,.221,.109,.254,ROCK)
+  for k in ([-.836,.836] if pair else [0.]):
+   glass_arch(x+k,10.082,.515,1.294,2.971,WOOD)
+  if i==0 or (not front and i==2):
+   door(x,.026,.419,1.342,2.985,DARK_OAK)
+   box(x,.016,.837,1.664,.297,.721,ROCK)
+  elif pair:
+   display(x,.41,1.921,2.551,.443)
+  else:
+   sash(x,1.699,1.118,1.965,WOOD,3,false,.559)
+   grill(x,.744,.764,1.172,1.938)
+ if front:
+  var head=L*.101
+  for s in S:
+   box(head+s*.934,1.506,.493,.211,3.18,.236,ROCK)
+   box(head+s*.949,2.892,.607,.337,.148,.299,LIME)
+  step_band(head,3.207,.543,2.347,ROCK)
+  relief(head,3.59,.563,.216,LIME)
+  box(head+1.153,1.839,.561,.264,.441,.122,STOUT)
+  for j in 5:dot(head+1.153,1.68+.073*j,.631,.027,GILD)
+  signboard(.636,3.569,.512,.41,"1",.137,BLUE,LIME)
+  for u in [L*.319,L*.741]:iron_lamp(u,3.052,1.037)
+  for j in 10:box(L*.5,4.699+.374*j,.349,L,.013,.024,Color("bdad97"))
+  signboard(1.369,4.114,.621,1.936,"PLAC KATEDRALNY",.117,BLUE,IVORY)
+  box(head,1.844,.666,1.24,2.032,.053,Color("552d18"))
+  for s in S:
+   var px=head+.297*s
+   for k in 3:
+    var yy=1.169+k*.682
+    box(px,yy,.719,.511,.612,.059,Color("381d17"))
+    box(px,yy,.756,.419,.516,.039,Color("683522"))
+    box(px,yy,.785,.353,.441,.037,Color("4a251b"))
+    relief(px,yy,.809,.116,Color("7e4830"))
+   box(head+s*.093,1.436,.853,.038,.257,.081,GILD)
+  box(head,2.993,.614,1.55,.085,.213,WOOD)
+  for j in 17:
+   var u=(j+.5)*L/17.
+   if absf(u-head)<1.324:continue
+   box(u,.238,.529,L/17.-.022,.572,.148,Color("b9a489").darkened((j%5)*.021))
+  for j in 5:
+   box(.187,.752+.629*j,.457,.347,.586,.133,ROCK)
+  for u in [4.862,11.331,15.763]:
+   box(u,.371,.623,1.002,.306,.093,ROCK)
+   for k in 6:box(u,.247+.047*k,.689,.914,.02,.048,IRON)
+  for u in [L*.258,L*.431,L*.621]:
+   box(u,2.837,.544,1.616,.128,.306,ROCK)
+   box(u,2.952,.538,1.527,.103,.247,IVORY)
+   box(u,2.861,.678,.219,.381,.149,LIME)
+   for s in S:
+    box(u+.672*s,1.754,.503,.171,2.051,.15,LIMESTONE)
+  var lamp=OmniLight3D.new()
+  lamp.position=pt(head,3.257,1.018)
+  lamp.light_color=Color("f7c187")
+  lamp.light_energy=.744
+  lamp.omni_range=3.739
+  lamp.distance_fade_enabled=true
+  lamp.distance_fade_begin=27.
+  d.add_child(lamp)
+
+
+# Field references Rynek w Tarnowie - 001, Kamienica Rynek 9,
+# Kamienica Rynek 10 - 1, Kamienica Rynek 11, Kamienica przy Rynku 12.
+func fluted_trim(x,y,z,w,shape):
+ var band=Color("dfd0ba")
+ step_band(x,y,z,w,band)
+ if shape==1:
+  for s in S:
+   beam(Vector3(x+s*w*.51,y+.091,z+.18),Vector3(x,y+.657,z+.18),.081,LIME)
+   beam(Vector3(x+s*w*.504,y+.152,z+.179),Vector3(x,y+.718,z+.179),.039,ROCK)
+ elif shape==2:
+  arc(x,y+.036,z+.177,w*.49,.478,.074,LIME)
+  arc(x,y+.036,z+.177,w*.498,.566,.037,ROCK)
+ else:
+  box(x,y+.128,z+.144,w+.066,.071,.336,Color("764f41"))
+
+func ashlar_edges(from_y,to_y):
+ var num=int((to_y-from_y)/.319)
+ var pitch=(to_y-from_y)/num
+ for k in num:
+  var y=from_y+(k+.5)*pitch
+  var w=(.583 if k%2==0 else .409) if address==12 else (.497 if k%2==0 else .334)
+  for s in S:box(L*.5+s*(L*.5-w*.5),y,.184,w,pitch-.017,.161,IVORY)
+
+func dom_eight():
+ wall_field(Color("dfdaca"))
+ box(L*.5,2.067,.184,L,5.2,.093,OCHRE)
+ step_band(L*.5,4.608,.254,L,LIME)
+ step_band(L*.5,15.791,.156,L,LIME)
+ for i in 6:
+  var x=L*[.057,.225,.382,.557,.718,.884][i]
+  for y in [7.616,12.734]:
+   sash(x,y,1.249,2.434,STOUT,2,false,.22)
+   box(x,y+.532,.369,1.231,.117,.086,DARK_OAK)
+   box(x,y-1.304,.219,1.788,.132,.411,ROCK)
+  for s in S:
+   box(x+s*.724,7.621,.302,.173,2.381,.237,ROCK)
+   box(x+s*.711,8.739,.346,.262,.256,.29,LIME)
+  fluted_trim(x,9.149,.226,2.214 if i==3 else 1.827,1 if i==3 else 0)
+  if i==3:
+   var a=Vector3(x-1.159,9.276,.292)
+   var b=a+Vector3.RIGHT*2.318
+   var peak=Vector3(x,9.883,.292)
+   m.layer(1).quad(f*a,f*b,f*peak,f*(peak-Vector3.RIGHT*.001),f.basis.z,Color("af997f"))
+   relief(x,9.433,.317,.114,LIME)
+ for j in 12:
+  var u=L*(j+.5)/12.
+  box(u,5.19,.189,L/12.-.039,.909,.291,IVORY)
+  box(u,5.192,.353,L/12.-.219,.646,.077,ROCK)
+  box(u,5.192,.401,L/12.-.317,.523,.056,LIME)
+ step_band(L*.5,5.843,.266,L,ROCK)
+ door(L*.569,.007,.217,1.921,2.798,Color("7c4037"),true)
+ door(L*.829,.012,.209,1.041,2.646,WOOD)
+ display(L*.739,.251,1.545,2.119,.6)
+ display(L*.927,.255,1.269,2.523,.312)
+ display(L*.154,.262,1.993,2.516,.395)
+ for vendor in [[L*.154,.262,1.993,.395],[L*.739,.251,1.545,.6],[L*.927,.255,1.269,.312]]:
+  var center=vendor[0]
+  var depth=vendor[1]+.259
+  for k in 3:
+   var y=vendor[3]+.215+k*.538
+   for j in 9:
+    var u=center+(j-4)*vendor[2]*.092
+    var thick=vendor[2]*rng.randf_range(.047,.079)
+    var extent=rng.randf_range(.187,.36)
+    var cover=[GILD,BRICK,PATINA,ROCK,Color("755a43"),Color("ac9f5b")][(j+4*k)%6]
+    box(u,y+extent*.5,depth-.041,thick,extent,.052,cover)
+    box(u,y+extent*.673,depth-.011,thick*.721,.024,.004,LIME)
+   d.box(pt(center,y+.379,depth-.034),Vector3(vendor[2]*.861,.021,.029),d.lit,f.basis.get_euler().y)
+  var light=OmniLight3D.new()
+  light.position=pt(center,1.797,.676)
+  light.omni_range=2.327
+  light.light_color=Color("fddcac")
+  light.light_energy=.518
+  d.add_child(light)
+ signboard(L*.154,3.257,.302,2.295,"ANTYKWARIAT",.164,Color("385346"),LIME)
+ signboard(L*.413,3.67,.285,.317,"8",.118,LIME,STOUT)
+ box(L*.358,.637,.281,1.367,.811,.197,DARK_OAK)
+ for k in 6:box(L*.358,.389+k*.084,.384,1.142,.022,.023,SLATE)
+ for k in 3:
+  var x=L*[.278,.626,.892][k]
+  box(x,17.987,-3.11,.787,4.412,.857,Color("945342"))
+  for i in 23:
+   box(x,17.153+.131*i,-3.11,.791,.014,.864,Color("ce9d79"))
+  box(x,20.233,-3.11,.946,.148,1.018,ROCK)
+  for s in S:beam(Vector3(x+s*.203,20.294,-3.11),Vector3(x+s*.203,20.608,-3.11),.144,SLATE)
+ 
+func efes():
+ h=15.769
+ wall_field(Color("e6c578"))
+ ashlar_edges(.33,15.45)
+ step_band(L*.5,4.128,.175,L,ROCK)
+ step_band(L*.5,15.594,.261,L,IVORY)
+ for k in 6:box(L*.5,.485+k*.492,.159,L,.027,.063,Color("b78f52"))
+ for s in S:
+  box(L*.5+s*(L*.5-.087),14.33,-2.116,.162,2.911,4.264,Color("d4b674"))
+  var u=L*.5+s*1.464
+  box(u,9.804,.221,.573,11.226,.183,LIME)
+  box(u,14.794,.303,.635,.089,.224,ROCK)
+  step_band(u,15.454,.294,.671,LIME)
+ for i in 5:
+  var x=L*[.102,.267,.50,.733,.898][i]
+  sash(x,9.962,1.183,1.861,DARK_OAK,3,false,.208)
+  sash(x,6.214,1.193,1.909,DARK_OAK,2,false,.22)
+  fluted_trim(x,7.793,.189,1.803,1 if i==2 else 2)
+  if i==2:
+   sash(x,13.933,1.192,1.791,STOUT,3,false,.231)
+   box(x,4.885,.263,1.261,1.138,.117,DARK_OAK)
+   box(x,4.169,.703,2.261,.216,1.131,LIME)
+   grill(x,4.281,1.195,2.116,1.018,true)
+   for s in S:
+    box(x+1.037*s,5.277,.742,.051,.041,1.001,IRON)
+    for k in 6:box(x+1.037*s,4.723,.367+.133*k,.031,.961,.033,IRON)
+   continue
+  sash(x,1.777,1.136,1.957,STOUT,2,false,.218)
+  box(x,13.928,.222,1.448,2.127,.19,LIME)
+  box(x,13.928,.324,1.264,1.925,.063,ROCK)
+  box(x,13.928,.381,1.172,1.831,.087,Color("e0c589"))
+  grill(x,5.271,.525,1.873,.23)
+  for k in 6:
+   var u=x-.556+.221*k
+   profile(u,4.294,.213,[[0.,.093],[.097,.071],[.317,.052],[.481,.097],[.624,.069],[.688,.038],[.757,.082]],LIME)
+  for s in S:box(x+s*.714,4.705,.248,.18,.779,.182,LIME)
+ for s in S:
+  var u=L*.5+s*4.477
+  for k in 11:
+   var x=u+(k-5)*.428
+   profile(x,15.735,.129,[[.0,.173],[.1,.138],[.38,.068],[.704,.148],[.846,.138],[1.053,.066],[1.141,.163]],IVORY)
+  step_band(u,16.983,.155,5.082,LIME)
+  box(L*.5+s*(L*.5-.236),16.282,.111,.402,1.311,.439,IVORY)
+ for u in [.391,L*.5,L-.391]:
+  box(u,17.233,.143,.568,.334,.628,LIMESTONE)
+  urn(u,17.39,.119,1.79)
+ var x=L*.5
+ for j in 25:
+  var a=PI*j/25.
+  var b=PI*(j+1)/25.
+  var aa=Vector3(x+2.688*cos(a),15.674+1.324*sin(a),.219)
+  var bb=Vector3(x+2.688*cos(b),15.674+1.324*sin(b),.219)
+  m.layer(1).quad(f*aa,f*bb,pt(bb.x,15.667,.219),pt(aa.x,15.667,.219),f.basis.z,Color("e6c578"))
+ arc(x,15.673,.241,2.69,1.328,.115,LIME)
+ arc(x,15.667,.156,2.782,1.402,.071,ROCK)
+ door(x,.012,.206,1.966,2.338,STOUT,true)
+ box(x+1.718,2.061,.278,.879,.662,.094,IRON)
+ relief(x+1.721,2.611,.34,.155,IRON)
+ signboard(x+1.281,3.151,.214,.329,"9",.134,LIME,STOUT)
+ plaque(L*.189,3.672,.335,"E F E S",.411,Color("480904"))
+ plaque(L*.189,3.221,.337,"K E B A B",.309,Color("520d06"))
+ rainwater(.115)
+ 
+func brewery():
+ wall_field(Color("e5d19f"))
+ for y in [4.127,8.237,12.506]:step_band(L*.5,y,.195,L,LIME)
+ var positions=[.129,.431,.68,.863]
+ for i in 4:
+  var x=L*positions[i]
+  for y in [6.127,10.288]:
+   sash(x,y,1.246,1.921,DARK_OAK,3 if y>8 else 2,false,.214)
+   box(x,y+.38,.36,1.176,.099,.085,DARK_OAK)
+   box(x,y-1.097,.313,1.828,.14,.338,ROCK)
+   if y>8.:step_band(x,y+1.221,.221,1.661,LIME)
+  if i!=2:
+   box(x,4.596,.232,1.663,.751,.145,IVORY)
+   box(x,4.593,.314,1.314,.448,.081,ROCK)
+   box(x,4.591,.359,1.198,.361,.056,LIME)
+  else:
+   box(x,4.71,.283,1.212,1.115,.126,DARK_OAK)
+   box(x,4.164,.68,2.182,.147,1.167,ROCK)
+   grill(x,4.207,1.173,2.066,1.118,true)
+   for s in S:
+    box(x+1.024*s,5.33,.719,.049,.043,1.013,IRON)
+    for j in 7:box(x+1.024*s,4.771,.283+j*.139,.027,1.101,.031,IRON)
+   signboard(x,4.658,1.194,1.551,"NOT",.213,BLUE,LIME)
+  if i==1:
+   door(x,.018,.213,2.187,2.246,STOUT,true)
+  else:sash(x,1.719,1.131,1.996,DARK_OAK,2,false,.233)
+ for k in 6:box(L*.5,.407+k*.593,.165,L,.019,.058,Color("bfad84"))
+ plaque(L*.431,3.819,.227,"D O M",.256,IRON)
+ plaque(L*.431,3.514,.221,"TECHNIKA",.157,IRON)
+ plaque(L*.771,3.735,.332,"BROWAR",.446,Color("221411"))
+ plaque(L*.771,3.374,.329,"T A R N O W S K I",.157,Color("24140c"))
+ signboard(3.981,3.028,.266,.354,"10",.137,LIME,DARK)
+ signboard(1.957,3.58,.289,2.097,"BROWAR",.178,Color("261d18"),IVORY)
+ for u in [4.768,7.764]:
+  box(u,2.294,.282,.431,.505,.127,IRON)
+  box(u,2.294,.355,.388,.445,.051,GILD)
+  plaque(u,2.302,.406,"NOT",.083,IRON)
+ for u in [1.971,9.87,12.554]:
+  beam(Vector3(u-1.057,3.063,.348),Vector3(u+1.057,3.063,.348),.071,Color("56624c"),1,16)
+  for s in S:box(u+1.051*s,3.032,.294,.116,.216,.306,IRON)
+ rainwater(.094)
+ # In winter the canopy is furled. Leave the gate and its sightline clear.
+ for x in [1.341,3.666,9.486,12.337]:
+  var p=Vector3(x,.026,1.802)
+  beam(p,p+Vector3.UP*.731,.039,IRON)
+  beam(p+Vector3.UP*.711,p+Vector3.UP*.796,.454,STOUT,1,16)
+  for s in S:
+   box(x+s*.616,.459,1.811,.382,.072,.401,IRON)
+   box(x+s*.776,.678,1.811,.041,.457,.411,IRON)
+   for k in S:
+    for side in S:box(x+s*.616+k*.155,.244,1.811+side*.146,.029,.44,.03,IRON)
+  d.barrier(pt(x,.391,1.811),Vector3(1.67,.767,.691)).basis=f.basis
+  if x in [1.341,12.337]:
+   box(x,.119,2.657,.527,.145,.534,ASH)
+   box(x,1.638,2.657,.062,3.041,.061,IRON)
+   profile(x,1.022,2.657,[[0.,.267],[.676,.181],[.743,.216],[1.854,.083],[2.011,.019]],IVORY)
+   profile(x,1.732,2.657,[[0.,.192],[.071,.188]],ROCK)
+   d.barrier(pt(x,1.479,2.657),Vector3(.289,2.957,.287)).basis=f.basis
+
+
+func damaged_house():
+ wall_field(Color("b59d7b"))
+ box(L*.5,2.025,.171,L,4.817,.144,Color("c4a878"))
+ box(L*.5,10.597,.155,L,4.307,.104,Color("a99d85"))
+ for j in 10:box(L*.5,4.593+j*.382,.153,L,.033,.049,Color("655440"))
+ for y in [3.51,8.483,12.827]:step_band(L*.5,y,.162,L,LIMESTONE)
+ # Delamination follows streaks below sills, along the side and above the base.
+ for patch in [[.38,4.53,.39,.983],[1.774,7.558,.642,.956],[3.3,8.907,.22,1.724],[5.886,11.996,.529,.592],[7.172,11.244,.425,.965],[4.937,6.279,.528,1.924],[5.973,5.095,.865,.437],[.584,10.62,.31,1.966],[2.619,10.233,.482,1.111],[4.914,9.854,.404,.737],[7.19,7.387,.433,1.122],[3.092,5.309,.793,.879],[3.145,2.233,.451,1.236],[6.359,1.676,1.11,1.463],[5.983,.32,1.291,.613],[2.639,.327,1.619,.296],[.427,.991,.33,.768]]:
+  var x=patch[0]
+  var y=patch[1]
+  for k in 79:
+   var u=clampf(x+rng.randf_range(-.79,.786)*patch[2],.067,L-.076)
+   var v=y+rng.randf_range(-.926,.919)*patch[3]
+   var w=rng.randf_range(.032,.197)
+   var c=Color("694938").lightened(rng.randf_range(.034,.359)) if y>8 else Color("8c7d68").lightened(rng.randf_range(.0,.351))
+   if y<.7:c=c.darkened(.411)
+   box(u,v,.258+.00037*k,w,w*.58,.015,c,1,rng.randf_range(-.49,.491))
+   if k%4==0:beam(Vector3(u,v,.279),Vector3(u+.017,v-.379,.279),.011,c)
+ for k in 3:
+  var x=L*(.197+k*.309)
+  box(x,10.512,.279,1.722,3.407,.121,Color("5a554a"))
+  box(x,11.876,.339,1.177,.401,.139,LIMESTONE)
+  for y in [6.231,10.491]:
+   var z=.412 if y>8 else .261
+   var frame=STOUT if y>8 else WOOD
+   box(x,y,z,1.437,2.119,.083,ROCK)
+   box(x,y,z+.064,1.277,1.987,.107,frame)
+   d.box(pt(x,y,z+.131),Vector3(1.126,1.863,.054),d.panes[0],f.basis.get_euler().y)
+   box(x,y,z+.154,.08,1.946,.069,frame)
+   box(x,y+.371,z+.149,1.137,.079,.087,frame)
+   box(x,y-.994,z+.142,1.416,.093,.198,frame)
+ for row in [[.542,8.284,1.],[7.117,9.338,-1.],[3.527,3.319,.68],[1.505,9.436,-.279]]:
+  var p=Vector3(row[0],row[1],.296)
+  for j in 24:
+   var q=p+Vector3(row[2]*rng.randf_range(-.034,.112),-.09,.0)
+   beam(p,q,.009,Color("57483a"),1,6)
+   if j%5==1:beam(p,p+Vector3(-.141,-.102,.0),.005,STOUT,1,6)
+   p=q
+ door(L*.203,.032,.311,1.795,2.321,Color("753d28"))
+ box(L*.203,2.849,.366,1.751,.756,.121,DARK_OAK)
+ for i in 4:
+  for j in 2:box(L*.203-.644+.434*i,2.648+.348*j,.452,.373,.319,.043,SLATE)
+ sash(L*.627,2.108,1.389,2.186,DARK_OAK,2,false,.319)
+ grill(L*.627,.976,.508,1.457,2.214)
+ for k in 6:
+  var x=L*.627-.621+k*.238
+  for s in S:beam(Vector3(x-s*.092,1.079,.545),Vector3(x+s*.092,3.116,.545),.013,IRON,2)
+ signboard(2.812,2.997,.324,.377,"11",.119,LIME,DARK)
+ box(2.921,.33,.364,.401,.496,.185,Color("caa24d"))
+ box(3.616,.213,.376,.469,.404,.157,DARK)
+ box(7.121,.483,.367,.639,.712,.194,ROCK)
+ 
+func pizzeria():
+ wall_field(Color("e5ddc8"))
+ box(L*.5,1.923,.156,L,4.614,.126,Color("e5af55"))
+ for i in 10:box(L*.5,.596+i*.356,.218,L,.017,.041,Color("926d3b"))
+ for y in [4.19,9.389,14.735]:step_band(L*.5,y,.209,L,LIME)
+ ashlar_edges(4.278,14.48)
+ for i in 4:
+  var x=L*[.157,.357,.597,.846][i]
+  for y in [6.682,11.979]:
+   sash(x,y,1.155,2.294,IVORY,2,false,.247)
+   box(x,y+.433,.386,1.157,.079,.077,LIME)
+  if i in [1,2]:
+   var width=1.347 if i==1 else 1.568
+   display(x,.262,width,2.197,.842)
+   box(x,3.361,.304,width+.28,.487,.127,Color("dea251"))
+   for s in S:box(x+s*.216,3.356,.391,.021,.485,.039,Color("9d713e"),1,s*-.193)
+   signboard(x,2.193,.569,1.064,"Retro Pizza",.123,DARK_OAK,LIME)
+ var x=L*.846
+ door(x,.039,.266,2.591,2.362,STOUT)
+ box(x,2.668,.341,2.574,.786,.118,DARK_OAK)
+ arc(x,2.858,.469,1.419,.621,.134,IRON)
+ for s in S:
+  box(x+s*1.437,1.409,.406,.273,3.023,.266,IRON)
+  box(x+s*1.432,.291,.486,.361,.648,.39,SLATE)
+  box(x+s*.613,1.66,.541,1.021,1.797,.084,Color("25353c"),2)
+  box(x+s*.584,2.861,.492,.996,.372,.087,SLATE)
+  box(x+s*.104,1.412,.637,.043,.423,.047,GILD)
+  box(x+s*.802,1.83,.601,.359,.541,.057,Color("3d2922"))
+  box(x+s*.802,1.829,.639,.302,.487,.025,Color("28312b"))
+  plaque(x+s*.802,1.939,.668,"MENU",.057,IVORY)
+  for q in 5:box(x+s*.802,1.844-.048*q,.658,.218-.028*(q%3),.011,.012,LIME)
+  for i in 2:
+   var u=x+s*(1.312-.066*i)
+   dot(u,2.597,.609,.056,ROCK)
+ for i in 24:
+  var a=PI*i/24.
+  var b=PI*(i+1)/24.
+  var p=Vector3(x+1.418*cos(a),2.858+.614*sin(a),.419)
+  var q=Vector3(x+1.418*cos(b),2.858+.614*sin(b),.419)
+  m.layer(1).quad(f*p,f*q,pt(q.x,2.849,.419),pt(p.x,2.849,.419),f.basis.z,Color("3b424d"))
+  if i%4==0:beam(Vector3(x,2.854,.453),p+Vector3.BACK*.041,.021,IRON)
+ box(x,2.855,.543,2.669,.42,.092,DARK_OAK)
+ plaque(x,2.864,.597,"Retro Pizza",.188,IVORY)
+ for u in [L*.35,L*.592]:
+  box(u,.459,.667,1.625,.241,.414,Color("634938"))
+  for k in 32:
+   var p=Vector3(u+rng.randf_range(-.739,.739),.508,.659)
+   beam(p,p+Vector3(.048,rng.randf_range(.119,.328),rng.randf_range(-.117,.181)),.051,[PATINA,Color("334533"),Color("3c5626")][k%3])
+ signboard(L*.712,3.097,.292,.378,"12",.143,LIME,STOUT)
+ box(L*.658,3.102,.282,.287,.298,.092,STOUT)
+ for i in 6:box(L*.658,2.992+.044*i,.343,.285,.017,.024,SLATE)
+ box(x+1.556,.726,.674,.401,.501,.11,Color("d4ad3e"))
+ box(x+1.557,.725,.732,.141,.096,.018,ROCK)
+ standing_lamp(L*.807,2.273)
+ for u in [4.041,8.448,10.667]:
+  box(u,17.661,-4.158,.469,3.766,.641,Color("92473c"))
+  box(u,19.551,-4.158,.507,.121,.691,Color("683026"))
+ rainwater(.776)
+ # Corner facing the short access street.
+ var corner=Vector2(298.425-304.566,46.077-63.542)
+ f=Transform3D(Basis(Vector3.UP,atan2(-corner.y,corner.x)),Vector3(304.566,5.419873,-46.077))
+ L=corner.length()
+ wall_field(Color("d8cbb1"),.229)
+ for y in [4.19,9.389,14.735]:step_band(L*.5,y,.273,L,LIME)
+ for k in 4:
+  var u=L*(k+.537)/4.
+  for y in [6.682,11.979]:sash(u,y,1.155,2.294,IVORY,2,false,.314)
+  if k==1:
+   door(u,.186,.335,1.51,2.756,STOUT)
+  else:
+   sash(u,1.89,1.234,1.569,WOOD,2,false,.335)
+   grill(u,1.079,.514,1.331,1.61)
+  box(u,2.983,.336,1.583,.149,.174,ROCK)
+ for i in 9:box(L*.5,.596+i*.356,.251,L,.016,.042,LIMESTONE)
+ signboard(L-1.621,3.664,.331,2.097,"WEKSLARSKA",.149,BLUE,IVORY)
+ # Southern return of 13 along the mapped side street. Retain arcade
+ # clearance across its first four metres and the measured sloping sill.
+ f=Transform3D(Basis(Vector3.UP,.25936),Vector3(290.188,5.839813,-72.788))
+ L=16.001
+ box(L*.5,10.349,.08,L,10.872,.201,WALL[0])
+ box(10.084,1.998,.08,11.828,5.962,.203,WALL[0])
+ for y in [5.236,9.834,15.557]:step_band(L*.5,y,.198,L,LIME)
+ for i in 5:
+  var u=L*(i+.524)/5.
+  for y in [7.529,12.729]:
+   sash(u,y,1.29,2.061,DARK_OAK,2,false,.251)
+   step_band(u,y+1.273,.249,1.697,LIME)
+   if y>10:relief(u,y-1.541,.228,.192,LIME)
+  if i>0:
+   if i==3:door(u,-.319,.268,1.783,2.461,STOUT,true)
+   else:
+    sash(u,1.684,1.143,1.778,WOOD,2,false,.243)
+    grill(u,.77,.434,1.256,1.873)
+   box(u,.121,.189,3.191,.854,.122,ROCK)
+ iron_lamp(8.973,3.19,.816)
+ rainwater(15.887)
+
+
+# Wekslarska 1, DCF2. Eave 228.51 over grade 220.68 in the city survey.
+# Preserve the existing GML roof, mapped footprint and colliders.
+func wekslarska():
+ m.group="Wekslarska_01"
+ address=1
+ h=7.833
+ for span in [[309.105,-67.848,301.615,-65.148,3],[301.615,-65.148,307.365,-47.348,5]]:
+  var delta=Vector2(span[2]-span[0],span[3]-span[1])
+  L=delta.length()
+  f=Transform3D(Basis(Vector3.UP,atan2(-delta.y,delta.x)),Vector3(span[0],5.401,span[1]))
+  var front=span[4]==3
+
+  wall_field(Color("d28d70"),.113)
+  box(L*.5,1.68,.183,L,4.323,.156,Color("ab5d52"))
+  for y in [3.812,7.691]:step_band(L*.5,y,.195,L,LIMESTONE)
+  if front:
+   box(L*.5,4.121,-.015,L,8.062,.129,Color("d7866e"))
+   for q in [.159,.496,.831]:
+    var u=L*q
+    sash(u,5.531,1.19,1.781,LIME,2,false,.242)
+    box(u,5.581,.381,1.232,.057,.061,IVORY)
+    box(u,4.534,.364,1.307,.087,.272,SLATE)
+   var x=L*.5
+   door(x,.056,.282,1.783,2.628,Color("75452a"))
+   for s in S:
+    var u=x+s*2.765
+    box(u,1.537,.346,1.177,1.804,.114,Color("231e22"))
+    lattice(u,.689,.442,1.133,1.709)
+    lattice(x+s*1.221,.294,.443,.591,2.389)
+    box(x+s*.472,1.748,.535,.718,1.471,.053,Color("342b2c"))
+    box(x+s*.457,1.826,.592,.477,.762,.048,LIME)
+    plaque(x+s*.456,2.033,.623,"MENU",.108,DARK_OAK)
+    for k in 6:box(x+s*.457,1.912-.067*k,.621,.334-.03*(k%3),.013,.018,WOOD)
+    var a=Vector3(x+s*1.696,2.213,.318)
+    beam(a,a+Vector3(0.,.924,1.108),.076,DARK_OAK)
+    beam(a,a+Vector3.UP*1.432,.094,DARK_OAK)
+    beam(a+Vector3.UP*.909,a+Vector3(0.,.909,1.482),.089,DARK_OAK)
+    arc(x+s*.561,3.073,1.542,.55,.245,.031,Color("94704b"),PI,TAU)
+    arc(x+s*1.351,3.072,1.545,.24,.187,.028,Color("94704b"),PI,TAU)
+    arc(x+s*.332,2.916,1.534,.372,.197,.021,DARK_OAK,0.,PI)
+    beam(a+Vector3(0.,.92,1.027),a+Vector3(0.,.371,.574),.027,IRON)
+    beam(a+Vector3.UP*.547,a+Vector3(0.,.547,.934),.059,DARK_OAK)
+    box(x+s*1.709,2.512,.824,.205,.317,.196,IRON)
+    box(x+s*1.709,2.511,.827,.223,.201,.205,ROCK)
+   for k in 25:
+    var u=x+(k-12)*.189
+    m.box(pt(u,3.557,.868),Vector3(.186,.122,1.963),Color("423324").lightened(.046*(k%4)),1,0.,f.basis*Basis(Vector3.RIGHT,.687))
+    dot(u,2.943,1.671,.026,IRON)
+    m.box(pt(u+.041,3.572,.921),Vector3(.024,.024,1.863),Color("67533f"),1,0.,f.basis*Basis(Vector3.RIGHT,.687))
+   box(x,2.964,1.626,4.783,.106,.129,Color("47321a"))
+   for s in S:
+    var p=Vector3(x+3.379+s*.166,7.597,-.896)
+    beam(p,p+Vector3.UP*1.574,.098,SLATE,2)
+    beam(p+Vector3.UP*1.436,p+Vector3.UP*1.563,.142,IRON,2)
+   for i in [1.046,4.924]:
+    box(i,8.231,-2.671,.643,2.643,.706,Color("cb977d"))
+    box(i,9.53,-2.671,.799,.121,.867,SLATE)
+   for i in 106:
+    var t=posmod(i*193,367)/367.
+    var u=L*posmod(i*127,509)/509.
+    box(u,.21+t*3.569,.263,.033+.028*(i%3),.071+.149*(i%3),.011,Color("ab5d52").darkened(.043+.012*(i%3)))
+   box(.608,2.143,.399,.971,.767,.343,ROCK)
+   dot(.573,2.146,.587,.305,SLATE)
+   for k in 7:box(.579,1.936+k*.071,.647,.475,.024,.021,LIME)
+   signboard(L-.66,3.158,.346,1.156,"WEKSLARSKA",.101,Color("392419"),IVORY)
+   signboard(x+1.714,2.17,.423,.361,"1",.159,LIME,DARK_OAK)
+   for i in 12:box((i+.5)*L/12.,.116,.249,L/12.-.017,.361,.092,Color("614236"))
+   for s in S:
+    var u=x+s*1.352
+    box(u,1.399,.609,.371,.786,.088,Color("582b16"))
+    box(u,1.395,.663,.313,.729,.053,Color("dbbe8e"))
+    plaque(u,1.607,.693,"PIZZA",.071,STOUT)
+    for k in 8:box(u,1.512-.051*k,.695,.226,.012,.014,DARK_OAK)
+   box(x,2.549,.598,1.408,.263,.083,Color("572e23"))
+   plaque(x,2.551,.648,"RYCERSKA",.124,GILD)
+   rainwater(.147)
+  else:
+   # Blind alley sign beside Rynek 12.
+   box(.371,2.661,.49,.463,.526,.076,BLUE)
+   box(.371,2.654,.542,.066,.318,.041,IVORY)
+   box(.371,2.783,.543,.299,.082,.041,Color("be3632"))
+   beam(Vector3(.371,2.684,.451),Vector3(.371,2.684,.176),.028,IRON)
+   box(2.191,5.934,.227,3.633,2.182,.114,Color("742819"))
+   for k in S:
+    box(2.191+k*1.738,5.966,.306,.046,2.165,.046,GILD)
+    box(2.19,5.948+k*1.013,.306,3.422,.041,.046,GILD)
+   plaque(2.168,6.278,.332,"GOSPODA",.323,GILD)
+   plaque(2.194,5.764,.332,"RYCERSKA",.288,IVORY)
+   plaque(2.226,3.388,.317,"GOSPODA",.354,DARK_OAK)
+   plaque(2.204,2.962,.317,"RYCERSKA",.321,DARK_OAK)
+   for i in 4:
+    var u=1.169+i*4.394
+    box(u,1.39,.274,1.353,1.477,.123,Color("2d2424"))
+    lattice(u,.658,.399,1.301,1.433)
+    if i>0:sash(u,5.618,1.171,1.703,LIME,2,false,.247)
+   for j in 13:
+    box(7.393+j*.868,3.101,.289,.416,.13,.031,Color("974a3c"))
+ for building in [[318.965,-70.978,309.105,-67.848,5.77,7.95,3],[329.965,-74.338,318.965,-70.978,5.68,9.4,5]]:
+  var delta=Vector2(building[2]-building[0],building[3]-building[1])
+  L=delta.length()
+  f=Transform3D(Basis(Vector3.UP,atan2(-delta.y,delta.x)),Vector3(building[0],building[4],building[1]))
+  address=building[6]
+  h=building[5]
+  m.group="Wekslarska_0%d"%address
+  if address==3:cobbler()
+  else:mansion()
+
+func lattice(x,y,z,w,tall):
+ var pitch=.209
+ for k in range(-ceili(tall/pitch),ceili(w/pitch)):
+  var left=maxf(-pitch*k,.0)
+  var right=minf(tall,w-pitch*k)
+  if right<=left:continue
+  for s in S:
+   beam(Vector3(x+s*(left+pitch*k-w*.5),y+left,z),Vector3(x+s*(right+pitch*k-w*.5),y+right,z),.014,IRON,1,6)
+ for s in S:box(x+s*w*.5,y+tall*.5,z,.066,tall,.061,IRON)
+ for v in [y,y+tall]:box(x,v,z,w,.049,.067,IRON)
+
+func cobbler():
+ wall_field(Color("cbc9a1"),.187)
+ box(L*.317,1.455,.245,L*.634,4.046,.151,Color("ebe392"))
+ for y in [3.536,7.864]:step_band(L*.5,y,.279,L,ROCK)
+ for i in 5:
+  var x=L*[.102,.266,.506,.742,.907][i]
+  sash(x,5.427,1.171,2.079,IVORY,2,false,.283)
+  box(x,4.291,.432,1.384,.088,.276,SLATE)
+  if i in [0,1]:
+   sash(x,1.214,1.042,1.956,DARK_OAK,2,false,.389)
+   box(x,.241,.455,1.541,.562,.161,Color("a07752"))
+ door(L*.514,-.297,.349,1.285,2.641,WOOD)
+ display(L*.813,.335,3.037,1.986,.138)
+ signboard(L*.813,2.309,.611,2.931,"FOLIA  GRAFICZNA",.181,Color("7d3924"),IVORY)
+ plaque(L*.189,2.704,.438,"Szewstwo",.321,Color("291b13"))
+ for j in 2:
+  var left=L*(.102+j*.164)
+  box(left,.224,.527,1.37,.722,.116,ROCK)
+  box(left,.589,.532,1.446,.068,.246,Color("9b603e"))
+  for k in 7:
+   for row in 4:
+    var tile=Color("80533c").lightened((k*3+row*2)%7*.023)
+    box(left-.573+.191*k,-.05+row*.175,.593,.178,.163,.027,tile)
+  box(left,1.601,.527,1.109,.063,.071,WOOD)
+  for s in S:box(left+s*.584,1.395,.552,.046,1.838,.181,Color("94704d"))
+  box(left,2.284,.564,1.333,.063,.207,Color("916448"))
+  for i in 4:
+   var leather=[Color("944a2d"),Color("64483b"),DARK_OAK,Color("c5854b")][(i+j)%4]
+   var u=left-.354+i*.237
+   box(u,.711,.633,.186,.134,.173,leather)
+   box(u-.029,.669,.64,.231,.063,.188,Color("5f4631"))
+   box(u-.036,.645,.647,.235,.017,.19,IRON)
+  box(left,.853,.652,.852,.023,.163,WOOD)
+  box(left,.991,.613,.437,.193,.038,Color("bb9e7d"))
+  plaque(left,.99,.645,"SZEWC",.079,STOUT)
+  box(left,1.138,.719,1.119,1.063,.028,Color(.378,.44,.454,.31),3)
+ box(L*.723,.391,.59,.731,.529,.116,Color("984524"))
+ for j in 5:box(L*.723,.173+.098*j,.663,.67,.011,.036,WOOD)
+ box(L*.537,2.948,.383,1.414,.066,.213,ROCK)
+ signboard(L*.626,2.793,.381,.308,"3",.115,LIME,STOUT)
+ box(L*.723,.246,.568,.753,.387,.421,Color("904825"))
+ iron_lamp(.438,2.417,.785)
+
+func mansion():
+ wall_field(Color("e2d9be"),.178)
+ box(L*.5,h+.373,.083,L,.868,.237,IVORY)
+ for y in [3.375,9.709,10.217]:step_band(L*.5,y,.218,L,LIME)
+ for k in 4:
+  var x=L*[.126,.381,.621,.876][k]
+  sash(x,5.321,1.306,2.041,IVORY,2,false,.297)
+  fluted_trim(x,6.615,.287,1.811,0)
+  arc(x,6.425,.461,.873,.248,.062,IVORY)
+  arc(x,6.446,.451,.934,.319,.039,LIMESTONE)
+  box(x,6.622,.499,.203,.268,.127,ROCK)
+  dot(x,6.661,.573,.064,LIME)
+  for s in S:
+   arc(x+.576*s,6.378,.481,.174,.149,.032,ROCK)
+   arc(x+.561*s,6.397,.481,.118,.098,.017,IVORY)
+   box(x+.684*s,8.136,.302,.113,1.929,.184,LIME)
+  box(x,9.023,.34,1.605,.123,.209,LIME)
+  box(x,7.321,.347,1.637,.102,.235,LIME)
+  for s in S:
+   box(x+.739*s,5.398,.371,.176,2.27,.262,ROCK)
+   arc(x+.466*s,4.038,.386,.267,.116,.038,LIMESTONE,PI,TAU)
+  sash(x,8.165,1.244,1.674,LIME,2,false,.263)
+  if k==1:door(x,-.297,.289,1.133,2.941,STOUT)
+  else:sash(x,1.36,1.097,1.906,DARK_OAK,2,false,.261)
+  if k!=1:
+   for s in S:
+    box(x+s*.636,1.308,.371,.097,2.101,.262,ROCK)
+    box(x+s*.533,1.324,.406,.049,1.979,.063,WOOD)
+   box(x,.481,.452,1.382,.098,.337,SLATE)
+   box(x,2.38,.363,1.439,.088,.294,ROCK)
+   for j in 9:
+    var tone=Color("dfd7c3").darkened((j%3)*.035)
+    box(x-.436+j*.109,1.872,.368,.087,.134+.047*sin(j*.758),.036,tone)
+   if k==2:
+    box(x,1.138,.369,.513,.441,.024,Color("7d3924"))
+    plaque(x,1.143,.385,"BIURO",.092,LIME)
+  else:
+   box(x,.071,.649,1.577,.099,.694,ROCK)
+   box(x,.174,.521,1.441,.117,.442,LIMESTONE)
+   for s in S:
+    box(x+s*.704,1.256,.398,.157,2.731,.272,Color("d9c6aa"))
+    box(x+s*.628,1.201,.453,.06,2.588,.149,Color("6b492f"))
+    dot(x+s*.119,1.011,.586,.063,GILD,.108,2)
+    box(x+s*.119,1.008,.604,.044,.225,.043,GILD,2)
+   box(x,2.601,.415,1.603,.147,.242,ROCK)
+   iron_lamp(x+.984,2.679,.661)
+ signboard(.651,2.815,.329,.461,"5",.184,BLUE,LIME)
+ for k in 11:
+  if k in [3,4]:continue
+  box((k+.5)*L/11.,.115,.261,L/11.-.021,.611,.126,Color("8b7b68").darkened(.021*(k%5)))
+ for run in [[.123,.243],[.701,.597]]:box(L*run[0],.436,.278,L*run[1],.067,.201,LIMESTONE)
+ for k in 12:
+  box(.154,3.787+k*.469,.264,.307,.456,.117,ROCK)
+ box(L*.554,.944,.349,.748,.719,.154,Color("594538"))
+ box(L*.554,.948,.429,.612,.588,.048,SLATE)
+ dot(L*.554,1.017,.479,.054,IRON)
+ box(L*.44,1.689,.294,.329,.526,.128,ROCK)
+ for i in 12:
+  box(L*.44,1.477+.036*i,.369,.27,.012,.029,IRON)
+ beam(Vector3(L*.446,1.934,.27),Vector3(L*.446,3.319,.27),.018,IRON)
+ for i in 38:box(.161+.294*i,9.454,.217,.132,.179,.205,ROCK)
+
+# GML D7A8, the unmodelled wing beyond the short Rynek 13 cadastral
+# outline. Roof nodes retain the ridge break at 311.465, -89.818.
+func rear_house():
+ m.group="Wekslarska_02"
+ address=13
+ var ring=[
+  Vector3(305.653,15.731,-76.892),Vector3(321.805,15.70,-81.168),
+  Vector3(323.485,16.,-82.678),Vector3(324.365,15.71,-83.458),
+  Vector3(321.795,15.98,-92.518),Vector3(311.465,19.05,-89.818),
+  Vector3(304.135,19.08,-87.898),Vector3(302.989,18.846,-86.775)]
+ var level=5.839813
+ for i in ring.size():ring[i].y+=level
+ var faces=PackedVector3Array()
+ for i in ring.size():
+  var a=ring[i]
+  var b=ring[(i+1)%ring.size()]
+  var c=Vector3(a.x,4.633,a.z)
+  var e=Vector3(b.x,4.633,b.z)
+  var outward=Vector3(c.z-e.z,0.,e.x-c.x).normalized()
+  m.layer(1).quad(c,e,b,a,outward,Color("d4c7b9"))
+  faces.append_array(PackedVector3Array([c,e,b,c,b,a]))
+ for t in [[0,1,2],[0,2,5],[0,5,6],[0,6,7],[2,3,4],[2,4,5]]:
+  var a=ring[t[0]]
+  var b=ring[t[1]]
+  var c=ring[t[2]]
+  var n=(b-a).cross(c-a).normalized()
+  m.layer(1).quad(a,b,c,c.lerp(a,.001),n if n.y>.0 else -n,Color("8b5545"))
+ var shell=StaticBody3D.new()
+ var shape=ConcavePolygonShape3D.new()
+ shape.backface_collision=true
+ shape.set_faces(faces)
+ var area=CollisionShape3D.new()
+ area.shape=shape
+ shell.name="D7A8_Wekslarska_2"
+ d.add_child(shell)
+ shell.add_child(area)
+ for span in [[0,1,5],[1,3,1],[3,4,3],[4,6,4]]:
+  var start=ring[span[0]]
+  var end=ring[span[1]]
+  var dx=end.x-start.x
+  var dz=end.z-start.z
+  f=Transform3D(Basis(Vector3.UP,atan2(-dz,dx)),Vector3(start.x,level,start.z))
+  L=Vector2(dx,dz).length()
+  h=15.71
+  var axes=span[2]
+  var tint0=WALL[0] if span[0]==0 else Color("d3c8b7")
+  wall_field(tint0,.107)
+  box(L*.5,2.14,.186,L,6.001,.187,Color("d4b8ac"))
+  for y in [5.236,9.834,15.557]:step_band(L*.5,y,.198,L,LIME)
+  for j in axes:
+   var u=L*(j+.487)/axes
+   for y in [7.529,12.729]:
+    sash(u,y,1.29,2.061,DARK_OAK,2,false,.251)
+    step_band(u,y+1.273,.249,1.697,LIME)
+    if y>10:relief(u,y-1.541,.228,.192,LIME)
+   if (j==1 and span[0]==0) or axes==1:
+    door(u,-.361,.336,1.647,2.636,STOUT,true)
+    arc(u,2.283,.49,.932,.923,.111,ROCK)
+    if axes==1:signboard(.368,3.54,.353,.296,"2",.123,BLUE,IVORY)
+   else:
+    sash(u,1.491,1.177,1.878,DARK_OAK,2,false,.347)
+    grill(u,.546,.523,1.216,1.883)
+   if j%2==0:
+    box(u,14.67,.183,.761,.529,.172,ROCK)
+    box(u,14.67,.279,.619,.438,.073,SLATE)
+    box(u,14.67,.329,.046,.452,.089,LIME)
+  if axes>2:
+   iron_lamp(L*.587,3.073,.966)
+   for j in 8:
+    box(L*.5,.412+j*.45,.286,L,.018,.028,ROCK)
+  if axes==1:
+   signboard(L*.541,3.773,.423,1.847,"WEKSLARSKA",.164,BLUE,IVORY)
+  if span[0]==0:
+   for j in 27:
+    var u=L*(j+.31)/27.
+    beam(Vector3(u,15.773,.097),Vector3(u,18.842,-10.761),.022,Color("73453b"),1,6)
+
+func wekslarska_seven():
+ m.group="Wekslarska_07"
+ address=7
+ var delta=Vector2(329.97-339.03,76.91-74.34)
+ f=Transform3D(Basis(Vector3.UP,atan2(-delta.y,delta.x)),Vector3(339.03,5.502,-76.91))
+ L=delta.length()
+ h=7.49
+ wall_field(Color("e6dfc4"),.209)
+ box(L*.5,1.255,.258,L,4.417,.157,Color("d9b560"))
+ for y in [3.477,7.393]:step_band(L*.5,y,.252,L,LIME)
+ for k in 3:
+  var u=L*(.158+.339*k)
+  sash(u,5.263,1.243,2.033,IVORY,2,false,.296)
+  box(u,4.193,.415,1.597,.102,.271,ROCK)
+  if k==1:
+   door(u,-.319,.389,2.238,2.471,Color("784125"),true)
+   arc(u,2.127,.562,1.277,1.159,.123,LIMESTONE)
+   signboard(u+1.449,3.024,.514,.347,"7",.162,BLUE,LIME)
+  else:
+   glass_arch(u,.151,.363,1.404,2.511,DARK_OAK)
+   grill(u,.157,.586,1.502,2.034,true)
+   for i in range(-4,5):
+    box(u+.159*i,2.211,.597,.034,.717-.031*i*i,.028,IRON)
+   box(u,.307,.528,1.51,.376,.247,ROCK)
+ iron_lamp(L*.753,2.393,.863)
+ rainwater(.191)
+ for j in 17:
+  var z=-.327*j
+  m.box(pt(L*.5,7.551-.621*z,z),Vector3(L+.022,.093,.422),Color("904e3a").darkened((j%3)*.035),1,0.,f.basis*Basis(Vector3.RIGHT,.554))
+ for s in S:
+  var ix=L*.5+s*(L*.5-.061)
+  var a=Vector3(ix,7.433,.034)
+  var b=Vector3(ix,10.839,-5.274)
+  var c=Vector3(ix,7.419,-5.274)
+  m.layer(1).quad(f*a,f*b,f*c,f*c.lerp(a,.001),f.basis.x*s,Color("d1b785"))

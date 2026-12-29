@@ -1,0 +1,164 @@
+{
+  "commit": "6b9209f6f1a85d48b11d4485ee4e2175b61bf515",
+  "sha256": "8f5de34ad2851978deccfb69f579f908353c17b55f18130aa86646906baffc3b",
+  "view": {
+    "actual_size": [
+      960,
+      540
+    ],
+    "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "draw_calls": 3318.0,
+    "driver": "opengl3",
+    "fov": 73.0,
+    "id": "01-reference",
+    "mean_ms": 24377.9316666667,
+    "msaa": 1,
+    "position": [
+      18.15458,
+      2.61375,
+      -23.43695
+    ],
+    "quality": 2,
+    "renderer": "gl_compatibility",
+    "rotation_rad": [
+      0.22961001098156,
+      -2.53982210159302,
+      0.0
+    ],
+    "scaling_3d": 1.0,
+    "settings": {
+      "christmas": 0,
+      "interiors": 1,
+      "people": 0,
+      "people_pct": 46,
+      "quality": 2,
+      "season": 2,
+      "time": 2,
+      "traffic": 0,
+      "traffic_pct": 30,
+      "weather": 2,
+      "window_pct": 65
+    },
+    "snowfall": false,
+    "ssao": false,
+    "ssil": false,
+    "ssr": false,
+    "static_bytes": 134987946.0,
+    "sun_angle": 0.0,
+    "taa": false,
+    "version": "6.5.3-WIP64j-Photo01",
+    "video_bytes": 878174329.0,
+    "window": "(1280.0, 720.0)"
+  },
+  "measure": "Median of 0.2126*R+0.7152*G+0.0722*B in 8-bit RGB. Rectangles start at upper left, right and bottom exclusive. Last sample is paving.",
+  "observations": {
+    "variant2": {
+      "width": 1672,
+      "height": 941,
+      "rectangles": [
+        [
+          214,
+          550,
+          316,
+          611
+        ],
+        [
+          339,
+          550,
+          445,
+          614
+        ],
+        [
+          477,
+          553,
+          574,
+          611
+        ],
+        [
+          863,
+          750,
+          1291,
+          770
+        ]
+      ],
+      "median_y": [
+        56.21,
+        59.56,
+        64.33,
+        85.44
+      ]
+    },
+    "ai": {
+      "width": 960,
+      "height": 540,
+      "rectangles": [
+        [
+          131,
+          312,
+          177,
+          351
+        ],
+        [
+          187,
+          315,
+          226,
+          349
+        ],
+        [
+          250,
+          314,
+          294,
+          349
+        ],
+        [
+          493,
+          450,
+          746,
+          460
+        ]
+      ],
+      "median_y": [
+        93.13,
+        115.62,
+        101.55,
+        74.4
+      ]
+    },
+    "aj-check": {
+      "width": 960,
+      "height": 540,
+      "rectangles": [
+        [
+          131,
+          312,
+          177,
+          351
+        ],
+        [
+          187,
+          315,
+          226,
+          349
+        ],
+        [
+          250,
+          314,
+          294,
+          349
+        ],
+        [
+          493,
+          450,
+          746,
+          460
+        ]
+      ],
+      "median_y": [
+        46.11,
+        62.64,
+        53.58,
+        74.4
+      ]
+    }
+  }
+}

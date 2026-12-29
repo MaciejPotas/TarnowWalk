@@ -1,0 +1,45 @@
+shader_type spatial;
+render_mode cull_disabled;
+uniform bool curved=false;
+varying vec3 wp;
+varying vec3 wn;
+uniform sampler2D powder:filter_linear_mipmap_anisotropic, repeat_enable;
+float random2(vec2 cell){return fract(sin(dot(mod(cell,vec2(281.,173.)),vec2(54.63,27.17)))*169.41);}
+void vertex(){
+ wp=(MODEL_MATRIX*vec4(VERTEX,1.)).xyz;
+ wn=normalize(MODEL_NORMAL_MATRIX*NORMAL);
+}
+void fragment(){
+ vec3 n=normalize(wn);
+ vec2 tangent=length(n.xz)>.05?normalize(vec2(n.z,-n.x)):vec2(1.,0.);
+ vec2 uv=vec2(dot(tangent,wp.xz),abs(n.y)>.9?wp.z:wp.y);
+ if(curved){
+  vec2 rel=wp.xz-vec2(207.932,-213.65);
+  uv.x=atan(rel.x,rel.y)*4.081;
+ }
+ vec4 patina=texture(powder,uv/3.91);
+ vec4 pores=texture(powder,uv/.79);
+ vec2 size=curved?vec2(.246,.081):vec2(.285,.091);
+ vec2 px=fwidth(uv);
+ vec2 grid=(uv+(pores.xy-.5)*.004)/size;
+ grid.x+=mod(floor(grid.y),2.)*.5;
+ vec2 cell=floor(grid);
+ vec2 edge=(.5-abs(fract(grid)-.5))*size;
+ vec2 brick=smoothstep(.003-px*.5,.007+px*.5,edge);
+ float body=mix(brick.x*brick.y,.859,smoothstep(.015,.083,max(px.x,px.y)));
+ vec3 kiln=mix(vec3(.215,.054,.023),vec3(.454,.127,.063),random2(cell));
+ kiln=mix(kiln,vec3(.329,.094,.046),smoothstep(.035,.11,max(px.x,px.y)));
+ vec3 mortar=vec3(.31,.252,.208);
+ ALBEDO=mix(mortar,kiln,body)*(.72+.24*pores.a+.33*patina.a);
+ if(curved){
+  float weather=smoothstep(.31,.67,texture(powder,uv/2.1).b);
+  vec3 frost=texture(powder,uv/1.49).rgb;
+  float bloom=smoothstep(.35,.68,.39*pores.a+.18*frost.x+.43*patina.b);
+  ALBEDO=mix(ALBEDO,vec3(.34,.268,.219),(.14+.24*weather+.39*bloom)*body);
+  ALBEDO*=.81+.38*texture(powder,uv/.298).a;
+ }
+ ROUGHNESS=.72+.21*pores.b;
+ vec2 recess=(1.-brick)*sign(.5-fract(grid))*(1.-smoothstep(.007,.045,px));
+ vec2 grad=.25*recess+.32*(pores.xy-.5);
+ NORMAL=normalize(NORMAL-mat3(VIEW_MATRIX)*vec3(tangent.x*grad.x,grad.y,tangent.y*grad.x));
+}
