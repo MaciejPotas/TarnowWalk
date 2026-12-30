@@ -4,7 +4,9 @@ extends CanvasLayer
 # Camera transforms from the complete C119 survey. QA only.
 const LW_FRONT=[["twL02-shop",445.58,4.14,-139.34,439.03,4.07,-141.27,54.],["twL02-front", 438.0, 4.34600019454956, -124.0, 435.08957246255875, 7.2436759285277965, -135.64170999249268, 59.0], ["twL02-left", 416.0, 4.4850001335144, -127.0, 425.11107958406603, 7.141463874827071, -134.8094960665087, 59.0], ["twL02-detail", 432.0, 4.37300062179565, -133.0, 430.02721235206917, 5.280482940310627, -144.83672711927463, 43.0]]
 const SHOP47=[["E093-front", 416.326995849609, 4.05619192123413, -160.440002441406, 404.9430253539383, 8.093473637318965, -164.2354228072812, 59.0], ["E093-right", 412.898010253906, 4.02925157546997, -151.434005737305, 405.2691230826147, 7.711779011712142, -160.69683902565188, 59.0], ["E093-detail", 410.196990966797, 3.92513227462769, -162.483993530273, 398.81292546032677, 4.5187250868162065, -166.27912890920155, 43.0]]
+const RYBNA29=[["DBAB-front", 282.265014648438, 5.96554517745972, -246.309005737305, 273.86762864981296, 9.910366743229865, -237.7367301706835, 59.0], ["DBAB-left", 275.5, 6.17000007629395, -243.600006103516, 268.52514928068814, 11.153848815454662, -233.83519901667017, 78.0], ["DBAB-walowa", 270.100006103516, 6.80000019073486, -244.699996948242, 267.18956848142665, 8.670989629468426, -233.05828947691603, 67.0], ["DBAB-return", 284.21, 6.63, -222.72, 273.48, 11.0, -224.05, 68.0], ["DBAB-oriel", 276.35, 12.88, -240.73, 268.54, 13.4, -233.79, 66.0]]
 const SCOPES={
+ "dbab":[["DBAB"],[270,-228],["DBAB-front", "DBAB-left", "DBAB-walowa", "DBAB-return", "DBAB-oriel"]],
  "shop47":[["E093"],[399,-164],["E093-front", "E093-right", "E093-detail"]],
  "lwshop":[["twL02"],[434,-140],["twL02-front","twL02-shop"]],
  "lwfront":[["twL02"],[434,-140],["twL02-front", "twL02-left", "twL02-detail"]],
@@ -43,6 +45,10 @@ func start():
  var targets=SCOPES[group_name][0]
  var ids=SCOPES[group_name][2]
  for id in ids:
+  if group_name=="dbab":
+   for pose in RYBNA29:
+    if pose[0]==id:views.append(pose)
+   continue
   if group_name=="shop47":
    for pose in SHOP47:
     if pose[0]==id:views.append(pose)
@@ -110,6 +116,16 @@ func start():
    push_error("Invalid door count "+key+" "+str(scene.entrance_points.get(key,[]).size()-initial[key]))
    get_tree().quit(2)
    return
+ if "DBAB" in targets:
+  if not await check_rybna():
+   push_error("DBAB door or slope mismatch")
+   get_tree().quit(2)
+   return
+  for name in ["RybnaCurve","RybnaCartouche","WalowaDisplay","DBAB_Oriel"]:
+   if not scene.has_node(name):
+    push_error("Missing component "+name)
+    get_tree().quit(2)
+    return
  if "E093" in targets and (not scene.has_node("E093_Finish") or not scene.has_node("E093_Hedge")):
   push_error("Missing E093 finish or hedge")
   get_tree().quit(2)
@@ -169,6 +185,35 @@ func check_lwfront():
    samples.append([(foot-a).dot(along),(foot-a).dot(normal),stride,rise,miss])
  print("TW_LW_APPROACH ",JSON.stringify(samples))
  return samples.size()==9 and samples.all(func(v):return absf(v[3])<.2 and v[4]<.01)
+
+func check_rybna():
+ await get_tree().physics_frame
+ await get_tree().physics_frame
+ var space=scene.get_world_3d().direct_space_state
+ var samples=[]
+ var ring=[]
+ for row in JSON.parse_string(FileAccess.get_file_as_string("res://v660/blocks.json")):
+  if row[0]=="DBAB":ring=row[1]
+ for spec in [[1,2.308],[1,8.314],[7,1.973],[7,5.083],[7,8.243]]:
+  var a=ring[spec[0]-1]
+  var b=ring[spec[0]]
+  var along=Vector3(b[0]-a[0],0.,b[1]-a[1]).normalized()
+  var n=along.cross(Vector3.UP)
+  var origin=Vector3(a[0],0.,a[1])+along*spec[1]
+  var found=0
+  for item in scene.entrance_points["DBAB"]:
+   var foot=item[0]-Vector3.UP*item[3]*.5
+   if item[1].dot(n)<.999 or (foot*Vector3(1.,0.,1.)).distance_to(origin)>.002:continue
+   found+=1
+   for stride in [.46,.85,1.22]:
+    var p=foot+n*stride
+    var back=space.intersect_ray(PhysicsRayQueryParameters3D.create(p+Vector3.UP*1.1,foot-n*.24+Vector3.UP*1.1,1))
+    var ground=space.intersect_ray(PhysicsRayQueryParameters3D.create(p+Vector3.UP*.61,p-Vector3.UP*1.5,1))
+    if back.is_empty() or ground.is_empty():return false
+    samples.append([spec[0],spec[1],stride,foot.y-ground.position.y,back.position.distance_to(foot+Vector3.UP*1.1)])
+  if found!=1:return false
+ print("TW_29_APPROACH ",JSON.stringify(samples))
+ return samples.size()==15 and samples.all(func(v):return absf(v[3])<.18 and v[4]<.002)
 
 func check_steps47():
  await get_tree().physics_frame

@@ -27,6 +27,7 @@ Test współbieżności bez okien i budowania miasta uruchom z katalogu gry pole
 
 ## Minimalne sceny
 
+- dbab generuje wyłącznie Wałową 29, pięć ujęć od Wałowej i Rybnej, 15 próbek dojścia do pięciu wejść. Kontroluj styk zakrzywionego narożnika i gzymsów, profil wykusza, jego boczne okna i oprawy obu witryn. Przy odbiorze wydania dodaj `python -B qa/rybna29.py LOG_INSPECT` i `python -B qa/test_walowa27.py LOG_INSPECT`. Bez pełnej sceny nie oceniaj sąsiedztwa ani dachu.
 - shop47 buduje E093, sprawdza trzy kadry od Wałowej oraz sześć pomiarów stopni, drzwi i chodnika. Samego szczytu dotyczy e093. W pełnym logu C120 sprawdź qa/test_walowa117.py z aktualnym testem dwóch wejść od ulicy.
 - lwshop obejmuje tylko front i skos od prawej przy sklepie Lwowska 2. Używa tych samych dziewięciu pomiarów co lwfront. Stosuj po zmianie prawej witryny, gdy nie zmienia się brama ani narożnik.
 - lwfront generuje tylko twL02 i trzy ujęcia parteru od Lwowskiej z pozycjami kamer C119. Kontroluje dziewięć pomiarów dojścia, położenie trzech wejść i odstęp listwy od rury. Dla pełnego wydania uruchom dodatkowo `python -B qa/lw_front.py LOG_INSPECT`. Do odczytu próby lokalnej dopisz --local. Test walowa119 z logiem bazowym nadal wymaga C118 jako źródła 38 zachowanych okien.

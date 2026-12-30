@@ -69,6 +69,10 @@ func band(y,z,h,depth,tone,over=.0):
   var m=arc_normals[j]
   var a=arc_points[j-1]+n*(z+depth*.5)+Vector3.UP*(y-h*.5)
   var b=arc_points[j]+m*(z+depth*.5)+Vector3.UP*(y-h*.5)
+  # The Wałowa cornice is 5 cm higher than the Rybna end.
+  if y>=eave-.8:
+   a.y+=.005*(j-1)
+   b.y+=.005*j
   var c=a-n*depth
   var e=b-m*depth
   surface.quad(a,b,b+rise,a+rise,n+m,tone,[n,m,m,n])
@@ -93,12 +97,12 @@ func label(x,y,z,value,size,col):
  d.add_child(sign)
 
 func wall(salmon,curve):
- var over=.075 if curve else .012
+ var over=0. if salmon else .012
  band((sill+eave)*.5,-.008,eave-sill,.144,CORAL if salmon else Color("e1d6be"),over)
  var shoulder=9.18 if salmon else 9.38
  var bottom=5.28 if salmon else 6.01
  band((sill+shoulder)*.5,.075,shoulder-sill,.07,SAND if salmon else Color("c9b99b"),over)
- band((bottom+sill)*.5,.122,bottom-sill,.094,ASH,over)
+ band((bottom+sill)*.5,.122,bottom-sill,.094,Color("d9d3c4") if salmon else ASH,over)
  if salmon:
   for j in 4:band(5.586+.962*j,.119,.468,.062,LIGHT,over)
  else:
@@ -180,12 +184,10 @@ func shop(x,w,kind,door):
    box(x+s*(w*.5-.041),mid,.354,.089,h,.372,frame_color)
    box(x+s*(w*.5-.056),mid,.544,.017,h,.019,BRASS if kind in [1,2] else ASH)
   if kind!=2:box(x,mid,.54,.045,h,.051,frame_color)
-  box(x,top-.37,.535,w,.067,.042,frame_color)
+  if parcel!="DBAB" or x>7.:box(x,top-.37,.535,w,.067,.042,frame_color)
   box(x,top-.037,.351,w,.074,.401,frame_color)
   box(x,base-.053,.361,w+.16,.121,.407,ASH)
   box(x,base+.037,.519,w,.076,.059,frame_color)
-  if kind==2:
-   for j in 5:box(x+(j-2)*w*.17,top-.181,.541,.026,.316,.035,BRASS)
 
 func threshold(x,w,h,base):
  var pt=f*Vector3(x,base+h*.5,0.)
@@ -222,13 +224,137 @@ func pipe(x):
  box(x,(eave+a)*.5,.285,.128,eave-a,.157,IRON)
  for j in 5:box(x,a+.83+j*2.35,.298,.164,.071,.174,ASH)
 
+# Two middle axes on the Wałowa side. The two-storey projection and
+# side lights are visible from opposite directions. Width is estimated.
+const BAY_CENTER=6.676
+const BAY_WIDTH=6.051
+const BAY_OUT=1.22
+
+func oriel():
+ var left=BAY_CENTER-BAY_WIDTH*.5
+ var right=BAY_CENTER+BAY_WIDTH*.5
+ var red=Color("c56053")
+ var old=f
+ var angle=yaw
+ # A tapered corbel with a rounded transition under the fascia.
+ var shell=preload("res://v660/models.gd").new()
+ var layer=shell.layer(1)
+ var previous=Vector3.ZERO
+ var profile=[.142,.498,.625,.682,.698,.709,.743,.855,.936,1.016,1.075,1.114,1.145,1.174,1.19,1.202,BAY_OUT]
+ for j in profile.size():
+  var t=j/16.
+  var level=8.416+t*.928
+  var projection=profile[j]
+  var half=BAY_WIDTH*.5-.186*(1.-t)
+  var p=Vector3(half,level,projection)
+  if j>0:
+   var a=Vector3(-previous.x,previous.y,previous.z)
+   var b=Vector3(-p.x,p.y,p.z)
+   var n=Vector3(0.,previous.z-p.z,p.y-previous.y).normalized()
+   layer.quad(a,previous,p,b,n,Color("e27b67"))
+   if j>=7:
+    for k in range(-9,10):
+     var rib=Vector3(k*.296,0.,0.)
+     shell.tube(rib+previous*Vector3(0.,1.,1.),rib+p*Vector3(0.,1.,1.),.014,Color("c56958"),1,6,false)
+   for side in SIDES:
+    var start=Vector3(side*previous.x,previous.y,previous.z)
+    var end=Vector3(side*p.x,p.y,p.z)
+    var inner0=Vector3(start.x,start.y,.045)
+    var inner1=Vector3(end.x,end.y,.045)
+    if side>0:layer.quad(start,inner0,inner1,end,Vector3.RIGHT,red)
+    else:layer.quad(inner0,start,end,inner1,Vector3.LEFT,red)
+  previous=p
+ ornament(shell,"DBAB_Oriel",Vector3(BAY_CENTER,0.,0.),0.)
+ box(BAY_CENTER,8.436,.154,BAY_WIDTH-.356,.058,.194,red)
+ box(BAY_CENTER,13.644,.627,BAY_WIDTH,8.613,1.187,red)
+ box(BAY_CENTER,9.428,.677,BAY_WIDTH+.094,.201,1.311,LIME)
+ box(BAY_CENTER,17.963,.641,BAY_WIDTH+.216,.177,1.36,LIGHT)
+ box(BAY_CENTER,18.483,.633,BAY_WIDTH+.037,.939,1.242,LIME)
+ box(BAY_CENTER,19.035,.681,BAY_WIDTH+.324,.184,1.489,ASH)
+ box(BAY_CENTER,19.161,.635,BAY_WIDTH+.18,.115,1.385,IRON)
+ for x in [4.963,8.389]:
+  box(x,18.48,1.264,.447,.441,.081,SAND)
+  box(x,18.48,1.316,.371,.36,.065,IRON)
+ for side in SIDES:
+  yaw=angle+side*PI*.5
+  f=old*Transform3D(Basis(Vector3.UP,side*PI*.5),Vector3(right if side>0 else left,0.,.65))
+  for level in [11.587,15.711]:
+   box(0.,level,.053,.477,2.074,.146,OAK)
+   d.box(f*Vector3(0.,level,.139),Vector3(.357,1.896,.045),d.panes[0],yaw)
+   box(0.,level+.417,.189,.449,.079,.063,OAK)
+   box(0.,level-1.071,.099,.587,.089,.235,ASH)
+  box(0.,18.502,.076,.326,.316,.073,IRON)
+ f=old
+ yaw=angle
+ if d.measuring or "--spot660" in OS.get_cmdline_user_args():
+  print("TW_29_BAY ",JSON.stringify([left,right,BAY_OUT,4,19.2185]))
+
+func cafe_sign():
+ var original=f
+ var angle=yaw
+ box(3.355,7.833,.692,.193,.342,1.087,LIGHT)
+ box(3.355,7.833,.699,.201,.287,1.004,Color("f7f0e2"))
+ for side in SIDES:
+  f=original*Transform3D(Basis(Vector3.UP,side*PI*.5),Vector3(3.355+side*.109,7.833,.702))
+  label(0.,0.,.002,"GRANDA",.138,IRON)
+ f=original
+ yaw=angle
+
+func rybna_head():
+ # Short set-back crown above the arch, independent of the attic wall.
+ var x=1.973
+ box(x,9.018,.171,3.456,.52,.161,CORAL)
+ for i in 3:
+  box(x,9.18+i*.231,.312,3.627-i*.416,.27,.25,CORAL)
+  box(x,9.283+i*.231,.447,3.713-i*.416,.069,.154,LIME)
+ for i in [-1,0,1]:
+  box(x+i*.725,9.184,.473,.492,.354,.083,LIME)
+  box(x+i*.725,9.184,.531,.346,.221,.067,SAND)
+ box(x,8.927,.512,.363,.412,.233,LIGHT)
+
+func curved_transom(x,w):
+ # Solid timber spandrels above a gently rounded fanlight.
+ var redwood=Color("4a2824")
+ var head=8.148
+ for side in SIDES:
+  for i in 12:
+   var dx=(i+.5)*.032
+   var h=.384-sqrt(maxf(0.,.384*.384-dx*dx))
+   box(x+side*(w*.5-.42+dx),head-h*.5,.563,.0321,h+.021,.055,redwood)
+  var thick=.471 if x<3. else .177
+  var bottom=grade(x)
+  var top=8.15
+  box(x+side*(w+thick)*.5,(top+bottom)*.5,.341,thick,top-bottom,.486,Color("d8cfb9"))
+  box(x+side*(w*.5-.057),6.61,.564,.118,3.09,.076,redwood)
+ if x<3.:
+  for i in 18:
+   var dy=(i+.5)*.043
+   var inset=.57-sqrt(maxf(0.,.57*.57-pow(maxf(0.,dy-.204),2.)))
+   box(x,8.15+dy,.341,w+.942-inset*2.,.043,.486,Color("d8cfb9"))
+ else:
+  box(x,8.252,.341,w+.354,.204,.486,Color("d8cfb9"))
+  box(x,7.764,.535,w-.144,.733,.033,Color("25433b"))
+ box(x,7.342,.565,w,.089,.092,redwood)
+ box(x,6.212,.559,.062,2.266,.075,redwood)
+ if x>3.:
+  for side in SIDES:box(x+side*.56,6.197,.567,.076,2.27,.064,redwood)
+
 func red(index):
  if index==7:
-  # Rybna. The carriage gate is at the southern end.
   gate(1.973,2.387)
-  for x in [5.083,8.243]:upper(x,6.912,1.321,2.256,false,false,false)
+  rybna_head()
+  for x in [5.083,8.243]:
+   shop(x,1.539,2,true)
+   for side in SIDES:box(x+side*.851,6.58,.204,.128,3.286,.202,LIME)
+   box(x,8.231,.194,1.946,.176,.261,LIGHT)
+   box(x,grade(x)-.042,.413,1.714,.123,.726,Color("b8ad95"))
   box(11.562,11.762,.155,1.457,13.254,.202,SAND)
   fluting(11.562,7.198,1.457,3.948)
+  for j in 34:
+   var center=.211+.428*j
+   if center<3.355 or absf(center-5.083)<1.12 or absf(center-8.243)<1.12:continue
+   var h=5.28-grade(center)
+   if h>.045:box(center,5.28-h*.5,.169,.422,h,.061,Color("c8beaa"))
   for j in 2:
    var px=12.719+j*.805
    box(px,6.531,.166,.436,.282,.066,ASH)
@@ -237,29 +363,43 @@ func red(index):
   pipe(3.616)
   d.wall_lamp(f*Vector3(10.,8.675,0.),f.basis.x,f.basis.z,yaw)
  else:
-  # Wałowa. OSM shop positions are used to order the two premises.
-  for row in [[2.122,2.407,2,false],[4.379,1.321,2,true],[6.282,1.667,2,false],[8.314,1.333,3,true],[11.051,3.232,3,false]]:
+  # First two shop openings from the June 2026 corner view. The
+  # remaining shop layout is inferred near the party wall with No. 27.
+  for row in [[1.841,2.006,2,false],[5.16,1.978,3,false],[8.314,1.333,3,true],[11.051,3.232,3,false]]:
    shop(row[0],row[1],row[2],row[3])
-  box(4.034,8.597,.286,6.277,.721,.275,Color("592e31"))
-  for s in SIDES:
-   box(4.034,8.597+s*.291,.434,6.162,.026,.035,BRASS)
-   box(4.034+s*3.072,8.597,.434,.026,.59,.035,BRASS)
-  label(4.034,8.592,.443,"G R A N D A",.357,LIME)
-  box(10.211,8.594,.283,5.342,.725,.242,Color("384657"))
-  label(10.211,8.59,.424,"GRY I KARTY",.315,LIGHT)
+  for xw in [[1.841,2.006],[5.16,1.978]]:
+   curved_transom(xw[0],xw[1])
+  cafe_sign()
+  var entrance=2.308
+  var base=grade(entrance)+.021
+  var height=7.342-base
+  box(entrance,base+height*.5,.571,.939,height,.063,OAK)
+  d.box(f*Vector3(entrance,base+height*.5+.076,.619),Vector3(.833,height-.267,.027),d.panes[0],yaw)
+  box(entrance-.331,base+1.068,.703,.039,.368,.134,BRASS)
+  threshold(entrance,.942,height,base)
+  label(5.16,7.773,.619,"G i K",.227,LIME)
   pipe(13.208)
-  d.wall_lamp(f*Vector3(7.352,8.52,0.),f.basis.x,f.basis.z,yaw)
+  oriel()
  var rhythm=[1.994,5.083,8.243,11.562] if index==7 else [1.681,4.963,8.389,11.753]
+ var saved=f
  for j in rhythm.size():
+  f=saved
+  if index==1 and j in [1,2]:f.origin+=f.basis.z*BAY_OUT
   var x=rhythm[j]
   upper(x,11.587,1.446,2.605,false,true,j==1)
   upper(x,15.711,1.438,2.355,false,true,j==3)
   if j==3 and index==7:
-   # The two framed openings above the fluted pier are blind.
    fluting(x,11.587,1.45,2.608)
    fluting(x,15.711,1.441,2.358)
+   for level in [11.587,15.711]:
+    for side in SIDES:box(x+side*.776,level,.302,.109,2.604,.107,LIME)
+   box(x,13.275,.317,1.716,.226,.166,LIGHT)
    continue
-  box(x,10.031,.126,1.594,.238,.136,SAND)
+  box(x,9.923,.134,1.594,.497,.151,LIME)
+  box(x,9.919,.218,1.466,.348,.061,SAND)
+  if index==7:
+   for k in range(-2,3):box(x+k*.265,9.919,.265,.042,.349,.044,LIME)
+ f=saved
 
 func fluting(x,y,w,h):
  box(x,y,.271,w,h,.071,SAND)
@@ -324,7 +464,11 @@ func corner(u,v):
   var b=control.lerp(v,t)
   var pt=a.lerp(b,t)
   arc_points.append(Vector3(pt.x,0.,pt.y))
-  arc_normals.append(Vector3(a.y-b.y,0.,b.x-a.x).normalized())
+  # Normals of the measured Rybna and Wałowa walls. Using the
+  # Bezier derivative here used to leave a 17 cm gap at the eaves.
+  var n=Vector3(14.35,0.,2.48).normalized()
+  var m=Vector3(1.82,0.,-13.39).normalized()
+  arc_normals.append(n.slerp(m,t))
  wall(true,true)
  var node=MeshInstance3D.new()
  node.name="RybnaCurve"
@@ -356,6 +500,20 @@ func cartouche(x):
   var dir=Vector3(cos(j*TAU/18.),sin(j*TAU/18.),0.)
   m.tube(dir*.604+out*.144,dir*.604+out*.26,.059,LIGHT,1,8)
  for s in SIDES:
+  # Paired supporters around the blank centre.
+  var head=Vector3(s*.667,.291,.326)
+  var chest=Vector3(s*.791,.012,.311)
+  m.tube(head,chest,.119,LIME,1,12)
+  m.ring(head,out,.115,.051,LIGHT,1,12)
+  m.box(head,Vector3(.201,.217,.193),LIME,1,.084)
+  m.box(head+Vector3(-s*.072,-.042,.079),Vector3(.143,.103,.096),LIGHT,1,.037)
+  for sign_x in SIDES:
+   var ear=head+Vector3(sign_x*.096,.121,.023)
+   m.tube(ear,ear+out*.071,.043,LIGHT,1,8)
+   var paw=Vector3(s*.477,.175+sign_x*.158,.319)
+   m.tube(chest,paw,.044,LIME,1,8)
+   m.tube(paw,paw+out*.063,.054,LIGHT,1,8)
+  m.tube(chest,Vector3(s*.728,-.398,.292),.097,LIME,1,12)
   # Raised scrolls, with the bottom folds turned away from the ribbons.
   for row in 2:
    var pivot=Vector3(s*.667,.366-row*.762,.236)
@@ -381,9 +539,9 @@ func cartouche(x):
 func sculpture(x,ground):
  # Simplified street sculpture. Back of coat meets the curved wall.
  var m=preload("res://v660/models.gd").new()
- var bronze=Color("65675c")
- var edge=Color("93876e")
- var shadow=Color("404842")
+ var bronze=Color("43534e")
+ var edge=Color("83705c")
+ var shadow=Color("2b3333")
  for s in SIDES:
   var shoe=Vector3(s*.102,.079,.065+s*.083)
   var knee=Vector3(s*.078,.486,.137+s*.091)
@@ -413,6 +571,13 @@ func sculpture(x,ground):
   m.box(paper+fold*Vector3(0,.249-j*.038,.02),Vector3(length,.011,.007),bronze,2,0.,fold)
  m.box(Vector3(.008,1.637,.044),Vector3(.225,.285,.248),bronze,2,.109)
  m.box(Vector3(.014,1.622,.168),Vector3(.043,.079,.051),bronze,2,.018)
+ for side in SIDES:
+  m.ring(Vector3(.006+side*.057,1.656,.161),Vector3.BACK,.05,.009,shadow,2,12)
+  m.tube(Vector3(side*.112,1.664,.161),Vector3(side*.112,1.664,.017),.008,shadow,2,6)
+ m.tube(Vector3(-.017,1.659,.166),Vector3(.028,1.659,.166),.007,shadow,2,6)
+ m.tube(Vector3(-.063,1.314,.35),Vector3(-.055,1.284,.486),.016,edge,2,9)
+ m.tube(Vector3(-.055,1.273,.478),Vector3(-.055,1.335,.484),.029,bronze,2,10)
+ m.ring(Vector3(-.055,1.335,.484),Vector3.UP,.026,.008,edge,2,10)
  m.box(Vector3(.004,1.758,.044),Vector3(.315,.097,.308),shadow,2,.047,Basis(Vector3.BACK,.078))
  m.box(Vector3(.005,1.787,.038),Vector3(.259,.093,.26),bronze,2,.045)
  ornament(m,"RybnaBronze",Vector3(x,ground,.591),.176)

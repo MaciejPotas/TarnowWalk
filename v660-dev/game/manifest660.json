@@ -35,7 +35,7 @@
     "licenses/Walowa.txt": "403e2909bca3e755c6a5e6630063dd06deb0dbb91800e8d78de5481b9c232a92"
   },
   "files_revision": "W660C120",
-  "revision": "W660C120",
+  "revision": "W660C121",
   "source": {
     "citylife/atmosphere.gd": "c352041034a5b16c8392121107129536de9c6143bd4d37f54d53c07c2261659d",
     "citylife/coach.gdshader": "33bf91aa6eebc50d7b23fe6368daed842e2f8307645ceea2602b94151636df1e",
@@ -299,11 +299,11 @@
     "v660/walowa.gd": "f85e9ff175a0ef15e90991e554f6e779828b4a4fe5a6392097c8c94ac9227394",
     "v660/walowa21.gd": "3e8300c6537e2b425f30d42673725c02741fd124dc967842f7bc263cd1516448",
     "v660/walowa4.gd": "b7fca6d34a2082a3bb6b9f8375b086a5ec8c7498eb85ad924b4b67fbd13bb1f1",
-    "v660/walowa_27.gd": "0335aecad32a23567697ffddde60fd2e6b26cd8a5a1dd111a0779b23ffb42702",
+    "v660/walowa_27.gd": "a0629f849e1a498bb11ab9e7b69aeca41d5347f3579ec78b16939a32a8c6e40a",
     "v660/walowa_39.gd": "8776fba698ca17742e25a8889c35f3e7ea1af9a19fabe069db3e9e6cbff17303",
     "v660/walowa_47.gd": "e294f5aa0d17a3608238bebe5537c5cbf17196b5f81a86892ddeaa7de9c9ccef",
     "v660/walowa_east.gd": "99b1305597ffe1f60b504f52108fa17786862595fdff8cd039e8b5b4dc49766e",
-    "v660/walowa_shops.gd": "ee04588d3eff27180d2586266073321fe5b8622f3d8e7b367fd5b4524c882dd4",
+    "v660/walowa_shops.gd": "5c8166f0a05436575fbe5015c266aa77ee7dc8aff22fb7f0453ee16c678c91ef",
     "v660/walowa_south.gd": "52db2f5c9e1c4f150ecd62f3fe2ab1d11c055aa11442900b3b0ccca4a59c199b",
     "v660/wardrobe.gd": "be5f96e8790c2fea4bf70331e4b92d6a4da475209db47e2fede6ebd2a748d0e7",
     "v660/watok.gd": "d380a6d5db265541b35fbb0697ca1ad6f7cb093e1e9d9197fa9d189eb911d53e",
@@ -317,5 +317,5 @@
     "v660/zakatna.gd": "27d9105a1aab49a5fa627604598d297ae7ca1ca33d664ea5aeeb04a035c7e965",
     "v660/zydowska.gd": "6d8f1c8260f6dcfdfeb8ec7495b2c9550a15702dda847cf752ee783429102231"
   },
-  "status": "Development build with guarded QA and revised Lwowska 2 and Walowa 47. See checkpoint120.md for acceptance limits."
+  "status": "Development sources for local validation of Walowa 29. Packaged files refer to W660C120 pending integration."
 }
