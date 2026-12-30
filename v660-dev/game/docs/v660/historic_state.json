@@ -1,6 +1,6 @@
 {
-  "published": "fa1093708ab9818adb384a34691ca9150bc651b0",
-  "last_build": "W660C115",
+  "published": "07d42e9bef1cc2bd542dc9c3cc183ffba4c55555",
+  "last_build": "W660C116",
   "active": "DB74",
   "blocked": {
     "D7D1": "Wstrzymano na życzenie użytkownika. Do oceny używać stanu W660C111. Wersja eksperymentalna zachodu nie weszła do gry."
@@ -2818,6 +2818,70 @@
       },
       "blockers": [],
       "evidence": "review115.json"
+    },
+    {
+      "ids": [
+        "DB74"
+      ],
+      "revision": "W660C116",
+      "action": "research",
+      "note": "Dwa balkony nad sobą na wschodnim krańcu i ściana boczna od placu. Brak zdjęcia na wprost całego parteru.",
+      "refs": [
+        "https://commons.wikimedia.org/wiki/File:Uk%C5%82ad_urbanistyczny_miasta_Tarnowa_-_ul._Wa%C5%82owa_-_15.JPG",
+        "https://tarnow.ikc.pl/tarnow-runela-wierzba-przy-pomniku-gen-jozefa-bema-zdjecia/",
+        "https://www.trasadlabobasa.pl/tab/miejsce/plac_wegierski/367"
+      ]
+    },
+    {
+      "ids": [
+        "DB74"
+      ],
+      "revision": "W660C116",
+      "action": "baseline",
+      "note": "Geometria W660C115, w tym widoki od Fortecznej i z placu Węgierskiego.",
+      "evidence": "TarnowWalk-W660C116-Atlas.html"
+    },
+    {
+      "ids": [
+        "DB74"
+      ],
+      "revision": "W660C116",
+      "action": "change",
+      "note": "Balkony z balustradami i wspornikami, skrócony szyld, boczna ściana ze ślepym polem ceglanym i przeszklonym wejściem. Mur z dwiema furtkami, ławki i rabata na placu.",
+      "author": "A",
+      "strategy": "Porównanie drugiej elewacji z placu i zasięgu balkonów od wschodu. Sondy kapsuły w furtkach oraz kontrola brył kolizji."
+    },
+    {
+      "ids": [
+        "DB74"
+      ],
+      "revision": "W660C116",
+      "action": "test",
+      "note": "Sprawdzono geometrię w logu zgodnego PCK. Brak końcowej serii obrazów i powtórki wszystkich startów.",
+      "ok": true,
+      "evidence": "check116.json"
+    },
+    {
+      "ids": [
+        "E093"
+      ],
+      "revision": "W660C116",
+      "action": "research",
+      "note": "Wałowa 47. Ściana między punktami 0 i 1 od placu Węgierskiego jest ślepym szczytem. Nad malowidłem gładki trójkąt, u dołu żywotniki. Kadr E093-front pokazuje inną stronę.",
+      "refs": [
+        "https://commons.wikimedia.org/wiki/File:Tarnow_Walowa_mural.jpg",
+        "https://visittarnow.com/images/zdjecia/Mural_bem.jpg",
+        "https://kultura.tarnow.pl/anna-kropiowska-fragment-panoramy-siedmiogrodzkiej/"
+      ]
+    },
+    {
+      "ids": [
+        "E093"
+      ],
+      "revision": "W660C116",
+      "action": "baseline",
+      "note": "W historic-walowa-turn po prawej błędne okna i drzwi na szczycie od placu.",
+      "evidence": "TarnowWalk-W660C116-Atlas.html"
     }
   ]
 }

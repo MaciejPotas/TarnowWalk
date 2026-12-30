@@ -1,0 +1,94 @@
+{
+  "revision": "W660C116",
+  "commit": "07d42e9bef1cc2bd542dc9c3cc183ffba4c55555",
+  "walk": {
+    "even": {
+      "DABB": [
+        0,
+        1
+      ],
+      "DABA": [
+        0,
+        1
+      ]
+    },
+    "samples": 990,
+    "max_step_m": 0.015941858291626,
+    "obstructions": 0,
+    "doors": {
+      "DAC3": [
+        true,
+        true
+      ],
+      "DAC4": [
+        true,
+        true
+      ],
+      "DC5F": [
+        true
+      ],
+      "DB72": [
+        true,
+        true
+      ]
+    }
+  },
+  "fronts39": {
+    "fronts": 2,
+    "doors": 6
+  },
+  "east": {
+    "DB74": [
+      7.02,
+      15.445
+    ],
+    "DD15": [
+      9.167,
+      14.666,
+      34.0
+    ],
+    "chamfer": [
+      1.47
+    ]
+  },
+  "square": {
+    "solids": [
+      "back",
+      "back",
+      "bed",
+      "seat",
+      "seat",
+      "wall",
+      "wall",
+      "wall",
+      "wall"
+    ],
+    "passage_samples": 54,
+    "defects": [],
+    "side_door": [
+      367.61,
+      -195.089
+    ]
+  },
+  "tests": 310,
+  "fleet_tests": 6,
+  "archive": "c13df9edcb2ebf93089fc0451ae65c0fc66802cb6566b47b31c5956dd879b987",
+  "pck": "08c5f924c14dc6501c35aced29be416527aec800dd399f6a613317c9dd74ee17",
+  "source_count": 256,
+  "visual": "PENDING_VISUAL",
+  "baseline": 252,
+  "matched": 0,
+  "physics_log_sha256": "67ac7dbe3a315796186febd3759927f36151338a23d9c68b3bd801639aa83cc7",
+  "physics_end": 0,
+  "headless_startups_final": null,
+  "process_exit_verified": false,
+  "baseline_isolation": {
+    "foreground_samples": 3486,
+    "game_focused": false,
+    "visible_samples": 36,
+    "hidden_samples": 600,
+    "no_activate": true,
+    "secondary_verified": true,
+    "exit": 0
+  }
+}
