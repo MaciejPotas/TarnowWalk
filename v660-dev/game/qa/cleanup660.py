@@ -6,7 +6,7 @@ python -B qa/cleanup660.py --packages "D:\Gry" --ask
 
 Standalone: save next to your downloaded Windows ZIPs. Run
 python cleanup660.py to preview, then python cleanup660.py --ask.
-Two newest complete releases stay. Type USUN to confirm.
+Three newest complete releases stay. Type USUN to confirm.
 
 Only old, individually verified audit views OR numbered Windows ZIPs.
 Never delete a directory. The hash list is evidence, not a backup.
@@ -248,7 +248,7 @@ def default_packages(here):
 
 def main():
     parser = argparse.ArgumentParser(description="Porzadki w Tarnow Walk 6.6. Domyslnie podglad.")
-    parser.add_argument("--keep", type=int, default=2, help="ile ostatnich wersji zachowac (domyslnie 2)")
+    parser.add_argument("--keep", type=int, default=3, help="ile ostatnich wersji zachowac (domyslnie 3)")
     parser.add_argument("--ask", action="store_true", help="zapytaj o trwale usuniecie po podgladzie")
     parser.add_argument("--packages", type=Path, default=default_packages(HERE),
                         help="tylko numerowane ZIP-y Windows W660C w tym folderze. Samodzielna kopia sprawdza katalog skryptu")

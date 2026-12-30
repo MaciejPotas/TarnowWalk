@@ -2,6 +2,7 @@
 import argparse, csv, hashlib, json, os, shutil, subprocess, sys, time, zipfile
 from pathlib import Path
 import build660
+from qa import retention660
 
 game=Path(__file__).resolve().parent
 workspace=game.parent
@@ -44,6 +45,7 @@ def prepare():
  from qa.check_scopes import check
  check(isolated_game() if args.candidate else game)
  target.mkdir(parents=True,exist_ok=False)
+ guard.touch(exist_ok=False)
  snap=target/'snapshot/game'
  shutil.copytree(game,snap,ignore=shutil.ignore_patterns('.git','__pycache__','*.tmp','terrain.next'))
  if args.candidate:
@@ -80,6 +82,7 @@ def prepare():
  if not all(sha(root/p)==h for p,h in files.items()):raise ValueError("Unpacked payload differs")
  data=dict(revision=revision,campaign=args.campaign,files=files,archive=sha(target/zipname),source={p.relative_to(snap).as_posix():sha(p) for sub in ('k63','citylife','v660') for p in (snap/sub).rglob('*') if p.is_file()})
  manifest.write_text(json.dumps(data,indent=2))
+ retention660.remember(target, target/"snapshot")
 def play():
  data=json.loads(manifest.read_bytes())
  if (root/(revision+'.log')).exists():raise FileExistsError('Keep previous evidence')
@@ -171,6 +174,7 @@ def snapshot():
  subprocess.run([sys.executable,'-B','game/build660.py','base','run'],cwd=rebuild,check=True)
  for name in ('TarnowWalk.exe','TarnowWalk.pck'):
   if sha(rebuild/'run'/name)!=data['files'][name]:raise ValueError('Rebuild mismatch '+name)
+ retention660.remember(target, file, rebuild)
  print('Source kit verified',flush=True)
 
 def sources():
@@ -214,9 +218,21 @@ def sources():
  if report['build_sha256']!=sha(root/'TarnowWalk.pck'):raise ValueError("Mismatched report")
  evidence.extend(workspace/p for p in report['captures'].values())
  archive(target/'TarnowWalk-6.6.0-dev-Review.zip',evidence,workspace)
-if args.stage=='snapshot':snapshot()
-if args.stage=='rescore':rescore()
-if args.stage in ('prepare','all'):prepare()
-if args.stage in ('play','all'):play()
-if args.stage in ('cadence','all'):cadence()
-if args.stage in ('sources','all'):sources()
+ retention660.remember(target, rebuild, target/'TarnowWalk-6.6.0-dev-Sources.zip', target/'TarnowWalk-6.6.0-dev-Review.zip')
+# Mark later phases (play, snapshot, etc.) while they use an existing build.
+# prepare/all create the target themselves. The manifest appears after verification.
+guard=target/'.building'
+existing=args.stage not in ('prepare','all')
+if existing:
+ guard.touch(exist_ok=False)
+try:
+ if args.stage=='snapshot':snapshot()
+ if args.stage=='rescore':rescore()
+ if args.stage in ('prepare','all'):prepare()
+ if args.stage in ('play','all'):play()
+ if args.stage in ('cadence','all'):cadence()
+ if args.stage in ('sources','all'):sources()
+finally:
+ if existing or sys.exc_info()[0] is None:guard.unlink()
+if args.stage in ('prepare','all','snapshot','sources'):
+ retention660.after_build(workspace,revision)

@@ -86,4 +86,8 @@ if __name__=='__main__':
  parser.add_argument('--audit-at',action='store_true',help='archived replay, see commit 0a6b33e')
  args=parser.parse_args()
  build(args.base,args.out,audit_at=args.audit_at)
-
+ # Only the project CLI manages numbered QA exports. Embedded and isolated
+ # builders may contain just the overlay without the QA utilities.
+ if (root/'qa/retention660.py').is_file() and (root.parent/'qa').is_dir():
+  from qa.retention660 import after_build
+  after_build(root.parent)
