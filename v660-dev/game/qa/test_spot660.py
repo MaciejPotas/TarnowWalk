@@ -68,12 +68,29 @@ class SpotTest(unittest.TestCase):
                     with self.assertRaises(ValueError):w.check(start.replace('6.899','7.396',1),lots)
                 for token in ('3.32','0.003','3.2, 3.2',str(floors[0]),str(doors[0]),'TW_WASKA_SLOPES','TW_WASKA_ACCESS'):
                     with self.assertRaises(ValueError):w.check(start.replace(token,'9',1),lots)
-            if area=='weks19':
+            if 'DC35' in lots:
+                import wekslarska17 as w
+                roofs={key:dict(DC35=6,DC36=4)[key] for key in lots}
+                start+='TW_17_SLOPES '+json.dumps(roofs)+'\n'
+                grid=[]
+                for i,x in enumerate(w.GROUND):
+                    grid.append([1,i,w.UPPER[i],1.266,7.678 if i==1 else 8.462,10.872,False])
+                    grid.append([0,i,x,w.WIDTH[i],3.54 if i in (1,3) else 4.443,6.389,i in (1,3)])
+                start+='TW_17_BAYS '+json.dumps([grid,[[3.488,3.54],[8.017,3.54]],9.33468])+'\n'
+                start+='TW_17_WALK '+json.dumps([[[3.54]*47]*2,[[x,.001,3.54] for x in w.GROUND]])+'\n'
+                for token in ('7.678','1.046','1.403','4.443','3.488','TW_17_WALK','TW_17_SLOPES','9.33468'):
+                    with self.assertRaises(ValueError):w.check(start.replace(token,'0',1),lots)
+            if 'DC36' in lots:
                 import wekslarska19 as w
+                mark=len(start)
                 start+='TW_19_BAYS '+json.dumps(w.BAYS)+'\n'
                 start+='TW_19_WALK '+json.dumps([[x,.00001,y] for x,y in zip(w.CENTERS,[3.37,3.41,3.546])])+'\n'
-                for token in ('13.305','2.088','1.436','9.491','3.41','3.546'):
-                    with self.assertRaises(ValueError):w.check(start.replace(token,'0',1))
+                side=[2.702,5.596,7.711,10.197]
+                windows=[[level,i,x,h,b,t] for level,(h,b,t) in enumerate([(5.581,1.293,1.946),(9.491,1.174,2.088),(13.305,1.174,1.951)]) for i,x in enumerate(side) if level or i!=3]
+                start+='TW_19_SIDE '+json.dumps([windows,10.197,3.54,11.7729])+'\n'
+                start+='TW_19_APPROACH '+json.dumps([[x,.001,[3.54]*3] for x in side])+'\n'
+                for token in ('13.305','2.088','1.436','9.491','3.41','3.546','10.197','3.54','11.7729','TW_19_APPROACH'):
+                    with self.assertRaises(ValueError):w.check(start[mark:].replace(token,'0',1))
             if area=='kreta10':
                 import kreta10 as k
                 steps=[[s,i,k.AXES[s][i],4.,4.+.149*n,n] for (s,i),n in k.STEPS.items()]

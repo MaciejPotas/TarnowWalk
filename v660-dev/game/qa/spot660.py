@@ -70,7 +70,13 @@ def check_log(log,area,preview):
         else:
             import waska
         waska.check(log,lots)
-    if area=='weks19':
+    if 'DC35' in lots:
+        if __package__:
+            from . import wekslarska17
+        else:
+            import wekslarska17
+        wekslarska17.check(log,lots)
+    if 'DC36' in lots:
         if __package__:
             from . import wekslarska19
         else:

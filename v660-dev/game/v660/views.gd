@@ -1361,6 +1361,9 @@ func historic_physics(district,space):
  if not preload("res://v660/waska.gd").probes(space,preload("res://v660/waska.gd").LOTS.keys()):
   qa.bad+=1
   push_error("Waska approach")
+ if not preload("res://v660/wekslarska17.gd").probes(space):
+  qa.bad+=1
+  push_error("Wekslarska 17 pavement")
  if not preload("res://v660/wekslarska19.gd").probes(space):
   qa.bad+=1
   push_error("Wekslarska 19 pavement")
