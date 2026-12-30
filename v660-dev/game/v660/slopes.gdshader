@@ -5,6 +5,7 @@ uniform vec3 clay : source_color = vec3(.52,.263,.20);
 uniform bool winter=true;
 uniform bool profiled=true;
 uniform bool standing_seam=false;
+uniform vec2 sheet_size=vec2(.523,0.);
 varying vec3 world_p;
 varying vec3 up;
 varying vec2 tile;
@@ -24,12 +25,18 @@ void fragment(){
  float barrel=.5-.5*cos(6.283185*uv.x);
  float fold=0.;
  if(standing_seam){
-  float t=tile.x*.208/.523;
-  float aa=max(.002,fw.x*.208/.523);
+  float t=tile.x*.208/sheet_size.x;
+  float aa=max(.002,fw.x*.208/sheet_size.x);
   float q=fract(t+.5)-.5;
   mask=1.-smoothstep(.15,.55,aa);
   fold=(1.-smoothstep(.026-aa,.026+aa,abs(q)))*mask;
   row=1.;
+  if(sheet_size.y>0.){
+   float dist=abs(fract(tile.y*.32/sheet_size.y+.5)-.5);
+   float dy=max(.002,fw.y*.32/sheet_size.y);
+   float join=(1.-smoothstep(.017-dy,.017+dy,dist))*(1.-smoothstep(.15,.55,dy));
+   row-=.51*join;
+  }
   barrel=1.-fold;
  }
  float shade=mix(.88,.53+.26*row+.22*barrel,mask);

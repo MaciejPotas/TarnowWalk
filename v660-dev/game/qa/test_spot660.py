@@ -34,9 +34,14 @@ class SpotTest(unittest.TestCase):
     def test_geometry_and_images(self):
         for area,(lots,_,views) in spot660.scopes().items():
             start=f'TW_SPOT begin {area} 100\nTW_SPOT built {json.dumps(lots)} 200\n'
-            if area=='bay25':
+            if area=='bay8':
+                start+='TW_MOS eight 580 290 9 6.151\n'
+                start+='TW_MOS eight approach x\n'*3+'TW_MOS eight entries 3\n'
+                start+='TW660 D760 datum [-6.603,2.083,31,{"roof650_3":[14,0],"wall650_599":[20,20],"wall650_600":[4,4],"wall650_699":[11,11]}]\n'
+            if area in ('bay25','bay8'):
                 start+='TW_MOS bay 81 []\nTW_MOS bay edges 224 362\nTW_MOS bay supports 644 [-6.418,-6.435,-6.476,-6.493] -0.012 0.153\n'
-                for token in ('bay 81','224','362','644','-6.435','-0.012','0.153'):
+                extra=('580','290',' 9 ','6.151','entries 3','approach','-6.603','2.083','31','11,11') if area=='bay8' else ()
+                for token in ('bay 81','224','362','644','-6.435','-0.012','0.153')+extra:
                     with self.assertRaises(ValueError):
                         spot660.check_log(start.replace(token,'9')+'TW_SPOT geometry only 10\n',area,False)
             if area.startswith('mos'):

@@ -7,6 +7,20 @@ const SHOP47=[["E093-front", 416.326995849609, 4.05619192123413, -160.4400024414
 const RYBNA29=[["DBAB-sign",275.76,6.434,-237.79,270.32,7.36,-233.86,56],["DBAB-cassette",265.94,6.81,-237.453,270.27,7.68,-233.803,39],["DBAB-front", 282.265014648438, 5.96554517745972, -246.309005737305, 273.86762864981296, 9.910366743229865, -237.7367301706835, 59.0], ["DBAB-left", 275.5, 6.17000007629395, -243.600006103516, 268.52514928068814, 11.153848815454662, -233.83519901667017, 78.0], ["DBAB-walowa", 270.100006103516, 6.80000019073486, -244.699996948242, 267.18956848142665, 8.670989629468426, -233.05828947691603, 67.0], ["DBAB-return", 284.21, 6.63, -222.72, 273.48, 11.0, -224.05, 68.0], ["DBAB-oriel", 276.35, 12.88, -240.73, 268.54, 13.4, -233.79, 66.0]]
 const GOLD=[["DAC2-walowa",298.6,6.1,-230.73,300.6,11.46,-244.4,71],["DAC2-gate",297.24,5.92,-235.35,299.98,6.06,-244.48,46],["DAC2-corner",277.18,5.68,-233.9,291.5,11.67,-246.2,58],["DAC2-rail",281.87,5.85,-250.54,291.16,8.24,-250.01,56],["DAC2-dormer",296.91,17.23,-234.67,295.8,19.65,-245.49,48]]
 const MOS_VIEWS=[
+ ["eight-front",-229.23,-1.47,30.98,-235.66,-1.58,45.55,63],
+ ["eight-left",-216.42,-3.69,44.08,-234.94,-2.11,45.29,66],
+ ["eight-right",-249.77,-4.67,28.28,-236.89,-1.72,44.57,63],
+ ["eight-walk",-220.63,-4.58,49.94,-228.35,-3.9,48.26,65],
+ ["eight-door",-222.99,-4.59,46.94,-224.31,-4.49,49.98,59],
+ ["eight-sign",-231.91,-2.05,40.31,-235.45,-.58,45.44,67],
+ ["eight-window",-238.9,-2.29,39.3,-241.96,-1.92,43.04,65],
+ ["eight-approach",-253.12,-4.92,36.57,-237.88,-3.56,44.81,65],
+ ["eight-bracket",-225.92,-3.04,47.73,-225.19,-2.53,49.12,59],
+ ["eight-pipes",-246.73,5.08,60.68,-242.04,3.61,58.53,54],
+ ["eight-rear",-249.26,-1.39,73.24,-239.73,-1.56,58.03,63],
+ ["eight-stack",-219.25,8.48,53.35,-224.31,5.,57.28,56],
+ ["eight-roof",-225.2,22.,32.6,-236.,1.,51.,60],
+ ["eight-context",-213.8,-3.82,37.74,-232.5,-2.58,46.05,56],
  ["bay-front",-218.5,-4.88,49.94,-226.6,-5.7,46.15,59],
  ["bay-left",-230.8,-5.25,41.01,-226.6,-5.9,46.15,60],
  ["bay-right",-220.5,-4.73,44.08,-226.6,-5.83,46.15,58],
@@ -192,6 +206,7 @@ const MOS_VIEWS=[
  ["DF14-plan", -880, 41, 98, -880, -14, 81, 56]
 ]
 const SCOPES={
+ "bay8":[["D760"],[-235,46],["eight-front","eight-left","eight-right","eight-walk","eight-door","eight-sign","eight-window","eight-approach","eight-roof","eight-context","eight-bracket","eight-rear","eight-stack","eight-pipes"]],
  "bay25":[["survey25"],[-226,45],["bay-front","bay-left","bay-right","bay-foot","bay-edge","bay-plan","bay-exit","bay-east","bay-corner","bay-west","bay-north"]],
  "mos2a":[["E013"],[-366,9],["2a-front","2a-left","2a-right","2a-walk","2a-detail","2a-street","2a-roof","2a-attic","2a-base","2a-pitch"]],
  "mosstar":[["E013","E012","DB29","DF80","D7F4","E011"],[-366,9],["2a-front","2a-left","2a-walk","2a-street","2a-corner","2a-pitch","2a-stacks","2a-court","2a-north","2a-slope","13-flue","13-corner","13-street"]],
@@ -276,7 +291,7 @@ func start():
  var targets=SCOPES[group_name][0]
  var ids=SCOPES[group_name][2]
  for id in ids:
-  if group_name=="bay25" or group_name.begins_with("mos"):
+  if group_name in ["bay25","bay8"] or group_name.begins_with("mos"):
    for pose in MOS_VIEWS:
     if pose[0]==id:views.append(pose)
    continue
@@ -357,8 +372,9 @@ func start():
  scene.set_process(false)
  terrain_and_finishes(scene)
  var built=[]
- if group_name=="bay25":
-  if await bay_sources():built.append("survey25")
+ if group_name in ["bay25","bay8"] and await bay_sources():
+  if group_name=="bay25":built.append("survey25")
+  elif await eight_sources():built.append("D760")
  if group_name.begins_with("mos"):
   preload("res://v660/moscickiego/street.gd").furniture(scene,group_name)
   var rows=JSON.parse_string(FileAccess.get_file_as_string("res://v660/infill.json"))
@@ -1557,6 +1573,111 @@ func check_steps47():
  print("TW_47_STEPS ",JSON.stringify(samples))
  return samples.size()==6 and samples.all(func(v):return absf(v[2]-v[1]*.147)<.032 and v[3]<.002)
 
+# Extract the 49 original surveyed triangles before applying the very
+# same elevation correction and frontage replacement as in the city.
+func eight_part(id,source,pose,lot):
+ var west=preload("res://v660/regrade_d760.gd")
+ var st=SurfaceTool.new()
+ st.begin(Mesh.PRIMITIVE_TRIANGLES)
+ var count=0
+ for i in source.get_surface_count():
+  var data=source.surface_get_arrays(i)
+  var pts=data[Mesh.ARRAY_VERTEX]
+  var ix=data[Mesh.ARRAY_INDEX]
+  if ix==null or ix.is_empty():ix=PackedInt32Array(range(pts.size()))
+  for j in range(0,ix.size(),3):
+   var a=pose*pts[ix[j]]
+   if not west.belongs(a):continue
+   var b=pose*pts[ix[j+1]]
+   var c=pose*pts[ix[j+2]]
+   if not west.belongs(b) or not west.belongs(c):return false
+   for p in [a,b,c]:
+    st.set_normal((c-a).cross(b-a).normalized())
+    st.add_vertex(p)
+   count+=1
+ if count!=west.PARTS[id]:return false
+ var node=MeshInstance3D.new()
+ node.name=id
+ node.mesh=st.commit()
+ node.mesh.surface_set_material(0,scene.material("846354" if id.begins_with("roof") else "b49c83",.87))
+ lot.add_child(node)
+ if id.begins_with("wall"):
+  node.create_trimesh_collision()
+  node.get_child(0).get_child(0).shape.backface_collision=true
+ return true
+
+func eight_sources():
+ var lot=Node3D.new()
+ lot.name="Krakowska"
+ surface.add_child(lot)
+ var state=load("res://world/krakowska.glb").get_state()
+ var poses={}
+ for i in state.get_node_count():
+  var pose=Transform3D.IDENTITY
+  var mesh=null
+  for j in state.get_node_property_count(i):
+   var field=state.get_node_property_name(i,j)
+   if field=="transform":pose=state.get_node_property_value(i,j)
+   if field=="mesh":mesh=state.get_node_property_value(i,j)
+  if i>0:pose=poses.get(state.get_node_path(i,true),Transform3D.IDENTITY)*pose
+  poses[state.get_node_path(i)]=pose
+  var id=str(state.get_node_name(i))
+  if id in preload("res://v660/regrade_d760.gd").PARTS and not eight_part(id,mesh,pose,lot):return false
+ if lot.get_child_count()!=4:return false
+ preload("res://v660/courtyards.gd").build(scene,true)
+ if not scene.has_node("MOS_D760"):return false
+ scene.get_node("Lot_survey25").name="Lot_D760"
+ await get_tree().physics_frame
+ await get_tree().physics_frame
+ if not preload("res://v660/moscickiego/eight.gd").new().check(scene):return false
+ return await check_steps_eight()
+
+class WalkEight extends CharacterBody3D:
+ var rig=Node3D.new()
+
+func check_steps_eight():
+ var controller=preload("res://v660/mobility.gd").new()
+ var walker=WalkEight.new()
+ var collider=CollisionShape3D.new()
+ var capsule=CapsuleShape3D.new()
+ capsule.radius=.31
+ capsule.height=1.79
+ collider.shape=capsule
+ collider.position.y=.895
+ walker.add_child(collider)
+ walker.add_child(walker.rig)
+ walker.floor_snap_length=.18
+ controller.player=walker
+ controller.board=CharacterBody3D.new()
+ controller.add_child(controller.board)
+ controller.add_child(walker)
+ scene.add_child(controller)
+ var facade=preload("res://v660/moscickiego/eight.gd").new()
+ facade.plane(-221.94,50.93,-249.37,40.14)
+ walker.rig.basis=facade.rot
+ var passed=0
+ for x in [2.41,2.6,2.79]:
+  walker.global_position=facade.pt(x,-6.14,1.12)
+  var first=0
+  var second=0
+  Input.action_press("forward")
+  for i in 45:
+   await get_tree().physics_frame
+   walker.velocity=facade.normal*(-2.55 if i>5 else 0.)-Vector3.UP*.52
+   walker.move_and_slide()
+   controller._walk_step(1./60.)
+   var h=walker.global_position.y
+   if h> -6.08 and h< -5.97:first+=1
+   if h> -5.9:second+=1
+  Input.action_release("forward")
+  var p=facade.rot.inverse()*(walker.global_position-facade.start)
+  print("TW_MOS eight approach ",x," ",p," ",first," ",second)
+  if absf(p.x-x)<.06 and absf(p.y+5.86)<.015 and absf(p.z+.229)<.04 and first>0 and second>0:passed+=1
+ controller.queue_free()
+ print("TW_MOS eight entries ",passed)
+ return passed==3
+
+
 func bay_sources():
  var state=load("res://world/krakowska.glb").get_state()
  var poses={}
@@ -1769,7 +1890,7 @@ func capture():
  add_child(panel)
  panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
  for v in views:
-  if v[0] in ["fork-south","bay-front"] or v[0] in ["16-front","16-opposite","2a-front"]:
+  if v[0] in ["fork-south","bay-front","eight-front"] or v[0] in ["16-front","16-opposite","2a-front"]:
    scene.mat.set_shader_parameter("winter",false)
    for roof in scene.roof_materials:roof.set_shader_parameter("winter",false)
   if v[0]=="E092-summer":

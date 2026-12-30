@@ -565,5 +565,28 @@
         "19/18/17/16/17. Oba prześwity usunięte. Porównanie 11 ujęć oraz 7 domknięć z siatką, odchylenia do 0,07 mm."
       ]
     ]
+  ],
+  "D760": [
+    "LOCAL_ACCEPTED",
+    "MOS-032",
+    "Niejednakowy spadek chodnika, częściowo domniemana stolarka wejścia, niepotwierdzona funkcja trzech wysokich przeszkleń na zapleczu.",
+    "Porównać w zespole z E0D4. Zweryfikować granicę szczytu, wysokości podestów i zasięg tarasów od podwórza.",
+    [
+      [
+        "mos-8b",
+        77,
+        "18/18/11/6/7/7/4/3/3. Siedem osi i układ otworów zgodne z pomiarem. Przed korektą stopni, wnęk i połaci."
+      ],
+      [
+        "mos-8e",
+        81,
+        "18/16/11/9/8/8/4/4/3. Trzy podejścia do wnęki, poprawiona geometria szczytów, 13 ujęć. Brak podparcia przewodów z tyłu."
+      ],
+      [
+        "mos-8g",
+        86,
+        "18/18/12/9/8/8/5/4/4. Rytm zaplecza z ALS, dwa przewody z kolanami, kontakty opraw i elementów dachu. Czternaście kadrów i trzy wejścia."
+      ]
+    ]
   ]
 }

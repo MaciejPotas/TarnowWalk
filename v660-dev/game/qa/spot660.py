@@ -46,7 +46,20 @@ def check_log(log,area,preview):
     lots,_,ids=scopes()[area]
     if re.search(r'ERROR:|TW_BOOT|TW_START|TW660 sectors loaded|QA FAIL',log):
         raise ValueError('engine error or full game launched')
-    if area=='bay25':
+    if area=='bay8':
+        evidence=re.findall(r'^TW_MOS eight 580 290 9 ([0-9.]+)$',log,re.M)
+        if len(evidence)!=1 or abs(float(evidence[0])-6.151)>.005:
+            raise ValueError('incomplete Mościckiego 8 wall or access test')
+        if log.count('TW_MOS eight entries 3')!=1 or log.count('TW_MOS eight approach ')!=3:
+            raise ValueError('incomplete stair trial')
+        topo=re.findall(r'^TW660 D760 datum (.*)$',log,re.M)
+        if len(topo)!=1:raise ValueError('missing survey for number eight')
+        grade,lift,corners,parts=json.loads(topo[0])
+        if (abs(grade+6.603)>.003 or abs(lift-2.083)>.003 or corners!=31 or
+                parts!={'roof650_3':[14,0],'wall650_599':[20,20],
+                        'wall650_600':[4,4],'wall650_699':[11,11]}):
+            raise ValueError('unexpected original mesh at number eight')
+    if area in ('bay25','bay8'):
         hits=re.findall(r'^TW_MOS bay supports 644 (\[.*\]) (-?[0-9.]+) ([0-9.]+)$',log,re.M)
         if len(hits)!=1 or log.count('TW_MOS bay 81 ')!=1 or log.count('TW_MOS bay edges 224 362')!=1:
             raise ValueError('incomplete Sowinskiego parking survey')

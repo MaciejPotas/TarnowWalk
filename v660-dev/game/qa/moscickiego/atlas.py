@@ -94,6 +94,7 @@ def entries():
     supplements=(DOC/'references/uzupelnienia.md').read_text('utf-8-sig').split('\n### ')[1:]
     east=(DOC/'references/wschod2.md').read_text('utf-8-sig').split('\n### ')[1:]
     west=(DOC/'references/zachod1.md').read_text('utf-8-sig').split('\n### ')
+    start=(DOC/'references/start2.md').read_text('utf-8-sig').split('\n### ')
     profiles=(DOC/'references/wschod3.md').read_text('utf-8-sig').split('\n### ')
     for r in rows:
         key=r['id']
@@ -102,6 +103,7 @@ def entries():
             sections.extend(p for p in profiles[1:] if p.startswith('Kominy '))
         if sections:
             r['notes']=r.get('notes','')+'\n\n'+'\n\n'.join([profiles[0].strip(),*sections])
+        if key=='D760':r['reference']='start2.md'
         if key=='BAY25':
             r.update(reference='jezdnie.md',confidence='ortofoto / geometria Krakowskiej',
                      notes=(DOC/'references/jezdnie.md').read_text('utf-8-sig').split('### Pas postojowy')[-1])
@@ -110,6 +112,10 @@ def entries():
             if key in ('E00F','DF7B','DF7C','DF37','DA10','DF7E','DF7D'):
                 nearby.extend(p for p in west[1:] if p.startswith(('Chodniki,','Występy dachowe')))
             r['notes']=r.get('notes','')+'\n\n'+'\n\n'.join([west[0].strip(),*nearby])
+        for part in start[1:]:
+            if part.startswith(key+' · '):
+                r['notes']=r.get('notes','')+'\n\n'+start[0].strip()+'\n\n'+part.strip()
+                r['confidence']='ortofoto / ALS' if key.startswith('osm-') else 'zdjęcia / ALS / LoD2'
         for part in east:
             if key in part.split('\n')[0].split(' · ')[0].split(' i '):
                 r['notes']=r.get('notes','')+'\n\n'+part.strip()

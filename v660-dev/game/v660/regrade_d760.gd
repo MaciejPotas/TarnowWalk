@@ -22,12 +22,19 @@ static func belongs(p):
    if absf(p.y-y)<.003:return true
  return false
 
+# Only the three identified street triangles can be removed. The
+# brickwork, recess and new collision surfaces are built in eight.gd.
+static func street(p):
+ return absf(p.x+221.94)<.003 and absf(p.z-50.93)<.003 or absf(p.x+249.37)<.003 and absf(p.z-40.14)<.003
+
 static func rebase(d):
  var grade=preload("res://v660/promenade.gd").floor_sample(d,Vector3(-253.30,0.,45.83))
  var lift=grade-DATUM
  var meshes=[]
  var shapes=[]
  var report={}
+ var roof=SurfaceTool.new()
+ roof.begin(Mesh.PRIMITIVE_TRIANGLES)
  var corners={}
  for part in PARTS:
   var node=d.get_parent().get_node("Krakowska/"+part)
@@ -35,6 +42,7 @@ static func rebase(d):
   var tf=node.global_transform
   var move=tf.basis.inverse()*Vector3.UP*lift
   var total=0
+  var removed=0
   for i in node.mesh.get_surface_count():
    var arrays=node.mesh.surface_get_arrays(i)
    var points=arrays[Mesh.ARRAY_VERTEX]
@@ -47,6 +55,7 @@ static func rebase(d):
     corners[Vector3i((p*100.).round())]=true
     match_ids[j]=true
     points[j]+=move
+   var drop=[]
    for k in range(0,indices.size(),3):
     var changed=0
     for j in 3:
@@ -56,20 +65,39 @@ static func rebase(d):
      push_error("D760 shared vertex "+part)
      return 0.
     total+=1
+    if part=="roof650_3":
+     var a=tf*points[indices[k]]
+     var b=tf*points[indices[k+1]]
+     var c=tf*points[indices[k+2]]
+     var normal=(c-a).cross(b-a).normalized()
+     for p in [a,b,c]:
+      roof.set_normal(normal if normal.y>=0. else -normal)
+      roof.add_vertex(p)
+     drop.append(k)
+    elif street(tf*points[indices[k]]) and street(tf*points[indices[k+1]]) and street(tf*points[indices[k+2]]):
+     drop.append(k)
+   if drop:
+    drop.reverse()
+    for k in drop:
+     for unused in 3:indices.remove_at(k)
+     removed+=1
+    if indices.is_empty():continue
+    arrays[Mesh.ARRAY_INDEX]=indices
    arrays[Mesh.ARRAY_VERTEX]=points
    mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
-   mesh.surface_set_material(i,node.mesh.surface_get_material(i))
+   mesh.surface_set_material(mesh.get_surface_count()-1,node.mesh.surface_get_material(i))
   if total!=PARTS[part]:
    push_error("D760 mesh count "+part+" "+str(total))
    return 0.
   meshes.append([node,mesh])
   var collisions=0
+  var cut=0
   for collider in node.find_children("*","CollisionShape3D",true,false):
    if not collider.shape is ConcavePolygonShape3D:continue
    var faces=collider.shape.get_faces()
    var offset=collider.global_basis.inverse()*Vector3.UP*lift
    var changed=0
-   for k in range(0,faces.size(),3):
+   for k in range(faces.size()-3,-1,-3):
     var n=0
     for j in 3:
      if belongs(collider.to_global(faces[k+j])):n+=1
@@ -77,7 +105,11 @@ static func rebase(d):
     if n!=3:
      push_error("D760 mixed collision "+part)
      return 0.
-    for j in 3:faces[k+j]+=offset
+    if street(collider.to_global(faces[k])) and street(collider.to_global(faces[k+1])) and street(collider.to_global(faces[k+2])):
+     for unused in 3:faces.remove_at(k)
+     cut+=1
+    else:
+     for j in 3:faces[k+j]+=offset
     changed+=1
    if changed>0:
     var copy=collider.shape.duplicate()
@@ -87,8 +119,22 @@ static func rebase(d):
   if part.begins_with("wall") and collisions!=total:
    push_error("D760 mismatch "+part+" "+str(collisions))
    return 0.
+  if cut!={"wall650_599":1,"wall650_600":2}.get(part,0) or removed!=(14 if part=="roof650_3" else cut):
+   push_error("D760 frontage topology "+str([part,cut,removed]))
+   return 0.
   report[part]=[total,collisions]
- for pair in meshes:pair[0].mesh=pair[1]
+ # Keep all fourteen roof triangles in their measured positions.
+ # A separate finish avoids recolouring the other roofs in the tile.
+ var sheet=MeshInstance3D.new()
+ sheet.name="MOS_D760_Slopes"
+ sheet.mesh=roof.commit()
+ sheet.material_override=d.roof_material("899196")
+ sheet.material_override.set_shader_parameter("sheet_size",Vector2(.915,.87))
+ sheet.material_override.set_shader_parameter("standing_seam",true)
+ d.add_child(sheet)
+ for pair in meshes:
+  if pair[1].get_surface_count()==0:pair[0].hide()
+  else:pair[0].mesh=pair[1]
  for pair in shapes:pair[0].shape=pair[1]
  print("TW660 D760 datum ",JSON.stringify([grade,lift,corners.size(),report]))
  return lift

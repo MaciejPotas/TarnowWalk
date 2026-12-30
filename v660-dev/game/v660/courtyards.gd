@@ -2,7 +2,7 @@ extends RefCounted
 
 # Retain the triangulated roof and original cut openings. Only work on planes
 # whose exposed part has no aperture in the existing triangle survey.
-static func build(d):
+static func build(d,only_eight=false):
  var west=preload("res://v660/regrade_d760.gd")
  var change=west.rebase(d)
  if change>0.:west.short_walls(d)
@@ -17,23 +17,30 @@ static func build(d):
  var zinc=d.material("6f7776",.39,.49)
  var snow=d.material("c2c7ca",.81)
  var replaced=JSON.parse_string(FileAccess.get_file_as_string("res://v660/rebase.json")).map(func(entry):return entry[0][0])
- preload("res://v660/school.gd").new().build(d)
- var done=preload("res://v660/kosciuszki.gd").new().streets(d)
- done+=preload("res://v660/switezianka.gd").new().streets(d)
- done+=preload("res://v660/bema.gd").new().streets(d)
- preload("res://v660/konckich.gd").new().streets(d)
- for item in JSON.parse_string(FileAccess.get_file_as_string("res://v660/extended.json")):
-  if item[0]=="DDB9":done+=preload("res://v660/seminary.gd").new().seminary_build(d,item)
- done+=preload("res://v660/kaczkowskiego.gd").new().streets(d)
- done+=preload("res://v660/goldhammera.gd").new().streets(d)
- preload("res://v660/urszulanki.gd").new().streets(d)
- preload("res://v660/moscickiego/fronts.gd").new().install(d,"D6AD")
+ var done=0
+ if not only_eight:
+  preload("res://v660/school.gd").new().build(d)
+  done=preload("res://v660/kosciuszki.gd").new().streets(d)
+  done+=preload("res://v660/switezianka.gd").new().streets(d)
+  done+=preload("res://v660/bema.gd").new().streets(d)
+  preload("res://v660/konckich.gd").new().streets(d)
+  for item in JSON.parse_string(FileAccess.get_file_as_string("res://v660/extended.json")):
+   if item[0]=="DDB9":done+=preload("res://v660/seminary.gd").new().seminary_build(d,item)
+  done+=preload("res://v660/kaczkowskiego.gd").new().streets(d)
+  done+=preload("res://v660/goldhammera.gd").new().streets(d)
+  preload("res://v660/urszulanki.gd").new().streets(d)
+  preload("res://v660/moscickiego/fronts.gd").new().install(d,"D6AD")
  var restored=[]
  var openings={}
  var adjusted=[]
  var entrance={}
  for row_i in rows.size():
   var r=rows[row_i]
+  if only_eight and r[0]!="D760":continue
+  if r[0]=="D760" and is_equal_approx(r[1],-249.37):
+   preload("res://v660/moscickiego/eight.gd").new().build(d,change)
+   done+=1
+   continue
   if r[0]=="D6AD" and r[6]>.99 and r[2]>11.:continue
   if r[0]=="11F6" or (r[0]=="11FA" and r[5]<-.94):continue
   if preload("res://v660/kaczkowskiego.gd").owns(r):continue
@@ -77,8 +84,9 @@ static func build(d):
   var high=12.49 if r[0]=="D7C9" else r[8]
   if r[0]=="D760":
    high+=change
-   if is_equal_approx(r[1],-249.37):high=.8941+change
-   if is_equal_approx(r[1],-227.05):high=.8141+change
+   if is_equal_approx(r[1],-227.05):
+    done+=1
+    continue
   var height=high-floor_y
   # r[7] describes the pre-correction terrain. Compare a like-for-like
   # height before rejecting a row, then position every opening on the live mesh.
