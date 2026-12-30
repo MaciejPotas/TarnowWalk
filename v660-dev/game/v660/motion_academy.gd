@@ -92,6 +92,14 @@ func _window(x:float,y0:float,w:float,h:float,style:=0,barred:=false):
 	_piece(x,y,.236,w+.088,h+.094,.066,fossil if ornate else slate)
 	_piece(x,y,.263,w+.028,h+.039,.063,walnut)
 	_piece(x,y,.302,w-.113,h-.117,.029,glazed if style!=2 else curtain)
+	if ornate:
+		# A dark hairline separates the painted border from the lime plaster.
+		for side in [-1.,1.]:
+			_piece(x+side*(w*.5+trim-.021),y,.245,.023,h+trim*2.,.023,slate)
+			_piece(x,y+side*(h*.5+trim-.021),.245,w+trim*2.,.023,.023,slate)
+			_piece(x+side*(w*.5+.039),y,.274,.021,h+.087,.021,slate)
+		_piece(x,y0-trim+.021,.278,w+2.*trim+.09,.073,.291,freestone)
+		_piece(x,y0-trim-.027,.331,w+2.*trim+.08,.024,.18,slate)
 	for s in [-1,1]:
 		_piece(x+.5*(w-.056)*s,y,.319,.051,h,.051,oak)
 		_piece(x,y+.5*(h-.056)*s,.319,w,.052,.054,oak)
@@ -136,13 +144,25 @@ func _door(x:float,y:float,width:float,height:float,style:int):
 			var arc:=.778*sqrt(1.-u*u)
 			_piece(x+u*hw,y+h+arc*.5,.236,width/19.+.004,arc,.206,walnut)
 			if j%2==0:_piece(x+u*hw,y+h+arc*.5,.361,.026,arc,.032,black)
-		_arch(x,y+h,.316,hw+.121,.871,.251,freestone)
-		_piece(x,y+h+.862,.366,.261,.332,.216,sandstone)
+		_arch(x,y+h,.341,hw+.121,.871,.251,freestone)
+		_arch(x,y+h,.432,hw+.071,.827,.061,fossil)
+		_piece(x,y+h+.862,.466,.261,.332,.216,sandstone)
+		for s in [-1.,1.]:
+			_piece(x+s*.014,centre,.409,.028,h,.047,black)
+			# Mitred boards stop at the two vertical stiles.
+			for j in 17:
+				_piece(x+s*hw*.5,y+.216+j*.122,.401,hw*1.053,.114,.036,oak,-s*.33,Color.WHITE.darkened(.046*posmod(j*23,5)))
+		for j in 3:
+			_piece(x,y+h+.152+j*.17,.407,width*sqrt(1.-pow((.152+j*.17)/.778,2)),.037,.04,black)
 		_piece(x,y+h-.018,.402,width,.114,.181,walnut)
 	elif style==1:
-		_piece(x,y+h+.097,.318,width+.551,.245,.242,freestone)
+		_piece(x,y+h+.097,.373,width+.643,.245,.411,freestone)
+		_piece(x,y+h-.023,.478,width+.594,.035,.188,fossil)
+		_piece(x,y+h+.24,.413,width+.709,.044,.403,sandstone)
+		for j in [-1.,0.,1.]:
+			_piece(x+j*.727,y+h+.097,.594,.123,.123,.038,fossil,PI*.25)
+			_piece(x+j*.727,y+h+.097,.618,.068,.068,.027,freestone,PI*.25)
 		_window(x,y+h+.487,.587,.594,2,true)
-		_motif(x,y+h+.095,.183)
 	else:
 		_piece(x,y+h+.219,.291,width+.524,.481,.229,sandstone)
 		_arch(x,y+h-.057,.397,hw,.399,.153,freestone)
@@ -158,21 +178,42 @@ func _door(x:float,y:float,width:float,height:float,style:int):
 	_piece(x-hw+.293,y+1.163,.474,.213,.041,.092,brass)
 	_solid(x,y-.053,.19,width+.507,.214,.545,fossil)
 
+func _iron(x,y,z,dy,dz,thickness):
+	d.box(_p(x,y,z),Vector3(thickness,thickness,Vector2(dy,dz).length()+.005),black,angle,Color.WHITE,-atan2(dy,dz))
+
 func _lantern(x:float,y:float):
-	_piece(x,y-.161,.211,.17,.528,.235,black)
-	_piece(x,y,.615,.083,.086,.926,black)
-	_piece(x,y-.183,.565,.043,.811,.037,black,0.)
-	for j in 8:
-		var t:float=(j+.5)/8.
-		_piece(x,y-.38+.357*t,.304+t*.721,.037,.106,.114,black)
-	_piece(x,y+.34,1.022,.371,.523,.371,lamp)
-	_piece(x,y+.041,1.022,.436,.089,.436,black)
+	# Plac Katedralny. The bracket curls below the arm in a vertical
+	# plane normal to the facade. All pieces share the district batches.
+	var reach:=1.217
+	_piece(x,y-.158,.217,.138,.584,.197,black)
+	_piece(x,y,.789,.068,.053,1.147,black)
+	_iron(x,y-.156,.657,.312,.747,.045)
+	for curl in [[.437,-.116,.104],[.657,-.068,.064],[1.217,.116,.11]]:
+		for j in 14:
+			var t:=TAU*(j+.5)/14.
+			var r:float=curl[2]
+			_iron(x,y+curl[1]+r*sin(t),curl[0]+r*cos(t),.45*r*cos(t),-.45*r*sin(t),.025)
+	_piece(x,y+.233,reach,.319,.058,.319,black)
+	for j in 6:
+		var width:=.213+j*.034
+		_piece(x,y+.303+j*.083,reach,width,.084,width,lamp)
+		_piece(x,y+.81+j*.031,reach,.507-j*.082,.033,.507-j*.082,black)
 	for s in [-1.,1.]:
-		for t in [-1.,1.]:_piece(x+s*.184,y+.336,1.022+t*.184,.029,.583,.029,black)
-	_piece(x,y+.611,1.022,.546,.091,.546,black)
-	_piece(x,y+.7,1.022,.377,.103,.377,black)
-	_piece(x,y+.814,1.022,.114,.179,.114,bronze)
-	d.street_glass.append([lamp,.715,Color("ffc282")])
+		for t in [-1.,1.]:
+			d.box(_p(x+s*.16,y+.511,reach+t*.16),Vector3(.026,.536,.026),black,angle,Color.WHITE,t*.186,-s*.186)
+			_piece(x+s*.217,y+.82,reach+t*.217,.026,.148,.026,black)
+	_piece(x,y+.773,reach,.493,.062,.493,black)
+	_piece(x,y+1.021,reach,.057,.168,.057,bronze)
+	var glow:=OmniLight3D.new()
+	glow.name="AcademyLantern"+str(trims)+"_"+str(roundi(x*1000.))
+	glow.position=_p(x,y+.503,reach)
+	glow.omni_range=3.68
+	glow.light_color=Color("ffcc94")
+	glow.light_energy=1.48
+	glow.distance_fade_enabled=true
+	glow.distance_fade_begin=18.
+	glow.distance_fade_length=8.
+	d.add_child(glow)
 
 func _forecourt():
 	# A flight descending from the cathedral square to the portal. The
@@ -276,7 +317,6 @@ func _rooms():
 	_piece(4.181,9.316,.206,.938,.597,.134,bronze)
 	_piece(4.181,9.315,.286,.77,.436,.072,brass)
 	_piece(4.181,9.315,.335,.291,.291,.052,bronze,PI*.25)
-	_lantern(7.777,9.797)
 	_gable(pinnacle)
 	_edge(Vector2(111.835,-130.938),Vector2(119.615,-151.048),15.711,16.181,plaster)
 	for i in 5:
@@ -284,8 +324,17 @@ func _rooms():
 		_window(x,11.507+i*.059,1.542,1.889,1)
 		if i!=3:_window(x,6.83+i*.147,1.522,2.204-i*.052,1,true)
 	_door(15.045,6.771,1.309,2.456,1)
-	_lantern(4.275,10.299)
+	# Raised metal emblem between the third window axis and the doorway.
+	_piece(13.294,10.367,.212,.077,.791,.112,bronze)
+	_piece(13.294,10.478,.216,.418,.078,.117,bronze)
+	_piece(13.294,10.458,.294,.136,.136,.068,black,PI*.25)
+	_lantern(.617,10.299)
 	_lantern(16.708,10.455)
+	for side in [-1.,1.]:
+		var x:float=.073 if side<0. else 21.509
+		_piece(x,10.814,.364,.118,9.253,.134,bronze)
+		for j in 5:_piece(x,6.593+2.037*j,.363,.149,.046,.169,black)
+		_iron(x,15.528,.429,.227,.216,.121)
 	for i in 27:
 		var x:float=(i+.5)*21.562/27.
 		var y:float=5.827+.082*x-.019*maxf(0.,x-16.)
@@ -387,6 +436,7 @@ void fragment(){
 	lamp.emission_enabled=true
 	lamp.emission=Color("f6ae66")
 	lamp.emission_energy_multiplier=.193
+	d.street_glass.append([lamp,.93,Color("ffdaaa")])
 	curtain=d.material("1d2024",.224,.525)
 	glazed=d.material("454f57",.174,.58)
 	_rooms()

@@ -60,6 +60,8 @@ func run(controller):
  await qa.hub.begin(7,0)
  await qa.tick(8)
  qa.check("fleet_display",DisplayServer.window_get_mode()==3 and qa.hub.ui.config.get_value("display","quality")==2 and qa.hub.a.city.settings.values.quality==2)
+ # Keep the location and entry prompts out of the inspection images only.
+ qa.hub.ui.hide()
  walker=qa.hub.a.walker
  rig=Camera3D.new()
  rig.near=.023
@@ -74,7 +76,7 @@ func run(controller):
   var model=parked.get_child(0)
   var side=1. if i in [1,2,7] else -1.
   qa.check(tag+"snow",model.get_node("shell/snow").is_visible_in_tree() and model.get_meta("index")==i)
-  await follow(parked,Vector3(side*3.92,2.741,-4.76),Vector3(0.,.782,0.),37.,tag+"snow")
+  await follow(parked,Vector3(side*3.92,2.741,-4.76),Vector3(0.,.973 if i==7 else .782,0.),41. if i in [3,5,7] else 38.,tag+"snow")
   await follow(parked,Vector3(-side*2.39,3.951,-4.19),Vector3(0.,.79,0.),48.,tag+"snow_2")
  await climate(0)
  for i in 8:
@@ -98,11 +100,11 @@ func run(controller):
   var start_pos=parked.global_position
   qa.check(tag+"summer",not model.get_node("shell/snow").is_visible_in_tree())
   var mid=Vector3(0.,.98 if i==7 else .777,0.)
-  await follow(parked,Vector3(3.9 if i==7 else -3.9,2.411,-4.61),mid,43. if i==7 else 38.,tag+"front")
+  await follow(parked,Vector3(3.9 if i==7 else -3.9,2.411,-4.61),mid,46. if i==7 else 41.,tag+"front")
   if i!=3:
    if i==7:
     # Under four metres from the south wall. Use a nearer lens on that side.
-    await follow(parked,Vector3(3.193,1.55,-.117),mid,68.,tag+"side")
+    await follow(parked,Vector3(3.193,1.55,-.117),mid,72.,tag+"side")
    else:
     await follow(parked,Vector3(side*4.85,1.688,.012),mid,43.,tag+"side")
    await follow(parked,Vector3(-side*4.048,1.64,.182),mid,49.,tag+"side_2")
@@ -220,7 +222,7 @@ func streetscape():
   ["Museum_12",223.266,10.618,-164.138,221.228,11.598,-171.112,62.],
   ["Swit_rotunda", -550.379,-10.65,255.775,-555.481,-10.661,247.795,65.],
   ["Swit_kiosk", -540.75,-10.48,251.51,-537.1,-10.248,244.72,59.],
-  ["Swit_gate", -527.298,-10.43,163.67,-522.56,-10.84,168.12,69.],
+  ["Swit_gate", -520.417,-9.27,174.621,-525.036,-11.033,165.482,61.],
   ["DB2A_01",-518.91,-9.41,183.65,-511.74,-6.47,182.73,73.],
   ["DB2A_02",-517.12,-9.71,188.66,-512.5,-8.589,198.92,73.],
   ["DB2A_03",-517.89,-9.38,206.72,-507.565,-6.797,198.625,68.],

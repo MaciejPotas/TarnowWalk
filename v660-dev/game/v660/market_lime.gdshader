@@ -24,9 +24,9 @@ vec3 diamond(vec2 uv) {
  vec2 edge=.5-abs(v);
  vec2 fade=smoothstep(.018-width*.54,.043+width*.54,edge);
  float side=smoothstep(-width.x,width.x,abs(v.x)-abs(v.y));
- float tone=mix(mix(.128,.646,smoothstep(-width.y,width.y,v.y)),
-                mix(.281,.443,smoothstep(-width.x,width.x,v.x)),side);
- float body=mix(.745,tone,fade.x*fade.y);
+ float tone=mix(mix(.218,.573,smoothstep(-width.y,width.y,v.y)),
+                mix(.327,.428,smoothstep(-width.x,width.x,v.x)),side);
+ float body=mix(.635,tone,fade.x*fade.y);
  return vec3(.99,.961,.891)*mix(body,.424,smoothstep(.13,.43,width.y));
 }
 void fragment(){

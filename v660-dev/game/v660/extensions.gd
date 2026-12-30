@@ -28,12 +28,16 @@ static func build(d):
     low=minf(low,d.height(cur.x,cur.z)-.223)
     high=maxf(high,d.height(cur.x,cur.z)+2.57)
    var up=37.91 if row[0]=="DBAC" else maxf(row[3],minf(high,row[2]+heights.get(row[0],2.25)))
+   # The 14 short chords of the garden rotunda only start above the portico.
+   # Its recessed wall, soffit and piers are built by seminary.gd.
+   var arcade=row[0]=="DDB9" and i>=49 and i<=62
+   if arcade:low=-7.89
    var a=u+Vector3.UP*low
    var b=v+Vector3.UP*low
    var c=v+Vector3.UP*up
    var e=u+Vector3.UP*up
    faces.append_array(PackedVector3Array([a,b,c,a,c,e]))
-   if row[2]>low+.21:
+   if not arcade and row[2]>low+.21:
     var mid=(u+v)*.5
     mid.y=(low+row[2])*.5
     d.box(mid,Vector3(length+.015,row[2]-low+.035,.097),foundation,atan2(u.z-v.z,v.x-u.x))

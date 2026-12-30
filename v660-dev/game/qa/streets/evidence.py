@@ -118,7 +118,7 @@ def snapshot(selected=None):
                     trace_sha256=digest,external_assessment=signed,
                     access_status='BLOCKED_PASSAGE' if row['id']=='913956784' else 'UNREVIEWED',
                     connected_tunnel='913956783' if row['id']=='913956784' else None))
-            latest[kind][(row['id'],row['mode'],run['direction'])]=row
+            latest.setdefault(kind,{})[(row['id'],row['mode'],run['direction'])]=row
             key=(kind,row['id'],row['mode'],run['direction'],run['revision'],run['test_revision'])
             trials.setdefault(key,[]).append({k:row[k] for k in ('run','status','issue','engine')})
         del run['cases'],run['files']

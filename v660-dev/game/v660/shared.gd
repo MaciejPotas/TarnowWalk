@@ -4,6 +4,9 @@ extends RefCounted
 # the nominated body exactly on that edge. Do not extend these matches
 # to adjoining doors, setbacks or unrelated walls in the same mesh.
 const PAIRS={
+ "E154":{0:["DDB4",4],11:["DDB4",5]},
+ "D7CC":{1:["DC6E",0],2:["DC6E",9],4:["DC6E",5],20:["D72C",2],21:["D72C",1]},
+ "D888":{1:["D889",5]},
  "D773":{12:["D63B",1],13:["D63C",0],14:["D63C",1]},
  "DECB":{9:["E023",3],10:["E023",4],12:["E023",6]},
  "D946":{2:["E15E",0]},
@@ -15,7 +18,8 @@ const FLOOR=preload("res://v660/promenade.gd")
 static func probe(world,space,district,query,rings,key,i):
  var owner=PAIRS[key][i][0]
  var j=PAIRS[key][i][1]
- var path="OldTownEast/"+("Shell_" if owner=="D7C9" else "Lot_")+owner
+ var path="OldTownEast/"+("Shell_" if owner in ["D7C9","D889"] else "Lot_")+owner
+ if owner=="DDB4":path="OldTownEast/MarketWing_DDB4"
  var target=world.get_node_or_null(path)
  var outline=rings[key]
  var other=rings[owner]

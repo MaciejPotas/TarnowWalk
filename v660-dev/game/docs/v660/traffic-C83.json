@@ -1,0 +1,67 @@
+{
+  "batch": "83/bin/d59e2ccb2e9c2e",
+  "summary": {
+    "runtime": "26231a9ad6ccee51",
+    "pilot": "eef14c4bb346a39d",
+    "scope": "selected",
+    "passed_metres": 6372.5,
+    "samples": 11386,
+    "by_mode": {
+      "walk": 28,
+      "board": 28,
+      "car": 20
+    },
+    "checks": 76,
+    "passed": 76,
+    "failed": 0,
+    "expected": 741,
+    "unseen": 665,
+    "current_passed": 76,
+    "revisions": {
+      "26231a9ad6ccee51": 76
+    },
+    "issues": []
+  },
+  "matching_traces": 60,
+  "last": {
+    "bumper": {},
+    "contacts": 0,
+    "deferred_entries": 0,
+    "distance_m": 59.1736569019558,
+    "end": [
+      53.6810073852539,
+      -24.9083595275879
+    ],
+    "frontage": {},
+    "furthest_m": 58.6095924377441,
+    "gap_wait_ticks": 0,
+    "id": "210018534",
+    "issue": "",
+    "last_collider": "",
+    "length_m": 59.2632751464844,
+    "max_lateral_m": 2.10159516334534,
+    "mode": "car",
+    "quality": 2,
+    "renderer": "forward_plus",
+    "start_offset_m": 0.0,
+    "status": "PASS",
+    "street": "Krakowska",
+    "terminal_contact": "",
+    "ticks": 855,
+    "trace": "210018534-car.jsonl",
+    "traffic_brake_ticks": 0,
+    "traffic_wait_ticks": 152
+  },
+  "hashes": {
+    "210018534-car.jsonl": "9e32fd01ab3c05631c027674272c20cc693469260f257f204fc23f0e5e853784",
+    "engine.log": "42755afb6e3af9ff846163dfbc7d119dd8e6d304c1d23a679b142474c4bb36ed",
+    "manifest.json": "c35bc853c65733a88d4a6eb3e6a79a0aabbed9a951c5e76f38ee15646ae5a3c6",
+    "pilot.gd": "eef14c4bb346a39df9e62aa8a8d1a0f3f6e7482f3fcdbae55b760d406671cf73",
+    "pilot.json": "321c815c21f07a1e1338c982155160076da0558c9c78843aba3c9a6f6d0272e4",
+    "routes.jsonl": "3b5c6f74ee6f0d24fb0e10c6fb0141c8b0d20b6a749a1885552348f405b6b32e",
+    "source.zip": "88521d4396200e186d49e73aec9ae0f8f17a149dce28c13390598bc6048ad2f8",
+    "trace_review.csv": "b8cfe3e85b2027c190734a7bda763876faa74dcf21a3c6f1e81f7d1511f289a4",
+    "trace_review.json": "7e5fa9f6cb444649a8d193841de4c14b0991b42a89950b661a7871df25772e61"
+  },
+  "events": []
+}

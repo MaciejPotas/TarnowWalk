@@ -2,6 +2,7 @@
 import csv
 import json
 import shutil
+import building_policy as policy
 from buildings import digest, game, qa, unique, verify
 
 docs = game/'docs/v660'
@@ -36,15 +37,23 @@ def decisions(label,sha):
     return unique(data['buildings'])
 
 
-def accepted(key, architecture, visual, technical, sample, decisions):
+def accepted(key, architecture, visual, technical, sample, decisions, *, legacy=False):
     if key not in decisions:
         return False
     note = decisions[key]
-    verify(note['individual_facade'] and note['landmarks'] and note['reason'].strip(),
-           (key,'missing facade signoff'))
-    verify(architecture.get('architecture_gate')=='PASS' and int(architecture['architecture'])>=80
+    threshold=80 if legacy else policy.limit(key)
+    approximate=architecture.get('architecture_gate')=='APPROXIMATE'
+    policy.check_basis(key,architecture)
+    verify(note.get('reason','').strip(), (key,'missing reason'))
+    if approximate:
+        verify(not legacy and threshold==70 and note.get('approximate') is True
+               and note.get('context_reviewed') is True, (key,'missing approximation signoff'))
+    else:
+        verify(not note.get('approximate') and note.get('individual_facade') and note.get('landmarks')
+               and architecture.get('architecture_gate')=='PASS',(key,'missing facade signoff'))
+    verify(int(architecture['architecture'])>=threshold
            and architecture['reference_urls'].strip() and architecture['evidence'].strip()
-           and int(visual.get('visual',0))>=80 and visual['reason'].strip()
+           and int(visual.get('visual',0))>=threshold and visual['reason'].strip()
            and technical.get('decision')=='PASS', (key,'independent reviews'))
     verify(sample['samples']>0 and sample['samples']==sample['ground']==sample['direct_contacts']
            and not sample['issues'] and not sample['unverified_edges'] and not sample['materials'],

@@ -1,0 +1,49 @@
+{
+  "tag": "W660C101",
+  "pck": "51ba5978990fafc4a42011f191be9af7a0ac2f390b862cc3e3ed088d583e6223",
+  "log": "fbbdb120b377017f62515ecca5053f9b6ac48cbe9dba107803636f117f95855d",
+  "styles": {
+    "11FD": [
+      "glazed",
+      "ventilated",
+      "glazed",
+      "hinged",
+      "hinged",
+      "ventilated",
+      "hinged",
+      "glazed",
+      "ventilated"
+    ],
+    "osm-1036392811": [
+      "hinged",
+      "ventilated",
+      "hinged",
+      "glazed",
+      "ventilated",
+      "ventilated",
+      "hinged",
+      "glazed"
+    ],
+    "osm-1034298929": [
+      "ventilated",
+      "hinged"
+    ]
+  },
+  "captures": {
+    "11FD-front.jpg": "1061b108e0cd92a1ae4fc82d37237ed4a06549d42f2c40c41a46d9d9b26a1de2",
+    "11FD-left.jpg": "4baa192538d470165c0de4a31e17634a227994675e564243006a8efb146f3543",
+    "11FD-right.jpg": "5fcbcfa8e739cdaf006a12a779488e18c6f1b1abd1ae9f391bd7c4a01e33782d",
+    "11FD-detail.jpg": "2cf8edb561d274d8af65948114407c0b2f301d90ff1c27b1bc60bd7a78c541f9",
+    "11FD-control.jpg": "8b9df9b4282c51236a440ecbb7d2214f74e41c1f4ea47a10ee60b879f377070a",
+    "osm-1036392811-front.jpg": "d24f29847fcbd1bae0498e41eec151bf2421642e317294b821ac2db185bc96c5",
+    "osm-1036392811-left.jpg": "7143bb52dab32ebd79030afae5d0597ca7ee241510f8c3492ad2e7cc1a62123e",
+    "osm-1036392811-right.jpg": "f7555fff141954297458c47feeb68d9b10f6fc95ccd496b014c58563354c90ea",
+    "osm-1036392811-detail.jpg": "3244843c9260e8ee0fefbc822f7608476a52f11f3cc6d885562fba4e10a1cccb",
+    "osm-1036392811-control.jpg": "73bb825588121238f2bb51f900620a9228806fdeff8b6fc0c251b5d62bba53ce",
+    "osm-1034298929-front.jpg": "fc5f5583e12997c22e4e78939c29baf8d953a0e4c3dc871c079fea450e389c2e",
+    "osm-1034298929-left.jpg": "7f1e3310b394dcde20c0795bb3ec0ae01c91d197233e5dbdfd2e7f0408293894",
+    "osm-1034298929-right.jpg": "bb90370f2762c8ffcda9d67ea7ba426a0632b6eb450be4e47436a25dbe0dc241",
+    "osm-1034298929-detail.jpg": "b52b70825da4e89f98bee5fa9bbc2954a9c7c89180949d90bc2866a799a5efef",
+    "osm-1034298929-control.jpg": "d2d273f7fc8a895e6182b52dfa02ece69873141e6a4703e9df5068d9b39f3419"
+  }
+}

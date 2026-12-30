@@ -16,6 +16,15 @@ func run(q,start:int,count:int):
  c.fov=74.
  tree.current_scene.add_child(c)
  c.make_current()
+ # In-memory change after mobility tests. Do not write the player's
+ # settings or alter the lighting of normal play.
+ if "--survey-daylight" in OS.get_cmdline_user_args():
+  qa.hub.a.quick_dusk=false
+  qa.hub.a.city.settings.values.time=1
+  qa.hub.a.city.settings.values.season=0
+  qa.hub.a.city.settings.values.weather=0
+  qa.hub.a.city.apply(true)
+  for settle in 12:await RenderingServer.frame_post_draw
  var rows=JSON.parse_string(FileAccess.get_file_as_string("res://v660/views.json"))
  var street_cameras=JSON.parse_string(FileAccess.get_file_as_string("res://v660/street_cameras.json"))
  var offsets=JSON.parse_string(FileAccess.get_file_as_string("res://v660/view_offsets.json")) if FileAccess.file_exists("res://v660/view_offsets.json") else {}
@@ -45,6 +54,18 @@ func run(q,start:int,count:int):
  DirAccess.make_dir_recursive_absolute(output)
  var space=qa.hub.a.get_world_3d().direct_space_state
  var district=tree.current_scene.find_child("OldTownEast",true,false)
+ # Read the actual rendered instances. The headless renderer returns
+ # identity transforms for each MultiMesh instance.
+ if "--revisit" in OS.get_cmdline_user_args():
+  var batch=district.get_node("CarvedAttic")
+  var stones=[]
+  for i in batch.multimesh.instance_count:
+   var pose=batch.global_transform*batch.multimesh.get_instance_transform(i)
+   var radii=pose.basis.get_scale()
+   stones.append([pose.origin.x,pose.origin.y,pose.origin.z,radii.x,radii.y,radii.z])
+  print("TW660 attic stones ",JSON.stringify(stones))
+  preload("res://v660/market_checks.gd").weather(district)
+  preload("res://v660/inspect.gd").museum_fittings(district)
  var yards=preload("res://v660/yards.gd")
  if "--rider-views" in OS.get_cmdline_user_args():
   await preload("res://v660/rider_views.gd").run(qa,tree.current_scene.find_child("OldTownEast",true,false))
@@ -366,7 +387,14 @@ func run(q,start:int,count:int):
     p=Vector3(327.,0.,10.22)
     face=Vector3(346.161,0.,13.41)
    if r[0]=="E1CB" and j==2:
-    p=Vector3(198.07,0.,-62.437)
+    p=Vector3(183.031,0.,-59.54)
+    face=Vector3(169.4,0.,-56.77)
+   if r[0]=="osm-1037212970" and j==4:p=Vector3(-378.65,0.,170.76)
+   if r[0]=="osm-221183016" and j==4:p=Vector3(-219.16,0.,208.54)
+   if r[0]=="osm-1225949162":
+    r[6]=3.42
+    p=Vector3([53.81,55.24,54.24,56.84,55.61][j],0.,[-92.42,-96.21,-90.84,-94.89,-92.96][j])
+    face=Vector3(59.56,0.,-94.04 if j==3 else -91.61)
    if r[0] in ["D7D0","D7CF"] and j in [0,3]:
     var pierogi=r[0]=="D7D0"
     var axis=Basis(Vector3.UP,.3488154 if pierogi else .3179609)
@@ -536,10 +564,16 @@ func run(q,start:int,count:int):
     var calibrated=street_cameras[r[0]][str(j)]
     p=Vector3(calibrated[0],0.,calibrated[1])
     face=Vector3(calibrated[2],0.,calibrated[3])
+   if r[0]=="D76E":
+    r[6]=11.87
+    if j==0:
+     p=Vector3(292.69,0.,-135.952)
+     face=Vector3(291.64,0.,-140.718)
    # For unlabelled service buildings, aim detail views at a real
    # generated door, as long as it is visible from this side of the lot.
    var opening=null
-   if j==3 and district and district.entrance_points.has(r[0]) and (yards.FACES.has(r[0]) or r[0] in ["DF7D","DF7E","D677","DAC9","D70B","E19A","DD66","E011"]):
+   var courtyard_wing=r[0] in ["twF06w","twF08w","twB21w","twL02w","twL01e","twL03e","twPR1","twPR2","twPR4","twPR5","twSZ41","twSZ45","twSZ46","twSZ54"]
+   if j==3 and district and district.entrance_points.has(r[0]) and (courtyard_wing or yards.FACES.has(r[0]) or r[0] in ["DF7D","DF7E","D677","DAC9","D70B","E19A","DD66","E011"]):
     var best=INF
     for candidate in district.entrance_points[r[0]]:
      var delta=p-candidate[0]
@@ -587,12 +621,125 @@ func run(q,start:int,count:int):
    if r[0]=="0755" and j==3:
     c.look_at(Vector3(348.,10.734,13.91))
     c.fov=39.
+   if j==4 and r[0] in ["E154","DDB4"]:
+    var yard=[326.,43.,-86.,314.,16.,-100.,41.] if r[0]=="E154" else [318.,34.,-119.,310.,16.,-106.,54.]
+    c.global_position=Vector3(yard[0],yard[1],yard[2])
+    c.look_at(Vector3(yard[3],yard[4],yard[5]))
+    c.fov=yard[6]
+   if r[0]=="DDB4" and j==3:
+    c.global_position=Vector3(278.155,8.05,-100.691)
+    c.look_at(Vector3(280.53,8.146,-101.435))
+    c.fov=65.
+   if r[0]=="D7CE" and j==3:
+    c.global_position=Vector3(233.21,9.039,-114.464)
+    c.look_at(Vector3(232.91,9.324,-120.312))
+    c.fov=53.
+   if r[0]=="D760" and j in [1,3,4]:
+    var west={1:[-262.,-5.096,38.85,-251.,-2.37,45.82,65.],3:[-254.34,-5.173,41.33,-250.95,-5.197,43.789,56.],4:[-261.,11.,42.,-249.93,-3.1,46.84,52.]}[j]
+    c.global_position=Vector3(west[0],west[1],west[2])
+    c.look_at(Vector3(west[3],west[4],west[5]))
+    c.fov=west[6]
+   if r[0]=="CEA2" and j in [3,4]:
+    c.global_position=Vector3(-226.05,-4.55,153.72) if j==3 else Vector3(-221.85,13.,151.12)
+    c.look_at(Vector3(-223.11,-2.61,160.41) if j==3 else Vector3(-225.37,-2.12,160.41))
+    c.fov=78. if j==3 else 61.
+   if r[0]=="osm-221182652" and j==4:
+    c.global_position=Vector3(-218.46,-3.86,152.87)
+    c.look_at(Vector3(-224.22,-1.41,160.11))
+    c.fov=76.
+   if r[0]=="osm-1034601500":
+    var alcove=[[-327.4,-7.39,216.37,-327.74,-7.03,219.02,82.],[-325.32,-7.38,216.34,-327.38,-7.08,219.33,71.],[-323.91,-7.38,219.5,-326.69,-7.01,219.92,79.],[-326.93,-7.44,217.37,-327.66,-7.63,218.99,76.],[-323.1,2.2,215.83,-327.45,-7.42,219.88,52.]][j]
+    c.global_position=Vector3(alcove[0],alcove[1],alcove[2])
+    c.look_at(Vector3(alcove[3],alcove[4],alcove[5]))
+    c.fov=alcove[6]
+   if r[0]=="osm-942539756" and j==4:
+    c.global_position=Vector3(-643.31,-6.34,398.88)
+    c.look_at(Vector3(-648.67,-11.27,392.67))
+    c.fov=58.
+   if r[0]=="DE05" and j in [2,4]:
+    c.global_position=Vector3(-466.81,-10.297,257.56) if j==2 else Vector3(-473.6,.01,256.32)
+    c.look_at(Vector3(-466.36,-11.01,262.34) if j==2 else Vector3(-469.8,-11.35,264.67))
+    c.fov=62. if j==2 else 55.
+   if r[0]=="osm-1570125472":
+    var platform=[[.12,1.61,6.52,.21,1.48,.57,43.],[-4.2,1.64,5.6,-.26,1.44,.38,45.],[4.83,1.62,4.76,.33,1.42,.26,43.],[3.91,1.49,1.33,1.73,1.24,.281,69.],[3.75,2.16,8.52,-3.18,1.27,1.13,49.]][j]
+    var booth=district.get_node("Lot_osm-1570125472")
+    c.global_position=booth.to_global(Vector3(platform[0],platform[1]-1.345,platform[2]))
+    c.look_at(booth.to_global(Vector3(platform[3],platform[4]-1.345,platform[5])))
+    c.fov=platform[6]
+   if r[0]=="D749" and j==1:
+    c.global_position=Vector3(-343.4,-6.47,118.45)
+    c.look_at(Vector3(-330.72,-1.19,105.1))
+    c.fov=65.
+   if r[0] in ["D749","osm-221182520"] and j==3:
+    c.global_position=Vector3(-308.62,-6.663,93.08) if r[0]=="D749" else Vector3(-309.532,-6.751,91.609)
+    c.look_at(Vector3(-313.29,-6.894,94.36))
+    c.fov=52.
+   if r[0]=="osm-221182520" and j==4:
+    c.global_position=Vector3(-281.,32.,143.)
+    c.look_at(Vector3(-312.,6.,138.))
+    c.fov=47.
+   if r[0]=="DE03" and j==4:
+    # Look across the north edge of the service lane from the road.
+    c.global_position=Vector3(-515.5,-6.49,178.42)
+    c.look_at(Vector3(-519.,-11.79,187.33))
+    c.fov=55.
+   if r[0]=="osm-910126414" and j==4:
+    c.global_position=Vector3(207.932,7.53,-232.4)
+    c.look_at(Vector3(207.932,12.578,-213.65))
+    c.fov=55.
    if r[0]=="D7D1" and j==0:
     c.global_position=Vector3(224.,7.95,-46.)
     c.look_at(Vector3(241.,16.22,-75.))
     c.fov=53.
+   if r[0]=="D7D1" and j==3:
+    c.global_position=Vector3(233.61,8.35,-98.64)
+    c.look_at(Vector3(231.3234,16.9916,-87.61))
+    c.fov=32.
+   if r[0]=="D7D1" and j in [1,2,4]:
+    var shot={1:[216.,8.26,-110.,236.,19.8,-83.,62.],2:[274.,8.17,-91.,241.,16.7,-81.,54.],4:[260.,23.3,-107.,245.,19.91,-91.,24.]}[j]
+    c.global_position=Vector3(shot[0],shot[1],shot[2])
+    c.look_at(Vector3(shot[3],shot[4],shot[5]))
+    c.fov=shot[6]
+   if r[0]=="E0B4" and j in [0,3,4]:
+    var portal={0:[222.11,11.31,-169.26,221.83,13.07,-177.82,71.],3:[221.55,11.02,-176.21,220.38,10.77,-193.55,77.],4:[219.85,10.43,-200.47,220.313,11.63,-194.018,72.]}[j]
+    c.global_position=Vector3(portal[0],portal[1],portal[2])
+    c.look_at(Vector3(portal[3],portal[4],portal[5]))
+    c.fov=portal[6]
+   if r[0]=="D7CC" and j==4:
+    c.global_position=Vector3(246.73,13.8,-179.5)
+    c.look_at(Vector3(248.442,14.54,-172.89))
+    c.fov=107.
+   if r[0]=="D72C" and j==3:
+    c.global_position=Vector3(237.816,10.192,-176.229)
+    c.look_at(Vector3(238.117,10.548,-171.286))
+    c.fov=56.
+   if r[0]=="DC6E" and j==3:
+    c.global_position=Vector3(255.42,12.412,-180.07)
+    c.look_at(Vector3(256.607,14.052,-174.605))
+    c.fov=68.
+   if r[0] in ["D887","D888"] and j==4:
+    var st0=Vector3(150.636,0.,-52.845)
+    var axis0=Vector3(35.077,0.,-7.246).normalized()
+    var dist0=31.6 if r[0]=="D887" else -15.85
+    c.global_position=st0+dist0*axis0+Vector3.UP*(8.18 if dist0>0. else 6.72)
+    c.look_at(st0+axis0*(dist0+8.)+Vector3.UP*(9.44 if dist0>0. else 7.59))
+    c.fov=65.
+   if r[0]=="DD51" and j==4:
+    c.global_position=Vector3(155.535,26.8,-78.327)
+    c.look_at(Vector3(164.8,17.92,-78.557))
+    c.fov=76.
+   if r[0]=="DD20" and j==4:
+    c.global_position=Vector3(168.85,11.642,-37.4)
+    c.look_at(Vector3(175.715,11.522,-39.298))
+    c.fov=81.
+   if r[0]=="D889" and j==4:
+    var basis0=Basis(Vector3.UP,atan2(7.246,35.077))
+    var pivot0=Vector3(150.636,0.,-52.845)
+    c.global_position=pivot0+basis0*Vector3(21.3,8.205,1.73)
+    c.look_at(pivot0+basis0*Vector3(33.81,10.28,-1.23))
+    c.fov=64.
    if r[0]=="D889" and j in [0,1,2,3]:
-    var placement=[[164.647,7.64,-54.645,158.431,10.291,-56.322,74.],[151.625,7.66,-51.468,157.491,10.918,-56.386,76.],[169.427,7.51,-57.787,152.525,9.437,-54.232,52.],[158.021,7.32,-53.426,156.896,10.611,-56.134,48.]][j]
+    var placement=[[164.647,7.64,-54.645,158.431,10.291,-56.322,74.],[151.44,7.66,-52.46,157.491,10.918,-56.386,76.],[169.427,7.51,-57.787,152.525,9.437,-54.232,52.],[158.021,7.32,-53.426,156.896,10.611,-56.134,48.]][j]
     c.global_position=Vector3(placement[0],placement[1],placement[2])
     c.look_at(Vector3(placement[3],placement[4],placement[5]))
     c.fov=placement[6]
@@ -616,9 +763,27 @@ func run(q,start:int,count:int):
    if j==3 and r[0] in ["DD00","D707","D71C","D720","DDB9","E09F","E3BD"]:
     c.look_at(Vector3(face.x,p.y-.346,face.z))
     c.fov=54.
-   if r[0]=="DDB9" and j==3:
-    c.look_at(Vector3(-72.14,2.142,-376.86))
-    c.fov=78.
+   if r[0]=="DDB9":
+    # North-west garden views of the wide stair and the three smaller cones.
+    var garden=[
+     [-108.4,-5.151,-390.17,-74.08,3.54,-352.722,59.],
+     [-117.8,-5.7,-336.22,-74.264,3.717,-356.131,52.],
+     [-83.543,-5.35,-405.72,-68.03,3.717,-376.52,57.],
+     [-80.54,-7.76,-387.635,-70.21,-7.893,-378.53,43.],
+     [-99.542,1.219,-373.141,-72.172,4.213,-373.082,64.]][j]
+    c.global_position=Vector3(garden[0],garden[1],garden[2])
+    c.look_at(Vector3(garden[3],garden[4],garden[5]))
+    c.fov=garden[6]
+   if r[0]=="DD1B":
+    var academy=[
+     [123.71,8.4,-134.74,115.176,10.7,-139.296,68.],
+     [115.428,8.2,-125.259,114.057,10.7,-136.404,58.],
+     [127.362,9.01,-152.,122.065,11.31,-156.306,73.],
+     [116.184,7.193,-127.044,111.585,7.356,-128.863,59.],
+     [122.075,8.21,-139.947,117.829,9.62,-145.571,51.]][j]
+    c.global_position=Vector3(academy[0],academy[1],academy[2])
+    c.look_at(Vector3(academy[3],academy[4],academy[5]))
+    c.fov=academy[6]
    if r[0]=="DC4C" and j==3:
     c.look_at(Vector3(-156.26,3.966,-117.71))
     c.fov=61.
@@ -674,9 +839,8 @@ func run(q,start:int,count:int):
     c.global_position.y+=3.142
     c.look_at(Vector3(-745.57,-11.228,298.421))
     c.fov=51.
-   if r[0] in ["DCF8","DCF9","DCFA"] and j==3:
-    c.look_at(Vector3(face.x,p.y-.004,face.z))
-    c.fov=56.
+   if r[0] in ["DCF8","DCF9","DCFA","E08C","E08E"] and j==3:
+    preload("res://v660/storefronts.gd").compose(district,space,c,r[0])
    if r[0]=="DDC1" and j==4:
     c.global_position.y+=7.
     c.look_at(Vector3(179.1,2.1,-361.731))
@@ -755,6 +919,87 @@ func run(q,start:int,count:int):
     c.look_at(Vector3(face.x,p.y-.219,face.z))
     c.fov=55.
    if r[0]=="D888" and j==0:c.fov=maxf(c.fov,74.)
+   if r[0]=="11F6" and j==0:
+    c.look_at(Vector3(-101.92,4.27,212.71))
+    c.fov=72.
+   if r[0]=="twB24":
+    var west_end=[
+     [440.524,2.184,-34.198,450.93,6.87,-37.532,76.],
+     [436.832,8.981,-48.774,451.1,7.36,-38.03,56.],
+     [442.052,-.775,-19.132,453.88,6.127,-32.873,52.],
+     [469.83,.14,-26.097,466.723,1.464,-34.295,47.],
+     [440.698,7.441,-34.577,450.873,9.791,-37.821,55.]][j]
+    c.global_position=Vector3(west_end[0],west_end[1],west_end[2])
+    c.look_at(Vector3(west_end[3],west_end[4],west_end[5]))
+    c.fov=west_end[6]
+   if r[0]=="twB24a":
+    var apse=[
+     [491.386,-1.286,-29.211,486.731,5.364,-43.641,66.],
+     [481.422,-1.332,-27.673,477.722,5.331,-39.991,68.],
+     [505.329,2.047,-34.612,487.183,6.009,-44.01,52.],
+     [497.551,6.42,-43.319,494.33,7.581,-47.613,61.],
+     [509.883,10.832,-54.634,493.276,7.971,-51.843,61.]][j]
+    c.global_position=Vector3(apse[0],apse[1],apse[2])
+    c.look_at(Vector3(apse[3],apse[4],apse[5]))
+    c.fov=apse[6]
+   if r[0]=="E86D" and j==3:
+    c.global_position=Vector3(-608.516,-9.327,143.809)
+    c.look_at(Vector3(-615.43,-10.179,150.741))
+    c.fov=55.
+   if r[0]=="D678":
+    var place=[
+     [-424.69,-8.722,146.52,-434.61,-5.056,141.35,79.],
+     [-423.32,-9.936,154.84,-434.89,-5.203,140.86,64.],
+     [-426.78,-9.471,128.168,-434.82,-5.044,137.53,72.],
+     [-425.749,-4.814,135.277,-433.994,-2.729,136.43,61.],
+     [-427.72,-9.885,145.428,-435.741,-8.544,144.578,61.]][j]
+    c.global_position=Vector3(place[0],place[1],place[2])
+    c.look_at(Vector3(place[3],place[4],place[5]))
+    c.fov=place[6]
+   if j==3 and r[0] in ["DDB2","DDE6"]:
+    var third=r[0]=="DDB2"
+    c.global_position=Vector3(294.526,8.243,-138.719) if third else Vector3(306.843,8.035,-140.548)
+    c.look_at(Vector3(294.956,8.411,-134.979) if third else Vector3(306.474,7.769,-137.035))
+    c.fov=71. if third else 68.
+   if r[0] in ["E3B3","E3B4","E424","DDC3","E2B5"]:
+    preload("res://v660/market_checks.gd").compose(c,r[0],j)
+   if key=="views/E197-left":c.global_position=Vector3(-403.569,-9.679,155.27)
+   if r[0]=="E167":
+    var place=[
+     [67.8,1.26,-204.23,59.86,7.37,-184.25,57.],
+     [85.3,5.61,-185.2,74.,9.1,-173.,77.],
+     [49.3,-.56,-196.82,58.4,4.94,-184.8,72.],
+     [76.65,5.74,-160.48,72.3,6.37,-162.12,66.],
+     [57.87,.31,-191.14,56.5,1.34,-185.5,59.]][j]
+    c.global_position=Vector3(place[0],place[1],place[2])
+    c.look_at(Vector3(place[3],place[4],place[5]))
+    c.fov=place[6]
+   if key=="views/CEA8-right":
+    c.global_position=Vector3(-230.594,-6.427,366.388)
+    c.look_at(Vector3(-234.465,-.71,386.935))
+   if key=="views/D65C-left":c.global_position=Vector3(51.386,1.794,25.709)
+   if key=="views/osm-1034298916-front":c.global_position=Vector3(-200.764,-4.269,138.806)
+   if key=="views/twSZ45-right":c.global_position=Vector3(463.266,-7.994,227.478)
+   if j==3 and r[0] in preload("res://v660/door_audit.gd").IDS:
+    preload("res://v660/door_audit.gd").detail(district,space,c,r[0])
+   # Zakątna faces south. The recess between the party walls faces north.
+   if r[0] in ["DC31","DC32","DC33","DC34"]:
+    var zakatna={"DC31":[308.98,-23.73,9.52,10.1],"DC32":[319.3,-26.42,7.36,6.73],"DC33":[325.1,-28.38,7.34,6.94],"DC34":[330.6,-27.58,8.19,7.28]}[r[0]]
+    var aim=Vector3(zakatna[0],zakatna[2],zakatna[1])
+    var outward=Vector3(.286,0.,.958).normalized()
+    var along=Vector3(.958,0.,-.286).normalized()
+    var eye=aim+outward*zakatna[3]*[1.,.86,.94,.52,1.18][j]+along*[0.,-4.1,4.35,.81,-1.69][j]
+    var paving=space.intersect_ray(PhysicsRayQueryParameters3D.create(eye+Vector3.UP,eye-Vector3.UP*10.,1))
+    if not paving or paving.normal.y<.85:
+     push_error("Zakątna pavement "+key)
+    else:
+     eye.y=paving.position.y+1.62
+     if j==3:aim.y=6.57
+     c.global_position=eye
+     c.look_at(aim)
+     c.fov=[64.,69.,71.,57.,69.][j]
+     var facade=space.intersect_ray(PhysicsRayQueryParameters3D.create(eye,aim-outward*.7,1))
+     print("TW660 Zakatna view ",JSON.stringify([key,paving.position.y,str(facade.collider.get_path()) if facade else "",facade.position.distance_to(aim) if facade else null]))
    c.reset_physics_interpolation()
    # Let shadow maps settle after loading the first remote street.
    if i==start and j==0:
@@ -860,4 +1105,4 @@ func run(q,start:int,count:int):
    c.reset_physics_interpolation()
    await qa.shot("proof-"+view[0])
  qa.log.close()
- tree.quit()
+ tree.quit(1 if qa.bad else 0)

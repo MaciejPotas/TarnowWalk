@@ -5,6 +5,9 @@ import unittest
 from pathlib import Path
 
 PAIRS = {
+    ('D7CC',1):('DC6E',0), ('D7CC',2):('DC6E',9), ('D7CC',4):('DC6E',5),
+    ('D7CC',20):('D72C',2), ('D7CC',21):('D72C',1), ('D888',1):('D889',5),
+    ('E154',0):('DDB4',4), ('E154',11):('DDB4',5),
     ('D773',12):('D63B',1), ('D773',13):('D63C',0), ('D773',14):('D63C',1),
     ('DECB',9):('E023',3), ('DECB',10):('E023',4), ('DECB',12):('E023',6),
     ('D946',2):('E15E',0), ('D7CA',6):('D7C9',6), ('D7CA',7):('D7C9',5)
@@ -23,7 +26,8 @@ def inside(ring,x,y):
 
 def joint(key,i,record,rings,bodies):
     parcel,j=PAIRS[key,i]
-    path="OldTownEast/"+("Shell_" if parcel=="D7C9" else "Lot_")+parcel
+    prefix={"D7C9":"Shell_","D889":"Shell_","DDB4":"MarketWing_"}
+    path="OldTownEast/"+prefix.get(parcel,"Lot_")+parcel
     require(record["valid"] is True and record["edge"]==j and record["owner"]==path
             and bodies.get(f"{path}:shared:{j}")==1, "wrong party wall")
     ring=rings[key]
@@ -67,7 +71,7 @@ def footway(data):
             require(lane==i-3 and abs(height-h)<.00001 and hit=="","blocked lane")
 
 
-def check_shared(log,samples):
+def check_shared(log,samples,revision=14):
     rings={k:r for k,r,*_ in json.loads((Path(__file__).parents[1]/"v660/parcels.json").read_bytes())}
     seen=set()
     lines=log.splitlines()
@@ -78,7 +82,12 @@ def check_shared(log,samples):
             require((key,i) in PAIRS and (key,i) not in seen,"unexpected joint")
             joint(key,i,json.loads(raw),rings,samples[key]["verified_bodies"])
             seen.add((key,i))
-    require(seen==set(PAIRS),"missing joints")
+    expected=set(PAIRS)
+    if revision<14:
+        expected-={('E154',0),('E154',11)}
+    if revision<13:
+        expected-={k for k in PAIRS if k[0] in ('D7CC','D888')}
+    require(seen==expected,"missing joints")
     def single(marker):
         row, = [json.loads(s[len(marker):]) for s in lines if s.startswith(marker)]
         return row

@@ -2,7 +2,7 @@
 Original negative checks remain negative even when a follow-up drive passed.
 The fields current and current_test refer here to the frozen package.
 """
-import argparse,json,math,sys,collections,time
+import argparse,csv,json,math,sys,collections,time
 from pathlib import Path
 from evidence import base,sha,revision,write,rows
 
@@ -25,6 +25,8 @@ def export(key):
     paths=[p.parent for pattern in ('*/bin/*/campaign.txt','links/*/bin/*/campaign.txt') for p in base.glob(pattern) if p.read_text(encoding='utf8')==key]
     runs=[]
     trace_count=0
+    reviewed=0
+    reviewed_runs=set()
     for p in sorted(paths):
         run=json.loads((p/'manifest.json').read_bytes())
         kind=run['kind']
@@ -56,10 +58,24 @@ def export(key):
             for k in ('direction','revision','test_revision','run','engine','current','current_test'):c[k]=run[k]
             collected[kind].append(c)
             if c['status']!='PASS':problems.append([run['run'],c.get('id'),c.get('mode'),c.get('issue')])
+        runs.append(run)
         if kind in ('routes','passages') and result:
             review=p/'trace_review.json'
-            if review.exists():
+            index=p/'trace_review.csv'
+            if review.exists() and index.exists():
                 summary=json.loads(review.read_bytes())
+                with index.open(encoding='utf-8-sig',newline='') as stream:
+                    records=list(csv.DictReader(stream))
+                if (summary['runtime']!=version or summary['pilot']!=pilot
+                        or not (summary['checks']==len(records)==len(cases)==run['expected'])
+                        or summary['samples']!=sum(int(row['samples']) for row in records)
+                        or any((row['id'],row['mode'],row['run'],row['direction'])!=(c['id'],c['mode'],run['run'],run['direction'])
+                               or not (p/c['trace']).is_file() or row['trace_sha256']!=sha(p/c['trace'])
+                               for row,c in zip(records,cases))):
+                    problems.append([run['run'],'trace records do not match frozen run'])
+                    continue
+                reviewed+=len(records)
+                reviewed_runs.add(run['run'])
                 trace_count+=summary['samples']
                 for entry in summary['issues']:
                     problems.append([run['run'],entry['id'],entry['mode'],entry['reason']])
@@ -67,13 +83,15 @@ def export(key):
                         if c['id']==entry['id'] and c['mode']==entry['mode'] and c['status']=='PASS':
                             c.update(status='FAIL',issue='TRACE_REVIEW',trace_reason=entry['reason'])
             else:problems.append([run['run'],'missing trace review'])
-        runs.append(run)
+    all_reviewed=bool(result and trace_count and reviewed==result['expected']+result['linked_checks']
+                      and reviewed_runs=={r['run'] for r in result['runs'] if r['kind'] in ('routes','passages')})
+    if result and not all_reviewed:problems.append(['incomplete trace coverage'])
     status='RUNNING' if not result else ('FAIL' if problems else result['status'])
     counts={k:{'pass':sum(r['status']=='PASS' for r in value),'observed':len(value)} for k,value in collected.items()}
     distance=round(sum(r['distance_m'] for r in collected['routes'] if r['status']=='PASS' and 'distance_m' in r),1)
     summary=dict(campaign=key,revision=version,test_revision=pilot,freeze_sha256=sha(folder/'freeze.json'),baseline='frozen',
                  status=status,finalized=bool(result),verified_samples=trace_count,passed_distance_m=distance,checks=counts,
-                 issues=problems,trace_review_complete=bool(result) and bool(trace_count))
+                 issues=problems,reviewed_cases=reviewed,trace_review_complete=all_reviewed)
     write(folder/'evidence.json',dict(**summary,runs=runs,incomplete_runs=[r for r in runs if r['engine']!='complete'],
                                       mixed_outcomes=[],frontage_reviews=[],**collected))
     write(folder/'progress.json',summary)

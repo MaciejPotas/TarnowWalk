@@ -1,0 +1,91 @@
+{
+  "batch": "63/bin/7a63ce14c556de",
+  "summary": {
+    "runtime": "acfcf72737381ec7",
+    "pilot": "eef14c4bb346a39d",
+    "scope": "selected",
+    "passed_metres": 6314.6,
+    "samples": 11459,
+    "by_mode": {
+      "walk": 28,
+      "board": 28,
+      "car": 19
+    },
+    "checks": 76,
+    "passed": 75,
+    "failed": 1,
+    "expected": 741,
+    "unseen": 665,
+    "current_passed": 75,
+    "revisions": {
+      "acfcf72737381ec7": 76
+    },
+    "issues": [
+      {
+        "stop": "center",
+        "center_gap_m": "",
+        "wall_clearance_m": "",
+        "mapped_m": 59.2632751464844,
+        "travelled_m": 48.9279421336541,
+        "sampled_m": 48.92633764092792,
+        "max_lateral_m": 1.7549946308136,
+        "id": "210018534",
+        "mode": "car",
+        "direction": "forward",
+        "run": "63/bin/7a63ce14c556de",
+        "revision": "acfcf72737381ec7",
+        "current": true,
+        "current_test": true,
+        "ticks": 1543,
+        "samples": 155,
+        "trace_sha256": "ce8179b61af49b7d0a3520582fb7b04e086f328de3c08323bd458d1f6b49603b",
+        "reason": "STUCK, short traversal, short progress, endpoint"
+      }
+    ]
+  },
+  "matching_traces": 76,
+  "last": {
+    "bumper": {},
+    "contacts": 0,
+    "deferred_entries": 0,
+    "distance_m": 48.9279421336541,
+    "end": [
+      44.5841445922852,
+      -20.3381271362305
+    ],
+    "frontage": {},
+    "furthest_m": 48.4365921020508,
+    "gap_wait_ticks": 0,
+    "id": "210018534",
+    "issue": "STUCK",
+    "last_collider": "",
+    "length_m": 59.2632751464844,
+    "max_lateral_m": 1.7549946308136,
+    "mode": "car",
+    "quality": 2,
+    "renderer": "forward_plus",
+    "start_offset_m": 0.0,
+    "status": "FAIL",
+    "street": "Krakowska",
+    "terminal_contact": "",
+    "ticks": 1543,
+    "trace": "210018534-car.jsonl",
+    "traffic_brake_ticks": 524,
+    "traffic_wait_ticks": 120
+  },
+  "hashes": {
+    "pilot.json": "321c815c21f07a1e1338c982155160076da0558c9c78843aba3c9a6f6d0272e4",
+    "pilot.gd": "eef14c4bb346a39df9e62aa8a8d1a0f3f6e7482f3fcdbae55b760d406671cf73",
+    "routes.jsonl": "485f08e53a0bfd300e90dca5019d99266bd3722481b30fd514ce07a5a8f722b3",
+    "trace_review.csv": "66ab2cf613284264833cc26cad3d7f1fa6ab101831acc9bee63eb94aea461aab",
+    "engine.log": "47f5cc2805f8cda3fae58f5da71e4caa7f422c750e455281b7af5795a50ed921",
+    "source.zip": "8a2bee8e495033af8a567a5aad875fa3e3de61852ae810ed532463c407440abf",
+    "210018534-car.jsonl": "ce8179b61af49b7d0a3520582fb7b04e086f328de3c08323bd458d1f6b49603b"
+  },
+  "events": [
+    "TW660 crossing step @Node3D@13804 (55.87117, 1.587849, -26.31763) (56.84602, 1.643469, -27.87972)",
+    "TW660 crossing step @Node3D@12620 (55.58931, 1.636098, -28.29384) (55.14823, 1.582287, -26.50595)",
+    "TW660 crossing step @Node3D@12620 (55.09095, 1.474866, -22.48339) (53.25547, 1.451959, -22.62999)",
+    "TW660 crossing step @Node3D@12616 (52.63104, 1.397111, -20.90399) (54.46328, 1.419012, -20.7212)"
+  ]
+}

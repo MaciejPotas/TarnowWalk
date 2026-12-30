@@ -15,6 +15,82 @@ const FACES={
  "osm-1034298916":[3,2],"osm-1034298918":[5,4],"osm-1034298929":[4],"osm-1034601497":[2,1,3]
 }
 
+# Small detached service buildings. Keep fittings on level eaves only.
+static func gutter(d,a,b,y,ring):
+ var span=a.distance_to(b)
+ if span<3.:return
+ var axis=Vector3(b.x-a.x,0.,b.y-a.y).normalized()
+ var yaw=atan2(-axis.z,axis.x)
+ var out=Vector3(axis.z,0.,-axis.x)
+ var mid=Vector3((a.x+b.x)*.5,y,(a.y+b.y)*.5)
+ if Geometry2D.is_point_in_polygon((a+b)*.5+Vector2(out.x,out.z)*.2,ring):out=-out
+ var trough=mid+out*.197-Vector3.UP*.061
+ d.box(mid+out*.064-Vector3.UP*.07,Vector3(span,.18,.16),d.plaster,yaw,Color("665347"))
+ d.box(trough,Vector3(span,.101,.139),d.metal,yaw)
+ d.box(trough+out*.061+Vector3.UP*.056,Vector3(span,.029,.045),d.trim,yaw)
+ for i in (2 if span>14. else 1):
+  var end=trough+axis*(span*.5-.34)*(1. if i==0 else -1.)
+  var h=end.y-d.height(end.x,end.z)-.145
+  if h<1.6:continue
+  d.box(end-Vector3.UP*h*.5,Vector3(.099,h,.099),d.metal,yaw)
+  for drop in [.104,h*.48,h-.145]:
+   d.box(end-Vector3.UP*drop-out*.054,Vector3(.132,.066,.247),d.metal,yaw)
+  d.box(end-Vector3.UP*h+out*.049,Vector3(.108,.116,.218),d.metal,yaw)
+
+static func cap(d,a,b,y,key):
+ var span=a.distance_to(b)
+ if span<2.:return
+ var axis=Vector3(b.x-a.x,0.,b.y-a.y).normalized()
+ var yaw=atan2(-axis.z,axis.x)
+ var mid=Vector3((a.x+b.x)*.5,y,(a.y+b.y)*.5)
+ d.box(mid,Vector3(span,.115,.22),d.plaster,yaw,Color("814a39"))
+ # Approximate masonry flues are embedded below the two roof planes.
+ if key in ["twSZ45","twPR4"]:return
+ var flue=mid+axis*span*(.238 if key in ["twPR2","twSZ46"] else -.21)
+ d.box(flue+Vector3.UP*.16,Vector3(.53,1.22,.444),d.plaster,yaw,Color("965c47"))
+ d.box(flue+Vector3.UP*.792,Vector3(.658,.108,.564),d.trim,yaw)
+ for s in [-1,1]:
+  d.box(flue+Vector3.UP*.921+axis*.119*s,Vector3(.161,.157,.161),d.metal,yaw)
+
+# Estimated joinery of the rear wings. Follow the generated bay and ground
+# heights. Use the existing material batches and keep all collision planes.
+static func joinery(d,key,p,axis,front,w,h,yaw,entry,level,bay):
+ var up=Vector3.UP
+ var variant=absi(hash(key))%4
+ var wood=[Color("38514c"),Color("654233"),Color("4b5864"),Color("673c36")][variant]
+ if not entry:
+  if w<.77:return
+  # Painted drip cap and a stone lintel with two end blocks.
+  d.box(p+up*(h*.5+.108)+front*.173,Vector3(w+.377,.112,.233),d.trim,yaw)
+  d.box(p-up*(h*.5+.048)+front*.264,Vector3(w+.241,.04,.341),d.metal,yaw)
+  for s in [-1,1]:
+   d.box(p+axis*s*(w*.5-.026)+front*.25,Vector3(.069,h+.045,.051),d.plaster,yaw,wood)
+   if variant in [1,3]:
+    d.box(p+up*(h*.5+.128)+axis*s*(w*.5+.045)+front*.208,Vector3(.142,.194,.182),d.trim,yaw)
+  if level==0 and (variant+bay)%3==0:
+   for bar in 5:
+    d.box(p+axis*(bar-2)*w*.172+front*.309,Vector3(.025,h,.028),d.metal,yaw)
+   for s in [-1,1]:
+    d.box(p+up*s*h*.272+front*.309,Vector3(w,.036,.043),d.metal,yaw)
+  return
+ var bottom=p-up*h*.5
+ var head=bottom+up*h
+ var leaf=h*.713
+ d.box(bottom+up*leaf*.5+front*.274,Vector3(w,leaf,.063),d.plaster,yaw,wood)
+ for s in [-1,1]:
+  var side=bottom+axis*s*w*.248
+  for panel in 2:
+   var mid=side+up*leaf*(.252+.487*panel)
+   d.box(mid+front*.323,Vector3(w*.398,leaf*.407,.047),d.plaster,yaw,wood.lightened(.18))
+   d.box(mid+front*.351,Vector3(w*.329,leaf*.35,.028),d.plaster,yaw,wood.darkened(.115))
+  d.box(side-axis*s*w*.189+up*.991+front*.405,Vector3(.036,.265,.074),d.metal,yaw)
+  d.box(head-up*.29+axis*s*(w*.5+.08-w*.248)+front*.211,Vector3(.123,.689,.215),d.trim,yaw)
+ d.box(bottom+up*leaf+front*.306,Vector3(w+.087,.083,.101),d.plaster,yaw,wood)
+ for i in [-1,0,1]:
+  d.box(head-up*(h-leaf)*.5+axis*w*.239*i+front*.284,Vector3(.042,h-leaf,.049),d.plaster,yaw,wood)
+ d.box(head+up*.121+front*.232,Vector3(w+.497,.162,.371),d.trim,yaw)
+ d.box(head+up*.233+front*.276,Vector3(w+.553,.061,.478),d.metal,yaw)
+
 static func retire_sunken_shop(d):
  # E9B5 is isolated. Retire only old triangles inside its rotated parcel.
  # Preserve the rest of the Krakowska batch, including surface materials.
@@ -53,6 +129,46 @@ static func retire_sunken_shop(d):
    revised.surface_set_material(i,node.get_active_material(i))
   if changed:node.mesh=revised
  print("TW660 E9B5 old triangles retired ",removed)
+
+# Rear courts only. The survey constrains the street line and the bay
+# width, but the individual door leaves are estimates. All fittings are
+# behind the sill lip and retain the original solid wall.
+static func garage_leaf(d,p,axis,front,yaw,width,h,paint,style):
+ var up=Vector3.UP
+ var low=p-up*(h*.5)
+ var metal=d.metal
+ d.box(p+front*.251,Vector3(width,h,.061),d.plaster,yaw,paint)
+ d.box(low+up*.061+front*.299,Vector3(width-.025,.106,.049),metal,yaw)
+ if style==1:
+  # Framed steel leaves with narrow vertical ribs and an overlap strip.
+  d.box(p+front*.308,Vector3(.058,h,.071),metal,yaw)
+  for s in [-1,1]:
+   for rib in range(1,8):
+    d.box(p+axis*s*width*rib/16.+front*.289,Vector3(.032,h-.241,.032),d.plaster,yaw,paint.lightened(.064))
+   for height in [-.344,.344]:
+    d.box(p+axis*s*(width*.5-.124)+up*h*height+front*.331,Vector3(.231,.075,.061),metal,yaw)
+   d.box(p+axis*s*(width*.5-.061)+front*.289,Vector3(.104,h,.078),d.plaster,yaw,paint.darkened(.16))
+ else:
+  # Keep the glazed strip between the two panel joints.
+  var panels=6 if style==0 else 8
+  for k in range(1,panels):
+   var seam=low+up*(h*k/float(panels))
+   d.box(seam+front*.29,Vector3(width,.015,.029),metal,yaw)
+   d.box(seam+front*.287+up*.019,Vector3(width,.016,.026),d.plaster,yaw,paint.lightened(.13))
+  if style==0:
+   var center=low+up*h*.75
+   for s in [-1,1]:
+    var window=center+axis*width*.222*s
+    d.box(window+front*.307,Vector3(width*.267,h*.129,.058),d.trim,yaw)
+    d.box(window+front*.34,Vector3(width*.241,h*.102,.023),d.panes[0],yaw)
+  else:
+   for s in [-1,1]:
+    for k in 4:
+     d.box(low+up*(.178+k*.043)+axis*s*width*.32+front*.321,Vector3(.347,.023,.052),metal,yaw)
+ var latch=p+axis*(.103 if style==1 else 0.)-up*.084
+ d.box(latch+front*.362,Vector3(.139,.177,.034),metal,yaw)
+ d.box(latch+front*.403,Vector3(.168,.033,.062),d.trim,yaw)
+ d.box(latch+front*.391-up*.046,Vector3(.026,.034,.03),d.trim,yaw)
 
 static func panel(d,key,i,mid,axis,front,length,yaw,high,levels):
  var exposed=FACES[key]
@@ -127,14 +243,14 @@ static func panel(d,key,i,mid,axis,front,length,yaw,high,levels):
    d.box(p+up*(open_height*.5+.147)+front*.173,Vector3(width+.36,.149,.438),d.metal,yaw)
    d.box(p+up*(open_height*.5+.233)+front*.173,Vector3(width+.409,.044,.46),d.trim,yaw)
    d.box(p+front*.161,Vector3(width+.165,open_height+.181,.162),d.metal,yaw)
-   d.box(p+front*.251,Vector3(width,open_height,.061),d.plaster,yaw,tone)
    if garage:
-    for k in range(1,7):
-     d.box(p+front*.286+up*open_height*(k/7.-.5),Vector3(width,.015,.029),d.metal,yaw)
-    for s in [-1,1]:
-     d.box(p+axis*width*.222*s+front*.296+up*.632,Vector3(width*.267,.314,.055),d.trim,yaw)
-     d.box(p+axis*width*.222*s+front*.329+up*.632,Vector3(width*.241,.243,.023),d.panes[0],yaw)
+    var index=absi(hash(key+"_"+str(i)))%7
+    var style=[0,2,0,1,1,2,1][(j+index)%7]
+    var paint=tone.lerp(Color("989488"),[.04,.26,.12,.08,.19][(j*3+index)%5])
+    if (j+index)%6==3:paint=tone.darkened(.28)
+    garage_leaf(d,p,axis,front,yaw,width,open_height,paint,style)
    else:
+    d.box(p+front*.251,Vector3(width,open_height,.061),d.plaster,yaw,tone)
     for k in 6:
      d.box(p+axis*width*(k-2.5)/6.+front*.289,Vector3(.019,open_height,.028),d.plaster,yaw,tone.darkened(.21))
    if not garage:
@@ -144,7 +260,7 @@ static func panel(d,key,i,mid,axis,front,length,yaw,high,levels):
     d.box(p-up*.864+front*.338,Vector3(width*.869,.133,.067),d.metal,yaw)
     for h in [-.713,.728]:
      d.box(p-axis*(width*.443)+up*h+front*.354,Vector3(.097,.112,.09),d.metal,yaw)
-   d.box(p+axis*(0. if garage else .34)+front*.351-up*.084,Vector3(.179,.042,.118),d.metal,yaw)
+   if not garage:d.box(p+axis*.34+front*.351-up*.084,Vector3(.179,.042,.118),d.metal,yaw)
    d.box(at+up*(grade+.024)+front*.196,Vector3(width+.214,.092,.441),d.trim,yaw)
   else:
    var center=at+up*(sill_y+sash_h*.5)

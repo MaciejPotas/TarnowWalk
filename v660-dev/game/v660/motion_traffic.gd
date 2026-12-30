@@ -109,6 +109,11 @@ func tick(m):
 				cap=minf(cap,_limit(node,width,length,c,size.x*.5,size.z*.5,velocity))
 			if m.mode==2:
 				cap=minf(cap,_limit(node,width,length,m.board,.265,.406,-m.board.global_basis.z*m.speed))
+			elif m.mode==0:
+				# Reserve the walker's actual capsule at a crossing, including
+				# a short lateral forecast while stepping off the kerb.
+				var walker:CharacterBody3D=m.player
+				cap=minf(cap,_limit(node,width,length,walker,.31,.31,walker.velocity))
 			if car.speed>cap:
 				car.speed=cap
 				car.braking=true

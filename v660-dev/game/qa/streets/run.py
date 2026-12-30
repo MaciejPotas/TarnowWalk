@@ -22,11 +22,13 @@ parser.add_argument('--sync-preview',action='store_true')
 parser.add_argument('--prior-motion',type=int,help='Control only: previous frozen movement on the current street test')
 parser.add_argument('--trace-crossers',action='store_true')
 parser.add_argument('--prefix-run',help='Reproduce a frozen route order through the named ID using the corrected driver. Requires --supplementary and --through.')
+parser.add_argument('--candidate-pilot',type=Path,help='Use a staged pilot.gd for a separate archived prefix replay.')
 parser.add_argument('--through',help='Last way to exercise when replaying an exact initial sequence.')
 parser.add_argument('--ids', nargs='+')
 parser.add_argument('--streets', nargs='+', default=['Żydowska','Bernardyńska','Targowa'])
 parser.add_argument('--modes',nargs='+',choices=['walk','board','car'],default=['walk','board'])
 parser.add_argument('--reverse',action='store_true')
+parser.add_argument('--paired',action='store_true',help='Development run on both directions of selected ways in one scene.')
 parser.add_argument('--detail',action='store_true')
 parser.add_argument('--encounters',type=int,default=0,help='Repeat four traffic approaches, outside the route acceptance totals.')
 parser.add_argument('--entry-lanes',action='store_true',help='Exercise local vehicle merge points in both directions within --encounters.')
@@ -42,7 +44,15 @@ if opts.entry_lanes and not opts.encounters:raise SystemExit('Specify --encounte
 hold=base/'reserved_until.txt'
 while hold.is_file() and time.time()<float(hold.read_text(encoding='ascii')):
     time.sleep(3)
-if opts.encounters:work=work/'encounters'/str(opts.lane)
+if opts.candidate_pilot:
+    if not (opts.prefix_run and opts.supplementary and opts.frozen and opts.candidate_pilot.name=='pilot.gd' and opts.candidate_pilot.is_file()):
+        raise SystemExit('A staged pilot requires a supplementary prefix replay and an existing pilot.gd')
+    work=work/'prefix'/str(opts.lane)
+elif opts.paired:
+    if opts.encounters or opts.menu or opts.parking or opts.passages or opts.frozen or opts.reverse or opts.all or not opts.ids or opts.school or opts.campus_roads:
+        raise SystemExit('Use --paired with an explicit local --ids selection only.')
+    work=work/'paired'/str(opts.lane)
+elif opts.encounters:work=work/'encounters'/str(opts.lane)
 elif opts.passages:work=work/'links'/str(opts.lane)
 elif opts.lane:work=work/str(opts.lane)
 build_script=src/'build660.py'
@@ -149,7 +159,7 @@ if opts.prefix_run:
     tasks=original[:max(i+1 for i,t in enumerate(original) if t[0]==opts.through)]
     # Only the test driver changes. Keep the case order and production
     # scripts, traffic and terrain from the original archive intact.
-    shutil.copy2(Path(__file__).with_name('pilot.gd'),packer.root/'v660'/'probe.gd')
+    shutil.copy2(opts.candidate_pilot or Path(__file__).with_name('pilot.gd'),packer.root/'v660'/'probe.gd')
 if opts.encounters:
     if opts.encounters<1 or opts.menu or opts.parking or opts.passages or opts.frozen:
         raise SystemExit('Separate development encounter suite only.')
@@ -167,6 +177,12 @@ if opts.encounters:
             name,kind,line,surface=ways[key]
             tag=f"entry{lap:03d}_{'rev' if rev else 'fwd'}_{key}" if opts.entry_lanes else f"phase{lap:03d}_{key}"
             tasks.append([tag,name,mode,line[::-1] if rev else line,kind,{}])
+if opts.paired:
+    if set(opts.ids)!={t[0] for t in tasks} or len(set(opts.modes))!=len(opts.modes):
+        raise SystemExit('Check missing ways, unsupported modes or duplicate modes.')
+    tasks=[[direction+'_'+key,name,mode,line[::-1] if direction=='rev' else line,kind,
+            stop_for(key,line,mode,direction=='rev')]
+           for key,name,mode,line,kind,_ in tasks for direction in ('fwd','rev')]
 if not tasks:
     raise SystemExit('No matching routes')
 (packer.root/'v660'/'pilot.json').write_text(json.dumps(tasks),encoding='utf-8')
@@ -176,8 +192,8 @@ route_id=hashlib.file_digest((out/'TarnowWalk.pck').open('rb'),'sha256').hexdige
 if (out/route_id).exists():route_id+='-'+str(time.time_ns())
 folder=out/route_id
 folder.mkdir()
-manifest(folder,packer.root,'encounters' if opts.encounters else 'menu' if opts.menu else 'parking' if opts.parking else 'passages' if opts.passages else 'routes',
-         'none' if opts.menu or opts.parking else 'reverse' if opts.reverse else 'forward')
+manifest(folder,packer.root,'paired' if opts.paired else 'encounters' if opts.encounters else 'menu' if opts.menu else 'parking' if opts.parking else 'passages' if opts.passages else 'routes',
+         'both' if opts.paired else 'none' if opts.menu or opts.parking else 'reverse' if opts.reverse else 'forward')
 if opts.join_preview:(folder/'grade.json').write_text(json.dumps(update,indent=2),encoding='utf8')
 preserve(folder,packer.root)
 stage.cleanup()
@@ -224,6 +240,6 @@ if opts.encounters:
                    'gap_waits':sum(r.get('gap_wait_ticks',0)>0 for r in rows),
                    'entry_test':opts.entry_lanes,'entry_deferrals':sum(r.get('deferred_entries',0) for r in rows),
                    'contacts':sum(r.get('contacts',0) for r in rows),'failed':issues,'errors':errors},report,indent=2)
-else:snapshot()
+elif not opts.paired and not opts.candidate_pilot:snapshot()
 if errors:print(*errors[:10],sep='\n')
 raise SystemExit(int(code!=0 or len(rows)!=len(tasks) or bool(issues) or bool(errors)))

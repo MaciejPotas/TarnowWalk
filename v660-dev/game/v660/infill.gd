@@ -29,6 +29,7 @@ static func build(d):
   if row[0]=="E9B5":datum=grade[-1]
   row[2]=datum
   d.block(row)
+  if row[0]=="E86D":preload("res://v660/sikorskiego_return.gd").new().build(d,row,polygons)
   if row[0]=="11AD":preload("res://v660/urszulanska.gd").new().renew(d,datum)
   if row[0]=="D6B6":preload("res://v660/municipal_school.gd").new().rebuild(d,row,datum)
   if row[0] in ["D4D4","DC7E","E9F4","E0D1","CEA8","DBDE"]:preload("res://v660/setbacks.gd").new().attach(d,row[0],datum)
@@ -108,6 +109,8 @@ static func build(d):
     st.commit(mesh)
     var style=absi(hash(row[0]))
     var finish=materials[style%3]
+    if category=="Wall" and row[0]=="D678":
+     finish=preload("res://v660/smolik.gd").new().street(d,row[1],datum)
     if category=="Roof":
      finish=snow
      if row[4]-row[3]>2.64:finish=pitched[style%pitched.size()]

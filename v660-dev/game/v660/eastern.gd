@@ -31,6 +31,10 @@ static func build(d):
   grades.sort()
   row[2]=grades[grades.size()/2]
   d.block(row)
+  if row[0] in ["twB24","twB24a"]:
+   preload("res://v660/former_church.gd").new().former_church_build(d,row,ring)
+   ci+=1
+   continue
   if row[0]=="twWR9":
    roof_nine(d,ring,row[2]+row[3],row[4]-row[3])
    ci+=1
@@ -60,12 +64,17 @@ static func build(d):
   if indices.is_empty():
    push_error("Invalid eastern roof "+row[0])
    continue
+  var rear_wing=row[10]=="yard" and row[6]=="PLAN"
+  var spine=[]
   for i in ring.size():
    var a=ring[i-1]
    var b=ring[i]
    var poly=[a]
    if (n.dot(a)-ridge)*(n.dot(b)-ridge)<0.:
     poly.append(a.lerp(b,(ridge-n.dot(a))/n.dot(b-a)))
+    spine.append(poly[1])
+   elif rear_wing and row[5]==1 and absf(n.dot(b-a))<.055*b.distance_to(a):
+    preload("res://v660/yards.gd").gutter(d,a,b,eave,ring)
    poly.append(b)
    for j in range(1,poly.size()):
     var u=poly[j-1]
@@ -95,6 +104,10 @@ static func build(d):
   roofnode.mesh=roof.commit()
   gable.commit(roofnode.mesh)
   var finish=covers[ci%4]
+  if rear_wing:
+   finish=dark if ci%3==0 else red
+   if row[5]==1 and spine.size()==2:
+    preload("res://v660/yards.gd").cap(d,spine[0],spine[1],eave+rise,row[0])
   if row[0].begins_with("twKU") or row[0].begins_with("twWR") or row[0].begins_with("twGH"):
    finish=dark if row[0] in ["twWR9","twKU3"] else red
   if street>=0:finish=red if row[0] in ["twL02","twL08","twL12"] else dark

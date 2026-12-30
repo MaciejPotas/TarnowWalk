@@ -3,6 +3,9 @@ extends RefCounted
 # Retain the triangulated roof and original cut openings. Only work on planes
 # whose exposed part has no aperture in the existing triangle survey.
 static func build(d):
+ var west=preload("res://v660/regrade_d760.gd")
+ var change=west.rebase(d)
+ if change>0.:west.short_walls(d)
  var rows=JSON.parse_string(FileAccess.get_file_as_string("res://v660/facets.json"))
  var facets_count=rows.size()
  var floors=JSON.parse_string(FileAccess.get_file_as_string("res://v660/motion_thresholds.json")).openings
@@ -20,15 +23,19 @@ static func build(d):
  done+=preload("res://v660/bema.gd").new().streets(d)
  preload("res://v660/konckich.gd").new().streets(d)
  for item in JSON.parse_string(FileAccess.get_file_as_string("res://v660/extended.json")):
-  if item[0]=="DDB9":done+=preload("res://v660/seminary.gd").new().build(d,item)
+  if item[0]=="DDB9":done+=preload("res://v660/seminary.gd").new().seminary_build(d,item)
  done+=preload("res://v660/kaczkowskiego.gd").new().streets(d)
+ done+=preload("res://v660/goldhammera.gd").new().streets(d)
+ preload("res://v660/urszulanki.gd").new().streets(d)
  var restored=[]
  var openings={}
  var adjusted=[]
  var entrance={}
  for row_i in rows.size():
   var r=rows[row_i]
+  if r[0]=="11F6" or (r[0]=="11FA" and r[5]<-.94):continue
   if preload("res://v660/kaczkowskiego.gd").owns(r):continue
+  if preload("res://v660/goldhammera.gd").owns(r):continue
   var references=floors.get(("f"+str(row_i)) if row_i<facets_count else ("e"+str(row_i-facets_count)),{})
   if r[0] in replaced or r[0]=="D74F":continue
   if r[0]=="E190" and (r[5]>.9 or r[6]>.9):continue
@@ -66,6 +73,10 @@ static func build(d):
   var floor_y=d.height(mid.x,mid.z)
   # Low roof of the service wing joins the A483 gable at 12.47 m.
   var high=12.49 if r[0]=="D7C9" else r[8]
+  if r[0]=="D760":
+   high+=change
+   if is_equal_approx(r[1],-249.37):high=.8941+change
+   if is_equal_approx(r[1],-227.05):high=.8141+change
   var height=high-floor_y
   # r[7] describes the pre-correction terrain. Compare a like-for-like
   # height before rejecting a row, then position every opening on the live mesh.
@@ -118,6 +129,7 @@ static func build(d):
   var service=r[9]=="service"
   var low=r[9]=="yard" or service
   var levels=clampi(roundi(height/(3.22 if house else 3.64)),1,6)
+  if r[0]=="D749":levels=4
   var estate=r[9]=="estate"
   var apartment=r[9]=="apartment"
   if estate:levels=roundi(height/3.03)
@@ -165,8 +177,6 @@ static func build(d):
        print("TW660 threshold too low ",r[0]," ",facet_key," ",i)
        continue
       dimensions=[1,door_y,clear,lowest,highest]
-      if !d.entrance_points.has(r[0]):d.entrance_points[r[0]]=[]
-      d.entrance_points[r[0]].append([Vector3(c.x,door_y+clear*.5,c.z),front,axis,clear])
      else:
       var base_y=maxf(highest+.618,floor_y+rowsize*(.433 if low else .231))
       var span=minf(top-base_y,minf(1.882,rowsize*(.39 if low else .555)))
@@ -187,6 +197,11 @@ static func build(d):
        var curb=d.barrier(c+front*.295-Vector3.UP*(base_height*.5),Vector3(w+.214,base_height,.565))
        curb.name="EntrySill_"+r[0]+"_"+str(row_i)+"_"+str(i)
        curb.rotation.y=yaw
+     # Use the final opening after the terrain correction or cached dimensions.
+     # Limit new registrations to unresolved views to preserve calibrated shots.
+     if corrected or r[0] in preload("res://v660/door_audit.gd").IDS:
+      if !d.entrance_points.has(r[0]):d.entrance_points[r[0]]=[]
+      d.entrance_points[r[0]].append([c+Vector3.UP*h*.5,front,axis,h])
      d.box(c+Vector3.UP*h*.5+front*.111,Vector3(w+.24,h+.17,.224),border,yaw)
      d.box(c+Vector3.UP*h*.5+front*.245,Vector3(w,h,.14),frame,yaw)
      for j in 12:
@@ -194,6 +209,7 @@ static func build(d):
      for sign_x in [-1,1]:
       d.box(c+axis*.119*sign_x+front*.4+Vector3.UP*1.217,Vector3(.052,.185,.092),zinc,yaw)
      d.box(c+Vector3.UP*(h+.16)+front*.244,Vector3(w+.41,.149,.48),ledge,yaw)
+     if r[0] in ["D760","D749"]:west.entry(d,c,axis,front,yaw,h)
      if estate or apartment:
       d.box(c+Vector3.UP*(h+.298)+front*.46,Vector3(w+.62,.109,.98),zinc,yaw)
       d.wall_lamp(c+axis*1.038+Vector3.UP*2.52,axis,front,yaw)

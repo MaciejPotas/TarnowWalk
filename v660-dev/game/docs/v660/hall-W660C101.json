@@ -1,0 +1,94 @@
+{
+  "tag": "W660C101",
+  "pck": "51ba5978990fafc4a42011f191be9af7a0ac2f390b862cc3e3ed088d583e6223",
+  "id": "D7D1",
+  "stations": [
+    {
+      "edge": 4,
+      "station": 1,
+      "body": "OldTownEast/HallTowerCore",
+      "contact_m": 0.377,
+      "mesh_m": 0.373786997768386,
+      "delta_m": 0.003213002231614026,
+      "analytic_core_m": 0.3769408519284551
+    },
+    {
+      "edge": 4,
+      "station": 2,
+      "body": "OldTownEast/HallTowerCore",
+      "contact_m": 0.341,
+      "mesh_m": 0.33773598334489374,
+      "delta_m": 0.0032640166551062832,
+      "analytic_core_m": 0.34091437593139373
+    },
+    {
+      "edge": 4,
+      "station": 3,
+      "body": "OldTownEast/HallTowerCore",
+      "contact_m": 0.305,
+      "mesh_m": 0.30168496892140173,
+      "delta_m": 0.003315031078598263,
+      "analytic_core_m": 0.30488789993433246,
+      "detail": "stone60",
+      "oblique_offset_m": 0.8909396122874839
+    },
+    {
+      "edge": 5,
+      "station": 1,
+      "body": "Rynek/Market walls",
+      "contact_m": 0.859,
+      "mesh_m": 0.8596728428511577,
+      "delta_m": 0.0006728428511577622,
+      "analytic_core_m": null
+    },
+    {
+      "edge": 5,
+      "station": 2,
+      "body": "Rynek/Market walls",
+      "contact_m": 0.7,
+      "mesh_m": 0.7005847748714462,
+      "delta_m": 0.0005847748714462586,
+      "analytic_core_m": null
+    },
+    {
+      "edge": 5,
+      "station": 3,
+      "body": "Rynek/Market walls",
+      "contact_m": 0.541,
+      "mesh_m": 0.5414070524697872,
+      "delta_m": 0.00040705246978711696,
+      "analytic_core_m": null,
+      "detail": "glass60",
+      "oblique_offset_m": -0.3890829109059712
+    },
+    {
+      "edge": 6,
+      "station": 1,
+      "body": "Rynek/Market walls",
+      "contact_m": 0.285,
+      "mesh_m": 0.28474411473528466,
+      "delta_m": 0.0002558852647153165,
+      "analytic_core_m": null
+    },
+    {
+      "edge": 6,
+      "station": 2,
+      "body": "Rynek/Market walls",
+      "contact_m": 0.188,
+      "mesh_m": 0.18792446477940714,
+      "delta_m": 7.5535220592865e-05,
+      "analytic_core_m": null
+    },
+    {
+      "edge": 6,
+      "station": 3,
+      "body": "Rynek/Market walls",
+      "contact_m": 0.091,
+      "mesh_m": 0.09124334227713962,
+      "delta_m": 0.0002433422771396243,
+      "analytic_core_m": null
+    }
+  ],
+  "peak_m": 0.003315031078598263,
+  "note": "Two reference planes outside windows. Retain all three map offsets."
+}

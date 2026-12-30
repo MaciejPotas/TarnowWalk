@@ -1,6 +1,7 @@
 """Verify the live Windows package against the source, captures and instrumented probe."""
 from pathlib import Path
 import csv, hashlib, json, struct, sys
+import building_policy as policy
 
 game = Path(__file__).resolve().parents[1]
 workspace = game.parent
@@ -14,9 +15,10 @@ def verify(condition, detail):
     if not condition:
         raise ValueError(detail)
 
-def packaged(pck):
-    paths = {p.relative_to(game).as_posix():p for folder in ('v660','k63','citylife')
-             for p in (game/folder).rglob('*') if p.is_file()}
+def packaged(pck,source=None):
+    source = game if source is None else source
+    paths = {p.relative_to(source).as_posix():p for folder in ('v660','k63','citylife')
+             for p in (source/folder).rglob('*') if p.is_file()}
     with pck.open('rb') as f:
         base, index = struct.unpack_from('<QQ', f.read(112), 24)
         f.seek(index)
@@ -47,6 +49,9 @@ def review(path, field, ids):
     with path.open(encoding='utf-8-sig', newline='') as f:
         scores = unique(list(csv.DictReader(f)))
     verify(scores.keys() <= ids and all(0<=int(x[field])<=100 for x in scores.values()),field)
+    if field=='architecture':
+        for key,row in scores.items():
+            policy.check_basis(key,row)
     return {i:int(x[field]) for i,x in scores.items()}
 
 def main(tag, frontage, count, proofs, e191=None, decf=None, df82=None, stairs=None, grand=None, oskar=None, krasinskiego=None):
@@ -93,6 +98,33 @@ def main(tag, frontage, count, proofs, e191=None, decf=None, df82=None, stairs=N
                  extra_layers=sum(bool(i['extra_layers']) for i in samples.values()),
                  issues={k:v['issues'] for k,v in samples.items() if v['issues']},
                  captured=count, proofs=proofs, captures=captures)
+    if 'v660/drive_checks.gd' in paths:
+        from drive_audit import audit_drive
+        combined=qa/('combined'+tag)
+        images=combined/'drive' if combined.exists() else smoke/'drive'
+        required='qa.shot("drive/' in paths['v660/drive_checks.gd'].read_text('utf8')
+        canopy='func _clear_canopy(' in paths['v660/mobility.gd'].read_text('utf8')
+        stats['driving']=audit_drive(smoke/'telemetry.jsonl',images if required else None,canopy)
+        verify(not stats['driving']['failures'],stats['driving']['failures'])
+    if 'v660/regrade_d760.gd' in paths:
+        from test_west_survey import all_cameras,additional_cameras
+        stats['camera_gaps']=all_cameras(qa,tag,sha,additional_cameras(paths))
+        verify(not any(x['blocked'] for x in stats['camera_gaps'].values()),'blocked survey cameras')
+    if 'v660/court_survey.gd' in paths:
+        from test_courts import check_courts
+        stats['courts']=check_courts((probe/'engine.log').read_text('utf-8-sig'),samples,game/'v660')
+    if 'v660/planty_ticket.gd' in paths:
+        from test_planty import check_planty
+        stats['ticket']=check_planty((probe/'engine.log').read_text('utf-8-sig'),samples)
+    if 'v660/planty_stop.gd' in paths:
+        from test_planty import check_stop
+        stats['stop']=check_stop((probe/'engine.log').read_text('utf-8-sig'))
+    if 'v660/passage_survey.gd' in paths:
+        from test_passage_survey import check_passage
+        stats['passage']=check_passage((probe/'engine.log').read_text('utf-8-sig'))
+    if 'v660/tertil.gd' in paths:
+        from mesh_audit import audit as check_tertil
+        stats['tertil']=check_tertil(probe,(probe/'engine.log').read_text('utf-8-sig'),samples,paths['v660/parcels.json'])
     if 'v660/e191.gd' in paths:
         verify(e191 and decf,'pass the E191 and DECF run IDs')
         east = qa/'e191'/e191
@@ -257,6 +289,12 @@ def main(tag, frontage, count, proofs, e191=None, decf=None, df82=None, stairs=N
         if 'v660/shared.gd' in paths:
             from test_shared import check_shared
             stats['shared']=check_shared(gameplay_log,samples)
+        if 'v660/market_wings.gd' in paths:
+            from test_market_wings import check_market
+            stats['market']=check_market(gameplay_log,samples)
+        if 'v660/regrade_d760.gd' in paths:
+            from test_west_survey import west
+            stats['west']=west(gameplay_log,samples)
         if 'v660/seminary.gd' in paths:
             from test_parish import check_parish
             stats['parish']=check_parish(gameplay_log,samples,game/'v660')
@@ -313,11 +351,11 @@ def main(tag, frontage, count, proofs, e191=None, decf=None, df82=None, stairs=N
         sheet = qa/(field+'-'+batch+'.csv')
         scores[field] = review(sheet,field,ids)
         points = scores[field]
-        stats[field] = dict(reviewed=len(points), threshold=sum(x>=80 for x in points.values()),
-                            below={k:v for k,v in points.items() if v<80})
+        stats[field] = policy.summary(points)
         if sheet.exists():
             stats[field]['sha256'] = digest(sheet)
-    stats['both_scores_80'] = sorted(i for i in ids if all(s.get(i,0)>=80 for s in scores.values()))
+    stats['thresholds'] = {key:policy.limit(key) for key in sorted(ids)}
+    stats['both_scores_met'] = policy.qualified(ids,scores)
     stats['release'] = 'NOT VERIFIED'
     out = game/'docs/v660'/('evidence-'+batch+'.json')
     out.write_text(json.dumps(stats,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')

@@ -21,8 +21,8 @@ func streets(district):
   brick_wall()
   for i in 3:
    var x=L*(i+.54)/3.08
-   sash(x,-5.385,1.772,2.426)
-   sash(x,-9.843,1.748,2.557)
+   kosciuszki_sash(x,-5.385,1.772,2.426)
+   kosciuszki_sash(x,-9.843,1.748,2.557)
    box(x,-7.006,.237,1.581,.319,.118,CHAMFER_K)
    box(x,-7.022,.296,.26,.159,.079,LEAD,2)
   for i in 42:
@@ -40,7 +40,7 @@ func streets(district):
   box(post,-1.477,.429,.884,.308,.494,CHAMFER_K)
   box(post,-1.281,.463,.967,.102,.557,LEAD,2)
   for j in 6:box(post,-1.178+.098*j,.451,.972-.144*j,.106,.56-.073*j,LEAD,2)
-  sash(x+s*.706,-5.371,1.227,2.457)
+  kosciuszki_sash(x+s*.706,-5.371,1.227,2.457)
  voussoirs(x,-4.082,1.51,.419)
  portal(x,2.251,-8.956,.395,3,Color("422f29"),false,.412)
  voussoirs(x,-8.992,1.284,.398)
@@ -70,7 +70,7 @@ func brick_wall():
 
  completed+=1
 
-func sash(x,y,w,b):
+func kosciuszki_sash(x,y,w,b):
  plain_sash(x,y,w,b,GLAZE,.295)
  box(x,y+.393,.447,w,.093,.092,GLAZE)
  box(x,y-b*.5-.122,.367,w+.219,.154,.401,CHAMFER_K)

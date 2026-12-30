@@ -71,6 +71,8 @@ var _board_ao:ImageTexture
 var _skate_shade:MeshInstance3D
 var _shade_material:StandardMaterial3D
 var _lens := SphereShape3D.new()
+var _winter_garden
+var _canopy_orbit := 0.
 var _clearance := CapsuleShape3D.new()
 var _surface_hint := ""
 
@@ -440,6 +442,7 @@ func _reset_ride():
 	travel = body.get_meta("odometer")
 	drive_yaw = body.rotation.y
 	cam_turn = drive_yaw
+	_canopy_orbit = 0.
 	previous_safe = body.global_transform
 	last_safe = previous_safe
 	last_clear = previous_safe
@@ -456,6 +459,30 @@ func _standing_space(pos:Vector3, ignore:CharacterBody3D = null) -> bool:
 		q.exclude = [player.get_rid(),ignore.get_rid()]
 	return get_world_3d().direct_space_state.intersect_shape(q,1).is_empty()
 
+# The pedestrian capsule is 85 mm wider than the rider on each side.
+# After a stop against a car or wall, test a short step away from it.
+func _step_off_board() -> bool:
+	var origin := body.global_position
+	var yaw := body.rotation.y
+	for radius in [.18,.32]:
+		for angle in [PI,PI*.5,-PI*.5,0.,PI*.75,-PI*.75,PI*.25,-PI*.25]:
+			var offset := FORWARD.rotated(UP,yaw+float(angle))*float(radius)
+			var ground := _floor(origin+offset,body,.14,.14)
+			if ground.is_empty() or ground.normal.y < .86:
+				continue
+			var target:Vector3 = ground.position
+			if not _standing_space(target,body):
+				continue
+			# Sweep the current rider so a thin fence cannot be crossed.
+			if body.test_move(body.global_transform,target-origin,null,.001):
+				continue
+			var middle := _floor(origin.lerp(target,.5),body,.09,.09)
+			if middle.is_empty() or middle.normal.y < .86:
+				continue
+			_restore(target+UP*.021,yaw)
+			return true
+	return false
+
 func _dismount():
 	if not grounded or absf(speed) > (.6 if mode == CAR else 2.2):
 		_notice_for("Zatrzymaj się, by wrócić do spaceru")
@@ -463,6 +490,8 @@ func _dismount():
 	if mode == SKATE:
 		if _standing_space(body.global_position,body):
 			_restore(body.global_position + UP*.021,body.rotation.y)
+			return
+		if absf(speed)<.05 and _step_off_board():
 			return
 	else:
 		var dims := Models.dimensions(car_model)
@@ -1062,6 +1091,29 @@ func _process(dt:float):
 	if active and mode != WALK and not get_tree().paused:
 		_camera_tick(dt,false)
 
+# A branch has no driving collider. For the default chase view, turn the
+# boom towards the near tangent of the crown before testing solid walls.
+func _clear_canopy(centre:Vector3,heading:float,reach:float) -> float:
+	if not is_instance_valid(_winter_garden):
+		_winter_garden=get_tree().get_first_node_in_group("chase_canopies")
+	if not _winter_garden or not _winter_garden.is_visible_in_tree():
+		return 0.
+	var adjust := 0.
+	for crown in _winter_garden.camera_crowns:
+		var delta:Vector3=crown[0]-centre
+		var radius:float=crown[2]
+		if delta.y>1. or -delta.y>float(crown[1])+1.:continue
+		var d := Vector2(delta.x,delta.z).length()
+		if d<.01 or d>=reach+radius:continue
+		var off := angle_difference(atan2(delta.x,delta.z),heading+adjust)
+		var angle := asin(minf(.92,radius/d))
+		if absf(off)>=angle:continue
+		var side := -1. if off<0. else 1.
+		if absf(off)<.08 and absf(_canopy_orbit)>.1:side=signf(_canopy_orbit)
+		var weight := 1.-smoothstep(reach+radius*.12,reach+radius,d)
+		adjust+=(side*angle-off)*weight
+	return clampf(adjust,-1.2,1.2)
+
 func _camera_tick(dt:float,snap:bool):
 	var skate := mode == SKATE
 	var ease := 1. if snap else 1.-exp(-dt*12.)
@@ -1087,6 +1139,9 @@ func _camera_tick(dt:float,snap:bool):
 		var length := 3.15 if skate else (3.19+Models.dimensions(car_model).z*.58)
 		var offset := (.39 if skate else -.22) * (1.-smoothstep(1.,8.,absf(speed)))
 		var rot := Vector3((-.174 if skate else -.225) + orbit.y + grade*.5,cam_turn+orbit.x+offset,0.)
+		var correction := 0. if look_hold>0. else _clear_canopy(centre,rot.y,length)
+		_canopy_orbit=lerpf(_canopy_orbit,correction,ease)
+		rot.y+=_canopy_orbit
 		var wish := Basis.from_euler(rot).z*length
 		var q := PhysicsShapeQueryParameters3D.new()
 		q.shape = _lens

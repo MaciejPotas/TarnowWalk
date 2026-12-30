@@ -1,3 +1,466 @@
+## 2026-12-30 - W660C101, paczki i analiza ścian przy schodach
+
+Po przygotowaniu źródeł C101 dodano lokalnie qa/test_grand_wall.py i grand-wall-W660C101.json. Na podstawie położenia przekrojów z eksportu i brył motion_grand.gd wyznaczono pełne obrysy ram do głębokości 46 cm. W ścianach mieszczą się 2 drzwi DB7B/3/0/4, D63D/5/0/3 i 20 okien. Najmniejszy margines 14,2 mm. Nie obniżać schodów bez dodatkowych dowodów. Sprawdzić wystające ozdoby i rzeczywiste bryły przed ukryciem elementów.
+
+## 2026-12-30 - W660C101, synchronizacja zdjęć deskorolki
+
+Podczas pięciu zdjęć deski moduł QA zatrzymuje przetwarzanie fizyki pojazdu na czas odczytu jednej klatki i przywraca poprzedni stan. Walidator wymaga zgodności klatki, trybu, pozycji, kontaktu z podłożem, kąta, prędkości i kolizji z bieżącą próbką. Zachowano wszystkie wymagania dla rozbiegu, skoku i lądowania. Zmiany nie dotyczą sterowania w grze. Wynik C99 pozostaje odrzucony. Testy Python 214+6 zaliczone.
+
+## 2026-12-30 - W660C100, Żydowska 4
+
+MZB po remoncie, https://mzb.tarnow.pl/strona/39-zydowska, zdjęcia https://www.mzb.tarnow.pl/uploads/z4_po_poludnie.jpg i https://www.mzb.tarnow.pl/uploads/z4_po_polnoc.jpg. Na południu usunięto podwójną stolarkę z generatora na odcinku 3 z zachowaniem badania progu. Rozdzielono barwy kondygnacji, dodano węgarki, podziały okien, rurę, skrzynki i ciemne drzwi z naświetlem. Na północy krata, stolarka i trzy rzędy okien. Wymiary z modelu i proporcji zdjęć, bez pomiaru geodezyjnego detali. Pierwsze ujęcie ustawione w poprzek ulicy. Zestaw 5 kamer bez nakładania. Osobny raport zydowska-four-W660C100.json. Pomiary 35 punktów przy DD3D, 64 przy 1161 i 48 przy sześciu progach bez regresji.
+
+## 2026-12-30 - W660C99, skarpa przy DD3D i rozbieżność zdjęcia skoku
+
+Jedno uruchomienie dla 160 klatek. Zachowano odrzucony wynik testu skoku i nie nadano odbioru. Odrębne kontrole stances, sill-grades, bank oraz test_terrain_steps.py zaliczone. 28 punktów na granicy wcześniejszej korekty DD3F, bez ruchu ścian ani dróg. Osobne pomiary co 5 pozycji na 6 odległościach. Kapitulna 1, Kapitulna 2 i osm-221182839 mają komplet 30 wolnych pozycji w zakresie 0,52-1,85 m. Przy DB7B zachowany stopień leży 249 mm nad progiem. D76E i DC6E mają wolne pozycje od 1,22 m, bez zmiany pierwotnego wyniku przy 0,325 m.
+
+## 2026-12-30 - W660C98, dojścia i ponowny test tras
+
+Kampania C86 zakończona z jednym błędem powrotu na Krakowskiej. 741/741 tam, 740/741 z powrotem, 18/18 połączeń, 39/39 prób menu, 10/10 parkowania. Wynik zachowany w campaign-W660C86.json. W C98 użyto zmiany kierowcy z C97 bez zmiany fizyki. Korekta terenu dotyczy 1161, 0755, E0CF, E0D2, D724 i 11AF. Testy test_terrain_steps.py i test_sill_grades.py zaliczone. Każde z sześciu wejść ma pięć wolnych pozycji. Nie zmieniano progów ani ocen budynków.
+
+## 2026-12-30 - W660C97, potwierdzony przejazd na Krakowskiej
+
+W devC97 automat przed ruszeniem patrzy dalej na nadjeżdżający ruch, jeśli na pierwszych 16 metrach równoległy postój zawęża jezdnię. Przy wyborze toru unika też kolizji na pośrednim przesunięciu. Bez zmiany limitu czasu, ruchu, ustawienia miejsc postojowych ani gry. Weryfikacja na identycznych plikach produkcyjnych C86 z tym samym porządkiem zdarzeń do próby 244 włącznie. Poprzednie 243 ślady zgodne bajtowo. Nie zalicza pozostałych 497 przypadków kierunku powrotnego na nowym pilocie.
+
+## 2026-12-30 - W660C96, wysokość terenu przy 1161
+
+W C94 przy 1161/2/3 brakowało siedmiu trafień w grunt, a przy 1161/3/0 błąd środka wynosił 0,396 m. W C96 bez zmiany terrain.bin ani współrzędnych wejść usunięto rozbieżności wysokości, potwierdzenie terrain-steps-W660C96.json. Przy drugim wejściu kontrola nachylenia nadal wskazuje wartość 0,907 poniżej minimum 0,93. Utrzymano 29 wskazań obrysu, 564 usunięte drzwi na ścianach i 3402 okna. Bez nowych ocen.
+
+## 2026-12-30 - W660C95, niezaliczona próba mijania na Krakowskiej
+
+Porównano 244 próby w archiwalnym kierunku odwróconym na tej samej wersji a2d4d37d97182946, powtórzenie prefix/95/bin/65246e45dd2d68. Kontrola 34789 próbek dała 243 zaliczenia i jedno STUCK. Zmiana wyboru pośredniego toru o 0,9 m zapobiegła kolizji z autem Car_03_2. Minimalny odstęp w próbkach 2,44 m. Nie potwierdzono swobodnego przejazdu, wynik negatywny.
+
+## 2026-12-30 - W660C94, obie tarcze zegara ratusza
+
+Oryginalne płaszczyzny zegarów zachowano. Jedna dodatkowa siatka HallDials dla obu stron, po 724 trójkąty. Kąt wskazówek, 12 podziałek, ciągłość pierścieni i ramy sprawdzono w wyeksportowanych wierzchołkach. Ujęcie D7D1-detail pokazuje północną tarczę. Źródło detali to zdjęcie RMF Classic wskazane w hall_clock.gd. Raport hall-clock-W660C94.json i 14 rzeczywistych zdjęć w galerii TarnowWalk-W660C94-Ratusz.html. Pierwsza para ma różne kadry. Pełny odbiór ratusza nadal otwarty.
+
+## 2026-12-30 - W660C93, pomiar od poziomu chodnika
+
+Dodatkowo wykryto trzy kolizje w zakresie położenia środka postaci na DF7D, E16E i osm-999704096. Rejestracja postaci o promieniu 31 cm, 5 ustawień bryły na poziomie progu i 5 na rzeczywistym gruncie. Bezpieczne ustawienie w pięciu punktach dla 1943 wejść, przynajmniej w jednym dla 1955. Nie stanowi potwierdzenia ciągłej drogi od ulicy. 89 wejść modelowanych osobno pozostaje poza siatką. Pełny raport stances-W660C93.json. Kontrola 19 bram i 4 przecięć historycznego D647 bez regresji.
+
+## 2026-12-30 - W660C92, prześwit dla pieszego i przekrój galerii
+
+Zapis 15 promieni i pięciu prób bryłą na każdym z 2076 miejsc automatycznych. 89 wejść modelowanych oddzielnie poza tą siatką. Z 1973 pozostałych automatycznych wejść 44 wymaga analizy kontaktu w pięciu pozycjach na poziomie progu. W C92 potwierdzone pięć blokad przez kolizje i jedna przez 57 próbek siatki ściany galerii Wałowa 25 z dachem nad pięcioma punktami. Wnętrze siatki trójkątów nie blokuje bryły wstawionej już za ścianą. Zapisano stances-W660C92.json. Bez zmian progów i statusów odbioru.
+
+## 2026-12-30 - W660C91, drzwi przy cokołach i pomiar prześwitu
+
+Na C86, C89 i C90 niezależne odtworzenie warunku BACKING wskazuje identyczne 9 dodatkowych pozycji. Środkowa i górna linia pomiarów muszą pokrywać się z przeciwległą ścianą, z uwzględnieniem wysunięcia cokołu o 7,5 cm. Pozostawiono inne wejście w każdym z ośmiu budynków. W C91 ponowna kontrola względem C74 potwierdziła 27089 niezmienionych profili. Ujęcia frontów D9A6 i E24E wymagają dalszej analizy elewacji i linii dachów.
+
+## 2026-12-30 - W660C90, pełna inspekcja w jednym uruchomieniu
+
+Dla 11FD oraz osm-1036392811 i osm-1034298929 zapisano dokumentację wyników wyszukiwania i zakres przybliżenia w garages-W660C90.md. Osobny raport garages-W660C90.json wiąże 19 pozycji z 15 zdjęciami i SHA-256 PCK. Wspólna ściana E24E i DA60 ma potwierdzenie w obu trybach. Druga para E24E/E18F również tworzy ścianę wspólną. Zasada 85/80/75/70 dla obu ocen pozostaje w mocy.
+
+## 2026-12-30 - W660C89, wspólne uruchomienie i granica E24E
+
+C89 zapisała 5224 ściany i 27 089 profili, odczytano bieżącą geometrię po próbach. Ten sam plan wejść według nowej reguły na obu pomiarach. W C86 jeden z dziewięciu promieni był na wall650_1096, pozostałe na wall650_1196. W C89 wszystkie na 1196. Kontrola odwróconej granicy i tolerancja 1 mm obowiązują dla pary kafli. Stare raporty zachowują poprzednie ustalenia.
+
+## 2026-12-30 - W660C87 i C88, scalanie testów
+
+Zachowano ślady w traffic-C86-prefix.json. Rozdzielono oczekiwanie na fizykę po rozgrywce od rejestrowania jazdy. Do uruchomienia dołączono --inspect do logowania ścian i wnęk oraz kontrolę rzeźb ratusza. Obowiązkowa kontrola liczby pomiarów, ich powiązania z PCK i spójności plików. 199+6 testów.
+
+## 2026-12-30 - W660C86, integracja i przekazanie
+
+Skontrolowano identyfikatory plików w Bibliotece i odbudowę. Zmiany C86 obejmują architekturę, roślinność i kolizje w pobliżu drogi 190640259. Nowa pełna kampania działa w jednym procesie Godota naraz na oddzielnym obrazie kodu. Równolegle trwa osobny test pojedynczego uruchomienia do kontroli geometrycznej i fotograficznej.
+
+## 2026-12-30 - W660C86, pokrycie dachu i widok rotundy
+
+Pomiary qa/test_wsd_roof.py kontrolują światowe pozycje wierzchołków, wykluczenie duplikatu dachu, bieżącą nazwę i widoczność materiału przy każdej fotografii. Porównano DDB9-front, left, right i control z C82 i C84. Raport qa/compare_wsd.py, 16 niezmodyfikowanych obrazów z C81 i C86. Kampania C76 ma 1481/1482 tras, pełny raport po wszystkich dodatkowych próbach.
+
+## 2026-12-30 - W660C84 i C85, odrzucone próby
+
+Porównanie geometrii po zmianie materiału z C82 daje identyczny SHA-256 1ff82a35873edf87f4bd45ceecb935f4e2830ab51289009dd73d5445a66f0473. Sam wynik pomiaru bez kontroli w grze byłby mylący. Próbę sterowania C85 odrzucono po odtworzeniu 11 459 próbek.
+
+## 2026-12-30 - W660C83, pierwsza próba mijania
+
+traffic-C83.json. Identyczny porządek 76 prób i identyczny skrypt kierowcy. Wynik C83 sam nie wystarcza do zamknięcia usterki 210018534.
+
+## 2026-12-30 - W660C82, ogród seminarium
+
+Ogród DDB9. Źródła fotograficzne https://rdn.pl/wp-content/uploads/2021/09/wyzsze-seminarnium-duchowne-facebook-1024x768.jpg i https://www.wsd.tarnow.pl/seminarium/aktualnosci-art/451-zakonczenie-jubileuszu-200-lecia-seminarium . Nawierzchnia na istniejącej siatce terenu. Kontrole położenia fizycznych pni i koron, trasy i obwodu rabat w qa/test_wsd_grounds.py. Przejście przy D647 ma 176/176 wolnych próbek i zero pozostałych trójkątów dawnego domu. Osobne wyniki wieży dla krawędzi 1, 7 oraz 4, 5 zachowano w tower-W660C82.json i drum-W660C82.json.
+
+## 2026-12-30 - W660C81, kontrola dzienna
+
+Przegląd dziennych ujęć głównych obiektów ujawnił pusty dziedziniec przy DDB9. Render Bastei pokazuje otwarty plac. Wymaga porównania z rzeczywistymi kolizjami i z geometrią archiwalną. Wyniki w evidence-yardW660C81.json.
+
+## 2026-12-30 - W660C81, rozpoczęto kontrolę dzienną
+
+79 obiektów z listy wraz z wymaganą kontrolą trzech dodatkowych sklepów. Zakres obejmuje wszystkie identyfikatory o progach 85 i 70, Zakątną, dodatkowe wejścia i pasaż. Weryfikuj ustawienia dla każdego kadru, łącznie z warunkiem wygaszonego trybu zmierzchu. Bez przyznawania punktów na podstawie samego renderu.
+
+## 2026-12-30 - W660C80, spadek chodnika i prześwit
+
+Niezależne przeliczenie z użyciem prostopadłych do ściany, odległości na obu ościeżach i pośrodku oraz trafień we właściwy korpus. Dolna krawędź przeszkody poniżej progu, wysokość co najmniej 2 m, maksymalny prześwit poziomy 0,50 m, średnica kontrolnej kapsuły 0,70 m. W C80 komponent QA sprawdza rzuty cokołu względem parceli i ciągłość wysokości. Przed kolejnymi eksportami qa/check_scopes.py wykrywa bez Godota powtórną deklarację w zagnieżdżonym bloku, w tym przypadek C77.
+
+## 2026-12-30 - W660C79, przekazanie C78 i próba ruchu na przejściu
+
+C79 odtworzył pierwszych 76 przypadków C76, w tym 28 pieszych, 28 na desce i 20 samochodem. Wszystkie 76 śladów gracza ma te same skróty. Zmiana toru jednego z pieszych nie udrożniła przejścia. Po 48,93 m kierowca za pojazdem czekającym na przejściu nadal stał. Pomiar 11459 próbek bez zmiany limitów i pierwszeństwa. Wyniki w traffic-C79.json. Starszy rejestr AT ma 849 wpisów bez odbioru zgrupowanych w 838 identyfikatorów fizycznych.
+
+## 2026-12-30 - W660C78, 74 zasłonięte wejścia i Zakątna
+
+Sprawdzenie z qa/access_index.py W660C78 --original W660C74 potwierdziło wynik qa/grid_doors.py, 2076 zestawów po dziewięć promieni. Zawężenie do jednego sąsiedniego obrysu i zgodności dziewięciu trafień na jednej przeszkodzie z odchyleniem do 22 cm. Pomiary 20 kamer na Zakątnej 3, 5, 7 i 9 potwierdzają właściwe budynki i strony ulicy. Bez zmiany punktów. Przegląd publicznych zdjęć Zakątnej i źródeł historycznych nie rozstrzyga umiejscowienia drzwi pod numerem 7.
+
+## 2026-12-30 - W660C77, pomiar pełnej szerokości drzwi
+
+Rzut obrysu nie wystarcza do wykluczenia drzwi. Zapisano warunki dziewięciu trafień i dziewięciu punktów wewnątrz jednego sąsiedniego obrysu. Zachowano wszystkie otwory o niepełnej zgodności. W C77 potwierdzono sam pomiar, błędna zmienna street uniemożliwiła próbę obrazu.
+
+## 2026-12-30 - W660C76, ściany graniczne i wejścia sklepów
+
+C76 przyjęto po porównaniu całego układu z C74 i sprawdzeniu wersji spakowanej po integracji. DCF8, DCF9, DCFA, E08C i E08E mają odrębne pomiary oparte na granicach parcel i trafieniach fizyki. E0B4 ma przejście. DC33 wymaga sprawdzenia źródeł. Testy obrazu i geometrii nie zastępują odbioru.
+
+## 2026-12-30 - W660C75, kontrola ścian i widoków sklepów
+
+Porównanie pełnych rejestrów i sygnatur w access-W660C74.json i access-W660C75.json. W pięciu obiektach zniknęły z rejestru wszystkie automatyczne drzwi. Oględziny w grze potwierdziły osobno wykonane portale DCF8, DCF9, E08C, E08E i przejście E0B4. DCF9 w obecnym zbliżeniu pokazuje także numer sąsiada. Nie przyznano ocen.
+
+## 2026-12-30 - W660C74, pomiar stolarki na granicach
+
+C74 nie zmienia modelu. Jest odniesieniem do porównania każdego pola po identyfikatorze, ścianie, kondygnacji i pozycji. Pomiary dostępu dotyczą wyłącznie otworów zarejestrowanych, nie wszystkich drzwi miasta.
+
+## 2026-12-30 - W660C73, osiem par wspólnych ścian
+
+party-C73.md opisuje 8 par ścian i 22 przejścia sprawdzone w planie, po 21 pozycji dla każdego. Zintegrowano district.gd, inspect.gd i office7.gd. Sprawdzono zgodność plików. 180 + 6 testów Python OK. Dodano automatyczne dołączanie trzech ujęć Burku według dziennika pomiaru o zgodnym PCK. Podgląd qa/cleanup660.py --keep 2 wskazał 10000 plików, 2,10 GiB. Bez usuwania.
+
+## 2026-12-30 - W660C72, dojścia przy wspólnych ścianach
+
+Poprzednia brama CEBA znajdowała się wewnątrz E931. Usunięto otwór, pozostawiono obrys i wyższe kondygnacje. Bez wskazania alternatywnego wejścia CEBA. W DBC1 funkcja zgodna z potwierdzonym adresem, kierunek wejścia roboczy. PCK 18f215c62df108851186f140db9d532f55c2d018eee6f7dc699cf8e4c6ea6b78.
+
+## 2026-12-30 - Udostępniono W660C71
+
+Pułaskiego 7 wskazują OSM 229323016 i https://travel.jordan.pl/pl/kontakt. Zgodność powierzchni z kandydatem 0,9288. Pomiar GUGiK w horizon.json.gz daje wierzchołek 5,35 m względem podstawy. Kształt strefy drzwi wymaga zdjęcia. Brak podstaw do utożsamiania go z kasą sąsiedniego dworca.
+
+## 2026-12-30 - W660C71, Wałowa 10 i wejścia
+
+Opis zdjęć i pomiarów w walowa-C71.md. 20 ujęć w galerii. W ciasnych przejściach zachowano 2,6 m przed płaszczyzną celu, pomiar podejść i kontrolę rzutu. Zapisy kampanii 1798595544841124800 w campaign-W660C56.json, sprawdzono 249285 próbek. 926328134 powrót pieszo zaliczony. 210018534 samochodem pozostaje STUCK. Nie zmieniano progów ani decyzji.
+
+## 2026-12-30 - W660C70 korekta okien i kontrola odległości
+
+PCK 9cbf5d0aa199b4284f20a113f3de9054731b44884773ba736215167069b257cd. 985 pomiarów i 560 klatek. Uzupełniono rejestr wejścia kiosku na podstawie konstrukcji skrzydła. 177 + 6 testów Python OK.
+
+## 2026-12-30 - W660C69 Wałowa 10
+
+Pierwszy pomiar i przegląd renderów w devC69. Kontrole progu, klamki, rozet, klucza łuku i naczółka w qa/test_savings.py. E167-front wymaga korekty, E167-detail pokazuje przedsionek. 177 + 6 testów OK.
+
+## 2026-12-30 - W660C68 pomiar Wałowej 10
+
+Dla odległości 60 cm od muru zmierzono skrajne wysokości -2,42 i 3,63 m. Oś wejścia na odcinku 14 leży 2,38 m od węzła, jego szerokość to 1,60 m. Zachować niezależny wynik kampanii C56.
+
+## 2026-12-30 - C67 Krakowska
+
+traffic-C67.json zawiera wynik powtórki 76 prób, próbki jazdy za poprzedzającym autem i skróty śladów. Zmiana pilota odrzucona. Bez zmian limitu czasu ani warunków zaliczenia.
+
+## 2026-12-30 - W660C66 Głowackiego 6
+
+Przekrój przez 26 punktów DDF5 obejmuje m.in. daszek, klamkę, próg i okno. Dwa pomiary przejścia i kontrola projekcji w test_tower_entries.py. Współdzielony odczyt siatki w obrębie jednej analizy z zachowaniem kontroli plików. Powtórzenie C65 bez zmiany wyniku.
+
+## 2026-12-30 - W660C65, ponowna kontrola wejść
+
+C65 PCK fb58216479036a95df9ef41dd23c4dfd0d08f077f5f5cf40d71b4b5adc4de9c8. Odczyt geometrii DDF5 odnalazł OldTownEast/Glowackiego_6_DDF5, dwie osie na 25,4 i 74,6 procent ściany. Żaden z pomiarów kadru nie zastępuje źródła o architekturze.
+
+## 2026-12-30 - W660C64 i pomiar W660C65
+
+C64 silnik be0a5da53331e0cf. Próba C65 bez zmiany sterowania względem C56. Na przejściu 210018534 ograniczenie ruchu poprzedzającego pojazdu wynika z przekraczania drogi przez kilka grup pieszych. W przyszłych odtworzeniach nie skracać trasy, nie omijać ruchu, nie wyłączać pieszych ani nie podnosić limitu 13 s. Dokładna sekwencja 76 prób znajduje się w ../qa/streets/prefix/58/bin/961a8935c5ea41/pilot.json.
+
+## 2026-12-30 - W660C60 do W660C63, próby na przejściu
+
+C58 oraz C60 porównano ze śladami C56. C61 i C63 różniły się manewrem pieszych, jednak pojazd na 210018534 ponownie zatrzymał się po 48,93 m. Zachowano traffic-C60.json, traffic-C61.json i traffic-C63.json. Weryfikacja offline 174 + 6 testów Python. C62 PCK 099613acffbba6844bd656a6c0242a113e578fb50ca15789970e2f04b00b23c9.
+
+## 2026-12-30 - W660C58 i W660C59, odtworzenie i wejścia od podwórek
+
+C59 PCK 7c9676826a38a77496fb8794090ad40836a8b16b79c322b465fb738b6fbce815. 27 wybranych podejść sprawdzono przed uruchomieniem w 41 punktach. Dodatkowo odczytano teren i sprawdzono wysokości, 81 punktów rzutu od osi ściany do aparatu oraz zdjęcia. Nie przyznano ocen. Wynik C58 wraz z SHA-256 w traffic-C58.json.
+
+## 2026-12-30 - W660C56 opublikowany, C57 i odtworzenie C58
+
+C57 PCK 48619ed544ab3eee4352344d0fbc1ee8c14920c33673f412f0342ef9eb25c478. Obejrzano DD41, 124A, D716, DA17, D9A9. Sprawdzenie odległości od obrysów C57 wykluczyło 0EFF, CEBA, CBA7 i D1B1 z dodatkowych ujęć C59. 8 obiektów bez metadanych. Pilot C58 mierzy pozycje i hamowanie bez zmiany sterowania.
+
+## 2026-12-30 - W660C56, Bernardyńska, dojścia i ruch pieszy
+
+Porównanie Bernardyńskiej 24 oraz E86D i trzech wejść, 22 oryginalne kadry AT i C56. Wymiary uskoku 2,42 m z geometrii gry do porównania w terenie. Przegląd 57 rozbieżności obrysów ma ten sam podział, w tym 35 zależnych od kontekstu. Ponowiono qa/targeted.py po zintegrowaniu kodu. Brak niezależnego odbioru.
+
+## 2026-12-30 - W660C54 i W660C55, pomiary po zamknięciu C43
+
+Zapisano campaign-W660C43.json i paired-C55.json. C55 25fce64d269d547f, 15329 próbek, 8292,5 m, 24 próby pieszo, 24 na desce, 12 autem. Wyniki dotyczą tylko tych wersji. Brak zmian progów i statusów odbioru.
+
+## 2026-12-30 - W660C53, przegląd wejść i trasy C43
+
+C43 punkt zatoru (-552,964, -12,061, 349,217) wypada na przecięciu chodnika i Krakowskiej 949151750. W tym samym punkcie próba C37 przeszła poboczem. Próba C54 bez ruchu nie wykazała stałej przeszkody poza nawierzchnią. Hipoteza do weryfikacji dotyczy ruchu ulicznego. Zachować ślad nieudanej próby. Bez zmian limitu czasowego przejścia i geometrii trasy.
+
+## 2026-12-30 - W660C52, przerwany test wejść
+
+Zadania AT dla drzwi i progów zebrano w 100 wpisach. Pominąć 4 z indywidualnym kadrem DC66, D749, osm-942539756, osm-221182520. Ograniczyć wyszukiwanie do drzwi wbudowanych w scenę. Weryfikacja obejmuje strefę wokół kamery, położenie gruntu i 9 promieni. Brak lub niedostępność wejścia nie uprawnia do zmiany statusu.
+
+## 2026-12-30 - W660C51, Bernardyńska i ściana przy dojściu do Sikorskiego
+
+Po analizie C50 zmieniono kolejność głębokości szyby i tynku. Walidator odrzuca zarejestrowaną starą geometrię na pierwszej z 24 próbek. W C51 pełna kontrola przechodzi i dolna połowa przeszklenia jest widoczna. Detal przy ścieżce oparto na wysokościach ścian z infill.json. Zmierzono obie linie wykończenia na 10 odcinkach. Kadr E86D-detail pokazuje styk ścian. Nie wstawiano nowych okien ani drzwi.
+
+## 2026-12-30 - W660C49 opublikowany, pomiar W660C50
+
+W660C50 miał wspólną sesję renderów 10 obiektów. Pomiary 12 okien, dwóch kalenic i powiązania obrysów. Cofnięcie w modelu od strony ulicy 2,423 m, po przeciwnej 1,599 m. Zgodność z ortofotomapą pozostaje do weryfikacji. Punkt odniesienia https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Tarnow_kosciol_bernardynow_kolb1254.JPG/1280px-Tarnow_kosciol_bernardynow_kolb1254.JPG . Poprawiony kadr E86D-detail przeszedł kontrolę rozkładu barw. Adres Sikorskiego 6 wyłącznie jako kandydat OSM. Nie dodawać otworów bez materiału odniesienia.
+
+## 2026-12-30 - W660C49, seminarium i Muzeum Diecezjalne
+
+Odczyt rzeczywistych transformacji po grupowaniu MultiMesh w sesji renderującej potwierdził 4 parapety na parterze i 5 na piętrze, 3 komplety opraw z oświetleniem i wspornikami oraz nadproże i klucz portalu. Muzeum 13/13 i seminarium 52/52 kontaktów. Porównanie 20 kadrów TarnowWalk-W660C49-Seminarium-Muzeum.html. Kontrola offline archiwum AT objęła 5016 zdjęć łącznie z 91 ujęciami kontrolnymi. Jeden kadr do weryfikacji E86D-detail w sectorRest06AT. Wskazanie jednolitego obszaru nie nadaje statusu PASS ani nie jest automatycznym odrzuceniem architektury.
+
+## 2026-12-30 - W660C48, kadr portalu i kontrola renderów
+
+Nowy qa/frame_audit.py sprawdził sumy i rozkład składowych RGB w 1150 ujęciach W660C43, C46, BemaAT i AdditionalAT bez wykrycia powtórzeń lub podejrzanie jednolitych klatek. W grupie 5 widoków DD1B z C47 wskazał tylko rzeczywisty błąd DD1B-detail (83,32%). Bez ingerencji w zdjęcia. Drugi widok muzeum https://www.reneu.eu/images/ren/place_600/pl_19_03_600.jpg pozwolił usunąć nadmiarową lampę w C49. Pierwsze 741 przypadków kampanii C43 zakończonych bez błędu.
+
+## 2026-12-30 - W660C47, latarnie i portal DD1B
+
+Zdjęcie https://commons.wikimedia.org/wiki/File:Zesp%C3%B3%C5%82_zabudowy_Muzeum_Diecezjalnego_w_Tarnowie_-_1.jpg . Oględziny w W660C47 ujawniły całkowicie zasłonięty kadr. Ślad DD1B-detail w smokeW660C47/engine.log potwierdził kolizję ze ścianą mimo braku przecięcia obrysu 2D. Muzeum DD1B i WSD DDB9 mają po 85 pkt w każdym wymiarze jako wymóg. Bez nowych ocen.
+
+## 2026-12-30 - W660C46, wejście od ogrodu
+
+W660C46 PCK 3782ee276086c9943bad3cc1cb2fb71f8474ecf93d9dc369026b1c17defe390b. Przesunięcie podstawy po dopasowaniu do 51 próbek gruntu o 15,05 cm. qa/targeted.py i qa/edge_index.py OK. 57 surowych różnic obrysów nadal opisanych w edge-index-W660C46.json. Testy zebrane w jeden pomiar i sesję 415 zdjęć.
+
+## 2026-12-30 - Pomiary W660C44 i W660C45, ogród WSD
+
+W660C44 potwierdził 28 trójkątów fasady na odcinkach 48-61. W660C45 pierwszy test fizyki przerwał eksport ujęć na WSD_PORTICO. Udane pomiary tylnej ściany, drzwi, 4 podpór, 3 stref stropu. Pomiary geometrii bez kolejnego startu z ../qa/W660C45/unpacked/surfaces.bin. Zdjęcia odniesienia https://wf1.xcdn.pl/files/21/09/11/357792_8TCV_IMG_4050_83.jpg.webp oraz https://rdn.pl/wp-content/uploads/2021/09/wyzsze-seminarnium-duchowne-facebook-1024x768.jpg . Układ z fotografii, obrys według extended.json. Wymiary wejścia i wysokość podcienia są oszacowaniem do odbioru. Bez zmian progów i statusów.
+
+## 2026-12-30 - Udostępniono W660C43, pomiar DDB9
+
+W kopii C44 dodano zrzut siatki i pięć kadrów DDB9. Sprawdzono offline, że punkty kamer leżą poza obrysami budynków. Potrzebne sprawdzenie fizyczne oraz zdjęcia z eksportu po przebudowie. Odniesienia do widoków od ogrodu https://wf1.xcdn.pl/files/21/09/11/357792_8TCV_IMG_4050_83.jpg.webp oraz https://rdn.pl/wp-content/uploads/2021/09/wyzsze-seminarnium-duchowne-facebook-1024x768.jpg . Nie mylić szerokiej klatki z czterema wąskimi klatkami schodowymi.
+
+## 2026-12-30 - W660C43, Krasińskiego 8 i flota
+
+Po korekcie północnej ściany wieży wszystkie pięć ujęć jest czytelnych. Pozostawiono geometrię pomiarową dachu i krawędzi. Oryginalne kadry zestawiono w TarnowWalk-W660C43-Krasinskiego.html. Odrębna galeria samochodów i deskorolki pochodzi z C39, sprzed zmian obręczy C40. Pomiar floty C40 nie zastępuje niezależnego odbioru C43. Następna seria tras w tle pracuje bez grafiki w jednym procesie na raz.
+
+## 2026-12-30 - Krasińskiego 8, W660C42
+
+W C42 kamera przed budynkiem została odsunięta od ściany po drugiej stronie ulicy. Uzupełniono siatkę furtki i kamienne głowy na słupkach, ocieplono kolor cegły oraz poprawiono zbliżenie popiersi. Kontrola parapetów uwzględnia rzeczywistą płaszczyznę siatki ogrodzenia 2,741 m przed ścianą. Zmienione pliki QA test_smolik.py, test_west_survey.py, targeted.py.
+
+## 2026-12-30 - Krasińskiego 8, W660C41
+
+Zachowano materiał zdjęciowy wyłącznie jako odniesienie do modelowania. Pomiary test_smolik.py wykrywają podziały okien, wykusze dekoracji po obu stronach okna, medalion, przyczółki furtki, zwornik i odsadzenie balkonu. Początkowa numeracja osi pochodzi z układu względem odcinków GUGiK 6 i 10. Figury wymodelowano geometrycznie, szczegóły ich twarzy wymagają oceny.
+
+## 2026-12-30 - Pełne trasy C37 i koła C40
+
+C37 usunęła 17 nieudanych prób ulic i 2 łączników z kampanii C35. Weryfikacja obejmuje archiwa, sumy śladów i logi dla sześciu przebiegów. C40 kontroluje całą flotę bez ponownego cyklu budynków. W C41 na podstawie 11 ujęć Krasińskiego 8 odtwarzany jest układ fasady, w tym wieża, medalion, popiersia, wejście, balkon i ogrodzenie. Dokumentacja zdjęciowa https://podrozezmataszkami.pl/2022/04/13/kamienica-przy-ulicy-krasinskiego-8-w-tarnowie/ .
+
+## 2026-12-30 - W660C39, samochody i deskorolka
+
+Dodano fleet_check.py i fleet_gallery.py. Obie kontrole korzystają z zapisanych danych, dodatkowe uruchomienie tylko na jawne żądanie --capture albo --capture-only przy braku wcześniejszych materiałów. Pierwsza galeria obejmuje 13 widoków każdego modelu i 5 ujęć deski. W C39 bramę przy Świcie zasłaniał mur, a przy części aut komunikat o wejściu zajmował dół kadru. Testy Python 158 + 6 OK.
+
+## 2026-12-30 - W660C39, odbudowa i analiza krawędzi
+
+Nowy test_hall_offsets.py porównuje punkty elewacji północnej Ratusza poniżej i powyżej okien z dziewięcioma pomiarami kolizji. Odcinek 4 odpowiada bokowi wieży, odcinki 5 i 6 ścianie głównej. Maksymalna różnica względem ściany wynosi 3,32 mm. Pomiar sprawdza też ościeże i cofnięcie szkła. edge_index.py odtwarza wszystkie kontrole z zapisanej geometrii bez uruchamiania Godota. W zestawieniu 35 odcinków ma informacje o kontekście przestrzennym, 10 należy do powtórzonych obrysów, 4 sprawdzono względem sąsiednich obrysów, 4 dotyczą Baszty, 3 Ratusza i 1 Rynku 2.
+
+## 2026-12-30 - W660C39, pawilony i kontrola widoków
+
+Drewniane panele, zamknięcia rolet, etykiety, drążki i wiązki ziół na Burku. Szyldy przy E3B3, E424 i E2B5 sprawdzono w rzeczywistych kadrach. Test porównuje pozycje 19 szyldów z trzema kamerami, kątami i kolumnami. Najmniejszy odstęp między 33 liniami widzenia a słupami wynosi 12,7 cm. DDB2 i DDE6 pokazują teraz podstawę elewacji i progi. Dodano porównanie compare_market.py i wspólną obsługę powiększania zdjęć gallery_html.py. Narzędzie snapshot pobiera pliki gry z potwierdzonego eksportu oraz bieżące raporty z katalogu roboczego.
+
+## 2026-12-30 - W660C38, Burek i Żydowska
+
+Rozszerzono package660.py i targeted.py o odseparowany wariant --candidate. Nowe testy test_burek.py i test_shop_offsets.py. Na Burku zmieniono konstrukcję, stoiska i wyposażenie. Oznakowanie 30 stoisk jest poglądowe. Sprawdzono 32 słupy, 18 wolnych odcinków przejść i 140 próbek 28 blatów. Na Żydowskiej zmierzono 7 wnęk o głębokości 19-23 cm i 7 stopni. Materiał EastDrive przy Świcie korzysta z mapy odległości i wspólnego śniegu, zweryfikowano 85 punktów. W DD51 dopasowano kolizję do gzymsu, trzy pomiary z odchyleniem poniżej 0,21 mm. Zdjęcia do porównania geometrii i charakteru miejsca https://s.inyourpocket.com/gallery/162989.jpg oraz https://mzb.tarnow.pl/strona/39-zydowska .
+
+## 2026-12-30 - Udostępnienie W660C37 i początek C38
+
+Na podstawie wyeksportowanych trójkątów i wysokości terenu odtworzono pomiary DD51. Dwa kontakty z tynkiem w granicach 0,21 mm, jeden na wysokości 3,964 m przy cofniętej kolizji o 21,04 mm. [Pomiary](shop-W660C37.json). W kopii roboczej wyrównano wysokość kolizji tynku z rzeczywistym gzymsem 4,77 m. Nowy test wymaga dopasowania w trzech punktach. Dla Świtu zastosowano wspólny materiał warunków pogodowych na płycie i pochyłości. Oba rozwiązania wymagają uruchomienia wersji C38.
+
+## 2026-12-30 - W660C37, Ratusz, Wałowa, brama i Świt
+
+Pomiar 237 transformacji w sesji graficznej potwierdził rozstaw 5 maszkaronów i 7 zwieńczeń. Przy Katedralnym 3 sprawdzono 10 promieni, przy Świcie 85 punktów i 85 pomiarów pierwszego kontaktu. Wszystkie zgodne z profilem. DE03-control pokazuje dojazd, uwagę zwraca ostra granica śniegu na styku z asfaltem. Żaluzje i podziały przeszklenia są widoczne na Wałowej. Na attyce nadal widać uproszczenia rzeźb. W 6 miejscach na odcinkach 4 i 5 Baszty odtworzono rzut na siatkę z wysokości terenu i rzeczywistych trójkątów. Różnica widocznej ściany i pomiaru fizyki do 0,364 mm, odchylenia od obrysu mapy od 0,139 do 0,233 m pozostają. Zweryfikowano 14 oryginalnych zdjęć w HTML. Odbiór wizualny nadal otwarty.
+
+## 2026-12-30 - W660C36, kontrola diagnostyczna
+
+Headless zwrócił 237 macierzy jednostkowych przy pobieraniu danych MultiMesh. W C37 pomiar korzysta z renderowanych obiektów w tej samej sesji co zdjęcia i porównuje wynik z liczebnością zestawu z trybu headless. Widoczne 71 z 85 punktów podjazdu, pod powierzchnią terenu 9, pod chodnikiem 5. W C37 osobny pomiar bez wyłączania kolizji sprawdza każdą pozycję pod spodem oraz weryfikuje wysokość, rodzaj i ciągłość górnej warstwy. W DE03-control przesunięto kamerę spoza ściany na ulicę.
+
+## 2026-12-30 - Pełny test W660C35 i integracja W660C36
+
+Zamknięto 1798586971500638000. W pierwszym kierunku łącznik Podcienia rozpoczyna się w tym samym punkcie kolizji z Lot_DC6E co 913956777. W przeciwnym kierunku przeszło 9/9 prób łączników. Wszystkie próby z menu i floty zaliczone. Weryfikacja porównuje także wersję pilota, liczbę i kolejność śladów oraz sumy SHA-256 z raportem kontroli. Wyklucza uznanie częściowego przeglądu za kompletny. Przeniesiono poprawki z katalogu roboczego i ustawiono widok DE03-control na podjazd, zachowując widok frontu DE03-front.
+
+## 2026-12-30 - C36b, powtórka Targowej i Katedralnej
+
+Weryfikator powtórek sprawdza identyczność EXE, kompletu źródeł poza pilotem i listą tras, identyczną geometrię, kolejność i komplet trybów do wybranego odcinka. Raport pokazuje wersję badanego sterownika. Kontrola 10 111 próbek wykazała postęp na Targowej z 0,59 do 32,85 m, a na Katedralnej z 18,91 do 26,42 m. Także poprzednie 64 próby w obie strony przeszły zaostrzone kontrole. Wyniki nie zastępują pełnej kampanii.
+
+## 2026-12-30 - C36b, ruch w drugim kierunku i zmiany wizualne
+
+W C35 na Powstańców Warszawy 190219820 samochód i deskorolka zatrzymały się na tym samym wysokim progu, kilka metrów od pasa z C36a. Poszerzono go w roboczej wersji do 11,791 m i wydłużono do 6,4 m. W próbie 1cfe458df7d319 po sześć przejść i przejazdów na Powstańców Warszawy oraz na Krakowskiej 172991299 sprawdzano w obu kierunkach. Na Powstańców Warszawy sześć prób bez kontaktu z przeszkodą.
+
+Ratusz ma 5 zróżnicowanych maszkaronów, 7 ażurowych zwieńczeń, miedziane nakrycie i głębsze obramienia. W materiale tynku dodano lokalne przebarwienia, zaś w murze Baszty ślady wilgoci. Przy Wałowej 25 zmieniono ościeża, przeszklenia i płyty elewacyjne. Pod okapem dodano żaluzje. Są to zmiany przed kontrolą obrazów, bez aktualizacji ocen. Ujęcie kontrolne Baszty skierowano na jej oś. Do przeglądu technicznego dodano niezależny pomiar 85 punktów nawierzchni, 10 prób bramy oraz lokalizacji rzeźb.
+
+Krótsze powtórki na Targowej i Katedralnej w 8fe8957227a964 przeszły 36/36. Po przywróceniu kolejności pierwszych 67 przypadków z drugiego kierunku C35, trzy próby odtworzenia w prefix/136 dały każdorazowo dwa błędy. W a1f77e188df764 pieszy utknął przy tylnym narożniku pojazdu, samochód wypadł z toru po hamowaniu w łuku. Zmieniono sprawdzanie wolnego miejsca na pierwszy krok i utrzymywanie kierunku kół podczas hamowania. Nie zmieniano granicy 3,1 m ani limitów czasu.
+
+## 2026-12-30 - C36a, Świt
+
+Zidentyfikowano krawędź placu we wschodniej części DH Świt o wysokości około 33 cm ponad ścieżkę 1036649397. Przygotowano pas szerokości 2,817 m na odcinku 4,94 m. Widoczna nawierzchnia i bryła kolizyjna używają tego samego obrotu i wymiarów. Dolny koniec jest osadzony pod poziomem istniejącego chodnika. Na obu kierunkach 22 próbki pieszego na pochyłości mają podparcie, najwyższa różnica wysokości względem nawierzchni wyniosła 12 mm. Deskorolka podjechała i zjechała, przy podjeździe wykonała skok. Próba 5e7a69d1682807 obejmuje też sąsiednie 1036649386 i 1036649387. Na Katedralnym 3 sprawdzono poziom startu i końca na dziedzińcu 8,356 m. Wersja robocza bez odbioru wizualnego.
+
+## 2026-12-30 - C36, testy robocze przed połączeniem
+
+W ../qa/devC36/qa/streets/step-pairs/36/bin/0b934eb9ca8e4d pierwsze podejście nadal zatrzymywało deskorolkę przy bocznym wejściu. Po wykryciu spocznika i wyhamowaniu przed odbiciem próba paired/36/bin/6a83fe70ef6598 zakończyła się 50/50 na 11 kompletach schodów i Bandrowskiego, 1795 próbek, 667,2 m. Zmiana sterowania dotyczy tylko automatycznego pilota. Na Bandrowskiego tym razem ruch nie wymusił manewru cofania. Brak potwierdzenia samej poprawki cofania.
+
+W 54f636257b4ff4 otwarto dwa skrzydła bramy placu Katedralnego 3 do środka z zachowaniem ich kolizji. Jest to wybór położenia bramy dla rozgrywki. Wyrównano grunt pod dziedzińcem i w świetle bramy. Początek pomiaru na ścieżkach kończących się na ścianie wymaga wolnego miejsca, z kontrolą pierwszego odcinka. 913956777 i 913956782 zaliczone w obu kierunkach pieszo i deskorolką. Przy szkole w obu kierunkach potwierdzono zderzak. Do sprawdzenia podejście pod Świtem. Każda seria jest odrębnym pomiarem, wyniki C35 pozostają bez zmian.
+
+## 2026-12-30 - C35, pomiary po publikacji
+
+Wyznaczono przecięcia normalnych do boków OSM z właściwymi odcinkami zarejestrowanych obrysów w 1/4, 1/2 i 3/4 długości. Dla osm-213811558 odcinek 8 pokrywa trzy boki E16D i trzy E16E, zależnie od strony. Odcinek 12 trafia w 5 i 4 E16D. Przecięcie rzutów osm-213811558 i E16D daje 97,52% większego z nich. Dla Wałowej 25 odcinek 5 pokrywa dwa fragmenty zarejestrowanego obrysu. Dla zaplecza Bema odcinek 2 ma odchylenia od -175 do -190 mm. W 24 pomiarach różnica między przewidywanym i rzeczywistym przesunięciem nie przekroczyła 0,49 mm. Pozostawiono wszystkie surowe rozbieżności. Uruchomiono kampanię drogową bez grafiki na tej samej wersji.
+
+## 2026-12-30 - C35, trzy wspólne narożniki i kolizja wieży
+
+Użyto wszystkich 16 trójkątów PavementRepairs. Trzy wspólne wierzchołki podwórza i bruku mają te same współrzędne w obu kolizjach. Nawierzchnia przy styku jest podniesiona o 3 mm względem podparcia. Kontrola odtwarza trójkąty z zapisanego eksportu, sprawdza każdą kopię narożnika i kontakt z podłożem w 340 punktach. Porównanie DD20-control z C31 potwierdza usunięcie ubytków w dolnej części kadru.
+
+Walec Baszty zastąpiono dwoma bryłami wypukłymi z wierzchołków zwężających się części. Pomiar profilu i kolizji w 80 kierunkach na czterech wysokościach dał maksymalnie 1,07 mm różnicy. Dotyczy powierzchni bazowej, bez rzeźbionych kamieni. Na odcinkach 4 i 5 OSM wyniki pomiaru w połowie długości to +211 i +223 mm. Wcześniej mniejsza kolizja dawała tam trafienia w granicach tolerancji. Wyniki pozostają jawne, a test kontroluje również właściciela trafienia. Nie zmieniono progów ani nie przyznano PASS. W porównaniu HTML zachowano oryginalne kadry C31 i C35 z kontrolą sum każdego JPG.
+
+## 2026-12-30 - C34, diagnoza podwórza i wieży
+
+Na podwórzu 226/340 promieni trafia w PavementRepairs. Pozostałe trafiają w 74 pola terenu i 40 punktów kostki. Pierwsze wykończenie objęło 11 z 16 trójkątów. W trzech wspólnych narożnikach warstwy kolizji mają różne wysokości, o około 30, 34 i 29 cm. Nie wykonywano zbędnych renderów. Bezpośrednie pobranie danych CylinderMesh w trybie headless pozwoliło sprawdzić 80 odcinków kamienia i 240 cegły. Błąd siatki względem profilu poniżej 0,02 mm. Gładki cokół wystaje przed walec kolizji o 10,9-12,2 cm, cegła o maksymalnie 7,4 cm. Drobne wystające kamienie nie są częścią profilu.
+
+## 2026-12-30 - C33, Multimedialne Centrum Artystyczne i Baszta
+
+Wymieniono dwa prostopadłościany na dziewięć ścian i dach 97,36 m². Obrys od Wałowej 23 wyznacza DDDE, od placu dwa końce frontu osm-913610792. Witryny boczne biegną po skosie. Daszek ograniczony do odsłoniętych elewacji. 684 punkty na ścianach i 96 na dachu potwierdzono oddzielnie na kolizji i na powierzchniach modelu. Pierwotne braki 2, 3 i 4 zniknęły. Odcinek 5 odbiega teraz od OSM o 171-301 mm przy granicy z DDDE. Weryfikacja pozostaje otwarta.
+
+Baszta ma 320 potwierdzeń kolizji przy promieniu 4,05 m. Siatki cylindrów nie weszły do zapisu, wynik dotyczy tylko kolizji. Odcinki 1 i 7 wciąż w raporcie OSM. Sprawdzono rzeczywiste kadry placu, centrum i wieży. DD20-control pokazuje przerwy podwórza Rynku 5. Wstępny pomiar łaty kostki i warstwy tła daje około 35 cm różnicy, a warstwa tła ma materiał odrzucany w shaderze. Do sprawdzenia osobno kolizja.
+
+## 2026-12-30 - C32, dwie witryny i narożnik przy Bema
+
+Usunięto stare nakładające się części kiosków, uzupełniono dachy, dodano osobne kolizje i obrys zaplecza. Porównanie z zarejestrowanymi obrysami w eksporcie obejmuje po 798 próbek ścian fizycznych i widocznych oraz 378 punktów dachów. CD2C-3 i 0EF9-1 są teraz ścianami wspólnymi. Pierwotny test oczekiwał tej samej kamienicy z obu stron. Każda z 19 stacji na trzech wysokościach wymaga trafienia w mur od strony kamienicy i w ścianę dobudówki cofniętą o 4 mm od strony zaplecza. Sprawdzono na tym samym logu bez powtórnego uruchomienia gry. Zachowano rozbieżność odcinka 2 zaplecza z OSM. Liczba otwartych odcinków spadła z 58 do 55. Dziesięć kadrów w rejonie D647 nadal wymaga interpretacji kontekstu wyburzonego budynku.
+
+## 2026-12-30 - C31, porównanie OSM z głównymi wpisami
+
+Na podstawie aliases.json, parcels.json, wyników z eksportu i kontrolowanych sumami plików siatek wyliczono pole przecięcia wielokątów. Wspólna część w stosunku do większego rzutu wynosi 92,19% dla osm-221182520 i D749, 97,17% dla osm-221183206 i 0F02 oraz 94,75% dla osm-221182652 i CEA2. Odrębnie weryfikowano obrys 7 ścian głównych wpisów na ośmiu wysokościach po 19 stanowisk. Maksymalna różnica względem ich rzutu to 2,49 mm po zaokrągleniu w górę. Nie przenoszono wyników na inne obrysy. Dodano dwa testy przecięć wklęsłych, stykających się i odwróconych wielokątów. 133 testy narzędzi i 6 floty, bez nowej sesji silnika.
+
+## 2026-12-29 - C31, markiza i styk wieży z ratuszem
+
+Zastąpiono okrągłe obwiednie szyldów szesnastokątami zgodnymi z renderem, dodano kolizje markizy, stelaża oraz lamp. W 140 pomiarach podstawowych i 420 dodatkowych nie pozostała żadna różnica powyżej 5 cm. Największa różnica w dodatkowych próbach wyniosła 22,5 mm. W 12 punktach zmierzono dolną powierzchnię markizy i oświetlenia na wysokości od 2,609 do 3,382 m nad lokalnym poziomem odniesienia.
+
+Ratusz D7D1, odcinek 4. Dla każdej z dwóch wewnętrznych pozycji powtórzono test od strony placu w trzech przekrojach i na trzech wysokościach. Wszystkie 18 promieni trafiło w ścianę ratusza 0,68-0,85 m przed punktem końcowym. Zachowano sześć pustych promieni z próby poprzecznej oraz surowe rozbieżności obrysu.
+
+131 testów narzędzi, 6 floty, 17 testów gry, 1363 próbki jazdy bez błędu i 345 ujęć w jednej sesji graficznej. Windows SHA-256 e90106fefd6e4abb3559e10bb292ed9eb2dccf692552718da178456940747374, PCK 23f300947aec2c412e08a0c965b12f109c8d00acbc349f95e905548365509bdf. Raport z pięcioma oryginalnymi ujęciami i wykresami C29/C31 generuje qa/market_report.py.
+
+## 2026-12-29 - C30, profile kolizji i ratusz
+
+Przy Rynku 2 zastąpiono cztery uproszczone bryły kolizji obwiedniami witryn, ram, drzwi, paneli, klamek i szyldów. W próbie 140 punktów liczba różnic powyżej 5 cm spadła z 67 do zera. Drugi test na sześciu wysokościach co 20 cm, z przesunięciem o pół kroku, wykazał jeden brak na 420 próbek na wysokości 2,97 m.
+
+Ratusz D7D1, 228 pomiarów na odcinkach 3-6. 148 trafień poza wysokością okien potwierdziło geometrię korpusu z błędem do 3,24 mm. Sześć pustych promieni na dwóch stanowiskach przy styku wieży z budynkiem wymaga oddzielnej kontroli. Na wysokości okien występują ościeża, kraty oraz głębsze szyby. Wynik nie dowodzi zgodności rzutu z CityGML. 129 testów narzędzi, 6 floty, 17 testów gry, 1364 próbki jazdy bez błędu i 345 ujęć w jednej sesji graficznej. Windows SHA-256 e9477b5d2af1f888c53871062e2b2689bc87dfa1455398165c9f0d51495654c6, PCK 25b507a3f2c3102578f64061047c70380b8d2fae14ce951d53e80d7ad9721e28.
+
+## 2026-12-29 - C29, gzyms i pomiar wejścia do piwiarni
+
+Obniżono górną krawędź listwy o 8 cm. W pasie 40 cm sprawdzono 890 punktów. Przed zmianą w 89 punktach wystawał gzyms, teraz w tych miejscach dach ma co najmniej 28 mm zapasu. Nowe ujęcie kontrolne pokazuje oficynę z zachodu. 90 kamer bez kolizji, pozostało 10 znanych rzutów nad dawnym D647. 127 testów narzędzi, 6 floty, 17 testów gry, 1364 próbki jazdy bez błędu i 345 ujęć w jednej sesji graficznej. Windows SHA-256 dd417a7a07d128a6bb003b49f1cc8f10ab554ac6c60d8f5d42f7a92f677b5419d, PCK 4152a0de29e4daf6ef49200b30df8e5d42f7a92f677b5419d5b36571c389d33f.
+
+Kontrola frontu DD51 na 1,32 i 2,18 m w 70 miejscach co 20 cm. Wszystkie próbki trafiają w MarketContact_02. Porównanie z widoczną siatką Rynek_02 wykazało maksymalnie 20,65 cm zagłębienia kolizji i 8,6 cm wysunięcia. To oddzielna kontrola od zgodności obrysu OSM z CityGML.
+
+## 2026-12-29 - C28, oficyna DD51
+
+Zachowano układ okien i drzwi na 3080 trójkątach A944. Zastąpiono dwie uproszczone ściany i dopasowano otwory do krótszej elewacji. Usunięto trzy trójkąty poziomej płyty oraz siedem starych trójkątów dachu. Odwzorowano spadek według geodata/rynek/district.json, ID-1263-289CB8DD-DD51-049C-E053-CC2BA8C00B14. Narożnik przy wyższym dachu rzutowano na zachowaną oś ściany. Nie rekonstruowano detali z nowych fotografii.
+
+532 pomiary kolizji, z czego dwa na wspólnej granicy z Rynkiem 3. Maksymalny błąd 29,59 mm przy zachowanym końcu elewacji. 19 prób potwierdziło usunięcie dawnej kolizji. Na siatce sprawdzono 456 punktów bocznych ścian, 57 punktów elewacji, 330 próbek połaci i 19 par na uskoku. Dodatkowy test blisko okapu wykazał 89 kolizji gzymsu z dachem na 890 pomiarów, do poprawy. 126 testów narzędzi, 6 floty, 17 testów gry, 1362 próbki jazdy bez błędu i 345 ujęć w jednej sesji graficznej. Windows SHA-256 3948cd7ceb3b21541995fb6f8db0da94269af40e9fd3c24013d05b7c9a1313f5, PCK 599a65aa862308eb0d17294a7367070ce4f76c9a21d640590c825e97fe1ea0c5.
+
+## 2026-12-29 - C27, narożniki Rynku 5
+
+Wymieniono osiem trójkątów na dwóch uproszczonych ścianach na osiem trójkątów czterech ścian A608 z kolizją. Maksymalna różnica względem obrysu w 304 pomiarach na czterech poziomach wynosi 4,71 mm po zaokrągleniu w górę. Sprawdzono 76 par punktów po 35 mm od obu stron krawędzi dachu. Widoki DD20-control i D889-control sprawdzono w eksporcie.
+
+125 testów narzędzi i 6 floty, 17 testów gry, 1363 próbki jazdy bez błędu, 345 ujęć w jednej sesji graficznej. Windows SHA-256 59bb8ede6df0d82a34778653aa06c11253bb08df28275f99f1e412220be209d4, PCK deb36f19867de7ac73dd1ed3a2c9b56f69568d1b37797e72cc3c6fcdf400a3ce. Wynik techniczny, odbiór wizualny pozostaje otwarty.
+
+## 2026-12-29 - C26, domknięcie arkady
+
+Odcinek szerokości 0,734 m między końcem A609 a tylną ścianą galerii wypełniono do stropu. Położenie na podstawie przecięć z modelem obu ścian. 13 pozycji na pięciu wysokościach dało 65 trafień w widoczne trójkąty oraz 65 w odpowiadającą im kolizję. Maksymalna różnica 0,016 mm. Zniknął widok na śnieg za ścianą. Na trzech trasach przez główny pasaż sprawdzono 423 stanowiska i 1680 promieni poziomych. Na trzech trasach pod arkadą zweryfikowano 279 stanowisk, 792 wolne odcinki i zachodnią ścianę końcową. Ujęcia kontrolne wykonano przy tej samej wersji PCK co pomiary.
+
+124 testy narzędzi i 6 floty, 17 testów gry, 1362 próbki jazdy, 56 obserwacji, 8 samochodów, 345 ujęć podczas jednej sesji graficznej. Brak błędów prób jazdy. Nie jest to kompletna kampania drogowa ani niezależna ocena. Porównanie z C23 zawiera cztery pary zdjęć oraz ujęcie dziedzińca. Archiwum Windows SHA-256 af29702c12869096ee79bd435688cbf618cd206724d37682b927d9907e0bcece, PCK 418483d9dda3e3ca3b4dae5579f893bed609746973396068ddb6205df8a44e4b.
+
+## 2026-12-29 - C25, posadzka i pomiar wejść
+
+Próba C25A pokazała, że starsza nawierzchnia dziedzińca jest 78 mm nad podłożem. Skorygowano 1186 wierzchołków płyt i 168 wierzchołków pasów brukowych w granicach dziedzińca. Zlikwidowano powielone opaski łuków, zachowano oryginalną geometrię 22 segmentów każdego łuku. Nowe płyty są nad obiema warstwami w 639 punktach. W 14 parach próbek oddalonych od siebie o 8 cm przy progach różnica wysokości nie przekracza 14,5 mm. Ujęcie od placu pokazuje lampy bez przechodnia na pierwszym planie. W D888 zmierzono dodatkowe 171 przekrojów na ścianach 3, 4 i 5. Na obu wysokościach 7,6 i 9,8 m na końcu arkady widać otwór między ścianami. 123 testy narzędzi i 6 floty, 345 ujęć, PCK 57df7361e86adc9ee0c3bc0750141995cd525d2c79d1a5d58bcedfb5cc861f8d.
+
+## 2026-12-29 - C24, przejście boczne i profile pięter
+
+Według [zdjęcia dziedzińca](https://photos.wikimapia.org/p/00/06/60/44/77_big.jpg) i [zdjęć bramy](https://www.ruszajwdroge.pl/2017/02/Tarnow-16-miejsc-ktore-warto-zobaczyc.html) dodano opaski sześciu łuków, czapy i cokoły filarów, rynnę, płyty oraz trzy wiszące latarnie. W próbie C24B na boku ujawniły się dwa miejsca bez podłoża w badanym zakresie i różnice do 44,34 cm. Skorygowano dziewięć węzłów terenu i dołożono podparcie pod posadzkę arkady. W C24 potwierdzono 279 punktów w bocznej arkadzie, 792 wolne odcinki wzdłuż niej i ścianę na zachodnim końcu na trzech wysokościach. Z 528 pomiarów siatki 524 trafiły w grunt, a cztery w podstawy filarów. Dla gruntu rozjazd wynosi 5,1 do 16,9 mm.
+
+Zapis siatek z uruchomionej gry pozwolił odtworzyć przekroje w Pythonie. Punkt nr 16 Rynek 4 jest 2,12 mm wewnątrz obrysu. Najwyższe trafienie to gzyms A609. Po odsunięciu o 1, 5 i 50 mm do wnętrza trafia w dach. W modelu A602 obie części D888 i D889 spełniają warunek pokrycia wszystkich narożników i punktów górnej warstwy. W D889 potwierdzono górne ściany 2, 3 i 4. W D887 ściany 10 i 12. Największa różnica obrysu wynosi 5,08 mm. Surowe braki na poziomie przyziemia zachowano. 122 testy narzędzi, 6 floty, 345 ujęć, PCK 49f8732bde26d65828cc3f6d50bf7e81635f9e82cb7a47338765e50d1ac6dda6.
+
+## 2026-12-29 - C23, pasaż między placem Kazimierza Wielkiego i Rynkiem
+
+Pomiary z eksportu obejmują 423 próbki podłoża, 1680 promieni wzdłuż trzech tras na czterech wysokościach oraz 423 pionowe próby prześwitu do 2,08 m. Brak przeszkód. Minimum z 387 pomiarów szerokości między ścianami to 3,24 m. Największa różnica wysokości podłoża na 0,5 m wynosi 2,63 cm. D888 na krawędziach 8 i 2 oraz D887 na krawędzi 9 przecinają wszystkie trzy linie. Krawędź 2 w D887 przecina jedną. Zapisano punkt przecięcia każdej linii z obrysem bez odejmowania całych ścian od wyniku surowego.
+
+W widocznej geometrii A602 znaleziono 10/10 narożników D888 i 7/7 narożników D889 oraz odpowiednio 96/96 i 105/105 trafień w górną warstwę. Rynek 4 ma 18/18 narożników i 71/72 trafień. Kamera od strony dziedzińca i kamera zachodniego wejścia pokazują sklepienie oraz bramę. Żadna z 80 sprawdzanych kamer nie ma przeszkody w promieniu kontrolnym. Zapisano 345 obrazów, 118 testów narzędzi i 6 floty przeszło, brak błędów jazdy. PCK 7135e016a82e3b466676683d28790f4711c09327a3883a3789ea87d547e1456c.
+
+## 2026-12-29 - C22, usunięcie deformacji nawierzchni
+
+Przy tworzeniu siatki chodnika w dwóch nieaktywnych punktach dawnego dachu (-668,454) i (-665,454) wykorzystano średnią sąsiednich rzędów. Po zbudowaniu nawierzchni przywrócono dane pomiarowe. Skrócono brzeg przy jezdni i przesunięto pas ostrzegawczy. W eksporcie różnica poziomów sąsiednich wierzchołków co 20 cm wyniosła maksymalnie 5,27 mm. Dla 287 próbek wysokość trójkątów względem kolizji mieściła się w przedziale od 7,56 do 12,02 mm. Sześć obiektów kolizji potwierdzono osobno. Na zrzutach kontrolnych C22 zniknęło przecięcie chodnika z drzwiami i oknami.
+
+Zarchiwizowano 315 widoków 63 obiektów oraz 30 ujęć gry i jazdy. Porównanie z C18 obejmuje sześć par oryginalnych zdjęć. 115 testów narzędzi i 6 floty przeszło. SHA-256 Windows ZIP 100a942891b79234d0be79f43e44b449e1c9a9ee59aba97ac63aa943419a1310, PCK ad36972e4b492a65d161f2a63666022f8d919522f7dbf1c27a5474fb75823bb2.
+
+## 2026-12-29 - C21, przystanek Krakowska - Planty
+
+Wiata z ławką i tablicą według [zdjęcia](https://transinfo.pl/wp-content/uploads/2022/09/wezel0.jpg). Węzeł OSM 2110437637 podaje rodzaj wyposażenia, pozycja samej konstrukcji jest szacunkowa. Nie wprowadzano rozkładu ani czynnej linii. 345 obrazów, 115 testów narzędzi i 6 floty. Pomimo poprawnych kolizji zrzuty ujawniły skok nawierzchni odczytany z dwóch nieużywanych punktów siatki pod starym pawilonem. Odrzucono eksport.
+
+## 2026-12-29 - C20, kasa i kontrola dachów
+
+Model kasy według [zdjęcia miasta](https://tarnow.pl/Dla-mieszkancow/Aktualnosci/Miasto/Przerwa-techniczna-w-otwarciu-kasy-ZDiK) i [lokalizacji ZDiK](https://komunikacja.tarnow.pl/kontakt/) zastąpił trzy fragmenty starej geometrii. Największa różnica w 204 pomiarach ścian wyniosła poniżej 0,1 mm. Potwierdzono 15 punktów podłoża. PCK 661f9509f72bd7b87f3ca2c249603e761ba43012685f3f4cf40b80b083e16146. Zbadano 315 ujęć architektury, 21 ujęć gry i 9 jazdy w jednym przebiegu graficznym. 17 prób funkcjonalnych i 56 kontroli jazdy zakończyło się powodzeniem.
+
+Próbki trójkątów widocznej geometrii dały 0/49 pokrytych pól na spornej części Krakowskiej 20 oraz 11/49 na narożniku Bema. Nie wstawiono domyślnych brył. Zmienione kamery DE05 i CEA2 nie wchodzą w inne obiekty.
+
+## 2026-12-29 - C19, przesunięcia map i niski dach
+
+W E195 i DEC6 porównano odpowiadające sobie narożniki i powierzchnie dwóch obrysów. Dla każdej z sześciu krawędzi rozjazd obu końców po translacji jest mniejszy niż 2 cm. Wszystkie 684 pomiary na oryginalnym obrysie GUGiK w grze mieszczą się w 3 mm. Zachowano oryginalne odchylenia OSM. Dla 0F02, E16D i CEA2 nie przyjęto takiego dopasowania.
+
+DE05 ma obniżony okap od 1,029 do 1,167 m nad gruntem. Pomiary w 19 przekrojach, na siedmiu wysokościach, z obu stron potwierdziły wszystkie 208 oczekiwanych trafień, na wysokości 1,41 m wszystkie 38 promieni biegnie ponad ścianą. Nie podnoszono budynku.
+
+Krakowska 20 ma 539,338 m² części wspólnej. Na dwóch ścianach GUGiK potwierdzono 228 trafień. Drugi badany narożnik przy Bema ma kolejne 228 trafień w sąsiednie ściany. Dwie siatki po 49 pionowych pomiarów potwierdziły podłoże. Nie przesądzają o braku dachów. Wyszukiwanie po adresach nie dało potwierdzonego zdjęcia od strony podwórza.
+
+## 2026-12-29 - C18, kamera przy Świcie
+
+Zimowe świerki przekazują kontrolerowi położenie i rozmiar koron. Widok domyślny obraca się w kierunku bliższej stycznej. Ręczne rozglądanie i kamera w kabinie zachowują pierwszeństwo. Test odległości od osi pnia dla odcinka od auta do kamery zmierzył 0,47 m w C17 oraz 3,25 m w C18. Na oryginalnych zdjęciach widać zmianę od całkowitego zasłonięcia do widoku całego auta. Nie zmieniono położenia samochodu ani drzewa.
+
+Uruchomiono rozpakowany eksport. Format Forward+, pełny ekran, 1920 × 1080, najwyższy profil jakości. Zapisano 21 zdjęć podstawowych, 9 zdjęć jazdy i 265 widoków 53 obiektów. Osiem prób obejmuje wejście z chodnika, ruszenie, światła, obrót koła, kabinę, hamowanie i powrót na chodnik. Dla miejskiego auta dodatkowo sprawdzono blokadę wysiadania w ruchu, skręt w obie strony i cofanie. Po uderzeniu deską w auto przy 2,104 m/s powrót do spaceru wymagał kroku o 18 cm. Wszystkie 56 obserwacji ruchu bez błędów. Przeszło 111 testów narzędzi oraz 6 testów dokumentacji modeli. Nie wykonano w tej serii pełnego testu ruchu ulicznego, wydajności i odbioru wizualnego.
+
+Wyniki 8294 z 8359 bezpośrednich kontaktów oraz 3230 promieni na 17 stykach są zgodne z C15. Dziesięć ostrzeżeń o obrysie D647 dotyczy wyburzonego domu. Żadna z 45 zbadanych kamer nie przecina przeszkody w promieniu 23 cm.
+
+## 2026-12-29 - C17, bezpieczne zejście z deskorolki
+
+Po uderzeniu przy 2,104 m/s gracz zatrzymał się, odsunął o 18 cm i przeszedł do chodu. Warunki dla kroku obejmują prędkość poniżej 0,05 m/s, podłoże w połowie drogi oraz w punkcie docelowym, próbę ruchu kapsuły i wolne miejsce dla pieszego. Przy normalnym zejściu nie ma dodatkowego przesunięcia. Porównano z błędem C16 przy tej samej przeszkodzie. Wykonano 110 testów narzędzi i 6 testów dokumentacji modeli.
+
+Kamera kombi (-543,043, -9,648, 239,335) znajduje się zbyt blisko świerka (-543,818, -12,041, 240,763) przy Świcie. Widać głównie gałęzie. Pozostałe siedem ujęć pozwala zobaczyć auto. Pomiary miasta pozostają na poziomie 65 odcinków w 23 wpisach.
+
+## 2026-12-29 - C16, próby jazdy w sesji zdjęciowej
+
+W grze zapisano 1373 próbki fizyki i 56 punktów kontroli. Testowane pojazdy stoją na swoich miejscach w mieście. Przed każdą próbą ustawiono pieszego przy drzwiach. Po zakończeniu przywrócono pozycje aut do zdjęć. Wczytano stan rzeczywistych kół, kierowcy, świateł, kamer oraz kolizji. Weryfikacja poza grą wykazała błąd po zderzeniu z Car_00_0 przy 2,104 m/s. Prędkość spadła do zera, ale po B gracz pozostał na desce. Strefa potrzebna do zejścia ma promień 35 cm, a kapsuła jadącego 26,5 cm. Zapisano błąd w wynikach C16.
+
+Kamera D749-left poprzednio znajdowała się 8,3 cm od sąsiada. W C16 kula o promieniu 23 cm jest wolna, żaden z 16 poziomych promieni nie trafia w ścianę na długości 3 m. D7CC-control pokazuje teraz próg i krawędź chodnika. Pełny audyt obejmuje odtąd kontrolę pozycji kamer we wszystkich 17 sektorach, wraz z porównaniem podzielonych danych z oryginalnym zapisem.
+
+## 2026-12-29 - C15, Kapitulna, Mościckiego i Malczewskiego
+
+Model GUGiK w `geodata/rynek/district.json` łączy front Rynku 19 i północne skrzydło od Kapitulnej w D7CC. W archiwalnym `market-source.osm` to dwa obrysy. [Rynek 19](https://www.openstreetmap.org/way/213811557) zamykał się w starej grze na linii od (251,293, -161,417) do (254,466, -162,024). [Kapitulna 13](https://www.openstreetmap.org/way/213811951) leży za nią. Odtworzono 72,340 m² rzutu, 2 połacie i 9 ścian. Nie tworzono drugiego wpisu dla tej samej bryły. Weryfikacja rozkładu okien, wysokości pięter, stolarki i kolorystyki czeka na jednoznaczne zdjęcie. Wyszukiwania po adresie i nazwie ulicy pokazały m.in. inne budynki przy placu Katedralnym. Nie przypisano im roli wzorca dla numeru 13. Brak zdjęcia nie zmienia progu 80.
+
+[Mościckiego 8](https://www.openstreetmap.org/way/221182934) w `east.osm` odpowiada D760 z `geodata/kr650.json`. Poprzedni poziom -8,6859 m, obecnie -6,602834 m. W 4 grupach siatki zmieniono 31 różnych punktów, 14 trójkątów dachu i 35 trójkątów ścian z kolizjami. Sąsiedni E0D4 ma w tych samych narożnikach inne wysokości. Przesuwane są wyłącznie całe trójkąty o trzech pasujących wierzchołkach. Wszystkie 11 odcinków potwierdzone. Dla trzech ścian przybudówki zarejestrowano 342 dodatkowe trafienia. Położenie portalu jest propozycją na istniejącej osi drzwi w grze, do sprawdzenia na fotografii. Pierwszą próbę roboczą przerwał konflikt nazwy skryptu. Oryginał przywrócono z kopii C14 i zweryfikowano sumę pliku. Zmiana jest osobno w `regrade_d760.gd`.
+
+[Obrys OSM 221182520](https://www.openstreetmap.org/way/221182520) ma 758,160 m². D749 w GUGiK ma 814,814 m². Część wspólna to 751,169 m². Przy Krakowskiej 23 wcięcie OSM obejmuje pięć odcinków, których nie ma w obrysie GUGiK. Potwierdzono 114 trafień na ścianie D749 z odchyleniem do 1,85 mm. Pięć odcinków nadal występuje w osobnym pomiarze OSM. Nie dodano ścian wewnątrz bryły. Model ma cztery poziomy zgodnie z OSM. Przebieg dojść D749, D760 i D7CC obejmuje 36 próbek podłoża oraz 18 poziomych kontroli przy dwóch wysokościach. Żaden promień nie trafił w przeszkodę. Test nie zastępuje przejścia postacią.
+
+Ujęcia D72C-left i D760-front w porównaniu C14 z C15 mają te same stanowiska, obroty i pole widzenia. Pozostałe kadry pokazują nowe punkty obserwacji. Obszar D647 ma 10 ostrzeżeń na planie, ale wszystkie te stanowiska są wolne w badaniu przestrzennym. D749-left ma kontakt z wall650_898 w odległości 0,083 m. Nie zatwierdzać tego kadru.
+
+ZIP liczy 299325513 bajtów. SHA-256 ZIP `c4a2766f8b152e992a2a69b944430e874641d7d1c840c28e01340e9356117c3f`, PCK `205fd8bc0a8f2251b4e4d86c875b4a7ec567d14ffdfe4bf430cc240278da8d38`.
+
+## 2026-12-29 - C14, oficyny Rynku 14 i 15 oraz podcienia
+
+W archiwalnym zbiorze `geodata/rynek` plik `market.json` zawiera krótsze obrysy. Pełne ściany i dachy z `district.json` przypisano według tego samego identyfikatora CityGML. Skrypt `market_wings660.py` odcina wcześniej zaimportowaną część i zachowuje wysokości względem poziomu przypisanego do każdego adresu. Sumy obu wejść i współrzędne przechowuje `v660/market_wings.json`. Rzuty zajmują 204,914 i 161,935 m². Kontrola siatki obejmuje 5822 punkty. Rozstaw 44 otworów, ich wypełnienie i kolorystyka od podwórza są szacunkowe. Nie obniżono wymagań dla żadnej z kamienic.
+
+Do pomiaru wróciło 11 odcinków. Dwie wspólne ściany przypisano jednej bryle fizycznej. Wszystkie 17 styków potwierdzono z obu stron na 19 stanowiskach i pięciu wysokościach, łącznie 3230 promieni. Przy Rynku 19 i 21 zarejestrowano 24 trafienia w ściany i otwory oraz 8 wolnych przejść wzdłuż arkad. Płaszczyzna tynku jest 3,791 m w głębi, linie obrysu leżą od 8,005 do 8,388 m za frontem. Nie dodano niewidocznej ściany. Powtórzono 114 testów drożności przy Basztowej.
+
+Od frontu Rynek 14 ma dopracowaną kratę i głowice, Rynek 15 oświetlone ekspozytory, Rynek 21 jaśniejsze boniowanie, ząbki pod gzymsem i głębsze obramowania okien. Na czterech wybranych stanowiskach kamera testowa może zaczekać do 120 klatek na przejście pieszego. W C14 żadne nie wymagało czekania. Ujęcie E154-control należy przenieść wyżej ze względu na dach sąsiada. Wśród 11 ostrzeżeń kamer 10 leży w rzucie nieistniejącego domu. Na badanym pasie placu D647 wolnych było 176 ze 176 punktów. Sam pomiar pasa nie sprawdza każdej kamery. W D889-left zapas przy węższym z pobliskich przekrojów to szacunkowo 0,056 m. Konieczny pomiar we właściwym punkcie.
+
+Przed ponowną budową można uruchomić `python -B qa/survey_context.py W660C14` na zachowanych danych. Paczka ma 299318730 bajtów. SHA-256 ZIP `e3dc21f808741aee90371df4b142f3cb534b1e40bdac8654fa84b69774e7197f`, PCK `ba66a4901c534b2613ece8756e9f6f8f49c6251685bb4bb44ca56023b2e54e7c`.
+
+## 2026-12-29 - C12 i C13, Ratusz, Rynek i Basztowa
+
+W C12 pomiar geometrii Ratusza ujawnił braki po bokach wieży i schodów. Dodano dwie bryły kolizyjne zgodne z modelem. Pozostają do uzgodnienia krawędzie 4, 5 i 6. Przesunięcia środka ściany wynoszą odpowiednio 0,341, 0,700 i 0,188 m. Zachowano próg pomiarowy 0,176 m. W C13 wymodelowano zaokrąglone głowy i sterczyny północnej i wschodniej attyki. Punkty odniesienia to [elewacja z wieżą](https://commons.wikimedia.org/wiki/File:Ratusz_w_Tarnowie_-_01.jpg) i [detal zwieńczenia](https://www.rmfclassic.pl/scratch/classic2013/static-images/c0/dd2fb77e08987f95.jpg). Rzeźby są stylizowane. Uzupełniono detale kamienic Rynek 15 i 19.
+
+Przy Basztowej kontrola obejmuje cztery odcinki nad przejściem, trzy przekroje na odcinek z obydwu stron. Dodatkowo są 3 linie wzdłuż przejścia po 19 punktów i 2 wysokości, razem 114 krótkich prób drożności. W 45 wewnętrznych pomiarach pionowych prześwit wynosi od 3,170 do 3,706 m. Nie zastępuje to przejazdu ani przejścia postacią.
+
+W C13 sześć kolejnych ścian sprawdzono na zgodnych granicach D7CC z DC6E i D72C oraz D888 z D889. Wszystkie 15 par ścian miało 19 stanowisk, 5 wysokości i 2 kierunki, razem 2850 promieni. Potwierdzono trafienia z tolerancją 9 mm. C12 miała 88 niepotwierdzonych odcinków, C13 ma 82. Pełne wyniki można ponownie sprawdzić bez uruchamiania Godota poleceniami `python -B qa/edge_report.py W660C13` i `python -B qa/shared_edges.py W660C13`.
+
+PCK C13 5299e6d681b1ecd9ce7bc2b1c0cbfdbe4f05c1332e38039b08970342699ba553. SHA-256 ZIP 2701c437858301757bbce049fe2a0f7bf4a5cd936397402d65a401b05082a693.
+
+## 2026-12-29 - C09 do C11, oficyny i wiaty
+
+- C09 obejmuje 65 obiektów, w tym 52 wpisy zapleczy. Wprowadzono dachy z materiałem reagującym na zimową pogodę, rynny, pokrywy kalenic i wybrane kominy. Ustawienia kamer twPR2 i twSZ41 zostały skorygowane. Kamera E1CB-right znalazła się w obrysie D887 w przejściu, dwa ujęcia kontrolne powtarzały stanowiska podstawowe.
+- C10 zmienia te trzy stanowiska i kadry wiaty przy Wałowej. Pod dachem dodano podbitkę. Nowy pomiar długiej wiaty odnalazł 13 zamiast 14 podpór. C10 odrzucono dla tego sprawdzenia.
+- C11 dostosowuje kształt kolizji każdego słupa do jego rzeczywistej długości i sprawdza wnętrze bryły w dwóch punktach zamiast jednego kierunku promienia. Zmieniono jednocześnie geometrię i metodę, więc wynik nie rozstrzyga, czy wcześniej promień trafiał najpierw w inną przeszkodę. Potwierdzono 14 podpór, 12 prób przejścia i 6 pomiarów wysokości od 2,605 do 3,253 m. Druga wiata ma 4 słupy, 3 otwarte przęsła i tylną ścianę. Te pomiary są osobne, a brak ścian w teście ogólnym pozostaje widoczny.
+- PCK C11 b9cb0f390dac94065fb9d96504715e9b21b33b9296d431c250ca7041815404fa. SHA-256 ZIP a2a60f00f30e9e9fbcd344f03092725596925bb35d95c958b532126b21949820.
+
+## 2026-12-29 - C05 do C08, rozwój po AT
+
+- C05 łączy poprawki kierownicy i zegarów z nową bryłą Bernardyńskiej 24 i apsydy, elewacjami Goldhammera 3 i 5, wejściami E86F i DDD5, korektą szyldu EFES oraz kamer. Wysokości i podział dawnego zespołu przy Bernardyńskiej są szacunkowe.
+- C06 dodaje stolarkę, nadświetla, kraty oraz obramienia na zapleczach. Korekta ujęć DAC1 usunęła dwie kolizje kamer z sąsiednimi obrysami. Scenariusz rozgrywki przechodzi bez restartu do sesji zdjęciowej. W C05 dwie sesje graficzne do ostatniego kadru zajęły łącznie 77,10 s przy 95 ujęciach architektury, w C06 jedna 47,88 s przy 140 ujęciach. Porównanie różnych zakresów, bez czasu sprawdzania geometrii.
+- C07 zastępuje dwa wcześniejsze modele kościołem św. Maksymiliana Kolbego i klasztorem Urszulanek. W modelu 11F6 są krzyż, przeszklenie, cofnięte wejście i wnęki od Bema. 11FA ma 11 osi od zachodu. Źródła odniesienia to [publikacja o architekturze](https://repozytorium.ur.edu.pl/server/api/core/bitstreams/a2b7d030-968b-43d3-be95-27491efd3db2/content#page=77) oraz [zdjęcie zespołu](https://commons.wikimedia.org/wiki/File:Tarnow_urszulanki_kolb1312.JPG). Brama ma uproszczone płyciny.
+- C08 poprawia kadrowanie krzyża, szkło oraz zasięg stopni na zboczu. Pięć linii pomiaru gruntu i schodów, łącznie 90 punktów. Maksymalny skok między sąsiednimi próbkami wyniósł 0,1421 m po zaokrągleniu w górę. To nie jest przejście sterowaną postacią.
+- [Pomiary C08](evidence-yardW660C08.json) i [lokalny podgląd](buildings-W660C08.html) obejmują 32 obiekty i po pięć ujęć. Czas do ostatniego kadru 49,43 s, dodatkowo 21 ujęć rozgrywki w tej samej sesji. PCK c879ebebfcdd708ca1e8c9343c686899bc014163fa4914f42b0f0609ae3c3f5e. SHA-256 ZIP 919864c7ae17a0298eaf5cdaa7bbc67ea87da49067ca265bc8d902f06e731b5c.
+
 ## AT - zamknięcie kontroli budynków
 
 Pierwotny kod lokalny 30ce070. SHA-256 pakietu AT wynosi 557f6dd77ce946ffd59cd6f572e7d46ff29211822d88c5e9d8b10fdff23d212f. Weryfikacja 4925 standardowych ujęć, 91 dodatkowych i 21 z testu uruchomienia. Zachowano trzy niezależne oceny per sektor oraz rozdzielne uzasadnienia odbioru. Osiem prób silnika, 74 testy narzędzi oraz 6 testów floty. Nowy tryb łączony przeszedł testy harmonogramu, kompletności, wznowienia podziału i odrzucania błędnych danych. Zdjęcia AT pochodzą jeszcze z osobnych uruchomień. Odtworzenie raportu wymaga zachowanych lokalnych kadrów i pomiarów AT.
@@ -9,7 +472,7 @@ Pierwotny kod lokalny 30ce070. SHA-256 pakietu AT wynosi 557f6dd77ce946ffd59cd6f
 - Głowackiego 10-14 (E01B) - obie pary drzwi wysokie na 2,199 m, poprawione daszki, 48 pomiarów na sześciu podejściach. Zbocze częściowo przysłania stopnie.
 - [Kaczkowskiego 6](https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Kaczkowskiego_6.jpg) - odbiór narożnika z dwiema półokrągłymi płytami balkonowymi i układem pięciu i czterech osi. Bema 17 (0EFC) pozostaje przybliżeniem, zdjęcie pokazuje fragment.
 - Nowe witryny przy Oskarze (E86F) i bank na narożniku Krakowskiej 11 (DDD5). Pozostają do sprawdzenia wysokość otworu i stopień przy niskim brzegu. Poprawiono widoki m.in. dla 1242 i odpowiednika Wałowej 21. Nie przenoszono ocen ze starych zdjęć.
-- Wariant po scaleniu z kamerą wheel01 i podświetleniem zegarów C04 ma SHA-256 db6b6d1f63fe1be72b1a4eaed385541cc20f9a448c17a2eef67880eb46c54ccc. Osobny wariant kontrolny odtwarza bajt w bajt pakiet AT. Poprawki AU3 nie wchodzą do żadnego z tych pakietów.
+- Wariant po scaleniu z kamerą wheel01 ma SHA-256 c2632934a4a5e6183a394b71293f17f733d18c70d6bcb589514a5cdd7ef22dae. Osobny wariant kontrolny odtwarza bajt w bajt pakiet AT. Poprawki AU3 nie wchodzą do żadnego z tych pakietów.
 
 ## AS - pomiar po zmianach fasad
 

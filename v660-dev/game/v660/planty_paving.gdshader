@@ -1,0 +1,30 @@
+shader_type spatial;
+render_mode cull_disabled;
+uniform sampler2D powder : filter_linear_mipmap_anisotropic, repeat_enable;
+uniform bool winter=true;
+void fragment(){
+ vec4 fleck=texture(powder,UV/1.53);
+ vec4 drift=texture(powder,UV/6.78);
+ float edge=min(min(UV.x+15.,10.-UV.x),min(UV.y+1.6,4.8-UV.y));
+ float warning=1.-smoothstep(.19,.21,abs(UV.y-4.2));
+ float kerb=smoothstep(4.58,4.61,UV.y);
+ vec2 tile=UV/vec2(.4,.2);
+ tile.x+=.5*mod(floor(tile.y),2.);
+ if(kerb>.5)tile=UV/vec2(1.,.2);
+ vec2 fw=max(fwidth(UV)/vec2(.4,.2),vec2(.0001));
+ vec2 local=fract(tile);
+ vec2 dist=min(local,1.-local);
+ vec2 cut=smoothstep(vec2(.006,.012)-fw,vec2(.012,.024)+fw,dist);
+ float joint=(1.-min(cut.x,cut.y))*(1.-smoothstep(.05,.42,max(fw.x,fw.y)));
+ float tint=fract(sin(dot(floor(tile),vec2(25.17,71.64)))*531.);
+ vec3 granite=mix(vec3(.217,.193,.173),vec3(.39,.381,.36),tint*.77+kerb*.21);
+ granite=mix(granite,vec3(.64,.418,.085),warning);
+ vec2 dots=fract(UV/.08)-.5;
+ float studs=warning*(1.-smoothstep(.10,.22,length(dots)))*(1.-smoothstep(.025,.069,fwidth(UV.x)));
+ granite*=(.73+.29*fleck.a+.24*drift.b)*(1.-.45*joint+.18*studs);
+ float frost=winter?smoothstep(.43,.88,.36*drift.a+.26*fleck.b+.12*joint+.52*(1.-smoothstep(0.,1.18,edge))):0.;
+ ALBEDO=mix(granite,vec3(.71,.76,.84)*(.77+.27*fleck.b),frost);
+ ROUGHNESS=mix(.63+.21*fleck.a,.91,frost);
+ vec3 slope=vec3(dots.x,0.,dots.y)*studs*2.7;
+ NORMAL=normalize(NORMAL+mat3(VIEW_MATRIX)*mat3(MODEL_MATRIX)*slope*(1.-frost));
+}

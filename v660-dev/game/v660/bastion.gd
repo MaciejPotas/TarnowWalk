@@ -30,7 +30,7 @@ static func open_square(world,ring):
  old.mesh=rebuilt
  print("TW660 Leliwita clearance ",removed)
 
-static func build(d):
+static func build(d,square):
  var brick=ShaderMaterial.new()
  brick.shader=preload("res://v660/masonry.gdshader")
  brick.set_shader_parameter("powder",d.a.detail.fields.powder)
@@ -42,12 +42,6 @@ static func build(d):
  var bronze=d.material("7caaa3",.64,.32)
  var stone=d.material("988d79",.85)
  var dark=d.material("291f1a",.9)
- var shape=CollisionShape3D.new()
- shape.shape=CylinderShape3D.new()
- shape.shape.radius=4.05
- shape.shape.height=9.6
- shape.position=center+Vector3.UP*4.18
- body.add_child(shape)
  for tier in [[4.13,4.27,2.52,.62,stone],[4.05,4.13,7.61,5.67,brick],[4.29,4.29,.19,9.43,dark],[.14,4.51,2.47,10.736,bronze],[.025,.082,1.33,12.58,bronze]]:
   var cylinder=CylinderMesh.new()
   cylinder.radial_segments=40
@@ -56,9 +50,20 @@ static func build(d):
   cylinder.height=tier[2]
   var n=MeshInstance3D.new()
   n.mesh=cylinder
+  if tier[3]==.62:n.name="StoneDrum"
+  if tier[3]==5.67:n.name="BrickDrum"
   n.material_override=tier[4]
   n.position=center+Vector3.UP*tier[3]
   body.add_child(n)
+  if tier[3] in [.62,5.67]:
+   # Separate solid frusta preserve the change of slope at the masonry joint.
+   var shape=CollisionShape3D.new()
+   var hull=ConvexPolygonShape3D.new()
+   hull.margin=0.
+   hull.points=cylinder.get_mesh_arrays()[Mesh.ARRAY_VERTEX]
+   shape.shape=hull
+   shape.position=n.position
+   body.add_child(shape)
  for side in [-1,1]:
   var light=OmniLight3D.new()
   d.add_child(light)
@@ -206,9 +211,13 @@ static func build(d):
   d.box(pane_pos+brick_face*Vector3(.159,0,0),Vector3(.069,2.,.058),paving,.118)
   d.box(pane_pos+brick_face*Vector3(.161,.373,0),Vector3(.076,.064,1.07),paving,.118)
   d.box(pane_pos+brick_face*Vector3(.077,-1.093,0),Vector3(.362,.103,1.381),stone,.118)
- var yaw=1.693
+ var gallery=preload("res://v660/gallery.gd")
+ var outline=gallery.outline(square)
+ var street=outline[8]-outline[7]
+ var yaw=atan2(-street.y,street.x)
  f=Basis(Vector3.UP,yaw)
- var o=Vector3(202.526,d.height(202.5,-226.5),-226.49)
+ var midpoint=(outline[8]+outline[7])*.5
+ var o=Vector3(midpoint.x,d.height(202.5,-226.5),midpoint.y)
  var stepstone=d.material("a4a19a",.89)
  for j in 3:
   var tread=o+f*Vector3(.456,.157-.15*j,.439+.427*j)
@@ -217,14 +226,25 @@ static func build(d):
   d.barrier(tread,size).rotation.y=yaw
   d.box(tread+f*Vector3(0,.353,.229),Vector3(size.x,.051,.056),d.trim,yaw)
   for i in 7:d.box(tread+f*Vector3((i-3)*1.44,.362,0),Vector3(.016,.01,.46),dark,yaw)
- var glazing=d.material("335563",.23,.33)
- var steel=d.material("9ea7a7",.38,.47)
- var bay=d.barrier(o+f*Vector3(0,1.75,-2.82),Vector3(13.89,5.46,5.63))
- bay.rotation.y=yaw
- bay.name="Lot_osm-913610792"
- d.box(bay.position,Vector3(13.89,5.46,5.63),stone,yaw)
- d.box(o+f*Vector3(3.55,1.71,-6.926),Vector3(6.88,5.52,2.77),stone,yaw)
- d.barrier(o+f*Vector3(3.55,1.71,-6.926),Vector3(6.88,5.52,2.77)).rotation.y=yaw
+ var glazing=d.material("53717b",.2,.26)
+ var steel=d.material("b2bebf",.38,.47)
+ var shell=d.material("bcb29d",.86)
+ var anodised=d.material("53636a",.51,.49)
+ gallery.build(d,outline,o.y,shell,steel)
+ # Horizontal louvres below the fascia, carried by the piers and
+ # interrupted at the full height wall with the institution's name.
+ for k in 7:
+  d.box(o+f*Vector3(.774,3.534+.099*k,.19),Vector3(11.786,.041,.201),steel,yaw,Color.WHITE,.165)
+ for i in 13:
+  var u=-5.081+.977*i
+  d.box(o+f*Vector3(u,3.859,.082),Vector3(.043,.776,.098),anodised,yaw)
+ for j in 4:
+  for k in 2:
+   var panel=Color("d9cdb5").darkened((j*2+k)%3*.029)
+   d.box(o+f*Vector3(-6.486+.923*k,.967+.932*j,.037),Vector3(.914,.921,.056),d.plaster,yaw,panel)
+ for bay in 8:
+  d.box(o+f*Vector3(-.684+bay*.977,.266,.068),Vector3(.961,.657,.105),shell,yaw)
+ d.box(o+f*Vector3(2.735,.613,.107),Vector3(7.83,.061,.17),anodised,yaw)
  for i in 12:
   var x=-4.592+.977*i
   var door=i==2 or i==3
@@ -235,6 +255,9 @@ static func build(d):
    d.box(pos+f*Vector3(.469*side,0,.079),Vector3(.063,height,.089),steel,yaw)
   d.box(o+f*Vector3(x,2.59,.131),Vector3(.98,.073,.089),steel,yaw)
   if door:
+   d.box(o+f*Vector3(x,2.51,.192),Vector3(.94,.052,.054),anodised,yaw)
+   for s in [-1,1]:
+    d.box(o+f*Vector3(x+s*.424,1.463,.187),Vector3(.026,1.987,.051),anodised,yaw)
    d.box(pos+f*Vector3(0,-height*.5+.074,.087),Vector3(.92,.139,.064),steel,yaw)
    d.box(o+f*Vector3(x+(.362 if i==2 else -.362),1.614,.243),Vector3(.043,1.07,.062),steel,yaw)
   elif i>4:
@@ -243,19 +266,15 @@ static func build(d):
     d.box(o+f*Vector3(x,1.32+j*.719,.136),Vector3(.477,.657,.043),d.plaster,yaw,color)
     for line in 4:
      d.box(o+f*Vector3(x-.032,1.103+j*.719+.051*line,.166),Vector3(.31-.03*line,.016,.029),d.trim,yaw)
- for i in 8:
-  var q=o+f*Vector3(7.014,2.27,-.55-i*1.011)
-  d.box(q,Vector3(.086,2.38,.968),d.panes[1],yaw)
-  d.box(q+f*Vector3(.073,0,.474),Vector3(.118,2.49,.082),steel,yaw)
- d.box(o+f*Vector3(.24,4.404,-3.76),Vector3(15.27,.29,9.74),steel,yaw)
  for i in 6:d.box(o+f*Vector3(-5.6+i*2.35,4.219,.719),Vector3(1.43,.038,.137),d.lit,yaw)
  for side in [-1,1]:d.box(o+f*Vector3(6.95*side,1.85,.681),Vector3(.136,4.924,.136),steel,yaw)
  var label=Label3D.new()
  label.text="MULTIMEDIALNE\nCENTRUM\nARTYSTYCZNE"
- label.modulate=Color("2d3539")
+ label.modulate=Color("202b2e")
+ label.outline_size=0
  label.font_size=42
  label.pixel_size=.0039
- label.position=o+f*Vector3(-5.98,2.36,.097)
+ label.position=o+f*Vector3(-6.024,2.36,.098)
  label.rotation.y=yaw
  label.visibility_range_end=48.
  d.add_child(label)

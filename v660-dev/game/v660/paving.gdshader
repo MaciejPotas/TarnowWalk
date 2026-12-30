@@ -270,6 +270,29 @@ void fragment(){
   base=mix(base,slab,mask_stone);
   cover=mix(cover*(.64-.32*mask),max(cover,.58*float(winter)),grass)*mask_stone+(1.-mask_stone)*cover;
  }
+ // WSD garden. Use the same heightfield as the access road, including
+ // its tapered bend past the rotunda. No second surface above the paving.
+ if(p.x> -143. && p.x< -85. && p.y> -393. && p.y< -282.){
+  vec2 bed=p-vec2(-115.,-337.);
+  float border=max(abs(bed.x)-26.6,abs(bed.y)-52.8);
+  float lawn=(1.-smoothstep(-.16,.16,border))*smoothstep(1.05,1.42,-margin);
+  vec2 radius=vec2(18.,38.);
+  vec2 polar=bed/radius;
+  float loop_d=(length(polar)-1.)/max(.026,length(normalize(polar+vec2(.0001))/radius));
+  float side_path=max(abs(bed.y)-1.17,-bed.x);
+  float branch=max(abs(bed.x)-1.12,38.-abs(bed.y));
+  float path_d=min(abs(loop_d)-1.28,min(side_path,branch));
+  float rim=strip(path_d,.119,pix);
+  float grit=1.-smoothstep(-pix,pix,path_d);
+  float mowing=sin(bed.y*1.62+bed.x*.71);
+  vec3 turf=mix(vec3(.048,.101,.027),vec3(.194,.241,.077),drift.a);
+  turf*=.61+.74*grain.a+.051*mowing;
+  float flowerbed=strip(loop_d-2.37,.68,pix)*smoothstep(2.,2.52,abs(bed.y))*smoothstep(2.,2.5,abs(bed.x));
+  turf=mix(turf,vec3(.098,.056,.031)*(.53+grain.a),flowerbed);
+  vec3 gravel=vec3(.356,.301,.234)*(.66+.62*grain.a);
+  base=mix(base,mix(mix(turf,gravel,grit),blocks*.71,rim),lawn);
+  cover=mix(cover,float(winter)*(.81+.18*drift.a-.45*grit-.26*rim),lawn);
+ }
  // Water collects first at drains and in irregular hollows between setts.
  float wet=water*(.72+.28*smoothstep(.33,.66,drift.a+gutter*.35));
  float pool=wet*smoothstep(.59,.79,drift.a+.078*grain.a+.24*gutter)*(1.-curb)*(1.-bank);

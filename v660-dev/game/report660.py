@@ -2,6 +2,7 @@
 from pathlib import Path
 import metrics660 as metrics
 import json,csv,shutil,hashlib,html,collections,re,sys,datetime
+from qa import building_policy
 root=Path(__file__).resolve().parent
 out=root/'docs/v660'
 workspace=root.parent
@@ -47,7 +48,8 @@ for ledger in sorted(audit.glob('*/decisions.csv')):
   stage=dec['audit_stage']
   row=next((x for x in csvdata(audit/stage/'buildings.csv') if x['id']==dec['id']),{})
   shots=json.loads(dec['screenshots'])
-  if (row.get('status')=='PASS' and min(int(row[x]) for x in ['architektura','wyglad'])>=80
+  if (row.get('status')=='PASS' and dec['id'] in building_policy.rules()
+      and min(int(row[x]) for x in ['architektura','wyglad'])>=building_policy.limit(dec['id'])
       and hashlib.sha256(json.dumps(row,sort_keys=True).encode()).hexdigest()==dec['review_sha256']
       and tech and tech==dec['technical_sha256'] and dec['pck_sha256']
       and all(binaries.get(dec[tag])==dec['pck_sha256'] for tag in ('capture_stage','physics_stage'))
@@ -111,7 +113,7 @@ for r in observations:
  last[r['id']]=dict(r,architektura=r['architektura'] or old.get('architektura',''),wyglad=r['wyglad'] or old.get('wyglad',''))
 review=[]
 for key,r in last.items():
- if r['status']!='PASS' or int(r['wyglad'] or -1)<80:
+ if r['status']!='PASS' or int(r['wyglad'] or -1)<building_policy.rules().get(key,80):
   review.append({'id':key,'status':r['status'],'reason':r['obserwacje'],'from':r['etap'],'action':'revise and recapture' if r['status']=='REJECTED' else 'verify'})
 buildings=csvdata(out/'building_inventory.csv')
 streets=csvdata(out/'street_inventory.csv')

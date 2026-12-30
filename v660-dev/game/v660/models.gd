@@ -1059,6 +1059,53 @@ func parked_snow():
  for s in SIDES:
   tube(corner(s,-1.,1.)+Vector3.UP*.037,corner(s,1.,1.)+Vector3.UP*.037,.022,FROST,POWDER,8)
 
+# Flush metal and rubber bands share the two existing wheel surfaces.
+func wheel_band(offset:float,inner:float,outer:float,tone:Color,kind:int):
+ var surface=layer(kind)
+ var center=Vector3.RIGHT*offset
+ var a=Vector3.UP
+ for j in 32:
+  var t=(j+1)*TAU/32.
+  var b=Vector3(0.,cos(t),sin(t))
+  surface.quad(center+a*inner,center+a*outer,center+b*outer,center+b*inner,Vector3.RIGHT,tone)
+  a=b
+
+func wheel_insert(r:float,side:float):
+ var axis=Vector3.RIGHT
+ var lip=axis*side*1.013
+ wheel_band(side*1.009,.678*r,.691*r,TRIM,MATTE)
+ wheel_band(side*1.008,.776*r,.786*r,Color(.174,.183,.193),MATTE)
+ # A single valve between spokes also makes small wheel rotations legible.
+ var angle=PI/float([7,5,9,10,12,6,5,8][idx])
+ var valve=Vector3(0.,cos(angle),sin(angle))
+ tube(lip+valve*.612*r,lip+axis*.009+valve*.514*r,.0057,VOID,MATTE,6)
+ if idx in [4,7]:
+  # Domed bright centre on the classic. Recessed steel on the delivery van.
+  var van=idx==7
+  var tone=Color(.462,.491,.529) if van else CHROME
+  var rim=.549 if van else .423
+  tube(axis*side*.92,lip,r*rim,tone,METAL,32)
+  wheel_band(lip.x+.001,.315*r,.351*r,TRIM,MATTE)
+  var count=8 if van else 12
+  for j in count:
+   var rot=Basis(axis,(j+.5)*TAU/count)
+   var at=lip+rot*Vector3(0.,r*(.451 if van else .383),0.)
+   tube(at,at+axis*.002,r*(.059 if van else .026),VOID,MATTE,8)
+  if not van:
+   tube(lip,lip+axis*.016,.302*r,ALLOY,METAL,28)
+   tube(lip+axis*.016,lip+axis*.021,.227*r,CHROME,METAL,28)
+   tube(lip+axis*.021,lip+axis*.024,.107*r,paint,METAL,16)
+ else:
+  # Machined rotor track and countersunk ventilation holes behind the spokes.
+  var face=side*.614
+  wheel_band(face,.244*r,.448*r,Color(.533,.547,.562),METAL)
+  wheel_band(face+.0007,.387*r,.397*r,TRIM,METAL)
+  if idx in [2,5,6]:
+   for j in 24:
+    var theta=TAU*j/24.
+    var hole=Vector3(face,.349*r*cos(theta),.349*r*sin(theta))
+    tube(hole,hole+axis*.002,.0045,TRIM,MATTE,5)
+
 func wheels():
  group="wheel"
  var r=radius
@@ -1093,14 +1140,24 @@ func wheels():
   var t=j*TAU/spokes
   var rot=Basis(axis,t)
   var z=.058 if idx in [1,5,6] else .031
-  box(rot*Vector3(side*.832,.359*r,0.),Vector3(.038,r*.537,z),ALLOY,METAL,0.,rot)
-  if idx in [1,5,6]:
+  if idx in [2,6]:
+   # Forks meet the outer rim independently while sharing the cast hub.
+   box(rot*Vector3(side*.85,.24*r,0.),Vector3(.032,r*.226,.048),ALLOY,METAL,0.,rot)
+   for sign0 in SIDES:
+    var sweep=.245 if idx==2 else .372
+    var split=rot*Basis(axis,sweep*sign0)
+    var center=rot*Vector3(side*.896,.455*r,sign0*.156*r*tan(sweep))
+    box(center,Vector3(.025,r*.371,.019 if idx==2 else .027),CHROME,METAL,0.,split)
+  else:
+   box(rot*Vector3(side*.832,.359*r,0.),Vector3(.038,r*.537,z),ALLOY,METAL,0.,rot)
+  if idx in [1,5]:
    box(rot*Vector3(side*1.027,.417*r,0.),Vector3(.005,r*.329,.018),TRIM,MATTE,0.,rot)
  tube(axis*.062,axis*.114,r*.211,ALLOY,METAL,16)
  for i in 5:
   var a=Vector3(.114,cos(i*TAU/5.)*.044,sin(i*TAU/5.)*.044)
   tube(a,a+axis*.004,.009,TRIM,METAL,6)
  tube(axis*.114,axis*.122,.026,LEATHER,METAL,12)
+ wheel_insert(r,side)
 
 func skate():
  group="shell"

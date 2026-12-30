@@ -59,6 +59,7 @@ func solid(p:Vector3,size:Vector3,axis:Basis=Basis.IDENTITY):
  col.shape=shape
  body.add_child(col)
  root.add_child(body)
+ return body
 
 func install(parent:Node3D):
  root=Node3D.new()
@@ -702,8 +703,25 @@ func service_context():
  block(6.5,-.682,-42.181,81.,1.174,53.242,Color(.391,.386,.371))
  solid(Vector3(6.5,-.682,-42.181),Vector3(81.,1.174,53.242))
  # Provide a paved maintenance lane at the east doors.
+ m.group="EastDrive"
  block(22.773,.279,-23.001,15.151,.531,46.84,Color(.321,.329,.344))
  solid(Vector3(22.773,.279,-23.001),Vector3(15.151,.531,46.84))
+ # The public path (1036649397) is 33 cm below the apron, and
+ # Powstańców Warszawy (190219820) up to 44 cm below. Blend both
+ # with one continuous plane, letting its low end meet the camber.
+ var run=6.4
+ var rise=.47
+ var slope_x=Basis(Vector3.RIGHT,-atan2(rise,run))
+ var top=Vector3(24.447,.5445,-46.419)
+ var span=Vector2(run,rise).length()
+ var center=top+slope_x*Vector3(0.,-.094,-span*.5)
+ var width=11.791
+ block(center.x,center.y,center.z,width,.188,span,Color(.321,.329,.344),1,slope_x)
+ solid(center,Vector3(width,.188,span),slope_x).name="SwitEastApron"
+ m.group="Context"
+ for j in range(1,8):
+  var seam=top+slope_x*Vector3(4.488,.001,-span*j/8.)
+  block(seam.x,seam.y,seam.z,2.802,.003,.012,FRAME,1,slope_x)
  solid(Vector3(16.942,.578,-22.),Vector3(3.12,.08,46.21))
  for j in 24:
   block(16.942,.578,.163-j*1.924,3.11,.079,1.904,Color(.462,.465,.471))
@@ -830,9 +848,14 @@ uniform vec3 tint;
 uniform bool winter=true;
 uniform bool road_mesh=false;
 uniform bool footway=false;
+uniform bool east_drive=false;
 uniform float water=.04;
 varying vec2 p;
-void vertex(){p=(MODEL_MATRIX*vec4(VERTEX,1.)).xz;}
+varying vec2 stall;
+void vertex(){
+ p=(MODEL_MATRIX*vec4(VERTEX,1.)).xz;
+ stall=VERTEX.xz;
+}
 void fragment(){
  vec2 sample_point=(p+vec2(800.5,96.5))/vec2(811.,701.);
  vec2 field=texture(distance_map,sample_point).rg;
@@ -860,6 +883,20 @@ void fragment(){
   ground=sidewalk*(.801+.349*drift.a)*vec3(.931,.925,.934);
  }
  float tracks=1.-smoothstep(.19,.42,abs(d-1.25));
+ if(east_drive){
+  // The sloped lip inherits the same world-space drift and tracks as
+  // the existing road. Blend into two cleared tyre paths past the crest.
+  float lane=smoothstep(-48.1,-43.6,stall.y)*(1.-smoothstep(-2.2,.39,stall.y));
+  float axle=abs(stall.x-21.92-.26*sin(stall.y*.233));
+  float wheel=1.-smoothstep(.105,.337,abs(axle-.793));
+  float swept=(1.-smoothstep(1.42,2.38,axle))*.33;
+  float bays=smoothstep(24.4,25.9,stall.x)*(1.-smoothstep(29.33,30.19,stall.x));
+  float tread=abs(mod(stall.y+.533+1.924,3.848)-1.924);
+  float turn=(1.-smoothstep(.136,.394,abs(tread-.784)))*bays;
+  tracks=mix(tracks,max(max(wheel,swept),turn*.73),lane);
+  road=mix(road,1.,lane);
+  ground=mix(ground,asphalt*(.91+.18*drift.a-.087*tracks),lane);
+ }
  float cover=winter?smoothstep(.18,.67,.40+1.6*(grain.a-.5)+1.2*(drift.a-.5)+.28*(1.-road)-.31*tracks):0.;
  float wet=water*(.713+.287*smoothstep(.33,.66,drift.a));
  float pool=wet*smoothstep(.579,.794,drift.a+.076*grain.a);
@@ -891,6 +928,11 @@ void fragment(){
   apply_pavement(old,cover)
   materials.append(cover)
  if not materials.is_empty():
+  var drive=materials[0].duplicate()
+  drive.set_shader_parameter("road_mesh",true)
+  drive.set_shader_parameter("east_drive",true)
+  root.get_node("EastDrive").mesh.surface_set_material(0,drive)
+  materials.append(drive)
   # The sidewalk and gardens share a single source surface. Keep their
   # individual weather materials separate across season changes.
   var walking=materials[0].duplicate()

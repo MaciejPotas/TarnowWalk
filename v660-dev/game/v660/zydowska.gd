@@ -5,7 +5,7 @@ extends "res://v660/schody.gd"
 const BISQUE=Color("dfbeae")
 const ALMOND=Color("eddccd")
 const APRICOT=Color("d9916a")
-const ROSE=Color("e3cbcc")
+const ROSE=Color("e7c9c4")
 const CARVED=Color("bc9e90")
 const EBONY=Color("302927")
 const LATTE=Color("d3b59b")
@@ -100,7 +100,12 @@ func portal(x,w,head,rise,steps,tone,arch=false,z=.361,glazed=false):
  var floor_y=maxf(level(x-w*.44),maxf(level(x),level(x+w*.44)))
  var foot=floor_y+rise
  var b=head-foot
- if glazed:
+ if m.group in ["Plac_Rybny_8_E08E","Zydowska_6_E08C"]:
+  var portal_key="E08C" if m.group=="Zydowska_6_E08C" else "E08E"
+  d.storefronts[portal_key]=[pt(x,foot+b*.5,z+.091),f.basis.x,f.basis.z,w,b]
+ if address==4:
+  four_leaf(x,w,foot,head,glazed)
+ elif glazed:
   # Glass and handles share one frame, with no solid leaf behind them.
   var mid=foot+b*.5
   box(x,mid,z,w+.237,b+.14,.148,ROCK)
@@ -186,48 +191,216 @@ func number_two():
  plane(Vector2(274.265,-136.558),Vector2(274.845,-136.238))
  wall(20.495,12.102,ALMOND,BISQUE)
 
+# https://mzb.tarnow.pl/strona/39-zydowska, north elevations after restoration.
+# Keep the registered shell at z=0. Cut out real jambs and soffits in the
+# street finish, without running a plaster strip through the door leaves.
+func pier(left,right,low,top,tone):
+ if right-left<.002 or top-low<.002:return
+ var center=(left+right)*.5
+ var mid=(low+top)*.5
+ box(center,mid,.255,right-left,top-low,.31,tone)
+ var collider=d.barrier(pt(center,mid,.255),Vector3(right-left,top-low,.31))
+ collider.basis=f.basis
+ for i in 9:
+  var seam=7.174+i*.576 if address==3 else 6.557+i*.529
+  if seam<low+.017 or seam>top-.017:continue
+  box(center,seam,.411,right-left,.018,.009,tone.darkened(.21))
+  box(center,seam-.014,.411,right-left,.009,.011,tone.lightened(.087))
+
+func recessed_wall(top,split,tone,base,openings):
+ var low=level(L*.5)-1.68
+ box(.5*L,(top+split)*.5,.164,L+.004,top-split,.151,tone)
+ step_band(.5*L,top-.084,.269,L,ALMOND)
+ box(.5*L,top+.033,.378,L+.058,.066,.328,EBONY)
+ box(.5*L,split,.298,L,.116,.335,CARVED)
+ box(.5*L,split+.081,.362,L,.051,.297,ALMOND)
+ var last=0.
+ for opening in openings:
+  var x=opening[0]
+  var w=opening[1]
+  var sill=opening[2]
+  var head=opening[3]
+  var left=x-w*.5
+  var right=x+w*.5
+  pier(last,left,low,split,base)
+  pier(left,right,low,sill,base)
+  pier(left,right,head,split,base)
+  var mid=(head+sill)*.5
+  for side in S:
+   box(x+side*(w*.5-.011),mid,.246,.024,head-sill,.317,base.darkened(.069))
+  box(x,head-.008,.257,w,.024,.299,base.darkened(.145))
+  var slab=d.barrier(pt(x,mid,.128),Vector3(w,head-sill,.104))
+  slab.basis=f.basis
+  last=right
+ pier(last,L,low,split,base)
+
+func entry_leaf(x,w,foot,head,tone,steps,rise,has_glass):
+ var height=head-foot
+ var transom=.608 if has_glass else 0.
+ var h=height-transom
+ box(x,foot+height*.5,.123,w-.039,height,.069,tone.darkened(.39))
+ if has_glass:
+  box(x,head-transom*.5,.17,w-.163,transom-.107,.026,Color("58696a"),3)
+  box(x,head-transom,.174,w-.053,.083,.061,tone)
+ for side in S:
+  var u=x+side*(w-.132)*.25
+  box(u,foot+h*.5,.161,(w-.161)*.5,h-.071,.036,tone)
+  for j in 3:
+   var y=foot+h*(j+.5)/3.
+   box(u,y,.184,(w-.364)*.5,h/3.-.124,.024,tone.darkened(.24))
+   box(u,y,.202,(w-.423)*.5,h/3.-.184,.031,tone.lightened(.045))
+  box(x+side*(w*.5-.061),foot+h*.5,.185,.069,h,.064,tone)
+ box(x,foot+h*.5,.191,.043,h,.042,tone.darkened(.26))
+ box(x-.104,foot+1.068,.235,.034,.247,.043,GILD,2)
+ box(x-.148,foot+1.119,.265,.133,.029,.045,GILD,2)
+ for j in steps:
+  var lip=foot-j*rise/steps
+  var length=.342+.297*(j+1)
+  var pos=.119+length*.5
+  box(x,lip-.211,pos,w+.028,.407,length,ROCK)
+  box(x,lip-.034,pos+.012,w+.06,.068,length+.024,LIME)
+  d.barrier(pt(x,lip-.207,pos+.012),Vector3(w+.06,.414,length+.024)).basis=f.basis
+
+func recessed_window(x,w,sill,head,grille):
+ var h=head-sill
+ var mid=(head+sill)*.5
+ box(x,mid,.131,w-.034,h,.069,EBONY)
+ box(x,mid,.17,w-.146,h-.128,.036,Color("617078"),3)
+ box(x,mid+h*.22,.207,w-.084,.067,.041,EBONY)
+ box(x,mid-h*.13,.209,.047,h*.668,.041,EBONY)
+ box(x,sill-.022,.295,w+.074,.076,.461,ROCK)
+ if grille:
+  for k in 6:box(x+(k-2.5)*.155,mid,.267,.018,h,.024,IRON,2)
+  for y in [.16,.5,.844]:box(x,sill+y*h,.258,w,.027,.039,IRON,2)
+
 func number_three():
  plane(Vector2(299.815,-135.498),Vector2(292.035,-134.108))
- wall(17.141,11.842,Color("f3e5cb"),Color("e8d5bc"))
- for j in 8:box(L*.5,7.174+j*.576,.239,L,.026,.041,CARVED)
+ var stair=level(3.578)+.397
+ var gate=level(6.426)+.157
+ recessed_wall(17.141,11.842,Color("f3e5cb"),Color("e8d5bc"),[
+  [1.257,1.013,7.554,10.278],[3.578,1.114,stair,10.317],[6.426,1.439,gate,10.522]])
  for x in [1.257,3.578,6.426]:
   plain_sash(x,14.476,1.287,2.336,EBONY)
   step_band(x,13.164,.314,1.387,LATTE)
- hatch(1.257,7.554,10.278,1.013,true)
- portal(3.578,1.114,10.317,.397,4,CHERRY)
- portal(6.426,1.439,9.883,.157,1,CHERRY)
- box(6.426,10.281,.406,1.452,.678,.102,CHERRY)
- box(6.426,10.281,.471,1.309,.557,.043,Color("69634f"),2)
- for x in [4.689,5.327]:hatch(x,6.992,7.622,.488)
- box(2.404,9.086,.301,.501,.412,.092,Color("90352d"))
- signboard(7.481,10.798,.34,.362,"3",.16,LIME,STOUT)
+ recessed_window(1.257,1.013,7.554,10.278,true)
+ entry_leaf(3.578,1.114,stair,10.317,CHERRY,4,.397,false)
+ entry_leaf(6.426,1.439,gate,10.522,Color("582e23"),1,.157,true)
+ for x in [4.689,5.327]:
+  box(x,7.309,.424,.556,.712,.046,Color("afa497"))
+  box(x,7.309,.456,.492,.645,.029,Color("676668"))
+  for i in 7:box(x,7.536-i*.046,.476,.384,.015,.013,Color("a7a5a3"),2)
+ box(2.404,9.086,.449,.501,.412,.092,Color("90352d"))
+ signboard(7.481,10.798,.449,.362,"3",.16,LIME,STOUT)
  iron_lamp(7.292,11.223,1.027)
  downpipe(.099,17.196)
 
+func four_leaf(x,w,foot,head,glazed):
+ var h=head-foot
+ var y=foot+h*.5
+ box(x,y,.284,w,h,.076,EBONY,2)
+ box(x,head-.275,.33,w-.18,.391,.024,Color("3a4246"),3)
+ box(x,head-.529,.34,w,.076,.059,EBONY,2)
+ if glazed:
+  box(x,y-.144,.328,w-.242,h-.989,.031,Color("495557"),3)
+  for j in 7:
+   var u=x+(j-3)*(w-.255)/6.
+   box(u,y-.144,.365,.019,h-.954,.028,IRON,2)
+  for j in 3:box(x,y-.144+(j-1)*.52,.368,w-.19,.021,.022,IRON,2)
+ else:
+  for j in 4:
+   var v=foot+.121+(h-.773)*(j+.5)/4.
+   box(x,v,.331,w-.186,(h-.773)*.25-.045,.029,Color("392f2a"),2)
+   box(x,v,.35,w-.262,(h-.773)*.25-.127,.023,Color("281f1e"),2)
+ box(x+w*.39,foot+1.02,.405,.043,.29,.108,IRON,2)
+
+# Build the outer coat in courses, leaving the jambs open to the
+# separate timber frames. The original structural wall remains behind.
+func four_course(low,high,tone,holes):
+ var left=0.
+ for opening in holes:
+  var x=opening[0]
+  var w=opening[1]
+  var sill=opening[2]
+  var head=opening[3]
+  var edge=x-w*.5
+  box((left+edge)*.5,(low+high)*.5,.331,edge-left,high-low,.19,tone)
+  box(x,(low+sill)*.5,.331,w,sill-low,.19,tone)
+  box(x,(head+high)*.5,.331,w,high-head,.19,tone)
+  box(x,head-.008,.334,w,.022,.183,tone.darkened(.29))
+  for side in S:
+   box(x+side*(w*.5-.006),(sill+head)*.5,.332,.018,head-sill,.184,tone.darkened(.103))
+  left=x+w*.5
+ box((left+L)*.5,(low+high)*.5,.331,L-left,high-low,.19,tone)
+
+func four_sash(x,y,w,h,upper):
+ var timber=CHERRY if upper else EBONY
+ box(x,y,.261,w,h,.041,timber,2)
+ # Keep the same random draws as plain_sash on both elevations.
+ d.box(pt(x,y,.293),Vector3(w-.149,h-.15,.025),d.panes[1 if rng.randf()<.096 else 0],f.basis.get_euler().y)
+ for side in S:
+  box(x+side*(w*.5-.053),y,.313,.067,h,.058,timber,2)
+  box(x,y+side*(h*.5-.061),.317,w,.078,.054,timber,2)
+ if upper:
+  box(x,y,.318,.074,h,.065,timber,2)
+  box(x,y+h*.236,.332,w,.101,.064,timber,2)
+  box(x,y+h*.236-.064,.356,w,.019,.036,timber.lightened(.18),2)
+  for side in S:box(x+side*.056,y-h*.09,.36,.016,h*.64,.024,timber.darkened(.25),2)
+ box(x,y-h*.5-.017,.384,w+.047,.037,.296,IRON,2)
+
+func four_upper(low,top,x1,x2,centres,w,h,tone):
+ var start=low
+ for j in centres.size():
+  var y=centres[j]
+  var finish=top if j==centres.size()-1 else (y+centres[j+1])*.5
+  four_course(start,finish,tone,[[x1,w,y-h*.5,y+h*.5],[x2,w,y-h*.5,y+h*.5]])
+  start=finish
+ for x in [x1,x2]:
+  for y in centres:four_sash(x,y,w,h,true)
+ box(L*.5,low,.453,L,.117,.185,Color("ab9080"))
+ box(L*.5,low+.077,.481,L,.043,.199,ALMOND)
+ box(L*.5,top-.109,.465,L,.135,.158,ALMOND)
+
 func number_four():
  plane(Vector2(289.435,-140.178),Vector2(293.845,-141.258))
- wall(17.409,10.867,Color("dba277"),APRICOT)
- for x in [1.107,3.358]:
-  for y in [12.417,15.419]:plain_sash(x,y,1.177,1.907,CHERRY)
+ var peach=Color("dfaa82")
+ var rust=Color("bd6b40")
+ wall(17.409,10.867,peach,rust)
+ four_upper(10.867,17.409,1.107,3.358,[12.417,15.419],1.177,1.907,peach)
+ four_course(level(L*.5)-1.68,10.867,rust,[[1.091,1.182,6.716,9.808],[3.323,1.212,7.611,9.655]])
  portal(1.091,1.182,9.808,.158,1,EBONY)
- plain_sash(3.323,8.633,1.212,2.044,EBONY)
- box(3.323,7.123,.281,1.225,.571,.116,EBONY)
- signboard(1.083,10.192,.331,.392,"4",.165,LIME,EBONY)
+ four_sash(3.323,8.633,1.212,2.044,false)
+ box(3.323,7.123,.454,1.154,.664,.076,EBONY,2)
+ box(3.323,7.123,.501,.017,.624,.026,IRON,2)
+ box(3.014,7.329,.501,.357,.084,.026,Color("b89848"),2)
+ box(2.139,7.976,.449,.409,.51,.069,ROCK)
+ box(2.139,7.976,.495,.28,.333,.032,IRON,2)
+ dot(2.139,7.976,.527,.072,Color("983e30"))
+ downpipe(L-.426,17.408)
  plane(Vector2(287.085,-163.938),Vector2(283.425,-163.238))
- wall(17.411,10.181,APRICOT,Color("d3885e"))
- for x in [1.01,2.683]:
-  for y in [11.397,13.663,15.919]:plain_sash(x,y,.954,1.548,CHERRY)
- portal(1.01,1.061,9.597,.136,1,EBONY)
- plain_sash(2.683,8.738,1.021,1.45,CHERRY)
+ wall(17.411,10.181,APRICOT,APRICOT)
+ four_upper(10.181,17.411,1.01,2.683,[11.397,13.663,15.919],.954,1.548,APRICOT)
+ four_course(level(L*.5)-1.68,10.181,APRICOT,[[1.01,1.061,level(1.01)-.15,9.597],[2.683,1.021,8.013,9.463]])
+ portal(1.01,1.061,9.597,.136,1,EBONY,false,.361,true)
+ four_sash(2.683,8.738,1.021,1.45,false)
  downpipe(L-.337,17.456)
 
 func number_five():
  plane(Vector2(309.255,-137.348),Vector2(299.815,-135.498))
- wall(16.936,10.017,ROSE,Color("cfb0ad"))
+ var left=level(1.193)+.137
+ var right=level(8.522)+.137
+ recessed_wall(16.936,10.017,ROSE,Color("d8b8b1"),[
+  [1.193,1.366,left,9.189],[4.086,1.063,7.124,9.233],
+  [6.359,1.063,7.124,9.233],[8.522,1.073,right,9.189]])
  step_band(.5*L,13.615,.331,L,CARVED)
- step_band(.5*L,9.848,.37,L,ALMOND)
- for x in [4.086,6.359]:hatch(x,6.532,7.034,.671)
- for j in 6:box(.5*L,6.557+j*.529,.246,L,.022,.029,CARVED)
+ step_band(.5*L,9.848,.459,L,Color("bb9385"))
+ box(.5*L,10.43,.345,L,.061,.291,ALMOND)
+ box(.5*L,10.366,.344,L,.041,.226,CARVED)
+ for ledge in [[10.094,1.342,.269],[10.158,1.433,.346],[10.241,1.524,.413],[10.314,1.581,.444]]:
+  box(5.194,ledge[0],.327,ledge[1],.093,ledge[2],Color("d3aa9f"))
+ for x in [4.086,6.359]:
+  box(x,6.779,.434,.775,.571,.069,Color("98766b"))
+  box(x,6.779,.471,.689,.488,.029,EBONY)
+  for n in 9:box(x+(n-4)*.071,6.779,.499,.021,.469,.024,IRON,2)
  for j in 4:
   var x=[1.193,4.086,6.359,8.522][j]
   plain_sash(x,11.648,1.114,1.711,IVORY)
@@ -235,8 +408,8 @@ func number_five():
   step_band(x,12.983,.33,1.526,CARVED)
   for s in S:
    beam(Vector3(x,12.813,.512),Vector3(x+.614*s,12.586,.512),.038,ALMOND)
-  if j==0 or j==3:portal(x,1.366 if j==0 else 1.073,9.189,.137,1,DARK_OAK)
-  else:hatch(x,7.124,9.233,1.063,true)
+  if j==0 or j==3:entry_leaf(x,1.366 if j==0 else 1.073,left if j==0 else right,9.189,DARK_OAK,1,.137,true)
+  else:recessed_window(x,1.063,7.124,9.233,false)
   if j%2==1:box(x,16.453,.269,.588,.184,.076,ASHLAR_BASE)
  downpipe(.047,17.057)
 

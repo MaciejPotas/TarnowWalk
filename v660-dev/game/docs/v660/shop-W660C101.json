@@ -1,0 +1,35 @@
+{
+  "tag": "W660C101",
+  "pck": "51ba5978990fafc4a42011f191be9af7a0ac2f390b862cc3e3ed088d583e6223",
+  "id": "DD51",
+  "edge": 3,
+  "stations": [
+    {
+      "station": 1,
+      "height_m": 1.45856565786743,
+      "front_m": 1.145,
+      "rear_m": 0.459,
+      "mesh_m": 1.1447936950876858,
+      "delta_m": 0.00020630491231421466
+    },
+    {
+      "station": 2,
+      "height_m": 1.3776772329940794,
+      "front_m": 0.713,
+      "rear_m": 0.377,
+      "mesh_m": 0.7131129118813224,
+      "delta_m": 0.00011291188132245278
+    },
+    {
+      "station": 3,
+      "height_m": 3.963800863040909,
+      "front_m": 0.631,
+      "rear_m": 0.294,
+      "mesh_m": 0.6310413009455484,
+      "delta_m": 4.1300945548439216e-05
+    }
+  ],
+  "legacy": false,
+  "peak_m": 0.00020630491231421466,
+  "note": "Map discrepancy retained."
+}

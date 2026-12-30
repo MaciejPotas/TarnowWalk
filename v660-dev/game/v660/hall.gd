@@ -9,6 +9,7 @@ static func build(h,world):
  var lime=ShaderMaterial.new()
  lime.shader=preload("res://v660/lime.gdshader")
  lime.set_shader_parameter("powder",h.d.a.detail.fields.powder)
+ lime.set_shader_parameter("hall_finish",true)
  var origin=Vector3(237.3,6.47157,-70.9)
  var angle=atan2(4.3,11.15)
  var facade=Transform3D(Basis(Vector3.UP,angle),origin)
@@ -70,6 +71,7 @@ static func build(h,world):
   mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,src)
   mesh.surface_set_material(i,mat)
  hall.mesh=mesh
+ preload("res://v660/hall_clock.gd").new().build(h.d,hall,mesh)
  for i in mesh.get_surface_count():
   if mesh.surface_get_material(i).resource_name=="cream60":hall.set_surface_override_material(i,lime)
  print("TW660 removed old porch triangles ",removed)
@@ -92,6 +94,12 @@ static func build(h,world):
  var snow=h.d.material("cad0d1",.87)
  # Build the front and returns in masonry. A shallow recess holds the door.
  h.piece(5.974,2.38,-1.62,11.95,5.32,2.94,lime)
+ # The original market collider omitted the short western wall of the
+ # stair block. Stop at the back of the recessed entrance.
+ var stair_body=h.d.barrier(facade*Vector3(5.974,2.38,-1.62),Vector3(11.95,5.32,2.94))
+ stair_body.rotation.y=angle
+ stair_body.name="HallStairCore"
+ stair_body.set_meta("address","Rynek/Town Hall D7D1")
  h.piece(2.203,2.39,-.068,4.412,5.31,.188,lime)
  h.piece(9.241,2.39,-.068,5.41,5.31,.188,lime)
  plinth(h,.0,3.98,.061)
@@ -168,6 +176,7 @@ static func build(h,world):
  plaque.transform=facade*Transform3D(Basis.IDENTITY,Vector3(10.084,3.951,.139))
  east_return(h,lime)
  north_elevation(h,lime,rear)
+ preload("res://v660/hall_crest.gd").new().build(h,rear)
 
 # D7D1, southern projection. The two endpoints of the measured facade are
 # (248.515,-74.968) and (254.765,-77.508), 3.34 and 3.24 m forward of the
@@ -322,6 +331,12 @@ static func north_elevation(h,lime,rear):
  h.base=Vector3(232.175,6.47157,-85.438)
  h.yaw=atan2(.365,.931)+PI
  h.frame=Basis(Vector3.UP,h.yaw)
+ # Enclose the actual projecting brick tower, down to its stone socle.
+ # The north market wall behind it belongs to the main hall.
+ var tower=h.d.barrier(h.base+h.frame*Vector3(0.,5.72,.92),Vector3(4.406,12.58,2.566))
+ tower.rotation.y=h.yaw
+ tower.name="HallTowerCore"
+ tower.set_meta("address","Rynek/Town Hall D7D1")
  for y in [1.451,5.453]:
   h.piece(0.,y,2.219,.391,.68,.054,grille)
   for side in [-1,1]:

@@ -611,6 +611,7 @@ func passage():
    box(x,y+.142,-2.248,pier[j]+.178,.362,1.047,ROCK)
    for k in 3:
     box(x,y+spring-.13+k*.061,-2.243,pier[j]+.135+.049*k,.059,1.063+k*.028,LIME)
+   box(x,y+spring+.058,-2.243,pier[j]+.253,.034,1.143,IRON)
    box(u,y+3.702,-2.021,pitch,.412,.101,sand)
    for side in S:
     var offset=(pitch*.5-r)*.5
@@ -624,7 +625,7 @@ func passage():
     m.layer(1).quad(f*(mid+aa),f*(mid+bb),f*(mid+Vector3(bb.x,3.889-spring,0.)),f*(mid+Vector3(aa.x,3.889-spring,0.)),f.basis.z,sand)
     var a2=Vector3((r+.204)*cos(a),(rise[j]+.211)*sin(a),.018)
     var b2=Vector3((r+.204)*cos(b),(rise[j]+.211)*sin(b),.018)
-    m.layer(1).quad(f*(mid+aa),f*(mid+bb),f*(mid+b2),f*(mid+a2),f.basis.z,IVORY.darkened(.021*(k%3)))
+    m.layer(1).quad(f*(mid+aa),f*(mid+bb),f*(mid+b2),f*(mid+a2),f.basis.z,IVORY.darkened(.013*((k*7+j)%4)))
     beam(mid+aa,mid+a2,.009,LIMESTONE,1,5)
    globe(x,y+3.989,-2.107,.822,1.362)
    trellis(x,y,-1.651,1.)

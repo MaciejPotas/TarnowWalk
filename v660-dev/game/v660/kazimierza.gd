@@ -207,10 +207,7 @@ func cathedral_four():
  grades[m.group]=1.803
  plane(Vector2(65.165,-34.868),Vector2(59.455,-32.258))
  var cream=Color("f9ebd8")
- var wine=Color("76252b")
- # A thin coat of plaster covers the old rectangular signboard.
- box(3.128,6.179,.191,4.958,.695,.062,Color("dfb5a7"))
- plaque(3.128,6.218,.245,"EFES KEBAB",.56,wine)
+ # Keep the original signed shop mesh from k63/katedralna.gd.
  for x in [1.328,3.126,4.948]:
   box(x,5.742,.194,.169,.261,.137,cream)
   box(x,5.844,.231,.193,.054,.124,cream)

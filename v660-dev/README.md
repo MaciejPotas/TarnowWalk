@@ -4,6 +4,12 @@ To wersja robocza dla Windows x64. Źródła nakładki i testy są w katalogu ga
 Gra wykorzystuje bazową scenę i silnik Godot 4.7.2 z WIP64l-Photo01.
 Repozytorium nie zawiera bazowej gry ani lokalnego archiwum dowodów QA.
 
+## W660C101 + winter - 30.12.2026
+
+Prace wstrzymane. [Stan projektu](game/docs/v660/STATUS.md) obejmuje C101 i poprawki zgodności z Godot 4.8 z gałęzi winter. Obie kompilacje po scaleniu dały identyczny PCK. Sprawdzono 229 zasobów nakładki, 1655 wpisów PCK i 18 plików eksportu. Zaliczone testy Pythona obejmują 223 przypadki QA i 6 testów pojazdów.
+
+Ostatnia sesja w grze dotyczyła C101 przed scaleniem. Odbiór wizualny pozostaje otwarty. [Wyniki C101](game/docs/v660/buildings-W660C101.html) i [wyniki oddzielnej próby w Godot 4.8](game/qa/W660C390230.md) opisują różne pakiety.
+
 ## Odtworzenie wersji
 
 W katalogu base umieść z WIP64l pliki TarnowWalk.exe, TarnowWalk.pck,
@@ -20,9 +26,9 @@ Nie nadpisuje istniejącego terenu. Własne poprawki wprowadzaj po pierwszym odt
 Porównaj wynik PCK z polem files w [manifeście](game/manifest660.json).
 Do gry uruchom run/TarnowWalk.exe. [Opis sterowania i testów](game/README.md).
 
-## AT + W660C04
+## Archiwum AT + W660C04
 
-Wariant domyślny łączy poprawki AT ze zmianą kamery testowej i podświetleniem zegarów z gałęzi winter. Oba warianty przeszły kompilację i weryfikację plików. W celu odtworzenia dokładnego pakietu AT, na którym powstały zdjęcia, wykonaj osobno
+Poniższe polecenia dotyczą wyłącznie [historycznej rewizji 0a6b33e](https://github.com/MaciejPotas/TarnowWalk/tree/0a6b33eb71a073f8072d8fc7535884bc800b25f5/v660-dev). W osobnym katalogu tej rewizji najpierw uruchom `python -B game/restore660.py`. Ten wariant łączy poprawki AT ze zmianą kamery testowej i podświetleniem zegarów z gałęzi winter. Oba warianty przeszły kompilację i weryfikację plików. W celu odtworzenia dokładnego pakietu AT, na którym powstały zdjęcia, wykonaj osobno
 
 ```powershell
 python -B game/build660.py base audit-AT --audit-at
