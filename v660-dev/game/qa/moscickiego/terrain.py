@@ -34,6 +34,16 @@ def surveyed_ground(tiff,width=W):
     return h
 
 
+def convent(tiff):
+    # The historic terrain rises over the auxiliary building and the
+    # planting bed. Reuse the WCS filter and leave the roadway unchanged.
+    nmt=surveyed_ground(tiff)
+    box=nmt[68-Z:119-Z,-407-X:-350-X]
+    assert box.shape==(51,57) and -14<box.min()<box.max()<-9
+    blob=box.astype('<f4').tobytes()
+    (OUT/'convent.deflate').write_bytes(len(blob).to_bytes(4,'little')+zlib.compress(blob,9))
+
+
 def sowinskiego(tiff):
     # The eaves at Sowińskiego 2 and the imported pavement share a
     # local offset of 1.46 m vs ALS (1.285 m vs LoD2 at this site).
@@ -83,6 +93,7 @@ def sowinskiego(tiff):
 
 def build(tiff):
     sowinskiego(tiff)
+    convent(tiff)
     nmt=surveyed_ground(tiff)
     raw = np.fromfile(ROOT/'terrain.bin', dtype='<f4', offset=16).reshape(1140,1584,3)
     west = -880-X

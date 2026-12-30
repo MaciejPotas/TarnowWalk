@@ -61,6 +61,12 @@ def run():
             assert np.max(abs(np.diff(heights)))*80/length<.098
             assert np.max(np.diff(heights))<.003
     print("Sowińskiego",len(ix),"vertices, 648 pavement samples")
+    convent=unpack('convent').reshape(51,57)
+    assert -14<convent.min()<convent.max()<-9
+    for x,z,h in [(-372,83,203.355),(-372,86,203.322),(-371,92,203.175)]:
+        assert abs(float(convent[z-68,x+407])+214.846-h)<.004
+    for axis in (0,1):
+        assert np.max(np.abs(np.diff(convent[12:27,32:43],axis=axis)))<.072
     yard=unpack('yard').reshape(-1,3)
     assert len(set(yard[:,0]))==len(yard)
     core=set(yard[yard[:,2]==1,0])

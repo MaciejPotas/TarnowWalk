@@ -44,6 +44,53 @@ static func krasinskiego(d):
     var curb=s-23.04+.049*outward+maxf(0.,outward-2.)
     d.data[k+1]=minf(d.data[k+1],curb)
 
+# Raised garden, stair landing and inner court. Remain below the
+# landing at the adjoining tenement behind the retaining wall.
+static func convent(d):
+ var along=Vector2(-18.27,6.44).normalized()
+ for x in range(-419,-354):
+  for z in range(39,87):
+   var k=((z-d.Z)*d.W+x-d.X)*3
+   var delta=Vector2(x+373.54,z-54.67)
+   var s=delta.dot(along)
+   var v=along.cross(delta)
+   if v>14.68:continue
+   # At no. 18 the imported road buffer painted a second roadway
+   # across the actual footway. Preserve the travelled lanes.
+   if v>7. and s> -4. and s<42.:
+    var curb=v-14.823+maxf(0.,maxf(-s-2.75,s-38.4)*1.29)
+    d.data[k+1]=minf(d.data[k+1],curb)
+   var base=-11.756-.0014*maxf(0.,s-13.)
+   var apron=smoothstep(1.1,18.86,s)
+   var garden=base-.094*smoothstep(1.71,7.,v)-(.28+.165*apron)*smoothstep(7.,10.79,v)
+   var flanks=smoothstep(-5.65,-.455,s)*(1.-smoothstep(19.412,24.334,s))
+   flanks=maxf(flanks,smoothstep(2.,7.1,v)*smoothstep(-6.1,-.4,s)*(1.-smoothstep(34.,41.,s)))
+   var blend=flanks*smoothstep(-8.,-2.,v)*(1.-smoothstep(9.91,14.53,v))
+   var level=lerpf(d.data[k],garden,blend)
+   var link=smoothstep(-6.51,-4.73,s)*(1.-smoothstep(-.4,1.58,s))
+   link*=smoothstep(-10.52,-6.3,v)*(1.-smoothstep(-1.73,2.14,v))
+   level=lerpf(level,-11.606,link)
+   var court=smoothstep(-10.02,-5.24,s)*(1.-smoothstep(11.45,14.,s))
+   court*=smoothstep(10.,14.,-v)*(1.-smoothstep(24.77,29.28,-v))
+   d.data[k]=lerpf(level,-11.49,court)
+
+static func convent_court(d):
+ # The auxiliary building DF7F shares this court. Blend below its
+ # neighbours, inside the garden and away from the public street.
+ var heights=grid("convent")
+ for z in range(68,119):
+  for x in range(-407,-350):
+   var k=((z-d.Z)*d.W+x-d.X)*3
+   var w=smoothstep(-407.,-388.,x)*(1.-smoothstep(-365.,-351.,x))
+   w*=smoothstep(68.,78.,z)*(1.-smoothstep(95.,118.,z))
+   if w<=0.:continue
+   # Compare inherited wall observations with the grade at survey time.
+   # The Strusinska adjustment can already have lowered this vertex.
+   var key=Vector2i(x,z)
+   var before=d.data[k]+d.street_correction.get(key,0.)
+   d.data[k]=lerpf(d.data[k],heights[(z-68)*57+x+407],w)
+   d.street_correction[key]=before-d.data[k]
+
 static func connect_grid(d,west_needed=true):
  var delta=grid("join")
  for j in range(0,delta.size(),4):
@@ -52,6 +99,7 @@ static func connect_grid(d,west_needed=true):
   d.data[k+1]=delta[j+2]
   d.data[k+2]=delta[j+3]
  krasinskiego(d)
+ convent(d)
  if not west_needed:return
  # The adjacent district owns only its terrain. Reuse the same triangulator,
  # material and physics as the centre without changing existing sample indices.

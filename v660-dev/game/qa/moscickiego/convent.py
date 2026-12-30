@@ -1,0 +1,55 @@
+"""Check the real city parcel scan, including the downhill D67B yard."""
+import json
+import math
+import sys
+from pathlib import Path
+
+
+def require(condition, label):
+    if not condition:
+        raise ValueError(label)
+
+
+def check(folder):
+    lines=(folder/'inspect.log').read_text('utf-8-sig').splitlines()
+    require(not any('ERROR:' in line or 'WARNING:' in line for line in lines),'city log')
+    parcels={r['id']:r for r in map(json.loads,(folder/'parcels.jsonl').read_text('utf8').splitlines())}
+    for key,n in [('DF7E',16),('DF7D',17),('DF7F',4),('D67B',12)]:
+        row=parcels[key]
+        require(not row['issues'] and not row['unverified_edges'] and
+                row['direct_contacts']==row['ground']==row['samples']==n,key)
+    require(parcels['DF7E']['verified_bodies'].get('OldTownEast/MOS_Entry_DF7E:profile')==1,
+            'missing jamb and leaf profile')
+    prefix='TW660 grade openings '
+    openings,=[json.loads(line[len(prefix):]) for line in lines if line.startswith(prefix)]
+    for edge,n in [('e173',6),('e178',2),('e179',4)]:
+        require(openings.get(edge+':D67B',0)>=n,'missing D67B openings '+edge)
+    # Check the landing, approach heights and physical door owners. Last two
+    # courtyard samples are on lower treads, not isolated single steps.
+    expected={
+        'OldTownEast/MOS_Entry_DF7E':(-389.081,60.590,-11.584,.177,.177),
+        'OldTownEast/DF7E_Link':(-367.975,60.933,-10.686,0,0),
+        'OldTownEast/DF7E_Rear':(-363.761,66.753,-10.656,.139,.416),
+        'OldTownEast/DF7E_Gallery':(-379.293,75.004,-10.611,.146,.438),
+        'Krakowska/wall650_898/wall650_898_col':(-363.080,97.668,-11.229,.173,.198),
+    }
+    prefix='TW660 access path '
+    for line in lines:
+        if not line.startswith(prefix):
+            continue
+        key,x,z,y,h,_,_,scans=json.loads(line[len(prefix):])
+        if key not in ('DF7E','D67B'):
+            continue
+        owner=scans[0][3]
+        require(owner in expected and len(scans)==3 and
+                all(s[3]==owner and abs(s[2])<.006 for s in scans),key+' obstruction')
+        sill=y-h/2
+        require(abs(sill-scans[0][0])<.003 and
+                math.dist((x,z,sill,sill-scans[1][0],sill-scans[2][0]),expected.pop(owner))<.006,
+                key+' door shift')
+    require(not expected,('missing doors',list(expected)))
+    print('DF7E yard and neighbours: 49 wall contacts, 5 doors, 15 approach samples')
+
+
+if __name__=='__main__':
+    check(Path(sys.argv[1]))

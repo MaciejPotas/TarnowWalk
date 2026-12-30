@@ -48,10 +48,12 @@ static func build_rows(d,rows,loader=null):
    datum=preload("res://v660/promenade.gd").floor_sample(d,Vector3(-363.42,0.,39.82))-.55
    for v in polygons[4][1]:v[2]=maxf(v[2],10.77)
   if row[0]=="E00F":datum=-12.816 # 202.03 m LoD2 base
+  if row[0]=="DF7E":datum=-12.236 # LoD2 at 202.61 m
   row[2]=datum
   if row[0]=="E013":preload("res://v660/moscickiego/starowolskiego2a.gd").new().build(d,row,polygons)
   if row[0]=="E012":preload("res://v660/moscickiego/starowolskiego.gd").new().build(d,row,polygons)
   d.block(row)
+  if row[0]=="DF7E":preload("res://v660/moscickiego/house18.gd").new().build(d)
   if row[0]=="E00F":preload("res://v660/moscickiego/house17.gd").new().build(d,datum)
   if row[0] in ["D7D7","E0D3","E0CF"]:preload("res://v660/moscickiego/fronts.gd").new().install(d,row[0],datum)
   if row[0]=="DF80":preload("res://v660/moscickiego/house16.gd").new().build(d,datum,polygons)
@@ -99,6 +101,7 @@ static func build_rows(d,rows,loader=null):
   if not body:continue
   var mesh=ArrayMesh.new()
   var layers=["Wall","Roof"]
+  if row[0]=="DF7E":layers.append("Copper")
   if row[0]=="E00F":layers.append_array(["RedSheet","RearSheet"])
   for layer in layers:
    var category="Wall" if layer=="Wall" else "Roof"
@@ -107,6 +110,9 @@ static func build_rows(d,rows,loader=null):
    var added=0
    for face in polygons:
     if face[0]!=category:continue
+    if row[0]=="DF7E":
+     if category=="Roof" and (layer=="Copper")!=(face==polygons[34]):continue
+     if face==polygons[7]:continue
     if row[0]=="E00F":
      if face in [polygons[13],polygons[14]]:continue
      if category=="Roof":
@@ -118,6 +124,10 @@ static func build_rows(d,rows,loader=null):
     var raised=row[0]=="DAC2" and gate.cut_face(row,face)
     for v in face[1]:
      var y=v[2]+datum
+     if row[0]=="DF7E":
+      # Keep the attic on top of each individually pierced wall.
+      if face in [polygons[11],polygons[13],polygons[15]]:y=maxf(y,datum+10.879)
+      if face==polygons[17]:y=maxf(y,datum+11.054)
      if raised:y=maxf(y,gate.LEVEL+gate.HEAD)
      world.append(Vector3(v[0],y,v[1]))
     var normal=Vector3.ZERO
@@ -164,6 +174,9 @@ static func build_rows(d,rows,loader=null):
     st.commit(mesh)
     var style=absi(hash(row[0]))
     var finish=materials[style%3]
+    if row[0]=="DF7E":
+     finish=preload("res://v660/moscickiego/house17.gd").plaster17(d,Color("dfac52"))
+     finish.set_shader_parameter("grade",-11.756)
     if row[0]=="E00F":finish=preload("res://v660/moscickiego/house17.gd").plaster17(d,Color("c4b5a2"))
     if row[0]=="DF80" and category=="Wall":finish=d.material("dfd6cc",.87)
     if row[0]=="E0CF" and category=="Wall":finish=d.material("dda956",.91)
@@ -177,6 +190,10 @@ static func build_rows(d,rows,loader=null):
      if row[0]=="D706":finish=ochre
      if row[0] in ["D7D7","D7D6"]:finish=pitched[2]
      if row[0]=="E0D3":finish=pitched[0]
+     if row[0]=="DF7E":
+      finish=d.roof_material("a57f70" if layer=="Copper" else "798e81")
+      finish.set_shader_parameter("standing_seam",true)
+      finish.set_shader_parameter("sheet_size",Vector2(.6,0.))
      if row[0]=="DF80":
       finish=d.roof_material("413d3d")
       finish.set_shader_parameter("standing_seam",true)

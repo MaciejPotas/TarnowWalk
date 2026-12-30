@@ -176,6 +176,9 @@ def entries():
                 r['notes']=r.get('notes','')+'\n\n'+roof17
             elif key in neighbours:
                 r['notes']=r.get('notes','')+'\n\n'+neighbours
+        if key=='DF7E':
+            r.update(reference='dom18.md',confidence='dziedziniec / NID / ALS / LoD2')
+            r['notes']=r.get('notes','')+'\n\n'+(DOC/'references/dom18.md').read_text('utf-8-sig')
         r.setdefault('minimum',80)
         trials=[]
         if key in reviews:
@@ -226,7 +229,10 @@ def entries():
         if key=='DF80':
             r['renders']=r['renders'].replace('mos-16g','mos-16e mos-16f mos-16g')
         if key in ('DF80','DF7E','D7F4','E012','E013','DB29'):
-            r['renders']=(r['renders']+' mos-16k').strip()
+            r['renders']=(r['renders']+' mos-16k mos-18h mos-18j mos-18p').strip()
+        if key=='DF7D':
+            r.update(reference='dom20.md',confidence='ALS / ortofoto / LoD2')
+            r['notes']=r.get('notes','')+'\n\n'+(DOC/'references/dom20.md').read_text('utf-8-sig')
         if key=='DB29':r['renders']=r['renders'].replace('mos-15c','mos-15b mos-15c')
         if key in ('DB29','E012','E00F'):
             r['renders']=(r['renders']+' mos-row3 mos-row4 mos-row5 mos-row6 mos-row7').strip()

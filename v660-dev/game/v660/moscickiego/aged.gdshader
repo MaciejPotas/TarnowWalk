@@ -1,6 +1,7 @@
 shader_type spatial;
 render_mode cull_disabled;
 uniform sampler2D grain : filter_linear_mipmap_anisotropic, repeat_enable;
+uniform float grade = -12.476;
 uniform vec3 tint : source_color = vec3(1.);
 varying vec3 world_p;
 varying vec2 plane;
@@ -16,7 +17,7 @@ void vertex(){
 void fragment(){
  vec4 broad=texture(grain,plane/vec2(4.6,6.1));
  vec4 detail=texture(grain,plane/1.26);
- float h=world_p.y+12.476;
+ float h=world_p.y-grade;
  float damp=1.-smoothstep(.05,.81,h+.78*(broad.a-.5)+.47*(detail.b-.5));
  float wear=.72+.27*broad.a+.11*detail.b+.13*(detail.a-.5);
  vec3 stone=mix(tint*tone,tint*tone*.46+vec3(.039,.042,.044),damp);

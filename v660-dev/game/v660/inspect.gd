@@ -732,6 +732,9 @@ static func run(env,path):
      break
     query.exclude=omit
     if direct:break
+   if key=="DF7E" and i==12:
+    direct=preload("res://v660/moscickiego/house18.gd").porch_profile(space)
+    if direct:ownership["OldTownEast/MOS_Entry_DF7E:profile"]=1
    if key=="E4BE" and i==5:
     direct=preload("res://v660/moscickiego/tower.gd").hall_profile(space)
     if direct:ownership["OldTownEast/MOS_Entry_E4BE_hall:profile"]=1

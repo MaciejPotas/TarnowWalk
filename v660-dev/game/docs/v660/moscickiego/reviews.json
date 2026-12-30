@@ -902,5 +902,48 @@
         "18/17/13/8/9/8/4/4/5 · próg, dziedziniec i powrót sprawdzone. Barierka 81/81. Powtórzone w mos-row7 przy sąsiednich budynkach."
       ]
     ]
+  ],
+  "DF7E": [
+    "LOCAL_ACCEPTED",
+    "MOS-053",
+    "Nieustalony wygląd części stolarki, stan otwarcia furtki i okno pod balkonem. Sąsiedzi od zachodu i od tyłu poza grupą.",
+    "Sprawdzić tył wspólnego komina przy DF7D i DF7F oraz kontroler w pełnym mieście.",
+    [
+      [
+        "mos-18a",
+        34,
+        "13/5/4/4/1/5/0/0/2 · zastana bryła, błędna liczba osi i kondygnacji, brak ogrodu."
+      ],
+      [
+        "mos-18b",
+        72,
+        "17/15/11/6/8/7/4/2/2 · zmieniono fasady, daszek i ogród. Spadek do 73,3%."
+      ],
+      [
+        "mos-18c",
+        78,
+        "17/15/11/6/9/8/4/4/4 · poprawiony chodnik, maksymalny spadek 13,23%. Trzy próby dojścia."
+      ],
+      [
+        "mos-18e",
+        79,
+        "18/17/12/8/9/7/4/2/2 · ciągłe dojście, cztery wejścia, obie części muru sprawdzone."
+      ],
+      [
+        "mos-18g",
+        85,
+        "18/17/13/8/9/8/4/4/4 · zweryfikowano cokół, narożnik i chodnik także w mos-18h."
+      ],
+      [
+        "mos-18i",
+        86,
+        "18/17/13/8/9/8/4/4/5 · oba zawiasy na miejscu, zachowano przejście. Powtórzone w mos-18j."
+      ],
+      [
+        "mos-18o",
+        87,
+        "18/17/13/9/9/8/4/4/5 · 36 widoków i 30 w mos-18p. Poprawiono zaplecze, 2907 próbek NMT i 140 komórek za klombem, 12 kominów z jednym wspólnym. 15 trafień w profil wejścia."
+      ]
+    ]
   ]
 }
