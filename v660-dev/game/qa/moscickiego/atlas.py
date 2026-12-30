@@ -208,6 +208,8 @@ def entries():
             r['renders']+=' mos-68a mos-68b mos-68c mos-68e'
         if key in ('E4BF','E0D4'):
             r['renders']+=' mos-kr10'
+        if key in ('E4BE','BAY25'):
+            r['renders']+=' mos-pk12'
         if key=='D7D4':
             r['renders']+=' mos-sow9 mos-la12 mos-pk7'
         if key in ('D760','E0D4','E4BF'):

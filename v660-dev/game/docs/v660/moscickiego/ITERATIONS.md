@@ -322,3 +322,9 @@ Po 9f7aa27 włączono 46048da z dokumentacją W660C140. Odtworzono mos047a z dw�
 ## MOS-049 · synchronizacja z Zakątną 19
 
 Do ca83b8b włączono c36db16. Zgodność 327 źródeł, pliki wydania W660C140. W mos-merge49a 19 kadrów i kontrola Zakątnej 19, 274 pozycje kapsuły, 3 dojścia, 5 pomiarów progu. mos-merge49b 39/39 identycznych kadrów z mos-pk7. 373 testy przeszły. Oceny bez zmian. Następny krok to analiza połączenia zaimportowanego asfaltu z chodnikiem i kontrola z pozycji park-se i park-context.
+
+## MOS-050 · Domknięcie czterech krawędzi wlotu
+
+- Poprzedni commit 9324158. Analiza trójkątów zaimportowanej jezdni i chodnika mos-pk8 wykazała uskok 50 mm. mos-pk9, dodatkowy promień na starym modelu, brak trafienia w [−207,1502, −5,9273, 46,7391]. Dodano osiem trójkątów w pionie, wspólne dla obrazu i kolizji. W mos-pk10 na obrazie 1280 × 720 w polu x 765–1014, y 542–577 w park-se jest teraz 0 zamiast 760 pikseli błękitu nieba (±14 na kanał). Na park-context w x 321–386, y 570–587 wynik 0 zamiast 176. Obie różnice potwierdził drugi recenzent.
+- mos-pk10, 11 i 12 łącznie 83 ujęcia. 352 promienie na 11 uskokach, 362 przesunięcia przy krawędzi i 644 próby gruntu w każdym. SOWBAY 88, SOWPOST 88, BAY25 87. 373 testy. Stan Windows mos050a, zgodne SHA256 powtórzonej kompilacji, PCK AAD794853CDC9D4257A90FDB9523365FD95B10C72D729303398EBEE60CDC091C. 84 starty bez grafiki, trzy tory po 1822 próbki, 9 odjazdów lub wyjść o łącznej długości 220,06 m bez kolizji i odzyskań. Inspekcja 985 parcel w porównaniu z mos048a bez zmian liczby kontaktów, podparcia i list problemów. Obie rozbieżności starszych testów z MOS-044 nadal otwarte.
+- Następny budynek E00F w sektorze 2. Materiały w kartach fronty3, wschod2, styki, zachod1. Wymaga sprawdzenia przejście przy nr 15 i skrajne balkony. Brak odbioru ciągłego całej trasy.

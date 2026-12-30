@@ -207,7 +207,7 @@ def check_log(log,area,preview):
             raise ValueError('unexpected original mesh at number eight')
     if area in ('bay25','bay8','bay6','bay68','bay4','bay468','baysow','baylas','baytower'):
         hits=re.findall(r'^TW_MOS bay supports 644 (\[.*\]) (-?[0-9.]+) ([0-9.]+)$',log,re.M)
-        if len(hits)!=1 or log.count('TW_MOS bay 81 ')!=1 or log.count('TW_MOS bay edges 224 362')!=1:
+        if len(hits)!=1 or log.count('TW_MOS bay 105 ')!=1 or log.count('TW_MOS bay edges 352 362')!=1:
             raise ValueError('incomplete Sowinskiego parking survey')
         levels,tilt,step=hits[0]
         heights=json.loads(levels)

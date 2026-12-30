@@ -550,9 +550,9 @@
   ],
   "BAY25": [
     "LOCAL_ACCEPTED",
-    "MOS-030",
-    "Sprawdzić dalszą parę krawędzi w stronę centrum i chodnik w otoczeniu fasad.",
-    "Zbadać przy E4BF, E0D4 i D760. Próba w mieście po grupie zmian.",
+    "MOS-050",
+    "W bay-plan widać granice wycinka.",
+    "Kontrola przy ocenie całego wlotu.",
     [
       [
         "mos-25b",
@@ -573,6 +573,11 @@
         "mos-25h",
         87,
         "19/18/17/16/17. Oba prześwity usunięte. Porównanie 11 ujęć oraz 7 domknięć z siatką, odchylenia do 0,07 mm."
+      ],
+      [
+        "mos-pk11",
+        87,
+        "19/18/17/16/17. Wraz z mos-pk12, łącznie 44 ujęcia. Bez nowej szczeliny i regresji przy wejściach. 352 promienie, 362 przesunięcia kapsuły, 644 próby gruntu."
       ]
     ]
   ],
@@ -801,9 +806,9 @@
   ],
   "SOWBAY": [
     "LOCAL_ACCEPTED",
-    "MOS-048",
-    "Szew przy wlocie. Maskę asfaltu sprawdzono w rdzeniu z od 11 do 40.",
-    "Domknąć krawędź przy narożniku. Próbę przejazdu połączyć ze skrętem z Mościckiego.",
+    "MOS-050",
+    "Próba prosta i skręt ze startu 25 są rozłączne.",
+    "Sprawdzić ciągły przejazd przez wlot z ruchem AI.",
     [
       [
         "mos-pk1",
@@ -824,14 +829,19 @@
         "mos-pk7",
         86,
         "18/17/18/16/17. Powtórzone 8/805/289 oraz 4/16/141. Przejazd dostawczego 29,0002 m, 1160 podparć."
+      ],
+      [
+        "mos-pk10",
+        88,
+        "18/17/19/16/18. Cztery domknięcia potwierdzone. W obu polach szczeliny liczba pikseli nieba spadła do zera. 16 kontaktów kół, 141 prób skrajni i przejazd 29 m bez kolizji."
       ]
     ]
   ],
   "SOWPOST": [
     "LOCAL_ACCEPTED",
-    "MOS-048",
-    "Dokładna pozycja P jest szacowana. Treść jasnej tabliczki nieczytelna.",
-    "Sprawdzić w obecności pozostałej zabudowy narożnika i parkomatu.",
+    "MOS-050",
+    "Podstawy P szacowane, lewa tabliczka nieczytelna na zdjęciu.",
+    "Sprawdzić przy pozostałej zabudowie i parkomacie.",
     [
       [
         "mos-pk1",
@@ -852,6 +862,11 @@
         "mos-pk7",
         88,
         "17/17/18/19/17. Słupki oddalone o 1,506 m. Rozdzielone znaki w park-plates, park-drive, park-se, park-context."
+      ],
+      [
+        "mos-pk10",
+        88,
+        "17/17/18/19/17. Bez regresji po dodaniu czterech pionowych ścianek."
       ]
     ]
   ]

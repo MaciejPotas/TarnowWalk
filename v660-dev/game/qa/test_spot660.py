@@ -75,14 +75,14 @@ class SpotTest(unittest.TestCase):
                 start+='TW_MOS eight approach x\n'*3+'TW_MOS eight entries 3\n'
                 start+='TW660 D760 datum [-6.603,2.083,31,{"roof650_3":[14,0],"wall650_599":[20,20],"wall650_600":[4,4],"wall650_699":[11,11]}]\n'
             if area in ('bay25','bay8','bay6','bay68','bay4','bay468','baysow','baylas','baytower'):
-                start+='TW_MOS bay 81 []\nTW_MOS bay edges 224 362\nTW_MOS bay supports 644 [-6.418,-6.435,-6.476,-6.493] -0.012 0.153\n'
+                start+='TW_MOS bay 105 []\nTW_MOS bay edges 352 362\nTW_MOS bay supports 644 [-6.418,-6.435,-6.476,-6.493] -0.012 0.153\n'
                 extra=('rear8 24','gable 10','580','290',' 9 ','6.151','entries 3','approach','-6.603','2.083','31','11,11') if area in ('bay8','bay68','bay468') else ()
                 if area=='baylas':extra+=('van 1160','29.00017','0 0 0.03308','parked row 4 16 141','8 10','316 172','0.081','las approach','las entries 6','las visible 24','las collisions','las replacement')
                 if area=='baytower':extra+=('hall 48','turns 144','clear 52','paving 11','approach','entries 9','848','424','0.094','33 31','collisions','1091','1258','replacement')
                 if area in ('baysow','baylas'):extra+=('8 805 289','0.09737','approach','turns','setback 70','grade 2870','entries 9','549','366','0.067','17 17','collisions','wall650_600','replacement')
                 if area in ('bay4','bay468'):extra+=('four entries','four approach','four collisions','455','182','0.081','17 18','m4patina','12518','282','rooms650')
                 if area in ('bay6','bay68','bay468'):extra+=('six collisions','projections 12','360','180','21 [','0.068','19 20','1044','2002','metal650','rooms650')
-                for token in ('bay 81','224','362','644','-6.435','-0.012','0.153')+extra:
+                for token in ('bay 105','352','362','644','-6.435','-0.012','0.153')+extra:
                     with self.assertRaises(ValueError):
                         spot660.check_log(start.replace(token,'9')+'TW_SPOT geometry only 10\n',area,False)
             if area.startswith('mos'):

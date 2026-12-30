@@ -122,8 +122,16 @@ static func build(d,legacy):
  var k0=Vector3(-184.3763,-5.513875,63.08395)
  var l=Vector3(-187.30855,-5.520501,63.91195)
  var lower_d=Vector3(-204.0745,-5.852791,55.97071)
+ # At the northern lip of Mościckiego the two approaches to Sowińskiego
+ # share the asphalt's XZ coordinates but leave a 50 mm vertical gap.
+ var nw=Vector3(-207.3247,-5.9552,43.6269)
+ var ne=Vector3(-200.7679,-5.8505,46.2435)
+ var lip=Vector3(-200.5943,-5.8478,49.339)
+ var east=Vector3(-187.6613,-5.5776,54.8418)
+ var end=Vector3(-182.6083,-5.4816,56.8943)
  for edge in [[C,u[0],.05,.04652],[u[3],B,.05324,.05],[B,H,.05,.05],[I,A,.05,.05],
-    [j,C,.05,.05],[k0,j,.05,.05],[l,lower_d,.053,.053]]:
+    [j,C,.05,.05],[k0,j,.05,.05],[l,lower_d,.053,.053],
+    [A,nw,.05,.05],[ne,lip,.05,.05],[lip,east,.05,.05],[east,end,.05,.05]]:
   var p=edge[0]
   var q=edge[1]
   var h=p+Vector3.UP*edge[2]
