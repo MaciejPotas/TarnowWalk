@@ -1,0 +1,172 @@
+{
+  "frames": 127,
+  "baseline_only": [
+    "views/DAC2-control",
+    "views/DAC2-detail",
+    "views/DAC2-front",
+    "views/DAC2-left",
+    "views/DAC2-pedestrian",
+    "views/DAC2-right",
+    "views/DAC2-street",
+    "views/DBAB-control",
+    "views/DBAB-detail",
+    "views/DBAB-front",
+    "views/DBAB-left",
+    "views/DBAB-pedestrian",
+    "views/DBAB-right",
+    "views/DBAB-street"
+  ],
+  "baseline": 113,
+  "matched": 113,
+  "mismatches": {},
+  "missing": [],
+  "public_views": {
+    "DB74": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "E093": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "E090": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "E091": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "twL02": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "twL02w": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ]
+  },
+  "isolation_samples": 2845,
+  "seconds": 100.11,
+  "bima_perimeter": 84,
+  "market": {
+    "customers": 12,
+    "animated": 12,
+    "stacks": 9,
+    "baskets": 10,
+    "awnings": 12,
+    "produce": 5281,
+    "source": "menu.log",
+    "survey_animation_sample": false,
+    "pck_sha256": "adc5c8b5fe406eb0079aced2906004fffd0699e26701415013e17d1da7cd8722"
+  },
+  "walowa": {
+    "facades": 6,
+    "windows": 69,
+    "entries": 11
+  },
+  "median_draw_calls": 5250,
+  "median_triangles": 10275357,
+  "revision": "W660C120",
+  "code": "52c0cc635e22352464f01f7414e7a3d8264900ef",
+  "engine": "4.7.2 Windows",
+  "baseline_code": "d6e16bd5aa716719bb4bfba1aac1f8f6ed091e72",
+  "windows_sha256": "e500c4cd80da1e9114fcca38788735fd27375acbafefcd654144a440b46350ea",
+  "pck_sha256": "adc5c8b5fe406eb0079aced2906004fffd0699e26701415013e17d1da7cd8722",
+  "qa": 349,
+  "fleet": 6,
+  "assets": 279,
+  "starts": 75,
+  "start_errors": [],
+  "route_samples": 1431,
+  "obstructions": 0,
+  "passages": 54,
+  "max_step_m": 0.01594186,
+  "planting_hits": 6,
+  "walowa_entries": 5,
+  "retained_bays": 38,
+  "front_entries": 3,
+  "front_probes": 9,
+  "front_max_rise_m": 0.1576,
+  "gate_inset_m": 1.294,
+  "e093_unchanged_bays": 29,
+  "e093_doors": 4,
+  "full": {
+    "before": {
+      "first_ms": 79666,
+      "last_ms": 98101,
+      "foreground_samples": 3172,
+      "exit": 0,
+      "right_focus_samples": 0,
+      "game_focused": false,
+      "visible_samples": 725,
+      "secondary_verified": true,
+      "seconds": 100.07223630000226
+    },
+    "after": {
+      "first_ms": 80307,
+      "last_ms": 98110,
+      "foreground_samples": 2845,
+      "exit": 0,
+      "right_focus_samples": 0,
+      "game_focused": false,
+      "visible_samples": 673,
+      "secondary_verified": true,
+      "seconds": 100.11156290000145
+    }
+  },
+  "local_only": [
+    {
+      "area": "lwshop",
+      "lots": [
+        "twL02"
+      ],
+      "frames": 2,
+      "first_ms": 9355,
+      "last_ms": 9378,
+      "seconds": 10.757
+    },
+    {
+      "area": "shop47",
+      "lots": [
+        "E093"
+      ],
+      "frames": 3,
+      "first_ms": 9260,
+      "last_ms": 9307,
+      "seconds": 10.418
+    }
+  ],
+  "review": {
+    "E093": 83,
+    "twL02": 86
+  },
+  "baseline_findings": {
+    "DAC2": 76,
+    "DBAB": 71
+  }
+}

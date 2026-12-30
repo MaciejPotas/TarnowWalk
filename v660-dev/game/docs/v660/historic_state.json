@@ -1,7 +1,7 @@
 {
-  "published": "d6e16bd5aa716719bb4bfba1aac1f8f6ed091e72",
-  "last_build": "W660C119",
-  "active": "twL02",
+  "published": "52c0cc635e22352464f01f7414e7a3d8264900ef",
+  "last_build": "W660C120",
+  "active": "DBAB",
   "blocked": {
     "D7D1": "Wstrzymano na życzenie użytkownika. Do oceny używać stanu W660C111. Wersja eksperymentalna zachodu nie weszła do gry."
   },
@@ -3345,6 +3345,267 @@
         "Wąska witryna w osi 3, witryna z drzwiami i markizą w osiach 4 i 5. Tablica między wejściem i bramą."
       ],
       "evidence": "Atlas W660C119, views/twL02-* i historic-twL02-*"
+    },
+    {
+      "ids": [
+        "E093"
+      ],
+      "action": "research",
+      "note": "Dawny sklep. Dwie witryny z nadświetlami, trzy stopnie do środkowego wejścia, piwnica pod prawą witryną. Brak potwierdzenia obecnego szyldu.",
+      "revision": "W660C120",
+      "refs": [
+        "https://obywatelpolski.com/sklep-odziezowy/tarnow/studio-mody/",
+        "https://mzb.tarnow.pl/przetargi/1079-przetarg-ustny-niegraniczony-na-wynajem-lokali-uzytkowych-termin-przet",
+        "https://www.trasadlabobasa.pl/image/10499.jpg"
+      ]
+    },
+    {
+      "ids": [
+        "E093"
+      ],
+      "action": "baseline",
+      "note": "Pełne kadry C119.",
+      "revision": "W660C120",
+      "evidence": "Atlas W660C120, C119 views/E093-*"
+    },
+    {
+      "ids": [
+        "E093"
+      ],
+      "action": "change",
+      "note": "Od Wałowej kamienny cokół, dwie ekspozycje z ubraniami, przeszklenia i drzwi ze stopniami. Bez zmiany 29 otworów na pozostałych kondygnacjach i ścianach.",
+      "revision": "W660C120",
+      "author": "implementation"
+    },
+    {
+      "ids": [
+        "E093"
+      ],
+      "action": "test",
+      "note": "75 startów, 1431 próbek trasy, 54 pozycje przejść. Kontrola wejść i brył.",
+      "revision": "W660C120",
+      "ok": true,
+      "evidence": "check120.json"
+    },
+    {
+      "ids": [
+        "E093"
+      ],
+      "action": "render",
+      "note": "Pełna scena. Zgodne ustawienia kamer w komplecie wymaganych par.",
+      "revision": "W660C120",
+      "matched": true,
+      "evidence": "check120.json",
+      "views": [
+        "detail",
+        "front",
+        "left",
+        "pedestrian",
+        "right",
+        "street"
+      ]
+    },
+    {
+      "ids": [
+        "E093"
+      ],
+      "action": "review",
+      "note": "Zgodność układu parteru, proporcji witryn, nadświetli, stopni i otworu piwnicznego. Bez regresji od placu. Prawe skrajne drzwi przybliżone.",
+      "revision": "W660C120",
+      "reviewer": "square-review",
+      "decision": "FAIL",
+      "scores": {
+        "shape": 17,
+        "facade": 17,
+        "openings": 12,
+        "roof": 8,
+        "ground": 9,
+        "materials": 8,
+        "details": 4,
+        "surroundings": 3,
+        "technical": 5
+      },
+      "blockers": [
+        "Potwierdzić układ pięter na obu elewacjach.",
+        "Wysunąć boczne okapy z rynnami na końcach szczytu i sprawdzić komin za prawą połacią."
+      ],
+      "evidence": "Atlas W660C120, views/E093-* i historic-E093-*"
+    },
+    {
+      "ids": [
+        "twL02"
+      ],
+      "action": "research",
+      "note": "Parter na zbliżeniu. Cienka listwa za rurą, dwa stopnie, załamane witryny z nadświetlami, tablica po lewej.",
+      "revision": "W660C120",
+      "refs": [
+        "https://commons.wikimedia.org/wiki/File:Ulica_Lwowska_w_Tarnowie.jpg",
+        "https://obywatelpolski.com/sklep-z-telefonami-komorkowymi/tarnow/t-mobile/"
+      ]
+    },
+    {
+      "ids": [
+        "twL02"
+      ],
+      "action": "baseline",
+      "note": "Pełne kadry C119.",
+      "revision": "W660C120",
+      "evidence": "Atlas W660C120, C119 views/twL02-*"
+    },
+    {
+      "ids": [
+        "twL02"
+      ],
+      "action": "change",
+      "note": "Cofnięta brama z kolizją sklepienia i ościeży. Wąskie lewe drzwi i kuta tablica. Poprawiona gablota, wejście pośrodku witryn i pięć osi nad parterem.",
+      "revision": "W660C120",
+      "author": "implementation"
+    },
+    {
+      "ids": [
+        "twL02"
+      ],
+      "action": "test",
+      "note": "75 startów, 1431 próbek trasy, 54 pozycje przejść. Kontrola wejść i brył.",
+      "revision": "W660C120",
+      "ok": true,
+      "evidence": "check120.json"
+    },
+    {
+      "ids": [
+        "twL02"
+      ],
+      "action": "render",
+      "note": "Pełna scena. Zgodne ustawienia kamer w komplecie wymaganych par.",
+      "revision": "W660C120",
+      "matched": true,
+      "evidence": "check120.json",
+      "views": [
+        "detail",
+        "front",
+        "left",
+        "pedestrian",
+        "right",
+        "street"
+      ]
+    },
+    {
+      "ids": [
+        "twL02"
+      ],
+      "action": "review",
+      "note": "Zgodność układu pięciu osi, płycin, portali, szyldu i przeszkleń. Zachowane dach, bok i narożnik, 38 rekordów okien bez zmian. Szkło ciemne, końcowe osie boku, dach, reklamy i detal przybliżone.",
+      "revision": "W660C120",
+      "reviewer": "corner-review",
+      "decision": "PASS",
+      "scores": {
+        "shape": 17,
+        "facade": 18,
+        "openings": 13,
+        "roof": 8,
+        "ground": 9,
+        "materials": 8,
+        "details": 4,
+        "surroundings": 4,
+        "technical": 5
+      },
+      "blockers": [],
+      "evidence": "Atlas W660C120, views/twL02-* i historic-twL02-*"
+    },
+    {
+      "ids": [
+        "DAC2"
+      ],
+      "action": "research",
+      "note": "Od Wałowej dwie pary, trzy okna i ostatnia para. Od Goldhammera cztery pary i balkon.",
+      "revision": "W660C120",
+      "refs": [
+        "https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Goldhammera_1.jpg",
+        "https://www.osmol.pl/wp-content/uploads/2021/12/Ulica-Walowa-Tarnow.jpg"
+      ]
+    },
+    {
+      "ids": [
+        "DAC2"
+      ],
+      "action": "baseline",
+      "note": "Siedem kadrów od Goldhammera. Osobno uzupełnić widoki od Wałowej.",
+      "revision": "W660C120",
+      "evidence": "Atlas W660C120, views/DAC2-*"
+    },
+    {
+      "ids": [
+        "DAC2"
+      ],
+      "action": "finding",
+      "note": "Wstępnie 76/100. Od Goldhammera widoczne pary okien i balkon. Tablica na ścięciu wymaga zbliżenia.",
+      "revision": "W660C120",
+      "decision": "FAIL",
+      "reviewer": "square-review",
+      "evidence": "Atlas W660C120, views/DAC2-*",
+      "scores": {
+        "shape": 17,
+        "facade": 16,
+        "openings": 13,
+        "roof": 5,
+        "ground": 7,
+        "materials": 7,
+        "details": 3,
+        "surroundings": 4,
+        "technical": 4
+      },
+      "blockers": [
+        "Brak kadru skrzydła od Wałowej. Sprawdzić wykusz, lukarnę, portal i możliwe nadmiarowe okno.",
+        "Zmniejszyć kraty pod balkonem i ciężar płyty, odtworzyć podwinięte balustrady i wsporniki."
+      ]
+    },
+    {
+      "ids": [
+        "DBAB"
+      ],
+      "action": "research",
+      "note": "Nowe zdjęcie pozwala przypisać wykusz do drugiej witryny za figurą na rogu.",
+      "revision": "W660C120",
+      "refs": [
+        "https://garstkasmaku.home.blog/2026/06/09/granda-na-walowej/",
+        "https://www.travelpasja.pl/zdjecia/3/14/d-14-3-podroze-tarnow-5.jpg",
+        "https://www.it.tarnow.pl/atrakcje/szlaki-tematyczne/galicyjskim-szlakiem-po-tarnowie-2/"
+      ]
+    },
+    {
+      "ids": [
+        "DBAB"
+      ],
+      "action": "baseline",
+      "note": "Siedem ujęć obu stron i trzy dodatkowe historyczne.",
+      "revision": "W660C120",
+      "evidence": "Atlas W660C120, views/DBAB-* i historic-DBAB-*"
+    },
+    {
+      "ids": [
+        "DBAB"
+      ],
+      "action": "finding",
+      "revision": "W660C120",
+      "decision": "FAIL",
+      "reviewer": "corner-review",
+      "evidence": "Atlas W660C120, views/DBAB-* i historic-DBAB-*",
+      "scores": {
+        "shape": 15,
+        "facade": 15,
+        "openings": 10,
+        "roof": 6,
+        "ground": 6,
+        "materials": 8,
+        "details": 3,
+        "surroundings": 4,
+        "technical": 4
+      },
+      "note": "Obejrzano siedem kadrów i trzy historyczne. Zachować obłość, figurę, pasy, trzy kondygnacje i pusty środek kartusza. Brak pełnego potwierdzenia prawej części i dachu.",
+      "blockers": [
+        "Koralowy wykusz z wąską boczną szybą nad drugim otworem. Granda z jednym wysokim przeszkleniem i małym prostopadłym kasetonem.",
+        "Dwa przeszklenia od poziomu stopni na Rybnej, oprawa bramy, żłobione pola, cokół."
+      ]
     }
   ]
 }

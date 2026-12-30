@@ -1,3 +1,7 @@
+## 2026-12-30 - W660C120
+
+[Odbiór Lwowskiej 2, parter Wałowej 47 i baza dla kolejnych budynków](checkpoint120.md). 11 PASS, 298 otwartych. Patrz [procedura QA](../../qa/README.md) i [nowe zdjęcia](references120.md). Kolejny cel DBAB.
+
 ## 2026-12-30 - W660C119
 
 [Odbiór DB74 i kolejne zadania](checkpoint119.md). 10 PASS i 299 otwartych. Kościół włączony do testowanej paczki. Obowiązuje [minimalna scena i kolejka GPU](../../qa/README.md). Następny cel to parter od Lwowskiej.
