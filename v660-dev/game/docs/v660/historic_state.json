@@ -1,0 +1,355 @@
+{
+  "published": "901a1bcf2841e7e6d6fd35f0c5845c03fe494c60",
+  "last_build": "W660C108",
+  "active": "E7C8",
+  "blocked": {},
+  "events": [
+    {
+      "ids": [
+        "DBAB"
+      ],
+      "action": "research",
+      "note": "Punkty adresowe wewnątrz obrysu i materiał porównawczy.",
+      "refs": [
+        "https://www.openstreetmap.org/way/213811913",
+        "https://www.openstreetmap.org/node/2424006716",
+        "https://www.openstreetmap.org/node/2424007454",
+        "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/28/b3/bd/c7/caption.jpg?h=1200&s=1&w=1200",
+        "https://www.radiokrakow.pl/data/article/3710972/3bb4a74ede7aae1110fb7b2236943d02bez-nazwy-5.jpg",
+        "https://test.visitmalopolska.pl/pl_PL/obiekt/-/poi/pomnik-romana-brandstaettera-tarnow",
+        "https://www.it.tarnow.pl/object/granda-bar/"
+      ]
+    },
+    {
+      "ids": [
+        "D648"
+      ],
+      "action": "research",
+      "note": "Punkty adresowe wewnątrz obrysu i materiał porównawczy.",
+      "refs": [
+        "https://www.openstreetmap.org/way/213811553",
+        "https://www.openstreetmap.org/node/2424006587",
+        "https://www.openstreetmap.org/node/2377667412",
+        "https://gdziezabka.pl/sklep/ID0E214-tarnow-ul-walowa-27-lok-1/",
+        "https://feba.pl/sesil.html",
+        "https://bwa.tarnow.pl/uploads/site/filemanager/zwiedzanie/mca/Wa%C5%82owa%2025%20fot.%20Przemys%C5%82aw%20Sroka.webp"
+      ]
+    },
+    {
+      "ids": [
+        "DABB"
+      ],
+      "action": "research",
+      "refs": [
+        "https://www.openstreetmap.org/way/213811571",
+        "https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Walowa_30.jpg"
+      ],
+      "note": "Kadr z 24.09.2015. Rytm 2+1+4+1+2, cztery kartusze, brązowa stolarka, falisty szczyt, czerwona blacha. Zweryfikować stan po remoncie."
+    },
+    {
+      "ids": [
+        "DABA"
+      ],
+      "action": "research",
+      "refs": [
+        "https://www.openstreetmap.org/way/213811564",
+        "https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Walowa_32.jpg"
+      ],
+      "note": "Kadr z 24.09.2015. Rytm 2+1+1+2+2, narożnik z blendami, jasny tynk w pasy, fryz arkadkowy i szary dach."
+    },
+    {
+      "ids": [
+        "D64A"
+      ],
+      "action": "research",
+      "refs": [
+        "https://www.openstreetmap.org/way/213811968",
+        "https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Walowa_24.jpg",
+        "https://commons.wikimedia.org/wiki/File:Ulica_Wa%C5%82owa_w_Tarnowie_1.jpg"
+      ],
+      "note": "Zebrano materiały porównawcze w rejestrze."
+    },
+    {
+      "ids": [
+        "D64B"
+      ],
+      "action": "research",
+      "refs": [
+        "https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Walowa_24.jpg"
+      ],
+      "note": "Zebrano materiały porównawcze w rejestrze."
+    },
+    {
+      "ids": [
+        "D7D1"
+      ],
+      "action": "research",
+      "refs": [
+        "https://www.openstreetmap.org/way/190095626",
+        "https://upload.wikimedia.org/wikipedia/commons/6/65/Ratusz_w_Tarnowie1.jpg",
+        "https://upload.wikimedia.org/wikipedia/commons/b/b6/Tarnow_Rynek_20080708_4153.jpg",
+        "https://www.rmfclassic.pl/scratch/classic2013/static-images/c0/dd2fb77e08987f95.jpg",
+        "https://upload.wikimedia.org/wikipedia/commons/f/f1/Ratusz_w_Tarnowie_-_01.jpg",
+        "https://www.malopolska.pl/sites/default/files/2025/12/62696/10428.jpg",
+        "https://www.it.tarnow.pl/atrakcje/tarnow/zabytki-i-atrakcje/tarnow-renesansowy/",
+        "https://www.tarnow.pl/Turystyka-i-sport/Zapraszamy-do-Tarnowa/Wybrane-tarnowskie-zabytki/Obiekty-zabytkowe-w-Starym-Miescie/Ratusz"
+      ],
+      "note": "18 m do attyki, wieża 30 m, 28 blend, 14 maszkaronów. Kamienne wsporniki ganku i Pogoń na szczycie."
+    },
+    {
+      "ids": [
+        "E7C8"
+      ],
+      "action": "research",
+      "refs": [
+        "https://www.openstreetmap.org/node/4960518857",
+        "https://www.it.tarnow.pl/object/bima/",
+        "https://visitmalopolska.pl/obiekt/-/poi/tarnow-bima",
+        "https://neshomaproject.org/about",
+        "https://ricardo1.flog.pl/wpis/12304908/bima-synagogi-starej-w-tarnowie"
+      ],
+      "note": "Cztery ceglane podpory, łuki, fragmenty stiuku. Odrębny dach z 1987 r. na smukłych słupach."
+    },
+    {
+      "ids": [
+        "D719"
+      ],
+      "action": "research",
+      "refs": [
+        "https://www.openstreetmap.org/way/180605882",
+        "https://commons.wikimedia.org/wiki/File:Tarn%C3%B3w_-_Bazylika_katedralna_01.jpg"
+      ],
+      "note": "Przypory, maswerki, schodkowy szczyt, arkadki pod zegarem."
+    },
+    {
+      "ids": [
+        "E424"
+      ],
+      "action": "research",
+      "refs": [
+        "https://s.inyourpocket.com/gallery/162989.jpg",
+        "https://tarnow.pl/var/ezwebin_site/storage/images/_aliases/widen_900_filter/4/0/5/6/1936504-1-pol-PL/TPL_4612%20%281%29.jpg",
+        "https://www.openstreetmap.org/way/1013386040",
+        "https://www.inyourpocket.com/tarnow/burek-square_96044v"
+      ],
+      "note": "Burek. Stalowa kratownica, łukowy dach, drewniane blaty i ażurowe skrzynki. Pawilony z dachówką i pasiastymi markizami."
+    },
+    {
+      "ids": [
+        "E3B3"
+      ],
+      "action": "research",
+      "refs": [
+        "https://www.openstreetmap.org/way/1013386039",
+        "https://s.inyourpocket.com/gallery/162989.jpg",
+        "https://tarnow.pl/var/ezwebin_site/storage/images/_aliases/widen_900_filter/4/0/5/6/1936504-1-pol-PL/TPL_4612%20%281%29.jpg",
+        "https://s.inyourpocket.com/gallery/162987.jpg",
+        "https://www.openstreetmap.org/way/1013386040",
+        "https://www.inyourpocket.com/tarnow/burek-square_96044v"
+      ],
+      "note": "Burek. Stalowa kratownica, łukowy dach, drewniane blaty i ażurowe skrzynki. Pawilony z dachówką i pasiastymi markizami."
+    },
+    {
+      "ids": [
+        "E3B4"
+      ],
+      "action": "research",
+      "refs": [
+        "https://s.inyourpocket.com/gallery/162989.jpg",
+        "https://tarnow.pl/var/ezwebin_site/storage/images/_aliases/widen_900_filter/4/0/5/6/1936504-1-pol-PL/TPL_4612%20%281%29.jpg",
+        "https://s.inyourpocket.com/gallery/162987.jpg",
+        "https://www.openstreetmap.org/way/1013386040",
+        "https://www.inyourpocket.com/tarnow/burek-square_96044v"
+      ],
+      "note": "Burek. Stalowa kratownica, łukowy dach, drewniane blaty i ażurowe skrzynki. Pawilony z dachówką i pasiastymi markizami."
+    },
+    {
+      "ids": [
+        "E2B5"
+      ],
+      "action": "research",
+      "refs": [
+        "https://s.inyourpocket.com/gallery/162989.jpg",
+        "https://tarnow.pl/var/ezwebin_site/storage/images/_aliases/widen_900_filter/4/0/5/6/1936504-1-pol-PL/TPL_4612%20%281%29.jpg",
+        "https://www.openstreetmap.org/way/1013386040",
+        "https://www.inyourpocket.com/tarnow/burek-square_96044v"
+      ],
+      "note": "Burek. Stalowa kratownica, łukowy dach, drewniane blaty i ażurowe skrzynki. Pawilony z dachówką i pasiastymi markizami."
+    },
+    {
+      "ids": [
+        "D648",
+        "D64A",
+        "D64B",
+        "D719",
+        "D7D1",
+        "DABA",
+        "DABB",
+        "DBAB",
+        "E2B5",
+        "E3B3",
+        "E3B4",
+        "E424",
+        "E7C8"
+      ],
+      "action": "baseline",
+      "evidence": "baseline/view-0000.jsonl",
+      "note": "Pięć kadrów na obiekt oraz dziesięć kadrów otoczenia."
+    },
+    {
+      "ids": [
+        "E7C8"
+      ],
+      "action": "finding",
+      "decision": "FAIL",
+      "note": "FAIL, 8/100 (3, 0, 0, 2, 0, 1, 0, 1, 1). Również w historic-E7C8-close, corner i square widoczna jest zamknięta dwukondygnacyjna bryła z domowymi oknami i drzwiami. Obiekt w całości wymaga zastąpienia. Brakuje podestu, słupów, ruin oraz zagospodarowania placu. Przed kolejnym odbiorem sprawdzić, czy usunięto także niewidoczną kolizję starej bryły.",
+      "reviewer": "Independent visual validator",
+      "revision": "baseline",
+      "evidence": "baseline/view-0000.jsonl",
+      "blockers": [
+        "Błędna bryła"
+      ],
+      "scores": {
+        "shape": 3,
+        "facade": 0,
+        "openings": 0,
+        "roof": 2,
+        "ground": 0,
+        "materials": 1,
+        "details": 0,
+        "surroundings": 1,
+        "technical": 1
+      }
+    },
+    {
+      "ids": [
+        "D7D1"
+      ],
+      "action": "finding",
+      "decision": "FAIL",
+      "note": "FAIL, 72/100 (17, 15, 11, 7, 7, 7, 3, 3, 2). Wieża, schodkowy ryzalit i dwie tarcze czytelne. W D7D1-right i historic-D7D1-side cztery blendy są przesunięte na prawo, zostawiają szeroki pas cegły z lewej. Okulusy wypadają wewnątrz wnęk zamiast pomiędzy nimi. Cokół ma wyraźnie urwany ciemny pas przy lewym rogu. W D7D1-control widać uproszczone jasne maszkarony i ciemne bryłki na tylnej krawędzi. W D7D1-front południowa tarcza niemal dotyka osi okna i brakuje czytelnych kamiennych naczółków. Historic-D7D1-portal trafia w wejście boczne, dlatego potrzebny osobny kadr głównego portalu. Historic-D7D1-north i historic-rynek potwierdzają relację z placem, który jest bardzo pusty. Sprawdzić ganek i iglicę z bliska.",
+      "reviewer": "Independent visual validator",
+      "revision": "baseline",
+      "evidence": "baseline/view-0000.jsonl",
+      "blockers": [
+        "Błędny układ blend i okulusów"
+      ],
+      "scores": {
+        "shape": 17,
+        "facade": 15,
+        "openings": 11,
+        "roof": 7,
+        "ground": 7,
+        "materials": 7,
+        "details": 3,
+        "surroundings": 3,
+        "technical": 2
+      }
+    },
+    {
+      "ids": [
+        "D64B"
+      ],
+      "action": "finding",
+      "decision": "FAIL",
+      "note": "FAIL, 74/100 (18, 16, 11, 6, 7, 7, 3, 3, 3). Prawidłowa liczba osi oraz charakter narożnika. W D64B-front i control brak wyraźnego jasnego fryzu z arkadkami pod okapem. Nad narożnikiem ciemna grupa punktów zamiast jednego centralnego okulusa. W detalu okna są zbyt mocno wysunięte, identyczne kraty masywne, latarnia prostokątna bez wspornika z wolutą. Dwa balkony z jednakowego wzoru. Lico cegły pierwszego piętra wymaga zaakcentowania jasnymi poziomymi pasami.",
+      "reviewer": "Independent visual validator",
+      "revision": "baseline",
+      "evidence": "baseline/view-0000.jsonl",
+      "blockers": [
+        "Brak charakterystycznego fryzu"
+      ],
+      "scores": {
+        "shape": 18,
+        "facade": 16,
+        "openings": 11,
+        "roof": 6,
+        "ground": 7,
+        "materials": 7,
+        "details": 3,
+        "surroundings": 3,
+        "technical": 3
+      }
+    },
+    {
+      "ids": [
+        "DABB"
+      ],
+      "action": "finding",
+      "decision": "FAIL",
+      "note": "FAIL, 67/100 (17, 14, 10, 5, 5, 7, 3, 3, 3). Liczba okien i kolorystyka zachowują odniesienie do oryginału. W DABB-front zbyt płaski dach, niemal niewidoczne czerwone połacie, brak czytelnego falistego przejścia centralnego zwieńczenia w gzyms. DABB-detail i historic-east pokazują płytkie łuki jak naklejone listwy. Z prawej pojawiły się dodatkowe łukowe drzwi, z lewej zniknęła charakterystyczna ciemna dwuskrzydłowa brama. Przeprojektować wsporniki wykusza i otwory parteru według zdjęcia.",
+      "reviewer": "Independent visual validator",
+      "revision": "baseline",
+      "evidence": "baseline/view-0000.jsonl",
+      "blockers": [
+        "Błędny dach i parter"
+      ],
+      "scores": {
+        "shape": 17,
+        "facade": 14,
+        "openings": 10,
+        "roof": 5,
+        "ground": 5,
+        "materials": 7,
+        "details": 3,
+        "surroundings": 3,
+        "technical": 3
+      }
+    },
+    {
+      "ids": [
+        "D648",
+        "DBAB"
+      ],
+      "action": "finding",
+      "decision": "FAIL",
+      "note": "FAIL za generyczne elewacje pierwszego planu. W historic-walowa widać po prawej te same podziały okien co w pozostałej części miasta. D648-control pokazuje cztery kondygnacje bez indywidualnych detali ani parterów handlowych. DBAB ma cztery kondygnacje zamiast trzech oraz prosty narożnik bez charakterystycznych pasów i rzeźby. DBAB-left jest częściowo zasłonięty witryną. Brak wystarczających zdjęć od Wałowej do liczbowej oceny zgodności.",
+      "reviewer": "Independent visual validator",
+      "revision": "baseline",
+      "evidence": "baseline/view-0000.jsonl",
+      "blockers": [
+        "Generyczna elewacja"
+      ]
+    },
+    {
+      "ids": [
+        "D64A",
+        "DABA"
+      ],
+      "action": "finding",
+      "decision": "PENDING_REFERENCE",
+      "note": "PENDING_REFERENCE. Na D64A-front poprawny rytm naczółków, lecz ogromna markiza i puste witryny odbiegają od zdjęcia miejskiego. Na DABA-front brakuje różnic faktury i drobnych detali w jasnych boniach. Potrzebne aktualne zdjęcia obu parterów i ścian bocznych. Historic-east wskazuje też potrzebę przebudowy przeciwległej pierzei.",
+      "reviewer": "Independent visual validator",
+      "revision": "baseline",
+      "evidence": "baseline/view-0000.jsonl",
+      "blockers": []
+    },
+    {
+      "ids": [
+        "E2B5",
+        "E3B3",
+        "E3B4",
+        "E424"
+      ],
+      "action": "finding",
+      "decision": "PENDING_REFERENCE",
+      "note": "PENDING_REFERENCE dla pojedynczych pawilonów. Wnętrze hali w historic-burek rozpoznawalne dzięki kratownicy, parom numerów i skrzynkom. Brakuje sprzedawców i klientów we wszystkich badanych kadrach, a szeregi pustych blatów, kopie szyldów, rolety i identyczne towary w witrynach potęgują efekt powtarzalności. E3B3-detail jest częściowo zasłonięty słupem. Zróżnicować wysokości i kierunki skrzynek, dodać piętrzenie, kosze i wyższe kompozycje kwiatowe. Osobno sfotografować dojście od Bema.",
+      "reviewer": "Independent visual validator",
+      "revision": "baseline",
+      "evidence": "baseline/view-0000.jsonl",
+      "blockers": []
+    },
+    {
+      "ids": [
+        "D719"
+      ],
+      "action": "finding",
+      "decision": "PENDING_REFERENCE",
+      "note": "pięć ujęć kontrolnych w tej serii pokazuje kościół głównie z jednej strony. Portal, skarpy i okna ostrołukowe są widoczne. Dla odbioru wymagane dalsze rzuty i niezależne porównanie.",
+      "reviewer": "Independent visual validator",
+      "revision": "baseline",
+      "evidence": "baseline/view-0000.jsonl",
+      "blockers": []
+    }
+  ]
+}
