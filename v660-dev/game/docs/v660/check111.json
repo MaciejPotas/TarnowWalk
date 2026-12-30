@@ -1,0 +1,63 @@
+{
+  "revision": "W660C111",
+  "commit": "605db58beb63bdfb33eae716f2a4a5a814487720",
+  "package": "9679fd54dfcc46cc5dad72cc9502b79b1423e39a2483eac36d6ebdfd778ea00b",
+  "pck": "5967220fcbda42e556affcc923e440f2335b31e74c864b591dbd4654b6f4efd4",
+  "headless": [
+    "TW_HALL_RETURN (248.515, 6.47157, -74.968) (254.765, 6.47157, -77.508)",
+    "TW_HALL_EAST [[1.815,4.335,6.855,9.375,11.895,14.415],[3.075,8.115,13.155],[[0.0,1.165],[2.465,3.685],[4.985,6.205],[7.505,8.725],[10.025,11.245],[12.545,13.765],[15.065,16.06]],6,8]",
+    "TW_HALL_OPENINGS [[3.69,7.064,12.688],6.98,9.79,\"(254.765, 6.47157, -77.508)\",\"(248.6834, 6.47157, -92.37197)\"]",
+    "TW_MARKET grounding failures 0",
+    "TW_START END 72 failures []"
+  ],
+  "before_fix": [
+    {
+      "pid": 13336,
+      "seconds": 2.1275190999995175,
+      "foreground_samples": 67,
+      "same_foreground": true,
+      "changes": 2,
+      "game_focused": true,
+      "exit": 1,
+      "hidden_parent": true,
+      "embedded": false,
+      "windows": []
+    },
+    {
+      "pid": 6828,
+      "seconds": 2.6129621999998562,
+      "foreground_samples": 83,
+      "same_foreground": true,
+      "changes": 2,
+      "game_focused": true,
+      "exit": 1,
+      "focus_failure": {
+        "ms": 2549,
+        "window": 8522168,
+        "parent": 3343930
+      },
+      "hidden_parent": true,
+      "embedded": false,
+      "windows": []
+    }
+  ],
+  "background": {
+    "result": "PENDING_VISUAL",
+    "error": "CreateDesktopW WinError 5",
+    "launched": false
+  },
+  "required": [
+    "historic-D7D1-attic",
+    "historic-D7D1-entry",
+    "historic-D7D1-main",
+    "historic-D7D1-portal",
+    "historic-D7D1-north",
+    "historic-D7D1-side",
+    "views/D7D1-detail",
+    "views/D7D1-front",
+    "views/D7D1-left",
+    "views/D7D1-pedestrian",
+    "views/D7D1-right",
+    "views/D7D1-street"
+  ]
+}

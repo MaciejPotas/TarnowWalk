@@ -43,6 +43,10 @@ def media(before,after,registry):
 
 def render(data,path,before=None,after=None):
     value = dict(data,media=media(before,after,data['registry']))
+    if after and (after/'evidence.json').is_file():
+        value['evidence']=json.loads((after/'evidence.json').read_bytes())
+        value['rejected']={frame.stem:base64.b64encode(frame.read_bytes()).decode('ascii')
+                           for frame in sorted((after/'rejected').glob('*.jpg'))}
     if after and (after/'Startup').is_dir():
         value['startup']={p.stem:base64.b64encode(p.read_bytes()).decode('ascii') for p in (after/'Startup').glob('*.jpg')}
     if after and (after/'summary.json').is_file():
@@ -82,7 +86,7 @@ small,.muted{color:#536e7c;font-size:13px}summary{cursor:pointer}details{margin-
 @media(max-width:900px){.grid{grid-template-columns:1fr}.panel{padding:10px}main{padding:12px}}
 </style>
 <header><div class="row wide"><div><small>TARNÓW WALK 3D &nbsp; / &nbsp; CENTRUM I BUREK</small><h1>Atlas rekonstrukcji</h1></div><div id="version"></div></div></header>
-<main><div id="stats"></div>
+<main><article hidden class="panel" style="border-left:6px solid #c47b36;margin-bottom:12px" id="evidence"></article><div id="stats"></div>
 <details id="launch" hidden class="panel" style="margin:14px 0"><summary style="cursor:pointer;font-weight:bold">Ładowanie, menu i wyniki testów</summary><div id="timing"></div><div id="launchButtons" class="row"></div><img id="launchFrame" style="display:block;width:100%;margin-top:12px" alt="Zrzut gry z testu uruchomienia"></details><div id="filters" class="row">
 <input id="search" placeholder="Ulica lub ID" aria-label="Ulica lub ID">
 <select id="sector" aria-label="Sektor"><option value="">Wszystkie sektory</option></select>
@@ -111,6 +115,31 @@ const esc=escapeText,codes={PASS:'Odebrano',FAIL:'Do poprawy',PENDING_REFERENCE:
 const palette=['#279563','#efbe49','#d04b4d','#4686c4','#a6b5bc']
 const mark=x=>x.kind==='candidate'?2:x.status==='PASS'?0:x.status==='FAIL'?(x.open.includes('Błędna bryła')||x.id==='DBAB')?2:1:x.status==='ARCHIVE'||x.status==='PENDING_REFERENCE'?4:3
 const pc=(passed.length*100/active.length).toLocaleString('pl',{maximumFractionDigits:2})
+if(data.evidence){
+ const banner=$('evidence')
+ banner.hidden=false
+ const label=document.createElement('b')
+ label.textContent=data.evidence.label
+ banner.append(label)
+ const note=document.createElement('p')
+ note.textContent=data.evidence.note
+ banner.append(note)
+ if(Object.keys(data.rejected).length){
+  const fold=document.createElement('details'),caption=document.createElement('summary')
+  caption.textContent=data.evidence.rejected
+  caption.style.cursor='pointer'
+  fold.append(caption)
+  for(const [name,bytes] of Object.entries(data.rejected)){
+   const img=document.createElement('img')
+   img.src='data:image/jpeg;base64,'+bytes
+   img.alt=name
+   img.loading='lazy'
+   img.style.cssText='max-width:100%;display:block;margin:10px auto'
+   fold.append(img)
+  }
+  banner.append(fold)
+ }
+}
 $('version').innerHTML=esc(data.version)+'<br><small>main &nbsp; '+esc(data.commit.slice(0,12))+'</small>'
 $('stats').innerHTML=[[active.length,'Modele w zakresie'],[passed.length+' • '+pc+'%','Odebrane'],[active.filter(x=>x.status==='FAIL').length,'Do poprawy'],[active.filter(x=>x.status==='PENDING_REFERENCE').length,'Brak referencji'],[active.filter(x=>x.status==='PENDING_VISUAL').length,'Kolejka renderów'],[active.filter(x=>!V.targets[x.id]).length,'Bez kadrów w raporcie'],[rated.length?(rated.reduce((a,x)=>a+x.score,0)/rated.length).toFixed(1):'brak','Średnia • '+rated.length+' ocen']].map(([n,k])=>'<div><b>'+n+'</b>'+k+'</div>').join('')
 for(const [id,options] of [['sector',M.areas],['status',codes]]) for(const [k,v] of Object.entries(options)) $(id).add(new Option((id==='sector'?k+' · ':'')+v,k))
@@ -165,6 +194,7 @@ function details(){
  for(const name of frames)$('frame').add(new Option(name.replace('views/','').replace('historic-',''),name))
  function frame(){
   const k=$('frame').value,[a,b]=V.images[k]
+  if(data.evidence)$('frame').title=data.evidence.label
   $('pair').innerHTML=(a?'<img alt="Przed" src="data:image/jpeg;base64,'+a+'"><span style="left:5px">Przed</span>':'')+(b?'<img alt="Po" id="after" src="data:image/jpeg;base64,'+b+'"><span style="right:5px">Po</span>':'')
   $('slide').innerHTML=''
   if(a&&b){

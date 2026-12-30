@@ -1,8 +1,10 @@
 {
-  "published": "bb1c7549def5294c075f5ebfb3d73221e6779420",
-  "last_build": "W660C110",
+  "published": "605db58beb63bdfb33eae716f2a4a5a814487720",
+  "last_build": "W660C111",
   "active": "D7D1",
-  "blocked": {},
+  "blocked": {
+    "D7D1": "PENDING_VISUAL. Potrzebny wydzielony pulpit GPU. Na tym stanowisku CreateDesktopW zwraca WinError 5."
+  },
   "events": [
     {
       "ids": [
@@ -654,6 +656,70 @@
       "blockers": [
         "Elewacja południowa"
       ]
+    },
+    {
+      "action": "research",
+      "ids": [
+        "D7D1"
+      ],
+      "note": "Rozróżnienie czteroosiowej attyki zachodniej i sześcioosiowej wschodniej.",
+      "refs": [
+        "https://commons.wikimedia.org/wiki/File:Ratusz_w_Tarnowie_-_3.jpg",
+        "https://commons.wikimedia.org/wiki/File:Town_Hall_in_Tarn%C3%B3w_(002).jpg"
+      ]
+    },
+    {
+      "action": "baseline",
+      "ids": [
+        "D7D1"
+      ],
+      "note": "Nowe porównanie z widokiem od wschodu. Wcześniejsza referencja dotyczyła zachodu.",
+      "evidence": "Atlas C110, historic-D7D1-side"
+    },
+    {
+      "action": "finding",
+      "ids": [
+        "D7D1"
+      ],
+      "note": "Błędna liczba blend, okulusów i okien. Wymaga przebudowy wschodu oraz kontroli zachodu, wieży i ganku.",
+      "revision": "W660C111.1",
+      "decision": "FAIL",
+      "reviewer": "B",
+      "evidence": "review111.md, east111",
+      "scores": {
+        "shape": 17,
+        "facade": 14,
+        "openings": 10,
+        "roof": 7,
+        "ground": 8,
+        "materials": 7,
+        "details": 3,
+        "surroundings": 3,
+        "technical": 3
+      },
+      "blockers": [
+        "Błędna liczba blend, okulusów i okien. Wymaga przebudowy wschodu oraz kontroli zachodu, wieży i ganku."
+      ]
+    },
+    {
+      "action": "change",
+      "ids": [
+        "D7D1"
+      ],
+      "note": "Sześć blend, trzy okulusy, trzy górne okna, drzwi z łukiem i małym oknem, krata, rynna i cokół. Poprawione ukośne deski na południu.",
+      "revision": "W660C111",
+      "author": "A",
+      "strategy": "Ponowna kalibracja ze zdjęcia wschodniej ściany, według osi zewnętrznych i narożników."
+    },
+    {
+      "action": "test",
+      "ids": [
+        "D7D1"
+      ],
+      "note": "Próba bez okna z rozpakowanej gry. 72 kombinacje i test rozmieszczenia detali wschodu. Sprawdzenie obrazu w kolejce.",
+      "revision": "W660C111",
+      "evidence": "check111.json",
+      "ok": true
     }
   ]
 }
