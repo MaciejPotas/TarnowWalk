@@ -2305,6 +2305,100 @@
         "technical": 4
       },
       "evidence": "review113.json"
+    },
+    {
+      "ids": [
+        "DAC4",
+        "DAC3"
+      ],
+      "action": "research",
+      "refs": [
+        "https://commons.wikimedia.org/wiki/File:Uk%C5%82ad_urbanistyczny_miasta_Tarnowa_-_ul._Wa%C5%82owa_-_10..JPG",
+        "https://commons.wikimedia.org/wiki/File:Uk%C5%82ad_urbanistyczny_miasta_Tarnowa_-_ul._Wa%C5%82owa_-_11..JPG"
+      ],
+      "note": "Dwa ukośne widoki z okolicy Rybnej. Ostatnie okno nr 33 widać częściowo. Profil attyki jest przybliżony."
+    },
+    {
+      "ids": [
+        "DAC4",
+        "DAC3",
+        "DC5F",
+        "DB72",
+        "DABB",
+        "DABA"
+      ],
+      "action": "baseline",
+      "note": "Zachowano ostatnie porównania W660C113 oraz ocenę 35 i 37 z W660C112.",
+      "evidence": "checkpoint113.md, review113.json, review-final112.md"
+    },
+    {
+      "ids": [
+        "DAC4"
+      ],
+      "revision": "W660C114",
+      "author": "A",
+      "action": "change",
+      "note": "33. Cztery niskie otwory, podwójna attyka z obróbką i żółty szyld na prawo od napisu."
+    },
+    {
+      "ids": [
+        "DAC3"
+      ],
+      "revision": "W660C114",
+      "author": "A",
+      "action": "change",
+      "note": "31. Płaskie nadświetle, trójkątny naczółek nad drzwiami balkonowymi, gzyms u góry i latarnia. Dodano kamerę DAC3-corner."
+    },
+    {
+      "ids": [
+        "DC5F"
+      ],
+      "revision": "W660C114",
+      "author": "A",
+      "action": "change",
+      "note": "35. Ciemny okulus, kula i ciągłe opaski. Połać do sprawdzenia."
+    },
+    {
+      "ids": [
+        "DB72"
+      ],
+      "revision": "W660C114",
+      "author": "A",
+      "action": "change",
+      "note": "37. Płyciny fryzu, cofnięte wejście w czwartej osi i trzy różne wystawy."
+    },
+    {
+      "ids": [
+        "DABB"
+      ],
+      "revision": "W660C114",
+      "author": "A",
+      "action": "change",
+      "note": "30. Zmiana ekspozycji w podcieniu, pogłębione bonie i cztery kartusze."
+    },
+    {
+      "ids": [
+        "DABA"
+      ],
+      "revision": "W660C114",
+      "author": "A",
+      "action": "change",
+      "note": "32. Narożne pasy, profilowane płyciny i cokół z podziałem na bloczki."
+    },
+    {
+      "ids": [
+        "DAC4",
+        "DAC3",
+        "DC5F",
+        "DB72",
+        "DABB",
+        "DABA"
+      ],
+      "revision": "W660C114",
+      "action": "test",
+      "ok": true,
+      "evidence": "checkpoint114.md, qa/probe_walowa.gd",
+      "note": "Godot 4.8 headless, test konstrukcji detali i rejestracji 11 progów na sześciu frontach. Bez badania przejść, renderu i eksportu Windows."
     }
   ]
 }

@@ -98,6 +98,17 @@ func retail(x,w,z,entry,kind):
   if kind in [31,33,35,37]:
    preload("res://v660/walowa_south.gd").display(self,x,bottom,w,z,kind)
    return
+  if kind==30:
+   # The second window under the projecting bay, beside the door.
+   for i in 2:
+    var y=bottom+.657+i*.808
+    box(x,y,z+.305,w-.198,.062,.183,walnut)
+    for j in [-1,1]:
+     var c=pos(x+j*.341,y+.297,z+.317)
+     merchandise.tube(c,c+basis.z*.043,.267,Color("f7ead0"),1,24)
+     merchandise.ring(c+basis.z*.054,basis.z,.204,.016,Color("315679"),1,24)
+     merchandise.tube(c+basis.z*.047,c+basis.z*.058,.085,Color("315679"),1,16)
+   return
   if kind==6 or kind==3:
    # Counter display with shallow oak cases, stacked boxes and tins.
    box(x,bottom+.61,z+.283,w-.203,.394,.156,walnut)
@@ -167,6 +178,16 @@ func build(parent):
  number32()
  preload("res://v660/walowa_south.gd").new().build(self)
  advertising_column()
+func relief30(x,y,z):
+ var base=.966 if z>1. else .193
+ box(x,y-.07,(base+z)*.5,.926,.919,z-base+.012,ash)
+ cartouche(x,y,z,1.28)
+ arc(x,y-.035,z+.051,.354,.323,.064,.109,cream,0.,TAU,21)
+ for side in [-1,1]:
+  arc(x+side*.405,y+.099,z+.071,.091,.131,.042,.076,white,0.,TAU,12)
+  box(x+side*.18,y-.334,z+.103,.353,.054,.089,white,side*.655)
+ box(x,y-.519,z+.085,.108,.108,.107,white,.785)
+
 func number30():
  var mint=d.material("a4c7be",.85)
  datum=3.213
@@ -186,7 +207,7 @@ func number30():
     box(4.642,y,.983,7.27,.147,.289,cream)
    for x in [2.841,6.443]:
     # Deep undercroft. Only two arched openings below the bay.
-    retail(x,1.534,.217,x<4.,6)
+    retail(x,1.534,.217,x<4.,30)
     if x<4.:register_door("DABB",x,3.155)
     arc(x,2.407,.779,1.769,1.248,.174,.688,cream,0.,PI,31)
     arc(x,2.407,1.135,1.734,1.173,.067,.088,white,0.,PI,31)
@@ -194,7 +215,7 @@ func number30():
      var dx=(j-13.5)*3.602/28.
      var spring=2.407+1.248*sqrt(maxf(0.,1.-dx*dx/3.129))
      box(x+dx,(spring+3.853)*.5,.75,.131,3.853-spring,.641,cream)
-    cartouche(x,7.231,1.084,1.24)
+    relief30(x,7.231,1.084)
     for side in [-1,1]:
      box(x+.851*side,7.564,1.024,1.824,.111,.103,white,-.296*side)
      for floor_i in 2:window(x+side*.711,5.384+3.983*floor_i,1.025,1.115,2.161,walnut,floor_i==1 and side==1)
@@ -212,11 +233,15 @@ func number30():
    for i in bays:
     var x=mid+(i-(bays-1)*.5)*1.489
     for level in 2:window(x,5.384+3.983*level,.247,1.177,2.18,walnut,(i+k+level)%4==0)
-   cartouche(mid,7.161,.374,1.29)
+   if k==2:cartouche(mid,7.161,.374,1.29)
+   else:relief30(mid,7.161,.374)
    if k!=2:
     for side in [-1,1]:
-     box(mid+side*(mid-.215),7.938,.284,.422,8.162,.237,white)
-     for i in 16:box(mid+side*(mid-.215),4.09+.482*i,.408,.419,.022,.021,ash)
+     var edge=mid+side*(mid-.215)
+     box(edge,7.938,.241,.422,8.162,.151,ash)
+     for i in 16:
+      box(edge,4.157+.482*i,.348,.425,.456,.254,white)
+      box(edge,4.361+.482*i,.476,.398,.028,.052,cream)
      box(mid+side*1.126,6.874,.286,.413,.088,.106,cream)
      box(mid+side*.526,7.391,.303,1.197,.082,.141,white,-.388*side)
    if k==0:
@@ -352,6 +377,19 @@ func frieze32():
   box(x-step*.5,11.014,.444,.168,.132,.206,cream)
   box(x-step*.5,10.965,.475,.137,.076,.228,white)
 
+func plinth32(k):
+ # Short and long masonry courses with recessed mortar joints.
+ for course in 3:
+  var count=ceili(width/.393)+course%2
+  var step=width/count
+  for i in count:
+   var u=(i+.5)*step
+   if k==0 and absf(u-5.973)<.865+step*.5:continue
+   if k==2 and absf(u-width*.5)<1.719+step*.5:continue
+   var depth=.393+.006*((3*i+course)%5)
+   var shade=Color.WHITE.darkened(.038*((i+3*course)%4))
+   d.box(pos(u,.035+course*.221,(depth+.20)*.5),Vector3(step-.016,.206,depth-.20),stone,yaw,shade)
+
 func number32():
  datum=2.633
  var pts=[Vector2(331.55,-233.41),Vector2(342.39,-229.09),Vector2(342.23,-228.67),Vector2(348.07,-226.3),Vector2(348.75,-227.04),Vector2(349.95,-234.77),Vector2(349.67,-234.82),Vector2(352.63,-253.07)]
@@ -373,7 +411,12 @@ func number32():
   if k in [0,2,3,4]:
    for i in 8:
     band(8.344+.397*i,.248,.041,cream,.074)
-   for i in 4:band(.053+i*.132,.273,.118,stone,.139)
+   plinth32(k)
+   if k in [2,3,4]:
+    for j in 4:
+     var length=width if k==3 else (1.121 if k==2 else .575)
+     var u=width-length*.5 if k==2 else length*.5
+     box(u,8.52+j*.786,.276,length,.315,.161,cream)
   if width<1.6:
    band(5.762,.225,2.38,sage,.047)
    continue
@@ -389,12 +432,23 @@ func number32():
    for side in [-1,1]:
     box(x+side*.466,4.041,.307,.163,.388,.166,cream)
     box(x+side*.466,3.911,.374,.207,.085,.136,white)
+   if k in [0,2,4]:
+    box(x,4.041,.286,.813,.382,.15,cream)
+    box(x,4.041,.352,.692,.263,.074,pale)
+    box(x,3.842,.364,.641,.057,.127,white)
+    for s in [-1,1]:
+     box(x+s*.36,3.915,.373,.179,.048,.083,white,s*.871)
    if k>2:
     if j==2 and k==6:retail(x,1.431,.115,true,j)
     else:window(x,1.982,.216,1.115,2.097,walnut,false)
   for side in [-1,1]:
    var x=mid+side*(mid-.372)
-   for j in 6:box(x,.858+j*.443,.261,.662,.429,.186,cream)
+   for j in 6:
+    var corner=k==2 or (k==4 and side==-1)
+    var span=.708 if corner and j%2==0 else .662
+    var depth=.293 if corner else .186
+    box(x,.858+j*.443,.261,span,.419,depth,cream)
+    if corner:box(x,.858+j*.443,.415,span-.075,.352,.045,white)
    if k in [2,4]:
     box(x,6.057,.278,.453,3.71,.123,sage)
     for s in [-1,1]:box(x+.164*s,6.017,.347,.063,3.04,.073,white)
