@@ -121,6 +121,26 @@ class SpotTest(unittest.TestCase):
                 start+='TW_19_APPROACH '+json.dumps([[x,.001,[3.54]*3] for x in side])+'\n'
                 for token in ('13.305','2.088','1.436','9.491','3.41','3.546','10.197','3.54','11.7729','TW_19_APPROACH'):
                     with self.assertRaises(ValueError):w.check(start[mark:].replace(token,'0',1))
+            if area=='inn':
+                import zydowska16 as z
+                bays=[[i,x,8.688,10.758,1.239,False] for i,x in enumerate(z.AXES)]
+                doors=[]
+                checks=[]
+                for i,x in enumerate(z.GATES):
+                    top=[6.537,7.739][i]
+                    y=3.78
+                    px,pz=355.66+.994397*x,-150.33-.105709*x
+                    doors.append([px,pz,y])
+                    bays.append([i,x,y,top,[1.282,2.586][i],True])
+                    checks.extend([[x,off,.0001] for off in [-.394,0.,.394]])
+                    paths=[[y,"road",.0001,"town/Lot_E090"]]*3
+                    start+='TW660 access path '+json.dumps(["E090",px,pz,(y+top)/2,top-y,.106,.994,paths])+'\n'
+                    start+='TW660 door paving '+json.dumps(["E090",7,i,["road"],[[0,1,0,[]]]*5])+'\n'
+                start+='TW_16 '+json.dumps([bays,doors])+'\n'
+                start+='TW_16_LANES '+json.dumps([[[3.731]*52]*2,checks])+'\n'
+                start+='TW_ARCH_SLOPES {"E090":36}\n'
+                for token in ('1.863','1.731','0.394','TW_16_LANES','3.731','TW660 door paving','"E090":36','1.239','town/Lot_E090'):
+                    with self.assertRaises(ValueError,msg=token):z.check(start.replace(token,'0',1),True)
             if 'DD16' in lots:
                 import florence as f
                 start+='TW_ARCH_SLOPES {"DD16":67,"E091":6}\n'
