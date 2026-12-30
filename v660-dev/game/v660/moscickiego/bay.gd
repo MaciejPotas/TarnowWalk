@@ -116,7 +116,14 @@ static func build(d,legacy):
  # the asphalt on the three sides retained around the parking bay.
  # Close the ends against its exact vertices. Leave the two
  # level connections A–C and H–I to the next roads open.
- for edge in [[C,u[0],.05,.04652],[u[3],B,.05324,.05],[B,H,.05,.05],[I,A,.05,.05]]:
+ # Continue both vertical faces below no. 4. The imported kerb
+ # is only a top strip, so its lower course needs a side wall too.
+ var j=Vector3(-190.11859,-5.628463,60.75153)
+ var k0=Vector3(-184.3763,-5.513875,63.08395)
+ var l=Vector3(-187.30855,-5.520501,63.91195)
+ var lower_d=Vector3(-204.0745,-5.852791,55.97071)
+ for edge in [[C,u[0],.05,.04652],[u[3],B,.05324,.05],[B,H,.05,.05],[I,A,.05,.05],
+    [j,C,.05,.05],[k0,j,.05,.05],[l,lower_d,.053,.053]]:
   var p=edge[0]
   var q=edge[1]
   var h=p+Vector3.UP*edge[2]

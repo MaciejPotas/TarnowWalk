@@ -540,9 +540,9 @@
   ],
   "BAY25": [
     "LOCAL_ACCEPTED",
-    "MOS-029",
-    "Dwa prześwity od C i D w kierunku nr 4 poza granicą pasa. Brakuje ścian i wyposażenia w tej próbie.",
-    "Kontrola styku z E4BF, E0D4 i D760. Zweryfikować dojścia i krawężnik przy wlocie.",
+    "MOS-030",
+    "Sprawdzić dalszą parę krawędzi w stronę centrum i chodnik w otoczeniu fasad.",
+    "Zbadać przy E4BF, E0D4 i D760. Próba w mieście po grupie zmian.",
     [
       [
         "mos-25b",
@@ -558,6 +558,11 @@
         "mos-25f",
         85,
         "19/18/16/16/16. Skorygowana linia i cztery domknięcia. Kontrola 10 ujęć, 128 promieni, 362 przesunięć kapsuły i 644 podpór."
+      ],
+      [
+        "mos-25h",
+        87,
+        "19/18/17/16/17. Oba prześwity usunięte. Porównanie 11 ujęć oraz 7 domknięć z siatką, odchylenia do 0,07 mm."
       ]
     ]
   ]

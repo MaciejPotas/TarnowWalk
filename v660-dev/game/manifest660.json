@@ -35,7 +35,7 @@
     "licenses/Walowa.txt": "403e2909bca3e755c6a5e6630063dd06deb0dbb91800e8d78de5481b9c232a92"
   },
   "files_revision": "W660C129",
-  "revision": "MOS-029",
+  "revision": "MOS-030",
   "source": {
     "citylife/atmosphere.gd": "c352041034a5b16c8392121107129536de9c6143bd4d37f54d53c07c2261659d",
     "citylife/coach.gdshader": "33bf91aa6eebc50d7b23fe6368daed842e2f8307645ceea2602b94151636df1e",
@@ -201,7 +201,7 @@
     "v660/models.gd": "08d06613eaa3ac8deed341dd03dab728993226422c3408d951c146d2cdf419ce",
     "v660/moscickiego.gd": "73022bd77132f17a5c4fe91e35c5e1d6cb7c06d906346ca5c8ddfa485648f0d5",
     "v660/moscickiego/annex.gd": "34088114bdccae0daf0c9dcd5a5a9c49141f9ae8ea7de36b1d580aecaeb6c74e",
-    "v660/moscickiego/bay.gd": "2781c261662f1dd49629f8c339b59ef69cf905cbe0f19a9715dc2cc28d7bcc13",
+    "v660/moscickiego/bay.gd": "1f69355f70a3ab7a5766f63412058de0f59457d840f97d7bc857fcb05dc6031a",
     "v660/moscickiego/fronts.gd": "4550a24028ee57d9772155dcee7ab72b66f7ce5cdb022f28d2d41c3dc95c5dc6",
     "v660/moscickiego/groves.json": "8108e6de305513cd59d18b91ec8f56fd29f4bcc56b1d734d3a96ccf8250b99b5",
     "v660/moscickiego/house15.gd": "844a678039e644642a98a796bfdb96b29ac80ce75ba9e247d7221e27f4325de7",

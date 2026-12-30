@@ -13,6 +13,7 @@ const MOS_VIEWS=[
  ["bay-foot",-217.,-4.52,51.60,-226.6,-5.85,46.15,68],
  ["bay-edge",-224.24,-5.64,48.91,-225.67,-6.25,47.23,54],
  ["bay-plan",-226.,26.,44.,-226.,-6.,43.9,68],
+ ["bay-corner",-202.71,-5.53,54.86,-191.53,-5.58,60.83,55],
  ["bay-east",-207.9,-5.51,53.01,-204.59,-5.87,55.22,55],
  ["bay-west",-253.12,-6.76,33.66,-257.,-7.15,34.37,58],
  ["bay-north",-221.2,-5.73,44.22,-216.84,-6.09,43.13,52],
@@ -191,7 +192,7 @@ const MOS_VIEWS=[
  ["DF14-plan", -880, 41, 98, -880, -14, 81, 56]
 ]
 const SCOPES={
- "bay25":[["survey25"],[-226,45],["bay-front","bay-left","bay-right","bay-foot","bay-edge","bay-plan","bay-exit","bay-east","bay-west","bay-north"]],
+ "bay25":[["survey25"],[-226,45],["bay-front","bay-left","bay-right","bay-foot","bay-edge","bay-plan","bay-exit","bay-east","bay-corner","bay-west","bay-north"]],
  "mos2a":[["E013"],[-366,9],["2a-front","2a-left","2a-right","2a-walk","2a-detail","2a-street","2a-roof","2a-attic","2a-base","2a-pitch"]],
  "mosstar":[["E013","E012","DB29","DF80","D7F4","E011"],[-366,9],["2a-front","2a-left","2a-walk","2a-street","2a-corner","2a-pitch","2a-stacks","2a-court","2a-north","2a-slope","13-flue","13-corner","13-street"]],
  "mos16":[["DF80"],[-363,41],["16-front","16-left","16-right","16-walk","16-detail","16-door","16-side","16-street","16-roof","16-ridge","16-return","16-loggia"]],
@@ -1599,7 +1600,10 @@ func bay_sources():
  for edge in [[-204.8659,-5.9155,54.4767,-204.0745,-5.89931,55.9707],
     [-257.5345,-7.22790,35.5777,-257.2248,-7.2178,34.8711],
     [-257.2248,-7.2178,34.8711,-256.1027,-7.1929,31.8743],
-    [-254.9565,-7.1674,28.8865,-207.1474,-5.9523,46.7885]]:
+    [-254.9565,-7.1674,28.8865,-207.1474,-5.9523,46.7885],
+    [-190.11859,-5.628463,60.75153,-204.8659,-5.915464,54.47672],
+    [-184.3763,-5.513875,63.08395,-190.11859,-5.628463,60.75153],
+    [-187.30855,-5.520501,63.91195,-204.0745,-5.852791,55.97071]]:
   var a=Vector3(edge[0],edge[1],edge[2])
   var b=Vector3(edge[3],edge[4],edge[5])
   var normal=a.direction_to(b).cross(Vector3.UP)

@@ -48,7 +48,7 @@ def check_log(log,area,preview):
         raise ValueError('engine error or full game launched')
     if area=='bay25':
         hits=re.findall(r'^TW_MOS bay supports 644 (\[.*\]) (-?[0-9.]+) ([0-9.]+)$',log,re.M)
-        if len(hits)!=1 or log.count('TW_MOS bay 63 ')!=1 or log.count('TW_MOS bay edges 128 362')!=1:
+        if len(hits)!=1 or log.count('TW_MOS bay 81 ')!=1 or log.count('TW_MOS bay edges 224 362')!=1:
             raise ValueError('incomplete Sowinskiego parking survey')
         levels,tilt,step=hits[0]
         heights=json.loads(levels)
