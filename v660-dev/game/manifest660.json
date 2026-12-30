@@ -35,7 +35,7 @@
     "licenses/Walowa.txt": "403e2909bca3e755c6a5e6630063dd06deb0dbb91800e8d78de5481b9c232a92"
   },
   "files_revision": "W660C140",
-  "revision": "W660C140",
+  "revision": "W660C141",
   "source": {
     "k63/arch.gd": "e2b160e6071025f7a2d4372d7c4a0e180c832862d0951aa299b88aebfd62c059",
     "k63/backdrop.gd": "cb72f5c1cb45cad7cdc16d73e5ff59c6acf88e417a62bbe20fabd255e1a6f1ec",
@@ -119,7 +119,7 @@
     "v660/diag_bench.gd": "431b57ccc3c955482e7e56f228cf447e280bfd4ec5abc586f53ca712850fc4ee",
     "v660/diag_store.gd": "fe43163c24cfa2413084ef5ce98da59fb20f41d7ff3932ae48b9a332542e7097",
     "v660/diag_test.gd": "fd781a4f4930e9dd4ace83f9235a28b1026bcac9718e8c6f3bf7cd8a739ea4cd",
-    "v660/district.gd": "fbc4f233919168d4f94362ccb68846c710f503120ddd1ce2f8f85ecd3d77bc5d",
+    "v660/district.gd": "77697b4f76b7dd6ada6af8e41382ad21275e1be44917b0ba4235ca5f4354223e",
     "v660/door_audit.gd": "c84414270edbfeb816b104e40d7a6e23a3971a44fe40c0984d1d10bdf0fb203c",
     "v660/dress_window.gdshader": "9c073268dee2afb50707c7dfad78283c000222db0338427cc7984a6e492909f3",
     "v660/drive_checks.gd": "905503850fe34591ec2edf8dc61543cf8876ccecf7787e8da90c9b15f58a81b4",
@@ -284,7 +284,7 @@
     "v660/urszulanki.gd": "431f90f387c4018a6d02c0d5661df3ccd0f5289615f2a333bb828fa2df9c00aa",
     "v660/urszulanska.gd": "6a8a2c4b51dd5d574982ad454e81eb3ba2875dc655d3f32917927362a2bfca51",
     "v660/verify.gd": "7f6351d6100913b93384cac733cfd8b56922a2c588d3db56c524e82163e858f6",
-    "v660/views.gd": "cc4e97cc73c2bbd01f7bd00a357300d2fe59493d6fdb3d0c8041462e6bcff16b",
+    "v660/views.gd": "9a8bf3ce604abf51af1d8b2b9ad3a1d1247392dc806228ee994525b74906fe0b",
     "v660/views.json": "2db65ce414ae36186dab94004240a5ee8ec3e4ea0a9586c25b014b525ed8ae7a",
     "v660/view_offsets.json": "245331b191779aab5e860b03adcad152255f277393f54860cc44b6e43da2ef14",
     "v660/walowa.gd": "f85e9ff175a0ef15e90991e554f6e779828b4a4fe5a6392097c8c94ac9227394",
@@ -331,7 +331,8 @@
     "v660/misjonarzy/pews.gd": "9c81d388e6aff16d2104c8581d23856951640f9cc2d3b5c40ece64ea33c39208",
     "v660/misjonarzy/portal.gd": "3d9084c22258706c13e4ae870db26556b02b328755401565386c0099bfd9213d",
     "v660/misjonarzy/relief.gd": "e673aee3ab27633f9992d9c3c5dced85f23667ac19db4d8e54f96fe22fe846e8",
-    "v660/misjonarzy/vincent.jpg": "b4588d5dd5cb4fbf78755bc635af505b8e344a8aba841b0750976184358c74ed"
+    "v660/misjonarzy/vincent.jpg": "b4588d5dd5cb4fbf78755bc635af505b8e344a8aba841b0750976184358c74ed",
+    "v660/zakatna19.gd": "10fe785c5d58106d9d748dd3d904b21108493411238c74680395dfaa724c8907"
   },
-  "status": "Development build verified on Windows with Zydowska 8 and 17, Plac Rybny stair checks and a paired survey. Historic district review still in progress."
+  "status": "Zakatna 19 checked locally. Files describe W660C140 pending joint Windows verification."
 }

@@ -94,6 +94,12 @@ def check_log(log,area,preview):
         else:
             import wekslarska19
         wekslarska19.check(log)
+    if area=='hotel':
+        if __package__:
+            from . import zakatna19
+        else:
+            import zakatna19
+        zakatna19.check(log,True)
     if area=='gate17':
         if __package__:
             from . import zydowska17

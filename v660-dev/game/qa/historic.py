@@ -225,6 +225,10 @@ def inventory():
             tier = 'A'
         refs = [v['reference'] for v in records if v['reference'].startswith('http')] + photos[pid]
         refs.extend('https://www.openstreetmap.org/node/'+node for node in nodes)
+        if pid=='E6DF':
+            addr='Zakątna 19'
+            addresses=[addr]
+            refs.append('https://www.it.tarnow.pl/object/aparthotel-zakatna/')
         if pid=='E08D':
             # The imported node for no. 7 does not identify the centre's entrance.
             addresses=['Plac Rybny 5','Żydowska 8']

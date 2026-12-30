@@ -121,6 +121,31 @@ class SpotTest(unittest.TestCase):
                 start+='TW_19_APPROACH '+json.dumps([[x,.001,[3.54]*3] for x in side])+'\n'
                 for token in ('13.305','2.088','1.436','9.491','3.41','3.546','10.197','3.54','11.7729','TW_19_APPROACH'):
                     with self.assertRaises(ValueError):w.check(start[mark:].replace(token,'0',1))
+            if area=='hotel':
+                import zakatna19 as hotel
+                fixture='TW_ARCH_SLOPES {"E6DF":6}\n'
+                def add19(key,value):
+                    return key+' '+json.dumps(value)+'\n'
+                x,y,b,h=hotel.DOOR
+                paths=[[y-h*.5,'road',0,'town/Lot_E6DF']]*3
+                fixture+=add19('TW660 access path',['E6DF',x,b,y,h,0,1,paths])
+                fixture+=add19('TW660 door paving',['E6DF',3,4,['road'],[[0,1,0,[]]]*5])
+                bays=[[3,0,4,5.389,y,1.39,h,True]]
+                for k,v in enumerate([5.055,9.418,13.211]):
+                    for i,t in enumerate(hotel.WEST):
+                        bays.append([3,k,i,t,v,1.1,1.8,False])
+                    for i in range(2):
+                        t=([3.05484,4.80684] if k==2 else [2.10684,5.75484])[i]
+                        bays.append([4,k,i,t,[4.96,9.218,12.832][k],1.1,1.8,False])
+                        if k<2:bays.append([0,k,i,[4.471,6.199][i],[5.031,9.257][k],1.1,1.8,False])
+                pots=[[.438+1.515*j,v] for j,v in enumerate(hotel.GROUND)]
+                fixture+=add19('TW_HOTEL',[bays,hotel.DOOR,pots])
+                fixture+=add19('TW_HOTEL_WALK',[[a+(b-a)*j/(n-1) for j in range(n)] for n,a,b in hotel.STOPS])
+                fixture+=add19('TW_HOTEL_ACCESS',[.968,[0,0,0]])
+                for token in ('TW_HOTEL_WALK','3.05484','5.389','9.418','town/Lot_E6DF','3.49744',
+                              '3.571','TW660 door paving','"E6DF":6','0.968','386.55844'):
+                    with self.assertRaises(ValueError,msg=token):hotel.check(fixture.replace(token,'0',1),True)
+                start+=fixture
             if area=='gate17':
                 import zydowska17 as z
                 fixture='TW_ARCH_SLOPES {"DCF7":20}\n'
