@@ -178,3 +178,7 @@ Pierwsza wersja mos-2a1 uzyskała 75. W 2a2 nieprawidłowy zakres zmiennej w pr�
 Wysokości z siatki E013 nad chodnikiem wynoszą 20,255 / 22,359 / 22,895 m przy celach 20,28 / 22,36 / 22,90 m. Test objął cztery płyty, cztery szyby lukarn, 192 próby ścian i 192 chodnika, dodatkowy promień na uskoku. Na E012 odpowiednio pięć połączeń płyt, pięć szyb, 256 i 256 pomiarów oraz +26,450 m. W grupie sześć budynków, w tym E011. Kadr podwórza nie potwierdza dojścia. DA5F pochodzi z oryginalnego kafla i wymaga sprawdzenia w mieście.
 
 W mos-13h i mos-star4 kadr 13-flue potwierdził obrócenie trzonu wzdłuż szczytu DB29. Odległość trzonu 52,9 mm, czapy 9,9 mm do granicy. Ocena 86 dla E012, bez regresji E013 w grupie. W 27 kadrach ostatniej pary 19 identycznych i osiem nowych lub zmienionych. Pomiary komina objęły 60 punktów ALS, 58 w obrysie czapy. Odbiory lokalne nie obejmują całego dziedzińca ani wydania. Próby mos026b do uzupełnienia o kontrolę postoju 25 na krawężniku, wyruszenie od Hodowlanej oraz widoczność wlotu za menu.
+
+## MOS-028 • Wąska i współdzielone testy
+
+Baza 0df89d0. Włączono 3bb0630 z W660C129, zachowując obie listy scen testowych i rozdzielenie źródeł od archiwalnych sum wydania. Próby mos-merge28a i b sprawdziły Wąską z czterema oficynami i grupę przy Starowolskiego. Dziewięć oraz trzynaście obrazów. Wszystkie trzynaście na Starowolskiego identyczne bajtowo z mos-star4. Sprawdzono 307 zasobów i 367 testów. Atlas 387 kart i 742 lokalne kadry. Test zintegrowany przewidziany po pracach nad miejscami startu.

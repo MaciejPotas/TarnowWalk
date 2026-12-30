@@ -71,6 +71,24 @@ class SpotTest(unittest.TestCase):
                 import rybna29 as r
                 start+='TW_29_BAY '+json.dumps(r.BAY)+'\n'
                 start+='TW_29_APPROACH '+json.dumps([list(p)+[.1,0.] for p in r.PROBES])+'\n'
+            if area.startswith('waska'):
+                import waska as w
+                if 'D7A6' in lots:
+                    row=[.584,1.719,2.854,3.989,5.124,6.259,6.899,8.581,9.665,10.8,11.935]
+                    start+='TW_WASKA_STAIR '+json.dumps([7.0415,8.4325,row*2])+'\n'
+                roofs={key:w.LOTS[key][-1] for key in lots}
+                start+='TW_WASKA_SLOPES '+json.dumps(roofs)+'\n'
+                for key in lots:
+                    grid,floors,doors,supports,n,_=w.LOTS[key]
+                    decks=[[*w.SPANS[key],f,supports//len(floors)] for f in floors]
+                    entries=[[x,3.3] for x in doors]
+                    start+='TW_WASKA '+json.dumps([key,grid,decks,entries,supports])+'\n'
+                    logrow=[key,[[3.2]*n]*2,[y for y in floors for _ in range(3)],[[x,.003,[3.32]*3] for x in doors]]
+                    start+='TW_WASKA_ACCESS '+json.dumps(logrow)+'\n'
+                if 'D7A6' in lots:
+                    with self.assertRaises(ValueError):w.check(start.replace('6.899','7.396',1),lots)
+                for token in ('3.32','0.003','3.2, 3.2',str(floors[0]),str(doors[0]),'TW_WASKA_SLOPES','TW_WASKA_ACCESS'):
+                    with self.assertRaises(ValueError):w.check(start.replace(token,'9',1),lots)
             if area=='weks19':
                 import wekslarska19 as w
                 start+='TW_19_BAYS '+json.dumps(w.BAYS)+'\n'
