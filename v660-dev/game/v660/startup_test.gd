@@ -57,6 +57,15 @@ func run(controller):
  var pose=camera.global_transform
  var elapsed=hub.a.elapsed
  var district=hub.ext.get_instance_id()
+ # Failure to load the district can leave menu navigation working.
+ var flags=OS.get_cmdline_user_args()
+ if not rendered and "--historic" in flags and "--inspect" in flags:
+  for point in hub.WALOWA_EAST:
+   verify(hub.on_walowa(Vector2(point[0],point[1])),"Wałowa "+str(point))
+  for point in [Vector2(312.,-141.),Vector2(364.961,-186.642),Vector2(433.04,-125.31)]:
+   verify(not hub.on_walowa(point),"off Wałowa "+str(point))
+  var entrances=hub.ext.entrance_points.get("DB74",[])
+  verify(entrances.filter(func(row):return row[1].z<-.8).size()==2,"DB74 front doors")
  await frame("menu-before")
  Input.action_press("forward")
  await wait_physics(84)

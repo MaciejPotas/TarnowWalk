@@ -31,6 +31,39 @@ class Recorder extends Node3D:
  func balcony(_p,_x,_z,_yaw,_w):pass
  func barrier(_p,_size):pass
 
+func check_west(d,f):
+ f.datum=2.37
+ f.front(Vector2(369.74,-198.58),Vector2(354.8,-206.37))
+ var inverse=f.basis.inverse()
+ var axis=f.width*5.5/6.
+ var bars=0
+ var panels=0
+ var leaves=0
+ var glass=[]
+ var mounts=[]
+ var handle=null
+ var single_pane=null
+ for box in d.boxes:
+  var p=inverse*(box[0]-f.origin)-Vector3.RIGHT*axis
+  if absf(p.x)>1.:continue
+  var size=box[1]
+  var bounds=AABB(p-size*.5,size)
+  if box[2]==d.panes[0]:
+   if p.y>4.:glass.append(bounds)
+   elif p.y<2.:single_pane=bounds
+  if size.is_equal_approx(Vector3(.021,.372,.026)):
+   bars+=1
+   check(bounds.position.z>.54 and p.y<5.2,"DB74 guard placement")
+  if size.is_equal_approx(Vector3(.457,.411,.043)):panels+=1
+  if size.is_equal_approx(Vector3(.084,.144,.094)):leaves+=1
+  if is_equal_approx(size.x,.037) and size.z>.2:mounts.append(bounds)
+  if box[2]==f.metal and is_equal_approx(size.x,.054):handle=bounds
+ check(glass.size()==2 and bars==9 and panels==6 and leaves==6,"DB74 west window details")
+ check(mounts.size()==2,"DB74 railing returns")
+ for mount in mounts:
+  check(mount.position.z<.4245 and mount.end.z>.64,"DB74 guard attachment")
+ check(handle!=null and single_pane!=null and handle.intersects(single_pane),"DB74 door handle")
+
 var errors=[]
 func check(ok,msg):
  if not ok:errors.append(msg)
@@ -41,7 +74,7 @@ func _initialize():
  var d=Recorder.new()
  var f=preload("res://v660/walowa_east.gd").new()
  f.build(d)
- var expected={"DAC3":2,"DAC4":2,"DC5F":1,"DB72":2,"DABA":2,"DABB":2}
+ var expected={"DAC3":2,"DAC4":2,"DC5F":1,"DB72":2,"DABA":2,"DABB":2,"DB74":3}
  var doors=0
  for key in expected:
   var rows=d.entrance_points.get(key,[])
@@ -49,6 +82,7 @@ func _initialize():
   for row in rows:
    doors+=1
    check(row[3]>2.25 and absf(row[0].y-row[3]*.5-d.height(row[0].x,row[0].z))<.002,key+" threshold")
+ check_west(d,f)
  var labels=[]
  var globe=false
  var disk=false

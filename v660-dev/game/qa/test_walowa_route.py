@@ -11,7 +11,8 @@ import test_walowa39
 
 ROOT=Path(__file__).resolve().parents[1]/'v660'
 VIEWS=(ROOT/'views.gd').read_text('utf8')
-ROUTE=json.loads(re.search(r'^ var walk=(\[\[.*\]\])$',VIEWS,re.M)[1])
+START=(ROOT/'start.gd').read_text('utf8')
+ROUTE=json.loads(re.search(r'^const WALOWA_EAST=(\[\[.*\]\])$',START,re.M)[1])
 N=3*(1+sum(math.ceil(math.dist(p,q)/.42) for p,q in zip(ROUTE,ROUTE[1:])))
 SOUTH=(ROOT/'walowa_south.gd').read_text('utf8')
 EDGES=json.loads(re.search(r'const STREET=(\{.*\})',SOUTH)[1])
@@ -42,6 +43,8 @@ def audit(log):
     even={key:[] for key in FRONTS}
     doors={key:[] for key in ('DAC3','DAC4','DC5F','DB72')}
     for line in log:
+        if line.startswith(('SCRIPT ERROR:', 'ERROR:', 'TW_START FAIL ')):
+            raise ValueError(('invalid run',line.strip()))
         if line.startswith('TW_WALOWA_WALK '):
             walk.append(json.loads(line.split(' ',1)[1]))
         if line.startswith('TW660 access path '):
@@ -78,10 +81,16 @@ class Walk(unittest.TestCase):
                 self.assertIsNone(match(key,pos,[-a for a in direction]))
                 self.assertIsNone(match(key,[pos[0]+.16,pos[1]],direction))
 
+    def test_reject_incomplete_scene(self):
+        for msg in ('SCRIPT ERROR: Parse Error', 'ERROR: Failed to load script', 'TW_START FAIL DB74'):
+            with self.assertRaisesRegex(ValueError,'invalid run'):
+                audit(['TW_WALOWA_WALK '+json.dumps([N,.014,[]]),msg])
+
     def test_from_rybna(self):
         points=historic.route(historic.read(historic.ASSETS/'ways.json'))
-        self.assertEqual(ROUTE,[p for p in points if 281.0<p[0]<402.])
-        self.assertEqual(N,990)
+        self.assertEqual(ROUTE,[p for p in points if p[0]>281.0])
+        self.assertEqual(ROUTE[-1],historic.read(historic.ASSETS/'ways.json')['P6'][2][0])
+        self.assertEqual(N,1431)
         self.assertTrue(all(b[0]>a[0] for a,b in zip(ROUTE,ROUTE[1:])))
 
     def test_street_faces(self):
@@ -97,7 +106,7 @@ class Walk(unittest.TestCase):
 
     def test_lost_sample_obstacle_and_jump(self):
         for obs in ([N-1,.015,[]],[N,.22,[]],[N,.015,[['wall',313,-231]]]):
-            with self.assertRaisesRegex(ValueError,'989|0.22|wall'):
+            with self.assertRaisesRegex(ValueError,'1430|0.22|wall'):
                 audit(['TW_WALOWA_WALK '+json.dumps(obs)])
 
     def test_missing_doors(self):

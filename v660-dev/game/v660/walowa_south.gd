@@ -35,7 +35,10 @@ func start(id,a,b,level,cap,finish):
 
 func shop(x,w,entry,kind):
  var depth=.086 if key=="DB72" and entry and x>f.width*.5 else .236
- f.retail(x,w,depth,entry,{"DAC3":31,"DAC4":33,"DC5F":35,"DB72":37}.get(key,kind))
+ if key=="DB74" and entry and kind==44:
+  west_door(x,w)
+ else:
+  f.retail(x,w,depth,entry,{"DAC3":31,"DAC4":33,"DC5F":35,"DB72":37}.get(key,kind))
  if not entry:return
  var foot=f.pos(x,0.,0.)
  var grade=f.d.height(foot.x,foot.z)
@@ -338,6 +341,52 @@ func balcony37():
  f.box(f.width-.277,3.496,1.51,.419,.516,.422,f.d.lit)
  for j in [-1,1]:f.box(f.width-.277,3.496+j*.281,1.51,.531,.079,.55,ink)
 
+# Wałowa 41 photograph, left margin. Keep the entrance probe on the
+# survey line shared with the adjoining shops. Fit-out is indicative.
+func west_door(x,w):
+ var foot=f.pos(x,0.,0.)
+ var b=f.d.height(foot.x,foot.z)-f.datum
+ var h=3.155-b
+ f.box(x,b+h*.5,.252,w+.212,h+.083,.127,f.cream)
+ f.box(x,b+h*.5,.349,w,h,.121,f.walnut)
+ f.box(x,2.833,.429,w-.176,.472,.065,f.d.panes[0])
+ f.box(x,b+(2.396-b)*.5,.427,w-.218,2.396-b,.063,f.d.panes[0])
+ f.box(x,2.498,.466,w-.084,.133,.079,f.walnut)
+ f.box(x,b+.453,.479,w-.209,.731,.052,f.d.material("315847",.72))
+ f.box(x,b+1.817,.473,.334,.145,.024,f.white)
+ f.box(x-.513,b+1.284,.533,.054,.416,.18,f.metal)
+ f.box(x,b+.019,.402,w+.151,.071,.524,f.zinc)
+ f.box(x+.926,2.842,.277,.215,.267,.129,f.soot)
+ f.box(x+.926,2.874,.367,.121,.121,.068,f.white)
+
+func west_guard(x):
+ # The short guard stands on the first floor sill, in front of the glazing.
+ for off in [-.692,.692]:
+  f.box(x+off,4.963,.641,.037,.454,.039,ink)
+  f.box(x+off,5.124,.525,.037,.033,.265,ink)
+ for y in [4.821,5.124]:f.box(x,y,.641,1.464,.032,.036,ink)
+ for j in range(-4,5):
+  var u=x+j*.143
+  f.box(u,4.997,.641,.021,.372,.026,ink)
+  if j%2==0:f.arc(u,4.974,.664,.089,.111,.019,.022,ink,0.,TAU,12)
+ for y in [4.298,7.514]:
+  f.box(x,y,.309,1.677,.584,.193,f.cream)
+  for j in range(-1,2):
+   f.box(x+j*.524,y,.416,.457,.411,.043,f.pale)
+   f.box(x+j*.524,y,.443,.381,.349,.029,f.cream)
+  f.box(x,y+.312,.369,1.814,.092,.218,f.white)
+ f.box(x,7.911,.413,1.874,.094,.355,f.zinc)
+
+func west_relief(x):
+ f.box(x,12.254,.306,1.789,1.044,.161,f.white)
+ f.arc(x,12.269,.433,.289,.184,.073,.102,f.stone,0.,TAU,22)
+ f.box(x,12.268,.416,.492,.246,.13,f.metal)
+ for side in [-1,1]:
+  f.arc(x+side*.318,12.209,.448,.157,.179,.049,.097,f.cream,0.,PI,12)
+  for j in 3:
+   f.box(x+side*(.351+j*.079),12.267-j*.065,.481,.084,.144,.094,f.white,-side*.615)
+ f.box(x,11.798,.406,1.817,.071,.231,f.zinc)
+
 # Forteczna corner. The two western axes (against 41) have photographic
 # coverage. The remaining rhythm and shop layout are provisional.
 func forteczna():
@@ -368,6 +417,7 @@ void fragment(){
  f.band(1.962,.192,3.675,f.cream,.048)
  for i in 8:f.band(.387+i*.433,.226,.018,f.stone,.021)
  var spacing=f.width/6.
+ f.box(f.width-spacing,12.931,.247,spacing*2.,.319,.083,f.white)
  for i in 6:
   var x=spacing*(i+.5)
   var entry=i in [2,5]
@@ -378,11 +428,17 @@ void fragment(){
    var h=3.086 if balcony else 2.382
    if balcony:y-=.352
    f.box(x,y,.294,1.661,h+.171,.148,f.cream)
-   f.box(x,y,.376,1.47,h,.097,f.white)
+   var frame=f.walnut if i==5 and level==0 else f.white
+   f.box(x,y,.376,1.47,h,.097,frame)
    f.box(x,y,.437,1.293,h-.164,.051,f.d.panes[int(i==2 and level==0)])
-   f.box(x,y,.491,.068,h-.156,.059,f.white)
-   f.box(x,y+h*.5-.762,.498,1.403,.093,.063,f.white)
+   var single_light=i==5
+   f.box(x,y-(.332 if single_light else 0.),.491,.068,h-(.821 if single_light else .156),.059,frame)
+   f.box(x,y+h*.5-.762,.498,1.403,.093,.063,frame)
    f.box(x,y-h*.5-.096,.448,1.873,.112,.388,f.zinc)
+   if i==5:
+    if level==0:west_guard(x)
+    else:west_relief(x)
+    continue
    if not balcony:
     f.box(x,y-h*.5-.503,.319,1.674,.617,.219,f.cream)
     f.box(x,y-h*.5-.517,.442,1.408,.421,.079,straw)
@@ -390,6 +446,7 @@ void fragment(){
    if level==0:
     f.box(x,7.636,.352,1.921,.138,.326,f.white)
     for j in range(-3,4):f.box(x+j*.219,7.463,.371,.097,.171,.218,f.cream)
+   elif i==4:west_relief(x)
    else:
     f.box(x,12.254,.306,1.789,.832,.161,f.white)
     f.arc(x,12.263,.442,.397,.227,.072,.089,f.stone,0.,TAU,24)
@@ -406,7 +463,10 @@ void fragment(){
   var center=spacing*(i+.5) if i==4 else spacing*1.98
   var length=spacing*2.83 if i==4 else spacing*1.844
   f.box(center,3.439,.363,length,.457,.172,f.red if i==4 else ink)
-  f.text(center,3.435,.477,"FINANSE" if i==4 else "USŁUGI",.193)
+  if i==4:
+   f.text(spacing*5.387,3.519,.477,"finanse",.239)
+   f.text(spacing*5.387,3.336,.477,"doradztwo finansowe",.114)
+  else:f.text(center,3.435,.477,"USŁUGI",.193)
 
  crown43(f.width*.75)
  return43(brick)

@@ -67,6 +67,12 @@ class Atlas(unittest.TestCase):
         with self.assertRaises(ValueError):
             h.next_step(self.sites['D7D1'],trail+[dict(action='change',author='A',revision='5',note='fix')])
 
+    def test_walowa_camera_owners(self):
+        for suffix in ('DB74-west-lower','DB74-west-upper','walowa-turn','walowa-exit'):
+            keys=html.EXTRA['historic-'+suffix]
+            self.assertTrue(keys and all(k in self.sites for k in keys))
+            if suffix.startswith('DB74'):self.assertEqual(keys,['DB74'])
+
     def test_media(self):
         with tempfile.TemporaryDirectory() as temp:
             path=Path(temp)

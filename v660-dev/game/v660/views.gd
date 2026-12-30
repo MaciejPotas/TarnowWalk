@@ -1206,11 +1206,15 @@ func run(q,start:int,count:int):
    ["DD15-chamfer",352.32,4.87,-215.33,358.58,6.07,-219.21,75.0],
    ["DB74-forteczna",377.81,4.14,-199.78,366.97,9.37,-199.13,77.0],
    ["DB74-east",375.91,5.08,-205.38,365.24,9.12,-200.85,74.0],
+   ["E093-square",384.924,6.32,-186.301,391.935,9.21,-167.57,57.0],
    ["square-west",372.72,4.68,-200.64,384.18,5.16,-181.45,72.0],
    ["square-east",400.42,3.83,-181.74,368.68,6.41,-191.67,71.0],
    ["square-overview",387.26,27.23,-201.11,380.41,2.4,-182.95,76.0],
    ["square-wall",383.57,4.66,-192.21,370.1,5.33,-173.05,64.0],
    ["walowa-turn",386.15,3.78,-195.11,406.49,5.29,-173.21,69.0],
+   ["DB74-west-lower",359.319,5.23,-212.013,356.045,6.51,-205.721,78.0],
+   ["DB74-west-upper",360.561,12.41,-211.369,357.29,13.58,-205.072,65.0],
+   ["walowa-exit",404.0,3.6,-179.66,419.39,4.2,-124.501,69.0],
    ["DB74-roof",367.356,13.68,-212.229,362.27,15.77,-202.475,53.0],
    ["DABB-gate",312.13,5.64,-234.0,312.86,5.03,-240.38,56.0],
    ["DABB-arches",318.54,5.05,-229.4,321.0,5.46,-236.82,59.0],
@@ -1256,7 +1260,7 @@ func historic_physics(district,space):
  if "--inspect" in OS.get_cmdline_user_args():
   preload("res://v660/inspect.gd").check_accesses(district.get_parent(),space)
  # Traverse the OSM centreline from Rybna to the Lwowska junction.
- var walk=[[281.031, -240.384], [297.943, -237.776], [311.859, -233.888], [325.794, -228.2], [339.711, -221.321], [350.117, -215.217], [350.691, -214.932], [362.912, -208.787], [373.653, -203.036], [384.721, -196.315], [395.331, -188.76], [401.909, -182.242]]
+ var walk=qa.hub.WALOWA_EAST
  var defects=[]
  var tested=0
  var jump=0.
@@ -1279,7 +1283,7 @@ func historic_physics(district,space):
     if block0:defects.append([str(block0.collider.name),p0.x,p0.z])
     last_floor=level
  print("TW_WALOWA_WALK ",JSON.stringify([tested,jump,defects]))
- if not defects.is_empty() or jump>.21:qa.bad+=1
+ if tested!=1431 or not defects.is_empty() or jump>.21:qa.bad+=1
  var pedestrian=CapsuleShape3D.new()
  pedestrian.radius=.31
  pedestrian.height=1.79
@@ -1317,3 +1321,20 @@ func historic_physics(district,space):
  controls.sort()
  print("TW_SQUARE_SOLIDS ",JSON.stringify(controls))
  if controls!=["back","back","bed","seat","seat","wall","wall","wall","wall"]:qa.bad+=1
+
+ # Ray above the shrubs must reach the structural wall. At chest height
+ # the same ray must instead meet the planting strip on the square.
+ var segment_center=Vector3(391.935,0.,-167.57)
+ var away=Vector3(-5.82,0.,-15.55).normalized()
+ var hedge=district.get_node_or_null("E093_Hedge")
+ var probes=[]
+ for step in [-6.,0.,6.]:
+  for altitude in [3.44,7.]:
+   var pivot=segment_center+Vector3.UP*altitude+away.cross(Vector3.UP)*step
+   var contact=space.intersect_ray(PhysicsRayQueryParameters3D.create(pivot+away*3.,pivot-away*.2,1))
+   var found=str(contact.collider.name) if contact else ""
+   probes.append(found)
+   if found!=("E093_Planting" if altitude<4. else "Lot_E093"):qa.bad+=1
+ var sprays=hedge.multimesh.instance_count if hedge and hedge.multimesh else 0
+ if sprays!=209:qa.bad+=1
+ print("TW_WALOWA_47 ",JSON.stringify([sprays,probes]))

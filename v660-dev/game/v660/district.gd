@@ -770,26 +770,32 @@ func block(row):
   if l<2.1:continue
   var main_street=i in M18.STREET.get(row[0],[])
   var primary=M18.ENTRIES.get(row[0],-1)==i
-  if main_street:
-   for ledge in [[.39,.136,.283],[.534,.043,.245]]:
-    box(mid+Vector3.UP*(high-ledge[0])+front*.17,Vector3(l,ledge[1],ledge[2]),trim,yaw)
-  if not stepped_base:
-   box(mid+Vector3.UP*(high-.17)+front*.105,Vector3(l+.08,.26,.23),trim,yaw)
-   if row[0]=="DF7E" and i==1:
-    M18.foundation(self,mid,axis,front,l,y,yaw)
-   else:box(mid+Vector3.UP*(y+.17)+front*.095,Vector3(l,.61,.16),plaster,yaw,wall_color.darkened(.41))
-  var close_street=mid.x>250. or mid.z>23. or mid.z< -168.
-  if close_street and l>4.2 and high-y>3.97:
-   var edge_pos=mid-axis*(l*.5-.24)
-   box(edge_pos+Vector3.UP*(high+y)*.5+front*.19,Vector3(.107,high-y,.117),metal,yaw)
-   for band in range(1,int(high-y),2):
-    box(edge_pos+Vector3.UP*(y+band)+front*.185,Vector3(.151,.073,.162),metal,yaw)
-   if l>6. or row[0] in styles:
-    wall_lamp(edge_pos+Vector3.UP*(y+3.41)+axis*.44,axis,front,yaw)
-   if row[0] in styles:
-    for band in 8:
-     box(mid+Vector3.UP*(y+.49+.328*band)+front*.078,Vector3(l,.027,.039),plaster,yaw,wall_color.darkened(.38))
-    box(mid+Vector3.UP*(high-.46)+front*.171,Vector3(l,.09,.263),trim,yaw)
+  # Only the gable toward the square is blind. Keep the registered face,
+  # collision surface and random stream for the remaining elevations.
+  var blind_gable=row[0]=="E093" and i==1
+  if blind_gable:
+   preload("res://v660/hungarian_square.gd").gable(self,mid,axis,front,l,yaw,low,high)
+  else:
+   if main_street:
+    for ledge in [[.39,.136,.283],[.534,.043,.245]]:
+     box(mid+Vector3.UP*(high-ledge[0])+front*.17,Vector3(l,ledge[1],ledge[2]),trim,yaw)
+   if not stepped_base:
+    box(mid+Vector3.UP*(high-.17)+front*.105,Vector3(l+.08,.26,.23),trim,yaw)
+    if row[0]=="DF7E" and i==1:
+     M18.foundation(self,mid,axis,front,l,y,yaw)
+    else:box(mid+Vector3.UP*(y+.17)+front*.095,Vector3(l,.61,.16),plaster,yaw,wall_color.darkened(.41))
+   var close_street=mid.x>250. or mid.z>23. or mid.z< -168.
+   if close_street and l>4.2 and high-y>3.97:
+    var edge_pos=mid-axis*(l*.5-.24)
+    box(edge_pos+Vector3.UP*(high+y)*.5+front*.19,Vector3(.107,high-y,.117),metal,yaw)
+    for band in range(1,int(high-y),2):
+     box(edge_pos+Vector3.UP*(y+band)+front*.185,Vector3(.151,.073,.162),metal,yaw)
+    if l>6. or row[0] in styles:
+     wall_lamp(edge_pos+Vector3.UP*(y+3.41)+axis*.44,axis,front,yaw)
+    if row[0] in styles:
+     for band in 8:
+      box(mid+Vector3.UP*(y+.49+.328*band)+front*.078,Vector3(l,.027,.039),plaster,yaw,wall_color.darkened(.38))
+     box(mid+Vector3.UP*(high-.46)+front*.171,Vector3(l,.09,.263),trim,yaw)
   var pitch=(high-y)/levels
   if pitch<2.12:
    levels=maxi(1,floori((high-y)/2.12))
@@ -799,6 +805,9 @@ func block(row):
   if main_street:
    bays=3 if primary and row[0]=="DF7E" else (4 if primary else 2)
    door=1 if primary else -1
+  if blind_gable:
+   for unused in levels*bays:rng.randf()
+   continue
   if row[0]=="DB7A" and i==5:
    # Bernardyńska 4. Only the portion touching No. 2 is documented.
    # Keep the existing axes and the uninterrupted surveyed street wall.

@@ -137,3 +137,60 @@ func bench(point,angle):
  var back=d.barrier(pos(0.,.739,.176),Vector3(2.341,.34,.076))
  back.rotation.y=angle
  back.set_meta("square_obstacle","back")
+
+# Wałowa 47. Preserve the survey roof, no speculative doors or windows.
+# The historical artwork is not included. The planting is approximate.
+static func gable(town,mid,lateral,outward,width,angle,low,high):
+ var render=town.material("d6d0bf",.91)
+ var curb=town.material("937662",.88)
+ var bed_width=width-.83
+ town.box(mid+outward*.092+Vector3.UP*((low+high)*.5),Vector3(width-.012,high-low,.064),render,angle)
+ var ground=town.height(mid.x,mid.z)
+ town.box(mid+outward*.783+Vector3.UP*(ground+.047),Vector3(bed_width,.406,1.345),curb,angle)
+ town.box(mid+outward*.786+Vector3.UP*(ground+.258),Vector3(bed_width-.157,.041,1.133),town.roof_material("503f31"),angle)
+ var barrier=town.barrier(mid+outward*.781+Vector3.UP*(ground+1.052),Vector3(bed_width,2.351,1.332))
+ barrier.rotation.y=angle
+ barrier.name="E093_Planting"
+ # A single batch of upright, overlapping sprays. No dependence on global RNG.
+ var count=19
+ var sprays=11
+ var clump=SphereMesh.new()
+ clump.radius=1.
+ clump.height=2.
+ clump.radial_segments=9
+ clump.rings=5
+ var leaves=StandardMaterial3D.new()
+ leaves.vertex_color_use_as_albedo=true
+ leaves.roughness=.94
+ clump.material=leaves
+ var batch=MultiMesh.new()
+ batch.transform_format=MultiMesh.TRANSFORM_3D
+ batch.use_colors=true
+ batch.mesh=clump
+ batch.instance_count=count*sprays
+ var bush_rng=RandomNumberGenerator.new()
+ bush_rng.seed=470093
+ for i in count:
+  var h=bush_rng.randf_range(2.12,2.739)
+  var base_pos=lateral*((i+.5)/count-.5)*bed_width+outward*bush_rng.randf_range(-.058,.058)
+  var green=Color("2e4933").lerp(Color("445335"),bush_rng.randf())
+  for j in sprays:
+   var rotation=TAU*j/5.+i*.339
+   var side=Vector3(cos(rotation),0.,sin(rotation))
+   var upper=j>5
+   var radius=.356 if j==0 else (.147 if upper else .193)
+   var extent=h*(.5 if j==0 else (.291 if upper else .331))
+   var center=base_pos+Vector3.UP*(h*(.474 if j==0 else (.63 if upper else .307)))
+   var tilt=Basis.IDENTITY
+   if j>0:
+    center+=side*(.142 if upper else .247)
+    tilt=Basis(Vector3.UP.cross(side),bush_rng.randf_range(.025,.121))
+   var shape=tilt*Basis.from_scale(Vector3(radius,extent,radius))
+   batch.set_instance_transform(i*sprays+j,Transform3D(shape,center))
+   batch.set_instance_color(i*sprays+j,green.lightened(bush_rng.randf_range(.0,.086)))
+ var hedge=MultiMeshInstance3D.new()
+ hedge.name="E093_Hedge"
+ hedge.multimesh=batch
+ hedge.position=mid+outward*.785+Vector3.UP*(ground+.266)
+ hedge.visibility_range_end=156.
+ town.add_child(hedge)

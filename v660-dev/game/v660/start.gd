@@ -108,6 +108,18 @@ func run(env):
   var test=load("res://v660/light_test.gd").new()
   add_child(test)
   test.call_deferred("run",self)
+# Shared with the walk probe. The last station is also node zero of P6.
+const WALOWA_EAST=[[281.031, -240.384], [297.943, -237.776], [311.859, -233.888], [325.794, -228.2], [339.711, -221.321], [350.117, -215.217], [350.691, -214.932], [362.912, -208.787], [373.653, -203.036], [384.721, -196.315], [395.331, -188.76], [401.909, -182.242], [403.726, -180.445], [409.892, -168.136], [417.57, -132.845], [419.39, -124.501]]
+static func on_walowa(p:Vector2):
+ if p.x<281. or p.x>425. or p.y< -247. or p.y> -119.:return false
+ for j in range(1,WALOWA_EAST.size()):
+  var a=WALOWA_EAST[j-1]
+  var b=WALOWA_EAST[j]
+  if p.x<a[0]-5.5 or p.x>b[0]+5.5:continue
+  var nearest=Geometry2D.get_closest_point_to_segment(p,Vector2(a[0],a[1]),Vector2(b[0],b[1]))
+  if p.distance_squared_to(nearest)<=5.5*5.5:return true
+ return false
+
 func _process(_dt):
  if not ui or not is_instance_valid(ride) or not a.diagnostics:return
  if ui.overlay.visible and not ui.start_menu_open:a.climate.sync_panel(self)
@@ -129,6 +141,8 @@ func _process(_dt):
    elif p.x>130 and p.z>86 and p.x<223:ui.location.text="Targowisko Burek"
    elif p.x< -515 and p.x> -575 and p.z<275:ui.location.text="Dom Handlowy Świt"
    elif p.distance_to(Vector3(281.,5.,-240.))<8.:ui.location.text="Wałowa / Rybna"
+   elif on_walowa(Vector2(p.x,p.z)):
+    ui.location.text="Wałowa / Lwowska" if Vector2(p.x,p.z).distance_to(Vector2(419.39,-124.501))<=5.5 else "Ulica Wałowa"
    elif p.z< -208 and p.x>175 and p.x<360:ui.location.text="Wałowa - Basteja" if p.x<235 else "Ulica Wałowa"
    elif p.x>270 and p.z< -119:ui.location.text="Ulica Żydowska"
    elif p.x>285 and p.z< -32:ui.location.text="Ulica Zakątna"

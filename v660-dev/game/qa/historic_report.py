@@ -10,6 +10,9 @@ EXTRA = {'historic-walowa':['D648','DBAB','D64B','D64A'], 'historic-east':['DABA
          'historic-burek':['E424','E3B3','E3B4','E2B5'], 'historic-rynek':['D7D1']}
 
 EXTRA['historic-toward37']=['DAC3','DAC4','DC5F','DB72','D7A6','DB73','DABB']
+EXTRA['historic-DB74-west-lower']=['DB74']
+EXTRA['historic-DB74-west-upper']=['DB74']
+EXTRA['historic-walowa-exit']=['twL02','E094']
 EXTRA['historic-lwowska']=['DABA','DB73','DB74']
 EXTRA['historic-square-west']=['DB74','DD16','E093']
 EXTRA['historic-square-east']=['DB74','DD15','E090']

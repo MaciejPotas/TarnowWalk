@@ -3,7 +3,7 @@ extends "res://v660/schody.gd"
 # Only finish the exposed folded edge beside footway 926328141.
 # No inferred entrances or glazing. Both ends of every flashing follow
 # the exported survey wall, including the 59 cm pitch change at vertex 5.
-func build(district,row,faces):
+func finish_return(district,row,faces):
  d=district
  m.group="Sikorskiego_Return_E86D"
  grades[m.group]=row[2]
