@@ -727,5 +727,38 @@
         "17/18/13/9/7/8/4/2/5. QA potwierdziło 24 ujęcia i 70 testów cofnięcia. 9/9 w pełnej inspekcji, rozety zamocowane."
       ]
     ]
+  ],
+  "E4BE": [
+    "LOCAL_ACCEPTED",
+    "MOS-042",
+    "Odcięty sąsiad w scenie lokalnej, jasna wstawka chodnika, różnica poziomu gruntu względem ALS. Widok podwórza niekompletny.",
+    "Sprawdzić w mieście z E4C0 i poprawić nawierzchnię przy korekcie skrzyżowania.",
+    [
+      [
+        "mos-kr0",
+        47,
+        "14/11/7/5/4/4/1/1/0. Otwarty szew przy wieży, zły rytm i wysokości, krzyż w miejscu chorągiewki, brak wejścia do sklepu."
+      ],
+      [
+        "mos-kr6",
+        73,
+        "18/16/6/8/8/8/4/2/3. Szew zamknięty. Płaszczyzna tynku przecina 26 okien. Trzy wejścia, dziewięć podejść."
+      ],
+      [
+        "mos-kr7",
+        79,
+        "17/17/12/7/8/8/4/2/4. Okna odsłonięte, szew przy aptece otwarty. Okno dachowe ma odwrócone nachylenie."
+      ],
+      [
+        "mos-kr9",
+        85,
+        "18/18/13/8/8/9/4/2/5. Poprawione witryny, wieża i świetlik, zamknięty styk przy aptece. 144 odcinki skrętów, 52 testy okien."
+      ],
+      [
+        "mos-kr10",
+        85,
+        "18/18/13/8/8/9/4/2/5. 33 kadry, styk do gzymsu apteki i sufit sklepu potwierdzone. 11 pomiarów wstawki chodnika i otoczenia."
+      ]
+    ]
   ]
 }

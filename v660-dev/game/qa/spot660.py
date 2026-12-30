@@ -62,6 +62,10 @@ STREET_DOORS={
     'bay8':{'D760':(-224.557,50.480,-4.277,3.168,.366,-.931)}}
 
 
+STREET_DOORS['baytower']={**STREET_DOORS['bay4'],**STREET_DOORS['bay6'],
+    'E4BE_Sajbazar':(-187.759,90.402,-4.3405,2.181,.518,.856),
+    'E4BE_hall':(-183.638,87.851,-3.7495,3.237,.518,.856),
+    'E4BE':(-175.486,81.869,-3.5645,3.097,.932,.364)}
 STREET_DOORS['bay68']={**STREET_DOORS['bay6'],**STREET_DOORS['bay8']}
 
 
@@ -79,6 +83,7 @@ def street_entries(log,area):
         if not line.startswith('TW660 access path '):continue
         key,x,z,y,h,nx,nz,scans=json.loads(line.removeprefix('TW660 access path '))
         if key=='D7D4' and nx<0:key='D7D4_shop'
+        if key=='E4BE' and nx<.7:key='E4BE_Sajbazar' if x< -185 else 'E4BE_hall'
         if key not in pending:continue
         if not all(abs(u-v)<.004 for u,v in zip((x,z,y,h,nx,nz),pending[key])):continue
         for i,(g,support,miss,wall) in enumerate(scans):
@@ -97,6 +102,23 @@ def check_log(log,area,preview):
     lots,_,ids=scopes()[area]
     if re.search(r'ERROR:|TW_BOOT|TW_START|TW660 sectors loaded|QA FAIL',log):
         raise ValueError('engine error or full game launched')
+    if area=='baytower':
+        profile=re.findall(r'^TW_MOS tower profile 848 424 (.+)$',log,re.M)
+        if (len(profile)!=1 or log.count('TW_MOS roofE4BE 33 31')!=1 or
+                log.count('TW_MOS tower hall 48 turns 144 clear 52 paving 11')!=1 or
+                log.count('TW_MOS tower entries 9')!=1 or log.count('TW_MOS tower approach ')!=9):
+            raise ValueError('incomplete tower approaches or roof survey')
+        steps=json.loads(profile[0])
+        if len(steps)!=9 or not all(abs(v-y)<.005 for v,y in zip(steps,(.094,.09,.087,.078,.074,.071,.064,.061,.059))):
+            raise ValueError('unexpected height at Krakowska 13')
+        cuts=re.findall(r'^TW_MOS tower collisions (.+)$',log,re.M)
+        if len(cuts)!=1 or json.loads(cuts[0])!={'wall650_499':9,'wall650_498':1,'lime650_498':733,'lime650_499':1091}:
+            raise ValueError('legacy tower collisions')
+        parts=re.findall(r'^TW_MOS tower replacement (.+)$',log,re.M)
+        if len(parts)!=1 or json.loads(parts[0])!={**json.loads(cuts[0]),'metal650_498':812,
+                'metal650_499':942,'oak650_498':1924,'oak650_499':3200,'render650_498':7469,
+                'render650_499':12028,'roof650_3':1258,'rooms650_498':52,'rooms650_499':116}:
+            raise ValueError('legacy tower meshes')
     if area=='baysow':
         profile=re.findall(r'^TW_MOS sow profile 549 366 (.+)$',log,re.M)
         if (len(profile)!=1 or log.count('TW_MOS roofD7D4 17 17')!=1 or
@@ -159,7 +181,7 @@ def check_log(log,area,preview):
                 parts!={'roof650_3':[14,0],'wall650_599':[20,20],
                         'wall650_600':[4,4],'wall650_699':[11,11]}):
             raise ValueError('unexpected original mesh at number eight')
-    if area in ('bay25','bay8','bay6','bay68','bay4','bay468','baysow'):
+    if area in ('bay25','bay8','bay6','bay68','bay4','bay468','baysow','baytower'):
         hits=re.findall(r'^TW_MOS bay supports 644 (\[.*\]) (-?[0-9.]+) ([0-9.]+)$',log,re.M)
         if len(hits)!=1 or log.count('TW_MOS bay 81 ')!=1 or log.count('TW_MOS bay edges 224 362')!=1:
             raise ValueError('incomplete Sowinskiego parking survey')
@@ -406,7 +428,7 @@ def probe(dst,area):
     name=f'headless-{area}.log'
     subprocess.run([sys.executable,'-B',str(GAME/'qa/engine660.py'),'--mode','headless',
                     '--timeout','65',str(dst),'--log-file',name,'--quit-after','600',
-                    *(['--fixed-fps','60'] if area=='bay468' else []),
+                    *(['--fixed-fps','60'] if area in ('bay468','baytower') else []),
                     '--','--spot660','--area='+area],check=True)
     check_log((dst/name).read_text('utf-8-sig'),area,False)
     (dst/'probe.json').write_text(json.dumps({'area':area,'log':digest(dst/name)}),'utf8')

@@ -24,7 +24,9 @@ func streets(district,only_six=false):
  preload("res://v660/moscickiego/six.gd").new().build(d)
  print("TW660 sign panels ",JSON.stringify(removed))
  preload("res://v660/moscickiego/four.gd").new().build(d)
- if not only_six:install_fronts()
+ if not only_six:
+  if not preload("res://v660/moscickiego/tower.gd").new().build(d):push_error("Krakowska 13")
+  install_fronts()
 
 const BROWN_A=Color("4b3329")
 const BUFF_A=Color("dbcbaa")

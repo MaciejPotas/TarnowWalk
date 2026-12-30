@@ -5,12 +5,17 @@ extends "res://v660/zydowska.gd"
 func face_point(_p):
  return false
 
+func cut_face(a,b,c):
+ return face_point(a) and face_point(b) and face_point(c)
+
 func room_point(p):
  return p
 
 func move_roof(id,points,triangles,paint,pitch):
- var key={4:"E4BF",6:"E0D4","D7D4":"D7D4"}[id]
- var extent=L+(2.02 if key=="D7D4" else .01)
+ var key={4:"E4BF",6:"E0D4"}.get(id,id)
+ var bounds=AABB(Vector3(points[0][0],points[0][1],points[0][2]),Vector3.ZERO)
+ for point in points:bounds=bounds.expand(Vector3(point[0],point[1],point[2]))
+ bounds=bounds.grow(.004)
  var node=d.get_parent().get_node("Krakowska/roof650_3")
  var tf=f.affine_inverse()*node.global_transform
  var rest=ArrayMesh.new()
@@ -28,7 +33,7 @@ func move_roof(id,points,triangles,paint,pitch):
    if valid.has(k):continue
    var p=tf*pts[k]
    valid[k]=false
-   if p.x< -6.4 or p.x>extent or p.z< -17.9 or p.z>.01:continue
+   if not bounds.has_point(p):continue
    for j in points.size():
     var a=points[j]
     if p.distance_to(Vector3(a[0],a[1],a[2]))<.003:
@@ -64,7 +69,7 @@ func move_roof(id,points,triangles,paint,pitch):
  node.mesh=rest
  return true
 
-func replace_tile(label,parts,expected):
+func replace_tile(label,parts,expected,retain_rooms=true):
  var changes=[]
  var cuts={}
  var cut_bodies={}
@@ -73,7 +78,7 @@ func replace_tile(label,parts,expected):
   var local=f.affine_inverse()*node.global_transform
   var inv=local.affine_inverse()
   var replacement=ArrayMesh.new()
-  var rooms=part.begins_with("rooms")
+  var rooms=retain_rooms and part.begins_with("rooms")
   var count=0
   for i in node.mesh.get_surface_count():
    var arr=node.mesh.surface_get_arrays(i)
@@ -83,12 +88,7 @@ func replace_tile(label,parts,expected):
    var keep=PackedInt32Array()
    var move={}
    for k in range(0,indices.size(),3):
-    var inside=true
-    for j in 3:
-     if not face_point(local*points[indices[k+j]]):
-      inside=false
-      break
-    if inside:
+    if cut_face(local*points[indices[k]],local*points[indices[k+1]],local*points[indices[k+2]]):
      count+=1
      if not rooms:continue
      for j in 3:move[indices[k+j]]=true
@@ -113,7 +113,7 @@ func replace_tile(label,parts,expected):
    var tf=f.affine_inverse()*collider.global_transform
    var cut=0
    for k in range(faces.size()-3,-1,-3):
-    if face_point(tf*faces[k]) and face_point(tf*faces[k+1]) and face_point(tf*faces[k+2]):
+    if cut_face(tf*faces[k],tf*faces[k+1],tf*faces[k+2]):
      for u in 3:faces.remove_at(k)
      cut+=1
    if cut:

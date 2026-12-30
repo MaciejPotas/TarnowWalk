@@ -99,6 +99,7 @@ def entries():
     further=(DOC/'references/fronty4.md').read_text('utf-8-sig').split('\n### ')
     junction=(DOC/'references/styki.md').read_text('utf-8-sig').split('\n### ')[1:]
     shops=(DOC/'references/partery2.md').read_text('utf-8-sig').split('\n### ')[1:]
+    west2=(DOC/'references/zachod2.md').read_text('utf-8-sig').split('\n### ')
     profiles=(DOC/'references/wschod3.md').read_text('utf-8-sig').split('\n### ')
     for r in rows:
         key=r['id']
@@ -122,6 +123,14 @@ def entries():
                 r['notes']=r.get('notes','')+'\n\n'+part.strip()
                 if key in ('E4BE','D9AB','D7DA','E00F','DF38','E4BF'):
                     r.update(reference='styki.md',confidence='zdjęcie częściowe / ALS')
+        if key=='E4BE':
+            r.update(reference='krakowska13.md',confidence='zdjęcia / ALS / LoD2')
+            r['notes']=r.get('notes','')+'\n\n'+(DOC/'references/krakowska13.md').read_text('utf-8-sig')
+        for part in west2[1:]:
+            if key not in part.split(' · ')[0].split(' i '):continue
+            r['notes']=r.get('notes','')+'\n\n'+west2[0].strip()+'\n\n'+part.strip()
+            if key in ('E0FE','D870','E0CD'):
+                r.update(reference='zachod2.md',confidence='zdjęcie częściowe / ALS' if key=='E0FE' else 'prawdopodobna identyfikacja ze zdjęcia / ALS')
         if key=='BAY25':
             r.update(reference='jezdnie.md',confidence='ortofoto / geometria Krakowskiej',
                      notes=(DOC/'references/jezdnie.md').read_text('utf-8-sig').split('### Pas postojowy')[-1])
@@ -187,6 +196,8 @@ def entries():
         if key=='E0CF' and 'mos-12d' not in r['renders']:r['renders']+=' mos-12d'
         if key in ('D760','E0D4'):
             r['renders']+=' mos-68a mos-68b mos-68c mos-68e'
+        if key in ('E4BF','E0D4'):
+            r['renders']+=' mos-kr10'
         if key=='D7D4':
             r['renders']+=' mos-sow9'
         if key in ('D760','E0D4','E4BF'):
