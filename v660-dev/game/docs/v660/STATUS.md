@@ -1,3 +1,7 @@
+## 2026-12-30 - W660C125
+
+[Brama Pilzneńska 4 i Ogród Jednego Drzewa](checkpoint125.md). 15 PASS, 295 otwartych. BP4 odebrana, E092 czeka na poprawę portalu i gzymsów oraz porównanie nowej kamery wejścia. [QA lokalne](../../qa/README.md) i [rozpoznanie ulic](references125.md). Kolejne miejsca to Kręta 10, Wekslarska 19, Szeroka, Wąska przy Bimie i uliczki wokół Rynku.
+
 ## 2026-12-30 - W660C124
 
 [Wałowa 47 i uzupełnienie Bramy Pilzneńskiej](checkpoint124.md). 14 PASS, 296 otwartych po dodaniu BP4 do rejestru. [Minimalne próby](../../qa/README.md) i [źródła dla następnych ulic](references124.md). Najpierw uwagi do BP4 i Żydowskiej 22. Sprawdzić tyły kamienic od Wąskiej, zachowując odebrane elewacje Wałowej.

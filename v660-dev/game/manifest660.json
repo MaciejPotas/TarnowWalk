@@ -16,7 +16,7 @@
     "preview660.py": "7dc913a4b902f0548a47a45caf816c2beeae54c99ed1b40cf3dcfc62c27363a0",
     "render_queue660.py": "abe7e3cfe7ed2a815018b45385c6af25d50c9e0c5d9d48e57c75adc230135d64",
     "TarnowWalk.exe": "d34d36f3be1a6c49c56525ae86469b92e4f417ddf0b43cf00dd80c385c4b0562",
-    "TarnowWalk.pck": "9bbf1e803f47476a4f17dffa7c75fc19887cf17221f2191d85ffbe754ffbfbb4",
+    "TarnowWalk.pck": "926c4c96791def27ec2f1de40afc357e65181302492656dd7dabdc987bfbc5a8",
     "licenses/41-fidelity.json": "ac4da4b747a4337efc4c700b98dc5e963a665cc17850f754c4bc29e32db7463d",
     "licenses/50-evidence.json": "cf4a63fc4a6659d8b23d6e113b5d048a340458fba2451c3683d5a3d7b53a8fac",
     "licenses/52-surfaces.json": "791597f225fa0c92226af47c658213cbc5cffed53eeaad063189eb56e157ada8",
@@ -34,8 +34,8 @@
     "licenses/W6-52.json": "2577512c699433ee732fadf62a1116bc1813d5cb0dba3c2d3cced9b62b5130a3",
     "licenses/Walowa.txt": "403e2909bca3e755c6a5e6630063dd06deb0dbb91800e8d78de5481b9c232a92"
   },
-  "files_revision": "W660C124",
-  "revision": "MOS-021",
+  "files_revision": "W660C125",
+  "revision": "MOS-022",
   "source": {
     "citylife/atmosphere.gd": "c352041034a5b16c8392121107129536de9c6143bd4d37f54d53c07c2261659d",
     "citylife/coach.gdshader": "33bf91aa6eebc50d7b23fe6368daed842e2f8307645ceea2602b94151636df1e",
@@ -118,7 +118,7 @@
     "v660/diag_store.gd": "fe43163c24cfa2413084ef5ce98da59fb20f41d7ff3932ae48b9a332542e7097",
     "v660/diag_test.gd": "fd781a4f4930e9dd4ace83f9235a28b1026bcac9718e8c6f3bf7cd8a739ea4cd",
     "v660/diagnostics.gd": "33b94e2e4652a1c6520547cb1ba325ba63ef62d4c42234b9c308a2fb94187473",
-    "v660/district.gd": "5c643ec57bdb338e69656a969c2a7a639723bbd4e87aead3474a958ad62a072d",
+    "v660/district.gd": "8c4546f97783e97718a127c7a966c93ab3058c0ea6a30bfa2cb8b35b0c610746",
     "v660/door_audit.gd": "c84414270edbfeb816b104e40d7a6e23a3971a44fe40c0984d1d10bdf0fb203c",
     "v660/dress_window.gdshader": "9c073268dee2afb50707c7dfad78283c000222db0338427cc7984a6e492909f3",
     "v660/drive_checks.gd": "905503850fe34591ec2edf8dc61543cf8876ccecf7787e8da90c9b15f58a81b4",
@@ -245,6 +245,7 @@
     "v660/narutowicza.gd": "da0bf3ecaa66b882145e4ea1df5074be67e8c5b6ee5369d7af56e26c9c0c3a39",
     "v660/north.gd": "6abfe15a24e8001c0238c6135a696002a2fe6da55165813c32369210c6acfd5c",
     "v660/office7.gd": "1d424725c690df2dd9ebd28765f52fc2190e063ed8fbcc1e4500a573587db801",
+    "v660/ogrod22.gd": "edff9908580a94094307d3a45fe5854b006f4b2ff843f5c9ec96be8cec3b92bf",
     "v660/oskar.gd": "d6968c67b8aadc5352a35de869a86a400ae4df6388eb9f4cece257a12ebd232d",
     "v660/painted_lime.gdshader": "1409dc8a8079b56279dc7bf168f108b1be80e6fcf527352d4c7520f18ee94893",
     "v660/panes.gdshader": "94c63930c98c0990e2725ff05d0c75cae74e5e12edc17b400349a1bd94d440cc",
@@ -253,8 +254,8 @@
     "v660/parcels.json": "d71b42b668a35b08cf930116be322fa0b72cdfe7cc3e62ee7e254ccc95fb2b06",
     "v660/passage_survey.gd": "109386c00b78150750fe2405bee1102ef69ce8a03ad7762d228c10c0a10da5bb",
     "v660/pavilion_pair.gd": "99f7aa590963dae00b84162d31b20c392b146c1518e0aabefb36f972fff2bb9a",
-    "v660/paving.gdshader": "341142c9dc1ae472ebbf35d89c19c477a61f76cad872ecc6b04470f6ade2afad",
-    "v660/pilznenska4.gd": "24537aa1bd608009cfc23a3b50585868031454d29d61dcaa031f7449618c2462",
+    "v660/paving.gdshader": "6984f7c4f3ab2c9450a13d650618b208fde6a67cb931ed8d1af4946c2d339ec1",
+    "v660/pilznenska4.gd": "ca3d4289e5bd9c9ccb03cfc0c3e7f7093271eb23ac805e6cf7216cffc584968c",
     "v660/planty_paving.gdshader": "fc1eac8c7c9071413a8011c646e9d8d8af860115c89fef90241ccd97991ebff5",
     "v660/planty_stop.gd": "c3613632dc7e47b5d5c436dbecdf08641465673e47f58f9e6ff2e0910a8c84b7",
     "v660/planty_ticket.gd": "135a114dca2d70ba1c776545313bd6b682ae418395fc9543414637a1ab8733c8",
@@ -315,8 +316,8 @@
     "v660/urszulanki.gd": "431f90f387c4018a6d02c0d5661df3ccd0f5289615f2a333bb828fa2df9c00aa",
     "v660/urszulanska.gd": "6a8a2c4b51dd5d574982ad454e81eb3ba2875dc655d3f32917927362a2bfca51",
     "v660/verify.gd": "7f6351d6100913b93384cac733cfd8b56922a2c588d3db56c524e82163e858f6",
-    "v660/view_offsets.json": "285a2290122bb3f336fb6fa713f109656e872f88513effd0858dfdbd58d43dff",
-    "v660/views.gd": "10b4e2da897780616a6f8b854c2903bb6b38d146b129941f3bac3b758b7e16e7",
+    "v660/view_offsets.json": "245331b191779aab5e860b03adcad152255f277393f54860cc44b6e43da2ef14",
+    "v660/views.gd": "b2df260a3470a8699237943c1bd152326355e2ebd236ccf8d72a525c603e3814",
     "v660/views.json": "2db65ce414ae36186dab94004240a5ee8ec3e4ea0a9586c25b014b525ed8ae7a",
     "v660/walowa.gd": "f85e9ff175a0ef15e90991e554f6e779828b4a4fe5a6392097c8c94ac9227394",
     "v660/walowa21.gd": "3e8300c6537e2b425f30d42673725c02741fd124dc967842f7bc263cd1516448",
@@ -339,5 +340,5 @@
     "v660/zakatna.gd": "27d9105a1aab49a5fa627604598d297ae7ca1ca33d664ea5aeeb04a035c7e965",
     "v660/zydowska.gd": "6d8f1c8260f6dcfdfeb8ec7495b2c9550a15702dda847cf752ee783429102231"
   },
-  "status": "Mościckiego development sources for corridor integration. Packaged files refer to W660C124 pending integration."
+  "status": "Mościckiego development sources for corridor integration. Packaged files refer to W660C125 pending integration."
 }

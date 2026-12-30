@@ -1,7 +1,7 @@
 {
-  "published": "305feca1950db776de0a2a11c1a0c9b197a8a9ef",
-  "last_build": "W660C124",
-  "active": "BP4",
+  "published": "24886b3f3edfadb9296438382930e8ed434644ee",
+  "last_build": "W660C125",
+  "active": "E092",
   "blocked": {
     "D7D1": "Wstrzymano na życzenie użytkownika. Do oceny używać stanu W660C111. Wersja eksperymentalna zachodu nie weszła do gry."
   },
@@ -3921,6 +3921,145 @@
         "Urozmaicić fakturę muru i obróbki, detal skrzynek i iluminację."
       ],
       "evidence": "Atlas W660C124, views/BP4-* i historic-BP4-*"
+    },
+    {
+      "ids": [
+        "BP4"
+      ],
+      "action": "research",
+      "note": "Potwierdzone skosy zachodnie, profile i oprawy na elewacjach oraz wyposażenie obok bramy.",
+      "revision": "W660C125",
+      "refs": [
+        "https://gabinetytarnow.pl/zegar/",
+        "https://gabinetytarnow.pl/wp-content/uploads/2025/04/Kamienica-z17.jpg",
+        "https://gabinetytarnow.pl/wp-content/uploads/2025/04/Kamienica-z04-1024x768.jpg"
+      ]
+    },
+    {
+      "ids": [
+        "BP4"
+      ],
+      "action": "baseline",
+      "note": "Pełne kadry C124.",
+      "revision": "W660C125",
+      "evidence": "Atlas W660C125, C124 views/BP4-*"
+    },
+    {
+      "ids": [
+        "BP4"
+      ],
+      "action": "change",
+      "note": "Poprawiono naczółek i obróbki zachodniej połaci, mur, latarnie, rozkład świateł i skrzynki przy wejściu. Połączono mur z ogrodem.",
+      "revision": "W660C125",
+      "author": "implementation"
+    },
+    {
+      "ids": [
+        "BP4"
+      ],
+      "action": "test",
+      "note": "75 startów. Trzy próby wejścia, 5 promieni przez ogrodzenie i 219 pozycji kapsuły.",
+      "revision": "W660C125",
+      "ok": true,
+      "evidence": "check125.json"
+    },
+    {
+      "ids": [
+        "BP4"
+      ],
+      "action": "render",
+      "note": "Pełna scena. Zgodne ustawienia kamer w komplecie wymaganych par.",
+      "revision": "W660C125",
+      "matched": true,
+      "evidence": "check125.json",
+      "views": [
+        "detail",
+        "front",
+        "left",
+        "pedestrian",
+        "right",
+        "street"
+      ]
+    },
+    {
+      "ids": [
+        "BP4"
+      ],
+      "action": "review",
+      "note": "Dziesięć par z C124 i pięć nowych kadrów. Skosy i styk z E092, pięć osi obu frontów, lukarny, gzyms, reflektory i próg potwierdzone. Tarcza i faktury uproszczone. Tył i otwarcie w płocie szacunkowe. Nie badano migotania w ruchu.",
+      "revision": "W660C125",
+      "reviewer": "junction-review",
+      "decision": "PASS",
+      "scores": {
+        "shape": 18,
+        "facade": 18,
+        "openings": 14,
+        "roof": 9,
+        "ground": 9,
+        "materials": 7,
+        "details": 4,
+        "surroundings": 4,
+        "technical": 4
+      },
+      "blockers": [],
+      "evidence": "Atlas W660C125, views/BP4-* i historic-BP4-*"
+    },
+    {
+      "ids": [
+        "E092"
+      ],
+      "action": "research",
+      "note": "Wysoki szczyt, siedem osi, ogród od południa, otwarta furtka między trzema kratami i klon.",
+      "revision": "W660C125",
+      "refs": [
+        "https://tarnow.net.pl/articles/s/i/524443",
+        "https://teczowytarnow.pl/tcr/?lang=pl#ojd",
+        "https://thousandcastles.com/castle/pilznenska-gate-in-tarnow",
+        "https://www.not-tarnow.pl/index.php/2025/07/ogrod-jednego-drzewa-nowy-projekt-w-tarnowie/"
+      ]
+    },
+    {
+      "ids": [
+        "E092"
+      ],
+      "action": "baseline",
+      "note": "Pełne kadry C124.",
+      "revision": "W660C125",
+      "evidence": "Atlas W660C125, C124 views/E092-*"
+    },
+    {
+      "ids": [
+        "E092"
+      ],
+      "action": "change",
+      "note": "Nowe wejście i stolarka od Żydowskiej, szczyt od ogrodu, ławka, klon, mur, otwarta furtka, nawierzchnia i żarówki.",
+      "revision": "W660C125",
+      "author": "implementation"
+    },
+    {
+      "ids": [
+        "E092"
+      ],
+      "action": "test",
+      "note": "130 pozycji kapsuły. 6 promieni w otworach muru, 3 kolizje z wyposażeniem i klonem.",
+      "revision": "W660C125",
+      "ok": true,
+      "evidence": "check125.json"
+    },
+    {
+      "ids": [
+        "E092"
+      ],
+      "action": "finding",
+      "note": "Wstępnie 83/100. Sześć zgodnych par z C124, zmieniona kamera detail i dziewięć nowych widoków historycznych. Potwierdzone szczyt i dwa wysokie okna, wejście od ulicy i przejście. Brak pełnego zestawu par.",
+      "revision": "W660C125",
+      "reviewer": "square-review",
+      "decision": "PENDING_REVIEW",
+      "blockers": [
+        "Skontrolować ciemny portal w osi 5, kraty oraz podziały okien i gzymsów 2+3+2.",
+        "Poprawić mocowania, tynk muru i znaki, dodać widok obu pięter. Sprawdzić detail w parze."
+      ],
+      "evidence": "Atlas W660C125, views/E092-* i historic-E092-*"
     }
   ]
 }

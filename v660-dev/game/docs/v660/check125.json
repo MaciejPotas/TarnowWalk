@@ -1,0 +1,375 @@
+{
+  "frames": 230,
+  "baseline_only": [
+    "historic-BP4-door",
+    "historic-BP4-lamps",
+    "historic-BP4-roof",
+    "historic-BP4-walk",
+    "historic-BP4-west",
+    "historic-DC36-corner",
+    "historic-DCF3-corner",
+    "historic-DCF3-door",
+    "historic-DCF3-east",
+    "historic-DDB3-corner",
+    "historic-DDB3-street",
+    "historic-E092-bench",
+    "historic-E092-entry",
+    "historic-E092-gable",
+    "historic-E092-garden",
+    "historic-E092-gate",
+    "historic-E092-leaf",
+    "historic-E092-plan",
+    "historic-E092-side",
+    "historic-E092-street",
+    "historic-E6DF-entry",
+    "historic-E6DF-west",
+    "historic-Waska-bima",
+    "historic-Waska-east",
+    "historic-Waska-west",
+    "views/DC36-control",
+    "views/DC36-detail",
+    "views/DC36-front",
+    "views/DC36-left",
+    "views/DC36-pedestrian",
+    "views/DC36-right",
+    "views/DC36-street",
+    "views/DCF3-control",
+    "views/DCF3-detail",
+    "views/DCF3-front",
+    "views/DCF3-left",
+    "views/DCF3-pedestrian",
+    "views/DCF3-right",
+    "views/DCF3-street",
+    "views/DDB3-control",
+    "views/DDB3-detail",
+    "views/DDB3-front",
+    "views/DDB3-left",
+    "views/DDB3-pedestrian",
+    "views/DDB3-right",
+    "views/DDB3-street",
+    "views/E092-detail",
+    "views/E6DF-control",
+    "views/E6DF-detail",
+    "views/E6DF-front",
+    "views/E6DF-left",
+    "views/E6DF-pedestrian",
+    "views/E6DF-right",
+    "views/E6DF-street"
+  ],
+  "baseline": 177,
+  "retired": [
+    "views/E092-detail"
+  ],
+  "matched": 176,
+  "mismatches": {},
+  "missing": [],
+  "public_views": {
+    "DB74": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "E093": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "E090": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "E091": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "twL02": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "twL02w": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "DBAB": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "DAC2": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "BP4": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "E094": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "DB72": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "D7A6": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "DB73": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ]
+  },
+  "isolation_samples": 4537,
+  "seconds": 162.57,
+  "bima_perimeter": 84,
+  "market": {
+    "customers": 12,
+    "animated": 12,
+    "stacks": 9,
+    "baskets": 10,
+    "awnings": 12,
+    "produce": 5281
+  },
+  "walowa": {
+    "facades": 6,
+    "windows": 67,
+    "entries": 13
+  },
+  "median_draw_calls": 4653.0,
+  "median_triangles": 10209640.5,
+  "revision": "W660C125",
+  "code": "24886b3f3edfadb9296438382930e8ed434644ee",
+  "engine": "4.7.2 Windows",
+  "baseline_code": "305feca1950db776de0a2a11c1a0c9b197a8a9ef",
+  "windows_sha256": "35b20e944b8d60d80178dbe0292987336826dd2c50f4def3431ec6c813cf6c2b",
+  "pck_sha256": "926c4c96791def27ec2f1de40afc357e65181302492656dd7dabdc987bfbc5a8",
+  "qa": 358,
+  "fleet": 6,
+  "assets": 282,
+  "starts": 75,
+  "start_errors": [],
+  "route_samples": 1431,
+  "obstructions": 0,
+  "passages": 54,
+  "max_step_m": 0.01594186,
+  "planting_hits": 6,
+  "retained_bays": 38,
+  "dbab_doors": 5,
+  "dbab_probes": 15,
+  "dac2_doors": 2,
+  "dac2_probes": 6,
+  "dac2_local_probes": 9,
+  "dac2_old_triangles": 3,
+  "gate_inset_m": 0.94,
+  "full": {
+    "before": {
+      "first_ms": 71890,
+      "last_ms": 93574,
+      "foreground_samples": 2830,
+      "exit": 0,
+      "right_focus_samples": 0,
+      "game_focused": false,
+      "visible_samples": 615,
+      "secondary_verified": true,
+      "seconds": 95.38646049999807
+    },
+    "after": {
+      "first_ms": 120702,
+      "last_ms": 159285,
+      "foreground_samples": 4537,
+      "exit": 0,
+      "right_focus_samples": 0,
+      "game_focused": false,
+      "visible_samples": 1189,
+      "secondary_verified": true,
+      "seconds": 162.56793729999845
+    }
+  },
+  "local_only": [
+    {
+      "area": "bp4west",
+      "frames": 5,
+      "lots": [
+        "BP4"
+      ],
+      "first_ms": 7392,
+      "last_ms": 7482,
+      "seconds": 8.375
+    },
+    {
+      "area": "garden",
+      "frames": 11,
+      "lots": [
+        "E092",
+        "BP4"
+      ],
+      "first_ms": 14881,
+      "last_ms": 15286,
+      "seconds": 16.23
+    }
+  ],
+  "BP4_survey": [
+    345,
+    2.54778671264648,
+    3.0611686706543,
+    [
+      [
+        391.348175048828,
+        -139.352462768555,
+        "Lot_E092",
+        5.51
+      ],
+      [
+        391.876617431641,
+        -138.442443847656,
+        "Lot_BP4",
+        5.51
+      ],
+      [
+        391.348175048828,
+        -139.352462768555,
+        "Lot_E092",
+        9.41
+      ],
+      [
+        391.876617431641,
+        -138.442443847656,
+        "Lot_BP4",
+        9.41
+      ],
+      [
+        391.348175048828,
+        -139.352462768555,
+        "Lot_E092",
+        12.41
+      ],
+      [
+        391.876617431641,
+        -138.442443847656,
+        "Lot_BP4",
+        12.41
+      ]
+    ]
+  ],
+  "BP4_access": {
+    "windows": 29,
+    "approach": 3,
+    "gate": 13,
+    "yard_doors": 74,
+    "street": 132,
+    "max_step": 0.0216
+  },
+  "E092_access": {
+    "capsule": 130,
+    "max_step": 0.015,
+    "rays": 6,
+    "trunk": "GardenMaple",
+    "obstacles": [
+      "OpenLeaf",
+      "GardenBench"
+    ],
+    "clear_width": 1.339,
+    "tips": 270
+  },
+  "review": {
+    "BP4": {
+      "ids": [
+        "BP4"
+      ],
+      "action": "review",
+      "note": "Dziesi\u0119\u0107 par z C124 i pi\u0119\u0107 nowych kadr\u00f3w. Skosy i styk z E092, pi\u0119\u0107 osi obu front\u00f3w, lukarny, gzyms, reflektory i pr\u00f3g potwierdzone. Tarcza i faktury uproszczone. Ty\u0142 i otwarcie w p\u0142ocie szacunkowe. Nie badano migotania w ruchu.",
+      "revision": "W660C125",
+      "reviewer": "junction-review",
+      "decision": "PASS",
+      "scores": {
+        "shape": 18,
+        "facade": 18,
+        "openings": 14,
+        "roof": 9,
+        "ground": 9,
+        "materials": 7,
+        "details": 4,
+        "surroundings": 4,
+        "technical": 4
+      },
+      "blockers": [],
+      "evidence": "Atlas W660C125, views/BP4-* i historic-BP4-*"
+    },
+    "E092": {
+      "ids": [
+        "E092"
+      ],
+      "action": "finding",
+      "note": "Wst\u0119pnie 83/100. Sze\u015b\u0107 zgodnych par z C124, zmieniona kamera detail i dziewi\u0119\u0107 nowych widok\u00f3w historycznych. Potwierdzone szczyt i dwa wysokie okna, wej\u015bcie od ulicy i przej\u015bcie. Brak pe\u0142nego zestawu par.",
+      "revision": "W660C125",
+      "reviewer": "square-review",
+      "decision": "PENDING_REVIEW",
+      "scores": {
+        "shape": 18,
+        "facade": 16,
+        "openings": 12,
+        "roof": 9,
+        "ground": 8,
+        "materials": 7,
+        "details": 4,
+        "surroundings": 4,
+        "technical": 5
+      },
+      "blockers": [
+        "Skontrolowa\u0107 ciemny portal w osi 5, kraty oraz podzia\u0142y okien i gzyms\u00f3w 2+3+2.",
+        "Poprawi\u0107 mocowania, tynk muru i znaki, doda\u0107 widok obu pi\u0119ter. Sprawdzi\u0107 detail w parze."
+      ],
+      "evidence": "Atlas W660C125, views/E092-* i historic-E092-*"
+    }
+  }
+}
