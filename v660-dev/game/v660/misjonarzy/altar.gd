@@ -154,10 +154,12 @@ func candle(x,y,z,h):
  spindle(x,y+h*0.7,z,0.066,h*0.59,CREAM)
  oval(x,y+h+0.033,z,0.027,0.079,0.027,FLAME)
 
-func shrine(side):
+func shrine(side,chapel=false,return_wall=false):
  var main = side == 0
  var scale_factor = 1.0 if main else 0.59
  frame = Transform3D(Basis.from_scale(Vector3.ONE*scale_factor),Vector3(side*7,0.36 if main else 0.0,-26.0 if main else -16.0))
+ if chapel:frame=Transform3D(Basis.from_scale(Vector3.ONE*.695),Vector3(-7.5,0,-26.91))
+ if return_wall:frame=Transform3D(Basis(Vector3.UP,PI).scaled_local(Vector3.ONE*.61),Vector3(side*10.08,0,-3.93))
  panel(0,0.099,0,5.08,0.198,1.48,DARK)
  panel(0,0.756,0,4.7,1.13,1.16,OAK)
  panel(0,1.362,0,4.93,0.114,1.37,CREAM)
@@ -194,7 +196,11 @@ func shrine(side):
     spindle(col,ring,0.208,0.26,0.079,GOLD)
    finial(col,5.97,0.208,2.513-j*0.876,0.288)
   canopy(s*1.697,5.48,0.22,1.128,1.311)
-  saint(s*1.7,3.14,0.028,1.86,RED if s<0 else CREAM,CREAM if s<0 else RED,true,true)
+  if return_wall:
+   saint(s*1.7,3.14,.028,1.63,BLUE if s<0 else DARK,CREAM)
+  elif chapel:
+   saint(s*1.7,3.14,.028,1.46,DARK,CREAM)
+  else:saint(s*1.7,3.14,0.028,1.86,RED if s<0 else CREAM,CREAM if s<0 else RED,true,true)
  canopy(0,5.63,0.34,2.28,1.634)
  if main:
   saint(-0.551,3.14,0.04,2.135,BLUE,CREAM)
@@ -209,14 +215,72 @@ func shrine(side):
   canopy(0,8.031,0.22,1.347,1.112)
   finial(0,9.138,0,1.061,0.366)
   cross_at(0,10.204,0,0.48,GOLD)
+ elif return_wall:
+  if side<0:
+   saint(.11,3.14,0,2.38,EDGE,CREAM,false,true)
+   saint(-.27,4.23,.33,.94,CREAM,CREAM)
+   spindle(.6,4.3,.24,.046,2.26,BRASS)
+   for i in 3:oval(.6+.087*(i-1),5.46-.069*abs(i-1),.24,.088,.213,.093,CREAM)
+  else:
+   panel(0,4.55,.14,.12,2.75,.081,OAK)
+   panel(0,5.26,.14,1.92,.1,.082,OAK)
+   oval(0,5.2,.26,.23,.3,.2,SKIN)
+   oval(0,4.79,.24,.33,.62,.155,SKIN)
+   for s in [-1,1]:
+    rod(Vector3(0,4.99,.23),Vector3(s*.82,5.26,.23),.092,SKIN)
+    rod(Vector3(.08*s,4.46,.24),Vector3(.034*s,3.64,.24),.108,SKIN)
+   panel(0,4.45,.24,.372,.224,.197,CREAM)
+  cross_at(0,7.983,.329,.783,GOLD)
+ elif chapel:
+  saint(0,3.14,0,2.25,BLUE,CREAM)
+  saint(-.32,4.12,.34,.92,CREAM,CREAM)
+  flowers(Vector3(1.47,1.4,.4),.292)
+  for i in 24:
+   var a=PI*i/24.
+   var b=PI*(i+1)/24.
+   for r in [1.71,2.02]:
+    rod(Vector3(r*cos(a),4.24+r*sin(a),.44),Vector3(r*cos(b),4.24+r*sin(b),.44),.068,GOLD)
+   if i%2==0:
+    var x=1.86*cos(a)
+    var y=4.24+1.86*sin(a)
+    oval(x,y,.44,.32,.32,.09,BRASS)
+    oval(x,y,.49,.21,.21,.044,RED if i%4==0 else BLUE)
+  for i in 17:
+   var x=(i-8)*.283
+   rod(Vector3(x-.141,1.26,.719),Vector3(x,1.11,.719),.058,CREAM)
+   rod(Vector3(x+.141,1.26,.719),Vector3(x,1.11,.719),.058,CREAM)
  else:
   saint(0,3.14,0,2.37,BLUE if side<0 else RED,CREAM, false,side>0)
   cross_at(0,7.983,0.329,0.783,GOLD)
 
+func flowers(center,r):
+ var leaf=Color("2f5830")
+ spindle(center.x,center.y+.09,center.z,r*.94,.177,BRASS)
+ for i in 27:
+  var dir=Vector3.RIGHT.rotated(Vector3.UP,i*2.4)
+  var h=(.46+float(i%7)*.055)*r
+  var p=center+dir*r*(.28+float(i%5)*.167)+Vector3.UP*(.17+h)
+  rod(center+Vector3.UP*.1,p,.012,leaf)
+  var tip=center+dir*r*1.14+Vector3.UP*(.14+h*.38)
+  var axis=tip-center
+  part("oval",center+Vector3.UP*.11+axis*.53,Vector3(.059,axis.length(),.073),leaf,Basis(Quaternion(Vector3.UP,axis.normalized())))
+  for j in 5:
+   var offset=Vector3(cos(j*TAU/5),sin(j*TAU/5),.05)*.029
+   part("oval",p+offset,Vector3(.051,.055,.05),CREAM if i%5 else Color("be3941"))
+  oval(p.x,p.y,p.z+.033,.037,.036,.028,GOLD)
+
 func furnish():
  for side in [0,-1,1]:
   shrine(side)
+ shrine(-1,true)
+ for side in [-1,1]:shrine(side,false,true)
  frame = Transform3D(Basis.IDENTITY,Vector3(0,0.36,-18.5))
+ flowers(Vector3(0,0,.736),.38)
+ for i in 25:
+  var x=(i-12)*.097
+  rod(Vector3(x-.048,.971,.511),Vector3(x,.91,.511),.017,CREAM)
+  rod(Vector3(x+.048,.971,.511),Vector3(x,.91,.511),.017,CREAM)
+  oval(x,.9,.511,.034,.029,.022,CREAM)
  panel(0,0.074,0,1.58,0.148,0.835,STONE)
  panel(0,0.49,0,1.422,0.728,0.749,STONE)
  panel(0,0.907,0,2.432,0.147,0.981,STONE)

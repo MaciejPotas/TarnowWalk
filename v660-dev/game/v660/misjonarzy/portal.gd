@@ -9,6 +9,9 @@ const DOOR=Vector2(-610,365.5)
 
 func setup(controller):
  hub=controller
+ var exterior=preload("res://v660/misjonarzy/exterior.gd").new()
+ get_parent().add_child(exterior)
+ exterior.build()
  process_mode=PROCESS_MODE_ALWAYS
  layer=105
  hint=Label.new()
@@ -49,8 +52,8 @@ func enter():
  env.background_mode=Environment.BG_COLOR
  env.background_color=Color("2d2431")
  env.ambient_light_source=Environment.AMBIENT_SOURCE_COLOR
- env.ambient_light_color=Color("fff1e0")
- env.ambient_light_energy=.32
+ env.ambient_light_color=Color("e5ebff")
+ env.ambient_light_energy=.205
  env.tonemap_mode=Environment.TONE_MAPPER_FILMIC
  env.ssao_enabled=true
  env.ssao_radius=.75
@@ -60,7 +63,7 @@ func enter():
  cam.environment=env
  nave.furnish()
  move_child(hint,-1)
- Input.mouse_mode=Input.MOUSE_MODE_CAPTURED
+ if hub and not "--qa660" in OS.get_cmdline_user_args():Input.mouse_mode=Input.MOUSE_MODE_CAPTURED
 
 func leave():
  view.queue_free()
@@ -97,5 +100,5 @@ func _process(dt):
  var p=cam.position
  if nave.clear_at(p+Vector3.RIGHT*delta.x):p.x+=delta.x
  if nave.clear_at(p+Vector3.BACK*delta.z):p.z+=delta.z
- p.y=1.66+.36*smoothstep(16.8,17.8,-p.z)
+ p.y=nave.eye_height(p)
  cam.position=p
