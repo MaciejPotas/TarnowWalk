@@ -199,6 +199,16 @@ func run(q,start:int,count:int):
     p=Vector3([239.61,239.45,257.24,246.313,243.248][j],0.,[-242.93,-258.25,-239.27,-247.934,-246.74][j])
     if j==1:face=Vector3(250.465,0.,-260.38)
     if j==2:face=Vector3(257.96,0.,-250.537)
+   # Northern street elevations. Default parcel cameras faced the rear wings.
+   if r[0] in ["DAC3","DAC4","DC5F","DB72","D7A6","DB73"] and "--historic" in OS.get_cmdline_user_args():
+    var facades={"DAC3":[291.34,-229.915,13.4],"DAC4":[302.44,-227.65,12.2],"DC5F":[310.57,-225.59,9.92],"DB72":[321.606,-221.11,11.2],"D7A6":[335.045,-215.085,16.3],"DB73":[347.855,-209.455,14.4]}
+    var edge=facades[r[0]]
+    var tilt=.2 if edge[0]<308. else (.29 if edge[0]<314. else .445)
+    var west=Vector3(-1.,0.,-tilt).normalized()
+    var north=Vector3(tilt,0.,-1.).normalized()
+    face=Vector3(edge[0],0.,edge[1])
+    p=face+north*[12.22,10.52,10.11,4.412,8.82][j]+west*[0.,-7.03,7.63,0.,-2.67][j]
+    r[6]=edge[2]
    if r[0]=="DABB":
     face=Vector3(321.22,0.,-236.76)
     p=Vector3([317.092,305.24,328.34,318.74,310.16][j],0.,[-226.018,-229.58,-220.43,-230.584,-228.81][j])
@@ -1146,6 +1156,31 @@ func run(q,start:int,count:int):
  if "--historic" in OS.get_cmdline_user_args():
   if "--inspect" in OS.get_cmdline_user_args():
    preload("res://v660/inspect.gd").check_accesses(district.get_parent(),space)
+  # Traverse the OSM centreline from Rybna to the Lwowska junction.
+  var walk=[[281.031, -240.384], [297.943, -237.776], [311.859, -233.888], [325.794, -228.2], [339.711, -221.321], [350.117, -215.217], [350.691, -214.932], [362.912, -208.787], [373.653, -203.036], [384.721, -196.315], [395.331, -188.76], [401.909, -182.242]]
+  var defects=[]
+  var tested=0
+  var jump=0.
+  for offset in [-.48,0.,.48]:
+   var last_floor=null
+   for segment in range(1,walk.size()):
+    var a=Vector3(walk[segment-1][0],0.,walk[segment-1][1])
+    var b=Vector3(walk[segment][0],0.,walk[segment][1])
+    var steps=ceili(a.distance_to(b)/.42)
+    for k in range(steps+int(segment==walk.size()-1)):
+     var p0=a.lerp(b,k/float(steps))+(b-a).normalized().cross(Vector3.UP)*offset
+     var hit0=space.intersect_ray(PhysicsRayQueryParameters3D.create(p0+Vector3.UP*7.,p0-Vector3.UP*9.,1))
+     tested+=1
+     if hit0.is_empty() or hit0.normal.y<.82:
+      defects.append(["surface",p0.x,p0.z])
+      continue
+     var level=hit0.position
+     if last_floor!=null:jump=maxf(jump,absf(last_floor.y-level.y))
+     var block0=space.intersect_ray(PhysicsRayQueryParameters3D.create(level+Vector3.UP*.21,level+Vector3.UP*1.94,1))
+     if block0:defects.append([str(block0.collider.name),p0.x,p0.z])
+     last_floor=level
+  print("TW_WALOWA_WALK ",JSON.stringify([tested,jump,defects]))
+  if not defects.is_empty() or jump>.21:qa.bad+=1
   var island=district.get_node("Lot_E7C8")
   var blocked=[]
   var footing=[]
@@ -1160,6 +1195,31 @@ func run(q,start:int,count:int):
   print("TW_BIMA perimeter ",footing.size()," blocked ",blocked)
   if not blocked.is_empty():qa.bad+=1
   for view in [
+   ["DAC3-front",293.304,6.69,-240.432,291.335,10.0,-229.915,74.0],
+   ["DAC3-door",292.605,6.11,-236.697,291.335,6.45,-229.915,70.0],
+   ["DAC3-roof",293.36,13.64,-240.727,291.335,15.15,-229.915,53.0],
+   ["DAC4-front",304.808,6.16,-238.085,302.44,10.0,-227.65,74.0],
+   ["DAC4-door",303.967,5.58,-234.379,302.44,5.92,-227.65,70.0],
+   ["DAC4-roof",304.875,13.11,-238.377,302.44,15.68,-227.65,53.0],
+   ["DC5F-front",313.541,5.81,-235.869,310.57,8.0,-225.59,74.0],
+   ["DC5F-door",312.486,5.23,-232.219,310.57,5.57,-225.59,70.0],
+   ["DC5F-roof",313.624,12.76,-236.157,310.57,12.03,-225.59,53.0],
+   ["DB72-front",327.737,5.55,-230.068,323.27,7.23,-220.345,74.0],
+   ["DB72-door",326.15,4.97,-226.615,323.27,5.31,-220.345,70.0],
+   ["DB72-roof",327.862,12.5,-230.341,323.27,10.75,-220.345,53.0],
+   ["D7A6-front",339.304,5.18,-224.901,335.045,9.17,-215.085,74.0],
+   ["D7A6-door",337.792,4.6,-221.415,335.045,4.94,-215.085,70.0],
+   ["D7A6-roof",339.424,12.13,-225.176,335.045,15.0,-215.085,53.0],
+   ["DB73-front",352.199,4.87,-219.234,347.855,9.0,-209.455,74.0],
+   ["DB73-door",350.656,4.29,-215.761,347.855,4.63,-209.455,70.0],
+   ["DB73-roof",352.321,11.82,-219.508,347.855,14.97,-209.455,53.0],
+   ["DABB-gate",312.13,5.64,-234.0,312.86,5.03,-240.38,56.0],
+   ["DABB-arches",318.54,5.05,-229.4,321.0,5.46,-236.82,59.0],
+   ["DABB-crown",325.92,12.95,-225.0,321.0,14.1,-237.0,54.0],
+   ["D648-shops",245.0,7.14,-245.4,246.7,7.94,-235.0,78.0],
+   ["DBAB-figure",277.26,6.11,-236.27,274.62,5.63,-232.48,46.0],
+   ["lwowska",350.0,4.26,-216.6,388.0,5.0,-195.0,69.0],
+   ["toward37",299.32,5.71,-235.01,334.15,6.06,-220.43,62.0],
    ["D719-porch",156.006,9.537,-129.999,147.555,11.44,-129.048,58.],
    ["D719-door",151.535,9.46,-129.48,146.69,9.931,-128.95,53.],
    ["D719-shrine",145.24,9.11,-115.3,143.43,12.72,-125.69,60.],

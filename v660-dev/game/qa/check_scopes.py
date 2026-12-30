@@ -22,6 +22,13 @@ def conflicts(text):
             skip=None
         if not depth:
             variables.clear()
+            # Simple parameter lists only. Do not split array, dictionary,
+            # string or constructor defaults on their internal commas.
+            sig=re.match(r"(?:static\s+)?func\s+\w+\s*\(([\w\s,:=.\-]*)\)",body)
+            if sig:
+                for arg in sig[1].split(","):
+                    param=re.match(r"\s*([A-Za-z_]\w*)",arg)
+                    if param:variables.append((0,param[1],line))
             continue
         while variables and variables[-1][0]>depth: variables.pop()
         if "func(" in body or "func (" in body:
@@ -38,7 +45,8 @@ def check(source):
     errors=[]
     for path in sorted((source/"v660").rglob("*.gd")):
         code=path.read_text("utf-8-sig")
-        if '"""' in code or "'''" in code:continue
+        for quote in (chr(34)*3,chr(39)*3):
+            code=re.sub(quote+'.*?'+quote,lambda m:chr(10)*m[0].count(chr(10)),code,flags=re.S)
         for key,first,line in conflicts(code):
             errors.append(f"{path.name}:{line} duplicate local {key} (first at {first})")
     if errors:raise ValueError("\n".join(errors))

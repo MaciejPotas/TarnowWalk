@@ -9,6 +9,9 @@ CAMERA_FIELDS = ('camera','angles','fov','lighting','size','renderer','profile',
 EXTRA = {'historic-walowa':['D648','DBAB','D64B','D64A'], 'historic-east':['DABA','DABB'],
          'historic-burek':['E424','E3B3','E3B4','E2B5'], 'historic-rynek':['D7D1']}
 
+EXTRA['historic-toward37']=['DAC3','DAC4','DC5F','DB72','D7A6','DB73','DABB']
+EXTRA['historic-lwowska']=['DABA','DB73','DB74']
+EXTRA['historic-east']+=['DB72','D7A6','DB73']
 EXTRA['historic-burek-aisle'] = EXTRA['historic-burek']
 
 def cameras(root):
@@ -29,7 +32,7 @@ def cameras(root):
 def media(before,after,registry):
     a,b = cameras(before),cameras(after)
     images,targets,hashes,checks = {},defaultdict(list),{},{}
-    for key in sorted(a.keys()|b.keys(),key=lambda k:(k!='historic-E7C8-roof',not k.endswith('-front'),k)):
+    for key in sorted(a.keys()|b.keys(),key=lambda k:(k!='historic-toward37',not k.endswith('-front'),k)):
         if key in a and key in b:
             checks[key] = [k for k,x,y in zip(CAMERA_FIELDS,a[key][1],b[key][1]) if x!=y or x is None]
             if a[key][0]==b[key][0]: checks[key].append('identical file')
@@ -85,7 +88,7 @@ small,.muted{color:#536e7c;font-size:13px}summary{cursor:pointer}details{margin-
 #notes{margin:14px 0}ul{padding-left:20px;margin:6px 0}
 @media(max-width:900px){.grid{grid-template-columns:1fr}.panel{padding:10px}main{padding:12px}}
 </style>
-<header><div class="row wide"><div><small>TARNÓW WALK 3D &nbsp; / &nbsp; CENTRUM I BUREK</small><h1>Atlas rekonstrukcji</h1></div><div id="version"></div></div></header>
+<header><div class="row wide"><div><small>TARNÓW WALK 3D &nbsp; / &nbsp; WAŁOWA OD RYBNEJ W STRONĘ LWOWSKIEJ</small><h1>Atlas rekonstrukcji</h1></div><div id="version"></div></div></header>
 <main><article hidden class="panel" style="border-left:6px solid #c47b36;margin-bottom:12px" id="evidence"></article><div id="stats"></div>
 <details id="launch" hidden class="panel" style="margin:14px 0"><summary style="cursor:pointer;font-weight:bold">Ładowanie, menu i wyniki testów</summary><div id="timing"></div><div id="launchButtons" class="row"></div><img id="launchFrame" style="display:block;width:100%;margin-top:12px" alt="Zrzut gry z testu uruchomienia"></details><div id="filters" class="row">
 <input id="search" placeholder="Ulica lub ID" aria-label="Ulica lub ID">
@@ -158,7 +161,7 @@ if(data.startup){
  $('launchButtons').firstElementChild?.click()
  if(data.run)for(const text of data.run.notes){const p=document.createElement('p');p.textContent=text;$('timing').append(p)}
 }
-let selected=(V.targets['E7C8']?'E7C8':data.next)||order[0],mode='all',shown=[],view=[-45,-308,545,532]
+let selected=(V.targets['D7A6']?'D7A6':data.next)||order[0],mode='all',shown=[],view=[-45,-308,545,532]
 const points=p=>p.map(a=>a.join(',')).join(' ')
 function zoomBox(v){view=v;$('map').setAttribute('viewBox',view.join(' '))}
 function zoom(r,f=.5,g=.5){if(view[2]*r<20||view[2]*r>950)return;zoomBox([view[0]+view[2]*(1-r)*f,view[1]+view[3]*(1-r)*g,view[2]*r,view[3]*r])}

@@ -95,6 +95,9 @@ func retail(x,w,z,entry,kind):
    box(x+s*.353,bottom+.634,z+.273,.513,.352,.062,walnut)
   box(x,bottom+.029,z+.168,w+.183,.102,.382,stone)
  else:
+  if kind in [31,33,35,37]:
+   preload("res://v660/walowa_south.gd").display(self,x,bottom,w,z,kind)
+   return
   if kind==6 or kind==3:
    # Counter display with shallow oak cases, stacked boxes and tins.
    box(x,bottom+.61,z+.283,w-.203,.394,.156,walnut)
@@ -146,7 +149,7 @@ func build(parent):
  merchandise=preload("res://v660/models.gd").new()
  cream=d.material("eedbc1",.88)
  white=d.material("f5edda",.81)
- ash=d.material("bcc2be",.92)
+ ash=d.material("b3c2cb",.92)
  pale=d.material("d7d2ab",.87)
  sage=d.material("b3ad82",.87)
  peach=d.material("d49876",.89)
@@ -156,19 +159,21 @@ func build(parent):
  soot=d.material("3c3934",.64)
  metal=d.material("9f845c",.36,.637)
  red=d.material("84232b",.73)
- roof=d.material("944744",.485,.324)
+ roof=d.material("ae5148",.485,.324)
  hungarian_square()
  gate23()
  number24()
  number30()
  number32()
+ preload("res://v660/walowa_south.gd").new().build(self)
  advertising_column()
 func number30():
+ var mint=d.material("a4c7be",.85)
  datum=3.213
  var ends=[[310.97,-241.22],[314.83,-239.71],[314.69,-239.44],[316.93,-238.54],[327.22,-234.37],[327.35,-234.64],[331.38,-233.05]]
  for k in [0,2,3,5]:
   front(Vector2(ends[k][0],ends[k][1]),Vector2(ends[k+1][0],ends[k+1][1]))
-  band(1.528,.116,4.42,peach,.153)
+  band(1.528,.116,4.42,mint,.153)
   band(7.955,.118,8.514,ash,.163)
   for level in [3.733,7.98,11.771]:
    band(level,.186,.181,cream,.312)
@@ -180,37 +185,26 @@ func number30():
    for y in [3.887,4.032,8.009,11.692,11.89]:
     box(4.642,y,.983,7.27,.147,.289,cream)
    for x in [2.841,6.443]:
-    arc(x,2.586,.871,1.77,1.186,.112,.313,white)
-    for side in [-1,1]:
-     box(x+1.693*side,2.507,.878,.177,.379,.369,cream)
-     box(x+1.693*side,2.716,.896,.306,.13,.433,white)
-    retail(x,1.93,.217,false,int(x))
+    # Deep undercroft. Only two arched openings below the bay.
+    retail(x,1.534,.217,x<4.,6)
+    arc(x,2.407,.779,1.769,1.248,.174,.688,cream,0.,PI,31)
+    arc(x,2.407,1.135,1.734,1.173,.067,.088,white,0.,PI,31)
+    for j in 28:
+     var dx=(j-13.5)*3.602/28.
+     var spring=2.407+1.248*sqrt(maxf(0.,1.-dx*dx/3.129))
+     box(x+dx,(spring+3.853)*.5,.75,.131,3.853-spring,.641,cream)
     cartouche(x,7.231,1.084,1.24)
     for side in [-1,1]:
      box(x+.851*side,7.564,1.024,1.824,.111,.103,white,-.296*side)
      for floor_i in 2:window(x+side*.711,5.384+3.983*floor_i,1.025,1.115,2.161,walnut,floor_i==1 and side==1)
    for floor_i in 2:window(9.557,5.384+3.983*floor_i,.238,1.16,2.161,walnut,false)
    cartouche(9.557,7.172,.322,.98)
-   arc(4.642,11.855,.926,1.416,1.363,.171,.392,cream)
-   arc(4.642,11.855,.903,1.157,1.149,.074,.332,white)
-   for j in 24:
-    var dx=(j-11.5)*.117
-    var rise=1.38*sqrt(1.-dx*dx/2.016)
-    box(4.642+dx,11.84+rise*.5,.714,.121,rise,.311,ash)
-   for i in 12:
-    box(4.642,12.465,1.031,.513,.103,.071,soot,i*PI/12.)
-   arc(4.642,12.465,1.083,.347,.466,.073,.12,white,0.,TAU,24)
-   box(4.642,12.464,1.112,.042,.874,.046,cream)
-   box(4.642,12.464,1.112,.561,.042,.046,cream)
-   for side in [-1,1]:
-    arc(4.642+side*.545,12.317,1.024,.199,.313,.048,.137,cream,-1.2,4.783,13)
-   box(8.829,1.203,.251,1.313,2.874,.212,walnut)
-   box(8.829,1.439,.383,1.156,2.264,.062,d.panes[0])
-   box(8.829,2.087,.436,1.175,.064,.06,walnut)
-   box(9.281,1.18,.493,.045,.477,.076,metal)
-   for s in [-1,1]:box(8.829+s*.661,1.195,.465,.101,2.726,.143,cream)
-   arc(8.829,2.634,.537,.667,.681,.094,.186,cream)
-   for side in [-1,1]:box(8.829+side*.672,2.599,.541,.145,.247,.233,white)
+   for pier in [1.04,4.642,8.244]:
+    for j in 6:
+     box(pier,2.054+j*.112,.682+j*.02,.172+j*.058,.114,.446+.057*j,white if j==3 else cream)
+    box(pier,2.286,1.046,.159,.411,.109,white)
+   retail(9.625,1.813,.226,false,6)
+   crest30()
   else:
    var mid=width*.5
    var bays=1 if k==2 else 2
@@ -224,16 +218,74 @@ func number30():
      for i in 16:box(mid+side*(mid-.215),4.09+.482*i,.408,.419,.022,.021,ash)
      box(mid+side*1.126,6.874,.286,.413,.088,.106,cream)
      box(mid+side*.526,7.391,.303,1.197,.082,.141,white,-.388*side)
-   retail(mid,width-.968,.239,k==0,k)
-   if k==0:
-    box(mid,3.407,.422,3.063,.564,.153,red)
-    text(mid,3.435,.51,"RESTAURACJA",.168)
+   if k==0:oak_gate(mid)
+   else:retail(mid,width-.641 if k==2 else width-.968,.239,false,k)
    if k==5:
     box(mid,3.352,.434,2.964,.42,.161,soot)
     text(mid,3.363,.525,"YAYOI RAMEN",.187)
    if k==2:box(.077,5.857,.398,.129,12.46,.136,soot)
   band(12.103,.261,.142,zinc,.514)
-  d.box(pos(width*.5,12.84,-.166),Vector3(width,1.933,.116),roof,yaw,Color.WHITE,-.562)
+  copper30(k)
+
+func copper30(k):
+ # Standing seams, two rectangular roof lights and raised ridge.
+ var sz=3.148
+ var angle=-.49
+ var centre=pos(width*.5,13.403,-.272)
+ d.box(centre,Vector3(width+.018,sz,.147),roof,yaw,Color.WHITE,angle)
+ var count=ceili(width/.704)
+ for i in count:
+  d.box(pos((i+.5)*width/count,13.438,-.188),Vector3(.034,sz,.051),red,yaw,Color.WHITE,angle)
+ band(14.788,-1.018,.132,zinc,.244)
+ if k in [0,5]:
+  var x=width*.5
+  box(x,13.036,.116,.935,1.02,.617,red)
+  box(x,13.052,.459,.679,.744,.075,d.glass)
+  box(x,13.56,.199,1.027,.102,.744,zinc)
+  box(x,12.577,.462,.966,.066,.206,stone)
+  for side in [-1,1]:box(x+side*.366,13.05,.51,.068,.846,.076,zinc)
+
+func crest30():
+ # Double curvature, a stucco cipher on a solid field.
+ var prev=Vector2(1.012,12.02)
+ for j in range(1,65):
+  var dx=(j/64.-.5)*7.26
+  var rise=2.247/(1.+pow(absf(dx)/1.467,4.))
+  var pt=Vector2(4.642+dx,12.02+rise)
+  var c=(prev+pt)*.5
+  box(c.x,(c.y+11.884)*.5,.838,.118,c.y-11.884,.387,ash)
+  for off in [0.,-.23]:
+   box(c.x,c.y+off,1.035,pt.distance_to(prev)+.043,.133 if off==0. else .067,.262 if off==0. else .121,cream if off==0. else white,(pt-prev).angle())
+  prev=pt
+ arc(4.642,13.154,1.081,.493,.589,.112,.156,cream,0.,PI,21)
+ cartouche(4.642,13.092,1.128,1.62)
+ for side in [-1,1]:
+  box(4.642+side*.261,12.941,1.142,.092,.772,.103,white)
+  box(4.642+side*.13,13.028,1.165,.063,.527,.109,cream,.49*side)
+
+func oak_gate(x):
+ var foot=pos(x,0.,0.)
+ var b=d.height(foot.x,foot.z)-datum
+ var h=3.071-b
+ var oak=d.material("38211c",.62)
+ box(x,b+h*.5,.277,2.623,h,.207,oak)
+ for side in [-1,1]:
+  var u=x+side*.581
+  box(u,b+h*.5,.405,1.074,h-.21,.104,walnut)
+  box(u,2.583,.481,.967,.561,.068,d.glass)
+  box(u,2.307,.543,1.108,.109,.111,oak)
+  box(u,1.568,.477,.833,1.139,.059,d.panes[0])
+  for k in [-1,1]:
+   box(u+.449*k,1.569,.522,.068,1.276,.088,oak)
+   box(u,1.569+.609*k,.524,.935,.073,.088,oak)
+   box(u+.482*k,2.584,.537,.067,.59,.084,oak)
+  box(u,b+.48,.489,.824,.557,.069,oak)
+  box(u,b+.48,.53,.707,.458,.062,walnut)
+  box(x+.134*side,1.138,.613,.046,.342,.085,metal)
+  box(x+side*1.287,b+.157,.453,.245,.391,.332,stone)
+ box(x,3.413,.42,2.978,.569,.136,red)
+ for side in [-1,1]:box(x+side*1.385,3.414,.527,.052,.538,.062,metal)
+ text(x,3.432,.522,"RESTAURACJA",.185)
 
 func number32():
  datum=2.633
@@ -283,6 +335,15 @@ func number32():
    retail(9.143,2.71,.281,false,3)
    box(7.391,2.492,.263,.421,.328,.085,soot)
    text(7.391,2.492,.313,"32",.165)
+   for dormer in [2.614,8.85]:
+    box(dormer,12.373,.036,.833,1.135,.743,zinc)
+    box(dormer,12.363,.421,.595,.788,.105,cream)
+    box(dormer,12.374,.489,.432,.623,.059,d.glass)
+    box(dormer,12.952,.153,.969,.105,.839,zinc)
+   for i in 16:
+    var u=width*(i+.5)/16.
+    arc(u,10.994,.347,.303,.326,.065,.114,white,0.,PI,12)
+    box(u-.306,10.883,.347,.079,.253,.119,cream)
    for j in 3:box(2.309+(j-1)*.834,3.307,.347,.713,.411,.113,cream)
   if k==2:
    retail(mid,3.438,.223,true,1)
