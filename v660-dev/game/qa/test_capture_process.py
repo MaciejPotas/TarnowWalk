@@ -82,3 +82,15 @@ class CaptureProcessTests(unittest.TestCase):
         with self.assertRaises(subprocess.CalledProcessError):
             self.capture()
         self.child.kill.assert_not_called()
+
+    def test_wait_for_slot_does_not_consume_capture_budget(self):
+        with patch("capture_districts.time.monotonic", return_value=0) as clock:
+            def grant():
+                clock.return_value=600
+                return self.child
+            import capture_districts
+            capture_districts.engine660.process.return_value.__enter__.side_effect=grant
+            self.child.wait.return_value=0
+            self.child.poll.return_value=0
+            self.capture()
+            self.child.wait.assert_called_once_with(timeout=1.)

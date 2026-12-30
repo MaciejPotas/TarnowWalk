@@ -1,12 +1,20 @@
 # Testy Godota na Windows od W660C112
 
-[Wybór najmniejszej sceny i polecenia](README.md). Testuj najmniejszy potrzebny fragment. Najpierw testy bez okna, potem lokalny podgląd detalu. Pełne miasto tylko do uzasadnionej integracji i odbioru. GPU wyłącznie przez qa/engine660.py --mode preview na dodatkowym prawym ekranie. Nigdy interactive. Jeden przebieg naraz.
+[Wybór najmniejszej sceny i polecenia](README.md). Testuj najmniejszy potrzebny fragment. Najpierw testy bez okna, potem lokalny podgląd detalu. Pełne miasto tylko do uzasadnionej integracji i odbioru. GPU wyłącznie przez qa/engine660.py --mode preview na dodatkowym prawym ekranie. Nigdy interactive. Jeden render GPU naraz.
+
+## Izolacja między agentami
+
+[Wspólna kolejka FIFO](README.md#kolejka-gpu) działa przed sprawdzaniem monitora, utworzeniem override.cfg i startem procesu. Na Windows wszystkie kopie korzystają z katalogu `%SystemDrive%\workspace\TarnowWalk-RenderQueue` na lokalnym dysku. Każdy agent potrzebuje tam prawa odczytu i zapisu. Nie używaj katalogu projektu, APPDATA ani prywatnego TEMP do koordynacji. Brak dostępu przerywa próbę, aby uniknąć dwóch niezależnych kolejek.
+
+Krótka blokada rejestracji chroni kolejność wpisów. System utrzymuje otwarty bilet przez czas oczekiwania, renderowania i sprzątania. Proces renderujący dziedziczy uchwyt biletu. Gdy agent zakończy się awaryjnie, następny czeka również na wyjście osieroconego procesu. Kolejny odczyt automatycznie usuwa zwolnione wpisy. Dawny mutex Windows nadal chroni przed starszym launcherem w tej samej sesji. Nie usuwaj plików kolejki ręcznie.
+
+Mechanizm obejmuje tryby preview, background i interactive uruchamiane przez launcher. Obowiązujące ograniczenia widoczności pozostają w mocy. Dozwolony render QA to wyłącznie mały podgląd na dodatkowym prawym ekranie. Po oczekiwaniu launcher ponownie sprawdza ekran. Headless pozostaje niezależny.
 
 ## Małe okno na prawym monitorze
 
 W trybie preview opcja `--right-window` pozwala zostawić widoczny podgląd 384 × 216 na ekranie po prawej stronie głównego. Należy ją podać przed ścieżką do rozpakowanej gry. Obowiązuje wyłącznie po zgodzie na widoczność i możliwość przejęcia fokusu. Program pozostawia no_focus i nie żąda aktywacji okna. Przypadkowe przejęcie fokusu przez zweryfikowane małe okno trafia do raportu i nie kończy próby.
 
-Podgląd wymaga sprawdzenia dostępności stanowiska przed startem i braku drugiego renderu. W tym wariancie launcher nie wysyła żądania ponownego ukrycia. Kontroluje widoczne okna procesu również na wątkach pomocniczych, monitor i prostokąt roboczy. Granica z ramką wynosi 520 × 360. Utrata prawego monitora, wyjście poza obszar lub aktywacja niezweryfikowanego okna gry przerywa próbę. Kontrola jest próbkowana. Po przerwaniu zachowaj logi i weryfikuj, czy pozostał override.cfg. Nie zastępuj niepełnego zapisu izolacji.
+Podgląd wymaga dostępności stanowiska i przydziału z kolejki. W tym wariancie launcher nie wysyła żądania ponownego ukrycia. Kontroluje widoczne okna procesu również na wątkach pomocniczych, monitor i prostokąt roboczy. Granica z ramką wynosi 520 × 360. Utrata prawego monitora, wyjście poza obszar lub aktywacja niezweryfikowanego okna gry przerywa próbę. Kontrola jest próbkowana. Po przerwaniu zachowaj logi i weryfikuj, czy pozostał override.cfg. Nie zastępuj niepełnego zapisu izolacji.
 
 W isolation.json wariant ten oznaczają right_window, right_samples i right_focus_samples. game_focused nadal zapisuje rzeczywiste wykrycie aktywacji. Brak potwierdzonego widocznego okna wyklucza zaliczenie tej próby. Bez dodatkowej opcji obowiązuje poniższa procedura ukrywania.
 

@@ -1,6 +1,7 @@
 from unittest import TestCase
 from unittest.mock import patch
 from pathlib import Path
+from uuid import uuid4
 import tempfile
 import engine660 as engine
 
@@ -19,6 +20,8 @@ class Isolation(TestCase):
 
     def test_no_visible_fallback(self):
         with tempfile.TemporaryDirectory() as folder, patch.object(engine,"Background",side_effect=PermissionError),patch.object(engine.sp,"Popen") as popen:
+            self.enterContext(patch.object(engine.queue,"ROOT",Path(folder)/"queue"))
+            self.enterContext(patch.object(engine.queue,"LEGACY","Local\\TW-test-"+uuid4().hex))
             with self.assertRaises(PermissionError):
                 engine.run(["TarnowWalk.exe","--","--qa660"],cwd=folder,mode="background")
             popen.assert_not_called()

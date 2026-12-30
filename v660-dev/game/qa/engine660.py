@@ -9,6 +9,10 @@ import subprocess as sp
 import sys
 import time
 from contextlib import contextmanager, ExitStack
+if __package__:
+    from . import render_queue660 as queue
+else:
+    import render_queue660 as queue
 
 def command(args, mode="headless"):
     if mode == "interactive":
@@ -86,18 +90,47 @@ def isolated_desktop(k,u,stack):
     if get(current())!=desk:raise OSError("PENDING_VISUAL: unexpected thread desktop")
     return name
 
+class ExtendedStartup(C.Structure):
+    _fields_ = [("base", Startup), ("attributes", W.LPVOID)]
+
+
+def launch_queued(k, args, cwd, flags, envblock, desktop, info, ticket):
+    """Pass only the reservation to the child, atomically with process creation."""
+    init=api(k,"InitializeProcThreadAttributeList",W.BOOL,W.LPVOID,W.DWORD,W.DWORD,C.POINTER(C.c_size_t))
+    update=api(k,"UpdateProcThreadAttribute",W.BOOL,W.LPVOID,W.DWORD,C.c_size_t,
+               W.LPVOID,C.c_size_t,W.LPVOID,W.LPVOID)
+    destroy=api(k,"DeleteProcThreadAttributeList",None,W.LPVOID)
+    launch=api(k,"CreateProcessW",W.BOOL,W.LPCWSTR,W.LPWSTR,W.LPVOID,W.LPVOID,W.BOOL,W.DWORD,
+               W.LPVOID,W.LPCWSTR,C.POINTER(ExtendedStartup),C.POINTER(Handles))
+    size=C.c_size_t()
+    init(None,1,0,C.byref(size))
+    attributes=C.create_string_buffer(size.value)
+    if not init(attributes,1,0,C.byref(size)):raise C.WinError(C.get_last_error())
+    try:
+        # PROC_THREAD_ATTRIBUTE_HANDLE_LIST and EXTENDED_STARTUPINFO_PRESENT
+        handle=W.HANDLE(ticket)
+        if not update(attributes,0,0x20002,C.byref(handle),C.sizeof(handle),None,None):
+            raise C.WinError(C.get_last_error())
+        base=Startup(cb=C.sizeof(ExtendedStartup),desktop=desktop,flags=1,show=0)
+        si=ExtendedStartup(base,C.cast(attributes,W.LPVOID))
+        os.set_handle_inheritable(ticket,True)
+        try:
+            if not launch(str(Path(args[0]).resolve()),C.create_unicode_buffer(sp.list2cmdline(args)),
+                          None,None,True,flags|0x80000,envblock,str(cwd),C.byref(si),C.byref(info)):
+                raise C.WinError(C.get_last_error())
+        finally:
+            os.set_handle_inheritable(ticket,False)
+    finally:
+        destroy(attributes)
+
+
 class Background:
-    def __init__(self,args,cwd,env,stack,preview=False,right_window=False):
+    def __init__(self,args,cwd,env,stack,ticket,preview=False,right_window=False):
         if sys.platform!="win32":
             raise RuntimeError("PENDING_VISUAL: Win32 host required")
         k=C.WinDLL("kernel32",use_last_error=True)
         u=C.WinDLL("user32",use_last_error=True)
         close=api(k,"CloseHandle",W.BOOL,W.HANDLE)
-        mutex=api(k,"CreateMutexW",W.HANDLE,W.LPVOID,W.BOOL,W.LPCWSTR)
-        guard=mutex(None,False,r"Local\TarnowWalk660Background")
-        if not guard:raise C.WinError(C.get_last_error())
-        stack.callback(close,guard)
-        if C.get_last_error()==183:raise RuntimeError("A render is already running")
         self.preview=preview
         self.right_window=right_window
         self.right_samples=self.right_focus_samples=0
@@ -159,9 +192,6 @@ class Background:
             area=W.RECT(-32400,-30400,-27600,-27600)
             if self.monitor(C.byref(area),0):raise RuntimeError("QA coordinates overlap a display")
             args[1:1]=["--wid",str(self.parent),"--position","-30000,-30000","--single-window","--accessibility","disabled"]
-        launch=api(k,"CreateProcessW",W.BOOL,W.LPCWSTR,W.LPWSTR,W.LPVOID,W.LPVOID,W.BOOL,W.DWORD,
-                   W.LPVOID,W.LPCWSTR,C.POINTER(Startup),C.POINTER(Handles))
-        si=Startup(cb=C.sizeof(Startup),desktop=name,flags=1,show=0)
         self.info=Handles()
         envblock=C.create_unicode_buffer("".join(f"{key}={value}\0" for key,value in
                                             sorted(env.items(),key=lambda item:item[0].upper())))
@@ -172,9 +202,7 @@ class Background:
         self.exit_code=api(k,"GetExitCodeProcess",W.BOOL,W.HANDLE,C.POINTER(W.DWORD))
         self.terminate_process=api(k,"TerminateProcess",W.BOOL,W.HANDLE,W.UINT)
         self.receipt=Path(cwd)/"isolation.json"
-        if not launch(str(Path(args[0]).resolve()),C.create_unicode_buffer(sp.list2cmdline(args)),
-                      None,None,False,flags,envblock,str(cwd),C.byref(si),C.byref(self.info)):
-            raise C.WinError(C.get_last_error())
+        launch_queued(k,args,cwd,flags,envblock,name,self.info,ticket)
         close(self.info.thread)
         stack.callback(close,self.info.process)
 
@@ -302,7 +330,7 @@ class Background:
         if not (self.embedded or self.positioned) and self.returncode==0:raise RuntimeError("Cannot verify offscreen render window")
 
 @contextmanager
-def process(args,*,cwd,env=None,mode=None,right_window=False,**kwargs):
+def process(args,*,cwd,env=None,mode=None,right_window=False,queue_timeout=None,**kwargs):
     if right_window and mode!="preview":raise ValueError("--right-window requires --mode preview")
     mode=mode or ("background" if "--headless" not in args and ("--qa660" in args or "--render-profiles" in args) else "headless")
     cmd=command(args,mode)
@@ -312,20 +340,36 @@ def process(args,*,cwd,env=None,mode=None,right_window=False,**kwargs):
             options["APPDATA"]=str(Path(cwd).resolve()/"qa-user")
         options["LOCALAPPDATA"]=options["APPDATA"]
         options["TW660_ISOLATED"]="1"
-    if mode in ("preview","background"):
-        with ExitStack() as stack:
+    with ExitStack() as stack:
+        waited=0.0
+        if mode!="headless":
+            ticket,waited=stack.enter_context(queue.reserve(mode,queue_timeout))
+        if mode in ("preview","background"):
             try:
-                child=Background(cmd,cwd,options,stack,preview=mode=="preview",right_window=right_window)
+                child=Background(cmd,cwd,options,stack,ticket,preview=mode=="preview",right_window=right_window)
             except OSError as exc:
                 pending=dict(status="PENDING_VISUAL",reason=str(exc),launched=False,exit=None,
                              embedded=False,private_desktop=False,game_focused=False,foreground_samples=0,
                              same_foreground=False,changes=0)
                 (Path(cwd)/"isolation.json").write_text(json.dumps(pending,indent=2))
                 raise
+            child.queue_wait=waited
             try:yield child
             finally:child.finish()
-    else:
-        with sp.Popen(cmd,cwd=cwd,env=options,creationflags=sp.CREATE_NO_WINDOW if os.name=="nt" else 0,**kwargs) as child:
+        else:
+            if mode=="interactive":
+                if os.name=="nt":
+                    si=sp.STARTUPINFO(lpAttributeList={"handle_list":[ticket]})
+                    kwargs["startupinfo"]=si
+                    os.set_handle_inheritable(ticket,True)
+                else:
+                    kwargs["pass_fds"]=(*kwargs.get("pass_fds",()),ticket)
+            try:
+                child=stack.enter_context(sp.Popen(cmd,cwd=cwd,env=options,
+                                          creationflags=sp.CREATE_NO_WINDOW if os.name=="nt" else 0,**kwargs))
+            finally:
+                if mode=="interactive" and os.name=="nt":os.set_handle_inheritable(ticket,False)
+            child.queue_wait=waited
             try:yield child
             finally:
                 if child.poll() is None:child.kill()
@@ -333,6 +377,7 @@ def process(args,*,cwd,env=None,mode=None,right_window=False,**kwargs):
 def run(args,*,timeout=None,check=False,**kwargs):
     with process(args,**kwargs) as child:
         result=sp.CompletedProcess(child.args,child.wait(timeout))
+        result.queue_wait=child.queue_wait
     if check:result.check_returncode()
     return result
 
@@ -341,8 +386,14 @@ if __name__=="__main__":
     p.add_argument("--mode",choices=["background","headless","interactive","preview"],default="headless")
     p.add_argument("--right-window",action="store_true",help="Permit visibility and focus only in the small preview on the right monitor")
     p.add_argument("--timeout",type=float,default=420)
-    p.add_argument("folder",type=Path)
+    p.add_argument("--queue-timeout",type=float,help="seconds waiting for GPU (default: unlimited)")
+    p.add_argument("--queue-status",action="store_true",help="list live GPU tickets and exit")
+    p.add_argument("folder",type=Path,nargs="?")
     p.add_argument("flags",nargs=argparse.REMAINDER)
     opt=p.parse_args()
+    if opt.queue_status:
+        print(json.dumps(queue.status()))
+        sys.exit(0)
+    if not opt.folder:p.error("folder is required for launch")
     folder=opt.folder.resolve()
-    run([str(folder/"TarnowWalk.exe"),*opt.flags],mode=opt.mode,right_window=opt.right_window,cwd=folder,timeout=opt.timeout,check=True)
+    run([str(folder/"TarnowWalk.exe"),*opt.flags],mode=opt.mode,right_window=opt.right_window,cwd=folder,timeout=opt.timeout,queue_timeout=opt.queue_timeout,check=True)

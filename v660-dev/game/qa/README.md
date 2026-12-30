@@ -2,12 +2,24 @@
 
 ## Wybór testu
 
-Generuj wyłącznie to, co jest potrzebne do rozstrzygnięcia konkretnej zmiany. Przed startem zapisz cel, identyfikatory obiektów, wymagane ujęcia i kryterium powodzenia. Ustal aktualne SHA main, sprawdź najnowszy checkpoint, [stan odbioru](../docs/v660/historic_state.json) i uwagi niezależnego recenzenta. Zachowuj poprzednie dowody. Jedna osoba koordynuje uruchomienia gry i publikacje. Pozostali agenci pracują na materiałach i zapisanych wynikach.
+Generuj wyłącznie to, co jest potrzebne do rozstrzygnięcia konkretnej zmiany. Przed startem zapisz cel, identyfikatory obiektów, wymagane ujęcia i kryterium powodzenia. Ustal aktualne SHA main, sprawdź najnowszy checkpoint, [stan odbioru](../docs/v660/historic_state.json) i uwagi niezależnego recenzenta. Zachowuj poprzednie dowody. Każdy agent zgłasza własne rendery do wspólnej kolejki. Publikacje koordynuje jedna osoba.
 
 1. Dane, geometria, zakres, skrypty i logika. Najpierw test Pythona lub próbnik bez okna. Nie uruchamiaj GPU do sprawdzania liczb.
 2. Jeden detal lub budynek. Użyj najmniejszej sceny z generatorem gry, fragmentem terenu i właściwymi kamerami. Nie buduj miasta dla testu szyldu, bramy, okna lub lokalnej połaci. Jeżeli obiektu brakuje, dodaj wąski zakres w spot660.gd lub dedykowany próbnik. Sprawdź liczbę brył i pokrycie kamer. Sam parametr --only w pełnej grze ogranicza zdjęcia, ale wciąż wczytuje całe miasto.
 3. Relacja z sąsiadem, prześwit, ciągłość zabudowy. Dodaj tylko potrzebne sąsiedztwo. Łącz ujęcia w jednym procesie i wykorzystuj wcześniejszą bazę przy identycznych ustawieniach oraz znanej rewizji. Nie powtarzaj identycznych prób.
 4. Pełne miasto jest potrzebne do odbioru w otoczeniu, zintegrowanej fizyki i ruchu, oświetlenia świata, regresji wspólnych systemów lub kontroli paczki wydania. Grupuj takie testy po dopracowaniu lokalnym. Zapisz przyczynę, identyfikatory i wynik. Lokalny brak geometrii albo zdjęcia nie daje PASS.
+
+## Kolejka GPU
+
+Każdy agent na tym samym komputerze korzysta z aktualnego `qa/engine660.py` z main. Wywołanie `engine660.run` lub `engine660.process` oraz polecenie podglądu poniżej automatycznie rezerwują jedno miejsce na render. Kolejność wyznacza rejestracja biletu (FIFO). Czekający nie uruchamia Godota ani nie tworzy ustawień okna. Po zakończeniu poprzednika rusza automatycznie. Osobne procesy używają własnych wersji gry.
+
+- Wybierz unikalny katalog dla każdej próby. Nie współdziel zapisywalnego PCK, profilu, logów ani captures. W trakcie oczekiwania nie przebudowuj zgłoszonej kopii. Grupuj powiązane ujęcia. Nie rezerwuj kilku miejsc na tę samą próbę.
+- Testy Pythona i headless omijają kolejkę. Można je wykonywać równolegle w osobnych katalogach. Nie sprawdzaj dostępności GPU przez Get-Process. Użyj aktualnego launchera, również w nowym skrypcie QA. Bezpośredni start EXE, stare paczki lub odrębne komputery nie uczestniczą w FIFO.
+- Log na stderr podaje PID, numer biletu, pozycję i czas oczekiwania. Pierwsze miejsce może jeszcze czekać na zwolnienie blokady starszego launchera. Stan odczytasz z katalogu gry poleceniem `python -B qa/engine660.py --queue-status`. Zwrócona lista zawiera bilety w kolejności obsługi z numerem, PID launchera, trybem i identyfikatorem. Pusta lista oznacza brak zgłoszeń nowego launchera.
+- Domyślnie kolejka czeka bez limitu. Opcjonalne `--queue-timeout 900` przed ścieżką do gry ogranicza oczekiwanie do 900 sekund. W Pythonie użyj `queue_timeout=900`. Osobne `--timeout` dotyczy uruchomionej gry. Dostosuj też limit zewnętrznego zadania, aby narzędzie nie zabiło czekającego launchera. Ctrl+C przerywa własną próbę. Brak renderu po anulowaniu lub przekroczeniu limitu nie daje PASS.
+- Po błędzie stosuj [zasady izolacji](ISOLATION.md). Nie usuwaj ręcznie biletów ani blokad. Podczas oczekiwania możesz prowadzić analizę lub przygotowywać inną scenę.
+
+Test współbieżności bez okien i budowania miasta uruchom z katalogu gry poleceniem `python -B -m unittest discover -s qa -p test_render_queue660.py`.
 
 ## Minimalne sceny
 
@@ -24,7 +36,6 @@ Windows, Python 3.11+, Pillow, katalog v660-dev/game i prywatna baza w ../base. 
 $area = 'db74'
 $name = "test-$area-$([guid]::NewGuid().ToString('N').Substring(0,8))"
 $dir = "../qa/spot/$name"
-if (Get-Process -Name 'TarnowWalk*','Godot*' -ErrorAction SilentlyContinue) { throw 'Trwa inny przebieg' }
 python -B -m unittest discover -s qa -p test_spot660.py
 if ($LASTEXITCODE -ne 0) { throw 'Błąd testów narzędzia' }
 python -B qa/spot660.py $name --probe $area
@@ -34,7 +45,6 @@ if ($LASTEXITCODE -ne 0) { throw 'Nieudana kontrola geometrii' }
 Zakończ na tym etapie, gdy wynik bez okna rozstrzyga pytanie. Jeśli potrzebny jest obraz, po sprawdzeniu dostępności prawego monitora kontynuuj w tej samej sesji PowerShell. Dla tej pracy dozwolony jest wyłącznie [mały podgląd](ISOLATION.md) na dodatkowym prawym ekranie. Nigdy interactive, pełny ekran ani background. Nie żądaj aktywacji okna. Brak monitora oznacza oczekiwanie na obraz i kontynuację pozostałych prac.
 
 ```powershell
-if (Get-Process -Name 'TarnowWalk*','Godot*' -ErrorAction SilentlyContinue) { throw 'Trwa inny przebieg' }
 if (!(Test-Path "$dir/probe.json") -or (Test-Path "$dir/isolation.json") -or (Test-Path "$dir/override.cfg")) { throw 'Sprawdź katalog próby' }
 python -B qa/engine660.py --mode preview --right-window --timeout 65 $dir --log-file "preview-$area.log" --quit-after 600 -- --spot660 "--area=$area"
 if ($LASTEXITCODE -ne 0) { throw 'Błąd podglądu' }

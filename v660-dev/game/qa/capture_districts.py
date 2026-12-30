@@ -16,10 +16,10 @@ ROOT = game.parent
 
 def run_capture(cmd,run,profile,log,timeout):
     """Stop only this export if the engine cannot run its QA script."""
-    deadline=time.monotonic()+timeout
     offset=0
     tail=b""
     with engine660.process(cmd,cwd=run,env=dict(os.environ,APPDATA=str(profile))) as child:
+        deadline=time.monotonic()+timeout
         try:
             while True:
                 try:

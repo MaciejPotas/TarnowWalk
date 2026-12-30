@@ -92,8 +92,8 @@ def play():
  env=dict(os.environ,APPDATA=str(user))
  start=time.perf_counter()
  proc=engine660.run([str(root/'TarnowWalk.exe'),'--log-file',str(root/(revision+'.log')),'--quit-after','2400','--','--qa660','--all-places'],cwd=root,env=env,timeout=300)
- duration=time.perf_counter()-start
- (target/'launch.json').write_text(json.dumps({'seconds':duration,'exit':proc.returncode}))
+ duration=time.perf_counter()-start-proc.queue_wait
+ (target/'launch.json').write_text(json.dumps({'seconds':duration,'queue_wait':proc.queue_wait,'exit':proc.returncode}))
  rescore()
 def rescore():
  data=json.loads(manifest.read_bytes())
