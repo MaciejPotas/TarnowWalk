@@ -190,6 +190,34 @@ class SpotTest(unittest.TestCase):
                 start+='TW_19_APPROACH '+json.dumps([[x,.001,[3.54]*3] for x in side])+'\n'
                 for token in ('13.305','2.088','1.436','9.491','3.41','3.546','10.197','3.54','11.7729','TW_19_APPROACH'):
                     with self.assertRaises(ValueError):w.check(start[mark:].replace(token,'0',1))
+            if area=='gate17':
+                import zydowska17 as z
+                fixture='TW_ARCH_SLOPES {"DCF7":20}\n'
+                fixture+='TW_Z17_CORNER Lot_DCF3\n'
+                def add17(key,value):
+                    return key+' '+json.dumps(value)+'\n'
+                bays=[]
+                doors=[]
+                for (s,i),(x,b,lo,hi) in z.DOORS.items():
+                    y=(lo+hi)*.5
+                    doors.append([s,i,x,b,y,hi-lo])
+                    bays.append([s,0,i,z.LOWER[i] if s<6 else 1.7539,y,2.228 if s==6 else 1.124,hi-lo,True])
+                    paths=[[lo,'road',0,'town/Lot_DCF7']]*3
+                    fixture+=add17('TW660 access path',['DCF7',x,b,y,hi-lo,0,1,paths])
+                    fixture+=add17('TW660 door paving',['DCF7',s,i,['road'],[[0,1,0,[]]]*5])
+                for i,s in enumerate([2,2,3,3,3,4,4]):
+                    for k in range(3):
+                        if k or (s,i) not in z.DOORS:
+                            bays.append([s,k,i,(z.UPPER if k else z.LOWER)[i],[6.1,9.395,12.837][k],1.1,1.8,False])
+                bays.append([6,1,0,1.7539,11.526,1.197,2.284,False])
+                bays.extend([s,k,i,i+1,6+k*2.7,.969,1.589,False] for s in (10,12) for k in range(4) for i in range(2))
+                fixture+=add17('TW_Z17',[bays,doors,[[1.117,15.743],[8.202,15.721]]])
+                tracks=[[a+(b-a)*j/(n-1) for j in range(n)] for n,a,b in z.ROUTES]
+                fixture+=add17('TW_Z17_FOOT',tracks)
+                for token in ('TW_Z17_CORNER','Lot_DCF3','TW_Z17_FOOT','15.721','9.395','3.952','2.228','town/Lot_DCF7','10.711',
+                              '4.66481','TW660 door paving','"DCF7":20'):
+                    with self.assertRaises(ValueError,msg=token):z.check(fixture.replace(token,'0',1),True)
+                start+=fixture
             if area=='heritage':
                 import zydowska8 as z8
                 fixture='TW_ARCH_SLOPES {"E08D":16}\n'

@@ -46,6 +46,9 @@ EXTRA['historic-E091-front']=['E091','E090']
 EXTRA['views/E091-right']=['E091','E090']
 for angle in ('path','alley'):
     EXTRA['historic-E090-'+angle]=['E090','E08F']
+EXTRA['historic-E08D-terrace']=['E08D','E7C8']
+EXTRA['historic-DCF7-east']=['DCF7','DCF6']
+EXTRA['historic-DCF7-arch']=['DCF7','DCF3']
 EXTRA['historic-E08F-lane']=['E090','E08F']
 # Matched pedestrian pairs at the two occluded historic camera positions.
 EXTRA['historic-E092-side']=['E092','E091','DCF6']
