@@ -95,6 +95,9 @@ def streets(osm):
         # nodes 74 and 82. The direct link from 82 to 80 is eastbound.
         if i in ('173067542','173066536'):
             reach = road.length
+        elif i=='209936981':
+            # Only the visible frontage of 2 and 2a.
+            reach=39
         elif i=='1214613206':
             reach=29
         piece = substring(road, max(0, min(positions)-reach), min(road.length, max(positions)+reach))

@@ -7,6 +7,22 @@ const SHOP47=[["E093-front", 416.326995849609, 4.05619192123413, -160.4400024414
 const RYBNA29=[["DBAB-sign",275.76,6.434,-237.79,270.32,7.36,-233.86,56],["DBAB-cassette",265.94,6.81,-237.453,270.27,7.68,-233.803,39],["DBAB-front", 282.265014648438, 5.96554517745972, -246.309005737305, 273.86762864981296, 9.910366743229865, -237.7367301706835, 59.0], ["DBAB-left", 275.5, 6.17000007629395, -243.600006103516, 268.52514928068814, 11.153848815454662, -233.83519901667017, 78.0], ["DBAB-walowa", 270.100006103516, 6.80000019073486, -244.699996948242, 267.18956848142665, 8.670989629468426, -233.05828947691603, 67.0], ["DBAB-return", 284.21, 6.63, -222.72, 273.48, 11.0, -224.05, 68.0], ["DBAB-oriel", 276.35, 12.88, -240.73, 268.54, 13.4, -233.79, 66.0]]
 const GOLD=[["DAC2-walowa",298.6,6.1,-230.73,300.6,11.46,-244.4,71],["DAC2-gate",297.24,5.92,-235.35,299.98,6.06,-244.48,46],["DAC2-corner",277.18,5.68,-233.9,291.5,11.67,-246.2,58],["DAC2-rail",281.87,5.85,-250.54,291.16,8.24,-250.01,56],["DAC2-dormer",296.91,17.23,-234.67,295.8,19.65,-245.49,48]]
 const MOS_VIEWS=[
+ ["2a-front",-347.21,-4.32,-1.92,-365.98,-1.62,3.8,66],
+ ["2a-left",-351.72,-8.19,21.07,-365.93,-3.68,5.25,69],
+ ["2a-right",-359.29,-7.21,-14.53,-366.23,-3.85,3.92,76],
+ ["2a-walk",-360.04,-10.39,15.24,-365.81,-7.9,5.12,66],
+ ["2a-detail",-357.89,-1.66,-1.83,-365.67,-2.14,.65,51],
+ ["2a-street",-351.24,-10.08,31.87,-364.33,-5.85,10.03,68],
+ ["2a-roof",-369.18,26.8,1.68,-371.86,7.3,4.24,62],
+ ["2a-attic",-355.27,8.18,-.56,-367.15,8.51,2.38,52],
+ ["2a-corner",-350.82,-5.29,11.44,-364.33,-1.19,10.95,76],
+ ["2a-base",-358.88,-9.6,.01,-365.89,-9.44,2.12,49],
+ ["13-flue",-386.31,13.07,29.4,-379.89,8.35,23.74,58],
+ ["2a-stacks",-382.29,11.92,9.34,-374.87,9.82,10.85,52],
+ ["2a-court",-384.11,-9.61,6.06,-377.89,-4.18,4.76,88],
+ ["2a-north",-382.08,14.61,-12.52,-374.25,9.52,-1.34,52],
+ ["2a-slope",-375.82,24.08,21.64,-373.93,8.52,10.16,68],
+ ["2a-pitch",-360.08,14.4,19.93,-368.99,9.12,5.83,55],
  ["16-front",-369.49,-8.19,24.51,-364.17,-6.46,40.5,50],
  ["16-left",-345.47,-10.03,19.58,-357.03,-7.1,38.39,43],
  ["16-right",-382.55,-10.64,36.73,-362.31,-7.55,40.41,52],
@@ -165,12 +181,14 @@ const MOS_VIEWS=[
  ["DF14-plan", -880, 41, 98, -880, -14, 81, 56]
 ]
 const SCOPES={
+ "mos2a":[["E013"],[-366,9],["2a-front","2a-left","2a-right","2a-walk","2a-detail","2a-street","2a-roof","2a-attic","2a-base","2a-pitch"]],
+ "mosstar":[["E013","E012","DB29","DF80","D7F4","E011"],[-366,9],["2a-front","2a-left","2a-walk","2a-street","2a-corner","2a-pitch","2a-stacks","2a-court","2a-north","2a-slope","13-flue","13-corner","13-street"]],
  "mos16":[["DF80"],[-363,41],["16-front","16-left","16-right","16-walk","16-detail","16-door","16-side","16-street","16-roof","16-ridge","16-return","16-loggia"]],
  "moscorner":[["DF80","D7F4","E012","E013","DB29","DF7E"],[-363,41],["16-opposite","16-left","16-right","16-walk","16-across","16-street","16-return","13-cross","13-block","16-join","16-court","16-party"]],
  "mos15":[["DB29"],[-389,34],["15-front","15-left","15-right","15-walk","15-detail","15-gable","15-door","15-roof","15-stack","15-street","15-oblique","15-oblique2"]],
  "mosrow":[["DB29","E012","E00F"],[-389,34],["15-front","15-left","15-walk","15-door","15-entry","15-context","13-boundary","13-row","13-attic"]],
  "mosbend":[["E012","E013","DB29","DF80","D7F4"],[-366,24],["13-cross","13-boundary","13-row","13-block","13-join","13-corner","13-street"]],
- "mos13":[["E012"],[-366,24],["13-front","13-left","13-right","13-walk","13-detail","13-base","13-side","13-balcony","13-street","13-roof","13-attic","13-eaves","13-corner"]],
+ "mos13":[["E012"],[-366,24],["13-front","13-left","13-right","13-walk","13-detail","13-base","13-side","13-balcony","13-street","13-roof","13-flue","13-attic","13-eaves","13-corner"]],
  "mos14":[["D7F4"],[-345,40],["14-front","14-left","14-right","14-walk","14-detail","14-door","14-side","14-balcony","14-street","14-roof","14-turn","14-plate","14-base","14-back"]],
  "mos112":[["osm-221183006","E0CF","D7F4","E0D1"],[-324,33],["112-front","112-left","112-right","112-walk","112-roof","112-flash","112-street","112-screen","112-context"]],
  "mosblock":[["D6AD","D7D7","D7D6","E0D3"],[-286,24],["D6AD-front","D6AD-right","D7D7-front","D7D7-street","E0D3-front","E0D3-street","D7D7-roof"]],
@@ -369,6 +387,20 @@ func start():
     preload("res://v660/models.gd")._add(scene,"shell",detail,87.)
  if group_name in ["square","street"]:
   preload("res://v660/hungarian_square.gd").new().build(scene)
+ if "E013" in targets:
+  var windows=0
+  for peak in scene.get_node("MOS_E013").get_meta("dormers"):
+   var hits=0
+   for batch in scene.batches.values():
+    if not batch[0] in scene.panes:continue
+    for pane in batch[1]:
+     if pane.origin.distance_to(peak-Vector3.UP*.99)<.03:hits+=1
+   if hits==1:windows+=1
+  if windows!=4:
+   push_error("Missing or repeated E013 roof windows")
+   get_tree().quit(2)
+   return
+  print("TW_MOS attic2a ",windows)
  if "E012" in targets:
   var panes=0
   for peak in scene.get_node("MOS_E012").get_meta("dormers"):
@@ -620,7 +652,7 @@ func start():
     get_tree().quit(2)
     return
    print("TW_MOS kana ",walls," ",clear," ",scene.has_node("MOS_E0CF"))
-  if group_name in ["mos14","mos13","mosbend","mos15","mosrow","mos16","moscorner"]:
+  if group_name in ["mos14","mos13","mosbend","mos15","mosrow","mos16","moscorner","mos2a","mosstar"]:
    var sweep=PhysicsShapeQueryParameters3D.new()
    var shape=CapsuleShape3D.new()
    shape.radius=.38
@@ -642,6 +674,10 @@ func start():
     corners=[Vector3(-353.72,0.,51.69),Vector3(-356.98,0.,38.28),Vector3(-361.67,0.,39.89),Vector3(-361.77,0.,39.6),Vector3(-365.16,0.,40.77),Vector3(-365.06,0.,41.06),Vector3(-371.43,0.,43.25)]
     walls=[0,1,3,5]
     wall_names=["Lot_DF80","MOS_Entry_DF80"]
+   if group_name in ["mos2a","mosstar"]:
+    corners=[Vector3(-364.39,0.,10.89),Vector3(-364.97,0.,8.28),Vector3(-365.59,0.,5.7),Vector3(-365.88,0.,5.77),Vector3(-368.39,0.,-4.77)]
+    walls=[0,1,3]
+    wall_names=["Lot_E013"]
    for i in walls:
     var edge=corners[i].direction_to(corners[i+1])
     var normal=edge.cross(Vector3.UP)
@@ -735,6 +771,56 @@ func start():
       get_tree().quit(2)
       return
     print("TW_MOS party 32 64")
+  if group_name in ["mos2a","mosstar"]:
+   var decks=scene.get_node("MOS_E013").get_meta("slabs")
+   var walk=preload("res://v660/promenade.gd").floor_sample(scene,Vector3(-365.81,0.,.32))
+   var roof=scene.get_node("Lot_E013/Envelope").mesh
+   var vertices=roof.surface_get_arrays(1)[Mesh.ARRAY_VERTEX]
+   var eave=INF
+   var ridge=-INF
+   var fold=INF
+   for v in vertices:
+    eave=minf(eave,v.y-walk)
+    ridge=maxf(ridge,v.y-walk)
+    if absf(v.y-walk-22.36)<.06:fold=v.y-walk
+   if absf(eave-20.28)>.06 or absf(ridge-22.90)>.06 or not is_finite(fold):
+    push_error("E013 roof section "+str([eave,fold,ridge]))
+    get_tree().quit(2)
+    return
+   var a2=Vector3(-365.59,walk+1.,5.7)
+   var b2=Vector3(-365.88,walk+1.,5.77)
+   var step=a2.lerp(b2,.5)
+   var lateral=a2.direction_to(b2).cross(Vector3.UP)
+   var hit=ground.intersect_ray(PhysicsRayQueryParameters3D.create(step+lateral*.28,step-lateral*.28))
+   if not hit or hit.collider.name!="Lot_E013" or hit.position.distance_to(step)>.02:
+    push_error("E013 return "+str(hit))
+    get_tree().quit(2)
+    return
+   # Check all bottom corners of the shared shaft against the
+   # minimum measured roof at its west end (21.24 m above datum).
+   var bottom={}
+   var stack_verts=scene.get_node("MOS_E013").mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+   var stack_origin=Vector2(-375.7,11.25)
+   for v in stack_verts:
+    if Vector2(v.x,v.z).distance_to(stack_origin)<1.27 and v.y-walk<20.76 and v.y-walk>19.6:
+     bottom[Vector2(v.x,v.z).snapped(Vector2(.01,.01))]=true
+   if bottom.size()!=4:
+    push_error("Unsupported shared stack "+str(bottom))
+    get_tree().quit(2)
+    return
+   print("TW_MOS section ",eave," ",fold," ",ridge)
+   if decks.size()!=4:
+    push_error("Wrong E013 balcony count")
+    get_tree().quit(2)
+    return
+   for i in 4:
+    var p=decks[i]
+    var expected=Vector3(-366.02,walk+[5.14,8.68,12.26,15.83][i],.37)
+    if p.distance_to(expected)>.26:
+     push_error("E013 scan mismatch "+str(p)+" "+str(expected))
+     get_tree().quit(2)
+     return
+   print("TW_MOS wing 192 192 ",walk)
   if group_name=="mos14":
    var crown=-INF
    var envelope=scene.get_node("Lot_D7F4/Envelope").mesh
@@ -1408,7 +1494,9 @@ func capture():
  sun.shadow_enabled=true
  sun.directional_shadow_max_distance=94.
  surface.add_child(sun)
- sun.look_at(Vector3(-.29,-1.,-.63) if group_name in ["mos13","mosbend","mos15","mosrow"] else Vector3(.85,-1.,.51))
+ if group_name in ["mos2a","mosstar"]:
+  sun.look_at(Vector3(-.8,-1.,-.24))
+ else:sun.look_at(Vector3(-.29,-1.,-.63) if group_name in ["mos13","mosbend","mos15","mosrow"] else Vector3(.85,-1.,.51))
  var c=Camera3D.new()
  c.near=.066
  c.far=1400.
@@ -1420,7 +1508,7 @@ func capture():
  add_child(panel)
  panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
  for v in views:
-  if v[0]=="fork-south" or v[0] in ["16-front","16-opposite"]:
+  if v[0]=="fork-south" or v[0] in ["16-front","16-opposite","2a-front"]:
    scene.mat.set_shader_parameter("winter",false)
    for roof in scene.roof_materials:roof.set_shader_parameter("winter",false)
   if v[0]=="E092-summer":

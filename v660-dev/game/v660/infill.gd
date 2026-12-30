@@ -36,7 +36,7 @@ static func build_rows(d,rows,loader=null):
   # versus 203.54 m at the arch along Malczewskiego (8757 roof hits).
   if row[0]=="D7F4":
    datum=preload("res://v660/promenade.gd").floor_sample(d,Vector3(-343.635,0.,53.215))-.26
-  if row[0]=="E012":
+  if row[0] in ["E012","E013"]:
    datum=preload("res://v660/promenade.gd").floor_sample(d,Vector3(-361.02,0.,23.49))-.59
   if row[0]=="DB29":
    datum=preload("res://v660/promenade.gd").floor_sample(d,Vector3(-382.967,0.,32.086))-.40
@@ -45,6 +45,7 @@ static func build_rows(d,rows,loader=null):
    datum=preload("res://v660/promenade.gd").floor_sample(d,Vector3(-363.42,0.,39.82))-.55
    for v in polygons[4][1]:v[2]=maxf(v[2],10.77)
   row[2]=datum
+  if row[0]=="E013":preload("res://v660/moscickiego/starowolskiego2a.gd").new().build(d,row,polygons)
   if row[0]=="E012":preload("res://v660/moscickiego/starowolskiego.gd").new().build(d,row,polygons)
   d.block(row)
   if row[0] in ["D7D7","E0D3","E0CF"]:preload("res://v660/moscickiego/fronts.gd").new().install(d,row[0],datum)
@@ -151,7 +152,9 @@ static func build_rows(d,rows,loader=null):
       finish=d.roof_material("413d3d")
       finish.set_shader_parameter("standing_seam",true)
      if row[0]=="DB29":finish=d.roof_material("a15a38")
-     if row[0]=="E012":finish=d.roof_material("714037")
+     if row[0] in ["E012","E013"]:
+      finish=d.roof_material("714037")
+      finish.set_shader_parameter("standing_seam",true)
      if row[0]=="E0CF":finish=d.roof_material("494448")
      if row[0]=="D709":finish=red
     mesh.surface_set_material(mesh.get_surface_count()-1,finish)

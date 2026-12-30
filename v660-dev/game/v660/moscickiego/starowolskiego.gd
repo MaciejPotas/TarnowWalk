@@ -22,6 +22,10 @@ func build(scene,row,polygons):
  m.group="MOS_E012"
  # The survey follows the tops of the dormers. Restore the steeper
  # lower pitch at the street, leaving the measured ridge and tower intact.
+ # The plaster backing has an 11 cm thickness. Recess it under
+ # the common roof, leaving the measured gable mesh intact.
+ row[8][2]=23.08
+ row[8][1]=20.92
  row[8][9]=20.66
  row[8][4]=20.66
  row[8][10]=20.66
@@ -30,8 +34,17 @@ func build(scene,row,polygons):
  fold_roof(polygons,21,3,4,17,2)
  plane(-379.43,29.84,-366.81,24.97)
  wing([span-10.75,span-6.61,span-2.7],true)
+ # This flue tracks the party wall above no. 15. Its axis is
+ # skewed relative to the ridge. Keep the cap inside the gable.
+ var party=Basis(Vector3.UP,atan2(3.24,11.56))
+ stack([-380.56,24.13,.80,3.20,226.68,2.43],party)
+ stack([-379.99,23.69,.80,.71,226.70],party)
+ for data in [[-376.41,22.25,2.25,.78,226.71],[-377.86,19.75,.78,2.15,226.72,2.82],
+    [-377.13,19.52,.74,.72,226.74,2.82],[-372.56,20.84,2.2,.81,226.70]]:
+  stack(data,rot)
  plane(-362.68,17.87,-364.39,10.89)
  wing([2.25,6.15],false)
+ stack([-368.17,15.19,1.91,.79,226.64],rot)
  plane(-366.87,24.7,-361.81,22.88)
  var fn=normal
  var fa=axis
@@ -86,14 +99,20 @@ func fold_roof(faces,index,left,right,gable_a,gable_b):
   feet.append(foot)
   shoulders.append(shoulder)
  faces.append(["Roof",[feet[0],feet[1],shoulders[1],shoulders[0]]])
- var a=Vector3(feet[0][0],y0+20.66,feet[0][1])
- var b=Vector3(feet[1][0],y0+20.66,feet[1][1])
- var u=Vector3(shoulders[0][0],y0+22.67,shoulders[0][1])
- var v=Vector3(shoulders[1][0],y0+22.67,shoulders[1][1])
- var seams=roundi(a.distance_to(b)/.391)
- for i in seams:
-  var t=(i+.5)/seams
-  m.tube(a.lerp(b,t),u.lerp(v,t),.024,ZINC,1,6)
+
+# Cap heights in the fitted 2025 scan datum. Shafts crossing the
+# party line reach under the lower of the two sloping surfaces.
+func stack(data,ridge):
+ var top=Vector3(data[0],y0+data[4]-202.335,data[1])
+ var height=data[5] if data.size()>5 else 1.88
+ m.box(top-Vector3.UP*(.054+height*.5),Vector3(data[2],height,data[3]),Color("976b54"),1,0.,ridge)
+ m.box(top-Vector3.UP*.054,Vector3(data[2]+.086,.108,data[3]+.086),ZINC,1,.012,ridge)
+ var long=data[2]>data[3]
+ var w=maxf(data[2],data[3])
+ var count=floori(w/.433)
+ for j in count:
+  var along=(ridge.x if long else ridge.z)*w*((j+.5)/count-.5)
+  m.box(top+along+Vector3.UP*.012,Vector3(.229,.03,.248),SLATE,1,0.,ridge)
 
 func base(tower_part):
  var c=span*.5

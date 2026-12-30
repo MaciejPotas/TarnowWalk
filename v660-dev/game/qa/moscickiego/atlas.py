@@ -92,8 +92,14 @@ def entries():
                     next='Zestawić położenie z ujęciem i sprawdzić kolizje',link=link))
     supplements=(DOC/'references/uzupelnienia.md').read_text('utf-8-sig').split('\n### ')[1:]
     east=(DOC/'references/wschod2.md').read_text('utf-8-sig').split('\n### ')[1:]
+    profiles=(DOC/'references/wschod3.md').read_text('utf-8-sig').split('\n### ')
     for r in rows:
         key=r['id']
+        sections=[p for p in profiles[1:] if key in p.split('\n')[0].split()]
+        if key in ('E012','E013'):
+            sections.extend(p for p in profiles[1:] if p.startswith('Kominy '))
+        if sections:
+            r['notes']=r.get('notes','')+'\n\n'+'\n\n'.join([profiles[0].strip(),*sections])
         for part in east:
             if key in part.split('\n')[0].split(' · ')[0].split(' i '):
                 r['notes']=r.get('notes','')+'\n\n'+part.strip()
@@ -157,6 +163,10 @@ def entries():
         if key=='osm-221183006':
             r.update(reference='dachy.md',type='112_BUD · zaplecze',confidence='EGiB / ULDK / ALS',
                      geometry='Rzut 16,96 m²',levels='1')
+        if key in ('E012','E013'):
+            r['renders']+=' mos-star1 mos-star2 mos-star3 mos-star4'
+        if key=='E013':
+            r.update(confidence='ALS 2012, 2017, 2025 / widok fragmentu')
         if key=='DF0E':
             r.update(reference='egib.md',confidence='WFS / NMPT 2025',commit='MOS-017',
                      issues='Brak potwierdzenia bryły z 2017 r. w skanie i ewidencji.',

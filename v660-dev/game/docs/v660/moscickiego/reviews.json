@@ -410,9 +410,9 @@
   ],
   "E012": [
     "LOCAL_ACCEPTED",
-    "MOS-020",
-    "Niepotwierdzone drzwi, numer i tył, uproszczone balustrady i ubytki.",
-    "Zweryfikować dojścia na zakręcie i wspólne ściany po opracowaniu DB29 oraz E013.",
+    "MOS-027",
+    "Brak pełnego widoku wejścia i podwórza, detale balustrad uproszczone.",
+    "Sprawdzić tył, dojścia i wyposażenie w integracji.",
     [
       [
         "mos-13c",
@@ -423,6 +423,21 @@
         "mos-13e",
         85,
         "20/17/13/9/6/8/4/3/5. Poprawiono śnieg, szczyt, oś od Starowolskiego i osłonę. Zmierzono pięć szyb, pięć naroży płyt i 26,45 m od chodnika."
+      ],
+      [
+        "mos-13f",
+        85,
+        "19/18/12/8/7/8/5/4/4. Połać i wspólny komin z E013, w grupie mos-star2 widoczny ślad tynku. Skrajny trzon poza obrysem do 21 cm."
+      ],
+      [
+        "mos-13g",
+        85,
+        "19/18/12/8/7/8/5/4/4. Obniżony prostokąt tynku pod połacią, komplet połączeń płyt i okien lukarn."
+      ],
+      [
+        "mos-13h",
+        86,
+        "19/18/12/9/7/8/5/4/4. Kadry 13-flue z mos-star4 i mos-13h. Trzon i czapa mieszczą się na połaci nad nr 13, bez występu nad nr 15."
       ]
     ]
   ],
@@ -492,6 +507,34 @@
         "mos-16j",
         89,
         "19/18/12/9/9/9/4/4/5. Potwierdzone 14 podpór oraz 10 okien. W mos-16k połączenie z DF7E 83/100."
+      ]
+    ]
+  ],
+  "E013": [
+    "LOCAL_ACCEPTED",
+    "MOS-027",
+    "Nieustalony parter pod balkonami, wejście i zaplecze.",
+    "Zweryfikować dojścia, styk z DA5F na kaflu miasta i wygląd dziedzińca w integracji.",
+    [
+      [
+        "mos-2a1",
+        75,
+        "17/16/10/8/6/7/4/3/4. Zgodne balkony i lukarny. Dach za niski o 33–36 cm. Przerwa na cokole."
+      ],
+      [
+        "mos-2a4",
+        79,
+        "19/17/10/7/7/7/4/4/4. W grupie mos-star1 uskok i wysokości poprawne, ale pod zachodnim końcem wspólnego komina 61–63 cm przerwy."
+      ],
+      [
+        "mos-2a6",
+        82,
+        "19/18/10/8/7/8/4/4/4. Wydłużony trzon osadzony w obu połaciach. Z grupą mos-star2 widoczny odcinek tynku na granicy dachu."
+      ],
+      [
+        "mos-2a7",
+        83,
+        "19/18/10/9/7/8/4/4/4. Z mos-star3 potwierdzono ciągły dach, podparcie komina i usunięcie białej linii."
       ]
     ]
   ]

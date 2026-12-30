@@ -48,9 +48,16 @@ def check_log(log,area,preview):
         raise ValueError('engine error or full game launched')
     if area.startswith('mos'):
         samples=[row for row in log.splitlines() if row.startswith('TW_MOS physical')]
-        expected={'mos16':5,'moscorner':5,'mosfork':120,'moswest':71,'mosjoin':17,'moslife':17,'mos03':2,'moscross':4,'mosreverse':4,'mosrail':3,'mosblock':5,'mos7':4,'mos9':4,'mos10':3,'mos12':5,'mos15':1,'mosrow':1,'mosbend':5,'mos13':5,'mos14':6,'mos112':4,'mosgroup':4}
+        expected={'mos2a':5,'mosstar':5,'mos16':5,'moscorner':5,'mosfork':120,'moswest':71,'mosjoin':17,'moslife':17,'mos03':2,'moscross':4,'mosreverse':4,'mosrail':3,'mosblock':5,'mos7':4,'mos9':4,'mos10':3,'mos12':5,'mos15':1,'mosrow':1,'mosbend':5,'mos13':5,'mos14':6,'mos112':4,'mosgroup':4}
         if samples!=['TW_MOS physical '+str(expected[area])]:
             raise ValueError('incomplete street samples')
+        if area in ('mos2a','mosstar'):
+            grade=re.findall(r'^TW_MOS wing 192 192 (-[0-9.]+)$',log,re.M)
+            profile=re.findall(r'^TW_MOS section ([0-9.]+) ([0-9.]+) ([0-9.]+)$',log,re.M)
+            if len(profile)!=1 or any(abs(float(y)-ref)>.06 for y,ref in zip(profile[0],(20.28,22.36,22.90))):
+                raise ValueError('incomplete E013 roof')
+            if len(grade)!=1 or abs(float(grade[0])+12.36)>.06 or log.count('TW_MOS attic2a 4')!=1:
+                raise ValueError('incomplete E013 frontage')
         if area in ('mos16','moscorner'):
             step=re.findall(r'^TW_MOS arc 48 ([0-9.]+)$',log,re.M)
             if len(step)!=1 or not .09<float(step[0])<.19:

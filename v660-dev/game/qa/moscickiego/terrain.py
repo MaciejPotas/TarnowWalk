@@ -86,6 +86,8 @@ def build(tiff):
                   ((-1611.2,-177.4),(-1606.9,-171.3),4.09),
                   ((-1607.6,-172.6),(-1602.7,-174.4),4.92)]:
         segment(margin,a,b,w)
+    # Parallel parking 1144163878 follows the west side of Starowolskiego.
+    segment(margin,(-358.11,18.16),(-364.71,-10.1),1.16)
     # Exit and receiving lanes from the aerial survey. The swept area
     # changes sides relative to the OSM centreline near the railway.
     for lane in [
@@ -182,6 +184,16 @@ def build(tiff):
     clinic*=clinic*(3-2*clinic)
     use=(clinic>0)&(data[:,:,2]>=0)
     floor[use]=np.round((floor+(nmt-floor)*clinic)[use],3)
+    # Fit the 2a sidewalk to the WCS without extending the street
+    # beyond the short stretch seen from the corner.
+    side=x+358.297-.2233*(z-9.269)
+    fit=np.clip((11-np.abs(side))/5,0,1)*np.clip((23-z)/9,0,1)*np.clip((z+20)/10,0,1)
+    fit*=fit*(3-2*fit)
+    use=(fit>0)&(data[:,:,2]>=0)
+    # Use the common ALS reference of both wings. At the balcony
+    # the height in the WCS is 0.26 m above this local datum.
+    target=nmt-.26-.072+.072*np.clip(.4-road,0,1)
+    floor[use]=np.round((floor+(target-floor)*fit)[use],3)
     # The historic sill validator needs its original input. Apply these
     # courtyard measurements after the validator and before triangulation.
     weight=np.clip(np.minimum(x+335,-x-294)/10,0,1)*np.clip(np.minimum(z-27,86-z)/9,0,1)
