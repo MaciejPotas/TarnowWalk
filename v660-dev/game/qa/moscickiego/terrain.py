@@ -53,10 +53,15 @@ def build(tiff):
         width = 4.65 if lanes == 3 else 3.32 if kind == 'tertiary' else 2.92
         for i in range(a,b):
             segment(main, roads['axis'][i],roads['axis'][i+1],width)
+    # Pułaskiego east approach, including a third lane for left turns.
+    q=np.arange(X,X+W)
+    taper=np.minimum(np.clip((-q-759)/19,0,1),np.clip((q+827)/12,0,1))
+    main+=1.33*taper
     for _,name,kind,line,direction in roads['links']:
         if kind in ('footway','path','cycleway','steps','pedestrian'):
             continue
         width = 1.87 if kind=='service' or direction=='yes' else 3.2 if kind=='tertiary' else 2.73
+        if name=='Kazimierza Pułaskiego':width=3.23
         if name=='Hodowlana':
             width=3.2 if line[0][1]<-300 else 2.4
         if name=='Ignacego Mościckiego':
@@ -70,6 +75,9 @@ def build(tiff):
     for _,line in roads['paths']:
         for u,v in zip(line,line[1:]):
             segment(foot,u,v,1.05)
+    # The north pavement runs behind a planting strip at Dembowskiego.
+    for a,b in [((-924,73.2),(-885.3,73.4)),((-885.3,73.4),(-826.7,74.1))]:
+        segment(foot,a,b,1.04)
     margin = np.maximum(margin,main)
     z,x = np.mgrid[Z:Z+H,X:X+W]
     # Do not change the D760 landing, or reopen voids over the base terrain.
@@ -78,7 +86,7 @@ def build(tiff):
     data[:,:,1][active] = np.round(road[active],3)
     data[:,:,2][active] = 1
     # Dedicated walk coverage below 1.0, decoded in paving.gdshader.
-    path = (x < -880) & (foot>-1) & (road<-.55)
+    path = ((x < -880) | ((x< -770)&(z>64)&(z<101))) & (foot>-1) & (road<-.55) & (data[:,:,2]>=0)
     data[:,:,2][path] = .6-.4*np.clip(foot[path],-1,1)
     blend = np.clip((main+9)/7,0,1)*np.clip((-x-256),0,1)
     blend *= blend*(3-2*blend)

@@ -34,6 +34,7 @@ def street_entries():
     roads=json.loads((DATA/'roads.json').read_bytes())
     for key,label,sector in [('JOIN','Styk terenu przy Dembowskiego',4),
             ('HOD','Hodowlana · jezdnie i wyspa',7),('ZEBRA','Hodowlana · przejście piesze',7),
+            ('DECK','Płyty przejazdu kolejowego',7),('GATES','Urządzenia przejazdu kolejowego',7),
             ('BIKE','Hodowlana · przejazd rowerowy',7),('PKP','Przejazd kolejowy · linia 115',7)]:
         yield key,label,sector,'infrastruktura',''
     def sector(x):
@@ -97,9 +98,14 @@ def entries():
             r['renders']=(r['renders']+' mos-block1').strip()
         if key in ('HOD','BIKE','PKP','ZEBRA') and 'mos-west6' not in r['renders']:
             r['renders']+=' mos-west6'
-        if key in ('N4958532749','N9249063048'):
-            r.update(commit='MOS-009',status='INDEPENDENT_REVIEW',
-                     renders='mos-life1 mos-life2 mos-life3' if key=='N4958532749' else 'mos-cross1',
+        if key in ('PKP','GATES','DECK','osm-906074649'):
+            r['reference']='skrzyzowania.md'
+            for trial in ['mos-rail2','mos-west8']:
+                if trial not in r['renders']:r['renders']+=' '+trial
+        if key in ('HOD','BIKE','ZEBRA'):r['renders']+=' mos-west8'
+        if key in ('N4958532749','N9249063048') and key not in reviews:
+            r.update(commit='MOS-010',status='INDEPENDENT_REVIEW',
+                     renders='mos-life1 mos-life2 mos-life3 mos-life4' if key=='N4958532749' else 'mos-cross1 mos-cross2',
                      issues='Próba ruchu, brak odbioru wyposażenia',next='Ocenić w pełnym otoczeniu')
         if key=='DF45':r['address']='Ignacego Mościckiego 27A · Muzeum'
         if key=='osm-906074649':
@@ -126,7 +132,7 @@ def export(rows,dest):
     buildings=[r for r in rows if r['kind']=='budynek']
     scores=[r['score'] for r in buildings if 'score' in r]
     stats=Counter(r['status'] for r in buildings)
-    summary={'Obrysy':len(buildings),'Karty fasad':sum(r['reference']!='pomiary.md' for r in buildings),
+    summary={'Obrysy':len(buildings),'Karty fasad':sum(r['reference'] not in ('pomiary.md','hodowlana.md') for r in buildings),
              'Nowe bryły':sum(r['geometry']=='survey' and r['id']!='DC72' for r in buildings),
              'Lokalnie':stats['LOCAL_ACCEPTED'],'PASS':stats['PASS'],'Odrzucone':stats['REJECTED'],
              'Blokady':stats['BLOCKED'],'Średnia ocenionych':round(mean(scores),1) if scores else '—',

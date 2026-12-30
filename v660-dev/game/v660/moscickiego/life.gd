@@ -46,6 +46,7 @@ func setup(scene,controller=null):
    var s=lerpf(begin,end,k/float(count))
    var p=station.sample_baked(s)
    p+=normal(s)*direction*lerpf(1.46,1.66,smoothstep(607.,617.,-p.x))
+   p+=normal(s)*direction*1.41*third_lane(p.x)
    lane.path.add_point(floor_at(p))
   lanes.append(lane)
   if hub:hub.ride.traffic_priority.controllers.append(lane)
@@ -63,7 +64,7 @@ func setup(scene,controller=null):
   walkers[-1].position=floor_at(p+direction_at(s)*1.44-normal(s)*walkers[-1].side*.61)
  for index in [15,22,29,42,48,63,73]:
   var s=at_node(index)
-  traveler("cross",s,1,-4.58,4.58)
+  traveler("cross",s,1,-6.84 if index==42 else -4.58,9.12 if index==42 else 4.58)
   walkers[-1].progress=walkers[-1].low
   walkers[-1].dir=1.
   walkers[-1].position=target(walkers[-1],walkers[-1].progress)
@@ -95,12 +96,22 @@ func traveler(role,s,side,low,high):
  state.drift=.32*state.dir
  if role=="walk":state.position=target(state,s)
 
+func third_lane(x):
+ return minf(smoothstep(759.,778.,-x),smoothstep(-827.,-815.,x))
+
 func target(w,value):
  if w.role=="wait":return w.position
  if w.role=="cross":return floor_at(station.sample_baked(w.s)+normal(w.s)*value)
  var p=station.sample_baked(value)
  var width=lerpf(4.05,4.52,smoothstep(605.,619.,-p.x))
  width=lerpf(width,6.57 if w.side<0 else 7.72,smoothstep(1760.,1804.,-p.x))
+ width+=1.33*third_lane(p.x)
+ if w.side>0:
+  var strip_weight=minf(smoothstep(743.,777.,-p.x),smoothstep(-827.,-813.,p.x))
+  width=lerpf(width,9.08,strip_weight)
+  width=lerpf(width,7.63,minf(smoothstep(819.,835.,-p.x),smoothstep(-937.,-918.,p.x)))
+ else:
+  width=lerpf(width,6.53,minf(smoothstep(752.,776.,-p.x),smoothstep(-822.,-803.,p.x)))
  return floor_at(p+normal(value)*(width*w.side+w.drift))
 
 func spawn(w,season):
@@ -156,7 +167,7 @@ func walk(w,dt,eye,cold):
  var moving=false
  w.pause=maxf(0.,w.pause-dt)
  if w.role!="wait" and w.pause==0.:
-  if w.role=="cross" and absf(w.progress)>=4.57 and incoming(w):
+  if w.role=="cross" and (w.progress==w.low or w.progress==w.high) and incoming(w):
    w.pause=.4
   else:
    var previous=w.drift
@@ -206,15 +217,16 @@ func drive(dt,camera,amount,night):
   for v in lane.vehicles:
    if not v.node.visible:continue
    for w in walkers:
-    if w.role!="cross" or not w.actor or absf(w.progress)>3.96:continue
+    if w.role!="cross" or not w.actor or absf(w.progress)>(5.34 if w.high>6. else 3.96):continue
     var q=v.node.to_local(w.position)
-    if q.z<0. or q.z>14. or absf(q.x)>4.:continue
-    var cap=sqrt(maxf(0.,(q.z-4.)*5.8))
+    if q.z<0. or q.z>16. or absf(q.x)>9.:continue
+    var stop_line=2.73+preload("res://v660/models.gd").dimensions(v.index).z*.5
+    var cap=sqrt(maxf(0.,(q.z-stop_line)*5.8))
     if v.speed>cap:
      v.speed=cap
      v.braking=true
      brakes+=1
-    if cap==0. and v.cruise>0.:
+    if cap<.08 and v.cruise>0.:
      held.append([v,v.cruise])
      v.cruise=0.
   lane.advance(dt,amount,night,camera)

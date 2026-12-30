@@ -5,12 +5,12 @@ Karty pomiarowe z 30 grudnia 2026 r. Łączyć po ID z [inwentaryzacją i obrysa
 - ID prowadzi do dopasowanego obiektu OSM. Kilku bryłom może odpowiadać jedna pozycja OSM. WGS84 to szerokość i długość środka obrysu. Odległość od osi dotyczy najbliższego punktu obrysu.
 - Ściana to pojedynczy odcinek najbardziej zwrócony do osi Mościckiego według miary długość × kwadrat dodatniej części cosinusa kąta między normalną a kierunkiem na oś / (odległość od osi + 2 m). Podano długość odcinka i azymut normalnej zewnętrznej od północy zgodnie z ruchem wskazówek zegara. To oszacowanie do ustawienia kamery o średniej pewności, niższej przy bryłach dzielonych i narożnych. Sumę szerokości ryzalitów i korpusu oraz orientację wejścia zweryfikować osobno. Sąsiad to najbliższa inna bryła z listy wraz z minimalną odległością obrysów.
 - Dach podaje liczbę powierzchni RoofSurface w modelu oraz najniższy i najwyższy punkt względem poziomu podstawy budynku. Wysoka pewność geometrii źródłowej. Z liczby powierzchni nie wynika rodzaj pokrycia ani to, ile połaci widać od ulicy.
-- Przy kondygnacjach G oznacza zgodność pełnego identyfikatora GUGiK, M dopasowanie na podstawie obrysu OSM, O wartość z tagu OSM. Pewność przypisania odpowiednio wysoka, średnia i zależna od aktualności wpisu. Przy braku poziomów potrzebny dodatkowy pomiar.
-- Kolumna „Fasada” odsyła do kart z obserwacjami z poziomu ulicy i ich ograniczeniami. Dla każdej pozycji bez karty pozostają niepotwierdzone osie i podziały okien, kolorystyka, materiały, gzymsy, drzwi i bramy, balkony, witryny oraz szyldy. Przed oceną wymagane jest porównanie z widokami ulicznymi odpowiedniej posesji.
+- Przy kondygnacjach G oznacza zgodność pełnego identyfikatora GUGiK, M dopasowanie na podstawie obrysu OSM, O wartość z tagu OSM. F oznacza kondygnację widoczną na fotografii z 2021 r. Pewność przypisania odpowiednio wysoka, średnia i zależna od aktualności wpisu. Przy braku poziomów potrzebny dodatkowy pomiar.
+- Kolumna „Widok” odsyła do kart z obserwacjami z poziomu ulicy i ich ograniczeniami lub do pomiarów wyłącznie z góry. Dla każdej pozycji bez ujęcia ulicznego pozostają niepotwierdzone osie i podziały okien, kolorystyka, materiały, gzymsy, drzwi i bramy, balkony, witryny oraz szyldy. Przed oceną wymagane jest porównanie z widokami ulicznymi odpowiedniej posesji.
 
 ## Sektor 1
 
-| ID | Adres | WGS84 | m² | Od osi m | Ściana m / ° | Dach / m | Kond. | Sąsiad / m | Fasada |
+| ID | Adres | WGS84 | m² | Od osi m | Ściana m / ° | Dach / m | Kond. | Sąsiad / m | Widok |
 |---|---|---|---:|---:|---:|---:|---:|---|---|
 | [DA14](https://www.openstreetmap.org/way/221182635) | Nowy Świat 5 | 50.011761, 20.982790 | 299 | 39.8 | 8.1 / 167 | 7 / 4.4–12.6 | 3 G | D9AB / 3.8 | — |
 | [D9AB](https://www.openstreetmap.org/way/221183150) | Nowy Świat 3 | 50.011520, 20.982798 | 364 | 10.5 | 27.5 / 254 | 8 / 14.5–21.1 | 4 G | DA14 / 3.8 | [karta](nid.md) |
@@ -25,7 +25,7 @@ Karty pomiarowe z 30 grudnia 2026 r. Łączyć po ID z [inwentaryzacją i obrysa
 | [E253](https://www.openstreetmap.org/way/221182975) | — | 50.011024, 20.981759 | 129 | 39.7 | 15.9 / 59 | 2 / 6.0–15.5 | 1 G | E0E6 / 0.0 | — |
 | [osm-221182696](https://www.openstreetmap.org/way/221182696) | — | 50.011183, 20.981770 | 36 | 26.4 | 9.0 / 341 | — | — | E0E6 / 0.0 | — |
 | [D7D4](https://www.openstreetmap.org/way/221182505) | Józefa Sowińskiego 2 | 50.011550, 20.981918 | 218 | 4.6 | 17.1 / 202 | 5 / 10.7–13.5 | 3 G | D7D3 / 0.0 | [karta](poczatek.md) |
-| [D7D3](https://www.openstreetmap.org/way/221183074) | Józefa Sowińskiego 4 | 50.011684, 20.981904 | 164 | 15.2 | 9.8 / 169 | 2 / 7.8–11.6 | 2 G | D7D4 / 0.0 | — |
+| [D7D3](https://www.openstreetmap.org/way/221183074) | Józefa Sowińskiego 4 | 50.011684, 20.981904 | 164 | 15.2 | 9.8 / 169 | 2 / 7.8–11.6 | 2 G | D7D4 / 0.0 | [karta](poczatek.md) |
 | [D760](https://www.openstreetmap.org/way/221182934) | Mościckiego 8 | 50.011378, 20.981682 | 498 | 5.4 | 29.5 / 21 | 5 / 3.1–12.1 | 1 G | E0D4 / 0.0 | — |
 | [DA5D](https://www.openstreetmap.org/way/221183023) | — | 50.011655, 20.981784 | 66 | 12.1 | 10.8 / 256 | 2 / 3.4–7.8 | 1 G | D7D3 / 0.0 | — |
 | [osm-1077489184](https://www.openstreetmap.org/way/1077489184) | — | 50.011762, 20.981747 | 30 | 24.5 | 5.7 / 165 | — | — | D7D5 / 0.1 | — |
@@ -45,7 +45,7 @@ Karty pomiarowe z 30 grudnia 2026 r. Łączyć po ID z [inwentaryzacją i obrysa
 
 ## Sektor 2
 
-| ID | Adres | WGS84 | m² | Od osi m | Ściana m / ° | Dach / m | Kond. | Sąsiad / m | Fasada |
+| ID | Adres | WGS84 | m² | Od osi m | Ściana m / ° | Dach / m | Kond. | Sąsiad / m | Widok |
 |---|---|---|---:|---:|---:|---:|---:|---|---|
 | [DA5F](https://www.openstreetmap.org/way/221182953) | Szymona Starowolskiego 4 | 50.011984, 20.979767 | 164 | 36.4 | 11.3 / 166 | 2 / 6.4–10.4 | 1 G | E013 / 0.0 | — |
 | [E013](https://www.openstreetmap.org/way/221183190) | Szymona Starowolskiego 2a | 50.011851, 20.979802 | 193 | 20.3 | 7.5 / 166 | 2 / 21.0–23.3 | 5 G | DA5F / 0.0 | — |
@@ -89,7 +89,7 @@ Karty pomiarowe z 30 grudnia 2026 r. Łączyć po ID z [inwentaryzacją i obrysa
 
 ## Sektor 3
 
-| ID | Adres | WGS84 | m² | Od osi m | Ściana m / ° | Dach / m | Kond. | Sąsiad / m | Fasada |
+| ID | Adres | WGS84 | m² | Od osi m | Ściana m / ° | Dach / m | Kond. | Sąsiad / m | Widok |
 |---|---|---|---:|---:|---:|---:|---:|---|---|
 | [DEBC](https://www.openstreetmap.org/way/229322984) | Mościckiego 36 | 50.011061, 20.976247 | 47 | 9.7 | 3.7 / 1 | 2 / 2.7–5.6 | 2 G | DA70 / 0.0 | — |
 | [E86B](https://www.openstreetmap.org/way/229322998) | — | 50.010809, 20.976235 | 206 | 31.0 | 6.6 / 5 | 3 / 3.3–5.4 | 1 G | DA70 / 0.0 | — |
@@ -129,7 +129,7 @@ Karty pomiarowe z 30 grudnia 2026 r. Łączyć po ID z [inwentaryzacją i obrysa
 
 ## Sektor 4
 
-| ID | Adres | WGS84 | m² | Od osi m | Ściana m / ° | Dach / m | Kond. | Sąsiad / m | Fasada |
+| ID | Adres | WGS84 | m² | Od osi m | Ściana m / ° | Dach / m | Kond. | Sąsiad / m | Widok |
 |---|---|---|---:|---:|---:|---:|---:|---|---|
 | [D80E](https://www.openstreetmap.org/way/229327150) | Kazimierza Pułaskiego 26 | 50.010969, 20.973338 | 86 | 27.7 | 10.2 / 0 | 4 / 9.7–11.0 | 3 G | DBBB / 8.1 | — |
 | [DBBB](https://www.openstreetmap.org/way/229327195) | Mościckiego 54 | 50.011129, 20.973278 | 194 | 9.3 | 18.7 / 1 | 2 / 4.0–7.0 | 1 G | DBBA / 0.0 | — |
@@ -179,7 +179,7 @@ Karty pomiarowe z 30 grudnia 2026 r. Łączyć po ID z [inwentaryzacją i obrysa
 
 ## Sektor 5
 
-| ID | Adres | WGS84 | m² | Od osi m | Ściana m / ° | Dach / m | Kond. | Sąsiad / m | Fasada |
+| ID | Adres | WGS84 | m² | Od osi m | Ściana m / ° | Dach / m | Kond. | Sąsiad / m | Widok |
 |---|---|---|---:|---:|---:|---:|---:|---|---|
 | [DA4B](https://www.openstreetmap.org/way/229326768) | Mościckiego 86 | 50.011487, 20.968684 | 1241 | 14.5 | 33.8 / 12 | 6 / 3.6–16.0 | 5 G | DA4A / 8.4 | — |
 | [DA63](https://www.openstreetmap.org/way/229326676) | Mościckiego 86a | 50.011304, 20.968098 | 125 | 48.6 | 6.9 / 15 | 4 / 7.2–7.5 | 2 G | E0CD / 13.7 | — |
@@ -214,7 +214,7 @@ Karty pomiarowe z 30 grudnia 2026 r. Łączyć po ID z [inwentaryzacją i obrysa
 
 ## Sektor 6
 
-| ID | Adres | WGS84 | m² | Od osi m | Ściana m / ° | Dach / m | Kond. | Sąsiad / m | Fasada |
+| ID | Adres | WGS84 | m² | Od osi m | Ściana m / ° | Dach / m | Kond. | Sąsiad / m | Widok |
 |---|---|---|---:|---:|---:|---:|---:|---|---|
 | [E0C7](https://www.openstreetmap.org/way/229327467) | Mościckiego 104 | 50.012915, 20.964310 | 125 | 14.5 | 4.9 / 27 | 9 / 5.2–9.8 | 2 G | osm-1569562351 / 2.1 | [karta](wilsona-zachod.md) |
 | [osm-1569562351](https://www.openstreetmap.org/way/1569562351) | — | 50.012869, 20.964136 | 31 | 26.7 | 4.0 / 26 | — | — | E0C7 / 2.1 | — |
@@ -252,14 +252,14 @@ Karty pomiarowe z 30 grudnia 2026 r. Łączyć po ID z [inwentaryzacją i obrysa
 
 ## Sektor 7
 
-| ID | Adres | WGS84 | m² | Od osi m | Ściana m / ° | Dach / m | Kond. | Sąsiad / m | Fasada |
+| ID | Adres | WGS84 | m² | Od osi m | Ściana m / ° | Dach / m | Kond. | Sąsiad / m | Widok |
 |---|---|---|---:|---:|---:|---:|---:|---|---|
-| [osm-906074649](https://www.openstreetmap.org/way/906074649) | — | 50.014389, 20.959572 | 7 | 10.1 | 2.6 / 7 | — | — | osm-229459938 / 27.3 | [karta](skrzyzowania.md) |
-| [osm-229459938](https://www.openstreetmap.org/way/229459938) | — | 50.014196, 20.959211 | 35 | 36.7 | 5.6 / 6 | — | 1 M | osm-229460089 / 0.0 | — |
-| [E846](https://www.openstreetmap.org/way/229459435) | Mościckiego 134A | 50.014098, 20.959140 | 129 | 44.8 | 11.8 / 6 | 6 / 4.8–8.8 | 2 G | osm-229459938 / 4.0 | — |
-| [osm-229460089](https://www.openstreetmap.org/way/229460089) | — | 50.014246, 20.959157 | 36 | 31.8 | 4.9 / 4 | — | — | osm-229459938 / 0.0 | — |
-| [0EE5](https://www.openstreetmap.org/way/229459635) | Mościckiego 134 | 50.014322, 20.959108 | 46 | 21.9 | 4.4 / 3 | 1 / 2.8–4.6 | 1 G | osm-229460089 / 0.4 | — |
-| [D4CC](https://www.openstreetmap.org/way/229345891) | Mościckiego 111 | 50.014999, 20.958890 | 132 | 40.5 | 8.7 / 188 | 2 / 8.8–9.7 | 3 G | 0469 / 0.0 | — |
-| [0469](https://www.openstreetmap.org/way/229346482) | Mościckiego 113 | 50.015014, 20.958724 | 84 | 48.7 | 9.4 / 188 | 1 / 8.8–9.5 | 3 G | D4CC / 0.0 | — |
-| [0EE4](https://www.openstreetmap.org/way/229459670) | Mościckiego 136 | 50.014465, 20.958818 | 140 | 15.3 | 5.8 / 13 | 4 / 8.2–11.3 | 3 G | 0EE5 / 14.0 | — |
-| [osm-229346363](https://www.openstreetmap.org/way/229346363) | Mościckiego 115 | 50.015047, 20.958379 | 130 | 64.8 | 11.2 / 98 | — | 2 M | 0469 / 14.9 | — |
+| [osm-906074649](https://www.openstreetmap.org/way/906074649) | — | 50.014389, 20.959572 | 7 | 10.1 | 2.6 / 7 | — | 1 F | osm-229459938 / 27.3 | [karta](skrzyzowania.md) |
+| [osm-229459938](https://www.openstreetmap.org/way/229459938) | — | 50.014196, 20.959211 | 35 | 36.7 | 5.6 / 6 | — | 1 M | osm-229460089 / 0.0 | [z góry](hodowlana.md) |
+| [E846](https://www.openstreetmap.org/way/229459435) | Mościckiego 134A | 50.014098, 20.959140 | 129 | 44.8 | 11.8 / 6 | 6 / 4.8–8.8 | 2 G | osm-229459938 / 4.0 | [z góry](hodowlana.md) |
+| [osm-229460089](https://www.openstreetmap.org/way/229460089) | — | 50.014246, 20.959157 | 36 | 31.8 | 4.9 / 4 | — | — | osm-229459938 / 0.0 | [z góry](hodowlana.md) |
+| [0EE5](https://www.openstreetmap.org/way/229459635) | Mościckiego 134 | 50.014322, 20.959108 | 46 | 21.9 | 4.4 / 3 | 1 / 2.8–4.6 | 1 G | osm-229460089 / 0.4 | [z góry](hodowlana.md) |
+| [D4CC](https://www.openstreetmap.org/way/229345891) | Mościckiego 111 | 50.014999, 20.958890 | 132 | 40.5 | 8.7 / 188 | 2 / 8.8–9.7 | 3 G | 0469 / 0.0 | [z góry](hodowlana.md) |
+| [0469](https://www.openstreetmap.org/way/229346482) | Mościckiego 113 | 50.015014, 20.958724 | 84 | 48.7 | 9.4 / 188 | 1 / 8.8–9.5 | 3 G | D4CC / 0.0 | [z góry](hodowlana.md) |
+| [0EE4](https://www.openstreetmap.org/way/229459670) | Mościckiego 136 | 50.014465, 20.958818 | 140 | 15.3 | 5.8 / 13 | 4 / 8.2–11.3 | 3 G | 0EE5 / 14.0 | [z góry](hodowlana.md) |
+| [osm-229346363](https://www.openstreetmap.org/way/229346363) | Mościckiego 115 | 50.015047, 20.958379 | 130 | 64.8 | 11.2 / 98 | — | 2 M | 0469 / 14.9 | [z góry](hodowlana.md) |

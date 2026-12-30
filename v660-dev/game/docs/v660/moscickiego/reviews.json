@@ -146,10 +146,10 @@
     ]
   ],
   "PKP": [
-    "REWORK",
-    "245c39f",
-    "Profil szyn, układ ramion i zgodność urządzeń ze zdjęciem ulicznym.",
-    "Porównać urządzenia z fotografią z 2021 r. Zbadać marsz po płytach.",
+    "LOCAL_ACCEPTED",
+    "MOS-010",
+    "Brak ogrodzenia, zieleni i kompletnego otoczenia. Przewody zanikają z odległości.",
+    "Zweryfikować w ruchu w pełnym mieście.",
     [
       [
         "mos-west5",
@@ -160,6 +160,70 @@
         "mos-west6",
         76,
         "Maszt poza chodnikiem, 270 prób prześwitu. Brak pełnego odbioru."
+      ],
+      [
+        "mos-west7",
+        77,
+        "19/15/12/16/15. Dodany budynek i mechanizmy."
+      ],
+      [
+        "mos-west8",
+        82,
+        "19/17/14/16/16. Ponowny audyt z budynkiem i urządzeniami."
+      ]
+    ]
+  ],
+  "GATES": [
+    "LOCAL_ACCEPTED",
+    "MOS-010",
+    "Rozstaw północny szacowany. Brakuje izolatorów.",
+    "Zweryfikować w ruchu w pełnym mieście.",
+    [
+      [
+        "mos-west7",
+        74,
+        "18/13/12/16/15. Ramiona przy skrzynkach."
+      ],
+      [
+        "mos-west8",
+        81,
+        "18/17/14/16/16. Oś, sworznie, napędy i słupy."
+      ]
+    ]
+  ],
+  "DECK": [
+    "LOCAL_ACCEPTED",
+    "MOS-010",
+    "Pozostaje próba jazdy.",
+    "Zweryfikować w ruchu w pełnym mieście.",
+    [
+      [
+        "mos-west7",
+        85,
+        "20/18/14/16/17. Oba chodniki sprawdzone."
+      ],
+      [
+        "mos-west8",
+        85,
+        "20/18/14/16/17. Utrzymane 270 prób prześwitu i 71 próbek."
+      ]
+    ]
+  ],
+  "osm-906074649": [
+    "LOCAL_ACCEPTED",
+    "MOS-010",
+    "Wysokość i tylna ściana szacowane.",
+    "Zweryfikować w ruchu w pełnym mieście.",
+    [
+      [
+        "mos-rail1",
+        79,
+        "19/17/13/9/7/6/4/2/2. Obrys i krata zgodne."
+      ],
+      [
+        "mos-rail2",
+        84,
+        "19/17/13/9/8/7/4/3/4. Przesunięto rogatkę, 28 prób dojścia, jaśniejsze drzwi."
       ]
     ]
   ]

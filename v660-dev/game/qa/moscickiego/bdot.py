@@ -72,6 +72,10 @@ def assign(rows, records):
                     confidence = 'bdot-overlap'
         if row['levels'] and row['levels'] != levels:
             raise ValueError(f"{key} conflicting counts, OSM {row['levels']} and BDOT {levels}")
+        # Dated street view in references/skrzyzowania.md. Only a
+        # fallback for a structure without OSM or BDOT floor counts.
+        if key=='osm-906074649' and not levels:
+            levels, confidence='1', 'photo-2021'
         yield key, levels, usage, confidence
 
 

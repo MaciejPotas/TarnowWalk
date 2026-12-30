@@ -48,24 +48,31 @@ def check_log(log,area,preview):
         raise ValueError('engine error or full game launched')
     if area.startswith('mos'):
         samples=[row for row in log.splitlines() if row.startswith('TW_MOS physical')]
-        expected={'moswest':71,'mosjoin':17,'moslife':17,'moscross':4,'mosblock':5,'mos7':4,'mos9':4,'mos10':3}
+        expected={'moswest':71,'mosjoin':17,'moslife':17,'moscross':4,'mosrail':3,'mosblock':5,'mos7':4,'mos9':4,'mos10':3}
         if samples!=['TW_MOS physical '+str(expected[area])]:
             raise ValueError('incomplete street samples')
         if area=='moswest' and re.findall(r'^TW_MOS footways (.*)$',log,re.M)!=['270']:
             raise ValueError('incomplete crossing clearance')
+        if area=='mosrail' and re.findall(r'^TW_MOS hut_clearance (.*)$',log,re.M)!=['28']:
+            raise ValueError('incomplete hut clearance')
         if area=='moscross':
+            yields=re.findall(r'^TW_MOS yielding (.*)$',log,re.M)
+            count='0' if preview else '2'
+            hit=re.fullmatch(r'2 2 '+count+r' ([0-9.]+)',yields[0]) if len(yields)==1 else None
+            if not hit or float(hit[1])<.18:
+                raise ValueError('missing lane evidence')
             lines=re.findall(r'^TW_MOS crossing (\d+) (\d+) (\d+) ([0-9.]+) (true|false) (true|false)$',log,re.M)
             if len(lines)!=1:
                 raise ValueError('crossing evidence')
             frames,done,brakes,gap,stop,resume=lines[0]
-            if (int(frames)!=(285 if preview else 1620) or not int(brakes) or float(gap)<.35 or
+            if (int(frames)!=(405 if preview else 1620) or not int(brakes) or float(gap)<.35 or
                     stop!='true' or (not preview and (not int(done) or resume!='true'))):
                 raise ValueError('failed yield')
         if area=='moslife':
             motion=re.findall(r'^TW_MOS motion (\d+) ([0-9.]+) ([0-9.]+)$',log,re.M)
             if len(motion)!=1 or int(motion[0][0])<3 or float(motion[0][1])<.7 or float(motion[0][2])<2:
                 raise ValueError('incomplete motion test')
-        if area in ('mos7','mos9','mos10'):
+        if area in ('mos7','mos9','mos10','mosrail'):
             checks=[row for row in log.splitlines() if row.startswith('TW_MOS approach')]
             match=re.fullmatch(r'TW_MOS approach '+re.escape(lots[0])+r' ([0-9.]+) true',checks[0]) if len(checks)==1 else None
             if not match or not 0<=float(match[1])<=.19:

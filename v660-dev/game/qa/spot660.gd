@@ -30,6 +30,14 @@ const MOS_VIEWS=[
  ["E0D3-detail", -283, -7.54, 36, -282, -7.6, 43.6, 48],
  ["E0D3-street", -310, -9.1, 19, -282, -6, 43, 59],
  ["E0D3-roof", -289, 15, 22, -282, -2, 49, 59],
+ ["hut-front",-1827.85,-14.13,-247.18,-1828.62,-13.93,-241.13,44],
+ ["hut-left",-1824.21,-14.15,-245.31,-1828.75,-14.,-239.8,47],
+ ["hut-right",-1833.04,-14.13,-245.45,-1828.75,-14.,-239.8,44],
+ ["hut-detail",-1827.77,-14.15,-243.31,-1828.62,-14.37,-241.13,48],
+ ["hut-walk",-1835.9,-14.07,-247.24,-1828.75,-14.,-240.9,54],
+ ["hut-roof",-1831.3,-9.6,-243.3,-1828.75,-13.3,-239.73,49],
+ ["hut-track",-1830.94,-14.05,-260.52,-1833.1,-13.69,-239.2,45],
+ ["hut-street",-1839.3,-14.08,-253.45,-1831.82,-13.67,-250.67,63],
  ["0EE4-cycle",-1858,-4.8,-283,-1856,-15.55,-273,55],
  ["0EE4-east", -1822, -14.2, -254, -1857, -13.6, -260, 60],
  ["0EE4-north", -1852, -14.1, -288, -1856, -14, -253, 61],
@@ -50,7 +58,8 @@ const SCOPES={
  "mos7":[["D7D7"],[-286,15],["D7D7-front","D7D7-left","D7D7-right","D7D7-walk","D7D7-detail","D7D7-street","D7D7-roof"]],
  "mos9":[["D6AD"], [-310, 13], ["D6AD-front", "D6AD-left", "D6AD-right", "D6AD-walk", "D6AD-detail", "D6AD-street", "D6AD-roof","D6AD-arms"]],
  "mos10":[["E0D3"], [-282, 44], ["E0D3-front", "E0D3-left", "E0D3-right", "E0D3-walk", "E0D3-detail", "E0D3-street", "E0D3-roof","E0D3-sign","E0D3-canopy"]],
- "moswest":[["0EE4", "0EE5", "D4CC", "0469", "E846"], [-1858, -260], ["0EE4-east", "0EE4-north", "0EE4-west", "0EE4-plan","0EE4-cycle"]],
+ "mosrail":[["osm-906074649"],[-1829,-240],["hut-front","hut-left","hut-right","hut-detail","hut-walk","hut-roof","hut-track","hut-street"]],
+ "moswest":[["osm-906074649","0EE4", "0EE5", "D4CC", "0469", "E846"], [-1858, -260], ["0EE4-east", "0EE4-north", "0EE4-west", "0EE4-plan","0EE4-cycle"]],
  "moscross":[["E01C","DF42","DE7A"],[-803,83],["E01C-cross","E01C-cars","E01C-plan"]],
  "moslife":[["DF14","E8A5","DB06","DB05"],[-881,81],["DF14-stop","DF14-drive","DF14-walk","DF14-plan"]],
  "mosjoin":[["DF14", "E8A5", "DB06", "DB05"], [-881, 81], ["DF14-east", "DF14-west", "DF14-plan"]],
@@ -135,7 +144,8 @@ func start():
   if selected:
    await preload("res://v660/infill.gd").lots(scene,selected)
    for pair in selected:built.append(pair[0][0])
-  built.append_array(await preload("res://v660/moscickiego/survey.gd").build(scene,targets))
+  if "osm-906074649" in targets:built.append("osm-906074649")
+  if group_name!="mosrail":built.append_array(await preload("res://v660/moscickiego/survey.gd").build(scene,targets))
  for row in JSON.parse_string(FileAccess.get_file_as_string("res://v660/blocks.json")):
   if row[0] not in targets:continue
   scene.block(row)
@@ -218,15 +228,32 @@ func start():
     return
   var center=SCOPES[group_name][1]
   var ground=scene.get_world_3d().direct_space_state
-  if group_name in ["mos9","mos10","mos7"]:
+  if group_name in ["mos9","mos10","mos7","mosrail"]:
    var id=targets[0]
-   if not scene.has_node("MOS_"+id) or not scene.has_node("MOS_Entry_"+id):
+   var visual="Lot_"+id+"/Envelope" if group_name=="mosrail" else "MOS_"+id
+   if not scene.has_node(visual) or not scene.has_node("MOS_Entry_"+id):
     push_error("Missing specific entrance "+id)
     get_tree().quit(2)
     return
    var door=scene.get_node("MOS_Entry_"+id)
    var threshold=door.position-Vector3.UP*door.get_child(0).shape.size.y*.5
    var front=door.basis.z
+   if group_name=="mosrail":
+    var cap=CapsuleShape3D.new()
+    cap.radius=.38
+    cap.height=1.76
+    var sweep=PhysicsShapeQueryParameters3D.new()
+    sweep.shape=cap
+    for i in 28:
+     var q=threshold+front*(.5+.15*i)
+     q.y=preload("res://v660/promenade.gd").floor_sample(scene,q)+.98
+     sweep.transform=Transform3D(Basis.IDENTITY,q)
+     sweep.motion=front*.151
+     if ground.intersect_shape(sweep,1) or ground.cast_motion(sweep)[0]<.999:
+      push_error("Hut blocked at "+str(q))
+      get_tree().quit(2)
+      return
+    print("TW_MOS hut_clearance 28")
    var error=0.
    for offset in [.45,.85,1.3]:
     var point=threshold+front*offset
@@ -310,9 +337,11 @@ func start():
    var s=lane.path.get_closest_offset(Vector3(-802.,-14.,83.))
    lane.acquire(s-20.)
   var gap=INF
-  var stopped=false
-  var resumed=false
-  var frames=1620 if DisplayServer.get_name()=="headless" else 285
+  var started={}
+  var stopped={}
+  var resumed={}
+  var clearance=INF
+  var frames=1620 if DisplayServer.get_name()=="headless" else 405
   for k in frames:
    life.simulate(1./60.,eye,settings,0.)
    if k%12==0:await get_tree().physics_frame
@@ -322,10 +351,14 @@ func start():
     var dims=preload("res://v660/models.gd").dimensions(v.index)
     var distance=Vector2(maxf(0.,absf(q.x)-dims.x*.5),maxf(0.,absf(q.z)-dims.z*.5)).length()
     gap=minf(gap,distance)
-    if v.speed<.05:stopped=true
-    if stopped and life.crossed>0 and v.speed>1.:resumed=true
-  print("TW_MOS crossing ",frames," ",life.crossed," ",life.brakes," ",gap," ",stopped," ",resumed)
-  if gap<.35 or (frames==1620 and (life.crossed<1 or life.brakes==0 or not stopped or not resumed)):
+    if v.speed>1.:started[v.node]=true
+    if started.has(v.node) and v.speed<.05 and v.s>0.:
+     stopped[v.node]=true
+     clearance=minf(clearance,q.z-dims.z*.5-2.)
+    if stopped.has(v.node) and life.crossed>0 and v.speed>1.:resumed[v.node]=true
+  print("TW_MOS yielding ",started.size()," ",stopped.size()," ",resumed.size()," ",clearance)
+  print("TW_MOS crossing ",frames," ",life.crossed," ",life.brakes," ",gap," ",stopped.size()==2," ",resumed.size()==2)
+  if gap<.35 or (frames==1620 and (life.crossed<1 or life.brakes==0 or clearance<.18 or stopped.size()!=2 or resumed.size()!=2)):
    push_error("Failed to yield at Pułaskiego")
    get_tree().quit(2)
    return

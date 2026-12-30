@@ -35,12 +35,13 @@ class SpotTest(unittest.TestCase):
         for area,(lots,_,views) in spot660.scopes().items():
             start=f'TW_SPOT begin {area} 100\nTW_SPOT built {json.dumps(lots)} 200\n'
             if area.startswith('mos'):
-                count={'moswest':71,'mosjoin':17,'moslife':17,'moscross':4,'mosblock':5,'mos7':4,'mos9':4,'mos10':3}[area]
+                count={'moswest':71,'mosjoin':17,'moslife':17,'moscross':4,'mosrail':3,'mosblock':5,'mos7':4,'mos9':4,'mos10':3}[area]
                 start+=f'TW_MOS physical {count}\n'
                 if area=='moswest':start+='TW_MOS footways 270\n'
-                if area=='moscross':start+='TW_MOS crossing 1620 1 152 1.5 true true\n'
+                if area=='mosrail':start+='TW_MOS hut_clearance 28\n'
+                if area=='moscross':start+='TW_MOS yielding 2 2 2 0.6\nTW_MOS crossing 1620 1 152 1.5 true true\n'
                 if area=='moslife':start+='TW_MOS motion 4 1.1 3.2\n'
-                if area in ('mos7','mos9','mos10'):
+                if area in ('mos7','mos9','mos10','mosrail'):
                     start+=f'TW_MOS approach {lots[0]} 0.01 true\n'
             if area in ('lwfront','lwshop'):
                 import lw_front as lw
@@ -65,11 +66,18 @@ class SpotTest(unittest.TestCase):
                 for value in ('0.2 true','0.01 false','nan true'):
                     with self.assertRaises(ValueError):
                         spot660.check_log(head.replace('0.01 true',value),area,False)
+            if area=='mosrail':
+                with self.assertRaises(ValueError):
+                    spot660.check_log(head.replace('clearance 28','clearance 27'),area,False)
             if area=='moscross':
+                for bad in ('2 2 1 0.6','1 2 2 0.6','2 2 2 0.1'):
+                    with self.assertRaises(ValueError):
+                        spot660.check_log(head.replace('2 2 2 0.6',bad),area,False)
+                start=start.replace('2 2 2 0.6','2 2 0 0.6')
                 for bad in ('1620 0 152 1.5 true true','1620 1 152 0.3 true true','1620 1 152 1.5 true false'):
                     with self.assertRaises(ValueError):
                         spot660.check_log(head.replace('1620 1 152 1.5 true true',bad),area,False)
-                start=start.replace('1620 1 152 1.5 true true','285 0 121 1.6 true false')
+                start=start.replace('1620 1 152 1.5 true true','405 0 121 1.6 true false')
             log=start+''.join(f'TW_SPOT shot {name} {300+i}\n' for i,name in enumerate(views))
             log+=f'TW_SPOT preview only {len(views)}'
             self.assertEqual(len(spot660.check_log(log,area,True)),len(views))
