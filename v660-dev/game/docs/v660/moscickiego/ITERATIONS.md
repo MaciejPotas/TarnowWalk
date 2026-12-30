@@ -136,3 +136,9 @@ W mos-row1 i 2 skrajny promień pomiarowy trafiał przed koniec ściany. W mos-r
 ## MOS-022 • włączenie W660C125 do gałęzi Mościckiego
 
 Na bazie 7ce6933 uwzględniono 24886b3 i 931306a. Zachowano oba zakresy testów, oryginalną geometrię Żydowskiej 22 i poprawki Bramy Pilzneńskiej. Ogród i przejazd kolejowy mają odrębne warunki w shaderze nawierzchni. Sumy wydanej paczki nadal odnoszą się do W660C125. Po połączeniu 302 poprawne zasoby, 364 testy i 3605 próbek dróg. Headless mos-22garden, mos-22mosrail, mos-22mosrow bez błędu. Próby potwierdzają również ściany, dostęp, położenie pięciu szyb i ciągłość wjazdu. Zmiany wspólnego bootstrapu wymagają nowego uruchomienia Windows.
+
+## MOS-023 • próba Windows po integracji i widok Pułaskiego
+
+Od fb39531. Zmieniono położenie i kierunek startu 26, aby pokazać wiatę i znak po prawej od panelu. Nowe wydanie mos023 w izolacji. 84 starty bez obrazu oraz 6 z obrazem bez błędu. 3 × 1822 próbki tras, zero luk i zgłoszeń. Przy przystanku przez 27 s symulacji dwa kierunki ruchu samochodów i pieszych, jeden pasażer i jedno ukończone przejście. W trzech kadrach menu Mościckiego 30/29/29 FPS, 120–6587 wywołań rysowania, 176918–10666562 prymitywów, do 2,90 GB pamięci wideo i 24872 węzłów. Gotowość po 60,982 s, najdłuższe opóźnienie podczas ładowania 2567 ms. Cała próba GPU 70,73 s, 612 próbek na prawym ekranie, bez aktywacji i zmian fokusu. Pojedyncze próbki menu nie mierzą płynności jazdy. Nadal widoczne nieopracowane ściany i luki przy obu zachodnich startach.
+
+Druga kompilacja do mos023-repro z tego samego zestawu 302 zasobów. SHA-256 obu PCK C997DE0A5C63B2775F3A5A89DC4FB35F2FF33AC8D71357F8CF9B281614E59A33. EXE D34D36F3BE1A6C49C56525AE86469B92E4F417DDF0B43CF00DD80C385C4B0562. Zachowano logi i repozytorium źródłowe. Powtórzone 364 testy i próbkowanie 3605 punktów. Rozszerzenie tras samochodu wymaga uwzględnienia jednokierunkowych odcinków. Na fragmencie 80–82 kierunek dozwolony prowadzi do centrum.

@@ -35,7 +35,7 @@
     "licenses/Walowa.txt": "403e2909bca3e755c6a5e6630063dd06deb0dbb91800e8d78de5481b9c232a92"
   },
   "files_revision": "W660C125",
-  "revision": "MOS-022",
+  "revision": "MOS-023",
   "source": {
     "citylife/atmosphere.gd": "c352041034a5b16c8392121107129536de9c6143bd4d37f54d53c07c2261659d",
     "citylife/coach.gdshader": "33bf91aa6eebc50d7b23fe6368daed842e2f8307645ceea2602b94151636df1e",
@@ -295,7 +295,7 @@
     "v660/spillway.gdshader": "ef6d2e7dce9e1172663adea0384f7fc48475b4e33047e7a8e522f31d24a6b3c6",
     "v660/square.gd": "4fb7004617376bfe8ed401f36080609a3fbc165ae5814e14bb72db7f3035ff57",
     "v660/square_gable.gd": "6f390fa1fcf50c96afe588e2b423dd3c2b1eb30c88009bbb8174ab949e92712e",
-    "v660/start.gd": "0aa40938de31c9bee53db8ad5a3ebf36a74b15d485d6cd1d1c4b42f61fc27e16",
+    "v660/start.gd": "8ea0cc5f6d121f7c08c2a28cf499b66f77e842db417a1e73503588b2aa4deca6",
     "v660/startup_test.gd": "262648e0e5bb29171af5e6197671974b4ae94ccb72617fb9540f0b88aafd873f",
     "v660/storefronts.gd": "53bac25061c59b082b5741924a87883f63a0b91475e186ce9fb1d66dcfa8f5cc",
     "v660/stream.gdshader": "8a24fbb2ff602a316d4f2901178836c7a0c80789b77f5f6a9061bff2eb82f1dc",

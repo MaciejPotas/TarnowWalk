@@ -25,7 +25,7 @@ const PLACES=[
  ["Kręta",354.,4.79,-116.,2.43,.11],
  ["Wałowa - wejście na plac Rybny",281.031,5.2,-240.384,2.961,.11],
  ["Mościckiego – Sowińskiego",-217.,-6.7,51.12,1.20,.12],
- ["Mościckiego – przystanek Pułaskiego",-896.,-14.,90.35,1.54,.08],
+ ["Mościckiego – przystanek Pułaskiego",-898.72,-14.,87.32,-1.45,.027],
  ["Mościckiego – Hodowlana",-1820.,-15.7,-243.25,1.32,.08]]
 const PARK=[
  [-32.,-.80,15.46,-1.071,0],
