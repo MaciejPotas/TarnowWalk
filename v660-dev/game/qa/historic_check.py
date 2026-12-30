@@ -14,7 +14,29 @@ def ensure(ok, why):
     if not ok:
         raise ValueError(why)
 
-def evidence(folder, before, ids):
+def startup_market(folder, survey):
+    """Use complete startup gesture measurements only for a missing survey sample."""
+    root=folder.resolve().parent
+    ensure(folder.resolve()==root/'captures' and root.name=='unpacked','release layout')
+    ensure(not any(line.startswith('TW660 Burek animated') for line in survey.splitlines()),
+           'validate existing survey sample directly')
+    manifest=json.loads((root.parent/'manifest.json').read_bytes())
+    ensure(manifest['revision']==root.parent.name,'revision mismatch')
+    for name in ('TarnowWalk.exe','TarnowWalk.pck'):
+        with (root/name).open('rb') as binary:
+            ensure(hashlib.file_digest(binary,'sha256').hexdigest()==manifest['files'][name],name)
+    ensure((root/'historic.log').read_bytes()==(folder/'historic.log').read_bytes(),'survey mismatch')
+    startup=(root/'menu.log').read_text('utf-8-sig')
+    rows=startup.splitlines()
+    ensure([r for r in rows if r.startswith('TW_START END')]==['TW_START END 75 failures []'],'startup failed')
+    ensure(not any(r.startswith(('ERROR:', 'SCRIPT ERROR:', 'QA FAIL', 'NO FLOOR')) for r in rows),'startup errors')
+    def scene(log):
+        return [r for r in log.splitlines() if r.startswith(('TW660 Burek customers','TW_MARKET '))]
+    ensure(scene(startup)==scene(survey),'market scenes differ')
+    return dict(**market_probe(startup),source='menu.log',survey_animation_sample=False,
+                pck_sha256=manifest['files']['TarnowWalk.pck'])
+
+def evidence(folder, before, ids, use_startup=False):
     from PIL import Image, ImageStat
     isolation=json.loads((folder/"isolation.json").read_bytes())
     ensure(engine660.focus_test(isolation),"window isolation")
@@ -51,7 +73,7 @@ def evidence(folder, before, ids):
     return dict(frames=len(rows),baseline=len(original),matched=len(matched),mismatches=unmatched,
                 missing=missing,public_views={pid:sorted(k for k in VIEWS if 'views/'+pid+'-'+k in matched) for pid in ids},
                 isolation_samples=isolation['foreground_samples'],seconds=round(isolation['seconds'],2),
-                bima_perimeter=84,market=market_probe(log),walowa=audit(log),
+                bima_perimeter=84,market=startup_market(folder,log) if use_startup else market_probe(log),walowa=audit(log),
                 median_draw_calls=median(r['draw_calls'] for r in rows),
                 median_triangles=median(r['triangles'] for r in rows))
 
@@ -61,8 +83,9 @@ if __name__=='__main__':
     parser.add_argument('before',type=Path)
     parser.add_argument('ids',help='Comma-separated lot IDs')
     parser.add_argument('--output',type=Path)
+    parser.add_argument('--startup-market',action='store_true',help='Use unpacked/menu.log for gestures when absent from the capture run')
     opt=parser.parse_args()
-    report=evidence(opt.folder,opt.before,opt.ids.split(','))
+    report=evidence(opt.folder,opt.before,opt.ids.split(','),opt.startup_market)
     print({k:v for k,v in report.items() if k!='public_views'})
     if opt.output:opt.output.write_text(json.dumps(report,indent=2)+'\n','utf8')
     ensure(not report['missing'],'missing view(s)')

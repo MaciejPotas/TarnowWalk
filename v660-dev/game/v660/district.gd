@@ -773,9 +773,10 @@ func block(row):
   # Only the gable toward the square is blind. Keep the registered face,
   # collision surface and random stream for the remaining elevations.
   var blind_gable=row[0]=="E093" and i==1
+  var custom_return=row[0]=="twL02" and i in [0,1]
   if blind_gable:
    preload("res://v660/hungarian_square.gd").gable(self,mid,axis,front,l,yaw,low,high)
-  else:
+  elif not custom_return:
    if main_street:
     for ledge in [[.39,.136,.283],[.534,.043,.245]]:
      box(mid+Vector3.UP*(high-ledge[0])+front*.17,Vector3(l,ledge[1],ledge[2]),trim,yaw)
@@ -805,7 +806,7 @@ func block(row):
   if main_street:
    bays=3 if primary and row[0]=="DF7E" else (4 if primary else 2)
    door=1 if primary else -1
-  if blind_gable:
+  if blind_gable or custom_return:
    for unused in levels*bays:rng.randf()
    continue
   if row[0]=="DB7A" and i==5:

@@ -538,7 +538,7 @@ func return43(brick):
   f.box(pipe,y,.414,.167,.051,.23,ink)
  f.box(plate,2.38,.309,.649,.18,.091,f.white)
  f.box(plate,2.38,.367,.622,.155,.037,slate)
- f.text(plate,2.38,.401,"WAŁOWA",.104)
+ f.text(plate,2.38,.401,"ul. Forteczna",.087)
  for row in 2:
   for i in 18:
    var u=(i+.5)*f.width/18.

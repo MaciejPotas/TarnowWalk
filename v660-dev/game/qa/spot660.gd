@@ -6,7 +6,7 @@ const SCOPES={
  "dd15":[["DD15"],[378,-209],["DD15-end","DD15-chamfer"]],
  "e093":[["E093"],[392,-170],["E093-square"]],
  "twL02":[["twL02"],[420,-163],["twL02-hip","twL02-pitch","twL02-junction","twL02-walowa"]],
- "corner":[["E093","twL02"],[407,-163],["twL02-hip","twL02-pitch","twL02-junction","twL02-walowa","walowa-turn","walowa-exit"]],
+ "corner":[["E093","twL02"],[407,-163],["E093-square","twL02-hip","twL02-pitch","twL02-junction","twL02-walowa","walowa-turn","walowa-exit"]],
  "walowa":[["DB74","DD15"],[372,-202],["DB74-front","DB74-door","DB74-east","DB74-forteczna","DB74-west-lower","DB74-west-upper","DD15-end","DD15-chamfer"]],
  "square":[["DB74","DD15","E090","E091","E093","twL02"],[383,-183],["E093-square","square-west","square-east","square-wall","square-overview"]],
  "street":[["DB74","DD15","E090","E091","E093","twL02"],[383,-183],["E093-square","square-west","square-east","square-wall","square-overview","DB74-front","DB74-door","DB74-east","DB74-forteczna","DB74-west-lower","DB74-west-upper","DD15-end","DD15-chamfer","twL02-hip","twL02-pitch","twL02-junction","twL02-walowa","walowa-turn","walowa-exit"]]
@@ -60,10 +60,12 @@ func start():
   if row[0] not in targets:continue
   scene.block(row)
   built.append(row[0])
+ var initial_doors=0
  if "twL02" in targets:
   for row in JSON.parse_string(FileAccess.get_file_as_string("res://v660/eastern.json")):
    if row[0]!="twL02":continue
    corner(scene,row)
+   initial_doors=scene.entrance_points.get("twL02",[]).size()
    built.append(row[0])
  await scene.finish_joinery()
  # Three front entrances plus a fourth door in the chamfer for DD15.
@@ -94,7 +96,11 @@ func start():
    push_error("Invalid door count "+key+" "+str(scene.entrance_points.get(key,[]).size()-initial[key]))
    get_tree().quit(2)
    return
- if "twL02" in targets and not scene.has_node("Lwowska_twL02"):
+ if "E093" in targets and (not scene.has_node("E093_Finish") or not scene.has_node("E093_Hedge")):
+  push_error("Missing E093 finish or hedge")
+  get_tree().quit(2)
+  return
+ if "twL02" in targets and (not scene.has_node("Lwowska_twL02") or initial_doors!=5):
   push_error("Missing Lwowska corner frontage")
   get_tree().quit(2)
   return

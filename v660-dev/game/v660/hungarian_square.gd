@@ -139,15 +139,14 @@ func bench(point,angle):
  back.set_meta("square_obstacle","back")
 
 # Wałowa 47. Preserve the survey roof, no speculative doors or windows.
-# The historical artwork is not included. The planting is approximate.
+# The wall carries an original illustration. The planting is approximate.
 static func gable(town,mid,lateral,outward,width,angle,low,high):
- var render=town.material("d6d0bf",.91)
+ preload("res://v660/square_gable.gd").build(town,mid,lateral,outward,width,angle,low,high)
  var curb=town.material("937662",.88)
  var bed_width=width-.83
- town.box(mid+outward*.092+Vector3.UP*((low+high)*.5),Vector3(width-.012,high-low,.064),render,angle)
  var ground=town.height(mid.x,mid.z)
  town.box(mid+outward*.783+Vector3.UP*(ground+.047),Vector3(bed_width,.406,1.345),curb,angle)
- town.box(mid+outward*.786+Vector3.UP*(ground+.258),Vector3(bed_width-.157,.041,1.133),town.roof_material("503f31"),angle)
+ town.box(mid+outward*.824+Vector3.UP*(ground+.262),Vector3(bed_width-.069,.053,1.241),town.material("493c2e",.94),angle)
  var barrier=town.barrier(mid+outward*.781+Vector3.UP*(ground+1.052),Vector3(bed_width,2.351,1.332))
  barrier.rotation.y=angle
  barrier.name="E093_Planting"
@@ -161,6 +160,8 @@ static func gable(town,mid,lateral,outward,width,angle,low,high):
  clump.rings=5
  var leaves=StandardMaterial3D.new()
  leaves.vertex_color_use_as_albedo=true
+ leaves.vertex_color_is_srgb=true
+ leaves.albedo_color=Color("929c84")
  leaves.roughness=.94
  clump.material=leaves
  var batch=MultiMesh.new()
@@ -173,7 +174,8 @@ static func gable(town,mid,lateral,outward,width,angle,low,high):
  for i in count:
   var h=bush_rng.randf_range(2.12,2.739)
   var base_pos=lateral*((i+.5)/count-.5)*bed_width+outward*bush_rng.randf_range(-.058,.058)
-  var green=Color("2e4933").lerp(Color("445335"),bush_rng.randf())
+  var green=Color("244332").lerp(Color("595934"),bush_rng.randf())
+  if i==3:green=Color("55362c")
   for j in sprays:
    var rotation=TAU*j/5.+i*.339
    var side=Vector3(cos(rotation),0.,sin(rotation))
@@ -187,10 +189,29 @@ static func gable(town,mid,lateral,outward,width,angle,low,high):
     tilt=Basis(Vector3.UP.cross(side),bush_rng.randf_range(.025,.121))
    var shape=tilt*Basis.from_scale(Vector3(radius,extent,radius))
    batch.set_instance_transform(i*sprays+j,Transform3D(shape,center))
-   batch.set_instance_color(i*sprays+j,green.lightened(bush_rng.randf_range(.0,.086)))
+   batch.set_instance_color(i*sprays+j,green.lightened(bush_rng.randf_range(.0,.046)))
  var hedge=MultiMeshInstance3D.new()
  hedge.name="E093_Hedge"
  hedge.multimesh=batch
  hedge.position=mid+outward*.785+Vector3.UP*(ground+.266)
  hedge.visibility_range_end=156.
  town.add_child(hedge)
+
+ # Clipped front row. Overlapping crowns share one draw call and the bed collider.
+ var cut=MultiMesh.new()
+ cut.transform_format=MultiMesh.TRANSFORM_3D
+ cut.use_colors=true
+ cut.mesh=clump
+ cut.instance_count=95
+ for j in cut.instance_count:
+  var h=bush_rng.randf_range(.273,.319)
+  var p=lateral*((j+.5)/cut.instance_count-.5)*(bed_width-.204)
+  p+=Vector3.UP*(h-.034)+outward*bush_rng.randf_range(-.019,.019)
+  cut.set_instance_transform(j,Transform3D(Basis(Vector3.UP,angle).scaled_local(Vector3(.223,h,.197)),p))
+  cut.set_instance_color(j,Color("4a762a").lerp(Color("61813b"),bush_rng.randf()))
+ var border=MultiMeshInstance3D.new()
+ border.name="E093_FrontRow"
+ border.multimesh=cut
+ border.position=mid+outward*1.217+Vector3.UP*(ground+.266)
+ border.visibility_range_end=121.
+ town.add_child(border)
