@@ -1,7 +1,7 @@
 {
-  "published": "24886b3f3edfadb9296438382930e8ed434644ee",
-  "last_build": "W660C125",
-  "active": "E092",
+  "published": "e9f174ccd608e4ec107ab36f01c5e8f37fa75eac",
+  "last_build": "W660C129",
+  "active": "DC36",
   "blocked": {
     "D7D1": "Wstrzymano na życzenie użytkownika. Do oceny używać stanu W660C111. Wersja eksperymentalna zachodu nie weszła do gry."
   },
@@ -4060,6 +4060,587 @@
         "Poprawić mocowania, tynk muru i znaki, dodać widok obu pięter. Sprawdzić detail w parze."
       ],
       "evidence": "Atlas W660C125, views/E092-* i historic-E092-*"
+    },
+    {
+      "ids": [
+        "E092"
+      ],
+      "action": "research",
+      "note": "Wysoki szczyt, siedem osi, ogród od południa, otwarta furtka między trzema kratami i klon.",
+      "revision": "W660C129",
+      "refs": [
+        "https://tarnow.net.pl/articles/s/i/524443",
+        "https://teczowytarnow.pl/tcr/?lang=pl#ojd",
+        "https://thousandcastles.com/castle/pilznenska-gate-in-tarnow",
+        "https://www.not-tarnow.pl/index.php/2025/07/ogrod-jednego-drzewa-nowy-projekt-w-tarnowie/"
+      ]
+    },
+    {
+      "ids": [
+        "E092"
+      ],
+      "action": "baseline",
+      "note": "Pełne kadry C125.",
+      "revision": "W660C129",
+      "evidence": "Atlas W660C129, C125 views/E092-*"
+    },
+    {
+      "ids": [
+        "E092"
+      ],
+      "action": "change",
+      "note": "Gzymsy i parapety w grupach 2+3+2, portal w osi 5, znak, kotwy i kraty ogrodu.",
+      "revision": "W660C129",
+      "author": "implementation"
+    },
+    {
+      "ids": [
+        "E092"
+      ],
+      "action": "test",
+      "note": "75 startów, 1431 próbek trasy, 54 pozycje przejść. Kontrola wejść i brył.",
+      "revision": "W660C129",
+      "ok": true,
+      "evidence": "check129.json"
+    },
+    {
+      "ids": [
+        "E092"
+      ],
+      "action": "render",
+      "note": "Pełna scena. Zgodne ustawienia kamer w komplecie wymaganych par.",
+      "revision": "W660C129",
+      "matched": true,
+      "evidence": "check129.json",
+      "views": [
+        "detail",
+        "front",
+        "left",
+        "pedestrian",
+        "right",
+        "street"
+      ]
+    },
+    {
+      "ids": [
+        "E092"
+      ],
+      "action": "review",
+      "note": "Potwierdzony szczyt, oba piętra i mury. Funkcja portalu nieustalona, bez dodawania wejścia. Szesnaście par i trzy nowe widoki.",
+      "revision": "W660C129",
+      "reviewer": "square-review",
+      "decision": "PASS",
+      "scores": {
+        "shape": 18,
+        "facade": 18,
+        "openings": 13,
+        "roof": 9,
+        "ground": 9,
+        "materials": 7,
+        "details": 4,
+        "surroundings": 4,
+        "technical": 5
+      },
+      "blockers": [],
+      "evidence": "Atlas W660C129, views/E092-* i historic-E092-*"
+    },
+    {
+      "ids": [
+        "DCF3"
+      ],
+      "action": "research",
+      "note": "Kręta 10. Ustalona po powierzchni budynku i zdjęciu obu ścian. Błędna nazwa ulicy w imporcie.",
+      "revision": "W660C129",
+      "refs": [
+        "https://i.st-nieruchomosci-online.pl/8rv9xwl/dom-tarnow.jpg",
+        "https://commons.wikimedia.org/wiki/File:Miejsce_po_dawnej_bramie_Pilzneńskiej_w_Tarnowie.jpg",
+        "https://metroskop.pl/transakcja/malopolskie/tarnow/tarnow/7c4bf0cc-3dfb-496f-aeb4-1883f4baf15f"
+      ]
+    },
+    {
+      "ids": [
+        "DCF3"
+      ],
+      "action": "baseline",
+      "note": "Pełne kadry C125.",
+      "revision": "W660C129",
+      "evidence": "Atlas W660C129, C125 views/DCF3-*"
+    },
+    {
+      "ids": [
+        "DCF3"
+      ],
+      "action": "change",
+      "note": "Pięć osi od wschodu, trzy od południa, kraty, stolarka, zaokrąglenie narożnika i siedem stopni.",
+      "revision": "W660C129",
+      "author": "implementation"
+    },
+    {
+      "ids": [
+        "DCF3"
+      ],
+      "action": "test",
+      "note": "75 startów, 1431 próbek trasy, 54 pozycje przejść. Kontrola wejść i brył.",
+      "revision": "W660C129",
+      "ok": true,
+      "evidence": "check129.json"
+    },
+    {
+      "ids": [
+        "DCF3"
+      ],
+      "action": "render",
+      "note": "Pełna scena. Zgodne ustawienia kamer w komplecie wymaganych par.",
+      "revision": "W660C129",
+      "matched": true,
+      "evidence": "check129.json",
+      "views": [
+        "detail",
+        "front",
+        "left",
+        "pedestrian",
+        "right",
+        "street"
+      ]
+    },
+    {
+      "ids": [
+        "DCF3"
+      ],
+      "action": "review",
+      "note": "Potwierdzone oba fronty, cztery wejścia i wysokość stopni. Uproszczone instalacje i tynk. Widoczność pieszego według par historic-DCF3-east, door i corner. Widok pedestrian zasłonięty w obu wersjach.",
+      "revision": "W660C129",
+      "reviewer": "street-review",
+      "decision": "PASS",
+      "scores": {
+        "shape": 18,
+        "facade": 18,
+        "openings": 14,
+        "roof": 7,
+        "ground": 9,
+        "materials": 7,
+        "details": 4,
+        "surroundings": 4,
+        "technical": 5
+      },
+      "blockers": [],
+      "evidence": "Atlas W660C129, views/DCF3-* i historic-DCF3-*"
+    },
+    {
+      "ids": [
+        "DC36"
+      ],
+      "action": "research",
+      "note": "Wekslarska 19. Narożnik z Bramą Pilzneńską, na węższym boku brak drzwi.",
+      "revision": "W660C129",
+      "refs": [
+        "https://cleanwhale.pl/budynki/tarnow/ulica/wekslarska/19",
+        "https://commons.wikimedia.org/wiki/File:Miejsce_po_dawnej_bramie_Pilzneńskiej_w_Tarnowie.jpg",
+        "https://www.not-tarnow.pl/index.php/2025/07/ogrod-jednego-drzewa-nowy-projekt-w-tarnowie/"
+      ]
+    },
+    {
+      "ids": [
+        "DC36"
+      ],
+      "action": "baseline",
+      "note": "Pełne kadry C125.",
+      "revision": "W660C129",
+      "evidence": "Atlas W660C129, C125 views/DC36-*"
+    },
+    {
+      "ids": [
+        "DC36"
+      ],
+      "action": "change",
+      "note": "Ściana 2. Trzy blendy i pojedyncze okna pięter. Usunięcie fałszywych drzwi, boniowanie, kotwy, spust.",
+      "revision": "W660C129",
+      "author": "implementation"
+    },
+    {
+      "ids": [
+        "DC36"
+      ],
+      "action": "test",
+      "note": "75 startów, 1431 próbek trasy, 54 pozycje przejść. Kontrola wejść i brył.",
+      "revision": "W660C129",
+      "ok": true,
+      "evidence": "check129.json"
+    },
+    {
+      "ids": [
+        "DC36"
+      ],
+      "action": "render",
+      "note": "Pełna scena. Zgodne ustawienia kamer w komplecie wymaganych par.",
+      "revision": "W660C129",
+      "matched": true,
+      "evidence": "check129.json",
+      "views": [
+        "detail",
+        "front",
+        "left",
+        "pedestrian",
+        "right",
+        "street"
+      ]
+    },
+    {
+      "ids": [
+        "DC36"
+      ],
+      "action": "review",
+      "note": "Wąska ściana zgodna, elewacja od Wekslarskiej zachowała układ zastępczy.",
+      "revision": "W660C129",
+      "reviewer": "square-review",
+      "decision": "FAIL",
+      "scores": {
+        "shape": 18,
+        "facade": 12,
+        "openings": 9,
+        "roof": 7,
+        "ground": 7,
+        "materials": 7,
+        "details": 3,
+        "surroundings": 4,
+        "technical": 5
+      },
+      "blockers": [
+        "Ściana 3 wymaga czterech osi, półkoli, daszka i ciągłych profili. Ustalić próg i oprawę latarni."
+      ],
+      "evidence": "Atlas W660C129, views/DC36-* i historic-DC36-*"
+    },
+    {
+      "ids": [
+        "DB72"
+      ],
+      "action": "research",
+      "note": "Jedna galeria pod zadaszeniem, para okien, lukarna i dwoje drzwi.",
+      "revision": "W660C129",
+      "refs": [
+        "https://commons.wikimedia.org/wiki/File:Tarnow_kamienice_Waska.jpg",
+        "https://i0.wp.com/w10inspiracjidookolaswiata.pl/wp-content/uploads/2017/11/Tarnow-najwieksze-atrakcje4.jpg?h=778&ssl=1&w=1166",
+        "https://visittarnow.com/images/zdjecia/Bima2.jpg",
+        "https://odtur.pl/data/thumbs/places/5/71/57166/1200x800/2018_tarnow__bima_starej_synagogi_01.jpg"
+      ]
+    },
+    {
+      "ids": [
+        "DB72"
+      ],
+      "action": "baseline",
+      "note": "Pełne kadry C125.",
+      "revision": "W660C129",
+      "evidence": "Atlas W660C129, C125 views/DB72-*"
+    },
+    {
+      "ids": [
+        "DB72"
+      ],
+      "action": "change",
+      "note": "Wsporniki, daszek, lukarna, drzwi i cegła komina.",
+      "revision": "W660C129",
+      "author": "implementation"
+    },
+    {
+      "ids": [
+        "DB72"
+      ],
+      "action": "test",
+      "note": "75 startów, 1431 próbek trasy, 54 pozycje przejść. Kontrola wejść i brył.",
+      "revision": "W660C129",
+      "ok": true,
+      "evidence": "check129.json"
+    },
+    {
+      "ids": [
+        "DB72"
+      ],
+      "action": "render",
+      "note": "Pełna scena. Zgodne ustawienia kamer w komplecie wymaganych par.",
+      "revision": "W660C129",
+      "matched": true,
+      "evidence": "check129.json",
+      "views": [
+        "detail",
+        "front",
+        "left",
+        "pedestrian",
+        "right",
+        "street"
+      ]
+    },
+    {
+      "ids": [
+        "DB72"
+      ],
+      "action": "review",
+      "note": "Jedna galeria, wsporniki, małe okna i lukarna potwierdzone. Uproszczone materiały i kontekst placu.",
+      "revision": "W660C129",
+      "reviewer": "reference-review",
+      "decision": "PASS",
+      "scores": {
+        "shape": 19,
+        "facade": 19,
+        "openings": 14,
+        "roof": 9,
+        "ground": 9,
+        "materials": 8,
+        "details": 4,
+        "surroundings": 2,
+        "technical": 4
+      },
+      "blockers": [],
+      "evidence": "Atlas W660C129, views/DB72-* i historic-DB72-*"
+    },
+    {
+      "ids": [
+        "D7A6"
+      ],
+      "action": "research",
+      "note": "Dwie galerie, pion klatki na półpiętrach i para kominów na zachodnim szczycie.",
+      "revision": "W660C129",
+      "refs": [
+        "https://commons.wikimedia.org/wiki/File:Tarnow_kamienice_Waska.jpg",
+        "https://i0.wp.com/w10inspiracjidookolaswiata.pl/wp-content/uploads/2017/11/Tarnow-najwieksze-atrakcje4.jpg?h=778&ssl=1&w=1166",
+        "https://visittarnow.com/images/zdjecia/Bima2.jpg",
+        "https://odtur.pl/data/thumbs/places/5/71/57166/1200x800/2018_tarnow__bima_starej_synagogi_01.jpg"
+      ]
+    },
+    {
+      "ids": [
+        "D7A6"
+      ],
+      "action": "baseline",
+      "note": "Pełne kadry C125.",
+      "revision": "W660C129",
+      "evidence": "Atlas W660C129, C125 views/D7A6-*"
+    },
+    {
+      "ids": [
+        "D7A6"
+      ],
+      "action": "change",
+      "note": "Wsporniki odsunięte od szyb, ciemne szkło klatki, dwa kominy i nowa stolarka.",
+      "revision": "W660C129",
+      "author": "implementation"
+    },
+    {
+      "ids": [
+        "D7A6"
+      ],
+      "action": "test",
+      "note": "75 startów, 1431 próbek trasy, 54 pozycje przejść. Kontrola wejść i brył.",
+      "revision": "W660C129",
+      "ok": true,
+      "evidence": "check129.json"
+    },
+    {
+      "ids": [
+        "D7A6"
+      ],
+      "action": "render",
+      "note": "Pełna scena. Zgodne ustawienia kamer w komplecie wymaganych par.",
+      "revision": "W660C129",
+      "matched": true,
+      "evidence": "check129.json",
+      "views": [
+        "detail",
+        "front",
+        "left",
+        "pedestrian",
+        "right",
+        "street"
+      ]
+    },
+    {
+      "ids": [
+        "D7A6"
+      ],
+      "action": "review",
+      "note": "Wsporniki omijają ciemne szyby klatki. Potwierdzono kominy, zachowane widoki od Wałowej. Uproszczone materiały i kontekst placu.",
+      "revision": "W660C129",
+      "reviewer": "reference-review",
+      "decision": "PASS",
+      "scores": {
+        "shape": 19,
+        "facade": 18,
+        "openings": 14,
+        "roof": 9,
+        "ground": 9,
+        "materials": 8,
+        "details": 4,
+        "surroundings": 2,
+        "technical": 4
+      },
+      "blockers": [],
+      "evidence": "Atlas W660C129, views/D7A6-* i historic-D7A6-*"
+    },
+    {
+      "ids": [
+        "DB73"
+      ],
+      "action": "research",
+      "note": "Dwie galerie z okręgami w balustradzie, trzy kraty i dwie wnęki.",
+      "revision": "W660C129",
+      "refs": [
+        "https://commons.wikimedia.org/wiki/File:Tarnow_kamienice_Waska.jpg",
+        "https://i0.wp.com/w10inspiracjidookolaswiata.pl/wp-content/uploads/2017/11/Tarnow-najwieksze-atrakcje4.jpg?h=778&ssl=1&w=1166",
+        "https://visittarnow.com/images/zdjecia/Bima2.jpg",
+        "https://odtur.pl/data/thumbs/places/5/71/57166/1200x800/2018_tarnow__bima_starej_synagogi_01.jpg"
+      ]
+    },
+    {
+      "ids": [
+        "DB73"
+      ],
+      "action": "baseline",
+      "note": "Pełne kadry C125.",
+      "revision": "W660C129",
+      "evidence": "Atlas W660C129, C125 views/DB73-*"
+    },
+    {
+      "ids": [
+        "DB73"
+      ],
+      "action": "change",
+      "note": "Dwie cofnięte wnęki, jaśniejszy tynk, klatka, klimatyzator i detale poddasza.",
+      "revision": "W660C129",
+      "author": "implementation"
+    },
+    {
+      "ids": [
+        "DB73"
+      ],
+      "action": "test",
+      "note": "75 startów, 1431 próbek trasy, 54 pozycje przejść. Kontrola wejść i brył.",
+      "revision": "W660C129",
+      "ok": true,
+      "evidence": "check129.json"
+    },
+    {
+      "ids": [
+        "DB73"
+      ],
+      "action": "render",
+      "note": "Pełna scena. Zgodne ustawienia kamer w komplecie wymaganych par.",
+      "revision": "W660C129",
+      "matched": true,
+      "evidence": "check129.json",
+      "views": [
+        "detail",
+        "front",
+        "left",
+        "pedestrian",
+        "right",
+        "street"
+      ]
+    },
+    {
+      "ids": [
+        "DB73"
+      ],
+      "action": "review",
+      "note": "Zgodne osie, galerie i wnęki. Bez regresji od Wałowej. Tynki i otoczenie placu uproszczone.",
+      "revision": "W660C129",
+      "reviewer": "street-review",
+      "decision": "PASS",
+      "scores": {
+        "shape": 19,
+        "facade": 18,
+        "openings": 14,
+        "roof": 9,
+        "ground": 9,
+        "materials": 8,
+        "details": 5,
+        "surroundings": 3,
+        "technical": 5
+      },
+      "blockers": [],
+      "evidence": "Atlas W660C129, views/DB73-* i historic-DB73-*"
+    },
+    {
+      "ids": [
+        "DB74"
+      ],
+      "action": "research",
+      "note": "Dwa szczyty, galerie, donice, anteny i okrągły wylot pod pierwszą anteną. Dół szerokiego otworu przesłonięty.",
+      "revision": "W660C129",
+      "refs": [
+        "https://commons.wikimedia.org/wiki/File:Tarnow_kamienice_Waska.jpg",
+        "https://i0.wp.com/w10inspiracjidookolaswiata.pl/wp-content/uploads/2017/11/Tarnow-najwieksze-atrakcje4.jpg?h=778&ssl=1&w=1166",
+        "https://visittarnow.com/images/zdjecia/Bima2.jpg",
+        "https://odtur.pl/data/thumbs/places/5/71/57166/1200x800/2018_tarnow__bima_starej_synagogi_01.jpg"
+      ]
+    },
+    {
+      "ids": [
+        "DB74"
+      ],
+      "action": "baseline",
+      "note": "Pełne kadry C125.",
+      "revision": "W660C129",
+      "evidence": "Atlas W660C129, C125 views/DB74-*"
+    },
+    {
+      "ids": [
+        "DB74"
+      ],
+      "action": "change",
+      "note": "Odtworzone dwa szczyty, rynna w koszu i nowa stolarka. Oś wejścia 5,47 m przybliżona na podstawie zdjęcia z 2018.",
+      "revision": "W660C129",
+      "author": "implementation"
+    },
+    {
+      "ids": [
+        "DB74"
+      ],
+      "action": "test",
+      "note": "75 startów, 1431 próbek trasy, 54 pozycje przejść. Kontrola wejść i brył.",
+      "revision": "W660C129",
+      "ok": true,
+      "evidence": "check129.json"
+    },
+    {
+      "ids": [
+        "DB74"
+      ],
+      "action": "render",
+      "note": "Pełna scena. Zgodne ustawienia kamer w komplecie wymaganych par.",
+      "revision": "W660C129",
+      "matched": true,
+      "evidence": "check129.json",
+      "views": [
+        "detail",
+        "front",
+        "left",
+        "pedestrian",
+        "right",
+        "street"
+      ]
+    },
+    {
+      "ids": [
+        "DB74"
+      ],
+      "action": "review",
+      "note": "Ujęcia gallery i yard pokazują obie galerie, skorygowane wejście, wylot i próg. Zachowano bok od Fortecznej i front od Wałowej. Parter częściowo przybliżony.",
+      "revision": "W660C129",
+      "reviewer": "street-review",
+      "decision": "PASS",
+      "scores": {
+        "shape": 19,
+        "facade": 18,
+        "openings": 14,
+        "roof": 9,
+        "ground": 8,
+        "materials": 8,
+        "details": 4,
+        "surroundings": 3,
+        "technical": 5
+      },
+      "blockers": [],
+      "evidence": "Atlas W660C129, views/DB74-* i historic-DB74-*"
     }
   ]
 }

@@ -1,3 +1,7 @@
+## 2026-12-30 - W660C129
+
+[Wąska i dojścia przy Bimie](checkpoint129.md). Cztery podwórza i siedem galerii. Żydowska 22 i Kręta 10 odebrane. 17 PASS, 293 otwarte. Następna ściana Wekslarskiej 19, potem okolice synagogi i ulice Rynku. [QA lokalne](../../qa/README.md) obejmuje sąsiednie powierzchnie kolizji przy wystających narożnikach. [Wyniki](check129.json).
+
 ## 2026-12-30 - W660C125
 
 [Brama Pilzneńska 4 i Ogród Jednego Drzewa](checkpoint125.md). 15 PASS, 295 otwartych. BP4 odebrana, E092 czeka na poprawę portalu i gzymsów oraz porównanie nowej kamery wejścia. [QA lokalne](../../qa/README.md) i [rozpoznanie ulic](references125.md). Kolejne miejsca to Kręta 10, Wekslarska 19, Szeroka, Wąska przy Bimie i uliczki wokół Rynku.
