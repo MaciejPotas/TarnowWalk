@@ -3,7 +3,9 @@ extends CanvasLayer
 # Local geometry preview only. Never enters the player scene or writes formal receipts.
 # Camera transforms from the complete C119 survey. QA only.
 const LW_FRONT=[["twL02-shop",445.58,4.14,-139.34,439.03,4.07,-141.27,54.],["twL02-front", 438.0, 4.34600019454956, -124.0, 435.08957246255875, 7.2436759285277965, -135.64170999249268, 59.0], ["twL02-left", 416.0, 4.4850001335144, -127.0, 425.11107958406603, 7.141463874827071, -134.8094960665087, 59.0], ["twL02-detail", 432.0, 4.37300062179565, -133.0, 430.02721235206917, 5.280482940310627, -144.83672711927463, 43.0]]
+const SHOP47=[["E093-front", 416.326995849609, 4.05619192123413, -160.440002441406, 404.9430253539383, 8.093473637318965, -164.2354228072812, 59.0], ["E093-right", 412.898010253906, 4.02925157546997, -151.434005737305, 405.2691230826147, 7.711779011712142, -160.69683902565188, 59.0], ["E093-detail", 410.196990966797, 3.92513227462769, -162.483993530273, 398.81292546032677, 4.5187250868162065, -166.27912890920155, 43.0]]
 const SCOPES={
+ "shop47":[["E093"],[399,-164],["E093-front", "E093-right", "E093-detail"]],
  "lwshop":[["twL02"],[434,-140],["twL02-front","twL02-shop"]],
  "lwfront":[["twL02"],[434,-140],["twL02-front", "twL02-left", "twL02-detail"]],
  "db74":[["DB74"],[361,-201],["DB74-front","DB74-door","DB74-east","DB74-forteczna","DB74-west-lower","DB74-west-upper"]],
@@ -41,6 +43,10 @@ func start():
  var targets=SCOPES[group_name][0]
  var ids=SCOPES[group_name][2]
  for id in ids:
+  if group_name=="shop47":
+   for pose in SHOP47:
+    if pose[0]==id:views.append(pose)
+   continue
   if group_name in ["lwfront","lwshop"]:
    for pose in LW_FRONT:
     if pose[0]==id:views.append(pose)
@@ -118,6 +124,12 @@ func start():
    push_error("Frontage approach or collision mismatch")
    get_tree().quit(2)
    return
+ if group_name=="shop47":
+  var checked=await check_steps47()
+  if not checked:
+   push_error("E093 step or door collision")
+   get_tree().quit(2)
+   return
  print("TW_SPOT built ",JSON.stringify(built)," ",Time.get_ticks_msec())
  if DisplayServer.get_name()=="headless":
   print("TW_SPOT geometry only ",views.size())
@@ -157,6 +169,25 @@ func check_lwfront():
    samples.append([(foot-a).dot(along),(foot-a).dot(normal),stride,rise,miss])
  print("TW_LW_APPROACH ",JSON.stringify(samples))
  return samples.size()==9 and samples.all(func(v):return absf(v[3])<.2 and v[4]<.01)
+
+func check_steps47():
+ await get_tree().physics_frame
+ await get_tree().physics_frame
+ var space=scene.get_world_3d().direct_space_state
+ var samples=[]
+ for item in scene.entrance_points["E093"]:
+  var n=item[1]
+  if n.x<.94 or n.z>-.30:continue
+  var foot=item[0]-Vector3.UP*item[3]*.5
+  var count=3 if foot.z> -168. else 1
+  for i in count+1:
+   var p=foot+n*(.141+.303*i)
+   var support=space.intersect_ray(PhysicsRayQueryParameters3D.create(p+Vector3.UP*.62,p-Vector3.UP*1.5,1))
+   var back=space.intersect_ray(PhysicsRayQueryParameters3D.create(p+Vector3.UP*1.1,foot-n*.2+Vector3.UP*1.1,1))
+   if support.is_empty() or back.is_empty():return false
+   samples.append([count,i,foot.y-support.position.y,back.position.distance_to(foot+Vector3.UP*1.1)])
+ print("TW_47_STEPS ",JSON.stringify(samples))
+ return samples.size()==6 and samples.all(func(v):return absf(v[2]-v[1]*.147)<.032 and v[3]<.002)
 
 func terrain_and_finishes(d):
  var file=FileAccess.open("res://v660/terrain.bin",FileAccess.READ)

@@ -776,9 +776,10 @@ func block(row):
   # collision surface and random stream for the remaining elevations.
   var blind_gable=row[0]=="E093" and i==1
   var custom_return=row[0]=="twL02" and i in [0,1]
+  var shop47=row[0]=="E093" and i==0
   if blind_gable:
    preload("res://v660/hungarian_square.gd").gable(self,mid,axis,front,l,yaw,low,high)
-  elif not custom_return:
+  elif not custom_return and not shop47:
    if main_street:
     for ledge in [[.39,.136,.283],[.534,.043,.245]]:
      box(mid+Vector3.UP*(high-ledge[0])+front*.17,Vector3(l,ledge[1],ledge[2]),trim,yaw)
@@ -845,7 +846,14 @@ func block(row):
    bays=3
    door=1
   if row[0]=="osm-999704095" and i==1:door=0
+  if shop47:
+   preload("res://v660/walowa_47.gd").new().build(self,mid-axis*l*.5,axis,front,l,y+pitch)
+   box(mid+Vector3.UP*(high-.17)+front*.105,Vector3(l+.08,.26,.23),trim,yaw)
+   box(mid-axis*(l*.5-.192)+Vector3.UP*(high+y+pitch)*.5+front*.259,Vector3(.113,high-y-pitch,.129),metal,yaw)
   for floor_num in levels:
+   if shop47 and floor_num==0:
+    for unused in bays:rng.randf()
+    continue
    if joined and floor_num==0:continue
    var edge=y+pitch*floor_num
    if floor_num==1:box(mid+Vector3.UP*edge+front*.16,Vector3(l,.17,.26),trim,yaw)

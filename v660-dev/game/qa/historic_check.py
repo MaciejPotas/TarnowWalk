@@ -36,7 +36,16 @@ def startup_market(folder, survey):
     return dict(**market_probe(startup),source='menu.log',survey_animation_sample=False,
                 pck_sha256=manifest['files']['TarnowWalk.pck'])
 
-def evidence(folder, before, ids, use_startup=False):
+def new_baselines(original,images,ids,new_ids):
+    """Only allow complete, explicitly requested baseline sets on new lots."""
+    ensure(not set(ids).intersection(new_ids),'baseline-only lot cannot receive a review')
+    ensure(len(new_ids)==len(set(new_ids)) and all(key.isalnum() for key in new_ids),'baseline-only ids')
+    additions={'views/'+pid+'-'+view for pid in new_ids for view in VIEWS|{'control'}}
+    ensure(not additions.intersection(original),'baseline already exists')
+    ensure(set(images)==set(original)|additions,'missing or unexpected camera(s)')
+    return sorted(additions)
+
+def evidence(folder, before, ids, use_startup=False, baseline_only=()):
     from PIL import Image, ImageStat
     isolation=json.loads((folder/"isolation.json").read_bytes())
     ensure(engine660.focus_test(isolation),"window isolation")
@@ -46,6 +55,7 @@ def evidence(folder, before, ids, use_startup=False):
     ensure('"E7C8": 20' in log and "TW_BIMA perimeter 84 blocked []" in log,"retired survey or perimeter")
     images=historic_report.cameras(folder)
     original=historic_report.cameras(before)
+    additions=new_baselines(original,images,ids,baseline_only)
     rows=[json.loads(line) for line in (folder/'view-0000.jsonl').read_text('utf-8-sig').splitlines() if line]
     ensure(len(rows)==len(images),"log entries")
     seen=set()
@@ -70,7 +80,7 @@ def evidence(folder, before, ids, use_startup=False):
         for view in sorted(VIEWS):
             key='views/'+pid+'-'+view
             if key not in images:missing.append(key)
-    return dict(frames=len(rows),baseline=len(original),matched=len(matched),mismatches=unmatched,
+    return dict(frames=len(rows),baseline_only=additions,baseline=len(original),matched=len(matched),mismatches=unmatched,
                 missing=missing,public_views={pid:sorted(k for k in VIEWS if 'views/'+pid+'-'+k in matched) for pid in ids},
                 isolation_samples=isolation['foreground_samples'],seconds=round(isolation['seconds'],2),
                 bima_perimeter=84,market=startup_market(folder,log) if use_startup else market_probe(log),walowa=audit(log),
@@ -84,10 +94,12 @@ if __name__=='__main__':
     parser.add_argument('ids',help='Comma-separated lot IDs')
     parser.add_argument('--output',type=Path)
     parser.add_argument('--startup-market',action='store_true',help='Use unpacked/menu.log for gestures when absent from the capture run')
+    parser.add_argument('--baseline-only',default='',help='Extra lots for the next comparison only, seven views per ID')
     opt=parser.parse_args()
-    report=evidence(opt.folder,opt.before,opt.ids.split(','),opt.startup_market)
+    report=evidence(opt.folder,opt.before,opt.ids.split(','),opt.startup_market,
+                    opt.baseline_only.split(',') if opt.baseline_only else [])
     print({k:v for k,v in report.items() if k!='public_views'})
     if opt.output:opt.output.write_text(json.dumps(report,indent=2)+'\n','utf8')
     ensure(not report['missing'],'missing view(s)')
     ensure(not report['mismatches'],'camera settings changed')
-    ensure(report['matched']==report['frames']==report['baseline']>0,'unpaired camera(s)')
+    ensure(report['matched']==report['frames']-len(report['baseline_only'])==report['baseline']>0,'unpaired camera(s)')

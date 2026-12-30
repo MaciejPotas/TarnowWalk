@@ -40,6 +40,10 @@ class SpotTest(unittest.TestCase):
                 start+='TW_LWOWSKA_FRONT '+json.dumps([w,[.148,.381,.597,.767,.895],.383*w,.084*w,
                     -1.263,[.62*w,.317*w,.4145]])+'\n'
                 start+='TW_LW_APPROACH '+json.dumps([[x,z,k,.06,0.] for x,z in lw.DOORS for k in (.46,.85,1.22)])+'\n'
+            if area=='shop47':
+                import shop47 as sw
+                start+='TW_47_SHOP '+json.dumps([sw.WIDTH,3.,5.098,6.,sw.OPENINGS])+'\n'
+                start+='TW_47_STEPS '+json.dumps([[n,j,.147*j,0.] for n in (3,1) for j in range(n+1)])+'\n'
             head=start+f'TW_SPOT geometry only {len(views)}'
             self.assertEqual(spot660.check_log(head,area,False),[])
             log=start+''.join(f'TW_SPOT shot {name} {300+i}\n' for i,name in enumerate(views))

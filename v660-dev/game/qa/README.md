@@ -27,6 +27,7 @@ Test współbieżności bez okien i budowania miasta uruchom z katalogu gry pole
 
 ## Minimalne sceny
 
+- shop47 buduje E093, sprawdza trzy kadry od Wałowej oraz sześć pomiarów stopni, drzwi i chodnika. Samego szczytu dotyczy e093. W pełnym logu C120 sprawdź qa/test_walowa117.py z aktualnym testem dwóch wejść od ulicy.
 - lwshop obejmuje tylko front i skos od prawej przy sklepie Lwowska 2. Używa tych samych dziewięciu pomiarów co lwfront. Stosuj po zmianie prawej witryny, gdy nie zmienia się brama ani narożnik.
 - lwfront generuje tylko twL02 i trzy ujęcia parteru od Lwowskiej z pozycjami kamer C119. Kontroluje dziewięć pomiarów dojścia, położenie trzech wejść i odstęp listwy od rury. Dla pełnego wydania uruchom dodatkowo `python -B qa/lw_front.py LOG_INSPECT`. Do odczytu próby lokalnej dopisz --local. Test walowa119 z logiem bazowym nadal wymaga C118 jako źródła 38 zachowanych okien.
 - db74 buduje DB74, dd15 buduje DD15, e093 buduje E093, twL02 buduje narożnik przy Lwowskiej.
@@ -69,3 +70,7 @@ Wykonaj odpowiednie testy funkcjonalne, przy wydaniu zweryfikuj Windows i odtwor
 ## Oddzielny pomiar animacji na Burku
 
 Przy odbiorze wydania zachowaj oryginalne logi obu prób w jednym katalogu unpacked. Szybka seria kamer może opuścić Burek przed drugą próbką ruchu. Jeżeli w historic.log brakuje wyłącznie wpisu TW660 Burek animated, użyj historic_check.py z opcją `--startup-market` po udokumentowanym teście startów tej samej paczki. Skrypt wymaga zgodności SHA256 EXE i PCK z manifestem, kopii historic.log w captures, identycznych pomiarów sceny, 75 startów i potwierdzonego ruchu wszystkich 12 osób w menu.log. Zapisz osobno źródło pomiaru. Nie przypisuj ruchu testowi GPU. Opcja odrzuca istniejący wynik ruchu w historic.log, nawet jeśli jest nieudany. Nie uzupełniaj logów ręcznie. Bez dowodu pozostaw wynik otwarty.
+
+## Wspólny przebieg odbioru i zbieranie bazy
+
+Jeśli trwa odbiór wydania i następne obiekty nie mają zestawu porównawczego, dopisz ich identyfikatory na końcu --only i zwiększ --count o tę samą liczbę. W historic_check.py podaj je wyłącznie po `--baseline-only`, rozdzielone przecinkami. Narzędzie wymaga każdej dotychczasowej pary i dokładnie siedmiu nowych widoków na każdy wskazany obiekt. Weryfikuje ustawienia, kompletność i obrazy. Dodatkowe kadry służą wyłącznie jako baza do następnej iteracji. Nigdy nie licz ich jako par ani jako odbioru. Bez tej opcji zestawy muszą być identyczne. Dla C120 oczekuj 113 par C119, 14 nowych kadrów DBAB i DAC2, razem 127. Nie generuj bazy ponownie po uzyskaniu prawidłowych zdjęć.

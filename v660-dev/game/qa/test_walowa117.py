@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 import sys
 import unittest
+import shop47
 
 ROOT = Path(__file__).resolve().parents[1] / "v660"
 RING = next(r[1] for r in json.loads((ROOT / "blocks.json").read_bytes()) if r[0] == "E093")
@@ -15,6 +16,8 @@ NORMAL = [(A[1]-B[1])/math.dist(A,B), (B[0]-A[0])/math.dist(A,B)]
 CONTACTS = ["E093_Planting", "Lot_E093"] * 3
 
 def audit(lines):
+    lines=list(lines)
+    shop47.check(lines,False)
     cells, openings, entrances, checks = [], Counter(), [], []
     for line in lines:
         if line.startswith(("ERROR:", "SCRIPT ERROR:", "TW_START FAIL ")):
@@ -34,7 +37,7 @@ def audit(lines):
         raise ValueError("wrong wall")
     if openings != {0:12, 2:3, 3:6, 5:12}:
         raise ValueError(("openings", openings))
-    if len(entrances)!=3 or any(math.dist(row[5:7], NORMAL)<.01 for row in entrances):
+    if len(entrances)!=4 or any(math.dist(row[5:7], NORMAL)<.01 for row in entrances):
         raise ValueError("unexpected doors")
     if checks != [[209, CONTACTS]]:
         raise ValueError(("planting or wall",checks))

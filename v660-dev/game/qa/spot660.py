@@ -52,6 +52,12 @@ def check_log(log,area,preview):
         else:
             import lw_front
         lw_front.check(log)
+    if area=='shop47':
+        if __package__:
+            from . import shop47
+        else:
+            import shop47
+        shop47.check(log.splitlines(),True)
     lines=[line for line in log.splitlines() if line.startswith('TW_SPOT ')]
     if len(lines)!=(3+len(ids) if preview else 3):
         raise ValueError('incomplete or repeated run')
