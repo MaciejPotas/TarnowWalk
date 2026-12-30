@@ -35,7 +35,7 @@
     "licenses/Walowa.txt": "403e2909bca3e755c6a5e6630063dd06deb0dbb91800e8d78de5481b9c232a92"
   },
   "files_revision": "MOS-056",
-  "revision": "MOS-056",
+  "revision": "W660C147",
   "source": {
     "citylife/atmosphere.gd": "c352041034a5b16c8392121107129536de9c6143bd4d37f54d53c07c2261659d",
     "citylife/coach.gdshader": "33bf91aa6eebc50d7b23fe6368daed842e2f8307645ceea2602b94151636df1e",
@@ -340,7 +340,7 @@
     "v660/urszulanska.gd": "6a8a2c4b51dd5d574982ad454e81eb3ba2875dc655d3f32917927362a2bfca51",
     "v660/verify.gd": "7f6351d6100913b93384cac733cfd8b56922a2c588d3db56c524e82163e858f6",
     "v660/view_offsets.json": "245331b191779aab5e860b03adcad152255f277393f54860cc44b6e43da2ef14",
-    "v660/views.gd": "e1b8e35f7adbabec19cced16920bed00ffeb1ceb04db9077fd12dbeeb0a4cfff",
+    "v660/views.gd": "4b931ca4763589128800d50ec3d8eff6101d8354ac38100b7fbcdb55190bab00",
     "v660/views.json": "2db65ce414ae36186dab94004240a5ee8ec3e4ea0a9586c25b014b525ed8ae7a",
     "v660/walowa.gd": "f85e9ff175a0ef15e90991e554f6e779828b4a4fe5a6392097c8c94ac9227394",
     "v660/walowa21.gd": "3e8300c6537e2b425f30d42673725c02741fd124dc967842f7bc263cd1516448",
@@ -360,7 +360,7 @@
     "v660/wekslarska17.gd": "e6ac3a351e6440e7ff321d3c8d2da7d44e82a101abfe9a4f8ad1fe9066f326c0",
     "v660/wekslarska19.gd": "de6170e49550129b9a99bd8ab404634fb8e93ea25bcb99feca77ebf06f51ce03",
     "v660/wekslarska4.gd": "92243195b32803955120af52578780449bde396563854921c1e1038d52184ddf",
-    "v660/wekslarska6.gd": "99337e42c419325d6c293418e897d257e4e8cc18384d264ce61549bf6a8405ce",
+    "v660/wekslarska6.gd": "75c608dd91ff0edc231f2fba90bbbf00753c3b9f9ce8867d84c079aef0858e20",
     "v660/west.gd": "961c222845c1b75687aa6901fc1c369abf441288bb27e36fcfc8bcec8b6bc256",
     "v660/west_fill.json": "ee2e8781c42c2b99ee3d384623e4e18026754b856e036a486e4c6d597276b35f",
     "v660/wsd_roof.gdshader": "eb0acf619b95c4196f4378351d0c5cc291f0f18d10442de921a5d62b716142cc",
@@ -372,7 +372,8 @@
     "v660/zydowska16.gd": "70c7843f19cfca5cb5bd9ad16a1e04b823fc00870ccc91dc73cd2d2f8ae0ab9d",
     "v660/zydowska17.gd": "f2520200e800c004467cefdfd9009f48fb8b7910ecc8988b367b99ff52134383",
     "v660/zydowska19.gd": "954647314c3ff87b8fa71c7e67ba11b30166e23365db1b88479a57918e59d6db",
-    "v660/zydowska8.gd": "b54c17282a02b6450e48570d61d2cf09b947dabae420862511e0c51696f3c632"
+    "v660/zydowska8.gd": "b54c17282a02b6450e48570d61d2cf09b947dabae420862511e0c51696f3c632",
+    "v660/kreta_edge.gd": "66df370b5d63cb4dc592ee8ea18ea8f329979c4a8bd5d56020de3b809bb9aeec"
   },
-  "status": "Windows x64 development build with the Moscickiego work in progress, integrated with W660C146. See docs/v660/moscickiego/STATUS.md."
+  "status": "Wekslarska courtyard and Kreta wall checked locally after integration with MOS-056. Files describe MOS-056 pending a joint Windows survey."
 }

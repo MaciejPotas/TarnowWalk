@@ -400,12 +400,12 @@ def check_log(log,area,preview):
         else:
             import wekslarska4
         wekslarska4.check(log,area=='weks4')
-    if area in ('weks6','weks46'):
+    if area in ('weks6','weks46','weksyard'):
         if __package__:
             from . import wekslarska6
         else:
             import wekslarska6
-        wekslarska6.check(log,area=='weks6')
+        wekslarska6.check(log,area!='weks46')
         if area=='weks46':wekslarska6.joint(log,True)
     if area=='tickets':
         if __package__:

@@ -313,6 +313,180 @@ func gable():
   shell.layer(1).quad(p,q,P[edge[1]]+Vector3.UP*.068,P[edge[0]]+Vector3.UP*.068,Vector3.UP,BLACK)
  spout(span-.183,13.63)
 
+# Northern courtyard from the Kreta bend. The stairwell projects in front
+# of the gallery. The upper door opens onto the balcony, not onto the street.
+const NORTH_E=Vector3(356.97,0.,-108.55)
+const NORTH_W=Vector3(352.09,0.,-107.06)
+const COURT_E=Vector3(352.93,0.,-104.21)
+const COURT_W=Vector3(348.88,0.,-103.02)
+const COURT_END=Vector3(348.38,0.,-104.73)
+const DECK=8.834
+var vault_points=[]
+var yard_bins=[]
+
+func small_opening(k,i,x,y,w,h,toplight=false):
+ bay(k,i,x,y,w,h)
+ var timber=oak if k and side==9 else white
+ box(x,y,.155,w+.151,h+.155,.129,stone)
+ box(x,y,.197,w+.072,h+.068,.118,recess)
+ box(x,y,.252,w-.068,h-.074,.073,d.panes[(k+i)%3])
+ for dir in [-1,1]:
+  box(x+dir*(w*.5-.036),y,.292,.068,h,.086,timber)
+  box(x,y+dir*(h*.5-.039),.293,w,.076,.087,timber)
+ if toplight:
+  box(x,y,.296,.057,h,.091,timber)
+  box(x,y+h*.161,.298,w,.088,.097,timber)
+ box(x,y-h*.5-.052,.23,w+.17,.112,.227,stone)
+ box(x,y-h*.5-.012,.321,w+.18,.042,.171,metal)
+
+func grille(x,y):
+ for i in 8:box(x-.517+.148*i,y,.369,.031,1.864,.047,metal)
+ for dy in [-.577,.557]:
+  box(x,y+dy,.371,1.275,.034,.054,metal)
+  for dir in [-1,1]:box(x+dir*.61,y+dy,.248,.043,.05,.277,metal)
+
+func yard_door(k,i,x,b,h):
+ var y=b+h*.5
+ var w=1.024
+ bay(k,i,x,y,w,h,k==0)
+ box(x,y,.167,w+.164,h+.114,.142,recess)
+ box(x,y,.238,w,h,.128,oak)
+ for dir in [-1,1]:
+  box(x+dir*(w*.5-.033),y,.295,.088,h,.097,brown)
+  box(x,b+h*(.5+.214*dir),.303,w-.226,h*.351,.047,brown)
+  box(x,b+h*(.5+.214*dir),.339,w-.314,h*.293,.041,oak)
+ box(x+.347,b+1.068,.377,.079,.263,.093,metal)
+ box(x+.291,b+1.108,.43,.166,.032,.066,gilt)
+ if k==0:
+  var high=b
+  for dx in [-.563,.563]:
+   for dz in [.018,.455]:high=maxf(high,level(x+dx,dz))
+  box(x,high-.087,.237,w+.148,.212,.451,stone)
+
+func vault():
+ var mesh=shell.layer(1)
+ for j in 33:
+  var x=span*j/32.
+  var h=7.682+.763*(1.-pow(2.*x/span-1.,2.))
+  if j>0:
+   var last=vault_points[-1]
+   var a=at(last[0],last[1],1.137)
+   var b=at(x,h,1.137)
+   var ta=at(last[0],DECK-.074,1.137)
+   var tb=at(x,DECK-.074,1.137)
+   mesh.quad(a,b,tb,ta,n,CREAM)
+   mesh.quad(a,b,b-n*1.057,a-n*1.057,Vector3.DOWN,Color("c5beaa"))
+   shell.tube(a,b,.04,Color("bbb19e"),1,7)
+  vault_points.append([x,h])
+ box(span*.5,DECK-.079,.621,span+.039,.158,1.204,stone)
+ box(span*.5,DECK-.062,1.2,span+.062,.096,.117,metal)
+ for j in 28:
+  var x=.061+(span-.122)*j/27.
+  shell.tube(at(x,DECK-.012,1.112),at(x,DECK+1.091,1.112),.031 if j%9==0 else .015,BLACK,1,7)
+ for h in [.111,.913,1.091]:
+  shell.tube(at(-.011,DECK+h,1.112),at(span+.011,DECK+h,1.112),.039 if h>1. else .017,BLACK,1,7)
+ for x in [.061,span-.061]:
+  shell.tube(at(x,DECK+1.091,.082),at(x,DECK+1.091,1.112),.036,BLACK,1,7)
+
+func bin_unit(i,x,z):
+ var y=level(x,z)
+ var tone=green if i==0 else dark
+ var p=at(x,y+.517,z)
+ box(x,y+.524,z,.549,.894,.611,tone)
+ box(x,y+.975,z,.589,.079,.676,tone)
+ box(x,y+.964,z+.354,.343,.066,.094,metal)
+ box(x,y+.827,z+.31,.117,.053,.025,buff)
+ for dir in [-1,1]:
+  var ground=level(x+dir*.199,z+.227)-.019
+  box(x+dir*.199,(ground+y+.127)*.5,z+.227,.079,y+.127-ground,.107,dark)
+  var a=at(x+dir*.242,y+.094,z-.217)
+  shell.tube(a-axis*.033,a+axis*.033,.096,BLACK,1,9)
+ var body=d.barrier(p,Vector3(.584,1.034,.661))
+ body.name="W6Bin"+str(i)
+ body.rotation.y=yaw
+ yard_bins.append([p.x,y,p.z])
+
+func condenser():
+ var x=1.727
+ var y=7.771
+ box(x,y,.398,.951,.604,.544,stone)
+ for j in [-1,1]:
+  box(x+j*.344,y-.329,.451,.069,.074,.643,metal)
+  box(x+j*.344,y-.217,.161,.084,.331,.077,metal)
+ var center=at(x-.139,y,.669)
+ shell.tube(center,center+n*.058,.25,BLACK,1,22)
+ shell.tube(center+n*.058,center+n*.103,.056,CREAM,1,9)
+ for j in 8:
+  var dir=axis*cos(PI*j/8.)+Vector3.UP*sin(PI*j/8.)
+  shell.tube(center-dir*.24+n*.069,center+dir*.24+n*.069,.009,CREAM,1,5)
+ for j in 6:box(x+.302,y+.188-.074*j,.68,.197,.028,.034,zinc)
+ shell.tube(at(x-.411,y,.354),at(.391,y,.354),.038,CREAM,1,6)
+ shell.tube(at(.391,y,.354),at(.391,7.143,.136),.038,CREAM,1,6)
+
+func rear_court():
+ frame(7,E,NORTH_E)
+ box(span*.5,8.637,.081,span+.18,9.43,.134,ivory)
+ frame(9,NORTH_E,NORTH_W)
+ box(span*.5,8.519,.094,span+.141,9.248,.151,ivory)
+ for i in 2:
+  var x=1.145+i*2.634
+  small_opening(0,i,x,6.807,.582,1.191)
+  small_opening(1,i,x,10.643,.578,1.263)
+ box(2.121,11.816,.209,.174,.167,.144,dark)
+ # The small bay has an overhanging hipped roof, with no storey band.
+ for v in [[16,10],[10,7],[7,9]]:
+  var a=P[v[0]]+Vector3.UP*.064
+  var b=P[v[1]]+Vector3.UP*.064
+  var offset=n*.416
+  var low=Vector3.DOWN*.241
+  shell.layer(1).quad(a,b,b+offset+low,a+offset+low,Vector3.UP,Color("995040"))
+  shell.layer(1).quad(a,b,b+offset+low,a+offset+low,Vector3.DOWN,WOOD)
+  shell.tube(a+offset+low,b+offset+low,.079,BLACK,1,7)
+  for j in 3:
+   var edge=(offset+low)*(.13+.31*j)
+   shell.tube(a+edge,b+edge,.031,Color("a95047"),1,7)
+  var lower_a=Vector3(a.x,13.07,a.z)+n*.164
+  var lower_b=Vector3(b.x,13.07,b.z)+n*.164
+  shell.layer(1).quad(a+(offset+low)*.394,b+(offset+low)*.394,lower_b,lower_a,n,CREAM)
+  if v[0]==16 or v[1]==9:
+   var p=a if v[0]==16 else b
+   var out=-axis if v[0]==16 else axis
+   shell.layer(1).quad(p,p+offset+low,p+low,p,out,WOOD)
+ box(2.227,7.549,.194,.118,.098,.14,metal)
+ for i in 5:bin_unit(i,[1.016,1.798,3.271,3.959,4.619][i],.623)
+ spout(span-.081,13.247)
+ frame(10,NORTH_W,COURT_E)
+ box(span*.5,8.591,.089,span+.181,9.666,.125,ivory)
+ frame(11,COURT_E,COURT_W)
+ box(span*.5,8.97,.087,span+.147,10.101,.124,buff)
+ yard_door(0,0,3.074,level(3.074,.227),2.271)
+ yard_door(1,0,.779,DECK,2.382)
+ small_opening(1,1,2.651,10.389,1.155,1.873,true)
+ vault()
+ condenser()
+ box(1.692,10.212,.219,.463,.512,.265,gilt)
+ box(1.692,10.208,.351,.149,.112,.034,metal)
+ for x in [1.507,1.874]:shell.tube(at(x,10.417,.181),at(x,11.739,.151),.021,BLACK,1,6)
+ # Shallow red lean-to over the gallery.
+ var skin=shell.layer(1)
+ var top=at(-.079,14.124,-.031)
+ var low=at(-.079,12.682,1.581)
+ var reach=axis*(span+.225)
+ skin.quad(top,top+reach,low+reach,low,Vector3.UP,Color("995040"))
+ skin.quad(top,top+reach,low+reach,low,Vector3.DOWN,WOOD)
+ for j in 11:
+  var p=top.lerp(low,j/10.)
+  shell.tube(p,p+reach,.037,Color("a95c4a"),1,7)
+ shell.tube(low,low+reach,.092,BLACK,1,8)
+ for x in [.158,span-.184]:
+  shell.tube(at(x,12.053,.114),at(x,12.794,1.415),.079,WOOD,1,6)
+  shell.tube(at(x,13.907,.126),at(x,12.716,1.481),.078,WOOD,1,7)
+ frame(12,COURT_W,COURT_END)
+ box(span*.5,8.977,.087,span+.177,10.24,.124,ivory)
+ box(span*.5,14.034,.148,span+.215,.348,.41,stone)
+ frame(13,COURT_END,L)
+ box(span*.5,8.977,.087,span+.19,10.24,.146,ivory)
+
 func back():
  frame(6,D,E)
  plaster(13.597)
@@ -320,7 +494,11 @@ func back():
   var x=1.267+2.55*i
   window(1,i,x,10.971,1.163,1.913,true)
   if not i:entry(0,x,1.281,7.389,0)
-  else:window(0,i,x,6.918,1.126,1.796,true)
+  else:
+   window(0,i,x,6.918,1.126,1.796,true)
+   grille(x,6.918)
+ rear_court()
+ preload("res://v660/kreta_edge.gd").build(d,shell)
  frame(0,L,M)
  plaster(13.859)
  for i in 4:
@@ -386,7 +564,9 @@ func roof():
     shell.tube(cuts[0],cuts[1],.031,Color("ac674d"),1,6,false)
  # Close the two discontinuities between measured facets.
  for seam in [[12,13,22,21],[27,32,24,27]]:
-  skin.quad(P[seam[0]]+up,P[seam[1]]+up,P[seam[2]]+up,P[seam[3]]+up,Vector3.UP,BLACK)
+  var face=(P[seam[1]]-P[seam[0]]).cross(Vector3.UP).normalized()
+  for dir in [-1,1]:
+   skin.quad(P[seam[0]]+up,P[seam[1]]+up,P[seam[2]]+up,P[seam[3]]+up,face*dir,tile)
  for pair in [[0,14],[14,27],[27,6],[12,13],[1,32],[0,2],[0,1]]:
   shell.tube(P[pair[0]]+up,P[pair[1]]+up,.084,tile,1,7)
  for pair in [[18,20],[20,19],[19,22],[22,2],[2,1],[1,32],[32,24],[24,25],
@@ -396,7 +576,7 @@ func roof():
   var b=P[pair[1]]+up
   if pair[0] in [19,22,2,1,32,24]:continue
   skin.quad(a,b,Vector3(b.x,13.185,b.z),Vector3(a.x,13.185,a.z),(b-a).cross(Vector3.UP),CREAM)
-  shell.tube(a,b,.055,BLACK,1,7)
+  if pair[0] not in [16,10,7]:shell.tube(a,b,.055,BLACK,1,7)
  for v in [[350.47,19.624,-96.33],[360.165,19.883,-99.165],[344.446,17.356,-104.832]]:
   var pt=Vector3(v[0],v[1],v[2])
   d.box(pt-Vector3.UP*.976,Vector3(.992,1.952,.693),pink,.301)
@@ -432,7 +612,9 @@ func install(scene):
  model.name="Wekslarska6"
  model.visibility_range_end=146.
  d.add_child(model)
- if d.measuring:print("TW_W6 ",JSON.stringify([bays,doors,treads]))
+ if d.measuring:
+  print("TW_W6 ",JSON.stringify([bays,doors,treads]))
+  print("TW_W6_YARD ",JSON.stringify([vault_points,yard_bins]))
 
 static func probes(space):
  var tracks=[]
@@ -447,12 +629,24 @@ static func probes(space):
  var routes=[[A+street*1.489,B+street*1.489,171],
              [B+street*1.489,C+end*1.899,27],
              [C+end*1.899,D+end*1.899,109]]
- for v in [[A,B,6.263],[A,B,8.817],[A,B,11.538],[C,D,2.431],[D,E,1.267]]:
+ for v in [[A,B,6.263],[A,B,8.817],[A,B,11.538],[C,D,2.431],[D,E,1.267],[COURT_E,COURT_W,3.074]]:
   var along=v[0].direction_to(v[1])
   var front=along.cross(Vector3.UP)
   for offset in [-.283,0.,.283]:
    var p=v[0]+along*(v[2]+offset)
    routes.append([p+front*.423,p+front*1.876,19])
+ var front=NORTH_E.direction_to(NORTH_W).cross(Vector3.UP)
+ var walk=COURT_E.direction_to(COURT_W).cross(Vector3.UP)
+ routes.append([NORTH_E+front*1.651,NORTH_W+front*1.651,53])
+ routes.append([COURT_E.lerp(COURT_W,.206)+walk*.726,COURT_E.lerp(COURT_W,.804)+walk*.726,37])
+ var hits=[]
+ for x in [1.016,1.798,3.271,3.959,4.619]:
+  var pos=NORTH_E+NORTH_E.direction_to(NORTH_W)*x+front*.623
+  var hit=space.intersect_ray(PhysicsRayQueryParameters3D.create(pos+Vector3.UP*7.452,pos+Vector3.UP*3.1,1))
+  if not hit:return false
+  hits.append(hit.collider.name)
+ print("TW_W6_BIN ",JSON.stringify(hits))
+ if not preload("res://v660/kreta_edge.gd").routes(space,routes):return false
  for route in routes:
   var track=[]
   for j in route[2]:
