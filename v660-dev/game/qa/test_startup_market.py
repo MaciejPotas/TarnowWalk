@@ -29,6 +29,16 @@ class StartupEvidence(unittest.TestCase):
         self.menu=root/'menu.log'
         self.menu.write_bytes(self.start.encode())
 
+    def test_corridor_requires_all_three_modes_at_all_new_starts(self):
+        path=self.folder.parent.parent/'manifest.json'
+        manifest=json.loads(path.read_bytes())
+        manifest['source']={'v660/moscickiego/route_test.gd':'fixture'}
+        path.write_text(json.dumps(manifest))
+        with self.assertRaises(ValueError):
+            startup_market(self.folder,self.survey)
+        self.menu.write_bytes(self.start.replace('END 75','END 84').encode())
+        self.assertEqual(startup_market(self.folder,self.survey)['animated'],12)
+
     def test_only_missing_sample(self):
         result=startup_market(self.folder,self.survey)
         self.assertEqual(result['animated'],12)

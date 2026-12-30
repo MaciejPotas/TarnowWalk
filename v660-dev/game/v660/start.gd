@@ -23,7 +23,10 @@ const PLACES=[
  ["Zakątna",330.,5.34,-50.,-1.28,.07],
  ["Rybna",275.,5.51,-205.,.19,.12],
  ["Kręta",354.,4.79,-116.,2.43,.11],
- ["Wałowa - wejście na plac Rybny",281.031,5.2,-240.384,2.961,.11]]
+ ["Wałowa - wejście na plac Rybny",281.031,5.2,-240.384,2.961,.11],
+ ["Mościckiego – Sowińskiego",-217.,-6.7,51.12,1.20,.12],
+ ["Mościckiego – przystanek Pułaskiego",-896.,-14.,85.45,1.54,.08],
+ ["Mościckiego – Hodowlana",-1820.,-15.7,-243.25,1.32,.08]]
 const PARK=[
  [-32.,-.80,15.46,-1.071,0],
  [-115.,-3.35,61.77,2.08,1],
@@ -32,7 +35,10 @@ const PARK=[
  [-641.,-12.77,427.26,-.96159,4],
  [142.25,-1.09,43.82,-2.164,5],
  [244.162,-4.842,44.378,-1.223,6],
- [330.,-2.19,12.98,-1.20854,7],[-547.00,-12.09,244.95,-3.115,1],[-532.91,-11.94,244.69,-3.127,2]]
+ [330.,-2.19,12.98,-1.20854,7],[-547.00,-12.09,244.95,-3.115,1],[-532.91,-11.94,244.69,-3.127,2],
+ [-226.6,-7.2,46.6,-1.928,4],
+ [-908.4,-14.,84.72,-1.602,0],
+ [-1810.,-15.8,-241.29,-1.825,5]]
 var a
 var ui
 var ride
@@ -45,8 +51,21 @@ var preview
 var busy=false
 var ext
 var original_location
+var mos_axis=PackedVector2Array()
+
+func near_moscickiego(p):
+ if p.x> -157. or p.z>103. or p.z< -278.:return false
+ var q=Vector2(p.x,p.z)
+ for i in range(1,mos_axis.size()):
+  if q.x>mos_axis[i-1].x+12.:break
+  if q.x<mos_axis[i].x-12.:continue
+  if q.distance_squared_to(Geometry2D.get_closest_point_to_segment(q,mos_axis[i-1],mos_axis[i]))<144.:return true
+ return false
+
 func run(env):
  a=env
+ for pair in JSON.parse_string(FileAccess.get_file_as_string("res://v660/moscickiego/roads.json")).axis:
+  mos_axis.append(Vector2(pair[0],pair[1]))
  process_mode=PROCESS_MODE_ALWAYS
  var world=a.city.get_parent()
  var loader=get_node_or_null("/root/WinterLoading")
@@ -143,6 +162,7 @@ func _process(_dt):
    if p.x>110 and p.x<200 and p.z< -104 and p.z> -177:ui.location.text="Plac Katedralny"
    elif p.x>57 and p.x<187 and p.z> -7 and absf(p.z-.436*p.x+23.5)<9.:ui.location.text="Ulica Targowa"
    elif p.x>130 and p.z>86 and p.x<223:ui.location.text="Targowisko Burek"
+   elif near_moscickiego(p):ui.location.text="Mościckiego / Hodowlana" if p.x< -1840 else "Ulica Mościckiego"
    elif p.x< -515 and p.x> -575 and p.z<275:ui.location.text="Dom Handlowy Świt"
    elif p.distance_to(Vector3(281.,5.,-240.))<8.:ui.location.text="Wałowa / Rybna"
    elif on_walowa(Vector2(p.x,p.z)):
@@ -177,7 +197,8 @@ class LocationPicker:
   ["Rynek i katedra",[4,5,6,9]],
   ["Wałowa i Basteja",[24,16,13,15,14,17]],
   ["Dawna dzielnica żydowska",[11,19,22,23,20,21]],
-  ["Wielkie Schody i Burek",[18,12,10,8]]]
+  ["Wielkie Schody i Burek",[18,12,10,8]],
+  ["Mościckiego",[25,26,27]]]
  var area=OptionButton.new()
  var street=OptionButton.new()
  var selected=0

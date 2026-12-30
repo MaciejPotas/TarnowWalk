@@ -165,7 +165,12 @@ func setup(env,loader=null):
  var distant=ShaderMaterial.new()
  distant.shader=clip
  for n in world.get_node("Krakowska").find_children("terrain650_*","MeshInstance3D",true,false):
-  if (n.global_transform*n.get_aabb()).end.x>west.X:n.material_override=distant
+  var bounds=n.global_transform*n.get_aabb()
+  if bounds.end.x<=X and (bounds.end.x<=west.X or bounds.end.z<west.Z or bounds.position.z>west.Z+west.H-1):continue
+  n.material_override=distant
+  # The legacy meshes also carry seasonal surface overrides. Release the
+  # shared clip while their surface materials are still owned by the mesh.
+  n.tree_exiting.connect(func():n.material_override=null,CONNECT_ONE_SHOT)
  preload("res://v660/grade.gd").align(self,world)
  # DECF uses both entrance panes and the illuminated canopy during construction.
  for enabled in [false,true]:
@@ -633,6 +638,7 @@ func block(row):
  if row[6]=="PLAN":
   wall_color=Color(row[9])
   if row[10] in ["stone","cornice"]:styles[row[0]]=[row[9],regular_levels]
+ if row[0]=="E0D3":wall_color=Color("c4bdbe")
  if row[0] in styles:
   wall_color=Color(styles[row[0]][0])
   regular_levels=styles[row[0]][1]

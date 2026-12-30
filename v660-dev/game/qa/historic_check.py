@@ -28,7 +28,8 @@ def startup_market(folder, survey):
     ensure((root/'historic.log').read_bytes()==(folder/'historic.log').read_bytes(),'survey mismatch')
     startup=(root/'menu.log').read_text('utf-8-sig')
     rows=startup.splitlines()
-    ensure([r for r in rows if r.startswith('TW_START END')]==['TW_START END 75 failures []'],'startup failed')
+    expected=84 if 'v660/moscickiego/route_test.gd' in manifest.get('source',{}) else 75
+    ensure([r for r in rows if r.startswith('TW_START END')]==[f'TW_START END {expected} failures []'],'startup failed')
     ensure(not any(r.startswith(('ERROR:', 'SCRIPT ERROR:', 'QA FAIL', 'NO FLOOR')) for r in rows),'startup errors')
     def scene(log):
         return [r for r in log.splitlines() if r.startswith(('TW660 Burek customers','TW_MARKET '))]

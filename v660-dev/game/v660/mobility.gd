@@ -570,6 +570,11 @@ func _index_ways():
 	if not FileAccess.file_exists(path):
 		return
 	var ways = JSON.parse_string(FileAccess.get_file_as_string(path))
+	var corridor = JSON.parse_string(FileAccess.get_file_as_string("res://v660/moscickiego/roads.json"))
+	ways["mos"] = ["Ignacego Mościckiego","tertiary",corridor.axis,"asphalt"]
+	for road in corridor.links:
+		if road[2] in ["tertiary","residential","secondary"]:
+			ways["mos"+road[0]] = [road[1],road[2],road[3],"asphalt"]
 	for w in ways.values():
 		if not w[3] in ["asphalt","sett","paving_stones"]:
 			continue

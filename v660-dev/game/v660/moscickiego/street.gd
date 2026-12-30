@@ -47,7 +47,8 @@ static func furniture(d,scope=""):
 static func crossing(d,m):
  m.group="PKP_115"
  for s in [-1.,1.]:
-  var base=ground(d,-1831.83+5.1*s,-252.551-5.22*s)
+  # Leave a clear path along ways 1020116967 and 527082558.
+  var base=ground(d,-1831.83+5.1*s,-257.77 if s>0. else -245.49)
   m.box(base+Vector3.UP*.5,Vector3(.52,1.14,.44),Color("747779"),2,.038)
   m.box(base+Vector3.UP*.97,Vector3(.59,.22,.52),RED,1,.028)
   var pivot=base+Vector3.UP*1.04

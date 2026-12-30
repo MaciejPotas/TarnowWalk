@@ -94,7 +94,7 @@ def build(tiff):
     floor[use] = np.round((floor+(grade-floor)*blend)[use],3)
     # The old infill plateau at -6.2 rose nearly 3 m between the road
     # and PSSE. Bring the approach to the revised E0D3 ground-floor datum.
-    forecourt = np.clip(np.minimum(-x-260,x+312)/11,0,1)*np.clip((76-z)/16,0,1)
+    forecourt = np.clip(np.minimum(-x-260,x+311)/11,0,1)*np.clip((76-z)/16,0,1)
     forecourt *= np.clip((z-23+.255*(x+280))/9,0,1)
     forecourt *= forecourt*(3-2*forecourt)
     use = (forecourt>0) & (data[:,:,2]>=0) & (main < -1.6)

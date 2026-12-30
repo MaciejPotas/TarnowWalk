@@ -36,4 +36,22 @@ Włączono 8357750 z main, zachowując obie grupy próbników. 351 testów Pytho
 
 ## MOS-006 • NMT, Hodowlana i nr 10
 
-Wprowadzono wysokości NMT, dwie różne szerokości jezdni Hodowlanej i oddzielny przejazd rowerowy. Próbnik sprawdza także liczby próbek fizyki w obu logach i odrzuca utratę potwierdzenia progu. 351 testów Python OK. Mos-west5 ma 71 próbek i pięć kadrów w 6,692 s, mos-join3 ma 17 i trzy w 6,697 s. Mos-10c ma dziewięć kadrów w 7,885 s. Dolna tablica mieści tekst, poprawiono godła, wymiary, wykończenie ścian i ostatni segment poręczy. Oczekuje na audyt.
+Wprowadzono wysokości NMT, dwie różne szerokości jezdni Hodowlanej i oddzielny przejazd rowerowy. Próbnik sprawdza także liczby próbek fizyki w obu logach i odrzuca utratę potwierdzenia progu. 351 testów Python OK. Mos-west5 ma 71 próbek i pięć kadrów w 6,692 s, mos-join3 ma 17 i trzy w 6,697 s. Mos-10c ma dziewięć kadrów w 7,885 s. Dolna tablica mieści tekst, poprawiono godła, wymiary, wykończenie ścian i ostatni segment poręczy. Audytor audyt obejrzał całość i sprawdził sumy logów.
+
+E0D3 osiągnął lokalnie 81 (19/16/13/7/8/7/4/3/4). Do poprawy okna połaciowe, plac i odbicia. Szew 86, Hodowlana 72, przejście piesze 82, rowerowe 76, przejazd kolejowy 64. Dla infrastruktury recenzent zastosował roboczą rubrykę po 20 za lokalizację, geometrię, powiązania, oznakowanie z nawierzchnią i testy techniczne. Szczegóły w reviews.json.
+
+## MOS-007 • trzy starty, drzewa i połączenie z miastem
+
+Mos-west6, pięć kadrów w 11,933 s, 71 próbek wysokości i 270 prób prześwitu kapsuły w obu kierunkach na dwóch chodnikach po odsunięciu rogatki i masztu. Nadal wymaga ponownej oceny. Na podstawie nalotu i OSM dodano [78 drzew](references/drzewa.md).
+
+W pierwszej integracji mos007 cztery punkty E0CF/3/3 naruszały chroniony profil. Zawężenie placu PSSE i nowa kontrola przed Godotem odtworzyły zgodność 69 punktów. W mos007b po ostatnim starcie wystąpił błąd zwalniania materiału także na GPU. W mos007c ograniczono zmianę materiału starszych kafli do obszaru przecięcia, zdjęto nadpisanie przed zwalnianiem i zastosowano osobny materiał tynku. Oba procesy zakończyły się bez błędów. Windows EXE d34d36f3be1a6c49c56525ae86469b92e4f417ddf0b43cf00dd80c385c4b0562, PCK 96db2be2b8df2b5a5c67bbe95695247cc8c13c40c4611a317d624a1b736f5595. Drugie zbudowanie z tych samych źródeł dało identyczne pliki. 352 testy Python.
+
+Headless sprawdził 84 starty. Próba trzech linii po 1822 punkty bez braku podłoża i przeszkód na wys. 0,76 m. Jest to pomiar promieniami, wymagane przejazdy kontrolerami. GPU 6 startów, 15/15 pieszych i 2/2 auta w symulacji centrum. Gotowość po 65,588 s wobec bazowych 55,327 s. 23 957 węzłów przed zmianami podglądu wobec 22 307. Proces 76,069 s, dodatkowo kolejka 20,437 s, 674 próbki prawego okna, bez fokusu. Pomiar chwilowy w menu, wartości pamięci statycznej silnika zwróciły zero. Wymagany osobny pomiar RAM i stabilny przebieg wydajnościowy.
+
+|Start|FPS|Czas procesu klatki ms|Wywołania rysowania|Prymitywy|VRAM w bajtach|
+|---|---:|---:|---:|---:|---:|
+|25|30|59,327|2623|4360311|2883130256|
+|26|30|59,327|602|448567|2883349280|
+|27|28|57,181|114|120146|2883349280|
+
+Brak przyznanych końcowych PASS. Kontrola widoku wschodniego z auta przy Hodowlanej ujawnia puste ściany i brak wyposażenia działek. Wymagana rekonstrukcja indywidualna.

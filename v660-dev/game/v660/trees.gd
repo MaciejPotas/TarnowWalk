@@ -721,8 +721,11 @@ func settle(d,loader=null):
  var block=StaticBody3D.new()
  block.name="Roots"
  lifeline.add_child(block)
+ var stems=records.duplicate()
+ stems.append_array(JSON.parse_string(FileAccess.get_file_as_string("res://v660/moscickiego/groves.json")))
+ print("TW_MOS trees ",stems.size()-records.size())
  rng.seed=613849
- for r in records:
+ for r in stems:
   var x=float(r[0])
   var z=float(r[1])
   var scale0=float(r[2])

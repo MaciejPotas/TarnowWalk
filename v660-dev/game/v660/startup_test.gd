@@ -82,7 +82,12 @@ func run(controller):
  verify(people>0,"walking")
  verify(cars>0,"traffic")
  var nodes=Performance.get_monitor(Performance.OBJECT_NODE_COUNT)
- for index in [4,8,19,17,0,4]:
+ var corridor="--mos-check" in flags
+ var tour=[4,8,19,17,0,4]
+ if corridor:
+  tour.append_array([25,26,27])
+  if not rendered:preload("res://v660/moscickiego/route_test.gd").sample(self)
+ for index in tour:
   for row in hub.places.GROUPS.size():
    if index in hub.places.GROUPS[row][1]:
     hub.places.area.select(row)
@@ -96,14 +101,16 @@ func run(controller):
   await tween.finished
   verify(hub.preview.shown==index and camera.current,"preview "+str(index))
   verify(hub.ext.get_instance_id()==district,"same district "+str(index))
-  if index in [4,8,19] and rendered:await frame("preview-%02d"%index)
+  if index in [4,8,19,25,26,27] and rendered:
+   await frame("preview-%02d"%index)
+   if corridor:preload("res://v660/moscickiego/route_test.gd").metrics(index)
  print("TW_START node counts ",nodes," ",Performance.get_monitor(Performance.OBJECT_NODE_COUNT))
  var starts=hub.PLACES.size()
  # The full physics matrix belongs to headless. Keep the rendered pass
  # focused on visible effects while still exercising all transport modes.
  for how in [0,2,1]:
   for index in range(starts):
-   if rendered and index!=[4,3,8][how]:continue
+   if rendered and index!=[4,3,8][how] and not (corridor and index==[25,27,26][how]):continue
    var dest=hub.PLACES[index] if index>=2 else preload("res://v660/promenade_menu.gd").LEGACY[index]
    var start_ms=Time.get_ticks_msec()
    hub.places.select(index)
@@ -116,9 +123,10 @@ func run(controller):
    if how==0:ok=ok and player.is_on_floor() and gap<1.5
    elif how==2:ok=ok and gap<1.5
    else:ok=ok and hub.ride.body in hub.ride.cars
+   if index>=25:ok=ok and gap<16. and hub.near_moscickiego(position)
    verify(ok,"%s %d distance %.2f"%[dest[0],how,gap])
    results.append({"name":dest[0],"index":index,"mode":how,"ok":ok,"distance":gap,"ms":Time.get_ticks_msec()-start_ms})
-   if rendered:await frame("mode-%d"%how)
+   if rendered:await frame("mos-%02d-mode-%d"%[index,how] if index>=25 else "mode-%d"%how)
  var summary={"renderer":DisplayServer.get_name(),"pedestrians_moved":people,"cars_moved":cars,"starts":results,"errors":bad}
  var stream=FileAccess.open(output.path_join("startup-"+DisplayServer.get_name()+".json"),FileAccess.WRITE)
  stream.store_string(JSON.stringify(summary,"  "))

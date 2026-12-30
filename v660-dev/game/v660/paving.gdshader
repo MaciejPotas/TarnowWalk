@@ -120,6 +120,7 @@ void fragment(){
     uv.x*=i==0?-1.:1.;
     uv.x+=1.5;
     extent=i==0?2.36:3.18;
+    ramp=max(ramp,strip(uv.x-1.26,3.37,pix));
     float cycle=strip(uv.x-3.32,1.19,pix)*strip(uv.y,extent,pix);
     road=mix(road,vec3(.39,.063,.045),cycle*.86);
     float edge=strip(abs(uv.x-3.32)-1.04,.15,pix);

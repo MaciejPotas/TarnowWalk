@@ -25,6 +25,13 @@ def run():
         i=int(k)
         assert i%3==0 and 0<=i<len(data) and data[i+2]>=0
         data[i:i+3]=v
+    # Existing threshold corrections compare against untouched survey
+    # samples before building the collision mesh. Catch any edit upstream.
+    protected=json.loads((ROOT/'v660/threshold_grades.json').read_bytes())
+    for slot,vertices in protected.items():
+        for x,z,before,_ in vertices:
+            i=3*((z+450)*1584+x+880)
+            assert abs(float(data[i])-before)<.0001 and data[i+1]<-6 and data[i+2]>=0,slot
     east=data.reshape(1140,1584,3)[48:625]
     west=unpack('west').reshape(577,1057,3)
     assert np.array_equal(east[:,0],west[:,-1])

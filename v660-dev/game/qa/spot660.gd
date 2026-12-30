@@ -240,6 +240,37 @@ func start():
    for x in [-881.,-880.1,-880.,-879.9,-879.]:
     for offset in [-4.4,0.,4.4]:probes.append([x,81.18+offset])
   if group_name=="moswest":
+   var cap=CapsuleShape3D.new()
+   cap.height=1.76
+   cap.radius=.38
+   var query=PhysicsShapeQueryParameters3D.new()
+   query.shape=cap
+   var samples=0
+   var paths=JSON.parse_string(FileAccess.get_file_as_string("res://v660/moscickiego/roads.json")).paths
+   for path in paths:
+    if path[0] not in ["527082558","1020116967","1046152180"]:continue
+    for j in range(1,path[1].size()):
+     var a=path[1][j-1]
+     var b=path[1][j]
+     var start=Vector3(a[0],0.,a[1])
+     var end=Vector3(b[0],0.,b[1])
+     var steps=ceili(start.distance_to(end)*4.)
+     for k in steps:
+      var p=start.lerp(end,k/float(steps))
+      if absf(p.x+1831.83)>8.:continue
+      p.y=preload("res://v660/promenade.gd").floor_sample(scene,p)+.98
+      for sign0 in [-1.,1.]:
+       query.transform=Transform3D(Basis.IDENTITY,p)
+       query.motion=start.direction_to(end)*sign0*.26
+       if ground.intersect_shape(query,1) or ground.cast_motion(query)[0]<.999:
+        push_error("Blocked PKP footway "+str(p))
+        get_tree().quit(2)
+        return
+       samples+=1
+   print("TW_MOS footways ",samples)
+   if samples<240:
+    get_tree().quit(2)
+    return
    for x in [-1833.,-1832.,-1831.,-1830.]:
     for z in [-255.,-252.6,-250.]:probes.append([x,z])
    for j in 18:

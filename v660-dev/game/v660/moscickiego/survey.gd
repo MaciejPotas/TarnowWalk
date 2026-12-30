@@ -7,8 +7,12 @@ const WALK=preload("res://v660/promenade.gd")
 
 static func build(d,targets=[],loader=null):
  var shells=JSON.parse_string(FileAccess.get_file_as_string(DATA))
- var plaster=d.plaster.duplicate()
- plaster.albedo_color=Color("c7bcaa")
+ var plaster=d.material("c7bcaa",.83)
+ plaster.normal_enabled=true
+ plaster.normal_texture=d.plaster.normal_texture
+ plaster.normal_scale=d.plaster.normal_scale
+ plaster.uv1_triplanar=true
+ plaster.uv1_scale=d.plaster.uv1_scale
  var roof=d.roof_material("795344")
  var built=[]
  for key in shells:
