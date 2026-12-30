@@ -458,7 +458,7 @@ func maple():
  body.add_child(cs)
  d.add_child(body)
 
-func build(scene):
+func build(scene,street_only=false):
  d=scene
  rng.seed=220125
  lime=d.material("d0c0a9",.968)
@@ -471,8 +471,14 @@ func build(scene):
  beam=d.material("816045",.805)
  wood=d.material("654031",.733)
  if not d.entrance_points.has("E092"):d.entrance_points["E092"]=[]
- end_wall()
+ if not street_only:end_wall()
  frontage()
+ if street_only:
+  var fascia=MeshInstance3D.new()
+  fascia.mesh=frame.bake()["shell"]
+  d.add_child(fascia)
+  print("TW_22_JOIN ",JSON.stringify([front_bays,groups]))
+  return
  var gate=garden_wall()
  furniture()
  maple()

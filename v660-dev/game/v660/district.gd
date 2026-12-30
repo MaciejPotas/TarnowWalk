@@ -263,6 +263,8 @@ func setup(env,loader=null):
  await finish_joinery(loader)
  preload("res://v660/ogrod22.gd").new().build(self)
  preload("res://v660/kreta10.gd").new().build(self)
+ preload("res://v660/zydowska19.gd").new().build(self)
+ preload("res://v660/florence.gd").new().build(self)
  preload("res://v660/wekslarska19.gd").new().build(self)
  preload("res://v660/wekslarska17.gd").new().build(self)
  preload("res://v660/waska.gd").new().build(self,preload("res://v660/waska.gd").LOTS.keys())
@@ -819,7 +821,7 @@ func block(row):
   var blind_gable=row[0]=="E093" and i==1
   # DC36 has two shared walls and two custom elevations. At DC35
   # preserve only the exposed rear segment (0) and the original collision.
-  var custom_return=(row[0]=="twL02" and i in [0,1]) or (row[0]=="E092" and i in [4,5,7]) or (row[0]=="DCF3" and i in [0,1]) or row[0]=="DC36" or (row[0]=="DC35" and i in [1,2,3,4,5]) or preload("res://v660/waska.gd").owns(row[0],i)
+  var custom_return=(row[0]=="twL02" and i in [0,1]) or (row[0]=="E092" and i in [3,4,5,7]) or (row[0]=="DCF3" and i in [0,1]) or (row[0]=="DD16" and i in [1,2,3,4,5,6,7]) or (row[0]=="E091" and i in [0,2,3]) or row[0]=="DCF6" or row[0]=="DC36" or (row[0]=="DC35" and i in [1,2,3,4,5]) or preload("res://v660/waska.gd").owns(row[0],i)
   var shop47=row[0]=="E093" and i==0
   if blind_gable:
    preload("res://v660/hungarian_square.gd").gable(self,mid,axis,front,l,yaw,low,high)

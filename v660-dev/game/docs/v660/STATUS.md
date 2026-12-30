@@ -1,3 +1,7 @@
+## 2026-12-30 - W660C134
+
+[Żydowska 18, 19 i 20 oraz Wekslarska 17 i 19](checkpoint134.md). 23 PASS, 287 otwartych. Sprawdzono pomiary 2082 wejść. [Wyniki](check134.json) i [QA lokalne](../../qa/README.md). Następna Żydowska 16 i dalszy ciąg obu pierzei przy Bimie. Bazę stanowi 328 ujęć C134.
+
 ## 2026-12-30 - W660C131
 
 [Bima i dojście od Wąskiej](checkpoint131.md) PASS 91/100. 18 PASS, 292 otwarte. Wekslarska 17 i 19 wymagają korekty rejestru progów. [Pomiary](check131.json). C131 tylko do porównań. [QA lokalne](../../qa/README.md) przed kolejną wspólną próbą z Żydowską.

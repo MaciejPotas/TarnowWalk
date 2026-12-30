@@ -1,7 +1,7 @@
 {
-  "published": "36f791e419b0fcf338c357070a489a130570dc80",
-  "last_build": "W660C131",
-  "active": "DC36",
+  "published": "3c40ba829471146ae0e73010c153dcbae6a18555",
+  "last_build": "W660C134",
+  "active": "E090",
   "blocked": {
     "D7D1": "Wstrzymano na życzenie użytkownika. Do oceny używać stanu W660C111. Wersja eksperymentalna zachodu nie weszła do gry."
   },
@@ -4892,6 +4892,417 @@
       },
       "blockers": [],
       "evidence": "Atlas W660C131, views/E7C8-* i historic-E7C8-*"
+    },
+    {
+      "ids": [
+        "DC35"
+      ],
+      "action": "research",
+      "note": "Wekslarska 17. Dokładne położenie progów sprawdzono względem otworów i chodnika.",
+      "revision": "W660C134",
+      "refs": [
+        "https://3.bp.blogspot.com/-cgLg8OkZkLo/VQ8o_wp4ZDI/AAAAAAAAD3Q/1mjYhGX4OK4/s1600/0.JPG",
+        "https://images.hive.blog/DQmUMWK9jjEYwYTBHZw2qvNJYPtBVWoZmo2RDzQHW43S6ph/IMG_9292-crop.jpg",
+        "https://cleanwhale.pl/budynki/tarnow/ulica/wekslarska/17"
+      ]
+    },
+    {
+      "ids": [
+        "DC35"
+      ],
+      "action": "baseline",
+      "note": "Pełne kadry C131.",
+      "revision": "W660C134",
+      "evidence": "Atlas W660C134, C131 views/DC35-*"
+    },
+    {
+      "ids": [
+        "DC35"
+      ],
+      "action": "change",
+      "note": "Środki obu wejść wyliczane z wysokości otworów zamiast zerowej rzędnej. Dodano pomiar pełnej szerokości.",
+      "revision": "W660C134",
+      "author": "implementation"
+    },
+    {
+      "ids": [
+        "DC35"
+      ],
+      "action": "test",
+      "note": "75 startów, 1431 próbek trasy, 54 pozycje przejść. Kontrola wejść i brył.",
+      "revision": "W660C134",
+      "ok": true,
+      "evidence": "check134.json"
+    },
+    {
+      "ids": [
+        "DC35"
+      ],
+      "action": "render",
+      "note": "Pełna scena. Zgodne ustawienia kamer w komplecie wymaganych par.",
+      "revision": "W660C134",
+      "matched": true,
+      "evidence": "check134.json",
+      "views": [
+        "detail",
+        "front",
+        "left",
+        "pedestrian",
+        "right",
+        "street"
+      ]
+    },
+    {
+      "ids": [
+        "DC35"
+      ],
+      "action": "review",
+      "note": "11 par bez zmiany modelu. Pełny pomiar 6/6 dojść i 10/10 próbek progu, największa odchyłka 16,93 mm. Szyld i północ parteru pozostają przybliżeniem.",
+      "revision": "W660C134",
+      "reviewer": "street-review",
+      "decision": "PASS",
+      "scores": {
+        "shape": 18,
+        "facade": 17,
+        "openings": 12,
+        "roof": 8,
+        "ground": 8,
+        "materials": 7,
+        "details": 4,
+        "surroundings": 5,
+        "technical": 5
+      },
+      "blockers": [],
+      "evidence": "Atlas W660C134, views/DC35-* i historic-DC35-*"
+    },
+    {
+      "ids": [
+        "DC36"
+      ],
+      "action": "research",
+      "note": "Wekslarska 19. Sprawdzenie progu pod zielonym daszkiem.",
+      "revision": "W660C134",
+      "refs": [
+        "https://cleanwhale.pl/budynki/tarnow/ulica/wekslarska/19",
+        "https://commons.wikimedia.org/wiki/File:Miejsce_po_dawnej_bramie_Pilzneńskiej_w_Tarnowie.jpg",
+        "https://www.not-tarnow.pl/index.php/2025/07/ogrod-jednego-drzewa-nowy-projekt-w-tarnowie/"
+      ]
+    },
+    {
+      "ids": [
+        "DC36"
+      ],
+      "action": "baseline",
+      "note": "Pełne kadry C131.",
+      "revision": "W660C134",
+      "evidence": "Atlas W660C134, C131 views/DC36-*"
+    },
+    {
+      "ids": [
+        "DC36"
+      ],
+      "action": "change",
+      "note": "Ustawiono środek wejścia na wysokości progu plus połowa otworu i dodano pomiary jak w pełnej scenie.",
+      "revision": "W660C134",
+      "author": "implementation"
+    },
+    {
+      "ids": [
+        "DC36"
+      ],
+      "action": "test",
+      "note": "75 startów, 1431 próbek trasy, 54 pozycje przejść. Kontrola wejść i brył.",
+      "revision": "W660C134",
+      "ok": true,
+      "evidence": "check134.json"
+    },
+    {
+      "ids": [
+        "DC36"
+      ],
+      "action": "render",
+      "note": "Pełna scena. Zgodne ustawienia kamer w komplecie wymaganych par.",
+      "revision": "W660C134",
+      "matched": true,
+      "evidence": "check134.json",
+      "views": [
+        "detail",
+        "front",
+        "left",
+        "pedestrian",
+        "right",
+        "street"
+      ]
+    },
+    {
+      "ids": [
+        "DC36"
+      ],
+      "action": "review",
+      "note": "14 par bez regresji. Środek drzwi 5,05072 m, trzy trafienia ściany i nawierzchni, pięć wolnych próbek na progu. II piętro i drzwi częściowo oszacowane.",
+      "revision": "W660C134",
+      "reviewer": "square-review",
+      "decision": "PASS",
+      "scores": {
+        "shape": 18,
+        "facade": 18,
+        "openings": 13,
+        "roof": 7,
+        "ground": 9,
+        "materials": 7,
+        "details": 4,
+        "surroundings": 4,
+        "technical": 5
+      },
+      "blockers": [],
+      "evidence": "Atlas W660C134, views/DC36-* i historic-DC36-*"
+    },
+    {
+      "ids": [
+        "DCF6"
+      ],
+      "action": "research",
+      "note": "Żydowska 19. Kraty i sklep STYL obok Krętej, osobna północna elewacja z oknem na piętrze.",
+      "revision": "W660C134",
+      "refs": [
+        "https://i.st-nieruchomosci-online.pl/8rv9xwl/dom-tarnow.jpg",
+        "https://images.hive.blog/DQmVsChvAzUbRGs72yJNHPEeVVPqJht4S7AX6F8WupqrZ5R/IMG_9296-crop.jpg",
+        "https://www.it.tarnow.pl/app/uploads/2019/02/TARNOW-Ul.-Zydowska-03.jpg",
+        "https://cleanwhale.pl/budynki/tarnow/ulica/zydowska/19"
+      ]
+    },
+    {
+      "ids": [
+        "DCF6"
+      ],
+      "action": "baseline",
+      "note": "Pełne kadry C131.",
+      "revision": "W660C134",
+      "evidence": "Atlas W660C134, C131 views/DCF6-*"
+    },
+    {
+      "ids": [
+        "DCF6"
+      ],
+      "action": "change",
+      "note": "Dwie grupy okien, witryna, osobne wejścia i stopnie. Usunięcie otworów ze ścian granicznych, okno piwniczne i cokół.",
+      "revision": "W660C134",
+      "author": "implementation"
+    },
+    {
+      "ids": [
+        "DCF6"
+      ],
+      "action": "test",
+      "note": "75 startów, 1431 próbek trasy, 54 pozycje przejść. Kontrola wejść i brył.",
+      "revision": "W660C134",
+      "ok": true,
+      "evidence": "check134.json"
+    },
+    {
+      "ids": [
+        "DCF6"
+      ],
+      "action": "render",
+      "note": "Widok pieszy z równoważnych par w osi ulicy. Pominięto zasłoniętą parę pedestrian.",
+      "revision": "W660C134",
+      "matched": true,
+      "evidence": "check134.json, historic-DCF3-east oraz views/DD16-left",
+      "views": [
+        "detail",
+        "front",
+        "left",
+        "pedestrian",
+        "right",
+        "street"
+      ]
+    },
+    {
+      "ids": [
+        "DCF6"
+      ],
+      "action": "review",
+      "note": "Witryna STYL, małe okno i dwa odmienne wejścia, rytm pięter 4+2. Siedem dodatkowych widoków, pieszy z par historic-DCF3-east oraz views/DD16-left. Dach i północ niepełne w źródłach, tynk zbyt nowy.",
+      "revision": "W660C134",
+      "reviewer": "court-review",
+      "decision": "PASS",
+      "scores": {
+        "shape": 18,
+        "facade": 19,
+        "openings": 14,
+        "roof": 7,
+        "ground": 9,
+        "materials": 7,
+        "details": 4,
+        "surroundings": 4,
+        "technical": 5
+      },
+      "blockers": [],
+      "evidence": "Atlas W660C134, views/DCF6-* i historic-DCF6-*"
+    },
+    {
+      "ids": [
+        "E091"
+      ],
+      "action": "research",
+      "note": "Żydowska 18. Trzy osie, krata ze ściętymi rogami i prawe drzwi. Przejście od Fortecznej.",
+      "revision": "W660C134",
+      "refs": [
+        "https://commons.wikimedia.org/wiki/File:Tarnow_zydowska_20_kolb9638.JPG",
+        "https://commons.wikimedia.org/wiki/File:Tarnow_zydowska_20_kolb9639.JPG",
+        "https://commons.wikimedia.org/wiki/File:Tarnow_zydowska_20_kolb6601.JPG"
+      ]
+    },
+    {
+      "ids": [
+        "E091"
+      ],
+      "action": "baseline",
+      "note": "Pełne kadry C131.",
+      "revision": "W660C134",
+      "evidence": "Atlas W660C134, C131 views/E091-*"
+    },
+    {
+      "ids": [
+        "E091"
+      ],
+      "action": "change",
+      "note": "Dwie elewacje, tabliczki i alarm, okap, połać oraz łącznik nad przejściem. Sześć osi boku szacunkowo.",
+      "revision": "W660C134",
+      "author": "implementation"
+    },
+    {
+      "ids": [
+        "E091"
+      ],
+      "action": "test",
+      "note": "75 startów, 1431 próbek trasy, 54 pozycje przejść. Kontrola wejść i brył.",
+      "revision": "W660C134",
+      "ok": true,
+      "evidence": "check134.json"
+    },
+    {
+      "ids": [
+        "E091"
+      ],
+      "action": "render",
+      "note": "Widok pieszy z równoważnych par w osi ulicy. Pominięto zasłoniętą parę pedestrian.",
+      "revision": "W660C134",
+      "matched": true,
+      "evidence": "check134.json, historic-E092-side",
+      "views": [
+        "detail",
+        "front",
+        "left",
+        "pedestrian",
+        "right",
+        "street"
+      ]
+    },
+    {
+      "ids": [
+        "E091"
+      ],
+      "action": "review",
+      "note": "Trzy osie, krata, romb, rynna i dach bez szczeliny. Pieszy z pary historic-E092-side. 225 próbek pod łukiem i na podejściach. Zbyt gładki dół ściany, uproszczone tabliczki i podwórze.",
+      "revision": "W660C134",
+      "reviewer": "court-review",
+      "decision": "PASS",
+      "scores": {
+        "shape": 18,
+        "facade": 19,
+        "openings": 14,
+        "roof": 9,
+        "ground": 9,
+        "materials": 7,
+        "details": 4,
+        "surroundings": 4,
+        "technical": 5
+      },
+      "blockers": [],
+      "evidence": "Atlas W660C134, views/E091-* i historic-E091-*"
+    },
+    {
+      "ids": [
+        "DD16"
+      ],
+      "action": "research",
+      "note": "Żydowska 20. Widok miejski pokazuje siedem arkadek. Widoczne okna piętra 2+1 i dwie lukarny.",
+      "revision": "W660C134",
+      "refs": [
+        "https://tarnow.pl/var/ezwebin_site/storage/images/3/5/0/9/1969053-1-pol-PL/002.jpg",
+        "https://commons.wikimedia.org/wiki/File:Tarnow_zydowska_20_kolb9615.JPG",
+        "https://commons.wikimedia.org/wiki/File:Tarnow_PTTK_1.jpg"
+      ]
+    },
+    {
+      "ids": [
+        "DD16"
+      ],
+      "action": "baseline",
+      "note": "Pełne kadry C131.",
+      "revision": "W660C134",
+      "evidence": "Atlas W660C134, C131 views/DD16-*"
+    },
+    {
+      "ids": [
+        "DD16"
+      ],
+      "action": "change",
+      "note": "Przebudowa elewacji PTTK, kraty, arkadki, latarnia, dostosowanie dachu i detali. Korekta ściany granicznej.",
+      "revision": "W660C134",
+      "author": "implementation"
+    },
+    {
+      "ids": [
+        "DD16"
+      ],
+      "action": "test",
+      "note": "75 startów, 1431 próbek trasy, 54 pozycje przejść. Kontrola wejść i brył.",
+      "revision": "W660C134",
+      "ok": true,
+      "evidence": "check134.json"
+    },
+    {
+      "ids": [
+        "DD16"
+      ],
+      "action": "render",
+      "note": "Pełna scena. Zgodne ustawienia kamer w komplecie wymaganych par.",
+      "revision": "W660C134",
+      "matched": true,
+      "evidence": "check134.json",
+      "views": [
+        "detail",
+        "front",
+        "left",
+        "pedestrian",
+        "right",
+        "street"
+      ]
+    },
+    {
+      "ids": [
+        "DD16"
+      ],
+      "action": "review",
+      "note": "Siedem par i sześć nowych ujęć. Dwie lukarny, siedem arkad, litery PTTK, przejście i styk z nr 22 poprawne. Jasna krawędź połaci, gładki tynk, uproszczone tablice. Skrzydło drzwi oszacowano.",
+      "revision": "W660C134",
+      "reviewer": "square-review",
+      "decision": "PASS",
+      "scores": {
+        "shape": 18,
+        "facade": 18,
+        "openings": 13,
+        "roof": 8,
+        "ground": 8,
+        "materials": 7,
+        "details": 4,
+        "surroundings": 5,
+        "technical": 5
+      },
+      "blockers": [],
+      "evidence": "Atlas W660C134, views/DD16-* i historic-DD16-*"
     }
   ]
 }
