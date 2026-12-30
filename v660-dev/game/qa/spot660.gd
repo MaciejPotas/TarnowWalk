@@ -16,6 +16,9 @@ const SCOPES={
  "weks17":[["DC35"],[387,-97],["DC35-street","DC35-sign","DC35-roof"]],
  "weksjoin":[["DC35","DC36"],[384,-102],["DC36-corner","DC36-side","DC36-awning","DC36-lamp","DC35-street","DC35-sign","DC35-roof","DC35-join"]],
  "weks19":[["DC36"],[385,-108],["DC36-corner","DC36-side","DC36-awning","DC36-lamp"]],
+ "stylframe":[["DCF6"],[367,-138],["DCF6-street","DCF6-upper"]],
+ "styl":[["DCF6"],[367,-138],["DCF6-shop","DCF6-entry","DCF6-street","DCF6-upper","DCF6-north"]],
+ "styljoin":[["DCF6","DCF3"],[367,-138],["DCF6-shop","DCF6-entry","DCF6-street","DCF6-upper","DCF6-north","DCF6-drain","DCF6-walk"]],
  "kreta10":[["DCF3"],[365,-120],["DCF3-east","DCF3-door","DCF3-corner","DCF3-red","DCF3-south","DCF3-upper","DCF3-steps"]],
  "garden":[["E092","BP4"],[384,-136],["E092-gable","E092-street","E092-entry","E092-side","E092-plan","E092-garden","E092-leaf","E092-bench","E092-gate","BP4-west","E092-summer"]],
  "z22":[["E092"],[381,-135],["E092-upper","E092-portal","E092-plaster","E092-entry","E092-gate"]],
@@ -122,7 +125,7 @@ func start():
  surface.add_child(scene)
  scene.set_process(false)
  terrain_and_finishes(scene)
- var measure_entries="DC35" in targets or "DC36" in targets
+ var measure_entries="DCF6" in targets or "DC35" in targets or "DC36" in targets
  if measure_entries:scene.measuring=true
  var built=[]
  for row in JSON.parse_string(FileAccess.get_file_as_string("res://v660/blocks.json")):
@@ -182,6 +185,7 @@ func start():
    return
   preload("res://v660/wekslarska17.gd").new().build(scene)
  if "DC36" in targets:preload("res://v660/wekslarska19.gd").new().build(scene)
+ if "DCF6" in targets:preload("res://v660/zydowska19.gd").new().build(scene)
  if "DCF3" in targets:preload("res://v660/kreta10.gd").new().build(scene)
  if "E092" in targets:preload("res://v660/ogrod22.gd").new().build(scene)
  if "DAC2" in targets:
@@ -284,6 +288,11 @@ func start():
   await get_tree().physics_frame
   if not preload("res://v660/wekslarska19.gd").probes(scene.get_world_3d().direct_space_state):
    push_error("Wekslarska 19 pavement")
+   get_tree().quit(2)
+   return
+ if "DCF6" in targets:
+  if not preload("res://v660/zydowska19.gd").probes(scene.get_world_3d().direct_space_state):
+   push_error("Zydowska 19 access")
    get_tree().quit(2)
    return
  if "DCF3" in targets:
