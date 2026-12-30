@@ -31,13 +31,13 @@ func setup(world,env,loader=null):
  shop.setup(world,env.window_nodes[0])
  if loader and loader.budget_spent():await loader.stage(33,"Detale placu Sobieskiego")
  seats.setup(world)
- if loader and loader.budget_spent():await loader.stage(33,"Detale placu Sobieskiego")
- coach.setup(world,env.window_mat.get_shader_parameter("square_view"))
- if loader and loader.budget_spent():await loader.stage(33,"Detale placu Sobieskiego")
+ if loader:await loader.stage(33,"Tramwaj na placu Sobieskiego")
+ await coach.setup(world,env.window_mat.get_shader_parameter("square_view"),loader)
+ if loader:await loader.stage(33,"Kamienne elewacje")
  stonework.setup(world)
  stonework.sash.set_shader_parameter("square_view",env.window_mat.get_shader_parameter("square_view"))
- if loader and loader.budget_spent():await loader.stage(33,"Detale placu Sobieskiego")
- banks.setup(world,env.snowfield.flags)
+ if loader:await loader.stage(33,"Zaspy i zimowe rabaty")
+ await banks.setup(world,env.snowfield.flags,loader)
  for row in env.plaza.masonry:
   surfaces.append([row[3],"palace" if row[3].get_shader_parameter("palace") else "targowa"])
  snow_layers=[env.coating,env.snowfield.flags,env.snowfield.rail,env.snowfield.walkway,env.snowfield.kerb]

@@ -24,11 +24,17 @@ var fruit=[]
 var colors=[]
 var winter_nodes=[]
 var shop_index=0
+var crate_origin=Vector3.ZERO
+var crate_rotation=Basis.IDENTITY
+var crate_shift=Transform3D.IDENTITY
+var tall_stacks=0
+var baskets=0
+var awnings=0
 var glass
 
-static func build(district):
+static func build(district,loader=null):
  var generator=new()
- generator.install(district)
+ await generator.install(district,loader)
 
 func pos(x,y,z):
  return O+b*Vector3(x,y,z)
@@ -38,7 +44,7 @@ func level(x,z):
  return d.height(p.x,p.z)-O.y
 
 func bx(x,y,z,w,h,depth,c:Color,kind=1,rx=0.,rz=0.):
- m.box(pos(x,y,z),Vector3(w,h,depth),c,kind,0.,Basis.from_euler(Vector3(rx,A,rz)))
+ m.box(crate_shift*pos(x,y,z),Vector3(w,h,depth),c,kind,0.,crate_rotation*Basis.from_euler(Vector3(rx,A,rz)))
 
 func pipe(a:Vector3,q:Vector3,r:float,c=FE,n=10):
  m.tube(O+b*a,O+b*q,r,c,2,n,true)
@@ -95,15 +101,19 @@ func column(x,z,floor_y,i,side):
  body.add_child(collision)
  d.add_child(body)
 
-func install(owner):
+func install(owner,loader=null):
  d=owner
  rng.seed=660128
  glass=d.material("bdc4c6",.479,.048)
  glass.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA
  glass.albedo_color=Color(.745,.788,.829,.53)
  roof()
- stalls()
- pavilions()
+ await stalls(loader)
+ await pavilions(loader)
+ if loader and loader.budget_spent():await loader.stage(82,"Sprzedawcy i klienci")
+ preload("res://v660/burek_people.gd").new().setup(owner,self)
+ print("TW_MARKET counters ",JSON.stringify([tall_stacks,baskets,awnings,fruit.size()]))
+ if loader and loader.budget_spent():await loader.stage(82,"Hala targowa")
  var parts=m.bake()
  for group in parts:
   var block=MeshInstance3D.new()
@@ -217,16 +227,25 @@ func roof():
 
 func ball(x,y,z,diameter,h,c):
  var v=Vector3(diameter,h,diameter)
- fruit.append(Transform3D(Basis.IDENTITY.scaled(v),pos(x,y,z)))
+ fruit.append(Transform3D(Basis.IDENTITY.scaled(v),crate_shift*pos(x,y,z)))
  colors.append(c)
 
-func flowers(x,y,z):
+# Large cut flowers in the pale raised boxes in the hall photograph.
+# https://s.inyourpocket.com/gallery/162989.jpg
+func flowers(x,y,z,tall=false):
  for j in 3:
   var cx=x+(j-1)*.243
   var pot=Color("c68a5c") if j==1 else Color("dbc296")
-  var height=rng.randf_range(.218,.341)
+  var height=rng.randf_range(.368,.42) if tall else rng.randf_range(.218,.341)
   var size=rng.randf_range(.151,.211)
-  if j==0:
+  if tall:
+   var cream=Color("dfd0ac")
+   bx(cx,y+height*.5,z,.201,height,.296,cream)
+   for s in S:
+    for t in S:bx(cx+.092*s,y+height*.5,z+.142*t,.037,height+.024,.035,cream.lightened(.18))
+    bx(cx,y+height-.021,z+.152*s,.217,.037,.026,cream.lightened(.14))
+    bx(cx,y+.039,z+.152*s,.216,.047,.021,cream.darkened(.13))
+  elif j==0:
    pipe(Vector3(cx,y,z),Vector3(cx,y+height,z),size*.5,pot,12)
    pipe(Vector3(cx,y+height-.021,z),Vector3(cx,y+height+.021,z),size*.56,pot.lightened(.14),12)
   else:
@@ -235,7 +254,7 @@ func flowers(x,y,z):
   bx(cx,y+height+.024,z,size*.74,.009,size*.74,Color("422f29"))
   for k in 12:
    var phi=k*2.399
-   var h=rng.randf_range(.27,.65)
+   var h=rng.randf_range(.67,.976) if tall else rng.randf_range(.27,.65)
    var dx=sin(phi)*.143
    var dz=cos(phi)*.14
    var a=Vector3(cx+.104*dx,y+height-.013,z+.104*dz)
@@ -248,15 +267,49 @@ func flowers(x,y,z):
      m.layer(1).quad(O+b*a,O+b*(mid-half),O+b*q,O+b*(mid+half),b*Vector3.RIGHT*s,green)
    else:
     m.tube(O+b*a,O+b*q,.007,green,1,5,false)
-    var tint=Color(PETALS[j])
+    var tint=Color("bc2424") if tall and j!=0 else Color(PETALS[j])
     for n in 5:
      var t=TAU*n/5.
      ball(q.x+.023*cos(t),q.y+.02,q.z+.024*sin(t),.039,.063,tint.lightened(.027*n))
     ball(q.x,q.y+.044,q.z,.042,.033,Color("f3bb5c"))
 
-func crate(x,y,z,palette,filled):
+func basket(x,y,z,palette):
+ baskets+=1
+ var straw=Color("c39758")
+ var centre=Vector3(x,y,z)
+ for k in 14:
+  var a=k*TAU/14.
+  var next=(k+1)*TAU/14.
+  var spoke=Vector3(cos(a),0.,sin(a))
+  var end=Vector3(cos(next),0.,sin(next))
+  pipe(centre+spoke*.184,centre+Vector3.UP*.159+spoke*.266,.011,straw,5)
+  for row in 5:
+   var p=centre+Vector3.UP*(.023+.036*row)
+   var r=.19+.019*row
+   pipe(p+spoke*r,p+end*r,.019,straw.darkened(.034*(row%3)),6)
+ pipe(centre+Vector3.UP*.025,centre+Vector3.UP*.113,.196,Color("835735"),12)
+ for i in 12:
+  var a=PI*i/12.
+  var c=PI*(i+1)/12.
+  pipe(centre+Vector3(.25*cos(a),.154+.291*sin(a),0.),centre+Vector3(.25*cos(c),.154+.291*sin(c),0.),.017,straw,6)
+ for i in 25:
+  var r=.041*sqrt(i)
+  var angle=i*2.399
+  ball(x+r*cos(angle),y+.24-r*.38,z+r*sin(angle),.089,.091,Color(GOODS[palette]).lightened(.15*rng.randf()))
+
+# Filled plastic crates and wooden apple boxes with irregular stacks.
+# https://s.inyourpocket.com/gallery/162990.jpg
+func crate(x,y,z,palette,filled,angle=0.):
+ crate_origin=pos(x,y,z)
+ crate_rotation=Basis(Vector3.UP,angle)
+ crate_shift=Transform3D(crate_rotation,crate_origin-crate_rotation*crate_origin)
+ crate_body(x,y,z,palette,filled)
+ crate_rotation=Basis.IDENTITY
+ crate_shift=Transform3D.IDENTITY
+
+func crate_body(x,y,z,palette,filled):
  var plastic=palette%3==0 or palette==4
- var tints=["267252","3481a1","314d3a","266342","2c3940"]
+ var tints=["328461","3084a4","398165","23654d","2c3940"]
  var c=Color(tints[absi(roundi(x*7.+z*11.))%5]) if plastic else WOOD.darkened(.076*(palette%4))
  bx(x,y+.017,z,.779,.034,.563,c)
  for s in S:
@@ -274,7 +327,18 @@ func crate(x,y,z,palette,filled):
     bx(x+s*.386,y+.121,z+(j-5.5)*.043,.022,.162,.011,c)
  if not filled:return
  bx(x,y+.094,z,.726,.094,.529,Color("805833"))
- var tint=Color(GOODS[palette%6])
+ if palette==6:
+  for i in 4:
+   for j in 3:
+    var leafy=Color("99af5e").lightened(rng.randf_range(.04,.31))
+    var cx=x+(i-1.5)*.167
+    var cz=z+(j-1)*.157
+    ball(cx,y+.212,cz,.169,.179,leafy)
+    for k in 5:
+     var phi=k*1.257
+     ball(cx+.047*cos(phi),y+.194,cz+.047*sin(phi),.092,.157,leafy.darkened(.12+.02*k))
+  return
+ var tint=Color("513859") if palette==7 else Color(GOODS[palette%6])
  for u in 7:
   for v in 5:
    var scale_m=rng.randf_range(.083,.099)
@@ -285,8 +349,9 @@ func crate(x,y,z,palette,filled):
    if u>0 and v>0 and rng.randf()<.426:
     ball(a-.046,h+.051,q-.042,scale_m,scale_m,tint.darkened(.187*rng.randf()))
 
-func stalls():
+func stalls(loader=null):
  for j in 28:
+  if loader and loader.budget_spent():await loader.stage(82,"Stragany na Burku")
   m.group="Stragany"
   var x=(j%14)*2.85-18.5
   # Widen the gap across both rows for the mapped north-south footway.
@@ -318,19 +383,38 @@ func stalls():
    pipe(Vector3(px,y+h,z+edge*.979),Vector3(px,y+h+.43,z+edge*.979),.011,WOOD,5)
    bx(px,y+h+.414,z+edge*.979,.223,.126,.017,DARK)
    signboard(pos(px,y+h+.417,z+edge*.995),PI+A if z>0. else A,["4,50","6,00","8,50","12 zł","9,00"][j%5],.057)
+  if j in [0,5,14,21]:
+   var side=1. if z>0. else -1.
+   if j==14 or j==5:
+    flowers(x,y+h+.009,z+side*.684,true)
+    basket(x,y+h+.009,z-side*.772,0)
+   else:
+    crate(x,y+h+.009,z+side*.769,6,true,PI*.5)
+    basket(x,y+h+.009,z,3)
+    crate(x,y+h+.009,z-side*.768,7,true,-.093)
+   continue
   for k in [-1,0,1]:
    if j%7==0:
     if k==0:continue
     crate(x,y+h+.009,z+k*.738,3,false)
     continue
-   if (j+k)%6==0:continue
+   if (k==0 and j in [2,8,11,15,20,25]) or (k==1 and j in [3,18,23]):
+    var layers=3 if j in [2,15,25] else 2
+    for level_index in layers:
+     crate(x,y+h+.009+.239*level_index,z+k*.748,3 if level_index%2==0 else 0,false)
+    crate(x,y+h+.009+.239*layers,z+k*.748,[6,4,0,7][j%4],true,.031)
+    tall_stacks+=1
+    continue
+   if (j+k)%6==0:
+    if j%3!=0:basket(x,y+h+.009,z+k*.742,j%6)
+    continue
    if j%4==1 or (j+k)%9==2:
     flowers(x,y+h+.006,z+k*.755)
    else:
     var high=(j+k)%5==0
     var shake=rng.randf_range(-.036,.036)
     if high:crate(x,y+h+.009,z+k*.748,3,false)
-    crate(x+shake,y+h+(.249 if high else .009),z+k*.748,(j+k+6)%6,true)
+    crate(x+shake,y+h+(.249 if high else .009),z+k*.748,(j+k+8)%8,true,.068*sin(2.81*j+k))
 
 
 # The survey traces both eaves across footway 1013386055. Set the kiosk
@@ -348,13 +432,14 @@ static func wall_ring(id,ring):
   output.append([point.x,point.y])
  return output
 
-func pavilions():
+func pavilions(loader=null):
  m.group="Pawilony"
  var footprints={}
  var lots=JSON.parse_string(FileAccess.get_file_as_string("res://v660/blocks.json"))
  for row in lots:
   var id=row[0]
   if id not in ["E3B3","E3B4","E424","DDC3","E2B5"]:continue
+  if loader and loader.budget_spent():await loader.stage(82,"Pawilony na Burku")
   var pts=PackedVector2Array()
   for p in row[1]:pts.append(Vector2(p[0],p[1]))
   footprints[id]=Geometry2D.offset_polygon(pts,.075)[0]
@@ -413,6 +498,8 @@ func pavilions():
    for j in count:
     var sector=face.translated_local(Vector3(len_m*((j+.5)/count-.5),0.,0.))
     kiosk(sector,len_m/count-.1,pitch,inward,across,int(i+j+absi(hash(id))%7))
+    if not across and inward and pitch>2.31 and (j+i)%3==1:
+     fabric(sector,len_m/count-.155,pitch,(j+i)%2==0)
     if not across and id in ["E424","E3B3","E3B4"] and out.dot(b.z)<-.86:
      stripe(sector,minf(2.151,len_m/count-.327),pitch)
 
@@ -420,6 +507,23 @@ func pavilions():
 
 func panel(f:Transform3D,x,y,z,w,h,depth,tint:Color,kind=1):
  m.box(f*Vector3(x,y,z),Vector3(w,h,depth),tint,kind,.0,f.basis)
+
+# Short teal and striped canvas fronts under the fixed metal eaves.
+# https://s.inyourpocket.com/gallery/162987.jpg
+func fabric(f,width,h,striped):
+ awnings+=1
+ var pitch=f.translated_local(Vector3(0.,h-.012,1.083))
+ pitch.basis*=Basis(Vector3.RIGHT,.16)
+ var step=width/9.
+ for i in 9:
+  var tint=Color("317368").darkened(.032*(i%2))
+  if striped:tint=Color("426e99") if i%2 else Color("f0e2c6")
+  var x=(i-4)*step
+  panel(pitch,x,0.,0.,step,.033,.736,tint)
+  panel(f,x,h-.115,1.438,step,.104,.033,tint)
+ for side in S:
+  var x=(width*.5-.061)*side
+  m.tube(f*Vector3(x,h-.238,.378),f*Vector3(x,h-.097,1.425),.014,FE,2,7)
 
 func stripe(f:Transform3D,width:float,h:float):
  var slope=f.translated_local(Vector3(0.,h-.017,.713))
@@ -485,7 +589,7 @@ func kiosk(f:Transform3D,w,h,front,across,n):
     panel(f,s*(.587+span*.5),h*.613-.226,.417,span,.059,.042,FE)
   return
  panel(f,0.,h*.471,.249,w-.207,h*.967,.068,DARK)
- var rolls=4 if warm else ceili((h+.089)/.109)
+ var rolls=2+(n%4) if warm else ceili((h+.089)/.109)
  for j in rolls:
   panel(f,0.,h-.098-j*.109,.342,w-.216,.103,.071,FE.lightened(.029*(j%3)),2)
  if not warm:
@@ -495,6 +599,9 @@ func kiosk(f:Transform3D,w,h,front,across,n):
    panel(f,(w*.5-.124)*side,h*.5,.397,.043,h,.042,ZINC,2)
   return
  var slot=n%6
+ # The former modulo pair made honey and bread impossible.
+ if slot==1 and shop_index%2==1:slot=2
+ elif slot==4 and shop_index%2==0:slot=5
  for j in 9:
   panel(f,0.,1.029+j*.116,.292,w-.226,.108,.017,shade.lightened(.243+.044*((j+n)%3)))
  for side in S:
@@ -544,7 +651,8 @@ func kiosk(f:Transform3D,w,h,front,across,n):
  m.group="Pawilony"
  d.box(f*Vector3(0.,h-.511,.378),Vector3(w*.67,.049,.12),d.lit,yaw)
  if w>1.764:
-  panel(f,0.,h-.233,.417,1.477,.293,.051,shade)
+  var sign_ink=Color(["71464c","3d6047","95552c","334838","7d4938","613e28"][slot])
+  panel(f,0.,h-.233,.417,1.477,.293,.051,sign_ink)
   for side in S:
    panel(f,0.,h-.233+side*.134,.443,1.481,.018,.019,WOOD)
   var board=signboard(f*Vector3(0.,h-.235,.448),yaw,["KWIATY","WARZYWA","MIODY","ZIOŁA","OWOCE","PIECZYWO"][slot],.15)

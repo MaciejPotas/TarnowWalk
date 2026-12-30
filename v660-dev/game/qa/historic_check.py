@@ -1,0 +1,69 @@
+"""Validate captured historical district evidence, independently of visual scores."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+from statistics import median
+import engine660
+import historic_report
+from test_burek import market_probe
+from test_walowa27 import audit
+from historic import VIEWS
+
+def ensure(ok, why):
+    if not ok:
+        raise ValueError(why)
+
+def evidence(folder, before, ids):
+    from PIL import Image, ImageStat
+    isolation=json.loads((folder/"isolation.json").read_bytes())
+    ensure(engine660.focus_test(isolation),"window isolation")
+    log=(folder/"historic.log").read_text("utf-8-sig")
+    errors=[line[:140] for line in log.splitlines() if line.startswith(("ERROR:", "SCRIPT ERROR:", "NO FLOOR", "QA FAIL"))]
+    ensure(not errors,errors[:8])
+    ensure('"E7C8": 20' in log and "TW_BIMA perimeter 84 blocked []" in log,"retired survey or perimeter")
+    images=historic_report.cameras(folder)
+    original=historic_report.cameras(before)
+    rows=[json.loads(line) for line in (folder/'view-0000.jsonl').read_text('utf-8-sig').splitlines() if line]
+    ensure(len(rows)==len(images),"log entries")
+    seen=set()
+    missing=[]
+    unmatched={}
+    matched=[]
+    for row in rows:
+        key=row['id']
+        ensure(engine660.valid_display(row) and row['isolated'],key)
+        with Image.open(folder/(key+'.jpg')) as im:
+            ensure(im.size==(1920,1080),key)
+            stats=ImageStat.Stat(im.convert('L'))
+            ensure(4<stats.mean[0]<249 and stats.stddev[0]>3,'flat frame '+key)
+        code=hashlib.sha256(images[key][0]).hexdigest()
+        ensure(code not in seen,'duplicate frame '+key)
+        seen.add(code)
+        if key in original:
+            delta=[field for field,a,b in zip(historic_report.CAMERA_FIELDS,original[key][1],images[key][1]) if a!=b or b is None]
+            if delta: unmatched[key]=delta
+            else: matched.append(key)
+    for pid in ids:
+        for view in sorted(VIEWS):
+            key='views/'+pid+'-'+view
+            if key not in images:missing.append(key)
+    return dict(frames=len(rows),baseline=len(original),matched=len(matched),mismatches=unmatched,
+                missing=missing,public_views={pid:sorted(k for k in VIEWS if 'views/'+pid+'-'+k in matched) for pid in ids},
+                isolation_samples=isolation['foreground_samples'],seconds=round(isolation['seconds'],2),
+                bima_perimeter=84,market=market_probe(log),walowa=audit(log),
+                median_draw_calls=median(r['draw_calls'] for r in rows),
+                median_triangles=median(r['triangles'] for r in rows))
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('folder',type=Path)
+    parser.add_argument('before',type=Path)
+    parser.add_argument('ids',help='Comma-separated lot IDs')
+    parser.add_argument('--output',type=Path)
+    opt=parser.parse_args()
+    report=evidence(opt.folder,opt.before,opt.ids.split(','))
+    print({k:v for k,v in report.items() if k!='public_views'})
+    if opt.output:opt.output.write_text(json.dumps(report,indent=2)+'\n','utf8')
+    ensure(not report['missing'],'missing view(s)')
+

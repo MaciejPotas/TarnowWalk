@@ -8,7 +8,7 @@ static func lift(t,low,ridge,high,rise):
  if t<ridge:return rise*clampf((t-low)/(ridge-low),0.,1.)
  return rise*clampf((high-t)/(high-ridge),0.,1.)
 
-static func build(d):
+static func build(d,loader=null):
  var rows=JSON.parse_string(FileAccess.get_file_as_string("res://v660/eastern.json"))
  rows.append_array(JSON.parse_string(FileAccess.get_file_as_string("res://v660/annexes.json")))
  var covers=[d.material("94584c",.8),d.material("79534b",.73),d.material("605e5c",.68),d.material("98493d",.86)]
@@ -16,6 +16,7 @@ static func build(d):
  var dark=d.roof_material("743e37")
  var ci=0
  for row in rows:
+  if loader and loader.budget_spent():await loader.stage(65.+2.*ci/rows.size(),"Dachy wschodnich kwartałów")
   var ring=PackedVector2Array()
   var grades=[]
   var longest=0.
@@ -115,7 +116,9 @@ static func build(d):
   roofnode.mesh.surface_set_material(1,d.plaster)
   d.get_node("Lot_"+row[0]).add_child(roofnode)
   ci+=1
+ if loader and loader.budget_spent():await loader.stage(66,"Pierzeje Lwowskiej")
  STREET.new().streets(d)
+ if loader and loader.budget_spent():await loader.stage(66,"Pierzeje Kupieckiej")
  preload("res://v660/kupiecka.gd").new().streets(d)
  print("TW660 eastern plan roofs ",ci)
 

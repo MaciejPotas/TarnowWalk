@@ -95,8 +95,8 @@ func entrance():
   piece(side*.734,4.031,.454,1.711,.083,.46,honey,-side*.47)
   piece(side*.684,3.848,.459,1.541,.061,.251,umber,-side*.47)
   if side==1:
-   d.wall_lamp(base+frame*Vector3(2.161,2.79,.325),frame.x,frame.z,yaw)
-   piece(2.161,2.72,.354,.127,.106,.931,d.metal)
+   portal_lamp()
+   piece(2.161,2.72,.551,.084,.085,1.091,d.metal)
    piece(2.161,2.423,.18,.166,.741,.16,d.metal)
    for j in 5:piece(2.161,2.113+j*.132,.19+j*.153,.07,.195,.184,d.metal)
  for j in range(4):
@@ -116,6 +116,74 @@ func entrance():
  piece(0,2.56,.2,1.89,.089,.092,stone)
  piece(0,3.867,.556,.249,.249,.146,honey,PI*.25)
  hoop(0,3.872,.611,.163,.041,bronze)
+
+ # Leliwa. Shallow gilded relief on the portal medallion.
+ var gilt=d.material("e8bb64",.42,.51)
+ var planks=[d.material("714b31",.82),d.material("67412a",.82)]
+ var recess=d.material("695043",.86)
+ for i in range(-9,10):
+  var y=i*.015
+  piece(0.,3.872+y,.644,2.*sqrt(.145*.145-y*y),.0154,.02,recess)
+ for i in range(-10,11):
+  var x=i*.0114
+  var f=x/.12
+  var y=.094*f*f
+  var height=.043*(1.-f*f)
+  piece(x,3.765+y+height*.5,.663,.0118,height,.024,gilt)
+ for j in 3:piece(0.,3.91,.667,.038,.129,.026,gilt,PI*j/3.)
+ for hand in [-1,1]:
+  for j in 6:
+   var x=hand*(.246+j*.083)
+   var y=3.817+.025*sin(j*1.6)
+   piece(x,y,.556,.046,.128-j*.012,.086,honey,.7*hand)
+   piece(x,y-.038,.566,.049,.107-j*.009,.091,limestone,-.61*hand)
+  for j in 13:
+   var x=hand*(.184+.059*j)
+   piece(x,1.343,.152,.055,2.33,.038,aged if j%3==0 else planks[j%2])
+  for y in [.49,2.45]:
+   piece(hand*.656,y,.194,.596,.059,.06,d.metal)
+   for i in 5:piece(hand*(.395+.128*i),y,.231,.036,.036,.024,bronze,.785)
+  for i in 2:
+   piece(hand*.13,1.5+.217*i,.163,.099,.098,.128,bronze,.785)
+  piece(hand*.13,1.607,.247,.043,.245,.056,bronze)
+  for i in 17:
+   var y=.665+i*.145
+   piece(hand*1.146,y,.445,.087,.094,.049,honey,.785)
+   piece(hand*1.146,y,.473,.033,.036,.018,umber,.785)
+ for j in 17:
+  var x=(j-8)*.127
+  piece(x,3.519,.689,.061,.067,.053,limestone,.785)
+  piece(x,3.519,.72,.027,.028,.023,honey,.785)
+
+func portal_lamp():
+ var p=base+frame*Vector3(2.161,2.745,1.061)
+ # Tapered panes on the wrought iron arm. The light stays local.
+ for i in 14:
+  var w=.117+i*.015
+  piece(2.161,2.794+i*.034,1.061,w,.035,w,d.lit)
+ for i in 4:
+  var axis=frame*Vector3(1,0,1).rotated(Vector3.UP,i*PI*.5)
+  d.box(p+axis*.119+Vector3.UP*.269,Vector3(.028,.505,.027),d.metal,yaw-PI*.25+i*PI*.5,Color.WHITE,0.,-.291)
+ for j in 6:
+  var w=.421-j*.069
+  piece(2.161,3.269+j*.032,1.061,w,.038,w,d.metal)
+ piece(2.161,3.493,1.061,.026,.172,.026,d.metal)
+ piece(2.161,2.759,1.061,.201,.066,.201,d.metal)
+ for i in 3:
+  var r=.121-.026*i
+  for j in 18:
+   var t=j*TAU/18.
+   d.box(p-frame.z*(.683-i*.237+r*cos(t))-Vector3.UP*(.189-i*.031+r*sin(t)),Vector3(.037,r*.371,.023),d.metal,yaw,Color.WHITE,-t)
+ var light=OmniLight3D.new()
+ light.light_color=Color("ffbf7e")
+ light.omni_range=7.6
+ light.light_energy=2.2
+ light.omni_attenuation=1.44
+ light.distance_fade_enabled=true
+ light.distance_fade_begin=28.
+ light.distance_fade_length=22.
+ light.position=p+frame.z*.31-Vector3.UP*.44
+ d.add_child(light)
 
 func church():
  yaw=atan2(1.1,8.88)
@@ -171,6 +239,7 @@ func church():
 func shrine():
  # Stepped sandstone courses, termination cross and draped figure.
  # Keep the glazed aperture until the full sculpted tympanum is modelled.
+ var planks=[d.material("714b31",.82),d.material("67412a",.82)]
  var recess=d.material("594339",.89)
  var relief=d.material("c4b499",.79)
  for side in [-1,1]:

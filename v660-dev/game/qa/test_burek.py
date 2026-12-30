@@ -167,3 +167,77 @@ class HallTests(unittest.TestCase):
         self.assertRaises(ValueError,table_profiles,{},[None]*140)
         self.assertRaises(ValueError,shopfronts,{},[None]*42)
         self.assertRaises(ValueError,drive_surface,{},[],[True,True,True,False,True,.08])
+
+
+def counter_clearance(rows):
+    """The central aisle and both side routes remain passable for shoppers."""
+    verify(len(rows) == 12, "missing market visitor")
+    circles = []
+    actions = set()
+    for x, z, radius, height, activity, joints in rows:
+        verify(.21 <= radius <= .25 and 1.53 <= height <= 1.93, "invalid body")
+        verify(joints == 6, "incomplete gesture rig")
+        verify(abs(x - .32) > .684 + radius + .35, "cross aisle blocked")
+        verify(1.312 + radius + .35 < abs(z) < 5.15 - radius - .35, "aisle blocked")
+        for index in range(14):
+            centre = index * 2.85 - 18.5 + (.273 if index == 7 else 0)
+            dx = max(0, abs(x - centre) - .959 / 2)
+            dz = max(0, abs(abs(z) - 2.833) - 2.578 / 2)
+            verify(math.hypot(dx, dz) > radius + .10, "customer clips through table")
+        for xx, zz, other in circles:
+            verify(math.hypot(x - xx, z - zz) > radius + other + .22, "visitors overlap")
+        circles.append((x, z, radius))
+        actions.add(activity)
+    verify(actions == {"offer", "choose", "talk", "bag"}, "missing activity")
+    return len(circles)
+
+
+def market_probe(log):
+    """Read from a complete --qa-startup run including a Burek preview."""
+    import json
+    customers, = read(log, "Burek customers")
+    moving, = read(log, "Burek animated")
+    count = counter_clearance(customers)
+    verify(moving == count, "gesture update incomplete")
+    verify("TW_MARKET grounding failures 0" in log.splitlines(), "floating customers")
+    verify("TW_MARKET colored 12" in log.splitlines(), "missing vertex colours")
+    counts, = [json.loads(line.removeprefix("TW_MARKET counters "))
+               for line in log.splitlines() if line.startswith("TW_MARKET counters ")]
+    stacks, baskets, awnings, produce = counts
+    verify(stacks >= 6 and baskets >= 4 and awnings >= 2 and produce > 0, "missing market detail")
+    return dict(customers=count, animated=moving, stacks=stacks, baskets=baskets,
+                awnings=awnings, produce=produce)
+
+
+class MarketVisitorTests(unittest.TestCase):
+    def layout(self):
+        import ast
+        from pathlib import Path
+        path = Path(__file__).resolve().parents[1] / "v660" / "burek_people.gd"
+        text = path.read_text(encoding="utf-8").split("const PEOPLE=")[1].split("var poses")[0]
+        rows = ast.literal_eval(text.strip())
+        self.assertEqual(len({(r[3], r[4]) for r in rows}), len(rows))
+        return [[table % 14 * 2.85 - 18.5 + side * .941,
+                 (2.833 if table < 14 else -2.833) + offset,
+                 .235, height, action, 6]
+                for table, side, offset, _, _, height, action in rows]
+
+    def test_burek_shoppers_leave_both_routes_open(self):
+        rows = self.layout()
+        self.assertEqual(counter_clearance(rows), 12)
+        for x, z in [(0, 3), (2, .5), (-18.5, 2.833), tuple(rows[1][:2])]:
+            altered = self.layout()
+            altered[0][:2] = [x, z]
+            with self.assertRaises(ValueError):
+                counter_clearance(altered)
+
+    def test_market_requires_measured_animation(self):
+        import json
+        log = ("TW660 Burek customers " + json.dumps(self.layout()) + "\n"
+               "TW660 Burek animated 12\nTW_MARKET grounding failures 0\n"
+               "TW_MARKET colored 12\nTW_MARKET counters [8,6,3,200]\n")
+        self.assertEqual(market_probe(log)["animated"], 12)
+        for old, new in [("animated 12", "animated 0"), ("failures 0", "failures 1"),
+                         ("colored 12", "colored 0"), ("[8,6,3,200]", "[8,0,3,200]")]:
+            with self.assertRaises(ValueError):
+                market_probe(log.replace(old, new))

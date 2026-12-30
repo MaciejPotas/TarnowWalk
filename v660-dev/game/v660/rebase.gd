@@ -39,6 +39,19 @@ static func trim(d,rows):
        exclude=true
        changed=true
        break
+    # The standalone survey shell includes the gabled end triangles.
+    # Require all three points inside the isolated E7C8 footprint.
+    if not exclude and abs(a.x-32758)<426 and abs(a.y+17761)<414:
+     exclude=true
+     for corner in 3:
+      var local=preload("res://v660/bima.gd")
+      var pt=(node.global_transform*points[indices[k+corner]]-local.ORIGIN).rotated(Vector3.UP,-local.YAW)
+      if absf(pt.x)>3.84 or absf(pt.z)>3.74:
+       exclude=false
+       break
+     if exclude:
+      changed=true
+      removed["E7C8"]=removed.get("E7C8",0)+1
     if not exclude:
      keep.append(indices[k])
      keep.append(indices[k+1])

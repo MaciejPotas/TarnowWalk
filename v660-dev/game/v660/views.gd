@@ -1011,10 +1011,39 @@ func run(q,start:int,count:int):
      var facade=space.intersect_ray(PhysicsRayQueryParameters3D.create(eye,aim-outward*.7,1))
      print("TW660 Zakatna view ",JSON.stringify([key,paving.position.y,str(facade.collider.get_path()) if facade else "",facade.position.distance_to(aim) if facade else null]))
    c.reset_physics_interpolation()
+   if r[0]=="DBAB" and j==1 and "--historic" in OS.get_cmdline_user_args():
+    c.global_position=Vector3(277.6,6.17,-246.85)
+    c.look_at(Vector3(270.8,11.,-235.7))
+    c.fov=67.
+    c.reset_physics_interpolation()
    # Let shadow maps settle after loading the first remote street.
    if i==start and j==0:
     for warmup in 12:await RenderingServer.frame_post_draw
    await qa.shot(key)
+   if j==4 and "--historic" in OS.get_cmdline_user_args():
+    var eye_walk=c.global_position-c.global_basis.x*1.15
+    if r[0]=="D7D1":eye_walk=Vector3(257.,8.55,-98.)
+    var pavement_walk=space.intersect_ray(PhysicsRayQueryParameters3D.create(eye_walk,eye_walk-Vector3.UP*3.2,1))
+    if pavement_walk and pavement_walk.normal.y>.84:
+     var target_walk=c.global_position-c.global_basis.z*maxf(3.,dist)
+     if r[0]=="D7D1":target_walk=Vector3(243.,12.5,-85.)
+     c.global_position=pavement_walk.position+Vector3.UP*1.59
+     c.look_at(target_walk)
+     c.fov=69.
+     c.reset_physics_interpolation()
+     await qa.shot("views/"+r[0]+"-pedestrian")
+   if j==0 and "--historic" in OS.get_cmdline_user_args():
+    var saved=c.global_transform
+    var prev_fov=c.fov
+    var street_direction=-saved.basis.z
+    street_direction.y=0.
+    if street_direction.length()>.01:
+     c.look_at(c.global_position+street_direction.normalized()*5.+Vector3.UP*.15)
+     c.fov=61.
+     c.reset_physics_interpolation()
+     await qa.shot("views/"+r[0]+"-street")
+     c.global_transform=saved
+     c.fov=prev_fov
   print("VIEWSET ",i," ",r[0])
  if "--crosscheck" in OS.get_cmdline_user_args():
   for view in [
@@ -1115,9 +1144,32 @@ func run(q,start:int,count:int):
    c.reset_physics_interpolation()
    await qa.shot("proof-"+view[0])
  if "--historic" in OS.get_cmdline_user_args():
+  if "--inspect" in OS.get_cmdline_user_args():
+   preload("res://v660/inspect.gd").check_accesses(district.get_parent(),space)
+  var island=district.get_node("Lot_E7C8")
+  var blocked=[]
+  var footing=[]
+  for side in 4:
+   var rot=Basis(Vector3.UP,side*PI/2.)
+   for step in range(-10,11):
+    var at=island.global_transform*(rot*Vector3(step*.345,0.,3.45))
+    var ground=space.intersect_ray(PhysicsRayQueryParameters3D.create(at+Vector3.UP,at-Vector3.UP*2.,1))
+    var reach=space.intersect_ray(PhysicsRayQueryParameters3D.create(at+Vector3.UP*.43,at+Vector3.UP*1.94,1))
+    if ground.is_empty() or not reach.is_empty():blocked.append([side,step])
+    else:footing.append(ground.position.y)
+  print("TW_BIMA perimeter ",footing.size()," blocked ",blocked)
+  if not blocked.is_empty():qa.bad+=1
   for view in [
+   ["D648-store",240.,7.1,-242.4,239.5,8.,-236.1,72.],
+   ["DBAB-walowa",270.1,6.8,-244.7,268.,8.15,-236.3,67.],
+   ["DBAB-rybna",279.,6.5,-237.,272.,9.2,-230.,72.],
    ["D7D1-north",244.,8.94,-117.,240.,15.,-87.,67.],
    ["D7D1-side",271.,7.86,-86.,240.,14.,-80.,58.],
+   ["D7D1-main",245.3,8.05,-65.4,242.42,9.2,-72.88,52.],
+   ["E7C8-roof",315.,12.,-166.,327.57,9.3,-177.61,43.],
+   ["E7C8-vault",329.32,6.83,-175.92,327.5,9.18,-177.57,77.],
+   ["E7C8-path",322.51,6.84,-172.71,327.56,7.98,-177.6,71.],
+   ["burek-aisle",170.,-5.1,121.5,181.,-5.6,116.4,60.],
    ["D7D1-portal",254.,7.9,-68.,251.7,9.3,-76.3,52.],
    ["rynek",283.,21.,-56.,228.,16.,-92.,58.],
    ["E7C8-corner",319.,6.62,-167.,327.57,8.35,-177.61,57.],

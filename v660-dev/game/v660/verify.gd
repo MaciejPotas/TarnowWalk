@@ -17,7 +17,7 @@ func record(id,extras={}):
  var p=c.global_position
  var rot=c.global_rotation
  var vp=get_viewport()
- if id.begins_with("views/"):
+ if id.begins_with("views/") or id.begins_with("historic-"):
   var climate=hub.a.city.settings.values
   r["lighting"]=[climate.time,climate.season,climate.weather,hub.a.quick_dusk,hub.a.dark]
  r.merge({"id":id,"frame":frame,"camera":[p.x,p.y,p.z],"angles":[rot.x,rot.y,rot.z],"fov":c.fov,"size":[vp.size.x,vp.size.y],"isolated":OS.has_environment("TW660_ISOLATED"),"triangles":Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME),"fullscreen":DisplayServer.window_get_mode(),"quality":hub.a.city.settings.values.quality,"profile":hub.ui.config.get_value("display","quality"),"version":ProjectSettings.get_setting("application/config/version"),"adapter":RenderingServer.get_video_adapter_name(),"renderer":RenderingServer.get_current_rendering_method(),"fps":Engine.get_frames_per_second(),"time_us":Time.get_ticks_usec(),"memory":Performance.get_monitor(Performance.MEMORY_STATIC),"video_bytes":Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED),"draw_calls":Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME),"objects":Performance.get_monitor(Performance.OBJECT_COUNT)})

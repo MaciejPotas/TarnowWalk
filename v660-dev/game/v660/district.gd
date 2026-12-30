@@ -190,6 +190,7 @@ func setup(env,loader=null):
  # Finish the public mesh and its collision surface at the same grade.
  # Keep the original survey as the datum for roofs, walls and door sills.
  var surveyed=prepare_landings()
+ preload("res://v660/bima.gd").landing(self,surveyed)
  for z in range(0,H-1,48):
   for x in range(0,W-1,48):
    if loader and loader.budget_spent():await loader.stage(40.+11.*z/H,"Nawierzchnie ulic i chodników")
@@ -239,11 +240,12 @@ func setup(env,loader=null):
   if row[0]=="osm-913610792":continue
   if row[0]=="osm-910126414":
    preload("res://v660/bastion.gd").build(self,square)
+  elif row[0]=="E7C8":preload("res://v660/bima.gd").new().build(self)
   else:block(row)
   count+=1
  if not "--baseline-geometry" in OS.get_cmdline_user_args():await preload("res://v660/infill.gd").build(self,loader)
  if loader:await loader.stage(65,"Dachy wschodnich kwartałów")
- preload("res://v660/eastern.gd").build(self)
+ await preload("res://v660/eastern.gd").build(self,loader)
  await finish_joinery(loader)
  if loader:await loader.stage(74,"Aleje i przejścia")
  preload("res://v660/watok.gd").build(self)
@@ -267,9 +269,10 @@ func setup(env,loader=null):
  preload("res://v660/walowa.gd").new().build(self)
  preload("res://v660/walowa_east.gd").new().build(self)
  if loader:await loader.stage(82,"Targowisko Burek")
- preload("res://v660/burek.gd").build(self)
+ await preload("res://v660/burek.gd").build(self,loader)
  if loader:await loader.stage(83,"Zabytki")
  preload("res://v660/landmarks.gd").new().build(self,world)
+ if loader:await loader.stage(83,"Północna pierzeja Rynku")
  await preload("res://v660/north.gd").build(self,world,loader)
  if loader:await loader.stage(84,"Rynek i okolice")
  load("res://v660/square.gd").new().streets(self)
@@ -286,8 +289,10 @@ func setup(env,loader=null):
  if loader:await loader.stage(86,"Szyldy i bramy")
  load("res://v660/marzenie.gd").new().streets(self)
  load("res://v660/glowackiego.gd").new().streets(self)
+ if loader and loader.budget_spent():await loader.stage(86,"Szyldy i bramy")
  load("res://v660/savings.gd").new().streets(self)
  load("res://v660/shop_letters.gd").new().streets(self)
+ if loader and loader.budget_spent():await loader.stage(86,"Szyldy i bramy")
  load("res://v660/narutowicza.gd").new().streets(self)
  load("res://v660/kazimierza.gd").new().streets(self)
  if loader:await loader.stage(87,"Zaplecza sklepów")
@@ -645,7 +650,7 @@ func block(row):
   if row.size()>8 and row[8].size()==pts.size() and i<row[8].size() and float(row[8][i])>1.85:
    eave=base+float(row[8][i])
    if row[5]==0 and not styles.has(row[0]):levels=clampi(roundi((eave-y)/3.48),1,6)
-  if row[0] in ["D64A","DAC2"]:levels=3
+  if row[0] in ["D64A","DAC2","DBAB","D648"]:levels=3
   if row[0]=="DD15" and i in [2,3,4,5]:levels=2
   var high=maxf(y+2.35,eave)
   var a0=Vector3(u.x,low,u.y)
@@ -663,6 +668,7 @@ func block(row):
    continue
   faces.append_array(PackedVector3Array([a0,b0,c0,a0,c0,d0]))
   if row[0]=="D678" and i in [5,6,7,8,9,10]:continue
+  if preload("res://v660/walowa_27.gd").panel(self,row[0],i,u,v,low,high,front):continue
   box(mid+Vector3.UP*(low+high)*.5+front*.016,Vector3(l,high-low,.11),plaster,yaw,wall_color)
   if row[0]=="DBC1":
    preload("res://v660/office7.gd").panel(self,i,mid,axis,front,l,yaw,base,high)

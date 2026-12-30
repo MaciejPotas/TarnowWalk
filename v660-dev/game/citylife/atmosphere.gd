@@ -182,12 +182,14 @@ func setup(root):
 	plaza.setup(root.get_parent(),square.wet,window_mat)
 	snowfield.bind_square(root.get_parent(),square.paving)
 	await detail.setup(root.get_parent(),self,loader)
+	if loader and loader.budget_spent():await loader.stage(33,"Śnieg i oświetlenie")
 	make_snow()
 	city.settings.values.merge(study.twilight(city.settings.values),true)
 	city.settings.values.quality=2
 	var player_ui=city.get_parent().get_node("Interface")
 	player_ui.config.set_value("display","quality",2)
 	player_ui.apply_settings()
+	if loader and loader.budget_spent():await loader.stage(33,"Warunki zimowe")
 	if DisplayServer.get_name()!="headless":
 		if OS.has_environment("TW660_ISOLATED"):
 			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)

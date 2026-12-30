@@ -14,7 +14,7 @@ var surface:SurfaceTool
 var rng:=RandomNumberGenerator.new()
 var noise:=FastNoiseLite.new()
 
-func setup(world,flags=null):
+func setup(world,flags=null,loader=null):
  if is_instance_valid(details):return
  var env=world.get_node("CityLife").environment
  if not flags:flags=env.snowfield.flags
@@ -33,12 +33,14 @@ func setup(world,flags=null):
  # Use the same live and pre-existing impressions on both sides of the lip.
  base.next_pass=flags
  begin(base)
- windrow()
+ await windrow(loader)
  surface.generate_normals()
  surface.commit(mesh)
+ if loader and loader.budget_spent():await loader.stage(33,"Zaspy i zimowe rabaty")
  trim=plants_material()
  begin(trim)
  for x in [-1.70,3.5]:
+  if loader and loader.budget_spent():await loader.stage(33,"Zaspy i zimowe rabaty")
   surface.set_uv2(Vector2.ZERO)
   planter(x)
  surface.index()
@@ -55,12 +57,12 @@ func setup(world,flags=null):
  # It uses the original snow material, including live player impressions.
  var crust=MeshInstance3D.new()
  crust.name="TW_PressedSnow"
- crust.mesh=footpath(flags)
+ crust.mesh=await footpath(flags,loader)
  crust.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
  details.add_child(crust)
  apron=MeshInstance3D.new()
  apron.name="TW_GraniteSetts"
- apron.mesh=stones(plaza.wet)
+ apron.mesh=await stones(plaza.wet,loader)
  apron.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
  details.add_child(apron)
 
@@ -155,7 +157,7 @@ func light(blue,dark):
 
 # The edge of the snow grid terminates on the flagstones 10 cm short
 # of the limestone border. UV2.x distinguishes this mesh from base paving.
-func footpath(material):
+func footpath(material,loader=null):
  const NX=451
  const NZ=135
  var arrays=[]
@@ -172,6 +174,7 @@ func footpath(material):
  normals.fill(Vector3(-.02473,1.,.01742).normalized())
  var i=0
  for j in NZ:
+  if loader and loader.budget_spent():await loader.stage(33,"Śnieg na chodniku")
   var z=-10.+6.50*j/(NZ-1)
   for k in NX:
    var x=-15.+22.*k/(NX-1)
@@ -226,12 +229,13 @@ func bed_point(x,z):
 # Each course has independently cut granite heads. Their chamfers descend
 # into the imported paving, which is retained in the joints. Height and
 # pitch are small enough that the existing walk collision remains valid.
-func stones(material):
+func stones(material,loader=null):
  begin(material)
  var mesh=ArrayMesh.new()
  var index=0
  var z=.0
  while z<3.19:
+  if loader and loader.budget_spent():await loader.stage(33,"Granitowy bruk")
   var depth=rng.randf_range(.19,.27)
   if z+depth>3.08:depth=3.2-z
   var x=-34.47
@@ -323,8 +327,9 @@ func bank_x(i:int):
  if i<=456:return lerpf(-5.22,-1.58,(i-256)/200.)
  return lerpf(-1.58,7.40,(i-456)/225.)
 
-func windrow():
+func windrow(loader=null):
  for iz in BZ:
+  if loader and loader.budget_spent():await loader.stage(33,"Zaspy i zimowe rabaty")
   var z=lerpf(-3.74,-.93,float(iz)/(BZ-1))
   for ix in BX:
    var x=bank_x(ix)

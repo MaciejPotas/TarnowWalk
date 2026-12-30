@@ -48,7 +48,7 @@ def prepare():
  target.mkdir(parents=True,exist_ok=False)
  guard.touch(exist_ok=False)
  snap=target/'snapshot/game'
- shutil.copytree(game,snap,ignore=shutil.ignore_patterns('.git','__pycache__','*.tmp','terrain.next'))
+ shutil.copytree(game,snap,ignore=shutil.ignore_patterns('.git','.pytest_cache','__pycache__','*.tmp','terrain.next'))
  if args.candidate:
   staged=isolated_game()
   for sub in ('k63','citylife','v660'):
@@ -160,7 +160,7 @@ def snapshot():
  # Runtime files always come from the verified export snapshot. Include current
  # tooling and QA receipts without mixing runtime revisions in the rebuild kit.
  paths=[p for p in game.rglob('*') if p.is_file() and p.relative_to(game).parts[0] not in production
-        and not {'.git','__pycache__','.venv'}.intersection(p.parts)
+        and not {'.git','.pytest_cache','__pycache__','.venv'}.intersection(p.parts)
         and p.suffix.lower() not in ('.tmp','.pyc','.next')]
  paths.extend(snap/p for p in data['source'])
  base=workspace/'base'

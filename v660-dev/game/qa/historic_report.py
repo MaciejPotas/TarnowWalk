@@ -9,6 +9,8 @@ CAMERA_FIELDS = ('camera','angles','fov','lighting','size','renderer','profile',
 EXTRA = {'historic-walowa':['D648','DBAB','D64B','D64A'], 'historic-east':['DABA','DABB'],
          'historic-burek':['E424','E3B3','E3B4','E2B5'], 'historic-rynek':['D7D1']}
 
+EXTRA['historic-burek-aisle'] = EXTRA['historic-burek']
+
 def cameras(root):
     if not root: return {}
     index = {}

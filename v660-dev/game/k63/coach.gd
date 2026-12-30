@@ -62,7 +62,7 @@ func finish(layer:float):
  mat.set_shader_parameter("layer",layer)
  return mat
 
-func setup(world,square_view=null):
+func setup(world,square_view=null,loader=null):
  if is_instance_valid(detail):return
  tram=world.get_node("City/Cafe Tramwaj")
  imported=tram.mesh
@@ -92,6 +92,7 @@ func setup(world,square_view=null):
  # rolled surface separate from the cast frame and the timber blocks.
  surfaces.append([0,null,finish(11)])
  for side in SIDES:
+  if loader and loader.budget_spent():await loader.stage(33,"Tramwaj na placu Sobieskiego")
   frame=Transform3D(Basis(Vector3.UP,0. if side>0. else PI),Vector3(0,0,1.04*side))
   flank()
   frame=Transform3D(Basis(Vector3.UP,side*PI*.5),Vector3(4.65*side,0,0))
@@ -101,9 +102,12 @@ func setup(world,square_view=null):
    frame=Transform3D(Basis(Vector3.UP.cross(out),Vector3.UP,out),Vector3(4.355*side,0,.7925*across))
    cab(Vector2(.495,.59).length(),false)
  frame=Transform3D.IDENTITY
+ if loader and loader.budget_spent():await loader.stage(33,"Podwozie tramwaju")
  running_gear()
  entrance()
+ if loader and loader.budget_spent():await loader.stage(33,"Otoczenie tramwaju")
  arrange_square(world)
+ if loader and loader.budget_spent():await loader.stage(33,"Wnętrze kawiarni")
  lantern()
  ceiling()
  blind()
@@ -113,6 +117,7 @@ func setup(world,square_view=null):
  rebuilt=ArrayMesh.new()
  var to_model=tram.global_transform.affine_inverse()*FRAME.orthonormalized()
  for i in imported.get_surface_count():
+  if loader and loader.budget_spent():await loader.stage(33,"Wnętrze kawiarni")
   var a:Array
   if i in [0,1,6]:
    a=imported.surface_get_arrays(i)

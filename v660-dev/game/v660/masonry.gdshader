@@ -1,6 +1,7 @@
 shader_type spatial;
 render_mode cull_disabled;
 uniform bool curved=false;
+uniform bool bima_pier=false;
 uniform bool weathered_front=false;
 varying vec3 wp;
 varying vec3 wn;
@@ -19,6 +20,14 @@ void fragment(){
   vec2 rel=wp.xz-vec2(207.932,-213.65);
   // Keep the angular seam on the rear, with 104 bricks per course.
   uv.x=atan(-rel.x,-rel.y)*(104.*.246/6.283185307);
+ }
+ if(bima_pier){
+  vec2 rel=wp.xz-vec2(327.576,-177.61);
+  mat2 inverse_frame=mat2(vec2(.997151,.075428),vec2(-.075428,.997151));
+  rel=inverse_frame*rel;
+  rel-=sign(rel)*1.09;
+  uv.x=atan(rel.y,rel.x)*(7.*.285/6.283185307);
+  uv.y=wp.y-5.335;
  }
  vec4 patina=texture(powder,uv/3.91);
  vec4 pores=texture(powder,uv/.79);
@@ -44,6 +53,12 @@ void fragment(){
   clay=mix(clay,vec3(.429,.359,.287),.6*bloom);
   clay=mix(clay,vec3(.368,.22,.174),smoothstep(.032,.114,max(px.x,px.y)));
   ALBEDO=mix(vec3(.182,.148,.115),clay,body)*(.58+.48*pores.a+.37*patina.a);
+ }
+ if(bima_pier){
+  float fired=random2(cell+vec2(29.,27.));
+  vec3 clay=mix(vec3(.22,.067,.042),vec3(.54,.232,.13),fired);
+  vec3 lime=vec3(.48,.393,.285);
+  ALBEDO=mix(lime,clay,body)*(.67+.46*pores.a+.29*patina.a);
  }
  if(curved){
   float weather=smoothstep(.31,.67,texture(powder,uv/2.1).b);

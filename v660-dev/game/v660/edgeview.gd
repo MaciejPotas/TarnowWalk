@@ -3,7 +3,7 @@ extends "res://v660/north.gd"
 # Fronts follow original survey elevations rather than a single minimum
 # eave for a complex building. Fenestration between measured returns is an
 # estimate, in particular on E157 where the foundation is exposed by grade.
-func unfold(district):
+func unfold(district,loader=null):
  d=district
  rng.seed=245875
  m.group="E157_Pilsudskiego"
@@ -12,13 +12,18 @@ func unfold(district):
  house()
  m.group="0755_Bernardynska"
  nave()
+ if loader and loader.budget_spent():await loader.stage(90,"Zabudowa przy Piłsudskiego")
  utility()
+ if loader:await loader.stage(90,"Skwer Szczepanika")
  load("res://v660/szczepanik.gd").new().install_campus(d)
- roof_details()
+ if loader:await loader.stage(90,"Dachy i gzymsy")
+ await roof_details(loader)
+ if loader and loader.budget_spent():await loader.stage(90,"Ukształtowanie obrzeży")
  skirt(true)
  skirt(false)
  cover_void()
- skyline()
+ await skyline(loader)
+ if loader and loader.budget_spent():await loader.stage(90,"Panorama miasta")
  var meshes=m.bake()
  for group in meshes:
   var item=MeshInstance3D.new()
@@ -242,9 +247,10 @@ func chapel(count,high,low):
 
 # Distant massing, beyond the terrain barriers. Centres and widths estimated
 # from the district plan, F68. Elevations and individual openings illustrative.
-func skyline():
+func skyline(loader=null):
  m.group="Beyond_Pilsudskiego"
  for row in [[-96.,-509.,21.,17.,3],[-62.,-499.,33.,29.,3],[-30.,-508.,27.,21.,3],[29.,-484.,15.,12.,2],[43.,-538.,13.,13.,3],[76.,-554.,24.,16.,3],[116.,-513.,25.,19.,3],[142.,-509.,21.,13.,4],[156.,-493.,18.,11.,3],[184.,-482.,28.,14.,3],[193.,-507.,28.,13.,2],[217.,-519.,14.,25.,3]]:
+  if loader and loader.budget_spent():await loader.stage(90,"Dalsza zabudowa miasta")
   skyline_house(row,.057)
  # The second set of GH10 orthophoto controls overlaps the northern
  # border at u=211..965 and v=425. These silhouettes are outside the
@@ -260,6 +266,7 @@ func skyline():
              [476.,-523.,31.,15.,4],[378.,-556.,42.,19.,4],
              [379.,-585.,32.,18.,4],[491.,-489.,15.,16.,3],
              [514.,-472.,16.,14.,3],[536.,-493.,18.,16.,3]]:
+  if loader and loader.budget_spent():await loader.stage(90,"Dalsza zabudowa miasta")
   skyline_house(row,-.082)
  # Further west, the treeline ends at the rear courtyards. Retain the
  # two through-street sightlines up to the edge of the survey.
@@ -269,12 +276,14 @@ func skyline():
              [288.,-584.,26.,15.,3],[319.,-584.,38.,13.,4],
              [399.,-607.,65.,15.,3],[413.,-581.,37.,19.,2],
              [392.,-520.,26.,21.,4],[420.,-510.,16.,21.,4]]:
+  if loader and loader.budget_spent():await loader.stage(90,"Dalsza zabudowa miasta")
   skyline_house(row,.044)
  m.group="Beyond_Lwowska"
  for row in [[711.,-177.8,11.,12.,3],[716.,-207.5,17.,14.,3],[733.,-214.,13.,13.,4],
              [755.,-218.,24.,16.,3],[793.,-233.,24.,19.,3],[814.,-211.,24.,14.,3],
              [837.,-222.,19.,16.,4],[848.,-201.,17.,16.,3],[852.,-238.,14.,12.,4],
              [743.,-72.,23.,17.,4],[721.,-122.,21.,12.,3],[736.,-144.,21.,17.,3],[731.,-165.,12.,12.,2],[779.,-168.,31.,15.,3],[733.,-239.,29.,15.,4],[765.,-247.,14.,12.,4],[774.,-277.,28.,13.,4],[732.,-292.,15.,11.,3],[743.,-316.,25.,13.,4]]:
+  if loader and loader.budget_spent():await loader.stage(90,"Dalsza zabudowa miasta")
   skyline_house(row,-1.785)
  extension_trim()
 
@@ -531,11 +540,12 @@ static func party(id,i):
               "twLE01":[2,3],"twLE02":[0,2],"twLE03":[0,3],"twLE04":[1,3],
               "twLE05":[0,3],"twLE09":[2],"twLE10":[0],"twLE11":[2],"twLE12":[0]}.get(id,[])
 
-func roof_details():
+func roof_details(loader=null):
  var rows=JSON.parse_string(FileAccess.get_file_as_string("res://v660/eastern.json"))
  for row in rows:
   var id=row[0]
   if id in ["twGH01","twGH02"]:continue
+  if loader and loader.budget_spent():await loader.stage(90,"Dachy i gzymsy")
   if not (id.begins_with("twLE") or id.begins_with("twGH") or id.begins_with("twSZ") and int(id.substr(4))>=56):continue
   m.group="Fascia_"+id
   var ring=PackedVector2Array()

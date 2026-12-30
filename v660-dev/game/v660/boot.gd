@@ -12,6 +12,7 @@ var elapsed=0.
 var previous_frame=0
 var worst_gap=0
 var last_step=""
+var drawn_step=""
 var completed=0
 var interactive=false
 var output=""
@@ -134,7 +135,10 @@ func _process(dt):
  if previous_frame:
   var gap=now-previous_frame
   worst_gap=maxi(worst_gap,gap)
-  if gap>350:print("TW_BOOT stall ",gap," ms ",last_step)
+  # A resumed coroutine can already have announced the next stage.
+  # Report the caption the player actually saw during this interval.
+  if gap>350:print("TW_BOOT stall ",gap," ms ",drawn_step)
+ drawn_step=last_step
  previous_frame=now
  if backdrop:backdrop.position.x=-28.+sin(elapsed*.11)*22.
  snowfall.queue_redraw()

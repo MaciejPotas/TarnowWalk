@@ -28,12 +28,14 @@ static func build(world,d,loader=null):
  garden.set_process(false)
  await garden.populate(world,d.a,loader)
  if loader:await loader.stage(89,"Świerki i nasadzenia")
- garden.frost_spruces(d)
+ await garden.frost_spruces(d,loader)
  await garden.settle(d,loader)
+ if loader and loader.budget_spent():await loader.stage(90,"Latarnie Krakowskiej")
  garden.set_process(true)
  garden.move_lamp(world,d)
  garden.geo=null
  print("WINTER_TREES_MS ",Time.get_ticks_msec()-started)
+ if loader:await loader.stage(90,"Łączenie elementów zabudowy")
 
 func _process(_dt):
  var season=climate.last_season
@@ -483,7 +485,7 @@ func road_crown(sz):
  return geo.bake()
 
 
-func frost_spruces(d):
+func frost_spruces(d,loader=null):
  var along=Vector3(13.83,0.,-1.81).normalized()
  var across=along.cross(Vector3.UP)
  var anchor=Vector3(-694.35,0.,365.04)
@@ -502,6 +504,7 @@ func frost_spruces(d):
   geo.group="Trunk"
   if not high:stem(Vector3.UP*height*.797,Vector3.UP*height,.081,.017,WOOD,8)
   for j in tiers:
+   if loader and loader.budget_spent():await loader.stage(89,"Świerki i nasadzenia")
    var t=j/float(tiers)
    var extent=spread*(1.-pow(t,1.741) if high else pow(1.-t,.71))*rnd(.894,1.065)
    for k in 9:
@@ -754,10 +757,14 @@ func settle(d,loader=null):
  print("TW_GROVES stems=",block.get_child_count()," crowns=",crown_count)
  if loader:await loader.stage(90,"Ogrody i dziedzińce")
  retaining(d,lifeline)
+ if loader and loader.budget_spent():await loader.stage(90,"Drzewa przy podwórzach")
  north_trees(d,templates,lifeline)
  courtyard_trees(d,templates,lifeline)
+ if loader and loader.budget_spent():await loader.stage(90,"Ogrody seminaryjne")
  seminary_grounds(d,templates,lifeline)
- load("res://v660/edgeview.gd").new().unfold(d)
+ if loader:await loader.stage(90,"Okolice Bernardyńskiej")
+ var outskirts=load("res://v660/edgeview.gd").new()
+ await outskirts.unfold(d,loader)
 
 # Planting pattern estimated from the garden view and aerial of WSD.
 # Keep its random stream independent of the trees on the public streets.
