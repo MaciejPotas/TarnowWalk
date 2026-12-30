@@ -477,6 +477,10 @@ static func run(env,path):
  var world=env.city.get_parent()
  var space=env.get_world_3d().direct_space_state
  garage_fittings(world.get_node("OldTownEast"))
+ if "--mos-access" in OS.get_cmdline_user_args():
+  var town=world.get_node("OldTownEast")
+  if not preload("res://v660/moscickiego/six.gd").new().check6(town):push_error("E0D4 integrated profile")
+  if not preload("res://v660/moscickiego/eight.gd").new().check(town):push_error("D760 integrated profile")
  var query=PhysicsRayQueryParameters3D.create(Vector3.ZERO,Vector3.DOWN,1,[env.walker.get_rid()])
  passage_test(world,space,query)
  preload("res://v660/edge_trace.gd").arcades(world,space,query)
@@ -723,6 +727,11 @@ static func run(env,path):
      break
     query.exclude=omit
     if direct:break
+   if key=="E0D4" and i==1:
+    # Front midpoint is inside the measured gate recess, 415 mm
+    # behind the cadastral line. Test the rebuilt jambs and lintel.
+    direct=preload("res://v660/moscickiego/six.gd").gate_profile(space)
+    if direct:ownership["OldTownEast/MOS_Gate_E0D4:profile"]=1
    if key=="E0B4" and i in [4,5,11,12]:
     direct=passage_open and trace.portal_edge(space,query,first,last,i)
     if direct:ownership["OldTownEast/Basztowa:portal:"+str(i)]=1

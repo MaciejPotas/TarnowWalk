@@ -27,6 +27,16 @@ static func belongs(p):
 static func street(p):
  return absf(p.x+221.94)<.003 and absf(p.z-50.93)<.003 or absf(p.x+249.37)<.003 and absf(p.z-40.14)<.003
 
+# The imported gable and rear annex are wound towards the interior.
+# Keep the measured vertices and the original collision targets.
+static func east_normal(a,b,c):
+ for p in [a,b,c]:
+  if p.x< -227.06 or p.x> -218.59:return Vector3.ZERO
+ if minf(a.z,minf(b.z,c.z))>64.8:return Vector3(.28,0.,.96)
+ if maxf(a.x,maxf(b.x,c.x))< -226.26:return Vector3(-.96,0.,.25)
+ if maxf(a.x,maxf(b.x,c.x))< -221.93:return Vector3(.93,0.,.37)
+ return Vector3.ZERO
+
 static func rebase(d):
  var grade=preload("res://v660/promenade.gd").floor_sample(d,Vector3(-253.30,0.,45.83))
  var lift=grade-DATUM
@@ -35,6 +45,9 @@ static func rebase(d):
  var report={}
  var roof=SurfaceTool.new()
  roof.begin(Mesh.PRIMITIVE_TRIANGLES)
+ var east=SurfaceTool.new()
+ east.begin(Mesh.PRIMITIVE_TRIANGLES)
+ var side_count=0
  var corners={}
  for part in PARTS:
   var node=d.get_parent().get_node("Krakowska/"+part)
@@ -43,6 +56,7 @@ static func rebase(d):
   var move=tf.basis.inverse()*Vector3.UP*lift
   var total=0
   var removed=0
+  var sides=0
   for i in node.mesh.get_surface_count():
    var arrays=node.mesh.surface_get_arrays(i)
    var points=arrays[Mesh.ARRAY_VERTEX]
@@ -76,6 +90,20 @@ static func rebase(d):
      drop.append(k)
     elif street(tf*points[indices[k]]) and street(tf*points[indices[k+1]]) and street(tf*points[indices[k+2]]):
      drop.append(k)
+    else:
+     var a=tf*points[indices[k]]
+     var b=tf*points[indices[k+1]]
+     var c=tf*points[indices[k+2]]
+     var outside=east_normal(a,b,c)
+     if outside==Vector3.ZERO:continue
+     var n=(c-a).cross(b-a).normalized()
+     var flip=n.dot(outside)<0.
+     for v in ([a,c,b] if flip else [a,b,c]):
+      east.set_normal(-n if flip else n)
+      east.add_vertex(v)
+     drop.append(k)
+     sides+=1
+     side_count+=1
    if drop:
     drop.reverse()
     for k in drop:
@@ -110,6 +138,13 @@ static func rebase(d):
      cut+=1
     else:
      for j in 3:faces[k+j]+=offset
+     var a=collider.to_global(faces[k])
+     var b=collider.to_global(faces[k+1])
+     var c=collider.to_global(faces[k+2])
+     if (c-a).cross(b-a).dot(east_normal(a,b,c))<0.:
+      var swap=faces[k+1]
+      faces[k+1]=faces[k+2]
+      faces[k+2]=swap
     changed+=1
    if changed>0:
     var copy=collider.shape.duplicate()
@@ -119,10 +154,19 @@ static func rebase(d):
   if part.begins_with("wall") and collisions!=total:
    push_error("D760 mismatch "+part+" "+str(collisions))
    return 0.
-  if cut!={"wall650_599":1,"wall650_600":2}.get(part,0) or removed!=(14 if part=="roof650_3" else cut):
+  if cut!={"wall650_599":1,"wall650_600":2}.get(part,0) or removed!=(14 if part=="roof650_3" else cut+sides):
    push_error("D760 frontage topology "+str([part,cut,removed]))
    return 0.
   report[part]=[total,collisions]
+ if side_count!=10:
+  push_error("Unexpected east wall count "+str(side_count))
+  return 0.
+ var facade=MeshInstance3D.new()
+ facade.name="MOS_D760_Gable"
+ facade.mesh=east.commit()
+ facade.material_override=d.material("b79e86",.91)
+ d.add_child(facade)
+ print("TW_MOS gable ",side_count)
  # Keep all fourteen roof triangles in their measured positions.
  # A separate finish avoids recolouring the other roofs in the tile.
  var sheet=MeshInstance3D.new()

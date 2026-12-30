@@ -55,7 +55,11 @@ STREET_DOORS={
         'DF80':(-363.427,39.763,-10.709,2.367,-.326,-.945),
         'DB29':(-383.040,31.878,-11.396,2.316,.333,.943)},
     'mosrail':{'osm-906074649':(-1827.978,-241.201,-14.706,2.050,.118,-.993)},
+    'bay6':{'E0D4':(-218.102,52.323,-4.920,2.176,.371,-.929)},
     'bay8':{'D760':(-224.557,50.480,-4.277,3.168,.366,-.931)}}
+
+
+STREET_DOORS['bay68']={**STREET_DOORS['bay6'],**STREET_DOORS['bay8']}
 
 
 def street_entries(log,area):
@@ -86,9 +90,29 @@ def check_log(log,area,preview):
     lots,_,ids=scopes()[area]
     if re.search(r'ERROR:|TW_BOOT|TW_START|TW660 sectors loaded|QA FAIL',log):
         raise ValueError('engine error or full game launched')
-    if area=='bay8':
+    if area in ('bay6','bay68'):
+        profile=re.findall(r'^TW_MOS six profile 360 180 21 (.+)$',log,re.M)
+        if (len(profile)!=1 or log.count('TW_MOS roof6 19 20')!=1 or
+                log.count('TW_MOS six projections 12')!=1):
+            raise ValueError('incomplete Mościckiego 6 gate or roof')
+        cuts=re.findall(r'^TW_MOS six collisions (.+)$',log,re.M)
+        if len(cuts)!=1 or json.loads(cuts[0])!={'lime650_499':30,'lime650_599':82,
+                                                'wall650_499':1,'wall650_599':1}:
+            raise ValueError('retired storefront collision did not match the mesh')
+        steps=json.loads(profile[0])
+        heights=(.072,.077,.081,.056,.060,.063,.068,.072,.076)
+        if len(steps)!=9 or not all(abs(v-y)<.005 for v,y in zip(steps,heights)):
+            raise ValueError('unexpected height at number six')
+        tiles=re.findall(r'^TW_MOS six replacement (.+)$',log,re.M)
+        if len(tiles)!=1 or json.loads(tiles[0])!={
+                'foliage650_3':1044,'lime650_499':30,'lime650_599':82,'metal650_599':588,
+                'oak650_499':456,'oak650_599':707,'render650_499':680,'render650_599':2002,
+                'rooms650_499':8,'rooms650_599':14,'wall650_499':1,'wall650_599':1}:
+            raise ValueError('unexpected shop frontage triangles')
+    if area in ('bay8','bay68'):
         evidence=re.findall(r'^TW_MOS eight 580 290 9 ([0-9.]+)$',log,re.M)
-        if len(evidence)!=1 or abs(float(evidence[0])-6.151)>.005:
+        if (len(evidence)!=1 or abs(float(evidence[0])-6.151)>.005 or
+                log.count('TW_MOS gable 10')!=1 or log.count('TW_MOS rear8 24')!=1):
             raise ValueError('incomplete Mościckiego 8 wall or access test')
         if log.count('TW_MOS eight entries 3')!=1 or log.count('TW_MOS eight approach ')!=3:
             raise ValueError('incomplete stair trial')
@@ -99,7 +123,7 @@ def check_log(log,area,preview):
                 parts!={'roof650_3':[14,0],'wall650_599':[20,20],
                         'wall650_600':[4,4],'wall650_699':[11,11]}):
             raise ValueError('unexpected original mesh at number eight')
-    if area in ('bay25','bay8'):
+    if area in ('bay25','bay8','bay6','bay68'):
         hits=re.findall(r'^TW_MOS bay supports 644 (\[.*\]) (-?[0-9.]+) ([0-9.]+)$',log,re.M)
         if len(hits)!=1 or log.count('TW_MOS bay 81 ')!=1 or log.count('TW_MOS bay edges 224 362')!=1:
             raise ValueError('incomplete Sowinskiego parking survey')

@@ -96,6 +96,7 @@ def entries():
     west=(DOC/'references/zachod1.md').read_text('utf-8-sig').split('\n### ')
     start=(DOC/'references/start2.md').read_text('utf-8-sig').split('\n### ')
     fronts=(DOC/'references/fronty3.md').read_text('utf-8-sig').split('\n### ')
+    further=(DOC/'references/fronty4.md').read_text('utf-8-sig').split('\n### ')
     profiles=(DOC/'references/wschod3.md').read_text('utf-8-sig').split('\n### ')
     for r in rows:
         key=r['id']
@@ -104,7 +105,7 @@ def entries():
             sections.extend(p for p in profiles[1:] if p.startswith('Kominy '))
         if sections:
             r['notes']=r.get('notes','')+'\n\n'+'\n\n'.join([profiles[0].strip(),*sections])
-        if key=='D760':r['reference']='start2.md'
+        if key in ('D760','E0D4'):r['reference']='start2.md'
         if key=='BAY25':
             r.update(reference='jezdnie.md',confidence='ortofoto / geometria Krakowskiej',
                      notes=(DOC/'references/jezdnie.md').read_text('utf-8-sig').split('### Pas postojowy')[-1])
@@ -120,6 +121,11 @@ def entries():
         for part in fronts[1:]:
             if part.startswith(key+' · '):
                 r['notes']=r.get('notes','')+'\n\n'+fronts[0].strip()+'\n\n'+part.strip()
+        for part in further[1:]:
+            if key in part.split('\n')[0].replace(',', ' ').split():
+                r['notes']=r.get('notes','')+'\n\n'+further[0].strip()+'\n\n'+part.strip()
+                if key in ('D967','DF44','DEB9','DEB8'):
+                    r.update(reference='fronty4.md',confidence='zdjęcie częściowe / ALS')
         for part in east:
             if key in part.split('\n')[0].split(' · ')[0].split(' i '):
                 r['notes']=r.get('notes','')+'\n\n'+part.strip()
@@ -163,6 +169,8 @@ def entries():
             r['renders']+=' mos-group2 mos-group4 mos-group5'
         if key=='N9249063048' and 'mos-cross3' in r['renders']:r['renders']+=' mos-back1'
         if key=='E0CF' and 'mos-12d' not in r['renders']:r['renders']+=' mos-12d'
+        if key in ('D760','E0D4'):
+            r['renders']+=' mos-68a mos-68b mos-68c mos-68e'
         if key=='E0CF':
             r['renders']+=' mos-entryb0 mos-group6 mos-group7 mos-112step mos-112step2'
         if key=='DF80':

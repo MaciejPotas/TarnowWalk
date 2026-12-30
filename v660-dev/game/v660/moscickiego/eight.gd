@@ -359,6 +359,20 @@ func check(scene):
    if not h or previous!=-INF and not (h.position.y-previous>.131 and h.position.y-previous<.19):return false
    previous=h.position.y
    steps+=1
+ var rear_hits=0
+ var rear_points=[Vector3(-218.61,-2.61,64.82),Vector3(-221.67,-2.61,65.72),Vector3(-226.27,-2.61,67.04)]
+ for i in 2:
+  var a=rear_points[i]
+  var b=rear_points[i+1]
+  var out=Vector3.UP.cross(a.direction_to(b))
+  for j in 12:
+   var p=a.lerp(b,(j+.5)/12.)
+   var h=space.intersect_ray(PhysicsRayQueryParameters3D.create(p+out*.424,p-out*.14))
+   if not h or h.position.distance_to(p)>.003 or h.normal.dot(out)<.99:
+    push_error("D760 annex "+str([p,h]))
+    return false
+   rear_hits+=1
+ print("TW_MOS rear8 ",rear_hits)
  var bounds=d.get_node("MOS_D760").get_aabb()
  if absf(bounds.end.y-6.16)>.18:return false
  if d.get_node("MOS_D760_Slopes").mesh.get_faces().size()!=42:return false

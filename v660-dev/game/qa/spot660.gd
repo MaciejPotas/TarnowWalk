@@ -7,6 +7,34 @@ const SHOP47=[["E093-front", 416.326995849609, 4.05619192123413, -160.4400024414
 const RYBNA29=[["DBAB-sign",275.76,6.434,-237.79,270.32,7.36,-233.86,56],["DBAB-cassette",265.94,6.81,-237.453,270.27,7.68,-233.803,39],["DBAB-front", 282.265014648438, 5.96554517745972, -246.309005737305, 273.86762864981296, 9.910366743229865, -237.7367301706835, 59.0], ["DBAB-left", 275.5, 6.17000007629395, -243.600006103516, 268.52514928068814, 11.153848815454662, -233.83519901667017, 78.0], ["DBAB-walowa", 270.100006103516, 6.80000019073486, -244.699996948242, 267.18956848142665, 8.670989629468426, -233.05828947691603, 67.0], ["DBAB-return", 284.21, 6.63, -222.72, 273.48, 11.0, -224.05, 68.0], ["DBAB-oriel", 276.35, 12.88, -240.73, 268.54, 13.4, -233.79, 66.0]]
 const GOLD=[["DAC2-walowa",298.6,6.1,-230.73,300.6,11.46,-244.4,71],["DAC2-gate",297.24,5.92,-235.35,299.98,6.06,-244.48,46],["DAC2-corner",277.18,5.68,-233.9,291.5,11.67,-246.2,58],["DAC2-rail",281.87,5.85,-250.54,291.16,8.24,-250.01,56],["DAC2-dormer",296.91,17.23,-234.67,295.8,19.65,-245.49,48]]
 const MOS_VIEWS=[
+ ["pair-east",-208.344,-4.19,54.705,-222.77,-3.93,49.547,70],
+ ["pair-west",-228.775,-4.857,46.533,-219.775,-4.12,51.313,70],
+ ["pair-road",-216.215,-4.278,38.797,-222.58,-1.62,51.145,64],
+ ["pair-base",-220.916,-4.897,48.087,-221.995,-5.875,50.979,56],
+ ["pair-join",-222.331,-4.219,47.945,-221.908,-.469,51.148,68],
+ ["pair-pipe",-221.265,3.54,65.998,-218.914,2.397,63.125,57],
+ ["pair-low",-222.0,-.418,70.07,-222.523,-1.993,65.452,64],
+ ["pair-yard",-222.776,2.788,73.562,-220.434,2.76,62.459,71],
+ ["pair-peak",-215.542,8.225,48.942,-222.468,2.614,57.556,66],
+ ["pair-air",-225.635,23.591,52.017,-225.725,.21,56.626,72],
+ ["pair-loop",-240.592,-4.682,35.347,-225.83,-2.729,49.226,63],
+ ["six-front",-209.021,-1.85,43.38,-213.395,-1.88,54.34,57],
+ ["six-left",-200.678,-4.13,49.994,-212.28,-2.17,54.785,64],
+ ["six-right",-220.424,-4.48,41.467,-214.138,-2.17,54.043,64],
+ ["six-walk",-205.958,-4.16,55.671,-215.066,-3.69,53.673,72],
+ ["six-door",-217.237,-4.42,48.995,-218.549,-4.49,52.283,58],
+ ["six-bracket",-217.012,-4.52,50.183,-214.573,-3.49,53.245,54],
+ ["six-gate",-211.117,-4.32,50.791,-213.209,-4.25,54.414,62],
+ ["six-detail",-213.881,-4.55,50.431,-218.317,-4.5,52.16,55],
+ ["six-roof",-214.722,26.4,61.766,-215.416,-1.62,63.513,60],
+ ["six-mat",-217.481,-4.529,51.354,-218.446,-5.764,52.147,58],
+ ["six-iron",-212.421,-4.322,52.834,-213.787,-3.971,54.337,74],
+ ["six-fan",-216.39,-3.712,51.26,-214.209,-3.054,53.35,61],
+ ["six-context",-192.972,-4.25,49.57,-208.565,-1.95,56.267,62],
+ ["six-stack",-210.45,8.35,69.14,-217.04,2.32,62.39,66],
+ ["six-upper",-210.01,-0.7,47.153,-213.506,-0.7,54.295,68],
+ ["six-shop",-207.213,-4.21,51.8,-208.203,-4.44,56.412,62],
+ ["six-return",-220.808,-4.49,49.443,-215.594,-4.17,52.891,73],
  ["eight-front",-229.23,-1.47,30.98,-235.66,-1.58,45.55,63],
  ["eight-left",-216.42,-3.69,44.08,-234.94,-2.11,45.29,66],
  ["eight-right",-249.77,-4.67,28.28,-236.89,-1.72,44.57,63],
@@ -210,6 +238,8 @@ const MOS_VIEWS=[
 ]
 const SCOPES={
 
+ "bay68":[["E0D4","D760"],[-222,51],["pair-road","pair-east","pair-west","pair-base","pair-join","pair-yard","pair-peak","pair-air","pair-loop","pair-pipe","pair-low"]],
+ "bay6":[["E0D4"],[-213,54],["six-front","six-left","six-right","six-walk","six-door","six-bracket","six-gate","six-detail","six-roof","six-context","six-upper","six-shop","six-return","six-mat","six-iron","six-fan","six-stack"]],
  "bay8":[["D760"],[-235,46],["eight-front","eight-left","eight-right","eight-walk","eight-door","eight-sign","eight-window","eight-approach","eight-roof","eight-context","eight-bracket","eight-rear","eight-stack","eight-pipes"]],
  "bay25":[["survey25"],[-226,45],["bay-front","bay-left","bay-right","bay-foot","bay-edge","bay-plan","bay-exit","bay-east","bay-corner","bay-west","bay-north"]],
  "mos2a":[["E013"],[-366,9],["2a-front","2a-left","2a-right","2a-walk","2a-detail","2a-street","2a-roof","2a-attic","2a-base","2a-pitch"]],
@@ -298,7 +328,7 @@ func start():
  var targets=SCOPES[group_name][0]
  var ids=SCOPES[group_name][2]
  for id in ids:
-  if group_name in ["bay25","bay8"] or group_name.begins_with("mos"):
+  if group_name in ["bay25","bay8","bay6","bay68"] or group_name.begins_with("mos"):
    for pose in MOS_VIEWS:
     if pose[0]==id:views.append(pose)
    continue
@@ -360,8 +390,10 @@ func start():
  var measure_entries="DC35" in targets or "DC36" in targets
  if measure_entries:scene.measuring=true
  var built=[]
- if group_name in ["bay25","bay8"] and await bay_sources():
+ if group_name in ["bay25","bay8","bay6","bay68"] and await bay_sources():
   if group_name=="bay25":built.append("survey25")
+  elif group_name in ["bay6","bay68"]:
+   if await shops_source(group_name=="bay68"):built.append_array(targets)
   elif await eight_sources():built.append("D760")
  if group_name.begins_with("mos"):
   preload("res://v660/moscickiego/street.gd").furniture(scene,group_name)
@@ -495,6 +527,9 @@ func start():
  scene.flush()
  for key in targets:
   var lot=scene.get_node_or_null("Lot_"+key)
+  if group_name in ["bay6","bay68"]:
+   lot=scene.get_node_or_null("MOS_Entry_"+key)
+   if not scene.has_node("MOS_"+key+"_Slopes"):lot=null
   if built.count(key)!=1 or not lot or not lot.get_child_count():
    push_error("Missing lot "+key)
    get_tree().quit(2)
@@ -1295,13 +1330,16 @@ func start():
    get_tree().quit(2)
    return
   eye.queue_free()
- if group_name in ["mosgroup","mosstar","mosrail","bay8"]:
+ if group_name in ["mosgroup","mosstar","mosrail","bay8","bay6","bay68"]:
   if group_name=="mosgroup" and not rear_support():
    push_error("Missing E0D3 rear sidewalk")
    get_tree().quit(2)
    return
   await get_tree().physics_frame
   await get_tree().physics_frame
+  if group_name in ["bay6","bay68"] and not preload("res://v660/moscickiego/six.gd").new().check6(scene):
+   get_tree().quit(2)
+   return
   for id in scene.entrance_points:
    for item in scene.entrance_points[id]:
     if item.size()!=4 or absf(item[1].dot(item[2]))>.001 or item[3]<1.8:
@@ -1653,6 +1691,109 @@ func eight_part(id,source,pose,lot):
   node.get_child(0).get_child(0).shape.backface_collision=true
  return true
 
+# Retain the Krakowska import for the two adjacent buildings. Slice
+# whole triangles before creating geometry or collision objects.
+func shops_source(with_eight):
+ var root=Node3D.new()
+ root.name="Krakowska"
+ surface.add_child(root)
+ var state=load("res://world/krakowska.glb").get_state()
+ var poses={}
+ var seen={}
+ var filter=preload("res://v660/regrade_d760.gd")
+ for i in state.get_node_count():
+  var pose=Transform3D.IDENTITY
+  var mesh=null
+  for j in state.get_node_property_count(i):
+   var field=state.get_node_property_name(i,j)
+   if field=="transform":pose=state.get_node_property_value(i,j)
+   if field=="mesh":mesh=state.get_node_property_value(i,j)
+  if i>0:pose=poses.get(state.get_node_path(i,true),Transform3D.IDENTITY)*pose
+  poses[state.get_node_path(i)]=pose
+  var id=str(state.get_node_name(i))
+  if not mesh:continue
+  if not (with_eight and id in filter.PARTS) and not id in ["roof650_3","wall650_499","wall650_599","render650_499","render650_599",
+     "rooms650_499","rooms650_599","oak650_499","oak650_599","lime650_599","lime650_499",
+     "metal650_599","metal650_499","brick650_499","m4patina650_3","foliage650_3"]:continue
+  var clone=ArrayMesh.new()
+  var count=0
+  for j in mesh.get_surface_count():
+   var arrays=mesh.surface_get_arrays(j)
+   var verts=arrays[Mesh.ARRAY_VERTEX]
+   var indices=arrays[Mesh.ARRAY_INDEX]
+   if indices==null or indices.is_empty():indices=PackedInt32Array(range(verts.size()))
+   var ok=PackedByteArray()
+   ok.resize(verts.size())
+   for v in verts.size():
+    var p=pose*verts[v]
+    if id in filter.PARTS and filter.belongs(p):
+     if with_eight:ok[v]=1
+     continue
+    if p.x< -222.12 or p.x> -186.36 or p.z>79. or p.z<48.:continue
+    if p.z<50.93+.4*(p.x+221.94)-2.4:continue
+    if p.x< -222.+.226*(p.z-50.93)-.65:continue
+    if p.z>73. and p.x< -205.:continue
+    ok[v]=1
+   var keep=PackedInt32Array()
+   for k in range(0,indices.size(),3):
+    if ok[indices[k]] and ok[indices[k+1]] and ok[indices[k+2]]:
+     for l in 3:keep.append(indices[k+l])
+   if not keep:continue
+   arrays[Mesh.ARRAY_INDEX]=keep
+   clone.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
+   clone.surface_set_material(clone.get_surface_count()-1,mesh.surface_get_material(j))
+   count+=keep.size()/3
+  if not count:continue
+  var node=MeshInstance3D.new()
+  node.name=id
+  node.transform=pose
+  node.mesh=clone
+  root.add_child(node)
+  if id.begins_with("wall") or id.begins_with("lime") or id.begins_with("brick"):
+   node.create_trimesh_collision()
+   node.get_child(0).get_child(0).shape.backface_collision=true
+  seen[id]=count
+ # Match the pigment, photographic materials and room lookup selected
+ # by citylife/atmosphere.gd without loading other districts or actors.
+ preload("res://citylife/pigment.gd").apply(root)
+ var profile=preload("res://citylife/photo/profile.gd").new()
+ var env=Environment.new()
+ var solar=DirectionalLight3D.new()
+ var sky=ProceduralSkyMaterial.new()
+ env.sky=Sky.new()
+ env.sky.sky_material=sky
+ profile.prepare(env,solar,sky)
+ var glass=ShaderMaterial.new()
+ glass.shader=preload("res://citylife/interior.gdshader")
+ glass.set_shader_parameter("rooms",preload("res://citylife/assets/lookup651.png"))
+ glass.set_shader_parameter("palette",preload("res://citylife/assets/palette651.png"))
+ glass.set_shader_parameter("furnishings",preload("res://citylife/assets/furnish650.png"))
+ glass.set_shader_parameter("square_view",preload("res://k63/sobieski_detail.gd").new().texture("square_view.rgba",2048,1024,Image.FORMAT_RGBA8))
+ for child in root.get_children():
+  for i in child.mesh.get_surface_count():
+   var mat=child.get_active_material(i)
+   profile.register(child,i,mat,mat.resource_name.to_lower())
+  if str(child.name).begins_with("rooms"):
+   child.material_override=glass
+   child.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+ profile.refresh_materials()
+ print("TW_MOS finishes ",profile.enabled," ",profile.records.size())
+ solar.free()
+ print("TW_MOS shops ",JSON.stringify(seen))
+ if seen.size()!=(18 if with_eight else 16):return false
+ if with_eight:
+  preload("res://v660/courtyards.gd").build(scene,true)
+  if not scene.has_node("MOS_D760"):return false
+ preload("res://v660/shop_letters.gd").new().streets(scene,true)
+ if not scene.has_node("Moscickiego_6_E0D4"):return false
+ if with_eight:
+  await get_tree().physics_frame
+  await get_tree().physics_frame
+  if not preload("res://v660/moscickiego/eight.gd").new().check(scene):return false
+  if not await check_steps_eight():return false
+ return true
+
+
 func eight_sources():
  var lot=Node3D.new()
  lot.name="Krakowska"
@@ -1985,7 +2126,7 @@ func capture():
  add_child(panel)
  panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
  for v in views:
-  if v[0] in ["E0CF-base","fork-south","bay-front","eight-front"] or v[0] in ["16-front","16-opposite","2a-front"]:
+  if v[0] in ["E0CF-base","fork-south","bay-front","eight-front","six-front","pair-road"] or v[0] in ["16-front","16-opposite","2a-front"]:
    scene.mat.set_shader_parameter("winter",false)
    for roof in scene.roof_materials:roof.set_shader_parameter("winter",false)
   if v[0]=="E092-summer":

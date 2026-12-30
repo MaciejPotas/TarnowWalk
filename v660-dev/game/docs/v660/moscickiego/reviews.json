@@ -578,9 +578,9 @@
   ],
   "D760": [
     "LOCAL_ACCEPTED",
-    "MOS-032",
-    "Niejednakowy spadek chodnika, częściowo domniemana stolarka wejścia, niepotwierdzona funkcja trzech wysokich przeszkleń na zapleczu.",
-    "Porównać w zespole z E0D4. Zweryfikować granicę szczytu, wysokości podestów i zasięg tarasów od podwórza.",
+    "MOS-036",
+    "Dwa poziomy tarasów, drzwi i tylne przeszklenia niepotwierdzone. Spadek chodnika łagodniejszy niż w ALS.",
+    "Sprawdzić od podwórza kolizje ściany łącznika i stopnie.",
     [
       [
         "mos-8b",
@@ -596,6 +596,44 @@
         "mos-8g",
         86,
         "18/18/12/9/8/8/5/4/4. Rytm zaplecza z ALS, dwa przewody z kolanami, kontakty opraw i elementów dachu. Czternaście kadrów i trzy wejścia."
+      ],
+      [
+        "mos-8join2",
+        86,
+        "18/18/12/9/8/8/5/4/4. Utrzymanie oceny po wspólnym teście dachu, zwrotu ścian i przewodów."
+      ]
+    ]
+  ],
+  "E0D4": [
+    "LOCAL_ACCEPTED",
+    "MOS-036",
+    "Wschodnie drzwi i stolarka bez zdjęcia. Układ stolików i symbole na szyldzie uproszczone. Tył częściowo widoczny.",
+    "Sprawdzić ogródek, dojście od nr 4 i pochylenie nawierzchni w kwartale.",
+    [
+      [
+        "mos-6b",
+        null,
+        "Stan wyjściowy po przywróceniu pigmentu. Wcześniejszy mos-6a bez właściwych materiałów pominięty."
+      ],
+      [
+        "mos-6c",
+        77,
+        "18/17/11/7/7/8/4/3/2. Łukowe oprawy i położenie otworów bliższe zdjęciu."
+      ],
+      [
+        "mos-6f",
+        84,
+        "19/18/12/8/8/8/4/4/3. Poprawione szyldy i podparcia. Kontrola trzech wejść."
+      ],
+      [
+        "mos-6g",
+        85,
+        "19/18/12/8/8/8/4/4/4. Zamknięty łuk i cztery kominy według ALS."
+      ],
+      [
+        "mos-6h",
+        86,
+        "19/18/12/9/8/8/4/4/4. Po sprawdzeniu obu kolanek i czterech kominów w grupie z nr 8."
       ]
     ]
   ]
