@@ -225,6 +225,11 @@ def inventory():
             tier = 'A'
         refs = [v['reference'] for v in records if v['reference'].startswith('http')] + photos[pid]
         refs.extend('https://www.openstreetmap.org/node/'+node for node in nodes)
+        if pid=='E094':
+            addr='Brama Pilzneńska 5'
+            addresses=[addr]
+            refs.extend(['https://mzb.tarnow.pl/user_files/files/lokuz/ogloszenie_lu_2025_12_03.pdf',
+                         'https://gabinetytarnow.pl/gabinety/przestrzen-biurowa/31-2/'])
         if pid=='E6DF':
             addr='Zakątna 19'
             addresses=[addr]
@@ -261,8 +266,7 @@ def inventory():
                           details=details, refs=list(dict.fromkeys(refs)), warnings=warnings,
                           legacy=r['issues'], kind='archive' if pid=='D647' else 'model')
     # Supplemental lot outside the frozen 985-record import.
-    outline=[[393.78,-124.89],[411.134,-128.571],[407.961,-143.528],
-             [391.537,-140.044],[391.973,-137.99],[391.043,-137.793]]
+    outline=BP4_OUTLINE
     items['BP4']=dict(id='BP4',address='Brama Pilzneńska 4',addresses=['Brama Pilzneńska 4'],
          area='D',tier='A',poly=outline,pos=[400.87,-134.22],route=list(along((400.87,-134.22),walk)),
          ids=['BP4'],source='Estimated fit to cadastral envelope 126301_1.0228.121_BUD',
@@ -385,6 +389,9 @@ def next_step(item,history):
                 reviews=reviews, score=last['score'] if last and status in ('FAIL','PASS') else None,
                 best=best, baseline=baseline, open=outstanding, strategy=plateau>=3,
                 last_revision=current['revision'] if current else None)
+
+BP4_OUTLINE=[[393.78,-124.89],[411.134,-128.571],[407.961,-143.528],
+             [391.537,-140.044],[391.973,-137.99],[391.043,-137.793]]
 
 def snapshot(state):
     items = inventory()

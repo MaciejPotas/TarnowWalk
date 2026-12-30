@@ -16,7 +16,7 @@
     "preview660.py": "7dc913a4b902f0548a47a45caf816c2beeae54c99ed1b40cf3dcfc62c27363a0",
     "render_queue660.py": "abe7e3cfe7ed2a815018b45385c6af25d50c9e0c5d9d48e57c75adc230135d64",
     "TarnowWalk.exe": "d34d36f3be1a6c49c56525ae86469b92e4f417ddf0b43cf00dd80c385c4b0562",
-    "TarnowWalk.pck": "eae86312a1d658483c32b96d468b8bb54bc4620720fb6b8cdd4dc037350a6eee",
+    "TarnowWalk.pck": "a9a4d71018b0f9063f074989de419908ab468f3bda3b5680b280117f42fda321",
     "licenses/41-fidelity.json": "ac4da4b747a4337efc4c700b98dc5e963a665cc17850f754c4bc29e32db7463d",
     "licenses/50-evidence.json": "cf4a63fc4a6659d8b23d6e113b5d048a340458fba2451c3683d5a3d7b53a8fac",
     "licenses/52-surfaces.json": "791597f225fa0c92226af47c658213cbc5cffed53eeaad063189eb56e157ada8",
@@ -34,8 +34,8 @@
     "licenses/W6-52.json": "2577512c699433ee732fadf62a1116bc1813d5cb0dba3c2d3cced9b62b5130a3",
     "licenses/Walowa.txt": "403e2909bca3e755c6a5e6630063dd06deb0dbb91800e8d78de5481b9c232a92"
   },
-  "files_revision": "W660C140",
-  "revision": "W660C141",
+  "files_revision": "W660C143",
+  "revision": "W660C143",
   "source": {
     "k63/arch.gd": "e2b160e6071025f7a2d4372d7c4a0e180c832862d0951aa299b88aebfd62c059",
     "k63/backdrop.gd": "cb72f5c1cb45cad7cdc16d73e5ff59c6acf88e417a62bbe20fabd255e1a6f1ec",
@@ -119,7 +119,7 @@
     "v660/diag_bench.gd": "431b57ccc3c955482e7e56f228cf447e280bfd4ec5abc586f53ca712850fc4ee",
     "v660/diag_store.gd": "fe43163c24cfa2413084ef5ce98da59fb20f41d7ff3932ae48b9a332542e7097",
     "v660/diag_test.gd": "fd781a4f4930e9dd4ace83f9235a28b1026bcac9718e8c6f3bf7cd8a739ea4cd",
-    "v660/district.gd": "77697b4f76b7dd6ada6af8e41382ad21275e1be44917b0ba4235ca5f4354223e",
+    "v660/district.gd": "15671e758c001b2504d69b7cef8d9237b5fc7e78ae8205f3e6743fd091b2b6e7",
     "v660/door_audit.gd": "c84414270edbfeb816b104e40d7a6e23a3971a44fe40c0984d1d10bdf0fb203c",
     "v660/dress_window.gdshader": "9c073268dee2afb50707c7dfad78283c000222db0338427cc7984a6e492909f3",
     "v660/drive_checks.gd": "905503850fe34591ec2edf8dc61543cf8876ccecf7787e8da90c9b15f58a81b4",
@@ -222,6 +222,7 @@
     "v660/pavilion_pair.gd": "99f7aa590963dae00b84162d31b20c392b146c1518e0aabefb36f972fff2bb9a",
     "v660/paving.gdshader": "6aeb4df84703eb89337961803d222d51ff019da0f11f795bc95a20e356226dd0",
     "v660/pilznenska4.gd": "ca3d4289e5bd9c9ccb03cfc0c3e7f7093271eb23ac805e6cf7216cffc584968c",
+    "v660/pilznenska5.gd": "d1949f7ac6214451ec52167f5971dc0145244509eeda5e60ad41d1b01ce48518",
     "v660/planty_paving.gdshader": "fc1eac8c7c9071413a8011c646e9d8d8af860115c89fef90241ccd97991ebff5",
     "v660/planty_stop.gd": "c3613632dc7e47b5d5c436dbecdf08641465673e47f58f9e6ff2e0910a8c84b7",
     "v660/planty_ticket.gd": "135a114dca2d70ba1c776545313bd6b682ae418395fc9543414637a1ab8733c8",
@@ -284,7 +285,7 @@
     "v660/urszulanki.gd": "431f90f387c4018a6d02c0d5661df3ccd0f5289615f2a333bb828fa2df9c00aa",
     "v660/urszulanska.gd": "6a8a2c4b51dd5d574982ad454e81eb3ba2875dc655d3f32917927362a2bfca51",
     "v660/verify.gd": "7f6351d6100913b93384cac733cfd8b56922a2c588d3db56c524e82163e858f6",
-    "v660/views.gd": "9a8bf3ce604abf51af1d8b2b9ad3a1d1247392dc806228ee994525b74906fe0b",
+    "v660/views.gd": "7e2cd02dbca69cfd0cace4a384f20d6e3fb881ff8c0f9aa18a63d2b398f68317",
     "v660/views.json": "2db65ce414ae36186dab94004240a5ee8ec3e4ea0a9586c25b014b525ed8ae7a",
     "v660/view_offsets.json": "245331b191779aab5e860b03adcad152255f277393f54860cc44b6e43da2ef14",
     "v660/walowa.gd": "f85e9ff175a0ef15e90991e554f6e779828b4a4fe5a6392097c8c94ac9227394",
@@ -309,6 +310,7 @@
     "v660/wsd_roof.gdshader": "eb0acf619b95c4196f4378351d0c5cc291f0f18d10442de921a5d62b716142cc",
     "v660/yards.gd": "adc63354f3398a8975c4fdd7d60da074eae73fa36b3347f912f5726effcb16b2",
     "v660/zakatna.gd": "27d9105a1aab49a5fa627604598d297ae7ca1ca33d664ea5aeeb04a035c7e965",
+    "v660/zakatna19.gd": "10fe785c5d58106d9d748dd3d904b21108493411238c74680395dfaa724c8907",
     "v660/zydowska.gd": "6d8f1c8260f6dcfdfeb8ec7495b2c9550a15702dda847cf752ee783429102231",
     "v660/zydowska12.gd": "6c9225cb72c37650c88567c44433bf98376d86a1dae116f3b187347eb8d6a58b",
     "v660/zydowska16.gd": "70c7843f19cfca5cb5bd9ad16a1e04b823fc00870ccc91dc73cd2d2f8ae0ab9d",
@@ -331,8 +333,7 @@
     "v660/misjonarzy/pews.gd": "9c81d388e6aff16d2104c8581d23856951640f9cc2d3b5c40ece64ea33c39208",
     "v660/misjonarzy/portal.gd": "3d9084c22258706c13e4ae870db26556b02b328755401565386c0099bfd9213d",
     "v660/misjonarzy/relief.gd": "e673aee3ab27633f9992d9c3c5dced85f23667ac19db4d8e54f96fe22fe846e8",
-    "v660/misjonarzy/vincent.jpg": "b4588d5dd5cb4fbf78755bc635af505b8e344a8aba841b0750976184358c74ed",
-    "v660/zakatna19.gd": "10fe785c5d58106d9d748dd3d904b21108493411238c74680395dfaa724c8907"
+    "v660/misjonarzy/vincent.jpg": "b4588d5dd5cb4fbf78755bc635af505b8e344a8aba841b0750976184358c74ed"
   },
-  "status": "Zakatna 19 checked locally. Files describe W660C140 pending joint Windows verification."
+  "status": "Development build verified on Windows with Zakatna 19 and Brama Pilznenska 5, entry and perimeter checks and a paired survey. Historic district review still in progress."
 }
