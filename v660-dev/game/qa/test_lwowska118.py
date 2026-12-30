@@ -109,7 +109,7 @@ class CornerRoof(unittest.TestCase):
 
     def test_camera_sides_and_receipts(self):
         views=(ASSETS/'views.gd').read_text('utf8')
-        for suffix in ('hip','junction','pitch','walowa'):
+        for suffix in ('hip','junction-east','pitch','walowa'):
             key='twL02-'+suffix
             row=json.loads(re.search(r'\["'+key+r'",[^\]]+\]',views)[0])
             self.assertLess(local((row[1],row[3]))[1],0.)

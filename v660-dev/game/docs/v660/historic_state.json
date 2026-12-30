@@ -1,7 +1,7 @@
 {
-  "published": "ec3f8b1e570a4af959f704072ddc9bdd772d91b5",
-  "last_build": "W660C122",
-  "active": "E093",
+  "published": "305feca1950db776de0a2a11c1a0c9b197a8a9ef",
+  "last_build": "W660C124",
+  "active": "BP4",
   "blocked": {
     "D7D1": "Wstrzymano na życzenie użytkownika. Do oceny używać stanu W660C111. Wersja eksperymentalna zachodu nie weszła do gry."
   },
@@ -3771,6 +3771,156 @@
       },
       "blockers": [],
       "evidence": "Atlas W660C122, views/DAC2-* i historic-DAC2-*"
+    },
+    {
+      "ids": [
+        "E093"
+      ],
+      "action": "research",
+      "note": "Potwierdzone jednolity południowy szczyt, maszt przy kalenicy, wysunięte okapy, obraz na prostokątnej części północnej ściany i płot od strony Lwowskiej.",
+      "revision": "W660C124",
+      "refs": [
+        "https://gabinetytarnow.pl/wp-content/uploads/2025/04/Kamienica-z04-1024x768.jpg",
+        "https://www.trasadlabobasa.pl/image/10499.jpg",
+        "https://visittarnow.com/images/zdjecia/Mural_bem.jpg"
+      ]
+    },
+    {
+      "ids": [
+        "E093"
+      ],
+      "action": "baseline",
+      "note": "Pełne kadry C122.",
+      "revision": "W660C124",
+      "evidence": "Atlas W660C124, C122 views/E093-*"
+    },
+    {
+      "ids": [
+        "E093"
+      ],
+      "action": "change",
+      "note": "Wyrównano szczyty i rynny z dachem, usunięto 8 niepotwierdzonych okien pięter od podwórza, odtworzono maszt i stolarkę od Wałowej. Zachowano parter.",
+      "revision": "W660C124",
+      "author": "implementation"
+    },
+    {
+      "ids": [
+        "E093"
+      ],
+      "action": "test",
+      "note": "75 startów, 1431 próbek trasy, 54 pozycje przejść. Kontrola wejść i brył.",
+      "revision": "W660C124",
+      "ok": true,
+      "evidence": "check124.json"
+    },
+    {
+      "ids": [
+        "E093"
+      ],
+      "action": "render",
+      "note": "Pełna scena. Zgodne ustawienia kamer w komplecie wymaganych par.",
+      "revision": "W660C124",
+      "matched": true,
+      "evidence": "check124.json",
+      "views": [
+        "detail",
+        "front",
+        "left",
+        "pedestrian",
+        "right",
+        "street"
+      ]
+    },
+    {
+      "ids": [
+        "E093"
+      ],
+      "action": "review",
+      "note": "18 par z C122. Poprawne szczyty i profil od ulicy. Witryny, stopnie i dolny otwór zachowane. Górne osie, prawe wejście i otwory od dziedzińca szacunkowe. Plac i BP4 oceniane osobno.",
+      "revision": "W660C124",
+      "reviewer": "square-review",
+      "decision": "PASS",
+      "scores": {
+        "shape": 18,
+        "facade": 18,
+        "openings": 12,
+        "roof": 9,
+        "ground": 9,
+        "materials": 8,
+        "details": 4,
+        "surroundings": 3,
+        "technical": 5
+      },
+      "blockers": [],
+      "evidence": "Atlas W660C124, views/E093-* i historic-E093-*"
+    },
+    {
+      "ids": [
+        "BP4"
+      ],
+      "action": "research",
+      "note": "Pięć osi obu frontów. Tarcza i drzwi po stronie południowej. Narożnik z boniami, lukarny i szczyt od Wałowej. Mur i brama od zachodu.",
+      "revision": "W660C124",
+      "refs": [
+        "https://gabinetytarnow.pl/zegar/",
+        "https://gabinetytarnow.pl/wp-content/uploads/2025/04/Kamienica-z17.jpg",
+        "https://gabinetytarnow.pl/wp-content/uploads/2025/04/Kamienica-z04-1024x768.jpg"
+      ]
+    },
+    {
+      "ids": [
+        "BP4"
+      ],
+      "action": "baseline",
+      "note": "Pełne kadry C122.",
+      "revision": "W660C124",
+      "evidence": "Atlas W660C124, C122 historic-BP4-corner, front, plan"
+    },
+    {
+      "ids": [
+        "BP4"
+      ],
+      "action": "change",
+      "note": "Dodano budynek, zegar, bramę, płot i nawierzchnię. Wcięcie przy Żydowskiej 22, drzwi cofnięte o 20,5 cm.",
+      "revision": "W660C124",
+      "author": "implementation"
+    },
+    {
+      "ids": [
+        "BP4"
+      ],
+      "action": "test",
+      "note": "75 startów. Trzy pomiary drzwi, pięć sond przez ogrodzenie i 219 pozycji kapsuły.",
+      "revision": "W660C124",
+      "ok": true,
+      "evidence": "check124.json"
+    },
+    {
+      "ids": [
+        "BP4"
+      ],
+      "action": "finding",
+      "note": "Trzy pełne pary narożnika i siedem nowych ujęć. Rozpoznawalne oba fronty. Bez przeszkód na czterech trasach. Nie potwierdzono zachodniego skosu i położenia otwarcia w płocie.",
+      "revision": "W660C124",
+      "reviewer": "junction-review",
+      "decision": "FAIL",
+      "scores": {
+        "shape": 17,
+        "facade": 18,
+        "openings": 14,
+        "roof": 7,
+        "ground": 9,
+        "materials": 7,
+        "details": 4,
+        "surroundings": 4,
+        "technical": 4
+      },
+      "blockers": [
+        "Zapewnić widoczność budynku i progu. Zebrać pełny zestaw par.",
+        "Potwierdzić linię dachu od zachodu i poprawić jej załamanie.",
+        "Urozmaicić fakturę muru i obróbki, detal skrzynek i iluminację."
+      ],
+      "evidence": "Atlas W660C124, views/BP4-* i historic-BP4-*"
     }
   ]
 }

@@ -40,18 +40,26 @@ def startup_market(folder, survey):
 # These supplementary views are never substituted for paired survey views.
 C121_DETAILS = frozenset(["historic-DAC2-walowa","historic-DAC2-gate","historic-DAC2-corner","historic-DAC2-dormer","historic-DBAB-sign","historic-BP4-corner","historic-BP4-front","historic-BP4-plan"])
 
-def new_baselines(original,images,ids,new_ids,details=False):
+OLD_JUNCTION='historic-twL02-junction'
+NEW_JUNCTION=OLD_JUNCTION+'-east'
+
+def new_baselines(original,images,ids,new_ids,details=False,relocate=False):
     """Only allow complete, explicitly requested baseline sets on new lots."""
     ensure(not set(ids).intersection(new_ids),'baseline-only lot cannot receive a review')
     ensure(len(new_ids)==len(set(new_ids)) and all(key.isalnum() for key in new_ids),'baseline-only ids')
     additions={'views/'+pid+'-'+view for pid in new_ids for view in VIEWS|{'control'}}
+    if relocate:
+        ensure(not details and 'BP4' in new_ids and OLD_JUNCTION in original and OLD_JUNCTION not in images,
+               'junction migration only when introducing BP4')
+        original=set(original)-{OLD_JUNCTION}
+        additions.add(NEW_JUNCTION)
     if details:
         additions.update(C121_DETAILS)
     ensure(not additions.intersection(original),'baseline already exists')
     ensure(set(images)==set(original)|additions,'missing or unexpected camera(s)')
     return sorted(additions)
 
-def evidence(folder, before, ids, use_startup=False, baseline_only=(), details=False):
+def evidence(folder, before, ids, use_startup=False, baseline_only=(), details=False, relocate=False):
     from PIL import Image, ImageStat
     isolation=json.loads((folder/"isolation.json").read_bytes())
     ensure(engine660.focus_test(isolation),"window isolation")
@@ -61,7 +69,8 @@ def evidence(folder, before, ids, use_startup=False, baseline_only=(), details=F
     ensure('"E7C8": 20' in log and "TW_BIMA perimeter 84 blocked []" in log,"retired survey or perimeter")
     images=historic_report.cameras(folder)
     original=historic_report.cameras(before)
-    additions=new_baselines(original,images,ids,baseline_only,details)
+    additions=new_baselines(original,images,ids,baseline_only,details,relocate)
+    retired=[OLD_JUNCTION] if relocate else []
     rows=[json.loads(line) for line in (folder/'view-0000.jsonl').read_text('utf-8-sig').splitlines() if line]
     ensure(len(rows)==len(images),"log entries")
     seen=set()
@@ -86,7 +95,7 @@ def evidence(folder, before, ids, use_startup=False, baseline_only=(), details=F
         for view in sorted(VIEWS):
             key='views/'+pid+'-'+view
             if key not in images:missing.append(key)
-    return dict(frames=len(rows),baseline_only=additions,baseline=len(original),matched=len(matched),mismatches=unmatched,
+    return dict(frames=len(rows),baseline_only=additions,baseline=len(original),retired=retired,matched=len(matched),mismatches=unmatched,
                 missing=missing,public_views={pid:sorted(k for k in VIEWS if 'views/'+pid+'-'+k in matched) for pid in ids},
                 isolation_samples=isolation['foreground_samples'],seconds=round(isolation['seconds'],2),
                 bima_perimeter=84,market=startup_market(folder,log) if use_startup else market_probe(log),walowa=audit(log),
@@ -102,11 +111,12 @@ if __name__=='__main__':
     parser.add_argument('--startup-market',action='store_true',help='Use unpacked/menu.log for gestures when absent from the capture run')
     parser.add_argument('--baseline-only',default='',help='Extra lots for the next comparison only, seven views per ID')
     parser.add_argument('--c121-details',action='store_true',help='First complete supplemental set for DAC2, DBAB, BP4')
+    parser.add_argument('--bp4-junction',action='store_true',help='Retire the view inside BP4 and start the east junction baseline')
     opt=parser.parse_args()
     report=evidence(opt.folder,opt.before,opt.ids.split(','),opt.startup_market,
-                    opt.baseline_only.split(',') if opt.baseline_only else [], opt.c121_details)
+                    opt.baseline_only.split(',') if opt.baseline_only else [], opt.c121_details,opt.bp4_junction)
     print({k:v for k,v in report.items() if k!='public_views'})
     if opt.output:opt.output.write_text(json.dumps(report,indent=2)+'\n','utf8')
     ensure(not report['missing'],'missing view(s)')
     ensure(not report['mismatches'],'camera settings changed')
-    ensure(report['matched']==report['frames']-len(report['baseline_only'])==report['baseline']>0,'unpaired camera(s)')
+    ensure(report['matched']==report['frames']-len(report['baseline_only'])==report['baseline']-len(report['retired'])>0,'unpaired camera(s)')

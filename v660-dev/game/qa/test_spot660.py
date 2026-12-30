@@ -62,6 +62,12 @@ class SpotTest(unittest.TestCase):
                 import rybna29 as r
                 start+='TW_29_BAY '+json.dumps(r.BAY)+'\n'
                 start+='TW_29_APPROACH '+json.dumps([list(p)+[.1,0.] for p in r.PROBES])+'\n'
+            if area in ('bp4','bp4join'):
+                import pilznenska4 as bp
+                start+='TW_BP4_SHELL '+json.dumps([bp.RING,14.32,18.15,29,3.0745,17.546,60,909])+'\n'
+                start+='TW_BP4_ACCESS '+json.dumps([[[x,3.082,0] for x in [.46,.85,1.22]],bp.FENCE,[[2.4]*13,[3.2]*132,[2.32]*28,[2.53]*46]])+'\n'
+                for token in ('0.46','0.58','17.546','14.32','1.22','3.082','2.4, 2.4','3.2, 3.2'):
+                    with self.assertRaises(ValueError):bp.check(start.replace(token,'0',1))
             if area in ('shop47','roof47'):
                 import shop47 as sw
                 start+='TW_47_SHOP '+json.dumps([sw.WIDTH,3.,5.098,6.,sw.OPENINGS])+'\n'

@@ -106,6 +106,12 @@ def check_log(log,area,preview):
         else:
             import rybna29
         rybna29.check(log)
+    if area in ('bp4','bp4join'):
+        if __package__:
+            from . import pilznenska4
+        else:
+            import pilznenska4
+        pilznenska4.check(log)
     if area in ('shop47','roof47'):
         if __package__:
             from . import shop47

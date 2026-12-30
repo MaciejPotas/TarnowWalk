@@ -93,6 +93,8 @@ const SCOPES={
  "moslife":[["DF14","E8A5","DB06","DB05"],[-881,81],["DF14-stop","DF14-drive","DF14-walk","DF14-plan","DF14-shelter","DF14-bench","DF14-back"]],
  "mos03":[["DF10"], [-1013, 58], ["DF10-shelter", "DF10-angle", "DF10-bench", "DF10-drive", "DF10-back", "DF10-plan", "DF10-walk"]],
  "mosjoin":[["DF14", "E8A5", "DB06", "DB05"], [-881, 81], ["DF14-east", "DF14-west", "DF14-plan"]],
+ "bp4join":[["E092","E093","BP4"],[396,-143],["BP4-arch","BP4-plan","BP4-yard","BP4-bend","BP4-corner"]],
+ "bp4":[["BP4"],[399,-134],["BP4-corner","BP4-front","BP4-plan","BP4-clock","BP4-east","BP4-door"]],
  "dac2gate":[["DAC2"],[298,-247],["DAC2-gate","DAC2-corner"]],
  "dac2roof":[["DAC2"],[298,-247],["DAC2-walowa","DAC2-corner","DAC2-dormer"]],
  "dac2front":[["DAC2"],[298,-247],["DAC2-walowa","DAC2-gate","DAC2-corner"]],
@@ -106,11 +108,11 @@ const SCOPES={
  "db74":[["DB74"],[361,-201],["DB74-front","DB74-door","DB74-east","DB74-forteczna","DB74-west-lower","DB74-west-upper"]],
  "dd15":[["DD15"],[378,-209],["DD15-end","DD15-chamfer"]],
  "e093":[["E093"],[392,-170],["E093-square"]],
- "twL02":[["twL02"],[420,-163],["twL02-hip","twL02-pitch","twL02-junction","twL02-walowa"]],
- "corner":[["E093","twL02"],[407,-163],["E093-square","twL02-hip","twL02-pitch","twL02-junction","twL02-walowa","walowa-turn","walowa-exit"]],
+ "twL02":[["twL02"],[420,-163],["twL02-hip","twL02-pitch","twL02-junction-east","twL02-walowa"]],
+ "corner":[["E093","twL02"],[407,-163],["E093-square","twL02-hip","twL02-pitch","twL02-junction-east","twL02-walowa","walowa-turn","walowa-exit"]],
  "walowa":[["DB74","DD15"],[372,-202],["DB74-front","DB74-door","DB74-east","DB74-forteczna","DB74-west-lower","DB74-west-upper","DD15-end","DD15-chamfer"]],
  "square":[["DB74","DD15","E090","E091","E093","twL02"],[383,-183],["E093-square","square-west","square-east","square-wall","square-overview"]],
- "street":[["DB74","DD15","E090","E091","E093","twL02"],[383,-183],["E093-square","square-west","square-east","square-wall","square-overview","DB74-front","DB74-door","DB74-east","DB74-forteczna","DB74-west-lower","DB74-west-upper","DD15-end","DD15-chamfer","twL02-hip","twL02-pitch","twL02-junction","twL02-walowa","walowa-turn","walowa-exit"]]
+ "street":[["DB74","DD15","E090","E091","E093","twL02"],[383,-183],["E093-square","square-west","square-east","square-wall","square-overview","DB74-front","DB74-door","DB74-east","DB74-forteczna","DB74-west-lower","DB74-west-upper","DD15-end","DD15-chamfer","twL02-hip","twL02-pitch","twL02-junction-east","twL02-walowa","walowa-turn","walowa-exit"]]
 }
 var scene
 var surface
@@ -142,6 +144,24 @@ func start():
    for pose in MOS_VIEWS:
     if pose[0]==id:views.append(pose)
    continue
+  if id=="BP4-arch":
+   views.append([id,386.45,4.914,-118.763,391.429,5.476,-124.47,66.])
+   continue
+  if id=="BP4-yard":
+   views.append([id,415.36,4.34,-144.053,400.98,7.667,-153.18,65.])
+   continue
+  if id=="BP4-bend":
+   views.append([id,390.495,5.244,-119.398,383.0,6.853,-129.712,73.])
+   continue
+  if id=="BP4-door":
+   views.append([id,396.965,4.832,-120.674,396.257,4.867,-125.327,59.])
+   continue
+  if id=="BP4-clock":
+   views.append([id,400.5,5.75,-119.738,403.58,8.665,-127.287,65.])
+   continue
+  if id=="BP4-east":
+   views.append([id,416.663,5.18,-144.564,409.8,9.24,-134.603,78.])
+   continue
   if group_name.begins_with("dac2"):
    for pose in GOLD:
     if pose[0]==id:views.append(pose)
@@ -163,7 +183,7 @@ func start():
    continue
   for line in lines:
    if not line.strip_edges().begins_with("[\""+id+"\","):continue
-   var row=JSON.parse_string(line.strip_edges().trim_suffix(","))
+   var row=JSON.parse_string(line.strip_edges().trim_suffix(",").trim_suffix("]:"))
    if row is Array and row.size()==8:views.append(row)
  if views.size()!=ids.size():
   push_error("Missing or repeated local camera")
@@ -194,7 +214,7 @@ func start():
   scene.block(row)
   built.append(row[0])
  if "D6AD" in targets:preload("res://v660/moscickiego/fronts.gd").new().install(scene,"D6AD")
- if group_name=="roof47":
+ if group_name in ["roof47","bp4join"]:
   if not survey_fragment(true) or not scene.has_node("E093_Gutters") or not scene.has_node("E093_South"):
    push_error("Missing preserved E093 roof or gutters")
    get_tree().quit(2)
@@ -208,6 +228,9 @@ func start():
     return
    await preload("res://v660/infill.gd").build_rows(scene,[pair])
    built.append("DAC2")
+ if "BP4" in targets:
+  preload("res://v660/pilznenska4.gd").new().build(scene)
+  built.append("BP4")
  var initial_doors=0
  if "twL02" in targets:
   for row in JSON.parse_string(FileAccess.get_file_as_string("res://v660/eastern.json")):
@@ -277,6 +300,13 @@ func start():
   var valid=await check_lwfront()
   if not valid:
    push_error("Frontage approach or collision mismatch")
+   get_tree().quit(2)
+   return
+ if "BP4" in targets:
+  await get_tree().physics_frame
+  await get_tree().physics_frame
+  if not scene.has_node("BP4_Sundial") or not preload("res://v660/pilznenska4.gd").probes(scene.get_world_3d().direct_space_state):
+   push_error("BP4 threshold or yard inaccessible")
    get_tree().quit(2)
    return
  if group_name in ["shop47","roof47"]:
