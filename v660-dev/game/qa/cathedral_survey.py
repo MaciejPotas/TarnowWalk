@@ -41,7 +41,7 @@ def survey(base):
         if len(rows)!=1:raise ValueError("missing survey")
         return rows[0]
 
-def metrics(rows):
+def metrics(rows, *, stairs=False):
     """Validate approach samples. Missing upper hits do not prove optical visibility."""
     def require(ok,message):
         if not ok: raise ValueError(message)
@@ -62,7 +62,17 @@ def metrics(rows):
             require(abs(hits[2][1])<.025 and hits[2][0]=="Market walls","upper obstruction")
         grid[d,o]=eye
     step=max(abs(eye[1]-grid[d-.5,o][1]) for (d,o),eye in grid.items() if d>1)
-    require(step<.075,"step on route")
+    if stairs:
+        # Match each designed tread, not a blanket increase in grade tolerance.
+        for (d,o),eye in grid.items():
+            if d<=2.5:
+                expected={1.:8.10,1.5:8.10,2.:7.95,2.5:7.80}[d]+1.63
+                require(abs(eye[1]-expected)<.01,"unexpected stair height")
+            elif d==3.:
+                require(.08<grid[2.5,o][1]-eye[1]<.195,"lowest riser")
+            else:require(abs(eye[1]-grid[d-.5,o][1])<.075,"step on route")
+    else:
+        require(step<.075,"step on route")
     return dict(ground=len(grid),vertical_clear=len(grid),lower_rays=len(grid)*2,
                 upper_misses=sum(not row[-1] for row in rows),max_step_m=round(step,5),
                 proposed_eye=grid[9.5,0],target=[147.555,10.689,-129.048])
@@ -74,8 +84,11 @@ if __name__=="__main__":
     parser.add_argument("--replay",type=Path)
     args=parser.parse_args()
     rows=json.loads(args.replay.read_bytes()) if args.replay else survey(GAME.parent/"base")
-    if isinstance(rows,dict):rows=rows["samples"]
-    result=metrics(rows)
+    stairs=not args.replay
+    if isinstance(rows,dict):
+        stairs=rows.get("stairs",False)
+        rows=rows["samples"]
+    result=metrics(rows,stairs=stairs)
     with args.output.open("x",encoding="utf-8") as file:
-        json.dump(dict(metrics=result,samples=rows),file,ensure_ascii=False)
+        json.dump(dict(metrics=result,samples=rows,stairs=stairs),file,ensure_ascii=False)
     print(result)

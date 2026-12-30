@@ -26,7 +26,7 @@ func build(district,world):
  preload("res://v660/column.gd").new().build(d)
  foundations()
  entrance()
- church()
+ church(world)
  nave()
  town()
 func foundations():
@@ -185,94 +185,8 @@ func portal_lamp():
  light.position=p+frame.z*.31-Vector3.UP*.44
  d.add_child(light)
 
-func church():
- yaw=atan2(1.1,8.88)
- frame=Basis(Vector3.UP,yaw)
- base=Vector3(138.92,8.049,-125.05).lerp(Vector3(147.8,8.049,-126.15),.48)
- # Masonry return and sandstone approach from the sloping cathedral square.
- for side in [-1,1]:
-  piece(3.146*side,3.737,.084,2.127,7.683,.338,brick)
-  piece(side*2.821,3.404,.309,1.122,6.943,.413,brick)
-  for j in 4:
-   piece(side*(2.61+.366*j),.372,.382,.362,.973,.443,stone)
-  for j in 7:
-   var y=7.65-.638*j
-   var x=side*(.4+j*.612)
-   piece(x,y-.354,.042,.624,1.524,.608,brick)
-   piece(x,y+.447,.082,.727,.092,.74,stone)
-   piece(x,y+.634,.125,.17,.354,.217,brick)
-   piece(x,y+.844,.112,.13,.099,.149,stone)
-  piece(side*2.27,5.896,1.143,.106,2.231,.151,stone)
-  lamp(3.386*side,1.115,1.813,.912,7.4)
-
- for side in [-1,1]:
-  piece(2.29*side,-.38,.745,.87,.94,1.22,stone)
- for i in 6:
-  var tread=.106-.15*i
-  var ledge=1.21+i*.337
-  piece(0.,tread-.59,ledge,4.03+i*.098,1.18,.366,stone)
-  piece(0.,tread-.031,ledge+.17,4.04+i*.098,.077,.081,d.trim)
-  d.barrier(base+frame*Vector3(0.,tread-.59,ledge),Vector3(4.03+i*.098,1.18,.366)).rotation.y=yaw
- for side in [-1,1]:
-  for j in 4:
-   piece(2.284*side,7.36+j*.36,.6,.54-j*.12,.13,.59-j*.11,stone)
-  for j in 12:
-   piece(2.28*side,.61+j*.54,1.,.51,.069,.14,stone if j in [0,6,11] else brick)
-  piece(side*2.28,.38,.76,.82,.81,1.17,stone)
-  for j in 4:
-   piece(side*(1.625+.14*j),3.12,.623+j*.13,.229,.24,.315,stone)
-   piece(side*(1.625+.14*j),.59,.623+j*.13,.24,.147,.31,stone)
-  for y in [.68,1.57,2.52]:
-   piece(.998*side,y,.483,.76,.058,.074,d.metal)
-   hoop(.73*side,y,.51,.125,.032,d.metal)
-  hoop(.163*side,1.46,.557,.093,.027,bronze)
-  hoop(.55*side,4.14,.615,.435,.075,stone)
-  for k in 3:
-   var a=k*TAU/3.+PI*.5
-   hoop(.55*side+cos(a)*.186,4.14+sin(a)*.186,.622,.177,.04,stone)
- hoop(0,5.02,.669,.45,.067,stone)
- for i in 6:
-  var t=i*PI/3.
-  hoop(.261*cos(t),5.02+.261*sin(t),.67,.132,.047,stone)
- shrine()
-
-func shrine():
- # Stepped sandstone courses, termination cross and draped figure.
- # Keep the glazed aperture until the full sculpted tympanum is modelled.
- var planks=[d.material("714b31",.82),d.material("67412a",.82)]
- var recess=d.material("594339",.89)
- var relief=d.material("c4b499",.79)
- for side in [-1,1]:
-  for j in 3:
-   var x=side*(2.37-.576*j)
-   var y=4.05+.894*j
-   piece(x,y,1.125,.123,.971,.225,relief)
-   piece(x-.274*side,y+.474,1.131,.69,.129,.229,relief)
-   for i in 4:
-    piece(x-side*(.092+.127*i),y+.355,1.114,.07,.131,.15,stone)
-  piece(side*.68,7.004,.963,.246,2.246,.733,brick)
-  piece(side*.68,8.173,1.,.352,.158,.863,relief)
-  piece(side*.68,8.556,1.,.17,.652,.228,relief)
-  for j in 4:piece(side*.68,8.875+.127*j,1.,.258-j*.046,.119,.265-j*.045,relief)
-  piece(side*.939,6.514,1.109,.147,1.245,.264,relief)
-  piece(side*1.52,6.273,1.013,.248,1.273,.354,brick)
-  for j in 5:piece(side*1.52,6.932+.127*j,1.,.352-j*.054,.136,.37-j*.056,relief)
- piece(0.,6.933,.841,1.242,2.315,.895,brick)
- piece(0.,6.882,1.301,1.069,1.674,.071,recess)
- hoop(0.,7.723,1.336,.553,.081,stone,0.,PI)
- for j in 4:piece(0.,5.807+.09*j,1.373,.73+.158*j,.092,.464+.109*j,relief)
- var plinth=base+frame*Vector3(0.,6.116,1.469)
- var scale=.916
- var transform=Transform3D(frame.scaled(Vector3.ONE*scale),plinth-Vector3.UP*(scale*6.301))
- preload("res://v660/column.gd").new().niche(d,transform)
- piece(0.,8.204,.991,1.125,.657,.579,brick)
- piece(0.,8.583,.983,1.343,.124,.662,relief)
- piece(0.,9.144,.997,.213,1.063,.227,relief)
- piece(0.,9.184,.997,.871,.185,.217,relief)
- for i in 3:
-  var x=[-.408,0.,.408][i]
-  hoop(x,9.718 if i==1 else 9.185,1.,.081,.078,stone)
- lamp(0.,7.23,2.562,1.06,3.985)
+func church(world):
+ preload("res://v660/cathedral_porch.gd").new().build(self,world)
 
 func lamp(x,y,z,energy,radius):
  var l=OmniLight3D.new()
@@ -286,6 +200,37 @@ func lamp(x,y,z,energy,radius):
  l.distance_fade_begin=71.
  l.distance_fade_length=38.
 
+func aisle_window(x):
+ # The lower lancets are single lights, narrower than those of the choir.
+ # Cover the former triple panes with fired brick, leaving deep stone reveals.
+ var shadow=d.material("493c32",.83)
+ var glass=d.material("788b91",.416,.171)
+ glass.emission_enabled=true
+ glass.emission=Color("2d4047")
+ glass.emission_energy_multiplier=.51
+ var lead=d.material("463e32",.57,.29)
+ piece(x,4.987,.163,5.388,8.799,.331,brick)
+ piece(x,4.706,.356,1.614,4.213,.074,shadow)
+ piece(x,4.703,.409,1.334,4.067,.053,glass)
+ for side in [-1,1]:
+  piece(x+.743*side,4.712,.442,.166,4.227,.296,stone)
+  piece(x+.654*side,4.727,.463,.038,4.044,.086,shadow)
+  for j in 10:
+   var a=(j+.5)*PI/30.
+   piece(x+side*.738*(2.*cos(a)-1.),6.766+1.476*sin(a),.448,.161,.163,.296,stone,side*a)
+ for j in 18:
+  var y=(j+.5)*.064
+  var w=2.*(sqrt(1.34*1.34-y*y)-.67)
+  piece(x,6.724+y,.405,w,.068,.063,glass)
+ for j in 6:piece(x,3.126+.701*j,.483,1.321,.054,.047,lead)
+ piece(x,7.237,.488,.83,.045,.044,lead)
+ for j in range(-2,3):
+  var span=5.086-.281*abs(j)
+  piece(x+j*.222,2.677+span*.5,.471,.034,span,.043,lead)
+ piece(x,2.528,.471,1.998,.128,.456,stone)
+ piece(x,2.619,.501,1.913,.077,.431,d.trim)
+ piece(x,2.419,.398,1.657,.102,.306,stone)
+
 func nave():
  # South wall and upper window band tie to surveyed eaves.
  yaw=.0792
@@ -296,27 +241,22 @@ func nave():
   if ix>0:
    for level in 3:
     var height=2.78
-    var width=.66-.078*level
-    var depth=.92-.228*level
+    var width=.812-.098*level
+    var depth=1.316-.219*level
     piece(x,level*height+height*.5,depth*.5,width,height,depth,brick)
     d.box(base+frame*Vector3(x,(level+1)*height+.061,depth*.5),Vector3(width+.1,.146,depth+.15),stone,yaw,Color.WHITE,.23)
-   piece(x,.69,.52,.752,1.42,1.12,brick)
-   piece(x,1.47,.56,.817,.139,1.176,stone)
-  if ix<4:
-   for side in [-1,1]:
-    var center=x+2.68+side*.532
-    hoop(center,6.936,.174,.391,.046,stone)
-    for k in 3:
-     var t=k*TAU/3.+PI*.5
-     hoop(center+.169*cos(t),6.936+.169*sin(t),.189,.166,.029,stone)
-   hoop(x+2.68,7.716,.153,.31,.05,stone)
-   piece(x+2.68,2.822,.189,3.126,.169,.38,stone)
+   piece(x,.69,.72,.879,1.42,1.56,brick)
+   piece(x,1.47,.754,.931,.139,1.68,stone)
+   piece(x,8.579,.532,.641,.479,.776,brick)
+   d.box(base+frame*Vector3(x,8.922,.623),Vector3(.774,.176,1.089),stone,yaw,Color.WHITE,.582)
+  if ix<4:aisle_window(x+2.68)
  for i in 80:
   piece(.269*i,9.295,.105,.148,.251,.186,brick,PI*.25)
  piece(10.73,9.568,.07,21.64,.148,.382,d.metal)
  piece(10.73,.27,.15,21.56,.68,.39,stone)
  for x in [3.7,14.4,20.78]:
   lamp(x,1.08,1.86,1.41,9.)
+ east_gable()
  base=Vector3(129.6,8.049,-136.7)
  for j in 6:
   var x=2.04+4.092*j
@@ -371,6 +311,28 @@ func nave():
   piece(0.,39.966,4.524,9.321,.314,.622,stone)
   lamp(0.,36.35,7.,2.8,11.)
  crown()
+
+func east_gable():
+ # D719 parcel edge 76 to 75. The end of the aisle rises in steps
+ # towards the nave. The original upper gable remains a separate feature.
+ var p=Vector3(168.255,8.049,-133.428)
+ var q=Vector3(167.645,8.049,-141.718)
+ var angle=atan2(p.z-q.z,q.x-p.x)
+ var orientation=Basis(Vector3.UP,angle)
+ var spacing=p.distance_to(q)/10.
+ for j in 10:
+  var x=(j+.5)*spacing
+  var y=10.578+.483*j
+  d.box(p+orientation*Vector3(x,(7.68+y)*.5,.096),Vector3(spacing+.003,y-7.68,.481),brick,angle)
+  d.box(p+orientation*Vector3(x,y+.045,.083),Vector3(spacing+.094,.106,.61),d.metal,angle)
+  d.box(p+orientation*Vector3(x,y+.132,.083),Vector3(spacing+.09,.071,.603),d.trim,angle)
+  if j%2==0:
+   d.box(p+orientation*Vector3(x,y-.473,.359),Vector3(.153,.441,.112),brick,angle)
+   d.box(p+orientation*Vector3(x,y-.381,.369),Vector3(.365,.135,.098),brick,angle)
+ for item in [[.12,.744],[1.28,.815]]:
+  d.box(p+orientation*Vector3(item[0],4.33,.279),Vector3(item[1],8.966,.791),brick,angle)
+  d.box(p+orientation*Vector3(item[0],8.971,.279),Vector3(item[1]+.137,.159,.966),stone,angle)
+  d.box(p+orientation*Vector3(item[0],.338,.295),Vector3(item[1]+.112,1.289,.863),stone,angle)
 
 func crown():
  # The clock and gables rise above the projecting gallery. The existing

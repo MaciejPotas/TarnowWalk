@@ -94,7 +94,7 @@ func arcades():
     var u=.807*cos(t)
     var y=3.075+.776*sin(t)
     var pos=point(u,y,.904+.184*layer)
-    d.box(ORIGIN+frame*pos,Vector3(.047,.082,.177),stone,YAW+side*PI*.5,Color("a47557") if (i+layer)%4 else Color("b59374"),0.,t)
+    d.box(ORIGIN+frame*pos,Vector3(.047,.082,.177),stone,YAW+side*PI*.5,Color("7c5444") if (i+layer)%4 else Color("856f58"),0.,t)
    var arc_mid=(a+b)*.5
    var voussoir=point(.911*cos(arc_mid),3.075+.881*sin(arc_mid),1.414)
    var finish_color=Color("a86545") if i%4 else Color("c29a78")
@@ -203,14 +203,22 @@ func enclosure():
 
 static func landing(town,saved):
  # Fit the DEM below the salvaged paving. Limit the transition to the square.
- for z in range(-186,-169):
-  for x in range(320,336):
+ for z in range(-189,-167):
+  for x in range(317,339):
    var at=3*((z-town.Z)*town.W+x-town.X)
    var pt=(Vector3(x,0.,z)-ORIGIN).rotated(Vector3.UP,-YAW)
    var reach=maxf(absf(pt.x),absf(pt.z))
-   if reach>7.38 or saved.has(at):continue
+   if reach>8.94 or saved.has(at):continue
    saved[at]=town.data[at]
-   town.data[at]=lerpf(ORIGIN.y-.254,saved[at],smoothstep(5.18,7.38,reach))
+   var target=ORIGIN.y-.323
+   var apron=lerpf(target,saved[at],smoothstep(6.51,8.94,reach))
+   # Retaining edge at the lower path. Let the stones carry the court
+   # instead of raising the snow on the downhill side over the whole wall.
+   if pt.z< -5.05 and absf(pt.x)<6.71:
+    var cut=smoothstep(5.05,6.12,-pt.z)*(1.-smoothstep(8.13,9.12,-pt.z))
+    var verge=1.-smoothstep(5.21,6.71,absf(pt.x))
+    apron=lerpf(apron,minf(apron,ORIGIN.y-1.11),cut*verge)
+   town.data[at]=apron
 
 func plaza():
  var pavers=d.material("b2a89a",.9)
@@ -268,5 +276,6 @@ func build(district):
  arcades()
  canopy()
  enclosure()
+ preload("res://v660/bima_detail.gd").new().build(self)
  print("TW_BIMA E7C8 ",body.get_child_count()," components at ",ORIGIN)
 

@@ -1012,9 +1012,9 @@ func run(q,start:int,count:int):
      print("TW660 Zakatna view ",JSON.stringify([key,paving.position.y,str(facade.collider.get_path()) if facade else "",facade.position.distance_to(aim) if facade else null]))
    c.reset_physics_interpolation()
    if r[0]=="DBAB" and j==1 and "--historic" in OS.get_cmdline_user_args():
-    c.global_position=Vector3(277.6,6.17,-246.85)
-    c.look_at(Vector3(270.8,11.,-235.7))
-    c.fov=67.
+    c.global_position=Vector3(275.5,6.17,-243.6)
+    c.look_at(Vector3(270.,10.1,-235.9))
+    c.fov=78.
     c.reset_physics_interpolation()
    # Let shadow maps settle after loading the first remote street.
    if i==start and j==0:
@@ -1160,6 +1160,11 @@ func run(q,start:int,count:int):
   print("TW_BIMA perimeter ",footing.size()," blocked ",blocked)
   if not blocked.is_empty():qa.bad+=1
   for view in [
+   ["D719-porch",156.006,9.537,-129.999,147.555,11.44,-129.048,58.],
+   ["D719-door",151.535,9.46,-129.48,146.69,9.931,-128.95,53.],
+   ["D719-shrine",145.24,9.11,-115.3,143.43,12.72,-125.69,60.],
+   ["D719-aisle",168.4,9.24,-116.1,157.5,13.3,-132.53,54.],
+   ["E7C8-wall",326.5,5.74,-190.6,327.5,7.53,-177.6,54.],
    ["D7D1-attic",265.74,16.71,-90.84,251.73,17.73,-84.94,43.],
    ["D7D1-entry",261.86,8.12,-88.52,251.72,8.32,-84.94,56.],
    ["D648-store",240.,7.1,-242.4,239.5,8.,-236.1,72.],

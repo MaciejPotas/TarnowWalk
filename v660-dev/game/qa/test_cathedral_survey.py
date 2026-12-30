@@ -38,3 +38,13 @@ class Passage(unittest.TestCase):
         self.rows[42][6]=['Tree',2.4]
         self.assertRaises(ValueError,survey.metrics,self.rows)
 
+
+    def test_treads_measured_separately_from_slope(self):
+        for row in self.rows:
+            if row[0]<=2.5:
+                row[2][1]={1.:9.73,1.5:9.73,2.:9.58,2.5:9.43}[row[0]]
+        survey.metrics(self.rows,stairs=True)
+        self.assertRaises(ValueError,survey.metrics,self.rows)
+        self.rows[2][2][1]+=.05
+        with self.assertRaisesRegex(ValueError,"stair height"):
+            survey.metrics(self.rows,stairs=True)

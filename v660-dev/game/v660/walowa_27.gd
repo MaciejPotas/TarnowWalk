@@ -20,6 +20,7 @@ var span:float
 var sill:float
 var eave:float
 var glass
+var display
 var parcel
 var arc_points=[]
 var arc_normals=[]
@@ -42,6 +43,7 @@ static func panel(district,key,index,u,v,low,high,front):
   builder.wall(key=="DBAB",false)
   if key=="DBAB":builder.red(index)
   else:builder.ivory(index)
+ if builder.display:builder.display.finish(builder)
  if district.measuring:
   print("TW660 walowa27 ",JSON.stringify([key,index,u.x,u.y,v.x,v.y,low,high,builder.axes,builder.entries]))
  return true
@@ -152,15 +154,17 @@ func shop(x,w,kind,door):
  var h=top-base
  var mid=base+h*.5
  var frame_color=[Color("344a3c"),OAK,Color("573331"),IRON][kind]
- box(x,mid,.155,w+.19,h+.159,.117,LIME)
- box(x,mid,.227,w,h,.087,frame_color)
- box(x,mid,.282,w-.149,h-.173,.062,Color("352b29"))
+ box(x,mid,.129,w+.19,h+.159,.091,LIME)
  if door:
+  box(x,mid,.227,w,h,.087,frame_color)
+  box(x,mid,.282,w-.149,h-.173,.062,Color("352b29"))
   for s in SIDES:
    var px=x+s*w*.239
    d.box(f*Vector3(px,mid+.206,.334),Vector3(w*.406,h-.599,.047),d.panes[int(kind==2)],yaw)
    box(px,base+.24,.337,w*.411,.276,.063,frame_color)
+   box(px,base+.24,.377,w*.335,.197,.025,BRASS if kind==2 else ASH)
    box(x+s*.092,base+1.065,.421,.036,.313,.081,BRASS)
+   for y in [.935,1.195]:box(x+s*.092,base+y,.389,.036,.039,.096,BRASS)
   box(x,mid,.373,.069,h-.086,.066,frame_color)
   box(x,top-.489,.378,w,.079,.093,frame_color)
   threshold(x,w,h,base)
@@ -169,29 +173,19 @@ func shop(x,w,kind,door):
    glass=ShaderMaterial.new()
    glass.shader=preload("res://v660/shops.gdshader")
    glass.set_shader_parameter("powder",d.a.detail.fields.powder)
-  var colors=[Color("b8a95c"),Color("be6557"),Color("8caab2"),Color("8c9566"),Color("e1c4a4")]
-  if kind==1:
-   # Three garment forms and a brass rail.
-   box(x,top-.47,.36,w-.152,.052,.075,BRASS)
-   for j in 3:
-    var px=x+(j-1)*w*.268
-    box(px,mid+.213,.354,.047,h-.798,.043,BRASS)
-    box(px,mid-.094,.386,w*.212,.94,.068,colors[(j+1)%5])
-    for s in SIDES:box(px+s*w*.103,mid+.151,.399,.108,.532,.057,colors[(j+1)%5],s*.34)
-  else:
-   var count=clampi(roundi(w/.29),4,10)
-   for j in 2:
-    var sy=base+.314+j*.575
-    box(x,sy,.382,w-.103,.066,.136,OAK if kind==2 else SAND)
-    for k in count:
-     var a=(k+.5)/count-.5
-     var hh=.133+.044*((j*7+k*3+kind)%5)
-     box(x+a*(w-.227),sy+.033+hh*.5,.377,(w-.234)*.77/count,hh,.093,colors[(j*3+k+kind)%5])
-  d.box(f*Vector3(x,mid,.48),Vector3(w-.124,h-.134,.016),glass,yaw)
-  for s in SIDES:box(x+s*(w*.5-.041),mid,.373,.083,h,.286,frame_color)
-  box(x,mid,.492,.069,h,.059,frame_color)
-  box(x,top-.45,.513,w,.074,.053,frame_color)
-  box(x,base-.053,.361,w+.16,.121,.38,ASH)
+   display=preload("res://v660/walowa_shops.gd").new()
+  display.window(x,base,w,h,kind)
+  d.box(f*Vector3(x,mid,.52),Vector3(w-.124,h-.064,.013),glass,yaw)
+  for s in SIDES:
+   box(x+s*(w*.5-.041),mid,.354,.089,h,.372,frame_color)
+   box(x+s*(w*.5-.056),mid,.544,.017,h,.019,BRASS if kind in [1,2] else ASH)
+  if kind!=2:box(x,mid,.54,.045,h,.051,frame_color)
+  box(x,top-.37,.535,w,.067,.042,frame_color)
+  box(x,top-.037,.351,w,.074,.401,frame_color)
+  box(x,base-.053,.361,w+.16,.121,.407,ASH)
+  box(x,base+.037,.519,w,.076,.059,frame_color)
+  if kind==2:
+   for j in 5:box(x+(j-2)*w*.17,top-.181,.541,.026,.316,.035,BRASS)
 
 func threshold(x,w,h,base):
  var pt=f*Vector3(x,base+h*.5,0.)
@@ -234,8 +228,12 @@ func red(index):
   gate(1.973,2.387)
   for x in [5.083,8.243]:upper(x,6.912,1.321,2.256,false,false,false)
   box(11.562,11.762,.155,1.457,13.254,.202,SAND)
-  for j in 10:box(11.562,5.473+j*1.225,.266,1.465,.056,.067,LIME)
-  for j in 4:box(11.104+j*.304,7.127,.31,.095,3.456,.09,LIGHT)
+  fluting(11.562,7.198,1.457,3.948)
+  for j in 2:
+   var px=12.719+j*.805
+   box(px,6.531,.166,.436,.282,.066,ASH)
+   box(px,6.531,.201,.397,.247,.033,SAND)
+   for k in 3:box(px,6.482+k*.048,.221,.243-.028*k,.014,.012,IRON)
   pipe(3.616)
   d.wall_lamp(f*Vector3(10.,8.675,0.),f.basis.x,f.basis.z,yaw)
  else:
@@ -243,6 +241,9 @@ func red(index):
   for row in [[2.122,2.407,2,false],[4.379,1.321,2,true],[6.282,1.667,2,false],[8.314,1.333,3,true],[11.051,3.232,3,false]]:
    shop(row[0],row[1],row[2],row[3])
   box(4.034,8.597,.286,6.277,.721,.275,Color("592e31"))
+  for s in SIDES:
+   box(4.034,8.597+s*.291,.434,6.162,.026,.035,BRASS)
+   box(4.034+s*3.072,8.597,.434,.026,.59,.035,BRASS)
   label(4.034,8.592,.443,"G R A N D A",.357,LIME)
   box(10.211,8.594,.283,5.342,.725,.242,Color("384657"))
   label(10.211,8.59,.424,"GRY I KARTY",.315,LIGHT)
@@ -253,8 +254,20 @@ func red(index):
   var x=rhythm[j]
   upper(x,11.587,1.446,2.605,false,true,j==1)
   upper(x,15.711,1.438,2.355,false,true,j==3)
-  if j==3 and index==7:continue
+  if j==3 and index==7:
+   # The two framed openings above the fluted pier are blind.
+   fluting(x,11.587,1.45,2.608)
+   fluting(x,15.711,1.441,2.358)
+   continue
   box(x,10.031,.126,1.594,.238,.136,SAND)
+
+func fluting(x,y,w,h):
+ box(x,y,.271,w,h,.071,SAND)
+ for j in 8:
+  var px=x+w*((j+.5)/8.-.5)
+  box(px,y,.31,.063,h-.055,.024,Color("b19c76"))
+  box(px-.037,y,.326,.022,h-.063,.021,Color("d9c99f"))
+ for s in SIDES:box(x,y+s*(h*.5-.025),.308,w+.021,.055,.091,ASH)
 
 func ivory(index):
  var side=index==1
@@ -264,9 +277,18 @@ func ivory(index):
   upper(x,11.596,1.286,2.318,true,false,(j+index)%4==2)
   upper(x,15.968,1.249,2.161,true,false,(j+index)%5==3)
  if side:
+  # Follow the slope from Wałowa up to the Basteja. Leave the door clear.
+  var stones=ceili(span/.46)
+  var step=span/stones
+  for k in stones:
+   var center=(k+.5)*step
+   if absf(center-rhythm[3])<.75+step*.5:continue
+   var y=grade(center)
+   box(center,y+.186,.162,step-.004,.638,.108,ASH)
+   box(center,y+.489,.183,step-.005,.054,.126,Color("998771"))
   for j in rhythm.size():
    var x=rhythm[j]
-   var h=8.94-grade(x)-.343
+   var h=8.94-grade(x)-.973
    if j==3:
     shop(x,1.347,0,true)
    else:
@@ -311,49 +333,86 @@ func corner(u,v):
  d.add_child(node)
  surface=null
  var x=span*.5
- var y=13.2
- box(x,y,.355,.813,1.077,.177,LIME)
- box(x,y,.455,.702,.821,.078,SAND)
- for j in 22:
-  var angle=j*TAU/22.
-  box(x+.495*cos(angle),y+.629*sin(angle),.464,.161,.119,.162,LIGHT,angle)
- for s in SIDES:
-  for j in 3:
-   box(x+s*(.488+j*.068),y+.244-j*.196,.526,.161,.248,.18,LIME,-s*.55)
-  box(x+s*.199,y-.761,.479,.586,.144,.139,LIGHT,s*.384)
- box(x,y+.814,.466,.317,.286,.245,LIGHT,.785)
- # Original, unlettered bronze street sculpture, simplified features.
+ cartouche(x)
  sculpture(x,grade(x))
 
-func sculpture(x,ground):
- var m=preload("res://v660/models.gd").new()
- var bronze=Color("4c5049")
- var edge=Color("797464")
- var shadow=Color("383f40")
- m.box(Vector3(0,.026,0),Vector3(.686,.085,.474),shadow,2,.028)
- for s in SIDES:
-  var shoe=Vector3(s*.163,.132,.066*s)
-  var knee=Vector3(s*.122,.542,.066*s+.056)
-  m.box(shoe,Vector3(.141,.143,.322),bronze,2,.062)
-  m.tube(shoe,knee,.089,bronze,2,12)
-  m.tube(knee,Vector3(s*.116,.973,-.035),.116,bronze,2,12)
- m.box(Vector3(0,1.129,-.034),Vector3(.505,.765,.361),bronze,2,.142)
- m.box(Vector3(0,.876,-.043),Vector3(.581,.354,.427),bronze,2,.094)
- for s in SIDES:
-  var elbow=Vector3(s*.303,1.136,.045)
-  var hand=Vector3(s*.157,1.262,.273)
-  m.tube(Vector3(s*.207,1.413,-.034),elbow,.103,bronze,2,12)
-  m.tube(elbow,hand,.092,bronze,2,12)
-  m.box(hand,Vector3(.093,.132,.086),edge,2,.038)
-  m.tube(Vector3(s*.14,1.469,.131),Vector3(0,1.168,.167),.033,edge,2)
- m.box(Vector3(.015,1.649,.009),Vector3(.278,.359,.291),bronze,2,.129)
- m.tube(Vector3(0,1.794,.007),Vector3(.026,1.877,.005),.19,shadow,2,16)
- m.box(Vector3(.036,1.78,.139),Vector3(.213,.043,.151),edge,2,.019)
- m.box(Vector3(0,1.242,.306),Vector3(.271,.174,.059),bronze,2,.024)
+func ornament(m,title,pos,angle):
  var node=MeshInstance3D.new()
- node.name="RybnaBronze"
+ node.name=title
  node.mesh=m.bake()["shell"]
- node.transform=f*Transform3D(Basis(Vector3.UP,.18),Vector3(x,ground,.697))
+ node.transform=f*Transform3D(Basis(Vector3.UP,angle),pos)
  node.visibility_range_end=78.
  d.add_child(node)
 
+func cartouche(x):
+ var m=preload("res://v660/models.gd").new()
+ var out=Vector3.BACK
+ var o=Vector3.ZERO
+ m.tube(o,out*.21,.641,LIME,1,36)
+ m.tube(out*.21,out*.236,.499,Color("d9cdb7"),1,36)
+ m.ring(out*.226,out,.526,.061,LIGHT,1,36)
+ m.ring(out*.243,out,.397,.018,LIME,1,32)
+ for j in 18:
+  var dir=Vector3(cos(j*TAU/18.),sin(j*TAU/18.),0.)
+  m.tube(dir*.604+out*.144,dir*.604+out*.26,.059,LIGHT,1,8)
+ for s in SIDES:
+  # Raised scrolls, with the bottom folds turned away from the ribbons.
+  for row in 2:
+   var pivot=Vector3(s*.667,.366-row*.762,.236)
+   var last=pivot+Vector3(s*.193,0.,0.)
+   for j in range(1,20):
+    var a=j*.397
+    var pt=pivot+Vector3(s*cos(a),sin(a)*(1.-2.*row),0.)*(.193-.008*j)
+    m.tube(last,pt,.035,LIGHT,1,8)
+    last=pt
+  for j in 4:
+   var offset=Vector3(s*(.576+.059*j),.137-.114*j,.193)
+   m.box(offset,Vector3(.157,.349,.134),LIME,1,.054,Basis(out,s*.515))
+  m.box(Vector3(s*.45,-.66,.196),Vector3(.495,.147,.156),LIGHT,1,.046,Basis(out,-s*.408))
+  m.box(Vector3(s*.171,-.669,.247),Vector3(.089,.464,.092),LIME,1,.031,Basis(out,s*.076))
+  m.box(Vector3(s*.189,.726,.167),Vector3(.086,.311,.133),LIGHT,1,.03,Basis(out,-s*.297))
+ m.box(Vector3(0,.676,.192),Vector3(.473,.137,.159),LIGHT,1,.039)
+ m.box(Vector3(0,.8,.18),Vector3(.105,.259,.129),LIME,1,.04)
+ for j in 3:
+  var tip=Vector3((j-1)*.231,.894-.043*abs(j-1),.251)
+  m.tube(tip,tip+out*.061,.065,LIGHT,1,10)
+ ornament(m,"RybnaCartouche",Vector3(x,13.674,.251),0.)
+
+func sculpture(x,ground):
+ # Simplified street sculpture. Back of coat meets the curved wall.
+ var m=preload("res://v660/models.gd").new()
+ var bronze=Color("65675c")
+ var edge=Color("93876e")
+ var shadow=Color("404842")
+ for s in SIDES:
+  var shoe=Vector3(s*.102,.079,.065+s*.083)
+  var knee=Vector3(s*.078,.486,.137+s*.091)
+  var hip=Vector3(s*.103,.934,-.041)
+  m.box(shoe+Vector3(0.,-.011,.044),Vector3(.127,.131,.299),bronze,2,.058,Basis(Vector3.UP,s*.147))
+  m.tube(shoe,knee,.082,bronze,2,12)
+  m.tube(knee,hip,.103,bronze,2,12)
+  m.tube(knee-Vector3.UP*.036,knee+Vector3.UP*.058,.093,bronze,2,12)
+  m.tube(shoe+Vector3.UP*.055,shoe+Vector3.UP*.099,.086,shadow,2,12)
+ m.box(Vector3(0,1.202,-.027),Vector3(.442,.602,.331),bronze,2,.127,Basis(Vector3.RIGHT,.105))
+ m.box(Vector3(0,.954,-.057),Vector3(.479,.307,.377),bronze,2,.097,Basis(Vector3.RIGHT,-.112))
+ m.tube(Vector3(0,1.435,0),Vector3(0,1.602,.048),.086,bronze,2,12)
+ for s in SIDES:
+  var elbow=Vector3(s*.263,1.153,.038)
+  var hand=Vector3(-.087,1.308,.338) if s<0. else Vector3(.231,.916,.166)
+  m.tube(Vector3(s*.174,1.407,-.018),elbow,.091,bronze,2,12)
+  m.tube(elbow,hand,.071,bronze,2,12)
+  m.box(hand,Vector3(.11,.104,.115),edge,2,.044)
+  m.tube(Vector3(s*.131,1.469,.105),Vector3(0,1.173,.157),.022,edge,2)
+  m.box(Vector3(s*.114,1.391,.12),Vector3(.071,.154,.038),shadow,2,.013,Basis(Vector3.BACK,-s*.339))
+ # Folded paper hanging from the forearm, with shallow ridges in the bronze.
+ var fold=Basis(Vector3.RIGHT,-.238)*Basis(Vector3.BACK,.099)
+ var paper=Vector3(.024,1.023,.261)
+ m.box(paper,Vector3(.361,.61,.038),shadow,2,.017,fold)
+ for j in 14:
+  var length=.213+.019*((j*3)%5)
+  m.box(paper+fold*Vector3(0,.249-j*.038,.02),Vector3(length,.011,.007),bronze,2,0.,fold)
+ m.box(Vector3(.008,1.637,.044),Vector3(.225,.285,.248),bronze,2,.109)
+ m.box(Vector3(.014,1.622,.168),Vector3(.043,.079,.051),bronze,2,.018)
+ m.box(Vector3(.004,1.758,.044),Vector3(.315,.097,.308),shadow,2,.047,Basis(Vector3.BACK,.078))
+ m.box(Vector3(.005,1.787,.038),Vector3(.259,.093,.26),bronze,2,.045)
+ ornament(m,"RybnaBronze",Vector3(x,ground,.591),.176)
