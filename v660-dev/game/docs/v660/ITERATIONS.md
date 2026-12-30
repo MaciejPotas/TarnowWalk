@@ -1,3 +1,7 @@
+## 2026-12-30 - W660C143
+
+[Zakątna 19 i Brama Pilzneńska 5](checkpoint143.md), PASS 86 i 87. Łącznie 29 PASS, 281 otwartych. [Pomiary](check143.json) i [QA](../../qa/README.md). Następna Brama Pilzneńska 3 (DC94), następnie Wekslarska 6 (DCF4). Zachować 429 kadrów C143.
+
 ## 2026-12-30 - W660C140
 
 [Żydowska 8 i 17](checkpoint140.md), PASS 90 i 86. Łącznie 27 PASS, 283 otwarte. [Pomiary](check140.json) i [QA](../../qa/README.md). Następna Zakątna 19 (E6DF), następnie E094 od Bramy Pilzneńskiej i Szerokiej. Zachować 391 kadrów C140.

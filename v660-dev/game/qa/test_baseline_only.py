@@ -83,6 +83,19 @@ class ExtraBaselines(unittest.TestCase):
             with self.assertRaises(ValueError):new_baselines(old,old|extra,ids,[],**opts)
         with self.assertRaises(ValueError):new_baselines(old,old|extra,ids[:-1],[],skwer=True)
 
+    def test_hotel_keeps_original_pairs(self):
+        from historic_check import C143_DETAILS as extra
+        ids=["E6DF","E094","DC35","DC36","BP4","DCF3"]
+        old={'views/'+pid+'-'+v for pid in ids for v in VIEWS|{'control'}}
+        self.assertEqual(len(extra),38)
+        self.assertEqual(new_baselines(old,old|extra,ids,[],hotel=True),sorted(extra))
+        for key in old|extra:
+            with self.assertRaises(ValueError):
+                new_baselines(old,(old|extra)-{key},ids,[],hotel=True)
+        for opts in [dict(hotel=True,skwer=True),{}]:
+            with self.assertRaises(ValueError):new_baselines(old,old|extra,ids,[],**opts)
+        with self.assertRaises(ValueError):new_baselines(old,old|extra,ids[:-1],[],hotel=True)
+
     def test_heritage_keeps_original_pairs(self):
         from historic_check import C139_DETAILS as extra
         ids=["E08D","DCF7","E7C8","DCF6","DCF3","E08F","DD16"]

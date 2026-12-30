@@ -1,7 +1,7 @@
 {
-  "published": "e3515e420a429e16d2c537648da151dcca500da0",
-  "last_build": "W660C140",
-  "active": "E6DF",
+  "published": "47ae957b8b22843e65044d5ae47cf1ea17b9a2dc",
+  "last_build": "W660C143",
+  "active": "DC94",
   "blocked": {
     "D7D1": "Wstrzymano na życzenie użytkownika. Do oceny używać stanu W660C111. Wersja eksperymentalna zachodu nie weszła do gry."
   },
@@ -5640,6 +5640,172 @@
       },
       "blockers": [],
       "evidence": "Atlas W660C140, views/DCF7-* i historic-DCF7-*"
+    },
+    {
+      "ids": [
+        "E6DF"
+      ],
+      "action": "research",
+      "note": "Zakątna 19. Zdjęcia TCI od zachodu i od strony parkingu. Cztery lukarny, dwa okna z każdej strony drzwi, dwie osie w szczycie i przeszklony łącznik.",
+      "revision": "W660C143",
+      "refs": [
+        "https://www.it.tarnow.pl/object/aparthotel-zakatna/",
+        "https://www.it.tarnow.pl/object/aparthotel-zakatna/noclegi-aparthotel-tarnow-6/",
+        "https://www.it.tarnow.pl/object/aparthotel-zakatna/noclegi-aparthotel-tarnow-7/",
+        "https://www.it.tarnow.pl/object/aparthotel-zakatna/noclegi-aparthotel-tarnow-8/"
+      ]
+    },
+    {
+      "ids": [
+        "E6DF"
+      ],
+      "action": "baseline",
+      "note": "Pełne kadry C140.",
+      "revision": "W660C143",
+      "evidence": "Atlas W660C143, C140 views/E6DF-*"
+    },
+    {
+      "ids": [
+        "E6DF"
+      ],
+      "action": "change",
+      "note": "Odtworzono fasady, stolarkę, osłony szyb, próg, skrzynki, szyldy, roślinność, wejście, łącznik ze schodami i połać. Uzupełniono adres.",
+      "revision": "W660C143",
+      "author": "implementation"
+    },
+    {
+      "ids": [
+        "E6DF"
+      ],
+      "action": "test",
+      "note": "75 startów, 1431 próbek trasy, 54 pozycje przejść. Kontrola wejść i brył.",
+      "revision": "W660C143",
+      "ok": true,
+      "evidence": "check143.json"
+    },
+    {
+      "ids": [
+        "E6DF"
+      ],
+      "action": "render",
+      "note": "Pełna scena. Zgodne ustawienia kamer w komplecie wymaganych par.",
+      "revision": "W660C143",
+      "matched": true,
+      "evidence": "check143.json",
+      "views": [
+        "detail",
+        "front",
+        "left",
+        "pedestrian",
+        "right",
+        "street"
+      ]
+    },
+    {
+      "ids": [
+        "E6DF"
+      ],
+      "action": "review",
+      "note": "Siedem par, dwa dotychczasowe zbliżenia i 18 nowych ujęć. Napis APART i wszystkie litery HOTEL widoczne w upright. Dwie pary okien wokół wejścia, klinowy wzór drzwi, zewnętrzne szyby i szczyt z węższą parą na górze zgodne z TCI. Sprawdzono obejście łącznika i próg. Przybliżone liternictwo, donice, schody, dach i tylna ściana.",
+      "revision": "W660C143",
+      "reviewer": "hotel-review",
+      "decision": "PASS",
+      "scores": {
+        "shape": 18,
+        "facade": 18,
+        "openings": 14,
+        "roof": 8,
+        "ground": 8,
+        "materials": 7,
+        "details": 4,
+        "surroundings": 4,
+        "technical": 5
+      },
+      "blockers": [],
+      "evidence": "Atlas W660C143, views/E6DF-* i historic-E6DF-*"
+    },
+    {
+      "ids": [
+        "E094"
+      ],
+      "action": "research",
+      "note": "Brama Pilzneńska 5. Na fotografii miejskiej kasy po lewej cztery okna piętra i dwa wejścia. Narożnik z gzymsem kostkowym i pasami. MZB potwierdza wejście z chodnika przy Szerokiej.",
+      "revision": "W660C143",
+      "refs": [
+        "https://tarnow.pl/Dla-mieszkancow/Aktualnosci/Miasto/W-punkcie-kasowym-ZDiK-uruchomiono-dziennik-podawczy",
+        "https://gabinetytarnow.pl/wp-content/uploads/2025/04/Widok-z4-1024x768.jpg",
+        "https://i.st-nieruchomosci-online.pl/hsfh67l/lokal-tarnow.jpg",
+        "https://mzb.tarnow.pl/user_files/files/lokuz/ogloszenie_lu_2025_12_03.pdf"
+      ]
+    },
+    {
+      "ids": [
+        "E094"
+      ],
+      "action": "baseline",
+      "note": "Pełne kadry C140.",
+      "revision": "W660C143",
+      "evidence": "Atlas W660C143, C140 views/E094-*"
+    },
+    {
+      "ids": [
+        "E094"
+      ],
+      "action": "change",
+      "note": "Rozdzielono witryny od drzwi, wprowadzono roletę, szyld, płytki, wentylator, rozety, gzyms, ślepy szczyt, antenę i czerwonobrązowy dach. Skorygowano mocowanie anteny, obróbki, podejścia i kontrolę kadrów.",
+      "revision": "W660C143",
+      "author": "implementation"
+    },
+    {
+      "ids": [
+        "E094"
+      ],
+      "action": "test",
+      "note": "75 startów, 1431 próbek trasy, 54 pozycje przejść. Kontrola wejść i brył.",
+      "revision": "W660C143",
+      "ok": true,
+      "evidence": "check143.json"
+    },
+    {
+      "ids": [
+        "E094"
+      ],
+      "action": "render",
+      "note": "Pełna scena. Zgodne ustawienia kamer w komplecie wymaganych par.",
+      "revision": "W660C143",
+      "matched": true,
+      "evidence": "check143.json",
+      "views": [
+        "detail",
+        "front",
+        "left",
+        "pedestrian",
+        "right",
+        "street"
+      ]
+    },
+    {
+      "ids": [
+        "E094"
+      ],
+      "action": "review",
+      "note": "Siedem par i 20 ujęć dodatkowych. Cztery osie, dekoracja gzymsu, kolanko i szyld widoczne od północy. Oba tylne progi bez szczelin. Antena i mocowanie nad dachem Szerokiej 3. Sześć wejść, 18 trafień i 582 próby bez blokady. Uproszczone wnęki i wystawy, zaplecze i część podziałów od Szerokiej przybliżone. Blisko siebie pozostają dwa spusty na styku działek.",
+      "revision": "W660C143",
+      "reviewer": "corner-review",
+      "decision": "PASS",
+      "scores": {
+        "shape": 18,
+        "facade": 17,
+        "openings": 13,
+        "roof": 9,
+        "ground": 9,
+        "materials": 8,
+        "details": 4,
+        "surroundings": 4,
+        "technical": 5
+      },
+      "blockers": [],
+      "evidence": "Atlas W660C143, views/E094-* i historic-E094-*"
     }
   ]
 }
