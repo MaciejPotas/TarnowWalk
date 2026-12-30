@@ -44,3 +44,11 @@ class Preview(TestCase):
         self.assertTrue(engine660.focus_test(report))
         for key,bad in [("failure","monitor"),("exit",1),("no_activate",False),("secondary_verified",False),("foreground_samples",0),("game_focused",True)]:
             self.assertFalse(engine660.focus_test({**report,key:bad}))
+
+    def test_require_proof_after_hidden_launch(self):
+        report=dict(preview=True,foreground_samples=36,secondary_verified=True,no_activate=True,
+                    game_focused=False,changes=3,same_foreground=False,exit=0,visible_samples=3)
+        self.assertFalse(engine660.focus_test(dict(report,hidden_samples=0)))
+        self.assertTrue(engine660.focus_test(dict(report,hidden_samples=12)))
+        self.assertFalse(engine660.focus_test(dict(report,hidden_samples=12,game_focused=True)))
+        self.assertFalse(engine660.focus_test(dict(report,hidden_samples=12,failure={"visible_timeout":22})))

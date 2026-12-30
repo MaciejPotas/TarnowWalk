@@ -29,7 +29,8 @@ def focus_test(report):
     """Strict test, run while the foreground application remains idle."""
     if report.get("preview"):
         return (report["exit"]==0 and report["foreground_samples"]>0 and report.get("secondary_verified")
-                and report.get("no_activate") and not report["game_focused"] and not report.get("failure"))
+                and report.get("no_activate") and report.get("hidden_samples",1)>0
+                and not report["game_focused"] and not report.get("failure"))
     return (report["exit"]==0 and report["embedded"] and not report["game_focused"]
             and report["foreground_samples"]>0 and report["same_foreground"] and report["changes"]==0)
 
@@ -90,6 +91,8 @@ class Background:
         self.preview=preview
         self.no_activate=False
         self.positioned=set()
+        self.hidden_samples=self.visible_samples=0
+        self.hide_since={}
         self.area=None
         if preview:
             if __package__:from . import preview660
@@ -141,7 +144,7 @@ class Background:
             args[1:1]=["--wid",str(self.parent),"--position","-30000,-30000","--single-window","--accessibility","disabled"]
         launch=api(k,"CreateProcessW",W.BOOL,W.LPCWSTR,W.LPWSTR,W.LPVOID,W.LPVOID,W.BOOL,W.DWORD,
                    W.LPVOID,W.LPCWSTR,C.POINTER(Startup),C.POINTER(Handles))
-        si=Startup(cb=C.sizeof(Startup),desktop=name,flags=1,show=8 if preview else 0)
+        si=Startup(cb=C.sizeof(Startup),desktop=name,flags=1,show=0)
         self.info=Handles()
         envblock=C.create_unicode_buffer("".join(f"{key}={value}\0" for key,value in
                                             sorted(env.items(),key=lambda item:item[0].upper())))
@@ -167,7 +170,8 @@ class Background:
         child=self.find(self.parent,None,None,None)
         if child:self.handles.append(child)
         for hwnd in self.handles:
-            if not self.visible(hwnd) and hwnd!=child:continue
+            visible=self.visible(hwnd)
+            if not visible and hwnd!=child and not self.preview:continue
             owner=W.DWORD()
             self.owner(hwnd,C.byref(owner))
             parent=self.getparent(hwnd)
@@ -177,16 +181,30 @@ class Background:
             self.windows.add(state)
             if self.preview and owner.value==self.info.pid:
                 style=self.getstyle(hwnd,-20)&0xffffffff
+                if not visible:
+                    if ok and self.valid_preview(self.area,state[-4:]) and style&0x08000000:
+                        self.hidden_samples+=1
+                        self.positioned.add(hwnd)
+                        self.no_activate=True
+                        self.hide_since.pop(hwnd,None)
+                    continue
+                self.visible_samples+=1
                 if not ok or not self.valid_preview(self.area,state[-4:]) or not style&0x08000000:
                     self.failure={"bounds":state[-4:],"extended":hex(style),"area":self.area}
                     self.kill()
                     raise RuntimeError("Preview bounds or NOACTIVATE mismatch")
-                if hwnd not in self.positioned:
-                    # HWND_BOTTOM, SWP_NOSIZE | SWP_NOMOVE | SWP_NOACTIVATE | SWP_ASYNCWINDOWPOS
-                    if not self.place(hwnd,1,0,0,0,0,0x4013):
+                # Godot may show its main window again after the splash.
+                # HWND_BOTTOM + NOSIZE | NOMOVE | NOACTIVATE | HIDEWINDOW | ASYNCWINDOWPOS
+                if hwnd not in self.hide_since:
+                    if not self.place(hwnd,1,0,0,0,0,0x4093):
                         self.kill()
-                        raise RuntimeError("Cannot lower preview")
+                        raise RuntimeError("Cannot hide preview")
+                    self.hide_since[hwnd]=time.perf_counter()
                     self.positioned.add(hwnd)
+                elif time.perf_counter()-self.hide_since[hwnd]>2.0:
+                    self.failure={"visible_timeout":int(hwnd)}
+                    self.kill()
+                    raise RuntimeError("Preview did not hide")
                 self.no_activate=True
                 continue
             if owner.value==self.info.pid and parent==self.parent and ok:self.embedded=True
@@ -228,6 +246,7 @@ class Background:
         result=dict(pid=self.info.pid,seconds=time.perf_counter()-self.t0,foreground_samples=self.samples,
                     same_foreground=self.start==self.last,changes=self.changes,game_focused=self.stolen,
                     exit=self.returncode,failure=self.failure,private_desktop=not self.preview,preview=self.preview,
+                    hidden_samples=self.hidden_samples,visible_samples=self.visible_samples,
                     secondary_verified=bool(self.positioned),no_activate=self.no_activate,area=self.area,hidden_parent=True,embedded=self.embedded,windows=sorted(self.windows,key=str))
         self.receipt.write_text(json.dumps(result,indent=2))
         print("TW660 isolation",result,flush=True)
