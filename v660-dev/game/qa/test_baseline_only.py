@@ -56,6 +56,19 @@ class ExtraBaselines(unittest.TestCase):
             with self.assertRaises(ValueError):new_baselines(old,images,subset,[],returns=True)
         with self.assertRaises(ValueError):new_baselines(images,images,ids,[],returns=True)
 
+    def test_waska_retains_every_street_and_bima_pair(self):
+        from historic_check import C127_DETAILS,C126_DETAILS
+        ids=['DB72','D7A6','DB73','DB74','DCF3','DC36','E092']
+        old={'views/'+pid+'-'+v for pid in ids for v in VIEWS|{'control'}}
+        old.update({'historic-Waska-west','historic-E7C8-close'})
+        extra=C127_DETAILS|C126_DETAILS
+        self.assertEqual(new_baselines(old,old|extra,ids,[],returns=True,waska=True),sorted(extra))
+        for key in old|extra:
+            with self.assertRaises(ValueError):
+                new_baselines(old,(old|extra)-{key},ids,[],returns=True,waska=True)
+        with self.assertRaises(ValueError):
+            new_baselines(old,old|extra,ids[1:],[],returns=True,waska=True)
+
     def test_details_are_extra_only_once(self):
         from historic_check import C121_DETAILS
         old={'views/DAC2-'+v for v in VIEWS|{'control'}}

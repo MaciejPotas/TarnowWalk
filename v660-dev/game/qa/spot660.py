@@ -64,6 +64,12 @@ def check_log(log,area,preview):
         else:
             import rybna29
         rybna29.check(log)
+    if area.startswith('waska'):
+        if __package__:
+            from . import waska
+        else:
+            import waska
+        waska.check(log,lots)
     if area=='weks19':
         if __package__:
             from . import wekslarska19

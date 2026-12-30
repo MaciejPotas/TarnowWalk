@@ -7,6 +7,11 @@ const SHOP47=[["E093-front", 416.326995849609, 4.05619192123413, -160.4400024414
 const RYBNA29=[["DBAB-sign",275.76,6.434,-237.79,270.32,7.36,-233.86,56],["DBAB-cassette",265.94,6.81,-237.453,270.27,7.68,-233.803,39],["DBAB-front", 282.265014648438, 5.96554517745972, -246.309005737305, 273.86762864981296, 9.910366743229865, -237.7367301706835, 59.0], ["DBAB-left", 275.5, 6.17000007629395, -243.600006103516, 268.52514928068814, 11.153848815454662, -233.83519901667017, 78.0], ["DBAB-walowa", 270.100006103516, 6.80000019073486, -244.699996948242, 267.18956848142665, 8.670989629468426, -233.05828947691603, 67.0], ["DBAB-return", 284.21, 6.63, -222.72, 273.48, 11.0, -224.05, 68.0], ["DBAB-oriel", 276.35, 12.88, -240.73, 268.54, 13.4, -233.79, 66.0]]
 const GOLD=[["DAC2-walowa",298.6,6.1,-230.73,300.6,11.46,-244.4,71],["DAC2-gate",297.24,5.92,-235.35,299.98,6.06,-244.48,46],["DAC2-corner",277.18,5.68,-233.9,291.5,11.67,-246.2,58],["DAC2-rail",281.87,5.85,-250.54,291.16,8.24,-250.01,56],["DAC2-dormer",296.91,17.23,-234.67,295.8,19.65,-245.49,48]]
 const SCOPES={
+ "waska":[["DB72","D7A6","DB73","DB74"],[336,-198],["Waska-west","Waska-east","Waska-bima","DB72-gallery","D7A6-gallery","DB73-gallery","DB74-gallery","Waska-walk","Waska-roof"]],
+ "waska8":[["DB72"],[317,-212],["DB72-gallery","DB72-yard"]],
+ "waska10":[["D7A6"],[332,-206],["D7A6-gallery","D7A6-yard"]],
+ "waska12":[["DB73"],[343,-202],["DB73-gallery","DB73-yard"]],
+ "waska14":[["DB74"],[356,-195],["DB74-gallery","DB74-yard"]],
  "weks19":[["DC36"],[385,-108],["DC36-corner","DC36-blends","DC36-upper","DC36-lantern"]],
  "kreta10":[["DCF3"],[365,-120],["DCF3-east","DCF3-door","DCF3-corner","DCF3-red","DCF3-south","DCF3-upper","DCF3-steps"]],
  "garden":[["E092","BP4"],[384,-136],["E092-gable","E092-street","E092-entry","E092-side","E092-plan","E092-garden","E092-leaf","E092-bench","E092-gate","BP4-west","E092-summer"]],
@@ -116,6 +121,22 @@ func start():
  terrain_and_finishes(scene)
  var built=[]
  for row in JSON.parse_string(FileAccess.get_file_as_string("res://v660/blocks.json")):
+  if group_name.begins_with("waska") and "DB72" in targets and row[0]=="DC5F":
+   # Only the two collision faces forming the projecting corner of the neighbour.
+   var body=StaticBody3D.new()
+   body.name="Lot_DC5F"
+   var faces=PackedVector3Array()
+   for i in [4,5]:
+    var a=Vector3(row[1][i-1][0],1.,row[1][i-1][1])
+    var b=Vector3(row[1][i][0],1.,row[1][i][1])
+    var h=Vector3.UP*(row[2]+row[8][i]-1.)
+    faces.append_array(PackedVector3Array([a,b,b+h,a,b+h,a+h]))
+   var corner_shape=CollisionShape3D.new()
+   corner_shape.shape=ConcavePolygonShape3D.new()
+   corner_shape.shape.backface_collision=true
+   corner_shape.shape.set_faces(faces)
+   body.add_child(corner_shape)
+   scene.add_child(body)
   if row[0] not in targets:continue
   scene.block(row)
   built.append(row[0])
@@ -161,7 +182,14 @@ func start():
  var expected_doors={"DB74":3,"DD15":4}
  var initial={}
  for key in expected_doors:initial[key]=scene.entrance_points.get(key,[]).size()
- if "DB74" in targets or "DD15" in targets:
+ if group_name.begins_with("waska"):
+  if not slopes(targets):
+   push_error("No original roof above Waska")
+   get_tree().quit(2)
+   return
+  preload("res://v660/waska.gd").new().build(scene,targets)
+  expected_doors.erase("DB74")
+ elif "DB74" in targets or "DD15" in targets:
   var east=preload("res://v660/walowa_east.gd").new()
   east.prepare_facade(scene)
   if "DD15" in targets:east.hungarian_square()
@@ -212,6 +240,13 @@ func start():
   var valid=await check_lwfront()
   if not valid:
    push_error("Frontage approach or collision mismatch")
+   get_tree().quit(2)
+   return
+ if group_name.begins_with("waska"):
+  await get_tree().physics_frame
+  await get_tree().physics_frame
+  if not preload("res://v660/waska.gd").probes(scene.get_world_3d().direct_space_state,targets):
+   push_error("Waska approach")
    get_tree().quit(2)
    return
  if "DC36" in targets:
@@ -363,6 +398,61 @@ func survey_fragment(gable=false):
 
 # Read only the original faces of No.22. The adjoining party wall
 # has the same plan coordinates but its bottom vertices are 9 cm lower.
+# Extract the original slopes above the galleries, without creating any other lots.
+func slopes(targets):
+ var ring={}
+ var counts={}
+ for row in JSON.parse_string(FileAccess.get_file_as_string("res://v660/blocks.json")):
+  if row[0] not in targets:continue
+  var poly=PackedVector2Array()
+  for v in row[1]:poly.append(Vector2(v[0],v[1]))
+  ring[row[0]]=poly
+  counts[row[0]]=0
+ var state=load("res://world/district.glb").get_state()
+ var poses={}
+ var box=AABB(Vector3(309.,11.69,-225.),Vector3(61.,11.,36.))
+ var st=SurfaceTool.new()
+ st.begin(Mesh.PRIMITIVE_TRIANGLES)
+ for i in state.get_node_count():
+  var pose=Transform3D.IDENTITY
+  var m=null
+  for j in state.get_node_property_count(i):
+   var key=state.get_node_property_name(i,j)
+   if key=="transform":pose=state.get_node_property_value(i,j)
+   if key=="mesh":m=state.get_node_property_value(i,j)
+  if i>0:pose=poses.get(state.get_node_path(i,true),Transform3D.IDENTITY)*pose
+  poses[state.get_node_path(i)]=pose
+  if not m or not str(state.get_node_name(i)).begins_with("Survey backdrop"):continue
+  if not box.intersects(pose*m.get_aabb()):continue
+  var pts=m.get_faces()
+  for k in range(0,pts.size(),3):
+   var a=pose*pts[k]
+   if not box.has_point(a):continue
+   var b=pose*pts[k+1]
+   var c=pose*pts[k+2]
+   if not box.has_point(b) or not box.has_point(c):continue
+   var normal=(c-a).cross(b-a).normalized()
+   if absf(normal.y)<.02:continue
+   var mid=Vector2(a.x+b.x+c.x,a.z+b.z+c.z)/3.
+   for id in targets:
+    if not Geometry2D.is_point_in_polygon(mid,ring[id]):continue
+    if minf(a.y,minf(b.y,c.y))<preload("res://v660/waska.gd").LOTS[id][4]-.061:continue
+    for p in [a,b,c]:
+     st.set_normal(normal if normal.y>=0. else -normal)
+     st.add_vertex(p)
+    counts[id]+=1
+    print("TW_WASKA_SLOPE ",id," ",a," ",b," ",c)
+    break
+ print("TW_WASKA_SLOPES ",JSON.stringify(counts))
+ if counts.size()!=targets.size() or 0 in counts.values():return false
+ var node=MeshInstance3D.new()
+ node.name="Waska_Survey"
+ node.mesh=st.commit()
+ node.material_override=scene.material("9e9691",.893)
+ node.material_override.cull_mode=BaseMaterial3D.CULL_DISABLED
+ scene.add_child(node)
+ return true
+
 func original22():
  var data=JSON.parse_string(FileAccess.get_file_as_string("res://v660/blocks.json"))
  var ring=PackedVector2Array()

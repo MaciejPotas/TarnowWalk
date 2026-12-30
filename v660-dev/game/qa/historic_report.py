@@ -26,7 +26,7 @@ EXTRA['historic-twL02-junction-east']=['twL02','BP4']
 for angle in ('front', 'corner', 'plan'):
     EXTRA['historic-BP4-'+angle]=['BP4','E093','twL02']
 
-for angle in ('west','east','bima'):
+for angle in ('west','east','bima','walk','roof'):
     EXTRA['historic-Waska-'+angle]=['E7C8','DB72','D7A6','DB73','DB74']
 for angle in ('west','roof','door','walk','lamps'):
     EXTRA['historic-BP4-'+angle]=['BP4']
