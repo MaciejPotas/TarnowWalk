@@ -1,0 +1,33 @@
+# Mościckiego · checkpoint MOS-008
+
+Trwa rekonstrukcja na tarnow-walk/moscickiego-hodowlana. Ostatnie zweryfikowane źródła Windows w 245c39f. Main sprawdzony przy 8357750. [Inwentaryzacja](INVENTORY.csv), [pomiary](references/pomiary.md), [widoki ulicy](references/ulica.md), [NID](references/nid.md), [dziennik](ITERATIONS.md), [rejestr](ACCEPTANCE.csv).
+
+## Stan odbioru
+
+- 1 781,58 m osi od Nowego Światu do Hodowlanej. 0 m ciągłego odbioru. 221 obrysów w siedmiu sektorach, 221 kart pomiarowych i 23 karty z obserwacjami elewacji o różnej kompletności. 109 nowych brył, 3 indywidualnie opracowane fronty. Trwa rozstrzyganie widoczności i dopasowań. Bryła bez elewacji nie oznacza zrealizowanego budynku.
+- Osiem niezależnych ocen budynków w trzech seriach. Lokalne D6AD 82, D7D7 82 i E0D3 81, średnia trzech ostatnich ocen 81,7, minimum 81. PASS 0. Żaden budynek obecnie w REJECTED albo BLOCKED. W infrastrukturze trzy REWORK, dwa LOCAL_ACCEPTED. Pozostałe oceny są otwarte.
+- Aktywny sektor 1. Ostatni lokalny odbiór E0D3. Przy integracji sprawdzić dach i plac PSSE, bramę E0CF, podwójny pion rur i skrajną kratę D7D7. D7D6 wciąż wymaga lepszego kadru. Następne E4BF, E0D4, D760, D7D4, E0CF, D7F4 i E012. Dalej dostępne karty m.in. dla DB29 i DF80.
+- Równolegle trwa kontrola ciągłości. Otwarte są ruch lokalny, jazdy próbne i przejścia kontrolerami, wyposażenie, łuki wlotów, połączenie rowerowe i ponowna ocena PKP po mos-west6. Wymagane testy migotania, pogody, regresji centrum i wydajności. Brak odbioru wydania.
+
+## Odtworzenie
+
+Z katalogu v660-dev/game przygotować prywatną bazę według README projektu. Pliki źródłowe generuje się zgodnie z [metryką](REFERENCES.md). Zwykła próba nie wymaga świeżego pobrania. Polecenia PowerShell zakładają, że $local oznacza własny katalog poza repozytorium i $trial jest nową nazwą próby. Przed renderem zapisać hipotezę i plan kadrów. Używać wyłącznie izolowanego launchera z kolejką i prawym ekranem.
+
+~~~powershell
+python -B restore660.py
+python -B qa/moscickiego/check.py
+python -B -m unittest discover -s qa
+python -B qa/moscickiego/atlas.py "$local/atlas.html"
+python -B qa/spot660.py $trial --probe mos10
+python -B qa/engine660.py --mode preview --right-window --timeout 120 "../qa/spot/$trial" --log-file preview-mos10.log --quit-after 600 -- --spot660 --area=mos10
+python -B qa/spot660.py $trial --verify mos10
+~~~
+
+Analogiczne zakresy mos7, mos9, mosblock, mosjoin i moswest. Zachować obrazy i logi w v660-dev/qa/spot. Prywatny atlas odwołuje się do lokalnych plików. W reviews.json wpisywać wyłącznie wyniki recenzenta. Po grupie zmian wspólnych uruchomić integrację w nowym katalogu. Zbadać błędy również po TW_START END. Sam kod wyjścia nie wystarcza.
+
+~~~powershell
+python -B build660.py ../base "$local/$trial"
+python -B qa/engine660.py --mode headless --timeout 190 "$local/$trial" --fixed-fps 60 --log-file menu.log --quit-after 6500 -- --qa-startup --historic --inspect --mos-check
+python -B qa/engine660.py --mode preview --right-window --timeout 200 "$local/$trial" --log-file gpu.log --quit-after 6000 -- --qa-startup --historic --inspect --mos-check
+~~~
+

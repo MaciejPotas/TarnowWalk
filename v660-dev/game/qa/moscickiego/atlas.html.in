@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mościckiego · Atlas odbioru</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui;color:#162e36;background:#f3f5f4}
+header{background:#12333d;color:#eef6f5;padding:20px 3%}h1,h2,h3,p{margin:0 0 .45rem}h1{font-size:clamp(23px,3vw,34px)}
+small,summary{color:#536a73}header small{color:#adcec9;letter-spacing:1.6px}
+#stats,form,nav{display:flex;flex-wrap:wrap;gap:12px 22px}#stats{margin-top:14px;font-size:12px}
+#stats b{font-size:21px;display:block;color:#f8cb8f}form{background:white;padding:13px 3%;gap:8px;align-items:center}
+select,input,button{padding:9px;font:inherit;border:1px solid #ccd6d6;background:white;color:inherit;border-radius:6px;max-width:100%}
+button,summary,select{cursor:pointer}input{flex:1;min-width:180px}main{display:grid;grid-template-columns:310px minmax(0,1fr);gap:22px;padding:18px 3%}
+aside{overflow:auto;max-height:76vh}aside button{display:block;width:100%;text-align:left;margin-bottom:5px;border-left:4px solid #ccd6d6}
+button:hover,button[aria-pressed=true]{background:#e5f4ef;border-color:#148067}button b{float:right}article{min-width:0}
+article>section,details{padding:16px;background:white;border-radius:8px;margin-bottom:12px}a{color:#006d71}
+#compare{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(345px,100%),1fr))}
+img{width:100%;display:block;border-radius:5px}figure{margin:0}figcaption{padding:7px 0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}nav{gap:7px;margin:12px 0}article p{max-width:90ch}
+@media(max-width:720px){main{display:block}aside{max-height:160px;margin-bottom:14px}}
+</style>
+<header><small>TARNÓW WALK 3D　/　6.6.0　/　ATLAS ROBOCZY</small>
+<h1>Mościckiego · Nowy Świat – Hodowlana</h1>
+<p>Oś 1 781,58 m · 7 sektorów · Odbiór ciągłego odcinka 0 m</p>
+<div id="stats"></div></header>
+<form onsubmit="return false"><input type="search" id="search" aria-label="Adres lub ID" placeholder="Adres lub ID obiektu">
+<select id="status" aria-label="Status"><option value="">Wszystkie statusy</option></select>
+<select id="grade" aria-label="Ocena"><option value="">Wszystkie oceny</option><option value="yes">Ocenione</option>
+<option value="low">Poniżej 80</option><option value="ok">Od 80</option><option value="none">Bez oceny</option></select>
+<select id="kind" aria-label="Rodzaj"><option value="">Wszystkie obiekty</option><option>budynek</option><option>ulica</option></select>
+<span id="count"></span></form>
+<main><aside id="list"></aside><article id="details"></article></main>
+<script>
+const data=/*DATA*/, $=s=>document.getElementById(s);
+const escapeText=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fold=s=>s.toLowerCase().replace(/ł/g,'l').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const link=(url,title)=>'<a target="_blank" rel="noopener" href="'+escapeText(url)+'">'+escapeText(title)+'</a>';
+$('stats').innerHTML=Object.entries(data.stats).map(([k,v])=>'<span><b>'+escapeText(v)+'</b>'+escapeText(k)+'</span>').join('');
+for(const state of new Set(data.rows.map(r=>r.status)))$('status').add(new Option(state,state));
+let current='E0D3';
+function show(r){
+ current=r.id;
+ for(const b of $('list').children)b.setAttribute('aria-pressed',String(b.value===current));
+ const fmt=escapeText;
+ let html='<section><small>SEKTOR '+fmt(r.sector)+'　/　'+fmt(r.id)+'　/　'+fmt(r.status)+'</small><h2>'+fmt(r.address||r.id)+'</h2>';
+ if(r.score!=null)html+='<h3>'+(r.previous!=null?r.previous+' → ':'')+r.score+'/100 · '+fmt(r.reviewer)+' · '+fmt(r.commit)+'</h3>';
+ if(r.kind==='budynek')html+='<p>'+fmt(r.geometry)+' · '+fmt(r.station)+' m od początku · '+fmt(r.side)+' · Kondygnacje '+fmt(r.levels||'—')+' · '+fmt(r.confidence)+'</p>';
+ html+='<p>'+fmt(r.issues)+'</p><p><strong>Kolejny krok</strong>　'+fmt(r.next)+'</p><nav>'+link(r.doc,'Karta źródłowa');
+ if(r.link)html+=link('https://www.openstreetmap.org/'+r.link,'OpenStreetMap');
+ for(const m of (r.notes||'').matchAll(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g))html+=link(m[2],m[1]);
+ html+='</nav></section>';
+ if(r.renders)html+='<section><h3>Porównanie prób lokalnych</h3><nav id="tabs"></nav><div id="compare"></div></section>';
+ if(r.notes)html+='<details><summary>Ustalenia i ograniczenia źródeł</summary><pre>'+fmt(r.notes)+'</pre></details>';
+ if(r.outline)html+='<details><summary>Obrys w metrach · X i Z</summary><pre>'+fmt(r.outline)+'</pre></details>';
+ $('details').innerHTML=html;
+ if(!r.renders)return;
+ const trials=r.renders.split(' '),shots=[...new Set(trials.flatMap(t=>Object.keys(data.frames[t])))];
+ function compare(shot){
+  for(const b of $('tabs').children)b.setAttribute('aria-pressed',String(b.value===shot));
+  $('compare').innerHTML=trials.filter(t=>data.frames[t][shot]).map(t=>{
+   const url=fmt(data.frames[t][shot]),rev=r.trials.find(v=>v[0]===t);
+   return '<figure><a href="'+url+'" target="_blank" rel="noopener"><img src="'+url+'" alt="'+fmt(shot)+'"></a><figcaption><strong>'+fmt(t)+(rev&&rev[1]!=null?' · '+rev[1]+'/100':'')+'</strong><br>'+fmt(rev?.[2]||'Kadr kontekstowy bez nowej oceny')+'</figcaption></figure>';
+  }).join('');
+ }
+ for(const shot of shots){
+  const b=document.createElement('button');b.value=b.textContent=shot;b.onclick=()=>compare(shot);$('tabs').append(b);
+ }
+ if(shots.length)compare(shots.find(s=>s===r.id+'-front')||shots[0]);
+ else $('compare').textContent='Brak lokalnych plików prób.';
+}
+function filter(){
+ const q=fold($('search').value.trim()),g=$('grade').value;
+ const rows=data.rows.filter(r=>fold(r.id+' '+r.address).includes(q)&&(!$('status').value||r.status===$('status').value)&&
+ (!$('kind').value||r.kind===$('kind').value)&&(!g||(g==='yes'?r.score!=null:g==='none'?r.score==null:g==='ok'?r.score>=80:r.score!=null&&r.score<80)));
+ $('count').textContent=rows.length+' / '+data.rows.length;
+ $('list').replaceChildren();$('details').replaceChildren();
+ for(const r of rows){
+  const b=document.createElement('button');b.value=r.id;b.onclick=()=>show(r);
+  b.innerHTML='<b>'+escapeText(r.score??'—')+'</b>'+escapeText(r.address||r.id)+'<br><small>'+escapeText(r.id)+' · '+escapeText(r.status)+'</small>';
+  $('list').append(b);
+ }
+ if(rows.length)show(rows.find(r=>r.id===current)||rows[0]);
+ else $('details').textContent='Brak obiektów dla wybranych filtrów.';
+}
+for(const id of ['search','status','grade','kind'])$(id).oninput=filter;
+filter();
+</script></html>
