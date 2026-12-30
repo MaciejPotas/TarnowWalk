@@ -1,3 +1,7 @@
+## 2026-12-30 - W660C140
+
+[Żydowska 8 i 17](checkpoint140.md), PASS 90 i 86. Łącznie 27 PASS, 283 otwarte. [Pomiary](check140.json) i [QA](../../qa/README.md). Następna Zakątna 19 (E6DF), następnie E094 od Bramy Pilzneńskiej i Szerokiej. Zachować 391 kadrów C140.
+
 ## 2026-12-30 - W660C137
 
 [Żydowska 12 i 16 od skweru Starej Synagogi](checkpoint137.md) PASS 89 i 86. Łącznie 25 PASS, 285 otwartych. [Wyniki](check137.json) i [QA lokalne](../../qa/README.md). Następna Żydowska 8 / Plac Rybny 7, potem nr 17. Baza 360 ujęć, także DCF7.
