@@ -232,6 +232,9 @@ def entries():
             r['renders']=(r['renders']+' mos-16k mos-18h mos-18j mos-18p').strip()
         if key in ('DF7D','DF7E','DF7F'):
             r['renders']=(r['renders']+' mos-20f mos-20h').strip()
+        if key=='DA10':
+            r.update(reference='dom23.md',confidence='PRG / zdjęcia / ALS / LoD2')
+            r['notes']=r.get('notes','')+'\n\n'+(DOC/'references/dom23.md').read_text('utf-8-sig')
         if key=='DF37':
             # INVENTORY retains the eastern OSM address match. The municipal
             # address point on the longer west wing is 21 (see dom19.md).

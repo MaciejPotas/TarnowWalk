@@ -16,7 +16,7 @@
     "preview660.py": "7dc913a4b902f0548a47a45caf816c2beeae54c99ed1b40cf3dcfc62c27363a0",
     "render_queue660.py": "abe7e3cfe7ed2a815018b45385c6af25d50c9e0c5d9d48e57c75adc230135d64",
     "TarnowWalk.exe": "d34d36f3be1a6c49c56525ae86469b92e4f417ddf0b43cf00dd80c385c4b0562",
-    "TarnowWalk.pck": "a9a4d71018b0f9063f074989de419908ab468f3bda3b5680b280117f42fda321",
+    "TarnowWalk.pck": "16a74737d8c02a79637d5512bac28707c164e27088bd2162fbfe8fd58fa1d94e",
     "licenses/41-fidelity.json": "ac4da4b747a4337efc4c700b98dc5e963a665cc17850f754c4bc29e32db7463d",
     "licenses/50-evidence.json": "cf4a63fc4a6659d8b23d6e113b5d048a340458fba2451c3683d5a3d7b53a8fac",
     "licenses/52-surfaces.json": "791597f225fa0c92226af47c658213cbc5cffed53eeaad063189eb56e157ada8",
@@ -34,8 +34,8 @@
     "licenses/W6-52.json": "2577512c699433ee732fadf62a1116bc1813d5cb0dba3c2d3cced9b62b5130a3",
     "licenses/Walowa.txt": "403e2909bca3e755c6a5e6630063dd06deb0dbb91800e8d78de5481b9c232a92"
   },
-  "files_revision": "W660C143",
-  "revision": "MOS-055",
+  "files_revision": "MOS-056",
+  "revision": "MOS-056",
   "source": {
     "citylife/atmosphere.gd": "c352041034a5b16c8392121107129536de9c6143bd4d37f54d53c07c2261659d",
     "citylife/coach.gdshader": "33bf91aa6eebc50d7b23fe6368daed842e2f8307645ceea2602b94151636df1e",
@@ -119,7 +119,7 @@
     "v660/diag_store.gd": "fe43163c24cfa2413084ef5ce98da59fb20f41d7ff3932ae48b9a332542e7097",
     "v660/diag_test.gd": "fd781a4f4930e9dd4ace83f9235a28b1026bcac9718e8c6f3bf7cd8a739ea4cd",
     "v660/diagnostics.gd": "33b94e2e4652a1c6520547cb1ba325ba63ef62d4c42234b9c308a2fb94187473",
-    "v660/district.gd": "dd9237bf382581940d5ef36da8e2deab411dc47186cafde294530435b7a320e2",
+    "v660/district.gd": "60b3222c939d269bc0a75873dc5ea0ee6e130d48f31b5b5b68aa7d423c6e9784",
     "v660/door_audit.gd": "c84414270edbfeb816b104e40d7a6e23a3971a44fe40c0984d1d10bdf0fb203c",
     "v660/dress_window.gdshader": "9c073268dee2afb50707c7dfad78283c000222db0338427cc7984a6e492909f3",
     "v660/drive_checks.gd": "905503850fe34591ec2edf8dc61543cf8876ccecf7787e8da90c9b15f58a81b4",
@@ -322,7 +322,7 @@
     "v660/startup_test.gd": "e0508d5922b83e7780b765c2e4b17755ab5c0f2090cd250cd099d440849f0fb5",
     "v660/storefronts.gd": "53bac25061c59b082b5741924a87883f63a0b91475e186ce9fb1d66dcfa8f5cc",
     "v660/stream.gdshader": "8a24fbb2ff602a316d4f2901178836c7a0c80789b77f5f6a9061bff2eb82f1dc",
-    "v660/street_cameras.json": "ffa8e8b0f6d46843b21bc32104c0415f2ebcef2a651e9354c85b496b856ab841",
+    "v660/street_cameras.json": "5bc6448409156af3d56f6b0ed6d1c46bc752734178841a391807d88e864726cb",
     "v660/strusinska_grade.gd": "24aa8bacd077e902784ff248432698473517e220c7e2ff6befecbaa55046d88b",
     "v660/swit.gd": "1f3c72ce308a58db27bcf7c12dcd06248b19081d9334b15561b5e9774c3eed92",
     "v660/switezianka.gd": "bae1e198835095f16a628f5c6614bb1cd19e27a6ec6c71873bb0801e324a8048",
@@ -340,7 +340,7 @@
     "v660/urszulanska.gd": "6a8a2c4b51dd5d574982ad454e81eb3ba2875dc655d3f32917927362a2bfca51",
     "v660/verify.gd": "7f6351d6100913b93384cac733cfd8b56922a2c588d3db56c524e82163e858f6",
     "v660/view_offsets.json": "245331b191779aab5e860b03adcad152255f277393f54860cc44b6e43da2ef14",
-    "v660/views.gd": "62fd9c99ba18dcf1241e5781980581d0e6799510e3f8a4576db67bf2060611d9",
+    "v660/views.gd": "e1b8e35f7adbabec19cced16920bed00ffeb1ceb04db9077fd12dbeeb0a4cfff",
     "v660/views.json": "2db65ce414ae36186dab94004240a5ee8ec3e4ea0a9586c25b014b525ed8ae7a",
     "v660/walowa.gd": "f85e9ff175a0ef15e90991e554f6e779828b4a4fe5a6392097c8c94ac9227394",
     "v660/walowa21.gd": "3e8300c6537e2b425f30d42673725c02741fd124dc967842f7bc263cd1516448",
@@ -359,6 +359,7 @@
     "v660/weather_views.gd": "98363245ce754a47b60dd6d142963b18b02da2278bea6c51c46dcdd3e98e1dc4",
     "v660/wekslarska17.gd": "e6ac3a351e6440e7ff321d3c8d2da7d44e82a101abfe9a4f8ad1fe9066f326c0",
     "v660/wekslarska19.gd": "de6170e49550129b9a99bd8ab404634fb8e93ea25bcb99feca77ebf06f51ce03",
+    "v660/wekslarska4.gd": "92243195b32803955120af52578780449bde396563854921c1e1038d52184ddf",
     "v660/wekslarska6.gd": "99337e42c419325d6c293418e897d257e4e8cc18384d264ce61549bf6a8405ce",
     "v660/west.gd": "961c222845c1b75687aa6901fc1c369abf441288bb27e36fcfc8bcec8b6bc256",
     "v660/west_fill.json": "ee2e8781c42c2b99ee3d384623e4e18026754b856e036a486e4c6d597276b35f",
@@ -373,5 +374,5 @@
     "v660/zydowska19.gd": "954647314c3ff87b8fa71c7e67ba11b30166e23365db1b88479a57918e59d6db",
     "v660/zydowska8.gd": "b54c17282a02b6450e48570d61d2cf09b947dabae420862511e0c51696f3c632"
   },
-  "status": "Mościckiego development sources for corridor integration. Packaged files refer to W660C143 pending integration."
+  "status": "Windows x64 development build with the Moscickiego work in progress, integrated with W660C146. See docs/v660/moscickiego/STATUS.md."
 }

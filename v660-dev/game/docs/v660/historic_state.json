@@ -1,7 +1,7 @@
 {
-  "published": "47ae957b8b22843e65044d5ae47cf1ea17b9a2dc",
-  "last_build": "W660C143",
-  "active": "DC94",
+  "published": "895eb7fefe85717b98cba7686777ab477dcbfd09",
+  "last_build": "W660C146",
+  "active": "DCF4",
   "blocked": {
     "D7D1": "Wstrzymano na życzenie użytkownika. Do oceny używać stanu W660C111. Wersja eksperymentalna zachodu nie weszła do gry."
   },
@@ -5806,6 +5806,163 @@
       },
       "blockers": [],
       "evidence": "Atlas W660C143, views/E094-* i historic-E094-*"
+    },
+    {
+      "ids": [
+        "DC94"
+      ],
+      "action": "research",
+      "note": "Kasa i wejście obok, trzy osie od ulicy. Widok miejski potwierdza markizy i ogłoszenia. Piętra, schody i zaplecze częściowo przybliżone.",
+      "revision": "W660C146",
+      "refs": [
+        "https://komunikacja.tarnow.pl/kontakt/",
+        "https://tarnow.pl/Dla-mieszkancow/Aktualnosci/Miasto/W-punkcie-kasowym-ZDiK-uruchomiono-dziennik-podawczy",
+        "https://commons.wikimedia.org/wiki/File:Miejsce_po_dawnej_bramie_Pilzne%C5%84skiej_w_Tarnowie.jpg"
+      ]
+    },
+    {
+      "ids": [
+        "DC94"
+      ],
+      "action": "baseline",
+      "note": "Pierwszy komplet porównawczy w otoczeniu. Odbiór wymaga zgodnych par w kolejnym wydaniu.",
+      "revision": "W660C146",
+      "evidence": "Atlas W660C146, views/DC94-*"
+    },
+    {
+      "ids": [
+        "DCF4"
+      ],
+      "action": "research",
+      "note": "Witryny Pyzy od zachodu i wejście nr 6. Wschodni koniec fasady i liczba stopni przy lokalu wymagają ostrożności. Nowe zdjęcie od Krętej wskazuje na brak galerii nad łukiem i małych okien oficyny. Porównać w tym samym skosie przed odbiorem.",
+      "revision": "W660C146",
+      "refs": [
+        "https://images.hive.blog/DQmTGjT8ijTczTT9XvDrWvWGckmoc3eFZhWhMuLQG4wAGcu/IMG_9294-crop.jpg",
+        "https://commons.wikimedia.org/wiki/File:PL_Tarn%C3%B3w_Wekslarska.JPG",
+        "https://img02.restaurantguru.com/c762-Pyza-Tarnow-design.jpg",
+        "https://commons.wikimedia.org/wiki/File:Miejsce_po_dawnej_bramie_Pilzne%C5%84skiej_w_Tarnowie.jpg",
+        "https://mzb.tarnow.pl/user_files/files/lokuz/przetarg_14_03_25.pdf#page=5",
+        "https://www.rpo.malopolska.pl/download/program-regionalny/rewitalizacja/038_Miasto-Tarnow_zalacznik_nr_2.pdf#page=51"
+      ]
+    },
+    {
+      "ids": [
+        "DCF4"
+      ],
+      "action": "baseline",
+      "note": "Pierwszy komplet porównawczy w otoczeniu. Odbiór wymaga zgodnych par w kolejnym wydaniu.",
+      "revision": "W660C146",
+      "evidence": "Atlas W660C146, views/DCF4-*"
+    },
+    {
+      "ids": [
+        "DCF5"
+      ],
+      "action": "research",
+      "note": "Pięć osi, trzy łuki, ciemna brama, osobne przeszklone wejście i portal z kamienia. Kierunek desek potwierdzony na lewym skrzydle. Od Starej ślepy odcinek przy narożniku.",
+      "revision": "W660C146",
+      "refs": [
+        "https://images.hive.blog/DQmTGjT8ijTczTT9XvDrWvWGckmoc3eFZhWhMuLQG4wAGcu/IMG_9294-crop.jpg",
+        "https://commons.wikimedia.org/wiki/File:PL_Tarn%C3%B3w_Wekslarska.JPG",
+        "https://3.bp.blogspot.com/-cgLg8OkZkLo/VQ8o_wp4ZDI/AAAAAAAAD3Q/1mjYhGX4OK4/s1600/0.JPG",
+        "https://abyfind.pl/ogloszenie/224920-wynajme-lokal-uzytkowy-przy-ul-wekslarskiej-4-w-tarnowie"
+      ]
+    },
+    {
+      "ids": [
+        "DCF5"
+      ],
+      "action": "baseline",
+      "note": "Pierwszy komplet porównawczy w otoczeniu. Odbiór wymaga zgodnych par w kolejnym wydaniu.",
+      "revision": "W660C146",
+      "evidence": "Atlas W660C146, views/DCF5-*"
+    },
+    {
+      "ids": [
+        "D9A4"
+      ],
+      "action": "research",
+      "note": "Wekslarska 9. Czerwony parter, jasne piętro z czterema osiami, latarnia i szyld przy lokalu. Przygotować osobne ujęcia od Zakątnej.",
+      "revision": "W660C146",
+      "refs": [
+        "https://images.hive.blog/DQmTGjT8ijTczTT9XvDrWvWGckmoc3eFZhWhMuLQG4wAGcu/IMG_9294-crop.jpg",
+        "https://3.bp.blogspot.com/-cgLg8OkZkLo/VQ8o_wp4ZDI/AAAAAAAAD3Q/1mjYhGX4OK4/s1600/0.JPG",
+        "https://pizzafornax.pl/",
+        "https://www.it.tarnow.pl/object/pizza-fornax/"
+      ]
+    },
+    {
+      "ids": [
+        "D9A4"
+      ],
+      "action": "baseline",
+      "note": "Pierwszy komplet porównawczy w otoczeniu. Odbiór wymaga zgodnych par w kolejnym wydaniu.",
+      "revision": "W660C146",
+      "evidence": "Atlas W660C146, views/D9A4-*"
+    },
+    {
+      "ids": [
+        "DC39"
+      ],
+      "action": "research",
+      "note": "Pomiędzy nr 9 i 13 wąska elewacja, żółty tynk i zarys łuku. Sprawdzić drugą stronę posesji przy Zakątnej 12.",
+      "revision": "W660C146",
+      "refs": [
+        "https://images.hive.blog/DQmTGjT8ijTczTT9XvDrWvWGckmoc3eFZhWhMuLQG4wAGcu/IMG_9294-crop.jpg",
+        "https://3.bp.blogspot.com/-cgLg8OkZkLo/VQ8o_wp4ZDI/AAAAAAAAD3Q/1mjYhGX4OK4/s1600/0.JPG"
+      ]
+    },
+    {
+      "ids": [
+        "DC39"
+      ],
+      "action": "baseline",
+      "note": "Pierwszy komplet porównawczy w otoczeniu. Odbiór wymaga zgodnych par w kolejnym wydaniu.",
+      "revision": "W660C146",
+      "evidence": "Atlas W660C146, views/DC39-*"
+    },
+    {
+      "ids": [
+        "DC38"
+      ],
+      "action": "research",
+      "note": "Wekslarska 13. Jasna elewacja i ciemny cokół, brak jednoznacznego rozpoznania wszystkich wejść.",
+      "revision": "W660C146",
+      "refs": [
+        "https://images.hive.blog/DQmTGjT8ijTczTT9XvDrWvWGckmoc3eFZhWhMuLQG4wAGcu/IMG_9294-crop.jpg",
+        "https://3.bp.blogspot.com/-cgLg8OkZkLo/VQ8o_wp4ZDI/AAAAAAAAD3Q/1mjYhGX4OK4/s1600/0.JPG"
+      ]
+    },
+    {
+      "ids": [
+        "DC38"
+      ],
+      "action": "baseline",
+      "note": "Pierwszy komplet porównawczy w otoczeniu. Odbiór wymaga zgodnych par w kolejnym wydaniu.",
+      "revision": "W660C146",
+      "evidence": "Atlas W660C146, views/DC38-*"
+    },
+    {
+      "ids": [
+        "DC37"
+      ],
+      "action": "research",
+      "note": "Narożnik z Zakątną. Po stronie wschodniej widoczna wysoka biała krata, od Wekslarskiej klimatyzator i szary parter.",
+      "revision": "W660C146",
+      "refs": [
+        "https://images.hive.blog/DQmTGjT8ijTczTT9XvDrWvWGckmoc3eFZhWhMuLQG4wAGcu/IMG_9294-crop.jpg",
+        "https://3.bp.blogspot.com/-cgLg8OkZkLo/VQ8o_wp4ZDI/AAAAAAAAD3Q/1mjYhGX4OK4/s1600/0.JPG",
+        "https://images.hive.blog/DQmaqxCe8iFYxdYwo7m1EjKYeqyaTKhxfdc8YWSSLcRiD8c/IMG_9288-crop.jpg"
+      ]
+    },
+    {
+      "ids": [
+        "DC37"
+      ],
+      "action": "baseline",
+      "note": "Pierwszy komplet porównawczy w otoczeniu. Odbiór wymaga zgodnych par w kolejnym wydaniu.",
+      "revision": "W660C146",
+      "evidence": "Atlas W660C146, views/DC37-*"
     }
   ]
 }

@@ -1,3 +1,11 @@
+## 2026-12-30 - MOS-056
+
+[Mościckiego do Hodowlanej](moscickiego/STATUS.md) w wersji roboczej po integracji z W660C146. Na prośbę użytkownika prace wstrzymano po nr 20. Trzy dodatkowe punkty startowe, 19 lokalnych odbiorów budynków, bez końcowego odbioru ulicy. [Testy gry i otwarte problemy](moscickiego/ITERATIONS.md). Stan odbioru zabudowy historycznej z C146 bez zmian.
+
+## 2026-12-30 - W660C146
+
+[Wekslarska 4 i 6, Brama Pilzneńska 3](checkpoint146.md), [pomiary](check146.json) i [QA](../../qa/README.md). 429 par, 96 nowych ujęć wyjściowych, 29 PASS i 281 otwartych. Następna oficyna DCF4 i południowa pierzeja Wekslarskiej od nr 9 do 15. Zachować 525 kadrów C146.
+
 ## 2026-12-30 - W660C143
 
 [Zakątna 19 i Brama Pilzneńska 5](checkpoint143.md), PASS 86 i 87. Łącznie 29 PASS, 281 otwartych. [Pomiary](check143.json) i [QA](../../qa/README.md). Następna Brama Pilzneńska 3 (DC94), następnie Wekslarska 6 (DCF4). Zachować 429 kadrów C143.

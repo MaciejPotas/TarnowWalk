@@ -83,6 +83,21 @@ class ExtraBaselines(unittest.TestCase):
             with self.assertRaises(ValueError):new_baselines(old,old|extra,ids,[],**opts)
         with self.assertRaises(ValueError):new_baselines(old,old|extra,ids[:-1],[],skwer=True)
 
+    def test_wekslarska_is_a_complete_baseline_only(self):
+        from historic_check import C146_DETAILS
+        ids=['E6DF','E094','DC35','DC36','BP4','DCF3']
+        new=['DC94','DCF4','DCF5','D9A4','DC39','DC38','DC37']
+        old={'views/'+pid+'-'+v for pid in ids for v in VIEWS|{'control'}}
+        extra={'views/'+pid+'-'+v for pid in new for v in VIEWS|{'control'}}|C146_DETAILS
+        self.assertEqual(len(extra),96)
+        self.assertEqual(new_baselines(old,old|extra,ids,new,weks=True),sorted(extra))
+        for key in old|extra:
+            with self.assertRaises(ValueError):
+                new_baselines(old,(old|extra)-{key},ids,new,weks=True)
+        for opts in [dict(weks=True,hotel=True),{}]:
+            with self.assertRaises(ValueError):new_baselines(old,old|extra,ids,new,**opts)
+        with self.assertRaises(ValueError):new_baselines(old,old|extra,ids,new[:-1],weks=True)
+
     def test_hotel_keeps_original_pairs(self):
         from historic_check import C143_DETAILS as extra
         ids=["E6DF","E094","DC35","DC36","BP4","DCF3"]

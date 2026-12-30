@@ -70,6 +70,20 @@ C134_DETAILS=frozenset('historic-'+name for name in (
     'DD16-sign','DD16-portal','DD16-street','DD16-roof','DD16-north',
     'E091-front','E091-grille','E091-arch','E091-return','E091-roof','DD16-join'))
 
+C146_DETAILS=frozenset('historic-'+name for name in (
+    'DC94-frontage','DC94-ticket','DC94-shade','DC94-entry',
+    'DC94-stairs','DC94-handrail','DC94-upper','DC94-east',
+    'DC94-west','DC94-back','DC94-attic','DC94-threshold',
+    'DC94-day','DC94-crest','DCF4-front','DCF4-pyza',
+    'DCF4-door','DCF4-shutters','DCF4-corner','DCF4-gable',
+    'DCF4-end','DCF4-lane','DCF4-loft','DCF4-tile',
+    'DCF4-yard','DCF4-steps','DCF4-numeral','DCF4-counter',
+    'DCF4-menu','DCF4-north','DCF4-roof','DCF4-cross',
+    'DCF5-front','DCF5-west','DCF5-east','DCF5-arch',
+    'DCF5-door','DCF5-party','DCF5-upper','DCF5-tile',
+    'DCF5-westwall','DCF5-back','DCF5-glass','DCF5-planks',
+    'DCF5-stara','DCF5-gable','DCF5-service',
+))
 C143_DETAILS=frozenset('historic-'+name for name in (
     'E094-yard','E094-return','E6DF-upright',
     'E6DF-south','E6DF-link','E6DF-planters','E6DF-lettering','E6DF-sign',
@@ -106,11 +120,17 @@ def garden_transition(original,images):
                4.65<point[1]<5.6 and fields[2]==43.,'unexpected garden camera')
     ensure(original[GARDEN_DOOR][1][3:]==images[GARDEN_DOOR][1][3:],'garden profile changed')
 
-def new_baselines(original,images,ids,new_ids,details=False,relocate=False,garden=False,returns=False,waska=False,court=False,passage=False,skwer=False,heritage=False,hotel=False):
+def new_baselines(original,images,ids,new_ids,details=False,relocate=False,garden=False,returns=False,waska=False,court=False,passage=False,skwer=False,heritage=False,hotel=False,weks=False):
     """Only allow complete, explicitly requested baseline sets on new lots."""
     ensure(not set(ids).intersection(new_ids),'baseline-only lot cannot receive a review')
     ensure(len(new_ids)==len(set(new_ids)) and all(key.isalnum() for key in new_ids),'baseline-only ids')
     additions={'views/'+pid+'-'+view for pid in new_ids for view in VIEWS|{'control'}}
+    if weks:
+        ensure(not any((details,relocate,garden,returns,waska,court,passage,skwer,heritage,hotel)) and
+               {"E6DF","E094","DC35","DC36","BP4","DCF3"}<=set(ids) and
+               set(new_ids)=={'DC94','DCF4','DCF5','D9A4','DC39','DC38','DC37'},
+               'require all seven new lots and the retained pairs at Brama Pilznenska')
+        additions.update(C146_DETAILS)
     if hotel:
         ensure(not any((details,relocate,garden,returns,waska,court,passage,skwer,heritage,new_ids)) and
                {"E6DF","E094","DC35","DC36","BP4","DCF3"}<=set(ids),
@@ -159,7 +179,7 @@ def new_baselines(original,images,ids,new_ids,details=False,relocate=False,garde
     ensure(set(images)==set(original)|additions,'missing or unexpected camera(s)')
     return sorted(additions)
 
-def evidence(folder, before, ids, use_startup=False, baseline_only=(), details=False, relocate=False, garden=False, returns=False, waska=False, court=False, passage=False, skwer=False, heritage=False, hotel=False):
+def evidence(folder, before, ids, use_startup=False, baseline_only=(), details=False, relocate=False, garden=False, returns=False, waska=False, court=False, passage=False, skwer=False, heritage=False, hotel=False, weks=False):
     from PIL import Image, ImageStat
     isolation=json.loads((folder/"isolation.json").read_bytes())
     ensure(engine660.focus_test(isolation),"window isolation")
@@ -170,7 +190,7 @@ def evidence(folder, before, ids, use_startup=False, baseline_only=(), details=F
     entries=entry_checks.check(log)
     images=historic_report.cameras(folder)
     original=historic_report.cameras(before)
-    additions=new_baselines(original,images,ids,baseline_only,details,relocate,garden,returns,waska,court,passage,skwer,heritage,hotel)
+    additions=new_baselines(original,images,ids,baseline_only,details,relocate,garden,returns,waska,court,passage,skwer,heritage,hotel,weks)
     retired=[OLD_JUNCTION] if relocate else []
     if garden:
         garden_transition(original,images)
@@ -187,7 +207,7 @@ def evidence(folder, before, ids, use_startup=False, baseline_only=(), details=F
         with Image.open(folder/(key+'.jpg')) as im:
             ensure(im.size==(1920,1080),key)
             stats=ImageStat.Stat(im.convert('L'))
-            minimum=12 if key in C143_DETAILS else 3
+            minimum=12 if key in C143_DETAILS or key in C146_DETAILS else 3
             ensure(4<stats.mean[0]<249 and stats.stddev[0]>minimum,'flat frame '+key)
         code=hashlib.sha256(images[key][0]).hexdigest()
         ensure(code not in seen,'duplicate frame '+key)
@@ -223,11 +243,12 @@ if __name__=='__main__':
     parser.add_argument('--c131-court',action='store_true',help='First detailed upper landing, gallery and Wekslarska views')
     parser.add_argument('--c134-passage',action='store_true',help='First detailed views at Zydowska 18-20')
     parser.add_argument('--c137-skwer',action='store_true',help='First detailed views at Zydowska 12 and 16')
+    parser.add_argument('--c146-weks',action='store_true',help='First views at Wekslarska and the ticket office')
     parser.add_argument('--c143-hotel',action='store_true',help='First detailed views at Zakatna 19 and Brama Pilznenska 5')
     parser.add_argument('--c139-heritage',action='store_true',help='First detailed views at Zydowska 8 and 17')
     opt=parser.parse_args()
     report=evidence(opt.folder,opt.before,opt.ids.split(','),opt.startup_market,
-                    opt.baseline_only.split(',') if opt.baseline_only else [], opt.c121_details,opt.bp4_junction,opt.c125_garden,opt.c126_returns,opt.c127_waska,opt.c131_court,opt.c134_passage,opt.c137_skwer,opt.c139_heritage,opt.c143_hotel)
+                    opt.baseline_only.split(',') if opt.baseline_only else [], opt.c121_details,opt.bp4_junction,opt.c125_garden,opt.c126_returns,opt.c127_waska,opt.c131_court,opt.c134_passage,opt.c137_skwer,opt.c139_heritage,opt.c143_hotel,opt.c146_weks)
     print({k:v for k,v in report.items() if k!='public_views'})
     if opt.output:opt.output.write_text(json.dumps(report,indent=2)+'\n','utf8')
     ensure(not report['missing'],'missing view(s)')

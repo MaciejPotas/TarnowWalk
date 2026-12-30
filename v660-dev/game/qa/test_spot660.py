@@ -211,6 +211,32 @@ class SpotTest(unittest.TestCase):
                 start+='TW_19_APPROACH '+json.dumps([[x,.001,[3.54]*3] for x in side])+'\n'
                 for token in ('13.305','2.088','1.436','9.491','3.41','3.546','10.197','3.54','11.7729','TW_19_APPROACH'):
                     with self.assertRaises(ValueError):w.check(start[mark:].replace(token,'0',1))
+            if area in ('weks4','weks46'):
+                import wekslarska4 as w4
+                fixture='TW_ARCH_SLOPES {"DCF5":30}\n'
+                def add4(key,value):
+                    return key+' '+json.dumps(value)+'\n'
+                doors=[]
+                for (s,i),(x,b,y,h) in w4.DOORS.items():
+                    doors.append([s,i,x,b,y,h])
+                    paths=[[y-h*.5-delta,'road',0,'town/Lot_DCF5'] for delta in w4.DROP[s,i]]
+                    fixture+=add4('TW660 access path',['DCF5',x,b,y,h,0,1,paths])
+                    fixture+=add4('TW660 door paving',['DCF5',s,i,['road'],[[0,1,0,[]]]*5])
+                bays=[]
+                for (s,k),row in w4.AXES.items():
+                    for i,x in enumerate(row):
+                        door=not k and (s,i) in w4.DOORS
+                        y,h=(11.5 if k else 7.3),2.1
+                        if door:y,h=w4.DOORS[s,i][2:]
+                        w=w4.ARCHES[i-1][2]*2 if door and s==0 else 1.3
+                        bays.append([s,k,i,x,y,w,h,door])
+                fixture+=add4('TW_W4',[bays,doors,w4.ARCHES])
+                tracks=[[a+(b-a)*j/(n-1) for j in range(n)] for n,(a,b) in zip(w4.COUNTS,w4.STOPS)]
+                fixture+=add4('TW_W4_FOOT',tracks)
+                for token in ('TW_W4_FOOT','7.8145','1.383','14.555','town/Lot_DCF5','5.15659',
+                              '337.37735','TW660 door paving','"DCF5":30','11.574'):
+                    with self.assertRaises(ValueError,msg=token):w4.check(fixture.replace(token,'0',1),True)
+                start+=fixture.split('\n',1)[1] if area=='weks46' else fixture
             if area in ('weks6','weks46'):
                 import wekslarska6 as w6
                 fixture='TW_ARCH_SLOPES {"DCF4":31}\n'
