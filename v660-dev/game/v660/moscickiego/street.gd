@@ -61,6 +61,7 @@ static func furniture(d,scope=""):
    var a=p+Vector3.UP*1.95+axis*.125+rot.x*.135*s
    m.tube(a,a+axis*.022,.041,BLACK,1,12)
   d.barrier(p+Vector3.UP*1.36,Vector3(.111,2.78,.111))
+ if scope in ["","baylas","baysow"]:preload("res://v660/moscickiego/parking.gd").new().build(d,m)
  if scope in ["","mosfork"]:fork(d,m)
  if scope in ["","moswest","mosrail"]:
   var rail=preload("res://v660/moscickiego/rail.gd")

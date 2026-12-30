@@ -135,6 +135,14 @@ def check_log(log,area,preview):
                 'render650_499':12028,'roof650_3':1258,'rooms650_498':52,'rooms650_499':116}:
             raise ValueError('legacy tower meshes')
     if area in ('baysow','baylas'):
+        row=re.findall(r'^TW_MOS parking 8 805 289 ([0-9.]+)$',log,re.M)
+        if (len(row)!=1 or not 0<float(row[0])<.127 or
+                (area=='baylas' and log.count('TW_MOS parked row 4 16 141')!=1)):
+            raise ValueError('Sowinskiego parking geometry or fleet')
+        if area=='baylas':
+            run=re.findall(r'^TW_MOS van 1160 ([0-9.]+) 0 0 ([0-9.]+)$',log,re.M)
+            if len(run)!=1 or abs(float(run[0][0])-29.)>=.012 or not 0<float(run[0][1])<.081:
+                raise ValueError('Sowinskiego van travel or camber')
         profile=re.findall(r'^TW_MOS sow profile 549 366 (.+)$',log,re.M)
         if (len(profile)!=1 or log.count('TW_MOS roofD7D4 17 17')!=1 or
                 log.count('TW_MOS sow entries 9')!=1 or log.count('TW_MOS sow approach ')!=9 or

@@ -798,5 +798,61 @@
         "17/18/13/9/9/8/5/2/5. Odsłonięte G, szyld z szeryfami, zachowany odstęp pod napisem. Bez regresji geometrii i dojść."
       ]
     ]
+  ],
+  "SOWBAY": [
+    "LOCAL_ACCEPTED",
+    "MOS-048",
+    "Szew przy wlocie. Maskę asfaltu sprawdzono w rdzeniu z od 11 do 40.",
+    "Domknąć krawędź przy narożniku. Próbę przejazdu połączyć ze skrętem z Mościckiego.",
+    [
+      [
+        "mos-pk1",
+        36,
+        "11/6/10/4/5. Kierunek spadku zgodny, od lica do asfaltu 3,52–3,71 m. Brak skośnego parkowania i koperty."
+      ],
+      [
+        "mos-pk3",
+        77,
+        "18/15/15/16/13. Cztery rogi według pomiarów, przy Łasuchu 1,56 m chodnika. Symbol dotyka przekątnej."
+      ],
+      [
+        "mos-pk6",
+        86,
+        "18/17/18/16/17. Koperta wolna. Cztery samochody, 16 podpór kół, najmniej 1,66 m od ścian. 29 m dostawczym bez kolizji."
+      ],
+      [
+        "mos-pk7",
+        86,
+        "18/17/18/16/17. Powtórzone 8/805/289 oraz 4/16/141. Przejazd dostawczego 29,0002 m, 1160 podparć."
+      ]
+    ]
+  ],
+  "SOWPOST": [
+    "LOCAL_ACCEPTED",
+    "MOS-048",
+    "Dokładna pozycja P jest szacowana. Treść jasnej tabliczki nieczytelna.",
+    "Sprawdzić w obecności pozostałej zabudowy narożnika i parkomatu.",
+    [
+      [
+        "mos-pk1",
+        0,
+        "0/0/0/0/0. Brak obu znaków P, latarni i strzałki."
+      ],
+      [
+        "mos-pk3",
+        80,
+        "16/17/17/15/15. Położenie opraw i kierunek D-3 poprawne. Ocena warunkowa."
+      ],
+      [
+        "mos-pk6",
+        86,
+        "17/17/18/17/17. Kolejność P od południowego wschodu i obie tabliczki jak na IMG_5410, prawidłowe oprawy i D-3."
+      ],
+      [
+        "mos-pk7",
+        88,
+        "17/17/18/19/17. Słupki oddalone o 1,506 m. Rozdzielone znaki w park-plates, park-drive, park-se, park-context."
+      ]
+    ]
   ]
 }

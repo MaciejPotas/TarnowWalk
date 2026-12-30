@@ -7,6 +7,25 @@ const SHOP47=[["E093-front", 416.326995849609, 4.05619192123413, -160.4400024414
 const RYBNA29=[["DBAB-sign",275.76,6.434,-237.79,270.32,7.36,-233.86,56],["DBAB-cassette",265.94,6.81,-237.453,270.27,7.68,-233.803,39],["DBAB-front", 282.265014648438, 5.96554517745972, -246.309005737305, 273.86762864981296, 9.910366743229865, -237.7367301706835, 59.0], ["DBAB-left", 275.5, 6.17000007629395, -243.600006103516, 268.52514928068814, 11.153848815454662, -233.83519901667017, 78.0], ["DBAB-walowa", 270.100006103516, 6.80000019073486, -244.699996948242, 267.18956848142665, 8.670989629468426, -233.05828947691603, 67.0], ["DBAB-return", 284.21, 6.63, -222.72, 273.48, 11.0, -224.05, 68.0], ["DBAB-oriel", 276.35, 12.88, -240.73, 268.54, 13.4, -233.79, 66.0]]
 const GOLD=[["DAC2-walowa",298.6,6.1,-230.73,300.6,11.46,-244.4,71],["DAC2-gate",297.24,5.92,-235.35,299.98,6.06,-244.48,46],["DAC2-corner",277.18,5.68,-233.9,291.5,11.67,-246.2,58],["DAC2-rail",281.87,5.85,-250.54,291.16,8.24,-250.01,56],["DAC2-dormer",296.91,17.23,-234.67,295.8,19.65,-245.49,48]]
 const MOS_VIEWS=[
+ ["park-se",-188.44,-3.891,64.45,-209.84,-2.14,37.183,37],
+ ["park-plates",-205.63,-3.836,41.012,-209.69,-3.607,37.171,31],
+ ["park-near",-208.458,-3.658,37.692,-209.73,-3.416,36.741,42],
+ ["park-kerb",-213.302,-4.55,23.641,-213.51,-5.491,15.872,51],
+ ["park-gap",-211.037,-4.91,23.761,-210.034,-5.371,29.011,61],
+ ["park-road",-203.16,-4.56,39.682,-208.569,-4.751,16.414,66],
+ ["park-wheels",-207.09,-5.853,23.757,-208.611,-6.123,26.714,46],
+ ["park-snow",-207.22,5.91,36.4,-207.4,-6,36,39],
+ ["park-over",-208.68,16.3,25.9,-208.92,-6.19,25,79],
+ ["park-plan",-207.55,0.93,36.43,-207.56,-6,36.29,53],
+ ["park-left",-210.24,-4.31,41.18,-208.3,-5.22,35.63,67],
+ ["park-right",-209.18,-4.48,30.5,-207.24,-5.55,36.3,67],
+ ["park-walk",-210.21,-4.25,39.86,-212.37,-4.36,29.52,69],
+ ["park-foot",-213.72,-4.73,23.7,-212.11,-4.61,35.31,64],
+ ["park-front",-201.43,-3.69,35.27,-211.82,-4.13,36.45,51],
+ ["park-drive",-203.2,-4.25,44.38,-205.34,-4.35,31.75,65],
+ ["park-mark",-203.83,-4.18,37.93,-206.61,-5.81,36.73,48],
+ ["park-poles",-194.65,0,45,-205.21,-1.34,26.86,64],
+ ["park-context",-199.72,-3.66,49.51,-212,-1.57,33.85,72],
  ["las-front",-200.81,-2.613,14.07,-216.041,-1.56,17.254,53],
  ["las-left",-203.05,-2.871,30.23,-216.,-1.6,17.15,59],
  ["las-right",-205.2,-2.66,2.4,-216.,-1.744,17.15,57],
@@ -349,7 +368,7 @@ const MOS_VIEWS=[
 ]
 const SCOPES={
 
- "baylas":[["D7D3","D7D4"],[-216,20],["las-front","las-left","las-right","las-entry","las-walk","las-sign","las-door2","las-upper","las-roof","las-back","las-seam","las-context","las-yard","las-step","las-jamb","las-canopy","las-masonry","las-seam2","las-ridge","las-rear-step"]],
+ "baylas":[["D7D3","D7D4"],[-216,20],["park-snow","las-front","las-left","las-right","las-entry","las-walk","las-sign","las-door2","las-upper","las-roof","las-back","las-seam","las-context","las-yard","las-step","las-jamb","las-canopy","las-masonry","las-seam2","las-ridge","las-rear-step","park-over","park-plan","park-left","park-right","park-walk","park-foot","park-front","park-drive","park-mark","park-poles","park-context","park-se","park-plates","park-near","park-kerb","park-gap","park-road","park-wheels"]],
  "baysow":[["D7D4"],[-220,34],["sow-winter","sow-snow","sow-front","sow-left","sow-right","sow-walk","sow-base","sow-pair","sow-frieze","sow-corner","sow-balcony","sow-crest","sow-side","sow-door","sow-yarddoor","sow-run","sow-cross","sow-roof","sow-back","sow-west","sow-context","sow-steps","sow-rake","sow-plate","sow-stacks","sow-eaves"]],
  "baytower":[["E4BE","E4BF","E0D4"],[-187,76],["tower-winter","tower-front","tower-left","tower-right","tower-walk","tower-east","tower-street","tower-short","tower-bow","tower-balcony","tower-door","tower-shop","tower-rib","tower-dome","tower-crown","tower-roof","tower-ridge","tower-seam","tower-seamtop","tower-yard","tower-join","tower-context","tower-arch","tower-lower","tower-saj","tower-hall","tower-jamb","tower-toe","tower-pharmacy","tower-return","tower-sill","tower-10joint","tower-12joint"]],
  "bay4":[["E4BF"],[-197,62],["four-front","four-left","four-right","four-walk","four-door","four-number","four-bay","four-sign","four-roof","four-context","four-upper","four-shop","four-return","four-attic","four-base","four-brick","four-eastsign","four-rear","four-elbow","four-sill","four-westwalk","four-skylight","four-advert","four-atticside"]],
@@ -433,6 +452,7 @@ const SCOPES={
 var scene
 var surface
 var views=[]
+var parked_row
 var group_name
 var folder
 var deadline
@@ -2066,6 +2086,7 @@ func eight_sources(corner=false):
   preload("res://v660/courtyards.gd").build(scene,"D7D4")
   var model=preload("res://v660/sowinskiego.gd").new()
   model.streets(scene)
+  preload("res://v660/moscickiego/street.gd").furniture(scene,group_name)
   if not scene.has_node("Sowinskiego_2_D7D4"):return false
   scene.get_node("Lot_survey25").name="Lot_D7D4"
   for side in [[-230.11,36.28,-214.19,42.62],[-214.19,42.62,-211.,40.04],[-211.,40.04,-214.47,24.78]]:
@@ -2080,6 +2101,21 @@ func eight_sources(corner=false):
   await get_tree().physics_frame
   await get_tree().physics_frame
   if group_name=="baylas" and not preload("res://v660/moscickiego/lasuch.gd").new().check4(scene):return false
+  if group_name=="baylas":
+   parked_row=shop_walker()
+   parked_row.player.global_position=Vector3(0.,-50.,0.)
+   for pos in preload("res://v660/start.gd").PARK:
+    if pos[2]<12. or pos[2]>33. or pos[0]< -216. or pos[0]> -206.:continue
+    var car=parked_row._spawn(pos[4])
+    car.global_position=Vector3(pos[0],pos[1],pos[2])
+    car.rotation.y=pos[3]
+    parked_row.cars.append(car)
+   await get_tree().physics_frame
+   parked_row._ground_fleet()
+   await get_tree().physics_frame
+   if not preload("res://v660/moscickiego/parking.gd").fleet(parked_row):return false
+   if not await drive_sow(parked_row):return false
+  if not preload("res://v660/moscickiego/parking.gd").new().check(scene):return false
   if not model.check_corner(scene):return false
   return await check_steps_four(model)
  if lot.get_child_count()!=4:return false
@@ -2112,6 +2148,44 @@ func shop_walker():
  controller.add_child(walker)
  scene.add_child(controller)
  return controller
+
+func drive_sow(ride):
+ # Northbound pass between the occupied row and both lamp columns.
+ # Command 6 m/s on the tangent, preserve the normal collision and
+ # suspension step. No repositioning once the van starts moving.
+ var van=ride._spawn(7)
+ ride.mode=ride.CAR
+ ride.car_model=7
+ ride.body=van
+ ride.player.collision_layer=0
+ ride.player.collision_mask=0
+ ride.snow=true
+ ride.drive_yaw=.216
+ van.rotation.y=ride.drive_yaw
+ van.global_position=Vector3(-203.414,-5.62,39.46)
+ await get_tree().physics_frame
+ ride._fit(van,ride._wheels(van),0.,true)
+ var max_roll=0.
+ var tires=0
+ for k in 290:
+  await get_tree().physics_frame
+  ride.speed=6.
+  ride._step(1./60.)
+  var contact=ride._wheels(van)
+  max_roll=maxf(max_roll,absf(contact.camber))
+  if contact.n!=4 or contact.kerb or ride.collisions or ride.recoveries or not ride.grounded or ride.surface!="asfalt":
+   push_error("Sow drive "+str([k,van.global_position,ride.collisions,ride.last_hit,ride.surface,contact]))
+   return false
+  tires+=contact.n
+ print("TW_MOS van ",tires," ",ride.travel," ",ride.collisions," ",ride.recoveries," ",max_roll)
+ var ok=absf(ride.travel-29.)<.012 and max_roll<.081
+ ride.player.global_position=Vector3(0.,-50.,0.)
+ ride.body=null
+ ride.snow=false
+ ride.mode=ride.WALK
+ van.queue_free()
+ await get_tree().physics_frame
+ return ok
 
 func check_steps_four(corner=null,tower=false):
  var controller=shop_walker()
@@ -2242,7 +2316,7 @@ func bay_sources():
   if i>0:pose=poses.get(state.get_node_path(i,true),Transform3D.IDENTITY)*pose
   poses[state.get_node_path(i)]=pose
   var id=str(state.get_node_name(i))
-  var ground=group_name=="baytower" and id in ["ground650650_2","ground650650_3"]
+  var ground=group_name in ["baytower","baylas"] and id in ["ground650650_2","ground650650_3"]
   if not mesh or not ground and not id in ["kerb650_3","sidewalk650_3","sidewalk650_4","asphalt650_3","asphalt650_4"]:continue
   var node=MeshInstance3D.new()
   node.name=id
@@ -2252,7 +2326,7 @@ func bay_sources():
   node.create_trimesh_collision()
   node.get_child(0).name=id+"_col"
   node.get_child(0).get_child(0).name="CollisionShape3D"
- if root.get_child_count()!=(7 if group_name=="baytower" else 5) or not preload("res://v660/moscickiego/bay.gd").build(scene,root):return false
+ if root.get_child_count()!=(7 if group_name in ["baytower","baylas"] else 5) or not preload("res://v660/moscickiego/bay.gd").build(scene,root):return false
  await get_tree().physics_frame
  await get_tree().physics_frame
  var space=scene.get_world_3d().direct_space_state
@@ -2463,6 +2537,10 @@ func capture():
  add_child(panel)
  panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
  for v in views:
+  if parked_row:
+   parked_row.visible=v[0].begins_with("park-")
+   for car in parked_row.cars:
+    preload("res://v660/models.gd").parked(car.get_child(0),v[0]=="park-snow")
   if v[0] in ["las-front","sow-front"]:
    for canopy in scene.canopies:canopy.show()
   if v[0] in ["las-front","tower-front","sow-front","E0CF-base","fork-south","bay-front","eight-front","six-front","pair-road","four-front","strip-overview"] or v[0] in ["16-front","16-opposite","2a-front"]:

@@ -612,6 +612,8 @@ func _material_at(h:Dictionary) -> String:
 	if h.collider.has_meta("surface"):
 		name_hint = str(h.collider.get_meta("surface")).to_lower()
 	_surface_hint = name_hint
+	if p.z>=11. and p.z<=40. and p.x> -219. and p.x< -198. and str(h.collider.name).begins_with("Public_"):
+		return "asfalt" if preload("res://v660/moscickiego/parking.gd").surface(p)>=0. else ("śnieg" if snow else "bruk")
 	if name_hint.contains("snow") or name_hint.contains("śnieg"):
 		return "śnieg"
 	if name_hint.contains("asphalt") or name_hint.contains("asfalt"):

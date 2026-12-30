@@ -479,6 +479,7 @@ static func run(env,path):
  garage_fittings(world.get_node("OldTownEast"))
  if "--mos-access" in OS.get_cmdline_user_args():
   var town=world.get_node("OldTownEast")
+  if not preload("res://v660/moscickiego/parking.gd").new().check(town):push_error("Sowińskiego parking")
   if not preload("res://v660/moscickiego/tower.gd").new().check13(town):push_error("K13 integrated profile")
   if not preload("res://v660/moscickiego/lasuch.gd").new().check4(town):push_error("D7D3 integrated profile")
   if not preload("res://v660/sowinskiego.gd").new().check_corner(town):push_error("D7D4 integrated profile")

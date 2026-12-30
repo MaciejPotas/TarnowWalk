@@ -65,6 +65,35 @@ float marking(vec2 at,vec2 a,vec2 b,float width,float aa){
  float s=clamp(dot(at-a,v)/dot(v,v),0.,1.);
  return strip(length(at-a-s*v),width,aa);
 }
+// The continuous strip on the west side of Sowińskiego meets the
+// measured end bay at the corner. No overlapping polygons or extra
+// collisions. Positive curb distance means inside the vehicle surface.
+float sow_curb(vec2 q,float previous){
+ float facade=-214.47+(q.y-24.78)*(q.y<24.78?.208638:.227392);
+ float across=q.x-facade;
+ float pull=smoothstep(24.,33.,q.y);
+ float west=mix(1.59,2.52,pull);
+ float end_bay=q.y-37.1-.5135*(q.x+209.);
+ float apron=smoothstep(.03,.93,end_bay);
+ west+=apron*1.14;
+ float mask=smoothstep(6.,11.,q.y)*(1.-smoothstep(40.,44.,q.y));
+ mask*=1.-smoothstep(5.3,6.3,abs(across-5.5));
+ return mix(previous,.976*min(across-west,9.24-across),mask);
+}
+float sow_side(vec2 q,vec2 a,vec2 b){
+ vec2 edge_dir=normalize(b-a);
+ return dot(q-a,vec2(-edge_dir.y,edge_dir.x));
+}
+float sow_chair(vec2 u,float aa){
+ float ring=strip(length(u)-.313,.046,aa)*(1.-smoothstep(.056,.118,u.x)*smoothstep(.029,.092,u.y));
+ float chair=1.-smoothstep(.101-aa,.101+aa,length(u-vec2(.014,.557)));
+ chair=max(chair,marking(u,vec2(.035,.41),vec2(.063,.075),.049,aa));
+ chair=max(chair,marking(u,vec2(.049,.245),vec2(.308,.245),.039,aa));
+ chair=max(chair,marking(u,vec2(.063,.075),vec2(.402,.075),.047,aa));
+ chair=max(chair,marking(u,vec2(.402,.075),vec2(.514,-.194),.046,aa));
+ chair=max(chair,marking(u,vec2(.514,-.194),vec2(.617,-.152),.04,aa));
+ return max(chair,ring);
+}
 uniform bool diag_grain_off=false;
 void fragment(){
  vec4 grain=texture(powder,p/4.8);
@@ -118,6 +147,7 @@ void fragment(){
   pilot=(1.-smoothstep(2.61,2.83,dist))*smoothstep(375.,381.,p.x)*(1.-smoothstep(415.,421.,p.x));
   channel=(1.-smoothstep(.082,.154,dist))*pilot;
  }
+ if(p.x> -220. && p.x< -197. && p.y>6. && p.y<44.)margin=sow_curb(p,margin);
  float lane=smoothstep(-.08,.12,margin);
  float edge=smoothstep(.02,.08,abs(margin));
  vec3 paving=texture(slabs,p/2.1).rgb;
@@ -416,6 +446,24 @@ void fragment(){
  float joints=strip(fract((p.x+p.y*.73)*.894)-.5,.014,pix);
  base=mix(base,vec3(.323,.325,.31)*(.71+.49*grain.a)*(1.-.56*joints),curb*.98);
  base=mix(base,blocks*.526,gutter*.89);
+ // Four corners read from the orthophoto. The car hides part of A.
+ if(p.x> -211. && p.x< -204. && p.y>32.8 && p.y<39.8){
+  vec2 a=vec2(-209.7,33.6);
+  vec2 b=vec2(-206.1,35.1);
+  vec2 c=vec2(-205.3,39.);
+  vec2 d=vec2(-209.,37.1);
+  float inset=min(min(sow_side(p,a,b),sow_side(p,b,c)),min(sow_side(p,c,d),sow_side(p,d,a)));
+  float mask=smoothstep(-.044-pix,-.044+pix,inset);
+  float chalk=max(strip(inset,.064,pix),max(marking(p,a,c,.067,pix),marking(p,b,d,.067,pix)));
+  vec2 chair_at=p-vec2(-206.62,36.52);
+  vec2 icon=vec2(dot(chair_at,vec2(.417,-.909)),dot(chair_at,vec2(-.909,-.417)));
+  chalk=max(chalk,sow_chair(icon,pix));
+  float aged=.77+.24*grain.a;
+  base=mix(base,vec3(.039,.133,.295)*aged,mask*.94);
+  base=mix(base,vec3(.876,.858,.829)*aged,chalk*wear);
+  edge=mix(edge,1.,mask);
+  paint=max(paint,mask);
+ }
  // Targowa. OSM 1009182540 defines the two spans of street-side parking.
  // The seven parallel spaces are an estimate within the surveyed outline.
  if(p.x>132.0 && p.x<174.0 && p.y>36.0 && p.y<69.0){

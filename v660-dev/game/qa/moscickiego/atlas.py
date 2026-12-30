@@ -32,7 +32,8 @@ def sources():
 
 def street_entries():
     roads=json.loads((DATA/'roads.json').read_bytes())
-    for key,label,sector in [('BAY25','Pas postojowy przy Sowińskiego · nr 6–8',1),
+    for key,label,sector in [('SOWPOST','Sowińskiego · znaki i latarnie',1),
+                            ('SOWBAY','Sowińskiego · parking skośny',1),('BAY25','Pas postojowy przy Sowińskiego · nr 6–8',1),
                             ('SCREEN112','Ogrodzenie przy Mościckiego 12',1),('JOIN','Styk terenu przy Dembowskiego',4),
             ('FORK','Łącznik przy Szujskiego · węzły 74–82',6),
             ('HOD','Hodowlana · jezdnie i wyspa',7),('ZEBRA','Hodowlana · przejście piesze',7),
@@ -100,6 +101,7 @@ def entries():
     junction=(DOC/'references/styki.md').read_text('utf-8-sig').split('\n### ')[1:]
     shops=(DOC/'references/partery2.md').read_text('utf-8-sig').split('\n### ')[1:]
     west2=(DOC/'references/zachod2.md').read_text('utf-8-sig').split('\n### ')
+    side_notes=(DOC/'references/boczne1.md').read_text('utf-8-sig').split('### ')
     profiles=(DOC/'references/wschod3.md').read_text('utf-8-sig').split('\n### ')
     for r in rows:
         key=r['id']
@@ -131,9 +133,14 @@ def entries():
             r['notes']=r.get('notes','')+'\n\n'+west2[0].strip()+'\n\n'+part.strip()
             if key in ('E0FE','D870','E0CD'):
                 r.update(reference='zachod2.md',confidence='zdjęcie częściowe / ALS' if key=='E0FE' else 'prawdopodobna identyfikacja ze zdjęcia / ALS')
-        if key in ('D7D3','D7D4','E4BE','E4BF','BAY25'):
+        if key in ('D7D3','D7D4','E4BE','E4BF','BAY25','SOWPOST','SOWBAY'):
             r.setdefault('notes','')
             r['notes']+='\n\n'+(DOC/'references/wloty1.md').read_text('utf-8-sig')
+        if key in ('SOWPOST','SOWBAY'):
+            r.update(reference='wloty1.md',confidence='ortofoto / fotografia / ALS')
+        for part in side_notes[2:]:
+            if ('112_BUD' if key=='osm-221183006' else key) in part.split(' · ')[0].split(' i '):
+                r['notes']=r.get('notes','')+'\n\n'+side_notes[1]+'\n'+part
         if key=='BAY25':
             r.update(reference='jezdnie.md',confidence='ortofoto / geometria Krakowskiej',
                      notes=r['notes']+'\n\n'+(DOC/'references/jezdnie.md').read_text('utf-8-sig').split('### Pas postojowy')[-1])
@@ -202,7 +209,7 @@ def entries():
         if key in ('E4BF','E0D4'):
             r['renders']+=' mos-kr10'
         if key=='D7D4':
-            r['renders']+=' mos-sow9 mos-la12'
+            r['renders']+=' mos-sow9 mos-la12 mos-pk7'
         if key in ('D760','E0D4','E4BF'):
             r['renders']+=' mos-468b mos-468c mos-468d mos-468e'
         if key=='E0CF':

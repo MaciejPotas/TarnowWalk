@@ -88,6 +88,8 @@ func run(controller):
   tour.append_array([25,26,27])
   if not rendered:preload("res://v660/moscickiego/route_test.gd").sample(self)
   if not rendered and "--mos-access" in flags:
+   hub.ride._ground_fleet()
+   verify(preload("res://v660/moscickiego/parking.gd").fleet(hub.ride),"Sow fleet")
    preload("res://v660/inspect.gd").check_thresholds(hub.ext.get_parent(),hub.ext.get_world_3d().direct_space_state,hub.ext)
   if not rendered and "--mos-departures" in flags:
    await preload("res://v660/moscickiego/tour.gd").new().depart(self)
