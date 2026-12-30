@@ -53,11 +53,13 @@ func enter():
  env.background_color=Color("2d2431")
  env.ambient_light_source=Environment.AMBIENT_SOURCE_COLOR
  env.ambient_light_color=Color("e5ebff")
- env.ambient_light_energy=.205
+ env.ambient_light_energy=.156
  env.tonemap_mode=Environment.TONE_MAPPER_FILMIC
  env.ssao_enabled=true
- env.ssao_radius=.75
- env.ssao_intensity=3
+ env.ssao_radius=1.23
+ env.ssao_light_affect=.66
+ env.ssao_detail=1.78
+ env.ssao_intensity=4.2
  env.glow_enabled=true
  env.glow_intensity=.45
  cam.environment=env

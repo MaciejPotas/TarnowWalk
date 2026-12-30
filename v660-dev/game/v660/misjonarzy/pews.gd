@@ -40,8 +40,31 @@ func rail():
   wood(x,.484,0,.105,.052,.25,EDGE)
   wood(x,.741,0,.098,.438,.17,OAK)
   wood(x,.952,0,.108,.053,.233,EDGE)
-  part(1,Vector3(x,1.008,0),Vector3(.099,.167,.195),OAK)
-  part(1,Vector3(x,1.093,0),Vector3(.069,.103,.071),EDGE)
+  for signum in [-1,1]:
+   beam(0,Vector3(x,.961,.111*signum),Vector3(x,1.105,0),.074,EDGE)
+   beam(0,Vector3(x,.929,.116*signum),Vector3(x,1.062,0),.068,DARK)
+   var at=Vector3(x+side*.053,.502,.087*signum)
+   beam(0,at,at+Vector3.UP*.343,.021,EDGE)
+   beam(0,at+Vector3.UP*.338,Vector3(x+side*.053,.923,0),.021,EDGE)
+   for k in 6:
+    part(1,at+Vector3.UP*(.021+.019*k),Vector3(.026,.017,.024),DARK)
+   for y in [.161,.776]:
+    part(1,Vector3(x+side*.056,y,.042*signum),Vector3(.022,.022,.022),Color("b09062"))
+   if side<0:continue
+   for xx in [-1.005,-.335,.335,1.005]:
+    for level in [.267,.637]:
+     var foot=Vector3(xx+signum*.212,level-.079,.045)
+     var tip=Vector3(xx,level+.098,.045)
+     beam(0,foot,foot+Vector3.UP*.098,.017,DARK)
+     var spring=foot+Vector3.UP*.097
+     for i in range(1,6):
+      var u=i*.2
+      var point=spring.lerp(tip,u)+Vector3.UP*.016*sin(TAU*u)
+      var prev=spring.lerp(tip,u-.2)+Vector3.UP*.016*sin(TAU*(u-.2))
+      beam(0,prev,point,.019,DARK)
+     var knot=Vector3(xx+signum*.141,level+.052,.043)
+     for angle in [0.,TAU/3.,TAU*2./3.]:
+      part(1,knot+Vector3(.018*cos(angle),.018*sin(angle),0),Vector3(.029,.031,.018),EDGE)
   for angle in [0.,TAU/3.,TAU*2./3.]:
    part(1,Vector3(x+side*.046,1.01+.031*cos(angle),.031*sin(angle)),Vector3(.02,.052,.052),DARK)
   for k in [-1,1]:
@@ -60,6 +83,13 @@ func bench():
  for x in [-1.37,1.37]:
   wood(x,.32,-.206,.08,.56,.297,OAK)
   wood(x,.599,-.183,.097,.045,.367,EDGE)
+  var face=x+.044*sign(x)
+  for k in [-1,1]:
+   var p=Vector3(face,.129,-.208+.104*k)
+   beam(0,p,p+Vector3.UP*.247,.024,DARK)
+   beam(0,p+Vector3.UP*.239,Vector3(face,.466,-.208),.023,DARK)
+   for j in 3:
+    part(1,Vector3(face,.37+j*.019,-.208+k*.021),Vector3(.027,.031,.028),EDGE)
   part(1,Vector3(x,.568,-.369),Vector3(.104,.126,.118),OAK)
 
 func visitor(id:int):
@@ -138,7 +168,12 @@ func furnish():
   mat.vertex_color_use_as_albedo=true
   mat.vertex_color_is_srgb=true
   mat.roughness=.41 if kind<2 else .87
-  mesh.material=mat
+  if kind<2:
+   var oak=ShaderMaterial.new()
+   oak.shader=preload("res://v660/misjonarzy/finish.gdshader")
+   oak.set_shader_parameter("mode",4)
+   mesh.material=oak
+  else:mesh.material=mat
   var mm=MultiMesh.new()
   mm.transform_format=MultiMesh.TRANSFORM_3D
   mm.use_colors=true

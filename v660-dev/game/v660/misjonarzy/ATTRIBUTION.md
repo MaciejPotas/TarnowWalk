@@ -1,0 +1,14 @@
+# Kościół Świętej Rodziny w Tarnowie - materiały fotograficzne
+
+Fotografie z Wikimedia Commons oraz ich adaptacje w teksturach są objęte licencją [Creative Commons Uznanie autorstwa - Na tych samych warunkach 4.0 Międzynarodowe](https://creativecommons.org/licenses/by-sa/4.0/). Przy dystrybucji zachowaj autorów, odnośniki do źródeł, informację o zmianach i licencję tych materiałów. Ten wykaz dotyczy wymienionych materiałów graficznych.
+
+- [mary.jpg](https://commons.wikimedia.org/wiki/File%3AHoly_Family_Church%2C_stained_glass_window_%281%29_design._by._Stefan_Matejko%2C_41_Krakowska_street%2C_Tarn%C3%B3w%2C_Lesser_Poland_Voivodeship%2C_Poland.jpg) - Zygmunt Put (Zetpe0202), Holy Family Church, stained glass window (1) design. by. Stefan Matejko, 41 Krakowska street, Tarnów, Lesser Poland Voivodeship, Poland.jpg. CC BY-SA 4.0.
+- [vincent.jpg](https://commons.wikimedia.org/wiki/File%3AHoly_Family_Church%2C_stained_glass_window_%282%29_design._by._Stefan_Matejko%2C_41_Krakowska_street%2C_Tarn%C3%B3w%2C_Lesser_Poland_Voivodeship%2C_Poland.jpg) - Zygmunt Put (Zetpe0202), Holy Family Church, stained glass window (2) design. by. Stefan Matejko, 41 Krakowska street, Tarnów, Lesser Poland Voivodeship, Poland.jpg. CC BY-SA 4.0.
+- [altar38.png](https://commons.wikimedia.org/wiki/File%3ATarn%C3%B3w_ul._Krakowska_41._A_319_PL_619714._Ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._Rodziny_o%C5%82tarz_a.jpg) - Janusz Krzyżek, Tarnów ul. Krakowska 41. A 319 PL 619714. Kościół św. Rodziny ołtarz a.jpg. CC BY-SA 4.0.
+- [altar39.jpg](https://commons.wikimedia.org/wiki/File%3ATarn%C3%B3w_ul._Krakowska_41._A_319_PL_619714._Ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._Rodziny_o%C5%82tarz_b.jpg) - Janusz Krzyżek, Tarnów ul. Krakowska 41. A 319 PL 619714. Kościół św. Rodziny ołtarz b.jpg. CC BY-SA 4.0.
+- [altar41.jpg](https://commons.wikimedia.org/wiki/File%3ATarn%C3%B3w_ul._Krakowska_41._A_319_PL_619714._Ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._Rodziny_o%C5%82tarz_d.jpg) - Janusz Krzyżek, Tarnów ul. Krakowska 41. A 319 PL 619714. Kościół św. Rodziny ołtarz d.jpg. CC BY-SA 4.0.
+- [altar37.jpg](https://commons.wikimedia.org/wiki/File%3ATarnow_Misjonarze_5.jpg) - Bart260, Tarnow Misjonarze 5.jpg. CC BY-SA 4.0.
+- [art70.jpg](https://commons.wikimedia.org/wiki/File%3ATarnow_Misjonarze_3.jpg) - Bart260, Tarnow Misjonarze 3.jpg. CC BY-SA 4.0.
+- [art82.jpg](https://commons.wikimedia.org/wiki/File%3ATarn%C3%B3w_ul._Krakowska_41._A_319_PL_619714._Ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._Rodziny_sklepienie.jpg) - Janusz Krzyżek, Tarnów ul. Krakowska 41. A 319 PL 619714. Kościół św. Rodziny sklepienie.jpg. CC BY-SA 4.0.
+
+Zmiany obejmują zmniejszenie i kompresję plików. W grze wybrane fragmenty nałożono współrzędnymi UV na poszczególne lancety, profile reliefów nastaw oraz pola polichromii. Oświetlenie, geometria i kadrowanie zmieniają wygląd oryginałów.

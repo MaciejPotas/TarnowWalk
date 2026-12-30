@@ -44,12 +44,40 @@ func run(h):
  portal.enter()
  portal.hub=null
  portal.hint.hide()
- for shot in [["door",0,15.7,0,.12,71],["nave",0,11.8,0,.215,53],["mid",0,2,0,.22,71],["choir",0,-10,PI,.18,71],["altar",0,-13,0,.39,71],["vault",0,-8.7,0,1.46,73],["west",0,-10,PI/2,.45,72],["organ",0,3,PI,.44,63],["aisle",-5.8,9,0,.21,67],["chapel",-7,-18,0,.32,58],["passage",-9.37,-12,0,.24,72],["shrine",10.08,-11,PI,.22,67],["confession",-3.12,15.48,PI/2,-.08,64],["glass",5,-10,-PI/2,.65,65]]:
+ for shot in [["door",0,15.7,0,.12,71],["nave",0,11.8,0,.215,53],["mid",0,2,0,.22,71],["choir",0,-10,PI,.18,71],["altar",0,-13,0,.39,71],["vault",0,-8.7,0,1.46,73],["west",0,-10,PI/2,.45,72],["organ",0,3,PI,.44,63],["aisle",-5.8,9,0,.21,67],["chapel",-8.822,-18.72,-.161,.32,58],["passage",-9.37,-12,0,.24,72],["shrine",10.08,-11,PI,.22,67],["confession",-3.12,15.48,PI/2,-.08,64],["glass",5,-10,-PI/2,.65,65]]:
   portal.cam.position=Vector3(shot[1],1.66,shot[2])
+  if portal.cam.position.y<2.2 and not portal.nave.clear_at(portal.cam.position):
+   push_error("Camera inside obstacle: "+str(shot[0]))
   portal.cam.rotation=Vector3(shot[4],shot[3],0)
   portal.cam.fov=shot[5]
   for j in 4:await RenderingServer.frame_post_draw
 
+  save(dir,shot[0])
+ # Include close-ups and the elevated view from the organ gallery.
+ for shot in [["triforium",0,6,6.6,1.35,0.53,66],
+  ["apsefan",0,-19.5,2.1,0,1.016,63],
+  ["gallery",0,13.43,7.36,0,-0.077,53],
+  ["reredos",0,-21.6,2.1,0,0.465,75],
+  ["rose",-7.5,-23.48,1.7,0,0.46,78],
+  ["joseph",-10.08,-10,1.66,3.14159,0.218,55],
+  ["stations",-5.41,7.79,1.62,1.571,0.08,44],
+  ["stall",0.05,-21,1.96,-1.7,0.015,68],
+  ["east",5.44,-11.48,1.66,-.216,.27,61],
+  ["left",-5.44,-11.48,1.66,.216,.27,61],
+  ["passion",-0.05,-9,1.69,0,0.74,59],
+  ["porch",0,12.79,1.66,3.14159,0.05,60],
+  ["anthony",-5.18,5,1.66,PI/2,.176,60],
+  ["pulpit",-.34,-8.4,1.66,2.52,.343,78],
+  ["chapelorgan",-7.67,-23.83,1.72,3.14159,.139,64],
+  ["choirdetail",0,10.43,7.23,3.14159,.435,66],
+  ["bay",4.998,4.232,1.66,-1.774,.23,77],
+  ["vincent",5.18,5,1.66,-PI/2,.176,60]]:
+  portal.cam.position=Vector3(shot[1],shot[3],shot[2])
+  if portal.cam.position.y<2.2 and not portal.nave.clear_at(portal.cam.position):
+   push_error("Camera inside obstacle: "+str(shot[0]))
+  portal.cam.rotation=Vector3(shot[5],shot[4],0)
+  portal.cam.fov=shot[6]
+  for j in 4:await RenderingServer.frame_post_draw
   save(dir,shot[0])
  portal.leave()
  get_tree().quit()
@@ -71,7 +99,7 @@ func route(nave):
      push_error("Blocked or unexpected step at "+str(p))
      return false
   path.reverse()
- for p in [Vector3(2,0,2),Vector3(-7,0,-16),Vector3(-8,0,-17.2),Vector3(0,0,-18.5),Vector3(4,0,-3),Vector3(-6,0,-20),Vector3(-6.67,0,15.2),Vector3(10,0,-4)]:
+ for p in [Vector3(2,0,2),Vector3(-7,0,-16),Vector3(-8,0,-17.2),Vector3(0,0,-18.5),Vector3(4,0,-3),Vector3(-6,0,-20),Vector3(-6.67,0,15.2),Vector3(10,0,-4),Vector3(-3.23,0,-4.32),Vector3(-3.23,0,-6.22),Vector3(6.38,0,-16),Vector3(-6.38,0,-16),Vector3(-7,0,-18)]:
   if nave.clear_at(p):
    push_error("Unexpected opening at "+str(p))
    return false

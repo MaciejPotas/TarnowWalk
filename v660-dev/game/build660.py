@@ -77,6 +77,8 @@ def build(base,out,*,audit_at=False):
  for name in ('licenses','music'):
   if name=='music' and not (base/name).is_dir():(out/name).mkdir(exist_ok=True)
   elif not (out/name).exists():shutil.copytree(base/name,out/name)
+ # Keep Creative Commons credits available without extracting the PCK.
+ shutil.copyfile(root/'v660/misjonarzy/ATTRIBUTION.md',out/'licenses/Misjonarzy.md')
  for asset in ('Diagnostyka.cmd','qa/diag_metrics.cjs','qa/diag_geometry.cjs','DIAGNOSTYKA.txt'):
   shutil.copyfile(root/asset,out/Path(asset).name)
  print('Built',len(items),'resources',len(changes),'overrides')
