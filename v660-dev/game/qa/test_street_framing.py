@@ -16,6 +16,23 @@ def clear(x,z,poly,radius=.35):
     return not inside
 
 class FramingTest(unittest.TestCase):
+    def test_pilznenska_and_wekslarska_pavements(self):
+        from math import hypot
+        from historic import BP4_OUTLINE
+        lots={r[0]:r[1] for r in json.loads((ROOT/'parcels.json').read_bytes())}
+        lots['BP4']=BP4_OUTLINE
+        cameras=json.loads((ROOT/'street_cameras.json').read_bytes())
+        for lot in ['DC94','DCF4','DCF5','DC37','DC38','DC39','D9A4']:
+            self.assertEqual(set(cameras[lot]),set('01234'))
+            for k,(x,z,a,b) in cameras[lot].items():
+                length=hypot(a-x,b-z)
+                self.assertGreater(length,2.)
+                points=[(x,z)]
+                if k=='4':points.append((x+(b-z)*1.15/length,z-(a-x)*1.15/length))
+                for u,v in points:
+                    for key,poly in lots.items():
+                        self.assertTrue(clear(u,v,poly,.88),f'{lot}/{k} {u},{v} too close to {key}')
+
     def test_cameras_clear_even_unloaded_neighbours(self):
         lots={r[0]:r[1] for r in json.loads((ROOT/'parcels.json').read_bytes())}
         from historic import BP4_OUTLINE
@@ -25,7 +42,7 @@ class FramingTest(unittest.TestCase):
         self.assertFalse(clear(373.962,-139.497,lots['E092']))
         lines=(ROOT/'views.gd').read_text('utf8').splitlines()
         views=[json.loads(s.strip().rstrip(',')) for s in lines if s.strip().startswith(('["DCF6-','["E091-','["DD16-','["E090-','["E08F-','["E08D-','["DCF7-','["E6DF-','["E094-','["DC94-','["DCF4-','["DCF5-'))]
-        self.assertEqual(len(views),156)
+        self.assertEqual(len(views),161)
         for key,x,y,z,*_ in views:
             for lot,poly in lots.items():
                 self.assertTrue(clear(x,z,poly),key+' too close to '+lot)

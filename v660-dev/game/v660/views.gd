@@ -1499,6 +1499,11 @@ func run(q,start:int,count:int):
    ["DCF5-tile",342.933,35.824,-84.365,339.656,11.599,-101.031,77],
    ["DCF5-westwall",329.554,8.978,-87.534,330.813,10.74,-92.045,79],
    ["DCF5-back",329.216,7.266,-116.346,331.304,8.957,-113.734,84],
+   ["DCF5-glass",337.766,7.166,-82.664,337.44,7.191,-85.583,76],
+   ["DCF5-planks",340.936,7.485,-84.266,340.672,7.292,-86.561,82],
+   ["DCF5-stara",330.343,7.336,-82.112,332.231,8.559,-86.043,88],
+   ["DCF5-gable",328.937,12.657,-86.961,332.621,14.894,-89.014,87],
+   ["DCF5-service",336.165,6.715,-117.285,335.753,6.453,-114.448,84],
    ["BP4-plan",401.15,32.96,-129.65,400.84,3.54,-135.44,62]]:
    c.global_position=Vector3(view[1],view[2],view[3])
    c.look_at(Vector3(view[4],view[5],view[6]))
@@ -1552,6 +1557,9 @@ func historic_physics(district,space):
  if not preload("res://v660/wekslarska19.gd").probes(space):
   qa.bad+=1
   push_error("Wekslarska 19 pavement")
+ if not preload("res://v660/wekslarska4.gd").probes(space):
+  qa.bad+=1
+  push_error("Wekslarska 4 pavement")
  if not preload("res://v660/wekslarska6.gd").probes(space):
   qa.bad+=1
   push_error("Wekslarska 6 stairs")

@@ -22,8 +22,8 @@ const SCOPES={
  "gable12":[["E08F"],[335,-158],["E08F-bima","E08F-stair","E08F-grille","E08F-north","E08F-roof","E08F-front","E08F-entry","E08F-lane","E08F-gallery","E08F-view","E08F-eaves","E08F-back"]],
  "lanepair":[["E08F","E090"],[349,-163],["E090-wing","E090-gable","E090-alley","E090-join","E090-path","E08F-side","E090-plaque","E090-west","E08F-gallery"]],
  "innroof":[["E090"],[353,-161],["E090-join","E090-gable","E090-wing"]],
- "weks46":[["DCF4","DCF5"],[346,-98],["DCF5-party","DCF4-shutters","DCF4-front","DCF5-front","DCF4-lane","DCF4-loft","DCF5-tile","DCF4-cross"]],
- "weks4":[["DCF5"],[337,-99],["DCF5-front","DCF5-west","DCF5-east","DCF5-arch","DCF5-door","DCF5-party","DCF5-upper","DCF5-tile","DCF5-westwall","DCF5-back"]],
+ "weks46":[["DCF4","DCF5"],[346,-98],["DCF5-party","DCF4-shutters","DCF4-front","DCF5-front","DCF4-lane","DCF4-loft","DCF5-tile","DCF4-cross","DCF5-glass","DCF5-east","DCF5-stara","DCF5-gable"]],
+ "weks4":[["DCF5"],[337,-99],["DCF5-front","DCF5-west","DCF5-east","DCF5-arch","DCF5-door","DCF5-party","DCF5-upper","DCF5-tile","DCF5-westwall","DCF5-back","DCF5-glass","DCF5-planks","DCF5-stara","DCF5-gable","DCF5-service"]],
  "weks6":[["DCF4"],[355,-103],["DCF4-front","DCF4-pyza","DCF4-door","DCF4-shutters","DCF4-corner","DCF4-gable","DCF4-end","DCF4-lane","DCF4-loft","DCF4-tile","DCF4-yard","DCF4-steps","DCF4-numeral","DCF4-counter","DCF4-menu","DCF4-north","DCF4-roof","DCF4-cross"]],
  "tickets":[["DC94"],[394,-108],["DC94-frontage","DC94-ticket","DC94-shade","DC94-entry","DC94-stairs","DC94-handrail","DC94-upper","DC94-east","DC94-west","DC94-back","DC94-attic","DC94-threshold","DC94-day","DC94-crest"]],
  "bp5":[["E094"],[405,-105],["E094-north","E094-shop","E094-angle","E094-szeroka","E094-cross","E094-gable","E094-passage","E094-rear","E094-top","E094-cornice","E094-west","E094-long","E094-door","E094-plate","E094-gate","E094-local","E094-relief","E094-dish","E094-yard","E094-return"]],
@@ -199,6 +199,8 @@ func start():
    push_error("No Wekslarska 4 roof")
    get_tree().quit(2)
    return
+ if group_name in ["weks4","weks46"]:
+  preload("res://v660/wekslarska4.gd").new().install(scene)
  if group_name in ["weks6","weks46"]:
   if not slopes(targets):
    push_error("No Wekslarska 6 roof")
@@ -363,6 +365,11 @@ func start():
   await get_tree().physics_frame
   if not preload("res://v660/wekslarska19.gd").probes(scene.get_world_3d().direct_space_state):
    push_error("Wekslarska 19 pavement")
+   get_tree().quit(2)
+   return
+ if group_name in ["weks4","weks46"]:
+  if not preload("res://v660/wekslarska4.gd").probes(scene.get_world_3d().direct_space_state):
+   push_error("Wekslarska 4 pavement")
    get_tree().quit(2)
    return
  if group_name in ["weks6","weks46"]:
