@@ -1,3 +1,7 @@
+## 2026-12-30 - W660C124
+
+[Wałowa 47 i uzupełnienie Bramy Pilzneńskiej](checkpoint124.md). 14 PASS, 296 otwartych po dodaniu BP4 do rejestru. [Minimalne próby](../../qa/README.md) i [źródła dla następnych ulic](references124.md). Najpierw uwagi do BP4 i Żydowskiej 22. Sprawdzić tyły kamienic od Wąskiej, zachowując odebrane elewacje Wałowej.
+
 ## 2026-12-30 - W660C122
 
 [Wałowa 29 i Goldhammera 1 po poprawkach C121](checkpoint122.md). 13 PASS, 296 otwartych. [Minimalne próby i kontrola starszych warstw](../../qa/README.md). Następne cele to górne elewacje Wałowej 47 i brakująca Brama Pilzneńska 4. [Materiały badacza](references121.md).

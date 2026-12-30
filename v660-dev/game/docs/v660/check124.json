@@ -1,0 +1,288 @@
+{
+  "frames": 177,
+  "baseline_only": [
+    "historic-twL02-junction-east",
+    "views/BP4-control",
+    "views/BP4-detail",
+    "views/BP4-front",
+    "views/BP4-left",
+    "views/BP4-pedestrian",
+    "views/BP4-right",
+    "views/BP4-street",
+    "views/D7A6-control",
+    "views/D7A6-detail",
+    "views/D7A6-front",
+    "views/D7A6-left",
+    "views/D7A6-pedestrian",
+    "views/D7A6-right",
+    "views/D7A6-street",
+    "views/DB72-control",
+    "views/DB72-detail",
+    "views/DB72-front",
+    "views/DB72-left",
+    "views/DB72-pedestrian",
+    "views/DB72-right",
+    "views/DB72-street",
+    "views/DB73-control",
+    "views/DB73-detail",
+    "views/DB73-front",
+    "views/DB73-left",
+    "views/DB73-pedestrian",
+    "views/DB73-right",
+    "views/DB73-street",
+    "views/E092-control",
+    "views/E092-detail",
+    "views/E092-front",
+    "views/E092-left",
+    "views/E092-pedestrian",
+    "views/E092-right",
+    "views/E092-street",
+    "views/E094-control",
+    "views/E094-detail",
+    "views/E094-front",
+    "views/E094-left",
+    "views/E094-pedestrian",
+    "views/E094-right",
+    "views/E094-street"
+  ],
+  "baseline": 135,
+  "retired": [
+    "historic-twL02-junction"
+  ],
+  "matched": 134,
+  "mismatches": {},
+  "missing": [],
+  "public_views": {
+    "DB74": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "E093": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "E090": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "E091": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "twL02": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "twL02w": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "DBAB": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "DAC2": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ]
+  },
+  "isolation_samples": 2830,
+  "seconds": 95.39,
+  "bima_perimeter": 84,
+  "market": {
+    "customers": 12,
+    "animated": 12,
+    "stacks": 9,
+    "baskets": 10,
+    "awnings": 12,
+    "produce": 5281,
+    "source": "menu.log",
+    "survey_animation_sample": false,
+    "pck_sha256": "9bbf1e803f47476a4f17dffa7c75fc19887cf17221f2191d85ffbe754ffbfbb4"
+  },
+  "walowa": {
+    "facades": 6,
+    "windows": 67,
+    "entries": 13
+  },
+  "median_draw_calls": 5273.0,
+  "median_triangles": 10417875.0,
+  "revision": "W660C124",
+  "code": "305feca1950db776de0a2a11c1a0c9b197a8a9ef",
+  "engine": "4.7.2 Windows",
+  "baseline_code": "ec3f8b1e570a4af959f704072ddc9bdd772d91b5",
+  "windows_sha256": "d98219998213870f3e7df4fd93f61c5d3b183ae6997362ba4d357bc374c3c78d",
+  "pck_sha256": "9bbf1e803f47476a4f17dffa7c75fc19887cf17221f2191d85ffbe754ffbfbb4",
+  "qa": 357,
+  "fleet": 6,
+  "assets": 281,
+  "starts": 75,
+  "start_errors": [],
+  "route_samples": 1431,
+  "obstructions": 0,
+  "passages": 54,
+  "max_step_m": 0.01594186,
+  "planting_hits": 6,
+  "retained_bays": 38,
+  "dbab_doors": 5,
+  "dbab_probes": 15,
+  "dac2_doors": 2,
+  "dac2_probes": 6,
+  "dac2_local_probes": 9,
+  "dac2_old_triangles": 3,
+  "gate_inset_m": 0.94,
+  "full": {
+    "before": {
+      "first_ms": 99944,
+      "last_ms": 120571,
+      "foreground_samples": 3508,
+      "exit": 0,
+      "right_focus_samples": 0,
+      "game_focused": false,
+      "visible_samples": 1018,
+      "secondary_verified": true,
+      "seconds": 122.8711054000014
+    },
+    "after": {
+      "first_ms": 71890,
+      "last_ms": 93574,
+      "foreground_samples": 2830,
+      "exit": 0,
+      "right_focus_samples": 0,
+      "game_focused": false,
+      "visible_samples": 615,
+      "secondary_verified": true,
+      "seconds": 95.38646049999807
+    }
+  },
+  "local_only": [
+    {
+      "area": "roof47",
+      "frames": 4,
+      "lots": [
+        "E093"
+      ],
+      "first_ms": 11828,
+      "last_ms": 11896,
+      "seconds": 13.481
+    },
+    {
+      "area": "bp4",
+      "frames": 6,
+      "lots": [
+        "BP4"
+      ],
+      "first_ms": 7853,
+      "last_ms": 7968,
+      "seconds": 8.617
+    },
+    {
+      "area": "bp4join",
+      "frames": 5,
+      "lots": [
+        "E092",
+        "E093",
+        "BP4"
+      ],
+      "first_ms": 12783,
+      "last_ms": 12905,
+      "seconds": 14.21
+    }
+  ],
+  "BP4_survey": [
+    345,
+    2.54778671264648,
+    3.0611686706543,
+    [
+      [
+        391.348175048828,
+        -139.352462768555,
+        "Lot_E092",
+        5.51
+      ],
+      [
+        391.876617431641,
+        -138.442443847656,
+        "Lot_BP4",
+        5.51
+      ],
+      [
+        391.348175048828,
+        -139.352462768555,
+        "Lot_E092",
+        9.41
+      ],
+      [
+        391.876617431641,
+        -138.442443847656,
+        "Lot_BP4",
+        9.41
+      ],
+      [
+        391.348175048828,
+        -139.352462768555,
+        "Lot_E092",
+        12.41
+      ],
+      [
+        391.876617431641,
+        -138.442443847656,
+        "Lot_BP4",
+        12.41
+      ]
+    ]
+  ],
+  "BP4_access": {
+    "windows": 29,
+    "approach": 3,
+    "gate": 13,
+    "yard_doors": 74,
+    "street": 132,
+    "max_step": 0.0216
+  },
+  "review": {
+    "E093": {
+      "result": "PASS",
+      "score": 86,
+      "paired": 18
+    },
+    "BP4": {
+      "result": "FAIL",
+      "preliminary_score": 84,
+      "paired": 3,
+      "new_views": 7
+    }
+  }
+}
