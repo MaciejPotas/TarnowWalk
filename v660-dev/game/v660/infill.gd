@@ -48,11 +48,15 @@ static func build_rows(d,rows,loader=null):
    datum=preload("res://v660/promenade.gd").floor_sample(d,Vector3(-363.42,0.,39.82))-.55
    for v in polygons[4][1]:v[2]=maxf(v[2],10.77)
   if row[0]=="E00F":datum=-12.816 # 202.03 m LoD2 base
+  if row[0]=="DF7D":
+   datum=-12.246 # H 202.60, adjusted to the measured ridge
+   preload("res://v660/moscickiego/house20.gd").roof_polygons(polygons)
   if row[0]=="DF7E":datum=-12.236 # LoD2 at 202.61 m
   row[2]=datum
   if row[0]=="E013":preload("res://v660/moscickiego/starowolskiego2a.gd").new().build(d,row,polygons)
   if row[0]=="E012":preload("res://v660/moscickiego/starowolskiego.gd").new().build(d,row,polygons)
   d.block(row)
+  if row[0]=="DF7D":preload("res://v660/moscickiego/house20.gd").new().build(d)
   if row[0]=="DF7E":preload("res://v660/moscickiego/house18.gd").new().build(d)
   if row[0]=="E00F":preload("res://v660/moscickiego/house17.gd").new().build(d,datum)
   if row[0] in ["D7D7","E0D3","E0CF"]:preload("res://v660/moscickiego/fronts.gd").new().install(d,row[0],datum)
@@ -110,6 +114,7 @@ static func build_rows(d,rows,loader=null):
    var added=0
    for face in polygons:
     if face[0]!=category:continue
+    if row[0]=="DF7D" and face in [polygons[17],polygons[19],polygons[21]]:continue
     if row[0]=="DF7E":
      if category=="Roof" and (layer=="Copper")!=(face==polygons[34]):continue
      if face==polygons[7]:continue
@@ -124,6 +129,13 @@ static func build_rows(d,rows,loader=null):
     var raised=row[0]=="DAC2" and gate.cut_face(row,face)
     for v in face[1]:
      var y=v[2]+datum
+     if row[0]=="DF7D" and category=="Wall" and v[2]>8.:
+      # Slip the surveyed wall below the extended metal eave. Short
+      # returns and the rear walls share vertices at the offsets.
+      var offset=Vector2(v[0]+391.81,v[1]-61.11)
+      var along=Vector2(-22.02,8.13).normalized()
+      var depth=-along.cross(offset)
+      if depth>12.41 and along.dot(offset)>3.77:y-=.067
      if row[0]=="DF7E":
       # Keep the attic on top of each individually pierced wall.
       if face in [polygons[11],polygons[13],polygons[15]]:y=maxf(y,datum+10.879)
@@ -174,6 +186,9 @@ static func build_rows(d,rows,loader=null):
     st.commit(mesh)
     var style=absi(hash(row[0]))
     var finish=materials[style%3]
+    if row[0]=="DF7D":
+     finish=preload("res://v660/moscickiego/house17.gd").plaster17(d,Color("dfd0b4"))
+     finish.set_shader_parameter("grade",-11.766)
     if row[0]=="DF7E":
      finish=preload("res://v660/moscickiego/house17.gd").plaster17(d,Color("dfac52"))
      finish.set_shader_parameter("grade",-11.756)
@@ -194,6 +209,10 @@ static func build_rows(d,rows,loader=null):
       finish=d.roof_material("a57f70" if layer=="Copper" else "798e81")
       finish.set_shader_parameter("standing_seam",true)
       finish.set_shader_parameter("sheet_size",Vector2(.6,0.))
+     if row[0]=="DF7D":
+      finish=d.roof_material("a85e59")
+      finish.set_shader_parameter("standing_seam",true)
+      finish.set_shader_parameter("sheet_size",Vector2(.189,0.))
      if row[0]=="DF80":
       finish=d.roof_material("413d3d")
       finish.set_shader_parameter("standing_seam",true)

@@ -721,9 +721,13 @@ func settle(d,loader=null):
  var block=StaticBody3D.new()
  block.name="Roots"
  lifeline.add_child(block)
+ # Consume each template and twist even when a measured garden replaces
+ # an old proxy. Other groves keep the same seasonal crowns and RNG stream.
+ var measured=[Vector2(-388.71,54.35),Vector2(-392.882,54.63),Vector2(-397.353,57.295),
+               Vector2(-398.796,61.224),Vector2(-409.71,59.35),Vector2(-410.71,64.35)]
  var stems=records.duplicate()
  stems.append_array(JSON.parse_string(FileAccess.get_file_as_string("res://v660/moscickiego/groves.json")))
- print("TW_MOS trees ",stems.size()-records.size())
+ var replaced_garden=0
  rng.seed=613849
  for r in stems:
   var x=float(r[0])
@@ -734,6 +738,9 @@ func settle(d,loader=null):
   var size=Vector3(rnd(.77,1.05),rnd(.958,1.18),rnd(.76,1.04))*scale0
   var pose=Transform3D(twist.scaled_local(size),foot)
   var pattern=templates[rng.randi()%5]
+  if Vector2(x,z) in measured:
+   replaced_garden+=1
+   continue
   for part in pattern:
    var obj=MeshInstance3D.new()
    obj.name="Grove_%s_%d_%d_%s"%[r[3],x,z,part]
@@ -753,6 +760,7 @@ func settle(d,loader=null):
   stem_body.shape=cylinder
   stem_body.position=foot+Vector3.UP*(cylinder.height*.5-.127)
   block.add_child(stem_body)
+ print("TW_MOS trees ",stems.size()-records.size()-replaced_garden," garden replacements ",replaced_garden)
  await undergrowth(d,records,lifeline,loader)
  await banks(d,lifeline,loader)
  previous=-2

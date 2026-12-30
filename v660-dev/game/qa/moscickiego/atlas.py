@@ -230,6 +230,17 @@ def entries():
             r['renders']=r['renders'].replace('mos-16g','mos-16e mos-16f mos-16g')
         if key in ('DF80','DF7E','D7F4','E012','E013','DB29'):
             r['renders']=(r['renders']+' mos-16k mos-18h mos-18j mos-18p').strip()
+        if key in ('DF7D','DF7E','DF7F'):
+            r['renders']=(r['renders']+' mos-20f mos-20h').strip()
+        if key=='DF37':
+            # INVENTORY retains the eastern OSM address match. The municipal
+            # address point on the longer west wing is 21 (see dom19.md).
+            r.update(address='Ignacego Mościckiego 21 · narożnik nr 19 w OSM',
+                     reference='dom19.md',confidence='PRG / NID / ALS / LoD2')
+            r['notes']=r.get('notes','')+'\n\n'+(DOC/'references/dom19.md').read_text('utf-8-sig')
+        if key=='DF7C':
+            r.update(reference='dom22.md',confidence='zdjęcia / ALS / ortofoto / LoD2')
+            r['notes']=r.get('notes','')+'\n\n'+(DOC/'references/dom22.md').read_text('utf-8-sig')
         if key=='DF7D':
             r.update(reference='dom20.md',confidence='ALS / ortofoto / LoD2')
             r['notes']=r.get('notes','')+'\n\n'+(DOC/'references/dom20.md').read_text('utf-8-sig')

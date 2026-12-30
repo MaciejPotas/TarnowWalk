@@ -20,6 +20,8 @@ def check(folder):
                 row['direct_contacts']==row['ground']==row['samples']==n,key)
     require(parcels['DF7E']['verified_bodies'].get('OldTownEast/MOS_Entry_DF7E:profile')==1,
             'missing jamb and leaf profile')
+    require(parcels['DF7D']['verified_bodies'].get('OldTownEast/MOS_Entry_DF7D:profile')==1,
+            'missing garden portal profile')
     prefix='TW660 grade openings '
     openings,=[json.loads(line[len(prefix):]) for line in lines if line.startswith(prefix)]
     for edge,n in [('e173',6),('e178',2),('e179',4)]:
@@ -27,6 +29,8 @@ def check(folder):
     # Check the landing, approach heights and physical door owners. Last two
     # courtyard samples are on lower treads, not isolated single steps.
     expected={
+        'OldTownEast/MOS_Entry_DF7D':(-401.986,65.596,-11.626,0.,.124),
+        'OldTownEast/DF7D_Court':(-396.448,78.284,-11.354,.067,.117),
         'OldTownEast/MOS_Entry_DF7E':(-389.081,60.590,-11.584,.177,.177),
         'OldTownEast/DF7E_Link':(-367.975,60.933,-10.686,0,0),
         'OldTownEast/DF7E_Rear':(-363.761,66.753,-10.656,.139,.416),
@@ -38,7 +42,7 @@ def check(folder):
         if not line.startswith(prefix):
             continue
         key,x,z,y,h,_,_,scans=json.loads(line[len(prefix):])
-        if key not in ('DF7E','D67B'):
+        if key not in ('DF7D','DF7E','D67B'):
             continue
         owner=scans[0][3]
         require(owner in expected and len(scans)==3 and
@@ -48,7 +52,7 @@ def check(folder):
                 math.dist((x,z,sill,sill-scans[1][0],sill-scans[2][0]),expected.pop(owner))<.006,
                 key+' door shift')
     require(not expected,('missing doors',list(expected)))
-    print('DF7E yard and neighbours: 49 wall contacts, 5 doors, 15 approach samples')
+    print('DF7D and DF7E gardens: 49 wall contacts, 7 doors, 21 approach samples')
 
 
 if __name__=='__main__':

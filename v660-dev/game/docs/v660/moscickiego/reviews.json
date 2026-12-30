@@ -945,5 +945,38 @@
         "18/17/13/9/9/8/4/4/5 · 36 widoków i 30 w mos-18p. Poprawiono zaplecze, 2907 próbek NMT i 140 komórek za klombem, 12 kominów z jednym wspólnym. 15 trafień w profil wejścia."
       ]
     ]
+  ],
+  "DF7D": [
+    "LOCAL_ACCEPTED",
+    "MOS-055",
+    "Mały klin cokołu przy D67A i możliwe drzwi do ślepej szczeliny. Brak zdjęcia całego frontu. Tylne wejście, wykończenie i barwy szacowane.",
+    "Sprawdzić tył przy D67A, ogród przy nr 22 i widok w ruchu.",
+    [
+      [
+        "mos-20a",
+        33,
+        "13/5/3/4/2/4/0/0/2 · zastana bryła. Osiem zamiast pięciu osi, trzy zamiast dwóch kondygnacji, brak obu balkonów."
+      ],
+      [
+        "mos-20b",
+        75,
+        "18/16/9/9/8/7/3/3/2 · pięć osi, właściwy próg, dziewięć trzonów."
+      ],
+      [
+        "mos-20c",
+        82,
+        "18/16/12/9/9/7/4/3/4 · oba dojścia oraz zastrzały, numer i okna po korekcie."
+      ],
+      [
+        "mos-20e",
+        86,
+        "19/16/12/9/9/8/4/4/5 · mos-20e z mos-20f, poprawiony grunt, balkony i odwodnienie."
+      ],
+      [
+        "mos-20i",
+        88,
+        "19/16/12/10/9/8/5/4/5 · mos-20i z mos-20h. Bez smugi i wystającego trzonu. 41 i 36 trafień, dwa dojścia do nr 20 i pięć przebiegów przy nr 18."
+      ]
+    ]
   ]
 }

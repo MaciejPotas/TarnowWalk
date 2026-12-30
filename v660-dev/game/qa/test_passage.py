@@ -140,7 +140,7 @@ def check_fronts(log):
     targets={
         "Bernardynska":([7,63,2292,9,9],0.),
         "Hotel D72B":([11.7855,14.265,14.265],.001),
-        "portal DF7D":([-403.369,65.832,2.52,1.51,-12.936],.002),
+        "portal DF7D":([-401.986,65.596,3.323,1.742,-11.626],.002),
         # No. 18 is reached under the western arch, not below the balcony.
         # See docs/v660/moscickiego/references/dom18.md (203.262 m sill).
         "portal DF7E":([-389.081,60.590,3.122,1.332,-11.584],.002),
@@ -161,7 +161,7 @@ def check_fronts(log):
 class TestStreetFronts(unittest.TestCase):
     LOG="""TW660 Bernardynska [7,63,2292,9,9]
 TW660 Hotel D72B [11.785,14.265,14.265]
-TW660 portal DF7D [-403.369,65.832,2.52,1.51,-12.936]
+TW660 portal DF7D [-401.986,65.596,3.323,1.742,-11.626]
 TW660 portal DF7E [-389.081,60.590,3.122,1.332,-11.584]
 TW660 portal DD66 [-513.229,126.251,2.52,1.51,-13.005]
 TW660 DF7E footing [24,-11.404,-11.163]
@@ -180,7 +180,7 @@ TW660 DF7E footing [24,-11.404,-11.163]
 
     def test_incomplete(self):
         for old,new in [('2292','202'),('9,9','8,9'),('11.785','4.981'),
-                        ('-12.936','-12.825'),('-389.081','-382.49'),('-11.584','-12.936'),
+                        ('-11.626','-12.936'),('-401.986','-403.369'),('-389.081','-382.49'),('-11.584','-12.936'),
                         ('-11.404','-10.659'),('[24,','[23,'),('DF7E footing','other'),
                         ('-513.229','NaN'),('1.51','true')]:
             with self.subTest(field=old),self.assertRaises(ValueError):

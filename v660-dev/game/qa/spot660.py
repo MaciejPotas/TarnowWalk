@@ -217,7 +217,7 @@ def check_log(log,area,preview):
             raise ValueError('wheel contact or pavement step')
     if area.startswith('mos'):
         samples=[row for row in log.splitlines() if row.startswith('TW_MOS physical')]
-        expected={'mos2a':5,'mosstar':5,'mos16':5,'moscorner':5,'mosfork':120,'moswest':71,'mosjoin':17,'moslife':17,'mos03':2,'moscross':4,'mosreverse':4,'mosrail':3,'mosblock':5,'mos7':4,'mos9':4,'mos10':3,'mos12':5,'mos15':1,'mosrow':1,'mos17':3,'mos18':1,'mosbend':5,'mos13':5,'mos14':6,'mos112':4,'mosgroup':4}
+        expected={'mos2a':5,'mosstar':5,'mos16':5,'moscorner':5,'mosfork':120,'moswest':71,'mosjoin':17,'moslife':17,'mos03':2,'moscross':4,'mosreverse':4,'mosrail':3,'mosblock':5,'mos7':4,'mos9':4,'mos10':3,'mos12':5,'mos15':1,'mosrow':1,'mos17':3,'mos18':1,'mos20':2,'mosgardens':1,'mosbend':5,'mos13':5,'mos14':6,'mos112':4,'mosgroup':4}
         if samples!=['TW_MOS physical '+str(expected[area])]:
             raise ValueError('incomplete street samples')
         if area in ('mos2a','mosstar'):
@@ -299,7 +299,31 @@ def check_log(log,area,preview):
             motion=re.findall(r'^TW_MOS motion (\d+) ([0-9.]+) ([0-9.]+)$',log,re.M)
             if len(motion)!=1 or int(motion[0][0])<3 or float(motion[0][1])<.7 or float(motion[0][2])<2:
                 raise ValueError('incomplete motion test')
-        if area in ('mos18','moscorner'):
+        if area in ('mos20','mosgardens'):
+            roof=re.findall(r'^TW_MOS roof20 \[2, 7, 5\] 42 ([0-9.]+)$',log,re.M)
+            if len(roof)!=1 or not 0<=float(roof[0])<.065:
+                raise ValueError('DF7D roof slopes')
+            if area=='mosgardens':
+                garage=re.findall(r'^TW_MOS garage20 (.*)$',log,re.M)
+                if len(garage)!=1 or json.loads(garage[0])!={'roof650_5':2,'wall650_898':2,'wall650_998':2,'wall650_999':4}:
+                    raise ValueError('garage shell mismatch')
+                if re.findall(r'^TW_MOS seams20 (.*)$',log,re.M)!=['41 36']:
+                    raise ValueError('incomplete seam or garage collision test')
+            edges=re.findall(r'^TW_MOS edges20 (.*)$',log,re.M)
+            samples=json.loads(edges[0]) if len(edges)==1 else []
+            if len(samples)!=4 or any(abs(y-target)>.07 or not 0<=slope<.19
+                                     for (y,slope),target in zip(samples,[202.62,202.62,203.32,203.32])):
+                raise ValueError('DF7D unstable ground near the rear wall or DF7C')
+            drive=re.findall(r'^TW_MOS drive20 1215 ([0-9.]+) ([0-9.]+)$',log,re.M)
+            if (len(drive)!=1 or not 0<=float(drive[0][0])<.19 or not 0<=float(drive[0][1])<.055
+                    or re.findall(r'^TW_MOS width20 101 (.*)$',log,re.M)!=['93']
+                    or re.findall(r'^TW_MOS entrances20 (.*)$',log,re.M)!=['2 15']
+                    or re.findall(r'^TW_MOS DF7D (.*)$',log,re.M)!=['27 2']):
+                raise ValueError('DF7D width, door or court mismatch')
+            route=re.findall(r'^TW_MOS walk20 ([0-9.]+) (.*) ([0-9.]+)$',log,re.M)
+            if ([float(row[0]) for row in route]!=[11.1,7.51] or any(not 0<=float(row[2])<.19 for row in route)):
+                raise ValueError('incomplete DF7D approach')
+        if area in ('mos18','moscorner','mosgardens'):
             gate=re.findall(r'^TW_MOS gate18 697 ([0-9.]+) ([0-9.]+)$',log,re.M)
             court=re.findall(r'^TW_MOS court18 140 ([0-9.]+)$',log,re.M)
             if (len(court)!=1 or not 0<=float(court[0])<=.127
@@ -506,7 +530,7 @@ def probe(dst,area):
     check_package(dst)
     name=f'headless-{area}.log'
     subprocess.run([sys.executable,'-B',str(GAME/'qa/engine660.py'),'--mode','headless',
-                    '--timeout','65',str(dst),'--log-file',name,'--quit-after','2200' if area in ('mos18','moscorner') else '1200' if area in ('baylas','mos17','mosrow') else '600',
+                    '--timeout','65',str(dst),'--log-file',name,'--quit-after','4800' if area=='mosgardens' else '2200' if area in ('mos18','moscorner','mos20') else '1200' if area in ('baylas','mos17','mosrow') else '600',
                     *(['--fixed-fps','60'] if area in ('bay468','baytower','baysow','baylas') else []),
                     '--','--spot660','--area='+area],check=True)
     check_log((dst/name).read_text('utf-8-sig'),area,False)

@@ -7,6 +7,41 @@ const SHOP47=[["E093-front", 416.326995849609, 4.05619192123413, -160.4400024414
 const RYBNA29=[["DBAB-sign",275.76,6.434,-237.79,270.32,7.36,-233.86,56],["DBAB-cassette",265.94,6.81,-237.453,270.27,7.68,-233.803,39],["DBAB-front", 282.265014648438, 5.96554517745972, -246.309005737305, 273.86762864981296, 9.910366743229865, -237.7367301706835, 59.0], ["DBAB-left", 275.5, 6.17000007629395, -243.600006103516, 268.52514928068814, 11.153848815454662, -233.83519901667017, 78.0], ["DBAB-walowa", 270.100006103516, 6.80000019073486, -244.699996948242, 267.18956848142665, 8.670989629468426, -233.05828947691603, 67.0], ["DBAB-return", 284.21, 6.63, -222.72, 273.48, 11.0, -224.05, 68.0], ["DBAB-oriel", 276.35, 12.88, -240.73, 268.54, 13.4, -233.79, 66.0]]
 const GOLD=[["DAC2-walowa",298.6,6.1,-230.73,300.6,11.46,-244.4,71],["DAC2-gate",297.24,5.92,-235.35,299.98,6.06,-244.48,46],["DAC2-corner",277.18,5.68,-233.9,291.5,11.67,-246.2,58],["DAC2-rail",281.87,5.85,-250.54,291.16,8.24,-250.01,56],["DAC2-dormer",296.91,17.23,-234.67,295.8,19.65,-245.49,48]]
 const MOS_VIEWS=[
+ ["garden-wall",-395.46,-10.433,49.172,-394.944,-11.096,51.984,69],
+ ["garden-corner",-392.833,-1.855,85.317,-385.321,.072,81.817,64],
+ ["garden-garage",-380.711,7.916,96.171,-384.694,-3.84,83.496,58],
+ ["garden-row",-416.184,-5.195,41.319,-392.467,-6.318,57.021,69],
+ ["20-front-high",-407.21,0.034,51.446,-402.129,-6.326,64.92,74],
+ ["20-screen",-404.349,-5.85,64.797,-402.755,-6.206,64.72,68],
+ ["20-strip",-409.512,-7.855,51.507,-404.554,-11.546,58.353,66],
+ ["20-panel",-402.133,-11.117,63.809,-402.411,-11.538,65.35,58],
+ ["20-number",-401.676,-9.813,63.388,-401.067,-9.656,64.464,49],
+ ["20-rear",-392.456,-9.94,81.044,-393.916,-10.025,77.088,63],
+ ["20-snow",-410.064,-5.766,43.716,-402.223,-5.646,64.955,47],
+ ["20-front",-410.051,-6.866,43.753,-402.223,-5.646,64.955,47],
+ ["20-left",-390.418,-7.966,45.246,-400.253,-6.166,64.227,58],
+ ["20-right",-424.732,-7.366,57.691,-405.694,-6.016,66.236,59],
+ ["20-door",-403.876,-10.046,60.448,-401.994,-9.946,65.574,57],
+ ["20-sill",-403.538,-11.076,63.703,-402.121,-11.426,65.375,56],
+ ["20-gate",-407.511,-10.736,52.623,-402.317,-9.856,64.989,67],
+ ["20-walk",-399.991,-10.766,51.339,-409.037,-10.266,57.759,65],
+ ["20-return",-415.02,-10.766,56.451,-403.229,-9.666,60.209,63],
+ ["20-garden",-405.61,-10.106,59.706,-401.606,-9.238,62.872,69],
+ ["20-drive",-405.565,-10.096,58.79,-402.373,-8.996,65.01,65],
+ ["20-balcony",-405.575,-5.846,61.651,-402.242,-6.226,64.961,48],
+ ["20-sash",-397.469,-8.696,59.351,-394.474,-8.626,62.094,64],
+ ["20-cornice",-395.728,-2.766,57.717,-399.315,-2.106,63.881,54],
+ ["20-side",-422.427,-4.42,68.579,-410.103,-5.284,74.721,74],
+ ["20-roof",-408.183,28.734,58.627,-398.319,-7.266,75.239,50],
+ ["20-ridge",-387.141,10.234,77.508,-399.982,0.924,70.736,57],
+ ["20-party",-376.483,8.234,85.299,-386.719,0.234,77.352,58],
+ ["20-stack",-389.075,7.604,88.286,-385.251,0.915,81.977,63],
+ ["20-yard",-393.86,-3.886,95.978,-398.218,-6.346,78.4,53],
+ ["20-service",-394.628,-10.066,82.351,-394.466,-9.366,77.014,64],
+ ["20-annex",-397.569,-5.716,88.82,-387.943,-6.066,83.134,58],
+ ["20-context",-387.66,-10.446,41.456,-408.509,-9.456,57.255,68],
+ ["20-street",-430.513,-10.606,55.892,-407.368,-8.546,59.392,66],
+ ["20-join",-396.164,-9.097,52.859,-391.942,-9.647,59.738,69],
  ["18-snow",-390.002,-6.156,37.146,-382.688,-5.156,57.895,49],
  ["18-front",-389.769,-7.056,37.806,-382.688,-4.976,57.895,49],
  ["18-left",-372.118,-9.056,36.144,-381.085,-5.396,57.33,60],
@@ -444,6 +479,8 @@ const SCOPES={
  "mos16":[["DF80"],[-363,41],["16-front","16-left","16-right","16-walk","16-detail","16-door","16-side","16-street","16-roof","16-ridge","16-return","16-loggia"]],
  "moscorner":[["DF80","D7F4","E012","E013","DB29","DF7E"],[-363,41],["16-opposite","16-left","16-right","16-walk","16-across","16-street","16-return","13-cross","13-block","16-join","16-court","16-party","18-front","18-left","18-right","18-arch","18-entry","18-link","18-join","18-rail","18-party","18-hinge","18-gate","18-link-side","18-street","18-line","18-roof","18-walk","18-context","18-east"]],
  "mos15":[["DB29"],[-389,34],["15-front","15-left","15-right","15-walk","15-detail","15-gable","15-door","15-roof","15-stack","15-street","15-oblique","15-oblique2"]],
+ "mosgardens":[["DF7D","DF7E","DF7F"],[-390,62],["20-snow","20-front","20-door","20-right","20-left","20-gate","20-walk","20-return","20-number","20-balcony","20-join","20-rear","20-strip","20-stack","20-roof","20-party","20-street","20-annex","20-ridge","18-island","18-gate","18-front","18-arch","18-entry","18-party","18-rear-ground","18-roof","18-walk","18-join","garden-wall","garden-corner","garden-garage","garden-row"]],
+ "mos20":[["DF7D"],[-403,60],["20-rear","20-number","20-panel","20-strip","20-screen","20-front-high","20-snow","20-front","20-left","20-right","20-door","20-sill","20-gate","20-walk","20-return","20-garden","20-drive","20-balcony","20-sash","20-cornice","20-side","20-roof","20-ridge","20-party","20-stack","20-yard","20-service","20-annex","20-context","20-street","20-join"]],
  "mos18":[["DF7E"],[-378,56],["18-snow","18-front","18-left","18-right","18-door","18-entry","18-foot","18-arch","18-walk","18-return","18-balcony","18-cornice","18-roof","18-top","18-garden","18-rear-ground","18-party","18-hinge","18-gate","18-street","18-line","18-link","18-step","18-link-side","18-join","18-context","18-yard","18-yard-walk","18-east","18-apse","18-back","18-slope","18-island","18-balustrade","18-rail","18-cross"]],
  "mos17":[["E00F"],[-413,42],["17-snow","17-front","17-left","17-right","17-door","17-entry","17-foot","17-pair","17-walk","17-return","17-balcony","17-upper","17-cornice","17-roof","17-stairs","17-deck","17-landing","17-yard","17-east","17-gap","17-corner","17-west","17-side","17-context","17-step"]],
  "mosrow":[["DB29","E012","E00F"],[-389,34],["15-front","15-left","15-walk","15-door","15-entry","15-context","13-boundary","13-row","13-attic","17-front","17-context","17-right","17-gap","17-egress","17-return","17-corner","17-door","17-walk","17-step","17-roof"]],
@@ -618,11 +655,12 @@ func start():
  if group_name.begins_with("mos"):
   preload("res://v660/moscickiego/street.gd").furniture(scene,group_name)
   var rows=JSON.parse_string(FileAccess.get_file_as_string("res://v660/infill.json"))
-  if "DF7E" in targets:rows.append_array(JSON.parse_string(FileAccess.get_file_as_string("res://v660/repairs.json")))
+  if "DF7E" in targets or "DF7D" in targets:rows.append_array(JSON.parse_string(FileAccess.get_file_as_string("res://v660/repairs.json")))
   var selected=rows.filter(func(pair):return pair[0][0] in targets)
   if selected:
    await preload("res://v660/infill.gd").build_rows(scene,selected)
    for pair in selected:built.append(pair[0][0])
+  if "DF7F" in targets and garage20():built.append("DF7F")
   if "osm-906074649" in targets:built.append("osm-906074649")
   if group_name!="mosrail":built.append_array(await preload("res://v660/moscickiego/survey.gd").build(scene,targets))
  for row in JSON.parse_string(FileAccess.get_file_as_string("res://v660/blocks.json")):
@@ -1421,7 +1459,11 @@ func start():
     push_error("Door mismatch")
     get_tree().quit(2)
     return
-  if group_name in ["mos18","moscorner"] and not await check_house18(ground):
+  if group_name in ["mos20","mosgardens"] and not await check_house20(ground):
+   push_error("DF7D grade or entry")
+   get_tree().quit(2)
+   return
+  if group_name in ["mos18","moscorner","mosgardens"] and not await check_house18(ground):
    push_error("DF7E grade or entry")
    get_tree().quit(2)
    return
@@ -2320,6 +2362,198 @@ func drive_sow(ride):
  await get_tree().physics_frame
  return ok
 
+# Extract the original garage at the south end of the DF7E party wall.
+# Draw only complete triangles inside its surveyed perimeter. No proxy lot.
+func garage20():
+ var state=load("res://world/krakowska.glb").get_state()
+ var poses={}
+ var shape=PackedVector3Array()
+ var mesh=ArrayMesh.new()
+ var pieces={}
+ var ring=PackedVector2Array([Vector2(-378.61,79.54),Vector2(-385.18,81.87),Vector2(-382.39,90.45),Vector2(-375.81,88.24)])
+ var clip=Geometry2D.offset_polygon(ring,.037)[0]
+ var bounds=AABB(Vector3(-385.22,-14.,79.50),Vector3(9.46,8.92,10.99))
+ for i in state.get_node_count():
+  var pose=Transform3D.IDENTITY
+  var source=null
+  for j in state.get_node_property_count(i):
+   var field=state.get_node_property_name(i,j)
+   if field=="transform":pose=state.get_node_property_value(i,j)
+   if field=="mesh":source=state.get_node_property_value(i,j)
+  if i>0:pose=poses.get(state.get_node_path(i,true),Transform3D.IDENTITY)*pose
+  poses[state.get_node_path(i)]=pose
+  if not source or not (pose*source.get_aabb()).intersects(bounds):continue
+  var id=str(state.get_node_name(i))
+  if not id.begins_with("roof650_") and not id.begins_with("wall650_"):continue
+  for layer in source.get_surface_count():
+   var data=source.surface_get_arrays(layer)
+   var pts=data[Mesh.ARRAY_VERTEX]
+   var ix=data[Mesh.ARRAY_INDEX]
+   if ix==null or ix.is_empty():ix=PackedInt32Array(range(pts.size()))
+   var st=SurfaceTool.new()
+   st.begin(Mesh.PRIMITIVE_TRIANGLES)
+   var n=0
+   for j in range(0,ix.size(),3):
+    var a=pose*pts[ix[j]]
+    if not bounds.has_point(a):continue
+    var b=pose*pts[ix[j+1]]
+    var c=pose*pts[ix[j+2]]
+    if not bounds.has_point(b) or not bounds.has_point(c):continue
+    if not Geometry2D.is_point_in_polygon(Vector2(a.x,a.z),clip):continue
+    if not Geometry2D.is_point_in_polygon(Vector2(b.x,b.z),clip):continue
+    if not Geometry2D.is_point_in_polygon(Vector2(c.x,c.z),clip):continue
+    var up=(c-a).cross(b-a).normalized()
+    for p in [a,b,c]:
+     st.set_normal(up)
+     st.add_vertex(p)
+     if id.begins_with("wall"):shape.append(p)
+    n+=1
+   if n:
+    pieces[id]=n
+    st.set_material(scene.material("78584c" if id.begins_with("roof") else "b9ac92",.87))
+    st.commit(mesh)
+ print("TW_MOS garage20 ",JSON.stringify(pieces))
+ if shape.is_empty() or mesh.get_surface_count()<2:return false
+ var lot=StaticBody3D.new()
+ lot.name="Lot_DF7F"
+ var envelope=MeshInstance3D.new()
+ envelope.name="Envelope"
+ envelope.mesh=mesh
+ lot.add_child(envelope)
+ var collision=CollisionShape3D.new()
+ var body=ConcavePolygonShape3D.new()
+ body.backface_collision=true
+ body.set_faces(shape)
+ collision.shape=body
+ lot.add_child(collision)
+ scene.add_child(lot)
+ return true
+
+func measured_roof20(f):
+ var mesh=scene.get_node("Lot_DF7D/Envelope").mesh
+ var sides=[0,0,0]
+ var worst=0.
+ var n=0
+ var transform=Transform3D(f.rot,f.start).affine_inverse()
+ var ridge=[]
+ for i in mesh.get_surface_count():
+  var data=mesh.surface_get_arrays(i)
+  var pts=data[Mesh.ARRAY_VERTEX]
+  for j in range(0,pts.size(),3):
+   var a=transform*pts[j]
+   var b=transform*pts[j+1]
+   var c=transform*pts[j+2]
+   var up=(c-a).cross(b-a).normalized()
+   if absf(up.y)<.64:continue
+   var center=(a+b+c)/3.
+   var side=2 if absf(up.x)>.23 else (0 if center.z> -6.64 else 1)
+   sides[side]+=1
+   for v in [a,b,c]:
+    var h=[213.547+.00316*v.x-.55562*v.z,221.316-.00745*v.x+.57338*v.z,215.697-.63568*v.x-.01491*v.z][side]
+    worst=maxf(worst,absf(v.y+214.846-h))
+    if v.y+214.846>217.31:ridge.append(v)
+    n+=1
+ print("TW_MOS roof20 ",sides," ",n," ",worst)
+ return sides==[2,7,5] and n==42 and worst<.065 and ridge.size()>=4
+
+func garden_seams(ground,f):
+ for i in 41:
+  var x=-.77+i*.038
+  var h=ground.intersect_ray(PhysicsRayQueryParameters3D.create(f.pt(x,-11.735,10.867),f.pt(x,-11.735,9.332)))
+  if not h or absf(h.normal.y)>.04:
+   push_error("Open garden wall "+str(x))
+   return false
+ var corners=[Vector3(-378.61,-10.51,79.54),Vector3(-385.18,-10.51,81.87),
+              Vector3(-382.39,-10.51,90.45),Vector3(-375.81,-10.51,88.24)]
+ for i in 4:
+  var a=corners[i-1]
+  var b=corners[i]
+  var n=a.direction_to(b).cross(Vector3.UP)
+  for j in 9:
+   var p=a.lerp(b,(j+1)*.1)
+   var ray=PhysicsRayQueryParameters3D.create(p+n*.226,p-n*.226)
+   var hit=ground.intersect_ray(ray)
+   # Party walls can have two independent owners in the same plane.
+   var omit=[]
+   while hit and str(hit.collider.name)!="Lot_DF7F" and omit.size()<6:
+    omit.append(hit.rid)
+    ray.exclude=omit
+    hit=ground.intersect_ray(ray)
+   if not hit or str(hit.collider.name)!="Lot_DF7F" or hit.position.distance_to(p)>.024:
+    push_error("DF7F wall "+str([i,j,hit]))
+    return false
+ print("TW_MOS seams20 41 36")
+ return true
+
+func check_house20(ground):
+ if not preload("res://v660/moscickiego/house20.gd").portal_profile(ground):return false
+ var f=preload("res://v660/moscickiego/fronts.gd").new()
+ f.plane(-391.81,61.11,-413.83,69.24)
+ var grade=0.
+ var rise=0.
+ if not measured_roof20(f):return false
+ if group_name=="mosgardens" and not garden_seams(ground,f):return false
+ var floor20=preload("res://v660/promenade.gd")
+ for j in 15:
+  for i in 81:
+   var p=f.pt(10.308+j*.211,0.,.61+i*.149)
+   p.y=floor20.floor_sample(scene,p)
+   var hit=ground.intersect_ray(PhysicsRayQueryParameters3D.create(p+Vector3.UP*.431,p-Vector3.UP*.431))
+   if not hit or hit.normal.y<.85 or absf(hit.position.y-p.y)>.019:return false
+   grade=maxf(grade,Vector2(hit.normal.x,hit.normal.z).length()/hit.normal.y)
+ for sample in [[1.,203.05],[2.,203.01],[4.,202.91],[6.,202.79],[8.,202.68],[10.,202.52],[11.,202.39]]:
+  rise=maxf(rise,absf(floor20.floor_sample(scene,f.pt(11.1,0.,sample[0]))+214.846-sample[1]))
+ print("TW_MOS drive20 1215 ",grade," ",rise)
+ if grade>.21 or rise>.099:return false
+ var edges20=[]
+ for side in [[24.15,1.64],[24.65,2.38],[5.014,14.585],[5.46,15.11]]:
+  var p=f.pt(side[0],0.,-side[1])
+  p.y=floor20.floor_sample(scene,p)
+  var hit=ground.intersect_ray(PhysicsRayQueryParameters3D.create(p+Vector3.UP*.248,p-Vector3.UP*.248))
+  if not hit:return false
+  var slope=Vector2(hit.normal.x,hit.normal.z).length()/maxf(hit.normal.y,.001)
+  edges20.append([p.y+214.846,slope])
+ print("TW_MOS edges20 ",JSON.stringify(edges20))
+ for sample in edges20:
+  if sample[1]>.19:return false
+ var gap=0
+ for i in 101:
+  var s=9.76+.045*i
+  var hit=ground.intersect_ray(PhysicsRayQueryParameters3D.create(f.pt(s,-11.82,10.846),f.pt(s,-11.82,9.713)))
+  if hit and s>9.947 and s<14.081:return false
+  if not hit:gap+=1
+ print("TW_MOS width20 101 ",gap)
+ if gap<91 or gap>93:return false
+ var controller=shop_walker()
+ var walker=controller.player
+ var clear=0
+ for rear in [false,true]:
+  if rear:f.plane(-403.59,80.62,-390.63,75.90)
+  var x=7.51 if rear else 11.1
+  var p=f.pt(x,0.,3.751 if rear else 12.856)
+  p.y=floor20.floor_sample(scene,p)+.006
+  walker.global_position=p
+  walker.rig.basis=f.rot
+  var peak=0.
+  var fall=0.
+  Input.action_press("forward")
+  for i in (121 if rear else 348):
+   await get_tree().physics_frame
+   fall=.52 if walker.is_on_floor() else fall+16.8/60.
+   var y=walker.global_position.y
+   walker.velocity=-f.normal*(2.55 if i>5 else 0.)-Vector3.UP*fall
+   walker.move_and_slide()
+   controller._walk_step(1./60.)
+   peak=maxf(peak,absf(walker.global_position.y-y))
+  Input.action_release("forward")
+  var q=f.rot.inverse()*(walker.global_position-f.start)
+  print("TW_MOS walk20 ",x," ",q," ",peak)
+  var end=Vector3(x,-11.354,.559) if rear else Vector3(x,-11.626,-.374)
+  if peak<.19 and q.distance_to(end)<.033:clear+=1
+ controller.queue_free()
+ print("TW_MOS entrances20 ",clear," 15")
+ return clear==2
+
 func check_house18(ground):
  if not preload("res://v660/moscickiego/house18.gd").porch_profile(ground):return false
  var f=preload("res://v660/moscickiego/fronts.gd").new()
@@ -2773,7 +3007,7 @@ func terrain_and_finishes(d):
       return
   preload("res://v660/bima.gd").landing(d,saved)
  var center=SCOPES[group_name][1]
- var half=144 if group_name=="mosfork" else 48 if SCOPES[group_name][0].size()>1 or group_name in ["twL02","heritage","mos18"] else 24
+ var half=144 if group_name=="mosfork" else 48 if SCOPES[group_name][0].size()>1 or group_name in ["twL02","heritage","mos18","mos20"] else 24
  if group_name=="baytower":
   for x in [624,672,720]:
    for z in [480,528]:d.terrain(x,z)
@@ -2868,7 +3102,7 @@ func capture():
     preload("res://v660/models.gd").parked(car.get_child(0),v[0]=="park-snow")
   if v[0] in ["las-front","sow-front"]:
    for canopy in scene.canopies:canopy.show()
-  if v[0] in ["18-front","17-front","las-front","tower-front","sow-front","E0CF-base","fork-south","bay-front","eight-front","six-front","pair-road","four-front","strip-overview"] or v[0] in ["16-front","16-opposite","2a-front"]:
+  if v[0] in ["20-front","18-front","17-front","las-front","tower-front","sow-front","E0CF-base","fork-south","bay-front","eight-front","six-front","pair-road","four-front","strip-overview"] or v[0] in ["16-front","16-opposite","2a-front"]:
    scene.mat.set_shader_parameter("winter",false)
    for roof in scene.roof_materials:roof.set_shader_parameter("winter",false)
   if v[0]=="E092-summer":

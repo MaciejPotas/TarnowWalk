@@ -659,6 +659,25 @@ void fragment(){
   cover=mix(cover,float(winter)*(.16+.27*drift.a+.117*grain.r),path131);
   edge=mix(edge,1.,max(lawn,path131));
  }
+ // DF7D raised planting beds, with a continuous drive from the
+ // opening in the wall. Keep the existing wet and snow response.
+ if(p.x< -391. && p.x> -418. && p.y>50. && p.y<70.){
+  vec2 garden20=p-vec2(-391.81,61.11);
+  vec2 uv20=vec2(dot(garden20,vec2(-.93810,.34635)),dot(garden20,vec2(-.34635,-.93810)));
+  float return20=uv20.x+.029*uv20.y;
+  float area20=min(min(return20-.065,23.47+.042*uv20.y-uv20.x),min(uv20.y-.26,10.183-uv20.y));
+  float path20=abs(uv20.x-11.18-.077*uv20.y)-1.21-.071*uv20.y;
+  float bed20=min(min(area20,path20),uv20.y-1.42);
+  vec3 turf20=mix(vec3(.032,.073,.017),vec3(.143,.184,.053),drift.a)*(.56+.87*grain.a);
+  vec3 grit20=vec3(.32,.276,.218)*(.52+.681*grain.a+.24*drift.r);
+  float mask20=smoothstep(-.051,.071,area20);
+  float grass20=smoothstep(.03,.207,bed20);
+  float border20=1.-smoothstep(.028,.077,abs(bed20-.083));
+  base=mix(base,mix(grit20,turf20,grass20),mask20);
+  base=mix(base,vec3(.259,.225,.191),mask20*border20);
+  cover=mix(cover,float(winter)*(.24+.54*grass20+.15*drift.a),mask20);
+  edge=mix(edge,1.,mask20);
+ }
  // Water collects first at drains and in irregular hollows between setts.
  float wet=water*(.72+.28*smoothstep(.33,.66,drift.a+gutter*.35));
  float pool=wet*smoothstep(.59,.79,drift.a+.078*grain.a+.24*gutter)*(1.-curb)*(1.-bank);

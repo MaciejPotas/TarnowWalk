@@ -91,6 +91,47 @@ static func convent_court(d):
    d.data[k]=lerpf(d.data[k],heights[(z-68)*57+x+407],w)
    d.street_correction[key]=before-d.data[k]
 
+ # No. 20. The central drive falls 690 mm to the pavement. The two
+ # garden beds retain higher ground behind the flanking masonry.
+ garden20(d)
+
+static func garden20(d):
+ var along=Vector2(-22.02,8.13).normalized()
+ for x in range(-421,-382):
+  for z in range(45,93):
+   var k=((z-d.Z)*d.W+x-d.X)*3
+   var delta=Vector2(x+391.81,z-61.11)
+   var s=delta.dot(along)
+   var v=along.cross(delta)
+   if v>15.45 or v< -25. or s< -2.6 or s>27.:continue
+   var level=d.data[k]
+   var w=smoothstep(-2.6,1.22,s)*(1.-smoothstep(23.27,26.83,s))
+   var lane=1.-smoothstep(1.43,3.54,absf(s-11.763))
+   var apron=-11.715-.059*minf(8.,maxf(0.,v))-.083*maxf(0.,v-8.)
+   var fall=-.0097*s-.539
+   var lawn=-11.777-.061*smoothstep(-.24,2.1,v)-.092*smoothstep(3.,9.,v)
+   lawn=lerpf(lawn,-11.766+fall,smoothstep(7.857,11.149,v))
+   var target=lerpf(lawn,apron,lane)
+   var front=w*smoothstep(-7.3,-1.7,v)*(1.-smoothstep(10.98,15.26,v))
+   if v>7. and s>15. and s<29.1:
+    d.data[k+1]=minf(d.data[k+1],v-14.69+maxf(0.,s-24.65)*1.48)
+   level=lerpf(level,target,front)
+   var rear=smoothstep(.86,4.332,s)*(1.-smoothstep(23.53,26.78,s))
+   rear*=smoothstep(6.41,12.12,-v)*(1.-smoothstep(16.55,24.88,-v))
+   var court=-11.796+.398*smoothstep(4.23,7.,s)*(1.-smoothstep(15.,18.,-v))
+   court=lerpf(court,-11.427,smoothstep(16.,20.,s))
+   var landing=smoothstep(1.76,3.825,s)*(1.-smoothstep(16.18,19.37,-v))
+   court=lerpf(court,-11.528,landing*(1.-smoothstep(5.96,9.,s)))
+   level=lerpf(level,court,rear)
+   var side=smoothstep(21.54,23.644,s)*(1.-smoothstep(25.71,27.34,s))
+   side*=smoothstep(-1.129,1.034,-v)*(1.-smoothstep(4.7,8.234,-v))
+   level=lerpf(level,-12.226,side)
+   if absf(level-d.data[k])>.0001:
+    var key=Vector2i(x,z)
+    var before=d.data[k]+d.street_correction.get(key,0.)
+    d.data[k]=level
+    d.street_correction[key]=before-level
+
 static func connect_grid(d,west_needed=true):
  var delta=grid("join")
  for j in range(0,delta.size(),4):

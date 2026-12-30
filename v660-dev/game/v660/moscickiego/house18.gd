@@ -364,7 +364,10 @@ func roof18():
  for row in [[8.89,.66,1.16,.93,218.18],[14.26,.88,1.84,.96,218.02],
              [17.53,.96,1.15,.96,216.77],[21.4,-.24,.96,2.24,217.2]]:
   var h=row[4]-203.09
-  brick(row[0],h-2.121,-row[1],row[2]-.113,4.05,row[3]-.124,Color("bea47f"))
+  # Shorten only the back edge of the shared shaft. The surveyed cap
+  # retains its centre and overhang above the garage.
+  var cut=.067 if row[0]>21. else 0.
+  brick(row[0]-cut*.5,h-2.121,-row[1],row[2]-.113-cut,4.05,row[3]-.124,Color("bea47f"))
   brick(row[0],h-.082,-row[1],row[2],.164,row[3],SILL)
   for j in ceili(maxf(row[2],row[3])/.418):
    var u=(j+.5)/ceilf(maxf(row[2],row[3])/.418)-.5
