@@ -1,0 +1,106 @@
+{
+  "replay": "prefix/67/bin/c3107452717854",
+  "source": {
+    "run": "56/bin/5c13cb6664db5b",
+    "original_pilot": "eef14c4bb346a39d",
+    "driver": "2cebe8a8a985a104dc51df49a87f9c6467323cc965f17209ca171c732cab96e2",
+    "through": "210018534",
+    "cases": 76
+  },
+  "identical_cases": 75,
+  "original_log": null,
+  "driver": "2cebe8a8a985a104dc51df49a87f9c6467323cc965f17209ca171c732cab96e2",
+  "replay_log": "fea74df1845dca314683701fcdc3cf6be755443cb34a6d4575dd6af1a4e70b89",
+  "replay_summary": "e990db7708d0c878b08f5d028b3160ec4ead2c626e5d888fc989aab61c9164b2",
+  "trace": "2f20d89a1cf890abd2078ffd07574a8baac36a31625c5c2ba2f675a46522b494",
+  "original_trace": "ce8179b61af49b7d0a3520582fb7b04e086f328de3c08323bd458d1f6b49603b",
+  "record": {
+    "bumper": {},
+    "contacts": 0,
+    "deferred_entries": 0,
+    "distance_m": 46.9483264306036,
+    "end": [
+      43.4805679321289,
+      -18.6528072357178
+    ],
+    "frontage": {},
+    "furthest_m": 46.7348175048828,
+    "gap_wait_ticks": 0,
+    "id": "210018534",
+    "issue": "STUCK",
+    "last_collider": "",
+    "length_m": 59.2632751464844,
+    "max_lateral_m": 1.7549946308136,
+    "mode": "car",
+    "quality": 2,
+    "renderer": "forward_plus",
+    "start_offset_m": 0.0,
+    "status": "FAIL",
+    "street": "Krakowska",
+    "terminal_contact": "",
+    "ticks": 1075,
+    "trace": "210018534-car.jsonl",
+    "traffic_brake_ticks": 5,
+    "traffic_wait_ticks": 120
+  },
+  "follow_samples": [
+    "TW660 follow 210018534 570 38.4056625366211 4.41957510425945 4.21125472486019",
+    "TW660 follow 210018534 600 40.3921356201172 3.53776824122352 3.32927731364965",
+    "TW660 follow 210018534 690 45.8217811584473 3.09800683596701 0.80983595222235",
+    "TW660 follow 210018534 720 46.7094306945801 0.55966933596701 0.0",
+    "TW660 follow 210018534 750 46.7348175048828 0.0 0.0",
+    "TW660 follow 210018534 780 46.7348175048828 0.0 0.0",
+    "TW660 follow 210018534 810 46.7348175048828 0.0 0.0",
+    "TW660 follow 210018534 840 46.7348175048828 0.0 0.0",
+    "TW660 follow 210018534 870 46.7348175048828 0.0 0.0",
+    "TW660 follow 210018534 900 46.7348175048828 0.0 0.0",
+    "TW660 follow 210018534 930 46.7348175048828 0.0 0.0",
+    "TW660 follow 210018534 960 46.7348175048828 0.0 0.0",
+    "TW660 follow 210018534 990 46.7348175048828 0.0 0.0",
+    "TW660 follow 210018534 1020 46.7348175048828 0.0 0.0",
+    "TW660 follow 210018534 1050 46.7348175048828 0.0 0.0"
+  ],
+  "review": {
+    "runtime": "25fce64d269d547f",
+    "pilot": "2cebe8a8a985a104",
+    "scope": "selected",
+    "passed_metres": 6314.6,
+    "samples": 11412,
+    "by_mode": {
+      "walk": 28,
+      "board": 28,
+      "car": 19
+    },
+    "checks": 76,
+    "passed": 75,
+    "failed": 1,
+    "expected": 741,
+    "unseen": 665,
+    "current_passed": 0,
+    "revisions": {
+      "25fce64d269d547f": 76
+    },
+    "issues": [
+      {
+        "stop": "center",
+        "center_gap_m": "",
+        "wall_clearance_m": "",
+        "mapped_m": 59.2632751464844,
+        "travelled_m": 46.9483264306036,
+        "sampled_m": 46.94756927592577,
+        "max_lateral_m": 1.7549946308136,
+        "id": "210018534",
+        "mode": "car",
+        "direction": "forward",
+        "run": "prefix/67/bin/c3107452717854",
+        "revision": "25fce64d269d547f",
+        "current": true,
+        "current_test": false,
+        "ticks": 1075,
+        "samples": 108,
+        "trace_sha256": "2f20d89a1cf890abd2078ffd07574a8baac36a31625c5c2ba2f675a46522b494",
+        "reason": "STUCK, short traversal, short progress, endpoint"
+      }
+    ]
+  }
+}

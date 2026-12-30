@@ -19,7 +19,8 @@ class TestAcceptance(unittest.TestCase):
         self.d = dict(lot=dict(individual_facade=True,landmarks=True,reason="asymmetric gate"))
 
     def evaluate(self):
-        return acceptance.accepted("lot",self.a,self.v,self.t,self.s,self.d)
+        with patch("building_policy.limit", return_value=80):
+            return acceptance.accepted("lot",self.a,self.v,self.t,self.s,self.d)
 
     def test_decision_is_mandatory(self):
         self.assertTrue(self.evaluate())

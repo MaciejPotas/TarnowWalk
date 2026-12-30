@@ -17,12 +17,14 @@ var previous=-1
 var replacement=[]
 var geo
 var bark_shader=Shader.new()
+var camera_crowns=[]
 
 static func build(world,d):
  var started=Time.get_ticks_msec()
  var garden=new()
  garden.name="WinterTrees"
  d.add_child(garden)
+ garden.add_to_group("chase_canopies")
  garden.populate(world,d.a)
  garden.frost_spruces(d)
  garden.settle(d)
@@ -485,6 +487,7 @@ func frost_spruces(d):
   rng.seed=record[3]
   var height=record[1]
   var spread=record[2]
+  camera_crowns.append([base,height,spread*1.35+.175])
   var high=height>10.
   var tiers=37 if high else 21
   geo=Geo.new()
@@ -743,7 +746,106 @@ func settle(d):
  retaining(d,lifeline)
  north_trees(d,templates,lifeline)
  courtyard_trees(d,templates,lifeline)
+ seminary_grounds(d,templates,lifeline)
  load("res://v660/edgeview.gd").new().unfold(d)
+
+# Planting pattern estimated from the garden view and aerial of WSD.
+# Keep its random stream independent of the trees on the public streets.
+func seminary_grounds(d,templates,ring):
+ var specimens=[
+  [-138,-382,1.39],
+  [-128,-385,1.04],
+  [-90,-388,0.84],
+  [-100,-372,0.67],
+  [-136,-366,0.88],
+  [-124,-356,0.77],
+  [-111,-365,0.55],
+  [-104,-348,0.55],
+  [-91,-354,0.45],
+  [-139,-343,1.22],
+  [-126,-332,0.81],
+  [-111,-326,0.72],
+  [-95,-318,0.51],
+  [-139,-316,1.1],
+  [-122,-311,0.64],
+  [-108,-311,0.61],
+  [-133,-294,1.26],
+  [-122,-289,0.93],
+  [-100,-292,1.1]]
+ var roots=StaticBody3D.new()
+ roots.name="WSD_Orchard"
+ ring.add_child(roots)
+ for i in specimens.size():
+  var rec=specimens[i]
+  var foot=rooted(d,Vector3(rec[0],0.,rec[1]))
+  var pose=Transform3D(Basis(Vector3.UP,i*2.398).scaled(Vector3.ONE*rec[2]),foot)
+  var pattern=templates[(i*3)%templates.size()]
+  for part in pattern:
+   var tree=MeshInstance3D.new()
+   tree.mesh=pattern[part]
+   tree.name="WSD_Tree_%02d_%s"%[i,part]
+   tree.transform=pose
+   tree.visibility_range_end={"Trunk":189.,"Canopy":173.,"Twigs":89.,"Tips":36.}[part]
+   tree.visibility_range_end_margin=6.
+   if part=="Twigs" or part=="Tips":tree.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+   if part=="Canopy":seasonal_canopy.add_child(tree)
+   else:ring.add_child(tree)
+  var stem_body=CollisionShape3D.new()
+  var trunk=CylinderShape3D.new()
+  trunk.radius=.147*rec[2]
+  trunk.height=2.61*rec[2]
+  stem_body.shape=trunk
+  stem_body.position=foot+Vector3.UP*(trunk.height*.5-.119)
+  roots.add_child(stem_body)
+ seminary_borders(d,ring)
+
+func seminary_borders(d,ring):
+ var local=RandomNumberGenerator.new()
+ local.seed=221182594
+ var stems=Geo.new()
+ stems.group="Stems"
+ var leaves_geo=Geo.new()
+ leaves_geo.group="Blooms"
+ var faces=leaves_geo.layer(1)
+ var petals=leaves_geo.layer(2)
+ for i in 156:
+  var angle=TAU*(i+.33)/156.
+  var outward=Vector3(cos(angle)/18.,0.,sin(angle)/38.).normalized()
+  var offset=Vector3(18.*cos(angle),0.,38.*sin(angle))
+  if absf(offset.x)<2.78 or absf(offset.z)<2.74:continue
+  var center=rooted(d,Vector3(-115.,0.,-337.)+offset+outward*local.randf_range(2.17,2.51))
+  var size=local.randf_range(.43,.87)
+  var bloom=[Color("d98794"),Color("eedcd4"),Color("a43e58")][int(i/8.)%3]
+  for j in 7:
+   var axis=radial(j*2.4+i)
+   var end=center+(axis*local.randf_range(.14,.66)+Vector3.UP*local.randf_range(.52,1.12))*size
+   stems.tube(center-Vector3.UP*.074,end,.012,Color("584131"),1,4,false)
+   for k in 13:
+    var u=radial(k*2.4+i+j)
+    var across=u.cross(Vector3.UP)*local.randf_range(.036,.073)
+    var start=center.lerp(end,.35+.051*k)
+    var tip=start+u*.173+Vector3.UP*local.randf_range(.02,.143)
+    var mid=start.lerp(tip,.46)+Vector3.UP*.043
+    var col=Color("426130").lightened(local.randf_range(.01,.21))
+    faces.quad(start,mid+across,tip,mid-across,Vector3.UP,col)
+    if k>=10 and i%7<5:
+     var a=tip+Vector3.UP*.032
+     petals.quad(a+across,a+u*.064,tip-across,a-u*.062,Vector3.UP,bloom)
+     petals.quad(tip+across,tip+Vector3.UP*.096,tip-across,tip-Vector3.UP*.034,u,bloom.lightened(.11))
+ for pair in [[stems,ring],[leaves_geo,seasonal_canopy]]:
+  var part=MeshInstance3D.new()
+  part.name="WSD_"+pair[0].group
+  part.mesh=pair[0].bake()[pair[0].group]
+  part.mesh.surface_set_material(0,riparian_bark if pair[0]==stems else meadow)
+  if pair[0]==leaves_geo:
+   var flowers=StandardMaterial3D.new()
+   flowers.vertex_color_use_as_albedo=true
+   flowers.cull_mode=BaseMaterial3D.CULL_DISABLED
+   flowers.roughness=.85
+   part.mesh.surface_set_material(1,flowers)
+  part.visibility_range_end=66. if pair[0]==stems else 104.
+  part.visibility_range_end_margin=5.
+  pair[1].add_child(part)
 
 # Follow the exact diagonal and vertex elevations used by district.terrain.
 func earth(d,x,z):

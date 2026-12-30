@@ -36,6 +36,7 @@ static func build(district,world):
  load("res://v660/south.gd").new().district_fronts(district,world)
 
  load("res://v660/museum.gd").new().courtyard(district)
+ load("res://v660/market_wings.gd").new().build_wings(district)
 
  load("res://v660/krus.gd").new().renew(district,world)
  load("res://v660/walowa4.gd").new().renew(district,world)
@@ -364,7 +365,18 @@ func townhouse():
  box(4.881,1.876,.082,9.829,5.027,.192,grey)
  for y in [4.354,13.032]:step_band(4.88,y,.184,9.828,LIME)
  for x in [1.672,4.873,8.005]:
-  for y in [6.351,10.392]:window(x,y,.143,1.184,2.182,LIME,y<7.)
+  for y in [6.351,10.392]:
+   window(x,y,.143,1.184,2.182,LIME,y<7.)
+   box(x,y-1.651,.132,1.536,.548,.157,ROCK)
+   box(x,y-1.651,.222,1.332,.399,.083,LIME)
+   box(x,y-1.651,.263,1.168,.268,.067,RUSSET)
+   dot(x,y-1.651,.304,.105,LIME,.046)
+   for s in S:box(x+s*.369,y-1.651,.309,.354,.034,.051,LIME)
+   if y<7.:
+    step_band(x,y+1.611,.259,1.962,LIME)
+    for s in S:
+     box(x+s*.686,y+1.339,.271,.192,.305,.247,ROCK)
+     box(x+s*.686,y+1.375,.39,.147,.207,.167,LIME)
   blind_bay(x,1.329,2.362,grey)
  d.barrier(pt(4.88,2.217,.073),Vector3(9.824,4.598,.531)).basis=f.basis
  f=original
@@ -552,6 +564,15 @@ func gallery():
    box(x,1.038,-3.684,.544,.266,.144,IRON)
    plaque(x,1.037,-3.595,str(n),.126,GILD)
  if n==21:
+  for u in [L*.254-1.088,L*.254+1.088,L-1.071]:
+   box(u,1.235,-3.636,1.194,.098,.414,LIME)
+   box(u,1.145,-3.664,1.028,.083,.234,ROCK)
+   box(u,2.697,-3.636,1.132,.144,.291,LIME)
+   for s in S:
+    box(u+s*.473,1.951,-3.618,.103,1.349,.228,LIME)
+    for y in [1.587,2.325]:dot(u+s*.41,y,-3.45,.039,IRON,.04)
+  for s in S:box(L*.5+s*.131,2.076,-3.617,.058,4.075,.127,LIME)
+  box(L*.5,.252,-3.614,.417,.599,.284,ROCK)
   beam(Vector3(L-.055,.051,.451),Vector3(L-.055,10.278,.451),.077,IRON,2)
   beam(Vector3(L-.055,3.503,.481),Vector3(L-.055,3.722,1.128),.039,IRON,2)
   d.box(pt(L-.055,3.991,1.127),Vector3(.284,.586,.291),d.lit,f.basis.get_euler().y)
@@ -589,6 +610,11 @@ func mercury():
   box(x,11.12,.314,.54,.861,.079,DARK)
   dot(x,11.478,.31,.267,DARK,.08)
   arc(x,11.418,.388,.303,.321,.047,ROCK)
+  arc(x,11.418,.403,.366,.387,.058,LIME)
+  for s in S:
+   box(x+s*.311,11.068,.398,.081,.773,.123,LIME)
+   box(x+s*.321,11.398,.431,.156,.085,.169,ROCK)
+  box(x,10.598,.377,.809,.064,.243,LIME)
   box(x,10.664,.361,.681,.094,.186,ROCK)
   box(x,11.197,.359,.049,.991,.031,IRON)
   box(x,11.293,.367,.524,.048,.042,IRON)
@@ -609,7 +635,7 @@ func mercury():
  for i in 7:
   var x=.242+(L-.484)*i/6.
   urn(x,12.248,.453,1.038)
-  urn(x,13.252,.173,1.285 if i in [0,6] else 1.074)
+  urn(x,13.252,.173,1.413 if i in [0,6] else 1.147)
  # The 2018 north frontage shows a dark gilded medallion within
  # a scalloped white cartouche. Relief inside is an approximation.
  var cx=L*.466
@@ -722,6 +748,9 @@ func museum():
  step_band(L*.5,10.179,.313,L,LIME)
  box(L*.5,10.231,.392,L,.124,.453,TERRA)
  step_band(L*.5,12.939,.17,L,LIME)
+ box(L*.5,12.718,.297,L,.072,.187,ROCK)
+ box(L*.5,12.813,.323,L+.041,.109,.284,LIME)
+ for i in 36:box(L*(i+.5)/36.,12.611,.335,.164,.149,.171,LIME)
  box(L*.5,13.071,.241,L+.075,.084,.563,TERRA)
  for j in 6:
   var x=L*(j+.5)/6.

@@ -58,7 +58,7 @@ func finish(division,tone,base_tone,step=0.):
   for j in range(1,int((division-.36)/step)):
    box(.5*L,ground+.364+j*step,.249,L,.028,.022,base_tone.darkened(.26))
 
-func display(kind):
+func lwowska_display(kind):
  if not displays.has(kind):
   var glass=ShaderMaterial.new()
   glass.shader=preload("res://v660/shop_display.gdshader")
@@ -74,7 +74,7 @@ func shop(x,w,h,panes,frame,kind,label="",tint=SLAB):
  var step=(w-.087)/panes
  for j in panes:
   var u=x+(j-(panes-1)*.5)*step
-  d.box(pt(u,y+b*.5,.494),Vector3(step-.069,b-.163,.047),display(kind),f.basis.get_euler().y)
+  d.box(pt(u,y+b*.5,.494),Vector3(step-.069,b-.163,.047),lwowska_display(kind),f.basis.get_euler().y)
  box(x,y+.767*b,.543,w,.122,.115,frame)
  box(x,y,.498,w+.199,.156,.224,TRIM)
  if label!="":

@@ -1,0 +1,1817 @@
+{
+  "tag": "W660C101",
+  "pck": "51ba5978990fafc4a42011f191be9af7a0ac2f390b862cc3e3ed088d583e6223",
+  "log_sha256": "fbbdb120b377017f62515ecca5053f9b6ac48cbe9dba107803636f117f95855d",
+  "basztowa": {
+    "stations": 19,
+    "lanes": 3,
+    "clear_rays": 114,
+    "roof_samples": 45,
+    "min_height": 3.17009449005127,
+    "max_height": 3.70584869384766,
+    "max_step": 0.06974887847900924
+  },
+  "unresolved_buildings": 20,
+  "total": 57,
+  "reasons": {
+    "partial or multiple surfaces": 18,
+    "no surface in search range": 17,
+    "neighbouring body": 2,
+    "surface outside tolerance": 10,
+    "check ownership and alignment": 4,
+    "open shelter": 6
+  },
+  "edges": [
+    {
+      "id": "D647",
+      "edge": 1,
+      "reason": "partial or multiple surfaces",
+      "measurements": [
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          [
+            0.287,
+            1.0,
+            "OldTownEast/Lot_osm-913610792"
+          ],
+          [
+            0.287,
+            1.0,
+            "OldTownEast/Lot_osm-913610792"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "D647",
+      "edge": 2,
+      "reason": "partial or multiple surfaces",
+      "measurements": [
+        [
+          [
+            0.0,
+            1.0,
+            "OldTownEast/Lot_osm-913610792"
+          ],
+          [
+            0.0,
+            1.0,
+            "OldTownEast/Lot_osm-913610792"
+          ]
+        ],
+        [
+          [
+            0.0,
+            1.0,
+            "OldTownEast/Lot_osm-913610792"
+          ],
+          [
+            0.0,
+            1.0,
+            "OldTownEast/Lot_DDDE"
+          ]
+        ],
+        [
+          [
+            0.0,
+            1.0,
+            "OldTownEast/Lot_osm-913610792"
+          ],
+          [
+            0.0,
+            1.0,
+            "OldTownEast/Lot_osm-913610792"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "D647",
+      "edge": 3,
+      "reason": "partial or multiple surfaces",
+      "measurements": [
+        [
+          [
+            0.0,
+            1.0,
+            "OldTownEast/Lot_osm-913610792"
+          ],
+          [
+            0.0,
+            1.0,
+            "OldTownEast/Lot_DDDE"
+          ]
+        ],
+        [
+          [
+            0.0,
+            1.0,
+            "OldTownEast/Lot_osm-913610792"
+          ],
+          [
+            0.0,
+            1.0,
+            "OldTownEast/Lot_osm-913610792"
+          ]
+        ],
+        [
+          [
+            0.0,
+            1.0,
+            "OldTownEast/Lot_osm-913610792"
+          ],
+          [
+            0.0,
+            1.0,
+            "OldTownEast/Lot_osm-913610792"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "D647",
+      "edge": 4,
+      "reason": "no surface in search range",
+      "measurements": [
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "D647",
+      "edge": 5,
+      "reason": "no surface in search range",
+      "measurements": [
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "D647",
+      "edge": 7,
+      "reason": "neighbouring body",
+      "measurements": [
+        [
+          [
+            1.411,
+            1.0,
+            "OldTownEast/Lot_osm-913610792"
+          ],
+          [
+            1.411,
+            1.0,
+            "OldTownEast/Lot_osm-913610792"
+          ]
+        ],
+        [
+          [
+            1.418,
+            1.0,
+            "OldTownEast/Lot_osm-913610792"
+          ],
+          [
+            1.418,
+            1.0,
+            "OldTownEast/Lot_osm-913610792"
+          ]
+        ],
+        [
+          [
+            1.426,
+            1.0,
+            "OldTownEast/Lot_osm-913610792"
+          ],
+          [
+            1.426,
+            1.0,
+            "OldTownEast/Lot_osm-913610792"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "D647",
+      "edge": 8,
+      "reason": "no surface in search range",
+      "measurements": [
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "D647",
+      "edge": 9,
+      "reason": "no surface in search range",
+      "measurements": [
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "D887",
+      "edge": 2,
+      "reason": "partial or multiple surfaces",
+      "measurements": [
+        [
+          [
+            0.801,
+            1.0,
+            "OldTownEast/@StaticBody3D@6628"
+          ],
+          [
+            -0.139,
+            1.0,
+            "approaches/Approach walls"
+          ]
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "D887",
+      "edge": 9,
+      "reason": "partial or multiple surfaces",
+      "measurements": [
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          [
+            0.187,
+            0.997,
+            "approaches/Approach walls"
+          ],
+          [
+            -0.525,
+            0.997,
+            "approaches/Approach walls"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "D887",
+      "edge": 10,
+      "reason": "surface outside tolerance",
+      "measurements": [
+        [
+          [
+            0.706,
+            1.0,
+            "approaches/Approach walls"
+          ],
+          [
+            -0.714,
+            1.0,
+            "approaches/Approach walls"
+          ]
+        ],
+        [
+          [
+            0.721,
+            1.0,
+            "approaches/Approach walls"
+          ],
+          [
+            -0.699,
+            1.0,
+            "approaches/Approach walls"
+          ]
+        ],
+        [
+          [
+            0.736,
+            1.0,
+            "approaches/Approach walls"
+          ],
+          [
+            -0.684,
+            1.0,
+            "approaches/Approach walls"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "D887",
+      "edge": 12,
+      "reason": "no surface in search range",
+      "measurements": [
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "D7CC",
+      "edge": 7,
+      "reason": "no surface in search range",
+      "measurements": [
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "D7CE",
+      "edge": 2,
+      "reason": "no surface in search range",
+      "measurements": [
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "D7D1",
+      "edge": 4,
+      "reason": "partial or multiple surfaces",
+      "measurements": [
+        [
+          [
+            0.377,
+            0.999,
+            "OldTownEast/HallTowerCore"
+          ],
+          null
+        ],
+        [
+          [
+            0.341,
+            0.999,
+            "OldTownEast/HallTowerCore"
+          ],
+          null
+        ],
+        [
+          [
+            0.305,
+            0.999,
+            "OldTownEast/HallTowerCore"
+          ],
+          null
+        ]
+      ]
+    },
+    {
+      "id": "D7D1",
+      "edge": 5,
+      "reason": "surface outside tolerance",
+      "measurements": [
+        [
+          [
+            0.859,
+            0.997,
+            "Rynek/Market walls"
+          ],
+          [
+            0.859,
+            0.997,
+            "Rynek/Market walls"
+          ]
+        ],
+        [
+          [
+            0.7,
+            0.997,
+            "Rynek/Market walls"
+          ],
+          [
+            0.7,
+            0.997,
+            "Rynek/Market walls"
+          ]
+        ],
+        [
+          [
+            0.541,
+            0.997,
+            "Rynek/Market walls"
+          ],
+          [
+            0.541,
+            0.997,
+            "Rynek/Market walls"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "D7D1",
+      "edge": 6,
+      "reason": "check ownership and alignment",
+      "measurements": [
+        [
+          [
+            0.285,
+            0.999,
+            "Rynek/Market walls"
+          ],
+          [
+            0.285,
+            0.999,
+            "Rynek/Market walls"
+          ]
+        ],
+        [
+          [
+            0.188,
+            0.999,
+            "Rynek/Market walls"
+          ],
+          [
+            0.188,
+            0.999,
+            "Rynek/Market walls"
+          ]
+        ],
+        [
+          [
+            0.091,
+            0.999,
+            "Rynek/Market walls"
+          ],
+          [
+            0.091,
+            0.999,
+            "Rynek/Market walls"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "D888",
+      "edge": 2,
+      "reason": "partial or multiple surfaces",
+      "measurements": [
+        [
+          [
+            0.29,
+            1.0,
+            "approaches/Approach walls"
+          ],
+          [
+            0.29,
+            1.0,
+            "approaches/Approach walls"
+          ]
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "D888",
+      "edge": 3,
+      "reason": "partial or multiple surfaces",
+      "measurements": [
+        [
+          null,
+          null
+        ],
+        [
+          [
+            -1.418,
+            0.242,
+            "approaches/Approach walls"
+          ],
+          [
+            -1.418,
+            0.242,
+            "approaches/Approach walls"
+          ]
+        ],
+        [
+          null,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "D888",
+      "edge": 4,
+      "reason": "partial or multiple surfaces",
+      "measurements": [
+        [
+          [
+            -1.123,
+            0.963,
+            "approaches/Approach walls"
+          ],
+          [
+            -1.123,
+            0.963,
+            "approaches/Approach walls"
+          ]
+        ],
+        [
+          [
+            -1.265,
+            0.963,
+            "approaches/Approach walls"
+          ],
+          [
+            -1.265,
+            0.963,
+            "approaches/Approach walls"
+          ]
+        ],
+        [
+          [
+            0.113,
+            0.27,
+            "approaches/Approach walls"
+          ],
+          [
+            -1.407,
+            0.963,
+            "approaches/Approach walls"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "D888",
+      "edge": 5,
+      "reason": "partial or multiple surfaces",
+      "measurements": [
+        [
+          [
+            -1.411,
+            0.965,
+            "approaches/Approach walls"
+          ],
+          [
+            -1.411,
+            0.965,
+            "approaches/Approach walls"
+          ]
+        ],
+        [
+          [
+            -1.276,
+            0.965,
+            "approaches/Approach walls"
+          ],
+          [
+            -1.276,
+            0.965,
+            "approaches/Approach walls"
+          ]
+        ],
+        [
+          null,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "D888",
+      "edge": 8,
+      "reason": "partial or multiple surfaces",
+      "measurements": [
+        [
+          [
+            0.003,
+            1.0,
+            "approaches/Approach walls"
+          ],
+          [
+            0.003,
+            1.0,
+            "approaches/Approach walls"
+          ]
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          [
+            0.003,
+            1.0,
+            "approaches/Approach walls"
+          ],
+          [
+            0.003,
+            1.0,
+            "approaches/Approach walls"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "D889",
+      "edge": 2,
+      "reason": "surface outside tolerance",
+      "measurements": [
+        [
+          [
+            -0.56,
+            1.0,
+            "approaches/Approach walls"
+          ],
+          [
+            -0.56,
+            1.0,
+            "approaches/Approach walls"
+          ]
+        ],
+        [
+          [
+            -0.551,
+            1.0,
+            "approaches/Approach walls"
+          ],
+          [
+            -0.551,
+            1.0,
+            "approaches/Approach walls"
+          ]
+        ],
+        [
+          [
+            -0.542,
+            1.0,
+            "approaches/Approach walls"
+          ],
+          [
+            -0.542,
+            1.0,
+            "approaches/Approach walls"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "D889",
+      "edge": 3,
+      "reason": "partial or multiple surfaces",
+      "measurements": [
+        [
+          [
+            1.133,
+            0.04,
+            "approaches/Approach walls"
+          ],
+          [
+            1.133,
+            0.04,
+            "approaches/Approach walls"
+          ]
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "D889",
+      "edge": 4,
+      "reason": "no surface in search range",
+      "measurements": [
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "DE05",
+      "edge": 2,
+      "reason": "no surface in search range",
+      "measurements": [
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "DD51",
+      "edge": 3,
+      "reason": "partial or multiple surfaces",
+      "measurements": [
+        [
+          [
+            1.145,
+            1.0,
+            "OldTownEast/MarketContact_02"
+          ],
+          [
+            0.459,
+            1.0,
+            "OldTownEast/@StaticBody3D@6600"
+          ]
+        ],
+        [
+          [
+            0.713,
+            1.0,
+            "OldTownEast/MarketContact_02"
+          ],
+          [
+            0.377,
+            1.0,
+            "OldTownEast/@StaticBody3D@6600"
+          ]
+        ],
+        [
+          [
+            0.631,
+            1.0,
+            "OldTownEast/MarketContact_02"
+          ],
+          [
+            0.294,
+            1.0,
+            "OldTownEast/@StaticBody3D@6600"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "osm-221182520",
+      "edge": 8,
+      "reason": "no surface in search range",
+      "measurements": [
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "osm-221182520",
+      "edge": 9,
+      "reason": "no surface in search range",
+      "measurements": [
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "osm-221182520",
+      "edge": 10,
+      "reason": "no surface in search range",
+      "measurements": [
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "osm-221182520",
+      "edge": 11,
+      "reason": "no surface in search range",
+      "measurements": [
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "osm-221182520",
+      "edge": 12,
+      "reason": "no surface in search range",
+      "measurements": [
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "osm-221182580",
+      "edge": 6,
+      "reason": "surface outside tolerance",
+      "measurements": [
+        [
+          [
+            0.178,
+            1.0,
+            "Krakowska/wall650_996/wall650_996_col"
+          ],
+          [
+            0.178,
+            1.0,
+            "Krakowska/wall650_996/wall650_996_col"
+          ]
+        ],
+        [
+          [
+            0.178,
+            1.0,
+            "Krakowska/wall650_996/wall650_996_col"
+          ],
+          [
+            0.178,
+            1.0,
+            "Krakowska/wall650_996/wall650_996_col"
+          ]
+        ],
+        [
+          [
+            0.178,
+            1.0,
+            "Krakowska/wall650_996/wall650_996_col"
+          ],
+          [
+            0.178,
+            1.0,
+            "Krakowska/wall650_996/wall650_996_col"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "osm-221182580",
+      "edge": 10,
+      "reason": "surface outside tolerance",
+      "measurements": [
+        [
+          [
+            -0.183,
+            1.0,
+            "Krakowska/wall650_996/wall650_996_col"
+          ],
+          [
+            -0.183,
+            1.0,
+            "Krakowska/wall650_996/wall650_996_col"
+          ]
+        ],
+        [
+          [
+            -0.183,
+            1.0,
+            "Krakowska/wall650_996/wall650_996_col"
+          ],
+          [
+            -0.183,
+            1.0,
+            "Krakowska/wall650_996/wall650_996_col"
+          ]
+        ],
+        [
+          [
+            -0.184,
+            1.0,
+            "Krakowska/wall650_996/wall650_996_col"
+          ],
+          [
+            -0.184,
+            1.0,
+            "Krakowska/wall650_996/wall650_996_col"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "osm-221182580",
+      "edge": 13,
+      "reason": "surface outside tolerance",
+      "measurements": [
+        [
+          [
+            0.181,
+            1.0,
+            "Krakowska/wall650_996/wall650_996_col"
+          ],
+          [
+            0.181,
+            1.0,
+            "Krakowska/wall650_996/wall650_996_col"
+          ]
+        ],
+        [
+          [
+            0.18,
+            1.0,
+            "Krakowska/wall650_996/wall650_996_col"
+          ],
+          [
+            0.18,
+            1.0,
+            "Krakowska/wall650_996/wall650_996_col"
+          ]
+        ],
+        [
+          [
+            0.179,
+            1.0,
+            "Krakowska/wall650_996/wall650_996_col"
+          ],
+          [
+            0.179,
+            1.0,
+            "Krakowska/wall650_996/wall650_996_col"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "osm-221182648",
+      "edge": 7,
+      "reason": "surface outside tolerance",
+      "measurements": [
+        [
+          [
+            -0.177,
+            1.0,
+            "Krakowska/wall650_896/wall650_896_col"
+          ],
+          [
+            -0.177,
+            1.0,
+            "Krakowska/wall650_896/wall650_896_col"
+          ]
+        ],
+        [
+          [
+            -0.177,
+            1.0,
+            "Krakowska/wall650_896/wall650_896_col"
+          ],
+          [
+            -0.177,
+            1.0,
+            "Krakowska/wall650_896/wall650_896_col"
+          ]
+        ],
+        [
+          [
+            -0.177,
+            1.0,
+            "Krakowska/wall650_896/wall650_896_col"
+          ],
+          [
+            -0.177,
+            1.0,
+            "Krakowska/wall650_896/wall650_896_col"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "osm-221182648",
+      "edge": 17,
+      "reason": "surface outside tolerance",
+      "measurements": [
+        [
+          [
+            0.182,
+            1.0,
+            "Krakowska/wall650_896/wall650_896_col"
+          ],
+          [
+            0.182,
+            1.0,
+            "Krakowska/wall650_896/wall650_896_col"
+          ]
+        ],
+        [
+          [
+            0.181,
+            1.0,
+            "Krakowska/wall650_896/wall650_896_col"
+          ],
+          [
+            0.181,
+            1.0,
+            "Krakowska/wall650_896/wall650_896_col"
+          ]
+        ],
+        [
+          [
+            0.181,
+            1.0,
+            "Krakowska/wall650_896/wall650_896_col"
+          ],
+          [
+            0.181,
+            1.0,
+            "Krakowska/wall650_896/wall650_896_col"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "osm-221182648",
+      "edge": 18,
+      "reason": "surface outside tolerance",
+      "measurements": [
+        [
+          [
+            0.179,
+            1.0,
+            "Krakowska/wall650_896/wall650_896_col"
+          ],
+          [
+            0.179,
+            1.0,
+            "Krakowska/wall650_896/wall650_896_col"
+          ]
+        ],
+        [
+          [
+            0.178,
+            1.0,
+            "Krakowska/wall650_896/wall650_896_col"
+          ],
+          [
+            0.178,
+            1.0,
+            "Krakowska/wall650_896/wall650_896_col"
+          ]
+        ],
+        [
+          [
+            0.177,
+            1.0,
+            "Krakowska/wall650_896/wall650_896_col"
+          ],
+          [
+            0.177,
+            1.0,
+            "Krakowska/wall650_896/wall650_896_col"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "osm-221183206",
+      "edge": 0,
+      "reason": "surface outside tolerance",
+      "measurements": [
+        [
+          [
+            0.187,
+            1.0,
+            "Krakowska/wall650_695/wall650_695_col"
+          ],
+          [
+            0.187,
+            1.0,
+            "Krakowska/wall650_695/wall650_695_col"
+          ]
+        ],
+        [
+          [
+            0.207,
+            1.0,
+            "Krakowska/wall650_695/wall650_695_col"
+          ],
+          [
+            0.207,
+            1.0,
+            "Krakowska/wall650_695/wall650_695_col"
+          ]
+        ],
+        [
+          [
+            0.227,
+            1.0,
+            "Krakowska/wall650_695/wall650_695_col"
+          ],
+          [
+            0.227,
+            1.0,
+            "Krakowska/wall650_695/wall650_695_col"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "osm-221183206",
+      "edge": 8,
+      "reason": "check ownership and alignment",
+      "measurements": [
+        [
+          [
+            0.186,
+            1.0,
+            "Krakowska/wall650_695/wall650_695_col"
+          ],
+          [
+            0.186,
+            1.0,
+            "Krakowska/wall650_695/wall650_695_col"
+          ]
+        ],
+        [
+          [
+            0.177,
+            1.0,
+            "Krakowska/wall650_695/wall650_695_col"
+          ],
+          [
+            0.177,
+            1.0,
+            "Krakowska/wall650_695/wall650_695_col"
+          ]
+        ],
+        [
+          [
+            0.169,
+            1.0,
+            "Krakowska/wall650_695/wall650_695_col"
+          ],
+          [
+            0.169,
+            1.0,
+            "Krakowska/wall650_695/wall650_695_col"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "osm-1034601500",
+      "edge": 2,
+      "reason": "check ownership and alignment",
+      "measurements": [
+        [
+          [
+            -0.175,
+            1.0,
+            "OldTownEast/Lot_osm-1034601500"
+          ],
+          [
+            -0.175,
+            1.0,
+            "OldTownEast/Lot_osm-1034601500"
+          ]
+        ],
+        [
+          [
+            -0.183,
+            1.0,
+            "OldTownEast/Lot_osm-1034601500"
+          ],
+          [
+            -0.183,
+            1.0,
+            "OldTownEast/Lot_osm-1034601500"
+          ]
+        ],
+        [
+          [
+            -0.19,
+            1.0,
+            "OldTownEast/Lot_osm-1034601500"
+          ],
+          [
+            -0.19,
+            1.0,
+            "OldTownEast/Lot_osm-1034601500"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "osm-221182652",
+      "edge": 8,
+      "reason": "partial or multiple surfaces",
+      "measurements": [
+        [
+          [
+            0.113,
+            1.0,
+            "Krakowska/wall650_597/wall650_597_col"
+          ],
+          [
+            0.113,
+            1.0,
+            "Krakowska/wall650_597/wall650_597_col"
+          ]
+        ],
+        [
+          [
+            -0.834,
+            0.056,
+            "Krakowska/wall650_597/wall650_597_col"
+          ],
+          [
+            -0.834,
+            0.056,
+            "Krakowska/wall650_597/wall650_597_col"
+          ]
+        ],
+        [
+          null,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "osm-221182652",
+      "edge": 9,
+      "reason": "no surface in search range",
+      "measurements": [
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "osm-221182652",
+      "edge": 10,
+      "reason": "no surface in search range",
+      "measurements": [
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "osm-1032365459",
+      "edge": 0,
+      "reason": "open shelter",
+      "measurements": [
+        [
+          [
+            0.062,
+            1.0,
+            "City/District walls"
+          ],
+          [
+            0.062,
+            1.0,
+            "City/District walls"
+          ]
+        ],
+        [
+          [
+            0.074,
+            1.0,
+            "City/District walls"
+          ],
+          [
+            0.074,
+            1.0,
+            "City/District walls"
+          ]
+        ],
+        [
+          [
+            0.085,
+            1.0,
+            "City/District walls"
+          ],
+          [
+            0.085,
+            1.0,
+            "City/District walls"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "osm-1032365459",
+      "edge": 2,
+      "reason": "open shelter",
+      "measurements": [
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "osm-213811558",
+      "edge": 8,
+      "reason": "partial or multiple surfaces",
+      "measurements": [
+        [
+          [
+            -0.333,
+            0.998,
+            "OldTownEast/Lot_E16E"
+          ],
+          [
+            -0.338,
+            0.998,
+            "OldTownEast/Lot_E16D"
+          ]
+        ],
+        [
+          [
+            -0.393,
+            1.0,
+            "OldTownEast/Lot_E16E"
+          ],
+          [
+            -0.399,
+            1.0,
+            "OldTownEast/Lot_E16D"
+          ]
+        ],
+        [
+          [
+            -0.274,
+            0.999,
+            "OldTownEast/Lot_E16E"
+          ],
+          [
+            -0.279,
+            0.999,
+            "OldTownEast/Lot_E16D"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "osm-213811558",
+      "edge": 12,
+      "reason": "neighbouring body",
+      "measurements": [
+        [
+          [
+            0.226,
+            0.998,
+            "OldTownEast/Lot_E16D"
+          ],
+          [
+            0.226,
+            0.998,
+            "OldTownEast/Lot_E16D"
+          ]
+        ],
+        [
+          [
+            0.348,
+            0.998,
+            "OldTownEast/Lot_E16D"
+          ],
+          [
+            0.348,
+            0.998,
+            "OldTownEast/Lot_E16D"
+          ]
+        ],
+        [
+          [
+            0.227,
+            0.998,
+            "OldTownEast/Lot_E16D"
+          ],
+          [
+            0.227,
+            0.998,
+            "OldTownEast/Lot_E16D"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "osm-910126414",
+      "edge": 1,
+      "reason": "no surface in search range",
+      "measurements": [
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "osm-910126414",
+      "edge": 4,
+      "reason": "partial or multiple surfaces",
+      "measurements": [
+        [
+          [
+            0.139,
+            0.976,
+            "OldTownEast/Lot_osm-910126414"
+          ],
+          null
+        ],
+        [
+          [
+            0.211,
+            0.998,
+            "OldTownEast/Lot_osm-910126414"
+          ],
+          null
+        ],
+        [
+          [
+            0.231,
+            0.995,
+            "OldTownEast/Lot_osm-910126414"
+          ],
+          null
+        ]
+      ]
+    },
+    {
+      "id": "osm-910126414",
+      "edge": 5,
+      "reason": "partial or multiple surfaces",
+      "measurements": [
+        [
+          [
+            0.233,
+            0.995,
+            "OldTownEast/Lot_osm-910126414"
+          ],
+          null
+        ],
+        [
+          [
+            0.223,
+            0.995,
+            "OldTownEast/Lot_osm-910126414"
+          ],
+          null
+        ],
+        [
+          [
+            0.158,
+            0.971,
+            "OldTownEast/Lot_osm-910126414"
+          ],
+          null
+        ]
+      ]
+    },
+    {
+      "id": "osm-910126414",
+      "edge": 7,
+      "reason": "partial or multiple surfaces",
+      "measurements": [
+        [
+          [
+            -0.176,
+            0.987,
+            "OldTownEast/Lot_osm-910126414"
+          ],
+          [
+            0.788,
+            0.561,
+            "OldTownEast/@StaticBody3D@1699"
+          ]
+        ],
+        [
+          [
+            1.279,
+            0.561,
+            "OldTownEast/@StaticBody3D@1699"
+          ],
+          [
+            0.245,
+            0.561,
+            "OldTownEast/@StaticBody3D@1699"
+          ]
+        ],
+        [
+          [
+            0.736,
+            0.561,
+            "OldTownEast/@StaticBody3D@1699"
+          ],
+          [
+            -0.298,
+            0.561,
+            "OldTownEast/@StaticBody3D@1699"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "osm-913610792",
+      "edge": 5,
+      "reason": "check ownership and alignment",
+      "measurements": [
+        [
+          [
+            -0.171,
+            0.999,
+            "OldTownEast/Lot_osm-913610792"
+          ],
+          [
+            -0.171,
+            0.999,
+            "OldTownEast/Lot_osm-913610792"
+          ]
+        ],
+        [
+          [
+            -0.238,
+            0.999,
+            "OldTownEast/Lot_osm-913610792"
+          ],
+          [
+            -0.238,
+            0.999,
+            "OldTownEast/Lot_osm-913610792"
+          ]
+        ],
+        [
+          [
+            -0.301,
+            0.999,
+            "OldTownEast/Lot_osm-913610792"
+          ],
+          [
+            -0.301,
+            0.999,
+            "OldTownEast/Lot_osm-913610792"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "osm-1225949162",
+      "edge": 0,
+      "reason": "open shelter",
+      "measurements": [
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "osm-1225949162",
+      "edge": 1,
+      "reason": "open shelter",
+      "measurements": [
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "osm-1225949162",
+      "edge": 2,
+      "reason": "open shelter",
+      "measurements": [
+        [
+          [
+            -0.043,
+            1.0,
+            "City/District walls"
+          ],
+          [
+            -0.043,
+            1.0,
+            "City/District walls"
+          ]
+        ],
+        [
+          [
+            -0.042,
+            1.0,
+            "City/District walls"
+          ],
+          [
+            -0.042,
+            1.0,
+            "City/District walls"
+          ]
+        ],
+        [
+          [
+            -0.041,
+            1.0,
+            "City/District walls"
+          ],
+          [
+            -0.041,
+            1.0,
+            "City/District walls"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "osm-1225949162",
+      "edge": 3,
+      "reason": "open shelter",
+      "measurements": [
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  ]
+}

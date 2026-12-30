@@ -36,6 +36,15 @@ static func panel(d,key,i,center,axis,front,length,yaw,base):
   support.rotation.y=yaw
   support.name="GatePost"+str(i)
   d.box(p+Vector3.UP*3.1,Vector3(length+.22,.264,.307),brass,yaw)
+  d.box(p+Vector3.UP*3.236,Vector3(length+.24,.044,.319),d.trim,yaw)
+  d.box(post-Vector3.UP*1.333,Vector3(.216,.24,.216),brass,yaw)
+  if i==1:
+   # Recessed timber soffit between the two five-metre side beams.
+   for k in 16:
+    var board=p+axis*(k-7.5)*.303-front*1.286+Vector3.UP*3.092
+    d.box(board,Vector3(.296,.083,2.426),d.plaster,yaw,Color("947056" if k%3 else "85634e"))
+   for k in [-1,1]:
+    d.box(p+axis*1.31*k-front*1.282+Vector3.UP*3.003,Vector3(.091,.105,2.49),brass,yaw)
   return
  d.box(p+Vector3.UP*1.49+front*.056,Vector3(length,3.26,.15),d.plaster,yaw,tone)
  d.box(p+Vector3.UP*.262+front*.133,Vector3(length,.723,.047),d.plaster,yaw,tone.darkened(.41))
@@ -46,6 +55,9 @@ static func panel(d,key,i,center,axis,front,length,yaw,base):
  if length<1.6:return
  if (i==2 and key!="osm-1009182532") or (i==0 and key=="osm-1009182532") or (key in ANNEXES and i==1):
   var entry=p+Vector3.UP*1.197+front*.165
+  if key in SHOPS:
+   if not d.entrance_points.has(key):d.entrance_points[key]=[]
+   d.entrance_points[key].append([p+Vector3.UP*1.197,front,axis,2.521])
   d.box(entry,Vector3(1.169,2.521,.072),brass,yaw)
   d.box(entry+front*.064,Vector3(1.061,2.442,.059),d.plaster,yaw,tone.lightened(.112))
   d.box(entry+front*.12+Vector3.UP*.373,Vector3(.86,1.235,.06),d.panes[0],yaw)

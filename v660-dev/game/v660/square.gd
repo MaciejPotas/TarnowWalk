@@ -4,6 +4,31 @@ extends "res://v660/east.gd"
 const VERMILION=Color("ad5340")
 const PLASTER=Color("e5d9bb")
 const BASEMENT=Color("84766d")
+const COURT_Y=8.356
+const COURT_LEFT=Vector2(157.514,-172.703)
+const COURT_RIGHT=Vector2(170.434,-179.542)
+const COURT_BACK_L=Vector2(153.028,-181.86)
+const COURT_BACK_R=Vector2(166.677,-189.285)
+
+# The original grade descended more than two metres under the visible slab.
+# Tie the underlying terrain to the inner yard and feather the gate apron
+# back into the square. Leave the external side of the retaining walls alone.
+static func court_grade(district):
+ var axis=COURT_LEFT.direction_to(COURT_RIGHT)
+ var mid=(COURT_LEFT+COURT_RIGHT)*.5
+ var outline=PackedVector2Array([COURT_LEFT,COURT_RIGHT,COURT_BACK_R,COURT_BACK_L])
+ for z in range(-190,-168):
+  for x in range(152,172):
+   var pos=Vector2(x,z)
+   var across=(pos-mid).dot(axis)
+   var out=axis.cross(pos-mid)
+   var influence=(1.-smoothstep(1.38,2.52,absf(across-.59)))*(1.-smoothstep(.59,3.34,out))
+   var inside=Geometry2D.is_point_in_polygon(pos,outline)
+   if not inside and (out<0. or influence<=0.):continue
+   var k=3*((z-district.Z)*district.W+x-district.X)
+   var target=COURT_Y-.018
+   if inside:district.data[k]=target
+   else:district.data[k]=lerpf(district.data[k],target,influence)
 
 func place(a:Vector2,b:Vector2,elevation:float):
  var v=b-a
@@ -370,11 +395,11 @@ func barracks():
 func kanonia():
  # F235, Pałacyk Kanonicki. Courtyard slab follows the A556 footprint,
  # separate from the street so the retaining wall remains visible outside.
- var left=Vector2(157.514,-172.703)
- var right=Vector2(170.434,-179.542)
- var back_left=Vector2(153.028,-181.86)
- var back_right=Vector2(166.677,-189.285)
- var level=8.356
+ var left=COURT_LEFT
+ var right=COURT_RIGHT
+ var back_left=COURT_BACK_L
+ var back_right=COURT_BACK_R
+ var level=COURT_Y
  var plaster=Color("f0dfb8")
  var oak=Color("724332")
  var iron=Color("2d2b2c")
@@ -421,11 +446,19 @@ func kanonia():
    beam(Vector3(u,.084,.627),Vector3(u,9.243,.627),.063,SLATE,2)
  place(left,right,level)
  var mid=L*.5
- box(mid,-.417,.003,L,1.021,.441,BASEMENT)
- d.barrier(pt(mid,.993,.0),Vector3(L,3.149,.351)).basis=f.basis
+ # OSM footway 913956782 ends at the rear door. The two carriage leaves
+ # are shown swung into the courtyard. Keep the wicket and fence solid.
+ box(mid+.644,-.113,.23,2.577,.226,.474,ROCK)
+ var sill=d.barrier(pt(mid+.644,-.113,.23),Vector3(2.577,.226,.474))
+ sill.basis=f.basis
+ sill.name="Katedralny_3_Sill"
  for s in S:
   var reach=mid-1.947
   var x=mid+s*(1.947+reach*.5)
+  box(x,-.417,.003,reach,1.021,.441,BASEMENT)
+  var fence=d.barrier(pt(x,.814,.0),Vector3(reach,3.479,.411))
+  fence.basis=f.basis
+  fence.name="Katedralny_3_FenceL" if s<0. else "Katedralny_3_FenceR"
   box(x,.086,.0,reach,.614,.411,ROCK)
   box(x,.766,.0,reach,.844,.32,BASEMENT)
   for k in 8:
@@ -440,8 +473,17 @@ func kanonia():
    box(u,2.516,.0,.083,.086,.053,iron,2,.785)
    arc(u,2.176,.021,.076,.087,.013,iron,.0,TAU)
   for k in 3:box(x+reach*(k-1)*.349,1.926,.0,.084,1.456,.09,iron)
+ var gate_frame=f
  for i in 3:
   var x=mid+(i-1)*1.289
+  if i>0:
+   var sign_x=1. if i==1 else -1.
+   var hinge=x-sign_x*.6445
+   f=gate_frame*Transform3D(Basis(Vector3.UP,sign_x*PI*.5),Vector3(hinge,0.,0.))
+   x=sign_x*.6445
+  var leaf=d.barrier(pt(x,1.307,.037),Vector3(1.323,2.614,.223))
+  leaf.basis=f.basis
+  leaf.name="Katedralny_3_Leaf%d"%i
   box(x,.831,.001,1.279,1.561,.11,STOUT)
   for j in 13:box(x+(j-6)*.097,.856,.068,.091,1.419,.048,oak.lightened(.025*(j%3)))
   for s in S:
@@ -452,5 +494,6 @@ func kanonia():
   for k in 8:box(x,1.032,.176,.129,.582,.058,iron,2,k*PI/8.)
   dot(x,1.032,.216,.114,ROCK)
   arc(x,2.553,.142,.258,.28,.028,iron)
+ f=gate_frame
  box(mid+2.318,2.032,.146,.414,.344,.105,STOUT)
  plaque(mid+2.318,2.027,.208,"3",.193,IVORY)

@@ -161,7 +161,7 @@ func _city_traffic(actor:CharacterBody3D,radius:=16.,vehicles_only:=false) -> bo
 			if part is CollisionShape3D and part.shape is BoxShape3D:return true
 	return false
 
-func _oncoming(actor:CharacterBody3D,axis:Vector2,joining:=false,range_m:=32.) -> bool:
+func _oncoming(actor:CharacterBody3D,axis:Vector2,joining:=false,range_m:=32.,endpoint:=Vector2.INF) -> bool:
 	var q:=PhysicsShapeQueryParameters3D.new()
 	var shape:=SphereShape3D.new()
 	shape.radius=range_m
@@ -178,6 +178,13 @@ func _oncoming(actor:CharacterBody3D,axis:Vector2,joining:=false,range_m:=32.) -
 		# A vehicle on an oblique crossing can reach the same endpoint
 		# without being aligned head-on with the driving direction.
 		if Vector3(axis.x,0.,axis.y).dot(other.global_basis.z)>(-.11 if joining else -.50):continue
+		if endpoint.is_finite():
+			# A queue farther down a cross street should only block the
+			# last turn if its approach actually intersects the exit.
+			var tail:=Vector2(other.global_position.x,other.global_position.z)-endpoint
+			var approach:=Vector2(other.global_basis.z.x,other.global_basis.z.z).normalized()
+			if axis.dot(tail)>1.6 and tail.length()>3.7 and (approach.dot(tail)>0. or absf(approach.cross(tail))>2.65):
+				continue
 		if range_m<32. and "--trace-crossers" in OS.get_cmdline_user_args():print("RELEASE_LOOK ",actor.global_position," relative ",distance," station ",axis.dot(distance)," track ",distance.cross(axis)," approach ",other.name)
 		for part in other.get_children():
 			if part is CollisionShape3D and part.shape is BoxShape3D:return true
@@ -252,6 +259,22 @@ func _parked_ahead(actor:CharacterBody3D) -> bool:
 		if parked==actor:continue
 		var d:=actor.to_local(parked.global_position)
 		if d.z<0. and d.z>-12.5 and absf(d.y)<1.65 and absf(d.x)<2.35:return true
+	return false
+
+func _parked_on_lane(path:Curve2D,offset:float,lane:float,actor:CharacterBody3D) -> bool:
+	# A parked car just outside the original straight-ahead probe can
+	# still be centred on a proposed lane change. Look beyond the near
+	# corner before starting to turn, while there is room to stay clear.
+	for parked in m.cars:
+		if parked==actor or absf(parked.global_position.y-actor.global_position.y)>1.65:continue
+		if parked.global_position.distance_squared_to(actor.global_position)>16.*16.:continue
+		var point:=Vector2(parked.global_position.x,parked.global_position.z)
+		var station:=path.get_closest_offset(point)
+		if station<offset-2. or station>offset+15.:continue
+		var tangent:Vector2=(path.sample_baked(station+.2)-path.sample_baked(station-.2)).normalized()
+		var across:Vector2=Vector2(-tangent.y,tangent.x)
+		var side:=across.dot(point-path.sample_baked(station))
+		if absf(side-lane)<1.86 and absf(side)>1.85:return true
 	return false
 
 # Sample neighbouring walkers over the last four physics steps. A straight
@@ -433,6 +456,7 @@ func _corridor(path:Curve2D, offset:float, current:float, road:bool,arrival:=fal
 	if local_side!=0.:
 		prefer=local_side*(2.45 if not narrow else 2.16)
 	if not narrow and absf(current)>1.7 and _parked_ahead(ref):prefer=0.
+	if not narrow and absf(prefer)>1.7 and _parked_on_lane(path,offset,prefer,ref):prefer=0.
 	var rail:=_rail(path,offset) if narrow and not road else Vector2.ZERO
 	if rail.y!=0.:
 		prefer=rail.y
@@ -450,6 +474,11 @@ func _corridor(path:Curve2D, offset:float, current:float, road:bool,arrival:=fal
 	for lane in [0.,-.9,.9,-1.25,1.25,-1.7,1.7,-2.16,2.16,2.45,2.78,-2.45]:
 		if lane==-2.45 and (prefer>=0. or narrow):continue
 		if narrow and lane>2.2 and (prefer<2.5 or lane>2.5 or m.mode==2):continue
+		# A short shift can clip a parked car even when the requested
+		# shoulder has been ruled out. On the centre line, reject those
+		# intermediate targets before scoring progress toward a moving gap.
+		if not narrow and prefer==0. and absf(current)<.7 and lane!=0.:
+			if _parked_on_lane(path,offset,lane,ref):continue
 		var reward:float=-absf(lane-prefer)*(.89 if prefer!=0. else .4)-absf(lane-current)*.25
 		if rail.y!=0. and absf(rail.x-float(lane))<.64:reward-=12.
 		# Do not dive into the oncoming lane to pass a moving vehicle.
@@ -545,6 +574,29 @@ func _progress(path:Curve2D, point:Vector2, previous:float) -> float:
 
 # Search from the actual rider position when a post or trunk leaves
 # no straight line to the desired lane. The test only supplies input.
+func _vehicle_clearance(actor:CharacterBody3D,heading:Vector2,aim:Vector2) -> Vector2:
+	# The walker can be touching the bumper. A diagonal turn still pushes
+	# into it. Measure the actual face and step back before turning sideways.
+	var p:=actor.global_position
+	var origin:=p+Vector3.UP*.74
+	var approach:Vector2=(aim-Vector2(p.x,p.z)).normalized()
+	var ray:=PhysicsRayQueryParameters3D.create(origin,origin+Vector3(approach.x,0.,approach.y)*.64,2)
+	ray.exclude=[actor.get_rid()]
+	var hit=actor.get_world_3d().direct_space_state.intersect_ray(ray)
+	if hit.is_empty() or absf(hit.normal.y)>.2:return Vector2.ZERO
+	# Any solid face on the live traffic layer needs real clearance,
+	# regardless of which node owns the shape in a streamed vehicle.
+	var away:=Vector2(hit.normal.x,hit.normal.z).normalized()
+	if away.dot(heading)>-.55:return Vector2.ZERO
+	var back:=Vector3(away.x,0.,away.y)*.56
+	var ground:Dictionary=m._floor(p+back,m.board,.24,.31)
+	if ground.is_empty() or absf(ground.position.y-p.y)>.15 or not m._standing_space(ground.position,m.board):return Vector2.ZERO
+	# The capsule is already in contact. Sweep from the prospective
+	# standing point towards the bumper, stopping before that contact.
+	var retreat_pose:=actor.global_transform.translated(back+Vector3.UP*.09)
+	if actor.test_move(retreat_pose,-back*.82,null,.002):return Vector2.ZERO
+	return Vector2(back.x,back.z)
+
 func _passing_point(actor:CharacterBody3D,path:Curve2D,station:float,heading:Vector2,old_lane:float) -> Dictionary:
 	# A stationary group or a broad planter can cover several points
 	# along a sidewalk. Check the entire sidestep and the path beyond
@@ -650,7 +702,7 @@ func _park_free(p:Vector3,yaw:float,driven:CharacterBody3D=null,blockers=null) -
 			blockers.append([str(body.get_path()),body.collision_layer,a.city.is_ancestor_of(body),body.global_position])
 	return hits.is_empty()
 
-func _start_occupied(p:Vector3,yaw:float,mode:int) -> bool:
+func _start_occupied(p:Vector3,yaw:float,mode:int,first_stride:=false) -> bool:
 	var q:=PhysicsShapeQueryParameters3D.new()
 	var volume:=BoxShape3D.new()
 	volume.size=preload("res://v660/models.gd").dimensions(0) if mode==1 else Vector3(.9,1.76,.9)
@@ -661,10 +713,38 @@ func _start_occupied(p:Vector3,yaw:float,mode:int) -> bool:
 	var space=player.get_world_3d().direct_space_state
 	for hit in space.intersect_shape(q,8):
 		if a.city.is_ancestor_of(hit.collider):return true
+	if first_stride and mode==0:
+		# A forward stride beside a moving bumper needs enough room
+		# for the capsule and its braking distance, not just its centre.
+		volume.size=Vector3(.80,1.34,1.24)
+		q.transform=Transform3D(Basis(Vector3.UP,yaw),p+Vector3.UP*.86+Vector3.FORWARD.rotated(Vector3.UP,yaw)*.76)
+		for hit in space.intersect_shape(q,8):
+			for part in hit.collider.get_children():
+				if part is CollisionShape3D and part.shape is BoxShape3D:return true
 	if mode==1:
 		# Wait for an oncoming vehicle to cross the junction before
 		# leaving the kerb, including traffic approaching at an angle.
 		var ahead:=Vector3.FORWARD.rotated(Vector3.UP,yaw)
+		# Beside a parallel parking bay the driver cannot move to the
+		# shoulder. Look for an incoming vehicle before committing to the
+		# single-file section. Keep the usual 12 s departure deadline.
+		var constrained:=false
+		for place in preload("res://v660/start.gd").PARK:
+			var relative:Vector3=Vector3(place[0],place[1],place[2])-p
+			var forward_distance:float=relative.dot(ahead)
+			if absf(relative.y)>1.65 or forward_distance<0. or forward_distance>16.:continue
+			if absf(ahead.dot(Vector3.FORWARD.rotated(Vector3.UP,place[3])))<.94:continue
+			var lateral:float=absf(relative.dot(Vector3.RIGHT.rotated(Vector3.UP,yaw)))
+			if lateral>1.8 and lateral<3.45:
+				constrained=true
+				break
+		if constrained:
+			volume.size=Vector3(3.35,1.3,42.)
+			q.transform=Transform3D(Basis(Vector3.UP,yaw),p+Vector3.UP*.96+ahead*22.)
+			for near in space.intersect_shape(q,32):
+				if not a.city.is_ancestor_of(near.collider) or near.collider.global_basis.z.dot(ahead)>-.7:continue
+				for component in near.collider.get_children():
+					if component is CollisionShape3D and component.shape is BoxShape3D:return true
 		volume.size=Vector3(3.35,1.3,15.)
 		q.transform=Transform3D(Basis(Vector3.UP,yaw),p+Vector3.UP*.96+ahead*8.5)
 		for hit in space.intersect_shape(q,12):
@@ -852,6 +932,38 @@ func _parked_crossing(actor:CharacterBody3D, path:Curve2D) -> Array:
 				best=[turn_out,near,far,endpoint]
 	return best
 
+# On a mapped flight, a horizontal shoulder probe can run into the second
+# riser before it sees the first landing. Only keep the line when the
+# next tread and the rider's clearance are both measured.
+func _up_tread(actor:CharacterBody3D,here:Vector3,axis:Vector2) -> bool:
+	var forward:=Vector3(axis.x,0.,axis.y)
+	if forward.length_squared()<.95:return false
+	if not m._ray(here+Vector3.UP*.78,here+Vector3.UP*.78+forward*.84,actor,7).is_empty():return false
+	for distance in [.23,.37,.53,.69]:
+		var contact:Dictionary=m._floor(here+forward*distance,actor,.32,.19)
+		if contact.is_empty():return false
+		var height:float=contact.position.y-here.y
+		if height>.24 or height<-.12:return false
+		if height>.026 and m._board_clear(contact.position+Vector3.UP*.035):
+			return true
+	return false
+
+func _step_line(actor:CharacterBody3D,here:Vector3,axis:Vector2) -> bool:
+	# Continue straight across the short landing between successive
+	# flights. A sloping clearance test must not treat a stair as a bin.
+	var forward:=Vector3(axis.x,0.,axis.y)
+	if forward.length_squared()<.95:return false
+	var last:=here
+	for i in 6:
+		var over:=here+forward*(.28*(i+1))
+		over.y=last.y
+		var tread:Dictionary=m._floor(over,actor,.32,.28)
+		if tread.is_empty() or absf(tread.position.y-last.y)>.24:return false
+		if not m._board_clear(tread.position+Vector3.UP*.075):return false
+		if not m._ray(last+Vector3.UP*.77,tread.position+Vector3.UP*.77,actor,7).is_empty():return false
+		last=tread.position
+	return true
+
 func _route(row):
 	_nearby.clear()
 	_approach_frame=-20
@@ -895,7 +1007,8 @@ func _route(row):
 	else:problem="NO_GROUND"
 	var traffic_wait:=0
 	var wait_limit:=720 if mode==1 else 240
-	while traffic_wait<wait_limit and _start_occupied(p,yaw,mode):
+	var shared_start:bool=mode==0 and row.size()>4 and row[4]=="living_street"
+	while traffic_wait<wait_limit and _start_occupied(p,yaw,mode,shared_start):
 		if mode==1 and traffic_wait%60==0:
 			# The previous run may have left its walker in the live lane.
 			# Stage the driver by the kerb while waiting to pull out.
@@ -985,10 +1098,14 @@ func _route(row):
 	# Some ways terminate at a building door. Put the initial capsule on
 	# the public side rather than letting depenetration push it indoors.
 	if mode!=1 and not m._standing_space(p):
-		for step in [.24,.46,.64]:
+		# A projecting window or plinth can take up the first 0.6 m.
+		# Stay short of the end tolerance and on the first straight leg.
+		for step in [.24,.46,.64,.78,.9]:
+			if step>.64 and (row.size()<5 or row[4]!="footway" or step>=minf(heading.length(),length*.06)):continue
 			var q:Vector3=p+Vector3.FORWARD.rotated(Vector3.UP,yaw)*step
 			var contact=m._floor(q,m.board,.36,.48)
 			if not contact.is_empty() and m._standing_space(contact.position):
+				start_offset=Vector2(contact.position.x,contact.position.z).distance_to(begin)
 				p=contact.position
 				break
 	# Only spawn is explicit. From here on controls operate on the live body.
@@ -1025,6 +1142,8 @@ func _route(row):
 	var detour:=Vector2.ZERO
 	var detouring:=false
 	var side_target:=Vector2.ZERO
+	var retreat:=Vector2.INF
+	var turning_from_vehicle:=false
 	var pass_at:=-300
 	var pass_until:=-1.
 	var pass_lane:=0.
@@ -1045,6 +1164,7 @@ func _route(row):
 	var foot_turns:=[]
 	var walked_turn:=false
 	var back_to:=-1.
+	var bay_exit:=false
 	var reversed_to:=-1.
 	var backed_from_bay:=false
 	var pedestrian_pause:=0
@@ -1056,6 +1176,7 @@ func _route(row):
 	var reached:=false
 	var tolerance:=minf(.98,length*.065)
 	var limit:=int(660.+length*95.)
+	var flight:bool=mode==2 and row.size()>4 and row[4]=="steps"
 	for i in limit:
 		if problem!="":break
 		await tree.physics_frame
@@ -1079,7 +1200,12 @@ func _route(row):
 			contact_path=""
 			if wall.begins_with("@StaticBody"):
 				var owner_node=root.find_child(wall,true,false)
-				if owner_node!=null:contact_path=str(owner_node.get_path())
+				if owner_node!=null:
+					contact_path=str(owner_node.get_path())
+					if owner_node.get_child_count() and owner_node.get_child(0) is CollisionShape3D:
+						var shape=owner_node.get_child(0)
+						if shape.shape is BoxShape3D:
+							print("CONTACT_BOX ",row[0]," ",wall," ",shape.global_transform," ",shape.shape.size)
 			print("CONTACT ",row[0]," ",row[2]," ",i," ",centre," ",wall," ",contact_path," ",m.last_impact)
 		if "--motion-detail" in OS.get_cmdline_user_args() and mode==2:
 			print("TICK ",i," ",cursor," ",centre," ",m.speed," ",m.vertical," ",m.grade," ",m.last_hit," ",m.collisions)
@@ -1188,11 +1314,13 @@ func _route(row):
 			waited_for_gap+=1
 			released_gap=i
 			continue
+		var climbing:bool=flight and m.grounded and _up_tread(actor,centre,axis)
 		if i%10==0 and (mode!=2 or (m.grounded and not pivoting and not detouring)):
 			# A shared street may cross a live motor route at its final
 			# junction. Stay on the shoulder until the crossing clears.
 			var mixed:bool=mode==0 and length-cursor<18. and row.size()>4 and row[4]=="living_street" and _city_traffic(actor,30.,true)
-			var next_lane:=_corridor(path,cursor,lane,road or mixed,arriving)
+			var follow_steps:bool=flight and cross<.62 and _step_line(actor,centre,axis)
+			var next_lane:=0. if follow_steps else (lane if climbing else _corridor(path,cursor,lane,road or mixed,arriving))
 			# Stay in the passing bay rather than trying to squeeze
 			# between an approaching vehicle and a parked one.
 			# Hold until the rear of the oncoming vehicle has passed. A change
@@ -1210,7 +1338,17 @@ func _route(row):
 			# a stopped queue on a parallel approach. Once past the first
 			# vehicle, assess the intersecting lane at city stopping distance.
 			var sight:=18. if mode==1 and start_offset>1.3 and waited_for_gap>120 and cursor>6. and absf(m.speed)<.04 and length-cursor>14. else 32.
-			waiting_gap=(road or mixed) and (waiting_gap or merging) and _oncoming(actor,axis,mode==1 and length-cursor<merge_distance,sight)
+			# On short shared streets, a distant queue beyond the next
+			# junction can keep the shoulder occupied indefinitely. Once
+			# stopped, retain the city sight distance plus both approaches
+			# to the actual junction, including traffic turning into it.
+			var short_merge:bool=mode==1 and row.size()>4 and row[4]=="living_street" and length-cursor<merge_distance and waited_for_gap>120 and (waiting_gap or merging)
+			if short_merge:sight=18.
+			waiting_gap=(road or mixed) and (waiting_gap or merging) and _oncoming(actor,axis,mode==1 and length-cursor<merge_distance,sight,path.sample_baked(length) if short_merge else Vector2.INF)
+			if short_merge and not waiting_gap:
+				var junction:=path.sample_baked(length)
+				waiting_gap=_cross_traffic(actor,axis,junction) or _shared_merge(actor,axis,junction)
+				if had_gap_brake and not waiting_gap:print("SHORT_MERGE ",row[0]," ",i," ",centre)
 			if mode==2 and road and length-cursor<5.4 and (had_gap_brake or length-cursor>3.):
 				waiting_gap=waiting_gap or _cross_traffic(actor,axis,path.sample_baked(length))
 			if mode==2 and length-cursor<8.8 and row.size()>4 and row[4]=="living_street" and (had_gap_brake or length-cursor>3.):
@@ -1223,7 +1361,15 @@ func _route(row):
 			# minimum turning radius may exceed the remaining longitudinal
 			# room. Reverse in a straight line first, then steer into the gap.
 			var shift:=minf(3.43,4.27-(length-cursor))
-			if _back_off_clear(actor,shift):
+			var toward_end:Vector2=path.sample_baked(length)-now
+			var facing:=Vector2(-actor.global_basis.z.x,-actor.global_basis.z.z)
+			if absf(facing.angle_to(toward_end))<.32 and not actor.test_move(actor.global_transform,Vector3(toward_end.x,0.,toward_end.y),null,.003):
+				# After turning into the gap the car may already point at
+				# the goal. Reversing here drives it back across the kerb.
+				bay_exit=true
+				backed_from_bay=true
+				print("BAY_ALIGNED ",row[0]," ",i," ",centre)
+			elif _back_off_clear(actor,shift):
 				back_to=cursor-shift
 				reversed_to=cursor
 				backed_from_bay=true
@@ -1238,7 +1384,10 @@ func _route(row):
 		if back_to>=0.:
 			_release()
 			var shift_left:=cursor-back_to
-			if waiting_gap or shift_left<=.11 or not _back_off_clear(actor,minf(.38,shift_left)):
+			var rear:=Vector2(actor.global_basis.z.x,actor.global_basis.z.z)
+			var preview:Vector2=now+rear*(.12+m.speed*m.speed/5.)
+			var margin:float=preview.distance_to(path.sample_baked(_progress(path,preview,cursor)))
+			if waiting_gap or shift_left<=.11 or margin>=3.0 or not _back_off_clear(actor,minf(.38,shift_left)):
 				Input.action_press("jump")
 				if absf(m.speed)<.03:
 					back_to=-1.
@@ -1248,10 +1397,22 @@ func _route(row):
 		if waiting_gap:
 			waited_for_gap+=1
 			_release()
-			if mode==1:Input.action_press("jump")
+			if mode==1:
+				Input.action_press("jump")
+				# Keep the front wheels following the bend as speed drops.
+				# Releasing steering while braking sends the car tangentially
+				# out of the bay on the outside of a tight radius.
+				if cross>2.48 and absf(lane)>2.35 and m.speed>.4:
+					var bay_target:Vector2=target+Vector2(-axis.y,axis.x)*signf(lane)*2.49
+					var toward:Vector2=bay_target-now
+					var steer_error:=angle_difference(actor.rotation.y,atan2(-toward.x,-toward.y))
+					if absf(steer_error)>.02:
+						Input.action_press("left" if steer_error>0. else "right",minf(.65,absf(steer_error)*2.))
 			elif mode==2:Input.action_press("backward")
 			continue
-		var track:=lane
+		var track:=0. if bay_exit else lane
+		if mode==1 and absf(track)>2.65 and cross>2.48:
+			track=signf(track)*lerpf(2.78,2.38,smoothstep(2.48,2.95,cross))
 		# A constant kerb offset pinches the inside of a bend. Preview
 		# the incoming and outgoing tangents before winding on steering.
 		var inner_bend:=0.
@@ -1271,13 +1432,15 @@ func _route(row):
 			# from centering to a full-width dodge at the stop line.
 			centering=1.
 		target+=Vector2(-axis.y,axis.x)*track*centering
-		if mode!=1 and not road and length-cursor>3.1:
+		if mode!=1 and not road and length-cursor>3.1 and not climbing:
 			var jam:=i-last_move
 			# Keep the signed detour through both pivots. A rider may take
 			# two seconds to yield to someone crossing the same opening.
 			var pass_budget:=290 if mode==2 and m.avoidance_requests>0 else 180
-			if jam>=58 and i-pass_at>pass_budget and i%8==0 and (mode==0 or ((m.avoidance_requests>0 or m.collisions>0) and m.grounded)):
+			var front_blocked:bool=shared_start and i==0 and traffic_wait>=wait_limit and _start_occupied(centre,yaw,mode,true)
+			if (jam>=58 or front_blocked) and i-pass_at>pass_budget and i%8==0 and (mode==0 or ((m.avoidance_requests>0 or m.collisions>0) and m.grounded)):
 				var bypass:=_passing_point(actor,path,cursor,axis,lane)
+				var away:=_vehicle_clearance(actor,axis,path.sample_baked(cursor+1.5)) if mode==0 else Vector2.ZERO
 				if mode==2 and not bypass.is_empty() and m.avoidance_requests>0 and absf(lane)>=.85:
 					var speed_side:=Vector2(actor.velocity.x,actor.velocity.z).dot(Vector2(-axis.y,axis.x))
 					if speed_side*signf(lane)>.36 and float(bypass.lane)*lane<0.:
@@ -1289,6 +1452,9 @@ func _route(row):
 					pass_until=cursor+2.67
 					pass_lane=bypass.lane
 					side_target=bypass.target
+					retreat=now+away if away!=Vector2.ZERO else Vector2.INF
+					turning_from_vehicle=retreat.is_finite() or front_blocked
+					if retreat.is_finite():print("WALK_BACK ",row[0]," ",i," ",now," ",retreat)
 					sidestepping=true
 					detouring=false
 					pivoting=false
@@ -1297,6 +1463,9 @@ func _route(row):
 			if i-pass_at<pass_budget+24 and cursor<pass_until:
 				if side_target.distance_to(now)<.27 or i-pass_at>pass_budget-45:sidestepping=false
 				target=side_target if sidestepping else path.sample_baked(cursor+lead)+Vector2(-axis.y,axis.x)*pass_lane
+				if retreat.is_finite():
+					if now.distance_to(retreat)<.086 or i-pass_at>59:retreat=Vector2.INF
+					else:target=retreat
 		if mode!=1 and i%30==0 and i-last_move>35:_nearby_people(actor,target,row,i)
 		if mode==2 and m.grounded and m.avoidance_requests>0 and not pivoting:
 			if i%6==0:
@@ -1319,7 +1488,7 @@ func _route(row):
 				Input.action_press("backward")
 				continue
 		var tall_contact:=false
-		if mode==2 and m.grounded and m.collisions>0 and i-last_move>=18:
+		if mode==2 and m.grounded and m.collisions>0 and i-last_move>=18 and not climbing:
 			tall_contact=actor.test_move(actor.global_transform.translated(Vector3.UP*.205),-actor.global_basis.z*.38,null,.002)
 			# A full rear-truck pivot through a hairpin can take up to 100
 			# frames. Replanning sooner alternates left/right against a wall.
@@ -1329,7 +1498,7 @@ func _route(row):
 				pivot_start=-260
 				pivoting=false
 				detouring=false
-		if mode==2 and m.grounded and not detouring and not pivoting:
+		if mode==2 and m.grounded and not detouring and not pivoting and not climbing:
 			var retry:bool=m.collisions>0 and i-last_move>=18 and (i-last_move-18)%24==0
 			var approach:=false
 			if i%6==0 and length-cursor>2. and absf(m.grade)<.16:
@@ -1390,7 +1559,7 @@ func _route(row):
 			# Headless display drivers cannot capture the mouse. Route the
 			# same screen delta to the production camera look handler.
 			player.rig.look(look.screen_relative)
-			if not foot_turns.is_empty() and absf(error)>.28:continue
+			if (not foot_turns.is_empty() or (turning_from_vehicle and sidestepping and i-pass_at<75)) and absf(error)>.28:continue
 			Input.action_press("forward")
 			if i-last_move>=27 and (i-last_move-27)%76==0 and player.is_on_floor():
 				# Do not jump on top of a passing pedestrian or a vehicle.
@@ -1426,7 +1595,7 @@ func _route(row):
 			var kickturn:=pivoting
 			# Stop backward roll before a push-off. Otherwise an ollie on a
 			# sloped curb takes the rider further away from the destination.
-			var stop_roll:bool=mode==2 and m.grounded and m.speed<-.16 and m.collisions>0 and i-last_move>=22 and i-last_jump>=34
+			var stop_roll:bool=mode==2 and m.grounded and ((climbing and m.speed<-.065) or (m.speed<-.16 and m.collisions>0 and i-last_move>=22 and i-last_jump>=34))
 			if kickturn or stop_roll:Input.action_press("backward")
 			elif m.speed<desired_speed:Input.action_press("forward")
 			elif m.speed>desired_speed+(.25 if closing else 1.):Input.action_press("backward")
@@ -1439,10 +1608,16 @@ func _route(row):
 				Input.action_release("forward")
 				Input.action_press("jump")
 				brake_ticks+=1
+				if brake_ticks%120==1:
+					print("BRAKE_HOLD ",row[0]," ",i," ",centre," side ",_hold_for_crosser," forward ",_brake_distance(actor,m.speed)," lane ",lane)
+					for manager in m.traffic_priority.controllers:
+						for entry in manager.vehicles:
+							if entry.node.global_position.distance_to(centre)<15.:print("BRAKE_NEAR ",entry.node.name," ",actor.to_local(entry.node.global_position)," ",entry.speed)
+
 			if mode==2 and m.grounded:
 				var lookahead:=clampf(.30+m.speed*.17,.38,1.28)
 				var ahead:Vector3=centre-actor.global_basis.z*lookahead
-				var lip:=false
+				var lip:=climbing
 				for side in [0.,-.16,.16]:
 					var rise=m._floor(ahead+actor.global_basis.x*side,actor,.49,.5)
 					if not rise.is_empty() and rise.position.y-centre.y>maxf(.022,.035+tan(m.grade)*lookahead):
@@ -1450,7 +1625,7 @@ func _route(row):
 						break
 				# Pulse once. Repeating action_press every tick would move
 				# Godot's just-pressed frame ahead until after the collision.
-				if not tall_contact and not kickturn and not stop_roll and i-last_jump>=34 and ((lip and m.speed>1. and absf(error)<.58) or (i-last_move>=22 and m.collisions>0)):
+				if not tall_contact and not kickturn and not stop_roll and i-last_jump>=34 and ((lip and m.speed>1. and absf(error)<.58) or (i-last_move>=22 and m.collisions>0) or (climbing and absf(error)<.33 and i-last_move>=12)):
 					Input.action_press("jump")
 					last_jump=i
 	var frontage:={}

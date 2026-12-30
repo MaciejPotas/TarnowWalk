@@ -14,6 +14,19 @@ Wynik znajdziesz w `qa/streets/campaigns/<numer>/results.json`. Pole `full` rozr
 
 ## Przykładowe powtórki
 
+W trakcie prac można połączyć oba kierunki w jednej sesji bez grafiki. Poniższe polecenie obejmuje pieszych i deskorolkę na schodach oraz wszystkie trzy tryby na Bandrowskiego.
+
+```powershell
+python game/qa/streets/run.py --paired --lane 36 --ids 173047168 1568617970 --modes walk board car
+python game/qa/streets/review.py --run paired/36/bin/IDENTYFIKATOR
+```
+
+W drugim poleceniu użyj nazwy katalogu wypisanej przy rozpoczęciu serii. Pliki z prefiksami fwd_ i rev_ trafiają do osobnego drzewa paired. Przegląd porównuje listę prób z manifestem i kopią w archiwum, odtwarza kierunek każdej trasy i bada ciągłość ruchu. Takie serie służą do wykrywania błędów i pozostają poza statystyką pełnej kampanii.
+
+Gdy problem występuje tylko po określonej kolejności przejazdów, użyj razem opcji --frozen, --supplementary, --prefix-run, --through oraz --candidate-pilot ze ścieżką do testowanego pliku pilot.gd. Wyniki tej powtórki trafiają osobno do prefix. Gra i kolejność pochodzą z archiwum. Inny czas przejścia któregoś z poprzednich odcinków może zmienić fazę ruchu na skrzyżowaniu.
+
+Przy szkole na Bema skrypt odczytuje east.osm. Dla archiwum pozbawionego tego pliku dołączono school_node.osm. Wyciąg zawiera węzeł 9512080355 i odwołania wszystkich dróg i budynków korzystających z niego, według kopii east.osm o skrócie SHA-256 f0cbe6fccb00ab7259a76942607fbd31176ba8696e5a6f55af5be96ea6be2a34. Źródłem są dane [OpenStreetMap i współautorów](https://www.openstreetmap.org/copyright) na licencji ODbL. W razie obecności pełnych danych ich treść ma pierwszeństwo. Test nadal wymaga pomiaru zderzaka, odstępu od ściany i zatrzymania samochodu.
+
 ```powershell
 python game/qa/streets/campaign.py --ids 173048951 913956782 --jobs 1
 python game/qa/streets/run.py --lane 4 --ids 173048951 --modes walk board car --reverse

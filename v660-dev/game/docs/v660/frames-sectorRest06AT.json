@@ -1,0 +1,17 @@
+{
+  "count": 360,
+  "review": {
+    "E86D-detail.jpg": {
+      "concentration": 0.80403,
+      "spread": 3.572,
+      "review": true
+    }
+  },
+  "highest": [
+    0.80403,
+    "E86D-detail.jpg"
+  ],
+  "duplicates": [],
+  "batch": "sectorRest06AT",
+  "pck": "557f6dd77ce946ffd59cd6f572e7d46ff29211822d88c5e9d8b10fdff23d212f"
+}

@@ -142,8 +142,25 @@ func display(x,z,w,b,bottom=.436):
   for i in 4:
    var u=x+(.2+i*.2-.5)*w
    var h1=rng.randf_range(.119,.319)
+   if address==15:
+    # Keep the existing random sequence for the next shop.
+    var pearl=IVORY if (i+j)%2==0 else Color("ffc970")
+    var velvet=PATINA if x<L*.5 else Color("613936")
+    box(u,v+.057,z+.174,.356,.061,.132,velvet)
+    if j==0:
+     box(u,v+.151,z+.17,.273,.129,.054,IVORY)
+     for s in S:arc(u+s*.061,v+.16,z+.211,.036,.036,.008,GILD,0.,TAU)
+    else:
+     box(u,v+.202,z+.173,.218,.268,.067,velvet)
+     box(u,v+.347,z+.171,.132,.102,.069,velvet)
+     for s in S:
+      box(u+s*.105,v+.288,z+.173,.093,.092,.063,velvet,1,s*.667)
+      beam(Vector3(u+s*.106,v+.32,z+.22),Vector3(u,v+.184,z+.224),.009,pearl,1,6)
+     dot(u,v+.158,z+.224,.026,pearl,.022)
+    continue
    box(u,v+h1*.5,z+.19,.161,h1,.073,[GILD,BRICK,PATINA,ROCK][(address+j+i)%4])
- box(x,y,z+.255,w-.051,b-.039,.018,Color(.24,.34,.39,.45),3)
+  if address==15:d.box(pt(x,v+.459,z+.206),Vector3(w-.216,.015,.029),d.lit,f.basis.get_euler().y)
+ box(x,y,z+.255,w-.051,b-.039,.018,Color(.24,.34,.39,.23 if address==15 else .45),3)
  for s in S:box(x+s*w*.466,y,z+.284,.074,b,.071,DARK_OAK)
  box(x,y+b*.298,z+.277,w,.084,.093,DARK_OAK)
  d.box(pt(x,bottom+b-.164,z+.206),Vector3(w-.198,.032,.054),d.lit,f.basis.get_euler().y)
@@ -179,6 +196,13 @@ func arcades():
   if hotel:
    # Attach the historic hanging grille to both reveals and leave headroom.
    grill(cx,2.103,-.113,w*2.091,.414,true)
+   for s in S:
+    for k in range(1,6):
+     var u=cx+s*w*.178*k
+     for side in S:
+      for rise in S:
+       box(u+side*.061,2.31+rise*.082,-.068,.019,.212,.023,IRON,2,side*rise*.637)
+     dot(u,2.31,-.049,.028,GILD,.022)
    for s in S:box(cx+s*w*.994,2.307,-.066,.061,.434,.153,IRON)
    box(cx,2.311,-.061,.406,.391,.059,STOUT)
    plaque(cx,2.321,-.022,"U  J",.147,GILD)
@@ -269,6 +293,12 @@ func euro():
    var a=x-.269+.107*j
    beam(Vector3(a,14.404,.244),Vector3(a,14.602,.235),.034,STOUT)
   if i in [0,4]:continue
+  box(x,9.789,.188,.522,.117,.141,ROCK)
+  box(x,9.896,.181,.646,.121,.207,LIME)
+  for s in S:
+   dot(x+s*.233,9.89,.297,.073,IVORY,.059)
+   dot(x+s*.233,9.89,.329,.032,ROCK,.034)
+  box(x,9.994,.195,.788,.089,.294,IVORY)
   for j in 7:
    var y=6.125+.559*j
    for k in 3:box(x,y,.229,.05,.334,.061,STOUT,1,k*PI/3.)
@@ -293,13 +323,20 @@ func jeweller():
    if middle and y<5.:continue
    box(x,y,.086,1.447,.641,.144,IVORY)
    box(x,y,.17,1.188,.388,.086,LIME)
-   if y>8.:
-    for s in S:box(x+s*.238,y,.225,.491,.036,.044,ROCK,1,s*.312)
+   for s in S:
+    box(x+s*.55,y,.224,.046,.388,.068,IVORY)
+    box(x,y+s*.172,.232,1.141,.041,.093,IVORY)
+    if y>8.:
+     box(x+s*.238,y,.256,.491,.057,.088,ROCK,1,s*.312)
+     box(x+s*.238,y+.026,.29,.472,.018,.048,IVORY,1,s*.312)
+   if y>8.:dot(x,y-.038,.274,.087,IVORY,.065)
  for i in 3:
   var x=L*[.23,.521,.8025][i]
   var w=2.979 if i!=1 else 1.916
   for y in [7.967,12.432]:
    box(x,y,.085,w,.428,.167,IVORY)
+   box(x,y-.189,.191,w+.066,.067,.261,ROCK)
+   box(x,y+.153,.228,w+.119,.081,.324,IVORY)
    step_band(x,y+.331,.184,w+.204,IVORY)
   box(x,9.614,.153,w,.098,.356,IVORY)
  for y in [13.091,13.964,14.755]:step_band(L*.5,y,.156,L,IVORY)

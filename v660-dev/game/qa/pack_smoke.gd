@@ -20,7 +20,12 @@ func run():
   quit(3)
   return
  print("MENU ",hub.ride.cars.size())
+ print("DISTRICT panes=",hub.ext.panes.size()," lights=",hub.ext.night_lights.size())
  var bad=0
+ if not is_instance_valid(hub.ext) or hub.ext.panes.size()<2 or not is_instance_valid(hub.ext.lit) or hub.ext.night_lights.is_empty():
+  push_error("Incomplete district setup")
+  quit(4)
+  return
  for i in [2,4,5,6,7,10,3,8,11,12,9,0,1]:
   hub.places.select(i)
   hub.choose(0)
@@ -46,5 +51,13 @@ func run():
  Input.action_release("forward")
  print("DRIVING ",hub.ride.speed)
  if hub.ride.speed<=1.:bad+=1
+ for arg in OS.get_cmdline_user_args():
+  if arg.begins_with("--survey-dir="):
+   var folder=arg.trim_prefix("--survey-dir=")
+   if not folder.is_absolute_path() or DirAccess.make_dir_absolute(folder)!=OK:
+    push_error("Survey requires a new absolute directory")
+    quit(5)
+    return
+   preload("res://v660/inspect.gd").run(hub.a,folder)
  print("DONE bad=",bad)
  quit(1 if bad else 0)

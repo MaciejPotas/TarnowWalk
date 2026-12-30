@@ -1,7 +1,159 @@
 extends RefCounted
 
+static func museum_fittings(d):
+ # Read actual instances after batching rather than the builder's plan.
+ var fittings=[]
+ for m in d.get_children():
+  if m is OmniLight3D and str(m.name).begins_with("AcademyLantern"):
+   var pos=m.global_position
+   fittings.append(["light",pos.x,pos.y,pos.z,m.omni_range,m.distance_fade_begin,m.distance_fade_length])
+  if not (m is MultiMeshInstance3D) or not m.multimesh:continue
+  if not (m.global_transform*m.get_aabb()).intersects(AABB(Vector3(108.,5.,-164.),Vector3(19.,11.,42.))):continue
+  var multi=m.multimesh
+  for j in multi.instance_count:
+   var tr=m.global_transform*multi.get_instance_transform(j)
+   var p=tr.origin
+   if p.x<108. or p.x>127. or p.z< -164. or p.z> -122. or p.y<5. or p.y>16.:continue
+   var s=tr.basis.get_scale().abs()
+   # Collect the complete family, including the wider upper floor. The
+   # offline check determines the required width from each window type.
+   if absf(s.y-.073)<.001 and absf(s.z-.291)<.001:
+    fittings.append(["sill",p.x,p.y,p.z,s.x,s.y,s.z])
+   for test in [["arm",.068,.053],["glass",.213,.084],["cap",.493,.062],["lintel",1.952,.245],["key",.261,.332]]:
+    if absf(s.x-test[1])<.001 and absf(s.y-test[2])<.001:
+     fittings.append([test[0],p.x,p.y,p.z,s.x,s.y,s.z])
+ print("TW660 museum hardware ",JSON.stringify(fittings))
+
+static func garage_fittings(district):
+ var fixtures=[]
+ var areas=[Vector2(-174.,157.),Vector2(-437.,321.),Vector2(-214.,208.)]
+ for mesh in district.get_children():
+  if not (mesh is MultiMeshInstance3D) or not mesh.multimesh:continue
+  var multi=mesh.multimesh
+  var box=mesh.global_transform*mesh.get_aabb()
+  var near=false
+  for region in areas:
+   if box.intersects(AABB(Vector3(region.x-19.,-45.,region.y-19.),Vector3(38.,80.,38.))):near=true
+  if not near:continue
+  for slot in multi.instance_count:
+   var pose=mesh.global_transform*multi.get_instance_transform(slot)
+   var size=pose.basis.get_scale().abs()
+   for test in [["lock",.139,.177,.034],["handle",.168,.033,.062],["hinge",.231,.075,.061],["vent",.347,.023,.052]]:
+    if size.distance_to(Vector3(test[1],test[2],test[3]))<.0005:
+     fixtures.append([test[0],pose.origin.x,pose.origin.y,pose.origin.z])
+   if size.x>.56 and size.x<.69 and size.y>.16 and size.y<.24 and absf(size.z-.023)<.0005:
+    fixtures.append(["pane",pose.origin.x,pose.origin.y,pose.origin.z])
+ print("TW660 garage fittings ",JSON.stringify(fixtures))
+
+static func garden_planting(district,space):
+ var ring=district.get_node("Riparian")
+ var roots=ring.get_node("WSD_Orchard")
+ var samples=[]
+ for i in roots.get_child_count():
+  var trunk=ring.get_node("WSD_Tree_%02d_Trunk"%i)
+  var crown=ring.get_node("Green/WSD_Tree_%02d_Canopy"%i)
+  var stem=roots.get_child(i)
+  var p=trunk.global_position
+  var cross_at=p+Vector3.UP*.54
+  var ray=PhysicsRayQueryParameters3D.create(cross_at+Vector3.RIGHT*.48,cross_at-Vector3.RIGHT*.48,1)
+  var hit=space.intersect_ray(ray)
+  samples.append([p.x,p.y,p.z,stem.shape.radius,stem.global_position.distance_to(p+Vector3.UP*(stem.shape.height*.5-.119)),p.distance_to(crown.global_position),hit and hit.collider==roots and hit.shape==i])
+ var beds=[]
+ for path in ["WSD_Stems","Green/WSD_Blooms"]:
+  var mesh=ring.get_node(path).mesh
+  beds.append(mesh.surface_get_array_len(0))
+ print("TW660 WSD planting ",JSON.stringify([samples,beds]))
+
+static func garden_checks(space):
+ var origin=Vector3(-68.34,0.,-380.96)
+ var axis=(Vector3(-71.62,0.,-373.71)-origin).normalized()
+ var out=axis.cross(Vector3.UP)
+ var rays=[]
+ var good=true
+ # Surveyed doorway chord, distinct rays through all three openings.
+ for x in [1.26,3.98,6.74]:
+  var at=origin+axis*x
+  for y in [-10.06,-9.41]:
+   var a=at+Vector3.UP*y
+   var hit=space.intersect_ray(PhysicsRayQueryParameters3D.create(a+out*3.,a-out*.24,1))
+   var depth=(hit.position-a).dot(out) if hit else -10.
+   var owner=str(hit.collider.name) if hit else ""
+   var door=x==3.98
+   if owner!=("WSD_Door" if door else "WSD_Return") or absf(depth-(.148 if door else 0.))>.004:good=false
+   rays.append([x,y,owner,depth])
+  var c=at+out*1.135
+  var ceiling=space.intersect_ray(PhysicsRayQueryParameters3D.create(c+Vector3.DOWN*9.,c+Vector3.DOWN*7.,1))
+  if not ceiling or ceiling.collider.name!="WSD_Soffit" or absf(ceiling.position.y+7.89)>.004:good=false
+  rays.append([x,"ceiling",str(ceiling.collider.name) if ceiling else "",ceiling.position.y if ceiling else null])
+ for row in [[47,-68.035,-380.97],[52,-71.27,-379.475],[57,-72.465,-376.36],[62,-71.4,-373.45]]:
+  var p=Vector3(row[1],-9.418,row[2])
+  var h=space.intersect_ray(PhysicsRayQueryParameters3D.create(p+out*.622,p-out*.48,1))
+  if not h or str(h.collider.name)!="WSD_Pier"+str(row[0]):good=false
+  rays.append([row[0],"pier",str(h.collider.name) if h else ""])
+ var stair=[]
+ for z in [.49,.884]:
+  var c=origin+axis*4.31+out*z
+  var h=space.intersect_ray(PhysicsRayQueryParameters3D.create(c+Vector3.DOWN*9.5,c+Vector3.DOWN*12.7,1))
+  if not h or str(h.collider.name)!="WSD_Tread"+str(stair.size()):good=false
+  stair.append(h.position.y if h else 0.)
+ if absf(stair[0]-stair[1]-.136)>.004:good=false
+ var treads=[]
+ for j in 13:
+  var x=4.26+(j-6)*.298
+  for z in [.52,.83,.98]:
+   var c=origin+axis*x+out*z
+   var h=space.intersect_ray(PhysicsRayQueryParameters3D.create(c+Vector3.DOWN*9.5,c+Vector3.DOWN*12.7,1))
+   var index=0 if z<.72 else 1
+   if not h or str(h.collider.name)!="WSD_Tread"+str(index) or absf(h.position.y-stair[index])>.003:good=false
+   treads.append([x,z,str(h.collider.name) if h else "",h.position.y if h else null])
+ print("TW660 garden treads ",JSON.stringify(treads))
+ print("TW660 garden checks ",JSON.stringify([good,rays,stair]))
+ return good
+
 # Probe actual visible geometry and physics by independently sampling street elevations.
 # Results are technical evidence only. They are never visual or architectural PASS.
+static func access_and_carvings(world,space):
+ var d=world.get_node("OldTownEast")
+ var apron=d.get_node("DH_Swit_DE03")
+ var q=PhysicsRayQueryParameters3D.new()
+ q.collision_mask=1
+ var contacts=[]
+ var profile=[]
+ for x in [22.,24.5,26.,28.65,29.72]:
+  for j in 17:
+   var pos=apron.global_transform*Vector3(x,0.,-50.51+.25*j)
+   q.from=pos+Vector3.UP*.94
+   q.to=pos-Vector3.UP*.13
+   var excluded:Array[RID]=[]
+   q.exclude=excluded
+   var hit=space.intersect_ray(q)
+   if hit.is_empty():contacts.append(null)
+   else:contacts.append([x,j,str(hit.collider.name),apron.to_local(hit.position).y,hit.normal.y])
+   # Keep the actual first hit, then independently measure the concrete
+   # beneath the camber without modifying any collision layer in the scene.
+   for layer in 4:
+    if hit.is_empty() or hit.collider.name=="SwitEastApron":break
+    excluded.append(hit.rid)
+    q.exclude=excluded
+    hit=space.intersect_ray(q)
+   if hit.is_empty():profile.append(null)
+   else:profile.append([x,j,str(hit.collider.name),apron.to_local(hit.position).y,hit.normal.y])
+ q.exclude=[]
+ print("TW660 apron surface ",JSON.stringify(contacts))
+ print("TW660 apron profile ",JSON.stringify(profile))
+ var axis=Vector3(12.92,0.,-6.839).normalized()
+ var front=axis.cross(Vector3.UP)
+ var center=Vector3(163.974,8.356,-176.1225)
+ var gate=[]
+ for x in [-1.289,-.12,.644,1.36,3.]:
+  for y in [.34,1.27]:
+   var pivot=center+axis*x+Vector3.UP*y
+   q.from=pivot+front*.78
+   q.to=pivot-front*1.6
+   var hit=space.intersect_ray(q)
+   gate.append([x,y,null if hit.is_empty() else str(hit.collider.name)])
+ print("TW660 courtyard gate ",JSON.stringify(gate))
+
 static func section(space,query):
  var origin=Vector3(150.636,7.6,-52.845)
  var axis=Vector3(35.077,0.,-7.246).normalized()
@@ -158,11 +310,149 @@ static func roof_sample(assets,outline,limits,d):
 
 const JOIN=preload("res://v660/shared.gd")
 
+static func sample_landing(world,space,fit,p,n,h,item,depth):
+ var supports=[]
+ var pavement=[]
+ var floor_ray=PhysicsRayQueryParameters3D.create(p,p+Vector3.DOWN,1)
+ for column in [-1.,-.5,0.,.5,1.]:
+  var base=p-Vector3.UP*h*.5+item[3]*(item[5]*.5-.31)*column+n*depth
+  floor_ray.from=base+Vector3.UP*.50
+  floor_ray.to=base-Vector3.UP*.61
+  var surface=space.intersect_ray(floor_ray)
+  if not surface:
+   pavement.append(null)
+   continue
+  var ground_name=str(world.get_path_to(surface.collider))
+  if not ground_name in supports:supports.append(ground_name)
+  fit.transform=Transform3D(Basis.IDENTITY,surface.position+Vector3.UP*.96)
+  var blocks=[]
+  for obstacle in space.intersect_shape(fit,16):
+   var body_path=str(world.get_path_to(obstacle.collider))
+   if not body_path in supports:supports.append(body_path)
+   var index=supports.find(body_path)
+   if not index in blocks:blocks.append(index)
+  pavement.append([surface.position.y-base.y,surface.normal.y,supports.find(ground_name),blocks])
+ return [supports,pavement]
+
+static func check_accesses(world,space):
+ var town=world.get_node("OldTownEast")
+ var entries=0
+ var pedestrian=CapsuleShape3D.new()
+ pedestrian.radius=.31
+ pedestrian.height=1.79
+ var fit=PhysicsShapeQueryParameters3D.new()
+ fit.collision_mask=1
+ fit.shape=pedestrian
+ for cell in town.survey_cells:print("TW660 cell ",JSON.stringify(cell))
+ for bay in town.survey_bays:print("TW660 bay ",JSON.stringify(bay))
+ for item in town.survey_doors:
+  var key=item[0]
+  var p=item[1]
+  var n=item[2].normalized()
+  var h=item[4]
+  # Look across the whole door face and exclude its own solid wall.
+  # A cadastral overlap alone cannot distinguish a passage from a wall.
+  var own=town.get_node("Lot_"+key)
+  var ray=PhysicsRayQueryParameters3D.create(p,p+n,1,[own.get_rid()])
+  ray.hit_back_faces=true
+  var grid=[]
+  var names=[]
+  for lateral in [-1.,0.,1.]:
+   for vertical in [-1.,0.,1.]:
+    var pivot=p+item[3]*(item[5]*.5+.13)*lateral+Vector3.UP*(h*.5+.11)*vertical
+    ray.from=pivot-n*.24
+    ray.to=pivot+n*.58
+    var touch=space.intersect_ray(ray)
+    if not touch:
+     grid.append(null)
+     continue
+    var owner=str(world.get_path_to(touch.collider))
+    if not owner in names:names.append(owner)
+    grid.append([names.find(owner),(touch.position-pivot).dot(n),touch.normal.dot(n)])
+  print("TW660 door grid ",JSON.stringify([key,item[6],item[7],names,grid]))
+  # Independent clearance profile across the usable width. Do not mix
+  # ground hits or the lintel into the three pedestrian heights.
+  var profile=[]
+  var bodies=[]
+  for side in [-1.,-.5,0.,.5,1.]:
+   var sill=p+item[3]*(item[5]*.5+.13)*side-Vector3.UP*h*.5
+   for level in [.54,1.05,1.53]:
+    var origin=sill+Vector3.UP*level
+    ray.from=origin-n*.24
+    ray.to=origin+n*1.76
+    var barrier=space.intersect_ray(ray)
+    if not barrier:
+     profile.append(null)
+     continue
+    var path=str(world.get_path_to(barrier.collider))
+    if not path in bodies:bodies.append(path)
+    profile.append([bodies.find(path),(barrier.position-origin).dot(n),barrier.normal.dot(n)])
+  print("TW660 door clearance ",JSON.stringify([key,item[6],item[7],bodies,profile]))
+  # Include the host wall and neighbouring corners in this second test.
+  # The five centres cover the usable width, just outside the threshold.
+  var stand=[]
+  var owners=[]
+  for delta in [-1.,-.5,0.,.5,1.]:
+   var step=p-Vector3.UP*h*.5+item[3]*(item[5]*.5-.31)*delta+n*.325
+   fit.transform=Transform3D(Basis.IDENTITY,step+Vector3.UP*.975)
+   var obstacles=[]
+   for contact in space.intersect_shape(fit,16):
+    var label=str(world.get_path_to(contact.collider))
+    if not label in owners:owners.append(label)
+    if not owners.find(label) in obstacles:obstacles.append(owners.find(label))
+   stand.append(obstacles)
+  print("TW660 door stance ",JSON.stringify([key,item[6],item[7],owners,stand]))
+  # A sill can be below the local paving. Repeat at measured ground
+  # height before treating a collision at the sill as an obstruction.
+  var near_plane=sample_landing(world,space,fit,p,n,h,item,.325)
+  var supports=near_plane[0]
+  var pavement=near_plane[1]
+  # Retain the original plane test. Measure the path outside raised
+  # treads and projecting plinths separately, even after grading DD3D.
+  if key=="DD3D" or not pavement.any(func(hit):return hit!=null and hit[3].is_empty()):
+   var approach=[]
+   for depth in [.52,.70,.92,1.22,1.55,1.85]:
+    approach.append([depth]+sample_landing(world,space,fit,p,n,h,item,depth))
+   print("TW660 door approach ",JSON.stringify([key,item[6],item[7],approach]))
+  print("TW660 door paving ",JSON.stringify([key,item[6],item[7],supports,pavement]))
+ for key in town.entrance_points:
+  for item in town.entrance_points[key]:
+   var p=item[0]
+   var n=item[1].normalized()
+   var h=item[3]
+   var foot=p-Vector3.UP*h*.5
+   var scans=[]
+   for stride in [.46,.85,1.22]:
+    var u=foot+n*stride
+    var ground=space.intersect_ray(PhysicsRayQueryParameters3D.create(u+Vector3.UP*.61,u-Vector3.UP*2.,1))
+    var back=space.intersect_ray(PhysicsRayQueryParameters3D.create(u+Vector3.UP*1.1,foot-n*.24+Vector3.UP*1.1,1))
+    scans.append([ground.position.y if ground else null,str(world.get_path_to(ground.collider)) if ground else "",
+     back.position.distance_to(foot+Vector3.UP*1.1) if back else null,str(world.get_path_to(back.collider)) if back else ""])
+   entries+=1
+   print("TW660 access path ",JSON.stringify([key,p.x,p.z,p.y,h,n.x,n.z,scans]))
+ print("TW660 access totals ",JSON.stringify([town.survey_cells.size(),town.survey_bays.size(),entries]))
+
+static func check_savings(space):
+ var ring=[Vector3(42.325,0.,-190.608),Vector3(51.655,0.,-186.968),Vector3(51.755,0.,-187.328),Vector3(61.035,0.,-183.798),Vector3(61.135,0.,-184.168),Vector3(67.765,0.,-181.688),Vector3(67.655,0.,-181.298),Vector3(76.795,0.,-177.788)]
+ for edge in [0,2,4,6]:
+  var a=ring[edge]
+  var b=ring[edge+1]
+  var n=Vector3(b.z-a.z,0.,a.x-b.x).normalized()
+  for stride in [.6,1.14,1.87,2.52,4.0,6.0]:
+   var rows=[]
+   for i in 25:
+    var u=a.lerp(b,float(i)/24.)+n*stride
+    var hit=space.intersect_ray(PhysicsRayQueryParameters3D.create(u+Vector3.UP*10.,u-Vector3.UP*8.,1))
+    rows.append([hit.position.y,str(hit.collider.get_path()),hit.normal.y] if hit else null)
+   print("TW660 savings grade ",JSON.stringify([edge,stride,rows]))
+
 static func run(env,path):
  var world=env.city.get_parent()
  var space=env.get_world_3d().direct_space_state
+ garage_fittings(world.get_node("OldTownEast"))
  var query=PhysicsRayQueryParameters3D.create(Vector3.ZERO,Vector3.DOWN,1,[env.walker.get_rid()])
  passage_test(world,space,query)
+ preload("res://v660/edge_trace.gd").arcades(world,space,query)
  trace_landings(world,space,query)
  var plan=JSON.parse_string(FileAccess.get_file_as_string("res://v660/parcels.json"))
  var output=FileAccess.open(path+"/parcels.jsonl",FileAccess.WRITE)
@@ -219,6 +509,30 @@ static func run(env,path):
   if b.size.x>=.5 and b.size.z>=.5:roof_assets.append([n,b])
   if b.size.y<1.6 or b.size.x>155 or b.size.z>155:continue
   assets.append([n,b])
+ preload("res://v660/edge_trace.gd").west(world,space,query,world.get_node("OldTownEast"),survey_rings)
+ preload("res://v660/edge_trace.gd").hall_profile(world,space,survey_rings["D7D1"])
+ access_and_carvings(world,space)
+ preload("res://v660/market_checks.gd").measure(world.get_node("OldTownEast"),space)
+ preload("res://v660/court_survey.gd").run(world,space,world.get_node("OldTownEast"),survey_rings)
+ preload("res://v660/planty_ticket.gd").inspect(world,space,world.get_node("OldTownEast"))
+ preload("res://v660/planty_stop.gd").inspect(space,world.get_node("OldTownEast"))
+ preload("res://v660/pavilion_pair.gd").inspect(space,world.get_node("OldTownEast"),survey_rings)
+ preload("res://v660/gallery.gd").inspect(space,world.get_node("OldTownEast"),survey_rings)
+ preload("res://v660/tertil.gd").inspect(space,world.get_node("OldTownEast"))
+ preload("res://v660/rynek5_bay.gd").inspect(space,world.get_node("OldTownEast"),survey_rings["DD20"])
+ preload("res://v660/rynek2_wing.gd").inspect(space,survey_rings["DD51"],world.get_node("OldTownEast/MarketContact_02"))
+ preload("res://v660/geometry_cache.gd").write(world,path)
+ check_savings(space)
+ for shape in env.walker.find_children("*","CollisionShape3D",true,false):
+  if shape.shape is CapsuleShape3D:
+   print("TW660 walker capsule ",JSON.stringify([shape.shape.radius,shape.shape.height,shape.global_transform.basis.get_scale().x,shape.global_transform.basis.get_scale().z]))
+ check_accesses(world,space)
+ for key in ["DBC1","CEBA","E931","10F0","E4CB","E4CA","10F1","10F2"]:
+  var openings=[]
+  for item in world.get_node("OldTownEast").entrance_points.get(key,[]):
+   openings.append([item[0].x,item[0].z,item[0].y,item[3],item[1].x,item[1].z])
+  print("TW660 lot accesses ",JSON.stringify([key,openings]))
+ var spans=preload("res://v660/passage_survey.gd").run(world,space,survey_rings)
  for item in plan:
   var key=item[0]
   var outline=PackedVector2Array()
@@ -249,6 +563,12 @@ static func run(env,path):
   for point in outline:limits=limits.expand(point)
   var matches=[]
   var selected=world.get_node_or_null(NodePath(item[2])) if item[2]!="" else null
+  if key in ["D888","D889"] and spans.has(key):
+   var stats=spans[key]
+   # One A602 mesh serves two parcels. Require every mapped corner
+   # and every interior sample for this parcel before binding its name.
+   if stats[1] and stats[2].size()==outline.size() and stats[5]>=90 and stats[6]==stats[5] and stats[4]-stats[3]>18.:
+    selected=world.get_node_or_null(stats[0])
   # Kiosk panels and the courtyard manor are split by material in the source.
   if key=="1290":selected=world.get_node_or_null("Krakowska/render650_298")
   if key=="osm-1032365483":
@@ -331,6 +651,8 @@ static func run(env,path):
   var bounds=[]
   var collision_names={}
   var references=[]
+  var trace=preload("res://v660/edge_trace.gd")
+  var passage_open=key=="E0B4" and trace.basztowa(space,query)
   for i in outline.size():
    var first=outline[i-1]
    var last=outline[i]
@@ -360,7 +682,7 @@ static func run(env,path):
      var hd=space.intersect_ray(query)
      if not hd or skipped.has(hd.rid):break
      var name_hit=str(world.get_path_to(hd.collider))
-     var external=name_hit.begins_with("OldTownEast/Lot_") or name_hit.begins_with("OldTownEast/Shell_")
+     var external=name_hit.begins_with("OldTownEast/Lot_") or name_hit.begins_with("OldTownEast/Shell_") or name_hit.begins_with("OldTownEast/MarketWing_")
      var other=hd.collider!=local_body if local_body else external and not name_hit.ends_with("_"+str(aliases.get(key,key)))
      if key=="osm-1036649354":other=not name_hit.begins_with("OldTownEast/DH_Swit_DE03/")
      if absf(hd.normal.y)>.48 or other:
@@ -374,6 +696,9 @@ static func run(env,path):
      break
     query.exclude=omit
     if direct:break
+   if key=="E0B4" and i in [4,5,11,12]:
+    direct=passage_open and trace.portal_edge(space,query,first,last,i)
+    if direct:ownership["OldTownEast/Basztowa:portal:"+str(i)]=1
    if key=="D88B" and i==1:
     direct=cathedral_return(world,space,query)
     if direct:ownership["City/District walls:K4 recess"]=1
@@ -453,6 +778,8 @@ static func run(env,path):
      direct=true
    if direct:exact+=1
    else:gaps.append(i)
+  if not gaps.is_empty() or key in ["D7D1","E0B4","D888","D889","D887"]:
+   trace.edges(world,space,query,district,key,outline,gaps)
   for tuple in assets:
    var b=tuple[1]
    var rect=Rect2(Vector2(b.position.x,b.position.z),Vector2(b.size.x,b.size.z))
@@ -509,6 +836,10 @@ static func run(env,path):
      references.append({"batch":node_path,"perimeter_corners":hits.keys(),"low":low,"high":high})
      bounds.append([node_path,limits.size.x,limits.size.y,high-low,low])
   var issues=[]
+  if key=="DDB9":
+   garden_planting(district,space)
+   if not garden_checks(space):issues.append("WSD_PORTICO")
+  if key=="E0B4" and not passage_open:issues.append("BASZTOWA_CLEARANCE")
   if not selected and matches.is_empty():
    # The western survey is batched by tile. Verify the actual rendered
    # wall associated with each contacted trimesh, including its material.
@@ -533,6 +864,10 @@ static func run(env,path):
     if station[2]<1.44:issues.append("PASSAGE_CLEARANCE")
     elif station[0]<0. and station[2]>1.78:issues.append("PASSAGE_WALL")
     elif station[0]>0. and station[2]>3.12:issues.append("ARCADE_WALL")
+  if key=="osm-1032365459":
+   var checks=trace_carport(space,query,district,raw_outline)
+   print("TW660 carport ",JSON.stringify(checks))
+   if checks.posts!=14 or checks.spans!=12 or checks.roofs!=6:issues.append("CHECK_CARPORT")
   if key=="osm-1225949162":
    # OSM parking roof 1225949162 shares 11368996912/13 with
    # Walowa 3. Require three open bays and the wall D714[2..3].
@@ -655,7 +990,84 @@ static func run(env,path):
 
 # Katedralna 4, side door on the short return. Check masonry, inset
 # threshold, back of the recess, and lintel independently on the same body.
+static func trace_bank(space,query):
+ var a=Vector2(-154.025,69.852)
+ var b=Vector2(-151.365,70.932)
+ var local=Transform3D(Basis(Vector3.UP,-(b-a).angle()),Vector3(a.x,0.,a.y))
+ var rows=[]
+ for shift in [-.67,0.,.67]:
+  var samples=[]
+  for dist in [1.971,1.744,1.594,1.48,1.351,1.191,1.078,.933,.832]:
+   query.from=local*Vector3(a.distance_to(b)*.5+shift,-2.841,dist)
+   query.to=local*Vector3(a.distance_to(b)*.5+shift,-7.625,dist)
+   var h=space.intersect_ray(query)
+   samples.append([dist,h.position.y,h.normal.y] if h else [dist,-99.,0.])
+  rows.append([shift,samples])
+ print("TW660 DDD5 treads ",JSON.stringify(rows))
+
+static func trace_carport(space,query,district,outline):
+ # Use the survey endpoints and physical colliders. A roof with open
+ # sides must not gain invented wall contacts in the general audit.
+ var state={"posts":0,"spans":0,"roofs":0,"clearance":[]}
+ var a=Vector3(outline[0].x,0.,outline[0].y)
+ var b=Vector3(outline[1].x,0.,outline[1].y)
+ var along=(b-a).normalized()
+ var cross_axis=along.cross(Vector3.UP)
+ var ground=preload("res://v660/promenade.gd")
+ for station in 7:
+  var origin=a.lerp(b,station/6.)
+  for inset in [.167,4.787]:
+   var post=origin+cross_axis*inset
+   post.y=ground.floor_sample(district,post)
+   var both=true
+   for level in [.12,1.42]:
+    var needle=PhysicsPointQueryParameters3D.new()
+    needle.position=post+Vector3.UP*level
+    needle.collision_mask=1
+    var at_post=false
+    for hit in space.intersect_point(needle):
+     if hit.collider.name=="Lot_osm-1032365459":
+      at_post=true
+      break
+    if not at_post:
+     both=false
+     print("TW660 missing column ",station," ",inset," ",needle.position)
+   if both:state.posts+=1
+  if station==6:continue
+  var center=a.lerp(b,(station+.5)/6.)+cross_axis*2.477
+  center.y=ground.floor_sample(district,center)
+  for level in [.38,1.86]:
+   query.from=center+Vector3.UP*level-cross_axis*2.56
+   query.to=query.from+cross_axis*5.12
+   if space.intersect_ray(query).is_empty():state.spans+=1
+  query.from=center+Vector3.UP*.15
+  query.to=center+Vector3.UP*5.
+  var roof=space.intersect_ray(query)
+  if roof and roof.collider.name=="CarportRoof_1032365459":
+   var clearance=roof.position.y-center.y
+   state.clearance.append(clearance)
+   if clearance>2.:state.roofs+=1
+ return state
+
+static func trace_kolbe(space,query):
+ var a=Vector2(-102.46,205.01)
+ var b=Vector2(-101.54,220.43)
+ var local=Transform3D(Basis(Vector3.UP,-(b-a).angle()),Vector3(a.x,0.,a.y))
+ var rows=[]
+ for x in [5.89,8.927,10.25,11.548,14.61]:
+  var track=[]
+  for j in range(14,-4,-1):
+   var z=.859+j*.319
+   query.from=local*Vector3(x,-2.61,z)
+   query.to=local*Vector3(x,-8.,z)
+   var hit=space.intersect_ray(query)
+   track.append([j,hit.position.y,hit.normal.y] if hit else [j,-99.,0.])
+  rows.append([x,track])
+ print("TW660 11F6 treads ",JSON.stringify(rows))
+
 static func trace_landings(world,space,query):
+ trace_kolbe(space,query)
+ trace_bank(space,query)
  var a=Vector2(-801.78,435.61)
  var b=Vector2(-820.62,408.83)
  var local=Transform3D(Basis(Vector3.UP,-(b-a).angle()),Vector3(a.x,0.,a.y))

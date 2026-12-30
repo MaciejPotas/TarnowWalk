@@ -5,7 +5,6 @@ extends RefCounted
 # Closed fronts: plinth face, then projecting openings [left, right, face].
 # The original Market walls stay in place behind these shallow volumes.
 const SHOPS = {
- 2: [.29, [1.,2.4,.53],[3.,4.4,.53],[5.,6.4,.53],[10.,11.4,.55]],
  6: [.105, [0.,.16,.33], [1.68,3.54,.253],[5.24,9.12,.26],[10.78,12.58,.27]],
  7: [.07, [.91,2.31,.27],[2.43,5.1,.33],[5.22,7.36,.27],[8.2,9.53,.27],[10.28,10.48,.33]],
  8: [.23, [1.67,3.64,.52],[8.8,10.79,.39],[11.92,13.55,.4],[13.74,14.9,.38],[15.27,16.71,.42]],
@@ -42,6 +41,9 @@ func install(district,row,number):
  length = row[3]
  district.add_child(body)
  match number:
+  2:
+   florian_front()
+   florian_canopy(district.get_node("Rynek_02"))
   3: gallery_gates()
   5:
    solid(length-.18,length-.035,.195,.38,3.8) # corner downpipe
@@ -69,13 +71,85 @@ func install(district,row,number):
      var w = .77 if u == .621 else .97
      solid(x-w,x+w,.32,.67,3.11)
 
-func solid(left, right, back, face, top=3.95, frame=Transform3D.IDENTITY):
+func solid(left, right, back, face, top=3.95, frame=Transform3D.IDENTITY, bottom=-.48):
  var shape = CollisionShape3D.new()
  var box = BoxShape3D.new()
- box.size = Vector3(right-left,top+.48,face-back)
+ box.size = Vector3(right-left,top-bottom,face-back)
  shape.shape = box
- shape.transform = frame*Transform3D(Basis.IDENTITY,Vector3((left+right)*.5,(top-.48)*.5,(back+face)*.5))
+ shape.transform = frame*Transform3D(Basis.IDENTITY,Vector3((left+right)*.5,(top+bottom)*.5,(back+face)*.5))
  body.add_child(shape)
+
+func panel(x,y,w,h,face):
+ solid(x-w*.5,x+w*.5,.28,face,y+h*.5,Transform3D.IDENTITY,y-h*.5)
+
+func medallion(x,y,r,z,depth):
+ var shape=CollisionShape3D.new()
+ var disc=ConvexPolygonShape3D.new()
+ var rim=PackedVector3Array()
+ for i in 16:
+  var a=TAU*i/16.
+  for side in [-1,1]:rim.append(Vector3(r*cos(a),r*sin(a),side*depth*.5))
+ disc.points=rim
+ disc.margin=.001
+ shape.shape=disc
+ shape.position=Vector3(x,y,z)
+ body.add_child(shape)
+
+func florian_canopy(mesh):
+ # Use the actual sloping canopy, valance and slender supports. The
+ # illuminated bars are separate instances outside the facade mesh.
+ var local=body.global_transform.affine_inverse()*mesh.global_transform
+ var src=local*mesh.mesh.get_faces()
+ var kept=PackedVector3Array()
+ for i in range(0,src.size(),3):
+  var overhead=true
+  var projects=false
+  for j in 3:
+   var p=src[i+j]
+   if p.x<=0. or p.x>=7. or p.y<=2.56 or p.y>=3.81 or p.z<=.01 or p.z>=2.52:
+    overhead=false
+    break
+   if p.z>1.:projects=true
+  if overhead and projects:
+   for j in 3:kept.append(src[i+j])
+ if kept.is_empty():
+  push_error("Rynek2 missing canopy")
+  return
+ var shape=CollisionShape3D.new()
+ var canopy=ConcavePolygonShape3D.new()
+ canopy.backface_collision=true
+ canopy.set_faces(kept)
+ shape.shape=canopy
+ body.add_child(shape)
+ for i in 3:
+  var x=length*(.122+.141*i)
+  solid(x-.3255,x+.3255,1.1195,1.2265,2.7145,Transform3D.IDENTITY,2.6735)
+
+# Dimensions from west.florian and east.display/door, in the same frame.
+# Retain the walkable strip below the display cases and signs.
+func florian_front():
+ # The render's plaster band runs up to the underside of the first
+ # cornice (centre 2.104 m, height 5.332 m). Avoid a 21.5 mm step
+ # behind it where the generic 3.95 m shop collider used to end.
+ solid(0.,length,-.04,.29,4.77)
+ for i in 3:
+  var x=length*(.122+.141*i)
+  var y=.726+2.389*.5
+  panel(x,y,1.57,2.565,.377)
+  panel(x,y,1.391,2.35,.583)
+  for s in [-1,1]:panel(x+s*1.442*.466,y,.074,2.389,.6385)
+  panel(x,y+2.389*.298,1.442,.084,.6425)
+  medallion(x,1.961,.524,.607,.042)
+ var cx=length*.756
+ panel(cx,1.5695,2.003,3.197,.367)
+ panel(cx,1.5695,1.761,3.033,.4345)
+ for s in [-1,1]:
+  var center=cx+s*.245*1.761
+  panel(center,.053+3.033*.483,1.761*.444,3.033*.934,.464)
+  for j in 3:panel(center,.053+3.033*(.193+.298*j),1.761*.362,3.033*.246,.4965)
+  panel(cx+s*.082,.053+3.033*.471,.054,.343,.597)
+ panel(cx,2.116,1.243,1.499,.6395)
+ medallion(cx,2.05,.414,.651,.038)
 
 func gallery_gates():
  # The iron leaves span the two recesses behind the stone piers at 3.

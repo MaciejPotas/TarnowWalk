@@ -1,0 +1,46 @@
+<?xml version='1.0' encoding='utf-8'?>
+<osm version="0.6" attribution="OpenStreetMap contributors" license="https://www.openstreetmap.org/copyright" source_sha256="f0cbe6fccb00ab7259a76942607fbd31176ba8696e5a6f55af5be96ea6be2a34">
+  <node id="9512080355" lat="50.0102382" lon="20.9851633" />
+  <way id="221183089">
+    <nd ref="2302365976" />
+    <nd ref="2302366093" />
+    <nd ref="2302366047" />
+    <nd ref="9512080355" />
+    <nd ref="2302366098" />
+    <nd ref="2302365995" />
+    <nd ref="9512080511" />
+    <nd ref="9512080356" />
+    <nd ref="9512080513" />
+    <nd ref="2302365897" />
+    <nd ref="2302365870" />
+    <nd ref="2302365823" />
+    <nd ref="2302365976" />
+    <tag k="building" v="school" />
+  </way>
+  <way id="1032365469">
+    <nd ref="9512080333" />
+    <nd ref="9512080334" />
+    <nd ref="9512080335" />
+    <nd ref="9512080336" />
+    <nd ref="9512080337" />
+    <nd ref="9512080338" />
+    <nd ref="9512080339" />
+    <nd ref="9512080340" />
+    <nd ref="9512080341" />
+    <nd ref="9512080342" />
+    <nd ref="9512080343" />
+    <nd ref="9512080344" />
+    <nd ref="9512080345" />
+    <nd ref="9512080346" />
+    <nd ref="9512080347" />
+    <nd ref="9512080348" />
+    <nd ref="9512080349" />
+    <nd ref="9512080350" />
+    <nd ref="9512080351" />
+    <nd ref="9512080352" />
+    <nd ref="9512080353" />
+    <nd ref="9512080354" />
+    <nd ref="9512080355" />
+    <tag k="highway" v="service" />
+  </way>
+</osm>

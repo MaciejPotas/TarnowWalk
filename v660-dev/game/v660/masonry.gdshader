@@ -1,6 +1,7 @@
 shader_type spatial;
 render_mode cull_disabled;
 uniform bool curved=false;
+uniform bool weathered_front=false;
 varying vec3 wp;
 varying vec3 wn;
 uniform sampler2D powder:filter_linear_mipmap_anisotropic, repeat_enable;
@@ -31,15 +32,35 @@ void fragment(){
  kiln=mix(kiln,vec3(.329,.094,.046),smoothstep(.035,.11,max(px.x,px.y)));
  vec3 mortar=vec3(.31,.252,.208);
  ALBEDO=mix(mortar,kiln,body)*(.72+.24*pores.a+.33*patina.a);
+ if(weathered_front){
+  float trace=texture(powder,uv*vec2(.73,.18)).a;
+  float fired=random2(cell+vec2(12.,37.));
+  vec3 clay=mix(vec3(.194,.125,.082),vec3(.548,.302,.211),fired);
+  vec3 soot=vec3(.253,.21,.176);
+  clay=mix(clay,soot,smoothstep(.35,.76,.53*patina.b+.31*trace+.16*pores.g));
+  float bloom=smoothstep(.49,.74,.43*patina.a+.39*trace+.18*pores.r);
+  clay=mix(clay,vec3(.429,.359,.287),.6*bloom);
+  clay=mix(clay,vec3(.368,.22,.174),smoothstep(.032,.114,max(px.x,px.y)));
+  ALBEDO=mix(vec3(.182,.148,.115),clay,body)*(.58+.48*pores.a+.37*patina.a);
+ }
  if(curved){
   float weather=smoothstep(.31,.67,texture(powder,uv/2.1).b);
   vec3 frost=texture(powder,uv/1.49).rgb;
   float bloom=smoothstep(.35,.68,.39*pores.a+.18*frost.x+.43*patina.b);
   ALBEDO=mix(ALBEDO,vec3(.34,.268,.219),(.14+.24*weather+.39*bloom)*body);
   ALBEDO*=.81+.38*texture(powder,uv/.298).a;
+  // The foot of the brick drum and the strip under the eaves retain
+  // more moisture. Break their edges up vertically across courses.
+  float wash=texture(powder,uv*vec2(.99,.158)).a;
+  float height=wp.y-5.97541;
+  float foot=1.-smoothstep(1.94,3.38,height+.67*(wash-.5));
+  float drip=smoothstep(7.92,9.43,height+.78*(wash-.5));
+  ALBEDO*=vec3(1.09,1.084,1.07)*(1.-(.13+.21*wash)*max(foot,drip));
+  ALBEDO=mix(ALBEDO,vec3(.42,.341,.242),.29*smoothstep(.49,.69,patina.b*.58+wash*.42));
  }
  ROUGHNESS=.72+.21*pores.b;
  vec2 recess=(1.-brick)*sign(.5-fract(grid))*(1.-smoothstep(.007,.045,px));
  vec2 grad=.25*recess+.32*(pores.xy-.5);
+ if(curved)grad+=.19*recess+.14*(pores.xy-.5);
  NORMAL=normalize(NORMAL-mat3(VIEW_MATRIX)*vec3(tangent.x*grad.x,grad.y,tangent.y*grad.x));
 }

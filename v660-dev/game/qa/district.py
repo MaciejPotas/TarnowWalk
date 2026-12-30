@@ -1,5 +1,6 @@
 """Verify independent review files against the actual captures of a district."""
 import csv, json, sys
+import building_policy as policy
 from buildings import game, qa, digest, rows, unique, verify
 
 def camera_overlap(frames):
@@ -74,14 +75,15 @@ def check(label, start, count, parent, order="revisit"):
             evidence = row.get('renders',row['evidence']).replace('\\','/')
             verify(label+'/views/'+key+'-' in evidence,(field,key))
             if field=='architecture':
-                verify(row.get('reference_urls','').strip(),('reference',key))
+                policy.check_basis(key,row)
             value = int(row[field])
             verify(0<=value<=100,(field,key))
             scores[field][key]=value
         sources[field]=digest(sheet)
-    combined=[i for i in ids if min(s.get(i,0) for s in scores.values())>=80]
+    combined=policy.qualified(ids,scores)
     result=dict(pck=sha, batch=label, order=order, start=start, count=count, scores=scores,
-                both_scores_80=combined, sheets=sources, captures=files, camera_overlaps=overlaps,
+                both_scores_met=combined,thresholds={k:policy.limit(k) for k in ids},
+                sheets=sources, captures=files, camera_overlaps=overlaps,
                 camera_clearance=audit(frames), release='REJECTED' if cert.get('failed_test') else 'NOT VERIFIED')
     (game/'docs/v660'/('evidence-'+label+'.json')).write_text(json.dumps(result,indent=2)+'\n')
     print(label,len(files),{k:len(v) for k,v in scores.items()},len(combined))

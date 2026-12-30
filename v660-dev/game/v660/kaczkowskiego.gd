@@ -90,6 +90,10 @@ func bank_wing(n,corner):
    step_band(x,y+1.753,.561,1.861,pearl)
   if corner:
    portal(x,1.522,-.718,.17,1,OAK_C,false,.576,true)
+   var base_y=maxf(level(x-.66968),maxf(level(x),level(x+.66968)))
+   box(x,base_y-.223,1.241,1.756,.446,.411,ROCK)
+   box(x,base_y-.037,1.241,1.779,.074,.427,LIME)
+   d.barrier(pt(x,base_y-.223,1.241),Vector3(1.779,.446,.427)).basis=f.basis
    display_light(x,-.744,1.147,3.152,.749)
   elif n==7 and i in [3,4]:
    box(x,-1.89,.479,1.676,2.791,.163,pearl)
@@ -238,9 +242,22 @@ func pavilion(doorway):
   box(u,-4.664,.476,L*.264,.786,.046,Color("657582"),2)
   for j in 3:box(u,-4.489-j*.106,.519,.833-j*.072,.044,.023,TRIM)
  if doorway:
-  portal(x,1.882,-3.683,.103,1,EBONY,false,.381,true)
-  box(x,-3.404,.405,2.258,.432,.115,CHALK_K)
-  box(x-.538,-3.395,.475,.779,.076,.031,Color("466d85"))
+  portal(x,1.882,-3.461,.103,1,EBONY,false,.381,true)
+  box(x,-3.269,.405,2.258,.343,.115,CHALK_K)
+  plaque(x,-3.269,.479,"KOMPUTRONIK",.167,Color("284364"))
+  var h=-3.461-.103-maxf(level(x-.82808),maxf(level(x),level(x+.82808)))
+  print("TW660 E86F entrance ",h)
+  for s in S:
+   var u=x+s*L*.344
+   if s>0:
+    box(u,-4.417,.548,1.443,.385,.044,Color("ae3845"))
+    plaque(u,-4.417,.585,"PONAD 100 000",.138,IVORY)
+   else:
+    box(u,-4.024,.548,1.217,.392,.044,CHALK_K)
+    for k in 2:box(u,-3.957-k*.14,.574,.918,.05,.024,Color("284364"))
+   for k in 3:
+    box(u+.457*(k-1),-5.144,.538,.281,.191,.04,TRIM,1,.26)
+    box(u+.457*(k-1),-5.144,.563,.222,.131,.034,grey,1,.26)
  else:
   box(x,-4.519,.397,L*.359,2.156,.117,EBONY)
   box(x,-4.519,.476,L*.336,1.996,.051,Color("394451"),2)

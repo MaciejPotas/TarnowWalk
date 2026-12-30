@@ -64,6 +64,8 @@ func shop_leaf(x,w,head,pane=false):
   box(x,bottom+.228,.392,w-.047,.472,.06,UMBER)
   box(x-.346,cy-.017,.43,.047,.293,.059,GILD,2)
   d.barrier(pt(x,cy,.297),Vector3(w,h,.217)).basis=f.basis
+  var shop_id={11:"DCFA",13:"DCF9",15:"DCF8"}[address]
+  d.storefronts[shop_id]=[pt(x,cy,.398),f.basis.x,f.basis.z,w,h]
 
 func zydowska_side(top):
  var base=level(.5*L)

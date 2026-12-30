@@ -60,8 +60,18 @@ for i,(levels,h,rise,paint,style) in enumerate([
 lot('B24E','',3,11.8,2.3,'d8c8a6','modern',survey[22])
 lot('PR6','',1,3.8,1.8,'cfb398','house',survey[32])
 fr='https://mapa.targeo.pl/franciszkanska-6--ul/tarnow-33-100/ulica'
-band('B24','Bernardyńska 24',2,8.5,2.4,'e4c9a8','cornice',(453.1,-30.4),(482.9,-39.6),-15.5,fr)
-band('B24a','',2,7.5,2.9,'c89777','yard',(484.4,-37.5),(500.3,-43),-12.1,fr)
+# Approximate roof edges of the former Bernardine church in the local
+# coordinate system. Street photographs define the setback and apse,
+# not surveyed parcel ownership. Keep the two original review IDs.
+fr_west="https://commons.wikimedia.org/wiki/File:Tarnow_dawny_klasztor_bernardynow_2.jpg"
+fr_east="https://commons.wikimedia.org/wiki/File:Zesp%C3%B3%C5%82_klasztorny_bernardyn%C3%B3w.jpg"
+def church(x,z):
+    return [round(453.1+.9555*x-.295*z,3),round(-30.4-.295*x-.9555*z,3)]
+lot('B24','Bernardyńska 24',3,12.35,2.453,'e5dcc3','cornice',
+    [church(0,0),church(25.24,0),church(25.24,15.5),church(0,15.5)],fr_west)
+lot('B24a','',3,11.42,3.38,'8b5744','church',
+    [church(25.24,2.423),church(42.317,2.423),church(46.765,5.984),
+     church(46.765,10.34),church(42.317,13.901),church(25.24,13.901)],fr_east)
 band('B24b','',2,8.4,2.1,'d3b49d','yard',(459.9,-49.2),(475.2,-54.1),-6.7,fr)
 band('B19','Bernardyńska 19',3,10.8,3.8,'e3c9b0','stone',(457.7,-13.1),(489.5,-24.3),12.8,fr)
 band('B21','',2,8.1,2.9,'d0b393','cornice',(491.3,-24.7),(510.9,-30.3),13.1,fr)
@@ -140,6 +150,7 @@ for key,p,y,h,top,l,tag,name,_,paint,style,source in lots:
     a,b=p[:2]
     rec=dict.fromkeys(rows[0].keys(),'')
     rec.update(id=key,address=name,x_east=round(sum(xs)/len(xs),2),z_south=round(sum(zs)/len(zs),2),footprint_xz=json.dumps(p),orientation_deg=round(math.degrees(math.atan2(b[1]-a[1],b[0]-a[0])),1),floors=l,height_m=round(top,2),roof='estimated',facade=style,source='Aerial/plan estimate',reference=source,scene_node=scene,implementation='PARTIAL',validation='NOT VERIFIED',issues='Verify roof grouping, floors, facade and address against street photos')
+    rec['physical_id']=existing.get(key,{}).get('physical_id') or key
     if key in existing and json.loads(existing[key]['footprint_xz'])==p:
         rec=existing[key]
     rows.append(rec)

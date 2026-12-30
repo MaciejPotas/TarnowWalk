@@ -35,6 +35,8 @@ def check_inheritance(root):
    if common:raise ValueError(f'{path} shadows {parent} members: {sorted(common)}')
 
 def build(base,out,*,audit_at=False):
+ if audit_at:
+  raise SystemExit('Exact AT replay requires the historical checkout at 0a6b33e. See v660-dev/README.md.')
  check_inheritance(root)
  assert base.resolve()!=out.resolve()
  out.mkdir(exist_ok=True,parents=True)
@@ -50,10 +52,6 @@ def build(base,out,*,audit_at=False):
    items[name]=struct.unpack('<QQ16sI',f.read(36))
   g.write(h)
   changes={p.relative_to(root).as_posix():p.read_bytes() for sub in ('k63','citylife','v660') for p in (root/sub).rglob('*') if p.is_file()}
-  if audit_at:
-   # The live AT inspection predates the winter wheel camera and dial backlight.
-   for k in ('fleet_views.gd','models.gd'):
-    changes['v660/'+k]=(root/'qa/vehicles/AT'/k).read_bytes()
   changes['override.cfg']=b'[application]\nconfig/version="6.6.0-dev"\n[display]\nwindow/size/mode=3\n'
   for name in sorted(items.keys()|changes.keys()):
    if name in changes:data=changes[name]
@@ -83,7 +81,7 @@ if __name__=='__main__':
  parser=argparse.ArgumentParser()
  parser.add_argument('base',type=Path)
  parser.add_argument('out',type=Path)
- parser.add_argument('--audit-at',action='store_true',help='exact AT inspection build, before wheel01')
+ parser.add_argument('--audit-at',action='store_true',help='archived replay, see commit 0a6b33e')
  args=parser.parse_args()
  build(args.base,args.out,audit_at=args.audit_at)
 

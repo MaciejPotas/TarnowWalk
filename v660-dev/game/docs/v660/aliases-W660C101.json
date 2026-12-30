@@ -1,0 +1,179 @@
+{
+  "tag": "W660C101",
+  "pck": "51ba5978990fafc4a42011f191be9af7a0ac2f390b862cc3e3ed088d583e6223",
+  "raw_count": 57,
+  "sites": {
+    "osm-221182520": {
+      "mapped": "D749",
+      "osm_edges": [
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "canonical_edges": [
+        8
+      ],
+      "canonical_contacts": 14,
+      "area_osm": 758.1596054999955,
+      "area_mapped": 814.8138999999974,
+      "overlap_m2": 751.1697696131624,
+      "larger_fraction": 0.9218912068303754,
+      "profiles": [
+        {
+          "owner": "Krakowska/wall650_797",
+          "material": "wall",
+          "levels_m": [
+            -8.0,
+            -7.5,
+            -7.0,
+            -6.0,
+            -5.0,
+            -4.0,
+            -3.0,
+            -2.0
+          ],
+          "count": 152,
+          "peak_m": 0.0024863592966955744
+        }
+      ]
+    },
+    "osm-221183206": {
+      "mapped": "0F02",
+      "osm_edges": [
+        0,
+        8
+      ],
+      "canonical_edges": [
+        0,
+        8,
+        9
+      ],
+      "canonical_contacts": 10,
+      "area_osm": 164.6643275000024,
+      "area_mapped": 165.87525000000096,
+      "overlap_m2": 161.17271265489666,
+      "larger_fraction": 0.971650156698457,
+      "profiles": [
+        {
+          "owner": "Krakowska/wall650_695",
+          "material": "wall",
+          "levels_m": [
+            -8.0,
+            -7.5,
+            -7.0,
+            -6.0,
+            -5.0,
+            -4.0,
+            -3.0,
+            -2.0
+          ],
+          "count": 152,
+          "peak_m": 9.50308602730139e-06
+        },
+        {
+          "owner": "Krakowska/wall650_695",
+          "material": "wall",
+          "levels_m": [
+            -8.0,
+            -7.5,
+            -7.0,
+            -6.0,
+            -5.0,
+            -4.0,
+            -3.0,
+            -2.0
+          ],
+          "count": 152,
+          "peak_m": 1.3391952647791244e-05
+        },
+        {
+          "owner": "Krakowska/wall650_695",
+          "material": "wall",
+          "levels_m": [
+            -8.0,
+            -7.5,
+            -7.0,
+            -6.0,
+            -5.0,
+            -4.0,
+            -3.0,
+            -2.0
+          ],
+          "count": 152,
+          "peak_m": 0.0024414272746535568
+        }
+      ]
+    },
+    "osm-221182652": {
+      "mapped": "CEA2",
+      "osm_edges": [
+        8,
+        9,
+        10
+      ],
+      "canonical_edges": [
+        9,
+        10,
+        11
+      ],
+      "canonical_contacts": 21,
+      "area_osm": 569.2182190000167,
+      "area_mapped": 543.8318999999883,
+      "overlap_m2": 539.3377251319422,
+      "larger_fraction": 0.94750608313176,
+      "profiles": [
+        {
+          "owner": "Krakowska/wall650_597",
+          "material": "wall",
+          "levels_m": [
+            -8.0,
+            -7.5,
+            -7.0,
+            -6.0,
+            -5.0,
+            -4.0,
+            -3.0,
+            -2.0
+          ],
+          "count": 152,
+          "peak_m": 2.4586618920837484e-06
+        },
+        {
+          "owner": "Krakowska/wall650_597",
+          "material": "wall",
+          "levels_m": [
+            -8.0,
+            -7.5,
+            -7.0,
+            -6.0,
+            -5.0,
+            -4.0,
+            -3.0,
+            -2.0
+          ],
+          "count": 152,
+          "peak_m": 3.821405237918474e-06
+        },
+        {
+          "owner": "Krakowska/wall650_597",
+          "material": "wall",
+          "levels_m": [
+            -8.0,
+            -7.5,
+            -7.0,
+            -6.0,
+            -5.0,
+            -4.0,
+            -3.0,
+            -2.0
+          ],
+          "count": 152,
+          "peak_m": 0.0020788065012137084
+        }
+      ]
+    }
+  },
+  "note": "Two inventories per site. Keep raw OSM gaps and independent visual review open."
+}

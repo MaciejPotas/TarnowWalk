@@ -1,6 +1,6 @@
 # Tarnów Walk 3D
 
-Aktualny etap [6.6.0-dev AT + W660C04](v660-dev/README.md) zawiera źródła, instrukcję odtworzenia pakietu i [wyniki audytu budynków](v660-dev/game/docs/v660/STATUS.md). Wersja rozwojowa dla Windows x64. Do zbudowania potrzebna jest baza WIP64l-Photo01.
+Aktualny etap [6.6.0-dev W660C101 + winter](v660-dev/README.md) zawiera źródła, instrukcję odtworzenia pakietu i [wyniki audytu budynków](v660-dev/game/docs/v660/STATUS.md). Prace wstrzymane 30.12.2026. Wersja rozwojowa dla Windows x64. Do zbudowania potrzebna jest baza WIP64l-Photo01.
 
 ## Photo01 - wcześniejsza wersja
 

@@ -97,6 +97,14 @@ func tower(ring,west,east,tone):
      else:y=lerpf(lowest,highest,float(k-1)/9.)-.891
     if stair and k==0:
      portal(x,1.815,y+2.199,.119,1,EBONY,false,.246,true)
+     if address==6:
+      # Use the outer handle plane so the sight lines terminate in
+      # front of the solid door. Both stair cores share this datum.
+      var edge=.44*1.815
+      var sill=maxf(level(x-edge),maxf(level(x),level(x+edge)))+.119
+      var clear=y+2.199-sill
+      if not d.entrance_points.has("DDF5"):d.entrance_points["DDF5"]=[]
+      d.entrance_points["DDF5"].append([pt(x,sill+clear*.5,.168),f.basis.z,f.basis.x,clear])
      box(x,y+2.425,.861,2.549,.188,1.783,GALV,2)
      box(x,y+2.543,.861,2.583,.069,1.827,IVORY)
      plaque(x,y+2.417,1.77,"10-14" if address==10 else str(address),.161,IVORY)

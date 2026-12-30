@@ -1,20 +1,6 @@
 # Tarnów Walk 3D 6.6.0-dev
 
-## AT + W660C04 - 29.12.2026
-
-[Podsumowanie etapu](docs/v660/STATUS.md) i [raport budynków](docs/v660/buildings.html) dotyczą AT. Odbiór uzyskało 136 z 985 wpisów (134 z 972 obiektów). Plik HTML można otworzyć lokalnie. Podglądy obrazów wymagają folderów z kadrami. W repozytorium są oceny i sumy kontrolne z AT. Zdjęcia, poprzednie serie audytów i surowe logi testów pozostają lokalne. Projekt jest w toku.
-
-Uruchom w katalogu v660-dev z pakietem bazowym WIP64l opisanym poniżej. Pierwsze polecenie przywraca teren i sprawdza 194 zasoby. Drugi krok buduje zintegrowane źródła z [kamerą wheel01](qa/wheel01.md) i [podświetleniem zegarów C04](qa/W660C04.md). Trzeci odtwarza oddzielny pakiet sprzed obu zmian, zgodny z wynikami kontroli AT. Kompilacja nie otwiera okna gry.
-
-```powershell
-python -B game/restore660.py
-python -B game/build660.py base run
-python -B game/build660.py base audit-AT --audit-at
-```
-
-[Manifest](manifest660.json) podaje obie sumy SHA-256. Oba warianty zbudowano. Kontrola 5037 kadrów obejmuje wyłącznie AT. Zintegrowany wariant wymaga jeszcze uruchomienia na GPU. Dla nowego oznaczenia domyślne wykonanie qa/capture_districts.py łączy wszystkie 17 sektorów fotograficznych w jedną sesję. Test startów i osiem prób pomiarowych są osobne. Użyj --per-sector do odtworzenia starszego trybu.
-
-[AU3](qa/drafts/AU3.patch) zawiera rozpoczęte prace nad następnym etapem. Nie jest ładowany w czasie gry. [Zakres i otwarte kwestie](docs/v660/NEXT_ACTION.md).
+**W660C101 + winter, 30.12.2026. Prace wstrzymane.** [Podsumowanie](docs/v660/STATUS.md) i [instrukcja odtworzenia](../README.md). Po pobraniu z GitHub przed budowaniem uruchom w katalogu v660-dev polecenie `python -B game/restore660.py`. Testy C101 w grze pochodzą sprzed scalenia.
 
 Nakładka źródłowa na oryginalny eksport Godot 4.7.2 dla Windows x64. Projekt w toku, bez odbioru końcowego. Nie wymaga instalacji edytora. Uruchamiaj polecenia z katalogu nadrzędnego zawierającego game, base oraz qa. Wymagany Python 3.11 lub nowszy.
 
@@ -24,6 +10,19 @@ Start-Process -FilePath "$PWD\run\TarnowWalk.exe" -ArgumentList '--fullscreen'
 ```
 
 W base umieść oryginalny TarnowWalk.exe, TarnowWalk.pck, CREDITS.txt oraz katalogi licenses i music z WIP64l-Photo01-Windows-x64. Kompilator weryfikuje sumę bazowego PCK i tworzy oddzielny pakiet. Katalog v660 zawiera także gotowe dane, więc odtworzenie eksportu nie wymaga ponownego zbudowania geometrii.
+
+W archiwum Sources z serii W660C18 katalog base jest już dołączony. Rozpakuj całość i wykonaj powyższe polecenia z katalogu, w którym są foldery game i base. Do zbudowania gry wystarcza standardowa biblioteka Pythona. Zestaw zawiera kod nakładki i binarny eksport bazowy. Nie zawiera projektu bazowego do edycji w edytorze Godota ani całego archiwum danych geograficznych.
+
+## Krótka weryfikacja zmian
+
+Z katalogu game uruchom polecenia poniżej. Testy Pythona nie uruchamiają gry.
+
+```powershell
+python -B -m unittest discover -s qa
+python -B -m unittest test_fleet_evidence660
+```
+
+W trybie --all-places po wyborze miejsc wykonywane są próby ruchu. Program zapisuje 21 zdjęć podstawowych oraz 9 ujęć dodatkowych w podkatalogu drive. W sesji łączonej zdjęcia aut pozostają w katalogu combined z numerem wersji. Ocenę ruchu wykonuje qa/drive_audit.py podczas weryfikacji paczki. Komunikat QA660 END w logu silnika dotyczy jedynie podstawowych kontroli.
 
 ## Sterowanie
 

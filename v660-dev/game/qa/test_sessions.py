@@ -7,10 +7,45 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from capture_districts import groups, partition, series
+from capture_districts import groups, partition, series, check_combined
 
 
 class Sessions(unittest.TestCase):
+    def test_combined_full_schedule(self):
+        with patch("capture_districts.qa", self.root),patch("capture_districts.combined") as merged, \
+                patch("capture_districts.capture") as capture,patch("capture_districts.partition"):
+            series(self.root,"test","sha",merge=True)
+            merged.assert_called_once()
+            self.assertEqual(len(set(merged.call_args.args[3])),985)
+            self.assertTrue(merged.call_args.args[4])
+            capture.assert_not_called()
+
+    def test_combined_frame_validation(self):
+        folder=self.root/"session"
+        survey=folder/"survey"
+        (survey/"views").mkdir(parents=True)
+        log=" PASS\n"*17+"QA660 END failures=0"
+        def write(folder,filename,keys):
+            lines=[]
+            for key in keys:
+                (folder/(key+".jpg")).write_bytes(b"\xff\xd8"+b"x"*10001+b"\xff\xd9")
+                lines.append(json.dumps(dict(id=key,renderer="forward_plus",profile=2,
+                                              quality=2,fullscreen=3,size=[1920,1080])))
+            (folder/filename).write_text("\n".join(lines))
+        write(folder,"telemetry.jsonl","menu board10 board21 board36 ollie board car interior".split()+
+              ["place%02d"%i for i in range(13)])
+        write(survey,"view-0000.jsonl",["views/a-"+v for v in "front left right control detail".split()])
+        check_combined(folder,"--only=a",log)
+        for ids,msg in [("b",log),("a",log.replace("failures=0","failures=1"))]:
+            with self.assertRaises(ValueError):
+                check_combined(folder,"--only="+ids,msg)
+        (survey/"views/a-front.jpg").write_bytes(b"\xff\xd8"+b"x"*10001)
+        with self.assertRaises(ValueError):
+            check_combined(folder,"--only=a",log)
+        (survey/"views/a-front.jpg").unlink()
+        with self.assertRaises(ValueError):
+            check_combined(folder,"--only=a",log)
+
     def test_schedule(self):
         plan = list(groups("DEMO"))
         self.assertEqual(len(plan), 17)
@@ -59,6 +94,27 @@ class Sessions(unittest.TestCase):
             self.assertEqual((out / f"view-{offset:04}.jsonl").read_bytes(), self.groups[i])
             self.assertEqual((out / "pck.sha256").read_text(), "abc")
             self.assertEqual(len(list(out.rglob("*.jpg"))), [5,96][i])
+
+    def test_camera_link_across_sectors(self):
+        from test_west_survey import all_cameras
+        folder=self.root/"seriestest"
+        self.src.rename(folder)
+        stream=folder/"view-0000.jsonl"
+        data=[json.loads(line) for line in stream.read_bytes().splitlines()]
+        log=[]
+        for row in data:
+            row["camera"]=[0.,2.,1.]
+            if row["id"].startswith("views/"):
+                log.append("TW660 camera gap "+json.dumps([row["id"],row["camera"],.23,[],[None]*16]))
+        stream.write_text("".join(json.dumps(row)+"\n" for row in data))
+        (folder/"engine.log").write_text("\n".join(log))
+        with redirect_stdout(io.StringIO()):
+            partition(folder,"abc",self.plan)
+        with patch("capture_districts.groups",return_value=self.plan),patch("test_west_survey.CAMERAS",{"abc","abc-2"}):
+            self.assertEqual(len(all_cameras(self.root,"test","abc",False)),10)
+            path=self.root/"two"/"view-0000.jsonl"
+            path.write_bytes(path.read_bytes().replace(b"2.0,",b"3.0,",1))
+            self.assertRaises(ValueError,all_cameras,self.root,"test","abc",False)
 
     def test_reject_foreign_package_duplicate_incomplete_and_wrong_profile(self):
         with self.assertRaises(ValueError):

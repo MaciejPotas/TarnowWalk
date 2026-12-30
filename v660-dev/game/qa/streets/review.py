@@ -45,10 +45,41 @@ if opts.run:
         ways=json.loads(blob)
     if run['kind']=='passages':
         ways=linked(ways)
-    elif run['kind']!='routes':raise SystemExit('Not a street trace run')
+    elif run['kind'] not in ('routes','paired'):raise SystemExit('Not a street trace run')
     expected={(k,m) for k,(n,kind,line,surf) in ways.items() for m in modes if m!='car' or kind in motor}
     output=base/run['run']
     latest=[{**r,**{k:run[k] for k in ('revision','current','current_test','direction','engine','run')}} for r in rows(output/'routes.jsonl')]
+    if archive.is_file():
+        from paired import directions,exact_order,prefix
+        if run['engine']!='complete':raise SystemExit('Incomplete archived run')
+        stored=json.loads((output/'manifest.json').read_bytes())
+        with zipfile.ZipFile(archive) as z:
+            tasks=z.read('v660/pilot.json')
+            if tasks!=(output/'pilot.json').read_bytes() or z.read('v660/probe.gd')!=(output/'pilot.gd').read_bytes():
+                raise SystemExit('Archived pilot or route list differs')
+        if sha(output/'pilot.gd')[:16]!=run['test_revision']:raise SystemExit('Pilot mismatch')
+        if run['kind']=='paired':
+            expected=directions(latest,stored,json.loads(tasks),ways,expected)
+        else:
+            exact_order(latest,stored,json.loads(tasks))
+        origin=output/'prefix_source.json'
+        if origin.exists():
+            info=json.loads(origin.read_bytes())
+            prev=(base/info['run']).resolve()
+            if not prev.is_relative_to(base.resolve()):raise ValueError('Invalid prefix origin')
+            old=json.loads((prev/'source.json').read_bytes())
+            if (sha(prev/'source.zip')!=old['source_zip_sha256'] or source['revision']!=old['revision']
+                    or source['executable_sha256']!=old['executable_sha256'] or sha(output/'pilot.gd')!=info['driver']
+                    or len(latest)!=info['cases'] or stored['direction']!=json.loads((prev/'manifest.json').read_bytes())['direction']):
+                raise ValueError('Different starting conditions')
+            with zipfile.ZipFile(prev/'source.zip') as a,zipfile.ZipFile(archive) as b:
+                prefix(json.loads(tasks),json.loads(a.read('v660/pilot.json')),info['through'])
+                if (hashlib.sha256(a.read('v660/probe.gd')).hexdigest()[:16]!=info['original_pilot']
+                        or sorted(a.namelist())!=sorted(b.namelist())
+                        or any(a.read(k)!=b.read(k) for k in set(a.namelist())-{'v660/probe.gd','v660/pilot.json'})):
+                    raise ValueError('Changed prefix sources')
+    elif run['kind']=='paired' or (output/'prefix_source.json').exists():
+        raise SystemExit('Missing archived run')
 def position_on_map(line,offset):
     for (x,y),(xx,yy) in zip(line,line[1:]):
         length=math.hypot(xx-x,yy-y)
@@ -104,7 +135,7 @@ manifest={}
 issues=[]
 summary=[]
 for case in latest:
-    key=case['id']
+    key=case.get('paired_way',case['id'])
     mode=case['mode']
     folder=base/case['run']
     if folder not in manifest:
@@ -115,7 +146,7 @@ for case in latest:
     expect(case['status']=='PASS',case['issue'] or 'engine rejection')
     expect(case['engine']=='complete',case['engine'])
     expect(manifest[folder]['files']['v660/ways.json']==network_hash,'way revision changed')
-    expect((key,mode) in expected,'unlisted mode')
+    expect((case['id'],mode) in expected,'unlisted mode')
     expect(case.get('quality')==2,'quality')
     trace=folder/case['trace']
     samples=rows(trace)
@@ -166,10 +197,11 @@ for case in latest:
     result=dict(stop='bumper' if special else 'center',center_gap_m=bumper.get('center_gap_m',''),wall_clearance_m=bumper.get('clearance_m',''),mapped_m=case['length_m'],travelled_m=case['distance_m'],sampled_m=distance,max_lateral_m=case['max_lateral_m'],id=key,mode=mode,direction=case['direction'],run=case['run'],revision=case['revision'],
                 current=case['current'],current_test=case['current_test'],ticks=case['ticks'],samples=len(samples),
                 trace_sha256=sha(trace) if trace.is_file() else '',reason=', '.join(problem))
+    if 'paired_way' in case:result['id']=case['id']
     summary.append(result)
     if problem:issues.append(result)
 complete={(r['id'],r['mode']) for r in summary if not r['reason']}
-meta=dict(runtime=state['revision'],pilot=state['test_revision'],scope='selected' if opts.run else direction,
+meta=dict(runtime=run['revision'] if opts.run else state['revision'],pilot=run['test_revision'] if opts.run else state['test_revision'],scope='selected' if opts.run else direction,
           passed_metres=round(sum(r['travelled_m'] for r in summary if not r['reason']),1),samples=sum(r['samples'] for r in summary),
           by_mode=dict(collections.Counter(r['mode'] for r in summary if not r['reason'])),
           checks=len(summary),passed=len(complete),failed=len(issues),expected=len(expected),unseen=len(expected-{(r['id'],r['mode']) for r in summary}),

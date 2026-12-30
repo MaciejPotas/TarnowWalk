@@ -48,7 +48,7 @@ else:
             shutil.copy2(support,frozen/'qa'/'motion'/support.name)
     shutil.copy2(src/'build660.py',frozen/'build660.py')
     for utility in here.iterdir():
-        if utility.is_file() and utility.suffix in ('.py','.gd'):
+        if utility.is_file() and (utility.suffix in ('.py','.gd') or utility.name=='school_node.osm'):
             shutil.copy2(utility,frozen/'qa'/'streets'/utility.name)
     if revision(frozen)!=(digest,files) or revision(src)!=(digest,files):raise SystemExit('Runtime changed during capture. Retry on a stable revision.')
     freeze={p.relative_to(frozen).as_posix():sha(p) for p in frozen.rglob('*') if p.is_file()}

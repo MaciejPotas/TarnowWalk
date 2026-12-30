@@ -1,0 +1,986 @@
+﻿id,physical_id,address,category,minimum,probe,architecture,visual,prior_decision,scores_met,approximation_eligible
+D1B0,D1B0,Krakowska 24a,Główna ulica lub plac,80,probeAT,,76,REJECTED,False,False
+D278,D278,Generała Józefa Bema 29,Główna ulica lub plac,80,probeAT,,66,REJECTED,False,False
+CEA2,CEA2,,Główna ulica lub plac,80,probeAT,,81,NOT VERIFIED,False,False
+CEA5,CEA5,Karola Kaczkowskiego 4,Pozostała zabudowa,75,probeAT,,61,REJECTED,False,False
+CD2C,CD2C,Krakowska 28,Główna ulica lub plac,80,probeAT,82,85,PASS,True,False
+CD2E,CD2E,Karola Kaczkowskiego 7,Pozostała zabudowa,75,probeAT,,78,REJECTED,False,False
+D647,D647,Zakątek Spycimira Leliwity - dawny obrys,Pozostała zabudowa,75,probeAT,,83,NOT VERIFIED,False,False
+D648,D648,,Pozostała zabudowa,75,probeAT,,69,REJECTED,False,False
+D649,D649,Wałowa 27a,Główna ulica lub plac,80,probeAT,,66,REJECTED,False,False
+D706,D706,Wałowa 18,Główna ulica lub plac,80,probeAT,83,82,PASS,True,False
+E15B,E15B,Józefa Piłsudskiego 5,Główna ulica lub plac,80,probeAT,,69,REJECTED,False,False
+E15C,E15C,,Pozostała zabudowa,75,probeAT,,71,REJECTED,False,False
+E15D,E15D,,Pozostała zabudowa,75,probeAT,,71,REJECTED,False,False
+E15E,E15E,Wielkie Schody 7,Pozostała zabudowa,75,probeAT,81,80,PASS,True,False
+E15F,E15F,Wielkie Schody 9,Pozostała zabudowa,75,probeAT,,69,REJECTED,False,False
+E161,E161,Mikołaja Kopernika 8,Pozostała zabudowa,75,probeAT,82,82,PASS,True,False
+E165,E165,Mikołaja Kopernika 6,Pozostała zabudowa,75,probeAT,82,81,PASS,True,False
+E3A8,E3A8,,Pozostała zabudowa,75,probeAT,,70,REJECTED,False,False
+02A6,02A6,,Pozostała zabudowa,75,probeAT,,70,REJECTED,False,False
+02A7,02A7,,Pozostała zabudowa,75,probeAT,,67,REJECTED,False,False
+D3FF,D3FF,Krakowska 24,Główna ulica lub plac,80,probeAT,,77,REJECTED,False,False
+D64A,D64A,Wałowa 26,Główna ulica lub plac,80,probeAT,82,82,PASS,True,False
+D64B,D64B,Wałowa 24 / Brodzińskiego 1,Główna ulica lub plac,80,probeAT,84,83,PASS,True,False
+D650,D650,Wałowa 22,Główna ulica lub plac,80,probeAT,82,83,PASS,True,False
+D651,D651,Wałowa 20,Główna ulica lub plac,80,probeAT,84,86,PASS,True,False
+D709,D709,Wałowa 16,Główna ulica lub plac,80,probeAT,84,83,PASS,True,False
+D70A,D70A,Wałowa 14,Główna ulica lub plac,80,probeAT,81,87,PASS,True,False
+D70B,D70B,Legionów 4,Główna ulica lub plac,80,probeAT,,74,REJECTED,False,False
+D712,D712,Wałowa 11,Główna ulica lub plac,80,probeAT,82,85,PASS,True,False
+D7C8,D7C8,Kapitulna 1,Pozostała zabudowa,75,probeAT,,69,REJECTED,False,False
+D887,D887,Rynek 4,Główna ulica lub plac,80,probeAT,83,84,PENDING TECHNICAL REVIEW,True,False
+DA02,DA02,Kupiecka 4,Pozostała zabudowa,75,probeAT,,68,REJECTED,False,False
+DABA,DABA,Wałowa 32,Główna ulica lub plac,80,probeAT,82,83,PASS,True,False
+DABB,DABB,Wałowa 30,Główna ulica lub plac,80,probeAT,83,85,PASS,True,False
+DB72,DB72,,Pozostała zabudowa,75,probeAT,,72,REJECTED,False,False
+DB73,DB73,,Pozostała zabudowa,75,probeAT,,69,REJECTED,False,False
+DB74,DB74,,Pozostała zabudowa,75,probeAT,,62,REJECTED,False,False
+DB75,DB75,,Pozostała zabudowa,75,probeAT,82,81,PASS,True,False
+DB76,DB76,,Pozostała zabudowa,75,probeAT,81,82,PASS,True,False
+DB77,DB77,Bernardyńska 12,Główna ulica lub plac,80,probeAT,,73,REJECTED,False,False
+DB78,DB78,Bernardyńska 10,Główna ulica lub plac,80,probeAT,,74,REJECTED,False,False
+DB79,DB79,Bernardyńska 8,Główna ulica lub plac,80,probeAT,,73,REJECTED,False,False
+DB7A,DB7A,Bernardyńska 4,Główna ulica lub plac,80,probeAT,80,75,REJECTED,False,False
+DC2E,DC2E,Rynek 7,Główna ulica lub plac,80,probeAT,84,83,PASS,True,False
+DC2F,DC2F,Rynek 8,Główna ulica lub plac,80,probeAT,83,82,PASS,True,False
+DC30,DC30,Rynek 9,Główna ulica lub plac,80,probeAT,83,83,PASS,True,False
+DC31,DC31,Zakątna 3,Pozostała zabudowa,75,probeAT,,70,REJECTED,False,False
+DC32,DC32,Zakątna 5,Pozostała zabudowa,75,probeAT,,60,REJECTED,False,False
+DC33,DC33,Zakątna 7,Pozostała zabudowa,75,probeAT,,60,REJECTED,False,False
+DC34,DC34,Zakątna 9,Pozostała zabudowa,75,probeAT,,69,REJECTED,False,False
+DC35,DC35,,Pozostała zabudowa,75,probeAT,,71,REJECTED,False,False
+DC36,DC36,,Pozostała zabudowa,75,probeAT,,70,REJECTED,False,False
+DC37,DC37,,Pozostała zabudowa,75,probeAT,,71,REJECTED,False,False
+DCEF,DCEF,Wekslarska 7,Pozostała zabudowa,75,probeAT,82,81,PASS,True,False
+DCF0,DCF0,Wekslarska 5,Pozostała zabudowa,75,probeAT,81,81,PASS,True,False
+DCF1,DCF1,Wekslarska 3,Pozostała zabudowa,75,probeAT,81,83,PASS,True,False
+DCF2,DCF2,Wekslarska 1,Pozostała zabudowa,75,probeAT,84,86,PASS,True,False
+DCF3,DCF3,Wekslarska 10,Pozostała zabudowa,75,probeAT,,69,REJECTED,False,False
+DCF4,DCF4,Wekslarska 6,Pozostała zabudowa,75,probeAT,,67,REJECTED,False,False
+DCF5,DCF5,,Pozostała zabudowa,75,probeAT,,71,REJECTED,False,False
+DCF6,DCF6,,Pozostała zabudowa,75,probeAT,,69,REJECTED,False,False
+DCF7,DCF7,Żydowska 17,Pozostała zabudowa,75,probeAT,56,70,REJECTED,False,False
+DCF8,DCF8,Kręta 6,Pozostała zabudowa,75,probeAT,85,83,PASS,True,False
+DDB2,DDB2,Żydowska 3,Pozostała zabudowa,75,probeAT,83,79,REJECTED,True,False
+DDB3,DDB3,Rynek 17,Główna ulica lub plac,80,probeAT,82,82,PASS,True,False
+DDB4,DDB4,Rynek 15,Główna ulica lub plac,80,probeAT,84,82,PENDING TECHNICAL REVIEW,True,False
+DDB5,DDB5,Józefa Piłsudskiego 3,Główna ulica lub plac,80,probeAT,82,84,PASS,True,False
+DDB6,DDB6,,Pozostała zabudowa,75,probeAT,82,74,REJECTED,False,False
+DDB7,DDB7,Mikołaja Kopernika 3,Pozostała zabudowa,75,probeAT,,67,REJECTED,False,False
+E0A7,E0A7,,Pozostała zabudowa,75,probeAT,,62,REJECTED,False,False
+E166,E166,Mikołaja Kopernika 4,Pozostała zabudowa,75,probeAT,84,80,PASS,True,False
+E167,E167,Wałowa 10,Główna ulica lub plac,80,probeAT,52,59,REJECTED,False,False
+E168,E168,Wałowa 13,Główna ulica lub plac,80,probeAT,81,76,REJECTED,False,False
+E169,E169,Wałowa 15,Główna ulica lub plac,80,probeAT,84,84,PASS,True,False
+E16A,E16A,Wałowa 17,Główna ulica lub plac,80,probeAT,70,77,REJECTED,False,False
+E16B,E16B,Kapitulna 6,Pozostała zabudowa,75,probeAT,,72,REJECTED,False,False
+E16C,E16C,Kapitulna 6,Pozostała zabudowa,75,probeAT,,67,REJECTED,False,False
+E16D,E16D,,Pozostała zabudowa,75,probeAT,,59,REJECTED,False,False
+E16E,E16E,Kapitulna 2,Pozostała zabudowa,75,probeAT,,69,REJECTED,False,False
+E16F,E16F,Plac Katedralny 3,Główna ulica lub plac,80,probeAT,83,83,PASS,True,False
+E170,E170,Plac Katedralny 4,Główna ulica lub plac,80,probeAT,83,83,PASS,True,False
+E3B3,E3B3,,Pozostała zabudowa,75,probeAT,82,80,PENDING TECHNICAL REVIEW,True,False
+E3B4,E3B4,,Pozostała zabudowa,75,probeAT,82,76,REJECTED,True,False
+E9E5,E9E5,,Pozostała zabudowa,75,probeAT,,68,REJECTED,False,False
+D4D0,D4D0,Krakowska 28/1,Główna ulica lub plac,80,probeAT,,70,REJECTED,False,False
+D719,D719,Bazylika Katedralna,Zabytek lub dominanta,85,probeAT,85,90,PASS,True,False
+D7C9,D7C9,Plac Katedralny 1,Główna ulica lub plac,80,probeAT,,74,REJECTED,False,False
+D7CA,D7CA,Plac Katedralny 1,Główna ulica lub plac,80,probeAT,85,87,PASS,True,False
+D7CB,D7CB,Kapitulna 5,Pozostała zabudowa,75,probeAT,,70,REJECTED,False,False
+D7CC,D7CC,Rynek 19,Główna ulica lub plac,80,probeAT,83,82,PENDING TECHNICAL REVIEW,True,False
+D7CD,D7CD,Rynek 20,Główna ulica lub plac,80,probeAT,82,85,PASS,True,False
+D7CE,D7CE,Rynek 21,Główna ulica lub plac,80,probeAT,85,84,PENDING TECHNICAL REVIEW,True,False
+D7CF,D7CF,Rynek 22,Główna ulica lub plac,80,probeAT,84,82,PASS,True,False
+D7D0,D7D0,Rynek 23,Główna ulica lub plac,80,probeAT,82,85,PASS,True,False
+D7D1,D7D1,Ratusz,Zabytek lub dominanta,85,probeAT,84,83,PENDING TECHNICAL REVIEW,False,False
+D7D2,D7D2,Rynek 3,Główna ulica lub plac,80,probeAT,83,83,PASS,True,False
+D888,D888,Plac Kazimierza Wielkiego 2,Główna ulica lub plac,80,probeAT,85,85,PENDING TECHNICAL REVIEW,True,False
+D889,D889,Plac Kazimierza Wielkiego 2,Główna ulica lub plac,80,probeAT,84,84,PENDING TECHNICAL REVIEW,True,False
+D88A,D88A,Katedralna 2,Główna ulica lub plac,80,probeAT,85,84,PASS,True,False
+D88F,D88F,Plac Kazimierza Wielkiego 3a,Główna ulica lub plac,80,probeAT,84,85,PASS,True,False
+D890,D890,,Pozostała zabudowa,75,probeAT,,64,REJECTED,False,False
+D891,D891,Krótka 4,Pozostała zabudowa,75,probeAT,80,82,PASS,True,False
+D892,D892,Wielkie Schody 1,Pozostała zabudowa,75,probeAT,83,81,PASS,True,False
+D945,D945,Wielkie Schody 3,Pozostała zabudowa,75,probeAT,83,81,PASS,True,False
+D946,D946,Wielkie Schody 5,Pozostała zabudowa,75,probeAT,80,76,REJECTED,True,False
+D947,D947,Targowa 14,Główna ulica lub plac,80,probeAT,47,71,REJECTED,False,False
+DAC2,DAC2,Eliasza Goldhammera 1,Główna ulica lub plac,80,probeAT,82,82,PASS,True,False
+DAC3,DAC3,,Pozostała zabudowa,75,probeAT,,64,REJECTED,False,False
+DAC4,DAC4,,Pozostała zabudowa,75,probeAT,,70,REJECTED,False,False
+DB7B,DB7B,,Pozostała zabudowa,75,probeAT,,70,REJECTED,False,False
+DB7C,DB7C,Wielkie Schody 4,Pozostała zabudowa,75,probeAT,,68,REJECTED,False,False
+DC38,DC38,Wekslarska 13,Pozostała zabudowa,75,probeAT,,72,REJECTED,False,False
+DC39,DC39,Zakątna 12,Pozostała zabudowa,75,probeAT,,68,REJECTED,False,False
+DC3B,DC3B,,Pozostała zabudowa,75,probeAT,,65,REJECTED,False,False
+DC3C,DC3C,,Pozostała zabudowa,75,probeAT,,64,REJECTED,False,False
+DC3D,DC3D,,Pozostała zabudowa,75,probeAT,,60,REJECTED,False,False
+DC3E,DC3E,,Pozostała zabudowa,75,probeAT,,68,REJECTED,False,False
+DC3F,DC3F,,Pozostała zabudowa,75,probeAT,,62,REJECTED,False,False
+DC41,DC41,Świętego Ducha 11,Pozostała zabudowa,75,probeAT,,65,REJECTED,False,False
+DCF9,DCF9,Kręta 4,Pozostała zabudowa,75,probeAT,83,80,PASS,True,False
+DCFA,DCFA,Kręta 2,Pozostała zabudowa,75,probeAT,84,81,PASS,True,False
+DCFB,DCFB,Targowa 11,Główna ulica lub plac,80,probeAT,,66,REJECTED,False,False
+DCFD,DCFD,,Pozostała zabudowa,75,probeAT,,68,REJECTED,False,False
+DCFE,DCFE,,Pozostała zabudowa,75,probeAT,,68,REJECTED,False,False
+DDBA,DDBA,,Pozostała zabudowa,75,probeAT,,70,REJECTED,False,False
+E0B1,E0B1,Rybna 2,Pozostała zabudowa,75,probeAT,84,85,PASS,True,False
+E0B2,E0B2,,Pozostała zabudowa,75,probeAT,82,81,PENDING TECHNICAL REVIEW,True,False
+E0B3,E0B3,Kapitulna 12,Pozostała zabudowa,75,probeAT,,69,REJECTED,False,False
+E0B4,E0B4,Kapitulna 8,Pozostała zabudowa,75,probeAT,,77,REJECTED,False,False
+E172,E172,Wałowa 8,Główna ulica lub plac,80,probeAT,83,78,REJECTED,False,False
+D7DA,D7DA,Krakowska 11a,Główna ulica lub plac,80,probeAT,,63,REJECTED,False,False
+DD07,DD07,,Pozostała zabudowa,75,probeAT,,64,REJECTED,False,False
+DDC3,DDC3,,Pozostała zabudowa,75,probeAT,83,82,PENDING TECHNICAL REVIEW,True,False
+E6DF,E6DF,,Pozostała zabudowa,75,probeAT,,73,REJECTED,False,False
+E7A1,E7A1,,Pozostała zabudowa,75,probeAT,,70,REJECTED,False,False
+E86E,E86E,Urszulańska 5,Pozostała zabudowa,75,probeAT,84,84,PASS,True,False
+E92C,E92C,Urszulańska 3,Pozostała zabudowa,75,probeAT,,79,REJECTED,False,False
+E937,E937,,Pozostała zabudowa,75,probeAT,,65,REJECTED,False,False
+D72C,D72C,Kapitulna 11,Pozostała zabudowa,75,probeAT,,71,REJECTED,False,False
+D72D,D72D,,Pozostała zabudowa,75,probeAT,,70,REJECTED,False,False
+DB95,DB95,Wałowa 19,Główna ulica lub plac,80,probeAT,81,84,PASS,True,False
+DD15,DD15,,Pozostała zabudowa,75,probeAT,82,78,REJECTED,True,False
+DD16,DD16,,Pozostała zabudowa,75,probeAT,,64,REJECTED,False,False
+DD17,DD17,,Pozostała zabudowa,75,probeAT,,75,REJECTED,False,False
+DD1C,DD1C,,Pozostała zabudowa,75,probeAT,,58,REJECTED,False,False
+E0D4,E0D4,Ignacego Mościckiego 6,Główna ulica lub plac,80,probeAT,84,86,PASS,True,False
+E253,E253,,Pozostała zabudowa,75,probeAT,,63,REJECTED,False,False
+E86F,E86F,,Pozostała zabudowa,75,probeAT,80,77,REJECTED,True,False
+D8AC,D8AC,Krakowska 27,Główna ulica lub plac,80,probeAT,83,78,REJECTED,False,False
+DC5F,DC5F,,Pozostała zabudowa,75,probeAT,,70,REJECTED,False,False
+DC60,DC60,Bernardyńska 16,Główna ulica lub plac,80,probeAT,84,84,PASS,True,False
+DC61,DC61,Rynek 12,Główna ulica lub plac,80,probeAT,83,82,PASS,True,False
+DC62,DC62,Rynek 16,Główna ulica lub plac,80,probeAT,83,85,PASS,True,False
+DC66,DC66,Kapitulna 10,Pozostała zabudowa,75,probeAT,,73,REJECTED,False,False
+DD1D,DD1D,,Pozostała zabudowa,75,probeAT,,64,REJECTED,False,False
+DD20,DD20,Rynek 5,Główna ulica lub plac,80,probeAT,85,84,PENDING TECHNICAL REVIEW,True,False
+E194,E194,Zygmunta Krasińskiego 5,Pozostała zabudowa,75,probeAT,,81,NOT VERIFIED,False,False
+E195,E195,,Pozostała zabudowa,75,probeAT,,70,REJECTED,False,False
+E196,E196,Zygmunta Krasińskiego 7b,Pozostała zabudowa,75,probeAT,,68,REJECTED,False,False
+E197,E197,Zygmunta Krasińskiego 7a,Pozostała zabudowa,75,probeAT,,67,REJECTED,False,False
+E199,E199,Zygmunta Krasińskiego 7,Pozostała zabudowa,75,probeAT,,76,REJECTED,False,False
+E4AB,E4AB,,Pozostała zabudowa,75,probeAT,,61,REJECTED,False,False
+E4AC,E4AC,,Pozostała zabudowa,75,probeAT,,74,REJECTED,False,False
+DBAB,DBAB,,Pozostała zabudowa,75,probeAT,,66,REJECTED,False,False
+DC6E,DC6E,,Pozostała zabudowa,75,probeAT,82,79,REJECTED,True,False
+DDE4,DDE4,,Pozostała zabudowa,75,probeAT,,72,REJECTED,False,False
+DDE5,DDE5,Rynek 11,Główna ulica lub plac,80,probeAT,81,76,REJECTED,False,False
+DDE6,DDE6,Żydowska 5,Pozostała zabudowa,75,probeAT,83,74,REJECTED,False,False
+E0E6,E0E6,,Główna ulica lub plac,80,probeAT,81,75,REJECTED,False,False
+E32B,E32B,,Pozostała zabudowa,75,probeAT,,68,REJECTED,False,False
+E7C8,E7C8,,Pozostała zabudowa,75,probeAT,,72,REJECTED,False,False
+D749,D749,,Pozostała zabudowa,75,probeAT,,66,REJECTED,False,False
+D74F,D74F,,Zabudowa drugoplanowa,70,probeAT,,71,REJECTED,False,True
+DDF4,DDF4,Bartosza Głowackiego 2,Pozostała zabudowa,75,probeAT,,77,REJECTED,False,False
+DDF5,DDF5,Bartosza Głowackiego 6,Pozostała zabudowa,75,probeAT,,75,REJECTED,False,False
+E4BE,E4BE,Krakowska 13,Główna ulica lub plac,80,probeAT,84,81,PASS,True,False
+E4BF,E4BF,Ignacego Mościckiego 4,Główna ulica lub plac,80,probeAT,,79,REJECTED,False,False
+E4C0,E4C0,Krakowska 15,Główna ulica lub plac,80,probeAT,82,87,PASS,True,False
+D6A7,D6A7,,Pozostała zabudowa,75,probeAT,,68,REJECTED,False,False
+DD41,DD41,Plac Tadeusza Kościuszki 5,Pozostała zabudowa,75,probeAT,,70,REJECTED,False,False
+DD42,DD42,Bartosza Głowackiego 1,Pozostała zabudowa,75,probeAT,,68,REJECTED,False,False
+DD43,DD43,Bartosza Głowackiego 3,Pozostała zabudowa,75,probeAT,,65,REJECTED,False,False
+DE02,DE02,Generała Władysława Sikorskiego 5,Pozostała zabudowa,75,probeAT,,80,NOT VERIFIED,False,False
+DE04,DE04,Generała Władysława Sikorskiego 3A,Pozostała zabudowa,75,probeAT,,68,REJECTED,False,False
+DE05,DE05,Plac Tadeusza Kościuszki 7,Pozostała zabudowa,75,probeAT,,63,REJECTED,False,False
+DE06,DE06,,Pozostała zabudowa,75,probeAT,,73,REJECTED,False,False
+DE07,DE07,Plac Tadeusza Kościuszki 1,Pozostała zabudowa,75,probeAT,,73,REJECTED,False,False
+DE08,DE08,Plac Tadeusza Kościuszki 2,Pozostała zabudowa,75,probeAT,,80,NOT VERIFIED,False,False
+DEC4,DEC4,Krakowska 33,Główna ulica lub plac,80,probeAT,83,82,PASS,True,False
+DEC5,DEC5,Krakowska 31,Główna ulica lub plac,80,probeAT,82,82,PASS,True,False
+DEC6,DEC6,,Główna ulica lub plac,80,probeAT,,59,REJECTED,False,False
+DEC7,DEC7,,Pozostała zabudowa,75,probeAT,,64,REJECTED,False,False
+DEC8,DEC8,,Pozostała zabudowa,75,probeAT,,79,REJECTED,False,False
+DECC,DECC,Krakowska 51,Główna ulica lub plac,80,probeAT,82,81,PASS,True,False
+DF81,DF81,,Pozostała zabudowa,75,probeAT,,72,REJECTED,False,False
+DF82,DF82,Krakowska 41,Zabytek lub dominanta,85,probeAT,85,88,PASS,True,False
+DF83,DF83,,Pozostała zabudowa,75,probeAT,,77,REJECTED,False,False
+D825,D825,,Główna ulica lub plac,80,probeAT,81,85,PENDING TECHNICAL REVIEW,True,False
+D827,D827,Bernardyńska 14,Główna ulica lub plac,80,probeAT,,72,REJECTED,False,False
+D828,D828,Żydowska 9,Pozostała zabudowa,75,probeAT,,73,REJECTED,False,False
+D8DC,D8DC,Rynek 18,Główna ulica lub plac,80,probeAT,84,82,PASS,True,False
+D99D,D99D,Wałowa 12,Główna ulica lub plac,80,probeAT,80,87,PASS,True,False
+DB16,DB16,Krakowska 41,Zabytek lub dominanta,85,probeAT,83,81,PASS,False,False
+DC94,DC94,,Pozostała zabudowa,75,probeAT,,73,REJECTED,False,False
+DD4D,DD4D,Krakowska 25,Główna ulica lub plac,80,probeAT,84,81,PASS,True,False
+DD4E,DD4E,Krakowska 19,Główna ulica lub plac,80,probeAT,,68,REJECTED,False,False
+DD4F,DD4F,Krakowska 19,Główna ulica lub plac,80,probeAT,81,81,PENDING TECHNICAL REVIEW,True,False
+DD51,DD51,Rynek 2,Główna ulica lub plac,80,probeAT,83,86,PENDING TECHNICAL REVIEW,True,False
+DD53,DD53,,Pozostała zabudowa,75,probeAT,,69,REJECTED,False,False
+DE09,DE09,Plac Tadeusza Kościuszki 3,Pozostała zabudowa,75,probeAT,,76,REJECTED,False,False
+DE0A,DE0A,Plac Tadeusza Kościuszki 4,Pozostała zabudowa,75,probeAT,83,73,REJECTED,False,False
+DE0B,DE0B,Krakowska 35,Główna ulica lub plac,80,probeAT,81,82,PASS,True,False
+DECD,DECD,Krakowska 49,Główna ulica lub plac,80,probeAT,82,83,PASS,True,False
+DECE,DECE,Krakowska 47,Główna ulica lub plac,80,probeAT,82,84,PASS,True,False
+DECF,DECF,,Pozostała zabudowa,75,probeAT,,81,NOT VERIFIED,False,False
+E052,E052,Zygmunta Krasińskiego 3,Pozostała zabudowa,75,probeAT,,61,REJECTED,False,False
+E10D,E10D,Krakowska 23,Główna ulica lub plac,80,probeAT,81,79,REJECTED,False,False
+E1C9,E1C9,Basztowa 2,Pozostała zabudowa,75,probeAT,,69,REJECTED,False,False
+E1CB,E1CB,Oficyna Pasażu Tertila,Zabudowa drugoplanowa,70,probeAT,81,86,PASS,True,False
+D6B6,D6B6,Mikołaja Kopernika 5,Pozostała zabudowa,75,probeAT,84,87,PASS,True,False
+D76E,D76E,Żydowska 4,Pozostała zabudowa,75,probeAT,82,82,PASS,True,False
+D76F,D76F,Zakątna 11,Pozostała zabudowa,75,probeAT,,69,REJECTED,False,False
+D773,D773,Krótka 6,Pozostała zabudowa,75,probeAT,82,80,PENDING TECHNICAL REVIEW,True,False
+D9A4,D9A4,Wekslarska 9,Pozostała zabudowa,75,probeAT,,68,REJECTED,False,False
+D9A6,D9A6,Targowa 9,Główna ulica lub plac,80,probeAT,,69,REJECTED,False,False
+D9AB,D9AB,Nowy Świat 3,Pozostała zabudowa,75,probeAT,86,85,PASS,True,False
+E424,E424,,Pozostała zabudowa,75,probeAT,81,73,REJECTED,False,False
+E2B5,E2B5,,Pozostała zabudowa,75,probeAT,82,80,PENDING TECHNICAL REVIEW,True,False
+E2B6,E2B6,,Pozostała zabudowa,75,probeAT,,81,NOT VERIFIED,False,False
+E810,E810,Krótka 3,Pozostała zabudowa,75,probeAT,,50,REJECTED,False,False
+E9B3,E9B3,,Pozostała zabudowa,75,probeAT,,70,REJECTED,False,False
+E08A,E08A,Wąska 1,Pozostała zabudowa,75,probeAT,,71,REJECTED,False,False
+E08B,E08B,,Pozostała zabudowa,75,probeAT,84,79,REJECTED,True,False
+E08D,E08D,,Pozostała zabudowa,75,probeAT,,71,REJECTED,False,False
+E08E,E08E,Plac Rybny 8,Pozostała zabudowa,75,probeAT,81,80,PENDING TECHNICAL REVIEW,True,False
+E08F,E08F,Żydowska 12,Pozostała zabudowa,75,probeAT,,69,REJECTED,False,False
+E090,E090,Żydowska 16,Pozostała zabudowa,75,probeAT,,68,REJECTED,False,False
+E148,E148,,Pozostała zabudowa,75,probeAT,81,80,PENDING TECHNICAL REVIEW,True,False
+E149,E149,,Pozostała zabudowa,75,probeAT,81,83,PENDING TECHNICAL REVIEW,True,False
+E14A,E14A,,Pozostała zabudowa,75,probeAT,82,83,PASS,True,False
+D63B,D63B,Taras 5,Pozostała zabudowa,75,probeAT,82,84,PENDING TECHNICAL REVIEW,True,False
+D63C,D63C,Taras 5a,Pozostała zabudowa,75,probeAT,81,82,PASS,True,False
+D63D,D63D,Taras 2,Pozostała zabudowa,75,probeAT,82,80,PASS,True,False
+D7A6,D7A6,,Pozostała zabudowa,75,probeAT,,69,REJECTED,False,False
+D7A7,D7A7,Rynek 10,Główna ulica lub plac,80,probeAT,83,82,PASS,True,False
+D7A8,D7A8,Rynek 13,Główna ulica lub plac,80,probeAT,83,83,PASS,True,False
+E091,E091,,Pozostała zabudowa,75,probeAT,,70,REJECTED,False,False
+E092,E092,,Pozostała zabudowa,75,probeAT,,73,REJECTED,False,False
+E093,E093,,Pozostała zabudowa,75,probeAT,,72,REJECTED,False,False
+E094,E094,,Pozostała zabudowa,75,probeAT,,71,REJECTED,False,False
+E154,E154,Rynek 14,Główna ulica lub plac,80,probeAT,83,85,PENDING TECHNICAL REVIEW,True,False
+0688,0688,,Pozostała zabudowa,75,probeAT,,73,REJECTED,False,False
+0742,0742,,Pozostała zabudowa,75,probeAT,,72,REJECTED,False,False
+11F8,11F8,Urszulańska 6,Pozostała zabudowa,75,probeAT,,71,REJECTED,False,False
+11F9,11F9,Urszulańska 4,Pozostała zabudowa,75,probeAT,,72,REJECTED,False,False
+11FC,11FC,,Zabudowa drugoplanowa,70,probeAT,,71,REJECTED,False,True
+11FD,11FD,,Zabudowa drugoplanowa,70,probeAT,,76,REJECTED,False,True
+11FE,11FE,,Główna ulica lub plac,80,probeAT,,81,NOT VERIFIED,False,False
+11FF,11FF,Krakowska 40,Główna ulica lub plac,80,probeAT,,77,REJECTED,False,False
+1200,1200,Krakowska 38,Główna ulica lub plac,80,probeAT,,82,NOT VERIFIED,False,False
+0506,0506,,Pozostała zabudowa,75,probeAT,,62,REJECTED,False,False
+0507,0507,,Pozostała zabudowa,75,probeAT,,72,REJECTED,False,False
+0508,0508,,Pozostała zabudowa,75,probeAT,,69,REJECTED,False,False
+0509,0509,,Pozostała zabudowa,75,probeAT,,70,REJECTED,False,False
+068F,068F,,Pozostała zabudowa,75,probeAT,,67,REJECTED,False,False
+0690,0690,Plac Generała Józefa Bema 7,Główna ulica lub plac,80,probeAT,,70,REJECTED,False,False
+0691,0691,Plac Generała Józefa Bema 8,Główna ulica lub plac,80,probeAT,,70,REJECTED,False,False
+0692,0692,Plac Generała Józefa Bema 8,Główna ulica lub plac,80,probeAT,,72,REJECTED,False,False
+0693,0693,,Pozostała zabudowa,75,probeAT,,68,REJECTED,False,False
+0743,0743,,Pozostała zabudowa,75,probeAT,,68,REJECTED,False,False
+074E,074E,Bernardyńska 3,Główna ulica lub plac,80,probeAT,,71,REJECTED,False,False
+1120,1120,Krakowska 46,Główna ulica lub plac,80,probeAT,,58,REJECTED,False,False
+1242,1242,,Pozostała zabudowa,75,probeAT,,55,REJECTED,False,False
+1243,1243,,Główna ulica lub plac,80,probeAT,80,77,REJECTED,False,False
+1244,1244,Krakowska 34,Główna ulica lub plac,80,probeAT,84,83,PASS,True,False
+1245,1245,,Pozostała zabudowa,75,probeAT,,65,REJECTED,False,False
+1246,1246,,Pozostała zabudowa,75,probeAT,,66,REJECTED,False,False
+1247,1247,Krakowska 32A,Główna ulica lub plac,80,probeAT,84,82,PASS,True,False
+1248,1248,Krakowska 32,Główna ulica lub plac,80,probeAT,80,80,PENDING TECHNICAL REVIEW,True,False
+1249,1249,Krakowska 30,Główna ulica lub plac,80,probeAT,83,83,PASS,True,False
+124A,124A,Generała Józefa Bema 25,Główna ulica lub plac,80,probeAT,,68,REJECTED,False,False
+124B,124B,Krakowska 22,Główna ulica lub plac,80,probeAT,84,81,PASS,True,False
+124C,124C,,Pozostała zabudowa,75,probeAT,,67,REJECTED,False,False
+074F,074F,Bernardyńska 3a,Główna ulica lub plac,80,probeAT,,67,REJECTED,False,False
+0750,0750,Bernardyńska 5A,Główna ulica lub plac,80,probeAT,,71,REJECTED,False,False
+0751,0751,,Pozostała zabudowa,75,probeAT,,69,REJECTED,False,False
+0752,0752,Bernardyńska 7,Główna ulica lub plac,80,probeAT,,68,REJECTED,False,False
+0753,0753,Bernardyńska 9,Główna ulica lub plac,80,probeAT,,70,REJECTED,False,False
+0754,0754,Bernardyńska 11,Główna ulica lub plac,80,probeAT,,72,REJECTED,False,False
+0755,0755,Bernardyńska 13,Zabytek lub dominanta,85,probeAT,82,84,PASS,False,False
+0756,0756,Bernardyńska 13,Główna ulica lub plac,80,probeAT,,67,REJECTED,False,False
+0757,0757,Bernardyńska 13,Główna ulica lub plac,80,probeAT,,65,REJECTED,False,False
+0758,0758,Bernardyńska 13,Główna ulica lub plac,80,probeAT,,71,REJECTED,False,False
+0815,0815,,Pozostała zabudowa,75,probeAT,,70,REJECTED,False,False
+0816,0816,,Pozostała zabudowa,75,probeAT,,74,REJECTED,False,False
+1129,1129,,Zabudowa drugoplanowa,70,probeAT,,72,REJECTED,False,True
+128B,128B,,Pozostała zabudowa,75,probeAT,,65,REJECTED,False,False
+128C,128C,Krakowska 18,Główna ulica lub plac,80,probeAT,82,83,PASS,True,False
+128D,128D,,Główna ulica lub plac,80,probeAT,83,83,PASS,True,False
+128E,128E,Krakowska 14,Główna ulica lub plac,80,probeAT,80,87,PENDING TECHNICAL REVIEW,True,False
+1292,1292,,Pozostała zabudowa,75,probeAT,,65,REJECTED,False,False
+10EC,10EC,Krakowska 46,Główna ulica lub plac,80,probeAT,,80,NOT VERIFIED,False,False
+113E,113E,Krakowska 26,Główna ulica lub plac,80,probeAT,84,82,PASS,True,False
+1140,1140,Generała Józefa Bema 23,Główna ulica lub plac,80,probeAT,,68,REJECTED,False,False
+0D77,0D77,,Pozostała zabudowa,75,probeAT,,68,REJECTED,False,False
+0D78,0D78,,Pozostała zabudowa,75,probeAT,,71,REJECTED,False,False
+0D79,0D79,,Pozostała zabudowa,75,probeAT,,65,REJECTED,False,False
+0D7A,0D7A,,Pozostała zabudowa,75,probeAT,,73,REJECTED,False,False
+0D7B,0D7B,,Pozostała zabudowa,75,probeAT,,68,REJECTED,False,False
+0E31,0E31,,Pozostała zabudowa,75,probeAT,,68,REJECTED,False,False
+0E32,0E32,,Pozostała zabudowa,75,probeAT,,60,REJECTED,False,False
+0E33,0E33,,Pozostała zabudowa,75,probeAT,,66,REJECTED,False,False
+0E34,0E34,,Pozostała zabudowa,75,probeAT,,64,REJECTED,False,False
+0E35,0E35,,Pozostała zabudowa,75,probeAT,,69,REJECTED,False,False
+0E36,0E36,,Pozostała zabudowa,75,probeAT,,68,REJECTED,False,False
+0E37,0E37,,Pozostała zabudowa,75,probeAT,,60,REJECTED,False,False
+0E38,0E38,,Pozostała zabudowa,75,probeAT,,66,REJECTED,False,False
+0E39,0E39,,Pozostała zabudowa,75,probeAT,,65,REJECTED,False,False
+0EF8,0EF8,Generała Józefa Bema 31,Główna ulica lub plac,80,probeAT,,68,REJECTED,False,False
+0EF9,0EF9,Generała Józefa Bema 29,Główna ulica lub plac,80,probeAT,,66,REJECTED,False,False
+0EFA,0EFA,Generała Józefa Bema 27,Główna ulica lub plac,80,probeAT,,66,REJECTED,False,False
+0EFB,0EFB,Generała Józefa Bema 25a,Główna ulica lub plac,80,probeAT,,71,REJECTED,False,False
+0EFE,0EFE,Karola Kaczkowskiego 4,Pozostała zabudowa,75,probeAT,83,82,PASS,True,False
+0EFF,0EFF,,Zabudowa drugoplanowa,70,probeAT,,65,REJECTED,False,True
+0F00,0F00,Karola Kaczkowskiego 3,Pozostała zabudowa,75,probeAT,,76,REJECTED,False,False
+0F01,0F01,Karola Kaczkowskiego 5,Pozostała zabudowa,75,probeAT,,70,REJECTED,False,False
+0F02,0F02,,Pozostała zabudowa,75,probeAT,,65,REJECTED,False,False
+0F37,0F37,Karola Kaczkowskiego 1,Pozostała zabudowa,75,probeAT,83,80,PASS,True,False
+0670,0670,,Pozostała zabudowa,75,probeAT,,66,REJECTED,False,False
+0671,0671,,Pozostała zabudowa,75,probeAT,,74,REJECTED,False,False
+0F79,0F79,,Pozostała zabudowa,75,probeAT,,72,REJECTED,False,False
+0F7A,0F7A,,Pozostała zabudowa,75,probeAT,,65,REJECTED,False,False
+0F7B,0F7B,,Pozostała zabudowa,75,probeAT,,69,REJECTED,False,False
+DCFC,DCFC,,Pozostała zabudowa,75,probeAT,,71,REJECTED,False,False
+DDDE,DDDE,Wałowa 23,Główna ulica lub plac,80,probeAT,80,82,PASS,True,False
+DE03,DE03,Dom Handlowy Świt,Zabytek lub dominanta,85,probeAT,85,87,PASS,True,False
+E08C,E08C,Żydowska 6,Pozostała zabudowa,75,probeAT,86,84,PASS,True,False
+0694,0694,Bernardyńska 1,Główna ulica lub plac,80,probeAT,,69,REJECTED,False,False
+CBA6,CBA6,,Pozostała zabudowa,75,probeAT,,67,REJECTED,False,False
+CF61,CF61,,Pozostała zabudowa,75,probeAT,,71,REJECTED,False,False
+D1AF,D1AF,,Pozostała zabudowa,75,probeAT,,69,REJECTED,False,False
+D1B2,D1B2,,Główna ulica lub plac,80,probeAT,,65,REJECTED,False,False
+D279,D279,Wojciecha Bandrowskiego 4,Pozostała zabudowa,75,probeAT,,62,REJECTED,False,False
+CEA1,CEA1,,Pozostała zabudowa,75,probeAT,,61,REJECTED,False,False
+CEA6,CEA6,Wojciecha Bandrowskiego 4,Pozostała zabudowa,75,probeAT,,73,REJECTED,False,False
+CEA7,CEA7,Gabriela Narutowicza 6,Główna ulica lub plac,80,probeAT,,58,REJECTED,False,False
+CEA8,CEA8,,Główna ulica lub plac,80,probeAT,,63,REJECTED,False,False
+CEA9,CEA9,,Pozostała zabudowa,75,probeAT,,72,REJECTED,False,False
+CD2B,CD2B,,Pozostała zabudowa,75,probeAT,,68,REJECTED,False,False
+CEBA,CEBA,,Pozostała zabudowa,75,probeAT,,65,REJECTED,False,False
+E84A,E84A,,Główna ulica lub plac,80,probeAT,,68,REJECTED,False,False
+D3FE,D3FE,,Główna ulica lub plac,80,probeAT,,68,REJECTED,False,False
+D401,D401,,Główna ulica lub plac,80,probeAT,,66,REJECTED,False,False
+DF37,DF37,,Pozostała zabudowa,75,probeAT,,72,REJECTED,False,False
+E6C1,E6C1,,Pozostała zabudowa,75,probeAT,,64,REJECTED,False,False
+D4D2,D4D2,,Główna ulica lub plac,80,probeAT,,72,REJECTED,False,False
+D4D4,D4D4,,Pozostała zabudowa,75,probeAT,,59,REJECTED,False,False
+D7D3,D7D3,,Pozostała zabudowa,75,probeAT,,65,REJECTED,False,False
+D7D4,D7D4,,Pozostała zabudowa,75,probeAT,81,84,PENDING TECHNICAL REVIEW,True,False
+DF38,DF38,,Pozostała zabudowa,75,probeAT,,71,REJECTED,False,False
+DF41,DF41,,Pozostała zabudowa,75,probeAT,,69,REJECTED,False,False
+DF43,DF43,,Główna ulica lub plac,80,probeAT,,70,REJECTED,False,False
+DFF7,DFF7,,Pozostała zabudowa,75,probeAT,,68,REJECTED,False,False
+E3B9,E3B9,,Pozostała zabudowa,75,probeAT,,68,REJECTED,False,False
+E542,E542,,Pozostała zabudowa,75,probeAT,,64,REJECTED,False,False
+E543,E543,,Pozostała zabudowa,75,probeAT,,72,REJECTED,False,False
+E9F3,E9F3,,Pozostała zabudowa,75,probeAT,,70,REJECTED,False,False
+E9F4,E9F4,,Pozostała zabudowa,75,probeAT,,74,REJECTED,False,False
+E9F5,E9F5,,Pozostała zabudowa,75,probeAT,,71,REJECTED,False,False
+E9F8,E9F8,,Pozostała zabudowa,75,probeAT,,68,REJECTED,False,False
+D7D5,D7D5,,Pozostała zabudowa,75,probeAT,,69,REJECTED,False,False
+D7D6,D7D6,,Główna ulica lub plac,80,probeAT,,72,REJECTED,False,False
+D7D7,D7D7,,Główna ulica lub plac,80,probeAT,,68,REJECTED,False,False
+D7DB,D7DB,,Pozostała zabudowa,75,probeAT,,65,REJECTED,False,False
+DA10,DA10,,Główna ulica lub plac,80,probeAT,,69,REJECTED,False,False
+DA14,DA14,Nowy Świat 5,Pozostała zabudowa,75,probeAT,,65,REJECTED,False,False
+DB91,DB91,Stanisława Staszica 4,Pozostała zabudowa,75,probeAT,84,90,PASS,True,False
+DB92,DB92,,Główna ulica lub plac,80,probeAT,52,76,REJECTED,False,False
+DC4D,DC4D,Krakowska 9,Główna ulica lub plac,80,probeAT,83,86,PASS,True,False
+DF44,DF44,,Główna ulica lub plac,80,probeAT,,67,REJECTED,False,False
+DF45,DF45,,Pozostała zabudowa,75,probeAT,,67,REJECTED,False,False
+E86A,E86A,,Pozostała zabudowa,75,probeAT,,71,REJECTED,False,False
+E86B,E86B,,Pozostała zabudowa,75,probeAT,,69,REJECTED,False,False
+E86C,E86C,,Pozostała zabudowa,75,probeAT,,67,REJECTED,False,False
+E86D,E86D,,Pozostała zabudowa,75,probeAT,,39,REJECTED,False,False
+E931,E931,,Pozostała zabudowa,75,probeAT,,68,REJECTED,False,False
+D676,D676,,Pozostała zabudowa,75,probeAT,,71,REJECTED,False,False
+D677,D677,,Pozostała zabudowa,75,probeAT,,71,REJECTED,False,False
+D678,D678,,Zabytek lub dominanta,85,probeAT,31,73,REJECTED,False,False
+D8A3,D8A3,Urszulańska 5,Pozostała zabudowa,75,probeAT,60,74,REJECTED,False,False
+D8A8,D8A8,Jacka Malczewskiego 6,Pozostała zabudowa,75,probeAT,,62,REJECTED,False,False
+DD19,DD19,,Pozostała zabudowa,75,probeAT,,68,REJECTED,False,False
+DDD5,DDD5,,Pozostała zabudowa,75,probeAT,85,86,PENDING TECHNICAL REVIEW,True,False
+E00F,E00F,,Główna ulica lub plac,80,probeAT,,66,REJECTED,False,False
+E010,E010,,Pozostała zabudowa,75,probeAT,,68,REJECTED,False,False
+E011,E011,,Główna ulica lub plac,80,probeAT,,71,REJECTED,False,False
+E012,E012,,Pozostała zabudowa,75,probeAT,,69,REJECTED,False,False
+E013,E013,,Pozostała zabudowa,75,probeAT,,63,REJECTED,False,False
+E0CF,E0CF,,Główna ulica lub plac,80,probeAT,,67,REJECTED,False,False
+E0D1,E0D1,,Pozostała zabudowa,75,probeAT,,78,REJECTED,False,False
+E0D2,E0D2,,Główna ulica lub plac,80,probeAT,,69,REJECTED,False,False
+E0D3,E0D3,,Główna ulica lub plac,80,probeAT,,71,REJECTED,False,False
+E0D5,E0D5,,Pozostała zabudowa,75,probeAT,,70,REJECTED,False,False
+E18F,E18F,,Pozostała zabudowa,75,probeAT,,65,REJECTED,False,False
+E190,E190,,Pozostała zabudowa,75,probeAT,84,85,PASS,True,False
+E191,E191,,Pozostała zabudowa,75,probeAT,83,81,PASS,True,False
+E192,E192,,Pozostała zabudowa,75,probeAT,,71,REJECTED,False,False
+E193,E193,Zygmunta Krasińskiego 4,Pozostała zabudowa,75,probeAT,81,81,PASS,True,False
+E24E,E24E,,Pozostała zabudowa,75,probeAT,,64,REJECTED,False,False
+E870,E870,,Pozostała zabudowa,75,probeAT,,70,REJECTED,False,False
+D679,D679,,Pozostała zabudowa,75,probeAT,,70,REJECTED,False,False
+D67A,D67A,,Pozostała zabudowa,75,probeAT,,73,REJECTED,False,False
+D67B,D67B,,Pozostała zabudowa,75,probeAT,,61,REJECTED,False,False
+D7F4,D7F4,,Główna ulica lub plac,80,probeAT,,72,REJECTED,False,False
+D967,D967,,Główna ulica lub plac,80,probeAT,,74,REJECTED,False,False
+DF5C,DF5C,,Pozostała zabudowa,75,probeAT,,68,REJECTED,False,False
+E022,E022,,Pozostała zabudowa,75,probeAT,,66,REJECTED,False,False
+E0D6,E0D6,,Pozostała zabudowa,75,probeAT,,69,REJECTED,False,False
+E0D7,E0D7,,Pozostała zabudowa,75,probeAT,,70,REJECTED,False,False
+E0D8,E0D8,Przecznica Strusińska 6,Pozostała zabudowa,75,probeAT,,67,REJECTED,False,False
+E0D9,E0D9,Przecznica Strusińska 4,Pozostała zabudowa,75,probeAT,,66,REJECTED,False,False
+E0DA,E0DA,,Pozostała zabudowa,75,probeAT,,68,REJECTED,False,False
+E0E1,E0E1,,Pozostała zabudowa,75,probeAT,,69,REJECTED,False,False
+E0E2,E0E2,,Pozostała zabudowa,75,probeAT,,70,REJECTED,False,False
+E198,E198,,Zabudowa drugoplanowa,70,probeAT,,68,REJECTED,False,True
+E19A,E19A,,Pozostała zabudowa,75,probeAT,,69,REJECTED,False,False
+D68F,D68F,,Pozostała zabudowa,75,probeAT,,69,REJECTED,False,False
+D690,D690,,Pozostała zabudowa,75,probeAT,,69,REJECTED,False,False
+DC6F,DC6F,,Zabudowa drugoplanowa,70,probeAT,,71,REJECTED,False,True
+D691,D691,,Pozostała zabudowa,75,probeAT,,71,REJECTED,False,False
+D693,D693,,Pozostała zabudowa,75,probeAT,,70,REJECTED,False,False
+D74B,D74B,,Główna ulica lub plac,80,probeAT,,67,REJECTED,False,False
+DC7A,DC7A,,Pozostała zabudowa,75,probeAT,,70,REJECTED,False,False
+DC7B,DC7B,,Pozostała zabudowa,75,probeAT,,40,REJECTED,False,False
+DC7C,DC7C,,Pozostała zabudowa,75,probeAT,,70,REJECTED,False,False
+DC7D,DC7D,,Pozostała zabudowa,75,probeAT,,69,REJECTED,False,False
+DC7E,DC7E,,Pozostała zabudowa,75,probeAT,,74,REJECTED,False,False
+DD38,DD38,,Pozostała zabudowa,75,probeAT,,73,REJECTED,False,False
+DD39,DD39,,Pozostała zabudowa,75,probeAT,,67,REJECTED,False,False
+DD3A,DD3A,,Pozostała zabudowa,75,probeAT,,64,REJECTED,False,False
+DD3D,DD3D,,Pozostała zabudowa,75,probeAT,,74,REJECTED,False,False
+DD3E,DD3E,,Pozostała zabudowa,75,probeAT,,75,REJECTED,False,False
+DD3F,DD3F,,Pozostała zabudowa,75,probeAT,84,83,PASS,True,False
+DD40,DD40,,Pozostała zabudowa,75,probeAT,,77,REJECTED,False,False
+DDF6,DDF6,,Pozostała zabudowa,75,probeAT,,69,REJECTED,False,False
+DDF7,DDF7,,Pozostała zabudowa,75,probeAT,,59,REJECTED,False,False
+DDF8,DDF8,,Pozostała zabudowa,75,probeAT,,68,REJECTED,False,False
+DDF9,DDF9,,Pozostała zabudowa,75,probeAT,,71,REJECTED,False,False
+DDFA,DDFA,,Pozostała zabudowa,75,probeAT,,65,REJECTED,False,False
+DDFB,DDFB,,Pozostała zabudowa,75,probeAT,,70,REJECTED,False,False
+DDFC,DDFC,,Pozostała zabudowa,75,probeAT,,70,REJECTED,False,False
+DEB8,DEB8,,Pozostała zabudowa,75,probeAT,,72,REJECTED,False,False
+DEB9,DEB9,,Pozostała zabudowa,75,probeAT,,69,REJECTED,False,False
+DEBA,DEBA,,Pozostała zabudowa,75,probeAT,,63,REJECTED,False,False
+DEBB,DEBB,,Pozostała zabudowa,75,probeAT,,61,REJECTED,False,False
+DEBC,DEBC,,Główna ulica lub plac,80,probeAT,,71,REJECTED,False,False
+DEBD,DEBD,,Główna ulica lub plac,80,probeAT,,68,REJECTED,False,False
+DEBE,DEBE,,Główna ulica lub plac,80,probeAT,,67,REJECTED,False,False
+DEBF,DEBF,,Główna ulica lub plac,80,probeAT,,72,REJECTED,False,False
+DEC0,DEC0,,Główna ulica lub plac,80,probeAT,,69,REJECTED,False,False
+DEC1,DEC1,,Główna ulica lub plac,80,probeAT,,73,REJECTED,False,False
+DF76,DF76,,Pozostała zabudowa,75,probeAT,,68,REJECTED,False,False
+DF77,DF77,,Główna ulica lub plac,80,probeAT,,68,REJECTED,False,False
+DF78,DF78,,Główna ulica lub plac,80,probeAT,,69,REJECTED,False,False
+DF79,DF79,,Główna ulica lub plac,80,probeAT,,69,REJECTED,False,False
+DF7A,DF7A,,Pozostała zabudowa,75,probeAT,,65,REJECTED,False,False
+DF7B,DF7B,,Główna ulica lub plac,80,probeAT,,71,REJECTED,False,False
+DF7C,DF7C,,Główna ulica lub plac,80,probeAT,,73,REJECTED,False,False
+DF7D,DF7D,,Główna ulica lub plac,80,probeAT,,72,REJECTED,False,False
+DF7E,DF7E,,Główna ulica lub plac,80,probeAT,,73,REJECTED,False,False
+DF7F,DF7F,,Pozostała zabudowa,75,probeAT,,38,REJECTED,False,False
+E33C,E33C,,Pozostała zabudowa,75,probeAT,,65,REJECTED,False,False
+E96A,E96A,,Pozostała zabudowa,75,probeAT,,62,REJECTED,False,False
+DC7F,DC7F,,Pozostała zabudowa,75,probeAT,,68,REJECTED,False,False
+DDFD,DDFD,,Pozostała zabudowa,75,probeAT,,71,REJECTED,False,False
+DDFE,DDFE,,Pozostała zabudowa,75,probeAT,,67,REJECTED,False,False
+DDFF,DDFF,,Pozostała zabudowa,75,probeAT,,72,REJECTED,False,False
+DE01,DE01,,Pozostała zabudowa,75,probeAT,,68,REJECTED,False,False
+DEC2,DEC2,,Główna ulica lub plac,80,probeAT,,67,REJECTED,False,False
+DEC9,DEC9,,Pozostała zabudowa,75,probeAT,,69,REJECTED,False,False
+DECB,DECB,Krakowska 53,Główna ulica lub plac,80,probeAT,82,84,PENDING TECHNICAL REVIEW,True,False
+DF80,DF80,,Główna ulica lub plac,80,probeAT,,64,REJECTED,False,False
+E4CA,E4CA,,Pozostała zabudowa,75,probeAT,,73,REJECTED,False,False
+E4CB,E4CB,,Pozostała zabudowa,75,probeAT,,68,REJECTED,False,False
+E4CC,E4CC,,Pozostała zabudowa,75,probeAT,,69,REJECTED,False,False
+E650,E650,,Pozostała zabudowa,75,probeAT,,70,REJECTED,False,False
+E7E6,E7E6,,Pozostała zabudowa,75,probeAT,,76,REJECTED,False,False
+E96B,E96B,,Pozostała zabudowa,75,probeAT,,70,REJECTED,False,False
+D6A9,D6A9,,Główna ulica lub plac,80,probeAT,,65,REJECTED,False,False
+D760,D760,Ignacego Mościckiego 8,Główna ulica lub plac,80,probeAT,,64,REJECTED,False,False
+D761,D761,,Pozostała zabudowa,75,probeAT,,73,REJECTED,False,False
+D768,D768,,Pozostała zabudowa,75,probeAT,,64,REJECTED,False,False
+D8E7,D8E7,,Pozostała zabudowa,75,probeAT,,71,REJECTED,False,False
+DA5D,DA5D,,Zabudowa drugoplanowa,70,probeAT,,72,REJECTED,False,True
+DA60,DA60,,Pozostała zabudowa,75,probeAT,,66,REJECTED,False,False
+E10E,E10E,,Pozostała zabudowa,75,probeAT,,71,REJECTED,False,False
+DA65,DA65,,Pozostała zabudowa,75,probeAT,83,87,PASS,True,False
+DA69,DA69,,Pozostała zabudowa,75,probeAT,,70,REJECTED,False,False
+DBDE,DBDE,,Pozostała zabudowa,75,probeAT,,68,REJECTED,False,False
+DBDF,DBDF,,Pozostała zabudowa,75,probeAT,,70,REJECTED,False,False
+DBE3,DBE3,,Pozostała zabudowa,75,probeAT,,71,REJECTED,False,False
+E055,E055,,Pozostała zabudowa,75,probeAT,,71,REJECTED,False,False
+E056,E056,,Główna ulica lub plac,80,probeAT,,66,REJECTED,False,False
+DA6F,DA6F,,Pozostała zabudowa,75,probeAT,,69,REJECTED,False,False
+DA70,DA70,,Pozostała zabudowa,75,probeAT,,69,REJECTED,False,False
+DB2A,DB2A,Powstańców Warszawy 3,Pozostała zabudowa,75,probeAT,,80,NOT VERIFIED,False,False
+DD66,DD66,,Pozostała zabudowa,75,probeAT,,76,REJECTED,False,False
+E747,E747,,Zabudowa drugoplanowa,70,probeAT,,71,REJECTED,False,True
+E748,E748,,Pozostała zabudowa,75,probeAT,,65,REJECTED,False,False
+E749,E749,,Pozostała zabudowa,75,probeAT,,65,REJECTED,False,False
+E5BD,E5BD,Wojciecha Bandrowskiego 4,Pozostała zabudowa,75,probeAT,,53,REJECTED,False,False
+E5C0,E5C0,,Pozostała zabudowa,75,probeAT,,72,REJECTED,False,False
+E74A,E74A,,Pozostała zabudowa,75,probeAT,,65,REJECTED,False,False
+E9A6,E9A6,,Pozostała zabudowa,75,probeAT,,64,REJECTED,False,False
+E9B5,E9B5,,Zabudowa drugoplanowa,70,probeAT,,70,REJECTED,False,True
+E9B7,E9B7,,Główna ulica lub plac,80,probeAT,,75,REJECTED,False,False
+E82A,E82A,,Pozostała zabudowa,75,probeAT,,69,REJECTED,False,False
+E8F1,E8F1,,Pozostała zabudowa,75,probeAT,,69,REJECTED,False,False
+103B,103B,,Pozostała zabudowa,75,probeAT,,68,REJECTED,False,False
+10F1,10F1,,Pozostała zabudowa,75,probeAT,,72,REJECTED,False,False
+10F2,10F2,,Pozostała zabudowa,75,probeAT,,68,REJECTED,False,False
+10F8,10F8,,Pozostała zabudowa,75,probeAT,,68,REJECTED,False,False
+1160,1160,,Główna ulica lub plac,80,probeAT,,73,REJECTED,False,False
+0FF2,0FF2,,Pozostała zabudowa,75,probeAT,,68,REJECTED,False,False
+0FF3,0FF3,,Główna ulica lub plac,80,probeAT,,67,REJECTED,False,False
+0FF4,0FF4,,Główna ulica lub plac,80,probeAT,,68,REJECTED,False,False
+0FF5,0FF5,,Pozostała zabudowa,75,probeAT,,71,REJECTED,False,False
+0FF6,0FF6,,Pozostała zabudowa,75,probeAT,,68,REJECTED,False,False
+0FF7,0FF7,,Pozostała zabudowa,75,probeAT,,71,REJECTED,False,False
+0FF8,0FF8,,Główna ulica lub plac,80,probeAT,,71,REJECTED,False,False
+1168,1168,,Główna ulica lub plac,80,probeAT,,71,REJECTED,False,False
+1169,1169,,Główna ulica lub plac,80,probeAT,,69,REJECTED,False,False
+116A,116A,,Pozostała zabudowa,75,probeAT,,69,REJECTED,False,False
+0FFD,0FFD,,Pozostała zabudowa,75,probeAT,,72,REJECTED,False,False
+0FFE,0FFE,,Pozostała zabudowa,75,probeAT,,65,REJECTED,False,False
+10B5,10B5,,Pozostała zabudowa,75,probeAT,,67,REJECTED,False,False
+10B6,10B6,,Pozostała zabudowa,75,probeAT,,69,REJECTED,False,False
+10B7,10B7,,Pozostała zabudowa,75,probeAT,,68,REJECTED,False,False
+10B8,10B8,,Pozostała zabudowa,75,probeAT,,67,REJECTED,False,False
+1031,1031,,Pozostała zabudowa,75,probeAT,,69,REJECTED,False,False
+1032,1032,,Pozostała zabudowa,75,probeAT,,69,REJECTED,False,False
+1033,1033,,Pozostała zabudowa,75,probeAT,,62,REJECTED,False,False
+06A2,06A2,,Główna ulica lub plac,80,probeAT,,71,REJECTED,False,False
+06A3,06A3,,Główna ulica lub plac,80,probeAT,,69,REJECTED,False,False
+1127,1127,,Pozostała zabudowa,75,probeAT,,64,REJECTED,False,False
+1128,1128,,Główna ulica lub plac,80,probeAT,,69,REJECTED,False,False
+112A,112A,,Główna ulica lub plac,80,probeAT,83,86,PASS,True,False
+112B,112B,,Główna ulica lub plac,80,probeAT,,65,REJECTED,False,False
+112D,112D,,Pozostała zabudowa,75,probeAT,,72,REJECTED,False,False
+06A4,06A4,,Pozostała zabudowa,75,probeAT,,64,REJECTED,False,False
+06A5,06A5,,Główna ulica lub plac,80,probeAT,,65,REJECTED,False,False
+06A6,06A6,,Pozostała zabudowa,75,probeAT,,61,REJECTED,False,False
+128F,128F,Krakowska 12,Główna ulica lub plac,80,probeAT,,67,REJECTED,False,False
+1290,1290,Krakowska 10,Główna ulica lub plac,80,probeAT,83,86,PASS,True,False
+10EE,10EE,,Pozostała zabudowa,75,probeAT,,70,REJECTED,False,False
+10EF,10EF,,Pozostała zabudowa,75,probeAT,,45,REJECTED,False,False
+10F0,10F0,,Pozostała zabudowa,75,probeAT,,70,REJECTED,False,False
+113D,113D,,Pozostała zabudowa,75,probeAT,36,68,REJECTED,False,False
+11AA,11AA,,Pozostała zabudowa,75,probeAT,,68,REJECTED,False,False
+11AC,11AC,,Główna ulica lub plac,80,probeAT,,71,REJECTED,False,False
+11AD,11AD,,Pozostała zabudowa,75,probeAT,84,81,PASS,True,False
+11B4,11B4,,Pozostała zabudowa,75,probeAT,,68,REJECTED,False,False
+11B5,11B5,,Pozostała zabudowa,75,probeAT,,70,REJECTED,False,False
+0EFC,0EFC,,Główna ulica lub plac,80,probeAT,80,80,PENDING TECHNICAL REVIEW,True,False
+0EFD,0EFD,Karola Kaczkowskiego 6,Pozostała zabudowa,75,probeAT,86,85,PASS,True,False
+0F38,0F38,Wojciecha Bandrowskiego 4,Pozostała zabudowa,75,probeAT,,71,REJECTED,False,False
+0F39,0F39,Wojciecha Bandrowskiego 4,Pozostała zabudowa,75,probeAT,,70,REJECTED,False,False
+0F3A,0F3A,Wojciecha Bandrowskiego 4,Pozostała zabudowa,75,probeAT,,70,REJECTED,False,False
+0F3B,0F3B,Wojciecha Bandrowskiego 4,Pozostała zabudowa,75,probeAT,,68,REJECTED,False,False
+0F3C,0F3C,Wojciecha Bandrowskiego 4,Pozostała zabudowa,75,probeAT,,71,REJECTED,False,False
+0F3D,0F3D,,Pozostała zabudowa,75,probeAT,,69,REJECTED,False,False
+0F7F,0F7F,Wojciecha Bandrowskiego 6,Pozostała zabudowa,75,probeAT,83,85,PENDING TECHNICAL REVIEW,True,False
+0FBA,0FBA,,Główna ulica lub plac,80,probeAT,,70,REJECTED,False,False
+0FBB,0FBB,,Główna ulica lub plac,80,probeAT,,67,REJECTED,False,False
+0FBC,0FBC,,Główna ulica lub plac,80,probeAT,,71,REJECTED,False,False
+0FBD,0FBD,,Główna ulica lub plac,80,probeAT,,72,REJECTED,False,False
+0FBE,0FBE,,Główna ulica lub plac,80,probeAT,,70,REJECTED,False,False
+DB29,DB29,,Główna ulica lub plac,80,probeAT,,71,REJECTED,False,False
+11F7,11F7,Urszulańska 7,Pozostała zabudowa,75,probeAT,,69,REJECTED,False,False
+CBA7,CBA7,,Pozostała zabudowa,75,probeAT,,66,REJECTED,False,False
+D1B1,D1B1,,Pozostała zabudowa,75,probeAT,,64,REJECTED,False,False
+D1C2,D1C2,,Pozostała zabudowa,75,probeAT,,69,REJECTED,False,False
+CEA3,CEA3,Krakowska 6,Główna ulica lub plac,80,probeAT,82,84,PASS,True,False
+CD2D,CD2D,,Pozostała zabudowa,75,probeAT,,62,REJECTED,False,False
+E162,E162,Mikołaja Kopernika 10,Pozostała zabudowa,75,probeAT,83,81,PASS,True,False
+E164,E164,Stefana Batorego 7,Pozostała zabudowa,75,probeAT,,68,REJECTED,False,False
+E3A2,E3A2,,Główna ulica lub plac,80,probeAT,80,76,REJECTED,False,False
+D652,D652,,Pozostała zabudowa,75,probeAT,,72,REJECTED,False,False
+D653,D653,,Pozostała zabudowa,75,probeAT,,64,REJECTED,False,False
+D654,D654,,Pozostała zabudowa,75,probeAT,,67,REJECTED,False,False
+D711,D711,,Pozostała zabudowa,75,probeAT,,68,REJECTED,False,False
+D713,D713,Wałowa 9,Główna ulica lub plac,80,probeAT,,62,REJECTED,False,False
+D407,D407,,Pozostała zabudowa,75,probeAT,,71,REJECTED,False,False
+D655,D655,Stefana Batorego 3,Pozostała zabudowa,75,probeAT,82,85,PASS,True,False
+D656,D656,Stefana Batorego 5,Pozostała zabudowa,75,probeAT,81,75,REJECTED,True,False
+D657,D657,Stefana Batorego 5,Pozostała zabudowa,75,probeAT,,64,REJECTED,False,False
+D658,D658,Plac Jana III Sobieskiego 5,Główna ulica lub plac,80,probeAT,84,89,PASS,True,False
+D659,D659,Świętej Anny 1,Pozostała zabudowa,75,probeAT,,71,REJECTED,False,False
+D65A,D65A,Świętej Anny 1,Pozostała zabudowa,75,probeAT,,65,REJECTED,False,False
+D65B,D65B,,Pozostała zabudowa,75,probeAT,,78,REJECTED,False,False
+D65C,D65C,,Pozostała zabudowa,75,probeAT,,64,REJECTED,False,False
+D65D,D65D,,Pozostała zabudowa,75,probeAT,,76,REJECTED,False,False
+D714,D714,Wałowa 3,Główna ulica lub plac,80,probeAT,77,77,REJECTED,False,False
+D715,D715,Wałowa 1,Główna ulica lub plac,80,probeAT,66,77,REJECTED,False,False
+D716,D716,,Pozostała zabudowa,75,probeAT,,70,REJECTED,False,False
+D717,D717,Plac Katedralny 7,Główna ulica lub plac,80,probeAT,81,69,REJECTED,False,False
+D718,D718,Plac Katedralny 6,Główna ulica lub plac,80,probeAT,84,85,PASS,True,False
+D88B,D88B,Katedralna 4,Główna ulica lub plac,80,probeAT,85,78,REJECTED,False,False
+D88C,D88C,Plac Kazimierza Wielkiego 4,Główna ulica lub plac,80,probeAT,84,87,PASS,True,False
+D88D,D88D,,Pozostała zabudowa,75,probeAT,,67,REJECTED,False,False
+D88E,D88E,Plac Kazimierza Wielkiego 3,Główna ulica lub plac,80,probeAT,84,86,PASS,True,False
+D949,D949,Targowa 10,Główna ulica lub plac,80,probeAT,,74,REJECTED,False,False
+D94A,D94A,Targowa 8,Główna ulica lub plac,80,probeAT,,72,REJECTED,False,False
+D94B,D94B,Targowa 6,Główna ulica lub plac,80,probeAT,,71,REJECTED,False,False
+DB7E,DB7E,Stanisława Staszica 6,Pozostała zabudowa,75,probeAT,,74,REJECTED,False,False
+DB84,DB84,Targowa 4,Główna ulica lub plac,80,probeAT,,75,REJECTED,False,False
+DB85,DB85,Targowa 2,Główna ulica lub plac,80,probeAT,,82,NOT VERIFIED,False,False
+DB86,DB86,Plac Kazimierza Wielkiego 5,Zabytek lub dominanta,85,probeAT,81,85,PASS,False,False
+DC3A,DC3A,Świętej Anny 5,Pozostała zabudowa,75,probeAT,,71,REJECTED,False,False
+DC40,DC40,Świętego Ducha 9,Pozostała zabudowa,75,probeAT,,39,REJECTED,False,False
+DC42,DC42,Świętego Ducha 9,Pozostała zabudowa,75,probeAT,,60,REJECTED,False,False
+DC43,DC43,Świętego Ducha 7,Pozostała zabudowa,75,probeAT,81,80,PASS,True,False
+DE79,DE79,Wałowa 5,Główna ulica lub plac,80,probeAT,57,74,REJECTED,False,False
+E173,E173,Wałowa 6,Główna ulica lub plac,80,probeAT,82,76,REJECTED,False,False
+E174,E174,Wałowa 4,Główna ulica lub plac,80,probeAT,83,81,PASS,True,False
+E175,E175,,Pozostała zabudowa,75,probeAT,,63,REJECTED,False,False
+DA16,DA16,Nowy Świat 9,Pozostała zabudowa,75,probeAT,,70,REJECTED,False,False
+DA17,DA17,Nowy Świat 11,Pozostała zabudowa,75,probeAT,,63,REJECTED,False,False
+DB87,DB87,Świętej Anny 4,Pozostała zabudowa,75,probeAT,,70,REJECTED,False,False
+DB88,DB88,Świętej Anny 6,Pozostała zabudowa,75,probeAT,,71,REJECTED,False,False
+DB89,DB89,Świętej Anny 10,Pozostała zabudowa,75,probeAT,,63,REJECTED,False,False
+DC44,DC44,Świętego Ducha 5,Pozostała zabudowa,75,probeAT,,68,REJECTED,False,False
+DC45,DC45,,Pozostała zabudowa,75,probeAT,,72,REJECTED,False,False
+DC47,DC47,Krakowska 3,Główna ulica lub plac,80,probeAT,84,81,PASS,True,False
+DC48,DC48,Krakowska 3/1,Główna ulica lub plac,80,probeAT,,70,REJECTED,False,False
+DC4A,DC4A,Nowy Świat 7,Pozostała zabudowa,75,probeAT,,67,REJECTED,False,False
+DC4C,DC4C,Stefana Batorego 13,Pozostała zabudowa,75,probeAT,81,82,PASS,True,False
+DDC2,DDC2,Świętej Anny 8,Pozostała zabudowa,75,probeAT,,71,REJECTED,False,False
+D72B,D72B,d. Hotel Krakowski,Zabytek lub dominanta,85,probeAT,81,84,PASS,False,False
+DB93,DB93,Krakowska 5,Główna ulica lub plac,80,probeAT,82,79,REJECTED,False,False
+DB94,DB94,Stefana Batorego 6,Pozostała zabudowa,75,probeAT,,62,REJECTED,False,False
+DD1B,DD1B,Plac Katedralny 5,Zabytek lub dominanta,85,probeAT,83,74,REJECTED,False,False
+E6E8,E6E8,,Pozostała zabudowa,75,probeAT,,69,REJECTED,False,False
+E880,E880,2,Pozostała zabudowa,75,probeAT,,63,REJECTED,False,False
+DC67,DC67,Stefana Batorego 1,Pozostała zabudowa,75,probeAT,66,76,REJECTED,False,False
+DC6D,DC6D,Targowa 1,Główna ulica lub plac,80,probeAT,,70,REJECTED,False,False
+D8DB,D8DB,,Pozostała zabudowa,75,probeAT,,67,REJECTED,False,False
+E345,E345,,Pozostała zabudowa,75,probeAT,,66,REJECTED,False,False
+D6B0,D6B0,,Pozostała zabudowa,75,probeAT,,75,REJECTED,False,False
+D99E,D99E,,Pozostała zabudowa,75,probeAT,,65,REJECTED,False,False
+DD50,DD50,,Pozostała zabudowa,75,probeAT,,61,REJECTED,False,False
+DD52,DD52,Świętego Ducha 3,Pozostała zabudowa,75,probeAT,,71,REJECTED,False,False
+E1CA,E1CA,Targowa 3,Główna ulica lub plac,80,probeAT,,77,REJECTED,False,False
+D772,D772,Katedralna 3,Główna ulica lub plac,80,probeAT,85,81,PASS,True,False
+D9AD,D9AD,Stanisława Staszica 3,Pozostała zabudowa,75,probeAT,,73,REJECTED,False,False
+E431,E431,,Pozostała zabudowa,75,probeAT,,64,REJECTED,False,False
+E5C4,E5C4,Krakowska 8a,Główna ulica lub plac,80,probeAT,,52,REJECTED,False,False
+E2C1,E2C1,Plac Jana III Sobieskiego 2,Główna ulica lub plac,80,probeAT,61,72,REJECTED,False,False
+1291,1291,Krakowska 8,Główna ulica lub plac,80,probeAT,84,85,PASS,True,False
+1293,1293,,Pozostała zabudowa,75,probeAT,,71,REJECTED,False,False
+1294,1294,,Pozostała zabudowa,75,probeAT,,69,REJECTED,False,False
+1295,1295,,Pozostała zabudowa,75,probeAT,,64,REJECTED,False,False
+1296,1296,,Pozostała zabudowa,75,probeAT,,68,REJECTED,False,False
+113F,113F,,Pozostała zabudowa,75,probeAT,,65,REJECTED,False,False
+12D5,12D5,Krakowska 4,Główna ulica lub plac,80,probeAT,80,83,PENDING TECHNICAL REVIEW,True,False
+12D6,12D6,,Pozostała zabudowa,75,probeAT,,66,REJECTED,False,False
+12D7,12D7,Krakowska 2,Główna ulica lub plac,80,probeAT,82,81,PENDING TECHNICAL REVIEW,True,False
+12D8,12D8,,Pozostała zabudowa,75,probeAT,,64,REJECTED,False,False
+12D9,12D9,,Pozostała zabudowa,75,probeAT,,70,REJECTED,False,False
+DB25,DB25,,Pozostała zabudowa,75,probeAT,,84,NOT VERIFIED,False,False
+DA71,DA71,,Pozostała zabudowa,75,probeAT,,72,REJECTED,False,False
+D708,D708,,Pozostała zabudowa,75,probeAT,,72,REJECTED,False,False
+E160,E160,,Pozostała zabudowa,75,probeAT,,68,REJECTED,False,False
+D70C,D70C,,Główna ulica lub plac,80,probeAT,44,72,REJECTED,False,False
+E0A8,E0A8,,Pozostała zabudowa,75,probeAT,,60,REJECTED,False,False
+DDDF,DDDF,,Pozostała zabudowa,75,probeAT,,69,REJECTED,False,False
+DC95,DC95,,Główna ulica lub plac,80,probeAT,,66,REJECTED,False,False
+D770,D770,,Główna ulica lub plac,80,probeAT,,69,REJECTED,False,False
+osm-221182498,11FE,Krakowska 42,Główna ulica lub plac,80,probeAT,,56,REJECTED,False,False
+osm-221182520,D749,,Pozostała zabudowa,75,probeAT,,63,REJECTED,False,False
+osm-221182580,E195,Zygmunta Krasińskiego 7b,Pozostała zabudowa,75,probeAT,,64,REJECTED,False,False
+osm-221182648,DEC6,Krakowska 29,Główna ulica lub plac,80,probeAT,81,77,REJECTED,False,False
+osm-221182804,osm-221182804,,Zabudowa drugoplanowa,70,probeAT,,71,REJECTED,False,True
+osm-221182839,osm-221182839,,Zabudowa drugoplanowa,70,probeAT,,70,REJECTED,False,True
+osm-221183206,0F02,Karola Kaczkowskiego 5,Pozostała zabudowa,75,probeAT,,70,REJECTED,False,False
+osm-229322837,osm-229322837,,Pozostała zabudowa,75,probeAT,,80,NOT VERIFIED,False,False
+osm-229322992,DF83,,Pozostała zabudowa,75,probeAT,,60,REJECTED,False,False
+osm-942539756,osm-942539756,,Pozostała zabudowa,75,probeAT,,68,REJECTED,False,False
+osm-1034601496,osm-1034601496,,Zabudowa drugoplanowa,70,probeAT,,69,REJECTED,False,True
+osm-1034601498,osm-1034601498,,Zabudowa drugoplanowa,70,probeAT,,70,REJECTED,False,True
+osm-1034601499,osm-1034601499,,Zabudowa drugoplanowa,70,probeAT,,71,REJECTED,False,True
+osm-1034601500,osm-1034601500,,Zabudowa drugoplanowa,70,probeAT,,62,REJECTED,False,True
+osm-1034601521,osm-1034601521,,Zabudowa drugoplanowa,70,probeAT,,70,REJECTED,False,True
+osm-1036095918,osm-1036095918,,Pozostała zabudowa,75,probeAT,,70,REJECTED,False,False
+osm-1036385755,osm-1036385755,,Pozostała zabudowa,75,probeAT,,63,REJECTED,False,False
+osm-1036392811,osm-1036392811,,Zabudowa drugoplanowa,70,probeAT,,74,REJECTED,False,True
+osm-1036649350,osm-1036649350,,Pozostała zabudowa,75,probeAT,,81,NOT VERIFIED,False,False
+osm-1036649351,osm-1036649351,,Pozostała zabudowa,75,probeAT,,76,REJECTED,False,False
+osm-1036649354,osm-1036649354,,Pozostała zabudowa,75,probeAT,67,82,REJECTED,False,False
+osm-1036649358,osm-1036649358,,Pozostała zabudowa,75,probeAT,,69,REJECTED,False,False
+osm-1036649359,osm-1036649359,,Zabudowa drugoplanowa,70,probeAT,,74,REJECTED,False,True
+osm-1037212970,osm-1037212970,,Zabudowa drugoplanowa,70,probeAT,,69,REJECTED,False,True
+osm-1064438692,osm-1064438692,,Pozostała zabudowa,75,probeAT,,65,REJECTED,False,False
+osm-1064438696,osm-1064438696,,Pozostała zabudowa,75,probeAT,,58,REJECTED,False,False
+osm-1377050598,osm-1377050598,,Pozostała zabudowa,75,probeAT,,69,REJECTED,False,False
+osm-1445886827,osm-1445886827,,Zabudowa drugoplanowa,70,probeAT,,69,REJECTED,False,True
+osm-1464925038,osm-1464925038,,Pozostała zabudowa,75,probeAT,,61,REJECTED,False,False
+osm-1570125472,osm-1570125472,Krakowska 48,Główna ulica lub plac,80,probeAT,,62,REJECTED,False,False
+osm-213811542,osm-213811542,Stefana Batorego 4,Pozostała zabudowa,75,probeAT,,69,REJECTED,False,False
+osm-213811823,osm-213811823,,Pozostała zabudowa,75,probeAT,,61,REJECTED,False,False
+osm-221182514,CD2E,Karola Kaczkowskiego 7,Pozostała zabudowa,75,probeAT,,67,REJECTED,False,False
+osm-221182618,128D,Krakowska 16,Główna ulica lub plac,80,probeAT,83,83,PASS,True,False
+osm-221182652,CEA2,Krakowska 20,Główna ulica lub plac,80,probeAT,,78,REJECTED,False,False
+osm-221182696,osm-221182696,,Zabudowa drugoplanowa,70,probeAT,,68,REJECTED,False,True
+osm-221182870,osm-221182870,,Pozostała zabudowa,75,probeAT,,67,REJECTED,False,False
+osm-221182899,osm-221182899,,Zabudowa drugoplanowa,70,probeAT,,70,REJECTED,False,True
+osm-221182951,osm-221182951,,Zabudowa drugoplanowa,70,probeAT,,69,REJECTED,False,True
+osm-221182959,osm-221182959,,Zabudowa drugoplanowa,70,probeAT,,65,REJECTED,False,True
+osm-221183009,E92C,Urszulańska 3,Pozostała zabudowa,75,probeAT,,78,REJECTED,False,False
+osm-221183016,osm-221183016,,Zabudowa drugoplanowa,70,probeAT,,68,REJECTED,False,True
+osm-999704095,osm-999704095,,Pozostała zabudowa,75,probeAT,,69,REJECTED,False,False
+osm-999704096,osm-999704096,,Pozostała zabudowa,75,probeAT,,67,REJECTED,False,False
+osm-1000027256,osm-1000027256,,Pozostała zabudowa,75,probeAT,,71,REJECTED,False,False
+osm-1032365459,osm-1032365459,,Zabudowa drugoplanowa,70,probeAT,,75,REJECTED,False,True
+osm-1032365472,osm-1032365472,,Pozostała zabudowa,75,probeAT,,69,REJECTED,False,False
+osm-1032365483,osm-1032365483,,Pozostała zabudowa,75,probeAT,80,79,REJECTED,True,False
+osm-1034298916,osm-1034298916,,Zabudowa drugoplanowa,70,probeAT,,64,REJECTED,False,True
+osm-1034298918,osm-1034298918,,Zabudowa drugoplanowa,70,probeAT,,60,REJECTED,False,True
+osm-1034298929,osm-1034298929,,Zabudowa drugoplanowa,70,probeAT,,74,REJECTED,False,True
+osm-1034601497,osm-1034601497,,Zabudowa drugoplanowa,70,probeAT,,65,REJECTED,False,True
+osm-213811527,osm-213811527,,Pozostała zabudowa,75,probeAT,,68,REJECTED,False,False
+osm-213811558,E16D,Kapitulna 4,Pozostała zabudowa,75,probeAT,,71,REJECTED,False,False
+osm-213811574,D825,Wałowa 21,Główna ulica lub plac,80,probeAT,82,85,PENDING TECHNICAL REVIEW,True,False
+osm-213811614,D706,Wałowa 18,Główna ulica lub plac,80,probeAT,82,80,PASS,True,False
+osm-213811649,osm-213811649,,Pozostała zabudowa,75,probeAT,,72,REJECTED,False,False
+osm-213811661,osm-213811661,,Pozostała zabudowa,75,probeAT,,70,REJECTED,False,False
+osm-213811670,osm-213811670,,Pozostała zabudowa,75,probeAT,,66,REJECTED,False,False
+osm-213811694,osm-213811694,Bernardyńska 5,Główna ulica lub plac,80,probeAT,,66,REJECTED,False,False
+osm-213811713,osm-213811713,Targowa 12,Główna ulica lub plac,80,probeAT,85,86,PASS,True,False
+osm-213811792,osm-213811792,,Pozostała zabudowa,75,probeAT,,72,REJECTED,False,False
+osm-213811939,osm-213811939,Rynek 6,Główna ulica lub plac,80,probeAT,81,74,REJECTED,False,False
+osm-213811942,osm-213811942,Wielkie Schody 2,Pozostała zabudowa,75,probeAT,,64,REJECTED,False,False
+osm-221182955,osm-221182955,,Pozostała zabudowa,75,probeAT,,66,REJECTED,False,False
+osm-229258342,osm-229258342,,Pozostała zabudowa,75,probeAT,,71,REJECTED,False,False
+osm-683574750,osm-683574750,Bernardyńska 6,Główna ulica lub plac,80,probeAT,,69,REJECTED,False,False
+osm-910126414,osm-910126414,Basteja,Zabytek lub dominanta,85,probeAT,82,86,PENDING TECHNICAL REVIEW,False,False
+osm-913610792,osm-913610792,Wałowa 25 - Multimedialne Centrum Artystyczne,Główna ulica lub plac,80,probeAT,82,82,PENDING TECHNICAL REVIEW,True,False
+osm-924935615,osm-924935615,,Pozostała zabudowa,75,probeAT,,65,REJECTED,False,False
+osm-998250815,osm-998250815,,Pozostała zabudowa,75,probeAT,,71,REJECTED,False,False
+osm-998250816,osm-998250816,,Pozostała zabudowa,75,probeAT,,70,REJECTED,False,False
+osm-998250831,osm-998250831,,Pozostała zabudowa,75,probeAT,,64,REJECTED,False,False
+osm-998250842,osm-998250842,,Pozostała zabudowa,75,probeAT,,70,REJECTED,False,False
+osm-998250843,osm-998250843,,Pozostała zabudowa,75,probeAT,,58,REJECTED,False,False
+osm-1000027218,osm-1000027218,,Pozostała zabudowa,75,probeAT,,72,REJECTED,False,False
+osm-1009182514,osm-1009182514,,Pozostała zabudowa,75,probeAT,,65,REJECTED,False,False
+osm-1009182516,osm-1009182516,,Pozostała zabudowa,75,probeAT,,77,REJECTED,False,False
+osm-1009182527,osm-1009182527,,Pozostała zabudowa,75,probeAT,,70,REJECTED,False,False
+osm-1009182532,osm-1009182532,,Pozostała zabudowa,75,probeAT,,73,REJECTED,False,False
+osm-1009182533,osm-1009182533,,Pozostała zabudowa,75,probeAT,,72,REJECTED,False,False
+osm-1009182539,osm-1009182539,Kazibut,Pozostała zabudowa,75,probeAT,,82,NOT VERIFIED,False,False
+osm-1010792219,osm-1010792219,,Pozostała zabudowa,75,probeAT,,72,REJECTED,False,False
+osm-1011074811,osm-1011074811,,Pozostała zabudowa,75,probeAT,,65,REJECTED,False,False
+osm-1011074812,osm-1011074812,,Pozostała zabudowa,75,probeAT,,65,REJECTED,False,False
+osm-1095487153,osm-1095487153,,Pozostała zabudowa,75,probeAT,,65,REJECTED,False,False
+osm-1225949162,osm-1225949162,,Zabudowa drugoplanowa,70,probeAT,,70,REJECTED,False,True
+D1C1,D1C1,,Pozostała zabudowa,75,probeAT,,77,REJECTED,False,False
+D277,D277,,Główna ulica lub plac,80,probeAT,85,88,PASS,True,False
+CEA4,CEA4,,Główna ulica lub plac,80,probeAT,81,85,PENDING TECHNICAL REVIEW,True,False
+D707,D707,,Pozostała zabudowa,75,probeAT,,74,REJECTED,False,False
+D878,D878,,Pozostała zabudowa,75,probeAT,,69,REJECTED,False,False
+D933,D933,,Pozostała zabudowa,75,probeAT,,80,NOT VERIFIED,False,False
+D935,D935,,Pozostała zabudowa,75,probeAT,,76,REJECTED,False,False
+D938,D938,,Pozostała zabudowa,75,probeAT,,74,REJECTED,False,False
+D93A,D93A,,Pozostała zabudowa,75,probeAT,,75,REJECTED,False,False
+DB6A,DB6A,,Pozostała zabudowa,75,probeAT,,72,REJECTED,False,False
+E09D,E09D,,Pozostała zabudowa,75,probeAT,,77,REJECTED,False,False
+E09E,E09E,,Główna ulica lub plac,80,probeAT,,85,NOT VERIFIED,False,False
+E09F,E09F,,Pozostała zabudowa,75,probeAT,,77,REJECTED,False,False
+D400,D400,,Główna ulica lub plac,80,probeAT,,84,NOT VERIFIED,False,False
+D64C,D64C,,Pozostała zabudowa,75,probeAT,81,89,PASS,True,False
+D64D,D64D,,Pozostała zabudowa,75,probeAT,,73,REJECTED,False,False
+D70D,D70D,,Pozostała zabudowa,75,probeAT,49,75,REJECTED,False,False
+D70E,D70E,,Pozostała zabudowa,75,probeAT,42,71,REJECTED,False,False
+D70F,D70F,,Pozostała zabudowa,75,probeAT,,74,REJECTED,False,False
+DABC,DABC,,Główna ulica lub plac,80,probeAT,26,81,REJECTED,False,False
+DAC1,DAC1,,Pozostała zabudowa,75,probeAT,28,78,REJECTED,False,False
+DDB8,DDB8,,Pozostała zabudowa,75,probeAT,,81,NOT VERIFIED,False,False
+D4CF,D4CF,,Pozostała zabudowa,75,probeAT,,74,REJECTED,False,False
+D4D1,D4D1,,Główna ulica lub plac,80,probeAT,83,77,REJECTED,False,False
+D71A,D71A,,Pozostała zabudowa,75,probeAT,,69,REJECTED,False,False
+D71B,D71B,,Pozostała zabudowa,75,probeAT,,68,REJECTED,False,False
+D71C,D71C,,Pozostała zabudowa,75,probeAT,,77,REJECTED,False,False
+DAC7,DAC7,,Pozostała zabudowa,75,probeAT,,69,REJECTED,False,False
+DAC8,DAC8,,Pozostała zabudowa,75,probeAT,,75,REJECTED,False,False
+DAC9,DAC9,,Pozostała zabudowa,75,probeAT,,68,REJECTED,False,False
+DACA,DACA,,Pozostała zabudowa,75,probeAT,,72,REJECTED,False,False
+DACB,DACB,,Pozostała zabudowa,75,probeAT,,74,REJECTED,False,False
+DACC,DACC,,Pozostała zabudowa,75,probeAT,,77,REJECTED,False,False
+DCFF,DCFF,,Pozostała zabudowa,75,probeAT,,68,REJECTED,False,False
+DD00,DD00,,Pozostała zabudowa,75,probeAT,,79,REJECTED,False,False
+DD01,DD01,,Pozostała zabudowa,75,probeAT,,77,REJECTED,False,False
+DD04,DD04,,Pozostała zabudowa,75,probeAT,,76,REJECTED,False,False
+DDB9,DDB9,,Zabytek lub dominanta,85,probeAT,83,79,REJECTED,False,False
+E3BC,E3BC,,Pozostała zabudowa,75,probeAT,,66,REJECTED,False,False
+E3BD,E3BD,,Pozostała zabudowa,75,probeAT,,78,REJECTED,False,False
+E929,E929,,Pozostała zabudowa,75,probeAT,,70,REJECTED,False,False
+E9F7,E9F7,,Pozostała zabudowa,75,probeAT,,76,REJECTED,False,False
+D668,D668,,Pozostała zabudowa,75,probeAT,,78,REJECTED,False,False
+D669,D669,,Pozostała zabudowa,75,probeAT,,77,REJECTED,False,False
+D71D,D71D,,Pozostała zabudowa,75,probeAT,,70,REJECTED,False,False
+D71E,D71E,,Pozostała zabudowa,75,probeAT,,73,REJECTED,False,False
+D71F,D71F,,Pozostała zabudowa,75,probeAT,,71,REJECTED,False,False
+D720,D720,,Pozostała zabudowa,75,probeAT,,78,REJECTED,False,False
+D721,D721,,Pozostała zabudowa,75,probeAT,82,83,PASS,True,False
+D722,D722,,Pozostała zabudowa,75,probeAT,83,86,PASS,True,False
+D723,D723,,Pozostała zabudowa,75,probeAT,,54,REJECTED,False,False
+D724,D724,,Pozostała zabudowa,75,probeAT,,69,REJECTED,False,False
+D7D9,D7D9,,Pozostała zabudowa,75,probeAT,,65,REJECTED,False,False
+DA15,DA15,,Pozostała zabudowa,75,probeAT,,70,REJECTED,False,False
+DA18,DA18,,Pozostała zabudowa,75,probeAT,,62,REJECTED,False,False
+DA19,DA19,,Pozostała zabudowa,75,probeAT,,71,REJECTED,False,False
+DA1A,DA1A,,Pozostała zabudowa,75,probeAT,,69,REJECTED,False,False
+DA1B,DA1B,,Pozostała zabudowa,75,probeAT,,70,REJECTED,False,False
+DACD,DACD,,Pozostała zabudowa,75,probeAT,,67,REJECTED,False,False
+DAD0,DAD0,,Pozostała zabudowa,75,probeAT,,65,REJECTED,False,False
+DAD2,DAD2,,Pozostała zabudowa,75,probeAT,,71,REJECTED,False,False
+DB90,DB90,,Pozostała zabudowa,75,probeAT,,63,REJECTED,False,False
+DC49,DC49,,Pozostała zabudowa,75,probeAT,,63,REJECTED,False,False
+DDC4,DDC4,,Pozostała zabudowa,75,probeAT,,62,REJECTED,False,False
+DA1C,DA1C,,Pozostała zabudowa,75,probeAT,,64,REJECTED,False,False
+DA1D,DA1D,,Pozostała zabudowa,75,probeAT,,80,NOT VERIFIED,False,False
+DA1E,DA1E,,Pozostała zabudowa,75,probeAT,,79,REJECTED,False,False
+DD1A,DD1A,,Pozostała zabudowa,75,probeAT,,63,REJECTED,False,False
+DDD2,DDD2,,Pozostała zabudowa,75,probeAT,,67,REJECTED,False,False
+DD21,DD21,,Pozostała zabudowa,75,probeAT,,70,REJECTED,False,False
+DD22,DD22,,Pozostała zabudowa,75,probeAT,,68,REJECTED,False,False
+DF68,DF68,,Pozostała zabudowa,75,probeAT,,67,REJECTED,False,False
+E01B,E01B,,Pozostała zabudowa,75,probeAT,,79,REJECTED,False,False
+E023,E023,,Pozostała zabudowa,75,probeAT,,61,REJECTED,False,False
+E7C7,E7C7,,Pozostała zabudowa,75,probeAT,,73,REJECTED,False,False
+DEAA,DEAA,,Pozostała zabudowa,75,probeAT,,65,REJECTED,False,False
+DF69,DF69,,Pozostała zabudowa,75,probeAT,,65,REJECTED,False,False
+E4B8,E4B8,,Pozostała zabudowa,75,probeAT,,69,REJECTED,False,False
+DBC1,DBC1,,Pozostała zabudowa,75,probeAT,,69,REJECTED,False,False
+DC74,DC74,,Pozostała zabudowa,75,probeAT,,73,REJECTED,False,False
+DC75,DC75,,Pozostała zabudowa,75,probeAT,,63,REJECTED,False,False
+DBC2,DBC2,,Pozostała zabudowa,75,probeAT,,68,REJECTED,False,False
+DBC3,DBC3,,Pozostała zabudowa,75,probeAT,,70,REJECTED,False,False
+DECA,DECA,,Główna ulica lub plac,80,probeAT,,72,REJECTED,False,False
+D6AD,D6AD,,Główna ulica lub plac,80,probeAT,,66,REJECTED,False,False
+D6AF,D6AF,,Pozostała zabudowa,75,probeAT,,72,REJECTED,False,False
+DA5C,DA5C,,Pozostała zabudowa,75,probeAT,,63,REJECTED,False,False
+DA5F,DA5F,,Pozostała zabudowa,75,probeAT,,66,REJECTED,False,False
+DC91,DC91,,Pozostała zabudowa,75,probeAT,,75,REJECTED,False,False
+D8F1,D8F1,,Pozostała zabudowa,75,probeAT,44,67,REJECTED,False,False
+D9A3,D9A3,,Pozostała zabudowa,75,probeAT,,66,REJECTED,False,False
+D9A7,D9A7,,Główna ulica lub plac,80,probeAT,,69,REJECTED,False,False
+D9A9,D9A9,,Pozostała zabudowa,75,probeAT,,67,REJECTED,False,False
+D9AC,D9AC,,Pozostała zabudowa,75,probeAT,,81,NOT VERIFIED,False,False
+DB23,DB23,,Pozostała zabudowa,75,probeAT,,72,REJECTED,False,False
+E80E,E80E,,Pozostała zabudowa,75,probeAT,,55,REJECTED,False,False
+E20C,E20C,,Pozostała zabudowa,75,probeAT,,67,REJECTED,False,False
+DF17,DF17,,Pozostała zabudowa,75,probeAT,,63,REJECTED,False,False
+E095,E095,,Pozostała zabudowa,75,probeAT,,64,REJECTED,False,False
+E09B,E09B,,Pozostała zabudowa,75,probeAT,,71,REJECTED,False,False
+E156,E156,,Pozostała zabudowa,75,probeAT,,79,REJECTED,False,False
+E157,E157,,Pozostała zabudowa,75,probeAT,,61,REJECTED,False,False
+E158,E158,,Pozostała zabudowa,75,probeAT,,65,REJECTED,False,False
+E159,E159,,Pozostała zabudowa,75,probeAT,,66,REJECTED,False,False
+E15A,E15A,,Pozostała zabudowa,75,probeAT,,67,REJECTED,False,False
+1161,1161,,Pozostała zabudowa,75,probeAT,,65,REJECTED,False,False
+11F6,11F6,,Zabytek lub dominanta,85,probeAT,12,67,REJECTED,False,False
+11FA,11FA,,Zabytek lub dominanta,85,probeAT,29,81,REJECTED,False,False
+11FB,11FB,,Pozostała zabudowa,75,probeAT,33,67,REJECTED,False,False
+11AE,11AE,,Pozostała zabudowa,75,probeAT,,68,REJECTED,False,False
+11AF,11AF,,Pozostała zabudowa,75,probeAT,,68,REJECTED,False,False
+11B0,11B0,,Pozostała zabudowa,75,probeAT,,53,REJECTED,False,False
+11B1,11B1,,Pozostała zabudowa,75,probeAT,,66,REJECTED,False,False
+11B2,11B2,,Pozostała zabudowa,75,probeAT,,65,REJECTED,False,False
+11B3,11B3,,Pozostała zabudowa,75,probeAT,,65,REJECTED,False,False
+12DA,12DA,,Główna ulica lub plac,80,probeAT,83,84,PASS,True,False
+12DB,12DB,,Pozostała zabudowa,75,probeAT,,66,REJECTED,False,False
+12DC,12DC,,Pozostała zabudowa,75,probeAT,,66,REJECTED,False,False
+12DD,12DD,,Pozostała zabudowa,75,probeAT,,71,REJECTED,False,False
+12DE,12DE,,Główna ulica lub plac,80,probeAT,,67,REJECTED,False,False
+0F77,0F77,,Główna ulica lub plac,80,probeAT,83,84,PASS,True,False
+0F78,0F78,,Główna ulica lub plac,80,probeAT,82,76,REJECTED,False,False
+0F7E,0F7E,Generała Józefa Bema 9/11,Główna ulica lub plac,80,probeAT,84,82,PASS,True,False
+D8DD,D8DD,,Pozostała zabudowa,75,probeAT,,62,REJECTED,False,False
+D710,D710,,Pozostała zabudowa,75,probeAT,,68,REJECTED,False,False
+D9C6,D9C6,,Pozostała zabudowa,75,probeAT,,75,REJECTED,False,False
+0CBB,0CBB,,Pozostała zabudowa,75,probeAT,,65,REJECTED,False,False
+DBAC,DBAC,Legionów 7a,Główna ulica lub plac,80,probeAT,82,80,PASS,True,False
+twL02,twL02,Lwowska 2,Główna ulica lub plac,80,probeAT,84,85,PASS,True,False
+twL02w,twL02w,,Zabudowa drugoplanowa,70,probeAT,,66,REJECTED,False,True
+twL04,twL04,,Główna ulica lub plac,80,probeAT,82,86,PASS,True,False
+twL06,twL06,Lwowska 6,Główna ulica lub plac,80,probeAT,81,80,PASS,True,False
+twL08,twL08,,Główna ulica lub plac,80,probeAT,80,84,PASS,True,False
+twL10,twL10,Lwowska 10,Główna ulica lub plac,80,probeAT,85,84,PASS,True,False
+twL14,twL14,Lwowska 14,Główna ulica lub plac,80,probeAT,80,82,PENDING TECHNICAL REVIEW,True,False
+twL12,twL12,,Główna ulica lub plac,80,probeAT,84,87,PASS,True,False
+twL01,twL01,,Główna ulica lub plac,80,probeAT,84,84,PASS,True,False
+twL03,twL03,Lwowska 3,Główna ulica lub plac,80,probeAT,83,84,PASS,True,False
+twL05,twL05,,Główna ulica lub plac,80,probeAT,85,85,PASS,True,False
+twL07,twL07,,Główna ulica lub plac,80,probeAT,48,75,REJECTED,False,False
+twL09,twL09,,Główna ulica lub plac,80,probeAT,32,76,REJECTED,False,False
+twL11,twL11,Lwowska 11,Główna ulica lub plac,80,probeAT,42,75,REJECTED,False,False
+twL13,twL13,,Główna ulica lub plac,80,probeAT,36,69,REJECTED,False,False
+twS02,twS02,,Pozostała zabudowa,75,probeAT,,75,REJECTED,False,False
+twS04,twS04,,Zabudowa drugoplanowa,70,probeAT,,71,REJECTED,False,True
+twS06,twS06,,Zabudowa drugoplanowa,70,probeAT,,70,REJECTED,False,True
+twL01e,twL01e,,Zabudowa drugoplanowa,70,probeAT,,66,REJECTED,False,True
+twL03e,twL03e,,Zabudowa drugoplanowa,70,probeAT,,67,REJECTED,False,True
+twSZ40,twSZ40,,Pozostała zabudowa,75,probeAT,,75,REJECTED,False,False
+twSZ41,twSZ41,,Zabudowa drugoplanowa,70,probeAT,,70,REJECTED,False,True
+twSZ42,twSZ42,,Pozostała zabudowa,75,probeAT,,76,REJECTED,False,False
+twSZ43,twSZ43,,Pozostała zabudowa,75,probeAT,,74,REJECTED,False,False
+twSZ44,twSZ44,,Pozostała zabudowa,75,probeAT,,74,REJECTED,False,False
+twSZ45,twSZ45,,Zabudowa drugoplanowa,70,probeAT,,71,REJECTED,False,True
+twSZ46,twSZ46,,Zabudowa drugoplanowa,70,probeAT,,70,REJECTED,False,True
+twSZ47,twSZ47,,Pozostała zabudowa,75,probeAT,,76,REJECTED,False,False
+twSZ48,twSZ48,,Pozostała zabudowa,75,probeAT,,68,REJECTED,False,False
+twSZ49,twSZ49,,Pozostała zabudowa,75,probeAT,,77,REJECTED,False,False
+twSZ50,twSZ50,Szewska 12,Pozostała zabudowa,75,probeAT,,75,REJECTED,False,False
+twSZ51,twSZ51,,Pozostała zabudowa,75,probeAT,,76,REJECTED,False,False
+twSZ52,twSZ52,,Pozostała zabudowa,75,probeAT,,74,REJECTED,False,False
+twSZ53,twSZ53,,Pozostała zabudowa,75,probeAT,,72,REJECTED,False,False
+twSZ54,twSZ54,,Zabudowa drugoplanowa,70,probeAT,,70,REJECTED,False,True
+twSZ55,twSZ55,,Pozostała zabudowa,75,probeAT,,68,REJECTED,False,False
+twB24E,twB24E,,Pozostała zabudowa,75,probeAT,,60,REJECTED,False,False
+twPR6,twPR6,,Pozostała zabudowa,75,probeAT,,76,REJECTED,False,False
+twB24,twB24,Bernardyńska 24,Zabytek lub dominanta,85,probeAT,41,74,REJECTED,False,False
+twB24a,twB24a,,Zabytek lub dominanta,85,probeAT,25,71,REJECTED,False,False
+twB24b,twB24b,,Zabudowa drugoplanowa,70,probeAT,,68,REJECTED,False,True
+twB19,twB19,Bernardyńska 19,Główna ulica lub plac,80,probeAT,,72,REJECTED,False,False
+twB21,twB21,,Pozostała zabudowa,75,probeAT,,73,REJECTED,False,False
+twB21w,twB21w,,Zabudowa drugoplanowa,70,probeAT,,69,REJECTED,False,True
+twF07,twF07,Franciszkańska 7,Pozostała zabudowa,75,probeAT,,73,REJECTED,False,False
+twF09,twF09,,Zabudowa drugoplanowa,70,probeAT,,72,REJECTED,False,True
+twF05,twF05,,Pozostała zabudowa,75,probeAT,,70,REJECTED,False,False
+twF06,twF06,,Pozostała zabudowa,75,probeAT,,72,REJECTED,False,False
+twF06w,twF06w,,Zabudowa drugoplanowa,70,probeAT,,70,REJECTED,False,True
+twF08,twF08,Franciszkańska 8,Pozostała zabudowa,75,probeAT,,76,REJECTED,False,False
+twF08w,twF08w,,Zabudowa drugoplanowa,70,probeAT,,68,REJECTED,False,True
+twPR1,twPR1,,Zabudowa drugoplanowa,70,probeAT,,72,REJECTED,False,True
+twPR2,twPR2,,Zabudowa drugoplanowa,70,probeAT,,68,REJECTED,False,True
+twPR3,twPR3,,Pozostała zabudowa,75,probeAT,,72,REJECTED,False,False
+twPR4,twPR4,,Zabudowa drugoplanowa,70,probeAT,,70,REJECTED,False,True
+twPR5,twPR5,,Zabudowa drugoplanowa,70,probeAT,,70,REJECTED,False,True
+twSZ56,twSZ56,,Pozostała zabudowa,75,probeAT,,76,REJECTED,False,False
+twSZ57,twSZ57,,Pozostała zabudowa,75,probeAT,,80,NOT VERIFIED,False,False
+twSZ58,twSZ58,,Pozostała zabudowa,75,probeAT,,79,REJECTED,False,False
+twSZ59,twSZ59,,Pozostała zabudowa,75,probeAT,,80,NOT VERIFIED,False,False
+twSZ60,twSZ60,,Pozostała zabudowa,75,probeAT,,81,NOT VERIFIED,False,False
+twSZ61,twSZ61,,Pozostała zabudowa,75,probeAT,,78,REJECTED,False,False
+twSZ62,twSZ62,,Pozostała zabudowa,75,probeAT,,79,REJECTED,False,False
+twLE01,twLE01,,Główna ulica lub plac,80,probeAT,,79,REJECTED,False,False
+twLE02,twLE02,,Główna ulica lub plac,80,probeAT,,76,REJECTED,False,False
+twLE03,twLE03,,Główna ulica lub plac,80,probeAT,,76,REJECTED,False,False
+twLE04,twLE04,,Główna ulica lub plac,80,probeAT,,67,REJECTED,False,False
+twLE05,twLE05,,Główna ulica lub plac,80,probeAT,,73,REJECTED,False,False
+twLE06,twLE06,,Główna ulica lub plac,80,probeAT,,78,REJECTED,False,False
+twLE07,twLE07,,Główna ulica lub plac,80,probeAT,,79,REJECTED,False,False
+twLE09,twLE09,,Główna ulica lub plac,80,probeAT,,74,REJECTED,False,False
+twLE10,twLE10,,Zabudowa drugoplanowa,70,probeAT,,71,REJECTED,False,True
+twLE11,twLE11,,Główna ulica lub plac,80,probeAT,,73,REJECTED,False,False
+twLE12,twLE12,,Główna ulica lub plac,80,probeAT,,70,REJECTED,False,False
+twLE13,twLE13,,Główna ulica lub plac,80,probeAT,,76,REJECTED,False,False
+twGH01,twGH01,,Główna ulica lub plac,80,probeAT,,82,NOT VERIFIED,False,False
+twGH02,twGH02,,Główna ulica lub plac,80,probeAT,,78,REJECTED,False,False
+twGH03,twGH03,,Główna ulica lub plac,80,probeAT,,73,REJECTED,False,False
+twGH04,twGH04,,Główna ulica lub plac,80,probeAT,,75,REJECTED,False,False
+twGH05,twGH05,,Główna ulica lub plac,80,probeAT,,73,REJECTED,False,False
+twGH06,twGH06,,Główna ulica lub plac,80,probeAT,,72,REJECTED,False,False
+twKU1,twKU1,Kupiecka 1,Pozostała zabudowa,75,probeAT,81,83,PASS,True,False
+twKU3,twKU3,Kupiecka 3,Pozostała zabudowa,75,probeAT,83,80,PASS,True,False
+twKU5,twKU5,Kupiecka 5 / Waryńskiego 7,Pozostała zabudowa,75,probeAT,82,87,PASS,True,False
+twWR4,twWR4,Ludwika Waryńskiego 4,Pozostała zabudowa,75,probeAT,,74,REJECTED,False,False
+twWR6,twWR6,Ludwika Waryńskiego 6,Pozostała zabudowa,75,probeAT,,70,REJECTED,False,False
+twWR8,twWR8,Ludwika Waryńskiego 8,Pozostała zabudowa,75,probeAT,,69,REJECTED,False,False
+twWR10,twWR10,Ludwika Waryńskiego 10,Pozostała zabudowa,75,probeAT,80,76,REJECTED,True,False
+twWR9,twWR9,Ludwika Waryńskiego 9,Pozostała zabudowa,75,probeAT,81,82,PASS,True,False
+E813,E813,Legionów 7a,Zabudowa drugoplanowa,70,probeAT,67,75,REJECTED,False,False
+DDC1,DDC1,,Pozostała zabudowa,75,probeAT,81,75,REJECTED,True,False
+D72A,D72A,,Pozostała zabudowa,75,probeAT,,77,REJECTED,False,False

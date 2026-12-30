@@ -1,0 +1,260 @@
+{
+  "baseline": "f6d8e142a583a10c",
+  "baseline_pilot": "bc40cb3da708facb",
+  "old_run": "35/bin/a286259baa8486",
+  "old_cases": 741,
+  "old_failed": 9,
+  "way_file": "6f1b83993714a4a5b8ba142b4765cc386af28e745730a7cecee66e49e822818f",
+  "development_run": "paired/36/bin/5e7a69d1682807",
+  "source_zip": "b2ea899359cffe15dd91872b2f8dd874260c565ccf62294b54390f65853bab3b",
+  "validation": {
+    "runtime": "12425021948cae24",
+    "pilot": "919287e11ab8bbeb",
+    "scope": "selected",
+    "passed_metres": 4117.2,
+    "samples": 8142,
+    "by_mode": {
+      "board": 18,
+      "walk": 18,
+      "car": 4
+    },
+    "checks": 40,
+    "passed": 40,
+    "failed": 0,
+    "expected": 40,
+    "unseen": 0,
+    "current_passed": 40,
+    "revisions": {
+      "12425021948cae24": 40
+    },
+    "issues": []
+  },
+  "rechecked": [
+    {
+      "way": "173047168",
+      "mode": "board",
+      "former_issue": "STUCK",
+      "former_best_m": 7.87942695617676,
+      "old_trace": "2cad3953d88cf59cf26ef37e2bde1338115ec6c199861e0bee34d7379b893c95",
+      "rechecks": [
+        {
+          "direction": "forward",
+          "travel_m": 17.2545972876105,
+          "max_lateral_m": 0.0062250392511487,
+          "samples": 80,
+          "status": "PASS",
+          "trace": "b577dbc7c70ccfc7836840c03a0d5e6080705722f46fd45ff23e050f4182ef18"
+        },
+        {
+          "direction": "reverse",
+          "travel_m": 17.01162642907,
+          "max_lateral_m": 0.000191277678823099,
+          "samples": 31,
+          "status": "PASS",
+          "trace": "9418401d50570002e43c1d4e1b0a02807b66b57cd3b85867bcfa03b6af8ac646"
+        }
+      ]
+    },
+    {
+      "way": "1568617970",
+      "mode": "car",
+      "former_issue": "OFF_ROUTE",
+      "former_best_m": 36.4844512939453,
+      "old_trace": "eade47740d92723cc61aaf55446f9c4d6962dc427d40b6e670b5217f53a51f66",
+      "rechecks": [
+        {
+          "direction": "forward",
+          "travel_m": 39.3606324272405,
+          "max_lateral_m": 2.95448589324951,
+          "samples": 68,
+          "status": "PASS",
+          "trace": "601ec8958144bb83c83c21295b29c56e28961a896581c8e5b1f0073a609f16cb"
+        },
+        {
+          "direction": "reverse",
+          "travel_m": 37.3752340503124,
+          "max_lateral_m": 2.7862274646759,
+          "samples": 58,
+          "status": "PASS",
+          "trace": "dc7110cc04f881811d59a7924e81a33a1378a420e87e4f9d6462d52521d19e51"
+        }
+      ]
+    },
+    {
+      "way": "913956777",
+      "mode": "walk",
+      "former_issue": "STUCK",
+      "former_best_m": 0.0,
+      "old_trace": "7d9d28f2dd6e41a5d47836c6f6b91f9f4cbb32d4802ff19ae7ebbc1a55faae81",
+      "rechecks": [
+        {
+          "direction": "forward",
+          "travel_m": 185.72398776561,
+          "max_lateral_m": 0.295788824558258,
+          "samples": 438,
+          "status": "PASS",
+          "trace": "12838b38721d80d6d1812b857d78a195a4ef16d2fe2f97e7a393fc12cba3e903"
+        },
+        {
+          "direction": "reverse",
+          "travel_m": 185.823404530995,
+          "max_lateral_m": 0.969503998756409,
+          "samples": 438,
+          "status": "PASS",
+          "trace": "eaf2198b43b682dc7c37cfd65387180339914bd602806d6818a080d539d6cf33"
+        }
+      ]
+    },
+    {
+      "way": "913956777",
+      "mode": "board",
+      "former_issue": "STUCK",
+      "former_best_m": 0.0,
+      "old_trace": "ee73bd11b8deff87800b076f42d6bdc6ce96106a55bbcb281cd5f7a70efda25c",
+      "rechecks": [
+        {
+          "direction": "forward",
+          "travel_m": 185.73778763882,
+          "max_lateral_m": 0.944634556770325,
+          "samples": 382,
+          "status": "PASS",
+          "trace": "23e333533b9f2c43ddaad2457489475cb2d4acdb0db263f11ee6e58217453cd0"
+        },
+        {
+          "direction": "reverse",
+          "travel_m": 186.292816587782,
+          "max_lateral_m": 1.04191195964813,
+          "samples": 405,
+          "status": "PASS",
+          "trace": "aea08c7189e17e418183da68ba814f610f523b68d1f09793616c3efb179f0d7a"
+        }
+      ]
+    },
+    {
+      "way": "913956782",
+      "mode": "walk",
+      "former_issue": "STUCK",
+      "former_best_m": 3.35452818870544,
+      "old_trace": "6ed7cdf896de7a3753da11a6e91b4d63df26c10c02f68704d99371f5b23991ad",
+      "rechecks": [
+        {
+          "direction": "forward",
+          "travel_m": 166.617967829108,
+          "max_lateral_m": 0.127427697181702,
+          "samples": 394,
+          "status": "PASS",
+          "trace": "10ad02774f5dd8e317191788c2180dda55e9f6641946fe0e22d7ff58bed815c2"
+        },
+        {
+          "direction": "reverse",
+          "travel_m": 166.657630692702,
+          "max_lateral_m": 0.133091375231743,
+          "samples": 394,
+          "status": "PASS",
+          "trace": "232bcf64e71872dbb5f261aadfe6d17008be06d8fac254ce48add60c99eb3b67"
+        }
+      ]
+    },
+    {
+      "way": "913956782",
+      "mode": "board",
+      "former_issue": "STUCK",
+      "former_best_m": 3.06762313842773,
+      "old_trace": "64283486ab1d4b57e40e3301abe79151cdf4d11f8cd69bb40d4b65508b46a505",
+      "rechecks": [
+        {
+          "direction": "forward",
+          "travel_m": 166.688557833069,
+          "max_lateral_m": 0.583956718444824,
+          "samples": 244,
+          "status": "PASS",
+          "trace": "aa3654f61fcf07adbf4c94bfc9bfa3f259b8c3219765c32ce6ae53d89c6243b7"
+        },
+        {
+          "direction": "reverse",
+          "travel_m": 166.74626137154,
+          "max_lateral_m": 0.233299642801285,
+          "samples": 253,
+          "status": "PASS",
+          "trace": "6c087be168e0d2ac3901d6a180d218fba00f5ead04019de0951eabc28710a022"
+        }
+      ]
+    },
+    {
+      "way": "1032365469",
+      "mode": "car",
+      "former_issue": "STUCK",
+      "former_best_m": 111.001556396484,
+      "old_trace": "7fdfe017baf15ead5e3504f5d5033abfae57e6c273d5d65f6c8c02658305e3f1",
+      "rechecks": [
+        {
+          "direction": "forward",
+          "travel_m": 109.648716984055,
+          "max_lateral_m": 0.447185516357422,
+          "samples": 159,
+          "status": "PASS",
+          "trace": "f2a3f98372f77fdfb73f029bdadd346dcd46ac17c5f0c8770e113b83f3b796d3"
+        },
+        {
+          "direction": "reverse",
+          "travel_m": 109.727849597315,
+          "max_lateral_m": 0.615001678466797,
+          "samples": 153,
+          "status": "PASS",
+          "trace": "97385c73d845095d91b3ed1599c0c29c400b04f0dc5a071546d8dda5659e6201"
+        }
+      ]
+    },
+    {
+      "way": "1036649397",
+      "mode": "walk",
+      "former_issue": "STUCK",
+      "former_best_m": 106.091041564941,
+      "old_trace": "574afbced196a0128af6db328763554e46fed339a6744be1e835570bf5ad1ca1",
+      "rechecks": [
+        {
+          "direction": "forward",
+          "travel_m": 152.898652345408,
+          "max_lateral_m": 0.0395210087299347,
+          "samples": 361,
+          "status": "PASS",
+          "trace": "fb17f077d994306b38d3ad9efae666b7b378c8f0e302a39b4e19be72bf000555"
+        },
+        {
+          "direction": "reverse",
+          "travel_m": 152.889272970613,
+          "max_lateral_m": 0.038971520960331,
+          "samples": 361,
+          "status": "PASS",
+          "trace": "04bf5f7acbbe7a2a9bbaf111d65e4bd98afba2c0c43766f0ae2af8c00fa5db00"
+        }
+      ]
+    },
+    {
+      "way": "1036649397",
+      "mode": "board",
+      "former_issue": "STUCK",
+      "former_best_m": 106.146018981934,
+      "old_trace": "ce239c131fb1cf1f5ec3dc8927b81dd2029e0cdfbed7158816a462fd2fda343c",
+      "rechecks": [
+        {
+          "direction": "forward",
+          "travel_m": 153.192847603466,
+          "max_lateral_m": 1.20999050140381,
+          "samples": 210,
+          "status": "PASS",
+          "trace": "f027c6309d406a669e4df84e1f7d74aeb962795acce6bf17117d1d4d53e46042"
+        },
+        {
+          "direction": "reverse",
+          "travel_m": 153.263494128711,
+          "max_lateral_m": 0.935687363147736,
+          "samples": 208,
+          "status": "PASS",
+          "trace": "909dc27a6124b861be4861a157ece9a2c43c4ec751dc1529dc5807066a33a0fc"
+        }
+      ]
+    }
+  ],
+  "note": "Development subset. Not a complete rerun. Traffic phase and neighbouring cases vary. No change to previous results."
+}

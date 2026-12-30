@@ -161,9 +161,23 @@ func setup(env):
  for n in world.get_node("Krakowska").find_children("terrain650_*","MeshInstance3D",true,false):
   if (n.global_transform*n.get_aabb()).end.x>X:n.material_override=distant
  preload("res://v660/grade.gd").align(self,world)
+ # DECF uses both entrance panes and the illuminated canopy during construction.
+ for enabled in [false,true]:
+  var pane=ShaderMaterial.new()
+  pane.shader=preload("res://v660/panes.gdshader")
+  pane.set_shader_parameter("warm",enabled)
+  pane.set_shader_parameter("powder",env.detail.fields.powder)
+  panes.append(pane)
+ glass=material("344858",.23,.29)
+ lit=material("c19867",.29,.17)
+ lit.emission_enabled=true
+ lit.emission=Color("f7bd78")
+ lit.emission_energy_multiplier=.77
  preload("res://v660/decf.gd").build(self,world)
  preload("res://v660/church_steps.gd").rebuild(world)
  preload("res://v660/motion_bollards.gd").relocate(world)
+ preload("res://v660/tertil.gd").trim_arcade(self)
+ preload("res://v660/square.gd").court_grade(self)
  var stones=world.get_node("Rynek/Market stones")
  for i in stones.mesh.get_surface_count():
   var code=stones.mesh.surface_get_material(i).resource_name
@@ -171,8 +185,12 @@ func setup(env):
   if code=="paving band60":
    var joint=material("909198",.89)
    stones.set_surface_override_material(i,joint)
+ # Finish the public mesh and its collision surface at the same grade.
+ # Keep the original survey as the datum for roofs, walls and door sills.
+ var surveyed=prepare_landings()
  for z in range(0,H-1,48):
   for x in range(0,W-1,48):terrain(x,z)
+ for sample_index in surveyed:data[sample_index]=surveyed[sample_index]
  tarnovia_entrance()
  # Continuous ground now joins both sides of the former walking corridor.
  for n in world.get_node("WalkBoundary").get_children():
@@ -189,17 +207,6 @@ func setup(env):
    print("TW660 Krakowska handover ",corners.size())
  for e in [[X,Z,W,.4],[X,Z,.4,H],[X,Z+H-2,W,.4],[X+W-2,Z,.4,H]]:
   barrier(Vector3(e[0]+e[2]/2.,0,e[1]+e[3]/2.),Vector3(e[2],55,e[3]))
- for enabled in [false,true]:
-  var pane=ShaderMaterial.new()
-  pane.shader=preload("res://v660/panes.gdshader")
-  pane.set_shader_parameter("warm",enabled)
-  pane.set_shader_parameter("powder",env.detail.fields.powder)
-  panes.append(pane)
- glass=material("344858",.23,.29)
- lit=material("c19867",.29,.17)
- lit.emission_enabled=true
- lit.emission=Color("f7bd78")
- lit.emission_energy_multiplier=.77
  trim=material("d6c9b2",.84)
  plaster=material("ffffff",.83)
  plaster.normal_enabled=true
@@ -211,7 +218,14 @@ func setup(env):
  metal=material("303c43",.49,.47)
  var count=0
  var aliases=JSON.parse_string(FileAccess.get_file_as_string("res://v660/aliases.json"))
- for row in JSON.parse_string(FileAccess.get_file_as_string("res://v660/blocks.json")):
+ var blocks=JSON.parse_string(FileAccess.get_file_as_string("res://v660/blocks.json"))
+ var square={}
+ for row in blocks:
+  if row[0] in ["DDDE","osm-913610792"]:
+   var outline=PackedVector2Array()
+   for point in row[1]:outline.append(Vector2(point[0],point[1]))
+   square[row[0]]=outline
+ for row in blocks:
   if aliases.has(row[0]):continue
   row[1]=preload("res://v660/burek.gd").wall_ring(row[0],row[1])
   if row[0]=="D647":
@@ -219,11 +233,12 @@ func setup(env):
    continue
   if row[0]=="osm-913610792":continue
   if row[0]=="osm-910126414":
-   preload("res://v660/bastion.gd").build(self)
+   preload("res://v660/bastion.gd").build(self,square)
   else:block(row)
   count+=1
  if not "--baseline-geometry" in OS.get_cmdline_user_args():preload("res://v660/infill.gd").build(self)
  preload("res://v660/eastern.gd").build(self)
+ finish_joinery()
  preload("res://v660/watok.gd").build(self)
  preload("res://v660/promenade.gd").build(self)
  preload("res://v660/carport.gd").build(self)
@@ -232,6 +247,11 @@ func setup(env):
  preload("res://v660/extensions.gd").build(self)
  preload("res://v660/shells.gd").attach(self)
  preload("res://v660/courtyards.gd").build(self)
+ preload("res://v660/planty_ticket.gd").new().build(self)
+ preload("res://v660/tertil.gd").new().build(self)
+ preload("res://v660/rynek5_bay.gd").build(self,world)
+ preload("res://v660/rynek5_ground.gd").build(self,world)
+ preload("res://v660/rynek2_wing.gd").build(self,world)
  preload("res://v660/szeroka.gd").new().build(self)
  preload("res://v660/walowa.gd").new().build(self)
  preload("res://v660/walowa_east.gd").new().build(self)
@@ -250,6 +270,7 @@ func setup(env):
  load("res://v660/setbacks.gd").new().attach(self,"D656",.645)
  load("res://v660/marzenie.gd").new().streets(self)
  load("res://v660/glowackiego.gd").new().streets(self)
+ load("res://v660/savings.gd").new().streets(self)
  load("res://v660/shop_letters.gd").new().streets(self)
  load("res://v660/narutowicza.gd").new().streets(self)
  load("res://v660/kazimierza.gd").new().streets(self)
@@ -295,12 +316,44 @@ func grade_delta(x,z):
 
 func height(x,z):
  return data[3*(clampi(roundi(x)-X,0,W-1)+W*clampi(roundi(z)-Z,0,H-1))]
+func prepare_landings():
+ var saved={}
+ var revised={}
+ var groups=JSON.parse_string(FileAccess.get_file_as_string("res://v660/threshold_grades.json"))
+ for slot in groups:
+  for row in groups[slot]:
+   var idx=3*((int(row[1])-Z)*W+int(row[0])-X)
+   if idx<0 or idx+2>=data.size() or saved.has(idx) or absf(data[idx]-row[2])>.0001 or absf(row[3]-row[2])>.341 or data[idx+1]>=-6. or data[idx+2]<0.:
+    push_error("Changed survey near "+slot)
+    return {}
+   saved[idx]=data[idx]
+   revised[idx]=row[3]
+ # DD3D lies at the edge of the hotel cut, on an existing 80% slope.
+ # Check against the post-cut surface before fitting its wider approach.
+ var bank=JSON.parse_string(FileAccess.get_file_as_string("res://v660/tarnovia_bank.json"))
+ for vertex in bank:
+  var at=3*((int(vertex[1])-Z)*W+int(vertex[0])-X)
+  var distance=Vector2(vertex[0],vertex[1]).distance_to(Vector2(-753.09,302.768))
+  if distance>4.26 or at<0 or at+2>=data.size() or saved.has(at) or absf(data[at]-vertex[2])>.0001 or absf(vertex[3]-vertex[2])>.501 or data[at+1]>=-6. or data[at+2]<0.:
+   push_error("Changed survey on Tarnovia bank")
+   return {}
+  saved[at]=data[at]
+  revised[at]=vertex[3]
+ for idx in revised:data[idx]=revised[idx]
+ if measuring:print("TW660 bank landing ",JSON.stringify([bank.size()]))
+ if measuring:print("TW660 graded landings ",JSON.stringify([groups.size(),saved.size()-bank.size()]))
+ return saved
+
 func terrain(x0,z0):
  var w=mini(W-x0,49)
  var h=mini(H-z0,49)
  # Simplify distant cells, retaining every edge vertex to join detailed sectors.
- var sparse=true
+ # The western bank beside 1161 falls by .46 m per metre. Six-metre
+ # sparsification cuts across its toe and buries the two lower sills.
+ # Use the same one-metre cells as promenade.floor_sample for this tile.
+ var sparse=not (x0==768 and z0==768)
  for dy in range(0,h,4):
+  if not sparse:break
   for dx in range(0,w,4):
    var offset=3*((z0+dy)*W+x0+dx)
    if data[offset+1]>-6. or data[offset+2]<0.:
@@ -421,6 +474,75 @@ func flush():
 
 const M18=preload("res://v660/moscickiego.gd")
 var entrance_points={}
+var storefronts={}
+var survey_cells=[]
+var survey_bays=[]
+var survey_doors=[]
+var measuring=OS.get_cmdline_user_args().has("--inspect")
+var pending_bays=[]
+var adjacent_faces={}
+var enclosed_count=0
+
+# A single roof can face several stepped rear walls. Match only a
+# complete framed opening against one unambiguous facing wall.
+const CELL_WIDTH=12.
+func register_face(key,i,a,b,low,high,front,source):
+ var face=[key,i,a,b,low,high,front,(b-a).normalized(),a.distance_to(b)]
+ for x in range(floori((minf(a.x,b.x)-.25)/CELL_WIDTH),floori((maxf(a.x,b.x)+.25)/CELL_WIDTH)+1):
+  for z in range(floori((minf(a.y,b.y)-.25)/CELL_WIDTH),floori((maxf(a.y,b.y)+.25)/CELL_WIDTH)+1):
+   var slot=Vector2i(x,z)
+   if not adjacent_faces.has(slot):adjacent_faces[slot]=[]
+   adjacent_faces[slot].append(face)
+ if measuring:survey_cells.append([key,i,a.x,a.y,b.x,b.y,low,high,front.x,front.z,source])
+ return face
+
+func enclosed_by(face,p,w,h):
+ var point=Vector2(p.x,p.z)
+ if absf((point-face[2]).dot(Vector2(face[6].x,face[6].z)))>.003:return null
+ var slot=Vector2i(floori(p.x/CELL_WIDTH),floori(p.z/CELL_WIDTH))
+ var jamb=face[7]*(w*.5+.15)
+ var match_face=null
+ for other in adjacent_faces.get(slot,[]):
+  if face[0]==other[0] or face[6].dot(other[6])>-.9999:continue
+  if p.y-h*.5-.11<other[4] or p.y+h*.5+.24>other[5]:continue
+  var delta=point-other[2]
+  var axis=other[7]
+  var station=delta.dot(axis)
+  var margin=absf(jamb.dot(axis))
+  if station<margin or station+margin>other[8]:continue
+  # Maximum absolute separation across a straight opening occurs at a jamb.
+  if absf(axis.cross(delta))+absf(axis.cross(jamb))>.025:continue
+  if match_face!=null:return null
+  match_face=other
+ return match_face
+
+func finish_joinery():
+ for bay in pending_bays:
+  var face=bay[0]
+  var other=enclosed_by(face,bay[1],bay[2],bay[3])
+  if other!=null:
+   enclosed_count+=1
+   if measuring:print("TW660 enclosed ",JSON.stringify([face[0],face[1],bay[4],bay[5],other[0],other[1]]))
+   continue
+  if bay[6]:
+   var pos=bay[1]
+   var front=face[6]
+   if measuring:survey_doors.append([face[0],pos,front,bay[8],bay[3],bay[2],face[1],bay[5]])
+   var slot="%s/%d/%d"%[face[0],face[1],bay[5]]
+   var panel=preload("res://v660/closed_doors.gd").PANELS.get(slot)
+   if panel and Vector3(panel[1],panel[3],panel[2]).distance_to(pos)<.001 and absf(panel[4]-bay[2])<.001 and absf(panel[5]-bay[3])<.001 and Vector3(panel[6],0.,panel[7]).distance_to(front)<.001:
+    enclosed_count+=1
+    if measuring:print("TW660 enclosed ",JSON.stringify([face[0],face[1],bay[4],bay[5],panel[0],-1]))
+    continue
+  draw_bay.callv(bay)
+ if measuring:print("TW660 joinery ",JSON.stringify([pending_bays.size(),enclosed_count]))
+ pending_bays.clear()
+ adjacent_faces.clear()
+
+const COMMON_WALLS={
+ "CEBA":[1,2],"E931":[0,4],"10F0":[0,1,2,6],"E4CB":[0,4,5],
+ "E4CA":[0,94],"10F1":[3,4],"10F2":[11]
+}
 func block(row):
  var kiosks=preload("res://v660/kiosks.gd")
  kiosks.configure(row)
@@ -479,6 +601,7 @@ func block(row):
   var b0=Vector3(v.x,low,v.y)
   var c0=Vector3(v.x,high,v.y)
   var d0=Vector3(u.x,high,u.y)
+  var face=register_face(row[0],i,u,v,low,high,front,row[6])
   if row[0]=="E0B4" and i in [4,5,11,12]:
    preload("res://v660/basztowa.gd").edge(self,Vector3(u.x,0.,u.y),Vector3(v.x,0.,v.y),low,high,front,yaw,i,wall_color)
    continue
@@ -488,7 +611,27 @@ func block(row):
    faces.append_array(PackedVector3Array([a0,b0,c0,a0,c0,d0]))
    continue
   faces.append_array(PackedVector3Array([a0,b0,c0,a0,c0,d0]))
+  if row[0]=="D678" and i in [5,6,7,8,9,10]:continue
   box(mid+Vector3.UP*(low+high)*.5+front*.016,Vector3(l,high-low,.11),plaster,yaw,wall_color)
+  if row[0]=="DBC1":
+   preload("res://v660/office7.gd").panel(self,i,mid,axis,front,l,yaw,base,high)
+   continue
+  # Exactly reversed cadastral edge pairs. Retain the structural wall
+  # and collision mesh on both lots. Keep the exposed upper storey.
+  var joined=i in COMMON_WALLS.get(row[0],[])
+  # 31 to 37 cm joint. Not a shared boundary. There is no space
+  # for glazing, a landing or a door between the two solid returns.
+  if (row[0]=="E931" and i==3) or (row[0]=="E4CB" and i==2):continue
+  if joined:
+   if OS.get_cmdline_user_args().has("--inspect"):
+    print("TW660 joined base ",JSON.stringify([row[0],i,[u.x,u.y],[v.x,v.y],low,high]))
+   if levels==1 or (row[0]=="10F1" and i==4 and levels<=2) or (row[0]=="10F2" and i==11):continue
+  if row[0] in ["twB24","twB24a"]:continue
+  # Matching reverse survey segments. A modelled entrance here opened
+  # straight into the adjoining volume, invisible from the pavement.
+  if row[0]=="E86C" and i in [0,1,2,3,4,5]:continue
+  if row[0]=="E86D" and i in [0,1,13,14,15,16,17,18,19]:continue
+  if row[0]=="E86A" and i in [1,2,3,4,8]:continue
   if row.size()==10 and row[9]=="yard660":
    var service=preload("res://v660/yards.gd")
    if i not in service.FACES[row[0]]:continue
@@ -561,16 +704,19 @@ func block(row):
    if i in range(1,16):continue
    levels=3
   if i in M18.PARTY.get(row[0],[]):continue
+  var stepped_base=row[0]=="DC33" and i in [2,3,4]
+  if stepped_base:preload("res://v660/zakatna.gd").finish(self,face,mid,front,yaw,high,wall_color)
   if l<2.1:continue
   var main_street=i in M18.STREET.get(row[0],[])
   var primary=M18.ENTRIES.get(row[0],-1)==i
   if main_street:
    for ledge in [[.39,.136,.283],[.534,.043,.245]]:
     box(mid+Vector3.UP*(high-ledge[0])+front*.17,Vector3(l,ledge[1],ledge[2]),trim,yaw)
-  box(mid+Vector3.UP*(high-.17)+front*.105,Vector3(l+.08,.26,.23),trim,yaw)
-  if row[0]=="DF7E" and i==1:
-   M18.foundation(self,mid,axis,front,l,y,yaw)
-  else:box(mid+Vector3.UP*(y+.17)+front*.095,Vector3(l,.61,.16),plaster,yaw,wall_color.darkened(.41))
+  if not stepped_base:
+   box(mid+Vector3.UP*(high-.17)+front*.105,Vector3(l+.08,.26,.23),trim,yaw)
+   if row[0]=="DF7E" and i==1:
+    M18.foundation(self,mid,axis,front,l,y,yaw)
+   else:box(mid+Vector3.UP*(y+.17)+front*.095,Vector3(l,.61,.16),plaster,yaw,wall_color.darkened(.41))
   var close_street=mid.x>250. or mid.z>23. or mid.z< -168.
   if close_street and l>4.2 and high-y>3.97:
    var edge_pos=mid-axis*(l*.5-.24)
@@ -627,6 +773,7 @@ func block(row):
    door=1
   if row[0]=="osm-999704095" and i==1:door=0
   for floor_num in levels:
+   if joined and floor_num==0:continue
    var edge=y+pitch*floor_num
    if floor_num==1:box(mid+Vector3.UP*edge+front*.16,Vector3(l,.17,.26),trim,yaw)
    for j in bays:
@@ -648,36 +795,11 @@ func block(row):
      h=minf(h,limit-sill)
      if h<(.86 if not entry else 1.852):continue
      pos.y=sill+h*.5
-    box(pos+front*.104,Vector3(w+.24,h+.22,.15),trim,yaw)
-    box(pos+front*.19,Vector3(w+.025,h+.035,.05),metal,yaw)
-    box(pos+front*.222,Vector3(w-.11,h-.13,.023),panes[1 if rng.randf()<.32 else 0],yaw)
-    box(pos+front*.246,Vector3(.058,h,.046),metal,yaw)
-    box(pos+front*.244+Vector3.UP*h*.19,Vector3(w,.055,.047),metal,yaw)
-    var gateway=row[0].begins_with("twLE") or row[0].begins_with("twSZ") and int(row[0].substr(4))>=56
-    if entry:
-     if not entrance_points.has(row[0]):entrance_points[row[0]]=[]
-     entrance_points[row[0]].append([pos,front,axis,h])
-    if gateway and floor_num==0:
-     load("res://v660/edgeview.gd").detail(self,row[0],pos,front,axis,w,h,yaw,entry,floor_num,j)
-    elif primary and entry:M18.portal(self,row[0],pos,front,axis,w,h,yaw)
-    elif main_street and floor_num==1:
-     box(pos+Vector3.UP*(h*.5+.173)+front*.16,Vector3(w+.46,.116,.281),trim,yaw)
-     for side in [-1,1]:
-      box(pos+axis*side*(w*.5-.027)+Vector3.UP*(h*.5+.063)+front*.18,Vector3(.095,.167,.148),trim,yaw)
-    elif entry:decorated_door(pos,front,axis,w,h,yaw,wall_color)
-    if row[0] in styles and not entry:
-     box(pos+Vector3.UP*(h*.5+.196)+front*.17,Vector3(w+.43,.127,.275),trim,yaw)
-     if floor_num==1 and j==bays/2 and row[0] in ["DB79","DB78","D828"] and l>6.:balcony(pos-Vector3.UP*h*.58,axis,front,yaw,w+.46)
-    if row[6]=="PLAN" and not entry:
-     if row[10]=="modern" and j%2==0 and floor_num>=1:
-      balcony(pos-Vector3.UP*h*.58,axis,front,yaw,w+.23)
-     if row[10]=="stone" and floor_num==1:
-      for side in [-1,1]:
-       box(pos+axis*side*.389+Vector3.UP*(h*.5+.352)+front*.212,Vector3(.874,.114,.241),trim,yaw,Color.WHITE,0.,-.342*side)
-     if row[10]=="house":
-      for side in [-1,1]:
-       box(pos+axis*side*(w*.5+.24)+front*.15,Vector3(.294,h+.06,.125),plaster,yaw,wall_color.darkened(.47))
-    if not entry:box(pos+front*.235-Vector3.UP*(h*.5+.105),Vector3(w+.29,.119,.32),trim,yaw)
+    if measuring:survey_bays.append([row[0],i,floor_num,j,entry,pos.x,pos.z,pos.y,w,h])
+    # Keep the original PRNG sequence even if the facing building
+    # later turns out to conceal this entire opening.
+    var glass=panes[1 if rng.randf()<.32 else 0]
+    pending_bays.append([face,pos,w,h,floor_num,j,entry,row,axis,yaw,primary,main_street,wall_color,row[0] in styles,bays,l,glass])
  if faces.size():
   var cs=CollisionShape3D.new()
   cs.shape=ConcavePolygonShape3D.new()
@@ -696,6 +818,49 @@ func block(row):
   roof.mesh=st.commit()
   roof.material_override=tile
   body.add_child(roof)
+
+func draw_bay(face,pos,w,h,floor_num,j,entry,row,axis,yaw,primary,main_street,wall_color,styled,bays,l,glass):
+ var front=face[6]
+ # Face 3 is the narrow southern front at Żydowska 4. Keep its
+ # surveyed entrance for the physical probe, but draw the joinery
+ # just once in zydowska.gd, matching the opposite elevation.
+ if face[0]=="D76E" and face[1]==3:
+  if entry:
+   if not entrance_points.has(row[0]):entrance_points[row[0]]=[]
+   entrance_points[row[0]].append([pos,front,axis,h])
+  return
+ box(pos+front*.104,Vector3(w+.24,h+.22,.15),trim,yaw)
+ box(pos+front*.19,Vector3(w+.025,h+.035,.05),metal,yaw)
+ box(pos+front*.222,Vector3(w-.11,h-.13,.023),glass,yaw)
+ box(pos+front*.246,Vector3(.058,h,.046),metal,yaw)
+ box(pos+front*.244+Vector3.UP*h*.19,Vector3(w,.055,.047),metal,yaw)
+ var gateway=row[0].begins_with("twLE") or row[0].begins_with("twSZ") and int(row[0].substr(4))>=56
+ if entry:
+  if not entrance_points.has(row[0]):entrance_points[row[0]]=[]
+  entrance_points[row[0]].append([pos,front,axis,h])
+ if gateway and floor_num==0:
+  load("res://v660/edgeview.gd").detail(self,row[0],pos,front,axis,w,h,yaw,entry,floor_num,j)
+ elif row[6]=="PLAN" and row[10]=="yard":
+  preload("res://v660/yards.gd").joinery(self,row[0],pos,axis,front,w,h,yaw,entry,floor_num,j)
+ elif primary and entry:M18.portal(self,row[0],pos,front,axis,w,h,yaw)
+ elif main_street and floor_num==1:
+  box(pos+Vector3.UP*(h*.5+.173)+front*.16,Vector3(w+.46,.116,.281),trim,yaw)
+  for side in [-1,1]:
+   box(pos+axis*side*(w*.5-.027)+Vector3.UP*(h*.5+.063)+front*.18,Vector3(.095,.167,.148),trim,yaw)
+ elif entry:decorated_door(pos,front,axis,w,h,yaw,wall_color)
+ if styled and not entry:
+  box(pos+Vector3.UP*(h*.5+.196)+front*.17,Vector3(w+.43,.127,.275),trim,yaw)
+  if floor_num==1 and j==bays/2 and row[0] in ["DB79","DB78","D828"] and l>6.:balcony(pos-Vector3.UP*h*.58,axis,front,yaw,w+.46)
+ if row[6]=="PLAN" and not entry:
+  if row[10]=="modern" and j%2==0 and floor_num>=1:
+   balcony(pos-Vector3.UP*h*.58,axis,front,yaw,w+.23)
+  if row[10]=="stone" and floor_num==1:
+   for side in [-1,1]:
+    box(pos+axis*side*.389+Vector3.UP*(h*.5+.352)+front*.212,Vector3(.874,.114,.241),trim,yaw,Color.WHITE,0.,-.342*side)
+  if row[10]=="house":
+   for side in [-1,1]:
+    box(pos+axis*side*(w*.5+.24)+front*.15,Vector3(.294,h+.06,.125),plaster,yaw,wall_color.darkened(.47))
+ if not entry:box(pos+front*.235-Vector3.UP*(h*.5+.105),Vector3(w+.29,.119,.32),trim,yaw)
 
 func wall_lamp(m,axis,front,yaw):
  var p=m+front*.73

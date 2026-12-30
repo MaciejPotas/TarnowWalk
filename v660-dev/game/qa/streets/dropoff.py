@@ -1,13 +1,19 @@
 """Mark a verified service drop-off at a school wall or entry onto a footbridge."""
 import hashlib,math,xml.etree.ElementTree as ET
 from functools import lru_cache
+from pathlib import Path
 from evidence import src
 
 @lru_cache(maxsize=1)
 def school():
     source=src.parent/'ref'/'TarnowWalk'/'geodata'/'east.osm'
+    extract=not source.is_file()
+    if extract:source=Path(__file__).with_name('school_node.osm')
     if not source.is_file():return {}
     raw=source.read_bytes()
+    if extract:
+        raw=raw.replace(b'\r\n',b'\n')
+        if hashlib.sha256(raw).hexdigest()!='93fad26ee4cdf78dc02447031d5cba7ace6e876a628572e982ce3c23834521a2':return {}
     root=ET.fromstring(raw)
     node='9512080355'
     users={way.get('id'):way for way in root.iter('way') if any(nd.get('ref')==node for nd in way.iter('nd'))}
@@ -19,7 +25,7 @@ def school():
     point=root.find(f"node[@id='{node}']")
     if point is None or point.get('lat')!='50.0102382' or point.get('lon')!='20.9851633':return {}
     return {'way':road.get('id'),'wall_way':wall.get('id'),'node':node,'owner':'Lot_0F7E',
-            'map_position':[16.297,173.184],'source_sha256':hashlib.sha256(raw).hexdigest()}
+            'map_position':[16.297,173.184],'source_sha256':root.get('source_sha256') if extract else hashlib.sha256(raw).hexdigest()}
 
 def stop_for(key,line,mode,reverse):
     if mode!='car':return {}
