@@ -1,6 +1,6 @@
 {
-  "published": "50ad18262edf06f70632982cd5ef9dab73654324",
-  "last_build": "W660C112",
+  "published": "5c2b47147314b384cf7858d681eb3d90cace73e0",
+  "last_build": "W660C113",
   "active": "DAC4",
   "blocked": {
     "D7D1": "Wstrzymano na życzenie użytkownika. Do oceny używać stanu W660C111. Wersja eksperymentalna zachodu nie weszła do gry."
@@ -1947,6 +1947,364 @@
       "blockers": [
         "Potrzebne zdjęcie całej elewacji."
       ]
+    },
+    {
+      "ids": [
+        "DABB"
+      ],
+      "action": "baseline",
+      "note": "W660C112. Te same kamery w obu eksportach.",
+      "revision": "W660C113",
+      "evidence": "Atlas W660C112, prawa strona"
+    },
+    {
+      "ids": [
+        "DABB"
+      ],
+      "action": "change",
+      "note": "Zarejestrowano położenie drzwi pod wykuszem i bramy od Wałowej.",
+      "revision": "W660C113",
+      "author": "A",
+      "strategy": "Od osobnych detali do kontrolowanych otworów, ich powiązania z wysokością terenu i ścianą."
+    },
+    {
+      "ids": [
+        "DABB"
+      ],
+      "action": "test",
+      "note": "Próba z paczki Windows i 17 wejść od strony Wałowej.",
+      "revision": "W660C113",
+      "ok": true,
+      "evidence": "check113.json"
+    },
+    {
+      "ids": [
+        "DABB"
+      ],
+      "action": "render",
+      "note": "Zgodne kamery przed i po zmianach.",
+      "revision": "W660C113",
+      "matched": true,
+      "views": [
+        "detail",
+        "front",
+        "left",
+        "pedestrian",
+        "right",
+        "street"
+      ],
+      "evidence": "TarnowWalk-W660C113-Atlas.html"
+    },
+    {
+      "ids": [
+        "DABB"
+      ],
+      "action": "review",
+      "note": "30. Oba dojścia od Wałowej potwierdzone. W historic-DABB-arches nadal widać dwie takie same piramidy pudeł, a w DABB-front płytko zaznaczone skrajne bonie.",
+      "revision": "W660C113",
+      "reviewer": "B",
+      "decision": "FAIL",
+      "blockers": [
+        "Zróżnicować dwie sąsiednie wystawy oraz pogłębić skrajne bonie i ornamenty nad parami okien."
+      ],
+      "scores": {
+        "shape": 17,
+        "facade": 16,
+        "openings": 13,
+        "roof": 8,
+        "ground": 8,
+        "materials": 8,
+        "details": 4,
+        "surroundings": 4,
+        "technical": 4
+      },
+      "evidence": "review113.json"
+    },
+    {
+      "ids": [
+        "DAC3"
+      ],
+      "action": "baseline",
+      "note": "W660C112. Te same kamery w obu eksportach.",
+      "revision": "W660C113",
+      "evidence": "Atlas W660C112, prawa strona"
+    },
+    {
+      "ids": [
+        "DAC3"
+      ],
+      "action": "change",
+      "note": "Płyciny, wsporniki i gzyms przy balkonie na narożniku.",
+      "revision": "W660C113",
+      "author": "A",
+      "strategy": "Od osobnych detali do kontrolowanych otworów, ich powiązania z wysokością terenu i ścianą."
+    },
+    {
+      "ids": [
+        "DAC3"
+      ],
+      "action": "test",
+      "note": "Próba z paczki Windows i 17 wejść od strony Wałowej.",
+      "revision": "W660C113",
+      "ok": true,
+      "evidence": "check113.json"
+    },
+    {
+      "ids": [
+        "DAC3"
+      ],
+      "action": "render",
+      "note": "Zgodne kamery przed i po zmianach.",
+      "revision": "W660C113",
+      "matched": true,
+      "views": [
+        "detail",
+        "front",
+        "left",
+        "pedestrian",
+        "right",
+        "street"
+      ],
+      "evidence": "TarnowWalk-W660C113-Atlas.html"
+    },
+    {
+      "ids": [
+        "DAC3"
+      ],
+      "action": "review",
+      "note": "31. Na ujęciu DAC3-right są już profilowane wsporniki balkonu. W historic-DAC3-roof widać płyciny z rombami. Na ścięciu nad drzwiami balkonowymi nadal znajduje się łuk bez trójkątnego naczółka. Oba progi dostępne.",
+      "revision": "W660C113",
+      "reviewer": "B",
+      "decision": "FAIL",
+      "blockers": [
+        "Odtworzyć trójkątny naczółek i profilowane opaski przy balkonie, dodać latarnię na wsporniku od Wałowej. Sprawdzić cały narożnik w widoku na wprost."
+      ],
+      "scores": {
+        "shape": 17,
+        "facade": 16,
+        "openings": 12,
+        "roof": 6,
+        "ground": 8,
+        "materials": 7,
+        "details": 4,
+        "surroundings": 4,
+        "technical": 4
+      },
+      "evidence": "review113.json"
+    },
+    {
+      "ids": [
+        "DABA"
+      ],
+      "action": "baseline",
+      "note": "W660C112. Te same kamery w obu eksportach.",
+      "revision": "W660C113",
+      "evidence": "Atlas W660C112, prawa strona"
+    },
+    {
+      "ids": [
+        "DABA"
+      ],
+      "action": "change",
+      "note": "Ostrołukowy fryz, cokół, lampa przy narożniku i ciemna brama.",
+      "revision": "W660C113",
+      "author": "A",
+      "strategy": "Od osobnych detali do kontrolowanych otworów, ich powiązania z wysokością terenu i ścianą."
+    },
+    {
+      "ids": [
+        "DABA"
+      ],
+      "action": "test",
+      "note": "Próba z paczki Windows i 17 wejść od strony Wałowej.",
+      "revision": "W660C113",
+      "ok": true,
+      "evidence": "check113.json"
+    },
+    {
+      "ids": [
+        "DABA"
+      ],
+      "action": "render",
+      "note": "Zgodne kamery przed i po zmianach.",
+      "revision": "W660C113",
+      "matched": true,
+      "views": [
+        "detail",
+        "front",
+        "left",
+        "pedestrian",
+        "right",
+        "street"
+      ],
+      "evidence": "TarnowWalk-W660C113-Atlas.html"
+    },
+    {
+      "ids": [
+        "DABA"
+      ],
+      "action": "review",
+      "note": "32. Oba dojścia potwierdzone. W DABA-front są już ciemna brama, fryz arkadkowy i latarnia. DABA-right oraz DABA-pedestrian pokazują uproszczone pasy narożnika i gładki cokół.",
+      "revision": "W660C113",
+      "reviewer": "B",
+      "decision": "FAIL",
+      "blockers": [
+        "Wzmocnić naprzemienne pasy boni na narożniku, odtworzyć profilowane płyciny pod oknami pierwszego piętra i fakturę cokołu."
+      ],
+      "scores": {
+        "shape": 17,
+        "facade": 17,
+        "openings": 13,
+        "roof": 8,
+        "ground": 8,
+        "materials": 7,
+        "details": 4,
+        "surroundings": 4,
+        "technical": 4
+      },
+      "evidence": "review113.json"
+    },
+    {
+      "ids": [
+        "DAC4"
+      ],
+      "action": "baseline",
+      "note": "W660C112. Te same kamery w obu eksportach.",
+      "revision": "W660C113",
+      "evidence": "Atlas W660C112, prawa strona"
+    },
+    {
+      "ids": [
+        "DAC4"
+      ],
+      "action": "change",
+      "note": "Obramowane płyciny nad witrynami.",
+      "revision": "W660C113",
+      "author": "A",
+      "strategy": "Od osobnych detali do kontrolowanych otworów, ich powiązania z wysokością terenu i ścianą."
+    },
+    {
+      "ids": [
+        "DAC4"
+      ],
+      "action": "test",
+      "note": "Próba z paczki Windows i 17 wejść od strony Wałowej.",
+      "revision": "W660C113",
+      "ok": true,
+      "evidence": "check113.json"
+    },
+    {
+      "ids": [
+        "DAC4"
+      ],
+      "action": "render",
+      "note": "Zgodne kamery przed i po zmianach.",
+      "revision": "W660C113",
+      "matched": true,
+      "views": [
+        "detail",
+        "front",
+        "left",
+        "pedestrian",
+        "right",
+        "street"
+      ],
+      "evidence": "TarnowWalk-W660C113-Atlas.html"
+    },
+    {
+      "ids": [
+        "DAC4"
+      ],
+      "action": "review",
+      "note": "33. W historic-DAC4-door pojawiły się cztery płyciny. Oba dojścia dostępne. W historic-DAC4-roof pozostaje gładki podwójny szczyt bez potwierdzonej geometrii nadbudowy.",
+      "revision": "W660C113",
+      "reviewer": "B",
+      "decision": "FAIL",
+      "blockers": [
+        "Pozyskać dokładniejsze zdjęcie nadbudowy i odtworzyć jej bryłę oraz otwory. Przesunąć prostopadły szyld, który w DAC4-detail przesłania literę K."
+      ],
+      "scores": {
+        "shape": 16,
+        "facade": 16,
+        "openings": 11,
+        "roof": 4,
+        "ground": 8,
+        "materials": 7,
+        "details": 4,
+        "surroundings": 4,
+        "technical": 4
+      },
+      "evidence": "review113.json"
+    },
+    {
+      "ids": [
+        "D7A6"
+      ],
+      "action": "baseline",
+      "note": "W660C112. Te same kamery w obu eksportach.",
+      "revision": "W660C113",
+      "evidence": "Atlas W660C112, prawa strona"
+    },
+    {
+      "ids": [
+        "D7A6"
+      ],
+      "action": "change",
+      "note": "Wystawa po lewej i węższe drzwi z dwoma stopniami po prawej w pierwszej osi.",
+      "revision": "W660C113",
+      "author": "A",
+      "strategy": "Od osobnych detali do kontrolowanych otworów, ich powiązania z wysokością terenu i ścianą."
+    },
+    {
+      "ids": [
+        "D7A6"
+      ],
+      "action": "test",
+      "note": "Próba z paczki Windows i 17 wejść od strony Wałowej.",
+      "revision": "W660C113",
+      "ok": true,
+      "evidence": "check113.json"
+    },
+    {
+      "ids": [
+        "D7A6"
+      ],
+      "action": "render",
+      "note": "Zgodne kamery przed i po zmianach.",
+      "revision": "W660C113",
+      "matched": true,
+      "views": [
+        "detail",
+        "front",
+        "left",
+        "pedestrian",
+        "right",
+        "street"
+      ],
+      "evidence": "TarnowWalk-W660C113-Atlas.html"
+    },
+    {
+      "ids": [
+        "D7A6"
+      ],
+      "action": "review",
+      "note": "39. W historic-D7A6-door w pierwszej osi widać węższą wystawę po lewej i osobne drzwi ze stopniami po prawej. Wszystkie trzy dojścia potwierdzone. Układ bramy, balkonów, kartusza i parteru odpowiada fotografii. Balustrady i ornamenty pozostają uproszczone.",
+      "revision": "W660C113",
+      "reviewer": "B",
+      "decision": "PASS",
+      "blockers": [],
+      "scores": {
+        "shape": 18,
+        "facade": 17,
+        "openings": 14,
+        "roof": 9,
+        "ground": 9,
+        "materials": 8,
+        "details": 4,
+        "surroundings": 4,
+        "technical": 4
+      },
+      "evidence": "review113.json"
     }
   ]
 }

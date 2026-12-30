@@ -1,0 +1,90 @@
+{
+  "DABB": {
+    "points": [
+      17,
+      16,
+      13,
+      8,
+      8,
+      8,
+      4,
+      4,
+      4
+    ],
+    "decision": "FAIL",
+    "note": "30. Oba dojścia od Wałowej potwierdzone. W historic-DABB-arches nadal widać dwie takie same piramidy pudeł, a w DABB-front płytko zaznaczone skrajne bonie.",
+    "blockers": [
+      "Zróżnicować dwie sąsiednie wystawy oraz pogłębić skrajne bonie i ornamenty nad parami okien."
+    ]
+  },
+  "DAC3": {
+    "points": [
+      17,
+      16,
+      12,
+      6,
+      8,
+      7,
+      4,
+      4,
+      4
+    ],
+    "decision": "FAIL",
+    "note": "31. Na ujęciu DAC3-right są już profilowane wsporniki balkonu. W historic-DAC3-roof widać płyciny z rombami. Na ścięciu nad drzwiami balkonowymi nadal znajduje się łuk bez trójkątnego naczółka. Oba progi dostępne.",
+    "blockers": [
+      "Odtworzyć trójkątny naczółek i profilowane opaski przy balkonie, dodać latarnię na wsporniku od Wałowej. Sprawdzić cały narożnik w widoku na wprost."
+    ]
+  },
+  "DABA": {
+    "points": [
+      17,
+      17,
+      13,
+      8,
+      8,
+      7,
+      4,
+      4,
+      4
+    ],
+    "decision": "FAIL",
+    "note": "32. Oba dojścia potwierdzone. W DABA-front są już ciemna brama, fryz arkadkowy i latarnia. DABA-right oraz DABA-pedestrian pokazują uproszczone pasy narożnika i gładki cokół.",
+    "blockers": [
+      "Wzmocnić naprzemienne pasy boni na narożniku, odtworzyć profilowane płyciny pod oknami pierwszego piętra i fakturę cokołu."
+    ]
+  },
+  "DAC4": {
+    "points": [
+      16,
+      16,
+      11,
+      4,
+      8,
+      7,
+      4,
+      4,
+      4
+    ],
+    "decision": "FAIL",
+    "note": "33. W historic-DAC4-door pojawiły się cztery płyciny. Oba dojścia dostępne. W historic-DAC4-roof pozostaje gładki podwójny szczyt bez potwierdzonej geometrii nadbudowy.",
+    "blockers": [
+      "Pozyskać dokładniejsze zdjęcie nadbudowy i odtworzyć jej bryłę oraz otwory. Przesunąć prostopadły szyld, który w DAC4-detail przesłania literę K."
+    ]
+  },
+  "D7A6": {
+    "points": [
+      18,
+      17,
+      14,
+      9,
+      9,
+      8,
+      4,
+      4,
+      4
+    ],
+    "decision": "PASS",
+    "note": "39. W historic-D7A6-door w pierwszej osi widać węższą wystawę po lewej i osobne drzwi ze stopniami po prawej. Wszystkie trzy dojścia potwierdzone. Układ bramy, balkonów, kartusza i parteru odpowiada fotografii. Balustrady i ornamenty pozostają uproszczone.",
+    "blockers": []
+  }
+}

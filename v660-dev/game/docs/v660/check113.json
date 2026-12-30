@@ -1,0 +1,340 @@
+{
+  "frames": 190,
+  "baseline": 190,
+  "matched": 190,
+  "mismatches": {},
+  "missing": [],
+  "public_views": {
+    "DAC3": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "DAC4": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "DC5F": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "DB72": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "D7A6": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "DB73": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "D7D1": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "D64A": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "D64B": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "DBAB": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "D648": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "DABB": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "DABA": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "E7C8": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "E424": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "E2B5": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "E3B3": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "E3B4": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "D719": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "DDC3": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ]
+  },
+  "isolation_samples": 2957,
+  "seconds": 102.82,
+  "bima_perimeter": 84,
+  "market": {
+    "customers": 12,
+    "animated": 12,
+    "stacks": 9,
+    "baskets": 10,
+    "awnings": 12,
+    "produce": 5281
+  },
+  "walowa": {
+    "facades": 6,
+    "windows": 69,
+    "entries": 11
+  },
+  "median_draw_calls": 4140.0,
+  "median_triangles": 10490048.0,
+  "walk": {
+    "even": {
+      "DABB": [
+        0,
+        1
+      ],
+      "DABA": [
+        0,
+        1
+      ]
+    },
+    "samples": 990,
+    "max_step_m": 0.015941858291626,
+    "obstructions": 0,
+    "doors": {
+      "DAC3": [
+        true,
+        true
+      ],
+      "DAC4": [
+        true,
+        true
+      ],
+      "DC5F": [
+        true
+      ],
+      "DB72": [
+        true,
+        true
+      ]
+    }
+  },
+  "fronts39": {
+    "fronts": 2,
+    "doors": 6
+  },
+  "revision": "W660C113",
+  "commit": "5c2b47147314b384cf7858d681eb3d90cace73e0",
+  "archive": "64bbb087334fbb6b77628064331ba6ed86aead2abfaa797969bcc9377cbabc8d",
+  "pck": "668590d6bbbb3d6cf39b92562647b18ddddeb5f5a126d82616261f36542d7b25",
+  "headless": 72,
+  "tests": 302,
+  "focus": [
+    {
+      "pid": 16316,
+      "seconds": 5.070113899999342,
+      "foreground_samples": 142,
+      "same_foreground": false,
+      "changes": 2,
+      "game_focused": false,
+      "exit": 1,
+      "failure": {
+        "visible_timeout": 138714
+      },
+      "private_desktop": false,
+      "preview": true,
+      "hidden_samples": 19,
+      "visible_samples": 59,
+      "secondary_verified": true,
+      "no_activate": true,
+      "area": [
+        1920,
+        0,
+        3792,
+        1080
+      ],
+      "hidden_parent": true,
+      "embedded": false,
+      "windows": [
+        [
+          138714,
+          null,
+          16316,
+          0,
+          "0x6cf0000",
+          3344,
+          763,
+          3744,
+          1018
+        ],
+        [
+          138714,
+          null,
+          16316,
+          1,
+          "0x16cf0000",
+          3344,
+          763,
+          3744,
+          1018
+        ]
+      ]
+    },
+    {
+      "pid": 27976,
+      "seconds": 102.81985609999901,
+      "foreground_samples": 2957,
+      "same_foreground": true,
+      "changes": 5,
+      "game_focused": false,
+      "exit": 0,
+      "failure": null,
+      "private_desktop": false,
+      "preview": true,
+      "hidden_samples": 577,
+      "visible_samples": 47,
+      "secondary_verified": true,
+      "no_activate": true,
+      "area": [
+        1920,
+        0,
+        3792,
+        1080
+      ],
+      "hidden_parent": true,
+      "embedded": false,
+      "windows": [
+        [
+          204250,
+          null,
+          27976,
+          0,
+          "0x6cf0000",
+          3344,
+          763,
+          3744,
+          1018
+        ],
+        [
+          204250,
+          null,
+          27976,
+          0,
+          "0x6cf0000",
+          3344,
+          763,
+          5280,
+          1882
+        ],
+        [
+          204250,
+          null,
+          27976,
+          1,
+          "0x16cf0000",
+          3344,
+          763,
+          3744,
+          1018
+        ]
+      ]
+    }
+  ]
+}
