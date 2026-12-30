@@ -36,6 +36,10 @@ static func build(d,loader=null):
    preload("res://v660/former_church.gd").new().former_church_build(d,row,ring)
    ci+=1
    continue
+  if row[0]=="twL02":
+   preload("res://v660/lwowska_corner_roof.gd").new().build(d,ring,row[2]+row[3],row[4]-row[3],red)
+   ci+=1
+   continue
   if row[0]=="twWR9":
    roof_nine(d,ring,row[2]+row[3],row[4]-row[3])
    ci+=1
@@ -58,7 +62,6 @@ static func build(d,loader=null):
   var rear_t=bounds.max()
   if street>=0:ridge=floor_t+minf(half,6.21)
   if row[0]=="twL08":ridge=floor_t+3.062
-  if row[0]=="twL02":ridge=floor_t+4.581
   var eave=row[2]+row[3]
   var rise=row[4]-row[3]
   var indices=Geometry2D.triangulate_polygon(ring)
@@ -111,7 +114,7 @@ static func build(d,loader=null):
     preload("res://v660/yards.gd").cap(d,spine[0],spine[1],eave+rise,row[0])
   if row[0].begins_with("twKU") or row[0].begins_with("twWR") or row[0].begins_with("twGH"):
    finish=dark if row[0] in ["twWR9","twKU3"] else red
-  if street>=0:finish=red if row[0] in ["twL02","twL08","twL12"] else dark
+  if street>=0:finish=red if row[0] in ["twL08","twL12"] else dark
   roofnode.mesh.surface_set_material(0,finish)
   roofnode.mesh.surface_set_material(1,d.plaster)
   d.get_node("Lot_"+row[0]).add_child(roofnode)

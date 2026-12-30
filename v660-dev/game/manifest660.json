@@ -11,7 +11,7 @@
     "DIAGNOSTYKA.txt": "5bb264d02e357042d4079ee1b47a419f93e49812d82ba9e83d193ac5b77795f5",
     "Diagnostyka.cmd": "3f259855a110dc680471bb266985402ea0ad1b3736946626e14e6e9a2b1c87f1",
     "TarnowWalk.exe": "d34d36f3be1a6c49c56525ae86469b92e4f417ddf0b43cf00dd80c385c4b0562",
-    "TarnowWalk.pck": "8e2a8336c3836e089a48ed9da5fe25f6021ed4458e9a7d5944d1b2747355a2f9",
+    "TarnowWalk.pck": "798e33cebb876757aeda539ab58ca94043e1fe26d96ec49ce83071a2c5a5f4e9",
     "diag_geometry.cjs": "db0acdac13e99ae41e66a43c0c8d83362641abc24b109a2883e93b499286c83d",
     "diag_metrics.cjs": "ddd3c00a30d8f72cd14a2a2bed82ebe2e22996d2a45265a534401844113168e3",
     "licenses/41-fidelity.json": "ac4da4b747a4337efc4c700b98dc5e963a665cc17850f754c4bc29e32db7463d",
@@ -30,8 +30,8 @@
     "licenses/W6-52.json": "2577512c699433ee732fadf62a1116bc1813d5cb0dba3c2d3cced9b62b5130a3",
     "licenses/Walowa.txt": "403e2909bca3e755c6a5e6630063dd06deb0dbb91800e8d78de5481b9c232a92"
   },
-  "files_revision": "W660C117",
-  "revision": "W660C117",
+  "files_revision": "W660C118",
+  "revision": "W660C118",
   "source": {
     "citylife/atmosphere.gd": "c352041034a5b16c8392121107129536de9c6143bd4d37f54d53c07c2261659d",
     "citylife/coach.gdshader": "33bf91aa6eebc50d7b23fe6368daed842e2f8307645ceea2602b94151636df1e",
@@ -119,7 +119,7 @@
     "v660/drive_checks.gd": "905503850fe34591ec2edf8dc61543cf8876ccecf7787e8da90c9b15f58a81b4",
     "v660/e191.gd": "7db632c5cc7d08bd788f78e2df242ac2b84e0adb7b17813153cfdac846d6029d",
     "v660/east.gd": "00b0be32f33014bd5706562c95ee67acbd4fc8e4fbecaf0d0411fe961a07b433",
-    "v660/eastern.gd": "102690523336e5d0ce137e6993fdb61ab4b445bfb6615b62fe4da84bdf192f2a",
+    "v660/eastern.gd": "f9d7e24f090bfe2033d2117aad7ddf3fdf86b96757b70591c85b0e892deffa88",
     "v660/eastern.json": "bb1538ef98a36d6a6f20bc2d75930f97a901acdac4aa55c2d500c6774af04788",
     "v660/edge_trace.gd": "32fb4256f03148f7247ef9a794e0f8ba3f9b4be04a48bdc335b2c994b6ffc6a7",
     "v660/edgeview.gd": "4aecc0c987d32abb4f3e0fb4859606efaa26beb6d906b41f10c481cb778587bb",
@@ -165,6 +165,7 @@
     "v660/light_test.gd": "32fd2f27216b0439ea117bbd85953742f2d36c29115e431b02912b0340cef780",
     "v660/lime.gdshader": "a043605653e2f026cd36501ea630d13762d3a5cdb306f965c9ab57521241cfb5",
     "v660/lwowska.gd": "23ea278eb9bc4a256418d6d07f9d98eeaf4d75da5ab7c759b4ac9f01965e6f62",
+    "v660/lwowska_corner_roof.gd": "1b91412b5965d9d1e8ae6a85de03b3e11c45bd74f94da45506dfdf18c6dbdd9c",
     "v660/market_checks.gd": "dcd696a2267009f45508d92d70dd071fcf436673e7e2d8cb5eec4119fe8a1696",
     "v660/market_collision.gd": "316677bc063eac73913dc70e97e6f64a5146cc584d2fde81acce6d610e66036c",
     "v660/market_lime.gdshader": "9d246446789d5c690174cd334c6d204f80210c64c0c2243ca4723e25f813c459",
@@ -268,7 +269,7 @@
     "v660/urszulanska.gd": "6a8a2c4b51dd5d574982ad454e81eb3ba2875dc655d3f32917927362a2bfca51",
     "v660/verify.gd": "7f6351d6100913b93384cac733cfd8b56922a2c588d3db56c524e82163e858f6",
     "v660/view_offsets.json": "f4b82393a658653affa44c253444deabcee7bc5a4286ed3b1d58c6d73a3ea0ac",
-    "v660/views.gd": "882c062fd306696660e87297ccdcf8a9eadac94b3f89cdac4a268ec7ca287775",
+    "v660/views.gd": "91d91db3be656b78bd9487ec95cc687a2e1587556071849b493014a2ef0d484d",
     "v660/views.json": "2db65ce414ae36186dab94004240a5ee8ec3e4ea0a9586c25b014b525ed8ae7a",
     "v660/walowa.gd": "f85e9ff175a0ef15e90991e554f6e779828b4a4fe5a6392097c8c94ac9227394",
     "v660/walowa21.gd": "3e8300c6537e2b425f30d42673725c02741fd124dc967842f7bc263cd1516448",
@@ -290,5 +291,5 @@
     "v660/zakatna.gd": "27d9105a1aab49a5fa627604598d297ae7ca1ca33d664ea5aeeb04a035c7e965",
     "v660/zydowska.gd": "6d8f1c8260f6dcfdfeb8ec7495b2c9550a15702dda847cf752ee783429102231"
   },
-  "status": "Development build. Headless checks only. See checkpoint117.md and historic_state.json for outstanding visual review."
+  "status": "Development build. See checkpoint118.md and historic_state.json for per-building review and limitations."
 }
