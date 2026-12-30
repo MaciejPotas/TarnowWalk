@@ -69,6 +69,20 @@ class ExtraBaselines(unittest.TestCase):
         with self.assertRaises(ValueError):
             new_baselines(old,old|extra,ids[1:],[],returns=True,waska=True)
 
+    def test_skwer_preserves_alley_and_neighbours(self):
+        from historic_check import C137_DETAILS as extra
+        ids=["E090","E08F","E091","E7C8","DD16"]
+        old={'views/'+pid+'-'+v for pid in ids for v in VIEWS|{'control'}}
+        base={'views/DCF7-'+v for v in VIEWS|{'control'}}
+        self.assertEqual(len(extra),25)
+        self.assertEqual(new_baselines(old,old|extra|base,ids,['DCF7'],skwer=True),sorted(extra|base))
+        for key in old|extra|base:
+            with self.assertRaises(ValueError):
+                new_baselines(old,(old|extra|base)-{key},ids,['DCF7'],skwer=True)
+        for opts in [dict(skwer=True,passage=True),{}]:
+            with self.assertRaises(ValueError):new_baselines(old,old|extra,ids,[],**opts)
+        with self.assertRaises(ValueError):new_baselines(old,old|extra,ids[:-1],[],skwer=True)
+
     def test_passage_keeps_all_pairs(self):
         from historic_check import C134_DETAILS as extra
         ids=["E091","DD16","DCF6","DCF3","E092","DC35","DC36"]

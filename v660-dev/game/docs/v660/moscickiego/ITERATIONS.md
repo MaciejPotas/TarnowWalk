@@ -270,3 +270,7 @@ Wycinek i miasto mają zgodne podparcie obu drzwi. W mos040a nazwy płatów ró�
 W mos040b 8/9 bezpośrednich kontaktów D7D4, krata cofnięta na 195 mm poza odcinkiem ±176 mm. Zamiast zwiększać tolerancję, kontrola profilu wymaga siedemdziesięciu trafień z dokładnością 2 mm, w tym we właściwe kraty. W mos040c 9/9 i brak zmian w zbiorze usterek, niezweryfikowanych krawędzi, kontaktów i podparć na 985 parcelach względem mos038b. Nadal wcześniejsze twL02 6/7 w check_plan, kontrola trzech wejść lw_front przechodzi. Łącznie 2073 wpisy dostępu po dodaniu dwóch D7D4 i zmianach Żydowskiej. Lokalnie i w mieście 549 trafień, 366 przesunięć kapsuły, 64 ruchy po łukach w obu kierunkach. Progi 64–88 mm. Lokalnie dodatkowo 6 podejść po 41 klatek kontrolera. Powtórzenie mos-468e zgodne bajtowo w 12/12 z mos-468d. Odtworzono 318 zasobów, przeszło 371 testów.
 
 QA podtrzymało lokalne 83/100 w mos-sow10. Osiem zmienionych ujęć względem mos-sow9 pokazuje wyłącznie drut na balustradzie. Spośród 70 pomiarów cofnięcia 21 trafia w kraty, 39 w pozostałe fragmenty uskoku i 10 w wyższe w planie skrajne pola.
+
+## MOS-041 · skwer Starej Synagogi z main
+
+Włączono 413872f do brancha rekonstrukcji. Odtworzono 319 zasobów, 372 testy przeszły. Połączony wycinek lanepair, 9 widoków w mos-merge41a. W mos-merge41b ponownie testy obu wejść D7D4, profilu krat i skrętów. Wszystkie 24 widoki w obu sezonach zgodne bajtowo z mos-sow10. Kolejna praca obejmuje Krakowską 13 i jej styk z Mościckiego 4.

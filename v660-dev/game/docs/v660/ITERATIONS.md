@@ -1,3 +1,7 @@
+## 2026-12-30 - W660C137
+
+[Żydowska 12 i 16 od skweru Starej Synagogi](checkpoint137.md) PASS 89 i 86. Łącznie 25 PASS, 285 otwartych. [Wyniki](check137.json) i [QA lokalne](../../qa/README.md). Następna Żydowska 8 / Plac Rybny 7, potem nr 17. Baza 360 ujęć, także DCF7.
+
 ## 2026-12-30 - W660C134
 
 [Żydowska 18, 19 i 20 oraz Wekslarska 17 i 19](checkpoint134.md). 23 PASS, 287 otwartych. Sprawdzono pomiary 2082 wejść. [Wyniki](check134.json) i [QA lokalne](../../qa/README.md). Następna Żydowska 16 i dalszy ciąg obu pierzei przy Bimie. Bazę stanowi 328 ujęć C134.

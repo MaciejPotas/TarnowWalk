@@ -11,7 +11,7 @@ def check(log,local=False):
     lines=log.splitlines()
     def data(prefix):
         return [json.loads(v[len(prefix):]) for v in lines if v.startswith(prefix)]
-    if local and data('TW_ARCH_SLOPES ')!=[{"E08F":27}]:
+    if local and [row for row in data('TW_ARCH_SLOPES ') if 'E08F' in row]!=[{"E08F":27}]:
         raise ValueError('roof planes')
     (holes,door),=data("TW_Z12 ")
     (tracks,)=data("TW_Z12_FOOT ")

@@ -1,7 +1,7 @@
 {
-  "published": "3c40ba829471146ae0e73010c153dcbae6a18555",
-  "last_build": "W660C134",
-  "active": "E090",
+  "published": "b9f4811c70cb39410384fae17786e8cbeaf2ea17",
+  "last_build": "W660C137",
+  "active": "E08D",
   "blocked": {
     "D7D1": "Wstrzymano na życzenie użytkownika. Do oceny używać stanu W660C111. Wersja eksperymentalna zachodu nie weszła do gry."
   },
@@ -5303,6 +5303,175 @@
       },
       "blockers": [],
       "evidence": "Atlas W660C134, views/DD16-* i historic-DD16-*"
+    },
+    {
+      "ids": [
+        "E090"
+      ],
+      "action": "research",
+      "note": "Żydowska 16. Dwa portale, trzy okna i dwie lukarny. Oznakowanie według TCI. Jeden pion zachodniego szczytu według ujęć od Bimy.",
+      "revision": "W660C137",
+      "refs": [
+        "https://www.it.tarnow.pl/app/uploads/2019/02/TARNOW-Ul.-Zydowska-03.jpg",
+        "https://commons.wikimedia.org/wiki/File:Tarnow_PTTK_5.jpg",
+        "https://commons.wikimedia.org/wiki/File:Tarnow_bima_2.jpg",
+        "https://commons.wikimedia.org/wiki/File:Synagogue_Square_in_Tarn%C3%B3w.jpg",
+        "https://commons.wikimedia.org/wiki/File:202207_Sign_of_Skwer_Starej_Synagogi.jpg"
+      ]
+    },
+    {
+      "ids": [
+        "E090"
+      ],
+      "action": "baseline",
+      "note": "Pełne kadry C134.",
+      "revision": "W660C137",
+      "evidence": "Atlas W660C137, C134 views/E090-*"
+    },
+    {
+      "ids": [
+        "E090"
+      ],
+      "action": "change",
+      "note": "Odtworzono stolarkę, szyld, nadproża i okucia. Usunięto błędne drzwi i okna na zachodzie. Pod kalenicą dwa okna i otwór strychowy. Dojście przez skwer z lampą, tabliczką i żywotnikami.",
+      "revision": "W660C137",
+      "author": "implementation"
+    },
+    {
+      "ids": [
+        "E090"
+      ],
+      "action": "test",
+      "note": "75 startów, 1431 próbek trasy, 54 pozycje przejść. Kontrola wejść i brył.",
+      "revision": "W660C137",
+      "ok": true,
+      "evidence": "check137.json"
+    },
+    {
+      "ids": [
+        "E090"
+      ],
+      "action": "render",
+      "note": "Pełna scena. Zgodne ustawienia kamer w komplecie wymaganych par.",
+      "revision": "W660C137",
+      "matched": true,
+      "evidence": "check137.json",
+      "views": [
+        "detail",
+        "front",
+        "left",
+        "pedestrian",
+        "right",
+        "street"
+      ]
+    },
+    {
+      "ids": [
+        "E090"
+      ],
+      "action": "review",
+      "note": "Dziesięć par i dwanaście nowych ujęć. Dach domknięty. Na froncie 6 trafień dojść i 10 wolnych próbek progów. Na alejce 447 poprawnych pozycji. Tynk, tabliczki, ptaki i proporcje lukarn uproszczone. Względem widoku skweru z 2021 brakuje drzewa i koszy u wylotu.",
+      "revision": "W660C137",
+      "reviewer": "square-review",
+      "decision": "PASS",
+      "scores": {
+        "shape": 17,
+        "facade": 18,
+        "openings": 14,
+        "roof": 8,
+        "ground": 9,
+        "materials": 7,
+        "details": 4,
+        "surroundings": 4,
+        "technical": 5
+      },
+      "blockers": [],
+      "evidence": "Atlas W660C137, views/E090-* i historic-E090-*"
+    },
+    {
+      "ids": [
+        "E08F"
+      ],
+      "action": "research",
+      "note": "Żydowska 12. Widoki od skweru i ulicy. Przesunięte okna klatki schodowej, szczyt z parą okien, dobudówka z kratami. Przyjęto drzwi w drugiej osi od Bimy.",
+      "revision": "W660C137",
+      "refs": [
+        "https://commons.wikimedia.org/wiki/File:Bima_Starej_Synagogi_w_Tarnowie.jpg",
+        "https://obliczadialogu.pl/2021na22/strony/006/files/Bima_%281%29%5B2%5D.jpg",
+        "https://commons.wikimedia.org/wiki/File:Ulica_%C5%BBydowska_-_panoramio.jpg",
+        "https://commons.wikimedia.org/wiki/File:Tarnow_Zydowska.jpg",
+        "https://commons.wikimedia.org/wiki/File:Synagogue_Square_in_Tarn%C3%B3w.jpg",
+        "https://www.bestate.com.pl/photos/ofs_71/offer_7126334/110044017_550_440_0_1_1.jpg"
+      ]
+    },
+    {
+      "ids": [
+        "E08F"
+      ],
+      "action": "baseline",
+      "note": "Pełne kadry C134.",
+      "revision": "W660C137",
+      "evidence": "Atlas W660C137, C134 views/E08F-*"
+    },
+    {
+      "ids": [
+        "E08F"
+      ],
+      "action": "change",
+      "note": "Nowe elewacje na oryginalnym obrysie, galerie na podwórzu, okucia i dach z obróbkami na 27 trójkątach pomiarowych.",
+      "revision": "W660C137",
+      "author": "implementation"
+    },
+    {
+      "ids": [
+        "E08F"
+      ],
+      "action": "test",
+      "note": "75 startów, 1431 próbek trasy, 54 pozycje przejść. Kontrola wejść i brył.",
+      "revision": "W660C137",
+      "ok": true,
+      "evidence": "check137.json"
+    },
+    {
+      "ids": [
+        "E08F"
+      ],
+      "action": "render",
+      "note": "Pełna scena. Zgodne ustawienia kamer w komplecie wymaganych par.",
+      "revision": "W660C137",
+      "matched": true,
+      "evidence": "check137.json",
+      "views": [
+        "detail",
+        "front",
+        "left",
+        "pedestrian",
+        "right",
+        "street"
+      ]
+    },
+    {
+      "ids": [
+        "E08F"
+      ],
+      "action": "review",
+      "note": "Siedem zgodnych par i trzynaście nowych ujęć. Dwie galerie, połać bez szczeliny i potwierdzony widoczny odcinek ślepego szczytu. Brak cienkiej ciemnej linii gzymsu od nr 16. Drzwi, kraty frontu, balustrady i tynk częściowo szacowane. Kadry detail i right o małej przydatności uzupełniają entry, side i gallery. 218 poprawnych próbek, trzy dojścia i pięć punktów progu.",
+      "revision": "W660C137",
+      "reviewer": "street-review",
+      "decision": "PASS",
+      "scores": {
+        "shape": 19,
+        "facade": 18,
+        "openings": 13,
+        "roof": 9,
+        "ground": 9,
+        "materials": 8,
+        "details": 4,
+        "surroundings": 4,
+        "technical": 5
+      },
+      "blockers": [],
+      "evidence": "Atlas W660C137, views/E08F-* i historic-E08F-*"
     }
   ]
 }

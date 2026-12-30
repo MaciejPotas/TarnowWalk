@@ -135,16 +135,16 @@ func gate(i):
 func fittings():
  # Number plate, flat wall tie and vent between the two openings.
  var x=3.012
- box(x,6.311,.181,.274,.261,.079,paint)
+ box(x,6.311,.169,.274,.261,.103,paint)
  label("16",x,6.311,.234,.168,SHADE)
  for s in [-1,1]:
   box(x+s*.092,6.859,.162,.042,.501,.059,iron,-s*.386)
  box(x,6.592,.161,.048,.207,.064,iron)
- box(.423,5.753,.217,.414,.633,.124,iron)
+ box(.423,5.753,.198,.414,.633,.162,iron)
  for i in 5:box(.423,5.842-i*.071,.286,.303,.015,.022,stone)
  for i in 3:
-  var light=pt(.314+.109*i,5.975,.287)
-  craft.tube(light,light+normal*.037,.041,Color("d1231f"),1,9)
+  var light=pt(.314+.109*i,5.975,.274)
+  craft.tube(light,light+normal*.05,.041,Color("d1231f"),1,9)
  var panel=d.material("92623b",.829)
  box(2.952,4.163,.23,.422,.516,.126,panel)
  box(2.952,4.432,.234,.469,.056,.167,iron)
@@ -164,7 +164,7 @@ func fittings():
  globe.name="PodMurami_Globe"
  globe.visibility_range_end=57.
  d.add_child(globe)
- box(1.731,7.387,.244,.326,.263,.236,stone)
+ box(1.731,7.387,.239,.326,.263,.246,stone)
  box(1.731,7.311,.364,.266,.045,.02,dark)
  for i in 17:
   var a=PI*i/17.
@@ -275,6 +275,7 @@ func build(scene):
   craft.tube(pt(x,foot,.267),pt(x,11.371,.267),.073,METAL,1,11)
   craft.tube(pt(x,11.371,.267),pt(x,11.668,.419),.073,METAL,1,11)
   for y in [4.857,7.376,10.691]:box(x,y,.189,.179,.038,.176,iron)
+ preload("res://v660/skwer.gd").new().build(d,craft)
  var node=MeshInstance3D.new()
  node.name="PodMurami_trim"
  node.mesh=craft.bake()["shell"]

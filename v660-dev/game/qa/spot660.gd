@@ -340,6 +340,8 @@ const SCOPES={
  "florenceroof":[["DD16","E091","E092"],[369,-151],["DD16-street","DD16-roof","DD16-join","DD16-portal","DD16-sign"]],
  "florencejoin":[["DD16","E091","E092"],[369,-151],["DD16-sign","DD16-portal","DD16-street","DD16-roof","DD16-north","E091-front","E091-grille","E091-arch","E091-return","E091-roof","DD16-join"]],
  "gable12":[["E08F"],[335,-158],["E08F-bima","E08F-stair","E08F-grille","E08F-north","E08F-roof","E08F-front","E08F-entry","E08F-lane","E08F-gallery","E08F-view","E08F-eaves","E08F-back"]],
+ "lanepair":[["E08F","E090"],[349,-163],["E090-wing","E090-gable","E090-alley","E090-join","E090-path","E08F-side","E090-plaque","E090-west","E08F-gallery"]],
+ "innroof":[["E090"],[353,-161],["E090-join","E090-gable","E090-wing"]],
  "inn":[["E090"],[360,-151],["E090-doors","E090-hinges","E090-plaque","E090-front","E090-roof","E090-west"]],
  "florence":[["DD16","E091"],[369,-151],["DD16-sign","DD16-portal","DD16-street","DD16-roof","DD16-north","E091-front","E091-grille","E091-arch","E091-return","E091-roof"]],
  "styl":[["DCF6"],[367,-138],["DCF6-shop","DCF6-entry","DCF6-street","DCF6-upper","DCF6-north"]],
@@ -454,7 +456,7 @@ func start():
  surface.add_child(scene)
  scene.set_process(false)
  terrain_and_finishes(scene)
- var measure_entries=group_name in ["gable12","inn"] or "DD16" in targets or "DCF6" in targets or "DC35" in targets or "DC36" in targets
+ var measure_entries=group_name in ["gable12","inn","innroof","lanepair"] or "DD16" in targets or "DCF6" in targets or "DC35" in targets or "DC36" in targets
  if measure_entries:scene.measuring=true
  var built=[]
  if group_name in ["baysow","bay25","bay8","bay6","bay68","bay4","bay468"] and await bay_sources():
@@ -525,13 +527,13 @@ func start():
    initial_doors=scene.entrance_points.get("twL02",[]).size()
    built.append(row[0])
  await scene.finish_joinery()
- if group_name=="gable12":
+ if group_name in ["gable12","lanepair"]:
   if not slopes(["E08F"]):
    push_error("No Zydowska 12 roof")
    get_tree().quit(2)
    return
   preload("res://v660/zydowska12.gd").new().build(scene)
- if group_name=="inn":
+ if group_name in ["inn","innroof","lanepair"]:
   if not slopes(["E090"]):
    push_error("Missing roof at Zydowska 16")
    get_tree().quit(2)
@@ -687,14 +689,18 @@ func start():
    push_error("Wekslarska 19 pavement")
    get_tree().quit(2)
    return
- if group_name=="gable12":
+ if group_name in ["gable12","lanepair"]:
   if not preload("res://v660/zydowska12.gd").probes(scene.get_world_3d().direct_space_state):
    push_error("Zydowska 12 access")
    get_tree().quit(2)
    return
- if group_name=="inn":
+ if group_name in ["inn","innroof","lanepair"]:
   if not preload("res://v660/zydowska16.gd").probes(scene.get_world_3d().direct_space_state):
    push_error("Zydowska 16 access")
+   get_tree().quit(2)
+   return
+  if not preload("res://v660/skwer.gd").probes(scene.get_world_3d().direct_space_state):
+   push_error("Skwer Starej Synagogi")
    get_tree().quit(2)
    return
  if "DD16" in targets:
