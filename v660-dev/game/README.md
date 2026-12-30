@@ -1,6 +1,6 @@
 # Tarnów Walk 3D 6.6.0-dev
 
-**W660C103 na main, 30.12.2026. Prace wstrzymane.** [Podsumowanie](docs/v660/STATUS.md) i [instrukcja odtworzenia](../README.md). Po pobraniu z GitHub przed budowaniem uruchom w katalogu v660-dev polecenie `python -B game/restore660.py`. Testy C102 i C103 w grze pochodzą sprzed scalenia.
+**W660C105-DIAGNOSTICS na main, 30.12.2026. Oczekiwanie na wyniki.** [Podsumowanie](docs/v660/STATUS.md) i [instrukcja odtworzenia](../README.md). Po pobraniu z GitHub przed budowaniem uruchom w katalogu v660-dev polecenie `python -B game/restore660.py`. Testy C102 i C103 w grze pochodzą sprzed scalenia.
 
 Nakładka źródłowa na oryginalny eksport Godot 4.7.2 dla Windows x64. Projekt w toku, bez odbioru końcowego. Nie wymaga instalacji edytora. Uruchamiaj polecenia z katalogu nadrzędnego zawierającego game, base oraz qa. Wymagany Python 3.11 lub nowszy.
 
@@ -23,6 +23,10 @@ python -B -m unittest test_fleet_evidence660
 ```
 
 W trybie --all-places po wyborze miejsc wykonywane są próby ruchu. Program zapisuje 21 zdjęć podstawowych oraz 9 ujęć dodatkowych w podkatalogu drive. W sesji łączonej zdjęcia aut pozostają w katalogu combined z numerem wersji. Ocenę ruchu wykonuje qa/drive_audit.py podczas weryfikacji paczki. Komunikat QA660 END w logu silnika dotyczy jedynie podstawowych kontroli.
+
+## Porównanie obrazu
+
+[Diagnostyka](docs/v660/DIAGNOSTICS.md) obejmuje F2, F3, F4, Shift+F3, Shift+F4 i oceny 1-5. Dokładne polecenia odtworzenia serii znajdują się w podlinkowanej instrukcji.
 
 ## Sterowanie
 

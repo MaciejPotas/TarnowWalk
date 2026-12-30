@@ -1,3 +1,7 @@
+## 2026-12-30 - W660C105-DIAGNOSTICS
+
+Punkt kontrolny po C103. Niezależne warianty, powrót do oryginału, trzy dodatkowe pozycje na Wałowej, porównanie trasy po kompensacji ruchu. Pierwszą próbę 22 ze skalą 120% odrzucono po pomiarze. Profil F6 pomija dwa nieaktualne indeksy powierzchni DDB6. [Metoda i ograniczenia](DIAGNOSTICS.md).
+
 ## 2026-12-30 - W660C103, Basteja przy Wałowej 25
 
 Zapis bastion-W660C103.json. 256 promieni względem faktycznych trójkątów dachu. 4, 5 i 8 otworów, wznios 3,96 m, w osi kontrolnej 2,68 m ponad promieniem przeprowadzonym przez okap. PCK 37570af989d916508895fd80b1701930db83cefb6fa488305b32ef0a8ac87a91. Pozostały surowe rozbieżności mapy D647 i krawędzi Bastei.

@@ -10,6 +10,11 @@ var previous=PackedByteArray()
 var hide_ms=0
 var gpu=""
 var fallback=false
+var timeline=[]
+func stamp():
+ var diag=get_parent().diagnostics
+ if diag and (timeline.is_empty() or timeline[-1].id!=diag.active):
+  timeline.append({"ms":Time.get_ticks_msec()-start_ms,"id":diag.active,"name":diag.title(),"settings":diag.state()})
 
 func _ready():
  process_mode=Node.PROCESS_MODE_ALWAYS
@@ -52,6 +57,8 @@ func start():
   notice("Błąd zapisu nagrania. Sprawdź uprawnienia i wolne miejsce.")
   return
  start_ms=Time.get_ticks_msec()
+ timeline.clear()
+ stamp()
  previous=PackedByteArray()
  pending=-1
  set_process(true)
@@ -61,12 +68,14 @@ func start():
 func _process(_dt):
  var now=Time.get_ticks_msec()
  if clip.file:
+  stamp()
   var elapsed=now-start_ms
   if elapsed>=20000:
    stop()
    return
   var a=get_parent()
   label.text="REC  %02d / 20 s    F7 stop    F8 %s    %d FPS    %s"%[int(elapsed*.001),"ON" if a.stability else "OFF",Engine.get_frames_per_second(),gpu]
+  if a.diagnostics:label.text+="   "+a.diagnostics.title()
  elif now>=hide_ms:
   label.text=""
   set_process(false)
@@ -98,6 +107,10 @@ func stop(prefix=""):
  collect()
  var dest=clip.path if fallback else clip.path.get_file()
  var ok=clip.finish()
+ if ok and not timeline.is_empty():
+  var f=FileAccess.open(clip.path+".json",FileAccess.WRITE)
+  if f:f.store_string(JSON.stringify(timeline,"  "))
+  if get_parent().diagnostics:get_parent().diagnostics.video(clip.path,timeline)
  previous=PackedByteArray()
  notice(prefix+("Zapisano "+dest if ok else "Błąd nagrania. Sprawdź wolne miejsce."))
 

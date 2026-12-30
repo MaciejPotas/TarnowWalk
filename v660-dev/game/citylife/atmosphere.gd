@@ -52,8 +52,12 @@ var snowfield=preload("res://k63/square_snow.gd").new()
 var plaza=preload("res://k63/plaza.gd").new()
 var quick_dusk=false
 var stability=false
+var diagnostics
 var prior_filter=[]
 func toggle_stability():
+	if diagnostics:
+		diagnostics.legacy()
+		return
 	var vp=get_viewport()
 	if not stability:
 		prior_filter=[vp.texture_mipmap_bias,vp.use_taa,vp.screen_space_aa]
@@ -70,6 +74,7 @@ func toggle_stability():
 	stability=not stability
 	print("TW stability ",stability," TAA ",vp.use_taa," mip ",vp.texture_mipmap_bias)
 func _unhandled_key_input(event):
+	if diagnostics and event is InputEventKey and event.pressed and not event.echo and event.keycode in [KEY_F5,KEY_F6,KEY_F10]:diagnostics.reset()
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode==KEY_F10 and city and not get_tree().paused:
 		refine=not refine
 		seasonal(city.settings.values)

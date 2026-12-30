@@ -1,3 +1,7 @@
+## 2026-12-30 - Przerwa po W660C105-DIAGNOSTICS
+
+Poczekać na oceny użytkownika i folder Diagnostics. Nie wznawiać kampanii ani nie rozpoczynać przebudowy za Basteją i zmian ruchu przed odrębną decyzją. Lokalne devC104 pozostaje osobno. Po zgodzie zacząć od aktualnego main i porównać odczyty GPU oraz powtarzalne pary 00/B.
+
 ## 2026-12-30 - Przerwa po W660C103
 
 Prace wstrzymane na prośbę użytkownika. Po wznowieniu zacząć od aktualnej gałęzi `main`. Zmiany C102 i C103 są w kodzie gry. Wcześniejsza łatka devC102 jest archiwalna i nie wymaga stosowania.

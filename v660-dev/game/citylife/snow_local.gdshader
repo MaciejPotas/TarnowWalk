@@ -128,6 +128,7 @@ float strip_margin(vec2 q){
     }
     return edge;
 }
+uniform bool diag_grain_off=false;
 void fragment(){
     float h=texture(shelter,(wp.xz+vec2(180.,250.))/vec2(512.,384.)).r*80.-10.;
     vec2 q=tram_frame(wp.xz);
@@ -240,8 +241,8 @@ void fragment(){
     ridge=mix(ridge,.5,smoothstep(.058,.30,pixel));
     float patch=.44*broad+.32*ridge+.24*frost;
     float opacity=smoothstep(.03,.70,patch+.37*cover)*smoothstep(.40,.87,wn.y);
-    float near_detail=1.-smoothstep(4.,24.,length(wp-CAMERA_POSITION_WORLD));
-    float crust=(drift(p*7.8+ridge)-.5)*(1.-smoothstep(.026,.13,pixel));
+    float near_detail=diag_grain_off?0.:1.-smoothstep(4.,24.,length(wp-CAMERA_POSITION_WORLD));
+    float crust=diag_grain_off?0.:(drift(p*7.8+ridge)-.5)*(1.-smoothstep(.026,.13,pixel));
     float relief=.55*broad+.29*ridge+.09*frost+.15*crust;
     float compression=0.;
     float lip=0.;
@@ -394,12 +395,14 @@ void fragment(){
         float packed_lane=baked_snow.b;
         float kicked_up=baked_snow.a*(1.-packed_lane);
         vec4 micro=texture(micro_map,p/2.8);
+        if(diag_grain_off){micro=vec4(.5);}
         float chalk=(micro.r-.5)*.88+(micro.g-.5)*.43;
         // The large shadow is the projected silhouette of the tram seen from
         // both lanterns. Ambient occlusion also works at noon and in shadow.
         float shade=mask*min(.76,.77*shadow.r+.16*shadow.g*dusk_shadow);
         // A second larger, rotated scale breaks up the tile repetition.
         vec4 packed_snow=texture(micro_map,vec2(.8*p.x-.6*p.y,.6*p.x+.8*p.y)/6.7);
+        if(diag_grain_off){packed_snow=vec4(.5);}
         float wind=(packed_snow.g-.5)*.8+(packed_snow.r-.5)*.6;
         float mash=smoothstep(.35,.85,.66*packed_snow.b+.34*micro.b);
         // Use the measured grade for the bed and filtered powder slopes
@@ -408,6 +411,7 @@ void fragment(){
         vec4 snow_a=texture(powder_map,p/4.8);
         mat2 prevailing=mat2(vec2(.8,.6),vec2(-.6,.8));
         vec4 snow_b=texture(powder_map,(prevailing*p)/8.71);
+        if(diag_grain_off){snow_a=vec4(.5);snow_b=vec4(.5);}
         float exposure=clamp(.61+1.15*wind-.66*chalk,.11,.95);
         vec2 drift_slope=mix(transpose(prevailing)*(snow_b.rg-.5),snow_a.rg-.5,exposure);
         float cavity=mix(snow_b.b,snow_a.b,exposure);

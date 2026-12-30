@@ -75,6 +75,8 @@ def build(base,out,*,audit_at=False):
  for name in ('licenses','music'):
   if name=='music' and not (base/name).is_dir():(out/name).mkdir(exist_ok=True)
   elif not (out/name).exists():shutil.copytree(base/name,out/name)
+ for asset in ('Diagnostyka.cmd','qa/diag_metrics.cjs','qa/diag_geometry.cjs','DIAGNOSTYKA.txt'):
+  shutil.copyfile(root/asset,out/Path(asset).name)
  print('Built',len(items),'resources',len(changes),'overrides')
 if __name__=='__main__':
  import argparse

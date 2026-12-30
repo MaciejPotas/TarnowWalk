@@ -7,6 +7,7 @@ void vertex(){
  world_p=(MODEL_MATRIX*vec4(VERTEX,1.)).xyz;
  norm=normalize(MODEL_NORMAL_MATRIX*NORMAL);
 }
+uniform bool diag_normal_off=false;
 void fragment(){
  vec2 uv=vec2(dot(world_p,vec3(norm.z,0.,-norm.x)),world_p.y);
  vec4 mineral=texture(pattern,uv/3.2);
@@ -16,5 +17,5 @@ void fragment(){
  vec3 stain=mix(vec3(.368,.299,.253),vec3(.113,.102,.091),mold*.87+.13*basal);
  ALBEDO=stain*(.618+.76*mineral.a);
  ROUGHNESS=.839+.149*mineral.a;
- NORMAL=normalize(NORMAL+mat3(VIEW_MATRIX)*vec3(mineral.r-.5,mineral.g-.5,0.)*.132);
+ if(!diag_normal_off) NORMAL=normalize(NORMAL+mat3(VIEW_MATRIX)*vec3(mineral.r-.5,mineral.g-.5,0.)*.132);
 }

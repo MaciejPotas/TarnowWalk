@@ -1,0 +1,29 @@
+Tarnów Walk 3D 6.6.0-dev | W660C105-DIAGNOSTICS
+
+Rozpakuj ZIP do zapisywalnego folderu. Uruchom TarnowWalk.exe.
+Wybierz Basteja - Wałowa 25, Wałowa - zakręt albo Wałowa - za zakrętem.
+Na początek wybierz Pieszo. Start autem prowadzi do najbliższego parkingu.
+
+F2 pokazuje lub chowa panel. Ruch i obrót pozostają aktywne.
+F3 zmienia wariant, Shift+F3 wraca o jeden. F4 porównuje B z 00.
+Shift+F4 przywraca 00. F8 włącza dawny zestaw stabilizacji, drugi raz wraca.
+F5, F6, F10 i menu ustawień kończą eksperyment przed zmianą profilu.
+F1 pokazuje pomoc. F7 rozpoczyna i kończy nagranie (maks. 20 s).
+
+Oceń 00, potem 02, 08 i 20. Powoli obracaj kamerę i przejdź wzdłuż okien.
+Porównuj przez F4 w tym samym miejscu, odczekaj kilka sekund po zmianie.
+Gdy panel jest widoczny, użyj cyfr z górnego rzędu.
+1 - miga bardzo mocno, 2 - miga, 3 - lekko, 4 - prawie stabilnie, 5 - stabilnie.
+Zapis dotyczy aktualnie widocznego wariantu, również 00 podczas A/B.
+
+Otwórz Diagnostics/report.html lokalnie. Spakuj cały folder Diagnostics.
+Przy braku uprawnień używany jest folder danych użytkownika Godota.
+AVI pozostaje też w folderze gry. Oś czasu nagrania jest w pliku .avi.json.
+
+Opcjonalnie uruchom Diagnostyka.cmd. Zawsze najpierw zamknij grę.
+Wybór GPU wymaga ponownego uruchomienia. Numer GPU sprawdź w GPU.log
+po uruchomieniu automatycznym. Sprawdź rzeczywisty adapter na panelu.
+Dostępność backendów zależy od eksportu, sprzętu i sterownika.
+Opcja 5 zapisuje ok. 1,8 GB danych. Przed kolejnym pomiarem przenieś
+Diagnostics/benchmark w bezpieczne miejsce. Node.js służy wyłącznie
+do obliczeń po zakończeniu benchmarku. Do gry i ocen nie jest potrzebny.

@@ -197,4 +197,5 @@ func run(controller):
   add_child(survey)
   await survey.run(self,view_start,count)
   return
+ if "--diag-test" in flags:return
  t.quit(1 if bad else 0)

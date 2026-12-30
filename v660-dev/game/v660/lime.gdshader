@@ -10,6 +10,7 @@ void vertex(){
  wp=(MODEL_MATRIX*vec4(VERTEX,1.)).xyz;
  wn=normalize(MODEL_NORMAL_MATRIX*NORMAL);
 }
+uniform bool diag_normal_off=false;
 void fragment(){
  vec3 n=normalize(wn);
  vec2 tangent=length(n.xz)>.05?normalize(vec2(n.z,-n.x)):vec2(1.,0.);
@@ -31,5 +32,5 @@ void fragment(){
  }
  ROUGHNESS=.74+.22*pores.b;
  vec2 grad=.53*(pores.xy-.5);
- NORMAL=normalize(NORMAL-mat3(VIEW_MATRIX)*vec3(tangent.x*grad.x,grad.y,tangent.y*grad.x));
+ if(!diag_normal_off) NORMAL=normalize(NORMAL-mat3(VIEW_MATRIX)*vec3(tangent.x*grad.x,grad.y,tangent.y*grad.x));
 }

@@ -11,7 +11,10 @@ const PLACES=[
  ["Plac Katedralny",173.,8.,-118.,.75,.34],
  ["Targowa",84.,.96,13.,-2.03,.04],
  ["Żydowska",312.,6.,-141.,-1.41,.03],
- ["Bernardyńska",261.,.0,36.,-1.21,.04]]
+ ["Bernardyńska",261.,.0,36.,-1.21,.04],
+ ["Basteja - Wałowa 25",213.57,6.65,-234.47,2.68,.17],
+ ["Wałowa - za zakrętem",311.86,6.,-233.89,-1.96,.07],
+ ["Wałowa - zakręt",245.44,6.,-244.108,-1.63,.06]]
 const PARK=[
  [-32.,-.80,15.46,-1.071,0],
  [-115.,-3.35,61.77,2.08,1],
@@ -44,6 +47,14 @@ func run(env):
   ext=load("res://v660/district.gd").new()
   world.add_child(ext)
   ext.setup(a)
+  # Rebuilt district meshes can have fewer surfaces than at registration.
+  # F6 must never reapply a photo/seasonal override to a retired slot.
+  for records in [a.photo.records,a.snow_surfaces,a.road_surfaces,a.leaf_surfaces]:
+   for i in range(records.size()-1,-1,-1):
+    var row=records[i]
+    if not is_instance_valid(row[0]) or not row[0].mesh or row[1]>=row[0].mesh.get_surface_count():
+     print("C105 retired slot ",row[1]," ",row[0])
+     records.remove_at(i)
  ride=preload("res://v660/mobility.gd").new()
  ride.name="Mobility"
  world.add_child(ride)
@@ -52,8 +63,15 @@ func run(env):
   var h=a.city.floor_at(Vector3(p[0],p[1],p[2]),p[1],6.)
   if is_finite(h):p[1]=h
  ride.setup(a,park)
+ a.diagnostics=preload("res://v660/diagnostics.gd").new()
+ add_child(a.diagnostics)
+ a.diagnostics.setup(self)
  await get_tree().process_frame
- if "--qa660" in OS.get_cmdline_user_args():
+ if "--diag-test" in OS.get_cmdline_user_args() or "--diag-bench" in OS.get_cmdline_user_args():
+  var test=load("res://v660/diag_test.gd").new()
+  add_child(test)
+  test.call_deferred("run",self)
+ elif "--qa660" in OS.get_cmdline_user_args():
   var qa=load("res://v660/verify.gd").new()
   add_child(qa)
   qa.call_deferred("run",self)
@@ -76,6 +94,7 @@ func _process(_dt):
    elif p.x>57 and p.x<187 and p.z> -7 and absf(p.z-.436*p.x+23.5)<9.:ui.location.text="Ulica Targowa"
    elif p.x>130 and p.z>86 and p.x<223:ui.location.text="Targowisko Burek"
    elif p.x< -515 and p.x> -575 and p.z<275:ui.location.text="Dom Handlowy Świt"
+   elif p.z< -208 and p.x>175 and p.x<360:ui.location.text="Wałowa - Basteja" if p.x<235 else "Ulica Wałowa"
    elif p.x>270 and p.z< -119:ui.location.text="Ulica Żydowska"
    elif p.x>285 and p.z< -32:ui.location.text="Ulica Zakątna"
    elif p.x>185 and p.z> -30:ui.location.text="Ulica Bernardyńska"
@@ -100,7 +119,7 @@ func menu():
   ui.panel.remove_child(n)
   n.queue_free()
  ui.panel.add_theme_constant_override("separation",13)
- active_menu=ui.label("T A R N Ó W    /    Z I M A                         6.6.0  DEV",13,Color("deb987"))
+ active_menu=ui.label("T A R N Ó W    /    Z I M A                         C105  DIAG",13,Color("deb987"))
  ui.panel.add_child(active_menu)
  var title=ui.label("Tarnów Walk",40)
  title.add_theme_font_override("font",ui.title_font)
@@ -193,4 +212,4 @@ func _input(e):
   s.set_content_margin_all(36)
   panel.add_theme_stylebox_override("panel",s)
   center.add_child(panel)
-  panel.add_child(ui.label("TARNÓW WALK     /     STEROWANIE\n\nPieszo      WASD ruch     Shift bieg     Spacja skok     V kamera\n\nAuto         E wsiądź lub wysiądź     W gaz     S hamulec i cofanie\n                  A / D skręt     Spacja ręczny     C kamera     L światła     R odzyskaj auto\n\nDeska       B wyciągnij lub schowaj     W odpychanie     S hamowanie\n                  A / D skręt     S + A / D obrót     Spacja ollie     C kamera\n\nWidok       Mysz rozglądanie     F5 zmierzch     F6 profil     F8 stabilizacja\n                  F7 nagranie     F9 zgłoś widok     F12 zdjęcie     Esc menu\n\nF1 lub Esc     Zamknij pomoc",18))
+  panel.add_child(ui.label("TARNÓW WALK     /     STEROWANIE\n\nPieszo      WASD ruch     Shift bieg     Spacja skok     V kamera\n\nAuto         E wsiądź lub wysiądź     W gaz     S hamulec i cofanie\n                  A / D skręt     Spacja ręczny     C kamera     L światła     R odzyskaj auto\n\nDeska       B wyciągnij lub schowaj     W odpychanie     S hamowanie\n                  A / D skręt     S + A / D obrót     Spacja ollie     C kamera\n\nWidok       Mysz rozglądanie     F5 zmierzch     F6 profil     F8 stabilizacja\n                  F7 nagranie     F9 zgłoś widok     F12 zdjęcie     Esc menu\n\nDiagnostyka   F2 panel     F3 dalej     Shift+F3 wstecz     F4 A/B\n                     Shift+F4 oryginał     1-5 ocena z panelem     F10 detale\n\nF1 lub Esc     Zamknij pomoc",18))

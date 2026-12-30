@@ -23,6 +23,7 @@ const vec4 zebra[10]=vec4[](
 float strip(float x,float halfwidth,float aa){
  return 1.-smoothstep(halfwidth-aa,halfwidth+aa,abs(x));
 }
+uniform bool diag_grain_off=false;
 void fragment(){
  vec4 grain=texture(powder,p/4.8);
  vec4 drift=texture(powder,mat2(vec2(.8,.6),vec2(-.6,.8))*p/12.6);
@@ -303,5 +304,6 @@ void fragment(){
  SPECULAR=mix(.5,.018,bank);
  vec2 slope=((grain.rg-.5)*.49+(drift.rg-.5)*.13)*(1.-.78*pool*(1.-cover));
  slope-=bumps*1.72;
+ if(diag_grain_off){slope*=1.-cover;}
  NORMAL=normalize(NORMAL+mat3(VIEW_MATRIX)*vec3(-slope.x,0.,-slope.y));
 }

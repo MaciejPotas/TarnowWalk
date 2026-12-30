@@ -1,6 +1,20 @@
 extends SceneTree
 # Time real submitted frames, including engine work and presentation.
 # No image readback, file writes or console output in the measured interval.
+# Pure replay timing, without framebuffer transfer or file writes.
+static func replay(cam,path,count):
+ var samples=PackedFloat64Array()
+ samples.resize(count)
+ var before=Time.get_ticks_usec()
+ for i in count:
+  cam.global_transform=path[i][0]
+  cam.fov=path[i][1]
+  await RenderingServer.frame_post_draw
+  var after=Time.get_ticks_usec()
+  samples[i]=(after-before)*.001
+  before=after
+ return samples
+
 func _initialize():call_deferred("run")
 func run():
  var out=OS.get_environment("PHOTO_OUT")

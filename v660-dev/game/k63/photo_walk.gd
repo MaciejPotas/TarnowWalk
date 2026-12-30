@@ -1,6 +1,23 @@
 extends SceneTree
 # Sample a real, uninterrupted player trajectory every ten physics ticks.
 # Slow rasterizers may skip draws, never simulation ticks or collisions.
+# C105 records the real controller trajectory once, then replays it
+# with the simulation frozen. Every variant receives the same camera samples.
+static func trace(hub,place,mode,count):
+ await hub.begin(place,mode)
+ for i in 12:await hub.get_tree().physics_frame
+ if mode!=hub.ride.mode:return []
+ if mode:hub.ride.command(KEY_C)
+ Input.action_press("forward")
+ for i in 20:await hub.get_tree().physics_frame
+ var path=[]
+ for i in count:
+  await hub.get_tree().physics_frame
+  var c=hub.get_viewport().get_camera_3d()
+  path.append([c.global_transform,c.fov,c.near,c.far])
+ Input.action_release("forward")
+ return path
+
 func _initialize():call_deferred("run")
 func run():
  var out=OS.get_environment("PHOTO_OUT")

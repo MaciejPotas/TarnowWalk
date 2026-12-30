@@ -29,6 +29,7 @@ vec3 diamond(vec2 uv) {
  float body=mix(.635,tone,fade.x*fade.y);
  return vec3(.99,.961,.891)*mix(body,.424,smoothstep(.13,.43,width.y));
 }
+uniform bool diag_normal_off=false;
 void fragment(){
  vec3 n=normalize(wn);
  vec3 t=length(n.xz)>.08?normalize(vec3(n.z,0.,-n.x)):vec3(1.,0.,0.);
@@ -93,5 +94,5 @@ void fragment(){
  ALBEDO=mix(albedo,vec3(.731,.777,.824),snow*.64);
  ROUGHNESS=.72+.21*grit.b;
  vec2 slope=.44*(grit.xy-.5)+.22*(lime.xy-.5);
- NORMAL=normalize(NORMAL-mat3(VIEW_MATRIX)*(t*slope.x+b*slope.y));
+ if(!diag_normal_off) NORMAL=normalize(NORMAL-mat3(VIEW_MATRIX)*(t*slope.x+b*slope.y));
 }

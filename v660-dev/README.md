@@ -4,6 +4,10 @@ To wersja robocza dla Windows x64. Źródła nakładki i testy są w katalogu ga
 Gra wykorzystuje bazową scenę i silnik Godot 4.7.2 z WIP64l-Photo01.
 Repozytorium nie zawiera bazowej gry ani lokalnego archiwum dowodów QA.
 
+## W660C105-DIAGNOSTICS - 30.12.2026
+
+[Instrukcja testów, obsługa F8 i ograniczenia pomiarów](game/docs/v660/DIAGNOSTICS.md). Wybierz start przy Bastei albo na Wałowej. Profil 00 zachowuje ustawienia C103. Projekt oczekuje na ocenę obrazu z laptopa. Żaden wynik nie zmienia statusu odbioru architektury. W archiwum Sources baza i teren są już dołączone.
+
 ## W660C103 - 30.12.2026
 
 Prace wstrzymane. [Stan projektu](game/docs/v660/STATUS.md) obejmuje C102 i C103 na `main`. Wprowadzono poprawki schodów na Bernardyńskiej oraz [Bastei przy Wałowej 25](game/docs/v660/basteja-walowa.md). Poprzednie poprawki zgodności z Godot 4.8 pozostają w grze.

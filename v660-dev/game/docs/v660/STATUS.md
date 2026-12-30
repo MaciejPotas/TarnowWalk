@@ -1,3 +1,7 @@
+## 2026-12-30 - W660C105-DIAGNOSTICS
+
+Wydanie testowe na bazie 73f1fbc. Dodano porównania w trakcie gry, oceny z raportem offline, rejestrację zmian podczas F7 i pomiar na dziewięciu trasach. [Instrukcja i wyniki](DIAGNOSTICS.md). Nie potwierdzono poprawy obrazu na sprzęcie użytkownika. Odbiór wizualny nadal otwarty.
+
 ## 2026-12-30 - W660C103 na main
 
 C102 usuwa elementy stolarki ukryte w murach schodów na Bernardyńskiej. C103 zmienia dach, iglicę, cegłę i strzelnice Bastei przy Wałowej 25. Zachowano poprawki inicjalizacji materiałów DECF i zgodności z Godot 4.8. Prace są wstrzymane. Odbiór wizualny pozostaje otwarty.
