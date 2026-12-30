@@ -190,6 +190,41 @@ class SpotTest(unittest.TestCase):
                 start+='TW_19_APPROACH '+json.dumps([[x,.001,[3.54]*3] for x in side])+'\n'
                 for token in ('13.305','2.088','1.436','9.491','3.41','3.546','10.197','3.54','11.7729','TW_19_APPROACH'):
                     with self.assertRaises(ValueError):w.check(start[mark:].replace(token,'0',1))
+            if area=='heritage':
+                import zydowska8 as z8
+                fixture='TW_ARCH_SLOPES {"E08D":16}\n'
+                def add8(key,value):
+                    return key+' '+json.dumps(value)+'\n'
+                bays=[]
+                doors=[]
+                for (s,k),xs in z8.AXES.items():
+                    for i,x in enumerate(xs):
+                        entry=k==0 and (s,i) in z8.DOORS
+                        if not entry:
+                            bays.append([s,k,i,x,10,1,1.8,False])
+                            continue
+                        a,b,lo,hi=z8.DOORS[s,i]
+                        y=(lo+hi)*.5
+                        bays.append([s,k,i,x,y,1,hi-lo,True])
+                        doors.append([s,i,a,b,y,hi-lo])
+                        road='town/RybnyTerrace' if s==1 else 'town/road'
+                        paths=[[lo,road,.001,'town/Lot_E08D']]*3
+                        if (s,i)==(9,2):
+                            paths=[[lo-.147*j,'town/Z8Step'+str(j),0,'town/Lot_E08D'] for j in range(3)]
+                        fixture+=add8('TW660 access path',['E08D',a,b,y,hi-lo,0,1,paths])
+                        fixture+=add8('TW660 door paving',['E08D',s,i,[road],[[0,1,0,[]]]*5])
+                fixture+=add8('TW_Z8',[bays,doors,[[0,.369,6.37085],[1,.733,6.22385]]])
+                panels=[[i,(i+.5)*13.641/7,6.162,7.261] for i in range(7)]
+                fixture+=add8('TW_TERRACE8',[panels,7.329,6.489,19.772,1.472,.354,.162])
+                def segment(a,b,n):
+                    return [a+(b-a)*i/n for i in range(n)]
+                tracks=[segment(a,5.334,18)+segment(5.334,b,10)+[b] if n==29 else segment(a,b,n-1)+[b]
+                        for n,a,b in z8.TRACKS]
+                fixture+=add8('TW_Z8_FOOT',tracks)
+                for token in ('TW_Z8_FOOT','5.334','7.261','19.772','1.586','town/Lot_E08D','town/Z8Step1',
+                              '6.22385','TW660 door paving','"E08D":16','4.657'):
+                    with self.assertRaises(ValueError,msg=token):z8.check(fixture.replace(token,'0',1),True)
+                start+=fixture
             if area in ('gable12','lanepair'):
                 import zydowska12 as z12
                 holes=[]

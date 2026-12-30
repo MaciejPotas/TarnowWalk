@@ -17,6 +17,8 @@ class Atlas(unittest.TestCase):
         self.assertEqual(self.sites['BP4']['node'],'OldTownEast/Lot_BP4')
         self.assertFalse(h.inside([391.42,-139.11],sites['BP4']['poly']))
         self.assertEqual(len([s for s in sites.values() if s['kind']=='candidate']),2)
+        self.assertEqual(sites['E08D']['address'],'Plac Rybny 5 / Żydowska 8')
+        self.assertEqual(sites['E08D']['addresses'],['Plac Rybny 5','Żydowska 8'])
         self.assertEqual(sites['D647']['status'],'ARCHIVE')
         self.assertNotIn('D647',self.data['queue'])
         self.assertNotIn('osm-213811614',sites)

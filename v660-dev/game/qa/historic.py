@@ -225,6 +225,11 @@ def inventory():
             tier = 'A'
         refs = [v['reference'] for v in records if v['reference'].startswith('http')] + photos[pid]
         refs.extend('https://www.openstreetmap.org/node/'+node for node in nodes)
+        if pid=='E08D':
+            # The imported node for no. 7 does not identify the centre's entrance.
+            addresses=['Plac Rybny 5','Żydowska 8']
+            addr=' / '.join(addresses)
+            refs.extend(['https://kirkut-tarnow.pl/en/contact/', 'https://mzb.tarnow.pl/strona/39-zydowska'])
         details = r['facade']
         if pid in MARKET:
             refs.append('https://www.openstreetmap.org/way/1013386040')

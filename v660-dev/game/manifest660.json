@@ -35,7 +35,7 @@
     "licenses/Walowa.txt": "403e2909bca3e755c6a5e6630063dd06deb0dbb91800e8d78de5481b9c232a92"
   },
   "files_revision": "W660C137",
-  "revision": "MOS-042",
+  "revision": "MOS-043",
   "source": {
     "citylife/atmosphere.gd": "c352041034a5b16c8392121107129536de9c6143bd4d37f54d53c07c2261659d",
     "citylife/coach.gdshader": "33bf91aa6eebc50d7b23fe6368daed842e2f8307645ceea2602b94151636df1e",
@@ -89,7 +89,7 @@
     "v660/bema.gd": "982e7eea43ec0bdbda2eeb8b363f6d978689cef38c295ed8d1a3a0e75d3708d1",
     "v660/bernard.gd": "eb5e78bf1a4cecb99fc60e944046fc9b20e73dc2f11b3d2cd1b391b15d6f387b",
     "v660/bima.gd": "da4abb38c58ce0543f00518c8fe8196ae029c6f633f7d6f65c337e867d331834",
-    "v660/bima_court.gd": "d3d205881bca53359440998befb8eb7a5829df4b487c14465091d29b6413b1bb",
+    "v660/bima_court.gd": "9d57ad29cdce91718567a4c4bb0efec02d11be48f102605ec69284a10eb103a0",
     "v660/bima_detail.gd": "8282e6c302e2c95a00fb12cfdf83f060759aea712f6f5c367bdc077e85833fa9",
     "v660/blocks.json": "9d0be9571b6dc714448e80e9223f9afbebe323b81404c760b198e594163f114b",
     "v660/boot.gd": "54e7d24267bcea57ec5b7ca83c8204c12e999c08e788d1d6ea17329103219bda",
@@ -119,7 +119,7 @@
     "v660/diag_store.gd": "fe43163c24cfa2413084ef5ce98da59fb20f41d7ff3932ae48b9a332542e7097",
     "v660/diag_test.gd": "fd781a4f4930e9dd4ace83f9235a28b1026bcac9718e8c6f3bf7cd8a739ea4cd",
     "v660/diagnostics.gd": "33b94e2e4652a1c6520547cb1ba325ba63ef62d4c42234b9c308a2fb94187473",
-    "v660/district.gd": "5e9b726bcc442d7d6f7a4ad35f23c108c3fa3d1c1bedabb3ce2a1e2317088dd9",
+    "v660/district.gd": "bd8032c3d6e53e083b5cf6cb2eaac501def31f46d22d586325e422d67d3e1b60",
     "v660/door_audit.gd": "c84414270edbfeb816b104e40d7a6e23a3971a44fe40c0984d1d10bdf0fb203c",
     "v660/dress_window.gdshader": "9c073268dee2afb50707c7dfad78283c000222db0338427cc7984a6e492909f3",
     "v660/drive_checks.gd": "905503850fe34591ec2edf8dc61543cf8876ccecf7787e8da90c9b15f58a81b4",
@@ -283,6 +283,7 @@
     "v660/rider_views.gd": "93205964d39401e92881066769f8cb11813d8cc543be9cb1f5096b3ab7e49f56",
     "v660/river.json": "9deb15133e92fcf7f226faf53ee63a584a3af68d41da985c0a811670104339a6",
     "v660/rybna.gd": "53dcdcf6904b3c9bfb704a0ce88c4717f116a2dc9348ebca9418023db46f4492",
+    "v660/rybny.gd": "82c80d03d9bc528697f9fa083f088da24f3e17bcf7a586c2515fbc0f4a76f2f3",
     "v660/rynek2_wing.gd": "11c0291578f04bc15fe7911959c9420d65d4476c28840bae2ec1a84f00680c96",
     "v660/rynek5_bay.gd": "2f08ed1609ee01bc824b04086eae7eff93264e5cca43cc520cbc46408abf252f",
     "v660/rynek5_ground.gd": "bd07201f3c1bb072f0316d6a95faa59ab7e8653a6f352830ebce2da22e360640",
@@ -329,7 +330,7 @@
     "v660/urszulanska.gd": "6a8a2c4b51dd5d574982ad454e81eb3ba2875dc655d3f32917927362a2bfca51",
     "v660/verify.gd": "7f6351d6100913b93384cac733cfd8b56922a2c588d3db56c524e82163e858f6",
     "v660/view_offsets.json": "245331b191779aab5e860b03adcad152255f277393f54860cc44b6e43da2ef14",
-    "v660/views.gd": "90aff8f3977531568676bd38aa3243eea31be9db7d0f46e4d26dab2432b2715c",
+    "v660/views.gd": "5a72743712c790e30d630c0f4b2572872fb71bd867a130745b7c7d01d431c46a",
     "v660/views.json": "2db65ce414ae36186dab94004240a5ee8ec3e4ea0a9586c25b014b525ed8ae7a",
     "v660/walowa.gd": "f85e9ff175a0ef15e90991e554f6e779828b4a4fe5a6392097c8c94ac9227394",
     "v660/walowa21.gd": "3e8300c6537e2b425f30d42673725c02741fd124dc967842f7bc263cd1516448",
@@ -356,7 +357,8 @@
     "v660/zydowska.gd": "6d8f1c8260f6dcfdfeb8ec7495b2c9550a15702dda847cf752ee783429102231",
     "v660/zydowska12.gd": "6c9225cb72c37650c88567c44433bf98376d86a1dae116f3b187347eb8d6a58b",
     "v660/zydowska16.gd": "70c7843f19cfca5cb5bd9ad16a1e04b823fc00870ccc91dc73cd2d2f8ae0ab9d",
-    "v660/zydowska19.gd": "954647314c3ff87b8fa71c7e67ba11b30166e23365db1b88479a57918e59d6db"
+    "v660/zydowska19.gd": "954647314c3ff87b8fa71c7e67ba11b30166e23365db1b88479a57918e59d6db",
+    "v660/zydowska8.gd": "b54c17282a02b6450e48570d61d2cf09b947dabae420862511e0c51696f3c632"
   },
   "status": "Mościckiego development sources for corridor integration. Packaged files refer to W660C137 pending integration."
 }

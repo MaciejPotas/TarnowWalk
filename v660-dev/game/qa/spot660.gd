@@ -376,6 +376,7 @@ const SCOPES={
  "gable12":[["E08F"],[335,-158],["E08F-bima","E08F-stair","E08F-grille","E08F-north","E08F-roof","E08F-front","E08F-entry","E08F-lane","E08F-gallery","E08F-view","E08F-eaves","E08F-back"]],
  "lanepair":[["E08F","E090"],[349,-163],["E090-wing","E090-gable","E090-alley","E090-join","E090-path","E08F-side","E090-plaque","E090-west","E08F-gallery"]],
  "innroof":[["E090"],[353,-161],["E090-join","E090-gable","E090-wing"]],
+ "heritage":[["E08D"],[311,-158],["E08D-heritage","E08D-side","E08D-wall","E08D-sign","E08D-front","E08D-entry","E08D-shutters","E08D-street","E08D-roof","E08D-plaque","E08D-terrace","E08D-north","E08D-centre","E08D-steps","E08D-plinth","E08D-landing","E08D-overhead"]],
  "inn":[["E090"],[360,-151],["E090-doors","E090-hinges","E090-plaque","E090-front","E090-roof","E090-west"]],
  "florence":[["DD16","E091"],[369,-151],["DD16-sign","DD16-portal","DD16-street","DD16-roof","DD16-north","E091-front","E091-grille","E091-arch","E091-return","E091-roof"]],
  "styl":[["DCF6"],[367,-138],["DCF6-shop","DCF6-entry","DCF6-street","DCF6-upper","DCF6-north"]],
@@ -490,7 +491,7 @@ func start():
  surface.add_child(scene)
  scene.set_process(false)
  terrain_and_finishes(scene)
- var measure_entries=group_name in ["gable12","inn","innroof","lanepair"] or "DD16" in targets or "DCF6" in targets or "DC35" in targets or "DC36" in targets
+ var measure_entries=group_name in ["heritage","gable12","inn","innroof","lanepair"] or "DD16" in targets or "DCF6" in targets or "DC35" in targets or "DC36" in targets
  if measure_entries:scene.measuring=true
  var built=[]
  if group_name in ["baytower","baysow","bay25","bay8","bay6","bay68","bay4","bay468"] and await bay_sources():
@@ -561,6 +562,12 @@ func start():
    initial_doors=scene.entrance_points.get("twL02",[]).size()
    built.append(row[0])
  await scene.finish_joinery()
+ if group_name=="heritage":
+  if not slopes(["E08D"]):
+   push_error("No Zydowska 8 roof")
+   get_tree().quit(2)
+   return
+  preload("res://v660/zydowska8.gd").new().build(scene)
  if group_name in ["gable12","lanepair"]:
   if not slopes(["E08F"]):
    push_error("No Zydowska 12 roof")
@@ -722,6 +729,11 @@ func start():
   await get_tree().physics_frame
   if not preload("res://v660/wekslarska19.gd").probes(scene.get_world_3d().direct_space_state):
    push_error("Wekslarska 19 pavement")
+   get_tree().quit(2)
+   return
+ if group_name=="heritage":
+  if not preload("res://v660/rybny.gd").probes(scene.get_world_3d().direct_space_state):
+   push_error("Zydowska 8 access")
    get_tree().quit(2)
    return
  if group_name in ["gable12","lanepair"]:
@@ -1628,10 +1640,11 @@ func slopes(targets):
  var poses={}
  var box=AABB(Vector3(309.,11.69,-225.),Vector3(61.,11.,36.))
  var weks="DC35" in targets
- var arch="E08F" in targets or "DD16" in targets or "E090" in targets
+ var arch="E08D" in targets or "E08F" in targets or "DD16" in targets or "E090" in targets
  if arch:box=AABB(Vector3(360.,7.14,-172.),Vector3(26.,10.,27.))
  if "E090" in targets:box=AABB(Vector3(351.,11.18,-186.),Vector3(14.,11.,37.))
  if "E08F" in targets:box=AABB(Vector3(332.,14.61,-172.),Vector3(16.,10.,25.))
+ if "E08D" in targets:box=AABB(Vector3(298.,10.21,-174.),Vector3(20.,12.,32.))
  if weks:box=AABB(Vector3(380.,11.96,-116.),Vector3(15.,10.,25.))
  var st=SurfaceTool.new()
  st.begin(Mesh.PRIMITIVE_TRIANGLES)
@@ -1658,7 +1671,7 @@ func slopes(targets):
    var mid=Vector2(a.x+b.x+c.x,a.z+b.z+c.z)/3.
    for id in targets:
     if not Geometry2D.is_point_in_polygon(mid,ring[id]):continue
-    var floors={"DC35":12.44,"DC36":15.22,"E091":11.03,"DD16":7.21,"E090":11.59,"E08F":15.16}
+    var floors={"DC35":12.44,"DC36":15.22,"E091":11.03,"DD16":7.21,"E090":11.59,"E08F":15.16,"E08D":10.63}
     var eave=floors[id] if floors.has(id) else preload("res://v660/waska.gd").LOTS[id][4]
     if minf(a.y,minf(b.y,c.y))<eave-.061:continue
     for p in [a,b,c]:
@@ -2276,7 +2289,7 @@ func terrain_and_finishes(d):
  d.mat.set_shader_parameter("slabs",preload("res://world/district_walk41.jpg"))
  d.mat.set_shader_parameter("powder",powder)
  var saved={}
- if "E7C8" in SCOPES[group_name][0]:
+ if "E7C8" in SCOPES[group_name][0] or group_name=="heritage":
   # The bank cut is outside the preview. Require the court to remain
   # disjoint from all existing surveyed threshold corrections.
   for name in ["threshold_grades","tarnovia_bank"]:
@@ -2289,8 +2302,7 @@ func terrain_and_finishes(d):
       return
   preload("res://v660/bima.gd").landing(d,saved)
  var center=SCOPES[group_name][1]
-
- var half=144 if group_name=="mosfork" else 48 if SCOPES[group_name][0].size()>1 or group_name=="twL02" else 24
+ var half=144 if group_name=="mosfork" else 48 if SCOPES[group_name][0].size()>1 or group_name in ["twL02","heritage"] else 24
  if group_name=="baytower":
   for x in [624,672,720]:
    for z in [480,528]:d.terrain(x,z)
