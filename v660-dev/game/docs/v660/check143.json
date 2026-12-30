@@ -1,0 +1,712 @@
+{
+  "access": {
+    "entries": 2070,
+    "street_samples": 9,
+    "threshold_samples": 15
+  },
+  "frames": 429,
+  "baseline_only": [
+    "historic-E094-angle",
+    "historic-E094-cornice",
+    "historic-E094-cross",
+    "historic-E094-dish",
+    "historic-E094-door",
+    "historic-E094-gable",
+    "historic-E094-gate",
+    "historic-E094-local",
+    "historic-E094-long",
+    "historic-E094-north",
+    "historic-E094-passage",
+    "historic-E094-plate",
+    "historic-E094-rear",
+    "historic-E094-relief",
+    "historic-E094-return",
+    "historic-E094-shop",
+    "historic-E094-szeroka",
+    "historic-E094-top",
+    "historic-E094-west",
+    "historic-E094-yard",
+    "historic-E6DF-annex",
+    "historic-E6DF-dormer",
+    "historic-E6DF-east",
+    "historic-E6DF-facade",
+    "historic-E6DF-full",
+    "historic-E6DF-gable",
+    "historic-E6DF-lettering",
+    "historic-E6DF-link",
+    "historic-E6DF-planters",
+    "historic-E6DF-portal",
+    "historic-E6DF-return",
+    "historic-E6DF-roof",
+    "historic-E6DF-shop",
+    "historic-E6DF-sign",
+    "historic-E6DF-south",
+    "historic-E6DF-step",
+    "historic-E6DF-upright",
+    "historic-E6DF-windows"
+  ],
+  "baseline": 391,
+  "retired": [],
+  "matched": 391,
+  "mismatches": {},
+  "missing": [],
+  "public_views": {
+    "DB74": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "E093": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "E090": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "E091": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "twL02": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "twL02w": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "DBAB": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "DAC2": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "BP4": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "E092": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "E094": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "DB72": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "D7A6": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "DB73": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "DCF3": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "DC36": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "E6DF": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "DDB3": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "E7C8": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "DC35": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "DCF6": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "DD16": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "E08D": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "E08F": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "DCF7": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ]
+  },
+  "isolation_samples": 3690,
+  "seconds": 123.42,
+  "bima_perimeter": 84,
+  "market": {
+    "customers": 12,
+    "animated": 12,
+    "stacks": 9,
+    "baskets": 10,
+    "awnings": 12,
+    "produce": 5281,
+    "source": "menu.log",
+    "survey_animation_sample": false,
+    "pck_sha256": "a9a4d71018b0f9063f074989de419908ab468f3bda3b5680b280117f42fda321"
+  },
+  "walowa": {
+    "facades": 6,
+    "windows": 67,
+    "entries": 13
+  },
+  "median_draw_calls": 5520.0,
+  "median_triangles": 10937434.0,
+  "revision": "W660C143",
+  "code": "47ae957b8b22843e65044d5ae47cf1ea17b9a2dc",
+  "engine": "4.7.2 Windows",
+  "baseline_code": "e3515e420a429e16d2c537648da151dcca500da0",
+  "windows_sha256": "f89649cc6791d7a05f8b0aa10aeb2709146cf23cf76df4083c53e4d6d232dda8",
+  "pck_sha256": "a9a4d71018b0f9063f074989de419908ab468f3bda3b5680b280117f42fda321",
+  "qa": 366,
+  "fleet": 6,
+  "assets": 297,
+  "starts": 75,
+  "start_errors": [],
+  "route_samples": 1431,
+  "obstructions": 0,
+  "passages": 54,
+  "max_step_m": 0.01594186,
+  "planting_hits": 6,
+  "retained_bays": 38,
+  "dbab_doors": 5,
+  "dbab_probes": 15,
+  "dac2_doors": 2,
+  "dac2_probes": 6,
+  "dac2_local_probes": 9,
+  "dac2_old_triangles": 3,
+  "gate_inset_m": 0.94,
+  "full": {
+    "before": {
+      "first_ms": 73454,
+      "last_ms": 117470,
+      "foreground_samples": 3525,
+      "exit": 0,
+      "right_focus_samples": 0,
+      "game_focused": false,
+      "visible_samples": 588,
+      "secondary_verified": true,
+      "seconds": 119.32251820000238
+    },
+    "after": {
+      "first_ms": 75107,
+      "last_ms": 121594,
+      "foreground_samples": 3690,
+      "exit": 0,
+      "right_focus_samples": 0,
+      "game_focused": false,
+      "visible_samples": 616,
+      "secondary_verified": true,
+      "seconds": 123.4228704000052
+    }
+  },
+  "local_only": [
+    {
+      "area": "hotel",
+      "frames": 19,
+      "lots": [
+        "E6DF"
+      ],
+      "first_ms": 15755,
+      "last_ms": 16419,
+      "seconds": 17.538
+    },
+    {
+      "area": "bp5",
+      "frames": 20,
+      "lots": [
+        "E094"
+      ],
+      "first_ms": 11185,
+      "last_ms": 11769,
+      "seconds": 12.391
+    }
+  ],
+  "BP4_survey": [
+    345,
+    2.54778671264648,
+    3.0611686706543,
+    [
+      [
+        391.348175048828,
+        -139.352462768555,
+        "Lot_E092",
+        5.51
+      ],
+      [
+        391.876617431641,
+        -138.442443847656,
+        "Lot_BP4",
+        5.51
+      ],
+      [
+        391.348175048828,
+        -139.352462768555,
+        "Lot_E092",
+        9.41
+      ],
+      [
+        391.876617431641,
+        -138.442443847656,
+        "Lot_BP4",
+        9.41
+      ],
+      [
+        391.348175048828,
+        -139.352462768555,
+        "Lot_E092",
+        12.41
+      ],
+      [
+        391.876617431641,
+        -138.442443847656,
+        "Lot_BP4",
+        12.41
+      ]
+    ]
+  ],
+  "BP4_access": {
+    "windows": 29,
+    "approach": 3,
+    "gate": 13,
+    "yard_doors": 74,
+    "street": 132,
+    "max_step": 0.0216
+  },
+  "E092_access": {
+    "capsule": 130,
+    "max_step": 0.015,
+    "rays": 6,
+    "trunk": "GardenMaple",
+    "obstacles": [
+      "OpenLeaf",
+      "GardenBench"
+    ],
+    "clear_width": 1.339,
+    "tips": 270,
+    "portal": 3.195,
+    "cornices": 3
+  },
+  "DCF3_access": {
+    "capsules": 33,
+    "max_lateral": 0.1758,
+    "bays": 16,
+    "attic": 11,
+    "steps": 7,
+    "doors": 4,
+    "max_rise": 0.155
+  },
+  "DC36_access": {
+    "bays": 5,
+    "probes": 3,
+    "rise_m": 0.1735,
+    "side_windows": 11,
+    "door": 10.197,
+    "grade_m": 3.5824,
+    "capsules": 12
+  },
+  "DC35_access": {
+    "bays": 8,
+    "doors": 2,
+    "capsules": 94,
+    "max_step_m": 0.00278
+  },
+  "court": {
+    "furniture": [
+      6.15141296386719,
+      5.9465012550354,
+      6.17212820053101,
+      5.97135639190674,
+      6.28613376617432,
+      9.32430553436279
+    ],
+    "capsules": 1369,
+    "tread_centres": 30,
+    "paths": [
+      [
+        "alley",
+        0.0,
+        72,
+        0.00426435470581055,
+        5.42831945419312,
+        5.51158094406128
+      ],
+      [
+        "stairs",
+        -0.79,
+        55,
+        0.0584142208099365,
+        2.94368672370911,
+        4.68000030517578
+      ],
+      [
+        "stairs",
+        0.0,
+        55,
+        0.0644361972808838,
+        2.93694114685059,
+        4.68000030517578
+      ],
+      [
+        "stairs",
+        0.79,
+        55,
+        0.0609984397888184,
+        2.93149662017822,
+        4.68000030517578
+      ],
+      [
+        "south",
+        0.0,
+        130,
+        0.039179801940918,
+        3.84378266334534,
+        4.68000030517578
+      ],
+      [
+        "lip",
+        0.0,
+        31,
+        0.00826311111450195,
+        4.65261650085449,
+        4.68000030517578
+      ],
+      [
+        "join",
+        0.0,
+        136,
+        0.0448954105377197,
+        3.09601140022278,
+        4.76655197143555
+      ],
+      [
+        "court",
+        0.0,
+        338,
+        0.0380778312683105,
+        4.6263313293457,
+        5.28728771209717
+      ],
+      [
+        "portal",
+        0.0,
+        159,
+        0.0227622985839844,
+        3.83268666267395,
+        4.59896802902222
+      ],
+      [
+        "west",
+        0.0,
+        54,
+        0.0105166435241699,
+        4.59291934967041,
+        4.78887224197388
+      ],
+      [
+        "cross",
+        0.0,
+        238,
+        0.00278282165527344,
+        2.79756259918213,
+        3.2656717300415
+      ],
+      [
+        "island",
+        0.0,
+        46,
+        0.0729999542236328,
+        4.78900003433228,
+        5.08500003814697
+      ]
+    ]
+  },
+  "Waska": {
+    "D7A6": {
+      "capsules": 116,
+      "doors": 1,
+      "supports": 22,
+      "decks": 2,
+      "slab_checks": 6,
+      "max_step": 0.008
+    },
+    "DB72": {
+      "capsules": 150,
+      "doors": 2,
+      "supports": 10,
+      "decks": 1,
+      "slab_checks": 3,
+      "max_step": 0.0097
+    },
+    "DB73": {
+      "capsules": 124,
+      "doors": 2,
+      "supports": 20,
+      "decks": 2,
+      "slab_checks": 6,
+      "max_step": 0.0068
+    },
+    "DB74": {
+      "capsules": 156,
+      "doors": 1,
+      "supports": 26,
+      "decks": 2,
+      "slab_checks": 6,
+      "max_step": 0.0055
+    }
+  },
+  "passage": {
+    "bays": 26,
+    "arcades": 7,
+    "entries": 3,
+    "thresholds": 15,
+    "approaches": 9,
+    "capsules": 225,
+    "clearance": 4.1068,
+    "max_step": 0.005099
+  },
+  "DCF6": {
+    "front_bays": 17,
+    "doors": 3,
+    "traces": 18,
+    "street": 78,
+    "max_step": 0.01451,
+    "rays": 9,
+    "thresholds": 15
+  },
+  "approach": {
+    "capsules": 447,
+    "max_step": 0.007954,
+    "side_windows": 2,
+    "side_vents": 1
+  },
+  "E090": {
+    "front_bays": 5,
+    "gates": 2,
+    "capsules": 104,
+    "rays": 6,
+    "approaches": 6,
+    "thresholds": 10,
+    "max_step": 0.01104
+  },
+  "E08F": {
+    "bays": 47,
+    "gates": 1,
+    "grilles": 7,
+    "capsules": 218,
+    "approaches": 3,
+    "thresholds": 5,
+    "max_step": 0.011093
+  },
+  "E08D": {
+    "bays": 23,
+    "doors": 4,
+    "approaches": 12,
+    "thresholds": 20,
+    "panels": 7,
+    "capsules": 575,
+    "stairs": 87,
+    "max_stair_delta": 0.085411
+  },
+  "DCF7": {
+    "bays": 39,
+    "doors": 4,
+    "approaches": 12,
+    "thresholds": 20,
+    "vents": 2,
+    "capsules": 348,
+    "bend": 62,
+    "wall": "Lot_DCF3",
+    "max_step": 0.0098
+  },
+  "E6DF": {
+    "bays": 23,
+    "doors": 1,
+    "planters": 5,
+    "approaches": 3,
+    "thresholds": 5,
+    "link_rays": 1,
+    "door_rays": 3,
+    "capsules": 274,
+    "max_step": 0.012436
+  },
+  "E094": {
+    "bays": 69,
+    "doors": 6,
+    "approaches": 18,
+    "thresholds": 30,
+    "capsules": 582,
+    "max_step": 0.004246
+  },
+  "review": {
+    "E6DF": {
+      "ids": [
+        "E6DF"
+      ],
+      "action": "review",
+      "note": "Siedem par, dwa dotychczasowe zbli\u017cenia i 18 nowych uj\u0119\u0107. Napis APART i wszystkie litery HOTEL widoczne w upright. Dwie pary okien wok\u00f3\u0142 wej\u015bcia, klinowy wz\u00f3r drzwi, zewn\u0119trzne szyby i szczyt z w\u0119\u017csz\u0105 par\u0105 na g\u00f3rze zgodne z TCI. Sprawdzono obej\u015bcie \u0142\u0105cznika i pr\u00f3g. Przybli\u017cone liternictwo, donice, schody, dach i tylna \u015bciana.",
+      "revision": "W660C143",
+      "reviewer": "hotel-review",
+      "decision": "PASS",
+      "scores": {
+        "shape": 18,
+        "facade": 18,
+        "openings": 14,
+        "roof": 8,
+        "ground": 8,
+        "materials": 7,
+        "details": 4,
+        "surroundings": 4,
+        "technical": 5
+      },
+      "blockers": [],
+      "evidence": "Atlas W660C143, views/E6DF-* i historic-E6DF-*",
+      "total": 86
+    },
+    "E094": {
+      "ids": [
+        "E094"
+      ],
+      "action": "review",
+      "note": "Siedem par i 20 uj\u0119\u0107 dodatkowych. Cztery osie, dekoracja gzymsu, kolanko i szyld widoczne od p\u00f3\u0142nocy. Oba tylne progi bez szczelin. Antena i mocowanie nad dachem Szerokiej 3. Sze\u015b\u0107 wej\u015b\u0107, 18 trafie\u0144 i 582 pr\u00f3by bez blokady. Uproszczone wn\u0119ki i wystawy, zaplecze i cz\u0119\u015b\u0107 podzia\u0142\u00f3w od Szerokiej przybli\u017cone. Blisko siebie pozostaj\u0105 dwa spusty na styku dzia\u0142ek.",
+      "revision": "W660C143",
+      "reviewer": "corner-review",
+      "decision": "PASS",
+      "scores": {
+        "shape": 18,
+        "facade": 17,
+        "openings": 13,
+        "roof": 9,
+        "ground": 9,
+        "materials": 8,
+        "details": 4,
+        "surroundings": 4,
+        "technical": 5
+      },
+      "blockers": [],
+      "evidence": "Atlas W660C143, views/E094-* i historic-E094-*",
+      "total": 87
+    }
+  }
+}
