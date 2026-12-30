@@ -28,7 +28,7 @@ static func belongs(p):
  return false
 
 # ALS levels share a common offset on all three sides. Keep the street
-# threshold on the live sidewalk, which rises northwards in this tile.
+# threshold on the continuous northbound fall of the corrected sidewalk.
 const WINE2=Color("942532")
 const BASE=Color("ccc5bc")
 const STONE=Color("ae9982")
@@ -40,7 +40,7 @@ const CENTRES=[[1.15,3.25,5.30,8.45,10.05,14.55],[2.13],[2.50,7.30,10.20,13.10]]
 const WIDTHS=[[1.08,1.08,1.08,1.,1.,1.31],[1.34],[1.22,1.13,1.13,1.13]]
 const LIFT=1.285
 const SILL_M=-6.294
-const SILL_S=-5.075
+const SILL_S=-6.13
 const STREET_VERTICES=[5,6,19,20,21,22,23,24,25,26]
 
 func face_point(v):

@@ -51,9 +51,9 @@ class SpotTest(unittest.TestCase):
                 start+='TW_MOS tower profile 848 424 [0.094,0.09,0.087,0.078,0.074,0.071,0.064,0.061,0.059]\nTW_MOS roofE4BE 33 31\n'
                 start+='TW_MOS tower collisions {"lime650_498":733,"lime650_499":1091,"wall650_498":1,"wall650_499":9}\n'
                 start+='TW_MOS tower replacement {"lime650_498":733,"lime650_499":1091,"metal650_498":812,"metal650_499":942,"oak650_498":1924,"oak650_499":3200,"render650_498":7469,"render650_499":12028,"roof650_3":1258,"rooms650_498":52,"rooms650_499":116,"wall650_498":1,"wall650_499":9}\n'
-            if area=='baysow':
-                start+='TW_MOS sow approach sample\n'*6+'TW_MOS sow entries 6\nTW_MOS sow turns 64\nTW_MOS sow setback 70\n'
-                start+='TW_MOS sow profile 549 366 [0.08,0.075,0.069,0.088,0.076,0.064]\nTW_MOS roofD7D4 17 17\n'
+            if area in ('baysow','baylas'):
+                start+='TW_MOS sow approach sample\n'*9+'TW_MOS Sowinskiego grade 2870\nTW_MOS sow entries 9\nTW_MOS sow turns 64\nTW_MOS sow setback 70\n'
+                start+='TW_MOS sow profile 549 366 [0.08,0.075,0.069,0.067,0.076,0.085]\nTW_MOS roofD7D4 17 17\n'
                 for action in ('collisions','replacement'):
                     start+='TW_MOS sow '+action+' {"wall650_599":3,"wall650_600":5}\n'
             if area in ('bay4','bay468'):
@@ -67,11 +67,11 @@ class SpotTest(unittest.TestCase):
                 start+='TW_MOS rear8 24\nTW_MOS gable 10\nTW_MOS eight 580 290 9 6.151\n'
                 start+='TW_MOS eight approach x\n'*3+'TW_MOS eight entries 3\n'
                 start+='TW660 D760 datum [-6.603,2.083,31,{"roof650_3":[14,0],"wall650_599":[20,20],"wall650_600":[4,4],"wall650_699":[11,11]}]\n'
-            if area in ('bay25','bay8','bay6','bay68','bay4','bay468','baysow','baytower'):
+            if area in ('bay25','bay8','bay6','bay68','bay4','bay468','baysow','baylas','baytower'):
                 start+='TW_MOS bay 81 []\nTW_MOS bay edges 224 362\nTW_MOS bay supports 644 [-6.418,-6.435,-6.476,-6.493] -0.012 0.153\n'
                 extra=('rear8 24','gable 10','580','290',' 9 ','6.151','entries 3','approach','-6.603','2.083','31','11,11') if area in ('bay8','bay68','bay468') else ()
                 if area=='baytower':extra+=('hall 48','turns 144','clear 52','paving 11','approach','entries 9','848','424','0.094','33 31','collisions','1091','1258','replacement')
-                if area=='baysow':extra+=('approach','turns','setback 70','entries 6','549','366','0.088','17 17','collisions','wall650_600','replacement')
+                if area in ('baysow','baylas'):extra+=('approach','turns','setback 70','grade 2870','entries 9','549','366','0.067','17 17','collisions','wall650_600','replacement')
                 if area in ('bay4','bay468'):extra+=('four entries','four approach','four collisions','455','182','0.081','17 18','m4patina','12518','282','rooms650')
                 if area in ('bay6','bay68','bay468'):extra+=('six collisions','projections 12','360','180','21 [','0.068','19 20','1044','2002','metal650','rooms650')
                 for token in ('bay 81','224','362','644','-6.435','-0.012','0.153')+extra:

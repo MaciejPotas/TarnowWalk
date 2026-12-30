@@ -32,6 +32,35 @@ def run():
         for x,z,before,_ in vertices:
             i=3*((z+450)*1584+x+880)
             assert abs(float(data[i])-before)<.0001 and data[i+1]<-6 and data[i+2]>=0,slot
+    sow=unpack("sow").reshape(-1,3)
+    ix=sow[:,0].astype(int)
+    assert np.array_equal(ix,sow[:,0]) and len(np.unique(ix))==len(ix)
+    assert np.all(ix%3==0) and np.all(data[ix+2]>=0)
+    assert np.array_equal(data[ix],sow[:,1])
+    assert np.max(np.abs(sow[:,1]-sow[:,2]))<2.4
+    assert not set(ix).intersection(3*((z+450)*1584+x+880) for group in protected.values() for x,z,*_ in group)
+    data[ix]=sow[:,2]
+    # Sample the same diagonal used by district.terrain. Survey stations
+    # run northwards from the corner via number 2 to number 4.
+    def pavement(x,z):
+        x+=880
+        z+=450
+        i,j=int(x),int(z)
+        a,b=x-i,z-j
+        k=3*(j*1584+i)
+        return (data[k]*(1-max(a,b))+data[k+4755]*min(a,b)
+                +data[k+3]*max(0,a-b)+data[k+4752]*max(0,b-a))
+    for a,b,lo,hi in [((-211,40.04),(-214.47,24.78),-5.817,-6.407),
+                       ((-214.47,24.78),(-217.61,9.73),-6.407,-6.91)]:
+        dx,dz=np.subtract(b,a)
+        length=np.hypot(dx,dz)
+        for d in (.31,.65,.939,1.54):
+            heights=np.array([pavement(a[0]+u*dx-d*dz/length,a[1]+u*dz+d*dx/length)
+                              for u in np.linspace(0,1,81)])
+            assert np.max(abs(heights-np.linspace(lo,hi,81)))<.064,(a,d,heights)
+            assert np.max(abs(np.diff(heights)))*80/length<.098
+            assert np.max(np.diff(heights))<.003
+    print("Sowińskiego",len(ix),"vertices, 648 pavement samples")
     yard=unpack('yard').reshape(-1,3)
     assert len(set(yard[:,0]))==len(yard)
     core=set(yard[yard[:,2]==1,0])

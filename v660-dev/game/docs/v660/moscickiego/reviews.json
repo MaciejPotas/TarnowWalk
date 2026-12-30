@@ -692,9 +692,9 @@
   ],
   "D7D4": [
     "LOCAL_ACCEPTED",
-    "MOS-040",
-    "Odwrócony spadek Sowińskiego względem ALS. Podwórze częściowo hipotetyczne.",
-    "Sprawdzić docelowy profil wlotu i relację z D7D3, słupkiem, parkomatem i zielenią.",
+    "MOS-044",
+    "Podwórze bez zdjęć, kadr ucina skraj tylnego stopnia. Miejsca skośne i oznakowanie wymagają osobnego sprawdzenia.",
+    "Ocenić przy D7D3 i w pełnym mieście z wyposażeniem.",
     [
       [
         "mos-sow0",
@@ -725,6 +725,16 @@
         "mos-sow10",
         83,
         "17/18/13/9/7/8/4/2/5. QA potwierdziło 24 ujęcia i 70 testów cofnięcia. 9/9 w pełnej inspekcji, rozety zamocowane."
+      ],
+      [
+        "mos-la4",
+        85,
+        "17/18/13/9/9/8/4/2/5. Spadek do nr 4 zgodny z ALS, S3 3,586 m do nadproża. Progi uliczne 67–85 mm."
+      ],
+      [
+        "mos-la8",
+        85,
+        "17/18/13/9/9/8/4/2/5. 26 ujęć. Spadek do końca nr 4 wynosi 1,107 m, szczyt na z=39 od 6,50% do 8,18%. Dziewięć dojść kontrolerem."
       ]
     ]
   ],
@@ -758,6 +768,19 @@
         "mos-kr10",
         85,
         "18/18/13/8/8/9/4/2/5. 33 kadry, styk do gzymsu apteki i sufit sklepu potwierdzone. 11 pomiarów wstawki chodnika i otoczenia."
+      ]
+    ]
+  ],
+  "D7D3": [
+    "REJECTED",
+    "MOS-044",
+    "Brak Łasucha w drugiej osi. Dach bez kominów.",
+    "Po korekcie terenu odtworzyć obie kondygnacje i wejście, sprawdzić krawędź drugiego daszku.",
+    [
+      [
+        "mos-la2",
+        35,
+        "11/6/4/5/1/4/1/1/2. Na miejscu dwóch kondygnacji widoczny jeden rząd pięciu ciemnych okien. Brak wejścia i szyldu."
       ]
     ]
   ]

@@ -131,9 +131,12 @@ def entries():
             r['notes']=r.get('notes','')+'\n\n'+west2[0].strip()+'\n\n'+part.strip()
             if key in ('E0FE','D870','E0CD'):
                 r.update(reference='zachod2.md',confidence='zdjęcie częściowe / ALS' if key=='E0FE' else 'prawdopodobna identyfikacja ze zdjęcia / ALS')
+        if key in ('D7D3','D7D4','E4BE','E4BF','BAY25'):
+            r.setdefault('notes','')
+            r['notes']+='\n\n'+(DOC/'references/wloty1.md').read_text('utf-8-sig')
         if key=='BAY25':
             r.update(reference='jezdnie.md',confidence='ortofoto / geometria Krakowskiej',
-                     notes=(DOC/'references/jezdnie.md').read_text('utf-8-sig').split('### Pas postojowy')[-1])
+                     notes=r['notes']+'\n\n'+(DOC/'references/jezdnie.md').read_text('utf-8-sig').split('### Pas postojowy')[-1])
         nearby=[p for p in west[1:] if key in p.split('\n')[0].split()]
         if nearby:
             if key in ('E00F','DF7B','DF7C','DF37','DA10','DF7E','DF7D'):

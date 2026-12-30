@@ -4,7 +4,7 @@ extends RefCounted
 # whose exposed part has no aperture in the existing triangle survey.
 static func build(d,local_lot=""):
  var west=preload("res://v660/regrade_d760.gd")
- var change=0. if local_lot=="D7D4" else west.rebase(d)
+ var change=0. if local_lot in ["D7D4","D7D3"] else west.rebase(d)
  if change>0.:west.short_walls(d)
  var rows=JSON.parse_string(FileAccess.get_file_as_string("res://v660/facets.json"))
  var facets_count=rows.size()

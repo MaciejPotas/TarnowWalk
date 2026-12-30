@@ -7,6 +7,19 @@ const SHOP47=[["E093-front", 416.326995849609, 4.05619192123413, -160.4400024414
 const RYBNA29=[["DBAB-sign",275.76,6.434,-237.79,270.32,7.36,-233.86,56],["DBAB-cassette",265.94,6.81,-237.453,270.27,7.68,-233.803,39],["DBAB-front", 282.265014648438, 5.96554517745972, -246.309005737305, 273.86762864981296, 9.910366743229865, -237.7367301706835, 59.0], ["DBAB-left", 275.5, 6.17000007629395, -243.600006103516, 268.52514928068814, 11.153848815454662, -233.83519901667017, 78.0], ["DBAB-walowa", 270.100006103516, 6.80000019073486, -244.699996948242, 267.18956848142665, 8.670989629468426, -233.05828947691603, 67.0], ["DBAB-return", 284.21, 6.63, -222.72, 273.48, 11.0, -224.05, 68.0], ["DBAB-oriel", 276.35, 12.88, -240.73, 268.54, 13.4, -233.79, 66.0]]
 const GOLD=[["DAC2-walowa",298.6,6.1,-230.73,300.6,11.46,-244.4,71],["DAC2-gate",297.24,5.92,-235.35,299.98,6.06,-244.48,46],["DAC2-corner",277.18,5.68,-233.9,291.5,11.67,-246.2,58],["DAC2-rail",281.87,5.85,-250.54,291.16,8.24,-250.01,56],["DAC2-dormer",296.91,17.23,-234.67,295.8,19.65,-245.49,48]]
 const MOS_VIEWS=[
+ ["las-front",-200.81,-2.613,14.07,-216.041,-1.56,17.254,53],
+ ["las-left",-203.05,-2.871,30.23,-216.,-1.6,17.15,59],
+ ["las-right",-205.2,-2.66,2.4,-216.,-1.744,17.15,57],
+ ["las-entry",-210.36,-3.095,18.86,-215.46,-3.12,19.94,58],
+ ["las-walk",-212.96,-3.04,13.32,-215.46,-2.963,19.271,63],
+ ["las-sign",-210.91,-2.93,21.385,-214.863,-2.51,22.882,51],
+ ["las-door2",-212.018,-3.19,9.638,-217.36,-3.074,10.957,59],
+ ["las-upper",-209.02,-.147,19.04,-215.38,-1.241,19.507,44],
+ ["las-roof",-209.484,11.31,9.26,-221.19,1.311,18.234,61],
+ ["las-back",-239.2,5.62,13.016,-222.931,1.519,19.12,58],
+ ["las-seam",-209.315,-2.4,23.71,-214.456,-1.355,24.78,58],
+ ["las-context",-194.91,2.15,32.12,-213.81,.1,24.76,67],
+ ["las-yard",-230.14,10.22,5.69,-221.1,1.51,15.209,54],
  ["tower-saj",-184.54,-3.19,96.32,-188.103,-2.62,90.68,56],
  ["tower-hall",-181.57,-3.86,91.54,-183.581,-3.12,88.22,61],
  ["tower-jamb",-186.41,6.12,97.556,-191.602,4.412,92.941,54],
@@ -53,7 +66,9 @@ const MOS_VIEWS=[
  ["sow-balcony",-208,0.59,47,-212.6,1.08,41.33,46],
  ["sow-crest",-209.37,5.74,45.68,-212.6,5.34,41.33,47],
  ["sow-side",-197,-0.52,28.76,-212.73,-0.84,32.4,56],
- ["sow-door",-208.57,-3.77,29,-213.24,-3.74,30,53],
+ ["sow-door",-208.12,-4.58,28.9,-213.24,-4.444,30,53],
+ ["sow-yarddoor",-226.386,-4.451,28.831,-227.317,-4.727,31.162,64],
+ ["sow-run",-213.492,-4.716,22.435,-211.281,-4.661,34.512,64],
  ["sow-cross",-210,-4.07,42,-212.26,-2.61,31,77],
  ["sow-roof",-212,19,46,-221,4.4,33,57],
  ["sow-back",-230,4,16,-222,.44,32,62],
@@ -327,7 +342,8 @@ const MOS_VIEWS=[
 ]
 const SCOPES={
 
- "baysow":[["D7D4"],[-220,34],["sow-winter","sow-snow","sow-front","sow-left","sow-right","sow-walk","sow-base","sow-pair","sow-frieze","sow-corner","sow-balcony","sow-crest","sow-side","sow-door","sow-cross","sow-roof","sow-back","sow-west","sow-context","sow-steps","sow-rake","sow-plate","sow-stacks","sow-eaves"]],
+ "baylas":[["D7D3","D7D4"],[-216,20],["las-front","las-left","las-right","las-entry","las-walk","las-sign","las-door2","las-upper","las-roof","las-back","las-seam","las-context","las-yard"]],
+ "baysow":[["D7D4"],[-220,34],["sow-winter","sow-snow","sow-front","sow-left","sow-right","sow-walk","sow-base","sow-pair","sow-frieze","sow-corner","sow-balcony","sow-crest","sow-side","sow-door","sow-yarddoor","sow-run","sow-cross","sow-roof","sow-back","sow-west","sow-context","sow-steps","sow-rake","sow-plate","sow-stacks","sow-eaves"]],
  "baytower":[["E4BE","E4BF","E0D4"],[-187,76],["tower-winter","tower-front","tower-left","tower-right","tower-walk","tower-east","tower-street","tower-short","tower-bow","tower-balcony","tower-door","tower-shop","tower-rib","tower-dome","tower-crown","tower-roof","tower-ridge","tower-seam","tower-seamtop","tower-yard","tower-join","tower-context","tower-arch","tower-lower","tower-saj","tower-hall","tower-jamb","tower-toe","tower-pharmacy","tower-return","tower-sill","tower-10joint","tower-12joint"]],
  "bay4":[["E4BF"],[-197,62],["four-front","four-left","four-right","four-walk","four-door","four-number","four-bay","four-sign","four-roof","four-context","four-upper","four-shop","four-return","four-attic","four-base","four-brick","four-eastsign","four-rear","four-elbow","four-sill","four-westwalk","four-skylight","four-advert","four-atticside"]],
  "bay468":[["E4BF","E0D4","D760"],[-215,54],["strip-overview","strip-sidewalk","strip-return","strip-join","strip-pipe","strip-ridge","strip-air","strip-behind","pair-east","pair-west","pair-join","pair-low"]],
@@ -432,7 +448,7 @@ func start():
  var targets=SCOPES[group_name][0]
  var ids=SCOPES[group_name][2]
  for id in ids:
-  if group_name in ["baytower","baysow","bay25","bay8","bay6","bay68","bay4","bay468"] or group_name.begins_with("mos"):
+  if group_name in ["baytower","baylas","baysow","bay25","bay8","bay6","bay68","bay4","bay468"] or group_name.begins_with("mos"):
    for pose in MOS_VIEWS:
     if pose[0]==id:views.append(pose)
    continue
@@ -494,12 +510,12 @@ func start():
  var measure_entries=group_name in ["heritage","gable12","inn","innroof","lanepair"] or "DD16" in targets or "DCF6" in targets or "DC35" in targets or "DC36" in targets
  if measure_entries:scene.measuring=true
  var built=[]
- if group_name in ["baytower","baysow","bay25","bay8","bay6","bay68","bay4","bay468"] and await bay_sources():
+ if group_name in ["baytower","baylas","baysow","bay25","bay8","bay6","bay68","bay4","bay468"] and await bay_sources():
   if group_name=="bay25":built.append("survey25")
   elif group_name in ["baytower","bay6","bay68","bay4","bay468"]:
    if await shops_source(group_name in ["bay68","bay468"]):built.append_array(targets)
-  elif group_name=="baysow":
-   if await eight_sources(true):built.append("D7D4")
+  elif group_name in ["baylas","baysow"]:
+   if await eight_sources(true):built.append_array(targets)
   elif await eight_sources():built.append("D760")
  if group_name.begins_with("mos"):
   preload("res://v660/moscickiego/street.gd").furniture(scene,group_name)
@@ -658,6 +674,7 @@ func start():
  scene.flush()
  for key in targets:
   var lot=scene.get_node_or_null("Lot_"+key)
+  if group_name=="baylas" and key=="D7D3":lot=surface.get_node_or_null("Krakowska/wall650_600")
   if group_name in ["baytower","bay6","bay68","bay4","bay468"]:
    if key=="E4BE" and scene.has_node("Krakowska_13_E4BE") and scene.has_node("MOS_E4BE_Slopes") and built.count(key)==1:continue
    lot=scene.get_node_or_null("MOS_Entry_"+key)
@@ -1491,7 +1508,7 @@ func start():
    get_tree().quit(2)
    return
   eye.queue_free()
- if group_name in ["mosgroup","mosstar","mosrail","baytower","baysow","bay8","bay6","bay68","bay4","bay468"]:
+ if group_name in ["mosgroup","mosstar","mosrail","baytower","baylas","baysow","bay8","bay6","bay68","bay4","bay468"]:
   if group_name=="mosgroup" and not rear_support():
    push_error("Missing E0D3 rear sidewalk")
    get_tree().quit(2)
@@ -1844,12 +1861,16 @@ func survey_part(id,source,pose,lot,west):
    if not west.belongs(a):continue
    var b=pose*pts[ix[j+1]]
    var c=pose*pts[ix[j+2]]
-   if not west.belongs(b) or not west.belongs(c):return false
+   if not west.belongs(b) or not west.belongs(c):
+    if group_name=="baylas":continue
+    return false
    for p in [a,b,c]:
     st.set_normal((c-a).cross(b-a).normalized())
     st.add_vertex(p)
    count+=1
- if count!=west.PARTS[id]:return false
+ if count!=west.PARTS[id]:
+  push_error("Lot survey "+str([id,count,west.PARTS[id]]))
+  return false
  var node=MeshInstance3D.new()
  node.name=id
  node.mesh=st.commit()
@@ -1988,8 +2009,36 @@ func shops_source(with_eight):
  return true
 
 
+class LasSurvey:
+ const PARTS={"roof650_3":25,"wall650_599":3,"wall650_600":40}
+ const LOT=[
+  Vector3(-228.63,-9.866,14.77),
+  Vector3(-228.63,-0.296,14.77),
+  Vector3(-228.23,-9.866,16.38),
+  Vector3(-228.23,-0.316,16.38),
+  Vector3(-225.63,-9.866,26.95),
+  Vector3(-225.63,-0.456,26.95),
+  Vector3(-224.2,-9.866,11.29),
+  Vector3(-224.2,2.964,11.29),
+  Vector3(-224.12,-9.866,26.66),
+  Vector3(-224.12,0.504,26.66),
+  Vector3(-223.66,3.314,11.16),
+  Vector3(-223.63,-9.866,13.62),
+  Vector3(-223.63,2.934,13.62),
+  Vector3(-220.13,3.064,25.88),
+  Vector3(-217.61,-9.866,9.73),
+  Vector3(-217.61,-0.446,9.73),
+  Vector3(-214.47,-9.866,24.78),
+  Vector3(-214.47,-0.416,24.78)]
+ static func belongs(p):
+  if preload("res://v660/sowinskiego.gd").belongs(p):return true
+  if p.x< -229. or p.x> -214. or p.z<9. or p.z>27.:return false
+  for v in LOT:
+   if v.distance_squared_to(p)<.000009:return true
+  return false
+
 func eight_sources(corner=false):
- var survey=preload("res://v660/sowinskiego.gd") if corner else preload("res://v660/regrade_d760.gd")
+ var survey=(LasSurvey if group_name=="baylas" else preload("res://v660/sowinskiego.gd")) if corner else preload("res://v660/regrade_d760.gd")
  var lot=Node3D.new()
  lot.name="Krakowska"
  surface.add_child(lot)
@@ -2008,8 +2057,9 @@ func eight_sources(corner=false):
   if id in survey.PARTS and not survey_part(id,mesh,pose,lot,survey):return false
  if corner:
   if lot.get_child_count()!=3:return false
+  if group_name=="baylas":preload("res://v660/courtyards.gd").build(scene,"D7D3")
   preload("res://v660/courtyards.gd").build(scene,"D7D4")
-  var model=survey.new()
+  var model=preload("res://v660/sowinskiego.gd").new()
   model.streets(scene)
   if not scene.has_node("Sowinskiego_2_D7D4"):return false
   scene.get_node("Lot_survey25").name="Lot_D7D4"
@@ -2066,9 +2116,13 @@ func check_steps_four(corner=null,tower=false):
  if tower:
   for entry in corner.DOORS:doors.append([entry[1],entry[2],entry[3],entry[0]])
  else:doors=[[3.05,corner.SILL_M,-.17,0],[10.25,corner.SILL_S,-.17,2]] if corner else [[2.363,-5.45,-.236],[9.04,-5.565,-.153]]
+ if corner and not tower:doors.append([0.,-6.00768,0.,3])
  var passed=0
  for target in doors:
   if tower:facade.plane(corner.EDGE[target[3]],corner.EDGE[target[3]+1])
+  elif corner and target[3]==3:
+   var rear=Vector2(-227.31749,31.1625)
+   facade.plane(rear,rear+Vector2(-.9285846,-.3711208))
   elif corner:facade.plane(corner.CORNER[target[3]],corner.CORNER[target[3]+1])
   else:facade.align4()
   walker.rig.basis=facade.f.basis
@@ -2306,7 +2360,8 @@ func terrain_and_finishes(d):
  if group_name=="baytower":
   for x in [624,672,720]:
    for z in [480,528]:d.terrain(x,z)
- elif group_name=="baysow":
+ elif group_name in ["baylas","baysow"]:
+  preload("res://v660/moscickiego/terrain.gd").sowinskiego(d)
   # Match production paving tiles at the corner, including both seams.
   for x in [624,672]:
    for z in [432,480]:d.terrain(x,z)
@@ -2374,7 +2429,7 @@ func capture():
  sun.directional_shadow_max_distance=94.
  surface.add_child(sun)
  if group_name=="baytower":sun.look_at(Vector3(-.84,-1.,.165))
- elif group_name=="baysow":sun.look_at(Vector3(-.57,-1.,-.85))
+ elif group_name in ["baylas","baysow"]:sun.look_at(Vector3(-.57,-1.,-.85))
  elif group_name in ["mos2a","mosstar"]:
   sun.look_at(Vector3(-.8,-1.,-.24))
  else:sun.look_at(Vector3(-.29,-1.,-.63) if group_name in ["mos13","mosbend","mos15","mosrow"] else Vector3(.85,-1.,.51))
@@ -2389,9 +2444,9 @@ func capture():
  add_child(panel)
  panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
  for v in views:
-  if v[0]=="sow-front":
+  if v[0] in ["las-front","sow-front"]:
    for canopy in scene.canopies:canopy.show()
-  if v[0] in ["tower-front","sow-front","E0CF-base","fork-south","bay-front","eight-front","six-front","pair-road","four-front","strip-overview"] or v[0] in ["16-front","16-opposite","2a-front"]:
+  if v[0] in ["las-front","tower-front","sow-front","E0CF-base","fork-south","bay-front","eight-front","six-front","pair-road","four-front","strip-overview"] or v[0] in ["16-front","16-opposite","2a-front"]:
    scene.mat.set_shader_parameter("winter",false)
    for roof in scene.roof_materials:roof.set_shader_parameter("winter",false)
   if v[0]=="E092-summer":

@@ -19,12 +19,12 @@ GRADE = [(-1936,-16.1),(-1850,-15.99),(-1640,-15.85),(-1480,-15.59),
 X, Z, W, H = -1936, -402, 1687, 577
 
 
-def surveyed_ground(tiff):
+def surveyed_ground(tiff,width=W):
     # WCS centres line up with whole metre coordinates in the game.
     assert hashlib.sha256(tiff.read_bytes()).hexdigest() == "25c6345306a3a191898f26c314e608ec1e616f4fcaa33064b6092e1d5b579ba0"
     with Image.open(tiff) as im:
         assert im.size==(1936,577) and im.mode=="F"
-        h=np.asarray(im,dtype=float)[:,:W]-214.67590379491807
+        h=np.asarray(im,dtype=float)[:,:width]-214.67590379491807
     assert np.isfinite(h).all() and -19<h.min()<h.max()<6
     # Short binomial filter suppresses individual outliers and lidar kerbs.
     for axis in (0,1):
@@ -34,7 +34,55 @@ def surveyed_ground(tiff):
     return h
 
 
+def sowinskiego(tiff):
+    # The eaves at Sowińskiego 2 and the imported pavement share a
+    # local offset of 1.46 m vs ALS (1.285 m vs LoD2 at this site).
+    nmt=surveyed_ground(tiff,1936)
+    raw=np.fromfile(ROOT/'terrain.bin',dtype='<f4',offset=16).reshape(1140,1584,3)
+    z,x=np.mgrid[-34:41,-233:-184]
+    def fade(v):
+        v=np.clip(v,0,1)
+        return v*v*(3-2*v)
+    # The rear of no. 6 abuts D9A3. Keep the existing party-wall
+    # centre, door dimensions and west landings out of the blend.
+    extent=230+4*fade((z+8)/16)
+    edge=fade((x+extent)/(extent-219))*fade((-191-x)/16)
+    edge*=fade((z+33)/41)*fade((40-z)/1.85)
+    orig=raw[z+450,x+880]
+    # Do not disturb the imported street, district boundary, the D724
+    # landing or already graded samples along the Mościckiego axis.
+    edge[orig[:,:,2]<0]=0
+    target=nmt[z-Z,x-X]+1.46
+    # Restore the two measured longitudinal gradients at the house line.
+    # Feather onto the smoothed NMT outside the 1.6 m survey strip.
+    lateral=x+214.47-(z-24.78)*.217
+    mask=fade((6-np.abs(lateral-.72))/4)
+    s=(24.78-z)*.979-(x+214.47)*.204
+    profile=-6.407-s*np.where(s>0,.0327,.0368)-.01*(lateral-.65)
+    lock=mask*fade((z-2)/6)
+    target=target*(1-lock)+profile*lock
+    y=orig[:,:,0]+edge*(target-orig[:,:,0])
+    # Level the small yard landings only at the door, then taper back
+    # into the cross slope. The surrounding grid keeps its road mask.
+    for cx,cz in [(-227.53,13.87),(-227.547,31.745)]:
+        r=np.hypot(x-cx,z-cz)
+        blend=fade((4.55-r)/2.8)
+        middle=y.ravel()[r.argmin()]
+        y+=(middle-y)*blend
+    # Match the slope at the two unmasked rows next to the imported kerb.
+    collar=(x[0]>=-212)&(x[0]<=-207)
+    y[-2,collar]=(y[-1,collar]+y[-3,collar])*.5
+    active=edge>0
+    k=3*((z+450)*1584+x+880)
+    data=np.column_stack((k[active],orig[:,:,0][active],y[active])).astype('<f4')
+    blob=data.tobytes()
+    (OUT/'sow.deflate').write_bytes(len(blob).to_bytes(4,'little')+zlib.compress(blob,9))
+    print(len(data),'Sowińskiego vertices, max correction',np.max(np.abs(data[:,1]-data[:,2])))
+    return y
+
+
 def build(tiff):
+    sowinskiego(tiff)
     nmt=surveyed_ground(tiff)
     raw = np.fromfile(ROOT/'terrain.bin', dtype='<f4', offset=16).reshape(1140,1584,3)
     west = -880-X

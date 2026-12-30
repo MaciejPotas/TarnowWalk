@@ -72,6 +72,7 @@ func setup(env,loader=null):
  data=f.get_buffer(f.get_length()-16).to_float32_array()
  MOS_TERRAIN.connect_grid(self)
  street_correction=preload("res://v660/strusinska_grade.gd").correct(self)
+ MOS_TERRAIN.sowinskiego(self)
  # DD3F. The grass crest obscured even the roof of the low hotel
  # connector. Match the retained wall650_1793, leaving both streets alone.
  var wing_changes=0

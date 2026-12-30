@@ -56,12 +56,13 @@ STREET_DOORS={
         'DB29':(-383.040,31.878,-11.396,2.316,.333,.943)},
     'mosrail':{'osm-906074649':(-1827.978,-241.201,-14.706,2.050,.118,-.993)},
     'baysow':{'D7D4_shop':(-227.214,37.251,-5.3345,1.919,-.37,.929),
-              'D7D4':(-213.439,30.083,-3.8475,2.455,.975,-.222)},
+              'D7D4':(-213.439,30.083,-4.375,3.51,.975,-.222)},
     'bay4':{'E4BF':(-190.387,64.862,-3.7865,3.327,.428,-.904)},
     'bay6':{'E0D4':(-218.102,52.323,-4.920,2.176,.371,-.929)},
     'bay8':{'D760':(-224.557,50.480,-4.277,3.168,.366,-.931)}}
 
 
+STREET_DOORS['baylas']=STREET_DOORS['baysow'].copy()
 STREET_DOORS['baytower']={**STREET_DOORS['bay4'],**STREET_DOORS['bay6'],
     'E4BE_Sajbazar':(-187.759,90.402,-4.3405,2.181,.518,.856),
     'E4BE_hall':(-183.638,87.851,-3.7495,3.237,.518,.856),
@@ -119,14 +120,15 @@ def check_log(log,area,preview):
                 'metal650_499':942,'oak650_498':1924,'oak650_499':3200,'render650_498':7469,
                 'render650_499':12028,'roof650_3':1258,'rooms650_498':52,'rooms650_499':116}:
             raise ValueError('legacy tower meshes')
-    if area=='baysow':
+    if area in ('baysow','baylas'):
         profile=re.findall(r'^TW_MOS sow profile 549 366 (.+)$',log,re.M)
         if (len(profile)!=1 or log.count('TW_MOS roofD7D4 17 17')!=1 or
-                log.count('TW_MOS sow entries 6')!=1 or log.count('TW_MOS sow approach ')!=6 or
+                log.count('TW_MOS sow entries 9')!=1 or log.count('TW_MOS sow approach ')!=9 or
+                log.count('TW_MOS Sowinskiego grade 2870')!=1 or
                 log.count('TW_MOS sow turns 64')!=1 or log.count('TW_MOS sow setback 70')!=1):
             raise ValueError('incomplete corner, roof or approach at Sowińskiego')
         steps=json.loads(profile[0])
-        if len(steps)!=6 or not all(abs(v-y)<.005 for v,y in zip(steps,(.08,.075,.069,.088,.076,.064))):
+        if len(steps)!=6 or not all(abs(v-y)<.005 for v,y in zip(steps,(.08,.075,.069,.067,.076,.085))):
             raise ValueError('unexpected height at Sowińskiego')
         for action in ('collisions','replacement'):
             parts=re.findall(r'^TW_MOS sow '+action+r' (.+)$',log,re.M)
@@ -181,7 +183,7 @@ def check_log(log,area,preview):
                 parts!={'roof650_3':[14,0],'wall650_599':[20,20],
                         'wall650_600':[4,4],'wall650_699':[11,11]}):
             raise ValueError('unexpected original mesh at number eight')
-    if area in ('bay25','bay8','bay6','bay68','bay4','bay468','baysow','baytower'):
+    if area in ('bay25','bay8','bay6','bay68','bay4','bay468','baysow','baylas','baytower'):
         hits=re.findall(r'^TW_MOS bay supports 644 (\[.*\]) (-?[0-9.]+) ([0-9.]+)$',log,re.M)
         if len(hits)!=1 or log.count('TW_MOS bay 81 ')!=1 or log.count('TW_MOS bay edges 224 362')!=1:
             raise ValueError('incomplete Sowinskiego parking survey')
@@ -433,8 +435,8 @@ def probe(dst,area):
     check_package(dst)
     name=f'headless-{area}.log'
     subprocess.run([sys.executable,'-B',str(GAME/'qa/engine660.py'),'--mode','headless',
-                    '--timeout','65',str(dst),'--log-file',name,'--quit-after','600',
-                    *(['--fixed-fps','60'] if area in ('bay468','baytower') else []),
+                    '--timeout','65',str(dst),'--log-file',name,'--quit-after','1200' if area=='baylas' else '600',
+                    *(['--fixed-fps','60'] if area in ('bay468','baytower','baysow','baylas') else []),
                     '--','--spot660','--area='+area],check=True)
     check_log((dst/name).read_text('utf-8-sig'),area,False)
     (dst/'probe.json').write_text(json.dumps({'area':area,'log':digest(dst/name)}),'utf8')
