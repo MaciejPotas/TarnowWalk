@@ -11,16 +11,19 @@ var glaze
 var rust
 
 func build(host):
- f=host
- ink=f.d.material("342d29",.56)
- straw=f.d.material("e4cfa6",.84)
- glaze=f.d.material("becac4",.84)
- rust=f.d.material("aa5340",.86)
+ prepare_facade(host)
  corner31()
  tobacco33()
  ceramics35()
  balcony37()
  forteczna()
+
+func prepare_facade(host):
+ f=host
+ ink=f.d.material("342d29",.56)
+ straw=f.d.material("e4cfa6",.84)
+ glaze=f.d.material("becac4",.84)
+ rust=f.d.material("aa5340",.86)
 
 func start(id,a,b,level,cap,finish):
  key=id
@@ -352,7 +355,16 @@ func west_door(x,w):
  f.box(x,2.833,.429,w-.176,.472,.065,f.d.panes[0])
  f.box(x,b+(2.396-b)*.5,.427,w-.218,2.396-b,.063,f.d.panes[0])
  f.box(x,2.498,.466,w-.084,.133,.079,f.walnut)
- f.box(x,b+.453,.479,w-.209,.731,.052,f.d.material("315847",.72))
+ # Two separate offers on the lower panel and glazing, using generic text.
+ var green=f.d.material("337549",.69)
+ f.box(x,b+.444,.467,w-.178,.813,.049,f.walnut)
+ f.box(x,b+.45,.501,w-.319,.679,.033,green)
+ f.text(x-.081,b+.581,.526,"KREDYTY",.137)
+ for j in 3:f.box(x-.078,b+.423-j*.071,.528,.59-j*.058,.019,.013,f.pale)
+ f.box(x+.034,b+1.063,.477,.519,.257,.027,green)
+ f.box(x+.034,b+1.119,.503,.412,.068,.028,f.cream)
+ f.box(x+.034,b+1.119,.523,.337,.036,.014,f.red)
+ f.text(x+.034,b+1.018,.503,"RATY",.074)
  f.box(x,b+1.817,.473,.334,.145,.024,f.white)
  f.box(x-.513,b+1.284,.533,.054,.416,.18,f.metal)
  f.box(x,b+.019,.402,w+.151,.071,.524,f.zinc)
@@ -415,7 +427,17 @@ void fragment(){
  brick.shader=shader
  f.band(8.576,.191,9.418,brick,.047)
  f.band(1.962,.192,3.675,f.cream,.048)
- for i in 8:f.band(.387+i*.433,.226,.018,f.stone,.021)
+ # The photographed entrance has a warmer render and a tiled base.
+ var west=5.*f.width/6.
+ var sand=f.d.material("e8cf99",.88)
+ var tile=f.d.material("be907d",.86)
+ f.box(west,1.959,.221,f.width/3.,3.643,.039,sand)
+ for i in 12:
+  var length=f.width/36.
+  var u=west+(i-5.5)*length
+  if i in [7,8,9,10]:continue
+  f.box(u,.077,.263,length-.011,.634,.037,tile)
+ for i in 8:f.band(.401+i*.433,.248,.018,f.stone,.019)
  var spacing=f.width/6.
  f.box(f.width-spacing,12.931,.247,spacing*2.,.319,.083,f.white)
  for i in 6:
@@ -460,13 +482,17 @@ void fragment(){
  # Only the western crown is visible on the photograph of number 41.
  for i in [1,4]:
   # Leave the consoles above the first shop clear of the fascia.
-  var center=spacing*(i+.5) if i==4 else spacing*1.98
-  var length=spacing*2.83 if i==4 else spacing*1.844
-  f.box(center,3.439,.363,length,.457,.172,f.red if i==4 else ink)
   if i==4:
-   f.text(spacing*5.387,3.519,.477,"finanse",.239)
-   f.text(spacing*5.387,3.336,.477,"doradztwo finansowe",.114)
-  else:f.text(center,3.435,.477,"USŁUGI",.193)
+   var center=spacing*5.03
+   var length=spacing*1.61
+   f.box(center,3.437,.357,length+.066,.517,.149,ink)
+   f.box(center,3.437,.428,length,.466,.044,f.red)
+   f.text(center,3.538,.481,"finanse i kredyty",.31)
+   f.text(center,3.301,.481,"niezależny doradca finansowy",.15)
+  else:
+   var center=spacing*1.98
+   f.box(center,3.439,.363,spacing*1.844,.457,.172,ink)
+   f.text(center,3.435,.477,"USŁUGI",.193)
 
  crown43(f.width*.75)
  return43(brick)
@@ -490,7 +516,8 @@ func return43(brick):
  start("DB74",Vector2(364.06,-189.27),Vector2(369.74,-198.58),2.37,13.44,straw)
  var buff=f.d.material("d0ab71",.87)
  var plinth=f.d.material("be8d78",.89)
- f.band(1.534,.187,4.478,straw,.095)
+ f.band(1.534,.187,4.478,f.d.material("edc57d",.88),.095)
+ f.band(.463,.294,.091,buff,.114)
  f.band(.037,.266,.936,plinth,.096)
  for i in 8:f.band(.542+i*.409,.236,.026,buff,.031)
  f.band(8.486,.194,9.112,brick,.081)
@@ -501,6 +528,22 @@ func return43(brick):
   f.box(f.width*.5,y,.28,f.width-1.566,.235,.151,buff)
   f.box(f.width*.5,y,.369,f.width-1.566,.067,.073,straw)
  f.band(3.683,.296,.127,buff,.175)
+ # Street plate between the rainwater pipe and the corner (April 2018).
+ var pipe=f.width-.914
+ var plate=f.width-.414
+ var slate=f.d.material("2b3a54",.61)
+ f.box(pipe,6.758,.422,.112,13.511,.124,f.zinc)
+ f.box(pipe,.373,.435,.149,1.164,.158,ink)
+ for y in [.884,3.588,8.473,12.898]:
+  f.box(pipe,y,.414,.167,.051,.23,ink)
+ f.box(plate,2.38,.309,.649,.18,.091,f.white)
+ f.box(plate,2.38,.367,.622,.155,.037,slate)
+ f.text(plate,2.38,.401,"WAŁOWA",.104)
+ for row in 2:
+  for i in 18:
+   var u=(i+.5)*f.width/18.
+   if absf(u-f.width*.625)<1.13:continue
+   f.box(u,.031+.286*row,.326,f.width/18.-.009,.276,.023,plinth)
  var x=f.width*.625
  var p=f.pos(x,0.,0.)
  var grade=f.d.height(p.x,p.z)-f.datum

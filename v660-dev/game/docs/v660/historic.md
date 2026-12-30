@@ -1,5 +1,7 @@
 # Atlas centrum i Burku, C109
 
+[Obowiązkowa procedura QA](../../qa/README.md). Testuj najmniejszy potrzebny fragment. Najpierw testy bez okna, potem lokalny podgląd detalu. Pełne miasto tylko do uzasadnionej integracji i odbioru. GPU wyłącznie przez qa/engine660.py --mode preview na dodatkowym prawym ekranie. Nigdy interactive. Jeden przebieg naraz. Odbiór wymaga zgodnych par obrazów z pełnej sceny.
+
 ## Mapa i zakres
 
 Współrzędne X i Z w metrach. Wyznaczenie ramki dotyczy widocznej części załączonej mapy 936 × 663 px. Dopasowanie podobieństwa w qa/historic.py wykorzystuje dziesięć ręcznie wskazanych punktów. Błąd RMS dopasowania 3,15 m. Krawędzie są orientacyjne. Użyto konserwatywnego prostokąta z zapasem 12 m z każdej strony, dwóch dodatkowych prostokątów obejmujących Targową i Burek oraz modelu DDB7 z obrysem OSM w tym zapasie. Zdjęcie satelitarne służy wyłącznie do pomiaru zakresu.

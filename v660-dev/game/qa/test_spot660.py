@@ -23,19 +23,50 @@ class SpotTest(unittest.TestCase):
             (root/'qa/spot660.gd').write_bytes(b'local')
             def inspect(cmd,check):
                 self.assertTrue(check)
+                for name in ('TarnowWalk.pck','TarnowWalk.exe'):
+                    (Path(cmd[-1])/name).write_bytes(b'test')
                 self.assertEqual((Path(cmd[2]).parent/'v660/boot.gd').read_bytes(),b'local')
                 self.assertEqual((root/'v660/boot.gd').read_bytes(),b'original')
             with patch.object(spot660.subprocess,'run',side_effect=inspect) as call:
                 spot660.prepare(spot660.WORK/'test')
                 call.assert_called_once()
 
-    def test_reject_incomplete_or_full_run(self):
-        with tempfile.TemporaryDirectory() as tmp:
+    def test_geometry_and_images(self):
+        for area,(lots,_,views) in spot660.scopes().items():
+            start=f'TW_SPOT begin {area} 100\nTW_SPOT built {json.dumps(lots)} 200\n'
+            head=start+f'TW_SPOT geometry only {len(views)}'
+            self.assertEqual(spot660.check_log(head,area,False),[])
+            log=start+''.join(f'TW_SPOT shot {name} {300+i}\n' for i,name in enumerate(views))
+            log+=f'TW_SPOT preview only {len(views)}'
+            self.assertEqual(len(spot660.check_log(log,area,True)),len(views))
+            for bad in [log+'\nTW_BOOT ready_ms=78420', log+'\nSCRIPT ERROR: bad',
+                        log.replace(json.dumps(lots),json.dumps(lots[1:])),
+                        log.replace('begin '+area,'begin wrong'), log+'\n'+log.splitlines()[-1],
+                        log.replace(views[0]+' 300','wrong 300'),head]:
+                with self.assertRaises(ValueError):spot660.check_log(bad,area,True)
+            with self.assertRaises(ValueError):spot660.check_log(log,area,False)
+
+    def test_verified_local_evidence(self):
+        from PIL import Image,ImageDraw
+        with tempfile.TemporaryDirectory() as tmp,patch.object(spot660,'check_package'):
             d=Path(tmp)
             (d/'isolation.json').write_text(json.dumps(dict(preview=True,exit=0,foreground_samples=10,
-                 secondary_verified=True,no_activate=True,hidden_samples=1,game_focused=False)))
-            for log in ('TW_BOOT ready_ms=78420','TW_SPOT shot twL02-hip 10389','SCRIPT ERROR: bad'):
-                (d/'preview-corner.log').write_text(log)
-                with self.assertRaises(ValueError):spot660.verify(d,'corner')
+                 secondary_verified=True,no_activate=True,hidden_samples=1,game_focused=False,seconds=1)))
+            start='TW_SPOT begin dd15 100\nTW_SPOT built ["DD15"] 200\n'
+            head=d/'headless-dd15.log'
+            head.write_text(start+'TW_SPOT geometry only 2')
+            (d/'probe.json').write_text(json.dumps(dict(area='dd15',log=spot660.digest(head))))
+            (d/'preview-dd15.log').write_text(start+'TW_SPOT shot DD15-end 300\nTW_SPOT shot DD15-chamfer 330\nTW_SPOT preview only 2')
+            folder=d/'spot-dd15'
+            folder.mkdir()
+            im=Image.new('RGB',(1280,720))
+            for x,name in enumerate(['end','chamfer']):
+                ImageDraw.Draw(im).rectangle((0,0,320+200*x,720),'white')
+                im.save(folder/f'DD15-{name}.jpg')
+            self.assertTrue(spot660.verify(d,'dd15')['local_only'])
+            im.save(folder/'DD15-end.jpg')
+            with self.assertRaisesRegex(ValueError,'duplicate'):spot660.verify(d,'dd15')
+            head.write_text('TW_BOOT')
+            with self.assertRaisesRegex(ValueError,'headless'):spot660.verify(d,'dd15')
             (d/'isolation.json').write_text('{}')
-            with self.assertRaisesRegex(ValueError,'window'):spot660.verify(d,'corner')
+            with self.assertRaisesRegex(ValueError,'window'):spot660.verify(d,'dd15')

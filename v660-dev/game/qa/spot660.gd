@@ -1,12 +1,16 @@
 extends CanvasLayer
 
 # Local geometry preview only. Never enters the player scene or writes formal receipts.
-const GROUPS={
- "corner":["twL02-hip","twL02-pitch","twL02-junction","twL02-walowa","walowa-turn","walowa-exit"],
- "square":["E093-square","square-west","square-east","square-wall","square-overview"],
- "walowa":["DB74-front","DB74-door","DB74-east","DB74-forteczna","DB74-west-lower","DB74-west-upper","DB74-roof","DD15-end","DD15-chamfer"]
+const SCOPES={
+ "db74":[["DB74"],[361,-201],["DB74-front","DB74-door","DB74-east","DB74-forteczna","DB74-west-lower","DB74-west-upper"]],
+ "dd15":[["DD15"],[378,-209],["DD15-end","DD15-chamfer"]],
+ "e093":[["E093"],[392,-170],["E093-square"]],
+ "twL02":[["twL02"],[420,-163],["twL02-hip","twL02-pitch","twL02-junction","twL02-walowa"]],
+ "corner":[["E093","twL02"],[407,-163],["twL02-hip","twL02-pitch","twL02-junction","twL02-walowa","walowa-turn","walowa-exit"]],
+ "walowa":[["DB74","DD15"],[372,-202],["DB74-front","DB74-door","DB74-east","DB74-forteczna","DB74-west-lower","DB74-west-upper","DD15-end","DD15-chamfer"]],
+ "square":[["DB74","DD15","E090","E091","E093","twL02"],[383,-183],["E093-square","square-west","square-east","square-wall","square-overview"]],
+ "street":[["DB74","DD15","E090","E091","E093","twL02"],[383,-183],["E093-square","square-west","square-east","square-wall","square-overview","DB74-front","DB74-door","DB74-east","DB74-forteczna","DB74-west-lower","DB74-west-upper","DD15-end","DD15-chamfer","twL02-hip","twL02-pitch","twL02-junction","twL02-walowa","walowa-turn","walowa-exit"]]
 }
-const LOTS=["E090","E091","E093","DD15","DB74","DB73","D7A6","DB72","DAC3","DAC4","DC5F","DABA","DABB"]
 var scene
 var surface
 var views=[]
@@ -26,11 +30,12 @@ func start():
  group_name=""
  for arg in OS.get_cmdline_user_args():
   if arg.begins_with("--area="):group_name=arg.trim_prefix("--area=")
- if group_name!="street" and not GROUPS.has(group_name):
+ if not SCOPES.has(group_name):
   get_tree().quit(2)
   return
  var lines=FileAccess.get_file_as_string("res://v660/views.gd").split("\n")
- var ids=GROUPS.square+GROUPS.walowa if group_name=="street" else GROUPS[group_name]
+ var targets=SCOPES[group_name][0]
+ var ids=SCOPES[group_name][2]
  for id in ids:
   for line in lines:
    if not line.strip_edges().begins_with("[\""+id+"\","):continue
@@ -52,21 +57,47 @@ func start():
  terrain_and_finishes(scene)
  var built=[]
  for row in JSON.parse_string(FileAccess.get_file_as_string("res://v660/blocks.json")):
-  if row[0] not in LOTS:continue
-  if group_name=="corner" and row[0] not in ["E090","E091","E093"]:continue
+  if row[0] not in targets:continue
   scene.block(row)
   built.append(row[0])
- if group_name!="walowa":
+ if "twL02" in targets:
   for row in JSON.parse_string(FileAccess.get_file_as_string("res://v660/eastern.json")):
    if row[0]!="twL02":continue
    corner(scene,row)
    built.append(row[0])
  await scene.finish_joinery()
- if group_name!="corner":
-  preload("res://v660/walowa_east.gd").new().build(scene)
-  preload("res://v660/walowa_39.gd").new().build(scene)
- preload("res://v660/hungarian_square.gd").new().build(scene)
+ # Three front entrances plus a fourth door in the chamfer for DD15.
+ var expected_doors={"DB74":3,"DD15":4}
+ var initial={}
+ for key in expected_doors:initial[key]=scene.entrance_points.get(key,[]).size()
+ if "DB74" in targets or "DD15" in targets:
+  var east=preload("res://v660/walowa_east.gd").new()
+  east.prepare_facade(scene)
+  if "DD15" in targets:east.hungarian_square()
+  if "DB74" in targets:
+   var south=preload("res://v660/walowa_south.gd").new()
+   south.prepare_facade(east)
+   south.forteczna()
+  for detail in east.merchandise.bake().values():
+   if detail.get_surface_count():
+    preload("res://v660/models.gd")._add(scene,"shell",detail,87.)
+ if group_name in ["square","street"]:
+  preload("res://v660/hungarian_square.gd").new().build(scene)
  scene.flush()
+ for key in targets:
+  var lot=scene.get_node_or_null("Lot_"+key)
+  if built.count(key)!=1 or not lot or not lot.get_child_count():
+   push_error("Missing lot "+key)
+   get_tree().quit(2)
+   return
+  if expected_doors.has(key) and scene.entrance_points.get(key,[]).size()-initial[key]!=expected_doors[key]:
+   push_error("Invalid door count "+key+" "+str(scene.entrance_points.get(key,[]).size()-initial[key]))
+   get_tree().quit(2)
+   return
+ if "twL02" in targets and not scene.has_node("Lwowska_twL02"):
+  push_error("Missing Lwowska corner frontage")
+  get_tree().quit(2)
+  return
  print("TW_SPOT built ",JSON.stringify(built)," ",Time.get_ticks_msec())
  if DisplayServer.get_name()=="headless":
   print("TW_SPOT geometry only ",views.size())
@@ -94,9 +125,10 @@ func terrain_and_finishes(d):
  d.mat.set_shader_parameter("stone",preload("res://world/district_setts.jpg"))
  d.mat.set_shader_parameter("slabs",preload("res://world/district_walk41.jpg"))
  d.mat.set_shader_parameter("powder",powder)
- var center=Vector2i(410,-166) if group_name=="corner" else Vector2i(364,-196)
- for x in range(center.x-d.X-72,center.x-d.X+72,48):
-  for z in range(center.y-d.Z-72,center.y-d.Z+72,48):d.terrain(x,z)
+ var center=SCOPES[group_name][1]
+ var half=48 if SCOPES[group_name][0].size()>1 or group_name=="twL02" else 24
+ for x in range(int(center[0])-d.X-half,int(center[0])-d.X+half,48):
+  for z in range(int(center[1])-d.Z-half,int(center[1])-d.Z+half,48):d.terrain(x,z)
  for warm in [false,true]:
   var pane=ShaderMaterial.new()
   pane.shader=preload("res://v660/panes.gdshader")

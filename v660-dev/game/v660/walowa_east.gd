@@ -183,6 +183,16 @@ func retail(x,w,z,entry,kind):
   box(x,2.362,z+.265,w-.121,.038,.057,d.lit)
 
 func build(parent):
+ prepare_facade(parent)
+ hungarian_square()
+ gate23()
+ number24()
+ number30()
+ number32()
+ preload("res://v660/walowa_south.gd").new().build(self)
+ advertising_column()
+
+func prepare_facade(parent):
  d=parent
  clear_glass=ShaderMaterial.new()
  clear_glass.shader=preload("res://v660/shops.gdshader")
@@ -201,13 +211,7 @@ func build(parent):
  metal=d.material("9f845c",.36,.637)
  red=d.material("84232b",.73)
  roof=d.material("ae5148",.485,.324)
- hungarian_square()
- gate23()
- number24()
- number30()
- number32()
- preload("res://v660/walowa_south.gd").new().build(self)
- advertising_column()
+
 func relief30(x,y,z):
  var base=.966 if z>1. else .193
  box(x,y-.07,(base+z)*.5,.926,.919,z-base+.012,ash)

@@ -1,3 +1,7 @@
+## 2026-12-30 - C118 i integracja kościoła
+
+[Ostatni zapis C118](checkpoint118.md) pochodzi sprzed scalenia a64297f1. [Stan bieżący](historic_state.json) i [procedura QA](../../qa/README.md) mają pierwszeństwo przed opisami historycznymi. Testuj najmniejszy potrzebny fragment. Najpierw testy bez okna, potem lokalny podgląd detalu. Pełne miasto tylko do uzasadnionej integracji i odbioru. GPU wyłącznie przez qa/engine660.py --mode preview na dodatkowym prawym ekranie. Nigdy interactive. Jeden przebieg naraz.
+
 ## 2026-12-30 - W660C105-DIAGNOSTICS
 
 Wydanie testowe na bazie 73f1fbc. Dodano porównania w trakcie gry, oceny z raportem offline, rejestrację zmian podczas F7 i pomiar na dziewięciu trasach. [Instrukcja i wyniki](DIAGNOSTICS.md). Nie potwierdzono poprawy obrazu na sprzęcie użytkownika. Odbiór wizualny nadal otwarty.

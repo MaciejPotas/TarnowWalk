@@ -1,5 +1,7 @@
 # Rynek 22, both entrances
 
+[Procedura nadrzędna QA](../README.md). Testuj najmniejszy potrzebny fragment. Najpierw testy bez okna, potem lokalny podgląd detalu. Pełne miasto tylko do uzasadnionej integracji i odbioru. GPU wyłącznie przez qa/engine660.py --mode preview na dodatkowym prawym ekranie. Nigdy interactive. Jeden przebieg naraz. Poniższe polecenia stosuj tylko w zgodnym trybie.
+
 Run from the TW660 project root with exclusive access to the disposable
 qa/frontage/bin directory. The script replaces that directory's test PCK.
 It uses one PCK at a time and runs only in headless mode.

@@ -1,5 +1,7 @@
 # Próby modeli, ulic i zieleni
 
+[Procedura nadrzędna QA](../README.md). Testuj najmniejszy potrzebny fragment. Najpierw testy bez okna, potem lokalny podgląd detalu. Pełne miasto tylko do uzasadnionej integracji i odbioru. GPU wyłącznie przez qa/engine660.py --mode preview na dodatkowym prawym ekranie. Nigdy interactive. Jeden przebieg naraz. Poniższe polecenia stosuj tylko w zgodnym trybie.
+
 Z katalogu roboczego z folderami `game` i `base` uruchom wybrany zestaw, podając nowy katalog wyników. `base` to paczka bazowa przyjmowana przez `game/build660.py`. Pierwszy przykład uruchamia tylko mikrotest modeli i przejazdy. Drugi dodaje próby przełączenia pory roku oraz zdjęcia kontrolne obrzeży.
 
 ```powershell

@@ -1,5 +1,7 @@
 # Krasińskiego 4, E193
 
+[Procedura nadrzędna QA](../README.md). Testuj najmniejszy potrzebny fragment. Najpierw testy bez okna, potem lokalny podgląd detalu. Pełne miasto tylko do uzasadnionej integracji i odbioru. GPU wyłącznie przez qa/engine660.py --mode preview na dodatkowym prawym ekranie. Nigdy interactive. Jeden przebieg naraz. Poniższe polecenia stosuj tylko w zgodnym trybie.
+
 Samodzielny pomiar wysokości terenu, podparcia i odsłonięcia elewacji. Dane obrysu pochodzą z rekordu `ID-1263-289CB8DD-E193-049C-E053-CC2BA8C00B14` w `ref/kr650.json`. Trzy ściany mają 38,041 m od wschodu, 11,136 m od południa i 38,158 m od zachodu. Wybrano je na podstawie wierzchołków GUGiK i odwrócono znak drugiej współrzędnej poziomej przy przejściu do układu Godota.
 
 ## Uruchomienie

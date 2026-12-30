@@ -29,6 +29,73 @@ def prepare(dst):
         shutil.copyfile(GAME/'qa/spot660.gd',tmp/'v660/boot.gd')
         subprocess.run([sys.executable,'-B',str(tmp/'build660.py'),str(GAME.parent/'base'),str(dst)],check=True)
 
+        source=fingerprint(tmp)
+        if source!=fingerprint(GAME):
+            raise ValueError('source changed while preparing')
+        (dst/'spot.json').write_text(json.dumps(identity(dst,source)),'utf8')
+
+def scopes():
+    gd=(GAME/'qa/spot660.gd').read_text('utf8')
+    data=json.loads(gd.split('const SCOPES=',1)[1].split('\nvar scene',1)[0])
+    for key,(lots,_,views) in data.items():
+        if not lots or not views or len(set(lots))!=len(lots) or len(set(views))!=len(views):
+            raise ValueError('invalid scope '+key)
+    return data
+
+def check_log(log,area,preview):
+    lots,_,ids=scopes()[area]
+    if re.search(r'ERROR:|TW_BOOT|TW_START|TW660 sectors loaded|QA FAIL',log):
+        raise ValueError('engine error or full game launched')
+    lines=[line for line in log.splitlines() if line.startswith('TW_SPOT ')]
+    if len(lines)!=(3+len(ids) if preview else 3):
+        raise ValueError('incomplete or repeated run')
+    if not re.fullmatch('TW_SPOT begin '+re.escape(area)+r' \d+',lines[0]):
+        raise ValueError('wrong area')
+    built=re.fullmatch(r'TW_SPOT built (\[.*\]) \d+',lines[1])
+    if not built or sorted(json.loads(built[1]))!=sorted(lots):
+        raise ValueError('unexpected geometry')
+    mode='preview' if preview else 'geometry'
+    if lines[-1]!=f'TW_SPOT {mode} only {len(ids)}':
+        raise ValueError('wrong end marker')
+    shots=re.findall(r'^TW_SPOT shot (\S+) (\d+)$',log,re.M)
+    if preview and [pair[0] for pair in shots]!=ids:
+        raise ValueError('incomplete local preview')
+    times=[int(t) for _,t in shots]
+    if times!=sorted(times):
+        raise ValueError('unordered shots')
+    return shots
+
+def digest(path):
+    with path.open('rb') as f:
+        return hashlib.file_digest(f,'sha256').hexdigest()
+
+def fingerprint(root):
+    h=hashlib.sha256()
+    paths=[root/'build660.py']+[p for sub in ('k63','citylife','v660')
+           for p in (root/sub).rglob('*') if p.is_file()]
+    for p in sorted(paths):
+        source=GAME/'qa/spot660.gd' if root==GAME and p==GAME/'v660/boot.gd' else p
+        h.update(p.relative_to(root).as_posix().encode()+b'\0'+digest(source).encode())
+    return h.hexdigest()
+
+def identity(dst,source=None):
+    return {'source':source or fingerprint(GAME),'pck':digest(dst/'TarnowWalk.pck'),'exe':digest(dst/'TarnowWalk.exe')}
+
+def check_package(dst):
+    if identity(dst)!=json.loads((dst/'spot.json').read_bytes()):
+        raise ValueError('different local package or sources')
+
+def probe(dst,area):
+    prepare(dst)
+    check_package(dst)
+    name=f'headless-{area}.log'
+    subprocess.run([sys.executable,'-B',str(GAME/'qa/engine660.py'),'--mode','headless',
+                    '--timeout','65',str(dst),'--log-file',name,'--quit-after','600',
+                    '--','--spot660','--area='+area],check=True)
+    check_log((dst/name).read_text('utf-8-sig'),area,False)
+    (dst/'probe.json').write_text(json.dumps({'area':area,'log':digest(dst/name)}),'utf8')
+    print('Local geometry verified',area)
+
 def verify(dst,area):
     """Report preview timings only. These images never qualify for historic_check."""
     from PIL import Image, ImageStat
@@ -36,20 +103,18 @@ def verify(dst,area):
         from . import engine660
     else:
         import engine660
-    if area not in ('walowa','square','corner','street'):
+    if area not in scopes():
         raise ValueError('area')
     isolation=json.loads((dst/'isolation.json').read_bytes())
     if not isolation.get('preview') or not engine660.focus_test(isolation):
         raise ValueError('preview window')
+    check_package(dst)
+    head=dst/f'headless-{area}.log'
+    if json.loads((dst/'probe.json').read_bytes())!={'area':area,'log':digest(head)}:
+        raise ValueError('missing headless receipt')
+    check_log(head.read_text('utf-8-sig'),area,False)
     log=(dst/f'preview-{area}.log').read_text('utf-8-sig')
-    if re.search(r'ERROR:|TW_BOOT|TW_START|TW660 sectors loaded',log):
-        raise ValueError('engine error or full game launched')
-    groups={key:json.loads(ids) for key,ids in re.findall(
-        r'^ "([a-z]+)":(\[.*\])', (GAME/'qa/spot660.gd').read_text('utf8'),re.M)}
-    groups['street']=groups['square']+groups['walowa']
-    shots=re.findall(r'^TW_SPOT shot (\S+) (\d+)$',log,re.M)
-    if [pair[0] for pair in shots]!=groups[area] or f'TW_SPOT preview only {len(shots)}' not in log:
-        raise ValueError('incomplete local preview')
+    shots=check_log(log,area,True)
     hashes=set()
     for name,_ in shots:
         p=dst/('spot-'+area)/(name+'.jpg')
@@ -65,11 +130,13 @@ def verify(dst,area):
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('name')
-    p.add_argument('--verify',choices=('corner','walowa','square','street'))
+    mode=p.add_mutually_exclusive_group(required=True)
+    mode.add_argument('--verify',choices=scopes())
+    mode.add_argument('--probe',choices=scopes())
     args=p.parse_args()
     if not re.fullmatch('[a-zA-Z0-9_-]+',args.name):
         p.error('invalid preview name')
     if args.verify:
         print(verify(WORK/args.name,args.verify))
     else:
-        prepare(WORK/args.name)
+        probe(WORK/args.name,args.probe)

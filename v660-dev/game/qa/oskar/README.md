@@ -1,5 +1,7 @@
 # Dom handlowy Oskar, Urszulańska 5
 
+[Procedura nadrzędna QA](../README.md). Testuj najmniejszy potrzebny fragment. Najpierw testy bez okna, potem lokalny podgląd detalu. Pełne miasto tylko do uzasadnionej integracji i odbioru. GPU wyłącznie przez qa/engine660.py --mode preview na dodatkowym prawym ekranie. Nigdy interactive. Jeden przebieg naraz. Poniższe polecenia stosuj tylko w zgodnym trybie.
+
 Uruchom w katalogu TW660 po zwolnieniu `qa/frontage/bin`. Pierwszy argument to zatwierdzona suma SHA-256 badanego pliku `run/TarnowWalk.pck`. Skrypt porównuje sumę przed skopiowaniem pliku i po skopiowaniu. Nie buduje gry. Zastępuje wpis `v660/probe.gd` tylko w roboczej kopii, której używa ten sam silnik co w eksporcie. Usuwa roboczy PCK po zakończeniu. Zachowuje pomiary w `qa/oskar/<czas>`.
 
 ```powershell

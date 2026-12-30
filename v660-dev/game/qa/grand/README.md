@@ -1,5 +1,7 @@
 # Wielkie Schody, D945 and D892
 
+[Procedura nadrzędna QA](../README.md). Testuj najmniejszy potrzebny fragment. Najpierw testy bez okna, potem lokalny podgląd detalu. Pełne miasto tylko do uzasadnionej integracji i odbioru. GPU wyłącznie przez qa/engine660.py --mode preview na dodatkowym prawym ekranie. Nigdy interactive. Jeden przebieg naraz. Poniższe polecenia stosuj tylko w zgodnym trybie.
+
 From TW660, when no other test is using qa/frontage/bin, run the following
 command, optionally followed by the expected production SHA-256.
 

@@ -1,3 +1,7 @@
+## 2026-12-30 - C118 i integracja kościoła
+
+[Ostatni zapis C118](checkpoint118.md) pochodzi sprzed scalenia a64297f1. [Stan bieżący](historic_state.json) i [procedura QA](../../qa/README.md) mają pierwszeństwo przed opisami historycznymi. Testuj najmniejszy potrzebny fragment. Najpierw testy bez okna, potem lokalny podgląd detalu. Pełne miasto tylko do uzasadnionej integracji i odbioru. GPU wyłącznie przez qa/engine660.py --mode preview na dodatkowym prawym ekranie. Nigdy interactive. Jeden przebieg naraz.
+
 ## 2026-12-30 - W660C105-DIAGNOSTICS
 
 Punkt kontrolny po C103. Niezależne warianty, powrót do oryginału, trzy dodatkowe pozycje na Wałowej, porównanie trasy po kompensacji ruchu. Pierwszą próbę 22 ze skalą 120% odrzucono po pomiarze. Profil F6 pomija dwa nieaktualne indeksy powierzchni DDB6. [Metoda i ograniczenia](DIAGNOSTICS.md).

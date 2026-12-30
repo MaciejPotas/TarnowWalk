@@ -1,12 +1,14 @@
 # Tarnów Walk 3D 6.6.0-dev
 
-**W660C105-DIAGNOSTICS na main, 30.12.2026. Oczekiwanie na wyniki.** [Podsumowanie](docs/v660/STATUS.md) i [instrukcja odtworzenia](../README.md). Po pobraniu z GitHub przed budowaniem uruchom w katalogu v660-dev polecenie `python -B game/restore660.py`. Testy C102 i C103 w grze pochodzą sprzed scalenia.
+[Zasady dla agentów i polecenia](qa/README.md). Testuj najmniejszy potrzebny fragment. Najpierw testy bez okna, potem lokalny podgląd detalu. Pełne miasto tylko do uzasadnionej integracji i odbioru. GPU wyłącznie przez qa/engine660.py --mode preview na dodatkowym prawym ekranie. Nigdy interactive. Jeden przebieg naraz.
+
+[Aktualny stan](docs/v660/historic_state.json) i [odtwarzanie źródeł](../README.md).
 
 Nakładka źródłowa na oryginalny eksport Godot 4.7.2 dla Windows x64. Projekt w toku, bez odbioru końcowego. Nie wymaga instalacji edytora. Uruchamiaj polecenia z katalogu nadrzędnego zawierającego game, base oraz qa. Wymagany Python 3.11 lub nowszy.
 
 ```powershell
 python game/build660.py base run
-Start-Process -FilePath "$PWD\run\TarnowWalk.exe" -ArgumentList '--fullscreen'
+if ($LASTEXITCODE -ne 0) { throw 'Błąd budowy' }
 ```
 
 W base umieść oryginalny TarnowWalk.exe, TarnowWalk.pck, CREDITS.txt oraz katalogi licenses i music z WIP64l-Photo01-Windows-x64. Kompilator weryfikuje sumę bazowego PCK i tworzy oddzielny pakiet. Katalog v660 zawiera także gotowe dane, więc odtworzenie eksportu nie wymaga ponownego zbudowania geometrii.
@@ -42,7 +44,7 @@ python game/qa/vehicles/run.py --help
 python game/report660.py run fifth
 ```
 
-Nie uruchamiać jednocześnie kilku renderów pełnoekranowych. Asercje bez obrazu wykorzystują rzeczywistą scenę i kontroler. Nie służą do oceny wydajności GPU. Parametry po podwójnym myślniku w EXE to --qa660 --all-places do prób menu oraz --qa660 --views=0 --count=765 do kampanii zdjęć. W każdym cyklu używać osobnego folderu wynikowego.
+Wykonuj te próby wyłącznie jako kontrolę integracyjną zgodnie z procedurą QA. Asercje bez obrazu wykorzystują rzeczywistą scenę i kontroler. Nie służą do oceny wydajności GPU. Parametry po podwójnym myślniku w EXE to --qa660 --all-places do prób menu oraz --qa660 --views=0 --count=765 do kampanii zdjęć. W każdym cyklu używać osobnego folderu wynikowego.
 
 Pakiet ref/TarnowWalk/geodata jest źródłem do ponownego importu. Polecenia odtwarzające dane wymagają bazowego scene.tsv i skanu terrain.bin z --tw-probe --wide przed dodaniem rozszerzenia.
 

@@ -1,5 +1,7 @@
 # Próby przejść i przejazdów
 
+[Procedura nadrzędna QA](../README.md). Testuj najmniejszy potrzebny fragment. Najpierw testy bez okna, potem lokalny podgląd detalu. Pełne miasto tylko do uzasadnionej integracji i odbioru. GPU wyłącznie przez qa/engine660.py --mode preview na dodatkowym prawym ekranie. Nigdy interactive. Jeden przebieg naraz. Poniższe polecenia stosuj tylko w zgodnym trybie.
+
 Uruchamiaj polecenia w PowerShellu z katalogu zawierającego `game` i `base`. Ślady i logi trafią do `qa/streets`. Próby korzystają z fizyki gry i rzeczywistych kolizji. Silnik otrzymuje opcje `--headless --fullscreen`, a w scenie obowiązuje profil jakości 2. Próby bez obrazu nie potwierdzają wyglądu sceny, wydajności GPU ani stabilności tekstur w ruchu.
 
 ## Pełna kampania jednej rewizji

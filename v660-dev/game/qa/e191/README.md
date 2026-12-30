@@ -1,5 +1,7 @@
 # E191 przy domu handlowym Świt
 
+[Procedura nadrzędna QA](../README.md). Testuj najmniejszy potrzebny fragment. Najpierw testy bez okna, potem lokalny podgląd detalu. Pełne miasto tylko do uzasadnionej integracji i odbioru. GPU wyłącznie przez qa/engine660.py --mode preview na dodatkowym prawym ekranie. Nigdy interactive. Jeden przebieg naraz. Poniższe polecenia stosuj tylko w zgodnym trybie.
+
 Test wykorzystuje źródło `ref/kr650.json`, bazę gry oraz osobny PCK w `qa/frontage/bin`. Uruchamiaj go z katalogu projektu. Poczekaj na zakończenie innych prób w tym samym katalogu roboczym.
 
 ```powershell

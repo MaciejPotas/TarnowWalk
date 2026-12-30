@@ -1,5 +1,7 @@
 # Kontrola DECF
 
+[Procedura nadrzędna QA](../README.md). Testuj najmniejszy potrzebny fragment. Najpierw testy bez okna, potem lokalny podgląd detalu. Pełne miasto tylko do uzasadnionej integracji i odbioru. GPU wyłącznie przez qa/engine660.py --mode preview na dodatkowym prawym ekranie. Nigdy interactive. Jeden przebieg naraz. Poniższe polecenia stosuj tylko w zgodnym trybie.
+
 Uruchamiaj z katalogu zawierającego `game`, `base` i `qa`. Test wymaga pierwszego pomiaru `qa/probeE/parcels.jsonl` i oryginalnego zbioru `kr650.json`. Nie uruchamiaj w tym samym czasie testu pierzei, obie sondy używają tego samego katalogu roboczego `qa/frontage/bin` i zastępują znajdujący się tam testowy PCK.
 
 ```powershell

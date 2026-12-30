@@ -1,6 +1,8 @@
 # Święta Rodzina w Tarnowie
 
-Model na gałęzi `feature/misjonarzy-interior`. Wybierz Kościół Misjonarzy w menu, podejdź pieszo do głównego portalu i naciśnij F. W środku poruszaj się klawiszami WASD i rozglądaj myszą. Wróć do drzwi i naciśnij F albo użyj Esc w dowolnym miejscu.
+[Procedura nadrzędna QA](../README.md). Testuj najmniejszy potrzebny fragment. Najpierw testy bez okna, potem lokalny podgląd detalu. Pełne miasto tylko do uzasadnionej integracji i odbioru. GPU wyłącznie przez qa/engine660.py --mode preview na dodatkowym prawym ekranie. Nigdy interactive. Jeden przebieg naraz. Poniższe polecenia stosuj tylko w zgodnym trybie.
+
+Model scalony na `main` w a64297f1. Wybierz Kościół Misjonarzy w menu, podejdź pieszo do głównego portalu i naciśnij F. W środku poruszaj się klawiszami WASD i rozglądaj myszą. Wróć do drzwi i naciśnij F albo użyj Esc w dowolnym miejscu.
 
 Z kaplicy różańcowej można przejść do prezbiterium. Stojąc twarzą do ołtarza kaplicy, skręć za ostatnią ławką w prawo. Po trzech stopniach wejdziesz obok końca stalli. Skręć w prawo i dalej w lewo przed ołtarzem głównym. Przejście jest dwukierunkowe.
 

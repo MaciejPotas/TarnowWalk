@@ -1,18 +1,20 @@
 # Tarnów Walk 3D 6.6.0-dev
 
+[QA małych scen](game/qa/README.md) i [stan odbioru](game/docs/v660/historic_state.json). Testuj najmniejszy potrzebny fragment. Najpierw testy bez okna, potem lokalny podgląd detalu. Pełne miasto tylko do uzasadnionej integracji i odbioru. GPU wyłącznie przez qa/engine660.py --mode preview na dodatkowym prawym ekranie. Nigdy interactive. Jeden przebieg naraz.
+
 To wersja robocza dla Windows x64. Źródła nakładki i testy są w katalogu game.
 Gra wykorzystuje bazową scenę i silnik Godot 4.7.2 z WIP64l-Photo01.
 Repozytorium nie zawiera bazowej gry ani lokalnego archiwum dowodów QA.
 
-## W660C108 - 30.12.2026
+## Archiwum W660C108 - 30.12.2026
 
-[Uruchamianie w tle](game/qa/ISOLATION.md). Pełny ekran pozostaje dostępny po otwarciu EXE. Ekran ładowania wykorzystuje render Rynku z gry. Animowane menu pozwala obejrzeć 24 miejsca i rozpocząć spacer, jazdę na deskorolce lub samochodem. Panel F2 i porównania C105 pozostają dostępne.
+[Izolacja okna](game/qa/ISOLATION.md). Pełny ekran pozostaje dostępny po otwarciu EXE. Ekran ładowania wykorzystuje render Rynku z gry. Animowane menu pozwala obejrzeć 24 miejsca i rozpocząć spacer, jazdę na deskorolce lub samochodem. Panel F2 i porównania C105 pozostają dostępne.
 
-Test po zbudowaniu gry uruchom poleceniami
+Archiwalny test startów po integracji
 
 ~~~powershell
 python -B game/qa/engine660.py run --fixed-fps 60 --log-file menu.log -- --qa-startup
-python -B game/qa/engine660.py --mode background run --log-file startup.log -- --qa-startup
+python -B game/qa/engine660.py --mode preview --right-window run --log-file startup.log -- --qa-startup
 ~~~
 
 Wyniki C108 na RTX 500 Ada, 1920 x 1080, Forward+, QA do 30 FPS. Przeszły 72 kombinacje bez obrazu oraz trzy starty z obrazem. Ruch 13 pieszych i 2 pojazdów w menu. Pierwsza klatka ładowania 3,012 s od startu zegara silnika, gotowe menu po 35,725 s, najdłuższa przerwa 1,662 s przy Krakowskiej. Pierwsze sterowanie po 40,208 s obejmuje automatyczny test podglądów. W 1341 próbkach nie zmieniło się aktywne okno. Odbiór architektury pozostaje otwarty.
@@ -23,7 +25,7 @@ Wyniki C108 na RTX 500 Ada, 1920 x 1080, Forward+, QA do 30 FPS. Przeszły 72 ko
 
 ## W660C103 - 30.12.2026
 
-Prace wstrzymane. [Stan projektu](game/docs/v660/STATUS.md) obejmuje C102 i C103 na `main`. Wprowadzono poprawki schodów na Bernardyńskiej oraz [Bastei przy Wałowej 25](game/docs/v660/basteja-walowa.md). Poprzednie poprawki zgodności z Godot 4.8 pozostają w grze.
+[Stan projektu](game/docs/v660/STATUS.md) obejmuje C102 i C103 na `main`. Wprowadzono poprawki schodów na Bernardyńskiej oraz [Bastei przy Wałowej 25](game/docs/v660/basteja-walowa.md). Poprzednie poprawki zgodności z Godot 4.8 pozostają w grze.
 
 Po integracji zaliczono 232 testy Pythona i dwukrotnie uzyskano identyczny PCK. Sprawdzono 230 zasobów nakładki, 1656 wpisów PCK i 18 plików eksportu. [Próby C102](game/docs/v660/buildings-W660C102.html) i [próby C103](game/docs/v660/buildings-W660C103.html) pochodzą z osobnych pakietów przed integracją. Odbiór wizualny pozostaje otwarty.
 

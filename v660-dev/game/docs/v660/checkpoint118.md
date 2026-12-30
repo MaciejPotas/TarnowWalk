@@ -13,20 +13,9 @@ Paczki i atlas C118 dokumentują kod 18042bbc sprzed scalenia kościoła w a6429
 
 ## Szybki podgląd do iteracji
 
-W prywatnym katalogu prób powstaje osobny pakiet z lokalną sceną. Zwykła kompilacja gry pozostaje bez zmian. Polecenia z katalogu game dla nowej nazwy próby, po zakończeniu innych renderów. GPU wyłącznie na sprawdzonym prawym monitorze. Po każdej zmianie źródeł przygotować nową próbę. Nie używać paczki spot do dystrybucji.
+Po scaleniu kościoła obowiązuje [aktualna procedura](../../qa/README.md) z --probe i --verify. Dawne grupy corner, walowa, square oraz street miały inny skład. Poniższe pomiary odnoszą się do C118.
 
-```powershell
-python -B qa/spot660.py test01
-if ($LASTEXITCODE -ne 0) { throw 'Błąd QA, przerwij próbę' }
-python -B qa/engine660.py --mode headless ../qa/spot/test01 --log-file headless-corner.log --quit-after 600 -- --spot660 --area=corner
-if ($LASTEXITCODE -ne 0) { throw 'Błąd QA, przerwij próbę' }
-python -B qa/engine660.py --mode preview --right-window ../qa/spot/test01 --log-file preview-corner.log --quit-after 600 -- --spot660 --area=corner
-if ($LASTEXITCODE -ne 0) { throw 'Błąd QA, przerwij próbę' }
-python -B qa/spot660.py test01 --verify corner
-if ($LASTEXITCODE -ne 0) { throw 'Błąd QA, przerwij próbę' }
-```
-
-Dostępne grupy corner, walowa, square oraz street (square i walowa razem). Dopasować nazwę pliku logu do grupy. Pierwsza próba corner dała 6 kadrów w 10,52 s od startu gry. Po korekcie światła street dała 14 kadrów w 11,25 s. Cały proces trwał odpowiednio 11,97 i 13,23 s. Czas nie obejmuje budowy pakietu. Odrzucono wcześniejszą próbę z zewnętrznym skryptem, która mimo kodu wyjścia 0 załadowała miasto.
+Pierwsza próba corner dała 6 kadrów w 10,52 s od startu gry. Po korekcie światła street dała 14 kadrów w 11,25 s. Cały proces trwał odpowiednio 11,97 i 13,23 s. Czas nie obejmuje budowy pakietu. Odrzucono wcześniejszą próbę z zewnętrznym skryptem, która mimo kodu wyjścia 0 załadowała miasto.
 
 W podglądzie działają miejscowe generatory brył i fasad, fragment terenu i osobne światło dzienne. Brakuje m.in. importowanych dachów z głównej sceny (E093, DB74), dalszej zabudowy, pełnych poprawek terenu, ruchu i efektów pogody. Obrazy 1280 × 720 służą tylko do dopracowania geometrii. Do oceny, sprawdzania kolizji, wyglądu w otoczeniu i wydania używać pełnej sceny.
 

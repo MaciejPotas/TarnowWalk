@@ -1,6 +1,8 @@
 # Tarnów Walk 3D
 
-Aktualny etap [6.6.0-dev W660C105-DIAGNOSTICS](v660-dev/README.md) zawiera źródła, instrukcję odtworzenia pakietu i [wyniki audytu budynków](v660-dev/game/docs/v660/STATUS.md). [Porównania F2-F4 i instrukcja diagnostyki](v660-dev/game/docs/v660/DIAGNOSTICS.md). Przerwa do wyników z laptopa. Wersja rozwojowa dla Windows x64. Do zbudowania potrzebna jest baza WIP64l-Photo01.
+[Obowiązkowa procedura QA 6.6.0](v660-dev/game/qa/README.md). Testuj najmniejszy potrzebny fragment. Najpierw testy bez okna, potem lokalny podgląd detalu. Pełne miasto tylko do uzasadnionej integracji i odbioru. GPU wyłącznie przez qa/engine660.py --mode preview na dodatkowym prawym ekranie. Nigdy interactive. Jeden przebieg naraz.
+
+Aktualny etap [6.6.0-dev](v660-dev/README.md) zawiera źródła, instrukcję odtworzenia pakietu i [wyniki audytu budynków](v660-dev/game/docs/v660/STATUS.md). [Porównania F2-F4 i instrukcja diagnostyki](v660-dev/game/docs/v660/DIAGNOSTICS.md). Wersja rozwojowa dla Windows x64. Do zbudowania potrzebna jest baza WIP64l-Photo01.
 
 Rozwój gry i publikacja zmian odbywają się wyłącznie na `main`. [Zasady pracy w repozytorium](AGENTS.md).
 

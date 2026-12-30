@@ -1,0 +1,51 @@
+# QA Tarnów Walk 3D 6.6.0
+
+## Wybór testu
+
+Generuj wyłącznie to, co jest potrzebne do rozstrzygnięcia konkretnej zmiany. Przed startem zapisz cel, identyfikatory obiektów, wymagane ujęcia i kryterium powodzenia. Ustal aktualne SHA main, sprawdź najnowszy checkpoint, [stan odbioru](../docs/v660/historic_state.json) i uwagi niezależnego recenzenta. Zachowuj poprzednie dowody. Jedna osoba koordynuje uruchomienia gry i publikacje. Pozostali agenci pracują na materiałach i zapisanych wynikach.
+
+1. Dane, geometria, zakres, skrypty i logika. Najpierw test Pythona lub próbnik bez okna. Nie uruchamiaj GPU do sprawdzania liczb.
+2. Jeden detal lub budynek. Użyj najmniejszej sceny z generatorem gry, fragmentem terenu i właściwymi kamerami. Nie buduj miasta dla testu szyldu, bramy, okna lub lokalnej połaci. Jeżeli obiektu brakuje, dodaj wąski zakres w spot660.gd lub dedykowany próbnik. Sprawdź liczbę brył i pokrycie kamer. Sam parametr --only w pełnej grze ogranicza zdjęcia, ale wciąż wczytuje całe miasto.
+3. Relacja z sąsiadem, prześwit, ciągłość zabudowy. Dodaj tylko potrzebne sąsiedztwo. Łącz ujęcia w jednym procesie i wykorzystuj wcześniejszą bazę przy identycznych ustawieniach oraz znanej rewizji. Nie powtarzaj identycznych prób.
+4. Pełne miasto jest potrzebne do odbioru w otoczeniu, zintegrowanej fizyki i ruchu, oświetlenia świata, regresji wspólnych systemów lub kontroli paczki wydania. Grupuj takie testy po dopracowaniu lokalnym. Zapisz przyczynę, identyfikatory i wynik. Lokalny brak geometrii albo zdjęcia nie daje PASS.
+
+## Minimalne sceny
+
+- db74 buduje DB74, dd15 buduje DD15, e093 buduje E093, twL02 buduje narożnik przy Lwowskiej.
+- walowa łączy DB74 i DD15. corner łączy E093 i twL02. square i street dodają obramowanie placu. street łączy kamery kilku grup, gdy zmiany wymagają sprawdzenia całego tego odcinka.
+- Generator przygotowuje prywatną kopię zasobów w PCK. Dopiero przy uruchomieniu tworzy bryły objęte próbą. Nigdy nie publikuj ani nie dystrybuuj tej kopii. Własne światło dzienne i 1280 × 720 ułatwiają kontrolę detalu. Nie ma m.in. części importowanych dachów E093 i DB74, dalszych pierzei, ruchu i pełnej pogody. Wskaż jawnie, których elementów nie można ocenić.
+- Dla nowego zakresu dodaj do SCOPES unikalne identyfikatory, środek terenu i wyłącznie potrzebne kamery z views.gd. Podłącz rzeczywisty generator. Sprawdź fizyczną obecność docelowych węzłów i cech obiektu. Dodaj test odrzucający niekompletne wykonanie i porównaj pierwszy wynik z istniejącym kadrem pełnej sceny.
+
+## Przykład kontroli fasady
+
+Windows, Python 3.11+, Pillow, katalog v660-dev/game i prywatna baza w ../base. Po każdej zmianie źródeł używaj nowej nazwy. Nie kontynuuj po błędzie. Nie otwieraj próbnego EXE bezpośrednio.
+
+```powershell
+$area = 'db74'
+$name = "test-$area-$([guid]::NewGuid().ToString('N').Substring(0,8))"
+$dir = "../qa/spot/$name"
+if (Get-Process -Name 'TarnowWalk*','Godot*' -ErrorAction SilentlyContinue) { throw 'Trwa inny przebieg' }
+python -B -m unittest discover -s qa -p test_spot660.py
+if ($LASTEXITCODE -ne 0) { throw 'Błąd testów narzędzia' }
+python -B qa/spot660.py $name --probe $area
+if ($LASTEXITCODE -ne 0) { throw 'Nieudana kontrola geometrii' }
+```
+
+Zakończ na tym etapie, gdy wynik bez okna rozstrzyga pytanie. Jeśli potrzebny jest obraz, po sprawdzeniu dostępności prawego monitora kontynuuj w tej samej sesji PowerShell. Dla tej pracy dozwolony jest wyłącznie [mały podgląd](ISOLATION.md) na dodatkowym prawym ekranie. Nigdy interactive, pełny ekran ani background. Nie żądaj aktywacji okna. Brak monitora oznacza oczekiwanie na obraz i kontynuację pozostałych prac.
+
+```powershell
+if (Get-Process -Name 'TarnowWalk*','Godot*' -ErrorAction SilentlyContinue) { throw 'Trwa inny przebieg' }
+if (!(Test-Path "$dir/probe.json") -or (Test-Path "$dir/isolation.json") -or (Test-Path "$dir/override.cfg")) { throw 'Sprawdź katalog próby' }
+python -B qa/engine660.py --mode preview --right-window --timeout 65 $dir --log-file "preview-$area.log" --quit-after 600 -- --spot660 "--area=$area"
+if ($LASTEXITCODE -ne 0) { throw 'Błąd podglądu' }
+python -B qa/spot660.py $name --verify $area
+if ($LASTEXITCODE -ne 0) { throw 'Niepełne dowody' }
+```
+
+Sprawdź oba logi, zapis izolacji i obrazy spot-NAZWA. Zapisz czas pierwszej klatki i całego procesu osobno od budowy pakietu. Brak błędów w logu i poprawne pliki to warunki techniczne. Obejrzyj kadr i porównaj go z referencją. Osobny badacz dokumentuje pochodzenie, datę, kierunek zdjęcia i niepewność. Niezależny od autora recenzent wskazuje różnice. Popraw uwagi i ponów tylko dotknięte próby.
+
+## Odbiór i przekazanie
+
+Lokalne próby mają local_only. Bez wpisów render, review lub PASS na ich podstawie. Dla odbioru [pełnej sceny](../docs/v660/historic.md) wymagane są sprawdzone logi i izolacja, sześć publicznych widoków obiektu, zgodność kamer i niezależna ocena. W historic_check.py wymagaj braku missing i mismatches oraz matched == frames == baseline dla całej pary. Dodatkowe kamery wymagają dopasowanej bazy. Próg A+ wynosi 90, A 85, B 80, C 70. Bloker wyklucza PASS.
+
+Wykonaj odpowiednie testy funkcjonalne, przy wydaniu zweryfikuj Windows i odtworzenie EXE oraz PCK z Sources. Utrzymuj [retencję trzech wydań](RETENTION.md). Zapisz checkpoint, pomiary, uwagi i kolejny krok. Sprawdź ponownie SHA zdalnego main i zachowaj równoległe zmiany. Tylko zweryfikowane źródła i publiczne wyniki trafiają na main. Prywatne paczki i atlas zapisuj raz w bibliotece projektu. Nie publikuj surowych referencji, danych prywatnych, EXE, bazowego PCK ani cudzej muzyki.

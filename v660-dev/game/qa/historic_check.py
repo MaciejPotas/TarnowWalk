@@ -66,4 +66,5 @@ if __name__=='__main__':
     print({k:v for k,v in report.items() if k!='public_views'})
     if opt.output:opt.output.write_text(json.dumps(report,indent=2)+'\n','utf8')
     ensure(not report['missing'],'missing view(s)')
-
+    ensure(not report['mismatches'],'camera settings changed')
+    ensure(report['matched']==report['frames']==report['baseline']>0,'unpaired camera(s)')
