@@ -33,7 +33,7 @@ func run(h):
   var opened=false
   var left=false
   var errors=[]
-  if not a.golden or absf(a.sun.rotation_degrees.x+12.5)>.01:errors.append("default light")
+  if not a.golden or absf(a.sun.rotation_degrees.x+9.2)>.01:errors.append("default light")
   a.toggle_gold()
   if a.golden or a.dark<.6:errors.append("twilight")
   a.toggle_gold()

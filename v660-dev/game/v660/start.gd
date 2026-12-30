@@ -3,7 +3,7 @@ const PLACES=[
  ["Plac Jana III Sobieskiego"],["Kościół Misjonarzy"],
  ["Tramwaj",18.1546,1.02,-23.437,-2.54,.12],
  ["Krakowska",-72.0,-2.03,35.8,-1.06,.025],
- ["Rynek",206.,7.,-87.,-1.42,.12],
+ ["Rynek",206.,7.,-87.,-1.42,.37],
  ["Ratusz",241.,6.,-61.,.14,.36],
  ["Bazylika Katedralna",159.,7.64,-115.,.35,.49],
  ["Dom Handlowy Świt",-540.,-12.28,255.,.04,.21],
@@ -22,7 +22,8 @@ const PLACES=[
  ["Wekslarska",346.,5.55,-84.,1.88,.085],
  ["Zakątna",330.,5.34,-50.,-1.28,.07],
  ["Rybna",275.,5.51,-205.,.19,.12],
- ["Kręta",354.,4.79,-116.,2.43,.11]]
+ ["Kręta",354.,4.79,-116.,2.43,.11],
+ ["Wałowa - wejście na plac Rybny",281.031,5.2,-240.384,2.961,.11]]
 const PARK=[
  [-32.,-.80,15.46,-1.071,0],
  [-115.,-3.35,61.77,2.08,1],
@@ -99,12 +100,17 @@ func run(env):
   var qa=load("res://v660/verify.gd").new()
   add_child(qa)
   qa.call_deferred("run",self)
+ elif "--weather-test" in OS.get_cmdline_user_args():
+  var weather_test=load("res://v660/weather_test.gd").new()
+  add_child(weather_test)
+  weather_test.call_deferred("run",self)
  elif "--light-test" in OS.get_cmdline_user_args():
   var test=load("res://v660/light_test.gd").new()
   add_child(test)
   test.call_deferred("run",self)
 func _process(_dt):
  if not ui or not is_instance_valid(ride) or not a.diagnostics:return
+ if ui.overlay.visible and not ui.start_menu_open:a.climate.sync_panel(self)
  if ui.start_menu_open and ui.overlay.visible:
   if not is_instance_valid(active_menu) or active_menu.get_parent()!=ui.panel:
    menu()
@@ -122,6 +128,7 @@ func _process(_dt):
    elif p.x>57 and p.x<187 and p.z> -7 and absf(p.z-.436*p.x+23.5)<9.:ui.location.text="Ulica Targowa"
    elif p.x>130 and p.z>86 and p.x<223:ui.location.text="Targowisko Burek"
    elif p.x< -515 and p.x> -575 and p.z<275:ui.location.text="Dom Handlowy Świt"
+   elif p.distance_to(Vector3(281.,5.,-240.))<8.:ui.location.text="Wałowa / Rybna"
    elif p.z< -208 and p.x>175 and p.x<360:ui.location.text="Wałowa - Basteja" if p.x<235 else "Ulica Wałowa"
    elif p.x>270 and p.z< -119:ui.location.text="Ulica Żydowska"
    elif p.x>285 and p.z< -32:ui.location.text="Ulica Zakątna"
@@ -150,7 +157,7 @@ class LocationPicker:
  const GROUPS=[
   ["Plac Sobieskiego i Krakowska",[0,2,3,7,1]],
   ["Rynek i katedra",[4,5,6,9]],
-  ["Wałowa i Basteja",[16,13,15,14,17]],
+  ["Wałowa i Basteja",[24,16,13,15,14,17]],
   ["Dawna dzielnica żydowska",[11,19,22,23,20,21]],
   ["Wielkie Schody i Burek",[18,12,10,8]]]
  var area=OptionButton.new()
@@ -184,11 +191,15 @@ class LocationPicker:
    street.select(street.get_item_index(index))
    return
 
+func shortcut(id):
+ places.select(id)
+ show_preview(id)
+
 func menu():
  for n in ui.panel.get_children():
   ui.panel.remove_child(n)
   n.queue_free()
- ui.panel.add_theme_constant_override("separation",13)
+ ui.panel.add_theme_constant_override("separation",8)
  active_menu=ui.label("T A R N Ó W    /    Z I M A                         %s"%ProjectSettings.get_setting("application/config/checkpoint","W660C108"),13,Color("deb987"))
  ui.panel.add_child(active_menu)
  var title=ui.label("Tarnów Walk",40)
@@ -200,6 +211,24 @@ func menu():
  places.setup(PLACES,panel_style("29494c"))
  places.item_selected.connect(show_preview)
  ui.panel.add_child(places)
+ var quick=HBoxContainer.new()
+ ui.panel.add_child(quick)
+ for id in [4,24]:
+  var jump=option("Rynek" if id==4 else "Wałowa / plac Rybny",shortcut.bind(id))
+  jump.name="Quick"+str(id)
+  jump.custom_minimum_size.y=34
+  jump.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+  jump.size_flags_stretch_ratio=1. if id==4 else 2.
+  quick.add_child(jump)
+ var captions=HBoxContainer.new()
+ ui.panel.add_child(captions)
+ for caption in ["PORA DNIA","POGODA"]:
+  var heading=ui.label(caption,13,Color("deb987"))
+  heading.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+  captions.add_child(heading)
+ var daylight=HBoxContainer.new()
+ ui.panel.add_child(daylight)
+ for key in ["time","weather"]:a.climate.picker(daylight,key,self)
  ui.panel.add_child(ui.label("SPOSÓB PORUSZANIA SIĘ",13,Color("deb987")))
  var row=HBoxContainer.new()
  ui.panel.add_child(row)
@@ -210,7 +239,7 @@ func menu():
   buttons.append(b)
   row.add_child(b)
  info=ui.label("",15)
- info.custom_minimum_size.y=99
+ info.custom_minimum_size.y=78
  ui.panel.add_child(info)
  choose(chosen)
  var go=option("Rozpocznij",launch)

@@ -52,12 +52,15 @@ var snowfield=preload("res://k63/square_snow.gd").new()
 var plaza=preload("res://k63/plaza.gd").new()
 var quick_dusk=false
 var golden=true
+var climate=preload("res://v660/climate.gd").new()
 func toggle_gold():
 	golden=not (golden and city.settings.values.time==2 and not quick_dusk)
 	quick_dusk=false
 	if golden:city.settings.values.time=2
 	seasonal(city.settings.values)
 	update_light(0.,city.settings.values,get_viewport().get_camera_3d(),true)
+	climate.reflect_choices(self)
+	climate.save(self)
 
 var stability=false
 var diagnostics
@@ -193,6 +196,7 @@ func setup(root):
 	if loader and loader.budget_spent():await loader.stage(33,"Śnieg i oświetlenie")
 	make_snow()
 	city.settings.values.merge(study.twilight(city.settings.values),true)
+	climate.read(self)
 	city.settings.values.quality=2
 	var player_ui=city.get_parent().get_node("Interface")
 	player_ui.config.set_value("display","quality",2)
@@ -282,6 +286,7 @@ func seasonal(v):
 		if v.christmas==1 and festive.get_child_count()==0:festive.setup(city);festive.shopfronts()
 		festive.visible=v.christmas==1
 		for m in garlands:m.visible=festive.visible and FESTIVE_RULES.data.public.garlands
+	climate.wind(self,v)
 	var snowing=snow and v.weather>=2
 	flakes.amount_ratio=([.16,.54,1.][v.quality])*(.81 if v.weather==2 else 1.)
 	flakes.emitting=snowing;flakes.visible=snowing
@@ -317,7 +322,7 @@ func update_light(dt,v,cam,immediate=false):
 	var cloudy=float(v.weather!=0)
 	var dusk=1.-smoothstep(.05,.55,absf(elevation))
 	var cold=float(v.season==2)
-	var key=Vector3i(5 if amber else v.time,v.season,v.weather)
+	var key=Vector3i(5 if amber else v.time,v.season,v.weather+10*(0 if quick_dusk else climate.effect))
 	if key!=last_light_key:
 		settling=4.5
 		last_light_key=key
@@ -377,18 +382,19 @@ func update_light(dt,v,cam,immediate=false):
 			sky.sky_horizon_color=peach
 			sky.ground_horizon_color=peach
 			sky.ground_bottom_color=Color("797782")
-			sun.rotation=Vector3(deg_to_rad(-12.5),deg_to_rad(-59.),0.)
-			sun.light_color=Color("ffb975")
-			sun.light_energy=1.48-.55*mist
-			env.ambient_light_color=Color("c4d2ec")
+			sun.rotation=Vector3(deg_to_rad(-9.2),deg_to_rad(-59.),0.)
+			sun.light_color=Color("ffa558")
+			sun.light_energy=1.72-.55*mist
+			env.ambient_light_color=Color("b6bfeb")
 			env.ambient_light_energy=.42
 			env.fog_enabled=true
-			env.fog_density=.00094+.0019*mist
-			env.fog_light_color=Color("e9b898")
+			env.fog_density=.00132+.0019*mist
+			env.fog_light_color=Color("f89a66")
 			if photo.enabled:
 				env.glow_intensity=.38
 				env.glow_hdr_threshold=1.04
-				env.adjustment_saturation=.96
+				env.adjustment_saturation=1.19
+		climate.sky_profile(self,v,amber)
 	square.light(dark,v.quality,blue if plaza.enabled else 0.)
 	plaza.light(blue,dark)
 	detail.light(self,blue,dark,v.quality)
@@ -396,7 +402,7 @@ func update_light(dt,v,cam,immediate=false):
 	window_mat.set_shader_parameter("darkness",dark);window_mat.set_shader_parameter("schedule",elapsed*.005)
 	flake_mat.set_shader_parameter("darkness",dark)
 	residential.set_shader_parameter("night",smoothstep(.1,.94,dark))
-	if cam:flakes.global_position=cam.global_position+Vector3.UP*7.
+	if cam:flakes.global_position=cam.global_position+Vector3.UP*7.+(Vector3(-8.,0.,2.) if climate.applied_wind else Vector3.ZERO)
 	slow-=dt
 	if slow<=0 or immediate:
 		slow=.25
