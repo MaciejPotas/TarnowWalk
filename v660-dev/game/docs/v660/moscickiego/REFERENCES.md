@@ -13,3 +13,7 @@ Kondygnacje pochodzą z [BDOT10k GUGiK](https://opendata.geoportal.gov.pl/bdot10
 ## Pomiar bazowy MOS-001
 
 52c0cc6, potem wyłącznie dokumentacja C120 do 4e0b407. Windows, wspólna kolejka i prawe okno. Headless 75 startów, 22 304 węzły przed zmianami podglądu. GPU 3 starty, 22 307 węzłów, 55,327 s do gotowości, 62,974 s procesu, 15/15 pieszych i 2/2 pojazdów w ruchu. Bez przejęcia fokusu. Prywatne logi baseline/menu.log, gpu.log i isolation.json. Test startowy nie podaje liczby trójkątów, wywołań rysowania ani pełnej charakterystyki klatek.
+
+## Teren MOS-006
+
+[NMT 1 m GUGiK](https://www.geoportal.gov.pl/pl/usluga/uslugi-pobierania-wcs/), [wycinek TIFF PL-KRON86-NH](https://mapy.geoportal.gov.pl/wss/service/PZGIK/NMT/GRID1/WCS/DigitalTerrainModelFormatTIFF?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&FORMAT=image/tiff&COVERAGE=DTM_PL-KRON86-NH_TIFF&BBOX=640240.2146213592,239992.85196226742,642176.2146213592,240569.85196226742&CRS=EPSG:2180&RESPONSE_CRS=EPSG:2180&WIDTH=1936&HEIGHT=577). Użyto wartości po przesunięciu do układu gry i lekkim wygładzeniu, z zachowaniem dotychczasowych progów na wschód od X −380. Od −380 do −444 zastosowano płynne przejście. Wspólny skraj przy −880 ma identyczne próbki. Plik wejściowy należy zachować prywatnie, SHA-256 sprawdza generator. Z katalogu game uruchom `python -B qa/moscickiego/terrain.py FOLDER/nmt.tiff` i `python -B qa/moscickiego/check.py` z Pillow i NumPy. [Odniesienia do ortofotomapy](references/ulica.md).

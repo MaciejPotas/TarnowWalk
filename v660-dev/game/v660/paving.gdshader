@@ -110,14 +110,26 @@ void fragment(){
  if(margin> -1.08){
   for(int i=p.x< -158. ? 0 : 25;i<zebra.length();i++){
    vec2 offset=p-zebra[i].xy;
-   if(dot(offset,offset)>23.)continue;
+   if(dot(offset,offset)>31.)continue;
    vec2 axis=zebra[i].zw;
    vec2 uv=vec2(dot(offset,axis),dot(offset,vec2(-axis.y,axis.x)));
+   float extent=2.49;
+   if(i<2){
+    // Shared pedestrian and cycle crossing over the two Hodowlana arms.
+    // The survey node follows the combined path, south of the stripes.
+    uv.x*=i==0?-1.:1.;
+    uv.x+=1.5;
+    extent=i==0?2.36:3.18;
+    float cycle=strip(uv.x-3.32,1.19,pix)*strip(uv.y,extent,pix);
+    road=mix(road,vec3(.39,.063,.045),cycle*.86);
+    float edge=strip(abs(uv.x-3.32)-1.04,.15,pix);
+    paint=max(paint,cycle*edge*strip(fract(uv.y+.5)-.5,.24,pix));
+   }
    float band=strip(fract(uv.y+.5)-.5,.249,pix);
    // Clip in the gap between stripes, even with a wide screen footprint.
-   paint=max(paint,strip(uv.x,2.,pix)*strip(uv.y,2.49,pix)*band);
+   paint=max(paint,strip(uv.x,2.,pix)*strip(uv.y,extent,pix)*band);
    if(p.x< -158.)ramp=max(ramp,strip(uv.x,1.74,pix)*smoothstep(1.3,1.9,abs(uv.y)));
-   vec2 panel=vec2(uv.x,abs(uv.y)-3.752);
+   vec2 panel=vec2(uv.x,abs(uv.y)-(i<2?extent+.55:3.752));
    float pad=strip(panel.x,1.8,pix)*strip(panel.y,.30,pix)*smoothstep(.15,.23,-margin);
    if(pad>.0){
     vec2 joint=abs(fract(panel/.3)-.5);
@@ -146,6 +158,15 @@ void fragment(){
    float turn=st.x>0.?1.:-1.;
    paint=max(paint,mos_arrow(approach+vec2(11.,-1.55-1.55*turn),turn,pix));
    paint=max(paint,mos_arrow(approach+vec2(11.,-1.55+1.55*turn),0.,pix));
+  }
+ }
+ if(p.x< -1851. && p.x> -1866. && p.y> -305. && p.y< -265. && margin>.1){
+  float lane=p.x+1859.666+(p.y+274.523)*(p.y< -274.523?.0916:.259);
+  if(p.y< -278. || p.y> -270.)paint=max(paint,strip(lane,.072,pix));
+  float dx=abs(p.x+1855.49+.12*(p.y+274.));
+  float taper=(p.y+270.)*.32;
+  if(p.y> -270. && dx<1.6+taper){
+   paint=max(paint,strip(fract((p.y-dx)*.83)-.5,.176,pix));
   }
  }
  float wear=smoothstep(.13,.5,grain.a*.64+drift.a*.36);

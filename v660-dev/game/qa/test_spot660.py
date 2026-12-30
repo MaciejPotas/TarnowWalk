@@ -34,6 +34,11 @@ class SpotTest(unittest.TestCase):
     def test_geometry_and_images(self):
         for area,(lots,_,views) in spot660.scopes().items():
             start=f'TW_SPOT begin {area} 100\nTW_SPOT built {json.dumps(lots)} 200\n'
+            if area.startswith('mos'):
+                count={'moswest':71,'mosjoin':17,'mosblock':5,'mos7':4,'mos9':4,'mos10':3}[area]
+                start+=f'TW_MOS physical {count}\n'
+                if area in ('mos7','mos9','mos10'):
+                    start+=f'TW_MOS approach {lots[0]} 0.01 true\n'
             if area in ('lwfront','lwshop'):
                 import lw_front as lw
                 w=lw.WIDTH
@@ -50,6 +55,13 @@ class SpotTest(unittest.TestCase):
                 start+='TW_47_STEPS '+json.dumps([[n,j,.147*j,0.] for n in (3,1) for j in range(n+1)])+'\n'
             head=start+f'TW_SPOT geometry only {len(views)}'
             self.assertEqual(spot660.check_log(head,area,False),[])
+            if area.startswith('mos'):
+                with self.assertRaises(ValueError):
+                    spot660.check_log(head.replace('TW_MOS physical','omitted'),area,False)
+            if 'TW_MOS approach' in head:
+                for value in ('0.2 true','0.01 false','nan true'):
+                    with self.assertRaises(ValueError):
+                        spot660.check_log(head.replace('0.01 true',value),area,False)
             log=start+''.join(f'TW_SPOT shot {name} {300+i}\n' for i,name in enumerate(views))
             log+=f'TW_SPOT preview only {len(views)}'
             self.assertEqual(len(spot660.check_log(log,area,True)),len(views))

@@ -308,7 +308,7 @@ func sign_text(text,x,y,z):
  var label=Label3D.new()
  label.text=text
  label.font_size=42
- label.pixel_size=.00217
+ label.pixel_size=.00168 if "EPIDEMIOLOGICZNA" in text else .00217
  label.outline_size=0
  label.modulate=Color.WHITE
  label.position=pt(x,y,z)
@@ -334,13 +334,13 @@ func clinic(datum):
   var x=c+(-1. if j<4 else 1.)*(3.974+(j if j<4 else j-4)*2.591)
   for level in 3:
    var y=datum+[1.912,5.522,9.52][level]
-   var w=1.998 if level<2 else 1.169
+   var w=1.508 if level<2 else 1.169
    var height=1.877 if level<2 else 1.597
-   glass_frame(x,y,.318,w,height,WHITE,.173)
+   glass_frame(x,y,.261 if level<2 else .318,w,height,WHITE,.173)
    if level==0:
-    box(x,y+1.104,.493,2.158,.236,.297,Color("554540"))
+    box(x,y+1.104,.399,w+.152,.236,.243,Color("554540"))
     if j==1 or j==6:
-     for k in 17:box(x,y+.882-.095*k,.557,2.,.087,.058,IVORY)
+     for k in 17:box(x,y+.882-.095*k,.488,w,.087,.058,IVORY)
  for s in BOTH:
   var x=c+s*2.88
   tube(Vector3(x,datum-.71,.546),Vector3(x,datum+h,.546),.098,OXBLOOD,2)
@@ -374,11 +374,22 @@ func clinic(datum):
   var top=4.669-absf(j)*.505
   box(c+j,base+(3.139+top)*.5,1.265,.081,top-3.139,.094,WHITE)
  box(c,base+3.194,1.257,5.07,.112,.129,WHITE)
- for badge in [[c-2.656,base+2.486,1.306],[c,base+4.368,3.187]]:
+ for badge in [[c-2.62,base+2.17,1.373],[c,base+4.368,3.187]]:
   var pos=pt(badge[0],badge[1],badge[2])
   m.tube(pos-normal*.093,pos,.184,Color("a32224"),1,18)
-  for s in BOTH:box(badge[0]+s*.054,badge[1]+.017,badge[2]+.017,.125,.061,.031,WHITE,.42*s)
-  box(badge[0],badge[1],badge[2]+.016,.057,.207,.033,WHITE)
+  var x=badge[0]
+  var y=badge[1]
+  var z=badge[2]+.012
+  for s in BOTH:
+   box(x+s*.071,y+.047,z,.113,.034,.022,WHITE,.38*s)
+   for feather in 4:
+    box(x+s*(.054+.022*feather),y+.008+.009*feather,z,.015,.077,.022,WHITE,-.19*s)
+   box(x+s*.03,y-.074,z,.029,.074,.022,WHITE,.61*s)
+   box(x+s*.063,y-.059,z,.064,.013,.022,BRASS,.28*s)
+  box(x,y,z,.056,.139,.022,WHITE)
+  box(x-.011,y+.087,z,.053,.041,.022,WHITE)
+  box(x-.046,y+.08,z,.024,.015,.022,BRASS)
+  box(x-.009,y+.119,z,.046,.017,.022,BRASS)
  # Three ventilation risers with curved steel elbows and dark mouths.
  var bank=c-5.664
  for j in 3:
@@ -398,7 +409,7 @@ func clinic(datum):
   box(bank,y,4.397,1.344,.551,.04,Color("9d232b"))
   var title="PAŃSTWOWY POWIATOWY\nINSPEKTOR SANITARNY\nw TARNOWIE" if s>0. else "POWIATOWA STACJA\nSANITARNO-EPIDEMIOLOGICZNA\nw TARNOWIE"
   sign_text(title,bank,y,4.444)
- for j in 9:
+ for j in 8:
   var x=c-2.95-j*1.454
   var y=WALK.floor_sample(d,pt(x,0.,2.55))
   tube(Vector3(x,y-.05,2.55),Vector3(x,y+1.055,2.55),.033,WOOD,2)

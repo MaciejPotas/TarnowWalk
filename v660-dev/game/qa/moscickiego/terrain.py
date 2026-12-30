@@ -1,5 +1,8 @@
 """One metre grid, using the existing district's signed road margin convention."""
+import hashlib
+import sys
 import json
+from PIL import Image
 import zlib
 from pathlib import Path
 import numpy as np
@@ -16,11 +19,27 @@ GRADE = [(-1936,-16.1),(-1850,-15.99),(-1640,-15.85),(-1480,-15.59),
 X, Z, W, H = -1936, -402, 1687, 577
 
 
-def build():
+def surveyed_ground(tiff):
+    # WCS centres line up with whole metre coordinates in the game.
+    assert hashlib.sha256(tiff.read_bytes()).hexdigest() == "25c6345306a3a191898f26c314e608ec1e616f4fcaa33064b6092e1d5b579ba0"
+    with Image.open(tiff) as im:
+        assert im.size==(1936,577) and im.mode=="F"
+        h=np.asarray(im,dtype=float)[:,:W]-214.67590379491807
+    assert np.isfinite(h).all() and -19<h.min()<h.max()<6
+    # Short binomial filter suppresses individual outliers and lidar kerbs.
+    for axis in (0,1):
+        for _ in range(3):
+            p=np.pad(h,((1,1),(0,0)) if axis==0 else ((0,0),(1,1)),mode='edge')
+            h=.5*h+.25*(p.take(range(h.shape[axis]),axis)+p.take(range(2,h.shape[axis]+2),axis))
+    return h
+
+
+def build(tiff):
+    nmt=surveyed_ground(tiff)
     raw = np.fromfile(ROOT/'terrain.bin', dtype='<f4', offset=16).reshape(1140,1584,3)
     west = -880-X
     data = np.zeros((H,W,3), dtype='<f4')
-    data[:,:,0] = np.interp(np.arange(X,X+W),*zip(*GRADE))
+    data[:,:,0] = nmt
     data[:,:,1] = -20
     data[:,:,2] = 1
     data[:,west:] = raw[Z+450:Z+450+H,:W-west]
@@ -38,8 +57,8 @@ def build():
         if kind in ('footway','path','cycleway','steps','pedestrian'):
             continue
         width = 1.87 if kind=='service' or direction=='yes' else 3.2 if kind=='tertiary' else 2.73
-        if name=='Hodowlana' and line[0][1]<-300:
-            width=3.12
+        if name=='Hodowlana':
+            width=3.2 if line[0][1]<-300 else 2.4
         if name=='Ignacego Mościckiego':
             width=4.65 if line[-1][0]>-1890 else 3.32
         for u,v in zip(line,line[1:]):
@@ -63,7 +82,13 @@ def build():
     data[:,:,2][path] = .6-.4*np.clip(foot[path],-1,1)
     blend = np.clip((main+9)/7,0,1)*np.clip((-x-256),0,1)
     blend *= blend*(3-2*blend)
-    grade = np.interp(x,*zip(*GRADE)) + .092*np.clip(.5-road,0,1)
+    # Preserve the reviewed eastern thresholds and tie into the measured
+    # surface between Starowolskiego and Krasinskiego. West of the seam
+    # blend out the seam correction within the same envelope as the east.
+    survey_weight = np.clip((-x-380)/64,0,1)
+    survey_weight *= survey_weight*(3-2*survey_weight)
+    grade = nmt*survey_weight+np.interp(x,*zip(*GRADE))*(1-survey_weight)
+    grade += .092*np.clip(.5-road,0,1)
     floor = data[:,:,0]
     use = (blend>0) & (data[:,:,2]>=0)
     floor[use] = np.round((floor+(grade-floor)*blend)[use],3)
@@ -102,4 +127,4 @@ def segment(grid,u,v,width):
 
 
 if __name__ == '__main__':
-    build()
+    build(Path(sys.argv[1]))

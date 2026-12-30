@@ -30,6 +30,7 @@ const MOS_VIEWS=[
  ["E0D3-detail", -283, -7.54, 36, -282, -7.6, 43.6, 48],
  ["E0D3-street", -310, -9.1, 19, -282, -6, 43, 59],
  ["E0D3-roof", -289, 15, 22, -282, -2, 49, 59],
+ ["0EE4-cycle",-1858,-4.8,-283,-1856,-15.55,-273,55],
  ["0EE4-east", -1822, -14.2, -254, -1857, -13.6, -260, 60],
  ["0EE4-north", -1852, -14.1, -288, -1856, -14, -253, 61],
  ["0EE4-west", -1882, -14.3, -258, -1838, -13.7, -255, 59],
@@ -43,7 +44,7 @@ const SCOPES={
  "mos7":[["D7D7"],[-286,15],["D7D7-front","D7D7-left","D7D7-right","D7D7-walk","D7D7-detail","D7D7-street","D7D7-roof"]],
  "mos9":[["D6AD"], [-310, 13], ["D6AD-front", "D6AD-left", "D6AD-right", "D6AD-walk", "D6AD-detail", "D6AD-street", "D6AD-roof","D6AD-arms"]],
  "mos10":[["E0D3"], [-282, 44], ["E0D3-front", "E0D3-left", "E0D3-right", "E0D3-walk", "E0D3-detail", "E0D3-street", "E0D3-roof","E0D3-sign","E0D3-canopy"]],
- "moswest":[["0EE4", "0EE5", "D4CC", "0469", "E846"], [-1858, -260], ["0EE4-east", "0EE4-north", "0EE4-west", "0EE4-plan"]],
+ "moswest":[["0EE4", "0EE5", "D4CC", "0469", "E846"], [-1858, -260], ["0EE4-east", "0EE4-north", "0EE4-west", "0EE4-plan","0EE4-cycle"]],
  "mosjoin":[["DF14", "E8A5", "DB06", "DB05"], [-881, 81], ["DF14-east", "DF14-west", "DF14-plan"]],
  "dbab":[["DBAB"],[270,-228],["DBAB-front", "DBAB-left", "DBAB-walowa", "DBAB-return", "DBAB-oriel"]],
  "shop47":[["E093"],[399,-164],["E093-front", "E093-right", "E093-detail"]],
@@ -241,7 +242,8 @@ func start():
   if group_name=="moswest":
    for x in [-1833.,-1832.,-1831.,-1830.]:
     for z in [-255.,-252.6,-250.]:probes.append([x,z])
-   for j in 18:probes.append([-1864.348+j,-275.21+.125*j])
+   for j in 18:
+    for dz in [-1.5,0.,1.82]:probes.append([-1864.348+j,-275.21+.125*j+dz])
   for p in probes:
    var q=Vector3(p[0],0.,p[1])
    if q.distance_to(Vector3(center[0],0.,center[1]))>(33. if group_name=="moswest" else 26.):continue

@@ -46,6 +46,16 @@ def check_log(log,area,preview):
     lots,_,ids=scopes()[area]
     if re.search(r'ERROR:|TW_BOOT|TW_START|TW660 sectors loaded|QA FAIL',log):
         raise ValueError('engine error or full game launched')
+    if area.startswith('mos'):
+        samples=[row for row in log.splitlines() if row.startswith('TW_MOS physical')]
+        expected={'moswest':71,'mosjoin':17,'mosblock':5,'mos7':4,'mos9':4,'mos10':3}
+        if samples!=['TW_MOS physical '+str(expected[area])]:
+            raise ValueError('incomplete street samples')
+        if area in ('mos7','mos9','mos10'):
+            checks=[row for row in log.splitlines() if row.startswith('TW_MOS approach')]
+            match=re.fullmatch(r'TW_MOS approach '+re.escape(lots[0])+r' ([0-9.]+) true',checks[0]) if len(checks)==1 else None
+            if not match or not 0<=float(match[1])<=.19:
+                raise ValueError('unverified entrance')
     if area in ('lwfront','lwshop'):
         if __package__:
             from . import lw_front

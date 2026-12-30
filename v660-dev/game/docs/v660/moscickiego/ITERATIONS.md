@@ -31,5 +31,9 @@ Włączono 8357750 z main, zachowując obie grupy próbników. 351 testów Pytho
 |---|---|---|---|---|
 |mos-9c|D6AD|6,384 / 7,189|82 (19/16/13/8/8/7/4/3/4)|LOCAL_ACCEPTED. Tarcza i skrzynki poprawione. Sprawdzić ogród, lunetę, treść tablicy i migotanie.|
 |mos-7b|D7D7|6,001 / 6,778|82 (19/16/13/9/8/7/3/3/4)|LOCAL_ACCEPTED. Skasowano dodatkową kondygnację, drzwi i okna szczytowe. Do kontroli skrajna krata, antena, rury i schodki na cokole.|
-|mos-10b|E0D3|8,719 / 9,709|w recenzji|Przesunięty szczyt i wejście, podział 4+7, fizyczne osłony szyb, boczne ściany, tablice. Dolny napis wychodzi poza ramkę.|
+|mos-10b|E0D3|8,719 / 9,709|78 (19/16/11/8/8/7/3/3/3)|REWORK. Przesunięty szczyt i wejście, podział 4+7, fizyczne osłony szyb, boczne ściany, tablice. Dolny napis wychodzi poza ramkę.|
 |mos-block1|D7D6, D7D7, D6AD, E0D3|5,411 / 6,217|bez oceny|Siedem kadrów. Sprawdzić sąsiadujące rury na styku pałacu i nr 7, pięć próbek jezdni nie obejmuje progów.|
+
+## MOS-006 • NMT, Hodowlana i nr 10
+
+Wprowadzono wysokości NMT, dwie różne szerokości jezdni Hodowlanej i oddzielny przejazd rowerowy. Próbnik sprawdza także liczby próbek fizyki w obu logach i odrzuca utratę potwierdzenia progu. 351 testów Python OK. Mos-west5 ma 71 próbek i pięć kadrów w 6,692 s, mos-join3 ma 17 i trzy w 6,697 s. Mos-10c ma dziewięć kadrów w 7,885 s. Dolna tablica mieści tekst, poprawiono godła, wymiary, wykończenie ścian i ostatni segment poręczy. Oczekuje na audyt.

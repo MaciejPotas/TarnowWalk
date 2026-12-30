@@ -114,6 +114,7 @@ static func lots(d,rows,loader=null):
     st.commit(mesh)
     var style=absi(hash(row[0]))
     var finish=materials[style%3]
+    if row[0]=="E0D3" and category=="Wall":finish=d.material("c4bdbe",.85)
     if category=="Wall" and row[0]=="D678":
      finish=preload("res://v660/smolik.gd").new().street(d,row[1],datum)
     if category=="Roof":
