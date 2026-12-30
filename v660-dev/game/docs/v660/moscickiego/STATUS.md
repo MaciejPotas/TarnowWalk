@@ -1,12 +1,12 @@
-# Mościckiego · checkpoint MOS-011
+# Mościckiego · checkpoint MOS-012
 
 Trwa rekonstrukcja na tarnow-walk/moscickiego-hodowlana. Ostatnie zweryfikowane źródła Windows w 65da10a. Włączone zmiany main do f61fd76. [Inwentaryzacja](INVENTORY.csv), [pomiary](references/pomiary.md), [widoki ulicy](references/ulica.md), [NID](references/nid.md), [dziennik](ITERATIONS.md), [rejestr](ACCEPTANCE.csv).
 
 ## Stan odbioru
 
-- 1 781,58 m osi od Nowego Światu do Hodowlanej. 0 m ciągłego odbioru. 221 obrysów w siedmiu sektorach, 221 kart pomiarowych i 29 kart z obserwacjami elewacji o różnej kompletności. 109 nowych brył, 3 indywidualnie opracowane fronty oraz budynek przejazdu. Trwa rozstrzyganie widoczności i dopasowań. Bryła bez elewacji nie oznacza zrealizowanego budynku.
-- Dziesięć niezależnych ocen budynków. Lokalne D6AD 82, D7D7 82, E0D3 81 i osm-906074649 84. Średnia ostatnich ocen 82,25, minimum 81. PASS 0. Żaden budynek obecnie w REJECTED albo BLOCKED. W infrastrukturze trzy REWORK, sześć LOCAL_ACCEPTED. Pozostałe oceny są otwarte.
-- Aktywny sektor 1. Ostatnie lokalne odbiory E0D3 i w sektorze 7 budynek przejazdu. Teraz E0CF. Przy integracji sprawdzić dach i plac PSSE, bramę E0CF, podwójny pion rur i skrajną kratę D7D7. D7D6 wciąż wymaga lepszego kadru. Następne E4BF, E0D4, D760, D7D4, E0CF, D7F4 i E012. Dalej dostępne karty m.in. dla DB29 i DF80.
+- 1 781,58 m osi od Nowego Światu do Hodowlanej. 0 m ciągłego odbioru. 221 obrysów w siedmiu sektorach, 221 kart pomiarowych i 31 kart z obserwacjami elewacji o różnej kompletności. 109 nowych brył, 4 indywidualnie opracowane fronty oraz budynek przejazdu. Trwa rozstrzyganie widoczności i dopasowań. Bryła bez elewacji nie oznacza zrealizowanego budynku.
+- Czternaście niezależnych ocen budynków. Lokalne D6AD 82, D7D7 82, E0D3 81, E0CF 86 i osm-906074649 84. Średnia ostatnich ocen 83,0, minimum 81. PASS 0. Żaden budynek obecnie w REJECTED albo BLOCKED. W infrastrukturze trzy REWORK, sześć LOCAL_ACCEPTED. Pozostałe oceny są otwarte.
+- Aktywny sektor 1. Ostatnie lokalne odbiory E0CF i w sektorze 7 budynek przejazdu. Teraz przystanki 02 i 03, synchronizacja bieżących zmian W660C123. Przy integracji sprawdzić dach i plac PSSE, bramę E0CF, podwójny pion rur i skrajną kratę D7D7. D7D6 wciąż wymaga lepszego kadru. Następne E4BF, E0D4, D760, D7D4, D7F4 i E012. Dalej dostępne karty m.in. dla DB29 i DF80.
 - Równolegle trwa kontrola ciągłości. Otwarte są ruch lokalny, jazdy próbne i przejścia kontrolerami, wyposażenie, łuki wlotów, połączenie rowerowe i obserwacja przewodów PKP w ruchu. Wymagane testy migotania, pogody, regresji centrum i wydajności. Brak odbioru wydania.
 
 ## Odtworzenie

@@ -272,5 +272,33 @@
         "20/18/14/14/16. Odtworzono trzy pasy, pieszy przechodzi i auta ustępują."
       ]
     ]
+  ],
+  "E0CF": [
+    "LOCAL_ACCEPTED",
+    "MOS-012",
+    "Niepotwierdzony tył, baner i parking uproszczone. Do wyjaśnienia zachodnia część dachu.",
+    "Zbadać przerwę 1,33 m między ogrodzeniem a D7F4 i chodnik przy autach.",
+    [
+      [
+        "mos-12b",
+        76,
+        "18/16/11/8/7/8/4/1/3. Pięć osi i tablica potwierdzone."
+      ],
+      [
+        "mos-12c",
+        83,
+        "19/17/13/9/7/8/4/2/4. Skorygowano szczyty, okna połaciowe, połączenie z gruntem i wjazd."
+      ],
+      [
+        "mos-12d",
+        84,
+        "19/17/13/9/7/8/4/3/4. Po mos-group2 poprawiono teren podwórza, ponowna próba mos-group4 z czterema budynkami."
+      ],
+      [
+        "mos-12f",
+        86,
+        "19/17/13/9/7/8/4/4/5. Stabilny próg i 160 odcinków dojścia. Ogrodzenie wg zdjęcia. Grupę lokalnie potwierdzono w mos-group5."
+      ]
+    ]
   ]
 }

@@ -40,7 +40,21 @@ static func build(d,loader):
            [-1936,-402,1056,.4],[-1936,173.6,1056,.4]]:
   d.barrier(Vector3(e[0]+e[2]*.5,0,e[1]+e[3]*.5),Vector3(e[2],55.,e[3]))
 
+# Both the collision triangles and the joinery must use the same revised
+# datum. Preserve the historical survey and all unrelated landing fits.
+static func courtyard(d,surveyed):
+ var corrections=grid("yard")
+ for j in range(0,corrections.size(),3):
+  var k=int(corrections[j])
+  var h=lerpf(d.data[k],corrections[j+1],corrections[j+2])
+  d.data[k]=h
+  if surveyed.has(k):surveyed[k]=h
+
 static func local(d,center,radius):
+ if center.distance_to(Vector2(-313.,40.))<radius+39.:
+  # All original samples for these two landings are inside the NMT core.
+  # The full game also validates the remote hotel cut before this step.
+  courtyard(d,{})
  for tile in [d,d.west]:
   if not tile:continue
   var x0=maxi(0,floori((center.x-radius-tile.X)/48.)*48)

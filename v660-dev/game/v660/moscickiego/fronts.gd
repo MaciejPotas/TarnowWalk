@@ -67,6 +67,13 @@ func install(scene,id,datum=0.):
  elif key=="D7D7":
   plane(-297.53,12.74,-274.85,18.23)
   convent(datum)
+ elif key=="E0CF":
+  plane(-304.25,22.85,-323.28,25.81)
+  kana(datum)
+  plane(-302.12,35.92,-304.25,22.85)
+  kana_gable(datum)
+  plane(-323.28,25.81,-321.07,39.01)
+  kana_west(datum)
  elif key=="E0D3":
   plane(-265.83,41.16,-299.34,46.73)
   clinic(datum)
@@ -316,6 +323,7 @@ func sign_text(text,x,y,z):
  label.visibility_range_end=32.
  label.visibility_range_end_margin=3.
  d.add_child(label)
+ return label
 
 func clinic(datum):
  # The crest is 13.22 m from the left corner in the LoD2 gable.
@@ -420,3 +428,188 @@ func clinic(datum):
   box(x+.727,(y+y0)*.5-.07,2.55,1.461,.529,.25,STONE,atan2(y0-y,1.454))
   var rail=d.barrier(pt(x+.727,(y+y0)*.5+.52,2.55),Vector3(1.468,1.069,.091))
   rail.rotation.y=yaw
+
+# See references/starowolskiego.md. Rear service door stays on surveyed edge 3.
+const HONEY=Color("dda956")
+const COPPER=Color("492c24")
+const KANA_INK=[Color("233b83"),Color("789c37"),Color("df9329"),Color("bd302d")]
+
+func kana_window(x,y,z,w,h,trim):
+ if trim:
+  for s in BOTH:
+   box(x+s*(w*.5+.09),y,z-.039,.185,h+.323,.214,WHITE)
+   box(x,y+s*(h*.5+.081),z-.038,w+.242,.173,.206,WHITE)
+ glass_frame(x,y,z-.072,w,h,COPPER,.174)
+ for s in BOTH:
+  for i in [-.27,-.054]:
+   box(x+s*w*.25,y+h*i,z+.033,w*.47,.029,.043,WOOD)
+ box(x,y-h*.5-.026,z+.077,w+.202,.049,.368,COPPER)
+
+func kana_label(text,x,y,z,scale,tone):
+ var l=sign_text(text,x,y,z)
+ l.modulate=tone
+ l.pixel_size=scale
+ l.font_size=64
+ l.visibility_range_end=66.
+
+func kana_plinth(y):
+ box(span*.5,y-.23,.074,span,1.173,.094,Color("89725a"))
+ for j in 2:
+  var n=ceili(span/.58)
+  var w=span/n
+  for i in n:
+   box(w*(i+.5),y+.061+j*.183,.124,w-.015,.17,.025,Color("ab906d").darkened(.035*((i*7+j)%5)))
+ box(span*.5,y+.344,.097,span,.052,.161,STONE)
+
+func kana(y):
+ var c=span*.5
+ kana_plinth(y)
+ box(c,y+4.63,.151,4.24,8.558,.203,HONEY)
+ var axes=[2.19,5.75,c,span-5.75,span-2.19]
+ for x in axes:
+  var z=.18 if x==c else 0.
+  for level in 2:
+   kana_window(x,y+2.32+4.18*level,.153+z,1.384,2.338,true)
+   for s in BOTH:
+    var a=x+s*1.078
+    var b=y+4.111+level*4.162
+    box(a,b,.094+z,.296,.107,.049,Color("715433"))
+    for j in 5:box(a-.112+j*.056,b,.123+z,.023,.073,.016,SLATE)
+ for part in [[(c-2.12)*.5,c-2.12,0.],[c,4.24,.177],[span-(c-2.12)*.5,c-2.12,0.]]:
+  for r in [[4.591,.122,.249],[4.696,.046,.314],[8.712,.082,.258],[8.828,.177,.308],[8.989,.158,.437],[9.134,.124,.54]]:
+   box(part[0],y+r[0],part[2]+r[2]*.5,part[1],r[1],r[2],WHITE)
+ box(c,y+9.238,.268,span+.277,.097,.603,SLATE)
+ tube(Vector3(-.14,y+9.245,.576),Vector3(span+.14,y+9.245,.576),.098,COPPER,2)
+ for x in [.014,span-.043]:
+  var t=x-.103 if x<1. else x+.103
+  tube(Vector3(t,y-.713,.094),Vector3(t,y+8.945,.094),.069,COPPER,2)
+  tube(Vector3(t,y+8.945,.094),Vector3(t,y+9.245,.576),.072,COPPER,2)
+  for b in [1.01,3.54,6.14,8.67]:m.ring(pt(t,y+b,.094),Vector3.UP,.075,.011,STONE,2,12)
+ for x in [.664]:
+  kana_label("12",x,y+3.89,.121,.0046,COPPER)
+  for j in [5.046,7.828]:box(x,y+j,.227,.098,.092,.331,SLATE)
+  box(x,y+6.531,.394,1.03,3.517,.161,WHITE)
+  for j in 4:
+   var b=y+7.86-j*.669
+   box(x,b,.49,.79,.621,.041,KANA_INK[j])
+   kana_label("KANA"[j],x,b,.528,.00738,Color.WHITE)
+  kana_label("KATOLICKIE\nCENTRUM\nEDUKACJI\nMŁODZIEŻY",x,y+5.139,.499,.00199,SLATE)
+ box(3.904,y+1.822,.095,.786,1.292,.059,HONEY.darkened(.083))
+ box(3.904,y+1.822,.128,.739,1.243,.046,HONEY)
+ box(3.625,y+1.815,.162,.042,.137,.049,STONE)
+ # Four paired skylights and small vents mapped from the aerial survey.
+ for pair in [[2.97,1.81],[8.46,2.14],[2.91,10.21],[14.12,10.228]]:
+  for side in BOTH:kana_light(pair[0]+side*.525,y,pair[1])
+ for pos in [[12.51,4.52],[2.52,4.9],[7.865,8.902]]:
+  var h=12.48-.476*absf(6.6-pos[1])
+  box(pos[0],y+h+.19,-pos[1],.482,.789,.485,STONE)
+  box(pos[0],y+h+.641,-pos[1],.58,.116,.582,SLATE)
+ var chimney=5.19
+ box(chimney,y+12.225,-5.22,1.068,1.954,.697,Color("a4563c"))
+ for i in 12:
+  box(chimney,y+11.69+.128*i,-5.22,1.084,.013,.712,Color("bc8469"))
+  for j in 3:box(chimney-.438+.327*j+.16*(i%2),y+11.752+.128*i,-4.868,.013,.119,.021,Color("bc8469"))
+ box(chimney,y+13.25,-5.22,1.24,.112,.849,SLATE)
+
+func kana_gable(y):
+ kana_plinth(y)
+ for r in [[4.591,.122,.249],[4.696,.046,.314]]:
+  box(span*.5,y+r[0],r[2]*.5,span,r[1],r[2],WHITE)
+ for x in [6.379,9.282]:kana_window(x,y+2.34,.154,1.048,2.249,false)
+ for x in [6.85,10.185]:kana_window(x,y+6.532,.154,.99,2.193,false)
+ var c=span-6.576
+ for pair in [[-.18,9.259],[span+.18,9.296]]:
+  tube(Vector3(pair[0],y+pair[1],.12),Vector3(c,y+12.501,.12),.086,SLATE)
+  for t in [.181,.453,.81]:
+   box(lerpf(pair[0],c,t),y+lerpf(pair[1],12.501,t)-.548,.09,.266,.093,.069,Color("73512b"))
+ var top=y+9.716
+ box(c,top-.535,.163,.97,1.113,.09,SLATE)
+ for i in 20:
+  var a=PI*i/20.
+  var b=PI*(i+1)/20.
+  var p=Vector3(c+.477*cos(a),top+.345*sin(a),.204)
+  var q=Vector3(c+.477*cos(b),top+.345*sin(b),.204)
+  tube(p,q,.049,COPPER)
+  m.layer(1).quad(pt(p.x,top,.18),pt(q.x,top,.18),pt(q.x,q.y,.18),pt(p.x,p.y,.18),normal,Color("43535d"))
+ for dx in [-.476,0.,.476]:box(c+dx,top-.525,.227,.058,1.097,.098,COPPER)
+ box(c,top+.141,.227,.062,.36,.088,COPPER)
+ box(c,top-.392,.231,.954,.054,.084,COPPER)
+ box(c,top-1.11,.201,1.205,.07,.39,COPPER)
+ for pair in [[4.77,4.834],[11.492,5.08]]:
+  var x=pair[0]
+  var b=y+pair[1]
+  box(x,b,.432,1.013,.716,.428,Color("c2baab"))
+  for s in BOTH:
+   box(x+s*.398,b-.389,.346,.056,.065,.713,SLATE)
+   box(x+s*.398,b-.198,.14,.05,.467,.064,SLATE)
+  m.tube(pt(x-.128,b,.649),pt(x-.128,b,.665),.287,SLATE,1,24)
+  for j in range(1,8):m.ring(pt(x-.128,b,.683),normal,j*.041,.009,STONE,2,24)
+  for j in 4:box(x-.128,b,.701,.565,.016,.018,IVORY,PI*.25*j)
+ box(3.41,y+6.011,.169,4.597,1.937,.135,COPPER)
+ box(3.41,y+6.011,.25,4.442,1.809,.041,WHITE)
+ for j in 4:box(1.47,y+6.655-j*.43,.284,.434,.395,.035,KANA_INK[j])
+ kana_label("KANA",3.42,y+6.367,.298,.0097,KANA_INK[0])
+ box(3.036,y+5.874,.282,2.256,.214,.027,KANA_INK[3])
+ for j in 5:box(2.117+.63*j,y+5.371,.282,.47,.128,.024,KANA_INK[j%4])
+ # Flag brackets beside the downpipe.
+ for s in BOTH:
+  tube(Vector3(span-.437,y+4.551,.123),Vector3(span-.437+s*.382,y+5.867,1.073),.024,COPPER)
+ box(span-.437,y+4.554,.136,.227,.264,.141,SLATE)
+
+ box(1.91,y+3.548,.173,.202,.191,.179,SLATE)
+ box(1.91,y+3.523,.291,.141,.082,.084,WHITE)
+ var upper=Vector3(span-.819,y+5.867,1.073)
+ var lower=Vector3(span-.661,y+5.323,.681)
+ for j in 9:
+  var corners=[]
+  for t in [j/9.,(j+1)/9.]:
+   var shift=Vector3(.107*sin(10.*t),-1.11*t,.674*t+.071*sin(t*9.))
+   for k in [0.,.5,1.]:
+    var a=upper.lerp(lower,k)+shift
+    corners.append(pt(a.x,a.y,a.z))
+  for j0 in 2:
+   var a=corners[j0]
+   var b=corners[j0+1]
+   var e=corners[j0+3]
+   var f=corners[j0+4]
+   var n=(b-a).cross(e-a).normalized()
+   var tone=WHITE if j0==0 else KANA_INK[3]
+   m.layer(1).quad(a,b,f,e,n,tone)
+   m.layer(1).quad(e,f,b,a,-n,tone)
+
+func kana_light(x,y,inset):
+ var sign0=1. if inset<6.6 else -1.
+ var h=12.485-.477*absf(6.62-inset)
+ var frame=rot*Basis(Vector3.RIGHT,sign0*.446)
+ var p=pt(x,y+h,-inset)
+ m.box(p,Vector3(.967,.227,1.461),SLATE,1,0.,frame)
+ m.box(p+frame.y*.125,Vector3(.855,.071,1.357),Color("adb0ac"),2,0.,frame)
+ m.box(p+frame.y*.167,Vector3(.724,.055,1.213),Color("354854"),2,0.,frame)
+
+func kana_west(y):
+ # The former shop footprint is open on current cadastral maps.
+ # IMG_5395 shows a mesh enclosure and a narrow hedge beside this wall.
+ box(1.58,y+6.85,.171,2.977,3.126,.088,STONE)
+ box(1.58,y+6.85,.223,2.858,3.034,.038,HONEY)
+ box(1.14,y+4.827,.346,.916,.665,.529,IVORY)
+ m.tube(pt(1.003,y+4.827,.61),pt(1.003,y+4.827,.646),.269,SLATE,1,24)
+ for j in range(1,7):m.ring(pt(1.003,y+4.827,.663),normal,j*.044,.008,STONE,2,20)
+ for side in BOTH:
+  box(1.14+side*.357,y+4.458,.346,.068,.071,.592,SLATE)
+ for pair in [[-.128,9.259],[span+.08,9.245]]:
+  tube(Vector3(pair[0],y+pair[1],.083),Vector3(6.72,y+12.48,.083),.073,SLATE)
+
+ # Mesh screen, viewed edge-on from Mościckiego.
+ plane(-322.96,27.54,-327.795,28.802)
+ var h=WALK.floor_sample(d,pt(span*.5,0.,.122))
+ box(span*.5,h+.214,0.,span,.771,.284,Color("c49f75"))
+ box(span*.5,h+.597,0.,span,.063,.323,STONE)
+ for j in 5:box(span*j*.25,h+1.692,0.,.059,2.217,.073,STONE)
+ for j in 54:box(span*(j+.5)/54.,h+1.688,0.,.016,2.147,.025,SLATE)
+ for j in 16:box(span*.5,h+.668+j*.138,0.,span,.017,.024,STONE)
+ for j in 33:
+  var leaf=Color("674f37").lightened(.024*(j%6))
+  var top=2.719+.093*sin(j*17.24)
+  box((j+.5)*span/33,h+top*.5,-.221,.156,top,.157+.083*sin(j*71.7),leaf)
+ var body=d.barrier(pt(span*.5,h+1.314,-.052),Vector3(span,2.753,.335))
+ body.rotation.y=yaw

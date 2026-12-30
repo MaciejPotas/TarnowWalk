@@ -34,7 +34,7 @@ static func build_rows(d,rows,loader=null):
   if row[0]=="E9B5":datum=grade[-1]
   row[2]=datum
   d.block(row)
-  if row[0] in ["D7D7","E0D3"]:preload("res://v660/moscickiego/fronts.gd").new().install(d,row[0],datum)
+  if row[0] in ["D7D7","E0D3","E0CF"]:preload("res://v660/moscickiego/fronts.gd").new().install(d,row[0],datum)
   if row[0]=="E86D":preload("res://v660/sikorskiego_return.gd").new().finish_return(d,row,polygons)
   if row[0]=="11AD":preload("res://v660/urszulanska.gd").new().renew(d,datum)
   if row[0]=="D6B6":preload("res://v660/municipal_school.gd").new().rebuild(d,row,datum)
@@ -119,6 +119,7 @@ static func build_rows(d,rows,loader=null):
     st.commit(mesh)
     var style=absi(hash(row[0]))
     var finish=materials[style%3]
+    if row[0]=="E0CF" and category=="Wall":finish=d.material("dda956",.91)
     if row[0]=="E0D3" and category=="Wall":finish=d.material("c4bdbe",.85)
     if category=="Wall" and row[0]=="D678":
      finish=preload("res://v660/smolik.gd").new().street(d,row[1],datum)
@@ -129,6 +130,7 @@ static func build_rows(d,rows,loader=null):
      if row[0]=="D706":finish=ochre
      if row[0] in ["D7D7","D7D6"]:finish=pitched[2]
      if row[0]=="E0D3":finish=pitched[0]
+     if row[0]=="E0CF":finish=d.roof_material("494448")
      if row[0]=="D709":finish=red
     mesh.surface_set_material(mesh.get_surface_count()-1,finish)
   if not mesh.get_surface_count():continue

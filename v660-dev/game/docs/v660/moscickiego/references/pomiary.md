@@ -17,7 +17,7 @@ Karty pomiarowe z 30 grudnia 2026 r. Łączyć po ID z [inwentaryzacją i obrysa
 | [E4BE](https://www.openstreetmap.org/way/221182552) | Krakowska 13 | 50.011129, 20.982369 | 348 | 7.1 | 7.2 / 26 | 7 / 19.1–24.4 | 5 G | E4BF / 0.0 | — |
 | [E4C0](https://www.openstreetmap.org/way/221182595) | Krakowska 15 | 50.011045, 20.982127 | 290 | 20.3 | 12.2 / 59 | 6 / 10.0–13.1 | 2 G | E0E6 / 0.0 | — |
 | [E4BF](https://www.openstreetmap.org/way/221182516) | Mościckiego 4 | 50.011236, 20.982227 | 166 | 6.3 | 18.5 / 25 | 5 / 19.2–24.9 | 5 G | E0D4 / 0.0 | [karta](starowolskiego.md) |
-| [D7DA](https://www.openstreetmap.org/way/221182661) | Krakowska 11a | 50.011553, 20.982380 | 543 | 9.0 | 16.0 / 180 | 1 / 21.9–21.9 | 4 G | D7DB / 0.0 | — |
+| [D7DA](https://www.openstreetmap.org/way/221182661) | Krakowska 11a | 50.011553, 20.982380 | 543 | 9.0 | 16.0 / 180 | 1 / 21.9–21.9 | 4 G | D7DB / 0.0 | [karta](poczatek.md) |
 | [D7DB](https://www.openstreetmap.org/way/221182917) | Nowy Świat 4 | 50.011751, 20.982342 | 222 | 32.4 | 13.6 / 163 | 1 / 17.1–18.6 | 4 G | D7DA / 0.0 | — |
 | [E0D4](https://www.openstreetmap.org/way/221182501) | Mościckiego 6 | 50.011297, 20.982012 | 223 | 5.9 | 18.4 / 22 | 4 / 7.0–9.2 | 2 G | D760 / 0.0 | [karta](starowolskiego.md) |
 | [E0E6](https://www.openstreetmap.org/way/221182657) | Krakowska 17 | 50.010965, 20.981762 | 973 | 25.3 | 15.1 / 59 | 8 / 14.9–19.4 | 3 G | E253 / 0.0 | — |
@@ -26,8 +26,8 @@ Karty pomiarowe z 30 grudnia 2026 r. Łączyć po ID z [inwentaryzacją i obrysa
 | [osm-221182696](https://www.openstreetmap.org/way/221182696) | — | 50.011183, 20.981770 | 36 | 26.4 | 9.0 / 341 | — | — | E0E6 / 0.0 | — |
 | [D7D4](https://www.openstreetmap.org/way/221182505) | Józefa Sowińskiego 2 | 50.011550, 20.981918 | 218 | 4.6 | 17.1 / 202 | 5 / 10.7–13.5 | 3 G | D7D3 / 0.0 | [karta](poczatek.md) |
 | [D7D3](https://www.openstreetmap.org/way/221183074) | Józefa Sowińskiego 4 | 50.011684, 20.981904 | 164 | 15.2 | 9.8 / 169 | 2 / 7.8–11.6 | 2 G | D7D4 / 0.0 | [karta](poczatek.md) |
-| [D760](https://www.openstreetmap.org/way/221182934) | Mościckiego 8 | 50.011378, 20.981682 | 498 | 5.4 | 29.5 / 21 | 5 / 3.1–12.1 | 1 G | E0D4 / 0.0 | — |
-| [DA5D](https://www.openstreetmap.org/way/221183023) | — | 50.011655, 20.981784 | 66 | 12.1 | 10.8 / 256 | 2 / 3.4–7.8 | 1 G | D7D3 / 0.0 | — |
+| [D760](https://www.openstreetmap.org/way/221182934) | Mościckiego 8 | 50.011378, 20.981682 | 498 | 5.4 | 29.5 / 21 | 5 / 3.1–12.1 | 1 G | E0D4 / 0.0 | [z góry](dachy.md) |
+| [DA5D](https://www.openstreetmap.org/way/221183023) | — | 50.011655, 20.981784 | 66 | 12.1 | 10.8 / 256 | 2 / 3.4–7.8 | 1 G | D7D3 / 0.0 | [z góry](dachy.md) |
 | [osm-1077489184](https://www.openstreetmap.org/way/1077489184) | — | 50.011762, 20.981747 | 30 | 24.5 | 5.7 / 165 | — | — | D7D5 / 0.1 | — |
 | [D724](https://www.openstreetmap.org/way/221182586) | Józefa Sowińskiego 6 | 50.011918, 20.981820 | 179 | 37.9 | 6.0 / 168 | 3 / 4.4–8.3 | 1 G | D7D5 / 0.0 | — |
 | [E022](https://www.openstreetmap.org/way/221182754) | — | 50.011167, 20.981235 | 91 | 38.9 | 6.1 / 351 | 1 / 3.2–3.4 | 1 G | E0D3 / 0.1 | — |
@@ -54,15 +54,15 @@ Karty pomiarowe z 30 grudnia 2026 r. Łączyć po ID z [inwentaryzacją i obrysa
 | [DC72](https://www.openstreetmap.org/way/221182534) | Mościckiego 15a | 50.011980, 20.979502 | 79 | 44.3 | 6.7 / 167 | 2 / 4.8–7.9 | 1 G | E011 / 0.0 | — |
 | [E010](https://www.openstreetmap.org/way/221182952) | — | 50.011783, 20.979598 | 40 | 21.7 | 3.8 / 164 | 1 / 2.4–4.6 | 1 G | E011 / 1.0 | — |
 | [E011](https://www.openstreetmap.org/way/221182483) | Mościckiego 15a | 50.011879, 20.979544 | 91 | 31.8 | 7.0 / 165 | 1 / 4.0–7.7 | 1 G | DC72 / 0.0 | — |
-| [DF7E](https://www.openstreetmap.org/way/221182643) | Mościckiego 18 | 50.011302, 20.979770 | 540 | 17.6 | 9.1 / 341 | 15 / 10.5–15.3 | 3 G | DF7D / 0.0 | — |
+| [DF7E](https://www.openstreetmap.org/way/221182643) | Mościckiego 18 | 50.011302, 20.979770 | 540 | 17.6 | 9.1 / 341 | 15 / 10.5–15.3 | 3 G | DF7D / 0.0 | [z góry](dachy.md) |
 | [DB29](https://www.openstreetmap.org/way/221182532) | Mościckiego 15 | 50.011657, 20.979529 | 308 | 7.2 | 21.2 / 161 | 4 / 2.7–9.2 | 1 G | E012 / 0.0 | [karta](nid.md) |
 | [osm-1144163856](https://www.openstreetmap.org/way/1144163856) | — | 50.011883, 20.979338 | 10 | 41.0 | 2.5 / 165 | — | — | DF5C / 5.5 | — |
 | [DF7F](https://www.openstreetmap.org/way/221182829) | — | 50.011126, 20.979660 | 63 | 39.4 | 7.0 / 340 | 1 / 5.3–5.8 | 1 G | DF7D / 0.0 | — |
 | [DF5C](https://www.openstreetmap.org/way/221182769) | Zygmunta Krasińskiego 21 | 50.011882, 20.979188 | 101 | 39.2 | 7.2 / 164 | 1 / 9.8–12.6 | 4 G | osm-1144163856 / 5.5 | — |
-| [DF7D](https://www.openstreetmap.org/way/221182651) | Mościckiego 20 | 50.011231, 20.979416 | 379 | 17.6 | 11.4 / 340 | 3 / 9.6–14.8 | 2 G | DF7C / 0.0 | — |
+| [DF7D](https://www.openstreetmap.org/way/221182651) | Mościckiego 20 | 50.011231, 20.979416 | 379 | 17.6 | 11.4 / 340 | 3 / 9.6–14.8 | 2 G | DF7C / 0.0 | [z góry](dachy.md) |
 | [E00F](https://www.openstreetmap.org/way/221182537) | Mościckiego 17 | 50.011623, 20.979178 | 544 | 7.1 | 22.6 / 161 | 9 / 1.4–19.5 | 3 G | DB29 / 2.8 | [karta](starowolskiego.md) |
 | [D67A](https://www.openstreetmap.org/way/221183033) | Zygmunta Krasińskiego 15 | 50.011166, 20.979203 | 91 | 22.0 | 5.4 / 346 | 2 / 7.0–8.5 | 2 G | DF7D / 0.2 | — |
-| [DF7C](https://www.openstreetmap.org/way/221182543) | Mościckiego 22 | 50.011288, 20.979041 | 231 | 7.1 | 9.5 / 343 | 7 / 13.2–16.5 | 3 G | DF7D / 0.0 | — |
+| [DF7C](https://www.openstreetmap.org/way/221182543) | Mościckiego 22 | 50.011288, 20.979041 | 231 | 7.1 | 9.5 / 343 | 7 / 13.2–16.5 | 3 G | DF7D / 0.0 | [karta](starowolskiego.md) |
 | [osm-1144163767](https://www.openstreetmap.org/way/1144163767) | — | 50.011671, 20.978830 | 5 | 30.3 | 2.5 / 165 | — | — | E00F / 9.5 | — |
 | [DF7B](https://www.openstreetmap.org/way/221182625) | Mościckiego 24 | 50.011204, 20.978679 | 295 | 7.4 | 17.3 / 345 | 7 / 8.8–12.2 | 2 G | DF79 / 0.0 | — |
 | [E10E](https://www.openstreetmap.org/way/221182568) | Zygmunta Krasińskiego 10 / Zygmunta Krasińskiego 10a | 50.010930, 20.978760 | 395 | 28.1 | 6.1 / 351 | 3 / 11.3–11.9 | 3 G | DF7B / 0.0 | — |

@@ -172,6 +172,17 @@ void fragment(){
    paint=max(paint,strip(fract((p.y-dx)*.83)-.5,.176,pix));
   }
  }
+ if(p.x> -334. && p.x< -294. && p.y>13. && p.y<41.){
+  float offset=p.y-19.32-.0064*(p.x+305.)*(p.x+305.);
+  float side=p.x+304.25-.163*(p.y-22.85);
+  float drive=strip(side-2.27,2.38,.13)*smoothstep(1.74,2.19,offset);
+  paving=mix(paving,blocks*vec3(1.13,.718,.581),drive);
+  ramp=max(ramp,drive);
+  float dash=strip(fract((p.x+305.)/.976)-.5,.276,pix);
+  float ends=max(strip(p.x+326.12,.078,pix),strip(p.x+295.07,.078,pix));
+  float bay=strip(p.x+310.61,15.51,pix);
+  paint=max(paint,max(ends*strip(offset-.948,.948,pix),bay*dash*strip(offset,.083,pix)));
+ }
  if(p.x> -810. && p.x< -764. && abs(p.y-83.)<6. && margin>.1){
   float side=p.y-83.17-(p.x+802.)*.014;
   float approaching=strip(p.x+786.,12.,pix);
@@ -321,6 +332,10 @@ void fragment(){
  float dry=(1.-smoothstep(6.6,8.48,abs(alley.y)))*(1.-smoothstep(1.02,1.22,abs(alley.x)));
  cover*=(1.-shelter)*(1.-dry)*(1.-.53*curb)*(1.-.79*gutter)*(1.-.472*paint);
  cover=max(cover,winter?.32*verges:0.);
+ if(p.x> -334. && p.x< -294. && p.y>13. && p.y<41.){
+  cover*=1.-.84*paint;
+  cover*=1.-.46*ramp;
+ }
  if(p.x< -580. && p.y<166. && margin> -18.){
   float walked=max(mos_path,strip(-margin-1.42,.73,.38));
   cover*=1.-.56*walked;

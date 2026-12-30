@@ -7,6 +7,21 @@ const SHOP47=[["E093-front", 416.326995849609, 4.05619192123413, -160.4400024414
 const RYBNA29=[["DBAB-sign",275.76,6.434,-237.79,270.32,7.36,-233.86,56],["DBAB-cassette",265.94,6.81,-237.453,270.27,7.68,-233.803,39],["DBAB-front", 282.265014648438, 5.96554517745972, -246.309005737305, 273.86762864981296, 9.910366743229865, -237.7367301706835, 59.0], ["DBAB-left", 275.5, 6.17000007629395, -243.600006103516, 268.52514928068814, 11.153848815454662, -233.83519901667017, 78.0], ["DBAB-walowa", 270.100006103516, 6.80000019073486, -244.699996948242, 267.18956848142665, 8.670989629468426, -233.05828947691603, 67.0], ["DBAB-return", 284.21, 6.63, -222.72, 273.48, 11.0, -224.05, 68.0], ["DBAB-oriel", 276.35, 12.88, -240.73, 268.54, 13.4, -233.79, 66.0]]
 const GOLD=[["DAC2-walowa",298.6,6.1,-230.73,300.6,11.46,-244.4,71],["DAC2-gate",297.24,5.92,-235.35,299.98,6.06,-244.48,46],["DAC2-corner",277.18,5.68,-233.9,291.5,11.67,-246.2,58],["DAC2-rail",281.87,5.85,-250.54,291.16,8.24,-250.01,56],["DAC2-dormer",296.91,17.23,-234.67,295.8,19.65,-245.49,48]]
 const MOS_VIEWS=[
+ ["E0CF-east", -284, -7.739, 22.64, -308, -6.359, 22, 65],
+ ["D6AD-west", -324.63, -9.288, 22.984, -298, -6.782, 18, 63],
+ ["E0CF-pass", -301.78, -8.613, 17.29, -315, -6.872, 22, 72],
+ ["E0D3-drive", -301.556, -8.61, 21.98, -289.67, -6.81, 37.94, 68],
+ ["E0CF-return", -323.93, -9.262, 24.42, -302.94, -6.72, 22.81, 63],
+ ["E0CF-plan", -308, 32, 28, -306, -8, 24, 66],
+ ["E0CF-yard", -301, -8.42, 41.59, -314, -6.4, 36, 68],
+ ["E0CF-front", -317, -8.768, 4, -314, -5.7, 24, 58],
+ ["E0CF-left", -294, -8.38, 14, -310, -5.0, 26, 57],
+ ["E0CF-right", -330, -9.0, 17, -316, -5.9, 24, 61],
+ ["E0CF-walk", -306, -8.59, 19.5, -315, -6.84, 24, 67],
+ ["E0CF-detail", -307, -8.55, 18, -305, -4.58, 23, 51],
+ ["E0CF-street", -285, -7.95, 19, -311, -5.68, 25, 48],
+ ["E0CF-roof", -310, 13, 16, -312, -0.9, 28, 61],
+ ["E0CF-side", -289, -7.98, 29, -303, -4.19, 29, 60],
  ["E0D3-sign",-273.73,-7.26,36.16,-273.85,-6.76,38.13,52],
  ["E0D3-canopy",-278.59,-7.31,36.4,-279.23,-6.684,42.15,61],
  ["D6AD-arms",-305.6,-2.79,16.9,-305.79,-2.71,12.734,49.],
@@ -58,6 +73,8 @@ const SCOPES={
  "mosblock":[["D6AD","D7D7","D7D6","E0D3"],[-286,24],["D6AD-front","D6AD-right","D7D7-front","D7D7-street","E0D3-front","E0D3-street","D7D7-roof"]],
  "mos7":[["D7D7"],[-286,15],["D7D7-front","D7D7-left","D7D7-right","D7D7-walk","D7D7-detail","D7D7-street","D7D7-roof"]],
  "mos9":[["D6AD"], [-310, 13], ["D6AD-front", "D6AD-left", "D6AD-right", "D6AD-walk", "D6AD-detail", "D6AD-street", "D6AD-roof","D6AD-arms"]],
+ "mosgroup":[["E0CF", "D6AD", "D7D7", "E0D3"], [-305, 24], ["E0CF-east", "D6AD-west", "E0CF-pass", "E0D3-drive", "E0CF-return", "E0CF-plan", "E0CF-yard"]],
+ "mos12":[["E0CF"], [-314, 24], ["E0CF-front", "E0CF-left", "E0CF-right", "E0CF-walk", "E0CF-detail", "E0CF-street", "E0CF-roof", "E0CF-side"]],
  "mos10":[["E0D3"], [-282, 44], ["E0D3-front", "E0D3-left", "E0D3-right", "E0D3-walk", "E0D3-detail", "E0D3-street", "E0D3-roof","E0D3-sign","E0D3-canopy"]],
  "mosrail":[["osm-906074649"],[-1829,-240],["hut-front","hut-left","hut-right","hut-detail","hut-walk","hut-roof","hut-track","hut-street"]],
  "moswest":[["osm-906074649","0EE4", "0EE5", "D4CC", "0469", "E846"], [-1858, -260], ["0EE4-east", "0EE4-north", "0EE4-west", "0EE4-plan","0EE4-cycle"]],
@@ -258,6 +275,79 @@ func start():
     return
   var center=SCOPES[group_name][1]
   var ground=scene.get_world_3d().direct_space_state
+  if "E0CF" in targets:
+   var lot=scene.get_node("Lot_E0CF")
+   var sweep=PhysicsShapeQueryParameters3D.new()
+   var cap=CapsuleShape3D.new()
+   cap.height=1.76
+   cap.radius=.38
+   sweep.shape=cap
+   var clear=0
+   var walls=0
+   for edge in [[Vector3(-304.25,0.,22.85),Vector3(-323.28,0.,25.81),[2.19,5.75,9.63,13.51,17.07]],[Vector3(-302.12,0.,35.92),Vector3(-304.25,0.,22.85),[6.379,9.282]]]:
+    var along=edge[0].direction_to(edge[1])
+    var outward=along.cross(Vector3.UP)
+    for dist in edge[2]:
+     var q=edge[0]+along*dist
+     q.y=preload("res://v660/promenade.gd").floor_sample(scene,q+outward)+1.55
+     var hit=ground.intersect_ray(PhysicsRayQueryParameters3D.create(q+outward,q-outward))
+     if hit.get("collider")!=lot or q.distance_to(hit.position)>.09:
+      push_error("Missing wall "+str(q))
+      get_tree().quit(2)
+      return
+     walls+=1
+    for j in 40:
+     var q=edge[0].lerp(edge[1],j/40.)+outward*1.12
+     q.y=preload("res://v660/promenade.gd").floor_sample(scene,q)+.98
+     sweep.transform=Transform3D(Basis.IDENTITY,q)
+     sweep.motion=(edge[1]-edge[0])/40.
+     if ground.intersect_shape(sweep,1) or ground.cast_motion(sweep)[0]<.999:
+      push_error("Obstructed facade "+str(q))
+      get_tree().quit(2)
+      return
+     clear+=1
+   var doors=scene.entrance_points.get("E0CF",[])
+   if doors.size()!=1 or doors[0][1].z<.92:
+    push_error("Unexpected courtyard entrance "+str(doors))
+    get_tree().quit(2)
+    return
+   var rear=doors[0]
+   var sill=rear[0]-Vector3.UP*rear[3]*.5
+   if absf(sill.x+313.174)>.04 or absf(sill.z-37.723)>.04:
+    push_error("Rear axis moved "+str(sill))
+    get_tree().quit(2)
+    return
+   var deviation=0.
+   for i in 5:
+    for offset in [.57,1.02,1.47]:
+     var q=sill+rear[1]*offset+rear[2]*(i-2)*.28
+     var hit=ground.intersect_ray(PhysicsRayQueryParameters3D.create(q+Vector3.UP,q-Vector3.UP))
+     if not hit:
+      push_error("Missing apron")
+      get_tree().quit(2)
+      return
+     deviation=maxf(deviation,absf(q.y-hit.position.y))
+   var corners=[Vector3(-302.,0.,21.8),Vector3(-301.6,0.,26.),Vector3(-300.17,0.,37.38),Vector3(-303.,0.,39.17),Vector3(-312.87,0.,39.63),sill+rear[1]*.83]
+   var previous=corners[0]
+   previous.y=preload("res://v660/promenade.gd").floor_sample(scene,previous)+.94
+   for k in range(1,corners.size()):
+    for j in range(1,33):
+     var p=corners[k-1].lerp(corners[k],j/32.)
+     p.y=preload("res://v660/promenade.gd").floor_sample(scene,p)+.94
+     sweep.transform=Transform3D(Basis.IDENTITY,previous)
+     sweep.motion=p-previous
+     if ground.intersect_shape(sweep,1) or ground.cast_motion(sweep)[0]<.999 or absf(p.y-previous.y)>.12:
+      push_error("Blocked entry from street "+str(previous))
+      get_tree().quit(2)
+      return
+     previous=p
+   print("TW_MOS access 160")
+   print("TW_MOS rear 15 ",deviation," ",sill)
+   if deviation>.16:
+    push_error("Courtyard mismatch")
+    get_tree().quit(2)
+    return
+   print("TW_MOS kana ",walls," ",clear," ",scene.has_node("MOS_E0CF"))
   if group_name in ["mos9","mos10","mos7","mosrail"]:
    var id=targets[0]
    var visual="Lot_"+id+"/Envelope" if group_name=="mosrail" else "MOS_"+id

@@ -107,6 +107,13 @@ def entries():
             r.update(commit='MOS-010',status='INDEPENDENT_REVIEW',
                      renders='mos-life1 mos-life2 mos-life3 mos-life4' if key=='N4958532749' else 'mos-cross1 mos-cross2',
                      issues='Próba ruchu, brak odbioru wyposażenia',next='Ocenić w pełnym otoczeniu')
+        if key in ('E0CF','D7D7','D6AD','E0D3'):
+            r['renders']+=' mos-group2 mos-group4 mos-group5'
+        if key=='E0CF' and 'mos-12d' not in r['renders']:r['renders']+=' mos-12d'
+        if key=='osm-221183006':
+            r.update(reference='dachy.md',type='rozbieżny obrys',confidence='EGiB / ULDK',levels='',
+                     issues='Dawny obrys 111_BUD w BDOT nie odpowiada obecnemu 112_BUD.',
+                     next='Opracować tylko tylny obiekt 112_BUD i ogrodzenie od ulicy.')
         if key=='DF45':r['address']='Ignacego Mościckiego 27A · Muzeum'
         if key=='osm-906074649':
             r['address']='Budynek przy przejeździe 115'
@@ -132,7 +139,7 @@ def export(rows,dest):
     buildings=[r for r in rows if r['kind']=='budynek']
     scores=[r['score'] for r in buildings if 'score' in r]
     stats=Counter(r['status'] for r in buildings)
-    summary={'Obrysy':len(buildings),'Karty fasad':sum(r['reference'] not in ('pomiary.md','hodowlana.md') for r in buildings),
+    summary={'Obrysy':len(buildings),'Karty fasad':sum(r['reference'] not in ('pomiary.md','hodowlana.md','dachy.md') for r in buildings),
              'Nowe bryły':sum(r['geometry']=='survey' and r['id']!='DC72' for r in buildings),
              'Lokalnie':stats['LOCAL_ACCEPTED'],'PASS':stats['PASS'],'Odrzucone':stats['REJECTED'],
              'Blokady':stats['BLOCKED'],'Średnia ocenionych':round(mean(scores),1) if scores else '—',

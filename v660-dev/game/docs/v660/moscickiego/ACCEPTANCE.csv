@@ -4,7 +4,7 @@ D9AB,Nowy Świat 3,1,1122.Dw,nid.md,bdot-id,0,,,Brak potwierdzenia fasady i deta
 E4BE,Krakowska 13,1,1122.Dw,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Uzupełnić widoki uliczne i porównać obrys
 E4C0,Krakowska 15,1,1122.Dw,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Uzupełnić widoki uliczne i porównać obrys
 E4BF,Ignacego Mościckiego 4,1,1122.Dw,starowolskiego.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Porównać model z kartą i uzupełnić brakujące obserwacje
-D7DA,Krakowska 11a,1,1220.Sf,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Uzupełnić widoki uliczne i porównać obrys
+D7DA,Krakowska 11a,1,1220.Sf,poczatek.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Porównać model z kartą i uzupełnić brakujące obserwacje
 D7DB,Nowy Świat 4,1,1122.Dw,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Uzupełnić widoki uliczne i porównać obrys
 E0D4,Ignacego Mościckiego 6,1,1122.Dw,starowolskiego.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Porównać model z kartą i uzupełnić brakujące obserwacje
 E0E6,Krakowska 17,1,1220.Bk,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Uzupełnić widoki uliczne i porównać obrys
@@ -13,21 +13,21 @@ E253,,1,1242.Gr,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEAR
 osm-221182696,,1,yes,pomiary.md,unknown,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Uzupełnić widoki uliczne i porównać obrys
 D7D4,Józefa Sowińskiego 2,1,1122.Dw,poczatek.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Porównać model z kartą i uzupełnić brakujące obserwacje
 D7D3,Józefa Sowińskiego 4,1,1122.Dw,poczatek.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Porównać model z kartą i uzupełnić brakujące obserwacje
-D760,Ignacego Mościckiego 8,1,1261.Dk,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Uzupełnić widoki uliczne i porównać obrys
-DA5D,,1,1230.Ph,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Uzupełnić widoki uliczne i porównać obrys
+D760,Ignacego Mościckiego 8,1,1261.Dk,dachy.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Porównać model z kartą i uzupełnić brakujące obserwacje
+DA5D,,1,1230.Ph,dachy.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Porównać model z kartą i uzupełnić brakujące obserwacje
 osm-1077489184,,1,garage,pomiary.md,unknown,0,,,Obrys bez potwierdzonej odrębnej bryły,RESEARCH,,,,Wyjaśnić dopasowanie i wysokość
 D724,Józefa Sowińskiego 6,1,1122.Dw,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Uzupełnić widoki uliczne i porównać obrys
 E022,,1,1242.Gr,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Uzupełnić widoki uliczne i porównać obrys
 D7D5,,1,1242.Gr,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Uzupełnić widoki uliczne i porównać obrys
 osm-1076154096,,1,yes,pomiary.md,unknown,0,,,Obrys bez potwierdzonej odrębnej bryły,RESEARCH,,,,Wyjaśnić dopasowanie i wysokość
 D7D6,Ignacego Mościckiego 5,1,1230.Ph,poczatek.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,mos-block1,Porównać model z kartą i uzupełnić brakujące obserwacje
-E0D3,Ignacego Mościckiego 10,1,1220.Ap,poczatek.md,bdot-id,3,78,81,Brak okien połaciowych i podziału placu. Sprawdzić rolety w ruchu.,LOCAL_ACCEPTED,audyt,4414ea0,mos-10a mos-10b mos-10c mos-block1,"Dopasować połać, dojście i odbicia wiatrołapu. Integracja z nr 12."
-D7D7,Ignacego Mościckiego 7,1,1122.Dw,poczatek.md,bdot-id,2,73,82,"Skrajna krata i cokół blisko gruntu, rury przy pałacu.",LOCAL_ACCEPTED,audyt,f0be88b,mos-7a mos-7b mos-block1,"Zmierzyć prześwit, poprawić antenę, sprawdzić w mieście."
-D6AD,Ignacego Mościckiego 9,1,1130.Dp,poczatek.md,bdot-id,3,80,82,"Ogród, napis na tablicy, fryz i luneta.",LOCAL_ACCEPTED,audyt,f0be88b,mos-9a mos-9b mos-9c mos-block1,"Sprawdzić styk z nr 7, migotanie i porównać w pełnym mieście."
-E0CF,Ignacego Mościckiego 12,1,1220.Sf,starowolskiego.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Porównać model z kartą i uzupełnić brakujące obserwacje
+E0D3,Ignacego Mościckiego 10,1,1220.Ap,poczatek.md,bdot-id,3,78,81,Brak okien połaciowych i podziału placu. Sprawdzić rolety w ruchu.,LOCAL_ACCEPTED,audyt,4414ea0,mos-10a mos-10b mos-10c mos-block1 mos-group2 mos-group4 mos-group5,"Dopasować połać, dojście i odbicia wiatrołapu. Integracja z nr 12."
+D7D7,Ignacego Mościckiego 7,1,1122.Dw,poczatek.md,bdot-id,2,73,82,"Skrajna krata i cokół blisko gruntu, rury przy pałacu.",LOCAL_ACCEPTED,audyt,f0be88b,mos-7a mos-7b mos-block1 mos-group2 mos-group4 mos-group5,"Zmierzyć prześwit, poprawić antenę, sprawdzić w mieście."
+D6AD,Ignacego Mościckiego 9,1,1130.Dp,poczatek.md,bdot-id,3,80,82,"Ogród, napis na tablicy, fryz i luneta.",LOCAL_ACCEPTED,audyt,f0be88b,mos-9a mos-9b mos-9c mos-block1 mos-group2 mos-group4 mos-group5,"Sprawdzić styk z nr 7, migotanie i porównać w pełnym mieście."
+E0CF,Ignacego Mościckiego 12,1,1220.Sf,starowolskiego.md,bdot-id,4,84,86,"Niepotwierdzony tył, baner i parking uproszczone. Do wyjaśnienia zachodnia część dachu.",LOCAL_ACCEPTED,audyt,MOS-012,mos-12b mos-12c mos-12d mos-12f mos-group2 mos-group4 mos-group5,"Zbadać przerwę 1,33 m między ogrodzeniem a D7F4 i chodnik przy autach."
 E0D2,Ignacego Mościckiego 12,1,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Uzupełnić widoki uliczne i porównać obrys
 E0D1,,1,1230.Ph,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Uzupełnić widoki uliczne i porównać obrys
-osm-221183006,Ignacego Mościckiego 12,1,1230.Ph,pomiary.md,bdot-overlap,0,,,Obrys bez potwierdzonej odrębnej bryły,RESEARCH,,,,Wyjaśnić dopasowanie i wysokość
+osm-221183006,Ignacego Mościckiego 12,1,rozbieżny obrys,dachy.md,EGiB / ULDK,0,,,Dawny obrys 111_BUD w BDOT nie odpowiada obecnemu 112_BUD.,RESEARCH,,,,Opracować tylko tylny obiekt 112_BUD i ogrodzenie od ulicy.
 D7F4,Ignacego Mościckiego 14,1,1264.Po,starowolskiego.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Porównać model z kartą i uzupełnić brakujące obserwacje
 DA5F,Szymona Starowolskiego 4,2,1122.Dw,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Uzupełnić widoki uliczne i porównać obrys
 E013,Szymona Starowolskiego 2a,2,1122.Dw,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Uzupełnić widoki uliczne i porównać obrys
@@ -36,15 +36,15 @@ E012,Ignacego Mościckiego 13 / Szymona Starowolskiego 2,2,1122.Dw,starowolskieg
 DC72,Ignacego Mościckiego 15a,2,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Uzupełnić widoki uliczne i porównać obrys
 E010,,2,1242.Gr,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Uzupełnić widoki uliczne i porównać obrys
 E011,Ignacego Mościckiego 15a,2,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Uzupełnić widoki uliczne i porównać obrys
-DF7E,Ignacego Mościckiego 18,2,1130.Kl,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Uzupełnić widoki uliczne i porównać obrys
+DF7E,Ignacego Mościckiego 18,2,1130.Kl,dachy.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Porównać model z kartą i uzupełnić brakujące obserwacje
 DB29,Ignacego Mościckiego 15,2,1122.Dw,nid.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Porównać model z kartą i uzupełnić brakujące obserwacje
 osm-1144163856,,2,yes,pomiary.md,unknown,0,,,Obrys bez potwierdzonej odrębnej bryły,RESEARCH,,,,Wyjaśnić dopasowanie i wysokość
 DF7F,,2,1242.Gr,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Uzupełnić widoki uliczne i porównać obrys
 DF5C,Zygmunta Krasińskiego 21,2,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Uzupełnić widoki uliczne i porównać obrys
-DF7D,Ignacego Mościckiego 20,2,1122.Dw,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Uzupełnić widoki uliczne i porównać obrys
+DF7D,Ignacego Mościckiego 20,2,1122.Dw,dachy.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Porównać model z kartą i uzupełnić brakujące obserwacje
 E00F,Ignacego Mościckiego 17,2,1122.Dw,starowolskiego.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Porównać model z kartą i uzupełnić brakujące obserwacje
 D67A,Zygmunta Krasińskiego 15,2,1122.Dw,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Uzupełnić widoki uliczne i porównać obrys
-DF7C,Ignacego Mościckiego 22,2,1122.Dw,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Uzupełnić widoki uliczne i porównać obrys
+DF7C,Ignacego Mościckiego 22,2,1122.Dw,starowolskiego.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Porównać model z kartą i uzupełnić brakujące obserwacje
 osm-1144163767,,2,yes,pomiary.md,unknown,0,,,Obrys bez potwierdzonej odrębnej bryły,RESEARCH,,,,Wyjaśnić dopasowanie i wysokość
 DF7B,Ignacego Mościckiego 24,2,1122.Dw,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Uzupełnić widoki uliczne i porównać obrys
 E10E,Zygmunta Krasińskiego 10 / Zygmunta Krasińskiego 10a,2,1122.Dw,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Uzupełnić widoki uliczne i porównać obrys

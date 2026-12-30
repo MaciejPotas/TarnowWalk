@@ -108,11 +108,30 @@ def build(tiff):
     use = (forecourt>0) & (data[:,:,2]>=0) & (main < -1.6)
     target = np.clip(-9.075+.044*(x+282),-9.78,-8.51)
     floor[use] = np.round((floor+(target-floor)*forecourt)[use],3)
+    # KANA. A legacy footpath previously appeared as asphalt against
+    # the plinth. The south parking stripe bends with the carriageway.
+    curb=19.32+.0064*(x+305)**2
+    bay=np.minimum(z-(curb-4.92),curb+1.93-z)
+    weight=np.clip(np.minimum(x+334,-x-291)/7,0,1)*np.clip((10-np.abs(z-19))/3,0,1)
+    zone=(weight>0)&(data[:,:,2]>=0)
+    data[:,:,1][zone]=np.round((road+(bay-road)*weight)[zone],3)
+    # Paved side access rises gently to the courtyard. Keep the preserved
+    # rear landing samples and the public roadway independent of this fit.
+    drive=np.clip(np.minimum(x+310,-x-293)/5,0,1)*np.clip((z-22)/5,0,1)*np.clip((43-z)/6,0,1)
+    use=(drive>0)&(data[:,:,2]>=0)
+    target=-10.371+.016*(z-23)+.023*(x+304)
+    floor[use]=np.round((floor+(target-floor)*drive)[use],3)
+    # The historic sill validator needs its original input. Apply these
+    # courtyard measurements after the validator and before triangulation.
+    weight=np.clip(np.minimum(x+335,-x-294)/10,0,1)*np.clip(np.minimum(z-27,86-z)/9,0,1)
+    weight*=weight*(3-2*weight)
+    r,c=np.where((weight>0)&(data[:,:,2]>=0)&(data[:,:,1]<-1))
+    yard=np.column_stack((3*((r+Z+450)*1584+c+X+880),nmt[r,c],weight[r,c])).astype('<f4')
     # Store only the changed samples on the east side. Each record is
     # (flat float offset, height, road margin, surface), all exact in f32.
     r,c = np.where(np.any(data[:,west:] != raw[Z+450:Z+450+H,:W-west],axis=2))
     changes = np.column_stack((3*((r+Z+450)*1584+c),data[r,c+west])).astype('<f4')
-    for name,array in [('west',data[:,:west+1]),('join',changes)]:
+    for name,array in [('west',data[:,:west+1]),('join',changes),('yard',yard)]:
         blob=array.tobytes()
         (OUT/(name+'.deflate')).write_bytes(len(blob).to_bytes(4,'little')+zlib.compress(blob,9))
     print(len(changes),'changed samples, west',data[:,:west+1].shape)

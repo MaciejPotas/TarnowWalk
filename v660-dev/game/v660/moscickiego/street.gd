@@ -36,6 +36,24 @@ static func furniture(d,scope=""):
   for j in 12:
    m.box(p+Vector3.UP*(1.305+j*.041),Vector3(.1,.011,.26),BLACK,1,0.,rot)
   d.barrier(p+Vector3.UP*1.35,Vector3(.16,2.7,.18))
+ if scope in ["","mos12","mosgroup"]:
+  var p=ground(d,-299.535,26.341)
+  m.group="KANA_Drive"
+  m.tube(p-Vector3.UP*.15,p+Vector3.UP*2.813,.041,INOX,2,12)
+  var axis=Vector3(-.241,0.,-.971).normalized()
+  var head=p+Vector3.UP*2.539
+  m.tube(head+axis*.048,head+axis*.091,.326,RED,1,36)
+  m.tube(head+axis*.092,head+axis*.097,.236,ENAMEL,1,36)
+  var rot=Basis(Vector3.UP,.243)
+  for y in [1.681,2.021]:
+   m.box(p+Vector3.UP*y+axis*.071,Vector3(.631,.296,.052),BLACK,1,.02,rot)
+   m.box(p+Vector3.UP*y+axis*.096,Vector3(.589,.257,.033),ENAMEL,1,.013,rot)
+  for j in 3:m.box(p+Vector3.UP*(1.73-j*.046)+axis*.12,Vector3(.435,.012,.014),BLACK,1,0.,rot)
+  m.box(p+Vector3.UP*2.+axis*.125,Vector3(.363,.067,.017),BLACK,1,0.,rot)
+  for s in [-1.,1.]:
+   var a=p+Vector3.UP*1.95+axis*.125+rot.x*.135*s
+   m.tube(a,a+axis*.022,.041,BLACK,1,12)
+  d.barrier(p+Vector3.UP*1.36,Vector3(.111,2.78,.111))
  if scope in ["","moswest","mosrail"]:
   var rail=preload("res://v660/moscickiego/rail.gd")
   rail.gates(d,m)

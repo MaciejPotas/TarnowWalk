@@ -199,6 +199,7 @@ func setup(env,loader=null):
  # Finish the public mesh and its collision surface at the same grade.
  # Keep the original survey as the datum for roofs, walls and door sills.
  var surveyed=prepare_landings()
+ MOS_TERRAIN.courtyard(self,surveyed)
  preload("res://v660/bima.gd").landing(self,surveyed)
  for z in range(0,H-1,48):
   for x in range(0,W-1,48):
@@ -638,6 +639,7 @@ func block(row):
  if row[6]=="PLAN":
   wall_color=Color(row[9])
   if row[10] in ["stone","cornice"]:styles[row[0]]=[row[9],regular_levels]
+ if row[0]=="E0CF":styles[row[0]]=["dda956",2]
  if row[0]=="E0D3":wall_color=Color("c4bdbe")
  if row[0] in styles:
   wall_color=Color(styles[row[0]][0])
@@ -691,6 +693,7 @@ func block(row):
   if row[0]=="D678" and i in [5,6,7,8,9,10]:continue
   if preload("res://v660/walowa_27.gd").panel(self,row[0],i,u,v,low,high,front):continue
   box(mid+Vector3.UP*(low+high)*.5+front*.016,Vector3(l,high-low,.11),plaster,yaw,wall_color)
+  if row[0]=="E0CF" and i!=3:continue
   if (row[0]=="D7D7" and i in [3,4,5,6]) or (row[0]=="E0D3" and i==1) or (row[0]=="D7D6" and i==0):continue
   if row[0]=="DBC1":
    preload("res://v660/office7.gd").panel(self,i,mid,axis,front,l,yaw,base,high)
@@ -813,7 +816,7 @@ func block(row):
     for band in range(1,int(high-y),2):
      box(edge_pos+Vector3.UP*(y+band)+front*.185,Vector3(.151,.073,.162),metal,yaw)
     if l>6. or row[0] in styles:
-     wall_lamp(edge_pos+Vector3.UP*(y+3.41)+axis*.44,axis,front,yaw)
+     wall_lamp(edge_pos+Vector3.UP*(y+3.41)+axis*(.17 if row[0]=="E0CF" else .44),axis,front,yaw)
     if row[0] in styles:
      for band in 8:
       box(mid+Vector3.UP*(y+.49+.328*band)+front*.078,Vector3(l,.027,.039),plaster,yaw,wall_color.darkened(.38))
@@ -863,6 +866,11 @@ func block(row):
   if row[0]=="osm-213811542" and i==1:
    bays=3
    door=1
+  # Preserve the courtyard opening E0CF/3/3 after replacing the
+  # first two elevations, independently of the seeded window sequence.
+  if row[0]=="E0CF" and i==3:
+   bays=6
+   door=3
   if row[0]=="osm-999704095" and i==1:door=0
   if shop47:
    preload("res://v660/walowa_47.gd").new().build(self,mid-axis*l*.5,axis,front,l,y+pitch)
