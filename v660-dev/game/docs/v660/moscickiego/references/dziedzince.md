@@ -32,7 +32,7 @@ Uzupełnienie [kart frontów 12, 13 i 14](starowolskiego.md), [nr 15 i 16](nid.m
 
 ## DA5F · Starowolskiego 4
 
-[OSM 221182953](https://www.openstreetmap.org/way/221182953). Znaczny uskok wysokości przy północnej krawędzi E013, jeden poziom w BDOT i dach dwuspadowy. Jaśniejsze, drobno podzielone brązowe pokrycie ze śladem komina na środku. W skanie połacie ok. 208,9–213,2 m nad terenem ok. 202,4 m n.p.m. [Płot](https://www.openstreetmap.org/way/1144163795) od południowo-zachodniej granicy w kierunku E011. Ogród od strony zachodniej. Do potwierdzenia poddasze i stolarka od Starowolskiego.
+[OSM 221182953](https://www.openstreetmap.org/way/221182953). Znaczny uskok wysokości przy północnej krawędzi E013, jeden poziom w BDOT i dach dwuspadowy. Jaśniejsze, drobno podzielone brązowe pokrycie ze śladem komina na środku. W skanie rzędne połaci ok. 208,9–213,2 m n.p.m., teren ok. 202,4 m n.p.m. [Płot](https://www.openstreetmap.org/way/1144163795) od południowo-zachodniej granicy w kierunku E011. Ogród od strony zachodniej. Do potwierdzenia poddasze i stolarka od Starowolskiego.
 
 ## E010 · niski obiekt między nr 13 i 15a
 

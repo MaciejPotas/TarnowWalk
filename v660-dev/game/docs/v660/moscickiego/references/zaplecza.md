@@ -8,7 +8,7 @@ Odczyt z 30 grudnia 2026 r. W każdej karcie odnośnik do [obrysu OSM](https://w
 
 ## DA14 · Nowy Świat 5
 
-[OSM 221182635](https://www.openstreetmap.org/way/221182635) · [Ortofotomapa 108 × 108 m](https://mapy.geoportal.gov.pl/wss/service/PZGIK/ORTO/WMS/HighResolution?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Raster&STYLES=&SRS=EPSG:2180&BBOX=641920.71,240103.35,642028.71,240211.35&WIDTH=1000&HEIGHT=1000&FORMAT=image/jpeg). Po przeciwnej stronie Nowego Światu od budynku z brązowym dachem. Niska różowawa połać przy chodniku i załamanie w głąb na wschód. Widoczny nieduży komin. Od południa wąska przestrzeń przed wyższą oficyną Bristolu. Duży rozrzut rzędnych odpowiada uskoku bryły.
+[OSM 221182635](https://www.openstreetmap.org/way/221182635) · [Ortofotomapa 108 × 108 m](https://mapy.geoportal.gov.pl/wss/service/PZGIK/ORTO/WMS/HighResolution?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Raster&STYLES=&SRS=EPSG:2180&BBOX=641920.71,240103.35,642028.71,240211.35&WIDTH=1000&HEIGHT=1000&FORMAT=image/jpeg). Po przeciwnej stronie Nowego Światu od budynku z brązowym dachem. Niska różowawa połać przy chodniku i załamanie w głąb na wschód. Widoczny nieduży komin. Od południa wąska przestrzeń przed wyższą oficyną Bristolu. Duży rozrzut rzędnych odpowiada uskokowi bryły.
 
 X −158,2, Z 8,5. Największa powierzchnia LoD2 ma rzut 87 m², spadek 11° na azymut 167°. NMPT 213,1–220,3 m, mediana 218,8 m, otoczenie 208,3 m.
 

@@ -48,7 +48,7 @@ def check_log(log,area,preview):
         raise ValueError('engine error or full game launched')
     if area.startswith('mos'):
         samples=[row for row in log.splitlines() if row.startswith('TW_MOS physical')]
-        expected={'moswest':71,'mosjoin':17,'moslife':17,'mos03':2,'moscross':4,'mosreverse':4,'mosrail':3,'mosblock':5,'mos7':4,'mos9':4,'mos10':3,'mos12':5,'mos14':6,'mos112':4,'mosgroup':4}
+        expected={'moswest':71,'mosjoin':17,'moslife':17,'mos03':2,'moscross':4,'mosreverse':4,'mosrail':3,'mosblock':5,'mos7':4,'mos9':4,'mos10':3,'mos12':5,'mosbend':5,'mos13':5,'mos14':6,'mos112':4,'mosgroup':4}
         if samples!=['TW_MOS physical '+str(expected[area])]:
             raise ValueError('incomplete street samples')
         if area=='moswest' and re.findall(r'^TW_MOS footways (.*)$',log,re.M)!=['270']:
@@ -59,6 +59,12 @@ def check_log(log,area,preview):
             landing=re.findall(r'^TW_MOS rear 15 ([0-9.]+) ',log,re.M)
             if re.findall(r'^TW_MOS access (.*)$',log,re.M)!=['160'] or len(landing)!=1 or float(landing[0])>.16:
                 raise ValueError('incomplete rear approach')
+        if area in ('mos13','mosbend'):
+            if re.findall(r'^TW_MOS dormer_glass (.*)$',log,re.M)!=['5']:
+                raise ValueError('missing dormer panes')
+            height=re.findall(r'^TW_MOS tower 256 256 5 5 ([0-9.]+)$',log,re.M)
+            if len(height)!=1 or not abs(float(height[0])-26.45)<.08:
+                raise ValueError('incomplete corner evidence')
         if area=='mos14':
             ridge=re.findall(r'^TW_MOS ridge ([0-9.]+)$',log,re.M)
             if len(ridge)!=1 or abs(float(ridge[0])-23.25)>.07:

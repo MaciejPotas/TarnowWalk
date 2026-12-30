@@ -407,5 +407,23 @@
         "20/17/12/9/6/8/4/4/5. 14 ujęć. Kalenica 23,25 m nad progiem, okna i kraty nad gruntem. Próg 31 mm."
       ]
     ]
+  ],
+  "E012": [
+    "LOCAL_ACCEPTED",
+    "MOS-020",
+    "Niepotwierdzone drzwi, numer i tył, uproszczone balustrady i ubytki.",
+    "Zweryfikować dojścia na zakręcie i wspólne ściany po opracowaniu DB29 oraz E013.",
+    [
+      [
+        "mos-13c",
+        80,
+        "20/16/12/8/6/7/4/3/4. 13 ujęć, 256+256, balkony i wysokości zgodne z pomiarem."
+      ],
+      [
+        "mos-13e",
+        85,
+        "20/17/13/9/6/8/4/3/5. Poprawiono śnieg, szczyt, oś od Starowolskiego i osłonę. Zmierzono pięć szyb, pięć naroży płyt i 26,45 m od chodnika."
+      ]
+    ]
   ]
 }

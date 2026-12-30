@@ -7,6 +7,24 @@ const SHOP47=[["E093-front", 416.326995849609, 4.05619192123413, -160.4400024414
 const RYBNA29=[["DBAB-sign",275.76,6.434,-237.79,270.32,7.36,-233.86,56],["DBAB-cassette",265.94,6.81,-237.453,270.27,7.68,-233.803,39],["DBAB-front", 282.265014648438, 5.96554517745972, -246.309005737305, 273.86762864981296, 9.910366743229865, -237.7367301706835, 59.0], ["DBAB-left", 275.5, 6.17000007629395, -243.600006103516, 268.52514928068814, 11.153848815454662, -233.83519901667017, 78.0], ["DBAB-walowa", 270.100006103516, 6.80000019073486, -244.699996948242, 267.18956848142665, 8.670989629468426, -233.05828947691603, 67.0], ["DBAB-return", 284.21, 6.63, -222.72, 273.48, 11.0, -224.05, 68.0], ["DBAB-oriel", 276.35, 12.88, -240.73, 268.54, 13.4, -233.79, 66.0]]
 const GOLD=[["DAC2-walowa",298.6,6.1,-230.73,300.6,11.46,-244.4,71],["DAC2-gate",297.24,5.92,-235.35,299.98,6.06,-244.48,46],["DAC2-corner",277.18,5.68,-233.9,291.5,11.67,-246.2,58],["DAC2-rail",281.87,5.85,-250.54,291.16,8.24,-250.01,56],["DAC2-dormer",296.91,17.23,-234.67,295.8,19.65,-245.49,48]]
 const MOS_VIEWS=[
+ ["13-cross",-344.51,-10.04,30.75,-365.8,-4.43,24.26,66],
+ ["13-boundary",-389.14,-7.39,46.17,-379.4,-5.24,29.8,66],
+ ["13-row",-388.13,11.67,56.31,-378.,-.65,26.23,63],
+ ["13-block",-355.4,32.14,24.,-362.,-.61,29.9,83],
+ ["13-join",-353.33,-9.41,12.12,-364.39,-5.,10.89,67],
+ ["13-front",-361.,-.12,48.,-370.34,-.03,26.4,64],
+ ["13-left",-386.,-5.,45.1,-370.,-.65,26.23,66],
+ ["13-right",-340.8,-4.1,26.,-363.,.68,21.3,69],
+ ["13-walk",-354.,-10.61,35.,-366.,-3.57,24.4,83],
+ ["13-detail",-356.,1.97,27.3,-362.,.54,22.9,46],
+ ["13-base",-357.81,-10.26,30.88,-362.25,-9.6,22.43,54],
+ ["13-side",-345.,.44,11.21,-363.,-.35,17.84,79],
+ ["13-balcony",-371.,-2.09,35.78,-373.01,-3.59,27.45,66],
+ ["13-street",-384.,-10.76,35.,-368.,-6.,27.,64],
+ ["13-roof",-363.7,30.,29.,-371.,10.5,20.2,68],
+ ["13-attic",-359.,12.44,33.2,-363.,11.45,23.54,42],
+ ["13-eaves",-371.,10.91,35.44,-373.,9.,26.84,53],
+ ["13-corner",-350.,-9.76,41.25,-364.22,-.12,23.57,65],
  ["14-front",-341.,-1.,12.,-336.52,-2.36,32.13,61],
  ["14-left",-322.,-5.,17.,-338.,-2.,32.,57],
  ["14-right",-361.,-4.1,22.1,-345.4,-2.3,36.73,63],
@@ -103,6 +121,8 @@ const MOS_VIEWS=[
  ["DF14-plan", -880, 41, 98, -880, -14, 81, 56]
 ]
 const SCOPES={
+ "mosbend":[["E012","E013","DB29","DF80","D7F4"],[-366,24],["13-cross","13-boundary","13-row","13-block","13-join","13-corner","13-street"]],
+ "mos13":[["E012"],[-366,24],["13-front","13-left","13-right","13-walk","13-detail","13-base","13-side","13-balcony","13-street","13-roof","13-attic","13-eaves","13-corner"]],
  "mos14":[["D7F4"],[-345,40],["14-front","14-left","14-right","14-walk","14-detail","14-door","14-side","14-balcony","14-street","14-roof","14-turn","14-plate","14-base","14-back"]],
  "mos112":[["osm-221183006","E0CF","D7F4","E0D1"],[-324,33],["112-front","112-left","112-right","112-walk","112-roof","112-flash","112-street","112-screen","112-context"]],
  "mosblock":[["D6AD","D7D7","D7D6","E0D3"],[-286,24],["D6AD-front","D6AD-right","D7D7-front","D7D7-street","E0D3-front","E0D3-street","D7D7-roof"]],
@@ -287,6 +307,21 @@ func start():
     preload("res://v660/models.gd")._add(scene,"shell",detail,87.)
  if group_name in ["square","street"]:
   preload("res://v660/hungarian_square.gd").new().build(scene)
+ if "E012" in targets:
+  var panes=0
+  for peak in scene.get_node("MOS_E012").get_meta("dormers"):
+   var hits=0
+   for batch in scene.batches.values():
+    if not batch[0] in scene.panes:continue
+    for pane in batch[1]:
+     if pane.origin.distance_to(peak-Vector3.UP*.99)>.03:continue
+     if pane.basis.get_scale().distance_to(Vector3(1.312,1.041,.048))<.003:hits+=1
+   if hits==1:panes+=1
+  if panes!=5:
+   push_error("Missing or repeated dormer glass "+str(panes))
+   get_tree().quit(2)
+   return
+  print("TW_MOS dormer_glass ",panes)
  scene.flush()
  for key in targets:
   var lot=scene.get_node_or_null("Lot_"+key)
@@ -502,7 +537,7 @@ func start():
     get_tree().quit(2)
     return
    print("TW_MOS kana ",walls," ",clear," ",scene.has_node("MOS_E0CF"))
-  if group_name=="mos14":
+  if group_name in ["mos14","mos13","mosbend"]:
    var sweep=PhysicsShapeQueryParameters3D.new()
    var shape=CapsuleShape3D.new()
    shape.radius=.38
@@ -510,7 +545,13 @@ func start():
    sweep.shape=shape
    var corners=[Vector3(-327.44,0.,30.08),Vector3(-345.26,0.,34.44),Vector3(-347.,0.,37.25),Vector3(-340.67,0.,63.71)]
    corners.append_array([Vector3(-340.54,0.,63.67),Vector3(-339.52,0.,68.21)])
-   for i in [0,1,2,4]:
+   var walls=[0,1,2,4]
+   var wall_names=["Lot_D7F4","MOS_Entry_D7F4"]
+   if group_name in ["mos13","mosbend"]:
+    corners=[Vector3(-379.43,0.,29.84),Vector3(-366.81,0.,24.97),Vector3(-366.87,0.,24.7),Vector3(-361.81,0.,22.88),Vector3(-362.98,0.,17.95),Vector3(-362.68,0.,17.87),Vector3(-364.39,0.,10.89)]
+    walls=[0,2,3,5]
+    wall_names=["Lot_E012"] # Includes the group test.
+   for i in walls:
     var edge=corners[i].direction_to(corners[i+1])
     var normal=edge.cross(Vector3.UP)
     for k in 64:
@@ -520,10 +561,35 @@ func start():
      sweep.motion=edge*corners[i].distance_to(corners[i+1])/64.
      var ray=ground.intersect_ray(PhysicsRayQueryParameters3D.create(p+normal+Vector3.UP*2.,p-normal+Vector3.UP*2.))
      var floor_hit=ground.intersect_ray(PhysicsRayQueryParameters3D.create(p+normal*1.172+Vector3.UP*2.,p+normal*1.172-Vector3.UP*2.,1))
-     if not floor_hit or not ray or not ray.collider.name in ["Lot_D7F4","MOS_Entry_D7F4"] or ground.intersect_shape(sweep,1) or ground.cast_motion(sweep)[0]<1.:
-      push_error("Clinic geometry "+str([i,k,p,ray.get("collider"),floor_hit.get("position"),ground.intersect_shape(sweep,1),ground.cast_motion(sweep)]))
+     if not floor_hit or not ray or not ray.collider.name in wall_names or ground.intersect_shape(sweep,1) or ground.cast_motion(sweep)[0]<1.:
+      push_error(group_name+" geometry "+str([i,k,p,ray.get("collider"),floor_hit.get("position"),ground.intersect_shape(sweep,1),ground.cast_motion(sweep)]))
       get_tree().quit(2)
       return
+  if group_name in ["mos13","mosbend"]:
+   var wing=scene.get_node("MOS_E012")
+   var top=-INF
+   var envelope=scene.get_node("Lot_E012/Envelope").mesh
+   for v in envelope.surface_get_arrays(1)[Mesh.ARRAY_VERTEX]:top=maxf(top,v.y)
+   var foot=preload("res://v660/promenade.gd").floor_sample(scene,Vector3(-361.02,0.,23.49))
+   var joins=wing.get_meta("joins")
+   var lights=wing.get_meta("dormers")
+   var verts=wing.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+   var valid=absf(top-foot-26.45)<.08 and joins.size()==5 and lights.size()==5
+   var levels=[5.41,9.02,12.62,16.21,19.81]
+   for i in joins.size():
+    var p=joins[i]
+    var overlap=0
+    for v in verts:
+     if v.distance_squared_to(p)<.000001:overlap+=1
+    if overlap<4 or absf(p.y-foot+.59-levels[i])>.035:valid=false
+   for p in lights:
+    if absf(p.y-foot+.59-22.63)>.05:valid=false
+   if not valid:
+    push_error("Starowolskiego mismatch "+str([top,foot,joins,lights]))
+    get_tree().quit(2)
+    return
+   print("TW_MOS tower 256 256 5 5 ",top-foot)
+  if group_name=="mos14":
    var crown=-INF
    var envelope=scene.get_node("Lot_D7F4/Envelope").mesh
    for v in envelope.surface_get_arrays(1)[Mesh.ARRAY_VERTEX]:crown=maxf(crown,v.y)
@@ -1045,7 +1111,7 @@ func capture():
  sun.shadow_enabled=true
  sun.directional_shadow_max_distance=94.
  surface.add_child(sun)
- sun.look_at(Vector3(.85,-1.,.51))
+ sun.look_at(Vector3(-.29,-1.,-.63) if group_name in ["mos13","mosbend"] else Vector3(.85,-1.,.51))
  var c=Camera3D.new()
  c.near=.066
  c.far=1400.

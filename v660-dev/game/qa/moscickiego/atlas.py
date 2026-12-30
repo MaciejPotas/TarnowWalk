@@ -121,7 +121,10 @@ def entries():
             r['renders']+=' mos-group2 mos-group4 mos-group5'
         if key=='N9249063048' and 'mos-cross3' in r['renders']:r['renders']+=' mos-back1'
         if key=='E0CF' and 'mos-12d' not in r['renders']:r['renders']+=' mos-12d'
-        if key=='D7F4':r['renders']+=' mos-14e'
+        if key=='D7F4':r['renders']=r['renders'].replace('mos-14f','mos-14e mos-14f')
+        if key=='E012':r['renders']=r['renders'].replace('mos-13e','mos-13d mos-13e')
+        if key in ('E012','D7F4','E013','DB29','DF80'):
+            r['renders']=(r['renders']+' mos-bend1').strip()
         if key in ('SCREEN112','osm-221183006','D7F4','E0CF'):
             r['renders']+=' mos-112e mos-112f mos-112g'
         if key=='SCREEN112':

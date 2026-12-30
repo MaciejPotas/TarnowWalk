@@ -36,7 +36,10 @@ static func build_rows(d,rows,loader=null):
   # versus 203.54 m at the arch along Malczewskiego (8757 roof hits).
   if row[0]=="D7F4":
    datum=preload("res://v660/promenade.gd").floor_sample(d,Vector3(-343.635,0.,53.215))-.26
+  if row[0]=="E012":
+   datum=preload("res://v660/promenade.gd").floor_sample(d,Vector3(-361.02,0.,23.49))-.59
   row[2]=datum
+  if row[0]=="E012":preload("res://v660/moscickiego/starowolskiego.gd").new().build(d,row,polygons)
   d.block(row)
   if row[0] in ["D7D7","E0D3","E0CF"]:preload("res://v660/moscickiego/fronts.gd").new().install(d,row[0],datum)
   if row[0]=="D7F4":preload("res://v660/moscickiego/mpl.gd").new().build(d,datum)
@@ -135,6 +138,7 @@ static func build_rows(d,rows,loader=null):
      if row[0]=="D706":finish=ochre
      if row[0] in ["D7D7","D7D6"]:finish=pitched[2]
      if row[0]=="E0D3":finish=pitched[0]
+     if row[0]=="E012":finish=d.roof_material("714037")
      if row[0]=="E0CF":finish=d.roof_material("494448")
      if row[0]=="D709":finish=red
     mesh.surface_set_material(mesh.get_surface_count()-1,finish)
