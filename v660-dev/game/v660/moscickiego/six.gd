@@ -1,4 +1,4 @@
-extends "res://v660/zydowska.gd"
+extends "res://v660/moscickiego/tile.gd"
 
 # Mościckiego 6. Keep both roof slopes, the party walls, and the original
 # room shader with its per-window UVs. Coordinates along the frontage are
@@ -48,57 +48,7 @@ const ROOF6=[
  [-2.633,.483,-11.697],[-6.384,1.383,-8.984],[5.124,1.013,-10.066],[11.094,2.473,-10.349]]
 
 func six_roof():
- var node=d.get_parent().get_node("Krakowska/roof650_3")
- var tf=f.affine_inverse()*node.global_transform
- var rest=ArrayMesh.new()
- var roof=SurfaceTool.new()
- roof.begin(Mesh.PRIMITIVE_TRIANGLES)
- var count=0
- var corners={}
- for i in node.mesh.get_surface_count():
-  var arr=node.mesh.surface_get_arrays(i)
-  var pts=arr[Mesh.ARRAY_VERTEX]
-  var indices=arr[Mesh.ARRAY_INDEX]
-  if indices==null or indices.is_empty():indices=PackedInt32Array(range(pts.size()))
-  var valid={}
-  for k in indices:
-   if valid.has(k):continue
-   var p=tf*pts[k]
-   valid[k]=false
-   if p.x< -6.4 or p.x>L+.01 or p.z< -17.9 or p.z>.01:continue
-   for j in ROOF6.size():
-    var a=ROOF6[j]
-    if p.distance_to(Vector3(a[0],a[1],a[2]))<.003:
-     valid[k]=true
-     corners[j]=true
-     break
-  var keep=PackedInt32Array()
-  for k in range(0,indices.size(),3):
-   if valid[indices[k]] and valid[indices[k+1]] and valid[indices[k+2]]:
-    var a=node.to_global(pts[indices[k]])
-    var b=node.to_global(pts[indices[k+1]])
-    var c=node.to_global(pts[indices[k+2]])
-    var n=(c-a).cross(b-a).normalized()
-    for p in [a,b,c]:
-     roof.set_normal(n if n.y>0. else -n)
-     roof.add_vertex(p)
-    count+=1
-   else:
-    for j in 3:keep.append(indices[k+j])
-  if keep.is_empty():continue
-  arr[Mesh.ARRAY_INDEX]=keep
-  rest.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arr)
-  rest.surface_set_material(rest.get_surface_count()-1,node.mesh.surface_get_material(i))
- print("TW_MOS roof6 ",count," ",corners.size())
- if corners.size()!=20 or count!=19:return false
- var sheet=MeshInstance3D.new()
- sheet.mesh=roof.commit()
- sheet.name="MOS_E0D4_Slopes"
- sheet.material_override=d.roof_material("a46f5a")
- sheet.material_override.set_shader_parameter("standing_seam",true)
- sheet.material_override.set_shader_parameter("sheet_size",Vector2(.336,0.))
- d.add_child(sheet)
- node.mesh=rest
+ if not move_roof(6,ROOF6,19,"a46f5a",Vector2(.336,0.)):return false
  beam(Vector3(-3.535,2.712,-4.974),Vector3(14.574,2.688,-5.03),.078,Color("925e4d"))
  return true
 
@@ -161,80 +111,7 @@ func room_point(p):
  return p
 
 func replace_face():
- var changes=[]
- var cuts={}
- var cut_bodies={}
- var expected=[1,1,8,14,680,2002,456,707,588,30,82,1044]
- for part in SIX_PARTS:
-  var node=d.get_parent().get_node("Krakowska/"+part)
-  var local=f.affine_inverse()*node.global_transform
-  var inv=local.affine_inverse()
-  var replacement=ArrayMesh.new()
-  var rooms=part.begins_with("rooms")
-  var count=0
-  for i in node.mesh.get_surface_count():
-   var arr=node.mesh.surface_get_arrays(i)
-   var points=arr[Mesh.ARRAY_VERTEX]
-   var indices=arr[Mesh.ARRAY_INDEX]
-   if indices==null or indices.is_empty():indices=PackedInt32Array(range(points.size()))
-   var keep=PackedInt32Array()
-   var move={}
-   for k in range(0,indices.size(),3):
-    var inside=true
-    for j in 3:
-     if not face_point(local*points[indices[k+j]]):
-      inside=false
-      break
-    if inside:
-     count+=1
-     if not rooms:continue
-     for j in 3:move[indices[k+j]]=true
-    for j in 3:keep.append(indices[k+j])
-   if keep.is_empty():continue
-   for k in move:points[k]=inv*room_point(local*points[k])
-   arr[Mesh.ARRAY_INDEX]=keep
-   arr[Mesh.ARRAY_VERTEX]=points
-   replacement.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arr)
-   replacement.surface_set_material(replacement.get_surface_count()-1,node.mesh.surface_get_material(i))
-  if count!=expected[SIX_PARTS.find(part)]:
-   push_error("Unexpected facade triangle selection "+str([part,count]))
-   return false
-  cuts[part]=count
-  changes.append([node,replacement])
-  # Krakowska also creates physical trim on the old lime courses.
-  if rooms:continue
-  var collisions=0
-  for collider in node.find_children("*","CollisionShape3D",true,false):
-   if not collider.shape is ConcavePolygonShape3D:continue
-   var faces=collider.shape.get_faces()
-   var tf=f.affine_inverse()*collider.global_transform
-   var cut=0
-   for k in range(faces.size()-3,-1,-3):
-    if face_point(tf*faces[k]) and face_point(tf*faces[k+1]) and face_point(tf*faces[k+2]):
-     for u in 3:faces.remove_at(k)
-     cut+=1
-   if cut:
-    var shape=collider.shape.duplicate() if faces else null
-    if shape:shape.set_faces(faces)
-    changes.append([collider,shape])
-    collisions+=cut
-  if collisions:cut_bodies[part]=collisions
-  if (part.begins_with("wall") or part.begins_with("lime")) and collisions!=count:
-   push_error("E0D4 collision selection "+str([part,count,collisions]))
-   return false
- print("TW_MOS six collisions ",JSON.stringify(cut_bodies))
- print("TW_MOS six replacement ",JSON.stringify(cuts))
- for edit in changes:
-  if edit[0] is CollisionShape3D:edit[0].shape=edit[1]
-  elif edit[1].get_surface_count():edit[0].mesh=edit[1]
-  else:edit[0].hide()
- return true
-
-func solid6(x,b,t,z,w,depth,name=""):
- var body=d.barrier(pt(x,(t+b)*.5,z-depth*.5),Vector3(w,t-b,depth))
- body.basis=f.basis
- if name!="":body.name=name
- return body
+ return replace_tile("six",SIX_PARTS,[1,1,8,14,680,2002,456,707,588,30,82,1044])
 
 func shell6():
  box(3.635,-3.092,-.041,1.034,.631,.363,SIX_PLASTER)
@@ -243,18 +120,18 @@ func shell6():
  for s in S:box(GATE_X+s*1.454,-3.037,-.102,.142,.625,.405,SIX_PLASTER)
  # The original eave rises 5 cm towards the east.
  box(L*.5,-.87,-.135,L,3.84,.266,SIX_PLASTER)
- solid6(L*.5,-2.792,1.05,0.,L,.274)
+ frontage_solid(L*.5,-2.792,1.05,0.,L,.274)
  for segment in [[0.,3.12],[4.15,7.56],[10.34,13.77],[14.87,L]]:
   var x=(segment[0]+segment[1])*.5
   var w=segment[1]-segment[0]
   box(x,-5.43,-.143,w,5.31,.27,SIX_PLASTER)
-  solid6(x,-8.09,-2.78,.116,w,.27)
+  frontage_solid(x,-8.09,-2.78,.116,w,.27)
  for row in [[-2.69,.097,.238],[-2.602,.097,.277],[.721,.082,.186],[.813,.115,.294],[.925,.132,.368],[1.017,.063,.425]]:
   box(L*.5,row[0],row[2]*.5-.02,L,row[1],row[2],TRIM6)
  for x in [.2,7.338,10.57,L-.2]:box(x,-.913,.049,.366,3.294,.129,TILE6)
  beam(Vector3(.03,1.083,.362),Vector3(L,1.053,.362),.071,JOINT6,2)
  for x in [.108,L-.11]:
-  solid6(x,-6.29,.81,.308,.126,.184)
+  frontage_solid(x,-6.29,.81,.308,.126,.184)
   beam(Vector3(x,-6.29,.251),Vector3(x,.812,.251),.059,JOINT6,2)
   beam(Vector3(x,.812,.251),Vector3(x,1.064,.362),.057,JOINT6,2)
   for y in [-5.37,-3.02,-.577]:box(x,y,.149,.136,.049,.336,STEEL6,2)
@@ -307,10 +184,10 @@ func passage6():
  var spring=-3.341
  # Recessed paired timber leaves. The depth is from the lower ALS returns.
  box(x,-4.571,-.5,2.786,3.546,.122,Color("322821"))
- solid6(x,b-.23,-2.79,-.415,2.78,.116,"MOS_Gate_E0D4")
- solid6(x,b-.221,b,.025,2.78,.515)
+ frontage_solid(x,b-.23,-2.79,-.415,2.78,.116,"MOS_Gate_E0D4")
+ frontage_solid(x,b-.221,b,.025,2.78,.515)
  for side in S:
-  solid6(x+side*1.436,b-.18,-2.783,.106,.092,.592,"MOS_Jamb_E0D4_"+str(int(side)))
+  frontage_solid(x+side*1.436,b-.18,-2.783,.106,.092,.592,"MOS_Jamb_E0D4_"+str(int(side)))
  box(x,b-.098,-.236,2.78,.196,.522,JOINT6)
  for s in S:
   var center=x+s*.694
@@ -439,7 +316,7 @@ func shop6():
   ashlar6(x-w*.5,x+w*.5,-6.273,b,.159)
   blossoms(x,-5.184,.26,w-.021,.048)
   box(x,-5.265,.23,w,.161,.344,TEA)
-  solid6(x,-5.351,-5.114,.442,w,.343,"MOS_Box_E0D4_"+str(int(x)))
+  frontage_solid(x,-5.351,-5.114,.442,w,.343,"MOS_Box_E0D4_"+str(int(x)))
   for s in S:box(x+s*(w*.5-.032),-5.241,.297,.044,.166,.298,STEEL6,2)
   for h in [-5.306,-5.156]:box(x,h,.432,w,.024,.024,STEEL6,2)
   for j in 9:
@@ -465,9 +342,9 @@ func shop6():
  box(SHOP_X-.34,-4.782,.218,.153,.034,.046,GILD,2)
  box(SHOP_X,SILL6-.141,.156,1.149,.266,.518,Color("716860"))
  box(SHOP_X,SILL6-.007,.241,1.077,.014,.31,STEEL6)
- solid6(SHOP_X,SILL6-.244,SILL6,.415,1.149,.518)
+ frontage_solid(SHOP_X,SILL6-.244,SILL6,.415,1.149,.518)
  var h=-3.832-SILL6
- solid6(SHOP_X,SILL6,-2.767,.129,1.1,.246,"MOS_Entry_E0D4")
+ frontage_solid(SHOP_X,SILL6,-2.767,.129,1.1,.246,"MOS_Entry_E0D4")
  d.entrance_points["E0D4"].append([pt(SHOP_X,SILL6+h*.5,.129),f.basis.z,f.basis.x,h])
 
 func east6():
@@ -486,8 +363,8 @@ func east6():
  for y in [-3.65,-5.032]:box(3.635,y,-.149,.872,.063,.071,TEA)
  box(3.927,-4.84,-.095,.046,.265,.066,GILD,2)
  box(3.635,-5.936,-.028,1.031,.252,.46,JOINT6)
- solid6(3.635,-6.037,-2.783,-.151,1.03,.168,"MOS_Shop_E0D4")
- solid6(3.635,-6.121,-5.81,.202,1.029,.452)
+ frontage_solid(3.635,-6.037,-2.783,-.151,1.03,.168,"MOS_Shop_E0D4")
+ frontage_solid(3.635,-6.121,-5.81,.202,1.029,.452)
 
 
 static func gate_profile(space):

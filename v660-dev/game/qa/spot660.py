@@ -55,11 +55,15 @@ STREET_DOORS={
         'DF80':(-363.427,39.763,-10.709,2.367,-.326,-.945),
         'DB29':(-383.040,31.878,-11.396,2.316,.333,.943)},
     'mosrail':{'osm-906074649':(-1827.978,-241.201,-14.706,2.050,.118,-.993)},
+    'bay4':{'E4BF':(-190.387,64.862,-3.7865,3.327,.428,-.904)},
     'bay6':{'E0D4':(-218.102,52.323,-4.920,2.176,.371,-.929)},
     'bay8':{'D760':(-224.557,50.480,-4.277,3.168,.366,-.931)}}
 
 
 STREET_DOORS['bay68']={**STREET_DOORS['bay6'],**STREET_DOORS['bay8']}
+
+
+STREET_DOORS['bay468']={**STREET_DOORS['bay4'],**STREET_DOORS['bay68']}
 
 
 def street_entries(log,area):
@@ -90,7 +94,23 @@ def check_log(log,area,preview):
     lots,_,ids=scopes()[area]
     if re.search(r'ERROR:|TW_BOOT|TW_START|TW660 sectors loaded|QA FAIL',log):
         raise ValueError('engine error or full game launched')
-    if area in ('bay6','bay68'):
+    if area in ('bay4','bay468'):
+        profile=re.findall(r'^TW_MOS four profile 455 182 (.+)$',log,re.M)
+        if log.count('TW_MOS four entries 6')!=1 or log.count('TW_MOS four approach ')!=6:
+            raise ValueError('incomplete school or canopy approach')
+        if len(profile)!=1 or log.count('TW_MOS roof4 17 18')!=1:
+            raise ValueError('incomplete Mościckiego 4 walk, wall or roof')
+        steps=json.loads(profile[0])
+        if len(steps)!=6 or not all(abs(v-y)<.005 for v,y in zip(steps,(.069,.073,.077,.073,.077,.081))):
+            raise ValueError('unexpected height at number four')
+        cuts=re.findall(r'^TW_MOS four collisions (.+)$',log,re.M)
+        if len(cuts)!=1 or json.loads(cuts[0])!={'brick650_499':12,'lime650_499':282,'m4patina650_3':562,'wall650_499':4}:
+            raise ValueError('unexpected legacy collisions at number four')
+        tiles=re.findall(r'^TW_MOS four replacement (.+)$',log,re.M)
+        if len(tiles)!=1 or json.loads(tiles[0])!={**json.loads(cuts[0]),
+                'metal650_499':828,'oak650_499':1914,'render650_499':12518,'rooms650_499':48}:
+            raise ValueError('unexpected frontage or return at number four')
+    if area in ('bay6','bay68','bay468'):
         profile=re.findall(r'^TW_MOS six profile 360 180 21 (.+)$',log,re.M)
         if (len(profile)!=1 or log.count('TW_MOS roof6 19 20')!=1 or
                 log.count('TW_MOS six projections 12')!=1):
@@ -109,7 +129,7 @@ def check_log(log,area,preview):
                 'oak650_499':456,'oak650_599':707,'render650_499':680,'render650_599':2002,
                 'rooms650_499':8,'rooms650_599':14,'wall650_499':1,'wall650_599':1}:
             raise ValueError('unexpected shop frontage triangles')
-    if area in ('bay8','bay68'):
+    if area in ('bay8','bay68','bay468'):
         evidence=re.findall(r'^TW_MOS eight 580 290 9 ([0-9.]+)$',log,re.M)
         if (len(evidence)!=1 or abs(float(evidence[0])-6.151)>.005 or
                 log.count('TW_MOS gable 10')!=1 or log.count('TW_MOS rear8 24')!=1):
@@ -123,7 +143,7 @@ def check_log(log,area,preview):
                 parts!={'roof650_3':[14,0],'wall650_599':[20,20],
                         'wall650_600':[4,4],'wall650_699':[11,11]}):
             raise ValueError('unexpected original mesh at number eight')
-    if area in ('bay25','bay8','bay6','bay68'):
+    if area in ('bay25','bay8','bay6','bay68','bay4','bay468'):
         hits=re.findall(r'^TW_MOS bay supports 644 (\[.*\]) (-?[0-9.]+) ([0-9.]+)$',log,re.M)
         if len(hits)!=1 or log.count('TW_MOS bay 81 ')!=1 or log.count('TW_MOS bay edges 224 362')!=1:
             raise ValueError('incomplete Sowinskiego parking survey')
@@ -353,6 +373,7 @@ def probe(dst,area):
     name=f'headless-{area}.log'
     subprocess.run([sys.executable,'-B',str(GAME/'qa/engine660.py'),'--mode','headless',
                     '--timeout','65',str(dst),'--log-file',name,'--quit-after','600',
+                    *(['--fixed-fps','60'] if area=='bay468' else []),
                     '--','--spot660','--area='+area],check=True)
     check_log((dst/name).read_text('utf-8-sig'),area,False)
     (dst/'probe.json').write_text(json.dumps({'area':area,'log':digest(dst/name)}),'utf8')

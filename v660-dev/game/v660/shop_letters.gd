@@ -23,6 +23,7 @@ func streets(district,only_six=false):
  print("TW660 removed awning ",canopy)
  preload("res://v660/moscickiego/six.gd").new().build(d)
  print("TW660 sign panels ",JSON.stringify(removed))
+ preload("res://v660/moscickiego/four.gd").new().build(d)
  if not only_six:install_fronts()
 
 const BROWN_A=Color("4b3329")

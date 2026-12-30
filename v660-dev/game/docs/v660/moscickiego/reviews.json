@@ -636,5 +636,58 @@
         "19/18/12/9/8/8/4/4/4. Po sprawdzeniu obu kolanek i czterech kominów w grupie z nr 8."
       ]
     ]
+  ],
+  "E4BF": [
+    "LOCAL_ACCEPTED",
+    "MOS-038",
+    "Wycinka nie rozstrzyga styku z E4BE. Dwa węzły różnią się o 1 cm.",
+    "Połączyć z Krakowską 13, sprawdzić szew pod dachem, boczny LUZ i przejście kapsułą.",
+    [
+      [
+        "mos-4a",
+        52,
+        "15/10/8/4/4/4/2/3/2. Model zastany. Rozbite napisy, błędna oś, gładki szczyt i brak numeru."
+      ],
+      [
+        "mos-4probe2",
+        79,
+        "18/17/12/7/8/8/4/3/2. Widoczny otwór przy lukarnie, brak okna przy antenie i kolanka."
+      ],
+      [
+        "mos-4b",
+        82,
+        "18/18/12/8/8/7/4/4/3. Poprawiona attyka. Nakładanie płaszczyzn progu, resztki starych ram od tyłu."
+      ],
+      [
+        "mos-4c",
+        84,
+        "18/18/12/8/8/8/4/4/4. Wnęki, progi i świetliki. Pozostały wąski pas na załamaniu szczytu i kadrowanie szyldu."
+      ],
+      [
+        "mos-4d",
+        87,
+        "18/18/13/8/9/8/5/4/4. Trójdzielna stolarka, reklama i nadproże według zdjęcia z restauracji."
+      ],
+      [
+        "mos-4f",
+        87,
+        "19/18/13/7/9/8/5/4/4. Spód wykuszu i witryna poprawione. Za półką wazony. Czwarty agregat niepotwierdzony."
+      ],
+      [
+        "mos-4g",
+        88,
+        "19/19/13/7/9/8/5/4/4. Widoczny BOTTI, poprawione urządzenia i półki. Oba stopnie sprawdzone kontrolerem."
+      ],
+      [
+        "mos-4h",
+        91,
+        "19/19/14/9/9/8/5/4/4. Dwa wgłębione owale. Z grupą nr 6 i 8 potwierdzono 860 wycofanych trójkątów fizyki."
+      ],
+      [
+        "mos-4i",
+        91,
+        "19/19/14/9/9/8/5/4/4. 24 kadry solo i 12 w mos-468d. Domknięty bok frontonu i zróżnicowane półki. Nr 6 i 8 nadal po 86."
+      ]
+    ]
   ]
 }

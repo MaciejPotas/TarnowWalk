@@ -45,17 +45,22 @@ class SpotTest(unittest.TestCase):
                             start.replace('ground','',1),start.replace('MOS_Entry_','Lot_',1),
                             start.replace('0.0001','0.005',1),start.replace('TW660 access path','x',1)):
                     with self.assertRaises(ValueError):spot660.street_entries(bad,area)
-            if area in ('bay6','bay68'):
+            if area in ('bay4','bay468'):
+                start+='TW_MOS four entries 6\n'+'TW_MOS four approach sample\n'*6
+                start+='TW_MOS four collisions {"brick650_499":12,"lime650_499":282,"m4patina650_3":562,"wall650_499":4}\nTW_MOS four profile 455 182 [0.069,0.073,0.077,0.073,0.077,0.081]\nTW_MOS roof4 17 18\n'
+                start+='TW_MOS four replacement {"brick650_499":12,"lime650_499":282,"m4patina650_3":562,"metal650_499":828,"oak650_499":1914,"render650_499":12518,"rooms650_499":48,"wall650_499":4}\n'
+            if area in ('bay6','bay68','bay468'):
                 start+='TW_MOS six collisions {"lime650_499":30,"lime650_599":82,"wall650_499":1,"wall650_599":1}\nTW_MOS six projections 12\nTW_MOS six profile 360 180 21 [0.072,0.077,0.081,0.056,0.06,0.063,0.068,0.072,0.076]\nTW_MOS roof6 19 20\n'
                 start+='TW_MOS six replacement {"foliage650_3":1044,"lime650_499":30,"lime650_599":82,"metal650_599":588,"oak650_499":456,"oak650_599":707,"render650_499":680,"render650_599":2002,"rooms650_499":8,"rooms650_599":14,"wall650_499":1,"wall650_599":1}\n'
-            if area in ('bay8','bay68'):
+            if area in ('bay8','bay68','bay468'):
                 start+='TW_MOS rear8 24\nTW_MOS gable 10\nTW_MOS eight 580 290 9 6.151\n'
                 start+='TW_MOS eight approach x\n'*3+'TW_MOS eight entries 3\n'
                 start+='TW660 D760 datum [-6.603,2.083,31,{"roof650_3":[14,0],"wall650_599":[20,20],"wall650_600":[4,4],"wall650_699":[11,11]}]\n'
-            if area in ('bay25','bay8','bay6','bay68'):
+            if area in ('bay25','bay8','bay6','bay68','bay4','bay468'):
                 start+='TW_MOS bay 81 []\nTW_MOS bay edges 224 362\nTW_MOS bay supports 644 [-6.418,-6.435,-6.476,-6.493] -0.012 0.153\n'
-                extra=('rear8 24','gable 10','580','290',' 9 ','6.151','entries 3','approach','-6.603','2.083','31','11,11') if area in ('bay8','bay68') else ()
-                if area in ('bay6','bay68'):extra+=('six collisions','projections 12','360','180','21 [','0.068','19 20','1044','2002','metal650','rooms650')
+                extra=('rear8 24','gable 10','580','290',' 9 ','6.151','entries 3','approach','-6.603','2.083','31','11,11') if area in ('bay8','bay68','bay468') else ()
+                if area in ('bay4','bay468'):extra+=('four entries','four approach','four collisions','455','182','0.081','17 18','m4patina','12518','282','rooms650')
+                if area in ('bay6','bay68','bay468'):extra+=('six collisions','projections 12','360','180','21 [','0.068','19 20','1044','2002','metal650','rooms650')
                 for token in ('bay 81','224','362','644','-6.435','-0.012','0.153')+extra:
                     with self.assertRaises(ValueError):
                         spot660.check_log(start.replace(token,'9')+'TW_SPOT geometry only 10\n',area,False)

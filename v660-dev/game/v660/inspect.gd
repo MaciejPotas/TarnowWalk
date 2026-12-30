@@ -479,6 +479,7 @@ static func run(env,path):
  garage_fittings(world.get_node("OldTownEast"))
  if "--mos-access" in OS.get_cmdline_user_args():
   var town=world.get_node("OldTownEast")
+  if not preload("res://v660/moscickiego/four.gd").new().check4(town):push_error("E4BF integrated profile")
   if not preload("res://v660/moscickiego/six.gd").new().check6(town):push_error("E0D4 integrated profile")
   if not preload("res://v660/moscickiego/eight.gd").new().check(town):push_error("D760 integrated profile")
  var query=PhysicsRayQueryParameters3D.create(Vector3.ZERO,Vector3.DOWN,1,[env.walker.get_rid()])
