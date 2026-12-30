@@ -40,7 +40,13 @@ class SpotTest(unittest.TestCase):
                 start+='TW_LWOWSKA_FRONT '+json.dumps([w,[.148,.381,.597,.767,.895],.383*w,.084*w,
                     -1.263,[.62*w,.317*w,.4145]])+'\n'
                 start+='TW_LW_APPROACH '+json.dumps([[x,z,k,.06,0.] for x,z in lw.DOORS for k in (.46,.85,1.22)])+'\n'
-            if area=='dbab':
+            if area.startswith('dac2'):
+                import gold_gate as g
+                start+='TW660 survey tile replacement {"DAC2":3}\nTW_GATE_CLEARED 3\n'
+                start+='TW_GOLD_GATE '+json.dumps(g.GATE)+'\n'
+                start+='TW_GOLD_STEPS '+json.dumps([[f, s, h, 0.] for f, s, h in g.STEPS])+'\n'
+                start+='TW660 additional lots 1 surveyed shells 1\nTW_GOLDHAMMERA ["Goldhammera1_DAC2"]\n'
+            if area in ('dbab','dbabsign'):
                 import rybna29 as r
                 start+='TW_29_BAY '+json.dumps(r.BAY)+'\n'
                 start+='TW_29_APPROACH '+json.dumps([list(p)+[.1,0.] for p in r.PROBES])+'\n'

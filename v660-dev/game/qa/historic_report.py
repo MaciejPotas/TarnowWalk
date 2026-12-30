@@ -22,6 +22,9 @@ EXTRA['historic-walowa-turn']=['DD15','E093','twL02']
 EXTRA['historic-east']+=['DB72','D7A6','DB73']
 EXTRA['historic-burek-aisle'] = EXTRA['historic-burek']
 
+for angle in ('front', 'corner', 'plan'):
+    EXTRA['historic-BP4-'+angle]=['BP4','E093','twL02']
+
 def cameras(root):
     if not root: return {}
     index = {}

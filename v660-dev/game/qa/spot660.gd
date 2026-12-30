@@ -4,8 +4,14 @@ extends CanvasLayer
 # Camera transforms from the complete C119 survey. QA only.
 const LW_FRONT=[["twL02-shop",445.58,4.14,-139.34,439.03,4.07,-141.27,54.],["twL02-front", 438.0, 4.34600019454956, -124.0, 435.08957246255875, 7.2436759285277965, -135.64170999249268, 59.0], ["twL02-left", 416.0, 4.4850001335144, -127.0, 425.11107958406603, 7.141463874827071, -134.8094960665087, 59.0], ["twL02-detail", 432.0, 4.37300062179565, -133.0, 430.02721235206917, 5.280482940310627, -144.83672711927463, 43.0]]
 const SHOP47=[["E093-front", 416.326995849609, 4.05619192123413, -160.440002441406, 404.9430253539383, 8.093473637318965, -164.2354228072812, 59.0], ["E093-right", 412.898010253906, 4.02925157546997, -151.434005737305, 405.2691230826147, 7.711779011712142, -160.69683902565188, 59.0], ["E093-detail", 410.196990966797, 3.92513227462769, -162.483993530273, 398.81292546032677, 4.5187250868162065, -166.27912890920155, 43.0]]
-const RYBNA29=[["DBAB-front", 282.265014648438, 5.96554517745972, -246.309005737305, 273.86762864981296, 9.910366743229865, -237.7367301706835, 59.0], ["DBAB-left", 275.5, 6.17000007629395, -243.600006103516, 268.52514928068814, 11.153848815454662, -233.83519901667017, 78.0], ["DBAB-walowa", 270.100006103516, 6.80000019073486, -244.699996948242, 267.18956848142665, 8.670989629468426, -233.05828947691603, 67.0], ["DBAB-return", 284.21, 6.63, -222.72, 273.48, 11.0, -224.05, 68.0], ["DBAB-oriel", 276.35, 12.88, -240.73, 268.54, 13.4, -233.79, 66.0]]
+const RYBNA29=[["DBAB-sign",275.76,6.434,-237.79,270.32,7.36,-233.86,56],["DBAB-cassette",265.94,6.81,-237.453,270.27,7.68,-233.803,39],["DBAB-front", 282.265014648438, 5.96554517745972, -246.309005737305, 273.86762864981296, 9.910366743229865, -237.7367301706835, 59.0], ["DBAB-left", 275.5, 6.17000007629395, -243.600006103516, 268.52514928068814, 11.153848815454662, -233.83519901667017, 78.0], ["DBAB-walowa", 270.100006103516, 6.80000019073486, -244.699996948242, 267.18956848142665, 8.670989629468426, -233.05828947691603, 67.0], ["DBAB-return", 284.21, 6.63, -222.72, 273.48, 11.0, -224.05, 68.0], ["DBAB-oriel", 276.35, 12.88, -240.73, 268.54, 13.4, -233.79, 66.0]]
+const GOLD=[["DAC2-walowa",298.6,6.1,-230.73,300.6,11.46,-244.4,71],["DAC2-gate",297.24,5.92,-235.35,299.98,6.06,-244.48,46],["DAC2-corner",277.18,5.68,-233.9,291.5,11.67,-246.2,58],["DAC2-rail",281.87,5.85,-250.54,291.16,8.24,-250.01,56],["DAC2-dormer",296.91,17.23,-234.67,295.8,19.65,-245.49,48]]
 const SCOPES={
+ "dac2gate":[["DAC2"],[298,-247],["DAC2-gate","DAC2-corner"]],
+ "dac2roof":[["DAC2"],[298,-247],["DAC2-walowa","DAC2-corner","DAC2-dormer"]],
+ "dac2front":[["DAC2"],[298,-247],["DAC2-walowa","DAC2-gate","DAC2-corner"]],
+ "dac2":[["DAC2"],[298,-247],["DAC2-walowa","DAC2-gate","DAC2-corner","DAC2-rail","DAC2-dormer"]],
+ "dbabsign":[["DBAB"],[270,-228],["DBAB-sign","DBAB-cassette"]],
  "dbab":[["DBAB"],[270,-228],["DBAB-front", "DBAB-left", "DBAB-walowa", "DBAB-return", "DBAB-oriel"]],
  "shop47":[["E093"],[399,-164],["E093-front", "E093-right", "E093-detail"]],
  "lwshop":[["twL02"],[434,-140],["twL02-front","twL02-shop"]],
@@ -45,7 +51,11 @@ func start():
  var targets=SCOPES[group_name][0]
  var ids=SCOPES[group_name][2]
  for id in ids:
-  if group_name=="dbab":
+  if group_name.begins_with("dac2"):
+   for pose in GOLD:
+    if pose[0]==id:views.append(pose)
+   continue
+  if group_name.begins_with("dbab"):
    for pose in RYBNA29:
     if pose[0]==id:views.append(pose)
    continue
@@ -80,6 +90,15 @@ func start():
   if row[0] not in targets:continue
   scene.block(row)
   built.append(row[0])
+ if "DAC2" in targets:
+  for pair in JSON.parse_string(FileAccess.get_file_as_string("res://v660/infill.json")):
+   if pair[0][0]!="DAC2":continue
+   if not old_gate():
+    push_error("No original street wall")
+    get_tree().quit(2)
+    return
+   await preload("res://v660/infill.gd").build_rows(scene,[pair])
+   built.append("DAC2")
  var initial_doors=0
  if "twL02" in targets:
   for row in JSON.parse_string(FileAccess.get_file_as_string("res://v660/eastern.json")):
@@ -88,6 +107,12 @@ func start():
    initial_doors=scene.entrance_points.get("twL02",[]).size()
    built.append(row[0])
  await scene.finish_joinery()
+ if "DAC2" in targets:
+  load("res://v660/gold.gd").new().local_offices(scene)
+  if not scene.has_node("Goldhammera1_DAC2") or not scene.has_node("Lot_DAC2/Envelope") or scene.has_node("Walowa26_D64A"):
+   push_error("Invalid isolated DAC2 envelope")
+   get_tree().quit(2)
+   return
  # Three front entrances plus a fourth door in the chamfer for DD15.
  var expected_doors={"DB74":3,"DD15":4}
  var initial={}
@@ -114,6 +139,11 @@ func start():
    return
   if expected_doors.has(key) and scene.entrance_points.get(key,[]).size()-initial[key]!=expected_doors[key]:
    push_error("Invalid door count "+key+" "+str(scene.entrance_points.get(key,[]).size()-initial[key]))
+   get_tree().quit(2)
+   return
+ if group_name.begins_with("dac2"):
+  if not await check_dac2():
+   push_error("DAC2 doorway collision mismatch")
    get_tree().quit(2)
    return
  if "DBAB" in targets:
@@ -185,6 +215,89 @@ func check_lwfront():
    samples.append([(foot-a).dot(along),(foot-a).dot(normal),stride,rise,miss])
  print("TW_LW_APPROACH ",JSON.stringify(samples))
  return samples.size()==9 and samples.all(func(v):return absf(v[3])<.2 and v[4]<.01)
+
+# Read the survey resource as data, never instantiate the city. Keep
+# only legacy triangles in the depth range of the new recessed door.
+func old_gate():
+ var packed=load("res://world/district.glb")
+ if not packed:return false
+ var state=packed.get_state()
+ var city=Node3D.new()
+ city.name="City"
+ surface.add_child(city)
+ var transforms={}
+ var found=0
+ var center=Vector3(299.44,5.86,-244.455)
+ var along=Vector3(3.8,0.,.51).normalized()
+ var plane=along.cross(Vector3.UP)
+ var at=Transform3D(Basis(along,Vector3.UP,plane),center).affine_inverse()
+ var bounds=AABB(Vector3(-1.22,-1.7,-.97),Vector3(2.44,3.54,1.43))
+ for i in state.get_node_count():
+  var pose=Transform3D.IDENTITY
+  var mesh=null
+  for j in state.get_node_property_count(i):
+   var key=state.get_node_property_name(i,j)
+   if key=="transform":pose=state.get_node_property_value(i,j)
+   if key=="mesh":mesh=state.get_node_property_value(i,j)
+  if i>0:pose=transforms.get(state.get_node_path(i,true),Transform3D.IDENTITY)*pose
+  transforms[state.get_node_path(i)]=pose
+  if mesh==null or not str(state.get_node_name(i)).begins_with("Survey backdrop"):continue
+  if not (at*pose*mesh.get_aabb()).intersects(bounds):continue
+  var clip=SurfaceTool.new()
+  clip.begin(Mesh.PRIMITIVE_TRIANGLES)
+  var count=0
+  var pts=mesh.get_faces()
+  for k in range(0,pts.size(),3):
+   var a=pose*pts[k]
+   var b=pose*pts[k+1]
+   var c=pose*pts[k+2]
+   var tri=AABB(at*a,Vector3.ZERO).expand(at*b).expand(at*c).grow(.001)
+   if not tri.intersects(bounds):continue
+   if count<12:print("TW_GATE_SOURCE ",state.get_node_name(i)," ",a," ",b," ",c)
+   for p in [a,b,c]:
+    clip.set_normal(plane)
+    clip.add_vertex(p)
+   count+=1
+  if not count:continue
+  var node=MeshInstance3D.new()
+  node.name=state.get_node_name(i)
+  node.mesh=clip.commit()
+  node.mesh.surface_set_material(0,scene.plaster)
+  city.add_child(node)
+  found+=count
+ print("TW_GATE_LEGACY ",found)
+ if found!=3:return false
+ preload("res://v660/rebase.gd").trim(scene,[])
+ for original in city.get_children():
+  var pts=original.mesh.get_faces()
+  for k in range(0,pts.size(),3):
+   if (pts[k+1]-pts[k]).cross(pts[k+2]-pts[k]).length_squared()>.00001:return false
+ print("TW_GATE_CLEARED ",found)
+ return true
+
+func check_dac2():
+ await get_tree().physics_frame
+ await get_tree().physics_frame
+ var space=scene.get_world_3d().direct_space_state
+ var samples=[]
+ for item in scene.entrance_points.get("DAC2",[]):
+  var n=item[1]
+  var foot=item[0]-Vector3.UP*item[3]*.5
+  var gate=n.z>.98
+  if not gate and n.x>-.98:continue
+  if not gate and absf(foot.z+257.2975)>.01:continue
+  for stride in ([.46,.85,1.22,1.42,1.88,2.13] if gate else [.46,.85,1.22]):
+   var u=foot+n*stride
+   var back=space.intersect_ray(PhysicsRayQueryParameters3D.create(u+Vector3.UP*1.1,foot-n*.24+Vector3.UP*1.1,1))
+   var support=space.intersect_ray(PhysicsRayQueryParameters3D.create(u+Vector3.UP*.61,u-Vector3.UP*2.,1))
+   if support.is_empty() or back.is_empty():return false
+   var height=foot.y-support.position.y
+   samples.append([gate,stride,height,back.position.distance_to(foot+Vector3.UP*1.1)])
+ print("TW_GOLD_STEPS ",JSON.stringify(samples))
+ for row in samples:
+  var expected=0. if not row[0] or row[1]<1.26 else (.146 if row[1]<1.58 else .292)
+  if absf(row[2]-expected)>.07 or row[3]>.002:return false
+ return samples.size()==9
 
 func check_rybna():
  await get_tree().physics_frame

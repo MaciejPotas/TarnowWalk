@@ -39,6 +39,16 @@ static func trim(d,rows):
        exclude=true
        changed=true
        break
+    # The original backing at DAC2 still crosses the recess even when
+    # the survey shell is cut. Preserve the roof and the adjacent facades.
+    if not exclude and node.name=="Survey backdrop 3 3" and a.x in [29754,29890,30134]:
+     var gate=preload("res://v660/gold_portal.gd")
+     var b_gate=node.global_transform*points[indices[k+1]]
+     var c_gate=node.global_transform*points[indices[k+2]]
+     if gate.legacy_face(node.global_transform*points[indices[k]],b_gate,c_gate):
+      changed=true
+      exclude=true
+      removed["DAC2"]=removed.get("DAC2",0)+1
     # The standalone survey shell includes the gabled end triangles.
     # Require all three points inside the isolated E7C8 footprint.
     if not exclude and abs(a.x-32758)<426 and abs(a.y+17761)<414:

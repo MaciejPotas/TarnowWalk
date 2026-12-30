@@ -46,6 +46,16 @@ class RetentionTests(unittest.TestCase):
         (d / "manifest.json").write_text(json.dumps(record))
         return d
 
+    def test_versioned_windows_receipt(self):
+        archive = retention.archive_path(self.old)
+        retention.remember(self.old, archive)
+        plan = retention.plan(self.old, retention.valid(self.old))
+        self.assertEqual([key for key, _ in plan].count(archive.name), 1)
+        self.assertEqual(plan[-1][0], archive.name)
+        (self.old / retention.RECEIPT).write_text(json.dumps({archive.name: '0'*64}))
+        self.assertEqual(retention.clean(self.root, True), 0)
+        self.assertTrue(archive.exists())
+
     def test_numeric_order_preview_and_idempotence(self):
         d = self.old
         snap = d / "snapshot/game"

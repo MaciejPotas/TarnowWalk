@@ -151,6 +151,12 @@ def plan(target, record):
         allowed = {f"TarnowWalk-6.6.0-dev-{target.name}-Sources.zip",
                    "TarnowWalk-6.6.0-dev-Sources.zip", "TarnowWalk-6.6.0-dev-Review.zip"}
         for k, h in tracked.items():
+            # Legacy exports could also receipt the Windows ZIP. Validate
+            # against the manifest and leave its single deletion until last.
+            if k == archive_name(target.name):
+                if k != archive_path(target).name or h != record["archive"]:
+                    raise ValueError("Windows receipt differs from manifest")
+                continue
             if not ("/" in k and k.split("/")[0] in EXTRA) and k not in allowed:
                 raise ValueError(f"Unexpected output: {k}")
             expected[k] = h
