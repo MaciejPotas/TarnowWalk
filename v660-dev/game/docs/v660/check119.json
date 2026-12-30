@@ -1,0 +1,142 @@
+{
+  "frames": 113,
+  "baseline": 113,
+  "matched": 113,
+  "mismatches": {},
+  "missing": [],
+  "public_views": {
+    "DB74": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "E093": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "E090": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "E091": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "twL02": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "twL02w": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ]
+  },
+  "isolation_samples": 3172,
+  "seconds": 100.07,
+  "bima_perimeter": 84,
+  "market": {
+    "customers": 12,
+    "animated": 12,
+    "stacks": 9,
+    "baskets": 10,
+    "awnings": 12,
+    "produce": 5281,
+    "source": "menu.log",
+    "survey_animation_sample": false,
+    "pck_sha256": "44ac90e5451d8d4861415c5fd9c2caca076bfaa6c2ffcd1147a20e90cdfa7418"
+  },
+  "walowa": {
+    "facades": 6,
+    "windows": 69,
+    "entries": 11
+  },
+  "median_draw_calls": 5245,
+  "median_triangles": 10256785,
+  "revision": "W660C119",
+  "code": "d6e16bd5aa716719bb4bfba1aac1f8f6ed091e72",
+  "engine": "4.7.2 Windows",
+  "baseline_code": "18042bbc646786214f239e29abd128709e32c6f0",
+  "windows_sha256": "d8ff7aad8c8fa745ef9af8995d6e50a07fab6b1a1c7edd127738b087191ec5ba",
+  "pck_sha256": "44ac90e5451d8d4861415c5fd9c2caca076bfaa6c2ffcd1147a20e90cdfa7418",
+  "qa": 342,
+  "fleet": 6,
+  "assets": 276,
+  "starts": 75,
+  "start_errors": [],
+  "route_samples": 1431,
+  "obstructions": 0,
+  "passages": 54,
+  "max_step_m": 0.01594186,
+  "planting_hits": 6,
+  "wałowa_entries": 5,
+  "retained_bays": 38,
+  "full": {
+    "before": {
+      "first_ms": 78066,
+      "last_ms": 93430,
+      "foreground_samples": 2714,
+      "exit": 0,
+      "right_focus_samples": 0,
+      "game_focused": false,
+      "visible_samples": 706,
+      "secondary_verified": true,
+      "seconds": 95.594087700003
+    },
+    "after": {
+      "first_ms": 79666,
+      "last_ms": 98101,
+      "foreground_samples": 3172,
+      "exit": 0,
+      "right_focus_samples": 0,
+      "game_focused": false,
+      "visible_samples": 725,
+      "secondary_verified": true,
+      "seconds": 100.07223630000226
+    }
+  },
+  "local_only": [
+    {
+      "area": "street",
+      "lots": [
+        "DB74",
+        "DD15",
+        "E090",
+        "E091",
+        "E093",
+        "twL02"
+      ],
+      "frames": 19,
+      "first_ms": 10096,
+      "last_ms": 10654,
+      "seconds": 11.996
+    }
+  ],
+  "review": {
+    "DB74": 87,
+    "E093": 71,
+    "twL02": 79
+  }
+}

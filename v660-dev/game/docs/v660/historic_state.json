@@ -1,7 +1,7 @@
 {
-  "published": "18042bbc646786214f239e29abd128709e32c6f0",
-  "last_build": "W660C118",
-  "active": "DB74",
+  "published": "d6e16bd5aa716719bb4bfba1aac1f8f6ed091e72",
+  "last_build": "W660C119",
+  "active": "twL02",
   "blocked": {
     "D7D1": "Wstrzymano na życzenie użytkownika. Do oceny używać stanu W660C111. Wersja eksperymentalna zachodu nie weszła do gry."
   },
@@ -3093,6 +3093,258 @@
         "Zweryfikować otwory, witryny i wejścia od ulicy."
       ],
       "evidence": "Atlas W660C118, views/E093 i dodatkowe kadry historyczne. checkpoint118.md"
+    },
+    {
+      "ids": [
+        "DB74"
+      ],
+      "action": "research",
+      "note": "Zdjęcia sąsiada nr 41 i wylotu Fortecznej pokazują dwa zielone pola, podziały okładziny, rurę i nazwę ulicy.",
+      "revision": "W660C119",
+      "refs": [
+        "https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Walowa_41.jpg",
+        "https://commons.wikimedia.org/wiki/File:Tarnow_Walowa_4.jpg",
+        "https://www.etnoeko.pl/post/tarnina-renesans-i-czulent-spacer-po-tarnowie"
+      ]
+    },
+    {
+      "ids": [
+        "DB74"
+      ],
+      "action": "baseline",
+      "note": "Pełne kadry C118, przed scaleniem kościoła.",
+      "revision": "W660C119",
+      "evidence": "Atlas W660C119, C118 views/DB74-*"
+    },
+    {
+      "ids": [
+        "DB74"
+      ],
+      "action": "change",
+      "note": "Poszerzenie szyldu i korekta odstępów obu wierszy, zielone tabliczki, ciepły boczny parter, okładzina i tabliczka ul. Forteczna.",
+      "revision": "W660C119",
+      "author": "implementation"
+    },
+    {
+      "ids": [
+        "DB74"
+      ],
+      "action": "test",
+      "note": "75 startów, 1431 próbek trasy, 54 pozycje przejść. Pięć nowych wejść dostępnych.",
+      "revision": "W660C119",
+      "ok": true,
+      "evidence": "check119.json"
+    },
+    {
+      "ids": [
+        "DB74"
+      ],
+      "action": "render",
+      "note": "Pełna scena po scaleniu kościoła. 113 zgodnych par C118 i C119.",
+      "revision": "W660C119",
+      "matched": true,
+      "evidence": "check119.json",
+      "views": [
+        "detail",
+        "front",
+        "left",
+        "pedestrian",
+        "right",
+        "street"
+      ]
+    },
+    {
+      "ids": [
+        "DB74"
+      ],
+      "action": "review",
+      "note": "Boczna elewacja i szyld odpowiadają dostępnym ujęciom. Zachowane płyciny, attyka, balkony i wejście. Środkowe osie, najemcy i wschodnia połać pozostają przybliżone.",
+      "revision": "W660C119",
+      "reviewer": "square-review",
+      "decision": "PASS",
+      "scores": {
+        "shape": 17,
+        "facade": 18,
+        "openings": 13,
+        "roof": 8,
+        "ground": 9,
+        "materials": 8,
+        "details": 5,
+        "surroundings": 4,
+        "technical": 5
+      },
+      "blockers": [],
+      "evidence": "Atlas W660C119, views/DB74-* i historic-DB74-*"
+    },
+    {
+      "ids": [
+        "E093"
+      ],
+      "action": "research",
+      "note": "Od placu ciągły tynk na szczycie i malowidło, wysoka zieleń przy ścianie i tabliczka na słupku.",
+      "revision": "W660C119",
+      "refs": [
+        "https://visittarnow.com/images/zdjecia/Mural_bem.jpg",
+        "https://s.inyourpocket.com/gallery/tarnow/2020/03/plac-wegierski-mural.jpg",
+        "https://www.trasadlabobasa.pl/image/10499.jpg"
+      ]
+    },
+    {
+      "ids": [
+        "E093"
+      ],
+      "action": "baseline",
+      "note": "Pełne kadry C118, przed scaleniem kościoła.",
+      "revision": "W660C119",
+      "evidence": "Atlas W660C119, C118 views/E093-*"
+    },
+    {
+      "ids": [
+        "E093"
+      ],
+      "action": "change",
+      "note": "Domknięcie i obróbka szczytu, autorska scena kawaleryjska, 19 żywotników i niskie nasadzenia, tabliczka placu.",
+      "revision": "W660C119",
+      "author": "implementation"
+    },
+    {
+      "ids": [
+        "E093"
+      ],
+      "action": "test",
+      "note": "75 startów, 1431 próbek trasy, 54 pozycje przejść. Pięć nowych wejść dostępnych.",
+      "revision": "W660C119",
+      "ok": true,
+      "evidence": "check119.json"
+    },
+    {
+      "ids": [
+        "E093"
+      ],
+      "action": "render",
+      "note": "Pełna scena po scaleniu kościoła. 113 zgodnych par C118 i C119.",
+      "revision": "W660C119",
+      "matched": true,
+      "evidence": "check119.json",
+      "views": [
+        "detail",
+        "front",
+        "left",
+        "pedestrian",
+        "right",
+        "street"
+      ]
+    },
+    {
+      "ids": [
+        "E093"
+      ],
+      "action": "review",
+      "note": "Poprawiony szczyt bez szwu i zieleń. Ilustracja zastępcza. Brakuje bocznych okapów, komina i szczegółów otoczenia pomnika.",
+      "revision": "W660C119",
+      "reviewer": "square-review",
+      "decision": "FAIL",
+      "scores": {
+        "shape": 17,
+        "facade": 14,
+        "openings": 9,
+        "roof": 8,
+        "ground": 5,
+        "materials": 7,
+        "details": 3,
+        "surroundings": 3,
+        "technical": 5
+      },
+      "blockers": [
+        "Potwierdzić i odtworzyć podziały ulicznych elewacji, w tym powtarzalne wejścia i układ parteru."
+      ],
+      "evidence": "Atlas W660C119, views/E093-* i historic-E093-*"
+    },
+    {
+      "ids": [
+        "twL02"
+      ],
+      "action": "research",
+      "note": "Wąski bok ma jedno okno i plakat, dłuższy ma podział 3+5 w czytelnej części. Od Lwowskiej pięć osi nad głęboką bramą i sklepami.",
+      "revision": "W660C119",
+      "refs": [
+        "https://visittarnow.com/images/zdjecia/Mural_bem.jpg",
+        "https://st4.depositphotos.com/11914024/26624/i/450/depositphotos_266248432-stock-photo-tarnow-malopolskie-poland-may-1.jpg",
+        "https://commons.wikimedia.org/wiki/File:Ulica_Lwowska_w_Tarnowie.jpg",
+        "https://tarnow.ikc.pl/wp-content/uploads/2024/03/230-rocznica-urodzin-gen-bema-fot.-monika-batko0006-1024x605.jpg"
+      ]
+    },
+    {
+      "ids": [
+        "twL02"
+      ],
+      "action": "baseline",
+      "note": "Pełne kadry C118, przed scaleniem kościoła.",
+      "revision": "W660C119",
+      "evidence": "Atlas W660C119, C118 views/twL02-*"
+    },
+    {
+      "ids": [
+        "twL02"
+      ],
+      "action": "change",
+      "note": "Jedno okno od placu. Wzdłuż Wałowej dwie części tynku, podziały stolarki, witryny i pięć wejść. Dwie końcowe osie przybliżone.",
+      "revision": "W660C119",
+      "author": "implementation"
+    },
+    {
+      "ids": [
+        "twL02"
+      ],
+      "action": "test",
+      "note": "75 startów, 1431 próbek trasy, 54 pozycje przejść. Pięć nowych wejść dostępnych.",
+      "revision": "W660C119",
+      "ok": true,
+      "evidence": "check119.json"
+    },
+    {
+      "ids": [
+        "twL02"
+      ],
+      "action": "render",
+      "note": "Pełna scena po scaleniu kościoła. 113 zgodnych par C118 i C119.",
+      "revision": "W660C119",
+      "matched": true,
+      "evidence": "check119.json",
+      "views": [
+        "detail",
+        "front",
+        "left",
+        "pedestrian",
+        "right",
+        "street"
+      ]
+    },
+    {
+      "ids": [
+        "twL02"
+      ],
+      "action": "review",
+      "note": "Usunięte zastrzeżenia do ściany od placu i pierwszych ośmiu osi Wałowej. Pozostałe 38 rekordów okien bez zmian.",
+      "revision": "W660C119",
+      "reviewer": "corner-review",
+      "decision": "FAIL",
+      "scores": {
+        "shape": 17,
+        "facade": 17,
+        "openings": 12,
+        "roof": 8,
+        "ground": 6,
+        "materials": 7,
+        "details": 3,
+        "surroundings": 4,
+        "technical": 5
+      },
+      "blockers": [
+        "Lwowska wymaga wąskiego wejścia zamiast szerokiej witryny i głębokiego ościeża bramy zamiast drzwi na licu muru.",
+        "Wąska witryna w osi 3, witryna z drzwiami i markizą w osiach 4 i 5. Tablica między wejściem i bramą."
+      ],
+      "evidence": "Atlas W660C119, views/twL02-* i historic-twL02-*"
     }
   ]
 }

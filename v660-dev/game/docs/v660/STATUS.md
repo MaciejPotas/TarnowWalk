@@ -1,6 +1,10 @@
+## 2026-12-30 - W660C119
+
+[Odbiór DB74 i kolejne zadania](checkpoint119.md). 10 PASS i 299 otwartych. Kościół włączony do testowanej paczki. Obowiązuje [minimalna scena i kolejka GPU](../../qa/README.md). Następny cel to parter od Lwowskiej.
+
 ## 2026-12-30 - C118 i integracja kościoła
 
-[Ostatni zapis C118](checkpoint118.md) pochodzi sprzed scalenia a64297f1. [Stan bieżący](historic_state.json) i [procedura QA](../../qa/README.md) mają pierwszeństwo przed opisami historycznymi. Testuj najmniejszy potrzebny fragment. Najpierw testy bez okna, potem lokalny podgląd detalu. Pełne miasto tylko do uzasadnionej integracji i odbioru. GPU wyłącznie przez qa/engine660.py --mode preview na dodatkowym prawym ekranie. Nigdy interactive. Jeden przebieg naraz.
+[Zapis C118](checkpoint118.md) pochodzi sprzed scalenia a64297f1. [Stan bieżący](historic_state.json) i [procedura QA](../../qa/README.md) mają pierwszeństwo przed opisami historycznymi. Testuj najmniejszy potrzebny fragment. Najpierw testy bez okna, potem lokalny podgląd detalu. Pełne miasto tylko do uzasadnionej integracji i odbioru. GPU wyłącznie przez qa/engine660.py --mode preview na dodatkowym prawym ekranie. Nigdy interactive. Jeden przebieg naraz.
 
 ## 2026-12-30 - W660C105-DIAGNOSTICS
 
