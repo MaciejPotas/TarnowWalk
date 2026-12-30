@@ -14,7 +14,7 @@ def check(log,local=False):
     (lanes,checks),=data('TW_16_LANES ')
     if len(bays)!=5 or len(doors)!=2 or [b[1] for b in bays]!=AXES+GATES or [v[-1] for v in bays]!=[False]*3+[True]*2:
         raise ValueError('front axes')
-    if local and data('TW_ARCH_SLOPES ')!=[{"E090":36}]:
+    if local and [row for row in data('TW_ARCH_SLOPES ') if 'E090' in row]!=[{"E090":36}]:
         raise ValueError('roof surface')
     for i,b in enumerate(bays[:3]):
         if b[:5]!=[i,AXES[i],8.688,10.758,1.239]:

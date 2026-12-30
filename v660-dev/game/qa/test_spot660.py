@@ -121,7 +121,7 @@ class SpotTest(unittest.TestCase):
                 start+='TW_19_APPROACH '+json.dumps([[x,.001,[3.54]*3] for x in side])+'\n'
                 for token in ('13.305','2.088','1.436','9.491','3.41','3.546','10.197','3.54','11.7729','TW_19_APPROACH'):
                     with self.assertRaises(ValueError):w.check(start[mark:].replace(token,'0',1))
-            if area=='gable12':
+            if area in ('gable12','lanepair'):
                 import zydowska12 as z12
                 holes=[]
                 for i,x in enumerate(z12.WEST):
@@ -145,8 +145,15 @@ class SpotTest(unittest.TestCase):
                 for token in ('7.216','1.409','4.754','TW_Z12_FOOT','town/Lot_E08F','TW660 door paving','"E08F":27'):
                     with self.assertRaises(ValueError,msg=token):z12.check(fixture.replace(token,'0',1),True)
                 start+=fixture
-            if area=='inn':
+            if area in ('inn','innroof','lanepair'):
                 import zydowska16 as z
+                import skwer
+                west=[[6,0,2.211,8.574,1.091,1.943],[6,1,2.211,12.048,1.117,1.893],[6,2,2.211,14.525,.411,.719]]
+                start+='TW_INN_WEST '+json.dumps([west,35.361585])+'\n'
+                start+='TW_INN_PATH '+json.dumps([[4.061]*149]*3)+'\n'
+                for bad in ['TW_INN_PATH','35.361585','2.211','4.061']:
+                    with self.assertRaises(ValueError,msg=bad):skwer.check(start.replace(bad,'0',1))
+                with self.assertRaises(ValueError):skwer.check(start+'TW660 door paving ["E090",6,1,[],[]]\n')
                 bays=[[i,x,8.688,10.758,1.239,False] for i,x in enumerate(z.AXES)]
                 doors=[]
                 checks=[]
@@ -164,7 +171,7 @@ class SpotTest(unittest.TestCase):
                 start+='TW_16_LANES '+json.dumps([[[3.731]*52]*2,checks])+'\n'
                 start+='TW_ARCH_SLOPES {"E090":36}\n'
                 for token in ('1.863','1.731','0.394','TW_16_LANES','3.731','TW660 door paving','"E090":36','1.239','town/Lot_E090'):
-                    with self.assertRaises(ValueError,msg=token):z.check(start.replace(token,'0',1),True)
+                    with self.assertRaises(ValueError,msg=token):z.check(start.replace(token,'0'),True)
             if 'DD16' in lots:
                 import florence as f
                 start+='TW_ARCH_SLOPES {"DD16":67,"E091":6}\n'

@@ -94,18 +94,23 @@ def check_log(log,area,preview):
         else:
             import wekslarska19
         wekslarska19.check(log)
-    if area=='gable12':
+    if area in ('gable12','lanepair'):
         if __package__:
             from . import zydowska12
         else:
             import zydowska12
         zydowska12.check(log,True)
-    if area=='inn':
+    if area in ('inn','innroof','lanepair'):
         if __package__:
             from . import zydowska16
         else:
             import zydowska16
         zydowska16.check(log,True)
+        if __package__:
+            from . import skwer
+        else:
+            import skwer
+        skwer.check(log)
     if 'DD16' in lots:
         if __package__:
             from . import florence
