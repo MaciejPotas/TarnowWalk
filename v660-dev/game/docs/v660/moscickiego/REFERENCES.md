@@ -6,7 +6,9 @@ Z katalogu game po odtworzeniu terenu uruchom `python -B qa/moscickiego/survey.p
 
 [Inwentaryzacja](INVENTORY.csv) obejmuje pas do 42 m od osi wraz z dodatkowymi obiektami z adresem do 65 m i narożnikami. To lista kandydatów do weryfikacji widoczności. Przecięcie pól powyżej 48% mniejszego obrysu sugeruje dopasowanie, również w zespołach z kilkoma bryłami. Adresy pochodzą z tagów i punktów wewnątrz obrysu. Puste pola wymagają badania. Station to metry wzdłuż osi, gap to minimalna odległość od osi. Existing oznacza obecność w danych projektu, survey to ściany i połacie LoD2, outline to sam obrys. Żadna kategoria nie potwierdza odbioru.
 
-W roads.json części osi opisują kolejno way, indeksy początku i końca, typ, pasy (domyślnie dwa) i kierunek względem osi. Wloty przycięto do 20 m, do 33 m dla Hodowlanej. Nie zakładamy realizacji ronda z dawnej koncepcji [opisywanej przez miasto](https://tarnow.pl/pl/content/download/380174/file/101.%20S.%20Mucha%20-%20odpowied%C5%BA.pdf).
+W roads.json części osi opisują kolejno way, indeksy początku i końca, typ, pasy (domyślnie dwa) i kierunek względem osi. Wloty przycięto do 20 m, do rozwidlenia dla Hodowlanej. Nie zakładamy realizacji ronda z dawnej koncepcji [opisywanej przez miasto](https://tarnow.pl/pl/content/download/380174/file/101.%20S.%20Mucha%20-%20odpowied%C5%BA.pdf).
+
+Kondygnacje pochodzą z [BDOT10k GUGiK](https://opendata.geoportal.gov.pl/bdot10k/12/1263_GML.zip) i OSM. Pole confidence w levels.csv wskazuje metodę dopasowania. Przejazd [2047671006](https://www.openstreetmap.org/node/2047671006) należy do [linii 115](https://www.openstreetmap.org/way/1011056632). Rozstaw 1435 mm, układ zapór i rozmiary urządzeń szacowane. Geometria wlotów i strzałki wynikają z tagów pasów, szerokości i lokalizacja oznakowania są przybliżone.
 
 ## Pomiar bazowy MOS-001
 

@@ -1,0 +1,90 @@
+extends RefCounted
+
+# Measured shells only. No invented shop names, window counts or roof pitches.
+# The scene already contains the bishop's palace in its imported panorama.
+const DATA="res://v660/moscickiego/shells.json"
+const WALK=preload("res://v660/promenade.gd")
+
+static func build(d,targets=[],loader=null):
+ var shells=JSON.parse_string(FileAccess.get_file_as_string(DATA))
+ var plaster=d.plaster.duplicate()
+ plaster.albedo_color=Color("c7bcaa")
+ var roof=d.roof_material("795344")
+ var built=[]
+ for key in shells:
+  if targets.is_empty():
+   if key=="D6AD":continue
+  elif key not in targets:continue
+  if d.has_node("Lot_"+key):
+   push_error("Repeated survey ID "+key)
+   continue
+  if loader and loader.budget_spent():await loader.stage(65,"Zabudowa Mościckiego")
+  var record=shells[key]
+  var mesh=ArrayMesh.new()
+  var walls=surface(mesh,record,false,plaster,d)
+  var slopes=surface(mesh,record,true,roof,d)
+  if walls.is_empty() or slopes.is_empty():
+   push_error("Incomplete survey "+key)
+   continue
+  var body=StaticBody3D.new()
+  body.name="Lot_"+key
+  var visual=MeshInstance3D.new()
+  visual.mesh=mesh
+  visual.name="Envelope"
+  visual.visibility_range_end=530.
+  visual.visibility_range_end_margin=36.
+  var solid=CollisionShape3D.new()
+  solid.shape=ConcavePolygonShape3D.new()
+  solid.shape.set_faces(walls)
+  solid.shape.backface_collision=true
+  body.add_child(solid)
+  body.add_child(visual)
+  d.add_child(body)
+  built.append(key)
+ print("TW_MOS shells ",JSON.stringify(built))
+ return built
+
+static func surface(mesh,record,roof,material,d):
+ var vertices=PackedVector3Array()
+ var normals=PackedVector3Array()
+ for face in record[1]:
+  if (face[0]=="Roof")!=roof:continue
+  var ring=PackedVector3Array()
+  for p in face[1]:
+   var v=Vector3(p[0],p[2],p[1])
+   if not roof and absf(v.y-record[0])<.01:
+    v.y=minf(v.y-1.6,WALK.floor_sample(d,v)-.45)
+   ring.append(v)
+  var normal=Vector3.ZERO
+  for i in ring.size():normal+=(ring[i-1]-ring[0]).cross(ring[i]-ring[0])
+  if normal.length_squared()<.000001:continue
+  # The XZ mapping turns the GML north coordinate into negative Z.
+  normal=normal.normalized()
+  if roof and normal.y<0.:normal=-normal
+  var axis=normal.abs().max_axis_index()
+  var plane=PackedVector2Array()
+  for v in ring:plane.append(Vector2(v[(axis+1)%3],v[(axis+2)%3]))
+  var indices=Geometry2D.triangulate_polygon(plane)
+  if indices.is_empty():
+   push_error("Missing surface at "+str(ring[0]))
+   continue
+  for j in range(0,indices.size(),3):
+   var u=ring[indices[j]]
+   var v=ring[indices[j+1]]
+   var w=ring[indices[j+2]]
+   vertices.append(u)
+   if (v-u).cross(w-u).dot(normal)>0.:
+    vertices.append(w)
+    vertices.append(v)
+   else:
+    vertices.append(v)
+    vertices.append(w)
+   for k in 3:normals.append(normal)
+ if not vertices.is_empty():
+  var arrays=[]
+  arrays.resize(Mesh.ARRAY_MAX)
+  arrays[Mesh.ARRAY_VERTEX]=vertices
+  arrays[Mesh.ARRAY_NORMAL]=normals
+  mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
+  mesh.surface_set_material(mesh.get_surface_count()-1,material)
+ return vertices

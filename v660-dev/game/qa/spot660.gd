@@ -4,7 +4,34 @@ extends CanvasLayer
 # Camera transforms from the complete C119 survey. QA only.
 const LW_FRONT=[["twL02-shop",445.58,4.14,-139.34,439.03,4.07,-141.27,54.],["twL02-front", 438.0, 4.34600019454956, -124.0, 435.08957246255875, 7.2436759285277965, -135.64170999249268, 59.0], ["twL02-left", 416.0, 4.4850001335144, -127.0, 425.11107958406603, 7.141463874827071, -134.8094960665087, 59.0], ["twL02-detail", 432.0, 4.37300062179565, -133.0, 430.02721235206917, 5.280482940310627, -144.83672711927463, 43.0]]
 const SHOP47=[["E093-front", 416.326995849609, 4.05619192123413, -160.440002441406, 404.9430253539383, 8.093473637318965, -164.2354228072812, 59.0], ["E093-right", 412.898010253906, 4.02925157546997, -151.434005737305, 405.2691230826147, 7.711779011712142, -160.69683902565188, 59.0], ["E093-detail", 410.196990966797, 3.92513227462769, -162.483993530273, 398.81292546032677, 4.5187250868162065, -166.27912890920155, 43.0]]
+const MOS_VIEWS=[
+ ["D6AD-front", -309, -8.6, 32, -310, -5, 13, 57],
+ ["D6AD-left", -326, -9.6, 22, -310, -6, 13, 60],
+ ["D6AD-right", -294, -8, 21, -310, -6, 13, 60],
+ ["D6AD-walk", -303, -8.94, 19, -311, -7, 13, 67],
+ ["D6AD-detail", -309, -9, 17, -310, -8.48, 12.6, 52],
+ ["D6AD-street", -335, -9.7, 23, -311, -7.2, 12.7, 57],
+ ["D6AD-roof", -314, 11, 30, -310, -1, 7, 58],
+ ["E0D3-front", -286, -7.6, 20, -282, -4.2, 44, 55],
+ ["E0D3-left", -266, -6.8, 29, -282, -5, 44, 60],
+ ["E0D3-right", -301, -8.2, 22, -282, -5, 44, 59],
+ ["E0D3-walk", -279, -7.6, 32, -280, -6.45, 44, 58],
+ ["E0D3-detail", -283, -7.54, 36, -282, -7.6, 43.6, 48],
+ ["E0D3-street", -310, -9.1, 19, -282, -6, 43, 59],
+ ["E0D3-roof", -289, 15, 22, -282, -2, 49, 59],
+ ["0EE4-east", -1822, -14.2, -254, -1857, -13.6, -260, 60],
+ ["0EE4-north", -1852, -14.1, -288, -1856, -14, -253, 61],
+ ["0EE4-west", -1882, -14.3, -258, -1838, -13.7, -255, 59],
+ ["0EE4-plan", -1858, 58, -247, -1858, -16, -265, 62],
+ ["DF14-east", -866, -12.1, 81, -901, -11, 80, 61],
+ ["DF14-west", -905, -11.9, 84, -862, -11, 81, 61],
+ ["DF14-plan", -880, 41, 98, -880, -14, 81, 56]
+]
 const SCOPES={
+ "mos9":[["D6AD"], [-310, 13], ["D6AD-front", "D6AD-left", "D6AD-right", "D6AD-walk", "D6AD-detail", "D6AD-street", "D6AD-roof"]],
+ "mos10":[["E0D3"], [-282, 44], ["E0D3-front", "E0D3-left", "E0D3-right", "E0D3-walk", "E0D3-detail", "E0D3-street", "E0D3-roof"]],
+ "moswest":[["0EE4", "0EE5", "D4CC", "0469", "E846"], [-1858, -260], ["0EE4-east", "0EE4-north", "0EE4-west", "0EE4-plan"]],
+ "mosjoin":[["DF14", "E8A5", "DB06", "DB05"], [-881, 81], ["DF14-east", "DF14-west", "DF14-plan"]],
  "shop47":[["E093"],[399,-164],["E093-front", "E093-right", "E093-detail"]],
  "lwshop":[["twL02"],[434,-140],["twL02-front","twL02-shop"]],
  "lwfront":[["twL02"],[434,-140],["twL02-front", "twL02-left", "twL02-detail"]],
@@ -43,6 +70,10 @@ func start():
  var targets=SCOPES[group_name][0]
  var ids=SCOPES[group_name][2]
  for id in ids:
+  if group_name.begins_with("mos"):
+   for pose in MOS_VIEWS:
+    if pose[0]==id:views.append(pose)
+   continue
   if group_name=="shop47":
    for pose in SHOP47:
     if pose[0]==id:views.append(pose)
@@ -70,6 +101,14 @@ func start():
  scene.set_process(false)
  terrain_and_finishes(scene)
  var built=[]
+ if group_name.begins_with("mos"):
+  preload("res://v660/moscickiego/street.gd").furniture(scene,group_name)
+  var rows=JSON.parse_string(FileAccess.get_file_as_string("res://v660/infill.json"))
+  var selected=rows.filter(func(pair):return pair[0][0] in targets)
+  if selected:
+   await preload("res://v660/infill.gd").lots(scene,selected)
+   for pair in selected:built.append(pair[0][0])
+  built.append_array(await preload("res://v660/moscickiego/survey.gd").build(scene,targets))
  for row in JSON.parse_string(FileAccess.get_file_as_string("res://v660/blocks.json")):
   if row[0] not in targets:continue
   scene.block(row)
@@ -128,6 +167,38 @@ func start():
   var checked=await check_steps47()
   if not checked:
    push_error("E093 step or door collision")
+   get_tree().quit(2)
+   return
+ if group_name.begins_with("mos"):
+  await get_tree().physics_frame
+  await get_tree().physics_frame
+  for key in targets:
+   var lot=scene.get_node("Lot_"+key)
+   if not lot.has_node("Envelope") or lot.get_node("Envelope").mesh.get_surface_count()<2 or not lot.find_children("*","CollisionShape3D",false,false):
+    push_error("Missing walls, roof or collision "+key)
+    get_tree().quit(2)
+    return
+  var center=SCOPES[group_name][1]
+  var ground=scene.get_world_3d().direct_space_state
+  var sampled=0
+  var probes=JSON.parse_string(FileAccess.get_file_as_string("res://v660/moscickiego/roads.json")).axis
+  if group_name=="mosjoin":
+   for x in [-881.,-880.1,-880.,-879.9,-879.]:
+    for offset in [-4.4,0.,4.4]:probes.append([x,81.18+offset])
+  if group_name=="moswest":
+   for j in 18:probes.append([-1864.348+j,-275.21+.125*j])
+  for p in probes:
+   var q=Vector3(p[0],0.,p[1])
+   if q.distance_to(Vector3(center[0],0.,center[1]))>26.:continue
+   var y=preload("res://v660/promenade.gd").floor_sample(scene,q)
+   var hit=ground.intersect_ray(PhysicsRayQueryParameters3D.create(q+Vector3.UP*(y+1.),q+Vector3.UP*(y-1.)))
+   if not hit or absf(hit.position.y-y)>.025:
+    push_error("Carriageway mismatch "+str(q))
+    get_tree().quit(2)
+    return
+   sampled+=1
+  print("TW_MOS physical ",sampled)
+  if not sampled:
    get_tree().quit(2)
    return
  print("TW_SPOT built ",JSON.stringify(built)," ",Time.get_ticks_msec())
@@ -207,8 +278,13 @@ func terrain_and_finishes(d):
  d.mat.set_shader_parameter("powder",powder)
  var center=SCOPES[group_name][1]
  var half=48 if SCOPES[group_name][0].size()>1 or group_name=="twL02" else 24
- for x in range(int(center[0])-d.X-half,int(center[0])-d.X+half,48):
-  for z in range(int(center[1])-d.Z-half,int(center[1])-d.Z+half,48):d.terrain(x,z)
+ if group_name.begins_with("mos"):
+  var terrain=preload("res://v660/moscickiego/terrain.gd")
+  terrain.connect_grid(d,center[0]-half<d.X)
+  terrain.local(d,Vector2(center[0],center[1]),half)
+ else:
+  for x in range(int(center[0])-d.X-half,int(center[0])-d.X+half,48):
+   for z in range(int(center[1])-d.Z-half,int(center[1])-d.Z+half,48):d.terrain(x,z)
  for warm in [false,true]:
   var pane=ShaderMaterial.new()
   pane.shader=preload("res://v660/panes.gdshader")

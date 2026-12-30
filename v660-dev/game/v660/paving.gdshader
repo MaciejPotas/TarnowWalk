@@ -9,7 +9,32 @@ varying vec2 p;
 varying float grade;
 void vertex(){grade=(MODEL_MATRIX*vec4(VERTEX,1.)).y;p=(MODEL_MATRIX*vec4(VERTEX,1.)).xz;}
 // Crossing axes surveyed in OSM, see docs/v660/furniture.csv.
-const vec4 zebra[10]=vec4[](
+const vec4 zebra[35]=vec4[](
+ vec4(-1851.219,-273.447,-0.065379,-0.997861),
+ vec4(-1859.666,-274.523,-0.164448,0.986386),
+ vec4(-596.654,83.452,-0.995592,0.093789),
+ vec4(-360.539,31.005,-0.940678,0.339299),
+ vec4(-346.853,26.507,-0.968215,0.250121),
+ vec4(-355.472,21.922,-0.209915,-0.977720),
+ vec4(-651.673,91.360,0.077251,-0.997012),
+ vec4(-759.428,90.075,0.053007,-0.998594),
+ vec4(-655.844,75.141,-0.062500,-0.998045),
+ vec4(-631.153,84.435,-0.999929,0.011955),
+ vec4(-176.130,60.236,-0.978803,0.204804),
+ vec4(-430.143,55.442,-0.952164,0.305587),
+ vec4(-443.145,51.952,0.246052,0.969257),
+ vec4(-801.988,83.179,-0.999668,-0.025749),
+ vec4(-1471.651,-110.431,-0.347329,0.937743),
+ vec4(-1281.076,-4.627,-0.896155,-0.443741),
+ vec4(-610.684,97.153,0.127302,0.991864),
+ vec4(-1763.962,-228.508,0.144068,-0.989568),
+ vec4(-1619.945,-167.445,-0.295215,0.955431),
+ vec4(-1592.120,-161.269,-0.892142,-0.451755),
+ vec4(-1432.935,-71.262,-0.171847,0.985124),
+ vec4(-1303.986,-5.697,-0.018895,0.999821),
+ vec4(-1654.400,-184.783,0.195405,0.980723),
+ vec4(-1105.967,66.649,0.032014,0.999487),
+ vec4(-957.194,74.772,-0.990494,-0.137554),
  vec4(183.842,69.666,0.756403,0.654106),
  vec4(-352.51,36.339,-0.206820,-0.978379),
  vec4(-111.294,213.489,0.336461,0.941697),
@@ -22,6 +47,14 @@ const vec4 zebra[10]=vec4[](
  vec4(183.306,80.796,0.655577,-0.755128));
 float strip(float x,float halfwidth,float aa){
  return 1.-smoothstep(halfwidth-aa,halfwidth+aa,abs(x));
+}
+// Approaches are parameterised along traffic, positive transverse to the right.
+float mos_arrow(vec2 a,float turn,float aa){
+ float stem=strip(a.y,.098,aa)*strip(a.x+.37,1.19,aa);
+ vec2 h=turn==0.?a:vec2(a.y*turn+.45,a.x-.68);
+ if(turn!=0.)stem=max(stem,strip(a.x-.68,.105,aa)*strip(a.y-.29*turn,.35,aa));
+ float tip=strip(h.x-1.11,.47,aa)*strip(h.y,max(.015,(1.59-h.x)*.44),aa);
+ return max(tip,stem);
 }
 uniform bool diag_grain_off=false;
 void fragment(){
@@ -69,12 +102,13 @@ void fragment(){
  vec3 road=mix(vec3(.066,.070,.075)*(.74+.52*grain.a),blocks,smoothstep(1.25,1.75,UV.y));
  float pix=clamp(max(length(dFdx(p)),length(dFdy(p))),.003,.25);
  float paint=0.;
+ float ramp=0.;
  float warning=0.;
  float rib=0.;
  float seam=0.;
  vec2 bumps=vec2(0.);
  if(margin> -1.08){
-  for(int i=0;i<zebra.length();i++){
+  for(int i=p.x< -158. ? 0 : 25;i<zebra.length();i++){
    vec2 offset=p-zebra[i].xy;
    if(dot(offset,offset)>23.)continue;
    vec2 axis=zebra[i].zw;
@@ -82,6 +116,7 @@ void fragment(){
    float band=strip(fract(uv.y+.5)-.5,.249,pix);
    // Clip in the gap between stripes, even with a wide screen footprint.
    paint=max(paint,strip(uv.x,2.,pix)*strip(uv.y,2.49,pix)*band);
+   if(p.x< -158.)ramp=max(ramp,strip(uv.x,1.74,pix)*smoothstep(1.3,1.9,abs(uv.y)));
    vec2 panel=vec2(uv.x,abs(uv.y)-3.752);
    float pad=strip(panel.x,1.8,pix)*strip(panel.y,.30,pix)*smoothstep(.15,.23,-margin);
    if(pad>.0){
@@ -100,11 +135,30 @@ void fragment(){
  float zone=strip(hatch.x,.89,pix)*strip(hatch.y,6.9,pix)*smoothstep(.15,.31,UV.x);
  float stroke=strip(fract(hatch.y*.793+.56*hatch.x)-.5,.117,pix);
  paint=max(paint,zone*max(stroke,smoothstep(.72,.79,abs(hatch.x))));
+ if(p.x< -1797. && p.x> -1894. && p.y> -277. && p.y< -235. && margin>.2){
+  vec2 q=p-vec2(-1850.508,-256.913);
+  vec2 st=vec2(dot(q,vec2(.971,.239)),dot(q,vec2(-.239,.971)));
+  if(st.x>6. || st.x< -19.){
+   vec2 approach=st.x>0.?-st:st+vec2(13.28,0.);
+   float dash=strip(mod(approach.x,5.)-2.,1.41,pix);
+   float separator=strip(approach.y+1.55,.069,pix);
+   paint=max(paint,max(separator,strip(approach.y-1.55,.069,pix)*dash));
+   float turn=st.x>0.?1.:-1.;
+   paint=max(paint,mos_arrow(approach+vec2(11.,-1.55-1.55*turn),turn,pix));
+   paint=max(paint,mos_arrow(approach+vec2(11.,-1.55+1.55*turn),0.,pix));
+  }
+ }
  float wear=smoothstep(.13,.5,grain.a*.64+drift.a*.36);
  road=mix(road,vec3(.69,.67,.61),paint*wear);
  float grassland=max(smoothstep(383.,417.,p.x),smoothstep(258.,293.,p.x)*smoothstep(17.,42.,p.y));
  grassland=max(grassland,(1.0-smoothstep(-410.,-374.,p.y))*(1.0-smoothstep(82.,126.,abs(p.x-76.))));
+ grassland=max(grassland,1.-smoothstep(-910.,-820.,p.x));
  float verges=smoothstep(2.2,4.9,-margin)*grassland;
+ float mos_path=0.;
+ if(p.x< -880. && p.y> -402. && p.y<174.){
+  mos_path=(1.-smoothstep(.48,.72,UV.y))*smoothstep(.6,1.1,-margin);
+  verges*=1.-mos_path;
+ }
  // Seasonal margins for the distant tree line at the end of the square.
  float north=(1.-smoothstep(-444.,-411.,p.y))*smoothstep(134.,175.,p.x)*(1.-smoothstep(441.,482.,p.x));
  verges=max(verges,north*smoothstep(2.61,7.19,-margin));
@@ -183,7 +237,7 @@ void fragment(){
  vec3 base=mix(paving,road,lane)*(.81+.38*drift.a);
  // Granite kerbs with worn joints and a wet gutter, evaluated in the same
  // pass as the ground to avoid coplanar markings or duplicate decals.
- float curb=strip(margin+.092,.103,pix)*smoothstep(.15,.55,UV.y);
+ float curb=strip(margin+.092,.103,pix)*smoothstep(.15,.55,UV.y)*(1.-ramp);
  float gutter=strip(margin-.18,.182,pix)*step(.3,UV.y);
  float joints=strip(fract((p.x+p.y*.73)*.894)-.5,.014,pix);
  base=mix(base,vec3(.323,.325,.31)*(.71+.49*grain.a)*(1.-.56*joints),curb*.98);
@@ -222,6 +276,12 @@ void fragment(){
  float dry=(1.-smoothstep(6.6,8.48,abs(alley.y)))*(1.-smoothstep(1.02,1.22,abs(alley.x)));
  cover*=(1.-shelter)*(1.-dry)*(1.-.53*curb)*(1.-.79*gutter)*(1.-.472*paint);
  cover=max(cover,winter?.32*verges:0.);
+ if(p.x< -580. && p.y<166. && margin> -18.){
+  float walked=max(mos_path,strip(-margin-1.42,.73,.38));
+  cover*=1.-.56*walked;
+  cover*=1.-.29*lane;
+  cover*=1.-.55*paint;
+ }
  base=mix(base,blocks*.73,dry);
  base=mix(base,mix(paving,blocks,smoothstep(1.35,1.58,abs(q.y)))*(.76+.31*drift.a),shelter);
  // The north-bank pavement distance field also spans the sloping bank.
@@ -293,6 +353,20 @@ void fragment(){
   vec3 gravel=vec3(.356,.301,.234)*(.66+.62*grain.a);
   base=mix(base,mix(mix(turf,gravel,grit),blocks*.71,rim),lawn);
   cover=mix(cover,float(winter)*(.81+.18*drift.a-.45*grit-.26*rim),lawn);
+ }
+ if(abs(p.x+1831.83)<6. && abs(p.y+252.551)<46.){
+  vec2 rail=p-vec2(-1831.83,-252.551);
+  float cross_d=abs(dot(rail,vec2(.9946,.1035)));
+  float along=dot(rail,vec2(-.1035,.9946));
+  float fade=1.-smoothstep(27.,46.,abs(along));
+  float deck=strip(cross_d,1.52,pix)*fade;
+  float head=strip(cross_d-.7525,.035,pix)*fade;
+  float channel=strip(cross_d-.712,.106,pix)*fade;
+  float tie=strip(fract(along/.62)-.5,.195,pix)*strip(cross_d,1.27,pix);
+  base=mix(base,mix(vec3(.114),vec3(.066,.054,.047),tie),deck);
+  base=mix(base,vec3(.024),channel);
+  base=mix(base,vec3(.49,.485,.46),head);
+  cover*=1.-max(channel,.67*deck);
  }
  // Water collects first at drains and in irregular hollows between setts.
  float wet=water*(.72+.28*smoothstep(.33,.66,drift.a+gutter*.35));

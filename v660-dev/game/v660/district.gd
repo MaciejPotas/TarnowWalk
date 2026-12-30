@@ -2,6 +2,8 @@ extends Node3D
 var mat=ShaderMaterial.new()
 var a
 var data:PackedFloat32Array
+var west
+const MOS_TERRAIN=preload("res://v660/moscickiego/terrain.gd")
 var X:int
 var Z:int
 var W:int
@@ -67,6 +69,7 @@ func setup(env,loader=null):
  W=dims[2]
  H=dims[3]
  data=f.get_buffer(f.get_length()-16).to_float32_array()
+ MOS_TERRAIN.connect_grid(self)
  street_correction=preload("res://v660/strusinska_grade.gd").correct(self)
  # DD3F. The grass crest obscured even the roof of the low hotel
  # connector. Match the retained wall650_1793, leaving both streets alone.
@@ -155,13 +158,14 @@ func setup(env,loader=null):
  varying vec2 world_xz;
  void vertex(){world_xz=(MODEL_MATRIX*vec4(VERTEX,1.)).xz;}
  void fragment(){
+ if(world_xz.x>=-1936. && world_xz.x<=-879.8 && world_xz.y>=-402. && world_xz.y<=174.)discard;
  if(world_xz.x>-879.8 && world_xz.x<702.9 && world_xz.y>-449.8 && world_xz.y<688.9)discard;
  ALBEDO=vec3(.31,.35,.37);
  }"""
  var distant=ShaderMaterial.new()
  distant.shader=clip
  for n in world.get_node("Krakowska").find_children("terrain650_*","MeshInstance3D",true,false):
-  if (n.global_transform*n.get_aabb()).end.x>X:n.material_override=distant
+  if (n.global_transform*n.get_aabb()).end.x>west.X:n.material_override=distant
  preload("res://v660/grade.gd").align(self,world)
  # DECF uses both entrance panes and the illuminated canopy during construction.
  for enabled in [false,true]:
@@ -195,6 +199,7 @@ func setup(env,loader=null):
   for x in range(0,W-1,48):
    if loader and loader.budget_spent():await loader.stage(40.+11.*z/H,"Nawierzchnie ulic i chodników")
    terrain(x,z)
+ await MOS_TERRAIN.build(self,loader)
  for sample_index in surveyed:data[sample_index]=surveyed[sample_index]
  tarnovia_entrance()
  # Continuous ground now joins both sides of the former walking corridor.
@@ -210,7 +215,7 @@ func setup(env,loader=null):
   if corners.all(func(c):return c is CollisionShape3D and is_equal_approx(c.position.y,-8.)):
    for c in corners:c.disabled=true
    print("TW660 Krakowska handover ",corners.size())
- for e in [[X,Z,W,.4],[X,Z,.4,H],[X,Z+H-2,W,.4],[X+W-2,Z,.4,H]]:
+ for e in [[X,Z,W,.4],[X,Z+H-2,W,.4],[X+W-2,Z,.4,H]]:
   barrier(Vector3(e[0]+e[2]/2.,0,e[1]+e[3]/2.),Vector3(e[2],55,e[3]))
  trim=material("d6c9b2",.84)
  plaster=material("ffffff",.83)
@@ -246,10 +251,12 @@ func setup(env,loader=null):
  if not "--baseline-geometry" in OS.get_cmdline_user_args():await preload("res://v660/infill.gd").build(self,loader)
  if loader:await loader.stage(65,"Dachy wschodnich kwartałów")
  await preload("res://v660/eastern.gd").build(self,loader)
+ await preload("res://v660/moscickiego/survey.gd").build(self,[],loader)
  await finish_joinery(loader)
  if loader:await loader.stage(74,"Aleje i przejścia")
  preload("res://v660/watok.gd").build(self)
  preload("res://v660/promenade.gd").build(self)
+ preload("res://v660/moscickiego/street.gd").furniture(self)
  preload("res://v660/carport.gd").build(self)
  preload("res://v660/bernard.gd").new().build(self)
  if loader:await loader.stage(76,"Mała architektura")
@@ -342,6 +349,7 @@ func grade_delta(x,z):
  return street_correction.get(Vector2i(roundi(x),roundi(z)),0.)
 
 func height(x,z):
+ if west and x<X and z>=west.Z and z<=west.Z+west.H-1:return west.height(x,z)
  return data[3*(clampi(roundi(x)-X,0,W-1)+W*clampi(roundi(z)-Z,0,H-1))]
 func prepare_landings():
  var saved={}

@@ -60,8 +60,10 @@ def streets(osm):
     axis = LineString([nodes[k] for k in route])
     junctions = set(route)
     links = []
+    paths = []
     buildings = {}
     features = []
+    walk_area = axis.buffer(16).union(LineString([(-1856,-322),(-1856,-260),(-1894,-267)]).buffer(12))
     for i, (ns, t) in ways.items():
         p = [nodes[n] for n in ns]
         if len(p) < 2:
@@ -72,6 +74,11 @@ def streets(osm):
                 buildings[i] = shape, t
         if i in used or 'highway' not in t or t.get('area') == 'yes':
             continue
+        if t['highway'] in ('footway','path','cycleway'):
+            clip = LineString(p).intersection(walk_area)
+            for path in getattr(clip,'geoms',[clip]):
+                if path.geom_type=='LineString' and path.length>.5:
+                    paths.append([i,[[round(x,3),round(z,3)] for x,z in path.coords]])
         shared = junctions.intersection(ns)
         if not shared:
             continue
@@ -79,10 +86,18 @@ def streets(osm):
         if road.length == 0:
             continue
         positions = [road.project(Point(nodes[n])) for n in shared]
-        reach = 33 if t.get('name') == 'Hodowlana' else 20
+        reach = 68 if t.get('name') == 'Hodowlana' else 20
         piece = substring(road, max(0, min(positions)-reach), min(road.length, max(positions)+reach))
         links.append([i, t.get('name', ''), t['highway'],
                       [[round(x, 3), round(z, 3)] for x, z in piece.coords], t.get('oneway', '')])
+    # Retain the short visible continuation through the junction.
+    for i in ('833077265','173453652'):
+        ns = ways[i][0]
+        if i=='833077265':
+            ns=ns[:ns.index(route[-1])+1]
+        else:
+            ns=ns[-3:]
+        links.append([i, NAME, 'tertiary', [nodes[k] for k in ns], ''])
     addresses = []
     for n in osm.findall('node'):
         t = tags(n)
@@ -99,7 +114,7 @@ def streets(osm):
             if axis.distance(p) <= 16:
                 features.append([i, nodes[i], t.get('highway') or t.get('natural') or t.get('amenity'),
                                  t.get('name',''), t.get('crossing','')])
-    save(OUT/'roads.json', dict(axis=list(axis.coords), parts=parts, links=links, features=features))
+    save(OUT/'roads.json', dict(axis=list(axis.coords), parts=parts, links=links, paths=paths, features=features))
     return axis, buildings, addresses
 
 
@@ -174,6 +189,7 @@ def inventory(folder):
         ring = list(poly.exterior.coords)[:-1]
         rows.append([key,address,sector,side,round(s,2),round(distance,2),round(point.x,2),round(point.y,2),
                      t.get('building',''),t.get('building:levels',''),base,h,shell,osm_id,source,json.dumps(ring,separators=(',',':'))])
+        # DC72 already belongs to horizon. D6AD is for isolated QA only.
         if (shell == 'survey' and key != 'DC72') or key == 'D6AD':
             shells[key] = [base, faces]
     for full, poly, base, faces in lod2(folder/'1263.zip',axis):

@@ -10,6 +10,9 @@ static func build(d,loader=null):
  shifted.append_array(yards)
  preload("res://v660/rebase.gd").trim(d,shifted)
  rows.append_array(shifted)
+ await lots(d,rows,loader)
+
+static func lots(d,rows,loader=null):
  var count=0
  var snow=d.material("c2cbd2",.89)
  var regular=d.material("79675b",.73)
