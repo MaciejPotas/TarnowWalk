@@ -1,0 +1,139 @@
+{
+  "frames": 116,
+  "baseline": 116,
+  "matched": 116,
+  "mismatches": {},
+  "missing": [],
+  "public_views": {
+    "D7D1": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "D64A": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "D64B": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "DBAB": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "D648": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "DABB": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "DABA": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "E7C8": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "E424": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "E2B5": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "E3B3": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "E3B4": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "D719": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "DDC3": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ]
+  },
+  "isolation_samples": 2597,
+  "seconds": 88.8,
+  "bima_perimeter": 84,
+  "market": {
+    "customers": 12,
+    "animated": 12,
+    "stacks": 9,
+    "baskets": 10,
+    "awnings": 12,
+    "produce": 5281
+  },
+  "walowa": {
+    "facades": 6,
+    "windows": 69,
+    "entries": 11
+  },
+  "median_draw_calls": 1973.5,
+  "median_triangles": 6538088.5
+}

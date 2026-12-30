@@ -1,7 +1,7 @@
 {
-  "published": "901a1bcf2841e7e6d6fd35f0c5845c03fe494c60",
-  "last_build": "W660C108",
-  "active": "E7C8",
+  "published": "bb1c7549def5294c075f5ebfb3d73221e6779420",
+  "last_build": "W660C110",
+  "active": "D7D1",
   "blocked": {},
   "events": [
     {
@@ -350,6 +350,310 @@
       "revision": "baseline",
       "evidence": "baseline/view-0000.jsonl",
       "blockers": []
+    },
+    {
+      "ids": [
+        "E7C8"
+      ],
+      "action": "change",
+      "note": "Wprowadzenie otwartych arkad, podbitki, słupów i łańcuchów.",
+      "author": "A",
+      "revision": "W660C110.1"
+    },
+    {
+      "ids": [
+        "E7C8"
+      ],
+      "action": "finding",
+      "note": "Stara bryła zasłania model w dziewięciu z dziesięciu kadrów.",
+      "revision": "W660C110.1",
+      "decision": "FAIL",
+      "reviewer": "B",
+      "evidence": "historic_review.md, seria first110",
+      "scores": {
+        "shape": 3,
+        "facade": 0,
+        "openings": 1,
+        "roof": 2,
+        "ground": 0,
+        "materials": 2,
+        "details": 2,
+        "surroundings": 1,
+        "technical": 0
+      },
+      "blockers": [
+        "Stara bryła zasłania model w dziewięciu z dziesięciu kadrów."
+      ]
+    },
+    {
+      "ids": [
+        "E7C8"
+      ],
+      "action": "change",
+      "note": "Usunięcie 20 trójkątów dawnej bryły i odwzorowanie cegieł wokół kolumn.",
+      "author": "A",
+      "revision": "W660C110.2"
+    },
+    {
+      "ids": [
+        "E7C8"
+      ],
+      "action": "finding",
+      "note": "Zbyt mały podest, brak stopni i ujęcia połaci.",
+      "revision": "W660C110.2",
+      "decision": "FAIL",
+      "reviewer": "B",
+      "evidence": "historic_review.md, seria second110",
+      "scores": {
+        "shape": 17,
+        "facade": 13,
+        "openings": 12,
+        "roof": 5,
+        "ground": 4,
+        "materials": 6,
+        "details": 3,
+        "surroundings": 1,
+        "technical": 3
+      },
+      "blockers": [
+        "Zbyt mały podest, brak stopni i ujęcia połaci."
+      ]
+    },
+    {
+      "ids": [
+        "E7C8"
+      ],
+      "action": "change",
+      "note": "Poszerzenie placu, kamienne płyty, ceglane obrzeże, stopnie, profilowanie arkad i podłoża.",
+      "author": "A",
+      "revision": "W660C110.3"
+    },
+    {
+      "ids": [
+        "E7C8"
+      ],
+      "action": "finding",
+      "note": "Słabo widoczne rąbki dachu i gładkie powierzchnie sklepienia.",
+      "revision": "W660C110.3",
+      "decision": "FAIL",
+      "reviewer": "B",
+      "evidence": "historic_review.md, seria third110",
+      "scores": {
+        "shape": 18,
+        "facade": 15,
+        "openings": 13,
+        "roof": 8,
+        "ground": 8,
+        "materials": 7,
+        "details": 3,
+        "surroundings": 2,
+        "technical": 3
+      },
+      "blockers": [
+        "Słabo widoczne rąbki dachu i gładkie powierzchnie sklepienia."
+      ]
+    },
+    {
+      "ids": [
+        "E7C8"
+      ],
+      "action": "change",
+      "note": "Wyraźniejsze rąbki blachy, poszerzone bazy, ceglane klińce i zróżnicowanie gzymsu.",
+      "author": "A",
+      "revision": "W660C110"
+    },
+    {
+      "ids": [
+        "D7D1"
+      ],
+      "action": "change",
+      "note": "Portal południowy. Relief Leliwy, dekoracja, okucia, pionowe deski i rozchylona latarnia.",
+      "author": "A",
+      "revision": "W660C110"
+    },
+    {
+      "ids": [
+        "D648",
+        "DBAB"
+      ],
+      "action": "change",
+      "note": "Trzy kondygnacje, indywidualne elewacje, powrót przy Rybnej, sklepy i detal narożnika.",
+      "author": "C",
+      "revision": "W660C110"
+    },
+    {
+      "ids": [
+        "E424",
+        "E3B3",
+        "E3B4",
+        "E2B5"
+      ],
+      "action": "change",
+      "note": "Wspólna hala. Sprzedawcy i kupujący, gesty, kompozycje warzyw, kwiatów i koszy.",
+      "author": "D",
+      "revision": "W660C110"
+    },
+    {
+      "ids": [
+        "E7C8",
+        "D7D1",
+        "D648",
+        "DBAB",
+        "E424",
+        "E3B3",
+        "E3B4",
+        "E2B5"
+      ],
+      "action": "test",
+      "note": "Paczka Windows po rozpakowaniu. Obwód Bimy, wejścia Wałowej, ruch i kolory postaci na Burku.",
+      "revision": "W660C110",
+      "evidence": "historic_metrics.json",
+      "ok": true
+    },
+    {
+      "ids": [
+        "E7C8",
+        "D7D1",
+        "D648",
+        "DBAB",
+        "E424",
+        "E3B3",
+        "E3B4",
+        "E2B5"
+      ],
+      "action": "render",
+      "note": "Zgodne kamery i światło w obu seriach. Dodatkowo widok kontrolny.",
+      "revision": "W660C110",
+      "evidence": "Atlas W660C110, views/<ID>-*.jpg",
+      "views": [
+        "detail",
+        "front",
+        "left",
+        "pedestrian",
+        "right",
+        "street"
+      ],
+      "matched": true
+    },
+    {
+      "ids": [
+        "E7C8"
+      ],
+      "action": "review",
+      "note": "Brak niskiego muru, zieleni i szerszej posadzki. Potrzebne ubytki, zdobienia głowic i warstwy tynku na łukach.",
+      "revision": "W660C110",
+      "reviewer": "B",
+      "decision": "FAIL",
+      "blockers": [
+        "Brak niskiego muru, zieleni i szerszej posadzki. Potrzebne ubytki, zdobienia głowic i warstwy tynku na łukach."
+      ],
+      "scores": {
+        "shape": 18,
+        "facade": 16,
+        "openings": 14,
+        "roof": 9,
+        "ground": 9,
+        "materials": 8,
+        "details": 3,
+        "surroundings": 2,
+        "technical": 3
+      },
+      "evidence": "historic_review.md, W660C110 / after"
+    },
+    {
+      "ids": [
+        "D7D1"
+      ],
+      "action": "review",
+      "note": "Przesunięte blendy i okulusy wschodnie, urwany cokół. Sprawdzić maszkaron i ganek.",
+      "revision": "W660C110",
+      "reviewer": "B",
+      "decision": "FAIL",
+      "blockers": [
+        "Przesunięte blendy i okulusy wschodnie, urwany cokół. Sprawdzić maszkaron i ganek."
+      ],
+      "scores": {
+        "shape": 17,
+        "facade": 15,
+        "openings": 12,
+        "roof": 7,
+        "ground": 9,
+        "materials": 7,
+        "details": 4,
+        "surroundings": 3,
+        "technical": 2
+      },
+      "evidence": "historic_review.md, W660C110 / after"
+    },
+    {
+      "ids": [
+        "DBAB"
+      ],
+      "action": "review",
+      "note": "Markiza przesłania lewe ujęcie. Witryny są powtarzalne, kartusz i postać uproszczone.",
+      "revision": "W660C110",
+      "reviewer": "B",
+      "decision": "FAIL",
+      "blockers": [
+        "Markiza przesłania lewe ujęcie. Witryny są powtarzalne, kartusz i postać uproszczone."
+      ],
+      "scores": {
+        "shape": 18,
+        "facade": 16,
+        "openings": 12,
+        "roof": 6,
+        "ground": 7,
+        "materials": 7,
+        "details": 3,
+        "surroundings": 4,
+        "technical": 3
+      },
+      "evidence": "historic_review.md, W660C110 / after"
+    },
+    {
+      "ids": [
+        "D648"
+      ],
+      "action": "finding",
+      "note": "Brakuje pełnego zdjęcia pierzei od Wałowej. Sprawdzić cokół.",
+      "revision": "W660C110",
+      "reviewer": "B",
+      "decision": "PENDING_REFERENCE",
+      "blockers": [
+        "Brakuje pełnego zdjęcia pierzei od Wałowej. Sprawdzić cokół."
+      ],
+      "evidence": "historic_review.md, W660C110 / after"
+    },
+    {
+      "ids": [
+        "E424",
+        "E3B3",
+        "E3B4",
+        "E2B5"
+      ],
+      "action": "finding",
+      "note": "Ocena wnętrza hali 75/100. Brak indywidualnych zdjęć pawilonów. Potrzebne przekroje dojść i widok od Bema.",
+      "revision": "W660C110",
+      "reviewer": "B",
+      "decision": "PENDING_REFERENCE",
+      "blockers": [
+        "Ocena wnętrza hali 75/100. Brak indywidualnych zdjęć pawilonów. Potrzebne przekroje dojść i widok od Bema."
+      ],
+      "evidence": "historic_review.md, W660C110 / after"
+    },
+    {
+      "action": "finding",
+      "ids": [
+        "D719"
+      ],
+      "decision": "FAIL",
+      "reviewer": "B",
+      "revision": "W660C110",
+      "evidence": "historic_review.md, D719-left, D719-control",
+      "note": "FAIL dla południowej elewacji. Pięć ujęć w tej serii pokazuje kościół głównie z jednej strony. W D719-left i control okna dolnej nawy są za szerokie i nadmiernie zdobione w stosunku do [zdjęcia od południa](https://upload.wikimedia.org/wikipedia/commons/5/5e/Tarn%C3%B3w_-_Bazylika_katedralna_01.jpg). Brakuje schodkowego szczytu na końcu dolnej nawy i mocnych przypór przy apsydzie. D719-detail pokazuje przeszklony ostrołuk i płycinowe drzwi. [Kadr kruchty](https://images.polskaniezwykla.pl/user/item/280908.jpg), [drugi widok](https://visittarnow.com/images/zdjecia/Katedra2.jpg) oraz [zdjęcie drzwi](https://s.inyourpocket.com/gallery/tarnow/2020/08/Drzwi-od-strony-po%C5%82udniowej-ze-scenami-z-%C5%BCycia-Maryi.jpg) pokazują półkolisty ceglany portal, brązowe płaskorzeźby oraz wejście wzdłuż nawy. Najpierw ustalić orientację ścian kruchty, potem poprawić sam portal. Do pełnej oceny potrzebne zdjęcia pozostałych stron.",
+      "blockers": [
+        "Elewacja południowa"
+      ]
     }
   ]
 }

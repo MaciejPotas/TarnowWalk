@@ -1,0 +1,674 @@
+{
+  "notes": [
+    "Paczka Windows x64, W660C110. 116 par zrzutów 1920 × 1080 z 14 lokalizacji i ich otoczenia. Wszystkie pary mają zgodne kamery, światło i ustawienia renderera. Wersja porównawcza zachowuje geometrię sprzed C110 i korzysta z tych samych kamer testowych.",
+    "W pierwszym uruchomieniu po rozpakowaniu menu było gotowe po 70,0 s. Najdłuższa przerwa w przygotowaniu pierwszego widoku wyniosła 19,8 s. W dwóch kolejnych próbach wynik wyniósł 41,1 s i 37,5 s. Zmienność wymaga dalszego badania.",
+    "W trzeciej próbie pierwszy obraz pojawił się po 2,08 s. Menu pokazało ruch 13 pieszych i 2 pojazdów. Testy startu objęły 24 miejsca w 3 trybach bez renderowania oraz 3 próby na GPU. Zaliczone 23 warianty diagnostyczne C105. Te wyniki nie wykluczają migotania tekstur.",
+    "Wnętrze hali na Burku uzyskało ocenę zbiorczą 75/100. Oceny indywidualne pawilonów pozostają otwarte. Pełny odbiór obejmuje także ciągłość pierzei i spacer."
+  ],
+  "runs_ms": {
+    "first": {
+      "first_draw": 4965,
+      "ready": 69999,
+      "max_gap": 19832,
+      "focus_samples": 2597,
+      "focused": false
+    },
+    "drive": {
+      "first_draw": 3015,
+      "ready": 41105,
+      "max_gap": 963,
+      "focus_samples": 4888,
+      "focused": false
+    },
+    "menu": {
+      "first_draw": 2082,
+      "ready": 37508,
+      "max_gap": 745,
+      "focus_samples": 1409,
+      "focused": false
+    }
+  },
+  "headless": {
+    "cars_moved": 2,
+    "errors": [],
+    "pedestrians_moved": 11,
+    "renderer": "headless",
+    "starts": [
+      {
+        "distance": 0.0,
+        "index": 0,
+        "mode": 0,
+        "ms": 28,
+        "name": "Plac Jana III Sobieskiego",
+        "ok": true
+      },
+      {
+        "distance": 0.0,
+        "index": 1,
+        "mode": 0,
+        "ms": 130,
+        "name": "Kościół Misjonarzy",
+        "ok": true
+      },
+      {
+        "distance": 0.0,
+        "index": 2,
+        "mode": 0,
+        "ms": 177,
+        "name": "Tramwaj",
+        "ok": true
+      },
+      {
+        "distance": 0.0,
+        "index": 3,
+        "mode": 0,
+        "ms": 34,
+        "name": "Krakowska",
+        "ok": true
+      },
+      {
+        "distance": 0.0,
+        "index": 4,
+        "mode": 0,
+        "ms": 34,
+        "name": "Rynek",
+        "ok": true
+      },
+      {
+        "distance": 0.0,
+        "index": 5,
+        "mode": 0,
+        "ms": 43,
+        "name": "Ratusz",
+        "ok": true
+      },
+      {
+        "distance": 0.0,
+        "index": 6,
+        "mode": 0,
+        "ms": 41,
+        "name": "Bazylika Katedralna",
+        "ok": true
+      },
+      {
+        "distance": 0.0,
+        "index": 7,
+        "mode": 0,
+        "ms": 85,
+        "name": "Dom Handlowy Świt",
+        "ok": true
+      },
+      {
+        "distance": 0.0,
+        "index": 8,
+        "mode": 0,
+        "ms": 105,
+        "name": "Targowisko Burek",
+        "ok": true
+      },
+      {
+        "distance": 0.0,
+        "index": 9,
+        "mode": 0,
+        "ms": 39,
+        "name": "Plac Katedralny",
+        "ok": true
+      },
+      {
+        "distance": 0.0,
+        "index": 10,
+        "mode": 0,
+        "ms": 44,
+        "name": "Targowa",
+        "ok": true
+      },
+      {
+        "distance": 0.0,
+        "index": 11,
+        "mode": 0,
+        "ms": 36,
+        "name": "Żydowska",
+        "ok": true
+      },
+      {
+        "distance": 0.0,
+        "index": 12,
+        "mode": 0,
+        "ms": 48,
+        "name": "Bernardyńska",
+        "ok": true
+      },
+      {
+        "distance": 0.0,
+        "index": 13,
+        "mode": 0,
+        "ms": 52,
+        "name": "Basteja - Wałowa 25",
+        "ok": true
+      },
+      {
+        "distance": 0.0,
+        "index": 14,
+        "mode": 0,
+        "ms": 30,
+        "name": "Wałowa - za zakrętem",
+        "ok": true
+      },
+      {
+        "distance": 0.0,
+        "index": 15,
+        "mode": 0,
+        "ms": 32,
+        "name": "Wałowa - zakręt",
+        "ok": true
+      },
+      {
+        "distance": 0.0,
+        "index": 16,
+        "mode": 0,
+        "ms": 36,
+        "name": "Wałowa",
+        "ok": true
+      },
+      {
+        "distance": 0.0,
+        "index": 17,
+        "mode": 0,
+        "ms": 40,
+        "name": "Wałowa - dalsza część",
+        "ok": true
+      },
+      {
+        "distance": 0.0,
+        "index": 18,
+        "mode": 0,
+        "ms": 60,
+        "name": "Wielkie Schody",
+        "ok": true
+      },
+      {
+        "distance": 0.0,
+        "index": 19,
+        "mode": 0,
+        "ms": 47,
+        "name": "Bima Starej Synagogi",
+        "ok": true
+      },
+      {
+        "distance": 0.0,
+        "index": 20,
+        "mode": 0,
+        "ms": 38,
+        "name": "Wekslarska",
+        "ok": true
+      },
+      {
+        "distance": 0.0,
+        "index": 21,
+        "mode": 0,
+        "ms": 30,
+        "name": "Zakątna",
+        "ok": true
+      },
+      {
+        "distance": 0.0,
+        "index": 22,
+        "mode": 0,
+        "ms": 29,
+        "name": "Rybna",
+        "ok": true
+      },
+      {
+        "distance": 0.0,
+        "index": 23,
+        "mode": 0,
+        "ms": 31,
+        "name": "Kręta",
+        "ok": true
+      },
+      {
+        "distance": 0.0,
+        "index": 0,
+        "mode": 2,
+        "ms": 31,
+        "name": "Plac Jana III Sobieskiego",
+        "ok": true
+      },
+      {
+        "distance": 0.0,
+        "index": 1,
+        "mode": 2,
+        "ms": 117,
+        "name": "Kościół Misjonarzy",
+        "ok": true
+      },
+      {
+        "distance": 0.0,
+        "index": 2,
+        "mode": 2,
+        "ms": 142,
+        "name": "Tramwaj",
+        "ok": true
+      },
+      {
+        "distance": 0.0,
+        "index": 3,
+        "mode": 2,
+        "ms": 39,
+        "name": "Krakowska",
+        "ok": true
+      },
+      {
+        "distance": 0.0,
+        "index": 4,
+        "mode": 2,
+        "ms": 30,
+        "name": "Rynek",
+        "ok": true
+      },
+      {
+        "distance": 0.0,
+        "index": 5,
+        "mode": 2,
+        "ms": 28,
+        "name": "Ratusz",
+        "ok": true
+      },
+      {
+        "distance": 0.0,
+        "index": 6,
+        "mode": 2,
+        "ms": 29,
+        "name": "Bazylika Katedralna",
+        "ok": true
+      },
+      {
+        "distance": 0.0,
+        "index": 7,
+        "mode": 2,
+        "ms": 119,
+        "name": "Dom Handlowy Świt",
+        "ok": true
+      },
+      {
+        "distance": 0.0,
+        "index": 8,
+        "mode": 2,
+        "ms": 91,
+        "name": "Targowisko Burek",
+        "ok": true
+      },
+      {
+        "distance": 0.0,
+        "index": 9,
+        "mode": 2,
+        "ms": 34,
+        "name": "Plac Katedralny",
+        "ok": true
+      },
+      {
+        "distance": 0.0,
+        "index": 10,
+        "mode": 2,
+        "ms": 18,
+        "name": "Targowa",
+        "ok": true
+      },
+      {
+        "distance": 0.0,
+        "index": 11,
+        "mode": 2,
+        "ms": 41,
+        "name": "Żydowska",
+        "ok": true
+      },
+      {
+        "distance": 0.0,
+        "index": 12,
+        "mode": 2,
+        "ms": 29,
+        "name": "Bernardyńska",
+        "ok": true
+      },
+      {
+        "distance": 0.0,
+        "index": 13,
+        "mode": 2,
+        "ms": 45,
+        "name": "Basteja - Wałowa 25",
+        "ok": true
+      },
+      {
+        "distance": 0.0,
+        "index": 14,
+        "mode": 2,
+        "ms": 27,
+        "name": "Wałowa - za zakrętem",
+        "ok": true
+      },
+      {
+        "distance": 0.0,
+        "index": 15,
+        "mode": 2,
+        "ms": 22,
+        "name": "Wałowa - zakręt",
+        "ok": true
+      },
+      {
+        "distance": 0.0,
+        "index": 16,
+        "mode": 2,
+        "ms": 26,
+        "name": "Wałowa",
+        "ok": true
+      },
+      {
+        "distance": 0.0,
+        "index": 17,
+        "mode": 2,
+        "ms": 20,
+        "name": "Wałowa - dalsza część",
+        "ok": true
+      },
+      {
+        "distance": 0.0321944504976273,
+        "index": 18,
+        "mode": 2,
+        "ms": 52,
+        "name": "Wielkie Schody",
+        "ok": true
+      },
+      {
+        "distance": 0.00687026884406805,
+        "index": 19,
+        "mode": 2,
+        "ms": 47,
+        "name": "Bima Starej Synagogi",
+        "ok": true
+      },
+      {
+        "distance": 0.0,
+        "index": 20,
+        "mode": 2,
+        "ms": 22,
+        "name": "Wekslarska",
+        "ok": true
+      },
+      {
+        "distance": 0.0,
+        "index": 21,
+        "mode": 2,
+        "ms": 20,
+        "name": "Zakątna",
+        "ok": true
+      },
+      {
+        "distance": 0.0,
+        "index": 22,
+        "mode": 2,
+        "ms": 22,
+        "name": "Rybna",
+        "ok": true
+      },
+      {
+        "distance": 0.0,
+        "index": 23,
+        "mode": 2,
+        "ms": 25,
+        "name": "Kręta",
+        "ok": true
+      },
+      {
+        "distance": 76.8783721923828,
+        "index": 0,
+        "mode": 1,
+        "ms": 28,
+        "name": "Plac Jana III Sobieskiego",
+        "ok": true
+      },
+      {
+        "distance": 64.0736999511719,
+        "index": 1,
+        "mode": 1,
+        "ms": 122,
+        "name": "Kościół Misjonarzy",
+        "ok": true
+      },
+      {
+        "distance": 63.470157623291,
+        "index": 2,
+        "mode": 1,
+        "ms": 128,
+        "name": "Tramwaj",
+        "ok": true
+      },
+      {
+        "distance": 44.8744430541992,
+        "index": 3,
+        "mode": 1,
+        "ms": 14,
+        "name": "Krakowska",
+        "ok": true
+      },
+      {
+        "distance": 136.808303833008,
+        "index": 4,
+        "mode": 1,
+        "ms": 38,
+        "name": "Rynek",
+        "ok": true
+      },
+      {
+        "distance": 105.425422668457,
+        "index": 5,
+        "mode": 1,
+        "ms": 36,
+        "name": "Ratusz",
+        "ok": true
+      },
+      {
+        "distance": 159.700836181641,
+        "index": 6,
+        "mode": 1,
+        "ms": 34,
+        "name": "Bazylika Katedralna",
+        "ok": true
+      },
+      {
+        "distance": 10.9400386810303,
+        "index": 7,
+        "mode": 1,
+        "ms": 92,
+        "name": "Dom Handlowy Świt",
+        "ok": true
+      },
+      {
+        "distance": 83.0978622436523,
+        "index": 8,
+        "mode": 1,
+        "ms": 91,
+        "name": "Targowisko Burek",
+        "ok": true
+      },
+      {
+        "distance": 164.715744018555,
+        "index": 9,
+        "mode": 1,
+        "ms": 29,
+        "name": "Plac Katedralny",
+        "ok": true
+      },
+      {
+        "distance": 65.9009475708008,
+        "index": 10,
+        "mode": 1,
+        "ms": 24,
+        "name": "Targowa",
+        "ok": true
+      },
+      {
+        "distance": 155.028518676758,
+        "index": 11,
+        "mode": 1,
+        "ms": 30,
+        "name": "Żydowska",
+        "ok": true
+      },
+      {
+        "distance": 18.8071537017822,
+        "index": 12,
+        "mode": 1,
+        "ms": 28,
+        "name": "Bernardyńska",
+        "ok": true
+      },
+      {
+        "distance": 273.472930908203,
+        "index": 13,
+        "mode": 1,
+        "ms": 41,
+        "name": "Basteja - Wałowa 25",
+        "ok": true
+      },
+      {
+        "distance": 247.535552978516,
+        "index": 14,
+        "mode": 1,
+        "ms": 28,
+        "name": "Wałowa - za zakrętem",
+        "ok": true
+      },
+      {
+        "distance": 270.637481689453,
+        "index": 15,
+        "mode": 1,
+        "ms": 25,
+        "name": "Wałowa - zakręt",
+        "ok": true
+      },
+      {
+        "distance": 280.510528564453,
+        "index": 16,
+        "mode": 1,
+        "ms": 29,
+        "name": "Wałowa",
+        "ok": true
+      },
+      {
+        "distance": 220.41633605957,
+        "index": 17,
+        "mode": 1,
+        "ms": 20,
+        "name": "Wałowa - dalsza część",
+        "ok": true
+      },
+      {
+        "distance": 70.6451187133789,
+        "index": 18,
+        "mode": 1,
+        "ms": 31,
+        "name": "Wielkie Schody",
+        "ok": true
+      },
+      {
+        "distance": 180.315826416016,
+        "index": 19,
+        "mode": 1,
+        "ms": 37,
+        "name": "Bima Starej Synagogi",
+        "ok": true
+      },
+      {
+        "distance": 98.2909927368164,
+        "index": 20,
+        "mode": 1,
+        "ms": 34,
+        "name": "Wekslarska",
+        "ok": true
+      },
+      {
+        "distance": 62.9799995422363,
+        "index": 21,
+        "mode": 1,
+        "ms": 33,
+        "name": "Zakątna",
+        "ok": true
+      },
+      {
+        "distance": 224.811645507813,
+        "index": 22,
+        "mode": 1,
+        "ms": 26,
+        "name": "Rybna",
+        "ok": true
+      },
+      {
+        "distance": 131.193908691406,
+        "index": 23,
+        "mode": 1,
+        "ms": 28,
+        "name": "Kręta",
+        "ok": true
+      }
+    ]
+  },
+  "gpu": {
+    "cars_moved": 2,
+    "errors": [],
+    "pedestrians_moved": 13,
+    "renderer": "Windows",
+    "starts": [
+      {
+        "distance": 0.0,
+        "index": 4,
+        "mode": 0,
+        "ms": 333,
+        "name": "Rynek",
+        "ok": true
+      },
+      {
+        "distance": 0.0,
+        "index": 8,
+        "mode": 2,
+        "ms": 286,
+        "name": "Targowisko Burek",
+        "ok": true
+      },
+      {
+        "distance": 44.8744430541992,
+        "index": 3,
+        "mode": 1,
+        "ms": 315,
+        "name": "Krakowska",
+        "ok": true
+      }
+    ]
+  },
+  "diagnostics": [
+    "00  ORIGINAL",
+    "01  ALL AA OFF",
+    "02  TAA",
+    "03  FXAA",
+    "04  MSAA 2x",
+    "05  MSAA 4x",
+    "06  MSAA 8x",
+    "07  MIPMAP +0.5",
+    "08  MIPMAP +1.0",
+    "09  MIPMAP +1.5",
+    "10  ANISOTROPIC",
+    "11  DEPTH PRECISION",
+    "12  SHADOWS OFF",
+    "13  STABLE SHADOWS",
+    "14  SPECULAR OFF",
+    "15  NORMAL MAPS OFF",
+    "16  SNOW DETAIL OFF",
+    "17  SCREEN SPACE OFF",
+    "18  NATIVE RESOLUTION",
+    "19  LOD DIAGNOSTICS",
+    "20  MAXIMUM STABILITY",
+    "21  QUALITY BALANCED",
+    "22  MAXIMUM QUALITY"
+  ],
+  "sha256": "b07ac82d7abf7a2de45ab7180c1d7f4e418a3e7035e916b78ce597fd49b00eca",
+  "archive": "cfab530fed09b389f3748ae2dd35803ca40cc0322a70772a92995b741684ec43"
+}

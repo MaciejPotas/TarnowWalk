@@ -29,7 +29,7 @@ def cameras(root):
 def media(before,after,registry):
     a,b = cameras(before),cameras(after)
     images,targets,hashes,checks = {},defaultdict(list),{},{}
-    for key in sorted(a.keys()|b.keys(),key=lambda k:(not k.endswith('-front'),k)):
+    for key in sorted(a.keys()|b.keys(),key=lambda k:(k!='historic-E7C8-roof',not k.endswith('-front'),k)):
         if key in a and key in b:
             checks[key] = [k for k,x,y in zip(CAMERA_FIELDS,a[key][1],b[key][1]) if x!=y or x is None]
             if a[key][0]==b[key][0]: checks[key].append('identical file')
@@ -43,6 +43,10 @@ def media(before,after,registry):
 
 def render(data,path,before=None,after=None):
     value = dict(data,media=media(before,after,data['registry']))
+    if after and (after/'Startup').is_dir():
+        value['startup']={p.stem:base64.b64encode(p.read_bytes()).decode('ascii') for p in (after/'Startup').glob('*.jpg')}
+    if after and (after/'summary.json').is_file():
+        value['run']=json.loads((after/'summary.json').read_bytes())
     js = json.dumps(value,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
     path.write_text(PAGE.replace('/*DATA*/',js),encoding='utf-8')
     print(path, len(value['media']['images']), 'camera positions')
@@ -78,7 +82,8 @@ small,.muted{color:#536e7c;font-size:13px}summary{cursor:pointer}details{margin-
 @media(max-width:900px){.grid{grid-template-columns:1fr}.panel{padding:10px}main{padding:12px}}
 </style>
 <header><div class="row wide"><div><small>TARNÓW WALK 3D &nbsp; / &nbsp; CENTRUM I BUREK</small><h1>Atlas rekonstrukcji</h1></div><div id="version"></div></div></header>
-<main><div id="stats"></div><div id="filters" class="row">
+<main><div id="stats"></div>
+<details id="launch" hidden class="panel" style="margin:14px 0"><summary style="cursor:pointer;font-weight:bold">Ładowanie, menu i wyniki testów</summary><div id="timing"></div><div id="launchButtons" class="row"></div><img id="launchFrame" style="display:block;width:100%;margin-top:12px" alt="Zrzut gry z testu uruchomienia"></details><div id="filters" class="row">
 <input id="search" placeholder="Ulica lub ID" aria-label="Ulica lub ID">
 <select id="sector" aria-label="Sektor"><option value="">Wszystkie sektory</option></select>
 <select id="status" aria-label="Status"><option value="">Wszystkie stany</option></select>
@@ -111,7 +116,20 @@ $('stats').innerHTML=[[active.length,'Modele w zakresie'],[passed.length+' • '
 for(const [id,options] of [['sector',M.areas],['status',codes]]) for(const [k,v] of Object.entries(options)) $(id).add(new Option((id==='sector'?k+' · ':'')+v,k))
 $('legend').innerHTML=['Odebrano','Poprawki','Brak lub błąd','W toku','Do sprawdzenia'].map((v,i)=>'<small><i class="dot" style="background:'+palette[i]+'"></i>'+v+'</small>').join('')
 const order=[...data.queue,...all.filter(x=>!data.queue.includes(x.id)).map(x=>x.id)]
-let selected=data.next||order[0],mode='all',shown=[],view=[-45,-308,545,532]
+if(data.startup){
+ const names={'loading':'Ładowanie','menu-before':'Menu','menu-after':'Menu po chwili','mode-0':'Spacer','mode-1':'Samochód','mode-2':'Deskorolka','preview-04':'Rynek','preview-08':'Burek','preview-19':'Bima'}
+ $('launch').hidden=false
+ for(const [k,v] of Object.entries(names)){
+   if(!data.startup[k])continue
+   const b=document.createElement('button')
+   b.textContent=v
+   b.onclick=()=>{$('launchFrame').src='data:image/jpeg;base64,'+data.startup[k];$('launchFrame').alt=v}
+   $('launchButtons').append(b)
+ }
+ $('launchButtons').firstElementChild?.click()
+ if(data.run)for(const text of data.run.notes){const p=document.createElement('p');p.textContent=text;$('timing').append(p)}
+}
+let selected=(V.targets['E7C8']?'E7C8':data.next)||order[0],mode='all',shown=[],view=[-45,-308,545,532]
 const points=p=>p.map(a=>a.join(',')).join(' ')
 function zoomBox(v){view=v;$('map').setAttribute('viewBox',view.join(' '))}
 function zoom(r,f=.5,g=.5){if(view[2]*r<20||view[2]*r>950)return;zoomBox([view[0]+view[2]*(1-r)*f,view[1]+view[3]*(1-r)*g,view[2]*r,view[3]*r])}
@@ -137,7 +155,7 @@ function details(){
  (frames.length?'<div class="row"><select id="frame" aria-label="Kadr"></select><button id="full">Powiększ</button></div><div id="pair"></div><div id="slide"></div><small id="hint"></small>':'<p class="muted">Brak kadrów w tym zestawie.</p>')+
  '<p>'+esc(x.details)+'</p>'+
  (x.route?'<p class="tag">Wałowa • '+x.route[0]+' m • '+(x.route[1]==='L'?'lewa':'prawa')+' strona</p>':'')+
- '<h3>Odbiór niezależny</h3>'+(history.length?history.map(h=>'<p><b>'+esc(h.revision)+' · '+esc(h.decision)+' · '+(h.score??'brak oceny')+'</b><br>'+esc(h.note)+'</p>').join(''):'Brak oceny.')+
+ '<h3>Odbiór niezależny</h3>'+(history.length?[...history].reverse().map(h=>'<p><b>'+esc(h.revision)+' · '+esc(h.decision)+' · '+(h.score??'brak oceny')+'</b><br>'+esc(h.note)+'</p>').join(''):'Brak oceny.')+
  '<h3>Wykonane poprawki</h3>'+(x.fixes.map(f=>'<p>'+esc(f)+'</p>').join('')||'Brak odnotowanych iteracji.')+
  (x.strategy?'<p>Zmień metodę rekonstrukcji.</p>':'')+
  (x.warnings.length?'<h3>Do sprawdzenia</h3>'+x.warnings.map(w=>'<p>'+esc(w)+'</p>').join(''):'')+
@@ -154,7 +172,7 @@ function details(){
    $('slider').oninput=()=>$('after').style.clipPath='inset(0 0 0 '+$('slider').value+'%)'
    $('slider').oninput()
   }
-  $('hint').textContent=a&&b?(V.checks[k].length?'Kadry poglądowe. Sprawdź dane: '+V.checks[k].join(', '):'Ta sama kamera. Przesuń suwak, aby porównać ujęcia.'):a?'Tylko ujęcie bazowe.':'Brak kadru bazowego.'
+  $('hint').textContent=a&&b?(V.checks[k].length?'Kadry poglądowe. Różne parametry - '+V.checks[k].join(', '):'Ta sama kamera. Przesuń suwak, aby porównać ujęcia.'):a?'Tylko ujęcie bazowe.':'Brak kadru bazowego.'
  }
  $('frame').onchange=frame
  $('full').onclick=()=>$('pair').requestFullscreen()
