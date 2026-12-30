@@ -89,8 +89,14 @@ def entries():
         rows.append(dict(id=key,address=name,sector=sector,type=kind,kind='ulica',reference='ulica.md',
                     confidence='OSM / ortofoto',status='RESEARCH',issues='Wymagana kontrola lokalna',
                     next='Zestawić położenie z ujęciem i sprawdzić kolizje',link=link))
+    supplements=(DOC/'references/uzupelnienia.md').read_text('utf-8-sig').split('\n### ')[1:]
     for r in rows:
         key=r['id']
+        sections={'osm-221183006':'112_BUD','N4958532749':'przystanek 02','T44':'przystanek 03',
+                  'N9249063048':'Pułaskiego','D7F4':'112_BUD'}
+        for part in supplements:
+            if sections.get(key,key) in part.split('\n')[0]:
+                r['notes']=r.get('notes','')+'\n\n'+part.strip()
         r.setdefault('minimum',80)
         trials=[]
         if key in reviews:
@@ -121,6 +127,9 @@ def entries():
             r['renders']+=' mos-group2 mos-group4 mos-group5'
         if key=='N9249063048' and 'mos-cross3' in r['renders']:r['renders']+=' mos-back1'
         if key=='E0CF' and 'mos-12d' not in r['renders']:r['renders']+=' mos-12d'
+        if key=='DB29':r['renders']=r['renders'].replace('mos-15c','mos-15b mos-15c')
+        if key in ('DB29','E012','E00F'):
+            r['renders']=(r['renders']+' mos-row3 mos-row4 mos-row5').strip()
         if key=='D7F4':r['renders']=r['renders'].replace('mos-14f','mos-14e mos-14f')
         if key=='E012':r['renders']=r['renders'].replace('mos-13e','mos-13d mos-13e')
         if key in ('E012','D7F4','E013','DB29','DF80'):
@@ -168,7 +177,8 @@ def export(rows,dest):
              'Lokalnie':stats['LOCAL_ACCEPTED'],'PASS':stats['PASS'],'Odrzucone':stats['REJECTED'],
              'Blokady':stats['BLOCKED'],'Średnia ocenionych':round(mean(scores),1) if scores else '—',
              'Minimum':min(scores,default='—'),'Oceny budynków':sum(r['iterations'] for r in buildings)}
-    payload=json.dumps(dict(rows=rows,frames=frames,stats=summary),ensure_ascii=False).replace('<',r'\u003c')
+    axis=json.loads((DATA/'roads.json').read_bytes())['axis']
+    payload=json.dumps(dict(rows=rows,frames=frames,stats=summary,axis=axis),ensure_ascii=False).replace('<',r'\u003c')
     template=Path(__file__).with_name('atlas.html.in').read_text('utf8')
     dest.write_text(template.replace('/*DATA*/',payload),'utf8')
     print(summary,'tracked',len(rows),'frames',sum(map(len,frames.values())))

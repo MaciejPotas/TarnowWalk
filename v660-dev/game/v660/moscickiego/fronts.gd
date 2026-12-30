@@ -40,6 +40,14 @@ func box(x,y,z,w,h,depth,tone,tilt=0.):
 func tube(a,b,r,c,kind=1):
  m.tube(pt(a.x,a.y,a.z),pt(b.x,b.y,b.z),r,c,kind,12)
 
+func ribbed(center,size,tone,rows,metal):
+ var mat=ShaderMaterial.new()
+ mat.shader=preload("res://v660/moscickiego/ribs.gdshader")
+ mat.set_shader_parameter("surface_color",tone)
+ mat.set_shader_parameter("rows",rows)
+ mat.set_shader_parameter("metal",metal)
+ d.box(center,size,mat,yaw)
+
 func glazing(x,y,z,w,h,warm=false):
  d.box(pt(x,y,z),Vector3(w,h,.048),d.panes[int(warm)],yaw)
 

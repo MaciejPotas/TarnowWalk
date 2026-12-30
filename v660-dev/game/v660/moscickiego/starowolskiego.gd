@@ -206,10 +206,7 @@ func tower(front):
 
 func attic(front):
  var c=span*.5
- box(c,y0+25.066,.098,span,3.519,.171,CLADDING)
- var ribs=roundi(span/.103)
- for i in ribs:
-  box((i+.5)*span/ribs,y0+25.05,.193,.026,3.614,.04,Color("989ea5"))
+ ribbed(pt(c,y0+25.066,.098),Vector3(span,3.593,.171),CLADDING,Vector2(roundf(span/.103),0.),.18)
  box(c,y0+26.946,.072,span+.066,.208,.337,ZINC)
  for i in 22:box(i*span/21.,y0+27.165,.077,.022,.251,.023,METAL)
  box(c,y0+27.194,.077,span,.021,.022,METAL)

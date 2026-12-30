@@ -15,6 +15,10 @@ article>section,details{padding:16px;background:white;border-radius:8px;margin-b
 #compare{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(345px,100%),1fr))}
 img{width:100%;display:block;border-radius:5px}figure{margin:0}figcaption{padding:7px 0}
 pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}nav{gap:7px;margin:12px 0}article p{max-width:90ch}
+#plan{display:block;width:100%;max-height:300px;background:#f3f5f4}
+#plan polygon{fill:#b5c5c6;stroke:white;stroke-width:.4;cursor:pointer}
+#plan .LOCAL_ACCEPTED{fill:#218573}#plan .REJECTED{fill:#bf6651}#plan .REWORK{fill:#c88c28}
+#plan polygon:hover,#plan polygon:focus,#plan polygon.active{fill:#f4c078;stroke:#122e36;stroke-width:1}
 @media(max-width:720px){main{display:block}aside{max-height:160px;margin-bottom:14px}}
 </style>
 <header><small>TARNÓW WALK 3D　/　6.6.0　/　ATLAS ROBOCZY</small>
@@ -26,6 +30,8 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}nav{gap:7px;margin:
 <select id="grade" aria-label="Ocena"><option value="">Wszystkie oceny</option><option value="yes">Ocenione</option>
 <option value="low">Poniżej progu</option><option value="ok">Próg osiągnięty</option><option value="none">Bez oceny</option></select>
 <select id="kind" aria-label="Rodzaj"><option value="">Wszystkie obiekty</option><option>budynek</option><option>ulica</option></select>
+<select id="sector" aria-label="Sektor"><option value="">Wszystkie sektory</option></select>
+<select id="side" aria-label="Strona ulicy"><option value="">Obie strony</option><option value="N">Północna</option><option value="S">Południowa</option></select>
 <span id="count"></span></form>
 <main><aside id="list"></aside><article id="details"></article></main>
 <script>
@@ -35,7 +41,22 @@ const fold=s=>s.toLowerCase().replace(/ł/g,'l').normalize('NFD').replace(/[\u03
 const link=(url,title)=>'<a target="_blank" rel="noopener" href="'+escapeText(url)+'">'+escapeText(title)+'</a>';
 $('stats').innerHTML=Object.entries(data.stats).map(([k,v])=>'<span><b>'+escapeText(v)+'</b>'+escapeText(k)+'</span>').join('');
 for(const state of new Set(data.rows.map(r=>r.status)))$('status').add(new Option(state,state));
-let current='E0D3';
+for(let i=1;i<=7;i++)$('sector').add(new Option('Sektor '+i,i));
+let current='DB29';
+function plan(r){
+ const lots=data.rows.filter(v=>v.outline&&+v.sector===+r.sector);
+ const shapes=lots.map(v=>JSON.parse(v.outline));
+ const xy=shapes.flat(),xs=xy.map(v=>v[0]),zs=xy.map(v=>v[1]);
+ const x=Math.min(...xs)-6,z=Math.min(...zs)-6,w=Math.max(...xs)+6-x,h=Math.max(...zs)+6-z;
+ const route=data.axis.map(p=>p.join(',')).join(' ');
+ let svg='<svg id="plan" viewBox="'+[x,z,w,h].join(' ')+'" aria-label="Plan sektora"><polyline fill="none" stroke="#71878c" stroke-width="2" points="'+route+'"/>';
+ lots.forEach((v,i)=>{
+  const title=escapeText((v.address||v.id)+' · '+v.status);
+  svg+='<polygon role="button" aria-label="'+title+'" tabindex="0" data-lot="'+escapeText(v.id)+'" class="'+v.status+(v.id===r.id?' active':'')+'" points="'+shapes[i].map(p=>p.join(',')).join(' ')+'"><title>'+title+'</title></polygon>';
+ });
+ const n=lots.filter(v=>v.status==='LOCAL_ACCEPTED').length;
+ return '<details open><summary>Sektor '+r.sector+' · '+n+' z '+lots.length+' obrysów z odbiorem lokalnym</summary>'+svg+'</svg><small>Północ u góry. Zieleń oznacza odbiór lokalny, czerwień odrzucenie, szarość brak odbioru. Wybór obrysu otwiera kartę i zeruje filtry poza sektorem.</small></details>';
+}
 function show(r){
  current=r.id;
  for(const b of $('list').children)b.setAttribute('aria-pressed',String(b.value===current));
@@ -52,7 +73,17 @@ function show(r){
  if(r.renders)html+='<section><h3>Porównanie prób lokalnych</h3><nav id="tabs"></nav><div id="compare"></div></section>';
  if(r.notes)html+='<details><summary>Ustalenia i ograniczenia źródeł</summary><pre>'+fmt(r.notes)+'</pre></details>';
  if(r.outline)html+='<details><summary>Obrys w metrach · X i Z</summary><pre>'+fmt(r.outline)+'</pre></details>';
- $('details').innerHTML=html;
+ $('details').innerHTML=html+plan(r);
+ for(const poly of $('plan').querySelectorAll('polygon')){
+  poly.onclick=()=>{
+   for(const name of ['search','grade','kind','status','side'])$(name).value='';
+   $('sector').value=String(r.sector);
+   current=poly.dataset.lot;
+   filter();
+   $('list').querySelector('[aria-pressed=true]')?.scrollIntoView({block:'nearest'});
+  };
+  poly.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();poly.onclick();}};
+ }
  if(!r.renders)return;
  const trials=r.renders.split(' '),shots=[...new Set(trials.flatMap(t=>Object.keys(data.frames[t])))];
  function compare(shot){
@@ -65,12 +96,13 @@ function show(r){
  for(const shot of shots){
   const b=document.createElement('button');b.value=b.textContent=shot;b.onclick=()=>compare(shot);$('tabs').append(b);
  }
- if(shots.length)compare(shots.find(s=>s===r.id+'-front')||shots[0]);
+ if(shots.length)compare(shots.find(s=>s===r.id+'-front')||shots.find(s=>s.endsWith('-front'))||shots[0]);
  else $('compare').textContent='Brak lokalnych plików prób.';
 }
 function filter(){
  const q=fold($('search').value.trim()),g=$('grade').value;
  const rows=data.rows.filter(r=>fold(r.id+' '+r.address).includes(q)&&(!$('status').value||r.status===$('status').value)&&
+ (!$('sector').value||+r.sector===+$('sector').value)&&(!$('side').value||r.side===$('side').value)&&
  (!$('kind').value||r.kind===$('kind').value)&&(!g||(g==='yes'?r.score!=null:g==='none'?r.score==null:g==='ok'?r.score>=r.minimum:r.score!=null&&r.score<r.minimum)));
  $('count').textContent=rows.length+' / '+data.rows.length;
  $('list').replaceChildren();$('details').replaceChildren();
@@ -82,6 +114,6 @@ function filter(){
  if(rows.length)show(rows.find(r=>r.id===current)||rows[0]);
  else $('details').textContent='Brak obiektów dla wybranych filtrów.';
 }
-for(const id of ['search','status','grade','kind'])$(id).oninput=filter;
+for(const id of ['search','status','grade','kind','sector','side'])$(id).oninput=filter;
 filter();
 </script></html>

@@ -38,10 +38,13 @@ static func build_rows(d,rows,loader=null):
    datum=preload("res://v660/promenade.gd").floor_sample(d,Vector3(-343.635,0.,53.215))-.26
   if row[0]=="E012":
    datum=preload("res://v660/promenade.gd").floor_sample(d,Vector3(-361.02,0.,23.49))-.59
+  if row[0]=="DB29":
+   datum=preload("res://v660/promenade.gd").floor_sample(d,Vector3(-382.967,0.,32.086))-.40
   row[2]=datum
   if row[0]=="E012":preload("res://v660/moscickiego/starowolskiego.gd").new().build(d,row,polygons)
   d.block(row)
   if row[0] in ["D7D7","E0D3","E0CF"]:preload("res://v660/moscickiego/fronts.gd").new().install(d,row[0],datum)
+  if row[0]=="DB29":preload("res://v660/moscickiego/house15.gd").new().build(d,datum)
   if row[0]=="D7F4":preload("res://v660/moscickiego/mpl.gd").new().build(d,datum)
   if row[0]=="E86D":preload("res://v660/sikorskiego_return.gd").new().finish_return(d,row,polygons)
   if row[0]=="11AD":preload("res://v660/urszulanska.gd").new().renew(d,datum)
@@ -138,6 +141,7 @@ static func build_rows(d,rows,loader=null):
      if row[0]=="D706":finish=ochre
      if row[0] in ["D7D7","D7D6"]:finish=pitched[2]
      if row[0]=="E0D3":finish=pitched[0]
+     if row[0]=="DB29":finish=d.roof_material("a15a38")
      if row[0]=="E012":finish=d.roof_material("714037")
      if row[0]=="E0CF":finish=d.roof_material("494448")
      if row[0]=="D709":finish=red
