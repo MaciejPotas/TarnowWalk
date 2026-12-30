@@ -639,4 +639,3 @@ func island():
     var branch=end18.lerp(twig,leaves.randf_range(.0,.68))
     var tip=branch+v.rotated(Vector3.UP,a*2.399)*.917+Vector3.UP*leaves.randf_range(.483,1.071)
     m.tube(branch,tip,.012,WOOD,1,4)
-

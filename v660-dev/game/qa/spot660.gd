@@ -482,6 +482,10 @@ const SCOPES={
  "gable12":[["E08F"],[335,-158],["E08F-bima","E08F-stair","E08F-grille","E08F-north","E08F-roof","E08F-front","E08F-entry","E08F-lane","E08F-gallery","E08F-view","E08F-eaves","E08F-back"]],
  "lanepair":[["E08F","E090"],[349,-163],["E090-wing","E090-gable","E090-alley","E090-join","E090-path","E08F-side","E090-plaque","E090-west","E08F-gallery"]],
  "innroof":[["E090"],[353,-161],["E090-join","E090-gable","E090-wing"]],
+ "weks46":[["DCF4","DCF5"],[346,-98],["DCF5-party","DCF4-shutters","DCF4-front","DCF5-front","DCF4-lane","DCF4-loft","DCF5-tile","DCF4-cross"]],
+ "weks4":[["DCF5"],[337,-99],["DCF5-front","DCF5-west","DCF5-east","DCF5-arch","DCF5-door","DCF5-party","DCF5-upper","DCF5-tile","DCF5-westwall","DCF5-back"]],
+ "weks6":[["DCF4"],[355,-103],["DCF4-front","DCF4-pyza","DCF4-door","DCF4-shutters","DCF4-corner","DCF4-gable","DCF4-end","DCF4-lane","DCF4-loft","DCF4-tile","DCF4-yard","DCF4-steps","DCF4-numeral","DCF4-counter","DCF4-menu","DCF4-north","DCF4-roof","DCF4-cross"]],
+ "tickets":[["DC94"],[394,-108],["DC94-frontage","DC94-ticket","DC94-shade","DC94-entry","DC94-stairs","DC94-handrail","DC94-upper","DC94-east","DC94-west","DC94-back","DC94-attic","DC94-threshold","DC94-day","DC94-crest"]],
  "bp5":[["E094"],[405,-105],["E094-north","E094-shop","E094-angle","E094-szeroka","E094-cross","E094-gable","E094-passage","E094-rear","E094-top","E094-cornice","E094-west","E094-long","E094-door","E094-plate","E094-gate","E094-local","E094-relief","E094-dish","E094-yard","E094-return"]],
  "hotel":[["E6DF"],[391,-87],["E6DF-west","E6DF-entry","E6DF-south","E6DF-link","E6DF-planters","E6DF-lettering","E6DF-sign","E6DF-step","E6DF-shop","E6DF-dormer","E6DF-gable","E6DF-east","E6DF-roof","E6DF-full","E6DF-facade","E6DF-portal","E6DF-annex","E6DF-windows","E6DF-return","E6DF-upright"]],
  "gate17":[["DCF7"],[352,-135],["DCF7-east","DCF7-gate","DCF7-centre","DCF7-shop","DCF7-west","DCF7-north","DCF7-crest","DCF7-roof","DCF7-arch","DCF7-wing","DCF7-rear","DCF7-oblique","DCF7-yard","DCF7-yardroof"]],
@@ -601,7 +605,7 @@ func start():
  surface.add_child(scene)
  scene.set_process(false)
  terrain_and_finishes(scene)
- var measure_entries=group_name in ["bp5","hotel","gate17","heritage","gable12","inn","innroof","lanepair"] or "DD16" in targets or "DCF6" in targets or "DC35" in targets or "DC36" in targets
+ var measure_entries=group_name in ["weks46","weks4","weks6","tickets","bp5","hotel","gate17","heritage","gable12","inn","innroof","lanepair"] or "DD16" in targets or "DCF6" in targets or "DC35" in targets or "DC36" in targets
  if measure_entries:scene.measuring=true
  var built=[]
  if group_name in ["baytower","baylas","baysow","bay25","bay8","bay6","bay68","bay4","bay468"] and await bay_sources():
@@ -673,6 +677,23 @@ func start():
    initial_doors=scene.entrance_points.get("twL02",[]).size()
    built.append(row[0])
  await scene.finish_joinery()
+ if group_name=="weks4":
+  if not slopes(["DCF5"]):
+   push_error("No Wekslarska 4 roof")
+   get_tree().quit(2)
+   return
+ if group_name in ["weks6","weks46"]:
+  if not slopes(targets):
+   push_error("No Wekslarska 6 roof")
+   get_tree().quit(2)
+   return
+  preload("res://v660/wekslarska6.gd").new().install(scene)
+ if group_name=="tickets":
+  if not slopes(["DC94"]):
+   push_error("No Pilznenska 3 roof")
+   get_tree().quit(2)
+   return
+  preload("res://v660/pilznenska3.gd").new().install(scene)
  if group_name=="bp5":
   if not slopes(["E094"]):
    push_error("No Pilznenska 5 roof")
@@ -861,6 +882,16 @@ func start():
   await get_tree().physics_frame
   if not preload("res://v660/wekslarska19.gd").probes(scene.get_world_3d().direct_space_state):
    push_error("Wekslarska 19 pavement")
+   get_tree().quit(2)
+   return
+ if group_name in ["weks6","weks46"]:
+  if not preload("res://v660/wekslarska6.gd").probes(scene.get_world_3d().direct_space_state):
+   push_error("Wekslarska 6 pavement")
+   get_tree().quit(2)
+   return
+ if group_name=="tickets":
+  if not preload("res://v660/pilznenska3.gd").probes(scene.get_world_3d().direct_space_state):
+   push_error("Pilznenska 3 pavement")
    get_tree().quit(2)
    return
  if group_name=="bp5":
@@ -1795,10 +1826,14 @@ func slopes(targets):
  var poses={}
  var box=AABB(Vector3(309.,11.69,-225.),Vector3(61.,11.,36.))
  var weks="DC35" in targets
- var arch="E094" in targets or "E6DF" in targets or "DCF7" in targets or "E08D" in targets or "E08F" in targets or "DD16" in targets or "E090" in targets
+ var arch="DCF5" in targets or "DCF4" in targets or "DC94" in targets or "E094" in targets or "E6DF" in targets or "DCF7" in targets or "E08D" in targets or "E08F" in targets or "DD16" in targets or "E090" in targets
  if arch:box=AABB(Vector3(360.,7.14,-172.),Vector3(26.,10.,27.))
  if "E090" in targets:box=AABB(Vector3(351.,11.18,-186.),Vector3(14.,11.,37.))
  if "E08F" in targets:box=AABB(Vector3(332.,14.61,-172.),Vector3(16.,10.,25.))
+ if "DCF5" in targets:box=AABB(Vector3(324.,9.45,-117.),Vector3(26.,15.,35.))
+ if "DCF4" in targets:box=AABB(Vector3(339.,9.45,-118.),Vector3(32.,15.,32.))
+ if "DCF4" in targets and "DCF5" in targets:box=AABB(Vector3(324.,9.45,-118.),Vector3(47.,15.,36.))
+ if "DC94" in targets:box=AABB(Vector3(388.,10.15,-117.),Vector3(12.,14.,18.))
  if "E094" in targets:box=AABB(Vector3(392.,10.15,-120.),Vector3(25.,14.,34.))
  if "E6DF" in targets:box=AABB(Vector3(384.,9.11,-96.),Vector3(13.,12.,16.))
  if "DCF7" in targets:box=AABB(Vector3(341.,10.21,-147.),Vector3(23.,13.,25.))
@@ -1829,7 +1864,7 @@ func slopes(targets):
    var mid=Vector2(a.x+b.x+c.x,a.z+b.z+c.z)/3.
    for id in targets:
     if not Geometry2D.is_point_in_polygon(mid,ring[id]):continue
-    var floors={"DC35":12.44,"DC36":15.22,"E091":11.03,"DD16":7.21,"E090":11.59,"E08F":15.16,"E08D":10.63,"DCF7":10.47,"E6DF":9.21,"E094":11.44}
+    var floors={"DC35":12.44,"DC36":15.22,"E091":11.03,"DD16":7.21,"E090":11.59,"E08F":15.16,"E08D":10.63,"DCF7":10.47,"E6DF":9.21,"E094":11.44,"DC94":11.28,"DCF4":10.44,"DCF5":10.44}
     var eave=floors[id] if floors.has(id) else preload("res://v660/waska.gd").LOTS[id][4]
     if minf(a.y,minf(b.y,c.y))<eave-.061:continue
     for p in [a,b,c]:

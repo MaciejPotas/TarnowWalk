@@ -203,6 +203,75 @@ class SpotTest(unittest.TestCase):
                 start+='TW_19_APPROACH '+json.dumps([[x,.001,[3.54]*3] for x in side])+'\n'
                 for token in ('13.305','2.088','1.436','9.491','3.41','3.546','10.197','3.54','11.7729','TW_19_APPROACH'):
                     with self.assertRaises(ValueError):w.check(start[mark:].replace(token,'0',1))
+            if area in ('weks6','weks46'):
+                import wekslarska6 as w6
+                fixture='TW_ARCH_SLOPES {"DCF4":31}\n'
+                def add6(key,value):
+                    return key+' '+json.dumps(value)+'\n'
+                doors=[]
+                for (s,i),(x,b,y,h) in w6.DOORS.items():
+                    doors.append([s,i,x,b,y,h])
+                    paths=[]
+                    for j,delta in enumerate(w6.DROP[s,i]):
+                        node='town/W6Stairs'+str(s) if (s,i) in w6.STAIRS and (j==0 or s==5) else 'road'
+                        paths.append([y-h*.5-delta,node,0,'town/Lot_DCF4'])
+                    fixture+=add6('TW660 access path',['DCF4',x,b,y,h,0,1,paths])
+                    node='town/W6Landing'+str(s) if (s,i) in w6.STAIRS else 'road'
+                    fixture+=add6('TW660 door paving',['DCF4',s,i,[node],[[0,1,0,[]]]*5])
+                bays=[]
+                for s,row in w6.AXES.items():
+                    for i,x in enumerate(row):
+                        for k in range(2):
+                            if (s,k,i)==(5,1,0):continue
+                            door=k==0 and (s,i) in w6.DOORS
+                            y=w6.UPPER[s] if k else 6.93
+                            h=2.1
+                            if door:y,h=w6.DOORS[s,i][2:]
+                            bays.append([s,k,i,x,y,1.3,h,door])
+                fixture+=add6('TW_W6',[bays,doors,w6.TREADS])
+                tracks=[[a+(b-a)*j/(n-1) for j in range(n)] for n,(a,b) in zip(w6.COUNTS,w6.STOPS)]
+                fixture+=add6('TW_W6_FOOT',tracks)
+                for token in ('TW_W6_FOOT','11.169','4.79392','19.472','town/Lot_DCF4','5.5149',
+                              'W6Stairs5','W6Landing3','1.097','TW660 door paving','"DCF4":31','354.38025'):
+                    with self.assertRaises(ValueError,msg=token):w6.check(fixture.replace(token,'0',1),True)
+                if area=='weks46':
+                    fixture=fixture.replace('"DCF4":31','"DCF4":31,"DCF5":30')
+                    fixture+=add6('TW660 bay',['DCF4',3])+add6('TW660 bay',['DCF5',0])
+                    for old,new in (('"DCF5":30','"DCF5":29'),('"DCF5", 0','"DCF5", 1'),('"DCF4", 3','"DCF4", 2')):
+                        with self.assertRaises(ValueError):w6.joint(fixture.replace(old,new),True)
+                start+=fixture
+            if area=='tickets':
+                import pilznenska3 as bp3
+                fixture='TW_ARCH_SLOPES {"DC94":5}\n'
+                def add3(key,value):
+                    return key+' '+json.dumps(value)+'\n'
+                doors=[]
+                for (s,i),(x,b,y,h) in bp3.DOORS.items():
+                    doors.append([s,i,x,b,y,h])
+                    paths=[]
+                    for j,delta in enumerate(bp3.DROP[s,i]):
+                        node='town/BP3Stair'+str(i) if s==2 and (j==0 or i==0) else 'road'
+                        paths.append([y-h*.5-delta,node,0,'town/Lot_DC94'])
+                    fixture+=add3('TW660 access path',['DC94',x,b,y,h,0,1,paths])
+                    node='town/BP3Landing'+str(i) if s==2 else 'road'
+                    fixture+=add3('TW660 door paving',['DC94',s,i,[node],[[0,1,0,[]]]*5])
+                bays=[]
+                for s,row in bp3.AXES.items():
+                    for i,x in enumerate(row):
+                        for k in range(3):
+                            door=k==0 and (s,i) in bp3.DOORS
+                            y=[5.336,8.897,12.048][k] if s==2 else 4.582+3.702*k
+                            h=2.1
+                            if door:y,h=bp3.DOORS[s,i][2:]
+                            bays.append([s,k,i,x,y,1.3,h,door])
+                fixture+=add3('TW_BP3',[bays,doors,bp3.TREADS])
+                fixture+=add3('TW_BP3_RAIL',[.766,.766])
+                tracks=[[a+(b-a)*j/(n-1) for j in range(n)] for n,(a,b) in zip(bp3.COUNTS,bp3.STOPS)]
+                fixture+=add3('TW_BP3_FOOT',tracks)
+                for token in ('TW_BP3_FOOT','12.048','3.53956','5.386','town/Lot_DC94','3.2341',
+                              'BP3Stair0','BP3Landing2','0.766','TW660 door paving','"DC94":5','394.60156'):
+                    with self.assertRaises(ValueError,msg=token):bp3.check(fixture.replace(token,'0',1),True)
+                start+=fixture
             if area=='bp5':
                 import pilznenska5 as bp
                 fixture='TW_ARCH_SLOPES {"E094":41}\n'
