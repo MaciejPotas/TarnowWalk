@@ -33,6 +33,15 @@ for angle in ('west','roof','door','walk','lamps'):
 for angle in ('garden','leaf','bench','gate','gable','street'):
     EXTRA['historic-E092-'+angle]=['E092','BP4']
 
+for angle in ('sign','street','north','portal'):
+    EXTRA['historic-DD16-'+angle]=['DD16','E091']
+for angle in ('arch','return'):
+    EXTRA['historic-E091-'+angle]=['E091','DD16']
+EXTRA['historic-DD16-join']=['DD16','E092']
+EXTRA['historic-DD16-roof']=['DD16','E092']
+EXTRA['historic-DCF6-drain']=['DCF6','DCF3']
+EXTRA['historic-DCF6-walk']=['DCF6','DCF3','E091']
+
 def cameras(root):
     if not root: return {}
     index = {}

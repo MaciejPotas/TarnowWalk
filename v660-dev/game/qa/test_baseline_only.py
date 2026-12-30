@@ -69,6 +69,18 @@ class ExtraBaselines(unittest.TestCase):
         with self.assertRaises(ValueError):
             new_baselines(old,old|extra,ids[1:],[],returns=True,waska=True)
 
+    def test_passage_keeps_all_pairs(self):
+        from historic_check import C134_DETAILS as extra
+        ids=["E091","DD16","DCF6","DCF3","E092","DC35","DC36"]
+        old={'views/'+pid+'-'+v for pid in ids for v in VIEWS|{'control'}}
+        self.assertEqual(len(extra),18)
+        self.assertEqual(new_baselines(old,old|extra,ids,[],passage=True),sorted(extra))
+        for key in old|extra:
+            with self.assertRaises(ValueError):
+                new_baselines(old,(old|extra)-{key},ids,[],passage=True)
+        for opts in [dict(passage=True,court=True),{}]:
+            with self.assertRaises(ValueError):new_baselines(old,old|extra,ids,[],**opts)
+
     def test_court_keeps_old_angles(self):
         from historic_check import C131_DETAILS as extra
         ids=['DB73','E7C8','DC35','DC36']

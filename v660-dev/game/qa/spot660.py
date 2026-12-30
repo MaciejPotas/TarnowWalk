@@ -94,6 +94,12 @@ def check_log(log,area,preview):
         else:
             import wekslarska19
         wekslarska19.check(log)
+    if 'DD16' in lots:
+        if __package__:
+            from . import florence
+        else:
+            import florence
+        florence.check(log,area)
     if 'DCF6' in lots:
         if __package__:
             from . import zydowska19

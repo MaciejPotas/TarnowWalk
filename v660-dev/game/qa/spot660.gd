@@ -17,6 +17,9 @@ const SCOPES={
  "weksjoin":[["DC35","DC36"],[384,-102],["DC36-corner","DC36-side","DC36-awning","DC36-lamp","DC35-street","DC35-sign","DC35-roof","DC35-join"]],
  "weks19":[["DC36"],[385,-108],["DC36-corner","DC36-side","DC36-awning","DC36-lamp"]],
  "stylframe":[["DCF6"],[367,-138],["DCF6-street","DCF6-upper"]],
+ "florenceroof":[["DD16","E091","E092"],[369,-151],["DD16-street","DD16-roof","DD16-join","DD16-portal","DD16-sign"]],
+ "florencejoin":[["DD16","E091","E092"],[369,-151],["DD16-sign","DD16-portal","DD16-street","DD16-roof","DD16-north","E091-front","E091-grille","E091-arch","E091-return","E091-roof","DD16-join"]],
+ "florence":[["DD16","E091"],[369,-151],["DD16-sign","DD16-portal","DD16-street","DD16-roof","DD16-north","E091-front","E091-grille","E091-arch","E091-return","E091-roof"]],
  "styl":[["DCF6"],[367,-138],["DCF6-shop","DCF6-entry","DCF6-street","DCF6-upper","DCF6-north"]],
  "styljoin":[["DCF6","DCF3"],[367,-138],["DCF6-shop","DCF6-entry","DCF6-street","DCF6-upper","DCF6-north","DCF6-drain","DCF6-walk"]],
  "kreta10":[["DCF3"],[365,-120],["DCF3-east","DCF3-door","DCF3-corner","DCF3-red","DCF3-south","DCF3-upper","DCF3-steps"]],
@@ -125,7 +128,7 @@ func start():
  surface.add_child(scene)
  scene.set_process(false)
  terrain_and_finishes(scene)
- var measure_entries="DCF6" in targets or "DC35" in targets or "DC36" in targets
+ var measure_entries="DD16" in targets or "DCF6" in targets or "DC35" in targets or "DC36" in targets
  if measure_entries:scene.measuring=true
  var built=[]
  for row in JSON.parse_string(FileAccess.get_file_as_string("res://v660/blocks.json")):
@@ -178,6 +181,12 @@ func start():
    initial_doors=scene.entrance_points.get("twL02",[]).size()
    built.append(row[0])
  await scene.finish_joinery()
+ if "DD16" in targets:
+  if not slopes(["DD16","E091"]):
+   push_error("Missing roof at PTTK")
+   get_tree().quit(2)
+   return
+  preload("res://v660/florence.gd").new().build(scene)
  if "DC35" in targets:
   if not slopes(targets):
    push_error("Missing Wekslarska roof")
@@ -187,7 +196,7 @@ func start():
  if "DC36" in targets:preload("res://v660/wekslarska19.gd").new().build(scene)
  if "DCF6" in targets:preload("res://v660/zydowska19.gd").new().build(scene)
  if "DCF3" in targets:preload("res://v660/kreta10.gd").new().build(scene)
- if "E092" in targets:preload("res://v660/ogrod22.gd").new().build(scene)
+ if "E092" in targets:preload("res://v660/ogrod22.gd").new().build(scene,"DD16" in targets)
  if "DAC2" in targets:
   load("res://v660/gold.gd").new().local_offices(scene)
   if not scene.has_node("Goldhammera1_DAC2") or not scene.has_node("Lot_DAC2/Envelope") or scene.has_node("Walowa26_D64A"):
@@ -290,6 +299,11 @@ func start():
    push_error("Wekslarska 19 pavement")
    get_tree().quit(2)
    return
+ if "DD16" in targets:
+  if not preload("res://v660/florence.gd").probes(scene.get_world_3d().direct_space_state):
+   push_error("Zydowska 18-20")
+   get_tree().quit(2)
+   return
  if "DCF6" in targets:
   if not preload("res://v660/zydowska19.gd").probes(scene.get_world_3d().direct_space_state):
    push_error("Zydowska 19 access")
@@ -302,7 +316,7 @@ func start():
    push_error("Kręta 10 thresholds")
    get_tree().quit(2)
    return
- if "E092" in targets:
+ if "E092" in targets and "DD16" not in targets:
   await get_tree().physics_frame
   await get_tree().physics_frame
   if not preload("res://v660/ogrod22.gd").probes(scene.get_world_3d().direct_space_state):
@@ -451,6 +465,8 @@ func slopes(targets):
  var poses={}
  var box=AABB(Vector3(309.,11.69,-225.),Vector3(61.,11.,36.))
  var weks="DC35" in targets
+ var arch="DD16" in targets
+ if arch:box=AABB(Vector3(360.,7.14,-172.),Vector3(26.,10.,27.))
  if weks:box=AABB(Vector3(380.,11.96,-116.),Vector3(15.,10.,25.))
  var st=SurfaceTool.new()
  st.begin(Mesh.PRIMITIVE_TRIANGLES)
@@ -477,18 +493,19 @@ func slopes(targets):
    var mid=Vector2(a.x+b.x+c.x,a.z+b.z+c.z)/3.
    for id in targets:
     if not Geometry2D.is_point_in_polygon(mid,ring[id]):continue
-    var eave={"DC35":12.44,"DC36":15.22}[id] if weks else preload("res://v660/waska.gd").LOTS[id][4]
+    var floors={"DC35":12.44,"DC36":15.22,"E091":11.03,"DD16":7.21}
+    var eave=floors[id] if floors.has(id) else preload("res://v660/waska.gd").LOTS[id][4]
     if minf(a.y,minf(b.y,c.y))<eave-.061:continue
     for p in [a,b,c]:
      st.set_normal(normal if normal.y>=0. else -normal)
      st.add_vertex(p)
     counts[id]+=1
-    print("TW_17_SLOPE " if weks else "TW_WASKA_SLOPE ",id," ",a," ",b," ",c)
+    print("TW_ARCH_SLOPE " if arch else ("TW_17_SLOPE " if weks else "TW_WASKA_SLOPE "),id," ",a," ",b," ",c)
     break
- print("TW_17_SLOPES " if weks else "TW_WASKA_SLOPES ",JSON.stringify(counts))
+ print("TW_ARCH_SLOPES " if arch else ("TW_17_SLOPES " if weks else "TW_WASKA_SLOPES "),JSON.stringify(counts))
  if counts.size()!=targets.size() or 0 in counts.values():return false
  var node=MeshInstance3D.new()
- node.name="Weks_Survey" if weks else "Waska_Survey"
+ node.name="Arch_Survey" if arch else ("Weks_Survey" if weks else "Waska_Survey")
  node.mesh=st.commit()
  node.material_override=scene.material("9e9691",.893)
  node.material_override.cull_mode=BaseMaterial3D.CULL_DISABLED
