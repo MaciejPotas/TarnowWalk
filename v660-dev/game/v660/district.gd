@@ -12,6 +12,7 @@ var roof_materials=[]
 var night_lights=[]
 var street_glass=[]
 var summer_fountains=[]
+var canopies=[]
 var last_power=-1.
 func roof_material(hex_color):
  var result=ShaderMaterial.new()
@@ -247,6 +248,7 @@ func setup(env,loader=null):
  if loader:await loader.stage(65,"Dachy wschodnich kwartałów")
  await preload("res://v660/eastern.gd").build(self,loader)
  await finish_joinery(loader)
+ preload("res://v660/ogrod22.gd").new().build(self)
  if not "--baseline-geometry" in OS.get_cmdline_user_args():preload("res://v660/pilznenska4.gd").new().build(self)
  if loader:await loader.stage(74,"Aleje i przejścia")
  preload("res://v660/watok.gd").build(self)
@@ -337,6 +339,7 @@ func _process(_dt):
  if snow!=winter:
   winter=snow
   for jets in summer_fountains:jets.visible=not winter
+  for canopy in canopies:canopy.visible=not winter
   mat.set_shader_parameter("winter",winter)
   for roof in roof_materials:roof.set_shader_parameter("winter",winter)
 func grade_delta(x,z):
@@ -779,7 +782,7 @@ func block(row):
   # The square has a blind gable. Keep the registered face,
   # collision surface and random stream for the remaining elevations.
   var blind_gable=row[0]=="E093" and i==1
-  var custom_return=row[0]=="twL02" and i in [0,1]
+  var custom_return=(row[0]=="twL02" and i in [0,1]) or (row[0]=="E092" and i in [4,5,7])
   var shop47=row[0]=="E093" and i==0
   if blind_gable:
    preload("res://v660/hungarian_square.gd").gable(self,mid,axis,front,l,yaw,low,high)

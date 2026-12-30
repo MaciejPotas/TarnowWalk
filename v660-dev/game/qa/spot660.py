@@ -64,7 +64,13 @@ def check_log(log,area,preview):
         else:
             import rybna29
         rybna29.check(log)
-    if area in ('bp4','bp4join'):
+    if area in ('z22','garden','bp4join'):
+        if __package__:
+            from . import ogrod22
+        else:
+            import ogrod22
+        ogrod22.check(log,local=True)
+    if area in ('bp4','bp4join','bp4west','garden'):
         if __package__:
             from . import pilznenska4
         else:

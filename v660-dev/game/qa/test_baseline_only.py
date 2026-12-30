@@ -19,6 +19,30 @@ class ExtraBaselines(unittest.TestCase):
         with self.assertRaises(ValueError):new_baselines(old,frames,['E093'],['BP4'])
         with self.assertRaises(ValueError):new_baselines(old,frames,['BP4'],['BP4'],relocate=True)
 
+    def test_garden_retires_one_camera_without_granting_a_pair(self):
+        from historic_check import GARDEN_DOOR, C125_DETAILS, garden_transition
+        keep={'views/BP4-front','views/E092-left'}
+        old=keep|{GARDEN_DOOR}
+        updated=old|C125_DETAILS
+        required=sorted(C125_DETAILS|{GARDEN_DOOR})
+        self.assertEqual(new_baselines(old,updated,['BP4'],[],garden=True),required)
+        for key in updated:
+            with self.assertRaises(ValueError):
+                new_baselines(old,updated-{key},['BP4'],[],garden=True)
+        for ids in (['BP4','E092'],['E092'],[]):
+            with self.assertRaises(ValueError):
+                new_baselines(old,updated,ids,[],garden=True)
+        with self.assertRaises(ValueError):
+            new_baselines(updated,updated,['BP4'],[],garden=True)
+        def image(x,z,fov=43.,profile=2):
+            return {GARDEN_DOOR:(b'',[[x,5.,z],[],fov,profile])}
+        a=image(381.738,-122.195)
+        b=image(368.189,-141.67)
+        garden_transition(a,b)
+        for bad in [a,{},image(368.19,-141.67),image(368.189,-141.67,52.),image(368.189,-141.67,43.,1)]:
+            with self.assertRaises(ValueError):
+                garden_transition(a,bad)
+
     def test_details_are_extra_only_once(self):
         from historic_check import C121_DETAILS
         old={'views/DAC2-'+v for v in VIEWS|{'control'}}

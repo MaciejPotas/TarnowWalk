@@ -148,6 +148,22 @@ func foundation(start,end):
  box(x,3.887,.092,length,.126,.184,chalk)
  box(x,3.977,.109,length,.079,.218,zinc)
 
+# A limited throw keeps the light on the plaster above each fitting.
+func light_cone(x,y,up):
+ var lamp=SpotLight3D.new()
+ lamp.position=at(x,y+up*.038,.212)
+ lamp.light_energy=2.15
+ lamp.light_color=Color("ffb456")
+ lamp.spot_range=1.397
+ lamp.spot_angle=24.
+ lamp.spot_angle_attenuation=1.429
+ lamp.distance_fade_enabled=true
+ lamp.distance_fade_begin=22.
+ lamp.distance_fade_length=8.
+ d.add_child(lamp)
+ lamp.look_at(lamp.global_position+Vector3.UP*up-face*.26,axis)
+ d.night_lights.append([lamp,lamp.light_energy])
+
 func elevation(a,u,l,bays,south):
  orient(a,u)
  facing(l,bays,south)
@@ -182,14 +198,62 @@ func elevation(a,u,l,bays,south):
    if x>l-1.6:continue
    box(x,row[0],.088,.162,.137,.189,iron)
    box(x,row[0]+(-.071 if row[0]<7.5 else .071),.128,.134,.027,.134,d.lit)
+   if south:light_cone(x,row[0],-1. if row[0]<7.5 else 1.)
  for x in [1.232,l-1.218]:
   box(x,3.438,.118,.24,.31,.033,iron)
  if south:
   entry()
-  d.wall_lamp(at(.432,6.43,0.),axis,face,yaw)
+  lantern(.417)
   dial()
  else:
-  d.wall_lamp(at(.961,6.53,0.),axis,face,yaw)
+  lantern(.976)
+
+func lantern(x):
+ # Tapered glazed lantern over a bracket, bolted into the quoins.
+ var bronze=Color("4e433b")
+ var frame=preload("res://v660/models.gd").new()
+ var pos=at(x,6.392,.872)
+ var rim=pos+Vector3.UP*.624
+ var cap=rim+Vector3.UP*.221
+ box(x,6.256,.169,.146,.543,.172,iron)
+ frame.tube(at(x,6.278,.116),at(x,6.278,.899),.047,bronze,1,9)
+ frame.tube(at(x,6.028,.116),at(x,6.278,.744),.031,bronze,1,8)
+ frame.tube(pos-Vector3.UP*.163,pos+Vector3.UP*.087,.056,bronze,1,8)
+ frame.tube(cap,cap+Vector3.UP*.139,.023,bronze,1,7)
+ for side in [-1,1]:
+  for flank in [-1,1]:
+   var lateral=axis*side+face*flank
+   var foot=pos+lateral*.128
+   var top=rim+lateral*.218
+   var cross=rim+(axis*side-face*flank)*.218
+   var end=rim+(-axis*side+face*flank)*.218
+   frame.tube(foot,top,.023,bronze,1,7)
+   frame.tube(top,cap,.023,bronze,1,7)
+   if flank==1:
+    frame.tube(top,cross,.028,bronze,1,7)
+    triangle(top,cross,cap,bronze)
+   if side==1:
+    frame.tube(top,end,.028,bronze,1,7)
+    triangle(top,end,cap,bronze)
+ box(x,6.398,.872,.298,.072,.298,iron)
+ box(x,7.043,.872,.518,.052,.518,iron)
+ for j in 8:
+  var w=.233+j*.022
+  box(x,6.46+j*.074,.872,w,.074,w,d.lit)
+ var node=MeshInstance3D.new()
+ node.name="Pilznenska_Lantern_"+str(int(100*x))
+ node.mesh=frame.bake()["shell"]
+ node.visibility_range_end=73.
+ d.add_child(node)
+ var bulb=OmniLight3D.new()
+ bulb.light_energy=1.92
+ bulb.omni_range=6.4
+ bulb.light_color=Color("ffc88e")
+ bulb.position=pos+Vector3.UP*.307
+ bulb.distance_fade_enabled=true
+ bulb.distance_fade_begin=26.
+ bulb.distance_fade_length=7.
+ d.add_child(bulb)
 
 func entry():
  var x=SOUTH[0]
@@ -224,6 +288,10 @@ func entry():
  d.add_child(number)
  box(x+1.241,threshold+1.633,.047,.468,.62,.108,zinc)
  box(x+1.155,threshold+1.002,.06,.171,.282,.135,iron)
+ box(x+1.155,threshold+1.049,.136,.092,.057,.024,d.lit)
+ for j in 3:box(x+1.155,threshold+.982-.037*j,.137,.096,.014,.028,zinc)
+ box(x+1.241,threshold+1.633,.107,.416,.56,.035,chalk)
+ for j in 5:box(x+1.241,threshold+1.75-.067*j,.132,.247 if j else .29,.025,.02,zinc)
 
 func dial():
  var svg="""<svg xmlns="http://www.w3.org/2000/svg" width="512" height="704" viewBox="0 0 512 704">
@@ -278,15 +346,43 @@ func dial():
 
 func roof():
  var snow=Color("dfdedb")
- var ridge_l=point(5.43,RIDGE,-7.53)
+ var ridge_l=point(3.296,RIDGE,-7.53)
  var ridge_r=point(W-5.43,RIDGE,-7.53)
- var sw=point(-.123,H,.215)
+ var sw=point(0.,H,.215)
  var se=point(W+.24,H,.215)
  var ne=point(W+.24,H,-L-.142)
  var nw=point(.95,H,-L-.142)
- var step1=point(.95,H,-13.19)
- var step2=point(-.123,H,-13.19)
- for tri in [[sw,se,ridge_r],[sw,ridge_r,ridge_l],[se,ne,ridge_r],[ne,nw,ridge_l],[ne,ridge_l,ridge_r],[nw,step1,ridge_l],[step1,step2,ridge_l],[step2,sw,ridge_l]]:
+ # The western party wall rises to meet the clipped end of the roof.
+ # Keep the step around No. 22 all the way up to the flashing.
+ var run=7.745
+ var slope=(RIDGE-H)/run
+ var rear=(RIDGE-H)/(L+.142-7.53)
+ var arris=H+4.718*slope
+ var step_y=H+(L+.142-13.19)*rear
+ var a1=point(0.,arris,.215-4.718)
+ var a2=point(0.,arris,-L-.142+(arris-H)/rear)
+ var step1=point(.95,step_y,-13.19)
+ var step2=point(0.,step_y,-13.19)
+ var q1=point(0.,H,-13.19)
+ var q2=point(.95,H,-13.19)
+ var wall=Color("f5eddb")
+ for triangle_ in [[sw,a1,a2],[sw,a2,q1],[q1,a2,step2],[step1,q2,nw],[step1,step2,q1],[step1,q1,q2]]:
+  var p0=triangle_[0]
+  var p1=triangle_[1]
+  var p2=triangle_[2]
+  var normal=(p2-p0).cross(p1-p0)
+  var desired=-X if absf(normal.dot(X))>.01 else -Z
+  if normal.dot(desired)<0.:triangle(p0,p2,p1,wall)
+  else:triangle(p0,p1,p2,wall)
+ var flashing=[sw,a1,a2,step2,step1,nw]
+ for n in 5:
+  var direction=flashing[n+1]-flashing[n]
+  if n==3:
+   d.box((step1+step2)*.5,Vector3(1.012,.108,.174),zinc,atan2(-X.z,X.x))
+   continue
+  d.box((flashing[n+1]+flashing[n])*.5,Vector3(direction.length()+.045,.108,.174),zinc,atan2(Z.z,-Z.x),Color.WHITE,0.,atan2(direction.y,-direction.dot(Z)))
+ for tri in [[sw,se,ridge_r],[sw,ridge_r,ridge_l],[sw,ridge_l,a1],[a1,ridge_l,a2],
+             [se,ne,ridge_r],[ne,nw,ridge_l],[ne,ridge_l,ridge_r],[nw,step1,ridge_l],[step1,step2,ridge_l],[step2,a2,ridge_l]]:
   var a=tri[0]
   var b=tri[1]
   var c=tri[2]
@@ -295,7 +391,7 @@ func roof():
  orient(SW,X)
  for j in 35:
   var x=.281+j*.498
-  var portion=clampf(minf((x+.123)/5.553,(W+.24-x)/5.67),0.,1.)
+  var portion=minf(lerpf(4.718/run,1.,minf(x/3.296,1.)),(W+.24-x)/5.67)
   box(x,H+.027+1.915*portion,.215-3.8725*portion,.035,.044,8.633*portion,zinc,.459)
  for x in [4.1,7.11,9.522,12.414]:
   box(x,15.567,-2.066,1.14,.097,1.465,zinc,.46)
@@ -382,9 +478,11 @@ func garden():
  for pair in [[wall_end,bend],[bend,point(-5.472,0.,0.)]]:
   orient(pair[0],pair[0].direction_to(pair[1]))
   var l=pair[0].distance_to(pair[1])
-  solid("Pilznenska_West" if pair[0]==wall_end else "Pilznenska_South",l,5.376,5.006)
-  box(l*.5,5.376,-.174,l,5.006,.313,mortar)
-  for j in 46:
+  var west=pair[0]==wall_end
+  var drop=1.144 if west else 0.
+  solid("Pilznenska_West" if west else "Pilznenska_South",l,5.376-drop*.5,5.006-drop)
+  box(l*.5,5.376-drop*.5,-.236 if west else -.174,l,5.006-drop,.189 if west else .313,mortar)
+  for j in (35 if west else 46):
    var n=ceili(l/.314)
    var shift=.5 if j%2==0 else .0
    for k in n+1:
@@ -392,8 +490,25 @@ func garden():
     var end=minf(l,(k+1.-shift)*l/n)
     if end-start<.02:continue
     var tone=Color.WHITE.darkened(.036*((k*41+j*13+j*k)%6))
-    d.box(at((start+end)*.5,3.089+j*.104,-.158),Vector3(end-start-.013,.094,.344),brick,yaw,tone)
-  box(l*.5,7.931,-.161,l+.155,.123,.507,cap,.286)
+    var jitter=sin(5.43*k+11.78*j+.37*j*k)
+    var shade=tone.lerp(Color("bd957e"),.14+.12*jitter)
+    var x=(start+end)*.5
+    var recess=0.
+    if west:
+     if absf(x-5.836)<.416 and j<27:recess=.103
+     elif j<25 and j>14 and (absf(x-2.382)<1.02+.27*jitter or absf(x-8.394)<.82+.37*jitter):
+      recess=.072+.047*jitter
+      shade=shade.darkened(.17)
+    var depth=.344-recess
+    d.box(at(x,3.089+j*.104,-.158+.01*jitter-.5*recess),Vector3(end-start-.013,.094,depth),brick,yaw,shade,.039*jitter,.019*jitter)
+  if west:
+   box(5.836,5.863,.045,.989,.202,.182,mortar)
+   for x in [5.364,6.308]:box(x,4.602,.021,.109,2.411,.178,cap)
+  box(l*.5,7.931-drop,-.161,l+.155,.123,.507,cap,.286)
+  var tiles=ceili(l/.177)
+  for k in tiles:
+   d.box(at((k+.5)*l/tiles,7.997-drop,-.16),Vector3(l/tiles-.009,.061,.551),brick,yaw,Color.WHITE.darkened(.044*(k%5)),.286)
+   box((k+.5)*l/tiles,8.033-drop,-.16,.057,.076,.57,cap,.286)
  orient(point(-5.472,0.,0.),X)
  solid("Pilznenska_Arch",5.472,4.774,4.828)
  var x=2.241
@@ -433,6 +548,19 @@ func garden():
  for i in 31:box(.08+i*.176,7.209,-.166,.067,.057,.56,brick,.315)
  box(4.672,3.994,.043,.661,.734,.078,zinc)
  box(4.672,4.755,.036,.673,.553,.063,chalk)
+ box(4.672,4.748,.077,.583,.459,.037,d.trim)
+ for i in 2:
+  var cx=4.513+.319*i
+  box(cx,3.99,.092,.304,.668,.032,iron)
+  box(cx+.064,3.947,.127,.044,.107,.049,zinc)
+  box(cx,4.744,.103,.154,.172,.03,chalk)
+  box(cx,4.759,.128,.097,.083,.026,zinc)
+ for side in [-1,1]:
+  for j in 8:
+   var n=1+int(2.45*sin(.47*j+.4)) if j<6 else 1
+   for k in n:
+    var offset=.112+.22*k+.024*(j%2)
+    box(x+side*(radius+offset),3.188+.094*j,.028,.208,.084,.063,brick if j%3 else cap)
 
 func build(scene):
  d=scene
@@ -476,7 +604,9 @@ static func probes(space):
   if not floor_hit or not door or door.collider.name!="Lot_BP4":
    push_error("BP4 missing entrance at "+str(pos))
    return false
-  support.append([stride,floor_hit.position.y,door.position.distance_to(foot+Vector3.UP*4.211-Z*.205)])
+  var miss=door.position.distance_to(foot+Vector3.UP*4.211-Z*.205)
+  if miss>.002 or absf(floor_hit.position.y-3.0745)>.055:return false
+  support.append([stride,floor_hit.position.y,miss])
  var a=point(W,0.,-L)
  var b=Vector3(403.04,0.,-160.37)
  var mid=a.lerp(b,.5)

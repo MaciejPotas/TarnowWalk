@@ -50,9 +50,18 @@ class SpotTest(unittest.TestCase):
                 import rybna29 as r
                 start+='TW_29_BAY '+json.dumps(r.BAY)+'\n'
                 start+='TW_29_APPROACH '+json.dumps([list(p)+[.1,0.] for p in r.PROBES])+'\n'
-            if area in ('bp4','bp4join'):
+            if area in ('z22','garden','bp4join'):
+                import ogrod22 as g
+                start+='TW_22_LEGACY [[22,42],40]\n'
+                start+='TW_22_GARDEN [376.6882,-128.36815,3,1.339,21.414,59592,270]\n'
+                start+='TW_22_ACCESS '+json.dumps([g.RAYS,[3.49]*130,'GardenMaple',['OpenLeaf','GardenBench']])+'\n'
+                for token in ('22,42','376.6882','1.339','21.414','59592','3.501','GardenMaple','OpenLeaf','GardenBench','3.49, 3.49'):
+                    with self.assertRaises(ValueError):g.check(start.replace(token,'0',1),local=True)
+                for bad in (start+start,start.replace('3.49, 3.49','3.49',1),start.replace('3.49','3.55',1)):
+                    with self.assertRaises(ValueError):g.check(bad)
+            if area in ('bp4','bp4join','bp4west','garden'):
                 import pilznenska4 as bp
-                start+='TW_BP4_SHELL '+json.dumps([bp.RING,14.32,18.15,29,3.0745,17.546,60,909])+'\n'
+                start+='TW_BP4_SHELL '+json.dumps([bp.RING,14.32,18.15,29,3.0745,17.546,60,957])+'\n'
                 start+='TW_BP4_ACCESS '+json.dumps([[[x,3.082,0] for x in [.46,.85,1.22]],bp.FENCE,[[2.4]*13,[3.2]*132,[2.32]*28,[2.53]*46]])+'\n'
                 for token in ('0.46','0.58','17.546','14.32','1.22','3.082','2.4, 2.4','3.2, 3.2'):
                     with self.assertRaises(ValueError):bp.check(start.replace(token,'0',1))

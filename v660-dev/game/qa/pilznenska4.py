@@ -12,7 +12,7 @@ def check(log):
         item,=[json.loads(line[len(name):]) for line in log.splitlines() if line.startswith(name)]
         return item
     ring,h,ridge,windows,sill,length,faces,roof=one('TW_BP4_SHELL ')
-    if ring!=RING or [h,ridge,windows,faces,roof]!=[14.32,18.15,29,60,909] or not abs(length-17.546)<.002:
+    if ring!=RING or [h,ridge,windows,faces,roof]!=[14.32,18.15,29,60,957] or not abs(length-17.546)<.002:
         raise ValueError('incomplete building, roof or arch')
     door,gate,streets=one('TW_BP4_ACCESS ')
     if [v[0] for v in door]!=[.46,.85,1.22] or not abs(sill-3.0745)<.004:

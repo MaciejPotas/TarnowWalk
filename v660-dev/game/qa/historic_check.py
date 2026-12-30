@@ -42,11 +42,34 @@ C121_DETAILS = frozenset(["historic-DAC2-walowa","historic-DAC2-gate","historic-
 OLD_JUNCTION='historic-twL02-junction'
 NEW_JUNCTION=OLD_JUNCTION+'-east'
 
-def new_baselines(original,images,ids,new_ids,details=False,relocate=False):
+GARDEN_DOOR='views/E092-detail'
+C125_DETAILS=frozenset('historic-'+name for name in (
+    'Waska-west', 'Waska-east', 'Waska-bima', 'DCF3-east', 'DCF3-door',
+    'DCF3-corner', 'DC36-corner', 'E6DF-west', 'E6DF-entry', 'DDB3-street',
+    'DDB3-corner', 'E092-garden', 'E092-leaf', 'E092-bench', 'E092-gate',
+    'E092-gable', 'E092-street', 'E092-entry', 'E092-side', 'E092-plan',
+    'BP4-west', 'BP4-roof', 'BP4-door', 'BP4-walk', 'BP4-lamps'))
+
+def garden_transition(original,images):
+    # The old door is now inside the garden wall. Only this one camera moves.
+    for index,x,z in [(original,381.738,-122.195),(images,368.189,-141.67)]:
+        ensure(GARDEN_DOOR in index,'missing garden detail')
+        fields=index[GARDEN_DOOR][1]
+        point=fields[0]
+        ensure(abs(point[0]-x)<.0001 and abs(point[2]-z)<.0001 and
+               4.65<point[1]<5.6 and fields[2]==43.,'unexpected garden camera')
+    ensure(original[GARDEN_DOOR][1][3:]==images[GARDEN_DOOR][1][3:],'garden profile changed')
+
+def new_baselines(original,images,ids,new_ids,details=False,relocate=False,garden=False):
     """Only allow complete, explicitly requested baseline sets on new lots."""
     ensure(not set(ids).intersection(new_ids),'baseline-only lot cannot receive a review')
     ensure(len(new_ids)==len(set(new_ids)) and all(key.isalnum() for key in new_ids),'baseline-only ids')
     additions={'views/'+pid+'-'+view for pid in new_ids for view in VIEWS|{'control'}}
+    if garden:
+        ensure(not details and not relocate and 'E092' not in ids and 'E092' not in new_ids
+               and 'BP4' in ids and GARDEN_DOOR in original,'garden migration scope')
+        original=set(original)-{GARDEN_DOOR}
+        additions.update(C125_DETAILS|{GARDEN_DOOR})
     if relocate:
         ensure(not details and 'BP4' in new_ids and OLD_JUNCTION in original and OLD_JUNCTION not in images,
                'junction migration only when introducing BP4')
@@ -58,7 +81,7 @@ def new_baselines(original,images,ids,new_ids,details=False,relocate=False):
     ensure(set(images)==set(original)|additions,'missing or unexpected camera(s)')
     return sorted(additions)
 
-def evidence(folder, before, ids, use_startup=False, baseline_only=(), details=False, relocate=False):
+def evidence(folder, before, ids, use_startup=False, baseline_only=(), details=False, relocate=False, garden=False):
     from PIL import Image, ImageStat
     isolation=json.loads((folder/"isolation.json").read_bytes())
     ensure(engine660.focus_test(isolation),"window isolation")
@@ -68,8 +91,11 @@ def evidence(folder, before, ids, use_startup=False, baseline_only=(), details=F
     ensure('"E7C8": 20' in log and "TW_BIMA perimeter 84 blocked []" in log,"retired survey or perimeter")
     images=historic_report.cameras(folder)
     original=historic_report.cameras(before)
-    additions=new_baselines(original,images,ids,baseline_only,details,relocate)
+    additions=new_baselines(original,images,ids,baseline_only,details,relocate,garden)
     retired=[OLD_JUNCTION] if relocate else []
+    if garden:
+        garden_transition(original,images)
+        retired.append(GARDEN_DOOR)
     rows=[json.loads(line) for line in (folder/'view-0000.jsonl').read_text('utf-8-sig').splitlines() if line]
     ensure(len(rows)==len(images),"log entries")
     seen=set()
@@ -86,7 +112,7 @@ def evidence(folder, before, ids, use_startup=False, baseline_only=(), details=F
         code=hashlib.sha256(images[key][0]).hexdigest()
         ensure(code not in seen,'duplicate frame '+key)
         seen.add(code)
-        if key in original:
+        if key in original and key not in retired:
             delta=[field for field,a,b in zip(historic_report.CAMERA_FIELDS,original[key][1],images[key][1]) if a!=b or b is None]
             if delta: unmatched[key]=delta
             else: matched.append(key)
@@ -111,9 +137,10 @@ if __name__=='__main__':
     parser.add_argument('--baseline-only',default='',help='Extra lots for the next comparison only, seven views per ID')
     parser.add_argument('--c121-details',action='store_true',help='First complete supplemental set for DAC2, DBAB, BP4')
     parser.add_argument('--bp4-junction',action='store_true',help='Retire the view inside BP4 and start the east junction baseline')
+    parser.add_argument('--c125-garden',action='store_true',help='Start garden detail and new street baselines after C124')
     opt=parser.parse_args()
     report=evidence(opt.folder,opt.before,opt.ids.split(','),opt.startup_market,
-                    opt.baseline_only.split(',') if opt.baseline_only else [], opt.c121_details,opt.bp4_junction)
+                    opt.baseline_only.split(',') if opt.baseline_only else [], opt.c121_details,opt.bp4_junction,opt.c125_garden)
     print({k:v for k,v in report.items() if k!='public_views'})
     if opt.output:opt.output.write_text(json.dumps(report,indent=2)+'\n','utf8')
     ensure(not report['missing'],'missing view(s)')

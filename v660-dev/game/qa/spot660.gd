@@ -7,6 +7,9 @@ const SHOP47=[["E093-front", 416.326995849609, 4.05619192123413, -160.4400024414
 const RYBNA29=[["DBAB-sign",275.76,6.434,-237.79,270.32,7.36,-233.86,56],["DBAB-cassette",265.94,6.81,-237.453,270.27,7.68,-233.803,39],["DBAB-front", 282.265014648438, 5.96554517745972, -246.309005737305, 273.86762864981296, 9.910366743229865, -237.7367301706835, 59.0], ["DBAB-left", 275.5, 6.17000007629395, -243.600006103516, 268.52514928068814, 11.153848815454662, -233.83519901667017, 78.0], ["DBAB-walowa", 270.100006103516, 6.80000019073486, -244.699996948242, 267.18956848142665, 8.670989629468426, -233.05828947691603, 67.0], ["DBAB-return", 284.21, 6.63, -222.72, 273.48, 11.0, -224.05, 68.0], ["DBAB-oriel", 276.35, 12.88, -240.73, 268.54, 13.4, -233.79, 66.0]]
 const GOLD=[["DAC2-walowa",298.6,6.1,-230.73,300.6,11.46,-244.4,71],["DAC2-gate",297.24,5.92,-235.35,299.98,6.06,-244.48,46],["DAC2-corner",277.18,5.68,-233.9,291.5,11.67,-246.2,58],["DAC2-rail",281.87,5.85,-250.54,291.16,8.24,-250.01,56],["DAC2-dormer",296.91,17.23,-234.67,295.8,19.65,-245.49,48]]
 const SCOPES={
+ "garden":[["E092","BP4"],[384,-136],["E092-gable","E092-street","E092-entry","E092-side","E092-plan","E092-garden","E092-leaf","E092-bench","E092-gate","BP4-west","E092-summer"]],
+ "z22":[["E092"],[381,-135],["E092-gable","E092-street","E092-entry","E092-side","E092-plan"]],
+ "bp4west":[["BP4"],[399,-134],["BP4-west","BP4-roof","BP4-door","BP4-walk","BP4-lamps"]],
  "bp4join":[["E092","E093","BP4"],[396,-143],["BP4-arch","BP4-plan","BP4-yard","BP4-bend","BP4-corner"]],
  "bp4":[["BP4"],[399,-134],["BP4-corner","BP4-front","BP4-plan","BP4-clock","BP4-east","BP4-door"]],
  "dac2gate":[["DAC2"],[298,-247],["DAC2-gate","DAC2-corner"]],
@@ -54,6 +57,9 @@ func start():
  var targets=SCOPES[group_name][0]
  var ids=SCOPES[group_name][2]
  for id in ids:
+  if id=="E092-summer":
+   views.append([id,378.908,5.057,-130.336,381.902,6.12,-124.03,76.])
+   continue
   if id=="BP4-arch":
    views.append([id,386.45,4.914,-118.763,391.429,5.476,-124.47,66.])
    continue
@@ -62,9 +68,6 @@ func start():
    continue
   if id=="BP4-bend":
    views.append([id,390.495,5.244,-119.398,383.0,6.853,-129.712,73.])
-   continue
-  if id=="BP4-door":
-   views.append([id,396.965,4.832,-120.674,396.257,4.867,-125.327,59.])
    continue
   if id=="BP4-clock":
    views.append([id,400.5,5.75,-119.738,403.58,8.665,-127.287,65.])
@@ -114,6 +117,10 @@ func start():
   if row[0] not in targets:continue
   scene.block(row)
   built.append(row[0])
+ if "E092" in targets and not original22():
+  push_error("Incomplete E092 surface or overlap with DD16")
+  get_tree().quit(2)
+  return
  if group_name in ["roof47","bp4join"]:
   if not survey_fragment(true) or not scene.has_node("E093_Gutters") or not scene.has_node("E093_South"):
    push_error("Missing preserved E093 roof or gutters")
@@ -139,6 +146,7 @@ func start():
    initial_doors=scene.entrance_points.get("twL02",[]).size()
    built.append(row[0])
  await scene.finish_joinery()
+ if "E092" in targets:preload("res://v660/ogrod22.gd").new().build(scene)
  if "DAC2" in targets:
   load("res://v660/gold.gd").new().local_offices(scene)
   if not scene.has_node("Goldhammera1_DAC2") or not scene.has_node("Lot_DAC2/Envelope") or scene.has_node("Walowa26_D64A"):
@@ -200,6 +208,13 @@ func start():
   var valid=await check_lwfront()
   if not valid:
    push_error("Frontage approach or collision mismatch")
+   get_tree().quit(2)
+   return
+ if "E092" in targets:
+  await get_tree().physics_frame
+  await get_tree().physics_frame
+  if not preload("res://v660/ogrod22.gd").probes(scene.get_world_3d().direct_space_state):
+   push_error("Garden access or frontage failed")
    get_tree().quit(2)
    return
  if "BP4" in targets:
@@ -327,6 +342,74 @@ func survey_fragment(gable=false):
    if (pts[k+1]-pts[k]).cross(pts[k+2]-pts[k]).length_squared()>.00001:return false
  print("TW_GATE_CLEARED ",found)
  return true
+
+# Read only the original faces of No.22. The adjoining party wall
+# has the same plan coordinates but its bottom vertices are 9 cm lower.
+func original22():
+ var data=JSON.parse_string(FileAccess.get_file_as_string("res://v660/blocks.json"))
+ var ring=PackedVector2Array()
+ for row in data:
+  if row[0]=="E092":
+   for v in row[1]:ring.append(Vector2(v[0],v[1]))
+ var state=load("res://world/district.glb").get_state()
+ var poses={}
+ for i in state.get_node_count():
+  var pose=Transform3D.IDENTITY
+  var mesh
+  for j in state.get_node_property_count(i):
+   var key=state.get_node_property_name(i,j)
+   if key=="transform":pose=state.get_node_property_value(i,j)
+   if key=="mesh":mesh=state.get_node_property_value(i,j)
+  if i>0:pose=poses.get(state.get_node_path(i,true),Transform3D.IDENTITY)*pose
+  poses[state.get_node_path(i)]=pose
+  if mesh==null or state.get_node_name(i)!="Survey backdrop 4 1":continue
+  var keys={}
+  var counts=[]
+  for surface_id in [3,0]:
+   var arrays=mesh.surface_get_arrays(surface_id)
+   var pts=arrays[Mesh.ARRAY_VERTEX]
+   var ids=arrays[Mesh.ARRAY_INDEX]
+   if ids==null or ids.is_empty():ids=PackedInt32Array(range(pts.size()))
+   var st=SurfaceTool.new()
+   st.begin(Mesh.PRIMITIVE_TRIANGLES)
+   var count=0
+   for k in range(0,ids.size(),3):
+    var corners=[]
+    for j in 3:
+     var p=pose*pts[ids[k+j]]
+     var xz=Vector2(p.x,p.z)
+     if surface_id==3:
+      if p.y<13.2:break
+      var inside=Geometry2D.is_point_in_polygon(xz,ring)
+      if not inside:
+       for n in ring.size():
+        if Geometry2D.get_closest_point_to_segment(xz,ring[n-1],ring[n]).distance_to(xz)<.01:
+         inside=true
+         break
+      if not inside:break
+     elif not keys.has(Vector3i((p*100.).round())):break
+     corners.append(p)
+    if corners.size()!=3:continue
+    var normal=(corners[2]-corners[0]).cross(corners[1]-corners[0]).normalized()
+    if surface_id==3 and normal.y<0.:normal=-normal
+    for p in corners:
+     st.set_normal(normal)
+     st.add_vertex(p)
+     if surface_id==3:keys[Vector3i((p*100.).round())]=true
+    if surface_id==3:print("TW_22_FACE ",corners)
+    count+=1
+   counts.append(count)
+   if count==0:return false
+   var tile=MeshInstance3D.new()
+   tile.name="E092_Survey_"+str(surface_id)
+   tile.mesh=st.commit()
+   tile.material_override=scene.material("9d9490" if surface_id==3 else "e5d6ab",.912)
+   scene.add_child(tile)
+   if surface_id==3:
+    for pt in ring:keys[Vector3i((Vector3(pt.x,2.1041,pt.y)*100.).round())]=true
+  print("TW_22_LEGACY ",JSON.stringify([counts,keys.size()]))
+  return counts==[22,42] and keys.size()==40
+ return false
 
 func check_dac2():
  await get_tree().physics_frame
@@ -487,6 +570,9 @@ func capture():
  add_child(panel)
  panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
  for v in views:
+  if v[0]=="E092-summer":
+   for canopy in scene.canopies:canopy.show()
+   scene.mat.set_shader_parameter("winter",false)
   c.position=Vector3(v[1],v[2],v[3])
   c.look_at(Vector3(v[4],v[5],v[6]))
   c.fov=v[7]

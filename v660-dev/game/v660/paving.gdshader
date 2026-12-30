@@ -310,6 +310,22 @@ void fragment(){
   base=mix(base,mix(mix(turf,gravel,grit),blocks*.71,rim),lawn);
   cover=mix(cover,float(winter)*(.81+.18*drift.a-.45*grit-.26*rim),lawn);
  }
+ // Ogród Jednego Drzewa. Worn square pavers inside the garden walls.
+ if(p.x>375.5 && p.x<385. && p.y> -134.3 && p.y< -121.2){
+  vec2 rel=p-vec2(375.6,-132.21);
+  vec2 uv=vec2(dot(rel,vec2(.96215,-.27254)),dot(rel,vec2(.27254,.96215)));
+  float band=min(min(uv.x-.31,5.68-uv.x),min(uv.y,10.87+.024*uv.x-uv.y));
+  float garden=smoothstep(-.032,.043,band);
+  vec2 cut=abs(fract(uv/.498)-.5);
+  float joint=smoothstep(.48-pix,.49+pix,max(cut.x,cut.y));
+  vec2 bed22=abs(uv-vec2(4.579,9.619));
+  float root=1.-smoothstep(.864,.966,max(bed22.x,bed22.y)+.08*grain.a);
+  float cobbles=1.-smoothstep(.86,.95,abs(uv.y-3.993)+max(0.,uv.x-2.7));
+  vec3 clay=vec3(.351,.174,.133)*(.69+.57*grain.a+.17*drift.r)*(1.-joint*.55);
+  clay=mix(clay,blocks*.825,cobbles);
+  base=mix(base,mix(clay,vec3(.107,.073,.043)*(.76+.58*grain.a),root),garden);
+  cover*=1.-garden*(.496+.348*root+.216*cobbles);
+ }
  // Water collects first at drains and in irregular hollows between setts.
  float wet=water*(.72+.28*smoothstep(.33,.66,drift.a+gutter*.35));
  float pool=wet*smoothstep(.59,.79,drift.a+.078*grain.a+.24*gutter)*(1.-curb)*(1.-bank);
