@@ -27,6 +27,16 @@ def command(args, mode="headless"):
 
 def focus_test(report):
     """Strict test, run while the foreground application remains idle."""
+    if "right_window" in report:
+        keys=("foreground_samples","visible_samples","right_samples","right_focus_samples","exit")
+        if any(type(report.get(k)) is not int for k in keys):return False
+        return (report["right_window"] is True and report.get("preview") is True
+                and report["exit"]==0 and report.get("secondary_verified") is True
+                and "failure" in report and report["failure"] is None
+                and report["right_samples"]==report["visible_samples"]>0
+                and report["foreground_samples"]>0
+                and 0<=report["right_focus_samples"]<=min(report["foreground_samples"],report["visible_samples"])
+                and report.get("game_focused") is (report["right_focus_samples"]>0))
     if report.get("preview"):
         return (report["exit"]==0 and report["foreground_samples"]>0 and report.get("secondary_verified")
                 and report.get("no_activate") and report.get("hidden_samples",1)>0
@@ -77,7 +87,7 @@ def isolated_desktop(k,u,stack):
     return name
 
 class Background:
-    def __init__(self,args,cwd,env,stack,preview=False):
+    def __init__(self,args,cwd,env,stack,preview=False,right_window=False):
         if sys.platform!="win32":
             raise RuntimeError("PENDING_VISUAL: Win32 host required")
         k=C.WinDLL("kernel32",use_last_error=True)
@@ -89,6 +99,8 @@ class Background:
         stack.callback(close,guard)
         if C.get_last_error()==183:raise RuntimeError("A render is already running")
         self.preview=preview
+        self.right_window=right_window
+        self.right_samples=self.right_focus_samples=0
         self.no_activate=False
         self.positioned=set()
         self.hidden_samples=self.visible_samples=0
@@ -97,7 +109,8 @@ class Background:
         if preview:
             if __package__:from . import preview660
             else:import preview660
-            self.area,coordinate=preview660.monitors(u,api,stack)
+            self.area,coordinate=preview660.monitors(u,api,stack,right_only=right_window)
+            if right_window:self.right_guard=preview660.right_guard(u,api,self.area)
             self.valid_preview=preview660.valid
             self.place=api(u,"SetWindowPos",W.BOOL,W.HWND,W.HWND,C.c_int,C.c_int,C.c_int,C.c_int,W.UINT)
             if Path(args[0]).resolve().parent!=Path(cwd).resolve():raise ValueError("unverified QA folder")
@@ -136,6 +149,10 @@ class Background:
         self.enum=api(u,"EnumThreadWindows",W.BOOL,W.DWORD,callback,W.LPARAM)
         self.handles=[]
         self.visit=callback(lambda hwnd,_: self.handles.append(hwnd) or True)
+        if right_window:
+            # Enumerate helper threads too. Never retain another process's windows.
+            self.enum_all=api(u,"EnumWindows",W.BOOL,callback,W.LPARAM)
+            self.visit=callback(self.collect_owned)
         if preview:
             args[1:1]=["--position","%d,%d"%coordinate,"--single-window","--accessibility","disabled"]
         else:
@@ -161,19 +178,34 @@ class Background:
         close(self.info.thread)
         stack.callback(close,self.info.process)
 
+    def collect_owned(self,hwnd,data):
+        owner=W.DWORD()
+        self.owner(hwnd,C.byref(owner))
+        if owner.value==self.info.pid:self.handles.append(hwnd)
+        return True
+
     def poll(self):
         if self.returncode is not None:return self.returncode
         msg=W.MSG()
         while self.peek(C.byref(msg),self.parent,0,0,1):self.dispatch(C.byref(msg))
         self.handles.clear()
-        self.enum(self.info.tid,self.visit,0)
-        child=self.find(self.parent,None,None,None)
+        if self.right_window:
+            if not self.enum_all(self.visit,0):
+                self.failure={"enumeration":False}
+                self.kill()
+                raise RuntimeError("Cannot verify all right-hand preview windows")
+            child=None
+        else:
+            self.enum(self.info.tid,self.visit,0)
+            child=self.find(self.parent,None,None,None)
         if child:self.handles.append(child)
+        right_visible=set()
         for hwnd in self.handles:
             visible=self.visible(hwnd)
             if not visible and hwnd!=child and not self.preview:continue
             owner=W.DWORD()
             self.owner(hwnd,C.byref(owner))
+            if self.right_window and owner.value!=self.info.pid:continue
             parent=self.getparent(hwnd)
             rect=W.RECT()
             ok=self.rect(hwnd,C.byref(rect))
@@ -189,6 +221,16 @@ class Background:
                         self.hide_since.pop(hwnd,None)
                     continue
                 self.visible_samples+=1
+                if self.right_window:
+                    if not ok or not self.valid_preview(self.area,state[-4:]) or not self.right_guard(hwnd):
+                        self.failure={"invalid_right_window":state[-4:],"area":self.area}
+                        self.kill()
+                        raise RuntimeError("Small preview left the right-hand display")
+                    self.right_samples+=1
+                    self.positioned.add(hwnd)
+                    right_visible.add(hwnd)
+                    self.no_activate=bool(style&0x08000000)
+                    continue
                 if not ok or not self.valid_preview(self.area,state[-4:]) or not style&0x08000000:
                     self.failure={"bounds":state[-4:],"extended":hex(style),"area":self.area}
                     self.kill()
@@ -217,7 +259,10 @@ class Background:
         self.samples+=1
         self.changes+=int(window!=self.last)
         self.last=window
-        if pid.value==self.info.pid:
+        if pid.value==self.info.pid and window in right_visible:
+            self.stolen=True
+            self.right_focus_samples+=1
+        elif pid.value==self.info.pid:
             self.failure={"ms":round((time.perf_counter()-self.t0)*1000),"window":int(window),"parent":self.getparent(window)}
             self.stolen=True
             self.kill()
@@ -248,12 +293,17 @@ class Background:
                     exit=self.returncode,failure=self.failure,private_desktop=not self.preview,preview=self.preview,
                     hidden_samples=self.hidden_samples,visible_samples=self.visible_samples,
                     secondary_verified=bool(self.positioned),no_activate=self.no_activate,area=self.area,hidden_parent=True,embedded=self.embedded,windows=sorted(self.windows,key=str))
+        if self.right_window:
+            result.update(right_window=True,right_samples=self.right_samples,right_focus_samples=self.right_focus_samples)
         self.receipt.write_text(json.dumps(result,indent=2))
+        if self.right_window and self.returncode==0 and not focus_test(result):
+            raise RuntimeError("Cannot verify visible right-hand preview")
         print("TW660 isolation",result,flush=True)
         if not (self.embedded or self.positioned) and self.returncode==0:raise RuntimeError("Cannot verify offscreen render window")
 
 @contextmanager
-def process(args,*,cwd,env=None,mode=None,**kwargs):
+def process(args,*,cwd,env=None,mode=None,right_window=False,**kwargs):
+    if right_window and mode!="preview":raise ValueError("--right-window requires --mode preview")
     mode=mode or ("background" if "--headless" not in args and ("--qa660" in args or "--render-profiles" in args) else "headless")
     cmd=command(args,mode)
     options=dict(os.environ if env is None else env)
@@ -265,7 +315,7 @@ def process(args,*,cwd,env=None,mode=None,**kwargs):
     if mode in ("preview","background"):
         with ExitStack() as stack:
             try:
-                child=Background(cmd,cwd,options,stack,preview=mode=="preview")
+                child=Background(cmd,cwd,options,stack,preview=mode=="preview",right_window=right_window)
             except OSError as exc:
                 pending=dict(status="PENDING_VISUAL",reason=str(exc),launched=False,exit=None,
                              embedded=False,private_desktop=False,game_focused=False,foreground_samples=0,
@@ -289,9 +339,10 @@ def run(args,*,timeout=None,check=False,**kwargs):
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--mode",choices=["background","headless","interactive","preview"],default="headless")
+    p.add_argument("--right-window",action="store_true",help="Permit visibility and focus only in the small preview on the right monitor")
     p.add_argument("--timeout",type=float,default=420)
     p.add_argument("folder",type=Path)
     p.add_argument("flags",nargs=argparse.REMAINDER)
     opt=p.parse_args()
     folder=opt.folder.resolve()
-    run([str(folder/"TarnowWalk.exe"),*opt.flags],mode=opt.mode,cwd=folder,timeout=opt.timeout,check=True)
+    run([str(folder/"TarnowWalk.exe"),*opt.flags],mode=opt.mode,right_window=opt.right_window,cwd=folder,timeout=opt.timeout,check=True)

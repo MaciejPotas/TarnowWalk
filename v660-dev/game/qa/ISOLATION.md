@@ -1,5 +1,13 @@
 # Testy Godota na Windows od W660C112
 
+## Małe okno na prawym monitorze
+
+W trybie preview opcja `--right-window` pozwala zostawić widoczny podgląd 384 × 216 na ekranie po prawej stronie głównego. Należy ją podać przed ścieżką do rozpakowanej gry. Obowiązuje wyłącznie po zgodzie na widoczność i możliwość przejęcia fokusu. Program pozostawia no_focus i nie żąda aktywacji okna. Przypadkowe przejęcie fokusu przez zweryfikowane małe okno trafia do raportu i nie kończy próby.
+
+Podgląd wymaga sprawdzenia dostępności stanowiska przed startem i braku drugiego renderu. W tym wariancie launcher nie wysyła żądania ponownego ukrycia. Kontroluje widoczne okna procesu również na wątkach pomocniczych, monitor i prostokąt roboczy. Granica z ramką wynosi 520 × 360. Utrata prawego monitora, wyjście poza obszar lub aktywacja niezweryfikowanego okna gry przerywa próbę. Kontrola jest próbkowana. Po przerwaniu zachowaj logi i weryfikuj, czy pozostał override.cfg. Nie zastępuj niepełnego zapisu izolacji.
+
+W isolation.json wariant ten oznaczają right_window, right_samples i right_focus_samples. game_focused nadal zapisuje rzeczywiste wykrycie aktywacji. Brak potwierdzonego widocznego okna wyklucza zaliczenie tej próby. Bez dodatkowej opcji obowiązuje poniższa procedura ukrywania.
+
 ## Mały podgląd na dodatkowym monitorze
 
 Wybór jawny od W660C112. Bez drugiego monitora lub przy istniejącym override.cfg próba zostanie przerwana. Testuj w rozpakowanym katalogu QA. Zapisz bieżące captures, isolation.json i log przed kolejnym uruchomieniem.
