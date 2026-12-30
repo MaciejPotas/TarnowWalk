@@ -54,10 +54,12 @@ var metal
 var batches={}
 var sparse_indices={}
 var street_correction={}
-func setup(env):
+func setup(env,loader=null):
+ set_process(false)
  a=env
  name="OldTownEast"
  var world=env.city.get_parent()
+ if loader:await loader.stage(37,"Ukształtowanie terenu")
  var f=FileAccess.open("res://v660/terrain.bin",FileAccess.READ)
  var dims=f.get_buffer(16).to_int32_array()
  X=dims[0]
@@ -189,7 +191,9 @@ func setup(env):
  # Keep the original survey as the datum for roofs, walls and door sills.
  var surveyed=prepare_landings()
  for z in range(0,H-1,48):
-  for x in range(0,W-1,48):terrain(x,z)
+  for x in range(0,W-1,48):
+   if loader and loader.budget_spent():await loader.stage(40.+11.*z/H,"Nawierzchnie ulic i chodników")
+   terrain(x,z)
  for sample_index in surveyed:data[sample_index]=surveyed[sample_index]
  tarnovia_entrance()
  # Continuous ground now joins both sides of the former walking corridor.
@@ -226,6 +230,7 @@ func setup(env):
    for point in row[1]:outline.append(Vector2(point[0],point[1]))
    square[row[0]]=outline
  for row in blocks:
+  if loader and loader.budget_spent():await loader.stage(51.+5.*count/blocks.size(),"Pierzeje Starego Miasta")
   if aliases.has(row[0]):continue
   row[1]=preload("res://v660/burek.gd").wall_ring(row[0],row[1])
   if row[0]=="D647":
@@ -236,31 +241,41 @@ func setup(env):
    preload("res://v660/bastion.gd").build(self,square)
   else:block(row)
   count+=1
- if not "--baseline-geometry" in OS.get_cmdline_user_args():preload("res://v660/infill.gd").build(self)
+ if not "--baseline-geometry" in OS.get_cmdline_user_args():await preload("res://v660/infill.gd").build(self,loader)
+ if loader:await loader.stage(65,"Dachy wschodnich kwartałów")
  preload("res://v660/eastern.gd").build(self)
- finish_joinery()
+ await finish_joinery(loader)
+ if loader:await loader.stage(74,"Aleje i przejścia")
  preload("res://v660/watok.gd").build(self)
  preload("res://v660/promenade.gd").build(self)
  preload("res://v660/carport.gd").build(self)
  preload("res://v660/bernard.gd").new().build(self)
+ if loader:await loader.stage(76,"Mała architektura")
  preload("res://v660/fixtures.gd").new().build(self)
  preload("res://v660/extensions.gd").build(self)
+ if loader:await loader.stage(78,"Oficyny i podwórza")
  preload("res://v660/shells.gd").attach(self)
  preload("res://v660/courtyards.gd").build(self)
  preload("res://v660/planty_ticket.gd").new().build(self)
+ if loader:await loader.stage(79,"Pasaże i podcienia")
  preload("res://v660/tertil.gd").new().build(self)
  preload("res://v660/rynek5_bay.gd").build(self,world)
  preload("res://v660/rynek5_ground.gd").build(self,world)
  preload("res://v660/rynek2_wing.gd").build(self,world)
  preload("res://v660/szeroka.gd").new().build(self)
+ if loader:await loader.stage(81,"Kamienice przy Wałowej")
  preload("res://v660/walowa.gd").new().build(self)
  preload("res://v660/walowa_east.gd").new().build(self)
+ if loader:await loader.stage(82,"Targowisko Burek")
  preload("res://v660/burek.gd").build(self)
+ if loader:await loader.stage(83,"Zabytki")
  preload("res://v660/landmarks.gd").new().build(self,world)
- preload("res://v660/north.gd").build(self,world)
+ await preload("res://v660/north.gd").build(self,world,loader)
+ if loader:await loader.stage(84,"Rynek i okolice")
  load("res://v660/square.gd").new().streets(self)
  load("res://v660/kopernika.gd").new().streets(self)
  load("res://v660/schody.gd").new().streets(self)
+ if loader:await loader.stage(85,"Dawna dzielnica żydowska")
  load("res://v660/zydowska.gd").new().streets(self)
  load("res://v660/kreta.gd").new().streets(self)
  load("res://v660/walowa21.gd").new().streets(self)
@@ -268,23 +283,28 @@ func setup(env):
  load("res://v660/sowinskiego.gd").new().streets(self)
  load("res://v660/rybna.gd").new().streets(self)
  load("res://v660/setbacks.gd").new().attach(self,"D656",.645)
+ if loader:await loader.stage(86,"Szyldy i bramy")
  load("res://v660/marzenie.gd").new().streets(self)
  load("res://v660/glowackiego.gd").new().streets(self)
  load("res://v660/savings.gd").new().streets(self)
  load("res://v660/shop_letters.gd").new().streets(self)
  load("res://v660/narutowicza.gd").new().streets(self)
  load("res://v660/kazimierza.gd").new().streets(self)
+ if loader:await loader.stage(87,"Zaplecza sklepów")
  load("res://v660/service_yards.gd").new().streets(self)
  load("res://v660/krasinskiego.gd").new().streets(self)
  load("res://v660/oskar.gd").new().streets(self)
- if ResourceLoader.exists("res://v660/trees.gd"):load("res://v660/trees.gd").build(world,self)
+ if loader:await loader.stage(88,"Drzewa i skwery")
+ if ResourceLoader.exists("res://v660/trees.gd"):await load("res://v660/trees.gd").build(world,self,loader)
  flush()
+ if loader:await loader.stage(91,"Zabudowa Krakowskiej")
  if ResourceLoader.exists("res://v660/swit.gd") and load("res://v660/swit.gd").can_instantiate():
   for i in 3:world.get_node("K63/TW_Facade_%02d"%i).hide()
   load("res://v660/swit.gd").build(self)
   preload("res://v660/e191.gd").build(self)
  for lamp in find_children("*","OmniLight3D",true,false):
   night_lights.append([lamp,lamp.light_energy])
+ set_process(true)
  print("TW660 sectors loaded ",count," footprints")
 func _process(_dt):
  var level=smoothstep(.002,.56,maxf(a.dark,.64 if a.quick_dusk or a.city.settings.values.time==2 else .0))
@@ -538,8 +558,11 @@ func stair_return(bay):
     if local_point.x>half.x or local_point.y>half.y or local_point.z>half.z:return ""
  return str(wall.name)
 
-func finish_joinery():
+func finish_joinery(loader=null):
+ var completed_bays=0
  for bay in pending_bays:
+  if loader and completed_bays%32==0 and loader.budget_spent():await loader.stage(67.+7.*completed_bays/pending_bays.size(),"Okna, witryny i drzwi")
+  completed_bays+=1
   var face=bay[0]
   var other=enclosed_by(face,bay[1],bay[2],bay[3])
   if other!=null:

@@ -1,4 +1,8 @@
 """Production scene route exerciser. No in-route teleportation, screenshots or visual scores."""
+import sys
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+import engine660
 import argparse, tempfile, time, hashlib, importlib.util, json, shutil, subprocess
 from pathlib import Path
 from evidence import manifest,snapshot,base,sha
@@ -203,12 +207,12 @@ if opts.prefix_run:
     (folder/'prefix_source.json').write_text(json.dumps({'run':opts.prefix_run,'original_pilot':original_info['test_revision'],
         'driver':sha(folder/'pilot.gd'),'through':opts.through,'cases':len(tasks)},indent=2),encoding='utf8')
 log=folder/'engine.log'
-cmd=[str(out/'TarnowWalk.exe'),'--headless','--fullscreen','--fixed-fps','60','--log-file',str(log),'--','--tw-probe','--expanded','--results='+route_id]
+cmd=[str(out/'TarnowWalk.exe'),'--headless','--fixed-fps','60','--log-file',str(log),'--','--tw-probe','--expanded','--results='+route_id]
 if opts.trace_crossers:cmd.append('--trace-crossers')
 if opts.detail:cmd.append('--motion-detail')
 print(folder,'cases',len(tasks),flush=True)
 # Fail closed on a dependency error even when some gameplay remains usable.
-with subprocess.Popen(cmd,cwd=out) as proc:
+with engine660.process(cmd,cwd=out) as proc:
     deadline=time.monotonic()+140+90*len(tasks)
     cursor=0
     while proc.poll() is None:

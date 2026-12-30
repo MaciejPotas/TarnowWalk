@@ -19,15 +19,18 @@ var geo
 var bark_shader=Shader.new()
 var camera_crowns=[]
 
-static func build(world,d):
+static func build(world,d,loader=null):
  var started=Time.get_ticks_msec()
  var garden=new()
  garden.name="WinterTrees"
  d.add_child(garden)
  garden.add_to_group("chase_canopies")
- garden.populate(world,d.a)
+ garden.set_process(false)
+ await garden.populate(world,d.a,loader)
+ if loader:await loader.stage(89,"Świerki i nasadzenia")
  garden.frost_spruces(d)
- garden.settle(d)
+ await garden.settle(d,loader)
+ garden.set_process(true)
  garden.move_lamp(world,d)
  garden.geo=null
  print("WINTER_TREES_MS ",Time.get_ticks_msec()-started)
@@ -46,7 +49,7 @@ func _process(_dt):
   mesh.visible=season!=2
  visible=season==2
 
-func populate(world,weather):
+func populate(world,weather,loader=null):
  climate=weather
  bark_shader.code="""shader_type spatial;
  varying vec3 v;
@@ -90,6 +93,7 @@ func populate(world,weather):
   var index=posmod(hash(item.name),6)
   var id="Street%d"%index
   if not library.has(id):
+   if loader:await loader.stage(88,"Korony lip")
    library[id]=linden(index)
    var material=ShaderMaterial.new()
    material.shader=bark_shader
@@ -101,7 +105,7 @@ func populate(world,weather):
   pose.basis=pose.basis.scaled_local(Vector3(.811+hsh*.009,h,.87+hsh*.006))
   place(library[id],pose,"Tilia_"+str(original.size()))
  original_spruce(world.get_node("Krakowska"))
- var old=krakowska(world.get_node("Krakowska"))
+ var old=await krakowska(world.get_node("Krakowska"),loader)
  _process(0.)
  print("WINTER_TREES street=",original.size()," avenue=",old," regional_shapes=",library.size())
 
@@ -254,7 +258,7 @@ func linden(index):
 # Each cone in landscape650.py has six vertical edges, H=2.52s, base
 # radius 1.56s and crown radius .58s. Require agreement of at least five
 # separately oriented crown centres before adding a tree's twig geometry.
-func krakowska(region):
+func krakowska(region,loader=null):
  var centers={}
  for source in region.find_children("foliage650_*","MeshInstance3D",true,false):
   if not source.mesh or not source.visible:continue
@@ -299,12 +303,16 @@ func krakowska(region):
   var angle=rec[2]
   var size_id=roundi(scale0*1000.)
   var id="Avenue%d"%size_id
-  if not library.has(id):library[id]=road_crown(scale0)
+  if not library.has(id):
+   if loader and loader.budget_spent():await loader.stage(88,"Aleje Krakowskiej")
+   library[id]=road_crown(scale0)
   place(library[id],Transform3D(Basis(Vector3.UP,float(angle)),p),"Avenue_%d"%count)
   count+=1
   if count<7:print("TW_AVENUE ",p," ",scale0," ",angle)
  print("TREE_CROWNS ",centers.size()," ",count)
+ if loader:await loader.stage(89,"Zieleń uliczna")
  pits(region)
+ if loader:await loader.stage(89,"Drzewa przy chodnikach")
  isolate_crowns(region,centers.values())
  return count
 
@@ -647,7 +655,7 @@ func leaves(street=false):
     var c=Color(hue,rnd(.21,.98),clampf((centre.y+(3.87 if street else 0.))/5.,.28,1.),1.)
     side.quad(start,mid-lateral,tip,mid+lateral,plane,c)
 
-func settle(d):
+func settle(d,loader=null):
  var lifeline=Node3D.new()
  lifeline.name="Riparian"
  d.add_child(lifeline)
@@ -701,6 +709,7 @@ func settle(d):
  free_root=true
  for n in 5:
   buds.clear()
+  if loader:await loader.stage(89,"Skwery i ogrody")
   templates.append(linden(8+n))
   for part in templates[n]:
    templates[n][part].surface_set_material(0,foliage if part=="Canopy" else riparian_bark)
@@ -738,11 +747,12 @@ func settle(d):
   stem_body.shape=cylinder
   stem_body.position=foot+Vector3.UP*(cylinder.height*.5-.127)
   block.add_child(stem_body)
- undergrowth(d,records,lifeline)
- banks(d,lifeline)
+ await undergrowth(d,records,lifeline,loader)
+ await banks(d,lifeline,loader)
  previous=-2
  _process(0.)
  print("TW_GROVES stems=",block.get_child_count()," crowns=",crown_count)
+ if loader:await loader.stage(90,"Ogrody i dziedzińce")
  retaining(d,lifeline)
  north_trees(d,templates,lifeline)
  courtyard_trees(d,templates,lifeline)
@@ -899,7 +909,7 @@ func rosette(d,foot,size,damp):
    grass.quad(p+u,p-u,elbow-u*.62,elbow+u*.62,n,c)
    grass.quad(elbow+u*.62,elbow-u*.62,tip,tip+u*.11,n,c)
 
-func undergrowth(d,records,lifeline):
+func undergrowth(d,records,lifeline,loader=null):
  var groups={}
  for r in records:
   var key=Vector2i(floori(r[0]/42.),floori(r[1]/42.))
@@ -925,6 +935,7 @@ func undergrowth(d,records,lifeline):
  """
  meadow.shader=blades
  for key in groups:
+  if loader and loader.budget_spent():await loader.stage(90,"Roślinność")
   geo=Geo.new()
   geo.group="Herbs"
   for r in groups[key]:
@@ -942,9 +953,10 @@ func undergrowth(d,records,lifeline):
   obj.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
   lifeline.add_child(obj)
 
-func banks(d,root):
+func banks(d,root,loader=null):
  var river=JSON.parse_string(FileAccess.get_file_as_string("res://v660/river.json"))
  for j in range(17,30):
+  if loader and loader.budget_spent():await loader.stage(90,"Brzegi Wątoku")
   geo=Geo.new()
   geo.group="Banks"
   var a=Vector3(river[j][0],0.,river[j][1])

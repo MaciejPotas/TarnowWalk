@@ -104,9 +104,13 @@ func set_photographic_profile(active: bool):
 	window_mat.set_shader_parameter("photographic",active)
 	seasonal(city.settings.values)
 	update_light(0.,city.settings.values,get_viewport().get_camera_3d(),true)
+var preparing=false
 func setup(root):
+	var loader=get_node_or_null("/root/WinterLoading")
+	preparing=loader!=null
 	add_child(preload("res://k63/recorder.gd").new())
-	preload("res://k63/install.gd").apply(root.get_parent())
+	await preload("res://k63/install.gd").apply(root.get_parent(),loader)
+	if loader:await loader.stage(31,"Oświetlenie uliczne")
 	city=root;sun=root.get_parent().get_node("Summer/Sun");env=root.get_parent().get_node("Summer/Atmosphere").environment
 	env.sky.process_mode=Sky.PROCESS_MODE_QUALITY
 	env.sky.radiance_size=Sky.RADIANCE_SIZE_64
@@ -126,6 +130,7 @@ func setup(root):
 	exposed.shader=COVER
 	exposed.set_shader_parameter("legacy_shelter",false)
 	for mesh in root.get_parent().find_children("*","MeshInstance3D",true,false):
+		if loader and loader.budget_spent():await loader.stage(31,"Materiały elewacji")
 		if not mesh.mesh or not mesh.visible:continue
 		for i in mesh.mesh.get_surface_count():
 			var m=mesh.get_active_material(i)
@@ -137,8 +142,10 @@ func setup(root):
 				road_surfaces.append([mesh,i])
 			if id.begins_with("foliage") or id=="leaf":leaf_surfaces.append([mesh,i,m])
 			if snow_material(id):snow_surfaces.append([mesh,i,m])
+	if loader:await loader.stage(32,"Tekstury i detale")
 	photo.refresh_materials()
-	if photo.enabled:minification.prepare(city.get_parent(),photo)
+	if photo.enabled:await minification.prepare(city.get_parent(),photo,loader)
+	if loader:await loader.stage(32,"Witryny i wnętrza")
 	var room=preload("res://citylife/assets/window_rooms.glb").instantiate();add_child(room)
 	preload("res://k63/windows.gd").prepare(room)
 	window_mat.shader=WINDOW
@@ -170,17 +177,27 @@ func setup(root):
 		p.y=city.floor_at(p,8.,5.)+2.8
 		if p.is_finite():add_lamp(p)
 	festive=preload("res://citylife/festive.gd").new();add_child(festive);festive.hide()
+	if loader:await loader.stage(33,"Plac Sobieskiego")
 	square.setup(root.get_parent(),exposed)
 	plaza.setup(root.get_parent(),square.wet,window_mat)
 	snowfield.bind_square(root.get_parent(),square.paving)
-	detail.setup(root.get_parent(),self)
+	await detail.setup(root.get_parent(),self,loader)
 	make_snow()
 	city.settings.values.merge(study.twilight(city.settings.values),true)
 	city.settings.values.quality=2
 	var player_ui=city.get_parent().get_node("Interface")
 	player_ui.config.set_value("display","quality",2)
 	player_ui.apply_settings()
-	if DisplayServer.get_name()!="headless":DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
+	if DisplayServer.get_name()!="headless":
+		if OS.has_environment("TW660_ISOLATED"):
+			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+			DisplayServer.window_set_size(Vector2i(1920,1080))
+			Input.mouse_mode=Input.MOUSE_MODE_VISIBLE
+		else:DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
+	preparing=false
+	# Legacy CityLife starts asynchronously on its first physics frame.
+	# Its initial apply may have run while the overlay was yielding.
+	if loader:root.apply(true)
 	if "--tw-probe" in OS.get_cmdline_user_args():
 		var probe=preload("res://v660/probe.gd").new()
 		add_child(probe)
@@ -204,6 +221,7 @@ func make_snow():
 	var quad=QuadMesh.new();quad.size=Vector2(.074,.074)
 	flake_mat.shader=preload("res://citylife/flakes.gdshader");flake_mat.set_shader_parameter("shelter",preload("res://citylife/assets/shelter.png"));quad.material=flake_mat;flakes.draw_pass_1=quad;flakes.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 func seasonal(v):
+	if preparing:return
 	if quick_dusk:v=study.twilight(v)
 	for row in background:row[0].material_override=residential if photo.enabled and v.interiors==1 else row[1]
 	for rec in road_surfaces:
@@ -260,6 +278,7 @@ func seasonal(v):
 	window_mat.set_shader_parameter("density",v.window_pct*.01)
 	for room in window_nodes:room.visible=v.interiors==1
 func update_light(dt,v,cam,immediate=false):
+	if preparing:return
 	if quick_dusk:v=study.twilight(v)
 	street.tick(city,dt,v.season==2)
 	if walker.process_mode!=Node.PROCESS_MODE_DISABLED:tracks.tick(walker,v.season==2,coating)

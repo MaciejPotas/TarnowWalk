@@ -14,7 +14,15 @@ const PLACES=[
  ["Bernardyńska",261.,.0,36.,-1.21,.04],
  ["Basteja - Wałowa 25",213.57,6.65,-234.47,2.68,.17],
  ["Wałowa - za zakrętem",311.86,6.,-233.89,-1.96,.07],
- ["Wałowa - zakręt",245.44,6.,-244.108,-1.63,.06]]
+ ["Wałowa - zakręt",245.44,6.,-244.108,-1.63,.06],
+ ["Wałowa",173.,4.09,-235.,-1.46,.11],
+ ["Wałowa - dalsza część",374.,2.05,-203.,-2.16,.08],
+ ["Wielkie Schody",211.,3.65,-18.,.28,.19],
+ ["Bima Starej Synagogi",319.,4.96,-167.,-.68,.18],
+ ["Wekslarska",346.,5.55,-84.,1.88,.085],
+ ["Zakątna",330.,5.34,-50.,-1.28,.07],
+ ["Rybna",275.,5.51,-205.,.19,.12],
+ ["Kręta",354.,4.79,-116.,2.43,.11]]
 const PARK=[
  [-32.,-.80,15.46,-1.071,0],
  [-115.,-3.35,61.77,2.08,1],
@@ -32,6 +40,7 @@ var buttons=[]
 var chosen=0
 var info
 var active_menu
+var preview
 var busy=false
 var ext
 var original_location
@@ -39,14 +48,22 @@ func run(env):
  a=env
  process_mode=PROCESS_MODE_ALWAYS
  var world=a.city.get_parent()
+ var loader=get_node_or_null("/root/WinterLoading")
  ui=world.get_node("Interface")
  ui.hint.text="WASD  Ruch     Shift  Bieg     Spacja  Skok     V  Widok     B  Deska     E  Auto     F1  Pomoc"
  ui.overlay.color=Color("061a2433")
  original_location=ui.location
  if ResourceLoader.exists("res://v660/district.gd"):
-  ext=load("res://v660/district.gd").new()
+  var script="res://v660/district.gd"
+  if loader:
+   await loader.stage(34,"Materiały zimowe")
+   if ResourceLoader.load_threaded_request(script,"Script")==OK:
+    while ResourceLoader.load_threaded_get_status(script)==ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+     await get_tree().process_frame
+    ext=ResourceLoader.load_threaded_get(script).new()
+  if not ext:ext=load(script).new()
   world.add_child(ext)
-  ext.setup(a)
+  await ext.setup(a,loader)
   # Rebuilt district meshes can have fewer surfaces than at registration.
   # F6 must never reapply a photo/seasonal override to a retired slot.
   for records in [a.photo.records,a.snow_surfaces,a.road_surfaces,a.leaf_surfaces]:
@@ -55,6 +72,7 @@ func run(env):
     if not is_instance_valid(row[0]) or not row[0].mesh or row[1]>=row[0].mesh.get_surface_count():
      print("C105 retired slot ",row[1]," ",row[0])
      records.remove_at(i)
+ if loader:await loader.stage(93,"Samochody i deskorolka")
  ride=preload("res://v660/mobility.gd").new()
  ride.name="Mobility"
  world.add_child(ride)
@@ -63,11 +81,17 @@ func run(env):
   var h=a.city.floor_at(Vector3(p[0],p[1],p[2]),p[1],6.)
   if is_finite(h):p[1]=h
  ride.setup(a,park)
+ if loader:await loader.stage(96,"Przygotowanie menu")
  a.diagnostics=preload("res://v660/diagnostics.gd").new()
  add_child(a.diagnostics)
  a.diagnostics.setup(self)
  await get_tree().process_frame
- if "--diag-test" in OS.get_cmdline_user_args() or "--diag-bench" in OS.get_cmdline_user_args():
+ if loader:await loader.finish()
+ if "--qa-startup" in OS.get_cmdline_user_args():
+  var startup=load("res://v660/startup_test.gd").new()
+  add_child(startup)
+  startup.call_deferred("run",self)
+ elif "--diag-test" in OS.get_cmdline_user_args() or "--diag-bench" in OS.get_cmdline_user_args():
   var test=load("res://v660/diag_test.gd").new()
   add_child(test)
   test.call_deferred("run",self)
@@ -76,7 +100,7 @@ func run(env):
   add_child(qa)
   qa.call_deferred("run",self)
 func _process(_dt):
- if not ui or not is_instance_valid(ride):return
+ if not ui or not is_instance_valid(ride) or not a.diagnostics:return
  if ui.start_menu_open and ui.overlay.visible:
   if not is_instance_valid(active_menu) or active_menu.get_parent()!=ui.panel:
    menu()
@@ -114,23 +138,63 @@ func option(t:String,cb:Callable):
  b.add_theme_stylebox_override("pressed",panel_style("b3915b"))
  b.pressed.connect(cb)
  return b
+# Keep the stable C105 numerical IDs used by the game and QA scripts.
+# Only the presentation order is grouped by neighbourhood.
+class LocationPicker:
+ extends VBoxContainer
+ signal item_selected(index)
+ const GROUPS=[
+  ["Plac Sobieskiego i Krakowska",[0,2,3,7,1]],
+  ["Rynek i katedra",[4,5,6,9]],
+  ["Wałowa i Basteja",[16,13,15,14,17]],
+  ["Dawna dzielnica żydowska",[11,19,22,23,20,21]],
+  ["Wielkie Schody i Burek",[18,12,10,8]]]
+ var area=OptionButton.new()
+ var street=OptionButton.new()
+ var selected=0
+ var locations
+ func setup(rows,style):
+  locations=rows
+  for box in [area,street]:
+   box.custom_minimum_size.y=44
+   box.add_theme_font_size_override("font_size",17)
+   box.add_theme_stylebox_override("normal",style)
+   add_child(box)
+  for group in GROUPS:area.add_item(group[0])
+  area.item_selected.connect(change_area)
+  street.item_selected.connect(change_street)
+  select(0)
+ func change_area(index):
+  select(GROUPS[index][1][0])
+  item_selected.emit(selected)
+ func change_street(index):
+  selected=street.get_item_id(index)
+  item_selected.emit(selected)
+ func select(index):
+  for i in GROUPS.size():
+   if index not in GROUPS[i][1]:continue
+   selected=index
+   area.select(i)
+   street.clear()
+   for id in GROUPS[i][1]:street.add_item(locations[id][0],id)
+   street.select(street.get_item_index(index))
+   return
+
 func menu():
  for n in ui.panel.get_children():
   ui.panel.remove_child(n)
   n.queue_free()
  ui.panel.add_theme_constant_override("separation",13)
- active_menu=ui.label("T A R N Ó W    /    Z I M A                         C105  DIAG",13,Color("deb987"))
+ active_menu=ui.label("T A R N Ó W    /    Z I M A                         %s"%ProjectSettings.get_setting("application/config/checkpoint","W660C108"),13,Color("deb987"))
  ui.panel.add_child(active_menu)
  var title=ui.label("Tarnów Walk",40)
  title.add_theme_font_override("font",ui.title_font)
  ui.panel.add_child(title)
  ui.panel.add_child(HSeparator.new())
  ui.panel.add_child(ui.label("MIEJSCE STARTU",13,Color("deb987")))
- places=OptionButton.new()
- places.custom_minimum_size.y=47
- places.add_theme_font_size_override("font_size",18)
- places.add_theme_stylebox_override("normal",panel_style("29494c"))
- for p in PLACES:places.add_item(p[0])
+ places=LocationPicker.new()
+ places.setup(PLACES,panel_style("29494c"))
+ places.item_selected.connect(show_preview)
  ui.panel.add_child(places)
  ui.panel.add_child(ui.label("SPOSÓB PORUSZANIA SIĘ",13,Color("deb987")))
  var row=HBoxContainer.new()
@@ -157,6 +221,12 @@ func menu():
  ui.panel.add_child(space)
  ui.panel.add_child(ui.label("F1   Pomoc     •     Esc   Menu     •     F12   Zdjęcie",14))
  ui.panel.add_child(ui.label("GUGiK  CC BY 4.0     •     © OpenStreetMap  ODbL",12,Color("9fbcb7")))
+ if is_instance_valid(preview):preview.stop()
+ preview=preload("res://v660/promenade_menu.gd").new()
+ add_child(preview)
+ preview.setup(self)
+func show_preview(index):
+ if is_instance_valid(preview):preview.select(index)
 func choose(i):
  chosen=i
  for j in 3:
@@ -168,8 +238,23 @@ func launch():
 func begin(index:int,how:int):
  if busy:return
  busy=true
+ var fade=null
+ if is_instance_valid(preview):
+  if not OS.has_environment("TW660_ISOLATED") and DisplayServer.get_name()!="headless" and OS.get_cmdline_user_args().is_empty():
+   fade=CanvasLayer.new()
+   fade.layer=95
+   add_child(fade)
+   var shade=ColorRect.new()
+   shade.color=Color("071f29")
+   fade.add_child(shade)
+   shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+   shade.modulate.a=0.
+   await create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS).tween_property(shade,"modulate:a",1.,.12).finished
+  preview.stop()
+  preview=null
  ride.start(0)
  ui.choose_start(index==1)
+ if OS.has_environment("TW660_ISOLATED"):Input.mouse_mode=Input.MOUSE_MODE_VISIBLE
  var player=a.walker
  await get_tree().physics_frame
  if index>1:
@@ -183,11 +268,17 @@ func begin(index:int,how:int):
   else:push_error("Missing ground "+p[0])
  for i in 4:await get_tree().physics_frame
  ride.start(how)
+ if fade:
+  var tween=create_tween()
+  tween.tween_property(fade.get_child(0),"modulate:a",0.,.21)
+  tween.tween_callback(fade.queue_free)
+ print("TW_BOOT control_ms=",Time.get_ticks_msec()," index=",index," mode=",ride.mode)
  busy=false
 var help_layer
 var was_paused
 var mouse
 func _input(e):
+ if not a or not a.diagnostics:return
  if not (e is InputEventKey and e.pressed and not e.echo):return
  if e.keycode==KEY_F1 or (e.keycode==KEY_ESCAPE and is_instance_valid(help_layer)):
   get_viewport().set_input_as_handled()

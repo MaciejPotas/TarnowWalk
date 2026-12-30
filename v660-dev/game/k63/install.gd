@@ -1,7 +1,7 @@
 extends RefCounted
 
 # Patch only the named surfaces from the 62w build. Keep all other scene resources.
-static func apply(world:Node):
+static func apply(world:Node,loader=null):
  if world.has_node("K63"):return
  var folder=Node3D.new()
  folder.name="K63"
@@ -11,6 +11,7 @@ static func apply(world:Node):
  var plan=JSON.parse_string(FileAccess.get_file_as_string("res://k63/layout.json"))
  var data=FileAccess.open("res://k63/layout.bin",FileAccess.READ)
  for path in plan.edits:
+  if loader and loader.budget_spent():await loader.stage(30,"Chodniki i przejścia")
   var target=world.get_node(path)
   var original=target.mesh
   var replacement=ArrayMesh.new()
@@ -51,6 +52,7 @@ static func apply(world:Node):
  atlas.generate_mipmaps()
  var paint=ImageTexture.create_from_image(atlas)
  for batch in plan.meshes:
+  if loader and loader.budget_spent():await loader.stage(30,"Pierzeje i szyldy")
   var geom=ArrayMesh.new()
   for surface in batch.layers:
    var a=[]

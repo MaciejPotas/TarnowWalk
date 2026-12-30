@@ -1,4 +1,8 @@
 """Run the gauge visibility regression with the Windows export template."""
+import sys
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+import engine660
 import os
 from pathlib import Path
 import subprocess
@@ -37,7 +41,7 @@ def run(base, dest):
     log = dest / "dial.log"
     (dest / "override.cfg").write_text(
         '[application]\nrun/main_scene="res://v660/dial.tscn"\n', encoding="utf-8")
-    proc = subprocess.run([dest / "TarnowWalk.exe", "--headless", "--log-file", log,
+    proc = engine660.run([dest / "TarnowWalk.exe", "--headless", "--log-file", log,
                            "--quit-after", "5"], cwd=dest, timeout=120,
                           env=dict(os.environ, APPDATA=str(dest / "userdata")))
     text = log.read_text(encoding="utf-8")

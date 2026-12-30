@@ -28,19 +28,27 @@ var L:float
 var address:int
 var rng=RandomNumberGenerator.new()
 
-static func build(district,world):
+static func build(district,world,loader=null):
  var work=new()
  work.generate(district,world)
+ if loader:await loader.stage(83,"Wschodnia pierzeja Rynku")
  load("res://v660/east.gd").new().install(district,world)
+ if loader:await loader.stage(83,"Zachodnia pierzeja Rynku")
  load("res://v660/west.gd").new().west(district,world)
+ if loader:await loader.stage(83,"Południowa pierzeja Rynku")
  load("res://v660/south.gd").new().district_fronts(district,world)
 
+ if loader:await loader.stage(83,"Muzeum")
  load("res://v660/museum.gd").new().courtyard(district)
+ if loader:await loader.stage(83,"Oficyny przy Rynku")
  load("res://v660/market_wings.gd").new().build_wings(district)
 
+ if loader:await loader.stage(83,"Zabudowa centrum")
  load("res://v660/krus.gd").new().renew(district,world)
+ if loader:await loader.stage(83,"Początek Wałowej")
  load("res://v660/walowa4.gd").new().renew(district,world)
 
+ if loader:await loader.stage(83,"Kamienice narożne")
  load("res://v660/gold.gd").new().crossroads(district)
  preload("res://v660/market_collision.gd").new().build(district,world)
 

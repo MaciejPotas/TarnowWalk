@@ -1,4 +1,8 @@
 """Developer physics regression, separate from independent acceptance."""
+import sys
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+import engine660
 import argparse, importlib.util, shutil, subprocess, sys, tempfile, time, hashlib, json
 from pathlib import Path
 src = Path(__file__).resolve().parents[2]
@@ -71,7 +75,7 @@ for fps in opts.fps:
     for car in opts.models:
         run_id = f'motion-{car}-{fps}' + ('-meeting' if opts.meeting else '-crowd' if opts.crowd else '-bench' if opts.bench else '-contacts' if opts.contacts else '-routes' if opts.routes else ('-asphalt' if opts.asphalt else '-setts'))
         log = out/f'{run_id}.log'
-        cmd = [str(out/'TarnowWalk.exe'), '--headless', '--fullscreen', '--fixed-fps', str(fps), '--log-file', str(log),
+        cmd = [str(out/'TarnowWalk.exe'), '--headless', '--fixed-fps', str(fps), '--log-file', str(log),
                '--', '--tw-probe', '--model='+str(car), '--motion-id='+run_id]
         if opts.crowd:
             cmd.append('--crowd')
@@ -97,7 +101,7 @@ for fps in opts.fps:
             time.sleep(3)
         started=time.time_ns()
         try:
-            code=subprocess.run(cmd,cwd=out,timeout=150).returncode
+            code=engine660.run(cmd,cwd=out,timeout=150).returncode
         except subprocess.TimeoutExpired:
             code=-1
         for path in [log,log.with_suffix('.jsonl')]:

@@ -39,7 +39,7 @@ func run(qa):
 	for i in 12:await qa.t.process_frame
 	await qa.hub.begin(10,0)
 	await qa.tick(9)
-	qa.check("parking_display",DisplayServer.window_get_mode()==3 and qa.hub.ui.config.get_value("display","quality")==2 and qa.hub.a.city.settings.values.quality==2)
+	qa.check("parking_display",DisplayServer.window_get_mode()==(0 if OS.has_environment("TW660_ISOLATED") else 3) and qa.hub.ui.config.get_value("display","quality")==2 and qa.hub.a.city.settings.values.quality==2)
 	qa.check("parking_roster",qa.hub.ride.cars.size()==10)
 	log_file=FileAccess.open(qa.dir+"/parked.jsonl",FileAccess.WRITE)
 	camera=Camera3D.new()

@@ -1,7 +1,11 @@
 """Run from any directory using python run.py BASE NEW_REPORT_DIRECTORY [street|models|swit|north|east|west|south|trees|museum|groves].
 BASE is the original folder accepted by build660.py. Defaults to all ten visual tests.
-Tests all launch at full screen and maximum quality. Caches are report-local.
+Tests launch in an isolated window and maximum quality. Caches are report-local.
 """
+import sys
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+import engine660
 from pathlib import Path
 import json
 import os
@@ -52,16 +56,16 @@ def run(base, dest, mode, env):
         subprocess.run([sys.executable, overlay / 'build660.py', base, out], check=True)
     dynamic = mode in ('street', 'north', 'east', 'west', 'south', 'trees', 'museum', 'groves')
     logfile = out / (mode + '.log')
-    launch = [out / 'TarnowWalk.exe', '--fullscreen', '--log-file', logfile,
+    launch = [out / 'TarnowWalk.exe', '--log-file', logfile,
               '--quit-after', '1800' if mode == 'street' else ('1350' if mode in ('south', 'trees', 'museum', 'groves') else '240'), '--', '--qa660' if dynamic else '--tw-probe']
-    subprocess.run(launch, cwd=out, env=env, check=True, timeout=300)
+    engine660.run(launch, cwd=out, env=env, check=True, timeout=300)
     log = logfile.read_text(encoding='utf-8')
     if 'ERROR:' in log or ' FAIL' in log:
         raise RuntimeError(logfile)
     if mode in ('north', 'east', 'west', 'south', 'trees', 'museum', 'groves'):
         frames = [json.loads(row) for row in (out / 'captures/telemetry.jsonl').read_text(encoding='utf-8').splitlines()]
         ok = (log.count('NORTH_REPLACED') == 4 and frames and
-              all((r['fullscreen'], r['profile'], r['quality']) == (3, 2, 2) for r in frames) and
+              all(engine660.valid_display(r) and r['quality']==r['profile']==2 for r in frames) and
               len(list((out / 'captures').glob('*.jpg'))) == {'north':30,'east':36,'west':49,'south':67,'trees':36,'groves':311,'museum':30+log.count('AI_VERIFY ')}[mode] and
               (mode != 'east' or log.count('EAST_REPLACED') == 5) and
               (mode != 'museum' or (sum(line.startswith('COURT ') for line in log.splitlines())==7 and 'TW_ANNEX_D7CD planes=6 walls=9' in log and log.count('AI_VERIFY ')>0 and log.count('COURT_ATTIC ')==1 and log.count('AI_VERIFY ')==log.count('AI_ROTATION '))) and
@@ -74,7 +78,7 @@ def run(base, dest, mode, env):
     elif dynamic:
         frames = [json.loads(row) for row in (out / 'captures/telemetry.jsonl').read_text(encoding='utf-8').splitlines()]
         ok = ('QA_DYNAMICS 0' in log and log.count(' PASS') == 47 and frames and
-              all((r['fullscreen'], r['profile'], r['quality']) == (3, 2, 2) for r in frames) and
+              all(engine660.valid_display(r) and r['quality']==r['profile']==2 for r in frames) and
               len(list((out / 'captures').glob('*.jpg'))) == 99)
     else:
         n = 27 if mode == 'models' else 10

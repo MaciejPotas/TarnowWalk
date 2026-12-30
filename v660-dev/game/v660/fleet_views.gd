@@ -59,7 +59,7 @@ func run(controller):
  for j in 12:await qa.t.process_frame
  await qa.hub.begin(7,0)
  await qa.tick(8)
- qa.check("fleet_display",DisplayServer.window_get_mode()==3 and qa.hub.ui.config.get_value("display","quality")==2 and qa.hub.a.city.settings.values.quality==2)
+ qa.check("fleet_display",DisplayServer.window_get_mode()==(0 if OS.has_environment("TW660_ISOLATED") else 3) and qa.hub.ui.config.get_value("display","quality")==2 and qa.hub.a.city.settings.values.quality==2)
  # Keep the location and entry prompts out of the inspection images only.
  qa.hub.ui.hide()
  walker=qa.hub.a.walker

@@ -1,4 +1,5 @@
 """Verify the live Windows package against the source, captures and instrumented probe."""
+import engine660
 from pathlib import Path
 import csv, hashlib, json, struct, sys
 import building_policy as policy
@@ -77,7 +78,7 @@ def main(tag, frontage, count, proofs, e191=None, decf=None, df82=None, stairs=N
     captures={}
     for key,frame in data.items():
         path = views/(key+'.jpg')
-        verify(frame['renderer']=='forward_plus' and frame['fullscreen'] in (3,4)
+        verify(frame['renderer']=='forward_plus' and engine660.valid_display(frame)
                and frame['profile']==frame['quality']==2 and frame['size']==[1920,1080],key)
         captures[path.name]=digest(path)
         b = path.read_bytes()

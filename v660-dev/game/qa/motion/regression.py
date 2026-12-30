@@ -47,7 +47,7 @@ def scan(folder,prior):
                 checks=[l for l in status if l.startswith(('FAIL ','SCRIPT ERROR','ERROR:'))]
                 if not samples or not item['passed'] or item['code'] or passes!=expected.get(key):
                     checks.append('incomplete trial')
-                if not {'--fullscreen','--headless','--fixed-fps'}.issubset(item['command']):checks.append('engine switches')
+                if not {'--headless','--fixed-fps'}.issubset(item['command']) or '--fullscreen' in item['command']:checks.append('engine switches')
                 for i,row in enumerate(map(json.loads,samples)):
                     if row['tick']!=i or not all(math.isfinite(x) for x in row['position']):
                         checks.append('trace integrity')

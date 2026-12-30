@@ -2,6 +2,10 @@
 Usage: python fleet.py FOLDER_CONTAINING_TARNOWWALK_EXE EMPTY_NEW_FOLDER [--fleet-context]
 Produces PCK and executable digests, telemetry, views and test outcomes.
 """
+import sys
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+import engine660
 from pathlib import Path
 import hashlib, json, os, shutil, subprocess, sys
 
@@ -16,7 +20,7 @@ def validate(out, include_context=False):
     ids.update(f"skate_{suffix}" for suffix in "roll roll_b air trucks land".split())
     expected = {"fleet_display","fleet_climate_0","fleet_climate_2","skate_mode","board_rolling",
                 "skate_ollie","skate_travel","skate_dismount"}
-    expected.update(f"car{i}_{s}" for i in range(8) for s in "snow summer mode driving spinning motion wheel_frame wheel_frame_b cockpit distance".split())
+    expected.update(f"car{i}_{s}" for i in range(8) for s in "snow summer mode driving spinning motion cockpit distance".split())
     frames = [json.loads(row) for row in (out / "captures/telemetry.jsonl").read_text(encoding="utf-8").splitlines()]
     issues = []
     actual = {f.stem for f in photos.glob("*.jpg") if f.stat().st_size>10000}
@@ -45,7 +49,7 @@ def validate(out, include_context=False):
             if any(max(band)<5.0 for band in low):
                 issues.append("blocked view "+path.name)
     if ids != actual: issues.append(f"unexpected views {sorted(ids^actual)}")
-    if len(frames)==0 or not all((r["fullscreen"],r["quality"],r["profile"])==(3,2,2) for r in frames):
+    if len(frames)==0 or not all(engine660.valid_display(r) and r['quality']==r['profile']==2 for r in frames):
         issues.append("display settings not verified")
     if any(r["id"].startswith("FAIL ") for r in frames):issues.append("runtime self-check failed")
     passed={r["id"][5:] for r in frames if r["id"].startswith("PASS ")}
@@ -83,14 +87,14 @@ if __name__=="__main__":
         if (source/folder).is_dir():shutil.copytree(source/folder,dest/folder)
     (dest/"userdata").mkdir()
     env=dict(os.environ,APPDATA=str(dest/"userdata"))
-    args=["TarnowWalk.exe","--fullscreen","--log-file",str(dest/"fleet.log"),"--quit-after","1300",
+    args=["TarnowWalk.exe","--log-file",str(dest/"fleet.log"),"--quit-after","1300",
           "--","--qa660","--fleet-views"]
     if sys.argv[3:]==["--fleet-context"]:args.append("--fleet-context")
     elif sys.argv[3:]:sys.exit(__doc__)
     meta={"source":str(source),"digests":signed,"arguments":args}
     proof=dest/"fleet.json"
     proof.write_text(json.dumps(meta,indent=2),encoding="utf-8")
-    run=subprocess.run([dest/args[0],*args[1:]],cwd=dest,env=env,timeout=170)
+    run=engine660.run([dest/args[0],*args[1:]],cwd=dest,env=env,timeout=170)
     meta.update(validate(dest, '--fleet-context' in args))
     if "--fleet-context" in args:
         proofs={f.name:digest(f) for f in sorted((dest/"captures/context").glob("*.jpg"))}

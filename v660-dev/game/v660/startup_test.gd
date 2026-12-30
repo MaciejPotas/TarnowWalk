@@ -1,0 +1,118 @@
+extends Node
+
+# --qa-startup. One process, all starts, the real Menu and Mobility code.
+var hub
+var t
+var output
+var rendered
+var bad=[]
+var results=[]
+
+func verify(ok,label):
+ if not ok:
+  bad.append(label)
+  print("TW_START FAIL ",label)
+
+func wait_physics(n):
+ for i in n:await t.physics_frame
+
+func snapshot():
+ var people={}
+ var cars={}
+ for person in hub.a.city.people.actors:
+  if is_instance_valid(person):people[person.get_instance_id()]=person.global_position
+ for group in hub.ride.traffic_priority.controllers:
+  for car in group.vehicles:
+   if is_instance_valid(car.node):cars[car.node.get_instance_id()]=car.node.global_position
+ return [people,cars]
+
+func moved(before,after):
+ var n=0
+ for id in before:
+  if after.has(id) and before[id].distance_to(after[id])>.025:n+=1
+ return n
+
+func frame(label):
+ if not rendered:return
+ await RenderingServer.frame_post_draw
+ var photo=get_viewport().get_texture().get_image()
+ verify(photo.save_jpg(output.path_join(label+".jpg"),.89)==OK,"save "+label)
+
+func run(controller):
+ process_mode=PROCESS_MODE_ALWAYS
+ hub=controller
+ t=get_tree()
+ output=OS.get_executable_path().get_base_dir().path_join("Startup")
+ DirAccess.make_dir_recursive_absolute(output)
+ rendered=DisplayServer.get_name()!="headless"
+ await wait_physics(20)
+ verify(is_instance_valid(hub.preview),"preview")
+ if not bad.is_empty():
+  t.quit(1)
+  return
+ var player=hub.a.walker
+ var anchor=player.global_transform
+ var actors=snapshot()
+ var camera=hub.preview.camera
+ var pose=camera.global_transform
+ var elapsed=hub.a.elapsed
+ var district=hub.ext.get_instance_id()
+ await frame("menu-before")
+ Input.action_press("forward")
+ await wait_physics(84)
+ Input.action_release("forward")
+ await frame("menu-after")
+ verify(anchor==player.global_transform and not hub.ride.active,"player lock")
+ verify(camera.current and pose!=camera.global_transform,"camera")
+ verify(hub.a.elapsed>elapsed,"city clock")
+ verify(hub.a.flakes.emitting and hub.a.flakes.visible,"snow emitter")
+ var after=snapshot()
+ var people=moved(actors[0],after[0])
+ var cars=moved(actors[1],after[1])
+ print("TW_START visible simulation ",people,"/",actors[0].size()," pedestrians ",cars,"/",actors[1].size()," cars")
+ verify(people>0,"walking")
+ verify(cars>0,"traffic")
+ var nodes=Performance.get_monitor(Performance.OBJECT_NODE_COUNT)
+ for index in [4,8,19,17,0,4]:
+  for row in hub.places.GROUPS.size():
+   if index in hub.places.GROUPS[row][1]:
+    hub.places.area.select(row)
+    hub.places.area.item_selected.emit(row)
+    break
+  var choice=hub.places.street.get_item_index(index)
+  hub.places.street.select(choice)
+  hub.places.street.item_selected.emit(choice)
+  verify(hub.places.selected==index,"menu mapping "+str(index))
+  var tween=hub.preview.transition
+  await tween.finished
+  verify(hub.preview.shown==index and camera.current,"preview "+str(index))
+  verify(hub.ext.get_instance_id()==district,"same district "+str(index))
+  if index in [4,8,19] and rendered:await frame("preview-%02d"%index)
+ print("TW_START node counts ",nodes," ",Performance.get_monitor(Performance.OBJECT_NODE_COUNT))
+ var starts=hub.PLACES.size()
+ # The full physics matrix belongs to headless. Keep the rendered pass
+ # focused on visible effects while still exercising all transport modes.
+ for how in [0,2,1]:
+  for index in range(starts):
+   if rendered and index!=[4,3,8][how]:continue
+   var dest=hub.PLACES[index] if index>=2 else preload("res://v660/promenade_menu.gd").LEGACY[index]
+   var start_ms=Time.get_ticks_msec()
+   hub.places.select(index)
+   hub.choose(how)
+   await hub.launch()
+   await wait_physics(16)
+   var position=player.global_position if hub.ride.mode==0 else hub.ride.body.global_position
+   var gap=Vector2(position.x,position.z).distance_to(Vector2(dest[1],dest[3]))
+   var ok=hub.ride.mode==how and hub.ride.active and not t.paused and not hub.ui.start_menu_open
+   if how==0:ok=ok and player.is_on_floor() and gap<1.5
+   elif how==2:ok=ok and gap<1.5
+   else:ok=ok and hub.ride.body in hub.ride.cars
+   verify(ok,"%s %d distance %.2f"%[dest[0],how,gap])
+   results.append({"name":dest[0],"index":index,"mode":how,"ok":ok,"distance":gap,"ms":Time.get_ticks_msec()-start_ms})
+   if rendered:await frame("mode-%d"%how)
+ var summary={"renderer":DisplayServer.get_name(),"pedestrians_moved":people,"cars_moved":cars,"starts":results,"errors":bad}
+ var stream=FileAccess.open(output.path_join("startup-"+DisplayServer.get_name()+".json"),FileAccess.WRITE)
+ stream.store_string(JSON.stringify(summary,"  "))
+ stream.close()
+ print("TW_START END ",results.size()," failures ",bad)
+ t.quit(0 if bad.is_empty() else 1)

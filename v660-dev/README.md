@@ -4,6 +4,19 @@ To wersja robocza dla Windows x64. Źródła nakładki i testy są w katalogu ga
 Gra wykorzystuje bazową scenę i silnik Godot 4.7.2 z WIP64l-Photo01.
 Repozytorium nie zawiera bazowej gry ani lokalnego archiwum dowodów QA.
 
+## W660C108 - 30.12.2026
+
+[Uruchamianie w tle](game/qa/ISOLATION.md). Pełny ekran pozostaje dostępny po otwarciu EXE. Ekran ładowania wykorzystuje render Rynku z gry. Animowane menu pozwala obejrzeć 24 miejsca i rozpocząć spacer, jazdę na deskorolce lub samochodem. Panel F2 i porównania C105 pozostają dostępne.
+
+Test po zbudowaniu gry uruchom poleceniami
+
+~~~powershell
+python -B game/qa/engine660.py run --fixed-fps 60 --log-file menu.log -- --qa-startup
+python -B game/qa/engine660.py --mode background run --log-file startup.log -- --qa-startup
+~~~
+
+Wyniki C108 na RTX 500 Ada, 1920 x 1080, Forward+, QA do 30 FPS. Przeszły 72 kombinacje bez obrazu oraz trzy starty z obrazem. Ruch 13 pieszych i 2 pojazdów w menu. Pierwsza klatka ładowania 3,012 s od startu zegara silnika, gotowe menu po 35,725 s, najdłuższa przerwa 1,662 s przy Krakowskiej. Pierwsze sterowanie po 40,208 s obejmuje automatyczny test podglądów. W 1341 próbkach nie zmieniło się aktywne okno. Odbiór architektury pozostaje otwarty.
+
 ## W660C105-DIAGNOSTICS - 30.12.2026
 
 [Instrukcja testów, obsługa F8 i ograniczenia pomiarów](game/docs/v660/DIAGNOSTICS.md). Wybierz start przy Bastei albo na Wałowej. Profil 00 zachowuje ustawienia C103. Projekt oczekuje na ocenę obrazu z laptopa. Żaden wynik nie zmienia statusu odbioru architektury. W archiwum Sources baza i teren są już dołączone.

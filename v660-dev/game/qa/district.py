@@ -1,4 +1,5 @@
 """Verify independent review files against the actual captures of a district."""
+import engine660
 import csv, json, sys
 import building_policy as policy
 from buildings import game, qa, digest, rows, unique, verify
@@ -55,7 +56,7 @@ def check(label, start, count, parent, order="revisit"):
     verify(set(frames)==names,'unexpected or missing frames')
     for key, frame in frames.items():
         path = folder/(key+'.jpg')
-        verify(frame['renderer']=='forward_plus' and frame['fullscreen'] in (3,4)
+        verify(frame['renderer']=='forward_plus' and engine660.valid_display(frame)
                and frame['profile']==frame['quality']==2 and frame['size']==[1920,1080],key)
         b = path.read_bytes()
         verify(len(b)>10000 and b.startswith(b'\xff\xd8') and b.endswith(b'\xff\xd9'),path)

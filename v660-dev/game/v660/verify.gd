@@ -20,7 +20,7 @@ func record(id,extras={}):
  if id.begins_with("views/"):
   var climate=hub.a.city.settings.values
   r["lighting"]=[climate.time,climate.season,climate.weather,hub.a.quick_dusk,hub.a.dark]
- r.merge({"id":id,"frame":frame,"camera":[p.x,p.y,p.z],"angles":[rot.x,rot.y,rot.z],"fov":c.fov,"size":[vp.size.x,vp.size.y],"fullscreen":DisplayServer.window_get_mode(),"quality":hub.a.city.settings.values.quality,"profile":hub.ui.config.get_value("display","quality"),"version":ProjectSettings.get_setting("application/config/version"),"adapter":RenderingServer.get_video_adapter_name(),"renderer":RenderingServer.get_current_rendering_method(),"fps":Engine.get_frames_per_second(),"time_us":Time.get_ticks_usec(),"memory":Performance.get_monitor(Performance.MEMORY_STATIC),"video_bytes":Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED),"draw_calls":Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME),"objects":Performance.get_monitor(Performance.OBJECT_COUNT)})
+ r.merge({"id":id,"frame":frame,"camera":[p.x,p.y,p.z],"angles":[rot.x,rot.y,rot.z],"fov":c.fov,"size":[vp.size.x,vp.size.y],"isolated":OS.has_environment("TW660_ISOLATED"),"triangles":Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME),"fullscreen":DisplayServer.window_get_mode(),"quality":hub.a.city.settings.values.quality,"profile":hub.ui.config.get_value("display","quality"),"version":ProjectSettings.get_setting("application/config/version"),"adapter":RenderingServer.get_video_adapter_name(),"renderer":RenderingServer.get_current_rendering_method(),"fps":Engine.get_frames_per_second(),"time_us":Time.get_ticks_usec(),"memory":Performance.get_monitor(Performance.MEMORY_STATIC),"video_bytes":Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED),"draw_calls":Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME),"objects":Performance.get_monitor(Performance.OBJECT_COUNT)})
  log.store_line(JSON.stringify(r))
 func nearby_walker(camera):
  for person in hub.a.city.people.actors:
@@ -123,7 +123,7 @@ func run(controller):
   return
  for i in 9:await t.process_frame
  await shot("menu")
- check("startup",DisplayServer.window_get_mode()==3 and hub.ui.config.get_value("display","quality")==2 and hub.a.city.settings.values.quality==2 and is_instance_valid(hub.places))
+ check("startup",DisplayServer.window_get_mode()==(0 if OS.has_environment("TW660_ISOLATED") else 3) and hub.ui.config.get_value("display","quality")==2 and hub.a.city.settings.values.quality==2 and is_instance_valid(hub.places))
  print("PARK ",hub.ride.cars.map(func(c):return c.global_position))
  var list=[2,4,5,6,7,10,3,8,11,12,9,0,1] if "--all-places" in OS.get_cmdline_user_args() else [2,4,5,6,7,3]
  for index in list:

@@ -1,4 +1,5 @@
 """Reproducible candidate packaging. Verifies a fresh extraction in the target renderer."""
+from qa import engine660
 import argparse, csv, hashlib, json, os, shutil, subprocess, sys, time, zipfile
 from pathlib import Path
 import build660
@@ -90,7 +91,7 @@ def play():
  user=workspace/'qa/userdata'
  env=dict(os.environ,APPDATA=str(user))
  start=time.perf_counter()
- proc=subprocess.run([str(root/'TarnowWalk.exe'),'--fullscreen','--log-file',str(root/(revision+'.log')),'--quit-after','2400','--','--qa660','--all-places'],cwd=root,env=env,timeout=300)
+ proc=engine660.run([str(root/'TarnowWalk.exe'),'--log-file',str(root/(revision+'.log')),'--quit-after','2400','--','--qa660','--all-places'],cwd=root,env=env,timeout=300)
  duration=time.perf_counter()-start
  (target/'launch.json').write_text(json.dumps({'seconds':duration,'exit':proc.returncode}))
  rescore()
@@ -109,7 +110,7 @@ def rescore():
  rows=[json.loads(line) for line in (root/'captures/telemetry.jsonl').read_text(encoding='utf8').splitlines()]
  images=[p.name for p in (root/'captures').glob('*.jpg') if p.stat().st_size>10000]
  checks={'exit':measured.get('exit')==0,'startup':result['smoke_complete'],'telemetry':bool(rows),
- 'fullscreen':all(r['fullscreen']==3 and r['quality']==r['profile']==2 for r in rows),
+ 'display':all(engine660.valid_display(r) and r['quality']==r['profile']==2 for r in rows),
  'renderer':all(r['renderer']=='forward_plus' for r in rows),
  'all_starts':all('place%02d.jpg'%i in images for i in range(13)),
  'controls':all(f+'.jpg' in images for f in ('menu','board','ollie','car','interior'))}
@@ -126,14 +127,14 @@ def cadence():
  telemetry=root/'captures/telemetry.jsonl'
  telemetry.rename(root/'captures/startup.jsonl')
  try:
-  subprocess.run([str(root/'TarnowWalk.exe'),'--fullscreen','--log-file',str(log),'--quit-after','3000','--','--qa660','--cadence'],cwd=root,env=dict(os.environ,APPDATA=str(workspace/'qa/userdata')),timeout=300,check=True)
+  engine660.run([str(root/'TarnowWalk.exe'),'--log-file',str(log),'--quit-after','3000','--','--qa660','--cadence'],cwd=root,env=dict(os.environ,APPDATA=str(workspace/'qa/userdata')),timeout=300,check=True)
  finally:
   if telemetry.exists():telemetry.rename(root/'captures/rate_trace.jsonl')
   (root/'captures/startup.jsonl').rename(telemetry)
  logs=log.read_text(encoding="utf-8")
  if 'TW660 CADENCE failures=0' not in logs or any(q in logs for q in ['ERROR:','WARNING:']):raise ValueError('Review cadence log')
  trace=[json.loads(line) for line in (root/'captures/rate_trace.jsonl').read_text(encoding="utf8").splitlines()]
- if not trace or any(r['fullscreen']!=3 or r['quality']!=2 or r['profile']!=2 for r in trace):raise ValueError('Profile changed')
+ if not trace or any(not engine660.valid_display(r) or r['quality']!=2 or r['profile']!=2 for r in trace):raise ValueError('Profile changed')
  entries=[json.loads(line) for line in (root/'captures/cadence.jsonl').read_text(encoding="utf8").splitlines()]
  if len(entries)!=6:raise ValueError('Incomplete rate test')
  for mode in ('car','board'):

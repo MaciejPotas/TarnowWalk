@@ -33,7 +33,7 @@ static func run(q):
    var presentations=Engine.get_frames_drawn()-frames
    var after=c.telemetry()
    var id=("car" if mode==1 else "board")+"_"+str(cap)
-   q.check(id,c.mode==mode and after.mps>1. and after.odometer-start.odometer>.51 and presentations>0 and DisplayServer.window_get_mode()==3 and q.hub.a.city.settings.values.quality==2)
+   q.check(id,c.mode==mode and after.mps>1. and after.odometer-start.odometer>.51 and presentations>0 and DisplayServer.window_get_mode()==(0 if OS.has_environment("TW660_ISOLATED") else 3) and q.hub.a.city.settings.values.quality==2)
    f.store_line(JSON.stringify({"id":id,"limit":cap,"seconds":seconds,"presentations":presentations,"measured_fps":presentations/seconds,"before":start,"after":after,"distance":after.odometer-start.odometer}))
    f.flush()
    await q.shot(id)

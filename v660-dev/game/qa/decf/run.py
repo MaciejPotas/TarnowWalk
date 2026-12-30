@@ -1,4 +1,8 @@
 """Run privately in the idle frontage QA bin. Uses only one test PCK."""
+import sys
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+import engine660
 import hashlib
 import json
 import os
@@ -47,7 +51,7 @@ def measure():
     log = out / 'engine.log'
     cmd = [str(exe), '--headless', '--fixed-fps', '60', '--log-file', str(log), '--', '--tw-probe']
     with (out / 'console.log').open('wb') as stdout:
-        run = subprocess.run(cmd, cwd=target, timeout=165, stdout=stdout, stderr=subprocess.STDOUT,
+        run = engine660.run(cmd, cwd=target, timeout=165, stdout=stdout, stderr=subprocess.STDOUT,
                              env=dict(os.environ, APPDATA=str(profile), LOCALAPPDATA=str(profile), DECF_TEST_OUT=str(out)))
     content = log.read_text(encoding='utf-8-sig')
     if run.returncode or 'ERROR:' in content or 'WARNING:' in content or 'DECF_TEST_COMPLETE' not in content:

@@ -1,4 +1,8 @@
 """Production fleet overhead check. Replace only the isolated test camera script."""
+import sys
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+import engine660
 import argparse, csv, ctypes, importlib.util, json, os, shutil, subprocess, tempfile, time
 from pathlib import Path
 from evidence import src,base,sha,write
@@ -55,7 +59,7 @@ def main():
         packer.build(src.parent/'base',out)
     shutil.copy2(view,out/view.name)
     shutil.copy2(Path(__file__),out/'parking_views.py')
-    cmd=[str(out/'TarnowWalk.exe'),'--fullscreen','--log-file',str(out/'engine.log'),'--quit-after','970','--','--qa660','--fleet-views']
+    cmd=[str(out/'TarnowWalk.exe'),'--log-file',str(out/'engine.log'),'--quit-after','970','--','--qa660','--fleet-views']
     if args.slope:cmd.append('--parking-slope')
     status=dict(campaign=args.campaign,revision='PREVIEW' if args.candidate5 else manifest['revision'],
         original=manifest['revision'],preview=args.candidate5,camera=sha(view),pck=sha(out/'TarnowWalk.pck'),
@@ -70,14 +74,14 @@ def main():
             if ram[2]>=args.min_free_gb*1e9:break
             if time.monotonic()>=deadline:raise RuntimeError('Insufficient memory budget')
             time.sleep(2)
-    result=subprocess.run(cmd,cwd=out,env=dict(os.environ,APPDATA=str(out/'preferences')),timeout=144)
+    result=engine660.run(cmd,cwd=out,env=dict(os.environ,APPDATA=str(out/'preferences')),timeout=144)
     logs=(out/'engine.log').read_text(encoding="utf-8",errors="replace").splitlines()
     problems=[l for l in logs if l.startswith(('ERROR:', 'SCRIPT ERROR:')) or l.startswith("QA660 ") and l.endswith(' FAIL')]
     if result.returncode or problems or not 'PARKING END failures=0' in logs:raise RuntimeError((result.returncode,problems[:7]))
     images=out/'captures'
     records=list(map(json.loads,(images/'telemetry.jsonl').read_bytes().splitlines()))
     parked=list(map(json.loads,(images/'parked.jsonl').read_bytes().splitlines()))
-    assert records and all(r['fullscreen']==3 and r['quality']==r['profile']==2 and r['renderer']=='forward_plus' for r in records)
+    assert records and all(engine660.valid_display(r) and r['quality']==r['profile']==2 and r['renderer']=='forward_plus' for r in records)
     captures={}
     gaps=[]
     for r in parked:

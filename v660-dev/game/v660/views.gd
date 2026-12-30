@@ -1114,5 +1114,22 @@ func run(q,start:int,count:int):
    c.fov=view[7]
    c.reset_physics_interpolation()
    await qa.shot("proof-"+view[0])
+ if "--historic" in OS.get_cmdline_user_args():
+  for view in [
+   ["D7D1-north",244.,8.94,-117.,240.,15.,-87.,67.],
+   ["D7D1-side",271.,7.86,-86.,240.,14.,-80.,58.],
+   ["D7D1-portal",254.,7.9,-68.,251.7,9.3,-76.3,52.],
+   ["rynek",283.,21.,-56.,228.,16.,-92.,58.],
+   ["E7C8-corner",319.,6.62,-167.,327.57,8.35,-177.61,57.],
+   ["E7C8-close",330.,6.62,-170.,327.57,8.35,-177.61,72.],
+   ["E7C8-square",327.,6.62,-159.,327.57,8.35,-177.61,52.],
+   ["burek",160.,-4.4,125.,185.,-4.9,116.,63.],
+   ["walowa",245.44,7.73,-244.108,292.,9.,-241.,67.],
+   ["east",311.86,7.51,-233.89,352.,7.,-215.,63.]]:
+   c.global_position=Vector3(view[1],view[2],view[3])
+   c.look_at(Vector3(view[4],view[5],view[6]))
+   c.fov=view[7]
+   c.reset_physics_interpolation()
+   await qa.shot("historic-"+view[0])
  qa.log.close()
  tree.quit(1 if qa.bad else 0)

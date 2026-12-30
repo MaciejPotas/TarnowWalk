@@ -1,4 +1,8 @@
 """Production overlay and full measurements. Override the QA-only view ordering."""
+import sys
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+import engine660
 import importlib.util,json,os,shutil,subprocess,time
 from pathlib import Path
 import argparse
@@ -253,11 +257,11 @@ write(out/'source.json',dict(revision=rev,files=files,cameras=keys,override=over
 print(out,rev,flush=True)
 for test in ['views'] if args.cuts else ['views','probe']:
     log=out/(test+'.log')
-    cmd=[str(runner/'TarnowWalk.exe'),'--fullscreen','--log-file',str(log),'--quit-after','1800']
+    cmd=[str(runner/'TarnowWalk.exe'),'--log-file',str(log),'--quit-after','1800']
     if test=='views':cmd+=['--','--qa660','--views=0','--count='+str(len(keys)),'--revisit']
     else:cmd+=['--headless','--fixed-fps','60','--','--tw-probe','--expanded','--inspect']
     try:
-        result=subprocess.run(cmd,cwd=runner,env=dict(os.environ,APPDATA=str(out/'preferences')),timeout=210)
+        result=engine660.run(cmd,cwd=runner,env=dict(os.environ,APPDATA=str(out/'preferences')),timeout=210)
     finally:
         if runner!=out and (runner/'captures').is_dir():
             capture=(runner/'captures').resolve(strict=True)
@@ -270,7 +274,7 @@ for test in ['views'] if args.cuts else ['views','probe']:
     if result.returncode or problems:raise RuntimeError('Engine error')
 images=out/'captures'
 records=list(map(json.loads,(images/'view-0000.jsonl').read_bytes().splitlines()))
-assert records and all(r['fullscreen']==3 and r['quality']==r['profile']==2 and r['renderer']=='forward_plus' for r in records)
+assert records and all(engine660.valid_display(r) and r['quality']==r['profile']==2 and r['renderer']=='forward_plus' for r in records)
 captures={p.name:sha(p) for p in (images/'views').glob('*.jpg')}
 assert len(captures)==5*len(keys)
 if args.cuts:

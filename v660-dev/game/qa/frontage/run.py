@@ -1,4 +1,8 @@
 """Instrument a private copy of the game, load its normal Explore hub and inspect Rynek."""
+import sys
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+import engine660
 import hashlib
 import json
 import os
@@ -51,7 +55,7 @@ def measure():
     data.mkdir()
     print(attempt, flush=True)
     with (attempt / 'console.log').open('wb') as console:
-        result = subprocess.run(cmd, cwd=bin_dir, timeout=160, stdout=console, stderr=subprocess.STDOUT,
+        result = engine660.run(cmd, cwd=bin_dir, timeout=160, stdout=console, stderr=subprocess.STDOUT,
                                 env=dict(os.environ, APPDATA=str(data), LOCALAPPDATA=str(data)))
     manifest.update({p.name: sha(p) for p in [exe, pack, game / 'build660.py', Path(__file__), here / 'assess.py']})
     (attempt / 'manifest.json').write_text(json.dumps(manifest, indent=2), encoding='utf8')

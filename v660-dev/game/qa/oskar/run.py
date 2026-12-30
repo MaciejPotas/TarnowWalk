@@ -1,4 +1,8 @@
 """Run one probe against an explicitly selected production export, never game/ sources."""
+import sys
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+import engine660
 from pathlib import Path
 import argparse
 import hashlib
@@ -90,7 +94,7 @@ def main():
                    OSKAR_OUT=str(out), OSKAR_RISE=str(args.rise))
         cmd = [str(exe), '--headless', '--fixed-fps', '60', '--log-file', str(log), '--', '--tw-probe']
         with (out/'console.log').open('wb') as stdout:
-            subprocess.run(cmd, cwd=BIN, timeout=300, env=env, stdout=stdout,
+            engine660.run(cmd, cwd=BIN, timeout=300, env=env, stdout=stdout,
                            stderr=subprocess.STDOUT, check=True)
         if sha(pck) != manifest['test_pck']:
             raise ValueError('QA PCK changed during run')

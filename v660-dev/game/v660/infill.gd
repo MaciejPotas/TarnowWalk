@@ -1,6 +1,6 @@
 extends RefCounted
 
-static func build(d):
+static func build(d,loader=null):
  var rows=JSON.parse_string(FileAccess.get_file_as_string("res://v660/infill.json"))
  var shifted=JSON.parse_string(FileAccess.get_file_as_string("res://v660/rebase.json"))
  shifted.append_array(JSON.parse_string(FileAccess.get_file_as_string("res://v660/repairs.json")))
@@ -18,6 +18,7 @@ static func build(d):
  var pitched=[d.roof_material("903c2e"),d.roof_material("804837"),d.roof_material("635955"),d.roof_material("745144")]
  var materials=[d.material("bfae9b",.92),d.material("c1b6a4",.9),d.material("c9b398",.88)]
  for pair in rows:
+  if loader and count%20==0:await loader.stage(56.+9.*count/rows.size(),"Kamienice i zabudowa ulic")
   var row=pair[0]
   var polygons=pair[1]
   var grade=[]

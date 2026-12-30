@@ -1,4 +1,8 @@
 """Production terrain and static pedestrian volume survey, separate from driving tests."""
+import sys
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+import engine660
 import argparse, csv, hashlib, importlib.util, json, math, shutil, subprocess, sys, tempfile, time
 from pathlib import Path
 from evidence import src,base,sha,revision,write
@@ -7,7 +11,7 @@ parser.add_argument('--site',nargs=4,action='append',type=float,metavar=('X','Y'
 parser.add_argument('--ids',nargs='+')
 parser.add_argument('--all',action='store_true')
 parser.add_argument('--actors',action='store_true')
-parser.add_argument('--render-profiles',action='store_true',help='Use fullscreen Forward+ for genuine MultiMesh readback.')
+parser.add_argument('--render-profiles',action='store_true',help='Use isolated Forward+ for genuine MultiMesh readback.')
 parser.add_argument('--campus',action='store_true',help='Append three west streets, two school approaches and the step probe to the static network survey.')
 parser.add_argument('--school-preview',action='store_true',help='Stage the proposed school access grade on a separate frozen copy.')
 parser.add_argument('--join-preview', help='Stage the measured terrain update identified by a raw seams run.')
@@ -121,7 +125,7 @@ def launch():
         if opts.campus:write(folder/'west_sources.json',campus_source()[1])
         if opts.join_preview:write(folder/'grade.json',update)
     log=folder/'engine.log'
-    cmd=[str(out/'TarnowWalk.exe'),'--headless','--fullscreen','--fixed-fps','60','--log-file',str(log),'--','--tw-probe','--expanded','--results=../'+folder.name]
+    cmd=[str(out/'TarnowWalk.exe'),'--headless','--fixed-fps','60','--log-file',str(log),'--','--tw-probe','--expanded','--results=../'+folder.name]
     if opts.render_profiles:
         cmd.remove('--headless')
         cmd.extend(['--render-profiles'])
@@ -129,7 +133,7 @@ def launch():
     print('PROFILE',folder,rev,len(ways),flush=True)
     import os
     environ=dict(os.environ,APPDATA=str(folder/'preferences')) if opts.render_profiles else None
-    proc=subprocess.run(cmd,cwd=out,timeout=400,env=environ)
+    proc=engine660.run(cmd,cwd=out,timeout=400,env=environ)
     errors=[line for line in log.read_text(encoding='utf8',errors='replace').splitlines() if line.startswith(('ERROR:', 'SCRIPT ERROR:'))]
     if proc.returncode or errors:raise SystemExit(f'engine {proc.returncode} {errors[:5]}')
     if opts.signs:

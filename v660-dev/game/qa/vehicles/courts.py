@@ -2,6 +2,10 @@
 Captures only the courthouse, annex, arcade and Kapitulna details.
 The sole instrumentation change is the camera driver in a temporary verify.gd.
 """
+import sys
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+import engine660
 from pathlib import Path
 import hashlib, json, os, re, shutil, subprocess, sys, tempfile
 
@@ -70,7 +74,7 @@ def main():
         subprocess.run([sys.executable, work/'build660.py', base, dest], check=True)
     logfile = dest/'courts.log'
     exe = dest/'TarnowWalk.exe'
-    subprocess.run([exe,'--fullscreen','--log-file',logfile,'--quit-after','600','--','--qa660'],
+    engine660.run([exe,'--log-file',logfile,'--quit-after','600','--','--qa660'],
                    cwd=dest,env=dict(os.environ,APPDATA=str(user)),timeout=160,check=True)
     log = logfile.read_text('utf-8')
     assert 'ERROR:' not in log and ' FAIL' not in log
@@ -80,7 +84,7 @@ def main():
     frames = [json.loads(row) for row in (dest/'captures/telemetry.jsonl').read_text('utf-8').splitlines()]
     assert {row['id'][8:] for row in frames if row['id'].startswith('context/')}==set(ids)
     assert len(ids)==len(list(shots.glob('*.jpg')))
-    assert all((r['fullscreen'],r['profile'],r['quality'])==(3,2,2) for r in frames)
+    assert all(engine660.valid_display(r) and r['quality']==r['profile']==2 for r in frames)
     hashes={k:sha(shots/(k+'.jpg')) for k in ids}
     assert len(set(hashes.values()))==len(ids)
     (dest/'views.json').write_text(json.dumps(hashes,indent=2))

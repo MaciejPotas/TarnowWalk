@@ -1,4 +1,5 @@
 """Capture the building audit without copying the export for every district."""
+import engine660
 from pathlib import Path
 import argparse
 import json
@@ -18,7 +19,7 @@ def run_capture(cmd,run,profile,log,timeout):
     deadline=time.monotonic()+timeout
     offset=0
     tail=b""
-    with subprocess.Popen(cmd,cwd=run,env=dict(os.environ,APPDATA=str(profile))) as child:
+    with engine660.process(cmd,cwd=run,env=dict(os.environ,APPDATA=str(profile))) as child:
         try:
             while True:
                 try:
@@ -79,7 +80,7 @@ def check_combined(folder, flags, messages, survey=None):
     verify({p.relative_to(survey).with_suffix('').as_posix() for p in survey.rglob('*.jpg')}==set(keys),
            'photographs do not match telemetry')
     for f in photos+frames:
-        verify(f['renderer']=='forward_plus' and f['fullscreen'] in (3,4)
+        verify(f['renderer']=='forward_plus' and engine660.valid_display(f)
                and f['quality']==f['profile']==2 and f['size']==[1920,1080],f['id'])
     for image in [*folder.glob('*.jpg'),*survey.rglob('*.jpg')]:
         with image.open('rb') as stream:
@@ -135,7 +136,7 @@ def capture(run, sha, label, flags):
     log = run/(label+'.log')
     verify(not log.exists(), log)
     profile = qa/('userdata' if not probe else 'probe-profile')
-    args = ['--headless','--fixed-fps','60'] if probe else ['--fullscreen']
+    args = ['--headless','--fixed-fps','60'] if probe else []
     opts = ['--tw-probe','--expanded','--inspect'] if probe else ['--qa660',*flags.split()]
     mixed = bool(flags and '--after-smoke' in flags)
     whole = bool(flags and '--count=985 ' in flags)
@@ -198,7 +199,7 @@ def partition(folder,sha,plan):
         row=json.loads(line)
         key=row['id']
         verify(key not in telemetry,'duplicate frame '+key)
-        verify(row['renderer']=='forward_plus' and row['fullscreen'] in (3,4)
+        verify(row['renderer']=='forward_plus' and engine660.valid_display(row)
                and row['profile']==row['quality']==2 and row['size']==[1920,1080],key)
         telemetry[key]=line
     proofs=[key for key in telemetry if re.fullmatch(r'proof-[\w-]+',key)]
@@ -304,7 +305,7 @@ def combined(run,tag,sha,ids,full=False,*,daylight=False,inspect_city=False):
 
 def series(run,tag,sha,merge=False):
     # Gameplay has a separate launch path. All 17 photographic sectors
-    # share one fullscreen session, including the 91 cross-checks.
+    # share one isolated session, including the 91 cross-checks.
     tagdir=qa/('series'+tag)
     plan=list(groups(tag))
     ids=[k for _,keys,_,_ in plan for k in keys]

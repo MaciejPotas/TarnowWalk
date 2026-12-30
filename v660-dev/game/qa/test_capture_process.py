@@ -14,7 +14,7 @@ class CaptureProcessTests(unittest.TestCase):
         self.addCleanup(temp.cleanup)
         self.root=Path(temp.name)
         self.log=self.root/"engine.log"
-        mock=patch("capture_districts.subprocess.Popen")
+        mock=patch("capture_districts.engine660.process")
         self.child=mock.start().return_value.__enter__.return_value
         self.addCleanup(mock.stop)
 

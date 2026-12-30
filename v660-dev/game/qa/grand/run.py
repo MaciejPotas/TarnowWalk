@@ -1,4 +1,8 @@
 """Capture a headless snapshot of the GRAND entrance in an isolated PCK."""
+import sys
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+import engine660
 from pathlib import Path
 import hashlib, json, os, struct, subprocess, sys, time
 here = Path(__file__).resolve().parent
@@ -62,7 +66,7 @@ def main():
     log=out/'engine.log'
     cmd=[str(exe),'--headless','--fixed-fps','60','--log-file',str(log),'--','--tw-probe']
     with (out/'console.log').open('wb') as stdout:
-        run=subprocess.run(cmd,cwd=exe.parent,timeout=280,stdout=stdout,stderr=subprocess.STDOUT,
+        run=engine660.run(cmd,cwd=exe.parent,timeout=280,stdout=stdout,stderr=subprocess.STDOUT,
                            env=dict(os.environ,APPDATA=str(profile),LOCALAPPDATA=str(profile),GRAND_OUT=str(out)))
     text=log.read_text(encoding='utf-8-sig')
     if run.returncode or 'ERROR:' in text or 'WARNING:' in text or 'QA_GRAND_COMPLETE' not in text: raise RuntimeError(log)

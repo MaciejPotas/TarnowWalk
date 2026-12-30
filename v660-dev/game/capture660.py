@@ -2,6 +2,7 @@
 Never rewrite the package to insert a different camera list. A missing frame,
 engine error, changed package or render profile puts the batch back in review.
 """
+from qa import engine660
 from pathlib import Path
 import argparse, csv, hashlib, json, os, shutil, subprocess
 home=Path(__file__).resolve().parent.parent
@@ -18,9 +19,9 @@ def render(source, dest, first, end, rows, proof):
  record={'first':first,'end':end,'status':'NOT VERIFIED','sha256':manifest['files']['TarnowWalk.pck'],'objects':picks}
  save=lambda:(dest/'capture.json').write_text(json.dumps(record,indent=2),encoding='utf8')
  save()
- cmd=[str(dest/'TarnowWalk.exe'),'--fullscreen','--log-file','survey.log','--quit-after',str(840+32*len(picks)),'--','--qa660','--views='+str(first),'--count='+str(len(picks))]
+ cmd=[str(dest/'TarnowWalk.exe'),'--log-file','survey.log','--quit-after',str(840+32*len(picks)),'--','--qa660','--views='+str(first),'--count='+str(len(picks))]
  if proof:cmd.append('--crosscheck')
- proc=subprocess.run(cmd,cwd=dest,env=dict(os.environ,APPDATA=str(qa/'userdata')),timeout=250+len(picks)*7)
+ proc=engine660.run(cmd,cwd=dest,env=dict(os.environ,APPDATA=str(qa/'userdata')),timeout=250+len(picks)*7)
  log=(dest/'survey.log').read_text(encoding='utf8',errors='replace')
  issues=[s for s in log.splitlines() if 'ERROR:' in s or 'WARNING:' in s or 'NO FLOOR' in s]
  if proc.returncode:issues.append('exit '+str(proc.returncode))
@@ -30,7 +31,7 @@ def render(source, dest, first, end, rows, proof):
  if telemetry.exists():
   for line in telemetry.read_text(encoding='utf8').splitlines():
    r=json.loads(line)
-   if r['renderer']!='forward_plus' or (r['fullscreen'],r['profile'],r['quality'])!=(3,2,2):issues.append('display '+r['id'])
+   if r['renderer']!='forward_plus' or not engine660.valid_display(r) or r['profile']!=2 or r['quality']!=2:issues.append('display '+r['id'])
    seen.add(r['id'])
  for key in picks:
   for side in ('front','left','right','detail','control'):

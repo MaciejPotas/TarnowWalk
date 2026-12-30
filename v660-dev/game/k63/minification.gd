@@ -47,9 +47,10 @@ func filter_material(mat):
   mat.texture_filter=BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
   mapped+=1
 
-func prepare(world,profile):
+func prepare(world,profile,loader=null):
  var seen={}
  for mesh in world.find_children("*","MeshInstance3D",true,false):
+  if loader and loader.budget_spent():await loader.stage(32,"Szczegóły materiałów")
   if not mesh.mesh:continue
   for i in mesh.mesh.get_surface_count():
    var mat=mesh.get_active_material(i)
@@ -58,6 +59,7 @@ func prepare(world,profile):
     filter_material(mat)
  # Seasonal overrides can temporarily hide the actual photographic materials.
  for rec in profile.records:
+  if loader and loader.budget_spent():await loader.stage(32,"Materiały zimowe")
   var mat=profile.material(rec[2])
   if not seen.has(mat):
    seen[mat]=true

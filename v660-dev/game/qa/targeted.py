@@ -1,4 +1,5 @@
 """Verify an unpacked, targeted audit without overwriting the full-city report."""
+import engine660
 import json
 import math
 import re
@@ -197,7 +198,7 @@ def verify_package(tag,candidate=None):
     evidence={}
     for name,row in frames.items():
         verify(row["renderer"]=="forward_plus" and row["size"]==[1920,1080]
-               and row["fullscreen"] in (3,4) and row["profile"]==row["quality"]==2,name)
+               and engine660.valid_display(row) and row["profile"]==row["quality"]==2,name)
         image=photos/(name+".jpg")
         content=image.read_bytes()
         verify(len(content)>10000 and content.startswith(b"\xff\xd8") and content.endswith(b"\xff\xd9"),image)

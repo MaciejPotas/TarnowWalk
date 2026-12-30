@@ -1,4 +1,5 @@
 """Replay fleet, wheel and ollie measurements from the exported Windows game."""
+import engine660
 import argparse
 import json
 import re
@@ -48,7 +49,7 @@ def review(folder):
            "wrong frame set")
     for key in sorted(fleet|context):
         frame=marks[key]
-        verify(frame["size"]==[1920,1080] and frame["renderer"]=="forward_plus" and frame["fullscreen"]==3
+        verify(frame["size"]==[1920,1080] and frame["renderer"]=="forward_plus" and engine660.valid_display(frame)
                and frame["quality"]==frame["profile"]==2,"display "+key)
         path=folder/(key+".jpg")
         image=path.read_bytes()
