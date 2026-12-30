@@ -211,7 +211,7 @@ class SpotTest(unittest.TestCase):
                 start+='TW_19_APPROACH '+json.dumps([[x,.001,[3.54]*3] for x in side])+'\n'
                 for token in ('13.305','2.088','1.436','9.491','3.41','3.546','10.197','3.54','11.7729','TW_19_APPROACH'):
                     with self.assertRaises(ValueError):w.check(start[mark:].replace(token,'0',1))
-            if area in ('weks4','weks46'):
+            if area in ('weks4','weks46','bibi'):
                 import wekslarska4 as w4
                 fixture='TW_ARCH_SLOPES {"DCF5":30}\n'
                 def add4(key,value):
@@ -229,15 +229,16 @@ class SpotTest(unittest.TestCase):
                         y,h=(11.5 if k else 7.3),2.1
                         if door:y,h=w4.DOORS[s,i][2:]
                         w=w4.ARCHES[i-1][2]*2 if door and s==0 else 1.3
+                        if s==2 and k==0 and i in (0,1):y,w,h=w4.GRILLES[i]
                         bays.append([s,k,i,x,y,w,h,door])
                 fixture+=add4('TW_W4',[bays,doors,w4.ARCHES])
                 tracks=[[a+(b-a)*j/(n-1) for j in range(n)] for n,(a,b) in zip(w4.COUNTS,w4.STOPS)]
                 fixture+=add4('TW_W4_FOOT',tracks)
-                for token in ('TW_W4_FOOT','7.8145','1.383','14.555','town/Lot_DCF5','5.15659',
+                for token in ('TW_W4_FOOT','7.8145','2.714634','4.739','332.776886','5.45464','1.383','14.555','town/Lot_DCF5','5.15659',
                               '337.37735','TW660 door paving','"DCF5":30','11.574'):
                     with self.assertRaises(ValueError,msg=token):w4.check(fixture.replace(token,'0',1),True)
-                start+=fixture.split('\n',1)[1] if area=='weks46' else fixture
-            if area in ('weks6','weks46','weksyard'):
+                start+=fixture.split('\n',1)[1] if area in ('weks46','bibi') else fixture
+            if area in ('weks6','weks46','weksyard','bibi'):
                 import wekslarska6 as w6
                 fixture='TW_ARCH_SLOPES {"DCF4":31}\n'
                 def add6(key,value):
@@ -271,10 +272,10 @@ class SpotTest(unittest.TestCase):
                 fixture+=add6('TW_W6',[bays,doors,w6.TREADS])
                 tracks=[[a+(b-a)*j/(n-1) for j in range(n)] for n,(a,b) in zip(w6.COUNTS,w6.STOPS)]
                 fixture+=add6('TW_W6_FOOT',tracks)
-                for token in ('TW_W6_FOOT','W6Bin4','W6Edge3','354.483','4.82653','7.682','5.20408','2.651','355.81638','11.169','4.79392','19.472','town/Lot_DCF4','5.5149',
+                for token in ('TW_W6_FOOT','W6Bin4','2.447','W6Edge3','354.483','4.82653','7.682','5.20408','2.651','355.81638','11.169','4.79392','19.472','town/Lot_DCF4','5.5149',
                               'W6Stairs5','W6Landing3','1.097','TW660 door paving','"DCF4":31','354.38025'):
                     with self.assertRaises(ValueError,msg=token):w6.check(fixture.replace(token,'0',1),True)
-                if area=='weks46':
+                if area in ('weks46','bibi'):
                     fixture=fixture.replace('"DCF4":31','"DCF4":31,"DCF5":30')
                     fixture+=add6('TW660 bay',['DCF4',3])+add6('TW660 bay',['DCF5',0])
                     for old,new in (('"DCF5":30','"DCF5":29'),('"DCF5", 0','"DCF5", 1'),('"DCF4", 3','"DCF4", 2')):

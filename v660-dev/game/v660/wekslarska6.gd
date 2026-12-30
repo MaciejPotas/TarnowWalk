@@ -80,7 +80,7 @@ func lettering(text,x,y,z,size,mat,depth=.038):
 
 func window(k,i,x,y,w,h,rear=false):
  bay(k,i,x,y,w,h)
- var frame_mat=oak if i%3==0 else white
+ var frame_mat=oak if i%3==0 and side!=1 else white
  var z=.147
  box(x,y,z,w+.138,h+.114,.088,recess)
  box(x,y,z+.055,w-.039,h-.061,.036,d.panes[(k+i)%3])
@@ -505,9 +505,11 @@ func back():
   for k in 2:
    window(k,i,1.636+3.011*i,7.006+3.985*k,1.163,1.879,true)
  frame(1,M,Vector3(340.5,0.,-115.55))
- plaster(13.949)
- for i in 2:
-  for k in 2:window(k,i,1.255+2.432*i,7.134+3.943*k,1.158,1.832,true)
+ band(8.617,.089,10.713,.123,ivory)
+ band(13.783,.28,.138,.681,oak)
+ for j in 9:box(.246+j*.551,13.677,.341,.126,.118,.584,brown)
+ shell.tube(at(-.036,13.823,.62),at(span+.036,13.823,.62),.082,BLACK,1,8)
+ for k in 2:window(k,0,2.447,7.134+3.943*k,1.158,1.832,true)
 
 const P=[
  Vector3(363.8695,18.9541,-100.9308),

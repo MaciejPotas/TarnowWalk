@@ -5,7 +5,7 @@ from pathlib import Path
 import sys
 
 AXES={3:[1.701,4.384,6.263,8.817,11.538,14.194,16.848,19.472],5:[2.431,7.691],
-      6:[1.267,3.817,6.367],0:[1.636,4.647,7.658,10.669],1:[1.255,3.687]}
+      6:[1.267,3.817,6.367],0:[1.636,4.647,7.658,10.669],1:[2.447]}
 UPPER={3:11.169,5:11.119,6:10.971,0:10.991,1:11.077}
 DOORS={(11,0):(349.98068,-103.34341,6.415386,2.271),(3,2):(354.38025,-90.82053,6.72579,2.32042),
        (3,3):(356.81897,-91.57924,6.83683,2.95434),
@@ -58,7 +58,7 @@ def check(log,local=False):
     if local and data('TW_ARCH_SLOPES ')!=[{'DCF4':31}]:raise ValueError('roof')
     (bays,doors,treads),=data('TW_W6 ')
     tracks,=data('TW_W6_FOOT ')
-    if len(doors)!=6 or len(bays)!=44 or list(map(len,tracks))!=COUNTS:raise ValueError('count')
+    if len(doors)!=6 or len(bays)!=42 or list(map(len,tracks))!=COUNTS:raise ValueError('count')
     if len(treads)!=4 or any(len(row)!=5 or sum(abs(a-b) for a,b in zip(row,ref))>.001
                             for row,ref in zip(treads,TREADS)):raise ValueError('tread')
     expected={(s,k,i):x for s,row in AXES.items() for i,x in enumerate(row) for k in range(2) if (s,k,i)!=(5,1,0)}

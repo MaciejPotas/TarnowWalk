@@ -11,7 +11,7 @@ const F=Vector3(332.21,0.,-84.55)
 const UPPER=[1.918,5.044,8.225,11.476,14.555]
 const LOWER=[1.774,4.608,7.981,11.574,14.286]
 const STARA=[1.964,5.249,8.899,12.285,15.683,19.274]
-const REAR=[1.683,4.872,7.912,10.947,14.032]
+const REAR=[2.211,4.739,7.912,10.947,14.032]
 const CREAM=Color("eae7db")
 const BLACK=Color("3e3936")
 var d
@@ -306,12 +306,90 @@ func street():
  shell.tube(p-Vector3.UP*.416,p+n*.588,.026,BLACK,1,7)
  box(5.799,7.784,.371,.083,.526,.108,metal)
 
+# Zakatek Bibi Sary. The photo only covers the two eastern bays.
+func bibi_shutter(i,x):
+ var low=level(x,.213)+.387
+ var high=8.391
+ var y=(high+low)*.5
+ var h=high-low
+ var w=1.194
+ bay(0,i,x,y,w,h)
+ box(x,y,.117,w+.144,h+.13,.118,recess)
+ var red=d.material("934041",.924)
+ var faded=d.material("a34845",.941)
+ for j in 10:box(x-.533+.1185*j,y,.169,.113,h,.068,red if (i+j)%3 else faded)
+ for dir in [-1,1]:
+  box(x+dir*.582,y,.189,.083,h,.104,brown)
+  box(x,y+dir*(h*.5-.056),.211,w,.102,.063,brown)
+ for j in 7:
+  var u=x-.531+.177*j
+  box(u,y,.259,.021,h+.022,.032,metal)
+  for dir in [-1,1]:box(u,y+dir*(h*.5+.012),.209,.025,.025,.139,metal)
+ for dy in [-.673,.668]:
+  box(x,y+dy,.264,1.224,.032,.045,metal)
+  for dir in [-1,1]:box(x+dir*.608,y+dy,.213,.04,.055,.155,metal)
+ box(x,low-.042,.218,w+.121,.081,.235,zinc)
+ var pos=at(x+.077,high-.126,.218)
+ shell.tube(pos-n*.061,pos+n*.052,.042,BLACK,1,6)
+ for j in [-1,1]:box(x+j*.087,y,.211,.022,h,.029,oak)
+
+func bibi_wall():
+ frame(2,C,D)
+ var ochre=d.material("d6a358",.935)
+ var umber=d.material("956837",.965)
+ var faded=d.material("b68242",.945)
+ box(span*.5,8.919,.089,span+.036,10.06,.107,ochre)
+ # Recess the shutter leaves and ironwork behind the ochre returns.
+ var edge=0.
+ var limit=6.548
+ for i in 2:
+  var x=REAR[i]
+  var sill=level(x,.213)+.387
+  box((edge+x-.597)*.5,6.928,.202,x-.597-edge,4.657,.195,ochre)
+  box(x,(4.6+sill)*.5,.202,1.194,sill-4.6,.195,ochre)
+  box(x,8.824,.202,1.194,.866,.195,ochre)
+  edge=x+.597
+ box((limit+edge)*.5,6.928,.202,limit-edge,4.657,.195,ochre)
+ box(limit*.5,9.276,.276,limit,.124,.167,umber)
+ # Eroded limewash follows the slope. A continuous irregular edge
+ # avoids rectangular patches repeated at a fixed interval.
+ var plaster=shell.layer(1)
+ var previous=[]
+ for j in 137:
+  var x=span*j/136.
+  var low=level(x,.197)
+  var h=low+.23+.069*sin(x*2.636)+.039*sin(x*11.737)+.021*cos(x*21.2)
+  var side_z=.307 if x<limit else .151
+  var line=[at(x,low-.46,side_z),at(x,h,side_z),
+            at(x,minf(low+.366,h+.106+.055*cos(3.43*x)+.036*cos(13.32*x)),side_z)]
+  if j>0:
+   for k in 2:
+    var tint=Color("ad7947") if k==0 else Color("c4945b")
+    plaster.quad(previous[k],line[k],line[k+1],previous[k+1],n,tint)
+  previous=line
+ for j in 3:box(span*.5,9.216+.068*j,.176,span+.072,.064,.125+.029*j,umber if j==0 else faded)
+ box(2.518,8.961,.302,.031,.717,.119,metal)
+ box(2.518,9.068,.346,.159,.059,.089,metal)
+ for j in 28:
+  var x=(j+.5)*span/28.
+  box(x,13.835,.306,.113,.171,.603,brown)
+ box(span*.5,13.948,.342,span+.08,.094,.657,oak)
+ var patina=Color("763e39")
+ shell.tube(at(-.063,13.976,.618),at(span+.063,13.976,.618),.097,patina,1,9)
+ var foot=level(.116,.277)
+ shell.tube(at(.116,13.989,.618),at(.116,13.583,.39),.086,patina,1,9)
+ shell.tube(at(.116,13.583,.39),at(.116,foot+.216,.39),.086,patina,1,9)
+ shell.tube(at(.116,foot+.216,.39),at(.116,foot+.118,.512),.087,patina,1,9)
+ for j in 5:box(.116,foot+.721+j*1.674,.306,.207,.043,.366,metal)
+ spout(span-.161)
+
 func return_walls():
- wall(2,C,D)
+ bibi_wall()
  for i in 5:
   var x=REAR[i]
   opening(1,i,x,11.419,1.128,2.009)
-  if i!=1:opening(0,i,x,7.142,1.134,1.921)
+  if i<2:bibi_shutter(i,x)
+  elif i!=2:opening(0,i,x,7.142,1.134,1.921)
   else:
    var low=level(x,.222)
    var h=7.873-low
@@ -323,8 +401,6 @@ func return_walls():
    for k in [-1,1]:box(x,y+k*.824,.426,1.31,.123,.144,oak)
    box(x+.491,low+1.191,.408,.206,.047,.145,metal)
    threshold(x,1.353,low)
- spout(.161)
- spout(span-.161)
  wall(3,D,E)
  wall(4,E,F)
  # The last part at Stara is blind, with an enamel plate below the gable.
@@ -463,7 +539,7 @@ static func probes(space):
              [E+west*1.367,F+west*1.367,207],
              [F+west*1.367,A+street*1.411,31],
              [A+street*1.411,B+street*1.411,129]]
- for v in [[A,B,LOWER[1]],[A,B,LOWER[2]],[A,B,LOWER[3]],[C,D,REAR[1]]]:
+ for v in [[A,B,LOWER[1]],[A,B,LOWER[2]],[A,B,LOWER[3]],[C,D,REAR[2]]]:
   var along=v[0].direction_to(v[1])
   var front=along.cross(Vector3.UP)
   for offset in [-.283,0.,.283]:
