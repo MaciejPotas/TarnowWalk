@@ -222,7 +222,9 @@ const SCOPES={
  "waska10":[["D7A6"],[332,-206],["D7A6-gallery","D7A6-yard"]],
  "waska12":[["DB73"],[343,-202],["DB73-gallery","DB73-yard"]],
  "waska14":[["DB74"],[356,-195],["DB74-gallery","DB74-yard"]],
- "weks19":[["DC36"],[385,-108],["DC36-corner","DC36-blends","DC36-upper","DC36-lantern"]],
+ "weks17":[["DC35"],[387,-97],["DC35-street","DC35-sign","DC35-roof"]],
+ "weksjoin":[["DC35","DC36"],[384,-102],["DC36-corner","DC36-side","DC36-awning","DC36-lamp","DC35-street","DC35-sign","DC35-roof","DC35-join"]],
+ "weks19":[["DC36"],[385,-108],["DC36-corner","DC36-side","DC36-awning","DC36-lamp"]],
  "kreta10":[["DCF3"],[365,-120],["DCF3-east","DCF3-door","DCF3-corner","DCF3-red","DCF3-south","DCF3-upper","DCF3-steps"]],
  "garden":[["E092","BP4"],[384,-136],["E092-gable","E092-street","E092-entry","E092-side","E092-plan","E092-garden","E092-leaf","E092-bench","E092-gate","BP4-west","E092-summer"]],
  "z22":[["E092"],[381,-135],["E092-upper","E092-portal","E092-plaster","E092-entry","E092-gate"]],
@@ -280,6 +282,27 @@ func start():
    continue
   if id=="E092-summer":
    views.append([id,378.908,5.057,-130.336,381.902,6.12,-124.03,76.])
+   continue
+  if id=="DC35-street":
+   views.append([id,374.189,5.571,-94.614,384.55,7.833,-97.101,58])
+   continue
+  if id=="DC35-sign":
+   views.append([id,379.189,5.053,-99.911,384.167,5.653,-99.171,63])
+   continue
+  if id=="DC35-roof":
+   views.append([id,377.699,13.787,-97.866,384.614,11.535,-96.916,60])
+   continue
+  if id=="DC35-join":
+   views.append([id,377.316,5.648,-102.118,383.448,7.466,-101.646,72])
+   continue
+  if id=="DC36-side":
+   views.append([id,373.33,6.41,-105.438,382.251,9.198,-107.4,79.])
+   continue
+  if id=="DC36-awning":
+   views.append([id,379.389,5.463,-102.872,383.178,5.52,-103.194,62.])
+   continue
+  if id=="DC36-lamp":
+   views.append([id,378.621,5.568,-116.542,380.987,7.166,-113.167,58.])
    continue
   if id=="BP4-arch":
    views.append([id,386.45,4.914,-118.763,391.429,5.476,-124.47,66.])
@@ -396,6 +419,12 @@ func start():
    initial_doors=scene.entrance_points.get("twL02",[]).size()
    built.append(row[0])
  await scene.finish_joinery()
+ if "DC35" in targets:
+  if not slopes(targets):
+   push_error("Missing Wekslarska roof")
+   get_tree().quit(2)
+   return
+  preload("res://v660/wekslarska17.gd").new().build(scene)
  if "DC36" in targets:preload("res://v660/wekslarska19.gd").new().build(scene)
  if "DCF3" in targets:preload("res://v660/kreta10.gd").new().build(scene)
  if "E092" in targets:preload("res://v660/ogrod22.gd").new().build(scene)
@@ -503,6 +532,13 @@ func start():
   await get_tree().physics_frame
   if not preload("res://v660/waska.gd").probes(scene.get_world_3d().direct_space_state,targets):
    push_error("Waska approach")
+   get_tree().quit(2)
+   return
+ if "DC35" in targets:
+  await get_tree().physics_frame
+  await get_tree().physics_frame
+  if not preload("res://v660/wekslarska17.gd").probes(scene.get_world_3d().direct_space_state):
+   push_error("Wekslarska 17 pavement")
    get_tree().quit(2)
    return
  if "DC36" in targets:
@@ -1338,6 +1374,8 @@ func slopes(targets):
  var state=load("res://world/district.glb").get_state()
  var poses={}
  var box=AABB(Vector3(309.,11.69,-225.),Vector3(61.,11.,36.))
+ var weks="DC35" in targets
+ if weks:box=AABB(Vector3(380.,11.96,-116.),Vector3(15.,10.,25.))
  var st=SurfaceTool.new()
  st.begin(Mesh.PRIMITIVE_TRIANGLES)
  for i in state.get_node_count():
@@ -1363,17 +1401,18 @@ func slopes(targets):
    var mid=Vector2(a.x+b.x+c.x,a.z+b.z+c.z)/3.
    for id in targets:
     if not Geometry2D.is_point_in_polygon(mid,ring[id]):continue
-    if minf(a.y,minf(b.y,c.y))<preload("res://v660/waska.gd").LOTS[id][4]-.061:continue
+    var eave={"DC35":12.44,"DC36":15.22}[id] if weks else preload("res://v660/waska.gd").LOTS[id][4]
+    if minf(a.y,minf(b.y,c.y))<eave-.061:continue
     for p in [a,b,c]:
      st.set_normal(normal if normal.y>=0. else -normal)
      st.add_vertex(p)
     counts[id]+=1
-    print("TW_WASKA_SLOPE ",id," ",a," ",b," ",c)
+    print("TW_17_SLOPE " if weks else "TW_WASKA_SLOPE ",id," ",a," ",b," ",c)
     break
- print("TW_WASKA_SLOPES ",JSON.stringify(counts))
+ print("TW_17_SLOPES " if weks else "TW_WASKA_SLOPES ",JSON.stringify(counts))
  if counts.size()!=targets.size() or 0 in counts.values():return false
  var node=MeshInstance3D.new()
- node.name="Waska_Survey"
+ node.name="Weks_Survey" if weks else "Waska_Survey"
  node.mesh=st.commit()
  node.material_override=scene.material("9e9691",.893)
  node.material_override.cull_mode=BaseMaterial3D.CULL_DISABLED

@@ -196,3 +196,9 @@ Powtarzalny build Windows mos029c, PCK df82ec0417b867031fdd84f1d8f29313fab37776c
 Baza 1135f91. Współrzędne z zachowanych trójkątów krakowska.glb. Domknięcie obu prześwitów widocznych w mos-25f. W kierunku wschodnim od C dodano dwa odcinki po 50 mm wysokości do [−184,3763,63,08395], od D jeden wysokości 53 mm do [−187,30855,63,91195]. Bez zmiany górnych powierzchni. W mos-25h 224 poprzeczne promienie, 362 przesunięcia kapsuły, 644 próby gruntu, jedenaście ujęć w tym nowe bay-corner. Położenie kół bez zmian. 368 testów.
 
 Niezależna ocena pasa wzrosła z 85 do 87. Zgodność trzech nowych krawędzi do 0,05 mm i wcześniejszych czterech do 0,07 mm. Dalsza para krawędzi w kierunku centrum do weryfikacji przy następnym teście grupowym. W mos029c był poprzedni stan z czterema domknięciami.
+
+## MOS-031 • Wspólne testy Wekslarskiej i Mościckiego
+
+Baza bd5b6db. Włączono c458b05 z zachowaniem manifestu źródeł i archiwalnych sum W660C129. W lokalnym teście mos-merge31a sprawdzono Wekslarską 17/19 na ośmiu ujęciach. Jedenaście ujęć mos-merge31b spod nr 4–8 identycznych bajtowo z mos-25h. 309 zasobów i 368 testów.
+
+Niezależna kontrola 15 zdjęć i czterech logów mos029c potwierdza testy startów z MOS-029. W punkcie 26 po 1620 klatkach ruch na dwóch pasach, piesi w obu kierunkach, jedna osoba czekała i jedna przeszła. Brak hamowań w tej próbie. Wymaga sprawdzenia ustępowanie, w tle 26 i 27 widoczne nieukończone budynki, w 25 śnieg słabo przepuszcza oznakowanie.

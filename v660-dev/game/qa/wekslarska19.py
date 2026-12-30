@@ -18,7 +18,18 @@ def check(log):
         raise ValueError('pavement or wall')
     if not all(a[2]<b[2]<a[2]+.16 for a,b in zip(walk,walk[1:])):
         raise ValueError('pavement grade')
-    return dict(bays=len(BAYS),probes=len(walk),rise_m=round(walk[-1][2]-walk[0][2],4))
+    side,x,y,span=one('TW_19_SIDE ')
+    grid=[2.702,5.596,7.711,10.197]
+    expected=[[level,i,c,h,w,t] for level,(h,w,t) in enumerate([(5.581,1.293,1.946),(9.491,1.174,2.088),(13.305,1.174,1.951)]) for i,c in enumerate(grid) if level or i!=3]
+    if side!=expected or x!=grid[3] or not 11.77<span<11.78:
+        raise ValueError('incorrect side elevation')
+    lanes=one('TW_19_APPROACH ')
+    if [v[0] for v in lanes]!=grid or not all(0<=miss<.002 and len(samples)==3 and all(2.8<z<4.2 for z in samples) for _,miss,samples in lanes):
+        raise ValueError('sidewalk or collision')
+    if not abs(lanes[-1][-1][0]-y)<.036:
+        raise ValueError('threshold offset')
+    return dict(bays=len(BAYS),probes=len(walk),rise_m=round(walk[-1][2]-walk[0][2],4),
+                side_windows=len(side),door=x,grade_m=round(y,4),capsules=12)
 
 if __name__=='__main__':
     print(check(Path(sys.argv[1]).read_text('utf-8-sig')))
