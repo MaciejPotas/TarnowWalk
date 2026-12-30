@@ -1,4 +1,13 @@
-# W660C121 - prace lokalne po C120
+# W660C121 - wewnętrzny kandydat odrzucony
+
+Pełna próba po poniższych testach wykazała dwa błędy. Brak odbioru i wydania dla gracza. Zestaw C120 pozostaje poprzednią bazą. [Zdjęcia i dalsze kroki](references121.md).
+
+- DAC2, ocena 81/100. Zmiany obejmują 2+2+3+2 osie Wałowej, lukarnę, połacie, wykusz, roletę, lampę, nowy portal i balkon od Goldhammera. Sześć próbek pełnej fizyki przy drzwiach i dziewięć lokalnych nie ujawniło zasłony. W kadrze historic-DAC2-gate stare trójkąty z Survey backdrop 3 3 zamknęły wnękę.
+- DBAB, ocena 83/100. Kadr historic-DBAB-sign pokazał zasłonięte litery GR. Lokalny komplet pięciu ujęć nie wystarczył do sprawdzenia napisu.
+- 75 startów, 1431 próbek bez przeszkód i 54 próby przejść. 135 kadrów w 135,88 s, 127 zgodnych par z C120 i osiem nowych kadrów. 345 sond w obszarze Bramy Pilzneńskiej 4 trafiło tylko w narożnik E092 na trzech wysokościach. Kadry BP4 potwierdziły brak kamienicy i przerwanie nawierzchni.
+- Kolejna próba wymaga dwóch stron kasetonu, trzech trójkątów ze starszego modelu i porównania identycznych kamer w otoczeniu. Nie otwierać ponownie odbioru twL02 ani ukończonych witryn E093.
+
+## Wcześniejsze próby lokalne
 
 [Punkt wyjścia i ostatni odebrany pakiet](checkpoint120.md). Stan ocen zachowuje C120 do wspólnego testu wydania. Bez ingerencji w płytę Rynku, Ratusz i kościół.
 

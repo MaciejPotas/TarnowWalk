@@ -147,7 +147,7 @@
   ],
   "PKP": [
     "LOCAL_ACCEPTED",
-    "MOS-010",
+    "b0e94dd",
     "Brak ogrodzenia, zieleni i kompletnego otoczenia. Przewody zanikają z odległości.",
     "Zweryfikować w ruchu w pełnym mieście.",
     [
@@ -175,7 +175,7 @@
   ],
   "GATES": [
     "LOCAL_ACCEPTED",
-    "MOS-010",
+    "b0e94dd",
     "Rozstaw północny szacowany. Brakuje izolatorów.",
     "Zweryfikować w ruchu w pełnym mieście.",
     [
@@ -193,7 +193,7 @@
   ],
   "DECK": [
     "LOCAL_ACCEPTED",
-    "MOS-010",
+    "b0e94dd",
     "Pozostaje próba jazdy.",
     "Zweryfikować w ruchu w pełnym mieście.",
     [
@@ -211,7 +211,7 @@
   ],
   "osm-906074649": [
     "LOCAL_ACCEPTED",
-    "MOS-010",
+    "b0e94dd",
     "Wysokość i tylna ściana szacowane.",
     "Zweryfikować w ruchu w pełnym mieście.",
     [
@@ -224,6 +224,52 @@
         "mos-rail2",
         84,
         "19/17/13/9/8/7/4/3/4. Przesunięto rogatkę, 28 prób dojścia, jaśniejsze drzwi."
+      ]
+    ]
+  ],
+  "N4958532749": [
+    "REWORK",
+    "b0e94dd",
+    "Brak wiaty OSM 1523677710, ławki, kosza, nazwy i pasa dotykowego.",
+    "Odtworzyć wyposażenie i zbadać prześwit.",
+    [
+      [
+        "mos-life1",
+        null,
+        "Brak podłoża pod osobą na granicy sceny."
+      ],
+      [
+        "mos-life2",
+        null,
+        "Pięć osób. Zbyt krótka próba ruchu."
+      ],
+      [
+        "mos-life3",
+        null,
+        "Potwierdzony ruch auta i pieszego. Do sprawdzenia geometria."
+      ],
+      [
+        "mos-life4",
+        62,
+        "19/10/11/10/12. Poprawiono chodnik. Ruch 5 osób, 1,308 m pieszy #0 i 4,336 m auto w 1,25 s."
+      ]
+    ]
+  ],
+  "N9249063048": [
+    "LOCAL_ACCEPTED",
+    "b0e94dd",
+    "Zielone auto na linii. Braki znaków i słupów.",
+    "Cofnąć punkt zatrzymania i sprawdzić w obie strony.",
+    [
+      [
+        "mos-cross1",
+        null,
+        "Brak trzeciego pasa."
+      ],
+      [
+        "mos-cross2",
+        82,
+        "20/18/14/14/16. Odtworzono trzy pasy, pieszy przechodzi i auta ustępują."
       ]
     ]
   ]

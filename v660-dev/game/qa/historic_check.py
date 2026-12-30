@@ -37,16 +37,21 @@ def startup_market(folder, survey):
     return dict(**market_probe(startup),source='menu.log',survey_animation_sample=False,
                 pck_sha256=manifest['files']['TarnowWalk.pck'])
 
-def new_baselines(original,images,ids,new_ids):
+# These supplementary views are never substituted for paired survey views.
+C121_DETAILS = frozenset(["historic-DAC2-walowa","historic-DAC2-gate","historic-DAC2-corner","historic-DAC2-dormer","historic-DBAB-sign","historic-BP4-corner","historic-BP4-front","historic-BP4-plan"])
+
+def new_baselines(original,images,ids,new_ids,details=False):
     """Only allow complete, explicitly requested baseline sets on new lots."""
     ensure(not set(ids).intersection(new_ids),'baseline-only lot cannot receive a review')
     ensure(len(new_ids)==len(set(new_ids)) and all(key.isalnum() for key in new_ids),'baseline-only ids')
     additions={'views/'+pid+'-'+view for pid in new_ids for view in VIEWS|{'control'}}
+    if details:
+        additions.update(C121_DETAILS)
     ensure(not additions.intersection(original),'baseline already exists')
     ensure(set(images)==set(original)|additions,'missing or unexpected camera(s)')
     return sorted(additions)
 
-def evidence(folder, before, ids, use_startup=False, baseline_only=()):
+def evidence(folder, before, ids, use_startup=False, baseline_only=(), details=False):
     from PIL import Image, ImageStat
     isolation=json.loads((folder/"isolation.json").read_bytes())
     ensure(engine660.focus_test(isolation),"window isolation")
@@ -56,7 +61,7 @@ def evidence(folder, before, ids, use_startup=False, baseline_only=()):
     ensure('"E7C8": 20' in log and "TW_BIMA perimeter 84 blocked []" in log,"retired survey or perimeter")
     images=historic_report.cameras(folder)
     original=historic_report.cameras(before)
-    additions=new_baselines(original,images,ids,baseline_only)
+    additions=new_baselines(original,images,ids,baseline_only,details)
     rows=[json.loads(line) for line in (folder/'view-0000.jsonl').read_text('utf-8-sig').splitlines() if line]
     ensure(len(rows)==len(images),"log entries")
     seen=set()
@@ -96,9 +101,10 @@ if __name__=='__main__':
     parser.add_argument('--output',type=Path)
     parser.add_argument('--startup-market',action='store_true',help='Use unpacked/menu.log for gestures when absent from the capture run')
     parser.add_argument('--baseline-only',default='',help='Extra lots for the next comparison only, seven views per ID')
+    parser.add_argument('--c121-details',action='store_true',help='First complete supplemental set for DAC2, DBAB, BP4')
     opt=parser.parse_args()
     report=evidence(opt.folder,opt.before,opt.ids.split(','),opt.startup_market,
-                    opt.baseline_only.split(',') if opt.baseline_only else [])
+                    opt.baseline_only.split(',') if opt.baseline_only else [], opt.c121_details)
     print({k:v for k,v in report.items() if k!='public_views'})
     if opt.output:opt.output.write_text(json.dumps(report,indent=2)+'\n','utf8')
     ensure(not report['missing'],'missing view(s)')

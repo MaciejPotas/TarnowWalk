@@ -292,11 +292,12 @@ func oriel():
 func cafe_sign():
  var original=f
  var angle=yaw
- box(3.355,7.833,.692,.193,.342,1.087,LIGHT)
- box(3.355,7.833,.699,.201,.287,1.004,Color("f7f0e2"))
+ box(3.51,7.833,.418,.085,.116,.592,IRON)
+ box(3.51,7.833,.967,.193,.342,.748,LIGHT)
+ box(3.51,7.833,.967,.201,.287,.721,Color("f7f0e2"))
  for side in SIDES:
-  f=original*Transform3D(Basis(Vector3.UP,side*PI*.5),Vector3(3.355+side*.109,7.833,.702))
-  label(0.,0.,.002,"GRANDA",.138,IRON)
+  f=original*Transform3D(Basis(Vector3.UP,side*PI*.5),Vector3(3.51+side*.109,7.833,.967))
+  label(0.,0.,.002,"GRANDA",.116,IRON)
  f=original
  yaw=angle
 

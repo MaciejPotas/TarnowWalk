@@ -10,9 +10,10 @@ static func build(d,loader=null):
  shifted.append_array(yards)
  preload("res://v660/rebase.gd").trim(d,shifted)
  rows.append_array(shifted)
- await lots(d,rows,loader)
+ await build_rows(d,rows,loader)
 
-static func lots(d,rows,loader=null):
+# QA can use the same roof, grade and collision pipeline for one survey.
+static func build_rows(d,rows,loader=null):
  var count=0
  var snow=d.material("c2cbd2",.89)
  var regular=d.material("79675b",.73)
@@ -82,8 +83,12 @@ static func lots(d,rows,loader=null):
    for face in polygons:
     if face[0]!=category:continue
     var world=PackedVector3Array()
+    var gate=preload("res://v660/gold_portal.gd")
+    var raised=row[0]=="DAC2" and gate.cut_face(row,face)
     for v in face[1]:
-     world.append(Vector3(v[0],v[2]+datum,v[1]))
+     var y=v[2]+datum
+     if raised:y=maxf(y,gate.LEVEL+gate.HEAD)
+     world.append(Vector3(v[0],y,v[1]))
     var normal=Vector3.ZERO
     for i in world.size():normal+=(world[i-1]-world[0]).cross(world[i]-world[0])
     if normal.length_squared()<.000001:continue
@@ -120,6 +125,7 @@ static func lots(d,rows,loader=null):
     if category=="Roof":
      finish=snow
      if row[4]-row[3]>2.64:finish=pitched[style%pitched.size()]
+     if row[0]=="DAC2":finish=d.material("a4aaad",.66,.19)
      if row[0]=="D706":finish=ochre
      if row[0] in ["D7D7","D7D6"]:finish=pitched[2]
      if row[0]=="E0D3":finish=pitched[0]

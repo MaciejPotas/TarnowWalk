@@ -63,8 +63,8 @@ def audit(lines,base=None):
         if len(stations)!=5 or math.dist(sorted(stations),doors)>.008:
             raise ValueError(('missing door readings',stations))
         original=read(base)[1]
-        if Counter(row[1] for row in original)!={0:26,1:8,2:18,3:8,4:6,5:6}:
-            raise ValueError('expected C118 baseline')
+        if Counter(row[1] for row in original) not in ({0:26,1:8,2:18,3:8,4:6,5:6},{2:18,3:8,4:6,5:6}):
+            raise ValueError('expected C118 or later baseline with 38 yard bays')
         if bays!=[row for row in original if row[1] not in (0,1)]:
             raise ValueError('duplicate return or changed yard')
     return dict(frontage=round(length,3),end=round(end,3),doors=doors,windows=len(windows),

@@ -679,6 +679,9 @@ func block(row):
    continue
   # The recessed carriage door has separate front piers and a solid back in corner_house().
   if row[0]=="twL02" and i==6:continue
+  if row[0]=="DAC2" and i==8:
+   preload("res://v660/gold_portal.gd").collision(self,faces,mid,axis,front,l,low,high)
+   continue
   if kiosks.small(row[0]):
    kiosks.panel(self,row[0],i,mid,axis,front,l,yaw,base)
    if row[0]==kiosks.CANOPY:continue

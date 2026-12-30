@@ -1251,7 +1251,15 @@ func run(q,start:int,count:int):
    ["E7C8-square",327.,6.62,-159.,327.57,8.35,-177.61,52.],
    ["burek",160.,-4.4,125.,185.,-4.9,116.,63.],
    ["walowa",245.44,7.73,-244.108,292.,9.,-241.,67.],
-   ["east",311.86,7.51,-233.89,352.,7.,-215.,63.]]:
+   ["east",311.86,7.51,-233.89,352.,7.,-215.,63.],
+   ["DAC2-walowa",298.6,6.1,-230.73,300.6,11.46,-244.4,71],
+   ["DAC2-gate",297.24,5.92,-235.35,299.98,6.06,-244.48,46],
+   ["DAC2-corner",277.18,5.68,-233.9,291.5,11.67,-246.2,58],
+   ["DAC2-dormer",296.91,17.23,-234.67,295.8,19.65,-245.49,48],
+   ["DBAB-sign",275.76,6.434,-237.79,270.32,7.36,-233.86,56],
+   ["BP4-corner",421.13,5.55,-121.35,402.51,9.79,-134.43,62],
+   ["BP4-front",399.51,5.86,-118.67,401.31,9.47,-129.69,78],
+   ["BP4-plan",401.15,32.96,-129.65,400.84,3.54,-135.44,62]]:
    c.global_position=Vector3(view[1],view[2],view[3])
    c.look_at(Vector3(view[4],view[5],view[6]))
    c.fov=view[7]
@@ -1260,7 +1268,38 @@ func run(q,start:int,count:int):
  qa.log.close()
  tree.quit(1 if qa.bad else 0)
 
+func survey_pilznenska(space):
+ # Candidate infill at the junction with Lwowska. A vertical grid
+ # detects roofs, and transverse rays also catch wall-only colliders.
+ var blocked=[]
+ var ground=[]
+ var count=0
+ var center=Vector3(400.87,0.,-134.22)
+ var east=Vector3(.978148,0.,-.207912)
+ var south=east.cross(Vector3.UP)
+ for i in range(-8,9):
+  for j in range(-7,8):
+   var p=center+east*i+south*j
+   var hit=space.intersect_ray(PhysicsRayQueryParameters3D.create(p+Vector3.UP*26.,p-Vector3.UP*3.,1))
+   count+=1
+   if hit.is_empty():
+    blocked.append([i,j,"no ground"])
+    continue
+   ground.append(hit.position.y)
+   if hit.position.y>7. or hit.normal.y<.8:blocked.append([i,j,str(hit.collider.name),hit.position.y])
+ for h in [5.51,9.41,12.41]:
+  for side in [east,south]:
+   var across=side.cross(Vector3.UP)
+   var extent=8.33 if side==east else 7.22
+   for k in range(-7,8):
+    var p=center+Vector3.UP*h+across*k
+    var ray=space.intersect_ray(PhysicsRayQueryParameters3D.create(p-side*extent,p+side*extent,1))
+    count+=1
+    if ray:blocked.append([ray.position.x,ray.position.z,str(ray.collider.name),h])
+ print("TW_BP4_SURVEY ",JSON.stringify([count,ground.min(),ground.max(),blocked]))
+
 func historic_physics(district,space):
+ survey_pilznenska(space)
  if "--inspect" in OS.get_cmdline_user_args():
   preload("res://v660/inspect.gd").check_accesses(district.get_parent(),space)
  # Traverse the OSM centreline from Rybna to the Lwowska junction.

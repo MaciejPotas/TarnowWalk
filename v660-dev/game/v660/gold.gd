@@ -15,6 +15,19 @@ const GREEN=Color("345d4c")
 func crossroads(district):
  d=district
  rng.seed=266202
+ pizzeria_facades()
+ offices_facades()
+ attach_parts()
+
+func local_offices(district):
+ d=district
+ rng.seed=266202
+ # Match 22 upper sashes and seven display windows without creating D64A.
+ for i in 29:rng.randf()
+ offices_facades()
+ attach_parts()
+
+func pizzeria_facades():
  m.group="Walowa26_D64A"
  edge(264.42,-249.51,277.75,-247.64,4.599)
  pizzeria(4,0)
@@ -22,6 +35,8 @@ func crossroads(district):
  pizzeria(1,1)
  edge(279.88,-249.,282.3,-262.65,4.599)
  pizzeria(4,2)
+
+func offices_facades():
  m.group="Goldhammera1_DAC2"
  edge(294.13,-265.46,291.75,-252.4,3.752)
  offices(6,0)
@@ -30,13 +45,15 @@ func crossroads(district):
  edge(290.34,-246.76,291.10,-245.90,3.752)
  offices(0,2)
  edge(291.10,-245.9,297.57,-244.96,3.752)
- offices(3,3)
+ offices(2,3)
  edge(297.54,-244.71,301.34,-244.20,3.752)
  offices(2,4)
  edge(301.29,-243.93,308.06,-242.68,3.752)
  offices(3,5)
  edge(308.12,-242.81,311.19,-241.73,3.752)
  offices(2,6)
+
+func attach_parts():
  var parts=m.bake()
  for group in parts:
   var holder=MeshInstance3D.new()
@@ -208,11 +225,19 @@ func offices(count,facet):
  var stone0=Color("c4b097")
  var eaves=14.629
  if facet==2:eaves=14.113
- var frontage=facet>=3
+ var gate=facet==4
  var backing=Color("ddd5be")
  var buffer=0.246 if facet==2 else .098
- plaster(half,(eaves-.917)*.5,-.106,L+buffer,eaves+.948,.29,backing)
- plaster(half,1.96,-.079,L+buffer,5.786,.298,stone0)
+ var head=preload("res://v660/gold_portal.gd").HEAD
+ if gate:
+  plaster(half,(eaves+head)*.5,-.106,L+buffer,eaves-head,.29,backing)
+  plaster(half,(4.853+head)*.5,-.079,L+buffer,4.853-head,.298,stone0)
+  var wing=half-preload("res://v660/gold_portal.gd").HALF
+  for side in S:
+   plaster(half+side*(half-wing*.5),1.43,-.079,wing+.014,4.466,.298,stone0)
+ else:
+  plaster(half,(eaves-.917)*.5,-.106,L+buffer,eaves+.948,.29,backing)
+  plaster(half,1.96,-.079,L+buffer,5.786,.298,stone0)
  for y in [4.402,5.11,9.338,10.276,13.886]:
   corn(y,.178,.095,.297,BONE)
   corn(y+.103,.073,.181,.341,SILL)
@@ -222,9 +247,12 @@ func offices(count,facet):
  corn(eaves-.061,.084,.274,.677,GRAPHITE)
  for j in 9:
   var y=.073+.52*j
-  corn(y,.039,.079,.077,TAUPE)
+  if gate and y<head:
+   for side in S:box(half+side*(half-.34),y,.079,.68,.039,.077,TAUPE)
+  else:corn(y,.039,.079,.077,TAUPE)
  for i in ceili(L/.738):
   var x=(i+.5)*L/ceili(L/.738)
+  if gate and absf(x-half)<1.531:continue
   var ground=datum(x)
   var n=maxi(1,ceili((.556-ground)/.321))
   for j in n:
@@ -234,28 +262,45 @@ func offices(count,facet):
   var sign=Color("4b6680")
   box(half,2.38,.126,.936,1.49,.216,CASING)
   plaque(half,2.923,.249,"SATORA",.175,sign)
-  var subjects=["MATEMATYKA","RYSUNEK","KURSY","JĘZYKI"]
+  var subjects=["UBEZPIECZENIA","LOKATY","KREDYTY","FINANSE"]
   for j in 4:plaque(half,2.502-.189*j,.249,subjects[j],.084,GRAPHITE)
   for col in S:
    box(half+col*.423,7.283,.151,.066,3.519,.139,WHITE)
   arc(half,5.624,.147,.358,.227,.039,WHITE,PI,TAU)
   for j in 3:corn(11.147+j*.838,.057,.091,.119,CUT)
+  var cap=Vector3(293.86,22.94,-248.24)
+  var start=pt(-.37,14.54,.339)
+  var end=pt(L+.402,14.577,.347)
+  var crown=Vector3(295.49,22.884,-247.86)
+  m.layer(1).quad(start,end,crown,cap,f.basis.z+Vector3.UP,SILVER)
+  for j in 6:
+   var t=j*.2
+   m.tube(start.lerp(end,t),cap.lerp(crown,t),.026,SILL,1,6)
+  m.tube(start,end,.071,GRAPHITE,1,8)
+  for s in S:
+   arc(half+s*.297,13.821,.34,.218,.348,.058,WHITE)
+   box(half+s*.297,13.582,.325,.189,.201,.287,BONE)
   return
  var width=L/count
  var upper=count
- var prows=4 if facet==0 else (2 if facet==5 else 1)
+ var prows=3 if facet==0 else 1
  for i in range(prows+1):
   var x=clampf(i*L/prows,.174,L-.174)
   stucco_post(x,facet)
- var clusters=ceili(L/.612)
+ var keep=f
+ if facet==3:f.origin+=f.basis.z*.816
+ var clusters=ceili(L/.737)
  for i in clusters:
   var x=L*(i+.5)/clusters
-  var w=L/clusters*.37
+  if facet==3 and absf(x-half)>1.77:f=keep
+  elif facet==3:f.origin=keep.origin+keep.basis.z*.816
+  var w=L/clusters*.374
   var level=eaves-.916
-  arc(x,level,.157,w,.336,.046,WHITE)
-  box(x,level+.243,.076,w,.124,.144,CUT)
-  box(x,level-.079,.146,w*1.12,.154,.211,CUT)
-  box(x,level+.026,.219,w*1.22,.119,.265,WHITE)
+  arc(x,level+.102,.309,w,.361,.057,WHITE)
+  for side in S:box(x+side*w,level-.026,.292,.114,.312,.329,WHITE)
+  box(x,level-.226,.291,.296,.092,.359,CUT)
+  box(x,level-.157,.314,.368,.057,.375,WHITE)
+ f=keep
  # Pairs on Goldhammera. Simpler single rows and an oriel on the
  # Wałowa side. Work with the real joints between roof returns.
  for i in upper:
@@ -263,10 +308,11 @@ func offices(count,facet):
   var x=(i+.5)*width
   if facet==0:x+=(.169 if i%2==0 else -.169)
   if facet==1:x=half+(i-.5)*1.913
-  if facet==3:x=[1.239,2.914,5.257][i]
+  if facet==3:x=half+(i-.5)*1.541
+  if facet==4:x=half+(i-.5)*1.592
   var w=minf(1.364,width*.671)
   if facet==1:w=1.451
-  if projected:w=1.191
+  if projected:w=1.28
   for storey in 2:
    var y=6.917+storey*5.059
    var h=2.683 if not storey else 2.391
@@ -275,7 +321,7 @@ func offices(count,facet):
     h+=.431
     y-=.216
    var save=f
-   if projected:f.origin+=f.basis.z*.523
+   if projected:f.origin+=f.basis.z*.819
    tall_lights(x,y,w,h,storey)
    var below=y-.5*h-.338
    if not open_rail:
@@ -285,31 +331,75 @@ func offices(count,facet):
     box(x,8.936,.129,.474,.486,.133,CUT)
     box(x,8.936,.203,.39,.39,.08,TAUPE)
     relief(x,8.936,.251,.166,LIME)
+    for t in [-1,1]:
+     box(x+t*.463,8.929,.163,.34,.448,.137,BONE)
+   var spandrel=9.869
+   box(x,spandrel,.147,w-.18,.317,.152,Color("968677"))
+   for k in 6:
+    box(x+(k-2.5)*.151,spandrel,.229,.093,.162,.052,CUT,1,.785)
    f=save
  if facet==1:
   wrought(half,5.017,4.846)
   for x in [.715,half,L-.715]:
    for i in 5:
     box(x,4.532+i*.091,.194+i*.071,.312,.106,.436+i*.153,TAUPE.lightened(.071*i))
+  for k in 10:
+   var at=half+(k-4.5)*.461
+   for side in S:
+    var last=Vector3(at,5.923,1.224)
+    for j in 17:
+     var t=(j+1)*.324
+     var r=.164-.007*j
+     var p=Vector3(at+side*(.167-r*cos(t)),5.492+r*sin(t),1.224)
+     beam(last,p,.014,IRON,2,6)
+     last=p
   for y in [5.401,5.727]:
    for n in 9:
     var x=half+(n-4)*.478
     arc(x,y,1.194,.153,.143,.019,IRON,0.,TAU)
  if facet==3:oriel()
- if facet in [0,1,3,5]:downpipe(.144,14.633)
+ if facet in [0,1,5]:downpipe(.144,14.633)
+ if facet==4:sheet(1.471,L+.219,1.39,L+.116,16.979,.524)
+ if facet==5:sheet(-.186,L+.147,-.137,L+.161,16.979,.582)
+ if facet==6:sheet(-.143,L+.149,-.092,L+.091,16.979,.047,14.487,.448,.523)
  if facet==3:downpipe(L-.142,14.539)
- if facet==5:lamp()
+ if facet==5:
+  var original=f
+  var length=L
+  f.origin+=f.basis.x*.554-Vector3.UP*2.985
+  L=.143
+  lamp()
+  L=length
+  f=original
  # Wide shopfronts are divided by dressed roughcast piers. The main
  # entrance is in the second bay on the Wałowa elevation.
- var lower=4 if facet==0 else 2 if facet in [1,3,5] else 1
+ var lower=4 if facet==0 else 2 if facet in [1,5] else 1
  for k in lower:
   var x=(k+.5)*L/lower
   var door=(facet==4 or facet==0 and k==2)
   var w=L/lower*.622
   if facet==4:
-   entrance(x,2.11)
+   preload("res://v660/gold_portal.gd").fit(self)
   else:
-   storefront(x,w,door,GRAPHITE,1 if facet==1 else 2)
+   if facet==3:w=2.591
+   if facet==1:w=1.246
+   if facet==5:w=1.598
+   storefront(x,w,door,GRAPHITE,2)
+   if door:
+    if not d.entrance_points.has("DAC2"):d.entrance_points["DAC2"]=[]
+    var h=3.713-datum(x)
+    d.entrance_points["DAC2"].append([pt(x,3.713-.5*h,-.153),f.basis.z,f.basis.x,h])
+   if facet in [3,5]:
+    var bottom=maxf(.492,datum(x)+.81)
+    var blind_h=2.985-bottom
+    box(x,bottom+blind_h*.5,.282,w-.157,blind_h,.038,Color("4e5950"))
+    for j in 14:box(x+(w-.195)*(j-6.5)/14.,bottom+blind_h*.5,.307,.037,blind_h,.024,Color("596459"))
+    box(x,2.984,.318,w,.106,.102,CASING)
+    if facet==5:
+     var vent=x-.871
+     var cy=datum(vent)+.269
+     box(vent,cy,.194,.451,.279,.129,GRAPHITE)
+     for j in 4:box(vent,cy+(j-1.5)*.064,.266,.427,.02,.031,SILL)
   if not door:
    box(x,3.789,.178,w+.143,.121,.274,CUT)
    var y=maxf(1.083,datum(x)+1.126)
@@ -325,6 +415,7 @@ func offices(count,facet):
  if facet==0:
   box(L-.887,3.748,.262,.826,.482,.207,CASING)
   plaque(L-.887,3.758,.374,"1",.258,GRAPHITE)
+ if facet==1:return
  for i in range(1,lower):
   var xx=i*L/lower
   for j in 8:
@@ -336,11 +427,12 @@ func offices(count,facet):
 
 func stucco_post(x,facet):
  box(x,9.268,.079,.346,9.578,.206,BONE)
- for j in 8:
+ for j in (0 if facet==0 and x>.22 and x<L-.22 else 8):
   var y=.779+j*.493
   var c=Color("b8a58d").darkened((j%3)*.035)
   box(x,y,.137,.371,.47,.168,c)
-  for s in S:box(x+s*.128,y,.239,.045,.354,.058,LIME)
+  if facet!=4:
+   for s in S:box(x+s*.128,y,.239,.045,.354,.058,LIME)
  for y in [4.799,5.285,9.031,9.564,10.103,13.459]:
   box(x,y,.148,.448,.201,.292,WHITE)
   box(x,y+.117,.231,.445,.07,.29,CUT)
@@ -348,7 +440,7 @@ func stucco_post(x,facet):
   for i in 8:
    box(x,10.667+i*.392,.166,.419,.377,.212,LIME)
 
-func tall_lights(x,y,w,h,stor):
+func tall_lights(x,y,w,h,_stor):
  var y1=y+h*.5
  var y0=y-h*.5
  var B=Color("eae8dc")
@@ -372,71 +464,101 @@ func tall_lights(x,y,w,h,stor):
  box(x,y0,.272,w,.077,.089,B)
  box(x,y0-.126,.211,w+.259,.119,.339,B)
  box(x,y0-.049,.231,w+.301,.062,.358,BASALT)
- if stor:
-  box(x,y-.531,.266,w,.029,.071,CASING)
-  for s in S:box(x+s*w*.359,y-.218,.261,.031,h-.455,.074,CASING)
-
-func entrance(x,w):
- var ground=datum(x)
- box(x,1.943,.086,w+.284,3.731,.098,SHADOW)
- box(x,1.869,.155,w-.124,3.424,.076,GRAPHITE)
- d.box(pt(x,2.156,.214),Vector3(w-.381,1.847,.039),d.glass,f.basis.get_euler().y)
- box(x,1.843,.259,.095,3.138,.079,TAUPE)
- for sign0 in S:
-  box(x+sign0*w*.51,2.041,.249,.239,3.833,.455,SAND)
-  box(x+sign0*.176,1.678,.357,.051,.451,.053,GILD,2)
-  beam(Vector3(x+w*.452*sign0,1.136,.469),Vector3(x+w*.452*sign0,.914,1.021),.041,GRAPHITE,2)
- box(x,3.772,.261,w+.481,.561,.465,CUT)
- box(x,3.429,.269,w+.512,.134,.55,ROCK)
- for i in 3:
-  var y=ground+.057+i*.108
-  box(x,y,.592-i*.139,w+.429,.125,.917-.258*i,SILL)
-  box(x,y+.071,.596-i*.139,w+.443,.028,.944-.258*i,LIME)
+ for level in [-.53,.036]:
+  box(x,y+level,.283,w,.027,.077,CASING)
+ for s in S:box(x+s*w*.336,y-.218,.281,.027,h-.455,.074,CASING)
 
 func oriel():
- var x=2.06
- var width=3.951
- box(x,9.506,.287,width,10.067,.636,YELLOW)
- for j in 6:
-  box(x,3.988+j*.096,.098+j*.053,3.082+j*.169,.109,.213+j*.134,CUT.lightened(.044*j))
+ var x=L*.5
+ var width=3.967
+ box(x,9.506,.387,width,10.067,.866,BONE)
+ for j in 11:
+  var t=j*.1
+  var amount=t*t*(3.-2.*t)
+  box(x,3.817+j*.069,.125+amount*.534,2.52+amount*1.414,.076,.274+amount*.675,CUT.lightened(.032*j))
  for y in [4.507,5.219,9.291,10.271,13.821,14.474]:
-  box(x,y,.398,width+.113,.142,.617,WHITE)
-  box(x,y+.133,.482,width+.136,.092,.592,TAUPE)
+  box(x,y,.591,width+.113,.142,.777,WHITE)
+  box(x,y+.133,.639,width+.136,.092,.796,TAUPE)
  for sign0 in S:
-  var u=x+sign0*(width*.5-.132)
-  beam(Vector3(u,4.489,.487),Vector3(u,14.678,.487),.211,BONE,1,12)
+  var u=x+sign0*(width*.5-.109)
+  beam(Vector3(u,4.489,.686),Vector3(u,14.678,.686),.186,BONE,1,18)
   for n in 14:
    var y=4.632+n*.718
-   beam(Vector3(u,y,.458),Vector3(u,y+.053,.458),.223,TAUPE,1,12)
-  box(x+sign0*1.737,7.208,.615,.074,2.978,.126,WHITE)
+   beam(Vector3(u,y,.686),Vector3(u,y+.053,.686),.193,TAUPE,1,18)
+  var panel=x+sign0*2.568
+  box(panel,7.209,.151,.812,2.519,.161,BONE)
+  for side in S:
+   arc(panel,7.209+side*1.249,.199,.405,.218,.048,WHITE,0. if side>0. else PI,PI if side>0. else TAU)
+   box(panel+side*.41,7.209,.217,.081,2.498,.097,WHITE)
+  box(x+sign0*1.717,7.208,.858,.074,2.978,.126,WHITE)
   for y in [4.797,9.747]:
-   box(x+sign0*.667,y,.634,.929,.307,.13,YELLOW)
-   box(x+sign0*.667,y,.692,.714,.22,.077,BONE)
- # F115 shows pitched sheet-metal cheeks and a thin ridge finial.
- var tin=Color("858988")
- box(x,14.812,.262,width+.239,.683,.729,SILVER,2)
- box(x,14.711,.462,width+.371,.134,.703,GRAPHITE,2)
- for j in 22:
-  var t=(j+.5)/11.-1.
-  var ht=1.177+(1.-absf(t))*1.322
-  box(x+t*1.479,15.024+ht*.5,-.455,.14,ht,2.989,tin,2)
- box(x,15.934,1.049,1.118,1.443,.073,GRAPHITE,2)
- for n in 8:box(x,15.35+n*.157,1.117,1.147,.054,.14,ASH,2)
- box(x,15.887,1.181,.058,1.309,.065,SILVER,2)
- for sign0 in S:
-  box(x+sign0*.613,15.921,1.128,.134,1.49,.192,SILVER,2)
-  box(x+sign0*.998,15.327,1.106,.102,.557,.139,SILVER,2)
-  var p0=Vector3(x,17.54,1.203)
-  var p1=Vector3(x+sign0*1.669,16.087,1.203)
-  var ridge=Vector3.FORWARD*3.276
-  var up=Vector3(sign0*.872,1.,0.).normalized()
-  m.layer(2).quad(pt(p0.x,p0.y,p0.z),pt(p1.x,p1.y,p1.z),pt(p1.x,p1.y,p1.z+ridge.z),pt(p0.x,p0.y,p0.z+ridge.z),f.basis*up,GRAPHITE)
-  beam(p0,p1,.099,IRON,2,8)
-  beam(p0-Vector3.UP*.081,p1-Vector3.UP*.081,.064,SILVER,2,8)
-  beam(p0-Vector3.UP*.174,p1-Vector3.UP*.174,.036,ASH,2,8)
-  for n in 5:beam(p0+ridge*(n*.25),p1+ridge*(n*.25),.024,SILVER,2,5)
-  beam(p1,p1+ridge,.082,IRON,2,7)
- beam(Vector3(x,17.461,1.093),Vector3(x,18.261,1.093),.028,BASALT,2,8)
- box(x,17.732,1.093,.165,.165,.159,GILD,2,PI*.25)
- beam(Vector3(x,17.547,1.093),Vector3(x,17.636,1.093),.121,IRON,2,8)
+   box(x+sign0*.964,y,.873,.929,.307,.13,YELLOW)
+   box(x+sign0*.964,y,.931,.714,.22,.077,BONE)
+ # Rounded sheet-metal dormer and the short parapet below the louvre.
+ var zinc=Color("bdc2c3")
+ box(x,14.934,.259,width+.148,.695,1.563,zinc)
+ box(x,14.611,.51,width+.262,.127,1.416,GRAPHITE,2)
+ box(x,14.909,1.064,width-.716,.401,.079,TAUPE)
+ box(x,14.909,1.108,width-.924,.291,.071,CUT)
+ box(x,15.294,.343,width+.217,.124,1.655,SILL)
+ var center=Vector3(x,16.963,1.081)
+ var depth=Vector3.FORWARD*3.59
+ var radius=.976
+ box(x,16.076,-.715,radius*2.,1.761,3.588,zinc)
+ for j in 24:
+  var a=PI*j/24.
+  var b=PI*(j+1)/24.
+  var p=center+Vector3(cos(a),sin(a),0.)*radius
+  var q=center+Vector3(cos(b),sin(b),0.)*radius
+  m.layer(1).quad(f*center,f*p,f*q,f*center,f.basis.z,zinc)
+  m.layer(1).quad(f*p,f*q,f*(q+depth),f*(p+depth),f.basis*(p+q-center*2.),zinc)
+  beam(p,q,.055,SILVER,1,7)
+  if j%6==0:beam(p,p+depth,.028,SILL,1,6)
+ box(x,16.293,1.102,1.041,1.372,.064,IRON)
+ for n in 10:box(x,15.679+n*.135,1.145,1.063,.043,.125,SILL)
+ box(x,16.291,1.204,.052,1.394,.074,zinc)
+ for side in S:
+  box(x+side*.593,16.282,1.143,.127,1.407,.205,SILVER)
+  box(x+side*.723,15.651,1.151,.378,.196,.137,zinc)
+ for y in [15.437,17.024]:box(x,y,1.135,2.067,.096,.275,zinc)
+ beam(Vector3(x,17.917,1.086),Vector3(x,18.373,1.086),.023,BASALT,2,8)
+ box(x,18.181,1.086,.146,.146,.146,GILD,1,PI*.25)
+ # Surveyed parapet rises to 16.83 at station 7.92, 0.1 m
+ # ahead of the frame. Carry the zinc over the full stepped joint.
+ sheet(-.494,8.489,1.54,7.967,17.093,-.159)
+ sheet(1.54,7.967,2.065,5.692,18.945,1.779,17.093,.159)
+ box(3.897,18.959,-2.539,3.813,.139,1.683,GRAPHITE)
+ box(3.897,18.796,-2.423,3.667,.236,1.548,SILVER)
 
+# Dress the surveyed polygons on the street side. Keep the rear roof slopes.
+func sheet(left,right,top_left,top_right,top,inset,lower=14.487,lip=.448,start_inset=null):
+ var tin=Color("a7aeb0")
+ var front=Vector3.BACK*lip
+ var back=Vector3.FORWARD*inset
+ var a=Vector3(left,lower,0.)+front
+ var b=Vector3(right,lower,0.)+front
+ var c=Vector3(top_right,top,0.)+back
+ var e=Vector3(top_left,top,0.)+back
+ if start_inset!=null:e.z=-start_inset
+ if top<17.:
+  var offset=Vector3.FORWARD*2.7
+  m.layer(1).quad(f*e,f*c,f*(c+offset),f*(e+offset),Vector3.UP,tin)
+ for pair in [[a,e],[b,c]]:
+  var offset=Vector3.FORWARD*3.48
+  m.layer(1).quad(f*pair[0],f*pair[1],f*(pair[1]+offset),f*(pair[0]+offset),f.basis.x*(-1. if pair[0]==a else 1.),tin)
+ var count=ceili((right-left)/.456)
+ for j in count+1:
+  var t=float(j)/count
+  var u=a.lerp(b,t)
+  var v=e.lerp(c,t)
+  var next_t=(j+1.)/count
+  if j<count:
+   var lower_end=a.lerp(b,next_t)
+   var upper_end=e.lerp(c,next_t)
+   m.layer(1).quad(f*u,f*lower_end,f*upper_end,f*v,f.basis*Vector3(0.,lip+u.z-v.z,top-lower),tin)
+  beam(u,v,.025,SILL,1,6)
+  if j%5==1:
+   var edge=Vector3(.034,.009,.014)
+   beam(u.lerp(v,.216)+edge,u.lerp(v,.427)+edge,.017,Color("946c53"),1,5)
+ beam(a,b,.055,GRAPHITE,2,9)
+ beam(e,c,.098,SILL,1,9)

@@ -83,7 +83,13 @@ def check_log(log,area,preview):
         else:
             import lw_front
         lw_front.check(log)
-    if area=='dbab':
+    if area.startswith('dac2'):
+        if __package__:
+            from . import gold_gate
+        else:
+            import gold_gate
+        gold_gate.check(log)
+    if area in ('dbab','dbabsign'):
         if __package__:
             from . import rybna29
         else:
