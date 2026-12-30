@@ -117,13 +117,13 @@ func finish_carving():
   print("TW660 hall carvings ",JSON.stringify([heads,pinnacles,group.instance_count]))
 
 func mask(x,j):
- var tilt=[-.138,.073,-.049,.108,-.113][j]
+ var tilt=[-.138,.073,-.049,.108,-.113,.153][j]
  var pale=Color("eadbc0")
  var earth=Color("b6a58c")
  var crease=Color("645344")
- var width=[.322,.365,.303,.346,.324][j]
- var brow=[.36,-.19,.25,.13,-.31][j]
- var chin=[.186,.234,.153,.211,.179][j]
+ var width=[.322,.365,.303,.346,.324,.352][j]
+ var brow=[.36,-.19,.25,.13,-.31,.29][j]
+ var chin=[.186,.234,.153,.211,.179,.159][j]
  carve(x,14.623,.148,width,.459,.299,earth,tilt)
  carve(x,14.578,.291,width*.92,.368,.227,pale,tilt)
  carve(x,14.316,.371,chin,.139,.148,earth,tilt)
@@ -148,7 +148,7 @@ func mask(x,j):
  carve(x,14.603,.544,.074,.149,.106,pale,tilt)
  carve(x,14.931,.307,.223,.126,.156,earth,tilt)
 
-func build(host,rear):
+func build(host,rear,lime):
  h=host
  limestone=h.d.material("dfcda8",.86)
  shade=h.d.material("ac9270",.82)
@@ -176,13 +176,61 @@ func build(host,rear):
    h.piece(x+s*.659,5.006,.113,.211,.152,.314,shade)
   h.piece(x,7.757,.217,1.731,.058,.164,limestone)
   h.piece(x,7.706,.253,1.492,.041,.093,shade)
- # End wall at the eastern corner. Five uprights frame the four niches.
+ # End wall at the eastern corner. Seven uprights frame six niches above the door.
  var angle=atan2(14.86,-6.08)
  place(Transform3D(Basis(Vector3.UP,angle),Vector3(254.765,6.47157,-77.508)))
- crest([.116,4.031,8.041,12.021,15.942],true)
+ crest([.116,3.075,5.595,8.115,10.635,13.155,15.942],true)
  finish_carving()
- for x in [4.035,12.02]:
-  h.hoop(x,10.8,.192,.235,.093,h.brick)
-  h.piece(x,10.8,.156,.281,.281,.089,dark)
- h.piece(8.028,13.35,.143,16.186,.097,.424,copper)
- h.piece(8.028,8.575,.141,16.186,.113,.38,shade)
+ east_face()
+ preload("res://v660/hall_east.gd").new().build(h,lime)
+
+# The southern projection and the hall share the 16.06 m end wall.
+# https://commons.wikimedia.org/wiki/File:Ratusz_w_Tarnowie_-_3.jpg
+const NICHE=[1.815,4.335,6.855,9.375,11.895,14.415]
+const OCULUS=[3.075,8.115,13.155]
+const PIER=[[.0,1.165],[2.465,3.685],[4.985,6.205],[7.505,8.725],[10.025,11.245],[12.545,13.765],[15.065,16.06]]
+
+func east_face():
+ var fired=h.d.material("8a4835",.87)
+ var pale=h.d.material("a95c3f",.88)
+ var shadow=h.d.material("583127",.92)
+ var face=h.brick
+ # Continuous back wall, then vertical piers and a recessed archivolt.
+ h.piece(8.03,10.971,.139,16.063,4.704,.108,face)
+ for span in PIER:
+  var length=span[1]-span[0]
+  var centre=(span[0]+span[1])*.5
+  h.piece(centre,10.964,.274,length,4.671,.185,face)
+  h.piece(centre,11.928,.391,length,.065,.09,fired)
+ for x in NICHE:
+  var r=.65
+  for j in 36:
+   var dx=r/18.
+   var off=(j-17.5)*dx
+   var y=11.928+sqrt(maxf(0.,r*r-off*off))
+   h.piece(x+off,(13.306+y)*.5,.272,dx+.0006,13.306-y,.186,face)
+  h.hoop(x,11.928,.268,.64,.058,shadow,0.,PI)
+  h.hoop(x,11.928,.337,.682,.084,face,0.,PI)
+  for j in 31:
+   var a=PI*(j+.5)/31.
+   h.piece(x+.731*cos(a),11.928+.731*sin(a),.391,.119,.092,.063,pale if j%5==1 else fired,a)
+  for side in [-1,1]:
+   h.piece(x+side*.616,10.253,.277,.068,3.321,.14,face)
+   h.piece(x+side*.573,10.248,.221,.038,3.327,.053,shadow)
+ # Round vents, deep inside rings of individually laid radial bricks.
+ for x in OCULUS:
+  for i in range(-10,11):
+   var dy=i*.021
+   h.piece(x,10.649+dy,.395,2.*sqrt(.222*.222-dy*dy),.022,.025,dark)
+  for i in range(-2,3):
+   var dx=i*.071
+   h.piece(x+dx,10.649,.419,.015,2.*sqrt(.219*.219-dx*dx),.021,shadow)
+  h.hoop(x,10.649,.411,.22,.038,shadow)
+  for j in 22:
+   var t=(j+.5)*TAU/22.
+   h.piece(x+.294*cos(t),10.649+.294*sin(t),.447,.146,.078,.147,pale if j%3 else fired,t)
+ for band in [[8.541,.103,.08],[8.614,.082,.135],[13.124,.061,.092],[13.216,.128,.113],[13.306,.068,.179]]:
+  h.piece(8.03,band[0],.251,16.126,band[1],.272+band[2],fired)
+ h.piece(8.028,13.369,.249,16.186,.071,.556,copper)
+ h.piece(8.028,8.468,.182,16.184,.086,.532,shade)
+ if "--historic" in OS.get_cmdline_user_args():print("TW_HALL_EAST ",JSON.stringify([NICHE,OCULUS,PIER,heads,pinnacles]))

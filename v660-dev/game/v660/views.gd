@@ -1160,6 +1160,8 @@ func run(q,start:int,count:int):
   print("TW_BIMA perimeter ",footing.size()," blocked ",blocked)
   if not blocked.is_empty():qa.bad+=1
   for view in [
+   ["D7D1-attic",265.74,16.71,-90.84,251.73,17.73,-84.94,43.],
+   ["D7D1-entry",261.86,8.12,-88.52,251.72,8.32,-84.94,56.],
    ["D648-store",240.,7.1,-242.4,239.5,8.,-236.1,72.],
    ["DBAB-walowa",270.1,6.8,-244.7,268.,8.15,-236.3,67.],
    ["DBAB-rybna",279.,6.5,-237.,272.,9.2,-230.,72.],

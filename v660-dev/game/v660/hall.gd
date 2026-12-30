@@ -150,8 +150,16 @@ static func build(h,world):
  h.piece(3.205,5.25,-1.445,6.657,.059,3.416,snow)
  h.piece(10.084,1.147,.06,1.122,2.884,.196,stone)
  h.piece(10.084,1.118,.182,.916,2.665,.086,oak)
- for j in 5:h.piece(9.712+j*.185,1.142,.232,.021,2.552,.032,iron)
- for y in [.49,1.859]:h.piece(10.084,y,.25,.792,.064,.036,iron)
+ # Diagonal boards clipped at both stiles and the lintel.
+ for j in range(-2,17):
+  var y0=.169*j
+  var x0=maxf(-.446,(.006-y0)/.69)
+  var x1=minf(.446,(2.426-y0)/.69)
+  if x1<=x0:continue
+  var mid=(x0+x1)*.5
+  h.piece(10.084+mid,y0+.69*mid,.241,(x1-x0)*1.215,.13,.024,h.d.material("805137" if j%3 else "70412e",.82),.604)
+ for s in [-1,1]:h.piece(10.084+s*.436,1.193,.258,.063,2.491,.035,oak)
+ for y in [.49,1.859]:h.piece(10.084,y,.286,.792,.064,.036,iron)
  for detail in [[8.506,.991,.479,.592],[10.084,2.994,.777,.496]]:
   var x=detail[0]
   var y=detail[1]
@@ -176,7 +184,7 @@ static func build(h,world):
  plaque.transform=facade*Transform3D(Basis.IDENTITY,Vector3(10.084,3.951,.139))
  east_return(h,lime)
  north_elevation(h,lime,rear)
- preload("res://v660/hall_crest.gd").new().build(h,rear)
+ preload("res://v660/hall_crest.gd").new().build(h,rear,lime)
 
 # D7D1, southern projection. The two endpoints of the measured facade are
 # (248.515,-74.968) and (254.765,-77.508), 3.34 and 3.24 m forward of the
