@@ -35,7 +35,7 @@
     "licenses/Walowa.txt": "403e2909bca3e755c6a5e6630063dd06deb0dbb91800e8d78de5481b9c232a92"
   },
   "files_revision": "W660C122",
-  "revision": "W660C122",
+  "revision": "W660C123",
   "source": {
     "citylife/atmosphere.gd": "c352041034a5b16c8392121107129536de9c6143bd4d37f54d53c07c2261659d",
     "citylife/coach.gdshader": "33bf91aa6eebc50d7b23fe6368daed842e2f8307645ceea2602b94151636df1e",
@@ -118,7 +118,7 @@
     "v660/diag_store.gd": "fe43163c24cfa2413084ef5ce98da59fb20f41d7ff3932ae48b9a332542e7097",
     "v660/diag_test.gd": "fd781a4f4930e9dd4ace83f9235a28b1026bcac9718e8c6f3bf7cd8a739ea4cd",
     "v660/diagnostics.gd": "33b94e2e4652a1c6520547cb1ba325ba63ef62d4c42234b9c308a2fb94187473",
-    "v660/district.gd": "743fd74c04241f393823f0e20cbdde3960b37ddf509ee73383b99e1244692de0",
+    "v660/district.gd": "aaaff1d27db431e705aef48b148f8b10d79adaff77a8f183701067bb2bbac7a3",
     "v660/door_audit.gd": "c84414270edbfeb816b104e40d7a6e23a3971a44fe40c0984d1d10bdf0fb203c",
     "v660/dress_window.gdshader": "9c073268dee2afb50707c7dfad78283c000222db0338427cc7984a6e492909f3",
     "v660/drive_checks.gd": "905503850fe34591ec2edf8dc61543cf8876ccecf7787e8da90c9b15f58a81b4",
@@ -226,7 +226,7 @@
     "v660/north.gd": "6abfe15a24e8001c0238c6135a696002a2fe6da55165813c32369210c6acfd5c",
     "v660/office7.gd": "1d424725c690df2dd9ebd28765f52fc2190e063ed8fbcc1e4500a573587db801",
     "v660/oskar.gd": "d6968c67b8aadc5352a35de869a86a400ae4df6388eb9f4cece257a12ebd232d",
-    "v660/painted_lime.gdshader": "93706287b0b884af07b3fc8316446aaee0fea3159bf3e28dd22cddf18516118e",
+    "v660/painted_lime.gdshader": "1409dc8a8079b56279dc7bf168f108b1be80e6fcf527352d4c7520f18ee94893",
     "v660/panes.gdshader": "94c63930c98c0990e2725ff05d0c75cae74e5e12edc17b400349a1bd94d440cc",
     "v660/panorama.gd": "7a7a918c4018d48c160587ec4b56319576811e331252e37cff652d6fa9e25f4c",
     "v660/panorama.jpg": "97dfa259c99ea34901cd3c6ddf32d48d6f45e1810a2935beb3f9c3b860040df0",
@@ -272,7 +272,7 @@
     "v660/sowinskiego.gd": "30794d50bdd7adaa6fc2b3898dd9850402984a6cf79b5f73d986d9f5e63b9052",
     "v660/spillway.gdshader": "ef6d2e7dce9e1172663adea0384f7fc48475b4e33047e7a8e522f31d24a6b3c6",
     "v660/square.gd": "4fb7004617376bfe8ed401f36080609a3fbc165ae5814e14bb72db7f3035ff57",
-    "v660/square_gable.gd": "e23d9032d92177ccf92f7ef86ab2b3fe644a32e5a063a15f7a4b23fe8e17193d",
+    "v660/square_gable.gd": "6f390fa1fcf50c96afe588e2b423dd3c2b1eb30c88009bbb8174ab949e92712e",
     "v660/start.gd": "a3a6fcfb5b4fc8ecf464d594d28c11a62b43a9639418c82ca3609b7f9191c8da",
     "v660/startup_test.gd": "b3d00159aec31d98a6bbbc3d33fe255a92fdeb685f795849e78bd4219e794e75",
     "v660/storefronts.gd": "53bac25061c59b082b5741924a87883f63a0b91475e186ce9fb1d66dcfa8f5cc",
@@ -318,5 +318,5 @@
     "v660/zakatna.gd": "27d9105a1aab49a5fa627604598d297ae7ca1ca33d664ea5aeeb04a035c7e965",
     "v660/zydowska.gd": "6d8f1c8260f6dcfdfeb8ec7495b2c9550a15702dda847cf752ee783429102231"
   },
-  "status": "Development build verified on Windows with both street corners and a paired survey. Historic district review still in progress."
+  "status": "Development sources for local validation of both gables of Walowa 47. Package hashes refer to W660C122 pending integration."
 }

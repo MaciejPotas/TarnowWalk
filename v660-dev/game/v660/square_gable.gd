@@ -49,7 +49,118 @@ static func paint():
  im.generate_mipmaps()
  return ImageTexture.create_from_image(im)
 
+# Match the south gable to the three vertices of the surveyed roof.
+# The upstand below the rake covers the 12-25 cm variable eave.
+static func south(d,mid,axis,front,width,yaw,low):
+ var lime=d.material("fff0cb",.91)
+ var left=mid-axis*width*.5
+ var right=mid+axis*width*.5
+ var tip=Vector3(395.35,18.6541,-157.71)
+ var corners=[left+Vector3.UP*low,right+Vector3.UP*low,right+Vector3.UP*13.6541,tip,left+Vector3.UP*13.7841]
+ var st=SurfaceTool.new()
+ st.begin(Mesh.PRIMITIVE_TRIANGLES)
+ var edge=d.material("60443a",.71)
+ for i in [0,2,1,0,4,2,4,3,2]:
+  st.set_normal(front)
+  st.add_vertex(corners[i]+front*.094)
+ for i in [2,3]:
+  var delta=corners[i+1]-corners[i]
+  var at=(corners[i+1]+corners[i])*.5+front*.047
+  d.box(at,Vector3(delta.length()+.096,.114,.327),edge,yaw,Color.WHITE,0.,atan2(delta.y,delta.dot(axis)))
+ var node=MeshInstance3D.new()
+ node.name="E093_South"
+ node.mesh=st.commit()
+ node.material_override=lime
+ d.add_child(node)
+ if "--spot660" in OS.get_cmdline_user_args() or d.measuring:
+  print("TW_47_SOUTH ",JSON.stringify([width,corners[4].y,tip.y,corners[2].y,node.mesh.get_faces().size()]))
+
+static func street(d,mid,axis,front,width,yaw,edge,pitch):
+ var lime=d.material("fff2d6",.91)
+ var lead=d.material("594940",.73,.19)
+ d.box(mid+Vector3.UP*(edge+pitch)+front*.081,Vector3(width,2.*pitch,.044),lime,yaw)
+ var lip=mid+Vector3.UP*(edge+.11)
+ d.box(lip+front*.211,Vector3(width+.16,.088,.276),lead,yaw)
+ d.box(lip-Vector3.UP*.1+front*.186,Vector3(width+.083,.124,.198),lime,yaw)
+ d.box(lip-Vector3.UP*.202+front*.179,Vector3(width+.096,.05,.226),lead,yaw)
+ d.box(mid+Vector3.UP*(edge+2.*pitch-.343)+front*.189,Vector3(width+.13,.097,.241),lime,yaw)
+
+static func sash(d,pos,axis,front,w,h,yaw,glass):
+ var wood=Color("73513b")
+ var frame=Color("fbedd3")
+ d.box(pos+front*.143,Vector3(w+.226,h+.222,.091),d.plaster,yaw,frame)
+ d.box(pos+front*.204,Vector3(w+.044,h+.062,.076),d.plaster,yaw,wood)
+ d.box(pos+front*.249,Vector3(w-.117,h-.089,.025),glass,yaw)
+ for offset in [-.405,.0,.405]:
+  d.box(pos+axis*offset*w+front*.272,Vector3(.043 if offset else .071,h,.051),d.plaster,yaw,wood)
+ for level in [-.101,.189]:
+  d.box(pos+front*.284+Vector3.UP*h*level,Vector3(w,.044 if level<0. else .073,.041),d.plaster,yaw,wood)
+ d.box(pos+front*.229-Vector3.UP*(h*.5+.088),Vector3(w+.32,.105,.305),d.trim,yaw)
+ d.box(pos+front*.243-Vector3.UP*(h*.5+.025),Vector3(w+.35,.041,.32),d.metal,yaw)
+
+# Tile noses and gutters carried past the edge of the rendered gable.
+# The main slopes stay on the original survey.
+static func eaves(d,mid,axis,front,width,high):
+ var clay=d.material("994a34",.82)
+ var half=width*.5
+ var run=.538
+ var tray=preload("res://v660/models.gd").new()
+ var offsets=[]
+ for side in [-1,1]:
+  var corner=mid+axis*half*side
+  var other=Vector3(403.04,0.,-160.37) if side<0 else Vector3(387.79,0.,-155.10)
+  var reach=corner.distance_to(other)
+  var along=(other-corner)/reach
+  var outward=Vector3(-along.z,0.,along.x)*side
+  var start_y=13.5341 if side<0 else 13.5741
+  var end_y=13.6541 if side<0 else 13.7841
+  var rise=(end_y-start_y)/reach
+  var line=along+Vector3.UP*rise
+  var end=corner+Vector3.UP*start_y
+  var center=end+outward*.22+line*(reach*.5-.028)-Vector3.UP*.135
+  var angle=atan2(-outward.z*side,outward.x*side)
+  d.box(center,Vector3(.833,.126,reach+.304),clay,angle,Color.WHITE,atan(rise),-side*atan2(RISE,half))
+  var lip=end+outward*run-Vector3.UP*.398-line*.169
+  for q in [corner,other]:offsets.append((lip-q).dot(outward))
+  tray.tube(lip,lip+line*(reach+.267),.087,Color("584238"),2,12)
+  if side<0:
+   # The pipe is 192 mm in from the south corner of the shop front.
+   var inlet=lip+line*(reach+.169-.192)
+   var pipe=other-along*.192+outward*.259+Vector3.UP*(high-.537)
+   var neck=inlet-Vector3.UP*.13
+   tray.tube(inlet,neck,.089,Color("584238"),2,9)
+   tray.tube(neck,pipe,.069,Color("50473e"),1,9)
+  for j in 10:
+   var p=lip+line*(j+.21)*(reach/10.)
+   tray.tube(p,p-outward*.421+Vector3.UP*.205,.033,Color("50473e"),1,7)
+  for j in 37:
+   var p=lip+Vector3.UP*.093+line*(j+.5)*((reach+.118)/37.)
+   tray.tube(p,p-outward*.531+Vector3.UP*.327,.029,Color("ad5a3f"),1,7)
+ # Narrow TV aerial behind the right shoulder, below the ridge line.
+ var pole=mid+axis*(half*.622)-front*1.173+Vector3.UP*(high+1.439)
+ tray.tube(pole,pole+Vector3.UP*1.724,.019,Color("57504b"),1,7)
+ var boom=pole+Vector3.UP*1.511
+ tray.tube(boom-axis*.451,boom+axis*.452,.012,Color("514c43"),1,6)
+ for i in 5:
+  var tip=boom+axis*(i-2)*.189
+  tray.tube(tip-front*.261,tip+front*.261,.012,Color("514c43"),1,6)
+ var base=mid-axis*.331-front*1.03+Vector3.UP*(high+RISE-.568)
+ var peak=base+Vector3.UP*1.704
+ tray.tube(base,peak,.027,Color("524a46"),1,7)
+ tray.tube(peak-axis*.951,peak+axis*.938,.021,Color("524a46"),1,7)
+ for delta in [.183,.44,.674]:
+  var cross=peak-Vector3.UP*delta
+  tray.tube(cross-axis*.254,cross+axis*.254,.017,Color("524a46"),1,6)
+ var node=MeshInstance3D.new()
+ node.name="E093_Gutters"
+ node.mesh=tray.bake()["shell"]
+ node.visibility_range_end=108.
+ d.add_child(node)
+ if "--spot660" in OS.get_cmdline_user_args() or d.measuring:
+  print("TW_47_EAVES ",JSON.stringify([2,high,RISE,offsets]))
+
 static func build(d,mid,axis,front,width,yaw,low,high):
+ eaves(d,mid,axis,front,width,high)
  var coating=ShaderMaterial.new()
  coating.shader=preload("res://v660/painted_lime.gdshader")
  coating.set_shader_parameter("picture",paint())

@@ -1,0 +1,8 @@
+# W660C123 - szczyty Wałowej 47
+
+Próba lokalna. Ostatnie wydanie Windows i rejestr odbiorów to [C122](checkpoint122.md). Nie zmieniać statusu E093 do czasu niezależnego sprawdzenia pełnej sceny.
+
+- [Widok od Bramy Pilzneńskiej](https://gabinetytarnow.pl/wp-content/uploads/2025/04/Kamienica-z04-1024x768.jpg) potwierdza jednolity południowy szczyt. Usunięto osiem nieuzasadnionych okien i poprzeczny pas. Otwory za ogrodzeniem pozostają hipotezą. Od Wałowej zachowano sprawdzone witryny i 4+4 osie na piętrach. Liczba górnych osi pozostaje szacunkowa.
+- [Widok z placu](https://www.trasadlabobasa.pl/image/10499.jpg) i [drugi kąt](https://visittarnow.com/images/zdjecia/Mural_bem.jpg) posłużyły do ustawienia górnej krawędzi autorskiej ilustracji, masztu, wystających dachówek i rynien. Poprawiono stolarkę oraz profil nad witrynami.
+- [QA](../../qa/README.md) w trybie roof47. Zbudowano wyłącznie E093. Z istniejącego modelu odczytano osiem trójkątów dachu. Pierwsza próba ujawniła ciemny trójkąt i różnicę wysięgu okapu 42,5 cm. Po korekcie niezależna ocena czterech lokalnych kadrów potwierdziła poprawę. Po uwadze dodano kolanko rury, ponowiono próbę bez okna i cztery ujęcia w 13,48 s od uruchomienia procesu. Wysięg rynien 53,8 cm na czterech końcach, sześć pomiarów podłoża i wejść. Materiał połaci w próbie lokalnej jest uproszczony.
+- Następny krok to brakująca Brama Pilzneńska 4, połączenie z Lwowską i ogrodzenie. Trzeba ominąć narożnik E092, sprawdzić przejścia i przestawić kamerę twL02-junction, która wypadnie wewnątrz budynku. Starego i nowego ujęcia nie wolno liczyć jako pary. Dalsze wskazówki w [referencjach](references121.md). Bez zmian płyty Rynku, Ratusza i kościoła.

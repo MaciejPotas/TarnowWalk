@@ -11,6 +11,20 @@ NORMAL=(-DZ,DX)
 OPENINGS=[[1.99,1.81,False],[4.62,1.19,True],[7.24,2.127,False],[9.727,1.213,True]]
 
 
+def check_roof(rows, local):
+    def single(tag):
+        result, = [json.loads(line[len(tag):]) for line in rows if line.startswith(tag)]
+        return result
+    count, high, rise, offsets = single('TW_47_EAVES ')
+    if count!=2 or high!=13.53 or rise!=5.12 or not math.dist(offsets,[.538]*4)<.002:
+        raise ValueError('uneven gutter projection')
+    south=single('TW_47_SOUTH ')
+    if not math.dist(south,[math.dist(RING[-2],RING[-1]),13.7841,18.6541,13.6541,9])<.002:
+        raise ValueError('south gable')
+    if local and single('TW_47_TILE_COUNT ')!=8:
+        raise ValueError('survey roof triangle count')
+
+
 def check(rows,local):
     def single(tag):
         result,=[json.loads(line[len(tag):]) for line in rows if line.startswith(tag)]

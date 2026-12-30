@@ -50,12 +50,19 @@ class SpotTest(unittest.TestCase):
                 import rybna29 as r
                 start+='TW_29_BAY '+json.dumps(r.BAY)+'\n'
                 start+='TW_29_APPROACH '+json.dumps([list(p)+[.1,0.] for p in r.PROBES])+'\n'
-            if area=='shop47':
+            if area in ('shop47','roof47'):
                 import shop47 as sw
                 start+='TW_47_SHOP '+json.dumps([sw.WIDTH,3.,5.098,6.,sw.OPENINGS])+'\n'
                 start+='TW_47_STEPS '+json.dumps([[n,j,.147*j,0.] for n in (3,1) for j in range(n+1)])+'\n'
+            if area=='roof47':
+                start+='TW_47_TILE_COUNT 8\nTW_47_SOUTH [16.1349,13.7841,18.6541,13.6541,9]\n'
+                start+='TW_47_EAVES [2,13.53,5.12,[0.538,0.538,0.538,0.538]]\n'
             head=start+f'TW_SPOT geometry only {len(views)}'
             self.assertEqual(spot660.check_log(head,area,False),[])
+            if area=='roof47':
+                for token in ('COUNT 8','18.6541','0.538','TW_47_SOUTH'):
+                    with self.assertRaises(ValueError):
+                        spot660.check_log(head.replace(token,'0',1),area,False)
             log=start+''.join(f'TW_SPOT shot {name} {300+i}\n' for i,name in enumerate(views))
             log+=f'TW_SPOT preview only {len(views)}'
             self.assertEqual(len(spot660.check_log(log,area,True)),len(views))
