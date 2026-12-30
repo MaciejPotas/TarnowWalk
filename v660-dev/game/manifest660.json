@@ -35,7 +35,7 @@
     "licenses/Walowa.txt": "403e2909bca3e755c6a5e6630063dd06deb0dbb91800e8d78de5481b9c232a92"
   },
   "files_revision": "W660C125",
-  "revision": "W660C125",
+  "revision": "W660C126",
   "source": {
     "citylife/atmosphere.gd": "c352041034a5b16c8392121107129536de9c6143bd4d37f54d53c07c2261659d",
     "citylife/coach.gdshader": "33bf91aa6eebc50d7b23fe6368daed842e2f8307645ceea2602b94151636df1e",
@@ -118,7 +118,7 @@
     "v660/diag_store.gd": "fe43163c24cfa2413084ef5ce98da59fb20f41d7ff3932ae48b9a332542e7097",
     "v660/diag_test.gd": "fd781a4f4930e9dd4ace83f9235a28b1026bcac9718e8c6f3bf7cd8a739ea4cd",
     "v660/diagnostics.gd": "33b94e2e4652a1c6520547cb1ba325ba63ef62d4c42234b9c308a2fb94187473",
-    "v660/district.gd": "464b7aad416b29a48e4af15ae36b2690bce48d0708a465e4016d104b1479853c",
+    "v660/district.gd": "c26baa613805285e87c7c036d0689b4e0944f8dd4026eef12da66c5f862c65b0",
     "v660/door_audit.gd": "c84414270edbfeb816b104e40d7a6e23a3971a44fe40c0984d1d10bdf0fb203c",
     "v660/dress_window.gdshader": "9c073268dee2afb50707c7dfad78283c000222db0338427cc7984a6e492909f3",
     "v660/drive_checks.gd": "905503850fe34591ec2edf8dc61543cf8876ccecf7787e8da90c9b15f58a81b4",
@@ -165,6 +165,7 @@
     "v660/kosciuszki.gd": "a0b65415fa06d7441e9536ef14d371d6afcd25ed0a8863731ab11a004461d27e",
     "v660/krasinskiego.gd": "29874f43341f5e2b9db1998f294c310a0687348025e85a61b551145d8a256e52",
     "v660/kreta.gd": "a4a4b0c138086af03b9279cb57ddf997432ad0202ddd49b7f8daf5dbf4c7f9e7",
+    "v660/kreta10.gd": "509b3959015ceb3a95c1a44679ac94ad370d061887b4b19681ba2e50438cb2d4",
     "v660/krus.gd": "53c87c316017f0ba86bf434c21e281d42000246fe24c4d6164b56940248556f4",
     "v660/kupiecka.gd": "b391d39bb739a8bfd1fb1565c1bafafcca9c9c783743ecae0a4c7fd092c95219",
     "v660/landmarks.gd": "4ef9e9243733528cc631ed46234e38405820ee2a3152491570bd6431b16c20b8",
@@ -225,7 +226,7 @@
     "v660/narutowicza.gd": "da0bf3ecaa66b882145e4ea1df5074be67e8c5b6ee5369d7af56e26c9c0c3a39",
     "v660/north.gd": "6abfe15a24e8001c0238c6135a696002a2fe6da55165813c32369210c6acfd5c",
     "v660/office7.gd": "1d424725c690df2dd9ebd28765f52fc2190e063ed8fbcc1e4500a573587db801",
-    "v660/ogrod22.gd": "edff9908580a94094307d3a45fe5854b006f4b2ff843f5c9ec96be8cec3b92bf",
+    "v660/ogrod22.gd": "e11e4fe3135a4c39fae2c69d317f6afe209220bcff598da43e1f83ef16f4769c",
     "v660/oskar.gd": "d6968c67b8aadc5352a35de869a86a400ae4df6388eb9f4cece257a12ebd232d",
     "v660/painted_lime.gdshader": "1409dc8a8079b56279dc7bf168f108b1be80e6fcf527352d4c7520f18ee94893",
     "v660/panes.gdshader": "94c63930c98c0990e2725ff05d0c75cae74e5e12edc17b400349a1bd94d440cc",
@@ -297,7 +298,7 @@
     "v660/urszulanska.gd": "6a8a2c4b51dd5d574982ad454e81eb3ba2875dc655d3f32917927362a2bfca51",
     "v660/verify.gd": "7f6351d6100913b93384cac733cfd8b56922a2c588d3db56c524e82163e858f6",
     "v660/view_offsets.json": "245331b191779aab5e860b03adcad152255f277393f54860cc44b6e43da2ef14",
-    "v660/views.gd": "b2df260a3470a8699237943c1bd152326355e2ebd236ccf8d72a525c603e3814",
+    "v660/views.gd": "da7234a0319f38b2c76c02858195f88f920468b894e2425738946be281d3af24",
     "v660/views.json": "2db65ce414ae36186dab94004240a5ee8ec3e4ea0a9586c25b014b525ed8ae7a",
     "v660/walowa.gd": "f85e9ff175a0ef15e90991e554f6e779828b4a4fe5a6392097c8c94ac9227394",
     "v660/walowa21.gd": "3e8300c6537e2b425f30d42673725c02741fd124dc967842f7bc263cd1516448",
@@ -313,6 +314,7 @@
     "v660/ways.json": "6f1b83993714a4a5b8ba142b4765cc386af28e745730a7cecee66e49e822818f",
     "v660/weather_test.gd": "f1db885b4c2ea40e031e2fef7714e85cf4660f8f732d81826d4cf9be7ca0ea82",
     "v660/weather_views.gd": "98363245ce754a47b60dd6d142963b18b02da2278bea6c51c46dcdd3e98e1dc4",
+    "v660/wekslarska19.gd": "a471181705662451b0428caa8d5ee157687620b0fa5d8bd676772826892bc493",
     "v660/west.gd": "961c222845c1b75687aa6901fc1c369abf441288bb27e36fcfc8bcec8b6bc256",
     "v660/west_fill.json": "ee2e8781c42c2b99ee3d384623e4e18026754b856e036a486e4c6d597276b35f",
     "v660/wsd_roof.gdshader": "eb0acf619b95c4196f4378351d0c5cc291f0f18d10442de921a5d62b716142cc",
@@ -320,5 +322,5 @@
     "v660/zakatna.gd": "27d9105a1aab49a5fa627604598d297ae7ca1ca33d664ea5aeeb04a035c7e965",
     "v660/zydowska.gd": "6d8f1c8260f6dcfdfeb8ec7495b2c9550a15702dda847cf752ee783429102231"
   },
-  "status": "Development build verified on Windows with the maple garden, west roof and a paired survey. Historic district review still in progress."
+  "status": "Development sources for Kreta 10, Wekslarska 19 and Zydowska 22. Packaged files refer to W660C125 pending integration."
 }

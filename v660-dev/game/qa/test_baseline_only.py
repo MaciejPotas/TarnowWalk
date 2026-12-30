@@ -43,6 +43,19 @@ class ExtraBaselines(unittest.TestCase):
             with self.assertRaises(ValueError):
                 garden_transition(a,bad)
 
+    def test_street_returns_extend_existing_sets_once(self):
+        from historic_check import C126_DETAILS
+        ids=['DCF3','DC36','E092']
+        old={'views/'+pid+'-'+v for pid in ids for v in VIEWS|{'control'}}
+        images=old|C126_DETAILS
+        self.assertEqual(new_baselines(old,images,ids,[],returns=True),sorted(C126_DETAILS))
+        for key in images:
+            with self.assertRaises(ValueError):
+                new_baselines(old,images-{key},ids,[],returns=True)
+        for subset in [ids[:2],ids[1:],ids[::2]]:
+            with self.assertRaises(ValueError):new_baselines(old,images,subset,[],returns=True)
+        with self.assertRaises(ValueError):new_baselines(images,images,ids,[],returns=True)
+
     def test_details_are_extra_only_once(self):
         from historic_check import C121_DETAILS
         old={'views/DAC2-'+v for v in VIEWS|{'control'}}

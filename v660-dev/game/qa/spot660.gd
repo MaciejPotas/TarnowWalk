@@ -7,8 +7,10 @@ const SHOP47=[["E093-front", 416.326995849609, 4.05619192123413, -160.4400024414
 const RYBNA29=[["DBAB-sign",275.76,6.434,-237.79,270.32,7.36,-233.86,56],["DBAB-cassette",265.94,6.81,-237.453,270.27,7.68,-233.803,39],["DBAB-front", 282.265014648438, 5.96554517745972, -246.309005737305, 273.86762864981296, 9.910366743229865, -237.7367301706835, 59.0], ["DBAB-left", 275.5, 6.17000007629395, -243.600006103516, 268.52514928068814, 11.153848815454662, -233.83519901667017, 78.0], ["DBAB-walowa", 270.100006103516, 6.80000019073486, -244.699996948242, 267.18956848142665, 8.670989629468426, -233.05828947691603, 67.0], ["DBAB-return", 284.21, 6.63, -222.72, 273.48, 11.0, -224.05, 68.0], ["DBAB-oriel", 276.35, 12.88, -240.73, 268.54, 13.4, -233.79, 66.0]]
 const GOLD=[["DAC2-walowa",298.6,6.1,-230.73,300.6,11.46,-244.4,71],["DAC2-gate",297.24,5.92,-235.35,299.98,6.06,-244.48,46],["DAC2-corner",277.18,5.68,-233.9,291.5,11.67,-246.2,58],["DAC2-rail",281.87,5.85,-250.54,291.16,8.24,-250.01,56],["DAC2-dormer",296.91,17.23,-234.67,295.8,19.65,-245.49,48]]
 const SCOPES={
+ "weks19":[["DC36"],[385,-108],["DC36-corner","DC36-blends","DC36-upper","DC36-lantern"]],
+ "kreta10":[["DCF3"],[365,-120],["DCF3-east","DCF3-door","DCF3-corner","DCF3-red","DCF3-south","DCF3-upper","DCF3-steps"]],
  "garden":[["E092","BP4"],[384,-136],["E092-gable","E092-street","E092-entry","E092-side","E092-plan","E092-garden","E092-leaf","E092-bench","E092-gate","BP4-west","E092-summer"]],
- "z22":[["E092"],[381,-135],["E092-gable","E092-street","E092-entry","E092-side","E092-plan"]],
+ "z22":[["E092"],[381,-135],["E092-upper","E092-portal","E092-plaster","E092-entry","E092-gate"]],
  "bp4west":[["BP4"],[399,-134],["BP4-west","BP4-roof","BP4-door","BP4-walk","BP4-lamps"]],
  "bp4join":[["E092","E093","BP4"],[396,-143],["BP4-arch","BP4-plan","BP4-yard","BP4-bend","BP4-corner"]],
  "bp4":[["BP4"],[399,-134],["BP4-corner","BP4-front","BP4-plan","BP4-clock","BP4-east","BP4-door"]],
@@ -146,6 +148,8 @@ func start():
    initial_doors=scene.entrance_points.get("twL02",[]).size()
    built.append(row[0])
  await scene.finish_joinery()
+ if "DC36" in targets:preload("res://v660/wekslarska19.gd").new().build(scene)
+ if "DCF3" in targets:preload("res://v660/kreta10.gd").new().build(scene)
  if "E092" in targets:preload("res://v660/ogrod22.gd").new().build(scene)
  if "DAC2" in targets:
   load("res://v660/gold.gd").new().local_offices(scene)
@@ -208,6 +212,20 @@ func start():
   var valid=await check_lwfront()
   if not valid:
    push_error("Frontage approach or collision mismatch")
+   get_tree().quit(2)
+   return
+ if "DC36" in targets:
+  await get_tree().physics_frame
+  await get_tree().physics_frame
+  if not preload("res://v660/wekslarska19.gd").probes(scene.get_world_3d().direct_space_state):
+   push_error("Wekslarska 19 pavement")
+   get_tree().quit(2)
+   return
+ if "DCF3" in targets:
+  await get_tree().physics_frame
+  await get_tree().physics_frame
+  if not preload("res://v660/kreta10.gd").probes(scene.get_world_3d().direct_space_state):
+   push_error("Kręta 10 thresholds")
    get_tree().quit(2)
    return
  if "E092" in targets:

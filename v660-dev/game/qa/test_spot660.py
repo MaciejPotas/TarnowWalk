@@ -50,12 +50,38 @@ class SpotTest(unittest.TestCase):
                 import rybna29 as r
                 start+='TW_29_BAY '+json.dumps(r.BAY)+'\n'
                 start+='TW_29_APPROACH '+json.dumps([list(p)+[.1,0.] for p in r.PROBES])+'\n'
+            if area=='weks19':
+                import wekslarska19 as w
+                start+='TW_19_BAYS '+json.dumps(w.BAYS)+'\n'
+                start+='TW_19_WALK '+json.dumps([[x,.00001,y] for x,y in zip(w.CENTERS,[3.37,3.41,3.546])])+'\n'
+                for token in ('13.305','2.088','1.436','9.491','3.41','3.546'):
+                    with self.assertRaises(ValueError):w.check(start.replace(token,'0',1))
+            if area=='kreta10':
+                import kreta10 as k
+                steps=[[s,i,k.AXES[s][i],4.,4.+.149*n,n] for (s,i),n in k.STEPS.items()]
+                bays=[]
+                for s,xs in enumerate(k.AXES):
+                    for i,x in enumerate(xs):
+                        count=k.STEPS.get((s,i))
+                        bays.append([s,0,i,bool(count),x,(4.+.149*count+7.319)*.5 if count else 6.036])
+                        bays.append([s,1,i,False,x,10.386])
+                samples=[[s,i,[4.+.149*j for j in range(n+1)],0.] for (s,i),n in k.STEPS.items()]
+                start+='TW_K10 '+json.dumps([bays,steps,k.VENTS])+'\n'
+                start+='TW_K10_ACCESS '+json.dumps(samples)+'\n'
+                lanes=[[s,i,t,path] for s,i,path,_ in samples for t in (-.39,0.,.39)]
+                start+='TW_K10_LANES '+json.dumps(lanes)+'\n'
+                for bad in [lanes[:-1],lanes+lanes[:1],[[0,0,-.39,[4.,4.31,4.298]]]+lanes[1:]]:
+                    with self.assertRaises(ValueError):k.check(start.replace(json.dumps(lanes),json.dumps(bad)))
+                for token in ('10.386','14.206','2.464','11.891','4.149','8.071','12.866','true'):
+                    with self.assertRaises(ValueError):k.check(start.replace(token,'0',1))
             if area in ('z22','garden','bp4join'):
                 import ogrod22 as g
                 start+='TW_22_LEGACY [[22,42],40]\n'
-                start+='TW_22_GARDEN [376.6882,-128.36815,3,1.339,21.414,59592,270]\n'
+                start+='TW_22_GARDEN [376.6882,-128.36815,3,1.339,21.414,64344,270]\n'
+                bays=[[x,3.45,3.189 if x==9.382 else 0] for x in [1.149,2.994,5.541,7.442,9.382,11.921,13.719]]
+                start+='TW_22_FACADE '+json.dumps([bays,[[2.0715,3.5],[7.4615,5.496],[12.82,3.453]]])+'\n'
                 start+='TW_22_ACCESS '+json.dumps([g.RAYS,[3.49]*130,'GardenMaple',['OpenLeaf','GardenBench']])+'\n'
-                for token in ('22,42','376.6882','1.339','21.414','59592','3.501','GardenMaple','OpenLeaf','GardenBench','3.49, 3.49'):
+                for token in ('22,42','376.6882','1.339','21.414','64344','3.501','5.496','9.382','3.189','GardenMaple','OpenLeaf','GardenBench','3.49, 3.49'):
                     with self.assertRaises(ValueError):g.check(start.replace(token,'0',1),local=True)
                 for bad in (start+start,start.replace('3.49, 3.49','3.49',1),start.replace('3.49','3.55',1)):
                     with self.assertRaises(ValueError):g.check(bad)
