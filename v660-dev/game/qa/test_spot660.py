@@ -39,12 +39,17 @@ class SpotTest(unittest.TestCase):
                 for key,(x,z,y,h,nx,nz) in targets.items():
                     offsets=(-.186,-.351,-.364) if key=='D760' else (0.,0.,0.)
                     paths=[[y-h*.5+o,'ground',.0001,'street/MOS_Entry_'+key] for o in offsets]
-                    start+='TW660 access path '+json.dumps([key,x,z,y,h,nx,nz,paths])+'\n'
+                    start+='TW660 access path '+json.dumps(['D7D4' if key=='D7D4_shop' else key,x,z,y,h,nx,nz,paths])+'\n'
                 start+='TW660 access totals '+json.dumps([0,0,len(targets)])+'\n'
                 for bad in (start.replace(str(y)+',',str(y-h*.5)+',',1),
                             start.replace('ground','',1),start.replace('MOS_Entry_','Lot_',1),
                             start.replace('0.0001','0.005',1),start.replace('TW660 access path','x',1)):
                     with self.assertRaises(ValueError):spot660.street_entries(bad,area)
+            if area=='baysow':
+                start+='TW_MOS sow approach sample\n'*6+'TW_MOS sow entries 6\nTW_MOS sow turns 64\nTW_MOS sow setback 70\n'
+                start+='TW_MOS sow profile 549 366 [0.08,0.075,0.069,0.088,0.076,0.064]\nTW_MOS roofD7D4 17 17\n'
+                for action in ('collisions','replacement'):
+                    start+='TW_MOS sow '+action+' {"wall650_599":3,"wall650_600":5}\n'
             if area in ('bay4','bay468'):
                 start+='TW_MOS four entries 6\n'+'TW_MOS four approach sample\n'*6
                 start+='TW_MOS four collisions {"brick650_499":12,"lime650_499":282,"m4patina650_3":562,"wall650_499":4}\nTW_MOS four profile 455 182 [0.069,0.073,0.077,0.073,0.077,0.081]\nTW_MOS roof4 17 18\n'
@@ -56,9 +61,10 @@ class SpotTest(unittest.TestCase):
                 start+='TW_MOS rear8 24\nTW_MOS gable 10\nTW_MOS eight 580 290 9 6.151\n'
                 start+='TW_MOS eight approach x\n'*3+'TW_MOS eight entries 3\n'
                 start+='TW660 D760 datum [-6.603,2.083,31,{"roof650_3":[14,0],"wall650_599":[20,20],"wall650_600":[4,4],"wall650_699":[11,11]}]\n'
-            if area in ('bay25','bay8','bay6','bay68','bay4','bay468'):
+            if area in ('bay25','bay8','bay6','bay68','bay4','bay468','baysow'):
                 start+='TW_MOS bay 81 []\nTW_MOS bay edges 224 362\nTW_MOS bay supports 644 [-6.418,-6.435,-6.476,-6.493] -0.012 0.153\n'
                 extra=('rear8 24','gable 10','580','290',' 9 ','6.151','entries 3','approach','-6.603','2.083','31','11,11') if area in ('bay8','bay68','bay468') else ()
+                if area=='baysow':extra+=('approach','turns','setback 70','entries 6','549','366','0.088','17 17','collisions','wall650_600','replacement')
                 if area in ('bay4','bay468'):extra+=('four entries','four approach','four collisions','455','182','0.081','17 18','m4patina','12518','282','rooms650')
                 if area in ('bay6','bay68','bay468'):extra+=('six collisions','projections 12','360','180','21 [','0.068','19 20','1044','2002','metal650','rooms650')
                 for token in ('bay 81','224','362','644','-6.435','-0.012','0.153')+extra:

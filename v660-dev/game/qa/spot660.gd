@@ -7,6 +7,30 @@ const SHOP47=[["E093-front", 416.326995849609, 4.05619192123413, -160.4400024414
 const RYBNA29=[["DBAB-sign",275.76,6.434,-237.79,270.32,7.36,-233.86,56],["DBAB-cassette",265.94,6.81,-237.453,270.27,7.68,-233.803,39],["DBAB-front", 282.265014648438, 5.96554517745972, -246.309005737305, 273.86762864981296, 9.910366743229865, -237.7367301706835, 59.0], ["DBAB-left", 275.5, 6.17000007629395, -243.600006103516, 268.52514928068814, 11.153848815454662, -233.83519901667017, 78.0], ["DBAB-walowa", 270.100006103516, 6.80000019073486, -244.699996948242, 267.18956848142665, 8.670989629468426, -233.05828947691603, 67.0], ["DBAB-return", 284.21, 6.63, -222.72, 273.48, 11.0, -224.05, 68.0], ["DBAB-oriel", 276.35, 12.88, -240.73, 268.54, 13.4, -233.79, 66.0]]
 const GOLD=[["DAC2-walowa",298.6,6.1,-230.73,300.6,11.46,-244.4,71],["DAC2-gate",297.24,5.92,-235.35,299.98,6.06,-244.48,46],["DAC2-corner",277.18,5.68,-233.9,291.5,11.67,-246.2,58],["DAC2-rail",281.87,5.85,-250.54,291.16,8.24,-250.01,56],["DAC2-dormer",296.91,17.23,-234.67,295.8,19.65,-245.49,48]]
 const MOS_VIEWS=[
+ ["sow-winter",-202,-3.98,54,-212.66,-.48,41.31,51],
+ ["sow-snow",-212,19,46,-221,4.4,33,57],
+ ["sow-front",-228.6,-0.94,55.55,-222.15,-0.97,39.45,51],
+ ["sow-left",-240,-4.63,46,-222,-1.15,38,53],
+ ["sow-right",-209,-4.27,54,-221,-0.93,39,55],
+ ["sow-walk",-231.18,-4.68,37.83,-214,-3.61,42,70],
+ ["sow-base",-229,-4.81,41.35,-227.35,-5.22,37.4,47],
+ ["sow-pair",-223.88,-1,46.6,-221.54,-1.1,39.66,58],
+ ["sow-frieze",-218.97,2.1,46,-216.7,2.11,41.63,48],
+ ["sow-corner",-202,-3.98,54,-212.66,-0.48,41.31,51],
+ ["sow-balcony",-208,0.59,47,-212.6,1.08,41.33,46],
+ ["sow-crest",-209.37,5.74,45.68,-212.6,5.34,41.33,47],
+ ["sow-side",-197,-0.52,28.76,-212.73,-0.84,32.4,56],
+ ["sow-door",-208.57,-3.77,29,-213.24,-3.74,30,53],
+ ["sow-cross",-210,-4.07,42,-212.26,-2.61,31,77],
+ ["sow-roof",-212,19,46,-221,4.4,33,57],
+ ["sow-back",-230,4,16,-222,.44,32,62],
+ ["sow-west",-245,-1.9,33,-231,.35,32.77,64],
+ ["sow-context",-191,-3.51,55,-213,-1,40,44],
+ ["sow-stacks",-225.17,9.52,25.39,-219.71,5.92,27.28,55],
+ ["sow-eaves",-208.69,6.52,41.821,-213.21,4.369,42.28,54],
+ ["sow-rake",-237.08,7.54,34.01,-230.95,5.73,32.314,62],
+ ["sow-plate",-219.95,-3.05,44.38,-217.57,-2.426,41.169,48],
+ ["sow-steps",-214,-4.29,44,-219,-4.87,40.5,68],
  ["four-front",-186.891,5.899,41.37,-196.519,6.385,61.696,64],
  ["four-left",-179.726,-3.93,51.614,-195.85,4.632,62.013,73],
  ["four-right",-202.342,-4.43,41.379,-197.549,4.37,61.208,75],
@@ -270,6 +294,7 @@ const MOS_VIEWS=[
 ]
 const SCOPES={
 
+ "baysow":[["D7D4"],[-220,34],["sow-winter","sow-snow","sow-front","sow-left","sow-right","sow-walk","sow-base","sow-pair","sow-frieze","sow-corner","sow-balcony","sow-crest","sow-side","sow-door","sow-cross","sow-roof","sow-back","sow-west","sow-context","sow-steps","sow-rake","sow-plate","sow-stacks","sow-eaves"]],
  "bay4":[["E4BF"],[-197,62],["four-front","four-left","four-right","four-walk","four-door","four-number","four-bay","four-sign","four-roof","four-context","four-upper","four-shop","four-return","four-attic","four-base","four-brick","four-eastsign","four-rear","four-elbow","four-sill","four-westwalk","four-skylight","four-advert","four-atticside"]],
  "bay468":[["E4BF","E0D4","D760"],[-215,54],["strip-overview","strip-sidewalk","strip-return","strip-join","strip-pipe","strip-ridge","strip-air","strip-behind","pair-east","pair-west","pair-join","pair-low"]],
  "bay68":[["E0D4","D760"],[-222,51],["pair-road","pair-east","pair-west","pair-base","pair-join","pair-yard","pair-peak","pair-air","pair-loop","pair-pipe","pair-low"]],
@@ -370,7 +395,7 @@ func start():
  var targets=SCOPES[group_name][0]
  var ids=SCOPES[group_name][2]
  for id in ids:
-  if group_name in ["bay25","bay8","bay6","bay68","bay4","bay468"] or group_name.begins_with("mos"):
+  if group_name in ["baysow","bay25","bay8","bay6","bay68","bay4","bay468"] or group_name.begins_with("mos"):
    for pose in MOS_VIEWS:
     if pose[0]==id:views.append(pose)
    continue
@@ -432,10 +457,12 @@ func start():
  var measure_entries=group_name in ["gable12","inn"] or "DD16" in targets or "DCF6" in targets or "DC35" in targets or "DC36" in targets
  if measure_entries:scene.measuring=true
  var built=[]
- if group_name in ["bay25","bay8","bay6","bay68","bay4","bay468"] and await bay_sources():
+ if group_name in ["baysow","bay25","bay8","bay6","bay68","bay4","bay468"] and await bay_sources():
   if group_name=="bay25":built.append("survey25")
   elif group_name in ["bay6","bay68","bay4","bay468"]:
    if await shops_source(group_name in ["bay68","bay468"]):built.append_array(targets)
+  elif group_name=="baysow":
+   if await eight_sources(true):built.append("D7D4")
   elif await eight_sources():built.append("D760")
  if group_name.begins_with("mos"):
   preload("res://v660/moscickiego/street.gd").furniture(scene,group_name)
@@ -1411,7 +1438,7 @@ func start():
    get_tree().quit(2)
    return
   eye.queue_free()
- if group_name in ["mosgroup","mosstar","mosrail","bay8","bay6","bay68","bay4","bay468"]:
+ if group_name in ["mosgroup","mosstar","mosrail","baysow","bay8","bay6","bay68","bay4","bay468"]:
   if group_name=="mosgroup" and not rear_support():
    push_error("Missing E0D3 rear sidewalk")
    get_tree().quit(2)
@@ -1749,8 +1776,7 @@ func check_steps47():
 
 # Extract the 49 original surveyed triangles before applying the very
 # same elevation correction and frontage replacement as in the city.
-func eight_part(id,source,pose,lot):
- var west=preload("res://v660/regrade_d760.gd")
+func survey_part(id,source,pose,lot,west):
  var st=SurfaceTool.new()
  st.begin(Mesh.PRIMITIVE_TRIANGLES)
  var count=0
@@ -1871,7 +1897,7 @@ func shops_source(with_eight):
  print("TW_MOS shops ",JSON.stringify(seen))
  if seen.size()!=(18 if with_eight else 16):return false
  if with_eight:
-  preload("res://v660/courtyards.gd").build(scene,true)
+  preload("res://v660/courtyards.gd").build(scene,"D760")
   if not scene.has_node("MOS_D760"):return false
  preload("res://v660/shop_letters.gd").new().streets(scene,true)
  if not scene.has_node("Moscickiego_6_E0D4"):return false
@@ -1885,7 +1911,8 @@ func shops_source(with_eight):
  return true
 
 
-func eight_sources():
+func eight_sources(corner=false):
+ var survey=preload("res://v660/sowinskiego.gd") if corner else preload("res://v660/regrade_d760.gd")
  var lot=Node3D.new()
  lot.name="Krakowska"
  surface.add_child(lot)
@@ -1901,9 +1928,29 @@ func eight_sources():
   if i>0:pose=poses.get(state.get_node_path(i,true),Transform3D.IDENTITY)*pose
   poses[state.get_node_path(i)]=pose
   var id=str(state.get_node_name(i))
-  if id in preload("res://v660/regrade_d760.gd").PARTS and not eight_part(id,mesh,pose,lot):return false
+  if id in survey.PARTS and not survey_part(id,mesh,pose,lot,survey):return false
+ if corner:
+  if lot.get_child_count()!=3:return false
+  preload("res://v660/courtyards.gd").build(scene,"D7D4")
+  var model=survey.new()
+  model.streets(scene)
+  if not scene.has_node("Sowinskiego_2_D7D4"):return false
+  scene.get_node("Lot_survey25").name="Lot_D7D4"
+  for side in [[-230.11,36.28,-214.19,42.62],[-214.19,42.62,-211.,40.04],[-211.,40.04,-214.47,24.78]]:
+   model.plane(Vector2(side[0],side[1]),Vector2(side[2],side[3]))
+   var samples=[]
+   for k in 10:
+    var p=model.pt(k*model.L/9.,0.,.44)
+    var ray=PhysicsRayQueryParameters3D.create(p,p-Vector3.UP*10.,1)
+    var hit=scene.get_world_3d().direct_space_state.intersect_ray(ray)
+    samples.append([snappedf(model.level(k*model.L/9.,.44),.001),snappedf(hit.position.y,.001) if hit else null,str(hit.collider.name) if hit else ""])
+   print("TW_MOS D7D4 strip ",JSON.stringify(samples))
+  await get_tree().physics_frame
+  await get_tree().physics_frame
+  if not model.check_corner(scene):return false
+  return await check_steps_four(model)
  if lot.get_child_count()!=4:return false
- preload("res://v660/courtyards.gd").build(scene,true)
+ preload("res://v660/courtyards.gd").build(scene,"D760")
  if not scene.has_node("MOS_D760"):return false
  scene.get_node("Lot_survey25").name="Lot_D760"
  await get_tree().physics_frame
@@ -1933,14 +1980,17 @@ func shop_walker():
  scene.add_child(controller)
  return controller
 
-func check_steps_four():
+func check_steps_four(corner=null):
  var controller=shop_walker()
  var walker=controller.player
- var facade=preload("res://v660/moscickiego/four.gd").new()
- facade.align4()
- walker.rig.basis=facade.f.basis
+ var facade=corner if corner else preload("res://v660/moscickiego/four.gd").new()
+ var label="sow" if corner else "four"
+ var doors=[[3.05,corner.SILL_M,-.17,0],[10.25,corner.SILL_S,-.17,2]] if corner else [[2.363,-5.45,-.236],[9.04,-5.565,-.153]]
  var passed=0
- for target in [[2.363,-5.45,-.236],[9.04,-5.565,-.153]]:
+ for target in doors:
+  if corner:facade.plane(corner.CORNER[target[3]],corner.CORNER[target[3]+1])
+  else:facade.align4()
+  walker.rig.basis=facade.f.basis
   for offset in [-.19,0.,.19]:
    var x=target[0]+offset
    walker.global_position=facade.pt(x,target[1]-.041,1.135)
@@ -1954,10 +2004,10 @@ func check_steps_four():
     if absf(walker.global_position.y-target[1])<.009:rises+=1
    Input.action_release("forward")
    var p=facade.f.affine_inverse()*walker.global_position
-   print("TW_MOS four approach ",x," ",p," ",rises)
+   print("TW_MOS ",label," approach ",x," ",p," ",rises)
    if absf(p.x-x)<.06 and absf(p.y-target[1])<.012 and absf(p.z-target[2]-.31)<.022 and rises>=3:passed+=1
  controller.queue_free()
- print("TW_MOS four entries ",passed)
+ print("TW_MOS ",label," entries ",passed)
  return passed==6
 
 func check_steps_eight():
@@ -2172,7 +2222,11 @@ func terrain_and_finishes(d):
  var center=SCOPES[group_name][1]
 
  var half=144 if group_name=="mosfork" else 48 if SCOPES[group_name][0].size()>1 or group_name=="twL02" else 24
- if group_name.begins_with("mos"):
+ if group_name=="baysow":
+  # Match production paving tiles at the corner, including both seams.
+  for x in [624,672]:
+   for z in [432,480]:d.terrain(x,z)
+ elif group_name.begins_with("mos"):
   var terrain=preload("res://v660/moscickiego/terrain.gd")
   terrain.connect_grid(d,center[0]-half<d.X)
   terrain.local(d,Vector2(center[0],center[1]),half)
@@ -2235,7 +2289,8 @@ func capture():
  sun.shadow_enabled=true
  sun.directional_shadow_max_distance=94.
  surface.add_child(sun)
- if group_name in ["mos2a","mosstar"]:
+ if group_name=="baysow":sun.look_at(Vector3(-.57,-1.,-.85))
+ elif group_name in ["mos2a","mosstar"]:
   sun.look_at(Vector3(-.8,-1.,-.24))
  else:sun.look_at(Vector3(-.29,-1.,-.63) if group_name in ["mos13","mosbend","mos15","mosrow"] else Vector3(.85,-1.,.51))
  var c=Camera3D.new()
@@ -2249,7 +2304,9 @@ func capture():
  add_child(panel)
  panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
  for v in views:
-  if v[0] in ["E0CF-base","fork-south","bay-front","eight-front","six-front","pair-road","four-front","strip-overview"] or v[0] in ["16-front","16-opposite","2a-front"]:
+  if v[0]=="sow-front":
+   for canopy in scene.canopies:canopy.show()
+  if v[0] in ["sow-front","E0CF-base","fork-south","bay-front","eight-front","six-front","pair-road","four-front","strip-overview"] or v[0] in ["16-front","16-opposite","2a-front"]:
    scene.mat.set_shader_parameter("winter",false)
    for roof in scene.roof_materials:roof.set_shader_parameter("winter",false)
   if v[0]=="E092-summer":

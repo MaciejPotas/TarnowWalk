@@ -15,7 +15,7 @@ def config(b):
  d={read(f):read(f) for i in range(int.from_bytes(f.read(4),'little'))}
  d[b'display/window/size/mode']=u(2)+u(3)
  d[b'application/run/main_scene']=string('res://v660/boot.tscn')
- d[b'application/config/checkpoint']=string('MOS-039')
+ d[b'application/config/checkpoint']=string('MOS-040')
  d[b'application/config/version']=string("6.6.0-dev")
  d[b'application/config/name']=string("Tarnów Walk 3D 660")
  return b'ECFG'+u(len(d))+b''.join(block(k)+block(v) for k,v in d.items())
@@ -23,11 +23,12 @@ def check_inheritance(root):
  import re
  names={}
  parents={}
- for path in (root/'v660').glob('*.gd'):
+ for path in (root/'v660').rglob('*.gd'):
+  key=path.relative_to(root/'v660').as_posix()
   code=path.read_text(encoding='utf-8-sig')
-  names[path.name]=set(re.findall(r'^(?:var|const) (\w+)',code,re.M))
+  names[key]=set(re.findall(r'^(?:var|const) (\w+)',code,re.M))
   base=re.search(r'^extends "res://v660/([^"]+)"',code,re.M)
-  if base:parents[path.name]=base.group(1)
+  if base:parents[key]=base.group(1)
  for path in parents:
   seen={path}
   parent=path

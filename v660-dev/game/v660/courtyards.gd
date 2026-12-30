@@ -2,9 +2,9 @@ extends RefCounted
 
 # Retain the triangulated roof and original cut openings. Only work on planes
 # whose exposed part has no aperture in the existing triangle survey.
-static func build(d,only_eight=false):
+static func build(d,local_lot=""):
  var west=preload("res://v660/regrade_d760.gd")
- var change=west.rebase(d)
+ var change=0. if local_lot=="D7D4" else west.rebase(d)
  if change>0.:west.short_walls(d)
  var rows=JSON.parse_string(FileAccess.get_file_as_string("res://v660/facets.json"))
  var facets_count=rows.size()
@@ -18,7 +18,7 @@ static func build(d,only_eight=false):
  var snow=d.material("c2c7ca",.81)
  var replaced=JSON.parse_string(FileAccess.get_file_as_string("res://v660/rebase.json")).map(func(entry):return entry[0][0])
  var done=0
- if not only_eight:
+ if local_lot=="":
   preload("res://v660/school.gd").new().build(d)
   done=preload("res://v660/kosciuszki.gd").new().streets(d)
   done+=preload("res://v660/switezianka.gd").new().streets(d)
@@ -36,7 +36,7 @@ static func build(d,only_eight=false):
  var entrance={}
  for row_i in rows.size():
   var r=rows[row_i]
-  if only_eight and r[0]!="D760":continue
+  if local_lot!="" and r[0]!=local_lot:continue
   if r[0]=="D760" and is_equal_approx(r[1],-249.37):
    preload("res://v660/moscickiego/eight.gd").new().build(d,change)
    done+=1
@@ -58,7 +58,7 @@ static func build(d,only_eight=false):
   if r[0]=="D722" and (r[5]<-.99 or r[6]>.99):continue
   if r[0]=="DA65" and r[6]>.91:continue
   if r[0]=="E193" and (r[6]>.91 or (absf(r[5])>.91 and absf(r[4]-r[2])>30.)):continue
-  if r[0]=="D7D4" and r[6]>.7 and r[2]>36.:continue
+  if r[0]=="D7D4" and (r[5]>.9 or r[6]>.7 or r[1]< -230.):continue
   if r[0] in ["E86E","D8A3"]:continue
   # School complex and Goldhammera 4,6. Their fronts are rebuilt in
   # szczepanik.gd. Omit only the adjoining party walls on the east edge.

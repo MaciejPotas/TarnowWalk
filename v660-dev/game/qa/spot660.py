@@ -55,6 +55,8 @@ STREET_DOORS={
         'DF80':(-363.427,39.763,-10.709,2.367,-.326,-.945),
         'DB29':(-383.040,31.878,-11.396,2.316,.333,.943)},
     'mosrail':{'osm-906074649':(-1827.978,-241.201,-14.706,2.050,.118,-.993)},
+    'baysow':{'D7D4_shop':(-227.214,37.251,-5.3345,1.919,-.37,.929),
+              'D7D4':(-213.439,30.083,-3.8475,2.455,.975,-.222)},
     'bay4':{'E4BF':(-190.387,64.862,-3.7865,3.327,.428,-.904)},
     'bay6':{'E0D4':(-218.102,52.323,-4.920,2.176,.371,-.929)},
     'bay8':{'D760':(-224.557,50.480,-4.277,3.168,.366,-.931)}}
@@ -76,6 +78,7 @@ def street_entries(log,area):
     for line in log.splitlines():
         if not line.startswith('TW660 access path '):continue
         key,x,z,y,h,nx,nz,scans=json.loads(line.removeprefix('TW660 access path '))
+        if key=='D7D4' and nx<0:key='D7D4_shop'
         if key not in pending:continue
         if not all(abs(u-v)<.004 for u,v in zip((x,z,y,h,nx,nz),pending[key])):continue
         for i,(g,support,miss,wall) in enumerate(scans):
@@ -94,6 +97,19 @@ def check_log(log,area,preview):
     lots,_,ids=scopes()[area]
     if re.search(r'ERROR:|TW_BOOT|TW_START|TW660 sectors loaded|QA FAIL',log):
         raise ValueError('engine error or full game launched')
+    if area=='baysow':
+        profile=re.findall(r'^TW_MOS sow profile 549 366 (.+)$',log,re.M)
+        if (len(profile)!=1 or log.count('TW_MOS roofD7D4 17 17')!=1 or
+                log.count('TW_MOS sow entries 6')!=1 or log.count('TW_MOS sow approach ')!=6 or
+                log.count('TW_MOS sow turns 64')!=1 or log.count('TW_MOS sow setback 70')!=1):
+            raise ValueError('incomplete corner, roof or approach at Sowińskiego')
+        steps=json.loads(profile[0])
+        if len(steps)!=6 or not all(abs(v-y)<.005 for v,y in zip(steps,(.08,.075,.069,.088,.076,.064))):
+            raise ValueError('unexpected height at Sowińskiego')
+        for action in ('collisions','replacement'):
+            parts=re.findall(r'^TW_MOS sow '+action+r' (.+)$',log,re.M)
+            if len(parts)!=1 or json.loads(parts[0])!={'wall650_599':3,'wall650_600':5}:
+                raise ValueError('legacy walls at Sowińskiego')
     if area in ('bay4','bay468'):
         profile=re.findall(r'^TW_MOS four profile 455 182 (.+)$',log,re.M)
         if log.count('TW_MOS four entries 6')!=1 or log.count('TW_MOS four approach ')!=6:
@@ -143,7 +159,7 @@ def check_log(log,area,preview):
                 parts!={'roof650_3':[14,0],'wall650_599':[20,20],
                         'wall650_600':[4,4],'wall650_699':[11,11]}):
             raise ValueError('unexpected original mesh at number eight')
-    if area in ('bay25','bay8','bay6','bay68','bay4','bay468'):
+    if area in ('bay25','bay8','bay6','bay68','bay4','bay468','baysow'):
         hits=re.findall(r'^TW_MOS bay supports 644 (\[.*\]) (-?[0-9.]+) ([0-9.]+)$',log,re.M)
         if len(hits)!=1 or log.count('TW_MOS bay 81 ')!=1 or log.count('TW_MOS bay edges 224 362')!=1:
             raise ValueError('incomplete Sowinskiego parking survey')

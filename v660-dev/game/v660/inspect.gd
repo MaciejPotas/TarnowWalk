@@ -479,6 +479,7 @@ static func run(env,path):
  garage_fittings(world.get_node("OldTownEast"))
  if "--mos-access" in OS.get_cmdline_user_args():
   var town=world.get_node("OldTownEast")
+  if not preload("res://v660/sowinskiego.gd").new().check_corner(town):push_error("D7D4 integrated profile")
   if not preload("res://v660/moscickiego/four.gd").new().check4(town):push_error("E4BF integrated profile")
   if not preload("res://v660/moscickiego/six.gd").new().check6(town):push_error("E0D4 integrated profile")
   if not preload("res://v660/moscickiego/eight.gd").new().check(town):push_error("D760 integrated profile")
@@ -728,6 +729,11 @@ static func run(env,path):
      break
     query.exclude=omit
     if direct:break
+   if key=="D7D4" and i==3:
+    # The midpoint falls 195 mm inside the outline, behind the
+    # standard 176 mm ray. Require both grilles and their jambs.
+    direct=preload("res://v660/sowinskiego.gd").recess_profile(space)
+    if direct:ownership["OldTownEast/MOS_D7D4_grille_845:profile"]=1
    if key=="E0D4" and i==1:
     # Front midpoint is inside the measured gate recess, 415 mm
     # behind the cadastral line. Test the rebuilt jambs and lintel.

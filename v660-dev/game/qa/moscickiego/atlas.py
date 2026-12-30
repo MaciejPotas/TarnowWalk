@@ -98,6 +98,7 @@ def entries():
     fronts=(DOC/'references/fronty3.md').read_text('utf-8-sig').split('\n### ')
     further=(DOC/'references/fronty4.md').read_text('utf-8-sig').split('\n### ')
     junction=(DOC/'references/styki.md').read_text('utf-8-sig').split('\n### ')[1:]
+    shops=(DOC/'references/partery2.md').read_text('utf-8-sig').split('\n### ')[1:]
     profiles=(DOC/'references/wschod3.md').read_text('utf-8-sig').split('\n### ')
     for r in rows:
         key=r['id']
@@ -111,6 +112,11 @@ def entries():
             r['reference']='naroznik4.md'
             data=(DOC/'references/naroznik4.md').read_text('utf-8-sig').split('### ')
             r['notes']=r.get('notes','')+'\n\n'+'\n\n'.join(part.strip() for part in data[1:] if part.startswith(key))
+        for part in shops:
+            if key in part.split(' · ')[0].replace(',', ' ').split():
+                r['notes']=r.get('notes','')+'\n\n'+part.strip()
+                if key in ('E056','DA10','D7D3','E191'):
+                    r.update(reference='partery2.md',confidence='zdjęcie częściowe / ALS')
         for part in junction:
             if key in part.split(' · ')[0].split(' i '):
                 r['notes']=r.get('notes','')+'\n\n'+part.strip()
@@ -181,8 +187,10 @@ def entries():
         if key=='E0CF' and 'mos-12d' not in r['renders']:r['renders']+=' mos-12d'
         if key in ('D760','E0D4'):
             r['renders']+=' mos-68a mos-68b mos-68c mos-68e'
+        if key=='D7D4':
+            r['renders']+=' mos-sow9'
         if key in ('D760','E0D4','E4BF'):
-            r['renders']+=' mos-468b mos-468c mos-468d'
+            r['renders']+=' mos-468b mos-468c mos-468d mos-468e'
         if key=='E0CF':
             r['renders']+=' mos-entryb0 mos-group6 mos-group7 mos-112step mos-112step2'
         if key=='DF80':

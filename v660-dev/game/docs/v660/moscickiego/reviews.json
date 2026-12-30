@@ -689,5 +689,43 @@
         "19/19/14/9/9/8/5/4/4. 24 kadry solo i 12 w mos-468d. Domknięty bok frontonu i zróżnicowane półki. Nr 6 i 8 nadal po 86."
       ]
     ]
+  ],
+  "D7D4": [
+    "LOCAL_ACCEPTED",
+    "MOS-040",
+    "Odwrócony spadek Sowińskiego względem ALS. Podwórze częściowo hipotetyczne.",
+    "Sprawdzić docelowy profil wlotu i relację z D7D3, słupkiem, parkomatem i zielenią.",
+    [
+      [
+        "mos-sow0",
+        48,
+        "14/9/6/4/4/6/2/1/2. Model wyjściowy. 18 widoków, na wschodzie 5 × 3 zamiast 4 osi i 2 pięter nad przyziemiem."
+      ],
+      [
+        "mos-sow4",
+        75,
+        "17/17/12/6/7/7/4/2/3. Nowe osie i wejścia. Sześć podejść, 549 trafień, 366 przesunięć."
+      ],
+      [
+        "mos-sow5",
+        78,
+        "17/17/12/7/7/8/4/2/4. Zamknięty szczyt, kraty i balkon poprawione."
+      ],
+      [
+        "mos-sow6",
+        81,
+        "17/18/13/8/7/8/4/2/4. Potwierdzone nadświetle i osadzenie kominów z tyłu."
+      ],
+      [
+        "mos-sow8",
+        83,
+        "17/18/13/9/7/8/4/2/5. Zachodni komin i balkon po poprawce. 24 kadry w tym dwa zimowe, 64 ruchy po łukach."
+      ],
+      [
+        "mos-sow10",
+        83,
+        "17/18/13/9/7/8/4/2/5. QA potwierdziło 24 ujęcia i 70 testów cofnięcia. 9/9 w pełnej inspekcji, rozety zamocowane."
+      ]
+    ]
   ]
 }

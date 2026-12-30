@@ -9,6 +9,8 @@ func room_point(p):
  return p
 
 func move_roof(id,points,triangles,paint,pitch):
+ var key={4:"E4BF",6:"E0D4","D7D4":"D7D4"}[id]
+ var extent=L+(2.02 if key=="D7D4" else .01)
  var node=d.get_parent().get_node("Krakowska/roof650_3")
  var tf=f.affine_inverse()*node.global_transform
  var rest=ArrayMesh.new()
@@ -26,7 +28,7 @@ func move_roof(id,points,triangles,paint,pitch):
    if valid.has(k):continue
    var p=tf*pts[k]
    valid[k]=false
-   if p.x< -6.4 or p.x>L+.01 or p.z< -17.9 or p.z>.01:continue
+   if p.x< -6.4 or p.x>extent or p.z< -17.9 or p.z>.01:continue
    for j in points.size():
     var a=points[j]
     if p.distance_to(Vector3(a[0],a[1],a[2]))<.003:
@@ -54,7 +56,7 @@ func move_roof(id,points,triangles,paint,pitch):
  if corners.size()!=points.size() or count!=triangles:return false
  var sheet=MeshInstance3D.new()
  sheet.mesh=roof.commit()
- sheet.name="MOS_"+("E0D4" if id==6 else "E4BF")+"_Slopes"
+ sheet.name="MOS_"+key+"_Slopes"
  sheet.material_override=d.roof_material(paint)
  sheet.material_override.set_shader_parameter("standing_seam",true)
  sheet.material_override.set_shader_parameter("sheet_size",pitch)
