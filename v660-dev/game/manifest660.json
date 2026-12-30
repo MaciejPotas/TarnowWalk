@@ -32,7 +32,7 @@
     "licenses/Walowa.txt": "403e2909bca3e755c6a5e6630063dd06deb0dbb91800e8d78de5481b9c232a92"
   },
   "files_revision": "W660C119",
-  "revision": "W660C119",
+  "revision": "W660C120",
   "source": {
     "citylife/atmosphere.gd": "c352041034a5b16c8392121107129536de9c6143bd4d37f54d53c07c2261659d",
     "citylife/coach.gdshader": "33bf91aa6eebc50d7b23fe6368daed842e2f8307645ceea2602b94151636df1e",
@@ -115,7 +115,7 @@
     "v660/diag_store.gd": "fe43163c24cfa2413084ef5ce98da59fb20f41d7ff3932ae48b9a332542e7097",
     "v660/diag_test.gd": "fd781a4f4930e9dd4ace83f9235a28b1026bcac9718e8c6f3bf7cd8a739ea4cd",
     "v660/diagnostics.gd": "33b94e2e4652a1c6520547cb1ba325ba63ef62d4c42234b9c308a2fb94187473",
-    "v660/district.gd": "139a975b9206d8d04edcf62a01e0a6b70cfbbe01088e4b1141ad08ff3f2042ef",
+    "v660/district.gd": "b1e3e7764b1b28d4377328e6def86bd2dbd4d7b5ec47638fe9f77007de4e37e3",
     "v660/door_audit.gd": "c84414270edbfeb816b104e40d7a6e23a3971a44fe40c0984d1d10bdf0fb203c",
     "v660/drive_checks.gd": "905503850fe34591ec2edf8dc61543cf8876ccecf7787e8da90c9b15f58a81b4",
     "v660/e191.gd": "7db632c5cc7d08bd788f78e2df242ac2b84e0adb7b17813153cfdac846d6029d",
@@ -165,7 +165,7 @@
     "v660/landmarks.gd": "4ef9e9243733528cc631ed46234e38405820ee2a3152491570bd6431b16c20b8",
     "v660/light_test.gd": "32fd2f27216b0439ea117bbd85953742f2d36c29115e431b02912b0340cef780",
     "v660/lime.gdshader": "a043605653e2f026cd36501ea630d13762d3a5cdb306f965c9ab57521241cfb5",
-    "v660/lwowska.gd": "bd0452d9df9563a634084e98df1d352434a47e6a707545943a01a8c54a441c04",
+    "v660/lwowska.gd": "d8fe7d03add4aa2eb5f37f4e88621b150d91f662d4bb72110520e91113d01202",
     "v660/lwowska_corner_roof.gd": "1b91412b5965d9d1e8ae6a85de03b3e11c45bd74f94da45506dfdf18c6dbdd9c",
     "v660/market_checks.gd": "dcd696a2267009f45508d92d70dd071fcf436673e7e2d8cb5eec4119fe8a1696",
     "v660/market_collision.gd": "316677bc063eac73913dc70e97e6f64a5146cc584d2fde81acce6d610e66036c",
@@ -311,5 +311,5 @@
     "v660/zakatna.gd": "27d9105a1aab49a5fa627604598d297ae7ca1ca33d664ea5aeeb04a035c7e965",
     "v660/zydowska.gd": "6d8f1c8260f6dcfdfeb8ec7495b2c9550a15702dda847cf752ee783429102231"
   },
-  "status": "Development build after parish integration. See checkpoint119.md and historic_state.json for review details."
+  "status": "Development sources for local Lwowska 2 checks. Packaged files still refer to W660C119. Full integration and independent acceptance pending."
 }

@@ -1,7 +1,11 @@
 extends CanvasLayer
 
 # Local geometry preview only. Never enters the player scene or writes formal receipts.
+# Camera transforms from the complete C119 survey. QA only.
+const LW_FRONT=[["twL02-shop",445.58,4.14,-139.34,439.03,4.07,-141.27,54.],["twL02-front", 438.0, 4.34600019454956, -124.0, 435.08957246255875, 7.2436759285277965, -135.64170999249268, 59.0], ["twL02-left", 416.0, 4.4850001335144, -127.0, 425.11107958406603, 7.141463874827071, -134.8094960665087, 59.0], ["twL02-detail", 432.0, 4.37300062179565, -133.0, 430.02721235206917, 5.280482940310627, -144.83672711927463, 43.0]]
 const SCOPES={
+ "lwshop":[["twL02"],[434,-140],["twL02-front","twL02-shop"]],
+ "lwfront":[["twL02"],[434,-140],["twL02-front", "twL02-left", "twL02-detail"]],
  "db74":[["DB74"],[361,-201],["DB74-front","DB74-door","DB74-east","DB74-forteczna","DB74-west-lower","DB74-west-upper"]],
  "dd15":[["DD15"],[378,-209],["DD15-end","DD15-chamfer"]],
  "e093":[["E093"],[392,-170],["E093-square"]],
@@ -37,6 +41,10 @@ func start():
  var targets=SCOPES[group_name][0]
  var ids=SCOPES[group_name][2]
  for id in ids:
+  if group_name in ["lwfront","lwshop"]:
+   for pose in LW_FRONT:
+    if pose[0]==id:views.append(pose)
+   continue
   for line in lines:
    if not line.strip_edges().begins_with("[\""+id+"\","):continue
    var row=JSON.parse_string(line.strip_edges().trim_suffix(","))
@@ -100,10 +108,16 @@ func start():
   push_error("Missing E093 finish or hedge")
   get_tree().quit(2)
   return
- if "twL02" in targets and (not scene.has_node("Lwowska_twL02") or initial_doors!=5):
+ if "twL02" in targets and (not scene.has_node("Lwowska_twL02") or initial_doors!=8):
   push_error("Missing Lwowska corner frontage")
   get_tree().quit(2)
   return
+ if group_name in ["lwfront","lwshop"]:
+  var valid=await check_lwfront()
+  if not valid:
+   push_error("Frontage approach or collision mismatch")
+   get_tree().quit(2)
+   return
  print("TW_SPOT built ",JSON.stringify(built)," ",Time.get_ticks_msec())
  if DisplayServer.get_name()=="headless":
   print("TW_SPOT geometry only ",views.size())
@@ -114,6 +128,35 @@ func start():
   get_tree().quit(2)
   return
  await capture()
+
+# Verify actual collision planes and the floor of the recess before
+# spending a GPU ticket. Short local terrain excludes the north end.
+func check_lwfront():
+ await get_tree().physics_frame
+ await get_tree().physics_frame
+ var space=scene.get_world_3d().direct_space_state
+ if not space:
+  push_error("Local physics world unavailable")
+  return false
+ var a=Vector3(424.87,0.,-137.32)
+ var along=Vector3(17.95,0.,-5.69).normalized()
+ var normal=along.cross(Vector3.UP)
+ var samples=[]
+ for item in scene.entrance_points["twL02"]:
+  if item[1].dot(normal)<.999:continue
+  var foot=item[0]-Vector3.UP*item[3]*.5
+  for stride in [.46,.85,1.22]:
+   var start=foot+normal*stride
+   var back=space.intersect_ray(PhysicsRayQueryParameters3D.create(start+Vector3.UP*1.1,foot-normal*.24+Vector3.UP*1.1,1))
+   var support=space.intersect_ray(PhysicsRayQueryParameters3D.create(start+Vector3.UP*.61,start-Vector3.UP*2.,1))
+   if back.is_empty() or support.is_empty():
+    push_error("Unsupported frontage "+str(start))
+    return false
+   var miss=back.position.distance_to(foot+Vector3.UP*1.1)
+   var rise=foot.y-support.position.y
+   samples.append([(foot-a).dot(along),(foot-a).dot(normal),stride,rise,miss])
+ print("TW_LW_APPROACH ",JSON.stringify(samples))
+ return samples.size()==9 and samples.all(func(v):return absf(v[3])<.2 and v[4]<.01)
 
 func terrain_and_finishes(d):
  var file=FileAccess.open("res://v660/terrain.bin",FileAccess.READ)

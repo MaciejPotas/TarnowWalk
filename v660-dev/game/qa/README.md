@@ -23,6 +23,8 @@ Test współbieżności bez okien i budowania miasta uruchom z katalogu gry pole
 
 ## Minimalne sceny
 
+- lwshop obejmuje tylko front i skos od prawej przy sklepie Lwowska 2. Używa tych samych dziewięciu pomiarów co lwfront. Stosuj po zmianie prawej witryny, gdy nie zmienia się brama ani narożnik.
+- lwfront generuje tylko twL02 i trzy ujęcia parteru od Lwowskiej z pozycjami kamer C119. Kontroluje dziewięć pomiarów dojścia, położenie trzech wejść i odstęp listwy od rury. Dla pełnego wydania uruchom dodatkowo `python -B qa/lw_front.py LOG_INSPECT`. Do odczytu próby lokalnej dopisz --local. Test walowa119 z logiem bazowym nadal wymaga C118 jako źródła 38 zachowanych okien.
 - db74 buduje DB74, dd15 buduje DD15, e093 buduje E093, twL02 buduje narożnik przy Lwowskiej.
 - walowa łączy DB74 i DD15. corner łączy E093 i twL02. square i street dodają obramowanie placu. street łączy kamery kilku grup, gdy zmiany wymagają sprawdzenia całego tego odcinka.
 - Generator przygotowuje prywatną kopię zasobów w PCK. Dopiero przy uruchomieniu tworzy bryły objęte próbą. Nigdy nie publikuj ani nie dystrybuuj tej kopii. Własne światło dzienne i 1280 × 720 ułatwiają kontrolę detalu. Nie ma m.in. części importowanych dachów E093 i DB74, dalszych pierzei, ruchu i pełnej pogody. Wskaż jawnie, których elementów nie można ocenić.

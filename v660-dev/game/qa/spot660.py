@@ -46,6 +46,12 @@ def check_log(log,area,preview):
     lots,_,ids=scopes()[area]
     if re.search(r'ERROR:|TW_BOOT|TW_START|TW660 sectors loaded|QA FAIL',log):
         raise ValueError('engine error or full game launched')
+    if area in ('lwfront','lwshop'):
+        if __package__:
+            from . import lw_front
+        else:
+            import lw_front
+        lw_front.check(log)
     lines=[line for line in log.splitlines() if line.startswith('TW_SPOT ')]
     if len(lines)!=(3+len(ids) if preview else 3):
         raise ValueError('incomplete or repeated run')

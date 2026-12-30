@@ -93,27 +93,197 @@ func attic_vents(count,y):
   box(x,y,.405,.459,.245,.068,BROWN)
   for s in S:box(x+s*.092,y,.449,.039,.249,.051,TRIM)
 
+# Rectified proportions from the March 2021 street view. Wall depth,
+# joinery and the sign rail are estimates. Heights follow terrain.
+const LWO_AXES=[.148,.381,.597,.767,.895]
+const GATE_BACK=-1.263
+
+func front_entrance(x,w,head,z,glazed):
+ var foot=maxf(level(x-w*.44),maxf(level(x),level(x+w*.44)))+.071
+ if glazed:
+  portal(x,w,head,.071,1,BROWN,false,z,true)
+ else:
+  var h=head-foot
+  var y=(head+foot)*.5
+  box(x,y,z+.082,w+.032,h,.178,Color("282223"))
+  d.barrier(pt(x,y,z+.091),Vector3(w,h,.234)).basis=f.basis
+  for j in 18:
+   box(x+w*((j+.5)/18.-.5),y,z+.181,w/18.-.013,h,.031,Color("3b302b"))
+  for side in S:
+   var leaf=x+side*w*.25
+   for v in [.134,.795]:box(leaf,foot+h*v,z+.212,w*.481,.119,.052,IRON,2)
+   beam(Vector3(leaf-side*w*.22,foot+h*.167,z+.22),Vector3(leaf+side*w*.22,foot+h*.769,z+.22),.046,IRON,2)
+   box(x+side*.046,y,z+.22,.082,h,.074,Color("211d1e"))
+  box(x,foot-.137,z+.776,w,.274,1.426,Color("584c43"),2)
+  d.barrier(pt(x,foot-.137,z+.776),Vector3(w,.274,1.426)).basis=f.basis
+ if not d.entrance_points.has("twL02"):d.entrance_points["twL02"]=[]
+ d.entrance_points["twL02"].append([pt(x,(foot+head)*.5,z+.208),f.basis.z,f.basis.x,head-foot])
+
+func front_shell(center,r):
+ var base=level(center)-1.5
+ var split=ground+4.033
+ var spring=ground+2.318
+ var peak=ground+3.685
+ var depth=.239-GATE_BACK
+ var middle=.239-depth*.5
+ var x0=center-r
+ var x1=center+r
+ var brown=Color("ab8365")
+ var stone=Color("3c3431")
+ box(L*.5,(split+eave_y)*.5,.105,L,eave_y-split,.268,Color("eed49e"))
+ d.barrier(pt(L*.5,(split+eave_y)*.5,.105),Vector3(L,eave_y-split,.268)).basis=f.basis
+ # Close the offset skins at the Wałowa corner.
+ box(-.12,(base+split)*.5,.117,.244,split-base,.244,brown)
+ box(-.12,(eave_y+split)*.5,.117,.244,eave_y-split,.244,Color("eed49e"))
+ box(-.14,ground-.221,.155,.292,1.551,.318,stone)
+ for ends in [[0.,x0],[x1,L]]:
+  var x=(ends[0]+ends[1])*.5
+  var w=ends[1]-ends[0]
+  box(x,(base+split)*.5,.105,w,split-base,.268,brown)
+  d.barrier(pt(x,(base+split)*.5,.105),Vector3(w,split-base,.268)).basis=f.basis
+  box(x,ground-.221,.262,w,1.551,.104,stone)
+  for i in 4:box(x,ground+1.23+i*.706,.249,w,.03,.021,Color("76523f"))
+ for side in S:
+  var jamb=center+side*(r+.069)
+  box(jamb,(base+spring)*.5,middle-.012,.138,spring-base,depth,Color("795940"))
+  box(jamb,ground-.221,middle,.162,1.551,depth,stone)
+  d.barrier(pt(jamb,(base+spring)*.5,middle),Vector3(.138,spring-base,depth)).basis=f.basis
+ var plaster=m.layer(1)
+ var vault=PackedVector3Array()
+ for j in 32:
+  var a=PI*j/32.
+  var b=PI*(j+1)/32.
+  var u=center+r*cos(a)
+  var v=center+r*cos(b)
+  var y0=spring+(peak-spring)*sin(a)
+  var y1=spring+(peak-spring)*sin(b)
+  plaster.quad(pt(u,y0,.239),pt(u,split,.239),pt(v,split,.239),pt(v,y1,.239),f.basis.z,brown)
+  var normal=f.basis*Vector3(-cos((a+b)*.5),-sin((a+b)*.5),0.)
+  plaster.quad(pt(v,y1,.239),pt(v,y1,GATE_BACK),pt(u,y0,GATE_BACK),pt(u,y0,.239),normal,Color("72533d"))
+  var left=pt(v,y1,.239)
+  var right=pt(u,y0,.239)
+  var back_l=pt(v,y1,GATE_BACK)
+  var back_r=pt(u,y0,GATE_BACK)
+  vault.append_array(PackedVector3Array([left,right,back_r,left,back_r,back_l,
+    left,pt(v,split,.239),pt(u,split,.239),left,pt(u,split,.239),right]))
+ var collision=CollisionShape3D.new()
+ var mesh=ConcavePolygonShape3D.new()
+ mesh.backface_collision=true
+ mesh.set_faces(vault)
+ collision.shape=mesh
+ d.get_node("Lot_twL02").add_child(collision)
+ box(center,(split+spring)*.5,GATE_BACK+.008,r*2.,split-spring,.04,Color("29201e"))
+ d.barrier(pt(center,(peak+split)*.5,middle),Vector3(2.*r,split-peak,depth)).basis=f.basis
+ front_entrance(center,2.*r,peak,GATE_BACK,false)
+ box(L*.5-.155,ground+4.639,.261,L+.31,1.212,.077,Color("929580"))
+ step_band(L*.5-.284,split,.284,L+.568,MILK)
+ step_band(L*.5-.284,ground+5.25,.297,L+.568,MILK)
+ step_band(L*.5,eave_y-.265,.348,L,MILK)
+
+func iron_board(x):
+ var y=ground+2.378
+ box(x,y,.364,1.137,1.903,.084,IRON,2)
+ box(x,y,.415,1.034,1.784,.046,Color("e6cda1"))
+ box(x,y+.422,.452,.956,.803,.037,Color("6c4938"))
+ for j in 5:box(x,y-.182-j*.133,.446,.754 if j>0 else .533,.041,.018,BROWN)
+ for s in S:
+  box(x+s*.551,y,.482,.042,2.184,.054,IRON,2)
+  for v in S:
+   dot(x+s*.551,y+v*1.058,.497,.072,IRON,.089,2)
+   arc(x+s*.291,y+v*.927,.499,.233,.195,.025,IRON,0. if v>0 else PI,PI if v>0 else TAU)
+  var u=x+s*.693
+  beam(Vector3(u,y+.88,.26),Vector3(u,y+.88,.761),.038,IRON,2)
+  box(u,y+.73,.669,.218,.314,.188,Color("f7dea5"),2)
+  for h in [-.165,.165]:box(u,y+.73+h,.669,.273,.045,.243,IRON,2)
+ dot(x,y+1.242,.388,.133,IRON,.119,2)
+ display_light(x,y+.814,.967,2.62,.673)
+
+# A pair of angled returns flanks a single recessed glass door. The square
+# markers are on a narrow rail behind the pipe, not on a projecting canopy.
+func glazed_shop(x):
+ var wood=Color("854627")
+ var floor_y=maxf(level(x-.5),maxf(level(x),level(x+.5)))
+ var foot=floor_y+.159
+ var header=ground+2.807
+ var mid=(foot+header)*.5
+ var h=header-foot
+ var original=f
+ var z=.346
+ box(x,mid,z-.055,1.176,h,.096,wood)
+ d.box(pt(x,mid,z+.012),Vector3(1.031,h-.205,.034),d.glass,f.basis.get_euler().y)
+ arc(x-.467,foot+1.031,z+.147,.123,.155,.023,GILD,-PI*.5,PI*.5)
+ for side in S:
+  var grip=foot+1.031+side*.155
+  beam(Vector3(x-.467,grip,z+.024),Vector3(x-.467,grip,z+.147),.025,GILD,2)
+ d.barrier(pt(x,mid,z-.082),Vector3(1.157,h,.164)).basis=f.basis
+ d.entrance_points["twL02"].append([pt(x,mid,z),f.basis.z,f.basis.x,h])
+ for j in 2:
+  var lip=foot-j*.0795
+  var depth=.381+.301*j
+  box(x,lip-.135,z+depth*.5,1.256,.27,depth,SLAB)
+  d.barrier(pt(x,lip-.135,z+depth*.5),Vector3(1.256,.27,depth)).basis=f.basis
+ for side in S:
+  var u=x+side*1.356
+  box(u,mid,.403,1.153,h,.353,wood)
+  d.box(pt(u,mid,.605),Vector3(1.026,h-.121,.038),lwowska_display(Shelf.HANDSETS),f.basis.get_euler().y)
+  box(u,mid-.247,.656,1.122,.058,.081,wood)
+  box(u,foot-.212,.377,1.19,.416,.519,SLAB)
+  d.barrier(pt(u,mid-.202,.431),Vector3(1.153,h+.404,.387)).basis=f.basis
+  var inner=x+side*.584
+  var outer=x+side*.81
+  var length=Vector2(outer-inner,.296).length()
+  f=original*Transform3D(Basis(Vector3.UP,-side*atan2(.296,.226)),Vector3((inner+outer)*.5,0.,.494))
+  box(0.,mid,0.,length+.04,h,.071,wood)
+  d.box(pt(0.,mid,.049),Vector3(length-.084,h-.103,.037),d.glass,f.basis.get_euler().y)
+  box(0.,mid-.247,.083,length,.057,.032,wood)
+  f=original
+ for j in 3:
+  var u=x+(j-1)*1.356
+  var pane_w=1.56 if j==1 else 1.152
+  box(u,header+.326,.399,pane_w,.669,.351,wood)
+  d.box(pt(u,header+.326,.605),Vector3(pane_w-.098,.535,.035),d.glass,f.basis.get_euler().y)
+ var start=L*.62
+ var width=.317*L
+ box(start+width*.5,ground+3.683,.338,width,.122,.079,Color("d4cdc1"),2)
+ for tie in [.09,.91]:box(start+tie*width,ground+3.683,.277,.062,.091,.143,IRON,2)
+ for j in 18:
+  box(start+j*width/17.,ground+3.683,.392,.138,.152,.045,Color("b12f67"),2)
+ return [start,width,.4145]
+
 func corner_house():
- finish(4.385,Color("eed49e"),APRON,.663)
- var c=L*.5
- box(c,ground+4.723,.259,L,.793,.108,SAGE)
- step_band(c,ground+5.109,.348,L,MILK)
- for j in 5:
-  var x=(j+.741)*L/5.482
-  trimmed(x,ground+6.502,.391,1.119,2.351,false,BROWN)
-  box(x,ground+4.731,.331,1.384,.551,.117,MILK)
-  box(x,ground+4.735,.409,1.073,.28,.044,DUST)
-  dot(x,ground+4.729,.449,.094,MILK)
- gate(L*.367,2.261,2.914,BROWN,true)
- shop(L*.129,3.368,3.378,3,BROWN,Shelf.CERAMICS)
- portal(.651*L,1.42,ground+3.455,.091,1,BROWN,false,.381,true)
- shop(.864*L,3.224,3.357,3,WOOD,Shelf.TEXTILES)
- box(.759*L,ground+3.865,.464,6.37,.437,.279,Color("7d4046"))
- for x in [.246*L,.572*L]:
-  box(x,ground+2.493,.629,.247,.54,.243,IRON,2)
-  display_light(x,ground+2.523,.893,2.745,.741)
- downpipe(L*.741,eave_y)
- downpipe(.282,eave_y)
+ var gate_x=.383*L
+ var radius=.084*L
+ front_shell(gate_x,radius)
+ for k in LWO_AXES:
+  var x=L*k
+  trimmed(x,ground+6.567,.391,1.059,2.31,false,BROWN)
+  box(x,ground+7.771,.413,.357,.191,.214,MILK)
+  box(x,ground+4.642,.352,1.364,.841,.121,MILK)
+  box(x,ground+4.647,.425,1.083,.372,.062,DUST)
+  dot(x,ground+4.649,.484,.087,MILK)
+ front_entrance(.144*L,1.125,ground+3.61,.327,true)
+ iron_board(.245*L)
+ # An original graphic in the narrow poster case. Avoid duplicating the product display.
+ var ad=.592*L
+ var pink=Color("c12c6c")
+ box(ad,ground+1.864,.321,1.317,3.187,.158,BROWN)
+ box(ad,ground+1.864,.428,1.203,3.064,.084,pink)
+ box(ad,ground+2.056,.482,1.196,1.435,.036,Color("3b3844"),2)
+ for j in 3:
+  var cx=ad+(j-1)*.321
+  var cy=ground+2.056+.142*(j-1)
+  box(cx,cy,.507,.286,.974,.039,Color("a499aa"),2,-.223)
+  box(cx,cy,.535,.223,.876,.042,Color("443c4a"),2,-.223)
+ plaque(ad,ground+1.046,.508,"ZAPRASZAMY",.116,MILK)
+ plaque(ad,ground+.809,.508,"DO ŚRODKA",.136,MILK)
+ box(.144*L,ground+3.696,.429,1.145,.357,.138,Color("254370"))
+ dot(.144*L,ground+3.696,.527,.114,MILK)
+ var rail=glazed_shop(.813*L)
+ for x in [.032*L,.667*L,L-.527]:downpipe(x,eave_y)
+ for j in 7:box(.148*L+(j-3)*.153,ground+5.623,.591,.031,.311,.044,IRON,2)
+ for h in [5.477,5.752]:box(.148*L,ground+h,.595,1.066,.038,.052,IRON,2)
+ if "--inspect" in OS.get_cmdline_user_args() or "--spot660" in OS.get_cmdline_user_args():
+  print("TW_LWOWSKA_FRONT ",JSON.stringify([L,LWO_AXES,gate_x,radius,GATE_BACK,rail]))
  var front=f
  var length_m=L
  box(L*.5,eave_y-.136,.37,L+1.04,.164,.659,BROWN)

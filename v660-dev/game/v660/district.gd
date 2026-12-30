@@ -663,6 +663,8 @@ func block(row):
   if row[0]=="E0B4" and i in [4,5,11,12]:
    preload("res://v660/basztowa.gd").edge(self,Vector3(u.x,0.,u.y),Vector3(v.x,0.,v.y),low,high,front,yaw,i,wall_color)
    continue
+  # The recessed carriage door has separate front piers and a solid back in corner_house().
+  if row[0]=="twL02" and i==6:continue
   if kiosks.small(row[0]):
    kiosks.panel(self,row[0],i,mid,axis,front,l,yaw,base)
    if row[0]==kiosks.CANOPY:continue

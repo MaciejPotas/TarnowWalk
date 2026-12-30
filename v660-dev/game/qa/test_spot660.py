@@ -34,6 +34,12 @@ class SpotTest(unittest.TestCase):
     def test_geometry_and_images(self):
         for area,(lots,_,views) in spot660.scopes().items():
             start=f'TW_SPOT begin {area} 100\nTW_SPOT built {json.dumps(lots)} 200\n'
+            if area in ('lwfront','lwshop'):
+                import lw_front as lw
+                w=lw.WIDTH
+                start+='TW_LWOWSKA_FRONT '+json.dumps([w,[.148,.381,.597,.767,.895],.383*w,.084*w,
+                    -1.263,[.62*w,.317*w,.4145]])+'\n'
+                start+='TW_LW_APPROACH '+json.dumps([[x,z,k,.06,0.] for x,z in lw.DOORS for k in (.46,.85,1.22)])+'\n'
             head=start+f'TW_SPOT geometry only {len(views)}'
             self.assertEqual(spot660.check_log(head,area,False),[])
             log=start+''.join(f'TW_SPOT shot {name} {300+i}\n' for i,name in enumerate(views))
