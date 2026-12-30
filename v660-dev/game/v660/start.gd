@@ -82,6 +82,10 @@ func run(env):
   var h=a.city.floor_at(Vector3(p[0],p[1],p[2]),p[1],6.)
   if is_finite(h):p[1]=h
  ride.setup(a,park)
+ var parish=preload("res://v660/misjonarzy/portal.gd").new()
+ parish.name="Parish"
+ world.add_child(parish)
+ parish.setup(self)
  if loader:await loader.stage(96,"Przygotowanie menu")
  a.diagnostics=preload("res://v660/diagnostics.gd").new()
  add_child(a.diagnostics)
