@@ -121,6 +121,30 @@ class SpotTest(unittest.TestCase):
                 start+='TW_19_APPROACH '+json.dumps([[x,.001,[3.54]*3] for x in side])+'\n'
                 for token in ('13.305','2.088','1.436','9.491','3.41','3.546','10.197','3.54','11.7729','TW_19_APPROACH'):
                     with self.assertRaises(ValueError):w.check(start[mark:].replace(token,'0',1))
+            if area=='gable12':
+                import zydowska12 as z12
+                holes=[]
+                for i,x in enumerate(z12.WEST):
+                    side=2 if i<2 else 4
+                    for k in range(4):
+                        if (i,k)==(5,0):continue
+                        y=[7.216,11.602,13.498,15.192][k] if i==3 else 6.1+k*3.
+                        holes.append([side,i,k,x-(0 if i<2 else 5.240016),y,1.1,1.5,k==0 and i!=3,False])
+                for i in range(2):holes.append([4,4+i,4,9.861+i*2.507,17.274,.936,1.582,False,False])
+                for i,x in enumerate(z12.FRONT):
+                    for k in range(4):
+                        holes.append([5,i,k,x,6.188+k*3.,1.1,1.5,k==0 and i!=1,k==0 and i==1])
+                for i in range(3):
+                    for k in (1,2):holes.append([11,i,k,.991+i*1.613,8.5+k*3.,1.1,1.5,False,False])
+                paths=[[4.886,"road",.0001,"town/Lot_E08F"]]*3
+                fixture='TW660 access path '+json.dumps(["E08F",339.9769,-149.54552,6.188,2.604,.117,.993,paths])+'\n'
+                fixture+='TW660 door paving '+json.dumps(["E08F",5,1,["road"],[[0,1,0,[]]]*5])+'\n'
+                fixture+='TW_Z12 '+json.dumps([holes,[339.9769,6.188,-149.54552]])+'\n'
+                fixture+='TW_Z12_FOOT '+json.dumps([[4.754]*n for n in z12.COUNTS])+'\n'
+                fixture+='TW_ARCH_SLOPES {"E08F":27}\n'
+                for token in ('7.216','1.409','4.754','TW_Z12_FOOT','town/Lot_E08F','TW660 door paving','"E08F":27'):
+                    with self.assertRaises(ValueError,msg=token):z12.check(fixture.replace(token,'0',1),True)
+                start+=fixture
             if area=='inn':
                 import zydowska16 as z
                 bays=[[i,x,8.688,10.758,1.239,False] for i,x in enumerate(z.AXES)]
