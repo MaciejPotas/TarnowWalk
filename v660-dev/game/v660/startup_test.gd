@@ -87,6 +87,10 @@ func run(controller):
  if corridor:
   tour.append_array([25,26,27])
   if not rendered:preload("res://v660/moscickiego/route_test.gd").sample(self)
+  if not rendered and "--mos-tour" in flags:
+   await preload("res://v660/moscickiego/tour.gd").new().run(self)
+   t.quit(0 if bad.is_empty() else 1)
+   return
  for index in tour:
   for row in hub.places.GROUPS.size():
    if index in hub.places.GROUPS[row][1]:

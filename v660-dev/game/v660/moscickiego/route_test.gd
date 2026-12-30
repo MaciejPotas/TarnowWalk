@@ -7,6 +7,12 @@ static func sample(report):
  var space=d.get_world_3d().direct_space_state
  var axis=report.hub.mos_axis
  var out=[]
+ var sweep=PhysicsShapeQueryParameters3D.new()
+ var capsule=CapsuleShape3D.new()
+ capsule.radius=.38
+ capsule.height=1.76
+ sweep.shape=capsule
+ sweep.collision_mask=1
  var roads=JSON.parse_string(FileAccess.get_file_as_string("res://v660/moscickiego/roads.json"))
  for side in [-1,0,1]:
   var last=null
@@ -26,11 +32,36 @@ static func sample(report):
       foot=preload("res://v660/moscickiego/life.gd").footway(foot,normal,side)
       q=Vector2(foot.x,foot.z)
      foot.y=preload("res://v660/promenade.gd").floor_sample(d,foot)
-     var hit=space.intersect_ray(PhysicsRayQueryParameters3D.create(foot+Vector3.UP*.46,foot-Vector3.UP*.46))
+     var hit=space.intersect_ray(PhysicsRayQueryParameters3D.create(foot+Vector3.UP*1.35,foot-Vector3.UP*.46))
      if hit.is_empty():
       missing+=1
       issues.append([i,q.x,q.y,"floor"])
+     else:
+      # Krakowska retains original paved surfaces above the district height grid.
+      foot.y=hit.position.y
+      # Check the footprint on sloping or overlapping roads. A step within
+      # the walk controller's 19 cm limit supports the leading foot.
+      var support=foot.y
+      for offset in [Vector3.LEFT,Vector3.RIGHT,Vector3.FORWARD,Vector3.BACK]:
+       var sample_point=foot+offset*.24
+       var lip=space.intersect_ray(PhysicsRayQueryParameters3D.create(sample_point+Vector3.UP*.2,sample_point-Vector3.UP*.12,1))
+       if lip and lip.normal.y>.85 and lip.position.y-foot.y<=.19:
+        support=maxf(support,lip.position.y)
+      foot.y=support
      if last!=null:
+      sweep.transform=Transform3D(Basis.IDENTITY,last+Vector3.UP*.97)
+      sweep.motion=foot-last
+      var sweep_hit=space.cast_motion(sweep)
+      sweep.motion=Vector3.ZERO
+      var overlap=space.intersect_shape(sweep,1)
+      if not overlap.is_empty() or sweep_hit[0]<1.:
+       if overlap.is_empty():
+        sweep.transform.origin+= (foot-last)*minf(1.,sweep_hit[0]+.025)
+        overlap=space.intersect_shape(sweep,1)
+       var label=str(overlap[0].collider.get_path()) if overlap else "sweep"
+       var info=space.get_rest_info(sweep)
+       var origin=overlap[0].collider.global_position if overlap else null
+       issues.append([i,q.x,q.y,label,foot.y,origin,info.get("point"),info.get("normal")])
       var rise=Vector3.UP*.76
       var obstruction=space.intersect_ray(PhysicsRayQueryParameters3D.create(last+rise,foot+rise))
       if obstruction:

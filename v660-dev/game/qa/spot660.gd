@@ -89,6 +89,7 @@ const SCOPES={
  "mosrail":[["osm-906074649"],[-1829,-240],["hut-front","hut-left","hut-right","hut-detail","hut-walk","hut-roof","hut-track","hut-street"]],
  "moswest":[["osm-906074649","0EE4", "0EE5", "D4CC", "0469", "E846"], [-1858, -260], ["0EE4-east", "0EE4-north", "0EE4-west", "0EE4-plan","0EE4-cycle"]],
  "moscross":[["E01C","DF42","DE7A"],[-803,83],["E01C-cross","E01C-cars","E01C-plan"]],
+ "mosreverse":[["E01C","DF42","DE7A"],[-803,83],["E01C-cross","E01C-cars","E01C-plan"]],
  "moslife":[["DF14","E8A5","DB06","DB05"],[-881,81],["DF14-stop","DF14-drive","DF14-walk","DF14-plan","DF14-shelter","DF14-bench","DF14-back"]],
  "mos03":[["DF10"], [-1013, 58], ["DF10-shelter", "DF10-angle", "DF10-bench", "DF10-drive", "DF10-back", "DF10-plan", "DF10-walk"]],
  "mosjoin":[["DF14", "E8A5", "DB06", "DB05"], [-881, 81], ["DF14-east", "DF14-west", "DF14-plan"]],
@@ -493,7 +494,7 @@ func start():
   if not sampled:
    get_tree().quit(2)
    return
- if group_name=="moscross":
+ if group_name in ["moscross","mosreverse"]:
   var life=preload("res://v660/moscickiego/life.gd").new()
   life.setup(scene)
   var eye=Camera3D.new()
@@ -501,6 +502,10 @@ func start():
   eye.position=Vector3(-802,-12.,83.)
   var settings={"people":2,"people_pct":46,"traffic":1,"traffic_pct":30,"season":2}
   var crossing=life.walkers.filter(func(w):return w.role=="cross" and absf(w.s-life.at_node(42))<.1)[0]
+  if group_name=="mosreverse":
+   crossing.progress=crossing.high
+   crossing.dir=-1.
+   crossing.position=life.target(crossing,crossing.high)
   crossing.pause=1.
   for lane in life.lanes:
    var s=lane.path.get_closest_offset(Vector3(-802.,-14.,83.))
@@ -524,10 +529,14 @@ func start():
     if started.has(v.node) and v.speed<.05 and v.s>0.:
      stopped[v.node]=true
      clearance=minf(clearance,q.z-dims.z*.5-2.)
+    if stopped.has(v.node) and life.crossed==0 and v.speed>.12:
+     push_error("Early restart on occupied crossing")
+     get_tree().quit(2)
+     return
     if stopped.has(v.node) and life.crossed>0 and v.speed>1.:resumed[v.node]=true
   print("TW_MOS yielding ",started.size()," ",stopped.size()," ",resumed.size()," ",clearance)
   print("TW_MOS crossing ",frames," ",life.crossed," ",life.brakes," ",gap," ",stopped.size()==2," ",resumed.size()==2)
-  if gap<.35 or (frames==1620 and (life.crossed<1 or life.brakes==0 or clearance<.18 or stopped.size()!=2 or resumed.size()!=2)):
+  if gap<.35 or (frames==1620 and (life.crossed<1 or life.brakes==0 or clearance<1.50 or stopped.size()!=2 or resumed.size()!=2)):
    push_error("Failed to yield at Pułaskiego")
    get_tree().quit(2)
    return

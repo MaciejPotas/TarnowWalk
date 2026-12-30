@@ -112,13 +112,22 @@ static func footway(p,n,side,drift=0.):
  width=lerpf(width,6.57 if side<0 else 7.72,smoothstep(1760.,1804.,-p.x))
  width+=1.33*third_lane(p.x)
  if side>0:
-  var strip_weight=minf(smoothstep(743.,777.,-p.x),smoothstep(-827.,-813.,p.x))
+  # Public footway 971763573 runs behind stop 01 and its boarding apron.
+  var strip_weight=minf(smoothstep(612.,631.,-p.x),smoothstep(-827.,-813.,p.x))
+  width-=.55*minf(smoothstep(208.,214.,-p.x),smoothstep(-235.,-229.,p.x))
   width=lerpf(width,9.08,strip_weight)
   width=lerpf(width,7.63,minf(smoothstep(819.,835.,-p.x),smoothstep(-937.,-918.,p.x)))
  else:
+  # Retained centre geometry includes a parallel parking bay and raised kerb.
+  width=lerpf(width,5.08,minf(smoothstep(182.,199.,-p.x),smoothstep(-272.,-259.,p.x)))
+  width-=.48*minf(smoothstep(243.,248.,-p.x),smoothstep(-256.,-252.,p.x))
+  # D-6 post beside the western corner of the junction.
+  width-=.48*minf(smoothstep(352.,356.,-p.x),smoothstep(-363.,-359.,p.x))
+  width=lerpf(width,6.73,minf(smoothstep(1537.,1549.,-p.x),smoothstep(-1582.,-1569.,p.x)))
   width=lerpf(width,6.53,minf(smoothstep(752.,776.,-p.x),smoothstep(-822.,-803.,p.x)))
   width=lerpf(width,9.43,minf(smoothstep(869.,881.,-p.x),smoothstep(-919.,-901.,p.x)))
  if side>0:
+  width+=.53*minf(smoothstep(865.,870.,-p.x),smoothstep(-879.,-873.,p.x))
   width=lerpf(width,10.48,minf(smoothstep(966.,998.,-p.x),smoothstep(-1052.,-1033.,p.x)))
  var out=p+n*(width*side+drift)
  var bend=smoothstep(-337.,-322.,p.x)*smoothstep(291.,304.,-p.x)
@@ -230,10 +239,12 @@ func drive(dt,camera,amount,night):
   for v in lane.vehicles:
    if not v.node.visible:continue
    for w in walkers:
-    if w.role!="cross" or not w.actor or absf(w.progress)>(5.34 if w.high>6. else 3.96):continue
+    if w.role!="cross" or not w.actor or w.progress==w.low or w.progress==w.high:continue
     var q=v.node.to_local(w.position)
-    if q.z<0. or q.z>16. or absf(q.x)>9.:continue
-    var stop_line=2.73+preload("res://v660/models.gd").dimensions(v.index).z*.5
+    if q.z<0. or q.z>maxf(16.,v.speed*v.speed/5.8+7.) or absf(q.x)>w.high+4.:continue
+    # Stay behind the transverse marking even while the pedestrian is
+    # approaching from the far pavement, or pausing in the crossing.
+    var stop_line=(3.90 if w.high>6. else 2.73)+preload("res://v660/models.gd").dimensions(v.index).z*.5
     var cap=sqrt(maxf(0.,(q.z-stop_line)*5.8))
     if v.speed>cap:
      v.speed=cap

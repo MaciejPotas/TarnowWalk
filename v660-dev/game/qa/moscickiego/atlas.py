@@ -109,6 +109,7 @@ def entries():
         if key=='T44':r['confidence']='ortofoto / IKC / wykaz miejski'
         if key in ('E0CF','D7D7','D6AD','E0D3'):
             r['renders']+=' mos-group2 mos-group4 mos-group5'
+        if key=='N9249063048' and 'mos-cross3' in r['renders']:r['renders']+=' mos-back1'
         if key=='E0CF' and 'mos-12d' not in r['renders']:r['renders']+=' mos-12d'
         if key=='osm-221183006':
             r.update(reference='dachy.md',type='rozbieżny obrys',confidence='EGiB / ULDK',levels='',

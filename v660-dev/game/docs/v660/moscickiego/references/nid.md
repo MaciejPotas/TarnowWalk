@@ -1,6 +1,6 @@
-# Karty z ewidencji zabytków
+# Karty z ewidencji zabytków i uzupełnienia od strony Pułaskiego
 
-Obserwacje z 30 grudnia 2026 r. na podstawie skanów opublikowanych przez [Narodowy Instytut Dziedzictwa](https://zabytek.pl/pl/szukaj?miejscowosc=Tarn%C3%B3w&ulica=Mo%C5%9Bcickiego&szukaj-typu=obiekty). Karty są archiwalne. Datę ich opracowania można odczytać na odwrocie, data zdjęcia nie jest określona. Informacje o materiale i kolorze opisują wygląd na fotografii. Lewo i prawo w widoku pieszego patrzącego na fasadę. Dla każdej pozycji [pomiary i sąsiedztwo](pomiary.md), [obrys](../INVENTORY.csv), [źródła wysokości i kondygnacji](../REFERENCES.md) i [ortofotomapa](ulica.md) są częścią karty. Oryginały zdjęć pozostają w NID.
+Obserwacje z 30 grudnia 2026 r. na podstawie skanów opublikowanych przez [Narodowy Instytut Dziedzictwa](https://zabytek.pl/pl/szukaj?miejscowosc=Tarn%C3%B3w&ulica=Mo%C5%9Bcickiego&szukaj-typu=obiekty). Karty są archiwalne. Datę ich opracowania można odczytać na odwrocie, data zdjęcia nie jest określona. Informacje o materiale i kolorze opisują wygląd na fotografii. Lewo i prawo w widoku pieszego patrzącego na fasadę. Dla każdej pozycji [pomiary i sąsiedztwo](pomiary.md), [obrys](../INVENTORY.csv), [źródła wysokości i kondygnacji](../REFERENCES.md) i [ortofotomapa](ulica.md) są częścią karty. Oryginały skanów pozostają w NID. Dwie końcowe karty DC79 i DEC3 uzupełniają widok przy numerze 52 na podstawie zdjęcia prasowego z 2026 r.
 
 ## DB29 · Mościckiego 15
 
@@ -28,7 +28,7 @@ Taras na długiej loggii z prostokątnymi filarami i trzema otwartymi polami wzd
 
 [NID 512424](https://zabytek.pl/pl/obiekty/dom-911120/dokumenty/PL.1.9.ZIPOZ.NID_N_12_EN.512424/1). Początek XX w. Fotografia dotyczy części frontowej E01C, przypisania otworów nie przenosić na tylną bryłę DEC3 z tym samym numerem. Wysoka pewność rytmu frontu i styku z nr 50, ograniczona przy interpretacji drugiej kondygnacji BDOT. Widać jeden pełny poziom od ulicy pod szerokim fryzem i gzymsem. Czerwonobrązowa połać z kominem i niewielkim oknem pośrodku.
 
-Przy lewej krawędzi napis 52 i przeszklone drzwi z nadświetlem. Dalej cztery prostokątne osiowe okna, rozstawione parami. Mała wnęka z figurką nad przerwą pomiędzy parami. Proste obramienia, ciągły pas parapetowy, wysoki rdzawobrązowy cokół, jasna elewacja. Z prawej pionowy zielony szyld i rynna, za nimi otwarty dojazd do podwórza. Przed budynkiem znak P oraz skrzynka techniczna. Potrzebny kadr boczny rozstrzygający poddasze i aktualną postać lokalu.
+Przy lewej krawędzi napis 52 i przeszklone drzwi z nadświetlem. Dalej cztery prostokątne osiowe okna, rozstawione parami. Mała wnęka z figurką nad przerwą pomiędzy parami. Proste obramienia, ciągły pas parapetowy, wysoki rdzawobrązowy cokół, jasna elewacja. Z prawej pionowy zielony szyld i rynna, za nimi otwarty dojazd do podwórza. Przed budynkiem znak P oraz skrzynka techniczna. [Kadr od Pułaskiego](https://d-pa.ppstatic.pl/frames/pa-def/30/14/2608141032_973836939_original.jpg) pokazuje wejście do Mat-Dent pod tym samym numerem przy zachodnim podjeździe. Patrz DEC3. Nie przypisywać szyldu głównemu frontowi E01C bez widoku od północy. Potrzebny kadr boczny rozstrzygający poddasze i aktualną postać lokalu.
 
 ## DF0D · Mościckiego 55
 
@@ -67,3 +67,15 @@ W centrum ciemne drzwi i nad nimi mały balkon z jaskrawozieloną metalową balu
 ## DF37 · Mościckiego 19 · ściana od Krasińskiego
 
 [Lewa część kadru NID 513846](https://zabytek.pl/pl/obiekty/dom-%28kamienica%29-911104/dokumenty/PL.1.9.ZIPOZ.NID_N_12_EN.513846/1). Średnia pewność przypisania przez bezpośredni styk z DF38. Od Krasińskiego prosta jasna ściana wzdłuż odcinka obrysu ok. 16,2 m. Cztery poziomy. Nad parterem widać trzy rzędy okien w czterech osiach, dwie osie od prawej mają szersze okna. Wąski pas ciemniejszego cokołu, wejście od Krasińskiego pod długim płaskim daszkiem sięgającym prawego narożnika, płytki gzyms, małe poziome otwory pod okapem. Nad stykiem z nr 16 wystaje wysoki ślepy szczyt. Nie widać elewacji od Mościckiego, jej otwory, wystrój, lokale i kolor wymagają osobnego zdjęcia.
+
+## DC79 · Pułaskiego 27 · szczyt od strony Mościckiego
+
+[Obrys w OSM](https://www.openstreetmap.org/way/229322864). [Zdjęcie 112Tarnów](https://d-pa.ppstatic.pl/frames/pa-def/30/14/2608141032_973836939_original.jpg) w [Gazecie Krakowskiej](https://gazetakrakowska.pl/wypadek-w-centrum-tarnowa-na-skrzyzowaniu-ulic-pulaskiego-i-moscickiego-zderzyly-sie-samochody-sluzby-ratownicze-w-akcji/gh/c1p2-29265897) pokazuje skrzyżowanie z północy w kierunku południowym. Położenie potwierdzają szyld Mat-Dent po lewej i tabliczka z nazwą Mościckiego. Na końcu otwarcia w przerwie między budynkami szary tynk na ślepym szczycie szerokości 11,08 m. Duże jaśniejsze pionowe prostokątne pole. Pionowa rura i płytkie okapy z prawej. Na kalenicy ciemny komin i antena, na zachodniej połaci co najmniej dwa występy. Po zachodniej stronie widać metalową balustradę przy wystającej płycie. Przed budynkiem słup z przewodami i łukowata oprawa lampy.
+
+Dwie kondygnacje w BDOT, otwory od Pułaskiego nieczytelne. Duża pewność ślepego szczytu, ograniczona parteru. Uwaga na różnicę z LoD2 z 2017 r. Okap w nim był na wysokości ok. 8,3 m, kalenica 12 m od poziomu podstawy. [NMPT z 2025 r.](egib.md) w przekroju na Z 125,35 m wskazuje przy zachodnim brzegu dachu ok. 210,9 m i na kalenicy 213,0 m przy terenie ok. 201,2 m. Połać ma spadek ok. 0,4 m na metr, zbliżony do widocznego na zdjęciu. Sprawdzić przebudowę i aktualną liczbę poziomów przed wykonaniem bocznej elewacji.
+
+## DEC3 · Mościckiego 52 · część tylna przy Pułaskiego
+
+[Obrys w OSM](https://www.openstreetmap.org/way/229322722). [Kontakt gabinetu Mat-Dent](https://mat-dent.com.pl/kontakt-dentysta-tarnow) potwierdza adres. Na [lewym skraju kadru 112Tarnów](https://d-pa.ppstatic.pl/frames/pa-def/30/14/2608141032_973836939_original.jpg) widać gładką jasnoszarą ścianę na dwie kondygnacje, wysunięte prostokątne pole z poziomym białym szyldem gabinetu i ciemnymi literami. Na piętrze co najmniej dwa prostokątne okna, przy dalszym niżej kaseta klimatyzacji. Od strony parkingu płytkie uskoki fasady. Po przeciwnej stronie podjazdu ślepy szczyt DC79.
+
+Pewność wysoka dla adresu nr 52, średnia dla umiejscowienia szyldu na DEC3. Szerokość podjazdu jest widoczna w [rzucie](ulica.md). W [siatce wysokości z 2025 r.](egib.md) przy wysuniętym fragmencie zachodniej elewacji w X ok. −799,2 i Z 109–113 m widać wąski poziom 204,8–205,3 m przy nawierzchni na ok. 201,3 m. Kształt może odpowiadać daszkowi lub pasowi szyldu, jego funkcja wymaga potwierdzenia. Ujęcie nie pozwala liczyć wszystkich osi, drzwi ani odczytać podziałów szyb.

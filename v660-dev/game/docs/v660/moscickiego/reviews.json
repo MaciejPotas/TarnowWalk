@@ -267,9 +267,9 @@
   ],
   "N9249063048": [
     "LOCAL_ACCEPTED",
-    "b0e94dd",
-    "Zielone auto na linii. Braki znaków i słupów.",
-    "Cofnąć punkt zatrzymania i sprawdzić w obie strony.",
+    "MOS-015",
+    "Wschodnia linia przesunięta o 4,5 m, zachodnia bez potwierdzenia. Brak wysięgnika.",
+    "Poprawić oznakowanie. Zmierzyć położenie zderzaków i sprawdzić kolejkę.",
     [
       [
         "mos-cross1",
@@ -280,6 +280,11 @@
         "mos-cross2",
         82,
         "20/18/14/14/16. Odtworzono trzy pasy, pieszy przechodzi i auta ustępują."
+      ],
+      [
+        "mos-cross3",
+        84,
+        "20/18/14/13/19. Oba kierunki pieszego, po dwa hamowania i wznowienia, bez przedwczesnego ruszania. Również mos-back1."
       ]
     ]
   ],

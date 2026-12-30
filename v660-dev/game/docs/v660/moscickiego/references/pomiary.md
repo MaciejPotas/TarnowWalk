@@ -122,8 +122,8 @@ Karty pomiarowe z 30 grudnia 2026 r. Łączyć po ID z [inwentaryzacją i obrysa
 | [E01C](https://www.openstreetmap.org/way/229322681) | Mościckiego 52 | 50.011095, 20.973928 | 171 | 8.9 | 13.3 / 1 | 3 / 5.7–8.2 | 2 G | DEC3 / 0.0 | [elewacja](nid.md) |
 | [osm-229322893](https://www.openstreetmap.org/way/229322893) | — | 50.010905, 20.973910 | 25 | 36.0 | 12.5 / 1 | — | — | DC7C / 0.0 | — |
 | [DF42](https://www.openstreetmap.org/way/229322677) | Mościckiego 35 | 50.011390, 20.973923 | 140 | 10.6 | 11.3 / 180 | 2 / 6.7–8.8 | 1 G | DE7A / 0.0 | — |
-| [DEC3](https://www.openstreetmap.org/way/229322722) | Mościckiego 52 | 50.010983, 20.973898 | 181 | 19.1 | 8.9 / 0 | 8 / 6.3–8.1 | 2 G | DF76 / 0.0 | — |
-| [DC79](https://www.openstreetmap.org/way/229322864) | Kazimierza Pułaskiego 27 | 50.010846, 20.973712 | 184 | 36.0 | 11.1 / 1 | 2 / 8.3–12.0 | 2 G | DEC3 / 1.8 | — |
+| [DEC3](https://www.openstreetmap.org/way/229322722) | Mościckiego 52 | 50.010983, 20.973898 | 181 | 19.1 | 8.9 / 0 | 8 / 6.3–8.1 | 2 G | DF76 / 0.0 | [elewacja](nid.md) |
+| [DC79](https://www.openstreetmap.org/way/229322864) | Kazimierza Pułaskiego 27 | 50.010846, 20.973712 | 184 | 36.0 | 11.1 / 1 | 2 / 8.3–12.0 | 2 G | DEC3 / 1.8 | [elewacja](nid.md) |
 | [DE7A](https://www.openstreetmap.org/way/229322700) | Kazimierza Pułaskiego 31 | 50.011430, 20.973729 | 283 | 10.2 | 11.7 / 179 | 2 / 13.5–14.9 | 3 G | DF42 / 0.0 | — |
 | [DD24](https://www.openstreetmap.org/way/229322685) | Kazimierza Pułaskiego 33 | 50.011676, 20.973713 | 91 | 41.2 | 7.7 / 176 | 3 / 1.9–5.9 | 1 G | DE7A / 8.8 | — |
 
@@ -224,15 +224,15 @@ Karty pomiarowe z 30 grudnia 2026 r. Łączyć po ID z [inwentaryzacją i obrysa
 | [DFC1](https://www.openstreetmap.org/way/229322896) | — | 50.013360, 20.964119 | 58 | 13.4 | 7.9 / 205 | 2 / 8.6–9.9 | 2 G | E13D / 0.0 | — |
 | [DF5F](https://www.openstreetmap.org/way/229326996) | Mościckiego 106 | 50.013111, 20.963815 | 100 | 13.0 | 10.9 / 27 | 5 / 5.8–9.0 | 1 G | E0C5 / 6.5 | — |
 | [E0C2](https://www.openstreetmap.org/way/229327290) | — | 50.012974, 20.963316 | 408 | 32.6 | 15.6 / 355 | 2 / 4.5–8.5 | 1 G | E0C3 / 0.0 | — |
-| [osm-833077269](https://www.openstreetmap.org/way/833077269) | — | 50.013552, 20.963789 | 94 | 18.2 | 7.2 / 207 | — | — | osm-1157729925 / 0.0 | — |
-| [osm-1157729925](https://www.openstreetmap.org/way/1157729925) | — | 50.013630, 20.963798 | 19 | 28.4 | 3.3 / 207 | — | — | osm-229322884 / 0.0 | — |
+| [osm-833077269](https://www.openstreetmap.org/way/833077269) | — | 50.013552, 20.963789 | 94 | 18.2 | 7.2 / 207 | — | — | osm-1157729925 / 0.0 | [elewacja](valdi.md) |
+| [osm-1157729925](https://www.openstreetmap.org/way/1157729925) | — | 50.013630, 20.963798 | 19 | 28.4 | 3.3 / 207 | — | — | osm-229322884 / 0.0 | [elewacja](valdi.md) |
 | [E0C3](https://www.openstreetmap.org/way/229327514) | — | 50.012909, 20.963166 | 289 | 40.7 | 26.1 / 85 | 1 / 4.2–6.1 | 1 G | E0C2 / 0.0 | — |
-| [osm-229322884](https://www.openstreetmap.org/way/229322884) | Mościckiego 91 | 50.013709, 20.963820 | 154 | 32.6 | 5.6 / 176 | — | 1 M | osm-1157729925 / 0.0 | — |
+| [osm-229322884](https://www.openstreetmap.org/way/229322884) | Mościckiego 91 | 50.013709, 20.963820 | 154 | 32.6 | 5.6 / 176 | — | 1 M | osm-1157729925 / 0.0 | [elewacja](valdi.md) |
 | [E00D](https://www.openstreetmap.org/way/229327624) | Mościckiego 108 | 50.013229, 20.963277 | 133 | 17.2 | 5.1 / 355 | 6 / 4.0–8.6 | 2 G | E00E / 0.0 | — |
-| [osm-833077268](https://www.openstreetmap.org/way/833077268) | — | 50.013702, 20.963671 | 82 | 28.4 | 6.5 / 177 | — | — | osm-229322884 / 1.5 | — |
+| [osm-833077268](https://www.openstreetmap.org/way/833077268) | — | 50.013702, 20.963671 | 82 | 28.4 | 6.5 / 177 | — | — | osm-229322884 / 1.5 | [elewacja](valdi.md) |
 | [E00E](https://www.openstreetmap.org/way/229326722) | Mościckiego 108a | 50.013279, 20.963109 | 175 | 16.5 | 5.1 / 355 | 9 / 0.2–6.0 | 1 G | E00D / 0.0 | — |
 | [E00B](https://www.openstreetmap.org/way/229327585) | Mościckiego 114 | 50.013077, 20.962475 | 127 | 58.5 | 8.5 / 346 | 7 / 5.0–8.6 | 1 G | E00C / 8.2 | — |
-| [E082](https://www.openstreetmap.org/way/229322709) | Józefa Szujskiego 66 | 50.014082, 20.963295 | 737 | 35.4 | 11.7 / 175 | 6 / 5.1–21.0 | 5 G | osm-833077268 / 27.8 | — |
+| [E082](https://www.openstreetmap.org/way/229322709) | Józefa Szujskiego 66 | 50.014082, 20.963295 | 737 | 35.4 | 11.7 / 175 | 6 / 5.1–21.0 | 5 G | osm-833077268 / 27.8 | [elewacja](valdi.md) |
 | [E00C](https://www.openstreetmap.org/way/229326639) | Mościckiego 114a | 50.013279, 20.962336 | 197 | 41.5 | 8.9 / 346 | 11 / 5.6–9.6 | 2 G | E00B / 8.2 | — |
 | [E0DC](https://www.openstreetmap.org/way/229327327) | Chyszowska 32 | 50.013474, 20.961878 | 132 | 39.4 | 9.0 / 348 | 7 / 3.8–8.3 | 2 G | E18E / 5.6 | — |
 | [E18E](https://www.openstreetmap.org/way/229326786) | — | 50.013613, 20.961718 | 60 | 33.8 | 6.0 / 354 | 1 / 2.6–3.8 | 1 G | osm-229326944 / 2.5 | — |

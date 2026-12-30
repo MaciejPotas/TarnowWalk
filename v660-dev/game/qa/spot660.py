@@ -48,7 +48,7 @@ def check_log(log,area,preview):
         raise ValueError('engine error or full game launched')
     if area.startswith('mos'):
         samples=[row for row in log.splitlines() if row.startswith('TW_MOS physical')]
-        expected={'moswest':71,'mosjoin':17,'moslife':17,'mos03':2,'moscross':4,'mosrail':3,'mosblock':5,'mos7':4,'mos9':4,'mos10':3,'mos12':5,'mosgroup':4}
+        expected={'moswest':71,'mosjoin':17,'moslife':17,'mos03':2,'moscross':4,'mosreverse':4,'mosrail':3,'mosblock':5,'mos7':4,'mos9':4,'mos10':3,'mos12':5,'mosgroup':4}
         if samples!=['TW_MOS physical '+str(expected[area])]:
             raise ValueError('incomplete street samples')
         if area=='moswest' and re.findall(r'^TW_MOS footways (.*)$',log,re.M)!=['270']:
@@ -61,11 +61,11 @@ def check_log(log,area,preview):
                 raise ValueError('incomplete rear approach')
         if area=='mosrail' and re.findall(r'^TW_MOS hut_clearance (.*)$',log,re.M)!=['28']:
             raise ValueError('incomplete hut clearance')
-        if area=='moscross':
+        if area in ('moscross','mosreverse'):
             yields=re.findall(r'^TW_MOS yielding (.*)$',log,re.M)
             count='0' if preview else '2'
             hit=re.fullmatch(r'2 2 '+count+r' ([0-9.]+)',yields[0]) if len(yields)==1 else None
-            if not hit or float(hit[1])<.18:
+            if not hit or float(hit[1])<1.50:
                 raise ValueError('missing lane evidence')
             lines=re.findall(r'^TW_MOS crossing (\d+) (\d+) (\d+) ([0-9.]+) (true|false) (true|false)$',log,re.M)
             if len(lines)!=1:

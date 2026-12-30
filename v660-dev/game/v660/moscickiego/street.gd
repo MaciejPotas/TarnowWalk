@@ -42,7 +42,7 @@ static func furniture(d,scope=""):
   m.box(p+Vector3.UP*1.52,Vector3(.095,.58,.35),ENAMEL,1,0.,rot)
   for j in 12:
    m.box(p+Vector3.UP*(1.305+j*.041),Vector3(.1,.011,.26),BLACK,1,0.,rot)
-  d.barrier(p+Vector3.UP*1.35,Vector3(.16,2.7,.18))
+  d.barrier(p+Vector3.UP*1.35,Vector3(.16,2.7,.18)).name="StopPost_"+row[0]
  if scope in ["","mos12","mosgroup"]:
   var p=ground(d,-299.535,26.341)
   m.group="KANA_Drive"
