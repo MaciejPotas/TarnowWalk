@@ -48,9 +48,11 @@ def check_log(log,area,preview):
         raise ValueError('engine error or full game launched')
     if area.startswith('mos'):
         samples=[row for row in log.splitlines() if row.startswith('TW_MOS physical')]
-        expected={'moswest':71,'mosjoin':17,'moslife':17,'mos03':2,'moscross':4,'mosreverse':4,'mosrail':3,'mosblock':5,'mos7':4,'mos9':4,'mos10':3,'mos12':5,'mos15':1,'mosrow':1,'mosbend':5,'mos13':5,'mos14':6,'mos112':4,'mosgroup':4}
+        expected={'mosfork':120,'moswest':71,'mosjoin':17,'moslife':17,'mos03':2,'moscross':4,'mosreverse':4,'mosrail':3,'mosblock':5,'mos7':4,'mos9':4,'mos10':3,'mos12':5,'mos15':1,'mosrow':1,'mosbend':5,'mos13':5,'mos14':6,'mos112':4,'mosgroup':4}
         if samples!=['TW_MOS physical '+str(expected[area])]:
             raise ValueError('incomplete street samples')
+        if area=='mosfork' and re.findall(r'^TW_MOS refuge (.*)$',log,re.M)!=['384 200']:
+            raise ValueError('incomplete island or turn clearance')
         if area=='moswest' and re.findall(r'^TW_MOS footways (.*)$',log,re.M)!=['270']:
             raise ValueError('incomplete crossing clearance')
         if area in ('mos12','mosgroup','mos112') and re.findall(r'^TW_MOS kana (.*)$',log,re.M)!=['7 80 true']:

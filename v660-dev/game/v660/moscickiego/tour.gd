@@ -37,17 +37,93 @@ func ollie():
 func flat(p):
  return Vector3(p.x,0.,p.z)
 
-func path_for(mode,side,direction):
+var stops=[]
+var settled=0
+var waits=[]
+
+func at(x,z):
+ return Vector3(x,0.,z)
+
+func add_turn(path,via,end):
+ var start=path.get_point_position(path.point_count-1)
+ for k in range(1,21):
+  var t=k/20.
+  path.add_point(start.lerp(via,t).lerp(via.lerp(end,t),t))
+
+func link(path,begin,end,dir):
+ var a=life.at_node(begin)
+ var b=life.at_node(end)
+ var n=ceili(absf(a-b)/.74)
+ for k in n+1:
+  var s=lerpf(a,b,k/float(n))
+  var p=life.station.sample_baked(s)
+  var offset=lerpf(1.46,1.66,smoothstep(607.,617.,-p.x))+1.41*life.third_lane(p.x)
+  # Use the middle of the one-way approach from Nowy Świat.
+  if dir>0:offset*=smoothstep(22.,38.,s)
+  path.add_point(flat(p+life.normal(s)*dir*offset))
+
+func drive_route(direction):
  var path=Curve3D.new()
- var lane=life.lanes[0 if direction>0 else 1].path
- var source=lane if mode==1 else life.station
+ var bars=[]
+ if direction==1:
+  link(path,0,73,1.)
+  bars.append(at(-351.6,25.24))
+  bars.append(at(-438.45,54.85))
+  # The 80–82 arm is inbound only. Follow the short link along
+  # Szujskiego around this block, then return to the railway crossing.
+  path.add_point(at(-1598.1,-166.5))
+  add_turn(path,at(-1601.9,-169.1),at(-1602.5,-179.8))
+  for p in [[-1604.7,-198.8],[-1607.6,-222.],[-1609.8,-239.],[-1610.7,-248.1]]:
+   path.add_point(at(p[0],p[1]))
+  bars.append(at(-1610.7,-248.1))
+  add_turn(path,at(-1612.4,-259.1),at(-1620.2,-258.4))
+  for p in [[-1629.2,-257.2],[-1636.8,-256.2],[-1648.,-254.6],[-1659.3,-252.5],[-1671.6,-250.6],
+    [-1693.9,-247.8],[-1715.9,-245.8],[-1738.5,-243.8],[-1751.3,-242.8],[-1763.1,-242.7],
+    [-1772.1,-243.4],[-1782.4,-244.3],[-1790.8,-245.7],[-1796.7,-247.3],[-1804.2,-247.9],
+    [-1815.6,-251.1],[-1830.9,-255.],[-1842.5,-257.6],[-1859.1,-261.5],[-1863.,-262.4]]:
+   path.add_point(at(p[0],p[1]))
+ else:
+  # Merge south of the painted gore, using the single inbound lane.
+  for p in [[-1863.,-256.2],[-1848.8,-252.8],[-1831.7,-248.7],[-1819.1,-245.7],[-1807.,-243.2],
+    [-1797.5,-241.3],[-1786.9,-238.1],[-1778.,-235.9],[-1771.8,-234.2],[-1763.5,-231.5],[-1751.,-228.6]]:
+   path.add_point(at(p[0],p[1]))
+  link(path,79,7,-1.)
+  bars.append(at(-445.05,62.05))
+  bars.append(at(-356.13,33.02))
+  # The first block to Nowy Świat is one-way. Exit onto Sowińskiego.
+  path.add_point(at(-212.13,49.85))
+  add_turn(path,at(-203.19,53.79),at(-203.93,44.75))
+  path.add_point(at(-204.27,39.37))
+ stops=[]
+ waits=[]
+ settled=0
+ for bar in bars:stops.append(path.get_closest_offset(bar))
+ return path
+
+func approach(s,wanted):
+ if stops.is_empty():return wanted
+ var remain=stops[0]-s-MODELS.dimensions(ride.car_model).z*.5
+ if remain<.95:
+  keys("jump",1.)
+  if absf(ride.speed)<.025:settled+=1
+  else:settled=0
+  if settled>=60:
+   waits.append([stops.pop_front(),remain,settled,ride.speed,ride.body.global_position.x,ride.body.global_position.z])
+   keys("jump",0.)
+   settled=0
+  return 0.
+ return minf(wanted,sqrt(maxf(0.,3.9*(remain-.83))))
+
+func path_for(mode,side,direction):
+ if mode==1:return drive_route(direction)
+ var path=Curve3D.new()
+ var source=life.station
  var length0=source.get_baked_length()
  var n=ceili(length0/.75)
  for k in n+1:
-  var s=length0*(float(n-k if direction<0 and mode!=1 else k)/n)
+  var s=length0*(float(n-k if direction<0 else k)/n)
   var p=flat(source.sample_baked(s))
-  if mode!=1:p=life.footway(p,life.normal(s),side)
-  path.add_point(p)
+  path.add_point(life.footway(p,life.normal(s),side))
  return path
 
 func yaw(delta):
@@ -59,6 +135,8 @@ func keys(action,strength):
 
 func control(mode,p,curve,s):
  var reach=[.9,5.4,2.4][mode]
+ var bend=mode==1 and ((p.x< -1581. and p.x> -1630.) or p.x> -225.)
+ if bend:reach=3.61
  var target=curve.sample_baked(minf(curve.get_baked_length(),s+reach))
  var vec=target-p
  if not mode:
@@ -73,6 +151,7 @@ func control(mode,p,curve,s):
  keys("left",steer)
  keys("right",-steer)
  var wanted=5.8 if mode==1 else 4.2
+ if mode==1:wanted=approach(s,3.04 if bend else wanted)
  if mode==2:
   if p.x> -208.:wanted=2.1
   ollie()
@@ -149,6 +228,9 @@ func travel(mode,side,direction):
  var row={"mode":mode,"side":side,"direction":direction,"reason":reason,"max_gap":high,
   "jumps":jumps.size(),"ticks":ticks,"distance":s,"length":length0,"hits":hits,"contacts":ride.collisions-contacts,
   "recoveries":ride.recoveries-recoveries,"end":ride.telemetry()}
+ if mode==1:
+  row.stops=waits
+  qa.verify(stops.is_empty() and waits.all(func(stop):return stop[1]>.05 and stop[1]<1.05),"car stop "+str(direction))
  print("TW_MOS tour ",JSON.stringify(row))
  qa.verify(reason=="end" and row.recoveries==0 and row.contacts==0,"tour %d %d %d"%[mode,side,direction])
  row.samples=samples
@@ -174,10 +256,12 @@ func run(report):
  await qa.hub.launch()
  await qa.wait_physics(48)
  var board_only="--mos-board" in OS.get_cmdline_user_args()
- for mode in ([2] if board_only else [2,0,1]):
+ var cars_only="--mos-cars" in OS.get_cmdline_user_args()
+ for mode in ([2] if board_only else ([1] if cars_only else [1,2,0])):
   for direction in [1,-1]:
    for side in ([-1,1] if mode==0 else [direction if mode==2 else 0]):
     await travel(mode,side,direction)
+  if mode==1 and not qa.bad.is_empty():break
  settings.people=old[0]
  settings.traffic=old[1]
  print("TW_MOS tours ",records.size()," failures ",qa.bad)

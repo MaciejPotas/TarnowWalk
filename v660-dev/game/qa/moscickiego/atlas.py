@@ -33,6 +33,7 @@ def sources():
 def street_entries():
     roads=json.loads((DATA/'roads.json').read_bytes())
     for key,label,sector in [('SCREEN112','Ogrodzenie przy Mościckiego 12',1),('JOIN','Styk terenu przy Dembowskiego',4),
+            ('FORK','Łącznik przy Szujskiego · węzły 74–82',6),
             ('HOD','Hodowlana · jezdnie i wyspa',7),('ZEBRA','Hodowlana · przejście piesze',7),
             ('DECK','Płyty przejazdu kolejowego',7),('GATES','Urządzenia przejazdu kolejowego',7),
             ('BIKE','Hodowlana · przejazd rowerowy',7),('PKP','Przejazd kolejowy · linia 115',7)]:
@@ -122,6 +123,11 @@ def entries():
             for trial in ['mos-rail2','mos-west8']:
                 if trial not in r['renders']:r['renders']+=' '+trial
         if key in ('HOD','BIKE','ZEBRA'):r['renders']+=' mos-west8'
+        if key=='FORK':
+            r.update(reference='jezdnie.md',commit='MOS-024',renders='mos-fork1 mos-fork2 mos-fork3 mos-fork4 mos-fork5')
+        if key in ('HOD','BIKE','ZEBRA','PKP','GATES','DECK','osm-906074649'):
+            r['renders']+=' mos-west9'
+            if key in ('PKP','GATES','DECK','osm-906074649'):r['renders']+=' mos-rail3'
         if key=='T44':r['confidence']='ortofoto / IKC / wykaz miejski'
         if key in ('E0CF','D7D7','D6AD','E0D3'):
             r['renders']+=' mos-group2 mos-group4 mos-group5'

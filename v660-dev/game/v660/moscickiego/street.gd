@@ -61,6 +61,7 @@ static func furniture(d,scope=""):
    var a=p+Vector3.UP*1.95+axis*.125+rot.x*.135*s
    m.tube(a,a+axis*.022,.041,BLACK,1,12)
   d.barrier(p+Vector3.UP*1.36,Vector3(.111,2.78,.111))
+ if scope in ["","mosfork"]:fork(d,m)
  if scope in ["","moswest","mosrail"]:
   var rail=preload("res://v660/moscickiego/rail.gd")
   rail.gates(d,m)
@@ -69,3 +70,62 @@ static func furniture(d,scope=""):
  for group in meshes:
   var node=GEO._add(d,group,meshes[group],155.)
   node.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+
+# Octagonal B-20 at the northbound stop. Metal and lettering share a
+# single orientation. Each ring has a separate depth to avoid shimmer.
+static func stop_sign(d,m,p,n):
+ var u=Vector3(n.z,0.,-n.x)
+ var center=p+Vector3.UP*2.52
+ m.tube(p-Vector3.UP*.13,center+.14*Vector3.UP,.041,INOX,2,12)
+ d.barrier(p+Vector3.UP*1.371,Vector3(.13,2.77,.13)).name="Fork_STOP"
+ for ring in [[.443,.054,INOX],[.429,.073,ENAMEL],[.391,.087,RED]]:
+  var c=center+n*ring[1]
+  var vertices=[]
+  for i in 8:
+   var a=(i+.5)*PI*.25
+   vertices.append(c+ring[0]*(cos(a)*u+sin(a)*Vector3.UP))
+  for i in 8:
+   m.layer(1).quad(c,vertices[i-1],vertices[i],c,n,ring[2])
+   if ring[2]==INOX:m.layer(1).quad(c,vertices[i],vertices[i-1],c,-n,INOX)
+ var text=Label3D.new()
+ text.text="STOP"
+ text.font_size=92
+ text.pixel_size=.00254
+ text.outline_size=0
+ text.visibility_range_end=56.
+ text.position=center+n*.101
+ text.rotation.y=atan2(n.x,n.z)
+ d.add_child(text)
+static func fork(d,m):
+ m.group="Szujskiego"
+ stop_sign(d,m,ground(d,-1604.52,-243.66),Vector3(.095,0.,.995).normalized())
+ stop_sign(d,m,ground(d,-1612.5,-180.46),Vector3(-.052,0.,-.998).normalized())
+ # B-2 on the north verge of the short eastbound connection.
+ var foot=ground(d,-1766.95,-236.98)
+ var head=foot+Vector3.UP*2.445
+ var axis=Vector3(.956,0.,.293).normalized()
+ m.tube(foot-Vector3.UP*.11,head,.039,INOX,2,12)
+ m.tube(head,head+axis*.084,.328,INOX,2,32)
+ m.tube(head+axis*.086,head+axis*.127,.314,RED,1,32)
+ m.box(head+axis*.142,Vector3(.511,.131,.026),ENAMEL,1,.005,Basis(Vector3.UP,1.273))
+ d.barrier(foot+Vector3.UP*1.25,Vector3(.13,2.52,.13)).name="Fork_B2"
+ # Paired raised refuge ends leave the full zebra open in the middle.
+ var rot=Basis(Vector3.UP,.109)
+ for side in [-1.,1.]:
+  var x=-1601.14+side*2.72
+  var base=ground(d,x,-254.74-side*.298)
+  m.box(base+Vector3.UP*.061,Vector3(1.02,.224,2.36),Color("bcaa90"),1,.093,rot)
+  m.box(base+Vector3.UP*.17,Vector3(.73,.045,2.04),Color("8b5851"),1,.02,rot)
+  var pole=base-rot.z*side*.62
+  m.tube(pole,pole+Vector3.UP*2.36,.043,INOX,2,12)
+  var sign=pole+Vector3.UP*2.18
+  var front=rot.x*side
+  m.tube(sign,sign+front*.122,.318,INOX,2,24)
+  m.tube(sign+front*.125,sign+front*.161,.298,Color("144989"),1,24)
+  var mid=sign+front*.166
+  var diag=(rot.z*side+Vector3.UP).normalized()
+  m.tube(mid+diag*.19,mid-diag*.17,.031,ENAMEL,1,8)
+  for off in [rot.z*side,Vector3.UP]:m.tube(mid-diag*.17,mid-diag*.17+off*.15,.028,ENAMEL,1,8)
+  var lip=d.barrier(base+Vector3.UP*.074,Vector3(.99,.181,2.34))
+  lip.basis=rot
+  d.barrier(pole+Vector3.UP*1.18,Vector3(.14,2.36,.14))

@@ -68,6 +68,34 @@ def build(tiff):
             width=4.65 if line[-1][0]>-1890 else 3.32
         for u,v in zip(line,line[1:]):
             segment(margin,u,v,width)
+    # The westbound approach diverts around the one-way fork. The
+    # junction flares into a left and a right turn near the stop bar.
+    segment(margin,(-1605.7,-178.4),(-1614.84,-250.3),3.7)
+    segment(margin,(-1608.9,-213.2),(-1610.2,-249.4),2.88)
+    segment(margin,(-1610.4,-249.4),(-1616.0,-254.7),5.41)
+    segment(margin,(-1609.0,-255.6),(-1674.7,-248.76),5.95)
+    segment(margin,(-1607.06,-172.2),(-1604.3,-169.4),4.6)
+    segment(margin,(-1615.83,-254.42),(-1601.13,-255.14),5.72)
+    segment(margin,(-1601.13,-255.14),(-1589.21,-256.45),4.09)
+    segment(margin,(-1619.6,-258.5),(-1592.6,-261.6),2.71)
+    segment(margin,(-1605.7,-250.17),(-1591.8,-251.86),2.14)
+    segment(margin,(-1610.2,-246.2),(-1604.6,-254.5),4.77)
+    # Swept turn south of the exclusion triangle. Do not pave the tree bed.
+    for a,b,w in [((-1608.2,-183.3),(-1611.2,-177.4),3.29),
+                  ((-1611.2,-177.4),(-1619.6,-177.6),3.36),
+                  ((-1611.2,-177.4),(-1606.9,-171.3),4.09),
+                  ((-1607.6,-172.6),(-1602.7,-174.4),4.92)]:
+        segment(margin,a,b,w)
+    # Exit and receiving lanes from the aerial survey. The swept area
+    # changes sides relative to the OSM centreline near the railway.
+    for lane in [
+            [(-1597.9,-166.3),(-1602.5,-175.),(-1604.7,-198.8),(-1610.7,-248.1)],
+            [(-1671.6,-250.6),(-1715.9,-245.8),(-1763.1,-242.7),(-1796.7,-247.3),(-1830.9,-255.)],
+            [(-1863.,-256.2),(-1819.1,-245.7),(-1797.5,-241.3),(-1751.,-228.6)]]:
+        for u,v in zip(lane,lane[1:]):
+            segment(margin,u,v,2.1)
+    # Access to the apron on the south side, beyond the fork.
+    segment(margin,(-1892.1,-251.4),(-1889.4,-266.3),2.02)
     # Fade into the non-playable continuation near the outer boundary.
     segment(margin,[-1915.812,-272.921],[-1936,-278.65],3.32)
     segment(margin,[-1856.222,-322.104],[-1857.2,-349.6],3.12)
@@ -102,6 +130,8 @@ def build(tiff):
     path = ((x < -880) | ((x< -770)&(z>64)&(z<101))) & (foot>-1) & (road<-.55) & (data[:,:,2]>=0)
     data[:,:,2][path] = .6-.4*np.clip(foot[path],-1,1)
     blend = np.clip((main+9)/7,0,1)*np.clip((-x-256),0,1)
+    west_zone=(x<-1586)&(z<-151)
+    blend[west_zone]=np.clip((road[west_zone]+7)/6,0,1)
     blend *= blend*(3-2*blend)
     # Preserve the reviewed eastern thresholds and tie into the measured
     # surface between Starowolskiego and Krasinskiego. West of the seam

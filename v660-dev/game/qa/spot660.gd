@@ -7,6 +7,19 @@ const SHOP47=[["E093-front", 416.326995849609, 4.05619192123413, -160.4400024414
 const RYBNA29=[["DBAB-sign",275.76,6.434,-237.79,270.32,7.36,-233.86,56],["DBAB-cassette",265.94,6.81,-237.453,270.27,7.68,-233.803,39],["DBAB-front", 282.265014648438, 5.96554517745972, -246.309005737305, 273.86762864981296, 9.910366743229865, -237.7367301706835, 59.0], ["DBAB-left", 275.5, 6.17000007629395, -243.600006103516, 268.52514928068814, 11.153848815454662, -233.83519901667017, 78.0], ["DBAB-walowa", 270.100006103516, 6.80000019073486, -244.699996948242, 267.18956848142665, 8.670989629468426, -233.05828947691603, 67.0], ["DBAB-return", 284.21, 6.63, -222.72, 273.48, 11.0, -224.05, 68.0], ["DBAB-oriel", 276.35, 12.88, -240.73, 268.54, 13.4, -233.79, 66.0]]
 const GOLD=[["DAC2-walowa",298.6,6.1,-230.73,300.6,11.46,-244.4,71],["DAC2-gate",297.24,5.92,-235.35,299.98,6.06,-244.48,46],["DAC2-corner",277.18,5.68,-233.9,291.5,11.67,-246.2,58],["DAC2-rail",281.87,5.85,-250.54,291.16,8.24,-250.01,56],["DAC2-dormer",296.91,17.23,-234.67,295.8,19.65,-245.49,48]]
 const MOS_VIEWS=[
+ ["fork-south",-1585.5,-14.5,-159.9,-1604.1,-15.86,-171.3,55],
+ ["fork-drive",-1603.2,-14.8,-187.8,-1608.2,-16.3,-230.,50],
+ ["fork-stop",-1609.48,-14.94,-237.66,-1611.,-16.5,-251.,55],
+ ["fork-turn",-1609.74,-14.95,-246.,-1620.6,-16.3,-257.,57],
+ ["fork-plan",-1622.,51.,-206.,-1622.,-16.,-210.,79],
+ ["fork-north",-1623.,13.,-253.,-1623.,-16.,-254.,65],
+ ["fork-merge",-1660.,-14.54,-252.45,-1728.,-15.73,-244.,57],
+ ["fork-island",-1610.,10.,-178.,-1610.,-16.,-179.,54],
+ ["fork-noentry",-1755.51,-14.53,-231.14,-1766.95,-13.7,-236.43,35],
+ ["fork-sign",-1606.5,-14.5,-238.8,-1604.52,-13.94,-243.66,35],
+ ["fork-refuge",-1600.4,-14.61,-242.3,-1601.12,-15.71,-256.,52],
+ ["fork-gore",-1773.,31.,-236.,-1773.,-16.,-239.,61],
+ ["fork-return",-1797.,-14.2,-241.3,-1757.,-16.,-230.,51],
  ["15-front",-383.41,-9.41,49.94,-389.36,-8.25,33.66,47],
  ["15-left",-402.38,-10.97,49.11,-391.66,-9.19,34.4,48],
  ["15-right",-371.9,-9.66,40.18,-388.16,-8.54,33.2,51],
@@ -148,6 +161,7 @@ const SCOPES={
  "mos12":[["E0CF"], [-314, 24], ["E0CF-front", "E0CF-left", "E0CF-right", "E0CF-walk", "E0CF-detail", "E0CF-street", "E0CF-roof", "E0CF-side"]],
  "mos10":[["E0D3"], [-282, 44], ["E0D3-front", "E0D3-left", "E0D3-right", "E0D3-walk", "E0D3-detail", "E0D3-street", "E0D3-roof","E0D3-sign","E0D3-canopy"]],
  "mosrail":[["osm-906074649"],[-1829,-240],["hut-front","hut-left","hut-right","hut-detail","hut-walk","hut-roof","hut-track","hut-street"]],
+ "mosfork":[["E082","E18D","E18B","E189"],[-1690,-215],["fork-south","fork-drive","fork-stop","fork-turn","fork-plan","fork-north","fork-merge","fork-gore","fork-return","fork-sign","fork-refuge","fork-island","fork-noentry"]],
  "moswest":[["osm-906074649","0EE4", "0EE5", "D4CC", "0469", "E846"], [-1858, -260], ["0EE4-east", "0EE4-north", "0EE4-west", "0EE4-plan","0EE4-cycle"]],
  "moscross":[["E01C","DF42","DE7A"],[-803,83],["E01C-cross","E01C-cars","E01C-plan"]],
  "mosreverse":[["E01C","DF42","DE7A"],[-803,83],["E01C-cross","E01C-cars","E01C-plan"]],
@@ -716,8 +730,52 @@ func start():
     push_error("Door mismatch")
     get_tree().quit(2)
     return
+  if group_name=="mosfork":
+   var sweep=PhysicsShapeQueryParameters3D.new()
+   var cap=CapsuleShape3D.new()
+   cap.height=1.76
+   cap.radius=.38
+   sweep.shape=cap
+   var rot=Basis(Vector3.UP,.109)
+   for side in [-1.46,0.,1.46]:
+    for k in 128:
+     var p=Vector3(-1601.14,0.,-254.74)+rot.x*side+rot.z*(k*.1875-12.)
+     p.y=preload("res://v660/promenade.gd").floor_sample(scene,p)
+     var hit=ground.intersect_ray(PhysicsRayQueryParameters3D.create(p+Vector3.UP*.31,p-Vector3.UP*.31))
+     sweep.motion=rot.z*.1875
+     sweep.transform=Transform3D(Basis.IDENTITY,p+Vector3.UP*.971)
+     if not hit or absf(hit.position.y-p.y)>.025 or ground.intersect_shape(sweep,1) or ground.cast_motion(sweep)[0]<.999:
+      push_error("Refuge approach "+str(p))
+      get_tree().quit(2)
+      return
+   var car=BoxShape3D.new()
+   car.size=Vector3(1.94,1.56,4.76)
+   sweep.shape=car
+   var curve=Curve3D.new()
+   for pair in [[-1610.,-240.],[-1610.7,-248.1],[-1611.7,-252.1],[-1614.,-256.],[-1617.,-258.],[-1620.2,-258.4],[-1636.8,-256.2]]:
+    curve.add_point(Vector3(pair[0],0.,pair[1]))
+   for k in 200:
+    var s=curve.get_baked_length()*k/200.
+    var p=curve.sample_baked(s)
+    sweep.motion=curve.sample_baked(curve.get_baked_length()*(k+1)/200.)-p
+    var u=curve.sample_baked(minf(curve.get_baked_length(),s+1.6))-curve.sample_baked(maxf(s-1.6,0.))
+    p.y=preload("res://v660/promenade.gd").floor_sample(scene,p)
+    sweep.transform=Transform3D(Basis.looking_at(u.normalized()),p+Vector3.UP*1.04)
+    if ground.intersect_shape(sweep,1) or ground.cast_motion(sweep)[0]<.999:
+     push_error("Left turn body clearance "+str(p))
+     get_tree().quit(2)
+     return
+   print("TW_MOS refuge 384 200")
   var sampled=0
   var probes=JSON.parse_string(FileAccess.get_file_as_string("res://v660/moscickiego/roads.json")).axis
+  if group_name=="mosfork":
+   probes=[]
+   for link in JSON.parse_string(FileAccess.get_file_as_string("res://v660/moscickiego/roads.json")).links:
+    if link[0] not in ["173067542","173066536"]:continue
+    for i in range(1,link[3].size()):
+     var a=link[3][i-1]
+     var b=link[3][i]
+     for k in 10:probes.append([lerpf(a[0],b[0],k*.1),lerpf(a[1],b[1],k*.1)])
   if group_name in ["moslife","mos03"]:
    var north=group_name=="mos03"
    var id="T44" if north else "4958532749"
@@ -788,7 +846,7 @@ func start():
     for dz in [-1.5,0.,1.82]:probes.append([-1864.348+j,-275.21+.125*j+dz])
   for p in probes:
    var q=Vector3(p[0],0.,p[1])
-   if q.distance_to(Vector3(center[0],0.,center[1]))>(33. if group_name=="moswest" else 26.):continue
+   if q.distance_to(Vector3(center[0],0.,center[1]))>(140. if group_name=="mosfork" else 33. if group_name=="moswest" else 26.):continue
    var y=preload("res://v660/promenade.gd").floor_sample(scene,q)
    var hit=ground.intersect_ray(PhysicsRayQueryParameters3D.create(q+Vector3.UP*(y+1.),q+Vector3.UP*(y-1.)))
    if not hit or absf(hit.position.y-y)>.025:
@@ -1190,7 +1248,7 @@ func terrain_and_finishes(d):
  d.mat.set_shader_parameter("slabs",preload("res://world/district_walk41.jpg"))
  d.mat.set_shader_parameter("powder",powder)
  var center=SCOPES[group_name][1]
- var half=48 if SCOPES[group_name][0].size()>1 or group_name=="twL02" else 24
+ var half=144 if group_name=="mosfork" else 48 if SCOPES[group_name][0].size()>1 or group_name=="twL02" else 24
  if group_name.begins_with("mos"):
   var terrain=preload("res://v660/moscickiego/terrain.gd")
   terrain.connect_grid(d,center[0]-half<d.X)
@@ -1265,6 +1323,7 @@ func capture():
  add_child(panel)
  panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
  for v in views:
+  if v[0]=="fork-south":scene.mat.set_shader_parameter("winter",false)
   if v[0]=="E092-summer":
    for canopy in scene.canopies:canopy.show()
    scene.mat.set_shader_parameter("winter",false)

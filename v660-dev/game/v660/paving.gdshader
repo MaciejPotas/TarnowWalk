@@ -9,13 +9,13 @@ varying vec2 p;
 varying float grade;
 void vertex(){grade=(MODEL_MATRIX*vec4(VERTEX,1.)).y;p=(MODEL_MATRIX*vec4(VERTEX,1.)).xz;}
 // Crossing axes surveyed in OSM, see docs/v660/furniture.csv.
-const vec4 zebra[37]=vec4[](
+const vec4 zebra[39]=vec4[](
  vec4(-1851.219,-273.447,-0.065379,-0.997861),
  vec4(-1859.666,-274.523,-0.164448,0.986386),
  vec4(-596.654,83.452,-0.995592,0.093789),
- vec4(-360.539,31.005,-0.940678,0.339299),
- vec4(-346.853,26.507,-0.968215,0.250121),
- vec4(-355.472,21.922,-0.209915,-0.977720),
+ vec4(-363.85,34.3,-0.940678,0.339299),
+ vec4(-343.2,23.3,-0.968215,0.250121),
+ vec4(-451.6,61.,-0.9657,0.2597),
  vec4(-651.673,91.360,0.077251,-0.997012),
  vec4(-759.428,90.075,0.053007,-0.998594),
  vec4(-655.844,75.141,-0.062500,-0.998045),
@@ -39,6 +39,8 @@ const vec4 zebra[37]=vec4[](
  vec4(-817.01,100.38,.0864,.9962),
  vec4(183.842,69.666,0.756403,0.654106),
  vec4(-352.51,36.339,-0.206820,-0.978379),
+ vec4(-439.8,66.,-.261,-.9653),
+ vec4(-1601.1,-255.1,-.994,.109),
  vec4(-111.294,213.489,0.336461,0.941697),
  vec4(-98.397,227.587,0.997746,-0.067100),
  vec4(226.331,48.55,0.939889,-0.341479),
@@ -57,6 +59,11 @@ float mos_arrow(vec2 a,float turn,float aa){
  if(turn!=0.)stem=max(stem,strip(a.x-.68,.105,aa)*strip(a.y-.29*turn,.35,aa));
  float tip=strip(h.x-1.11,.47,aa)*strip(h.y,max(.015,(1.59-h.x)*.44),aa);
  return max(tip,stem);
+}
+float marking(vec2 at,vec2 a,vec2 b,float width,float aa){
+ vec2 v=b-a;
+ float s=clamp(dot(at-a,v)/dot(v,v),0.,1.);
+ return strip(length(at-a-s*v),width,aa);
 }
 uniform bool diag_grain_off=false;
 void fragment(){
@@ -128,10 +135,14 @@ void fragment(){
  if(margin> -1.08){
   for(int i=p.x< -158. ? 0 : 27;i<zebra.length();i++){
    vec2 offset=p-zebra[i].xy;
-   if(dot(offset,offset)>(i==13?49.:31.))continue;
+   if(dot(offset,offset)>(i==30?77.:(i==13?49.:31.)))continue;
    vec2 axis=zebra[i].zw;
    vec2 uv=vec2(dot(offset,axis),dot(offset,vec2(-axis.y,axis.x)));
    float extent=i==13?4.56:(i==25 || i==26?3.12:2.49);
+   if(i==30){
+    // Full 14 m crossing over three lanes with refuge island.
+    extent=8.12;
+   }
    if(i<2){
     // Shared pedestrian and cycle crossing over the two Hodowlana arms.
     // The survey node follows the combined path, south of the stripes.
@@ -166,6 +177,69 @@ void fragment(){
  float zone=strip(hatch.x,.89,pix)*strip(hatch.y,6.9,pix)*smoothstep(.15,.31,UV.x);
  float stroke=strip(fract(hatch.y*.793+.56*hatch.x)-.5,.117,pix);
  paint=max(paint,zone*max(stroke,smoothstep(.72,.79,abs(hatch.x))));
+ // Stop lines and gore surveyed separately from the OSM road nodes.
+ if(margin>.03 && abs(p.x+354.)<4. && abs(p.y-29.)<8.){
+  paint=max(paint,marking(p,vec2(-352.3,22.3),vec2(-350.9,27.3),.23,pix));
+  paint=max(paint,marking(p,vec2(-356.8,31.1),vec2(-355.5,35.6),.23,pix));
+ }
+ if(margin>.03 && abs(p.x+442.)<5. && abs(p.y-58.)<7.){
+  paint=max(paint,marking(p,vec2(-439.,52.5),vec2(-437.9,57.2),.23,pix));
+  paint=max(paint,marking(p,vec2(-445.7,59.9),vec2(-444.4,64.2),.23,pix));
+ }
+ if(margin>.03 && p.x< -1588. && p.x> -1798. && p.y< -166. && p.y> -262.){
+  if(p.x> -1621.){
+   vec2 q=p-vec2(-1601.14,-254.74);
+   vec2 v=vec2(dot(q,vec2(.994,-.109)),dot(q,vec2(.109,.994)));
+   if(abs(v.x)>2. && v.x> -7.1){
+    float width=1.27-max(0.,-v.x-6.)*.66;
+    float edge=strip(abs(v.y)-width+.064,.083,pix);
+    float stripe=strip(fract((v.x-v.y)*.65)-.5,.15,pix*.81);
+    paint=max(paint,max(edge,stripe)*strip(v.y,width,pix));
+   }
+   if(v.x> -11.8 && abs(v.x)>2.23){
+    float marking_line=strip(v.y+4.49,.082,pix);
+    paint=max(paint,marking_line);
+    if(v.x< -4.){
+     paint=max(paint,mos_arrow(vec2(-v.x-8.3,-v.y-6.),0.,pix));
+     paint=max(paint,mos_arrow(vec2(-v.x-8.3,-v.y-2.9),-1.,pix));
+    }
+   }
+   paint=max(paint,marking(p,vec2(-1607.4,-248.2),vec2(-1603.45,-245.17),.18,pix));
+   paint=max(paint,marking(p,vec2(-1612.2,-248.),vec2(-1607.4,-248.2),.23,pix));
+   paint=max(paint,marking(p,vec2(-1617.8,-178.17),vec2(-1610.65,-174.79),.23,pix));
+   if(p.y> -186. && p.y< -177.8 && p.x< -1610.){
+    vec2 h=p-vec2(-1610.,-178.);
+    float edge=max(length(h+vec2(6.54,6.35))-6.38,-1.1*h.x-h.y-8.9);
+    float stripe=strip(fract((h.x-h.y)*.87)-.5,.128,pix*1.23);
+    paint=max(paint,(1.-smoothstep(-pix,pix,edge))*max(stripe,strip(edge,.159,pix)));
+   }
+   float centre=p.x+1605.6-.131*(p.y+178.4);
+   float solid=strip(p.y+210.5,36.,pix);
+   paint=max(paint,strip(abs(centre)-.159,.062,pix)*solid);
+   paint=max(paint,mos_arrow(vec2(-p.y-240.,p.x+1610.),-1.,pix));
+  }
+  if(p.x< -1618.4 && p.x> -1660. && p.y< -249.){
+   float t=p.x+1659.2;
+   float n=max(-.282*t,max(-3.3-.158*(t-11.7),-5.8+.624*(t-34.4)));
+   float s=max(-.042*t,-1.2-.078*(t-28.7));
+   float v=p.y+249.6;
+   float inset=min(v-n,s-v);
+   float stripe=strip(fract((t-v)*.58)-.5,.139,pix*.82);
+   paint=max(paint,smoothstep(-pix,pix,inset)*max(stripe,strip(inset,.14,pix)));
+  }
+  if(p.x> -1788. && p.x< -1770. && p.y> -240.3){
+   float t=p.x+1788.;
+   float v=p.y+239.1;
+   float gap=min(v-.133*t,.319*t-v);
+   float stripe=strip(fract((t-v)*.68)-.5,.165,pix);
+   paint=max(paint,smoothstep(-pix,pix,gap)*max(stripe,strip(gap,.15,pix)));
+  }
+  if(p.x< -1659.2 && p.x> -1795. && p.y< -238.){
+   float mid=p.x> -1739.?-241.83-.097*(p.x+1739.):min(-240.6,-241.83-.075*(p.x+1739.));
+   mid-=max(0.,-p.x-1764.)*.137;
+   paint=max(paint,strip(abs(p.y-mid)-.17,.064,pix));
+  }
+ }
  if(p.x< -1797. && p.x> -1894. && p.y> -277. && p.y< -235. && margin>.2){
   vec2 q=p-vec2(-1850.508,-256.913);
   vec2 st=vec2(dot(q,vec2(.971,.239)),dot(q,vec2(-.239,.971)));

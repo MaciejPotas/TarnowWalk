@@ -448,5 +448,28 @@
         "19/18/13/9/7/8/4/4/5. 17 i 20 lameli bez poprzedniego wzoru mory. Poprawione czapki, 128+128, 57 mm różnicy, wjazd 2,838 m w najwęższej próbce."
       ]
     ]
+  ],
+  "FORK": [
+    "LOCAL_ACCEPTED",
+    "MOS-024",
+    "Bez odbioru otoczenia 07, zieleni i dróg bocznych.",
+    "Sprawdzić niski krawężnik, trzeci tor i B-2 po przesunięciu.",
+    [
+      [
+        "mos-fork1",
+        63,
+        "17/13/10/8/15. Brak wschodniego wlotu i azylu."
+      ],
+      [
+        "mos-fork2",
+        73,
+        "18/15/13/11/16. Wlot wydłużony. Zebra zbyt krótka, brak znaków."
+      ],
+      [
+        "mos-fork5",
+        85,
+        "19/17/16/15/18. Łącznik i oznakowanie manewru. Azyl, 2 STOP, B-2, rozdział przy Dobrej."
+      ]
+    ]
   ]
 }

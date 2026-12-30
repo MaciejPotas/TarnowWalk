@@ -64,6 +64,8 @@ def streets(osm):
     buildings = {}
     features = []
     walk_area = axis.buffer(16).union(LineString([(-1856,-322),(-1856,-260),(-1894,-267)]).buffer(12))
+    # The return past the one-way fork needs the footway at the stop line.
+    walk_area=walk_area.union(LineString([(-1606,-174),(-1616,-254),(-1592,-257)]).buffer(15))
     for i, (ns, t) in ways.items():
         p = [nodes[n] for n in ns]
         if len(p) < 2:
@@ -80,6 +82,8 @@ def streets(osm):
                 if path.geom_type=='LineString' and path.length>.5:
                     paths.append([i,[[round(x,3),round(z,3)] for x,z in path.coords]])
         shared = junctions.intersection(ns)
+        if i=='1214613206':
+            shared={'1838930843'}
         if not shared:
             continue
         road = LineString(p)
@@ -87,6 +91,12 @@ def streets(osm):
             continue
         positions = [road.project(Point(nodes[n])) for n in shared]
         reach = 68 if t.get('name') == 'Hodowlana' else 20
+        # The short return along Szujskiego closes the block between
+        # nodes 74 and 82. The direct link from 82 to 80 is eastbound.
+        if i in ('173067542','173066536'):
+            reach = road.length
+        elif i=='1214613206':
+            reach=29
         piece = substring(road, max(0, min(positions)-reach), min(road.length, max(positions)+reach))
         links.append([i, t.get('name', ''), t['highway'],
                       [[round(x, 3), round(z, 3)] for x, z in piece.coords], t.get('oneway', '')])

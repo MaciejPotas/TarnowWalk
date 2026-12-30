@@ -82,6 +82,50 @@ def run():
     assert pts[:8]==[[-167.685,56.933],[-172.422,59.049],[-176.13,60.236],[-179.782,60.589],
                      [-183.416,59.963],[-188.812,57.772],[-203.594,51.483],[-255.998,31.865]]
     assert pts[-1]==[-1863.435,-259.983]
+    fork={row[0]:row[3] for row in routes['links'] if row[0] in ('173067542','173066536')}
+    north,westbound=fork['173067542'][::-1],fork['173066536'][::-1]
+    assert north[0]==pts[74] and north[-1]==westbound[0] and westbound[-1]==pts[82]
+    assert [(a,b,d) for _,a,b,_,_,d in routes['parts'] if d]==[(0,6,1),(80,82,-1)]
+    for line in (north,westbound):
+        for a,b in zip(line,line[1:]):
+            plan=np.linspace(a,b,math.ceil(math.dist(a,b)*4)+1)
+            x,z=np.rint(plan+[1936,402]).astype(int).T
+            assert np.min(grid[z,x,1])>=2.0
+    # Recheck both wheel tracks against independent lane measurements.
+    # This includes the edge of the painted gore, not just the OSM axes.
+    lanes=[
+        [(-1592.1,-163.4),(-1598.1,-166.5),(-1600.5,-169.1),(-1602.,-173.2),
+         (-1602.5,-179.8),(-1604.7,-198.8),(-1607.6,-222.),(-1609.8,-239.),
+         (-1610.7,-248.1),(-1611.7,-252.1),(-1614.,-256.),(-1617.,-258.),
+         (-1620.2,-258.4),(-1629.2,-257.2),(-1636.8,-256.2),(-1648.,-254.6),
+         (-1659.3,-252.5),(-1671.6,-250.6),(-1693.9,-247.8),(-1715.9,-245.8),
+         (-1738.5,-243.8),(-1751.3,-242.8),(-1763.1,-242.7),(-1772.1,-243.4),
+         (-1782.4,-244.3),(-1790.8,-245.7),(-1796.7,-247.3),(-1804.2,-247.9),
+         (-1815.6,-251.1),(-1830.9,-255.),(-1842.5,-257.6),(-1859.1,-261.5)],
+        [(-1848.8,-252.8),(-1831.7,-248.7),(-1819.1,-245.7),(-1807.,-243.2),
+         (-1797.5,-241.3),(-1786.9,-238.1),(-1778.,-235.9),(-1771.8,-234.2),
+         (-1763.5,-231.5),(-1751.,-228.6),(-1730.9,-221.8)],
+        [(-1892.1,-251.4),(-1889.4,-266.3)]]
+    count=0
+    worst=0.
+    clearance=10.
+    for lane in lanes:
+        for a,b in zip(lane,lane[1:]):
+            plan=np.linspace(a,b,math.ceil(math.dist(a,b)*5)+1)
+            dx,dz=np.subtract(b,a)
+            normal=np.array([-dz,dx])/np.hypot(dx,dz)
+            for track in (-.87,.87):
+                xy=plan+track*normal+[1936,402]
+                i,j=np.floor(xy).astype(int).T
+                u,v=(xy-np.floor(xy)).T[:, :, None]
+                h,road,_=((1-np.maximum(u,v))*grid[j,i]+np.minimum(u,v)*grid[j+1,i+1]
+                          +np.maximum(0,u-v)*grid[j,i+1]+np.maximum(0,v-u)*grid[j+1,i]).T
+                gradient=np.abs(np.diff(h))/np.linalg.norm(plan[1]-plan[0])
+                count+=len(h)
+                worst=max(worst,max(gradient))
+                clearance=min(clearance,min(road))
+                assert min(road)>.2 and max(gradient)<.13,(a,b,track,min(road),max(gradient))
+    print('fork wheels',count,'max slope',round(worst,4),'min margin',round(clearance,3))
     samples=[]
     for a,b in zip(pts,pts[1:]):
         n=math.ceil(math.dist(a,b)*2)
