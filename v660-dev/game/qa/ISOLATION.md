@@ -1,15 +1,17 @@
-# W660C106 - Uruchamianie testów na Windows
+# Testy Godota na Windows od W660C111
 
-Z katalogu v660-dev uruchom skrypt z Pythonem 3.11+. Domyślnie działa bez obrazu. Przykładowe wywołania po zbudowaniu gry
+Z katalogu v660-dev, w Pythonie 3.11 lub nowszym, uruchom test po przygotowaniu eksportu. Pierwsze dwa polecenia sprawdzają 72 kombinacje startowe i pomiary Ratusza bez otwierania okna.
 
 ```powershell
-python -B game/qa/engine660.py run --fixed-fps 60 --log-file geometry.log -- --tw-probe --expanded --inspect
-python -B game/qa/engine660.py --mode background run --log-file survey.log -- --qa660 --views=0 --count=3 --revisit --only=D7D1,D64B,E7C8
+python -B game/qa/engine660.py run --log-file matrix111.log --fixed-fps 60 --quit-after 6000 -- --qa-startup --historic
+python -B game/qa/test_hall_east.py run/matrix111.log
+python -B game/qa/engine660.py --mode background run --log-file survey.log --quit-after 3600 -- --qa660 --views=0 --count=3 --revisit --only=D7D1,D64B,E7C8 --historic
 ```
 
-Tryb background wykorzystuje Vulkan i docelową rozdzielczość 1920 x 1080. Proces ma niższy priorytet, osobne preferencje i sterownik dźwięku Dummy. Nazwany mutex dopuszcza jedną sesję GPU. Godot uruchamia się z --wid, --windowed i pozycją poza monitorami. Niewidoczny właściciel powstaje przed startem procesu. Na Windows okno gry może być własnym oknem typu popup. Dlatego launcher sprawdza jego właściciela, rzeczywiste położenie względem monitorów i proces aktywnego okna. Próba pojawienia się okna na monitorze lub przejęcia fokusu przerywa próbę. Brak potwierdzenia położenia dyskwalifikuje wynik. Nie ma ponowienia na pulpicie gracza.
+Ostatnie polecenie wymaga osobnego, nieaktywnego pulpitu Win32. Launcher przed utworzeniem procesu gry tworzy pulpit o losowej nazwie. Przypisuje do niego wątek testowy i uruchamia grę na nim przez STARTUPINFO.lpDesktop. Nie wywołuje SwitchDesktop. Po zakończeniu przywraca przypisanie wątku i zamyka swoje uchwyty. Gdy CreateDesktopW odmawia dostępu, próba kończy się z wynikiem PENDING_VISUAL w isolation.json przed startem EXE. Brak automatycznej próby na pulpicie gracza. Na stanowisku roboczym W660C111 potwierdzono odmowę z WinError 5. Ścieżka pozytywna wymaga jeszcze rzeczywistej próby na stanowisku z dostępem.
 
-Skrypt zapisuje isolation.json obok EXE. Test focus_test wymaga także zerowej liczby zmian aktywnego okna. Podczas ręcznego przełączania aplikacji ten warunek może nie zostać spełniony nawet bez przejęcia fokusu przez grę. Sprawdź też log silnika, końcowe znaczniki zadania i aktualne pliki wynikowe. Sam kod wyjścia 0 może oznaczać wyczerpanie limitu klatek.
+Powód zmiany zauważono w dwóch próbach przed korektą w W660C111. Przy --wid Godot 4.7.2 może utworzyć okno z właścicielem i wywołać aktywację. Pole embedded potwierdza relację z właścicielem lub rodzicem. Sama ta relacja i pozycja poza ekranem nie gwarantują izolacji. Szczegóły w [main.cpp](https://github.com/godotengine/godot/blob/ed1daf0bf/main/main.cpp#L3290-L3298) oraz [obsłudze okien Windows](https://github.com/godotengine/godot/blob/ed1daf0bf/platform/windows/display_server_windows.cpp#L2891-L2898).
 
-Limit 30 FPS ogranicza obciążenie w tle. Nie używaj tych pomiarów do porównań z pełnoekranowym benchmarkiem. Świadomy test gracza to normalne otwarcie EXE lub tryb interactive z --fullscreen. Diagnostyka.cmd pozostaje interaktywnym narzędziem gracza.
+W trybie graficznym utrzymano Vulkan, 1920 x 1080, niższy priorytet, osobne preferencje, sterownik dźwięku Dummy, ograniczenie do 30 FPS i pojedynczą sesję. Sprawdź private_desktop, wynik focus_test, log bieżącego procesu i komplet świeżych obrazów. Zmiana aktywnego okna z dowolnej przyczyny dyskwalifikuje próbę ścisłą. Brak obrazów oznacza oczekiwanie na weryfikację. Nie używaj tych pomiarów do porównań z benchmarkiem pełnoekranowym.
 
+Normalne otwarcie EXE oraz Diagnostyka.cmd pozostają interaktywne. Nie służą do automatycznego zastępowania odrzuconych testów.

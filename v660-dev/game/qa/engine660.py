@@ -48,6 +48,29 @@ def api(lib,name,result,*args):
     f.restype,f.argtypes=result,args
     return f
 
+def isolated_desktop(k,u,stack):
+    """Keep both the owner and Godot on a new non-input desktop, or fail closed."""
+    from uuid import uuid4
+    name="TW660_"+uuid4().hex
+    current=api(k,"GetCurrentThreadId",W.DWORD)
+    get=api(u,"GetThreadDesktop",W.HANDLE,W.DWORD)
+    assign=api(u,"SetThreadDesktop",W.BOOL,W.HANDLE)
+    close=api(u,"CloseDesktop",W.BOOL,W.HANDLE)
+    create=api(u,"CreateDesktopW",W.HANDLE,W.LPCWSTR,W.LPCWSTR,W.LPVOID,W.DWORD,W.DWORD,W.LPVOID)
+    before=get(current())
+    if not before:raise OSError("PENDING_VISUAL: cannot identify original desktop")
+    # Read, create windows/menus, enumerate and write objects. No switch access.
+    desk=create(name,None,None,0,0xC7,None)
+    if not desk:
+        raise PermissionError("PENDING_VISUAL: CreateDesktopW failed, WinError "+str(C.get_last_error()))
+    stack.callback(close,desk)
+    if not assign(desk):raise OSError("PENDING_VISUAL: cannot attach QA thread")
+    def restore():
+        if not assign(before):raise OSError("cannot restore QA thread desktop")
+    stack.callback(restore)
+    if get(current())!=desk:raise OSError("PENDING_VISUAL: unexpected thread desktop")
+    return name
+
 class Background:
     def __init__(self,args,cwd,env,stack):
         if sys.platform!="win32":
@@ -60,15 +83,16 @@ class Background:
         if not guard:raise C.WinError(C.get_last_error())
         stack.callback(close,guard)
         if C.get_last_error()==183:raise RuntimeError("A render is already running")
+        name=isolated_desktop(k,u,stack)
         self.foreground=api(u,"GetForegroundWindow",W.HWND)
         self.owner=api(u,"GetWindowThreadProcessId",W.DWORD,W.HWND,C.POINTER(W.DWORD))
         self.start=self.foreground()
         self.changes=self.samples=0
         self.last=self.start
         self.stolen=False
+        self.failure=None
         self.t0=time.perf_counter()
-        # Parent exists before the engine starts and is never shown. A child
-        # of a hidden parent remains hidden even on ShowWindow(SW_SHOW).
+        # --wid may produce an owned popup. The separate desktop is mandatory.
         create=api(u,"CreateWindowExW",W.HWND,W.DWORD,W.LPCWSTR,W.LPCWSTR,W.DWORD,
                    C.c_int,C.c_int,C.c_int,C.c_int,W.HWND,W.HMENU,W.HINSTANCE,W.LPVOID)
         self.parent=create(0x08000080,"STATIC","TW660 GPU",0x80000000,
@@ -96,7 +120,7 @@ class Background:
         args[1:1]=["--wid",str(self.parent),"--position","-30000,-30000","--single-window","--accessibility","disabled"]
         launch=api(k,"CreateProcessW",W.BOOL,W.LPCWSTR,W.LPWSTR,W.LPVOID,W.LPVOID,W.BOOL,W.DWORD,
                    W.LPVOID,W.LPCWSTR,C.POINTER(Startup),C.POINTER(Handles))
-        si=Startup(cb=C.sizeof(Startup),flags=1,show=0)
+        si=Startup(cb=C.sizeof(Startup),desktop=name,flags=1,show=0)
         self.info=Handles()
         envblock=C.create_unicode_buffer("".join(f"{key}={value}\0" for key,value in
                                             sorted(env.items(),key=lambda item:item[0].upper())))
@@ -141,6 +165,7 @@ class Background:
         self.changes+=int(window!=self.last)
         self.last=window
         if pid.value==self.info.pid:
+            self.failure={"ms":round((time.perf_counter()-self.t0)*1000),"window":int(window),"parent":self.getparent(window)}
             self.stolen=True
             self.kill()
             raise RuntimeError("Foreground isolation failed")
@@ -167,7 +192,7 @@ class Background:
         if self.returncode is None and self.poll() is None:self.kill()
         result=dict(pid=self.info.pid,seconds=time.perf_counter()-self.t0,foreground_samples=self.samples,
                     same_foreground=self.start==self.last,changes=self.changes,game_focused=self.stolen,
-                    exit=self.returncode,hidden_parent=True,embedded=self.embedded,windows=sorted(self.windows,key=str))
+                    exit=self.returncode,focus_failure=self.failure,private_desktop=True,hidden_parent=True,embedded=self.embedded,windows=sorted(self.windows,key=str))
         self.receipt.write_text(json.dumps(result,indent=2))
         print("TW660 isolation",result,flush=True)
         if not self.embedded and self.returncode==0:raise RuntimeError("Cannot verify offscreen render window")
@@ -184,7 +209,14 @@ def process(args,*,cwd,env=None,mode=None,**kwargs):
         options["TW660_ISOLATED"]="1"
     if mode=="background":
         with ExitStack() as stack:
-            child=Background(cmd,cwd,options,stack)
+            try:
+                child=Background(cmd,cwd,options,stack)
+            except OSError as exc:
+                pending=dict(status="PENDING_VISUAL",reason=str(exc),launched=False,exit=None,
+                             embedded=False,private_desktop=False,game_focused=False,foreground_samples=0,
+                             same_foreground=False,changes=0)
+                (Path(cwd)/"isolation.json").write_text(json.dumps(pending,indent=2))
+                raise
             try:yield child
             finally:child.finish()
     else:
