@@ -35,17 +35,18 @@ class SpotTest(unittest.TestCase):
         for area,(lots,_,views) in spot660.scopes().items():
             start=f'TW_SPOT begin {area} 100\nTW_SPOT built {json.dumps(lots)} 200\n'
             if area.startswith('mos'):
-                count={'moswest':71,'mosjoin':17,'moslife':17,'mos03':2,'moscross':4,'mosreverse':4,'mosrail':3,'mosblock':5,'mos7':4,'mos9':4,'mos10':3,'mos12':5,'mos112':4,'mosgroup':4}[area]
+                count={'moswest':71,'mosjoin':17,'moslife':17,'mos03':2,'moscross':4,'mosreverse':4,'mosrail':3,'mosblock':5,'mos7':4,'mos9':4,'mos10':3,'mos12':5,'mos14':6,'mos112':4,'mosgroup':4}[area]
                 start+=f'TW_MOS physical {count}\n'
                 if area=='moswest':start+='TW_MOS footways 270\n'
                 if area in ('mos12','mosgroup','mos112'):start+='TW_MOS access 160\nTW_MOS rear 15 0.06 (-313,-10,38)\nTW_MOS kana 7 80 true\n'
+                if area=='mos14':start+='TW_MOS ridge 23.25\nTW_MOS clinic 256 256\n'
                 if area=='mos112':start+='TW_MOS yard 54 36\nTW_MOS crossfall 9 0.002\nTW_MOS screen 2 96\n'
                 if area=='mosrail':start+='TW_MOS hut_clearance 28\n'
                 if area in ('moscross','mosreverse'):start+='TW_MOS yielding 2 2 2 1.6\nTW_MOS crossing 1620 1 152 1.5 true true\n'
                 if area in ('moslife','mos03'):
                     key='T44' if area=='mos03' else '4958532749'
                     start+=f'TW_MOS shelter_users 1 200\nTW_MOS shelter_paths {key} 80 80\nTW_MOS motion 4 1.1 3.2\n'
-                if area in ('mos7','mos9','mos10','mosrail'):
+                if area in ('mos7','mos9','mos10','mosrail','mos14'):
                     start+=f'TW_MOS approach {lots[0]} 0.01 true\n'
             if area in ('lwfront','lwshop'):
                 import lw_front as lw
@@ -89,6 +90,11 @@ class SpotTest(unittest.TestCase):
                 for token in ('80 80','1 200','motion'):
                     with self.assertRaises(ValueError):
                         spot660.check_log(head.replace(token,'missing'),area,False)
+            if area=='mos14':
+                with self.assertRaises(ValueError):
+                    spot660.check_log(head.replace('clinic 256 256','clinic 192 192'),area,False)
+                with self.assertRaises(ValueError):
+                    spot660.check_log(head.replace('ridge 23.25','ridge 23.86'),area,False)
             if area=='mos112':
                 with self.assertRaises(ValueError):
                     spot660.check_log(head.replace('yard 54 36','yard 53 36'),area,False)

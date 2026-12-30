@@ -44,13 +44,16 @@ def run():
         assert data[i+1]<-1 and data[i+2]>=0 and 0<weight<=1 and -15<height<-6
         data[i]+=weight*(height-data[i])
     east=data.reshape(1140,1584,3)[48:625]
+    clinic=east[402+38:402+69,880-349:880-340,0]
+    assert -11.94<clinic.min()<=clinic.max()<-10.95
+    assert np.abs(np.diff(clinic,axis=0)).max()<.11
     court=east[402+37:402+40,880-324:880-321,0]
     assert np.abs(court[:,2]-court[:,0]-.03).max()<.01
     assert np.abs(court+10.729).max()<.04
     apron=east[402+37:402+44,880-317:880-302,0]
     assert max(np.abs(np.diff(apron,axis=axis)).max() for axis in (0,1))<.14
     # 19.26 m frontage and 13.24 m driveway adjacent to KANA.
-    for a,b in [((-304.25,22.85),(-323.28,25.81)),((-302.12,35.92),(-304.25,22.85))]:
+    for a,b in [((-327.44,30.08),(-345.26,34.44)),((-304.25,22.85),(-323.28,25.81)),((-302.12,35.92),(-304.25,22.85))]:
         dx,dz=np.subtract(b,a)
         n=np.array([-dz,dx])/np.hypot(dx,dz)
         for x,z in np.linspace(a,b,41)+1.12*n:

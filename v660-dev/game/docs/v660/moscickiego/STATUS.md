@@ -1,12 +1,12 @@
-# Mościckiego · checkpoint MOS-018
+# Mościckiego · checkpoint MOS-019
 
 Trwa rekonstrukcja na tarnow-walk/moscickiego-hodowlana. Pełne trasy kontrolerów w 187da31. Starty Windows w MOS-016 po włączeniu main do 92bff3b. Źródła KANY cd3715e. [Inwentaryzacja](INVENTORY.csv), [pomiary](references/pomiary.md), [widoki ulicy](references/ulica.md), [NID](references/nid.md), [dziennik](ITERATIONS.md), [rejestr](ACCEPTANCE.csv).
 
 ## Stan odbioru
 
-- 1 781,58 m osi od Nowego Światu do Hodowlanej. 0 m ciągłego odbioru. 221 obrysów w siedmiu sektorach, 221 kart pomiarowych i 42 karty z obserwacjami elewacji o różnej kompletności. 108 nowych brył, 4 indywidualnie opracowane fronty oraz budynek przejazdu. Trwa rozstrzyganie widoczności i dopasowań. Bryła bez elewacji nie oznacza zrealizowanego budynku.
-- Siedemnaście niezależnych ocen budynków. Lokalne D6AD 82, D7D7 82, E0D3 81, E0CF 86 i osm-906074649 84. Wraz z roboczą oceną 51 dla 112_BUD średnia ostatnich ocen wynosi 77,7. Najniższa przyjęta lokalnie ocena budynku wynosi 81. PASS 0. Poprzedni rejestr miasta obejmuje 83 budynki, w tym 77 odrzuconych. Cztery po poprawkach mają nowy odbiór lokalny. Pozostałe 73 wymagają ponownego opracowania. Żadna dawna akceptacja nie przechodzi automatycznie do PASS. W infrastrukturze dwa REWORK, dziewięć LOCAL_ACCEPTED. Pozostałe oceny są otwarte.
-- Aktywny sektor 1. Ostatnie lokalne odbiory E0CF i w sektorze 7 budynek przejazdu. Przystanki 02 i 03 przyjęte lokalnie. Próby tras po zmianie chodników i obu kierunków pieszego przy Pułaskiego opisano w dzienniku. Przy integracji sprawdzić dach i plac PSSE, bramę E0CF, podwójny pion rur i skrajną kratę D7D7. D7D6 wciąż wymaga lepszego kadru. Ogrodzenie KANY 83, zaplecze 112_BUD wymaga zdjęcia. Teraz D7F4. Następne E4BF, E0D4, D760, D7D4 i E012. Dalej dostępne karty m.in. dla DB29 i DF80.
+- 1 781,58 m osi od Nowego Światu do Hodowlanej. 0 m ciągłego odbioru. 221 obrysów w siedmiu sektorach, 221 kart pomiarowych i 46 kart z obserwacjami elewacji o różnej kompletności. 108 nowych brył, 5 indywidualnie opracowane fronty oraz budynek przejazdu. Trwa rozstrzyganie widoczności i dopasowań. Bryła bez elewacji nie oznacza zrealizowanego budynku.
+- 21 niezależnych ocen budynków. Lokalne D6AD 82, D7D7 82, E0D3 81, E0CF 86, D7F4 85 i osm-906074649 84. Wraz z roboczą oceną 51 dla 112_BUD średnia ostatnich ocen wynosi 78,7. Najniższa przyjęta lokalnie ocena budynku wynosi 81. PASS 0. Poprzedni rejestr miasta obejmuje 83 budynki, w tym 77 odrzuconych. Pięć po poprawkach mają nowy odbiór lokalny. Pozostałe 72 wymagają ponownego opracowania. Żadna dawna akceptacja nie przechodzi automatycznie do PASS. W infrastrukturze dwa REWORK, dziewięć LOCAL_ACCEPTED. Pozostałe oceny są otwarte.
+- Aktywny styk sektorów 1 i 2. Ostatnie lokalne odbiory D7F4 i w sektorze 7 budynek przejazdu. Przystanki 02 i 03 przyjęte lokalnie. Próby tras po zmianie chodników i obu kierunków pieszego przy Pułaskiego opisano w dzienniku. Przy integracji sprawdzić dach i plac PSSE, bramę E0CF, podwójny pion rur i skrajną kratę D7D7. D7D6 wciąż wymaga lepszego kadru. Ogrodzenie KANY 83, zaplecze 112_BUD wymaga zdjęcia. Teraz E012. Następne E4BF, E0D4, D760 i D7D4. Dalej dostępne karty m.in. dla DB29 i DF80.
 - Równolegle trwa kontrola ciągłości. Otwarte są ruch lokalny, przejazdy po odcinkach jednokierunkowych i wśród AI, wyposażenie, łuki wlotów, połączenie rowerowe i obserwacja przewodów PKP w ruchu. Wymagane testy migotania, pogody, regresji centrum i wydajności. Brak odbioru wydania.
 
 ## Odtworzenie
@@ -23,7 +23,7 @@ python -B qa/engine660.py --mode preview --right-window --timeout 120 "../qa/spo
 python -B qa/spot660.py $trial --verify mos10
 ~~~
 
-Analogiczne zakresy mos7, mos9, mosblock, mosjoin, moswest, mos12, mosgroup, mosrail, moslife, mos03, moscross i mosreverse. Zachować obrazy i logi w v660-dev/qa/spot. Prywatny atlas odwołuje się do lokalnych plików. W reviews.json wpisywać wyłącznie wyniki recenzenta. Po grupie zmian wspólnych uruchomić integrację w nowym katalogu. Zbadać błędy również po TW_START END. Sam kod wyjścia nie wystarcza.
+Analogiczne zakresy mos7, mos9, mosblock, mosjoin, moswest, mos12, mos112, mos14, mosgroup, mosrail, moslife, mos03, moscross i mosreverse. Zachować obrazy i logi w v660-dev/qa/spot. Prywatny atlas odwołuje się do lokalnych plików. W reviews.json wpisywać wyłącznie wyniki recenzenta. Po grupie zmian wspólnych uruchomić integrację w nowym katalogu. Zbadać błędy również po TW_START END. Sam kod wyjścia nie wystarcza.
 
 ~~~powershell
 python -B build660.py ../base "$local/$trial"

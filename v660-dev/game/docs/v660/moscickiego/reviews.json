@@ -379,5 +379,33 @@
         "20/16/17/11/19. Oba końce i 96 odcinków podejścia zweryfikowane."
       ]
     ]
+  ],
+  "D7F4": [
+    "LOCAL_ACCEPTED",
+    "MOS-019",
+    "Niepotwierdzone wejście główne, stolarka i układ parteru od podwórza. Uproszczone girlandy, balustrady i nisza.",
+    "Zweryfikować drzwi i podest z dziedzińca, porównać w mieście.",
+    [
+      [
+        "mos-14c",
+        73,
+        "20/12/10/7/6/8/4/3/3. Okna za pilastrem i błędna nazwa ulicy."
+      ],
+      [
+        "mos-14d",
+        79,
+        "20/15/12/7/5/8/4/4/4. Korekta pilastrów i ulicy. Wspólny test styku w mos-112e."
+      ],
+      [
+        "mos-14f",
+        84,
+        "20/17/12/8/6/8/4/4/5. Numer i nazwa ulicy czytelne. Poprawione kule i rury. 12 ujęć."
+      ],
+      [
+        "mos-14h",
+        85,
+        "20/17/12/9/6/8/4/4/5. 14 ujęć. Kalenica 23,25 m nad progiem, okna i kraty nad gruntem. Próg 31 mm."
+      ]
+    ]
   ]
 }

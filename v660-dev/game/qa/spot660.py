@@ -48,7 +48,7 @@ def check_log(log,area,preview):
         raise ValueError('engine error or full game launched')
     if area.startswith('mos'):
         samples=[row for row in log.splitlines() if row.startswith('TW_MOS physical')]
-        expected={'moswest':71,'mosjoin':17,'moslife':17,'mos03':2,'moscross':4,'mosreverse':4,'mosrail':3,'mosblock':5,'mos7':4,'mos9':4,'mos10':3,'mos12':5,'mos112':4,'mosgroup':4}
+        expected={'moswest':71,'mosjoin':17,'moslife':17,'mos03':2,'moscross':4,'mosreverse':4,'mosrail':3,'mosblock':5,'mos7':4,'mos9':4,'mos10':3,'mos12':5,'mos14':6,'mos112':4,'mosgroup':4}
         if samples!=['TW_MOS physical '+str(expected[area])]:
             raise ValueError('incomplete street samples')
         if area=='moswest' and re.findall(r'^TW_MOS footways (.*)$',log,re.M)!=['270']:
@@ -59,6 +59,12 @@ def check_log(log,area,preview):
             landing=re.findall(r'^TW_MOS rear 15 ([0-9.]+) ',log,re.M)
             if re.findall(r'^TW_MOS access (.*)$',log,re.M)!=['160'] or len(landing)!=1 or float(landing[0])>.16:
                 raise ValueError('incomplete rear approach')
+        if area=='mos14':
+            ridge=re.findall(r'^TW_MOS ridge ([0-9.]+)$',log,re.M)
+            if len(ridge)!=1 or abs(float(ridge[0])-23.25)>.07:
+                raise ValueError('invalid D7F4 ridge')
+        if area=='mos14' and re.findall(r'^TW_MOS clinic (.*)$',log,re.M)!=['256 256']:
+            raise ValueError('incomplete clinic evidence')
         if area=='mos112':
             slope=re.findall(r'^TW_MOS crossfall 9 ([0-9.]+)$',log,re.M)
             if len(slope)!=1 or float(slope[0])>.032:raise ValueError('bad crossfall')
@@ -90,7 +96,7 @@ def check_log(log,area,preview):
             motion=re.findall(r'^TW_MOS motion (\d+) ([0-9.]+) ([0-9.]+)$',log,re.M)
             if len(motion)!=1 or int(motion[0][0])<3 or float(motion[0][1])<.7 or float(motion[0][2])<2:
                 raise ValueError('incomplete motion test')
-        if area in ('mos7','mos9','mos10','mosrail'):
+        if area in ('mos7','mos9','mos10','mosrail','mos14'):
             checks=[row for row in log.splitlines() if row.startswith('TW_MOS approach')]
             match=re.fullmatch(r'TW_MOS approach '+re.escape(lots[0])+r' ([0-9.]+) true',checks[0]) if len(checks)==1 else None
             if not match or not 0<=float(match[1])<=.19:

@@ -32,9 +32,14 @@ static func build_rows(d,rows,loader=null):
   # The rear is three metres higher than the road at E9B5. Use the
   # upper landing for the eave and actual pavement heights on each bay.
   if row[0]=="E9B5":datum=grade[-1]
+  # Same ALS pass, same local reference. D7F4 roof fit 203.28 m
+  # versus 203.54 m at the arch along Malczewskiego (8757 roof hits).
+  if row[0]=="D7F4":
+   datum=preload("res://v660/promenade.gd").floor_sample(d,Vector3(-343.635,0.,53.215))-.26
   row[2]=datum
   d.block(row)
   if row[0] in ["D7D7","E0D3","E0CF"]:preload("res://v660/moscickiego/fronts.gd").new().install(d,row[0],datum)
+  if row[0]=="D7F4":preload("res://v660/moscickiego/mpl.gd").new().build(d,datum)
   if row[0]=="E86D":preload("res://v660/sikorskiego_return.gd").new().finish_return(d,row,polygons)
   if row[0]=="11AD":preload("res://v660/urszulanska.gd").new().renew(d,datum)
   if row[0]=="D6B6":preload("res://v660/municipal_school.gd").new().rebuild(d,row,datum)

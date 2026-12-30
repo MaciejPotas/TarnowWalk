@@ -121,6 +121,9 @@ def entries():
             r['renders']+=' mos-group2 mos-group4 mos-group5'
         if key=='N9249063048' and 'mos-cross3' in r['renders']:r['renders']+=' mos-back1'
         if key=='E0CF' and 'mos-12d' not in r['renders']:r['renders']+=' mos-12d'
+        if key=='D7F4':r['renders']+=' mos-14e'
+        if key in ('SCREEN112','osm-221183006','D7F4','E0CF'):
+            r['renders']+=' mos-112e mos-112f mos-112g'
         if key=='SCREEN112':
             r.update(reference='dachy.md',confidence='ALS 2025 / zdjęcie częściowe')
         if key in ('SCREEN112','osm-221183006'):
@@ -157,7 +160,7 @@ def export(rows,dest):
     buildings=[r for r in rows if r['kind']=='budynek']
     scores=[r['score'] for r in buildings if 'score' in r]
     stats=Counter(r['status'] for r in buildings)
-    summary={'Obrysy':len(buildings),'Karty fasad':sum(r['reference'] not in ('pomiary.md','hodowlana.md','dachy.md','zaplecza.md','dziedzince.md','egib.md') for r in buildings),
+    summary={'Obrysy':len(buildings),'Karty fasad':sum(r['reference'] not in ('pomiary.md','hodowlana.md','dachy.md','zaplecza.md','zachod-dachy.md','dziedzince.md','egib.md') for r in buildings),
              'Nowe bryły':sum(r['geometry']=='survey' and r['id'] not in ('DC72','DF0E') for r in buildings),
              'Lokalnie':stats['LOCAL_ACCEPTED'],'PASS':stats['PASS'],'Odrzucone':stats['REJECTED'],
              'Blokady':stats['BLOCKED'],'Średnia ocenionych':round(mean(scores),1) if scores else '—',

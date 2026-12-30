@@ -134,6 +134,19 @@ def build(tiff):
     use=(drive>0)&(data[:,:,2]>=0)
     target=-10.371+.016*(z-23)+.023*(x+304)
     floor[use]=np.round((floor+(target-floor)*drive)[use],3)
+    # Remove the old asphalt strip on OSM footway 770922444.
+    # Preserve the actual Mościckiego and Malczewskiego carriageways.
+    distance=z-30.08+.2447*(x+327.44)
+    zone=(x>=-348)&(x<=-326)&(distance>-3.85)&(distance<1.6)&(data[:,:,2]>=0)
+    data[:,:,1][zone]=np.round(margin[zone],3)
+    # The imported Malczewskiego surface climbed four metres above the
+    # actual pavement within one building length. Fit the side entrance
+    # and adjacent street to the WCS, retaining the Mościckiego junction.
+    clinic=np.clip((x+385)/21,0,1)*np.clip((-x-326)/7,0,1)
+    clinic*=np.clip((z-30)/7,0,1)*np.clip((112-z)/37,0,1)*np.clip((-main-1.)/3.,0,1)
+    clinic*=clinic*(3-2*clinic)
+    use=(clinic>0)&(data[:,:,2]>=0)
+    floor[use]=np.round((floor+(nmt-floor)*clinic)[use],3)
     # The historic sill validator needs its original input. Apply these
     # courtyard measurements after the validator and before triangulation.
     weight=np.clip(np.minimum(x+335,-x-294)/10,0,1)*np.clip(np.minimum(z-27,86-z)/9,0,1)
