@@ -1,0 +1,224 @@
+{
+  "frames": 135,
+  "baseline_only": [
+    "historic-BP4-corner",
+    "historic-BP4-front",
+    "historic-BP4-plan",
+    "historic-DAC2-corner",
+    "historic-DAC2-dormer",
+    "historic-DAC2-gate",
+    "historic-DAC2-walowa",
+    "historic-DBAB-sign"
+  ],
+  "baseline": 127,
+  "matched": 127,
+  "mismatches": {},
+  "missing": [],
+  "public_views": {
+    "DB74": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "E093": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "E090": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "E091": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "twL02": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "twL02w": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "DBAB": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "DAC2": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ]
+  },
+  "isolation_samples": 3508,
+  "seconds": 122.87,
+  "bima_perimeter": 84,
+  "market": {
+    "customers": 12,
+    "animated": 12,
+    "stacks": 9,
+    "baskets": 10,
+    "awnings": 12,
+    "produce": 5281,
+    "source": "menu.log",
+    "survey_animation_sample": false,
+    "pck_sha256": "4287d39e8ce1dedfc772346dbe6930c772590ee4d70db7edf1a76b2f952e1266"
+  },
+  "walowa": {
+    "facades": 6,
+    "windows": 67,
+    "entries": 13
+  },
+  "median_draw_calls": 5179.0,
+  "median_triangles": 10205177.0,
+  "revision": "W660C122",
+  "code": "ec3f8b1e570a4af959f704072ddc9bdd772d91b5",
+  "engine": "4.7.2 Windows",
+  "baseline_code": "52c0cc635e22352464f01f7414e7a3d8264900ef",
+  "windows_sha256": "447a0081222e0b9422fdab5664796155247189ad4fb3f24b341cdeea5cfb018d",
+  "pck_sha256": "4287d39e8ce1dedfc772346dbe6930c772590ee4d70db7edf1a76b2f952e1266",
+  "qa": 356,
+  "fleet": 6,
+  "assets": 280,
+  "starts": 75,
+  "start_errors": [],
+  "route_samples": 1431,
+  "obstructions": 0,
+  "passages": 54,
+  "max_step_m": 0.01594186,
+  "planting_hits": 6,
+  "retained_bays": 38,
+  "dbab_doors": 5,
+  "dbab_probes": 15,
+  "dac2_doors": 2,
+  "dac2_probes": 6,
+  "dac2_local_probes": 9,
+  "dac2_old_triangles": 3,
+  "gate_inset_m": 0.94,
+  "full": {
+    "before": {
+      "first_ms": 80307,
+      "last_ms": 98110,
+      "foreground_samples": 2845,
+      "exit": 0,
+      "right_focus_samples": 0,
+      "game_focused": false,
+      "visible_samples": 673,
+      "secondary_verified": true,
+      "seconds": 100.11156290000145
+    },
+    "rejected": {
+      "first_ms": 106994,
+      "last_ms": 131920,
+      "foreground_samples": 4079,
+      "exit": 0,
+      "right_focus_samples": 0,
+      "game_focused": false,
+      "visible_samples": 991,
+      "secondary_verified": true,
+      "seconds": 135.87675189999936
+    },
+    "after": {
+      "first_ms": 99944,
+      "last_ms": 120571,
+      "foreground_samples": 3508,
+      "exit": 0,
+      "right_focus_samples": 0,
+      "game_focused": false,
+      "visible_samples": 1018,
+      "secondary_verified": true,
+      "seconds": 122.8711054000014
+    }
+  },
+  "local_only": [
+    {
+      "area": "dac2gate",
+      "frames": 2,
+      "lots": [
+        "DAC2"
+      ],
+      "first_ms": 15275,
+      "last_ms": 15318,
+      "seconds": 16.565
+    },
+    {
+      "area": "dbabsign",
+      "frames": 2,
+      "lots": [
+        "DBAB"
+      ],
+      "first_ms": 11529,
+      "last_ms": 11551,
+      "seconds": 12.896
+    }
+  ],
+  "paired_with_rejected_candidate": 135,
+  "BP4_survey": [
+    345,
+    2.54778671264648,
+    3.0611686706543,
+    [
+      [
+        391.348175048828,
+        -139.352462768555,
+        "Lot_E092",
+        5.51
+      ],
+      [
+        391.348175048828,
+        -139.352462768555,
+        "Lot_E092",
+        9.41
+      ],
+      [
+        391.348175048828,
+        -139.352462768555,
+        "Lot_E092",
+        12.41
+      ]
+    ]
+  ],
+  "review": {
+    "DBAB": 86,
+    "DAC2": 88
+  },
+  "rejected_candidate": {
+    "revision": "W660C121",
+    "DBAB": 83,
+    "DAC2": 81
+  },
+  "baseline_findings": {
+    "DBAB": 71,
+    "DAC2": 76
+  }
+}

@@ -1,7 +1,7 @@
 {
-  "published": "52c0cc635e22352464f01f7414e7a3d8264900ef",
-  "last_build": "W660C120",
-  "active": "DBAB",
+  "published": "ec3f8b1e570a4af959f704072ddc9bdd772d91b5",
+  "last_build": "W660C122",
+  "active": "E093",
   "blocked": {
     "D7D1": "Wstrzymano na życzenie użytkownika. Do oceny używać stanu W660C111. Wersja eksperymentalna zachodu nie weszła do gry."
   },
@@ -3606,6 +3606,171 @@
         "Koralowy wykusz z wąską boczną szybą nad drugim otworem. Granda z jednym wysokim przeszkleniem i małym prostopadłym kasetonem.",
         "Dwa przeszklenia od poziomu stopni na Rybnej, oprawa bramy, żłobione pola, cokół."
       ]
+    },
+    {
+      "ids": [
+        "DBAB"
+      ],
+      "action": "research",
+      "note": "Nad drugim otworem od figury koralowy wykusz z bocznymi oknami. Kaseton przy drzwiach, od Rybnej brama i dwa wysokie przeszklenia.",
+      "revision": "W660C122",
+      "refs": [
+        "https://garstkasmaku.home.blog/2026/06/09/granda-na-walowej/",
+        "https://www.travelpasja.pl/zdjecia/3/14/d-14-3-podroze-tarnow-5.jpg",
+        "https://www.travelpasja.pl/zdjecia/3/14/d-14-3-podroze-tarnow-6.jpg",
+        "https://www.osmol.pl/tarnow-atrakcje-turystyczne/"
+      ]
+    },
+    {
+      "ids": [
+        "DBAB"
+      ],
+      "action": "baseline",
+      "note": "Pełne kadry C120.",
+      "revision": "W660C122",
+      "evidence": "Atlas W660C122, C120 views/DBAB-*"
+    },
+    {
+      "ids": [
+        "DBAB"
+      ],
+      "action": "change",
+      "note": "Dwupiętrowy wykusz, oprawy i witryny, detale figury, narożnika i Rybnej. Po odrzuceniu próby C121 kaseton przesunięto poza obrys opaski.",
+      "revision": "W660C122",
+      "author": "implementation"
+    },
+    {
+      "ids": [
+        "DBAB"
+      ],
+      "action": "test",
+      "note": "75 startów, 1431 próbek trasy, 54 pozycje przejść. Kontrola wejść i brył.",
+      "revision": "W660C122",
+      "ok": true,
+      "evidence": "check122.json"
+    },
+    {
+      "ids": [
+        "DBAB"
+      ],
+      "action": "render",
+      "note": "Pełna scena. Zgodne ustawienia kamer w komplecie wymaganych par.",
+      "revision": "W660C122",
+      "matched": true,
+      "evidence": "check122.json",
+      "views": [
+        "detail",
+        "front",
+        "left",
+        "pedestrian",
+        "right",
+        "street"
+      ]
+    },
+    {
+      "ids": [
+        "DBAB"
+      ],
+      "action": "review",
+      "note": "10 wspólnych ujęć z C120, 11 z C121. Napis GRANDA widoczny, odwrotna strona potwierdzona lokalnie. Brak przerw przy łuku narożnika. Wykusz, dalsza część sklepu i dach szacowane, stylizowane figura i kartusz. Bez oceny płynności w ruchu.",
+      "revision": "W660C122",
+      "reviewer": "corner-review",
+      "decision": "PASS",
+      "scores": {
+        "shape": 18,
+        "facade": 18,
+        "openings": 13,
+        "roof": 7,
+        "ground": 9,
+        "materials": 8,
+        "details": 4,
+        "surroundings": 4,
+        "technical": 5
+      },
+      "blockers": [],
+      "evidence": "Atlas W660C122, views/DBAB-* i historic-DBAB-*"
+    },
+    {
+      "ids": [
+        "DAC2"
+      ],
+      "action": "research",
+      "note": "Od Wałowej dwie osie na wykuszu, para nad portalem, dalej trzy i dwie. Wykusz z podparciem, metalową lukarną i kratką. Od Goldhammera cztery pary z balkonem nad dwiema witrynami.",
+      "revision": "W660C122",
+      "refs": [
+        "https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Goldhammera_1.jpg",
+        "https://st-kazo.pl/images/960x720/2023/07/04/47/lokal-tarnow-ul-walowa-Wo35apke08eb%2C3954269.jpg",
+        "https://www.osmol.pl/tarnow-atrakcje-turystyczne/"
+      ]
+    },
+    {
+      "ids": [
+        "DAC2"
+      ],
+      "action": "baseline",
+      "note": "Pełne kadry C120.",
+      "revision": "W660C122",
+      "evidence": "Atlas W660C122, C120 views/DAC2-*"
+    },
+    {
+      "ids": [
+        "DAC2"
+      ],
+      "action": "change",
+      "note": "Poprawione okna, wykusz, fryz, dach, witryny i balkon. Portal cofnięty o 0,94 m ze stopniami i poręczami. Usunięte trzy trójkąty starszego modelu zasłaniające drzwi w C121.",
+      "revision": "W660C122",
+      "author": "implementation"
+    },
+    {
+      "ids": [
+        "DAC2"
+      ],
+      "action": "test",
+      "note": "75 startów, 1431 próbek trasy, 54 pozycje przejść. Kontrola wejść i brył.",
+      "revision": "W660C122",
+      "ok": true,
+      "evidence": "check122.json"
+    },
+    {
+      "ids": [
+        "DAC2"
+      ],
+      "action": "render",
+      "note": "Pełna scena. Zgodne ustawienia kamer w komplecie wymaganych par.",
+      "revision": "W660C122",
+      "matched": true,
+      "evidence": "check122.json",
+      "views": [
+        "detail",
+        "front",
+        "left",
+        "pedestrian",
+        "right",
+        "street"
+      ]
+    },
+    {
+      "ids": [
+        "DAC2"
+      ],
+      "action": "review",
+      "note": "7 ujęć względem C120 i C121, 4 dodatkowe względem C121. Drzwi widoczne na wprost i z obu stron. Bez ubytków powierzchni sąsiadów. Uproszczone boniowanie, cokół, balustrada i rozety. Ciemne szkło, nie badano migotania w ruchu.",
+      "revision": "W660C122",
+      "reviewer": "square-review",
+      "decision": "PASS",
+      "scores": {
+        "shape": 19,
+        "facade": 18,
+        "openings": 14,
+        "roof": 9,
+        "ground": 8,
+        "materials": 8,
+        "details": 4,
+        "surroundings": 4,
+        "technical": 4
+      },
+      "blockers": [],
+      "evidence": "Atlas W660C122, views/DAC2-* i historic-DAC2-*"
     }
   ]
 }

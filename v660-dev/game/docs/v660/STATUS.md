@@ -1,3 +1,7 @@
+## 2026-12-30 - W660C122
+
+[Wałowa 29 i Goldhammera 1 po poprawkach C121](checkpoint122.md). 13 PASS, 296 otwartych. [Minimalne próby i kontrola starszych warstw](../../qa/README.md). Następne cele to górne elewacje Wałowej 47 i brakująca Brama Pilzneńska 4. [Materiały badacza](references121.md).
+
 ## 2026-12-30 - W660C120
 
 [Odbiór Lwowskiej 2, parter Wałowej 47 i baza dla kolejnych budynków](checkpoint120.md). 11 PASS, 298 otwartych. Patrz [procedura QA](../../qa/README.md) i [nowe zdjęcia](references120.md). Kolejny cel DBAB.
