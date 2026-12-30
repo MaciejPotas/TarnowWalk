@@ -35,6 +35,12 @@ const MOS_VIEWS=[
  ["0EE4-north", -1852, -14.1, -288, -1856, -14, -253, 61],
  ["0EE4-west", -1882, -14.3, -258, -1838, -13.7, -255, 59],
  ["0EE4-plan", -1858, 58, -247, -1858, -16, -265, 62],
+ ["E01C-cross",-796.25,-12.45,87.66,-802.,-13.,82.88,57],
+ ["E01C-cars",-807.5,-11.7,78.32,-801.6,-13.,83.,64],
+ ["E01C-plan",-801.5,10.,85.3,-802.,-13.9,83.1,56],
+ ["DF14-stop",-890,-12.38,86.,-895.53,-12.83,87.6,58],
+ ["DF14-drive",-873,-11.97,76.,-888.,-13.,81.,52],
+ ["DF14-walk",-901.,-12.33,86.2,-883.,-12.38,85.6,53],
  ["DF14-east", -866, -12.1, 81, -901, -11, 80, 61],
  ["DF14-west", -905, -11.9, 84, -862, -11, 81, 61],
  ["DF14-plan", -880, 41, 98, -880, -14, 81, 56]
@@ -45,6 +51,8 @@ const SCOPES={
  "mos9":[["D6AD"], [-310, 13], ["D6AD-front", "D6AD-left", "D6AD-right", "D6AD-walk", "D6AD-detail", "D6AD-street", "D6AD-roof","D6AD-arms"]],
  "mos10":[["E0D3"], [-282, 44], ["E0D3-front", "E0D3-left", "E0D3-right", "E0D3-walk", "E0D3-detail", "E0D3-street", "E0D3-roof","E0D3-sign","E0D3-canopy"]],
  "moswest":[["0EE4", "0EE5", "D4CC", "0469", "E846"], [-1858, -260], ["0EE4-east", "0EE4-north", "0EE4-west", "0EE4-plan","0EE4-cycle"]],
+ "moscross":[["E01C","DF42","DE7A"],[-803,83],["E01C-cross","E01C-cars","E01C-plan"]],
+ "moslife":[["DF14","E8A5","DB06","DB05"],[-881,81],["DF14-stop","DF14-drive","DF14-walk","DF14-plan"]],
  "mosjoin":[["DF14", "E8A5", "DB06", "DB05"], [-881, 81], ["DF14-east", "DF14-west", "DF14-plan"]],
  "dbab":[["DBAB"],[270,-228],["DBAB-front", "DBAB-left", "DBAB-walowa", "DBAB-return", "DBAB-oriel"]],
  "shop47":[["E093"],[399,-164],["E093-front", "E093-right", "E093-detail"]],
@@ -236,7 +244,7 @@ func start():
     return
   var sampled=0
   var probes=JSON.parse_string(FileAccess.get_file_as_string("res://v660/moscickiego/roads.json")).axis
-  if group_name=="mosjoin":
+  if group_name in ["mosjoin","moslife"]:
    for x in [-881.,-880.1,-880.,-879.9,-879.]:
     for offset in [-4.4,0.,4.4]:probes.append([x,81.18+offset])
   if group_name=="moswest":
@@ -289,6 +297,81 @@ func start():
   if not sampled:
    get_tree().quit(2)
    return
+ if group_name=="moscross":
+  var life=preload("res://v660/moscickiego/life.gd").new()
+  life.setup(scene)
+  var eye=Camera3D.new()
+  surface.add_child(eye)
+  eye.position=Vector3(-802,-12.,83.)
+  var settings={"people":2,"people_pct":46,"traffic":1,"traffic_pct":30,"season":2}
+  var crossing=life.walkers.filter(func(w):return w.role=="cross" and absf(w.s-life.at_node(42))<.1)[0]
+  crossing.pause=1.
+  for lane in life.lanes:
+   var s=lane.path.get_closest_offset(Vector3(-802.,-14.,83.))
+   lane.acquire(s-20.)
+  var gap=INF
+  var stopped=false
+  var resumed=false
+  var frames=1620 if DisplayServer.get_name()=="headless" else 285
+  for k in frames:
+   life.simulate(1./60.,eye,settings,0.)
+   if k%12==0:await get_tree().physics_frame
+   for lane in life.lanes:
+    var v=lane.vehicles[0]
+    var q=v.node.to_local(crossing.position)
+    var dims=preload("res://v660/models.gd").dimensions(v.index)
+    var distance=Vector2(maxf(0.,absf(q.x)-dims.x*.5),maxf(0.,absf(q.z)-dims.z*.5)).length()
+    gap=minf(gap,distance)
+    if v.speed<.05:stopped=true
+    if stopped and life.crossed>0 and v.speed>1.:resumed=true
+  print("TW_MOS crossing ",frames," ",life.crossed," ",life.brakes," ",gap," ",stopped," ",resumed)
+  if gap<.35 or (frames==1620 and (life.crossed<1 or life.brakes==0 or not stopped or not resumed)):
+   push_error("Failed to yield at Pułaskiego")
+   get_tree().quit(2)
+   return
+  eye.queue_free()
+ if group_name=="moslife":
+  var life=preload("res://v660/moscickiego/life.gd").new()
+  life.setup(scene)
+  var eye=Camera3D.new()
+  surface.add_child(eye)
+  eye.position=Vector3(-881,-12.,81.)
+  var settings={"people":2,"people_pct":46,"traffic":1,"traffic_pct":30,"season":2}
+  for lane in life.lanes:
+   var s=lane.path.get_closest_offset(Vector3(-881.,-14.,81.))
+   lane.acquire(s-20.)
+  var anchor=life.at_node(44)
+  for i in [0,1]:
+   var w=life.walkers[i]
+   w.s=anchor-6.*i
+   w.progress=w.s
+   w.low=w.s-20.
+   w.high=w.s+20.
+   w.position=life.target(w,w.s)
+  life.scan(eye,settings)
+  var old=life.walkers[0].position
+  var car=life.lanes[0].vehicles[0].node
+  var before=car.position
+  for k in 75:
+   life.simulate(1./60.,eye,settings,0.)
+   if k%10==0:await get_tree().physics_frame
+  var n=life.walkers.filter(func(w):return w.actor!=null).size()
+  for w in life.walkers:
+   if not w.actor:continue
+   var p=w.actor.global_position
+   var ray=scene.get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(p+Vector3.UP*.15,p-Vector3.UP*.15,1))
+   if not ray or absf(ray.position.y-p.y)>.04:
+    push_error("Unsupported pedestrian "+str(w.id))
+    get_tree().quit(2)
+    return
+  var travel=car.position.distance_to(before)
+  var moved=life.walkers[0].position.distance_to(old)
+  print("TW_MOS motion ",n," ",moved," ",travel)
+  if n<3 or moved<.7 or travel<2.:
+   push_error("No motion at Pułaskiego")
+   get_tree().quit(2)
+   return
+  eye.queue_free()
  print("TW_SPOT built ",JSON.stringify(built)," ",Time.get_ticks_msec())
  if DisplayServer.get_name()=="headless":
   print("TW_SPOT geometry only ",views.size())

@@ -25,7 +25,7 @@ def sources():
         for section in path.read_text('utf-8-sig').split('\n## ')[1:]:
             title=section.split('\n')[0]
             key=title.split(' · ')[0]
-            if re.fullmatch('[A-F0-9]{4}',key):
+            if re.fullmatch('[A-F0-9]{4}|osm-[0-9]+',key):
                 cards[key]=(path.name,section)
     return cards
 
@@ -95,8 +95,15 @@ def entries():
             if len(scores)>1:r['previous']=scores[-2]
         if key in ('D7D6','D7D7','D6AD','E0D3'):
             r['renders']=(r['renders']+' mos-block1').strip()
-        if key in ('HOD','BIKE','PKP','ZEBRA'):
+        if key in ('HOD','BIKE','PKP','ZEBRA') and 'mos-west6' not in r['renders']:
             r['renders']+=' mos-west6'
+        if key in ('N4958532749','N9249063048'):
+            r.update(commit='MOS-009',status='INDEPENDENT_REVIEW',
+                     renders='mos-life1 mos-life2 mos-life3' if key=='N4958532749' else 'mos-cross1',
+                     issues='Próba ruchu, brak odbioru wyposażenia',next='Ocenić w pełnym otoczeniu')
+        if key=='DF45':r['address']='Ignacego Mościckiego 27A · Muzeum'
+        if key=='osm-906074649':
+            r['address']='Budynek przy przejeździe 115'
     assert len(set(r['id'] for r in rows))==len(rows)
     assert set(reviews)<={r['id'] for r in rows}
     return rows

@@ -55,3 +55,9 @@ Headless sprawdził 84 starty. Próba trzech linii po 1822 punkty bez braku pod�
 |27|28|57,181|114|120146|2883349280|
 
 Brak przyznanych końcowych PASS. Kontrola widoku wschodniego z auta przy Hodowlanej ujawnia puste ściany i brak wyposażenia działek. Wymagana rekonstrukcja indywidualna.
+
+## MOS-009 • ruch lokalny
+
+Pierwszy kadr mos-life1 pokazał osobę bez podłoża przy granicy próby. Przed przyjściem na przejście piesi oczekują teraz na wysokości chodnika. W mos-life2 audyt potwierdził ruch i oparcie pięciu aktorów, ale wskazał skok szerokości chodnika, kierunek osoby na zebrze i zbyt krótką próbę. W mos-life3 dodano płynne przejścia szerokości, ograniczenie przemieszczenia, test odległości od podłoża do 4 cm i korektę kierunku. Wykrywanie nadjeżdżającego auta gracza zależy od prędkości i wektora ruchu. Każda próba ma cztery kadry. Przygotowana lokalnie scena mos-cross1 to węzeł 42, pasy z OSM i trzy kamery. Headless przez 1620 kroków po 1/60 s, jedno przejście, 195 ograniczeń prędkości w krokach symulacji, odstęp minimalny 1,681 m od prostokąta pojazdu, zatrzymanie i ponowne ruszenie. Kadry po 285 krokach. W mos009b przez 27 s zwykłej symulacji przy starcie 26 ruszyły obie grupy pieszych i obie kolejki aut. Jedna osoba czekała przy przystanku, ukończono dwa przejścia, bez wymuszenia hamowania. 84 starty headless i trzy linie po 1822 próbki.
+
+Ponowny audyt mos-west6 wykazał usunięcie kolizji na południowym chodniku. PKP 76 (20/16/12/11/17) REWORK. Bez zmian dla pozostałych trzech elementów skrzyżowania. Nowy materiał porównawczy w [karcie przejazdu](references/skrzyzowania.md).

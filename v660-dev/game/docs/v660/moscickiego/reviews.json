@@ -1,20 +1,166 @@
 {
- "D7D7": ["LOCAL_ACCEPTED", "f0be88b", "Skrajna krata i cokół blisko gruntu, rury przy pałacu.", "Zmierzyć prześwit, poprawić antenę, sprawdzić w mieście.", [
-  ["mos-7a",73,"Boczna kondygnacja i drzwi bez potwierdzenia."],
-  ["mos-7b",82,"Trzy poziomy, siedem osi, kraty i kominy. Próg 11,84 mm."]]],
- "D6AD": ["LOCAL_ACCEPTED", "f0be88b", "Ogród, napis na tablicy, fryz i luneta.", "Sprawdzić styk z nr 7, migotanie i porównać w pełnym mieście.", [
-  ["mos-9a",75,"Cokół przecinał bramę."],
-  ["mos-9b",80,"Brama drożna. Brakuje skrzynek i herbu."],
-  ["mos-9c",82,"Poprawione skrzynki i tarcza. Próg 6,45 mm."]]],
- "E0D3": ["LOCAL_ACCEPTED", "4414ea0", "Brak okien połaciowych i podziału placu. Sprawdzić rolety w ruchu.", "Dopasować połać, dojście i odbicia wiatrołapu. Integracja z nr 12.", [
-  ["mos-10a",70,"Okna boczne, osadzenie dachu i szyb."],
-  ["mos-10b",78,"Lepsza geometria. Tekst poza tablicą, zbyt szerokie okna i długa poręcz."],
-  ["mos-10c",81,"Napisy, godła i rytm okien poprawione. Próg 7,32 mm."]]],
- "JOIN": ["LOCAL_ACCEPTED", "4414ea0", "Brak szerokiego dojścia do Dembowskiego.", "Rozszerzyć otoczenie próby i sprawdzić w ruchu.", [
-  ["mos-join1",null,"Brak pomiaru granicy."],["mos-join2",null,"Próbki po obu stronach."],["mos-join3",86,"17 próbek bez szwu."]]],
- "HOD": ["REWORK", "4414ea0", "Ostre narożniki, za długa wyspa, brak parkingu i szpalerów.", "Odwzorować łuki i pola wyłączone z ruchu.", [
-  ["mos-west1",null,"Brak zachodniego wylotu."],["mos-west2",null,"Wloty."],["mos-west3",null,"Pasy."],["mos-west4",null,"Geometria wlotów."],["mos-west5",72,"Dwa ramiona o poprawionej szerokości."]]],
- "ZEBRA": ["LOCAL_ACCEPTED", "4414ea0", "Do sprawdzenia ruch i dojścia.", "Zweryfikować ponownie po zmianach wlotu.", [["mos-west5",82,"Dwie zebry, azyl i pola ostrzegawcze."]]],
- "BIKE": ["REWORK","4414ea0","Brak ciągłości przy krawędzi i piktogramów.","Dopasować łuk trasy i obniżenia.",[["mos-west5",76,"Czerwone pasy i białe prostokąty."]]],
- "PKP": ["REWORK","4414ea0","Kolizja rogatki i masztu z chodnikiem, niepotwierdzona sygnalizacja.","Powtórzyć audyt po przeniesieniu urządzeń i teście kapsuły.",[["mos-west5",64,"Zgodny rozstaw 1,435 m. Sprawdzić w ruchu."]]]
+  "D7D7": [
+    "LOCAL_ACCEPTED",
+    "f0be88b",
+    "Skrajna krata i cokół blisko gruntu, rury przy pałacu.",
+    "Zmierzyć prześwit, poprawić antenę, sprawdzić w mieście.",
+    [
+      [
+        "mos-7a",
+        73,
+        "Boczna kondygnacja i drzwi bez potwierdzenia."
+      ],
+      [
+        "mos-7b",
+        82,
+        "Trzy poziomy, siedem osi, kraty i kominy. Próg 11,84 mm."
+      ]
+    ]
+  ],
+  "D6AD": [
+    "LOCAL_ACCEPTED",
+    "f0be88b",
+    "Ogród, napis na tablicy, fryz i luneta.",
+    "Sprawdzić styk z nr 7, migotanie i porównać w pełnym mieście.",
+    [
+      [
+        "mos-9a",
+        75,
+        "Cokół przecinał bramę."
+      ],
+      [
+        "mos-9b",
+        80,
+        "Brama drożna. Brakuje skrzynek i herbu."
+      ],
+      [
+        "mos-9c",
+        82,
+        "Poprawione skrzynki i tarcza. Próg 6,45 mm."
+      ]
+    ]
+  ],
+  "E0D3": [
+    "LOCAL_ACCEPTED",
+    "4414ea0",
+    "Brak okien połaciowych i podziału placu. Sprawdzić rolety w ruchu.",
+    "Dopasować połać, dojście i odbicia wiatrołapu. Integracja z nr 12.",
+    [
+      [
+        "mos-10a",
+        70,
+        "Okna boczne, osadzenie dachu i szyb."
+      ],
+      [
+        "mos-10b",
+        78,
+        "Lepsza geometria. Tekst poza tablicą, zbyt szerokie okna i długa poręcz."
+      ],
+      [
+        "mos-10c",
+        81,
+        "Napisy, godła i rytm okien poprawione. Próg 7,32 mm."
+      ]
+    ]
+  ],
+  "JOIN": [
+    "LOCAL_ACCEPTED",
+    "4414ea0",
+    "Brak szerokiego dojścia do Dembowskiego.",
+    "Rozszerzyć otoczenie próby i sprawdzić w ruchu.",
+    [
+      [
+        "mos-join1",
+        null,
+        "Brak pomiaru granicy."
+      ],
+      [
+        "mos-join2",
+        null,
+        "Próbki po obu stronach."
+      ],
+      [
+        "mos-join3",
+        86,
+        "17 próbek bez szwu."
+      ]
+    ]
+  ],
+  "HOD": [
+    "REWORK",
+    "4414ea0",
+    "Ostre narożniki, za długa wyspa, brak parkingu i szpalerów.",
+    "Odwzorować łuki i pola wyłączone z ruchu.",
+    [
+      [
+        "mos-west1",
+        null,
+        "Brak zachodniego wylotu."
+      ],
+      [
+        "mos-west2",
+        null,
+        "Wloty."
+      ],
+      [
+        "mos-west3",
+        null,
+        "Pasy."
+      ],
+      [
+        "mos-west4",
+        null,
+        "Geometria wlotów."
+      ],
+      [
+        "mos-west5",
+        72,
+        "Dwa ramiona o poprawionej szerokości."
+      ]
+    ]
+  ],
+  "ZEBRA": [
+    "LOCAL_ACCEPTED",
+    "4414ea0",
+    "Do sprawdzenia ruch i dojścia.",
+    "Zweryfikować ponownie po zmianach wlotu.",
+    [
+      [
+        "mos-west5",
+        82,
+        "Dwie zebry, azyl i pola ostrzegawcze."
+      ]
+    ]
+  ],
+  "BIKE": [
+    "REWORK",
+    "4414ea0",
+    "Brak ciągłości przy krawędzi i piktogramów.",
+    "Dopasować łuk trasy i obniżenia.",
+    [
+      [
+        "mos-west5",
+        76,
+        "Czerwone pasy i białe prostokąty."
+      ]
+    ]
+  ],
+  "PKP": [
+    "REWORK",
+    "245c39f",
+    "Profil szyn, układ ramion i zgodność urządzeń ze zdjęciem ulicznym.",
+    "Porównać urządzenia z fotografią z 2021 r. Zbadać marsz po płytach.",
+    [
+      [
+        "mos-west5",
+        64,
+        "Zgodny rozstaw 1,435 m. Sprawdzić w ruchu."
+      ],
+      [
+        "mos-west6",
+        76,
+        "Maszt poza chodnikiem, 270 prób prześwitu. Brak pełnego odbioru."
+      ]
+    ]
+  ]
 }

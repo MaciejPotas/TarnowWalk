@@ -124,6 +124,27 @@ func run(controller):
    elif how==2:ok=ok and gap<1.5
    else:ok=ok and hub.ride.body in hub.ride.cars
    if index>=25:ok=ok and gap<16. and hub.near_moscickiego(position)
+   if corridor and not rendered and index==26 and how==0:
+    var life=hub.ext.get_node("MoscickiegoLife")
+    var crossings=life.crossed
+    var snapshots={}
+    var traffic={}
+    for w in life.walkers:
+     if w.actor and w.role=="walk":snapshots[w.id]=w.position
+    for lane in life.lanes:
+     for v in lane.vehicles:traffic[v.node]=v.s
+    await wait_physics(1620)
+    var directions={}
+    var driving=0
+    var transit=0
+    for w in life.walkers:
+     if w.actor and w.role=="wait":transit+=1
+     if w.actor and snapshots.has(w.id) and snapshots[w.id].distance_to(w.position)>2.:
+      directions[signi(int(w.dir))]=true
+    for lane in life.lanes:
+     if lane.vehicles.any(func(v):return traffic.has(v.node) and v.s-traffic[v.node]>5.):driving+=1
+    print("TW_MOS integrated ",directions.size()," ",driving," ",transit," ",life.crossed-crossings," ",life.brakes)
+    verify(driving==2 and transit>=1 and directions.size()==2 and life.crossed>crossings,"Mościckiego simulation")
    verify(ok,"%s %d distance %.2f"%[dest[0],how,gap])
    results.append({"name":dest[0],"index":index,"mode":how,"ok":ok,"distance":gap,"ms":Time.get_ticks_msec()-start_ms})
    if rendered:await frame("mos-%02d-mode-%d"%[index,how] if index>=25 else "mode-%d"%how)

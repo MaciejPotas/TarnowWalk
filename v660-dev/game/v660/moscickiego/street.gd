@@ -17,7 +17,7 @@ static func furniture(d,scope=""):
  var data=JSON.parse_string(FileAccess.get_file_as_string("res://v660/moscickiego/roads.json"))
  for row in data.features:
   if row[2]!="bus_stop":continue
-  if scope!="" and (scope!="mosjoin" or row[0]!="4958532749"):continue
+  if scope!="" and (scope not in ["mosjoin","moslife"] or row[0]!="4958532749"):continue
   var p=ground(d,row[1][0],row[1][1])
   m.group="Stop_"+row[0]
   var yaw=.02 if p.x> -1000 else .46
