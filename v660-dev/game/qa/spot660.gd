@@ -7,6 +7,15 @@ const SHOP47=[["E093-front", 416.326995849609, 4.05619192123413, -160.4400024414
 const RYBNA29=[["DBAB-sign",275.76,6.434,-237.79,270.32,7.36,-233.86,56],["DBAB-cassette",265.94,6.81,-237.453,270.27,7.68,-233.803,39],["DBAB-front", 282.265014648438, 5.96554517745972, -246.309005737305, 273.86762864981296, 9.910366743229865, -237.7367301706835, 59.0], ["DBAB-left", 275.5, 6.17000007629395, -243.600006103516, 268.52514928068814, 11.153848815454662, -233.83519901667017, 78.0], ["DBAB-walowa", 270.100006103516, 6.80000019073486, -244.699996948242, 267.18956848142665, 8.670989629468426, -233.05828947691603, 67.0], ["DBAB-return", 284.21, 6.63, -222.72, 273.48, 11.0, -224.05, 68.0], ["DBAB-oriel", 276.35, 12.88, -240.73, 268.54, 13.4, -233.79, 66.0]]
 const GOLD=[["DAC2-walowa",298.6,6.1,-230.73,300.6,11.46,-244.4,71],["DAC2-gate",297.24,5.92,-235.35,299.98,6.06,-244.48,46],["DAC2-corner",277.18,5.68,-233.9,291.5,11.67,-246.2,58],["DAC2-rail",281.87,5.85,-250.54,291.16,8.24,-250.01,56],["DAC2-dormer",296.91,17.23,-234.67,295.8,19.65,-245.49,48]]
 const MOS_VIEWS=[
+ ["112-front",-323.76,-9.41,34.46,-322.89,-9.32,39.58,58],
+ ["112-left",-322.06,-9.43,36.73,-323.24,-9.22,39.54,76],
+ ["112-right",-324.94,-9.39,35.6,-322.80,-9.33,39.51,67],
+ ["112-walk",-324.03,-9.27,29.52,-322.88,-9.44,39.24,51],
+ ["112-roof",-322.,1.4,39.73,-322.39,-9.05,41.45,51],
+ ["112-flash",-323.85,-7.71,37.13,-323.63,-7.97,39.46,33],
+ ["112-street",-329.62,-9.73,21.56,-325.32,-9.91,28.04,64],
+ ["112-screen",-325.7,-9.55,24.38,-325.59,-9.93,28.11,79],
+ ["112-context",-326.,12.,16.12,-322.,-8.,36.91,55],
  ["DF14-shelter", -891.21, -12.47, 82.04, -891.23, -12.765, 89.095, 46],
  ["DF14-bench", -893.9, -12.46, 86.23, -890.8, -12.94, 89.41, 59],
  ["DF14-back", -886.6, -12.47, 90.68, -892.0, -12.72, 89.66, 64],
@@ -80,6 +89,7 @@ const MOS_VIEWS=[
  ["DF14-plan", -880, 41, 98, -880, -14, 81, 56]
 ]
 const SCOPES={
+ "mos112":[["osm-221183006","E0CF","D7F4","E0D1"],[-324,33],["112-front","112-left","112-right","112-walk","112-roof","112-flash","112-street","112-screen","112-context"]],
  "mosblock":[["D6AD","D7D7","D7D6","E0D3"],[-286,24],["D6AD-front","D6AD-right","D7D7-front","D7D7-street","E0D3-front","E0D3-street","D7D7-roof"]],
  "mos7":[["D7D7"],[-286,15],["D7D7-front","D7D7-left","D7D7-right","D7D7-walk","D7D7-detail","D7D7-street","D7D7-roof"]],
  "mos9":[["D6AD"], [-310, 13], ["D6AD-front", "D6AD-left", "D6AD-right", "D6AD-walk", "D6AD-detail", "D6AD-street", "D6AD-roof","D6AD-arms"]],
@@ -326,6 +336,84 @@ func start():
     return
   var center=SCOPES[group_name][1]
   var ground=scene.get_world_3d().direct_space_state
+  if "osm-221183006" in targets:
+   var shots=0
+   for edge in [[-324.914,39.61,-321.07,39.007,"Lot_osm-221183006"],[-323.25,26.,-327.42,30.20,"MOS_112_Screen"]]:
+    var a=Vector3(edge[0],0.,edge[1])
+    var b=Vector3(edge[2],0.,edge[3])
+    for step in range(1,10):
+     var p=a.lerp(b,step*.1)
+     p.y=preload("res://v660/promenade.gd").floor_sample(scene,p)
+     var normal=a.direction_to(b).cross(Vector3.UP)
+     for y in [.45,1.52,2.45]:
+      var start=p+Vector3.UP*y
+      var hit=ground.intersect_ray(PhysicsRayQueryParameters3D.create(start+normal*.57,start-normal*.57))
+      if not hit or hit.collider.name!=edge[4]:
+       push_error("Yard wall or screen missing "+str(start))
+       get_tree().quit(2)
+       return
+      shots+=1
+   for j in 36:
+    var p=Vector3(-324.16+.032*j,0.,30.6+j*.21)
+    p.y=preload("res://v660/promenade.gd").floor_sample(scene,p)
+    var hit=ground.intersect_ray(PhysicsRayQueryParameters3D.create(p+Vector3.UP*7.,p-Vector3.UP*.1))
+    if not hit or absf(hit.position.y-p.y)>.035:
+     push_error("Covered yard "+str(p))
+     get_tree().quit(2)
+     return
+   var residual=0.
+   for ix in 3:
+    for iz in 3:
+     var p=Vector3(-324.+ix,-10.729+.015*(ix-1),37.+iz*.65)
+     var hit=ground.intersect_ray(PhysicsRayQueryParameters3D.create(p+Vector3.UP*.28,p-Vector3.UP*.28))
+     if not hit or absf(hit.position.y-p.y)>.032:
+      push_error("112 courtyard crossfall "+str(p))
+      get_tree().quit(2)
+      return
+     residual=maxf(residual,absf(hit.position.y-p.y))
+   print("TW_MOS crossfall 9 ",residual)
+   var guard=scene.get_node("MOS_112_Screen")
+   var probe=PhysicsShapeQueryParameters3D.new()
+   var person=CapsuleShape3D.new()
+   person.height=1.76
+   person.radius=.38
+   probe.shape=person
+   for k in 2:
+    var sign0=1. if k else -1.
+    var p=guard.to_global(Vector3(sign0*2.914,0.,0.))
+    var n=guard.basis.z*.26
+    var ray=ground.intersect_ray(PhysicsRayQueryParameters3D.create(p+n,p-n))
+    if not ray or ray.collider!=guard:
+     push_error("Open end on enclosure "+str(sign0))
+     get_tree().quit(2)
+     return
+    for j in 48:
+     var foot=guard.to_global(Vector3(sign0*(2.94-j*.1225),0.,1.02))
+     foot.y=preload("res://v660/promenade.gd").floor_sample(scene,foot)
+     probe.transform=Transform3D(Basis.IDENTITY,foot+Vector3.UP*.96)
+     probe.motion=guard.basis.x*(-sign0*.1225)
+     if ground.intersect_shape(probe,1) or ground.cast_motion(probe)[0]<1.:
+      push_error("Blocked enclosure approach "+str(foot))
+      get_tree().quit(2)
+      return
+   print("TW_MOS screen 2 96")
+   var roof=scene.get_node("Lot_osm-221183006/Envelope").mesh
+   var vertices=roof.surface_get_arrays(1)[Mesh.ARRAY_VERTEX]
+   var base=preload("res://v660/promenade.gd").floor_sample(scene,Vector3(-323.13,0,37.93))
+   var surface_area=0.
+   for j in range(0,vertices.size(),3):
+    surface_area+=absf((vertices[j+1]-vertices[j]).cross(vertices[j+2]-vertices[j]).y)*.5
+   var low=INF
+   var high=-INF
+   for v in vertices:
+    low=minf(low,v.y-base)
+    high=maxf(high,v.y-base)
+   if absf(surface_area-16.96)>.04 or absf(low-2.65)>.04 or absf(high-3.05)>.04:
+    push_error("112 roof discrepancy "+str([surface_area,low,high]))
+    get_tree().quit(2)
+    return
+   print("TW_MOS footprint ",surface_area," ",low," ",high)
+   print("TW_MOS yard ",shots," 36")
   if "E0CF" in targets:
    var lot=scene.get_node("Lot_E0CF")
    var sweep=PhysicsShapeQueryParameters3D.new()

@@ -25,17 +25,17 @@ E0D3,Ignacego Mościckiego 10,1,1220.Ap,poczatek.md,bdot-id,3,78,81,Brak okien p
 D7D7,Ignacego Mościckiego 7,1,1122.Dw,poczatek.md,bdot-id,2,73,82,"Skrajna krata i cokół blisko gruntu, rury przy pałacu.",LOCAL_ACCEPTED,audyt,f0be88b,mos-7a mos-7b mos-block1 mos-group2 mos-group4 mos-group5,"Zmierzyć prześwit, poprawić antenę, sprawdzić w mieście.",80,REJECTED,68,Uwydatnić cokół
 D6AD,Ignacego Mościckiego 9,1,1130.Dp,poczatek.md,bdot-id,3,80,82,"Ogród, napis na tablicy, fryz i luneta.",LOCAL_ACCEPTED,audyt,f0be88b,mos-9a mos-9b mos-9c mos-block1 mos-group2 mos-group4 mos-group5,"Sprawdzić styk z nr 7, migotanie i porównać w pełnym mieście.",80,REJECTED,66,Odszukać wejście
 E0CF,Ignacego Mościckiego 12,1,1220.Sf,starowolskiego.md,bdot-id,4,84,86,"Niepotwierdzony tył, baner i parking uproszczone. Do wyjaśnienia zachodnia część dachu.",LOCAL_ACCEPTED,audyt,cd3715e,mos-12b mos-12c mos-12d mos-12f mos-group2 mos-group4 mos-group5,"Zbadać przerwę 1,33 m między ogrodzeniem a D7F4 i chodnik przy autach.",80,REJECTED,67,Odsłonić oba skosy
-E0D2,Ignacego Mościckiego 12,1,1110.Dj,pomiary.md,bdot-id,0,,,Opracować cokół,REJECTED,,,,Uzupełnić widoki uliczne i porównać obrys,80,REJECTED,69,Opracować cokół
-E0D1,,1,1230.Ph,pomiary.md,bdot-id,0,,,Skierować front na schody,REJECTED,,,,Uzupełnić widoki uliczne i porównać obrys,80,REJECTED,78,Skierować front na schody
-osm-221183006,Ignacego Mościckiego 12,1,rozbieżny obrys,dachy.md,EGiB / ULDK,0,,,Dawny obrys 111_BUD w BDOT nie odpowiada obecnemu 112_BUD.,RESEARCH,,,,Opracować tylko tylny obiekt 112_BUD i ogrodzenie od ulicy.,80,,,
+E0D2,Ignacego Mościckiego 12,1,1110.Dj,dziedzince.md,bdot-id,0,,,Opracować cokół,REJECTED,,,,Porównać model z kartą i uzupełnić brakujące obserwacje,80,REJECTED,69,Opracować cokół
+E0D1,,1,1230.Ph,dziedzince.md,bdot-id,0,,,Skierować front na schody,REJECTED,,,,Porównać model z kartą i uzupełnić brakujące obserwacje,80,REJECTED,78,Skierować front na schody
+osm-221183006,Ignacego Mościckiego 12,1,112_BUD · zaplecze,dachy.md,EGiB / ULDK / ALS,3,50,51,"Niepotwierdzone otwory, funkcja, materiał i kolor.",RESEARCH,audyt,MOS-018,mos-112a mos-112b mos-112d mos-112c,Pozyskać ujęcie elewacji od podwórka.,80,,,
 D7F4,Ignacego Mościckiego 14,1,1264.Po,starowolskiego.md,bdot-id,0,,,Oświetlić próg,REJECTED,,,,Porównać model z kartą i uzupełnić brakujące obserwacje,80,REJECTED,72,Oświetlić próg
-DA5F,Szymona Starowolskiego 4,2,1122.Dw,pomiary.md,bdot-id,0,,,Pokazać drzwi,REJECTED,,,,Uzupełnić widoki uliczne i porównać obrys,80,REJECTED,66,Pokazać drzwi
-E013,Szymona Starowolskiego 2a,2,1122.Dw,pomiary.md,bdot-id,0,,,Skorygować środek frontu,REJECTED,,,,Uzupełnić widoki uliczne i porównać obrys,80,REJECTED,63,Skorygować środek frontu
+DA5F,Szymona Starowolskiego 4,2,1122.Dw,dziedzince.md,bdot-id,0,,,Pokazać drzwi,REJECTED,,,,Porównać model z kartą i uzupełnić brakujące obserwacje,80,REJECTED,66,Pokazać drzwi
+E013,Szymona Starowolskiego 2a,2,1122.Dw,dziedzince.md,bdot-id,0,,,Skorygować środek frontu,REJECTED,,,,Porównać model z kartą i uzupełnić brakujące obserwacje,80,REJECTED,63,Skorygować środek frontu
 DF80,Ignacego Mościckiego 16,2,1122.Dw,nid.md,bdot-id,0,,,Pokazać drzwi,REJECTED,,,,Porównać model z kartą i uzupełnić brakujące obserwacje,80,REJECTED,64,Pokazać drzwi
 E012,Ignacego Mościckiego 13 / Szymona Starowolskiego 2,2,1122.Dw,starowolskiego.md,bdot-id,0,,,Szerzej pokazać dół,REJECTED,,,,Porównać model z kartą i uzupełnić brakujące obserwacje,80,REJECTED,69,Szerzej pokazać dół
-DC72,Ignacego Mościckiego 15a,2,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Uzupełnić widoki uliczne i porównać obrys,80,,,
-E010,,2,1242.Gr,pomiary.md,bdot-id,0,,,Zdjąć na wprost,REJECTED,,,,Uzupełnić widoki uliczne i porównać obrys,80,REJECTED,68,Zdjąć na wprost
-E011,Ignacego Mościckiego 15a,2,1110.Dj,pomiary.md,bdot-id,0,,,Urozmaicić przyziemie,REJECTED,,,,Uzupełnić widoki uliczne i porównać obrys,80,REJECTED,71,Urozmaicić przyziemie
+DC72,Ignacego Mościckiego 15a,2,1110.Dj,dziedzince.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Porównać model z kartą i uzupełnić brakujące obserwacje,80,,,
+E010,,2,1242.Gr,dziedzince.md,bdot-id,0,,,Zdjąć na wprost,REJECTED,,,,Porównać model z kartą i uzupełnić brakujące obserwacje,80,REJECTED,68,Zdjąć na wprost
+E011,Ignacego Mościckiego 15a,2,1110.Dj,dziedzince.md,bdot-id,0,,,Urozmaicić przyziemie,REJECTED,,,,Porównać model z kartą i uzupełnić brakujące obserwacje,80,REJECTED,71,Urozmaicić przyziemie
 DF7E,Ignacego Mościckiego 18,2,1130.Kl,dachy.md,bdot-id,0,,,Dopracować zwieńczenie,REJECTED,,,,Porównać model z kartą i uzupełnić brakujące obserwacje,80,REJECTED,73,Dopracować zwieńczenie
 DB29,Ignacego Mościckiego 15,2,1122.Dw,nid.md,bdot-id,0,,,Zdjąć lewą bramę,REJECTED,,,,Porównać model z kartą i uzupełnić brakujące obserwacje,80,REJECTED,71,Zdjąć lewą bramę
 osm-1144163856,,2,yes,pomiary.md,unknown,0,,,Obrys bez potwierdzonej odrębnej bryły,RESEARCH,,,,Wyjaśnić dopasowanie i wysokość,80,,,
@@ -84,7 +84,7 @@ DEBF,Ignacego Mościckiego 44,3,1122.Dw,pomiary.md,bdot-id,0,,,Wzbogacić obrami
 DF44,Ignacego Mościckiego 27 / Ignacego Mościckiego 27A,3,1220.Sf,pomiary.md,bdot-id,0,,,Przybliżyć bramę,REJECTED,,,,Uzupełnić widoki uliczne i porównać obrys,80,REJECTED,67,Przybliżyć bramę
 DEC0,Ignacego Mościckiego 46,3,1110.Dj,nid.md,bdot-id,0,,,Pokazać główne wejście,REJECTED,,,,Porównać model z kartą i uzupełnić brakujące obserwacje,80,REJECTED,69,Pokazać główne wejście
 DF43,Ignacego Mościckiego 29,3,1230.Ph,pomiary.md,bdot-id,0,,,Pokazać drzwi w zbliżeniu,REJECTED,,,,Uzupełnić widoki uliczne i porównać obrys,80,REJECTED,70,Pokazać drzwi w zbliżeniu
-DEC2,Ignacego Mościckiego 48,3,1122.Dw,pomiary.md,bdot-id,0,,,Przesunąć kadr poza ścianę,REJECTED,,,,Uzupełnić widoki uliczne i porównać obrys,80,REJECTED,67,Przesunąć kadr poza ścianę
+DEC2,Ignacego Mościckiego 48,3,1122.Dw,pulaskiego.md,bdot-id,0,,,Przesunąć kadr poza ścianę,REJECTED,,,,Porównać model z kartą i uzupełnić brakujące obserwacje,80,REJECTED,67,Przesunąć kadr poza ścianę
 DB21,Ignacego Mościckiego 27a,3,1130.In,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
 E0E1,Sokoła 2 / Sokoła 4,3,1110.Dj,pomiary.md,bdot-id,0,,,Opracować głębię drzwi,REJECTED,,,,Uzupełnić widoki uliczne i porównać obrys,80,REJECTED,69,Opracować głębię drzwi
 E7E6,Ignacego Mościckiego 31,3,1110.Dj,pomiary.md,bdot-id,0,,,Doświetlić próg,REJECTED,,,,Uzupełnić widoki uliczne i porównać obrys,80,REJECTED,76,Doświetlić próg
@@ -104,14 +104,14 @@ DC79,Kazimierza Pułaskiego 27,3,1110.Dj,nid.md,bdot-id,0,,,Brak potwierdzenia f
 DE7A,Kazimierza Pułaskiego 31,3,1122.Dw,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
 DD24,Kazimierza Pułaskiego 33,3,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
 D80E,Kazimierza Pułaskiego 26,4,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
-DBBB,Ignacego Mościckiego 54,4,1230.Ph,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
-DC0E,Kazimierza Pułaskiego 30,4,1122.Dw,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+DBBB,Ignacego Mościckiego 54,4,1230.Ph,pulaskiego.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+DC0E,Kazimierza Pułaskiego 30,4,1122.Dw,pulaskiego.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
 DBBA,,4,1230.Ph,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
 DBB9,Ignacego Mościckiego 56,4,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
 DA2A,Kazimierza Pułaskiego 30a,4,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
 osm-946412136,Ignacego Mościckiego 58a,4,1110.Dj,pomiary.md,bdot-overlap,0,,,Obrys bez potwierdzonej odrębnej bryły,RESEARCH,,,,Wyjaśnić dopasowanie i wysokość,80,,,
 DB08,Ignacego Mościckiego 58,4,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
-DF14,Ignacego Mościckiego 41,4,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+DF14,Ignacego Mościckiego 41,4,1110.Dj,pulaskiego.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
 E8A5,Ignacego Mościckiego 60,4,1110.Dj,pomiary.md,bdot-overlap,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
 DA6D,,4,1271.Bg,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
 DB06,Ignacego Mościckiego 62,4,1110.Dj,wilsona-zachod.md,bdot-overlap,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
@@ -220,6 +220,7 @@ D4CC,Ignacego Mościckiego 111,7,1110.Dj,hodowlana.md,bdot-id,0,,,Brak potwierdz
 0469,Ignacego Mościckiego 113,7,1110.Dj,hodowlana.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
 0EE4,Ignacego Mościckiego 136,7,1110.Dj,hodowlana.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
 osm-229346363,Ignacego Mościckiego 115,7,1110.Dj,hodowlana.md,bdot-overlap,0,,,Obrys bez potwierdzonej odrębnej bryły,RESEARCH,,,,Wyjaśnić dopasowanie i wysokość,80,,,
+SCREEN112,Ogrodzenie przy Mościckiego 12,1,infrastruktura,dachy.md,ALS 2025 / zdjęcie częściowe,3,79,83,Wypełnienie i żywopłot przybliżone.,LOCAL_ACCEPTED,audyt,MOS-018,mos-112a mos-112b mos-112d mos-112c,Sprawdzić całą szerokość chodnika na styku z nr 14.,80,,,
 JOIN,Styk terenu przy Dembowskiego,4,infrastruktura,ulica.md,OSM / ortofoto,3,,86,Brak szerokiego dojścia do Dembowskiego.,LOCAL_ACCEPTED,audyt,4414ea0,mos-join1 mos-join2 mos-join3,Rozszerzyć otoczenie próby i sprawdzić w ruchu.,80,,,
 HOD,Hodowlana · jezdnie i wyspa,7,infrastruktura,ulica.md,OSM / ortofoto,5,,72,"Ostre narożniki, za długa wyspa, brak parkingu i szpalerów.",REWORK,audyt,4414ea0,mos-west1 mos-west2 mos-west3 mos-west4 mos-west5 mos-west6 mos-west8,Odwzorować łuki i pola wyłączone z ruchu.,80,,,
 ZEBRA,Hodowlana · przejście piesze,7,infrastruktura,ulica.md,OSM / ortofoto,1,,82,Do sprawdzenia ruch i dojścia.,LOCAL_ACCEPTED,audyt,4414ea0,mos-west5 mos-west6 mos-west8,Zweryfikować ponownie po zmianach wlotu.,80,,,

@@ -110,3 +110,9 @@ Włączono 92bff3b i 305feca. Uruchomiono mos-16a i mos-16b z kontrolą przejśc
 ## MOS-017 • wcześniejsze odmowy i zmiana obrysu przy nr 55
 
 Wcześniejszy stan atlasu liczył tylko nowe oceny. Włączono wyniki poprzedniego przeglądu 83 budynków ze wspólnego rejestru miasta, z zachowaniem uwag i wyższego z progów. Dla 73 obiektów trwa odmowa do czasu nowej oceny. Cztery odbiory lokalne po poprawkach nie zamykają odbioru zintegrowanego. Za nr 55 pominięto DF0E w geometrii po porównaniu [WFS i NMPT](references/egib.md). Ślad pozostaje w inwentaryzacji do ponownej kontroli z otoczeniem.
+
+## MOS-018 • dziedziniec przy Mościckiego 12
+
+[EGiB, skan i zdjęcia](references/dachy.md) potwierdzają tylko mały budynek z tyłu. W czterech lokalnych próbach mos-112a do d wykonano po dziewięć ujęć. Usunięto przenikanie okna E0D1, skorygowano obróbkę i styk cokołu. Rzut 16,9616 m², wysokości 2,628–3,050 m. Zmierzony w skanie spadek względny przeniesiono na rzędne NMT w lokalnym układzie gry. Zmiana wysokości na dwóch metrach z 28–30 do 3 cm. Dziewięć próbek fizyki odchyla się od modelowanej płaszczyzny o maks. 1,9 mm. Otwarty dziedziniec potwierdza 36 promieni, ścianę i ogrodzenie 54. Na chodniku dodatkowo dwa krańce i 96 odcinków przesunięcia kapsuły. Powtórzono testy wejść E0CF. Przeszły 363 testy.
+
+Wyniki audytu dla a, b i d. Ogrodzenie 76, 79, 83 lokalnie. Brązowe tło siatki nadal wymaga lepszego odniesienia do żywopłotu. 112_BUD 46, 50, 51 roboczo. Otwory, wykończenie i funkcja nieustalone, potrzebny kadr od strony podwórka. Lokalizacja i geometria sprawdzone niezależnie z wykorzystaniem 307 odbić laserowych.

@@ -600,16 +600,20 @@ func kana_west(y):
   tube(Vector3(pair[0],y+pair[1],.083),Vector3(6.72,y+12.48,.083),.073,SLATE)
 
  # Mesh screen, viewed edge-on from Mościckiego.
- plane(-322.96,27.54,-327.795,28.802)
+ plane(-323.25,26.0,-327.42,30.20)
  var h=WALK.floor_sample(d,pt(span*.5,0.,.122))
- box(span*.5,h+.214,0.,span,.771,.284,Color("c49f75"))
+ box(span*.5,h-.041,0.,span,1.281,.284,Color("c49f75"))
  box(span*.5,h+.597,0.,span,.063,.323,STONE)
- for j in 5:box(span*j*.25,h+1.692,0.,.059,2.217,.073,STONE)
- for j in 54:box(span*(j+.5)/54.,h+1.688,0.,.016,2.147,.025,SLATE)
- for j in 16:box(span*.5,h+.668+j*.138,0.,span,.017,.024,STONE)
+ for j in 5:box(.103+(span-.206)*j*.25,h+1.713,0.,.078,2.267,.082,STONE)
+ for x in [.043,span-.043]:
+  for j in 3:box(x,h+.78+j*.94,0.,.157,.056,.06,SLATE)
+ box(span*.5,h+2.84,0.,span,.07,.092,SLATE)
+ for j in 54:box(.103+(span-.206)*(j+.5)/54.,h+1.706,0.,.016,2.227,.025,SLATE)
+ for j in 16:box(span*.5,h+.668+j*.138,0.,span-.184,.017,.024,STONE)
  for j in 33:
   var leaf=Color("674f37").lightened(.024*(j%6))
   var top=2.719+.093*sin(j*17.24)
   box((j+.5)*span/33,h+top*.5,-.221,.156,top,.157+.083*sin(j*71.7),leaf)
- var body=d.barrier(pt(span*.5,h+1.314,-.052),Vector3(span,2.753,.335))
+ var body=d.barrier(pt(span*.5,h+1.366,-.052),Vector3(span,2.819,.335))
+ body.name="MOS_112_Screen"
  body.rotation.y=yaw

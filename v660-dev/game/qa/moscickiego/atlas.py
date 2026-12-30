@@ -32,7 +32,7 @@ def sources():
 
 def street_entries():
     roads=json.loads((DATA/'roads.json').read_bytes())
-    for key,label,sector in [('JOIN','Styk terenu przy Dembowskiego',4),
+    for key,label,sector in [('SCREEN112','Ogrodzenie przy Mościckiego 12',1),('JOIN','Styk terenu przy Dembowskiego',4),
             ('HOD','Hodowlana · jezdnie i wyspa',7),('ZEBRA','Hodowlana · przejście piesze',7),
             ('DECK','Płyty przejazdu kolejowego',7),('GATES','Urządzenia przejazdu kolejowego',7),
             ('BIKE','Hodowlana · przejazd rowerowy',7),('PKP','Przejazd kolejowy · linia 115',7)]:
@@ -121,10 +121,13 @@ def entries():
             r['renders']+=' mos-group2 mos-group4 mos-group5'
         if key=='N9249063048' and 'mos-cross3' in r['renders']:r['renders']+=' mos-back1'
         if key=='E0CF' and 'mos-12d' not in r['renders']:r['renders']+=' mos-12d'
+        if key=='SCREEN112':
+            r.update(reference='dachy.md',confidence='ALS 2025 / zdjęcie częściowe')
+        if key in ('SCREEN112','osm-221183006'):
+            if 'mos-112c' not in r['renders']:r['renders']=(r['renders']+' mos-112c').strip()
         if key=='osm-221183006':
-            r.update(reference='dachy.md',type='rozbieżny obrys',confidence='EGiB / ULDK',levels='',
-                     issues='Dawny obrys 111_BUD w BDOT nie odpowiada obecnemu 112_BUD.',
-                     next='Opracować tylko tylny obiekt 112_BUD i ogrodzenie od ulicy.')
+            r.update(reference='dachy.md',type='112_BUD · zaplecze',confidence='EGiB / ULDK / ALS',
+                     geometry='Rzut 16,96 m²',levels='1')
         if key=='DF0E':
             r.update(reference='egib.md',confidence='WFS / NMPT 2025',commit='MOS-017',
                      issues='Brak potwierdzenia bryły z 2017 r. w skanie i ewidencji.',

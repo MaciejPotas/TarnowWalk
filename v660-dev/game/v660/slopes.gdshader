@@ -3,6 +3,7 @@ render_mode cull_disabled;
 uniform sampler2D powder : filter_linear_mipmap_anisotropic, repeat_enable;
 uniform vec3 clay : source_color = vec3(.52,.263,.20);
 uniform bool winter=true;
+uniform bool profiled=true;
 varying vec3 world_p;
 varying vec3 up;
 varying vec2 tile;
@@ -16,7 +17,7 @@ void vertex(){
 void fragment(){
  vec4 age=texture(powder,world_p.xz/7.1);
  vec2 fw=fwidth(tile);
- float mask=1.-smoothstep(.31,.78,max(fw.x,fw.y));
+ float mask=profiled?1.-smoothstep(.31,.78,max(fw.x,fw.y)):0.;
  vec2 uv=fract(tile);
  float row=smoothstep(.01,.14,uv.y)*(1.-smoothstep(.94,1.,uv.y));
  float barrel=.5-.5*cos(6.283185*uv.x);

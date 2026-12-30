@@ -730,7 +730,7 @@ func block(row):
   if row[0]=="D825" and i==2:continue
   if row[0]=="112A" and i==0:continue
   if row[0]=="osm-213811713":continue
-  if row[0]=="E0D1" and i in [0,4]:continue
+  if row[0]=="E0D1" and i in [0,1,4]:continue
   if row[0]=="E08E" and i in [0,4]:continue
   if row[0]=="E0B1" and i==12:continue
   if row[0]=="E0B2" and i==1:continue
@@ -885,6 +885,9 @@ func block(row):
    # The south wall of Wałowa 47 has no upper openings in the views
    # across the fenced yard. Ground floor behind the gate is unconfirmed.
    if row[0]=="E093" and i==5 and floor_num>0:
+    for unused in bays:rng.randf()
+    continue
+   if row[0]=="D7F4" and i==2 and floor_num==0:
     for unused in bays:rng.randf()
     continue
    if shop47 and floor_num==0:

@@ -139,6 +139,13 @@ def build(tiff):
     weight=np.clip(np.minimum(x+335,-x-294)/10,0,1)*np.clip(np.minimum(z-27,86-z)/9,0,1)
     weight*=weight*(3-2*weight)
     r,c=np.where((weight>0)&(data[:,:,2]>=0)&(data[:,:,1]<-1))
+    # Relative ALS grade in the narrow 112_BUD courtyard. The WCS and
+    # cloud use different vertical datums. Anchor the measured crossfall
+    # to the same local datum as the eaves and feather under the walls.
+    local_x=x+323.13-.19*(z-37.93)
+    blend=np.clip((5.5-np.abs(local_x))/3,0,1)*np.clip(np.minimum(z-29,44-z)/5,0,1)
+    target=-10.729+.015*(x+323.13)
+    nmt=nmt+(target-nmt)*blend
     yard=np.column_stack((3*((r+Z+450)*1584+c+X+880),nmt[r,c],weight[r,c])).astype('<f4')
     # Store only the changed samples on the east side. Each record is
     # (flat float offset, height, road margin, surface), all exact in f32.
