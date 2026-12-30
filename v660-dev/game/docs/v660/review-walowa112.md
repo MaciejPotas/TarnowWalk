@@ -1,0 +1,69 @@
+# Wałowa od Rybnej w kierunku Lwowskiej, niezależna ocena W660C112
+
+Najpilniejszą poprawką jest wymiana powtarzalnych elewacji przy Wałowej 39 i 41. Obie mają w grze dodatkowe piętro. Po stronie parzystej największą różnicę widać pod nr 30. Ocenę opieram na kadrach z gry i zdjęciach wskazanych poniżej. Aktualności najemców nie wywodzę ze zdjęć z lat 2015 i 2019.
+
+## Wyniki
+
+Dla numerów 24, 26, 30 i 32 obejrzałem po siedem standardowych ujęć z początkowej serii before112/captures, zachowanej w preEast112. Dla 27 i 29 obejrzałem po siedem ujęć z third112 oraz historic-D648-store, historic-DBAB-rybna i historic-DBAB-walowa. Sprawdziłem również nowe widoki kierunkowe i kadry indywidualne z rozszerzonego before112/captures. Dla numerów 39 i 41 podstawą oceny wstępnej są po trzy kadry historic-front, door i roof z oznaczeniem obiektu. Nie uruchamiałem gry.
+
+| Wałowa | ID | Bryła /20 | Elewacja /20 | Otwory /15 | Dach /10 | Parter /10 | Materiały /10 | Detal /5 | Otoczenie /5 | Technika /5 | Razem | Wynik |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| 39 | D7A6 | 10 | 3 | 5 | 2 | 1 | 3 | 0 | 2 | 3 | 29 | FAIL |
+| 41 | DB73 | 10 | 3 | 6 | 2 | 1 | 3 | 0 | 2 | 3 | 30 | FAIL |
+| 30 | DABB | 17 | 14 | 10 | 5 | 5 | 7 | 3 | 3 | 3 | 67 | FAIL |
+| 32 | DABA | 17 | 14 | 12 | 6 | 6 | 7 | 3 | 3 | 3 | 71 | FAIL |
+| 24 | D64B | 18 | 16 | 11 | 6 | 7 | 7 | 3 | 3 | 3 | 74 | FAIL |
+| 26 | D64A | 17 | 16 | 12 | 7 | 6 | 7 | 3 | 3 | 3 | 74 | FAIL |
+| 29 | DBAB | 18 | 17 | 12 | 6 | 8 | 8 | 4 | 4 | 3 | 80 | FAIL, wymaga potwierdzenia całego frontu |
+| 27 | D648 | | | | | | | | | | | PENDING_REFERENCE |
+
+Wyniki poniżej 85 nie pozwalają odebrać głównych elewacji klasy A. Widoczny błąd kondygnacji, schematyczna elewacja lub brak wiarygodnego zdjęcia wykluczają odbiór także niezależnie od punktacji. Punkty techniczne dotyczą obserwacji statycznej. Nie potwierdzają przejścia, kolizji ani braku migotania w ruchu.
+
+## Od Rybnej ku Lwowskiej
+
+Na podstawie punktów adresowych z docs/v660/historic_osm.json po prawej kolejno występują DAC3 / 31, DAC4 / 33, DC5F / 35, DB72 / 37, D7A6 / 39, DB73 / 41. Przy kierunku marszu na wschód numery rosną, ale patrząc wprost na południową pierzeję wyższy numer widzimy po lewej. Historic-toward37, historic-east i historic-lwowska pokazują niedostatecznie zróżnicowane partery i powtarzalną stolarkę.
+
+- [Wałowa 39, 24.09.2015](https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Walowa_39.jpg). W historic-D7A6-front są cztery kondygnacje i cztery osie. Pozostawić cztery osie i zmniejszyć liczbę kondygnacji do trzech. Na osi drugiej od lewej umieścić ciemną kutą bramę z półkolistym nadświetlem, dwa balkony na ozdobnych wspornikach i wyniesione zwieńczenie z orłem oraz kartuszem. Na zdjęciu występują piaskowy tynk, biała drobno podzielona stolarka, reliefy pod oknami i pas meandra nad boniowanym parterem. W historic-D7A6-door pojedyncze wejście przesunięto na skrajną prawą oś, a w historic-D7A6-roof brakuje zwieńczenia.
+- [Wałowa 41, 24.09.2015](https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Walowa_41.jpg). W historic-DB73-front ponownie cztery kondygnacje zamiast trzech. Zachować pięć osi. Na zdjęciu od dołu występują różowe bonie, ciemne drzwi na osiach 1, 3 i 5 oraz dwie witryny. Żółte licowanie górnych pięter przecinają biało-różowe obramienia. Na pierwszym piętrze widać trójkątne naczółki i środkowy balkon, na drugim dwa kute balkony na osiach 2 i 4. Pod okapem pięć owalnych okienek, nad nim ażurowe ogrodzenie. W historic-DB73-door i roof te elementy nie występują.
+- Numery 31, 33, 35, 37. Nowe ujęcia front potwierdzają powielanie podstawowych okien i drzwi bez indywidualnego wystroju. Na prawym brzegu zdjęcia nr 39 widać też część dwukondygnacyjnego nr 37 z dużą witryną i lampą na kutym wysięgniku. W historic-DB72-front tej witryny brakuje. Bez zdjęć całości tych czterech fasad nie przyznaję wyników liczbowych.
+- [Wałowa 30, 24.09.2015](https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Walowa_30.jpg). W historic-DABB-gate z lewej jest przeszklenie zamiast ciemnej, dwuskrzydłowej bramy. Od lewej na zdjęciu występują brama, szeroka witryna, dwa wąskie otwory pod wykuszem i dwie szerokie witryny. W historic-DABB-arches są trzy łuki i brakuje masywnych, zwężających się ku dołowi wsporników dwóch środkowych arkad. W historic-DABB-crown mały okulus zastępuje kartusz na falistym szczycie. Potrzebne widoczna połać czerwonej blachy, drobne lukarny oraz pełniejsze modelowanie czterech kartuszy nad parami okien pierwszego piętra.
+- [Wałowa 32, 24.09.2015](https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Walowa_32.jpg). DABA-front oddaje osiem osi i akcent narożny, a DABA-right położenie słupa ogłoszeniowego. Na zdjęciu jaśniejsze pasy wysuniętych boni biegną dookoła narożnika. Widać głęboki fryz z ostrołukowymi arkadkami, dwie małe lukarny i większą narożną. W grze widoczna głównie duża. Parter wymaga ciemnej środkowej bramy, wyższego fakturowanego cokołu i latarni na kutym wsporniku przy narożniku. Witryna z piramidą pudeł powtarza układ spod numeru 30.
+
+## Samo skrzyżowanie oraz dojście od zachodu
+
+- [Wałowa 29 / Rybna 4, narożnik](https://dynamic-media-cdn.tripadvisor.com/media/photo-o/28/b3/bd/c7/caption.jpg?h=1200&s=1&w=1200). Dostępny podgląd zdjęcia. W third112 poprawiono witryny, wyraźnie rozdzielono wyposażenie Grandy i sklepu Gry i Karty. W DBAB-left zniknęła przesłaniająca lokal markiza. Liczba kondygnacji, koralowa elewacja, zaokrąglenie i pasy odpowiadają zdjęciu. W DBAB-right i historic-DBAB-rybna ryflowana pionowa oś wymaga wyraźniejszego obramowania i poziomego podziału, figura jest uproszczona, a środek kartusza pusty. Brakuje osobnego frontalnego widoku całej bramy od Rybnej. W dodatkowym historic-DBAB-figure z before112 postać wypada poza dolną krawędź, widać czapkę po lewej. Należy obniżyć i skierować kamerę w lewo.
+- [Wałowa 27 od Bastei](https://bwa.tarnow.pl/uploads/site/filemanager/zwiedzanie/mca/Wa%C5%82owa%2025%20fot.%20Przemys%C5%82aw%20Sroka.webp). W D648-right parapety odsunięto od wznoszącego się chodnika. Podział poziomy przyziemia i jasne obramowania częściowo odpowiadają lewej stronie zdjęcia. W historic-D648-store widać zróżnicowane półki, a w historic-DBAB-walowa odmienne manekiny. Siedem kamer D648 pokazuje głównie skrzydło od Bastei. Nowy historic-D648-shops z before112 ucina początek szyldu Sesil i część witryny. Potrzebne pełne zdjęcie porównawcze oraz szerszy kadr od Wałowej. Sama [lokalizacja sklepu](https://gdziezabka.pl/sklep/ID0E214-tarnow-ul-walowa-27-lok-1/) nie rozstrzyga o geometrii fasady.
+- [Wałowa 24 i 26, fotografia miejska](https://tarnow.pl/var/ezwebin_site/storage/images/2/1/3/8/1658312-2-pol-PL/Brodzi%C5%84skiego1.jpg) oraz [ujęcie z 26.06.2019](https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Walowa_24.jpg). W D64B-front i control narożnik nr 24 ma poprawny układ 5+1+4 osi. Brakuje wyraźnego jasnego fryzu z arkadkami, jednego centralnego okulusa na ścięciu i różnicy między dwiema kutymi balustradami. W D64B-detail kraty są zbyt wysunięte i masywne. Lampa powinna wisieć na ozdobnym wsporniku. Nad wejściem jest duży kwadrat z numerem 24 zamiast małej kratki.
+- D64A pod nr 26 ma czytelne cztery osie i naczółki w kolejności trójkątny, łukowy, łukowy, trójkątny. Oba zdjęcia pokazują różne stany markizy. Na zdjęciu letnim widoczna jest szeroka zielona osłona, a na miejskim przy bezlistnym drzewie front pozostaje odsłonięty. W zimowym wariancie uzasadnione jest zwinięcie markizy. W D64A-detail zasłania dużą część parteru. Na zdjęciu miejskim pod szyldem widać bonie, ciemne otwory, wyższy cokół oraz kwadratową ceglaną donicę na chodniku. Osobne porównanie strony Goldhammera nadal potrzebne.
+
+## Druga ocena, od Rybnej na wschód, seria east112
+
+Porównałem 40 par kadrów w odnowionej serii before112/captures i w east112. Zgodność położenia kamer, kątów i pola widzenia sprawdziłem na podstawie view-0000.jsonl. W tej grupie jest siedem standardowych ujęć na każdy z numerów 30 i 32, trzy zbliżenia nr 30, po trzy kadry front, door i roof dla sześciu numerów nieparzystych, trzy widoki wzdłuż drogi oraz dwa poprawione kadry przy Rybnej. Na tych ostatnich widać różnice w modelach przy tym samym, poprawionym już w obu seriach, ustawieniu kamer.
+
+| Wałowa | ID | Bryła /20 | Elewacja /20 | Otwory /15 | Dach /10 | Parter /10 | Materiały /10 | Detal /5 | Otoczenie /5 | Technika /5 | Razem | Wynik |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| 30 | DABB | 17 | 16 | 12 | 8 | 7 | 7 | 4 | 4 | 3 | 78 | FAIL |
+| 31 | DAC3 | 17 | 14 | 11 | 6 | 5 | 7 | 3 | 4 | 3 | 70 | FAIL |
+| 32 | DABA | 17 | 14 | 12 | 6 | 6 | 7 | 3 | 3 | 3 | 71 | FAIL |
+| 33 | DAC4 | 16 | 14 | 11 | 4 | 6 | 7 | 3 | 4 | 3 | 68 | FAIL |
+| 35 | DC5F | 17 | 16 | 12 | 6 | 6 | 7 | 3 | 4 | 3 | 74 | FAIL |
+| 37 | DB72 | 18 | 16 | 13 | 6 | 7 | 8 | 3 | 4 | 3 | 78 | FAIL |
+| 39 | D7A6 | 18 | 17 | 12 | 7 | 6 | 8 | 4 | 4 | 3 | 79 | FAIL |
+| 41 | DB73 | 18 | 18 | 13 | 8 | 8 | 8 | 4 | 4 | 3 | 84 | FAIL |
+
+Największą poprawę widać przy 39 i 41. Obie kamienice mają już właściwe trzy kondygnacje i indywidualny wystrój. W żadnym z ośmiu przypadków nie osiągnięto 85 punktów. Ocena techniczna obejmuje tylko widoczne na nieruchomych kadrach styki i przesłonięcia. Dla numerów nieparzystych brakuje zwłaszcza bocznych ujęć, dla całego odcinka oceny w ruchu. Daty zdjęć są istotne przy wyborze kolorystyki, szyldów i asortymentu.
+
+### Uwagi do zmian
+
+- **30, DABB.** W gate widać właściwą dwuskrzydłową ciemną bramę po lewej. W arches dwa łuki na trzech masywnych konsolach poprawiają kształt wykusza. W crown doszły dwie małe lukarny, podziały czerwonej blachy i falisty szczyt z kartuszem. Na [zdjęciu z 6 marca 2021](https://commons.wikimedia.org/wiki/File:Ulica_Wa%C5%82owa_w_Tarnowie_2.jpg) pod lewym z dwóch łuków widać brązowe drzwi, w grze szereg butelek i wysoki parapet. Nowsze ujęcie pokazuje miętowe piętra, ciemniejszy zielonkawy parter i kwadratową donicę z drzewkiem przy lewej części fasady. Łososiowy dół odpowiada starszemu zdjęciu z 2015. Przy aktualizacji zachować rozkład otworów i wzmocnić skrajne bonie.
+- **31, DAC3.** Trzy kondygnacje, pięć osi oraz ścięcie z balkonem odpowiadają [ujęciu nr 11 od strony Rybnej](https://commons.wikimedia.org/wiki/File:Uk%C5%82ad_urbanistyczny_miasta_Tarnowa_-_ul._Wa%C5%82owa_-_11..JPG). W kadrze front balkon widziany niemal z profilu. Do sprawdzenia z osi narożnika pozostaje trójkątny naczółek i wzór balustrady. Pomiędzy rzędami okien brakuje głębszych płycin, pod gzymsem profilowanych wsporników. W door pod szyldem restauracji stoją cztery identyczne piramidy pudeł. Wyposażenie jadalni powinno być widoczne przez szyby.
+- **32, DABA.** W siedmiu ujęciach brak istotnej zmiany modelu. Pozostają uwagi z pierwszej oceny. Najbardziej widoczne są dwie brakujące małe lukarny, uproszczone arkadki pod okapem, powtarzalne wystawy i zbyt niski cokół.
+- **33, DAC4.** Cztery osie, pary nadproży i ciemna stolarka czytelne w front. W roof ponad gzymsem wyrasta duża gładka szara ściana zakończona dwoma trójkątami. Wymaga sprawdzenia nadbudowy z dalszego punktu na podstawie ujęcia nr 11. W door i historic-toward37 boczna tabliczka jest pusta. Na zdjęciu z 2021 widać kontrastowe złotożółte litery TABAK na ciemnym tle. Uzupełnić oba szyldy i poziome płyciny między parterem a pierwszym piętrem.
+- **35, DC5F.** Trafnie oddano dwie arkady, dwa górne okna, parę otworów we fryzie i ogólny zarys szczytu ze zdjęcia z 2021. W roof obrys krzywizny tworzą ostre stopnie. Widać też ciemny trójkąt przecinający ośnieżoną połać. Okulus ma pełny jasny środek, zwieńczenie przypomina walec. Potrzebne ciągłe białe ościeża między krótkimi odcinkami boni, faktura cegły i ceramika zamiast tych samych pudeł co pod 31 i 33.
+- **37, DB72.** Zgadza się pięć osi, trzy lewe jasne ramy, dwie ciemne po prawej, centralny balkon z naczółkiem i lukarna. Na [frontalnym zdjęciu nr 16](https://commons.wikimedia.org/wiki/File:Uk%C5%82ad_urbanistyczny_miasta_Tarnowa_-_ul._Wa%C5%82owa_-_16.JPG) balustrada jest wybrzuszona, pod gzymsem biegną płyciny, czwarty otwór parteru jest cofnięty, a na skraju po prawej znajduje się lampa na wsporniku. W roof widać schodkowe boki lukarny i ciemne trójkąty przy dolnych krawędziach dachu.
+- **39, D7A6.** Zgodnie ze zdjęciem z 2015 w drugiej osi są łukowa brama i dwa balkony, nad parterem pojawił się meander. W door brakuje drzwi w trzeciej osi. Oba otwory pod napisami KEBAB mają wysoki parapet. Pionowe szprosy przechodzą przez litery szyldów obu lokali. W roof ciemna krawędź okapu przecina kartusz pod ptakiem. Trzeba przerwać okap na szerokości środkowego zwieńczenia.
+- **41, DB73.** Różowy boniowany parter, żółte licowanie, układ pięciu osi z trzema balkonami, naczółki, pięć otworów i ażurowa girlanda odpowiadają zdjęciu z 2015. W door środkowe wejście wychodzi wprost na śnieg. Potrzebne cofnięcie, próg i stopnie. Warto dopracować balustrady i sprawdzić wejścia pod kątem od strony Lwowskiej, w tym styk cokołu z nawierzchnią.
+
+W historic-east i historic-toward37 kolejne kamienice po prawej można już odróżnić po wysokości i szczytach. [Widok nr 15](https://commons.wikimedia.org/wiki/File:Uk%C5%82ad_urbanistyczny_miasta_Tarnowa_-_ul._Wa%C5%82owa_-_15.JPG) wskazuje jeszcze na brakujące latarnie na wysięgnikach i niskie donice przy zabudowie. W historic-lwowska kolejny wysoki budynek za 41 i partery naprzeciw pozostają schematyczne. Nie oceniam liczbowo tych obiektów na podstawie jednego ujęcia wzdłuż ulicy.
+
+W historic-DBAB-figure widać teraz całą postać z nakryciem głowy i instrumentem, nadal mocno uproszczoną. W historic-D648-shops mieści się cały lokal Sesil. Prawy skraj Żabki wymaga drugiego kadru, dostępnego jako historic-D648-store. Same poprawki kamer nie rozstrzygają o zgodności fasad z fotografiami.

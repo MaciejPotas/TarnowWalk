@@ -1,0 +1,510 @@
+{
+  "frames": 190,
+  "baseline": 190,
+  "matched": 190,
+  "mismatches": {},
+  "missing": [],
+  "public_views": {
+    "DAC3": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "DAC4": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "DC5F": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "DB72": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "D7A6": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "DB73": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "D7D1": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "D64A": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "D64B": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "DBAB": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "D648": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "DABB": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "DABA": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "E7C8": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "E424": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "E2B5": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "E3B3": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "E3B4": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "D719": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "DDC3": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ]
+  },
+  "isolation_samples": 3234,
+  "seconds": 111.57,
+  "bima_perimeter": 84,
+  "market": {
+    "customers": 12,
+    "animated": 12,
+    "stacks": 9,
+    "baskets": 10,
+    "awnings": 12,
+    "produce": 5281
+  },
+  "walowa": {
+    "facades": 6,
+    "windows": 69,
+    "entries": 11
+  },
+  "median_draw_calls": 4139.0,
+  "median_triangles": 10817555.5,
+  "walk": {
+    "samples": 990,
+    "max_step_m": 0.015941858291626,
+    "obstructions": 0,
+    "doors": {
+      "DAC3": [
+        true,
+        true
+      ],
+      "DAC4": [
+        true,
+        true
+      ],
+      "DC5F": [
+        true
+      ],
+      "DB72": [
+        true,
+        true
+      ]
+    }
+  },
+  "fronts39": {
+    "fronts": 2,
+    "doors": 5
+  },
+  "revision": "W660C112",
+  "commit": "50ad18262edf06f70632982cd5ef9dab73654324",
+  "archive": "d764fef041de84a1d5bfb3972b5620b10bc6a22be6a4b28251af51fb23e59026",
+  "pck": "e99c5e7d4834c8424ae6cd94cee1e6b8be8221f8a0b60da63885f99d8bcf9e52",
+  "startup": {
+    "cars_moved": 2,
+    "errors": [],
+    "pedestrians_moved": 13,
+    "renderer": "Windows",
+    "starts": [
+      {
+        "distance": 0.0,
+        "index": 4,
+        "mode": 0,
+        "ms": 281,
+        "name": "Rynek",
+        "ok": true
+      },
+      {
+        "distance": 0.0,
+        "index": 8,
+        "mode": 2,
+        "ms": 330,
+        "name": "Targowisko Burek",
+        "ok": true
+      },
+      {
+        "distance": 44.8744430541992,
+        "index": 3,
+        "mode": 1,
+        "ms": 261,
+        "name": "Krakowska",
+        "ok": true
+      }
+    ]
+  },
+  "headless": 72,
+  "tests": 300,
+  "focus": [
+    {
+      "pid": 26924,
+      "seconds": 15.091009300000223,
+      "foreground_samples": 475,
+      "same_foreground": false,
+      "changes": 4,
+      "game_focused": true,
+      "exit": 1,
+      "failure": {
+        "ms": 14800,
+        "window": 2099830,
+        "parent": null
+      },
+      "private_desktop": false,
+      "preview": true,
+      "secondary_verified": true,
+      "no_activate": true,
+      "area": [
+        1920,
+        0,
+        3792,
+        1080
+      ],
+      "hidden_parent": true,
+      "embedded": false,
+      "windows": [
+        [
+          2099830,
+          null,
+          26924,
+          1,
+          "0x16cf0000",
+          3344,
+          763,
+          3744,
+          1018
+        ]
+      ]
+    },
+    {
+      "pid": 7144,
+      "seconds": 5.026375499999631,
+      "foreground_samples": 141,
+      "same_foreground": true,
+      "changes": 0,
+      "game_focused": false,
+      "exit": 1,
+      "failure": {
+        "visible_timeout": 8980776
+      },
+      "private_desktop": false,
+      "preview": true,
+      "hidden_samples": 19,
+      "visible_samples": 60,
+      "secondary_verified": true,
+      "no_activate": true,
+      "area": [
+        1920,
+        0,
+        3792,
+        1080
+      ],
+      "hidden_parent": true,
+      "embedded": false,
+      "windows": [
+        [
+          8980776,
+          null,
+          7144,
+          0,
+          "0x6cf0000",
+          3344,
+          763,
+          3744,
+          1018
+        ],
+        [
+          8980776,
+          null,
+          7144,
+          1,
+          "0x16cf0000",
+          3344,
+          763,
+          3744,
+          1018
+        ]
+      ]
+    },
+    {
+      "pid": 2144,
+      "seconds": 5.143681899999137,
+      "foreground_samples": 139,
+      "same_foreground": true,
+      "changes": 0,
+      "game_focused": false,
+      "exit": 1,
+      "failure": {
+        "visible_timeout": 1574216
+      },
+      "private_desktop": false,
+      "preview": true,
+      "hidden_samples": 19,
+      "visible_samples": 55,
+      "secondary_verified": true,
+      "no_activate": true,
+      "area": [
+        1920,
+        0,
+        3792,
+        1080
+      ],
+      "hidden_parent": true,
+      "embedded": false,
+      "windows": [
+        [
+          1574216,
+          null,
+          2144,
+          0,
+          "0x6cf0000",
+          3344,
+          763,
+          3744,
+          1018
+        ],
+        [
+          1574216,
+          null,
+          2144,
+          1,
+          "0x16cf0000",
+          3344,
+          763,
+          3744,
+          1018
+        ]
+      ]
+    },
+    {
+      "pid": 34508,
+      "seconds": 111.5722990000013,
+      "foreground_samples": 3234,
+      "same_foreground": false,
+      "changes": 4,
+      "game_focused": false,
+      "exit": 0,
+      "failure": null,
+      "private_desktop": false,
+      "preview": true,
+      "hidden_samples": 754,
+      "visible_samples": 48,
+      "secondary_verified": true,
+      "no_activate": true,
+      "area": [
+        1920,
+        0,
+        3792,
+        1080
+      ],
+      "hidden_parent": true,
+      "embedded": false,
+      "windows": [
+        [
+          3017548,
+          null,
+          34508,
+          0,
+          "0x6cf0000",
+          3344,
+          763,
+          3744,
+          1018
+        ],
+        [
+          3017548,
+          null,
+          34508,
+          0,
+          "0x6cf0000",
+          3344,
+          763,
+          5280,
+          1882
+        ],
+        [
+          3017548,
+          null,
+          34508,
+          1,
+          "0x16cf0000",
+          3344,
+          763,
+          3744,
+          1018
+        ]
+      ]
+    },
+    {
+      "pid": 34312,
+      "seconds": 54.968789799999286,
+      "foreground_samples": 1755,
+      "same_foreground": true,
+      "changes": 0,
+      "game_focused": false,
+      "exit": 0,
+      "failure": null,
+      "private_desktop": false,
+      "preview": true,
+      "hidden_samples": 425,
+      "visible_samples": 36,
+      "secondary_verified": true,
+      "no_activate": true,
+      "area": [
+        1920,
+        0,
+        3792,
+        1080
+      ],
+      "hidden_parent": true,
+      "embedded": false,
+      "windows": [
+        [
+          1445012,
+          null,
+          34312,
+          0,
+          "0x6cf0000",
+          3344,
+          763,
+          3744,
+          1018
+        ],
+        [
+          1445012,
+          null,
+          34312,
+          0,
+          "0x6cf0000",
+          3344,
+          763,
+          5280,
+          1882
+        ],
+        [
+          1445012,
+          null,
+          34312,
+          1,
+          "0x16cf0000",
+          3344,
+          763,
+          3744,
+          1018
+        ]
+      ]
+    }
+  ]
+}

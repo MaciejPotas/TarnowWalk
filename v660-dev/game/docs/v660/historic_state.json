@@ -1,9 +1,9 @@
 {
-  "published": "a34e97d6ed33da84dfce951715c7c1a5da64d4a0",
-  "last_build": "W660C111",
-  "active": "D719",
+  "published": "50ad18262edf06f70632982cd5ef9dab73654324",
+  "last_build": "W660C112",
+  "active": "DAC4",
   "blocked": {
-    "D7D1": "PENDING_VISUAL. Potrzebny wydzielony pulpit GPU. Na tym stanowisku CreateDesktopW zwraca WinError 5."
+    "D7D1": "Wstrzymano na życzenie użytkownika. Do oceny używać stanu W660C111. Wersja eksperymentalna zachodu nie weszła do gry."
   },
   "events": [
     {
@@ -753,6 +753,1199 @@
       "note": "Półkoliste wejście znajduje się na wschodnim powrocie. Od południa powinna być figura w ostrołuku.",
       "blockers": [
         "Usunąć południowe drzwi i błędne schody. Przygotować wschodni kadr i sprawdzić narożnik, dolne okna, przypory i szczyt."
+      ]
+    },
+    {
+      "ids": [
+        "D7D1"
+      ],
+      "action": "finding",
+      "note": "Pozostają zachód i ganek. Praca nad Ratuszem wstrzymana.",
+      "revision": "W660C111",
+      "decision": "FAIL",
+      "reviewer": "B",
+      "evidence": "review-early112.md, preview111",
+      "scores": {
+        "shape": 17,
+        "facade": 18,
+        "openings": 13,
+        "roof": 8,
+        "ground": 9,
+        "materials": 7,
+        "details": 4,
+        "surroundings": 3,
+        "technical": 3
+      },
+      "blockers": [
+        "Pozostają zachód i ganek. Praca nad Ratuszem wstrzymana."
+      ]
+    },
+    {
+      "ids": [
+        "DAC3"
+      ],
+      "action": "research",
+      "note": "Zdjęcia ulicy i opis osi w walowa-east112.md oraz review-walowa112.md.",
+      "refs": [
+        "https://commons.wikimedia.org/wiki/File:Uk%C5%82ad_urbanistyczny_miasta_Tarnowa_-_ul._Wa%C5%82owa_-_11..JPG"
+      ]
+    },
+    {
+      "ids": [
+        "DAC4"
+      ],
+      "action": "research",
+      "note": "Zdjęcia ulicy i opis osi w walowa-east112.md oraz review-walowa112.md.",
+      "refs": [
+        "https://commons.wikimedia.org/wiki/File:Ulica_Wa%C5%82owa_w_Tarnowie_2.jpg"
+      ]
+    },
+    {
+      "ids": [
+        "DC5F"
+      ],
+      "action": "research",
+      "note": "Zdjęcia ulicy i opis osi w walowa-east112.md oraz review-walowa112.md.",
+      "refs": [
+        "https://commons.wikimedia.org/wiki/File:Ulica_Wa%C5%82owa_w_Tarnowie_2.jpg"
+      ]
+    },
+    {
+      "ids": [
+        "DB72"
+      ],
+      "action": "research",
+      "note": "Zdjęcia ulicy i opis osi w walowa-east112.md oraz review-walowa112.md.",
+      "refs": [
+        "https://commons.wikimedia.org/wiki/File:Uk%C5%82ad_urbanistyczny_miasta_Tarnowa_-_ul._Wa%C5%82owa_-_16.JPG"
+      ]
+    },
+    {
+      "ids": [
+        "D7A6"
+      ],
+      "action": "research",
+      "note": "Zdjęcia ulicy i opis osi w walowa-east112.md oraz review-walowa112.md.",
+      "refs": [
+        "https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Walowa_39.jpg"
+      ]
+    },
+    {
+      "ids": [
+        "DB73"
+      ],
+      "action": "research",
+      "note": "Zdjęcia ulicy i opis osi w walowa-east112.md oraz review-walowa112.md.",
+      "refs": [
+        "https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Walowa_41.jpg"
+      ]
+    },
+    {
+      "ids": [
+        "DABB"
+      ],
+      "action": "research",
+      "note": "Zdjęcia ulicy i opis osi w walowa-east112.md oraz review-walowa112.md.",
+      "refs": [
+        "https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Walowa_30.jpg"
+      ]
+    },
+    {
+      "ids": [
+        "DABA"
+      ],
+      "action": "research",
+      "note": "Zdjęcia ulicy i opis osi w walowa-east112.md oraz review-walowa112.md.",
+      "refs": [
+        "https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Walowa_32.jpg"
+      ]
+    },
+    {
+      "ids": [
+        "DAC3",
+        "DAC4",
+        "DC5F",
+        "DB72",
+        "D7A6",
+        "DB73",
+        "DABB",
+        "DABA",
+        "DBAB",
+        "D648",
+        "E7C8",
+        "D719"
+      ],
+      "action": "baseline",
+      "note": "Porównanie z geometrią C111 przy tych samych ustawieniach kamer.",
+      "evidence": "Atlas W660C112, lewa strona"
+    },
+    {
+      "ids": [
+        "D719"
+      ],
+      "action": "finding",
+      "note": "Uwagi do detali przed końcowym eksportem.",
+      "revision": "W660C112.2",
+      "decision": "FAIL",
+      "reviewer": "B",
+      "evidence": "review-early112.md, second112",
+      "scores": {
+        "shape": 18,
+        "facade": 17,
+        "openings": 13,
+        "roof": 8,
+        "ground": 9,
+        "materials": 8,
+        "details": 4,
+        "surroundings": 4,
+        "technical": 4
+      },
+      "blockers": [
+        "Uwagi do detali przed końcowym eksportem."
+      ]
+    },
+    {
+      "ids": [
+        "E7C8"
+      ],
+      "action": "finding",
+      "note": "Uwagi do detali przed końcowym eksportem.",
+      "revision": "W660C112.2",
+      "decision": "FAIL",
+      "reviewer": "B",
+      "evidence": "review-early112.md, second112",
+      "scores": {
+        "shape": 18,
+        "facade": 18,
+        "openings": 14,
+        "roof": 9,
+        "ground": 9,
+        "materials": 8,
+        "details": 4,
+        "surroundings": 4,
+        "technical": 4
+      },
+      "blockers": [
+        "Uwagi do detali przed końcowym eksportem."
+      ]
+    },
+    {
+      "ids": [
+        "D7A6"
+      ],
+      "action": "finding",
+      "note": "Ocena przed ostatnią korektą. Uwagi szczegółowe w review-walowa112.md.",
+      "revision": "W660C111",
+      "decision": "FAIL",
+      "reviewer": "B",
+      "evidence": "review-walowa112.md",
+      "scores": {
+        "shape": 10,
+        "facade": 3,
+        "openings": 5,
+        "roof": 2,
+        "ground": 1,
+        "materials": 3,
+        "details": 0,
+        "surroundings": 2,
+        "technical": 3
+      },
+      "blockers": [
+        "Ocena przed ostatnią korektą. Uwagi szczegółowe w review-walowa112.md."
+      ]
+    },
+    {
+      "ids": [
+        "DB73"
+      ],
+      "action": "finding",
+      "note": "Ocena przed ostatnią korektą. Uwagi szczegółowe w review-walowa112.md.",
+      "revision": "W660C111",
+      "decision": "FAIL",
+      "reviewer": "B",
+      "evidence": "review-walowa112.md",
+      "scores": {
+        "shape": 10,
+        "facade": 3,
+        "openings": 6,
+        "roof": 2,
+        "ground": 1,
+        "materials": 3,
+        "details": 0,
+        "surroundings": 2,
+        "technical": 3
+      },
+      "blockers": [
+        "Ocena przed ostatnią korektą. Uwagi szczegółowe w review-walowa112.md."
+      ]
+    },
+    {
+      "ids": [
+        "DABB"
+      ],
+      "action": "finding",
+      "note": "Ocena przed ostatnią korektą. Uwagi szczegółowe w review-walowa112.md.",
+      "revision": "W660C111",
+      "decision": "FAIL",
+      "reviewer": "B",
+      "evidence": "review-walowa112.md",
+      "scores": {
+        "shape": 17,
+        "facade": 14,
+        "openings": 10,
+        "roof": 5,
+        "ground": 5,
+        "materials": 7,
+        "details": 3,
+        "surroundings": 3,
+        "technical": 3
+      },
+      "blockers": [
+        "Ocena przed ostatnią korektą. Uwagi szczegółowe w review-walowa112.md."
+      ]
+    },
+    {
+      "ids": [
+        "DABA"
+      ],
+      "action": "finding",
+      "note": "Ocena przed ostatnią korektą. Uwagi szczegółowe w review-walowa112.md.",
+      "revision": "W660C112.3",
+      "decision": "FAIL",
+      "reviewer": "B",
+      "evidence": "review-walowa112.md",
+      "scores": {
+        "shape": 17,
+        "facade": 14,
+        "openings": 12,
+        "roof": 6,
+        "ground": 6,
+        "materials": 7,
+        "details": 3,
+        "surroundings": 3,
+        "technical": 3
+      },
+      "blockers": [
+        "Ocena przed ostatnią korektą. Uwagi szczegółowe w review-walowa112.md."
+      ]
+    },
+    {
+      "ids": [
+        "DBAB"
+      ],
+      "action": "finding",
+      "note": "Ocena przed ostatnią korektą. Uwagi szczegółowe w review-walowa112.md.",
+      "revision": "W660C112.3",
+      "decision": "FAIL",
+      "reviewer": "B",
+      "evidence": "review-walowa112.md",
+      "scores": {
+        "shape": 18,
+        "facade": 17,
+        "openings": 12,
+        "roof": 6,
+        "ground": 8,
+        "materials": 8,
+        "details": 4,
+        "surroundings": 4,
+        "technical": 3
+      },
+      "blockers": [
+        "Ocena przed ostatnią korektą. Uwagi szczegółowe w review-walowa112.md."
+      ]
+    },
+    {
+      "ids": [
+        "DABB"
+      ],
+      "action": "finding",
+      "note": "Ocena przed ostatnią korektą. Uwagi szczegółowe w review-walowa112.md.",
+      "revision": "W660C112.3",
+      "decision": "FAIL",
+      "reviewer": "B",
+      "evidence": "review-walowa112.md",
+      "scores": {
+        "shape": 17,
+        "facade": 16,
+        "openings": 12,
+        "roof": 8,
+        "ground": 7,
+        "materials": 7,
+        "details": 4,
+        "surroundings": 4,
+        "technical": 3
+      },
+      "blockers": [
+        "Ocena przed ostatnią korektą. Uwagi szczegółowe w review-walowa112.md."
+      ]
+    },
+    {
+      "ids": [
+        "DAC3"
+      ],
+      "action": "finding",
+      "note": "Ocena przed ostatnią korektą. Uwagi szczegółowe w review-walowa112.md.",
+      "revision": "W660C112.3",
+      "decision": "FAIL",
+      "reviewer": "B",
+      "evidence": "review-walowa112.md",
+      "scores": {
+        "shape": 17,
+        "facade": 14,
+        "openings": 11,
+        "roof": 6,
+        "ground": 5,
+        "materials": 7,
+        "details": 3,
+        "surroundings": 4,
+        "technical": 3
+      },
+      "blockers": [
+        "Ocena przed ostatnią korektą. Uwagi szczegółowe w review-walowa112.md."
+      ]
+    },
+    {
+      "ids": [
+        "DABA"
+      ],
+      "action": "finding",
+      "note": "Ocena przed ostatnią korektą. Uwagi szczegółowe w review-walowa112.md.",
+      "revision": "W660C112.3",
+      "decision": "FAIL",
+      "reviewer": "B",
+      "evidence": "review-walowa112.md",
+      "scores": {
+        "shape": 17,
+        "facade": 14,
+        "openings": 12,
+        "roof": 6,
+        "ground": 6,
+        "materials": 7,
+        "details": 3,
+        "surroundings": 3,
+        "technical": 3
+      },
+      "blockers": [
+        "Ocena przed ostatnią korektą. Uwagi szczegółowe w review-walowa112.md."
+      ]
+    },
+    {
+      "ids": [
+        "DAC4"
+      ],
+      "action": "finding",
+      "note": "Ocena przed ostatnią korektą. Uwagi szczegółowe w review-walowa112.md.",
+      "revision": "W660C112.3",
+      "decision": "FAIL",
+      "reviewer": "B",
+      "evidence": "review-walowa112.md",
+      "scores": {
+        "shape": 16,
+        "facade": 14,
+        "openings": 11,
+        "roof": 4,
+        "ground": 6,
+        "materials": 7,
+        "details": 3,
+        "surroundings": 4,
+        "technical": 3
+      },
+      "blockers": [
+        "Ocena przed ostatnią korektą. Uwagi szczegółowe w review-walowa112.md."
+      ]
+    },
+    {
+      "ids": [
+        "DC5F"
+      ],
+      "action": "finding",
+      "note": "Ocena przed ostatnią korektą. Uwagi szczegółowe w review-walowa112.md.",
+      "revision": "W660C112.3",
+      "decision": "FAIL",
+      "reviewer": "B",
+      "evidence": "review-walowa112.md",
+      "scores": {
+        "shape": 17,
+        "facade": 16,
+        "openings": 12,
+        "roof": 6,
+        "ground": 6,
+        "materials": 7,
+        "details": 3,
+        "surroundings": 4,
+        "technical": 3
+      },
+      "blockers": [
+        "Ocena przed ostatnią korektą. Uwagi szczegółowe w review-walowa112.md."
+      ]
+    },
+    {
+      "ids": [
+        "DB72"
+      ],
+      "action": "finding",
+      "note": "Ocena przed ostatnią korektą. Uwagi szczegółowe w review-walowa112.md.",
+      "revision": "W660C112.3",
+      "decision": "FAIL",
+      "reviewer": "B",
+      "evidence": "review-walowa112.md",
+      "scores": {
+        "shape": 18,
+        "facade": 16,
+        "openings": 13,
+        "roof": 6,
+        "ground": 7,
+        "materials": 8,
+        "details": 3,
+        "surroundings": 4,
+        "technical": 3
+      },
+      "blockers": [
+        "Ocena przed ostatnią korektą. Uwagi szczegółowe w review-walowa112.md."
+      ]
+    },
+    {
+      "ids": [
+        "D7A6"
+      ],
+      "action": "finding",
+      "note": "Ocena przed ostatnią korektą. Uwagi szczegółowe w review-walowa112.md.",
+      "revision": "W660C112.3",
+      "decision": "FAIL",
+      "reviewer": "B",
+      "evidence": "review-walowa112.md",
+      "scores": {
+        "shape": 18,
+        "facade": 17,
+        "openings": 12,
+        "roof": 7,
+        "ground": 6,
+        "materials": 8,
+        "details": 4,
+        "surroundings": 4,
+        "technical": 3
+      },
+      "blockers": [
+        "Ocena przed ostatnią korektą. Uwagi szczegółowe w review-walowa112.md."
+      ]
+    },
+    {
+      "ids": [
+        "DB73"
+      ],
+      "action": "finding",
+      "note": "Ocena przed ostatnią korektą. Uwagi szczegółowe w review-walowa112.md.",
+      "revision": "W660C112.3",
+      "decision": "FAIL",
+      "reviewer": "B",
+      "evidence": "review-walowa112.md",
+      "scores": {
+        "shape": 18,
+        "facade": 18,
+        "openings": 13,
+        "roof": 8,
+        "ground": 8,
+        "materials": 8,
+        "details": 4,
+        "surroundings": 4,
+        "technical": 3
+      },
+      "blockers": [
+        "Ocena przed ostatnią korektą. Uwagi szczegółowe w review-walowa112.md."
+      ]
+    },
+    {
+      "ids": [
+        "DAC3"
+      ],
+      "action": "change",
+      "note": "Ścięty narożnik, balkon i pięć osi nad restauracją.",
+      "author": "A",
+      "revision": "W660C112",
+      "strategy": "Odtworzenie według osi z dokumentacji i ponowna próba z perspektywy pieszego."
+    },
+    {
+      "ids": [
+        "DAC3"
+      ],
+      "action": "test",
+      "note": "Paczka Windows, badanie logu i testy punktów startowych.",
+      "ok": true,
+      "revision": "W660C112",
+      "evidence": "check112.json"
+    },
+    {
+      "ids": [
+        "DAC3"
+      ],
+      "action": "render",
+      "note": "Zgodne kamery przed i po zmianach.",
+      "matched": true,
+      "views": [
+        "detail",
+        "front",
+        "left",
+        "pedestrian",
+        "right",
+        "street"
+      ],
+      "revision": "W660C112",
+      "evidence": "TarnowWalk-W660C112-Atlas.html"
+    },
+    {
+      "ids": [
+        "DAC4"
+      ],
+      "action": "change",
+      "note": "Cztery osie, podwójne gzymsy, dwa szyldy sklepu.",
+      "author": "A",
+      "revision": "W660C112",
+      "strategy": "Odtworzenie według osi z dokumentacji i ponowna próba z perspektywy pieszego."
+    },
+    {
+      "ids": [
+        "DAC4"
+      ],
+      "action": "test",
+      "note": "Paczka Windows, badanie logu i testy punktów startowych.",
+      "ok": true,
+      "revision": "W660C112",
+      "evidence": "check112.json"
+    },
+    {
+      "ids": [
+        "DAC4"
+      ],
+      "action": "render",
+      "note": "Zgodne kamery przed i po zmianach.",
+      "matched": true,
+      "views": [
+        "detail",
+        "front",
+        "left",
+        "pedestrian",
+        "right",
+        "street"
+      ],
+      "revision": "W660C112",
+      "evidence": "TarnowWalk-W660C112-Atlas.html"
+    },
+    {
+      "ids": [
+        "DC5F"
+      ],
+      "action": "change",
+      "note": "Dwie arkady, attyka z okulusem i ekspozycja ceramiki.",
+      "author": "A",
+      "revision": "W660C112",
+      "strategy": "Odtworzenie według osi z dokumentacji i ponowna próba z perspektywy pieszego."
+    },
+    {
+      "ids": [
+        "DC5F"
+      ],
+      "action": "test",
+      "note": "Paczka Windows, badanie logu i testy punktów startowych.",
+      "ok": true,
+      "revision": "W660C112",
+      "evidence": "check112.json"
+    },
+    {
+      "ids": [
+        "DC5F"
+      ],
+      "action": "render",
+      "note": "Zgodne kamery przed i po zmianach.",
+      "matched": true,
+      "views": [
+        "detail",
+        "front",
+        "left",
+        "pedestrian",
+        "right",
+        "street"
+      ],
+      "revision": "W660C112",
+      "evidence": "TarnowWalk-W660C112-Atlas.html"
+    },
+    {
+      "ids": [
+        "DB72"
+      ],
+      "action": "change",
+      "note": "Pięć osi, balkon nad środkowym otworem i lukarna.",
+      "author": "A",
+      "revision": "W660C112",
+      "strategy": "Odtworzenie według osi z dokumentacji i ponowna próba z perspektywy pieszego."
+    },
+    {
+      "ids": [
+        "DB72"
+      ],
+      "action": "test",
+      "note": "Paczka Windows, badanie logu i testy punktów startowych.",
+      "ok": true,
+      "revision": "W660C112",
+      "evidence": "check112.json"
+    },
+    {
+      "ids": [
+        "DB72"
+      ],
+      "action": "render",
+      "note": "Zgodne kamery przed i po zmianach.",
+      "matched": true,
+      "views": [
+        "detail",
+        "front",
+        "left",
+        "pedestrian",
+        "right",
+        "street"
+      ],
+      "revision": "W660C112",
+      "evidence": "TarnowWalk-W660C112-Atlas.html"
+    },
+    {
+      "ids": [
+        "D7A6"
+      ],
+      "action": "change",
+      "note": "Trzy kondygnacje, dwie galerie, brama i osobne drzwi lokalu.",
+      "author": "A",
+      "revision": "W660C112",
+      "strategy": "Odtworzenie według osi z dokumentacji i ponowna próba z perspektywy pieszego."
+    },
+    {
+      "ids": [
+        "D7A6"
+      ],
+      "action": "test",
+      "note": "Paczka Windows, badanie logu i testy punktów startowych.",
+      "ok": true,
+      "revision": "W660C112",
+      "evidence": "check112.json"
+    },
+    {
+      "ids": [
+        "D7A6"
+      ],
+      "action": "render",
+      "note": "Zgodne kamery przed i po zmianach.",
+      "matched": true,
+      "views": [
+        "detail",
+        "front",
+        "left",
+        "pedestrian",
+        "right",
+        "street"
+      ],
+      "revision": "W660C112",
+      "evidence": "TarnowWalk-W660C112-Atlas.html"
+    },
+    {
+      "ids": [
+        "DB73"
+      ],
+      "action": "change",
+      "note": "Trzy kondygnacje, pięć osi, balkony i trzy wejścia.",
+      "author": "A",
+      "revision": "W660C112",
+      "strategy": "Odtworzenie według osi z dokumentacji i ponowna próba z perspektywy pieszego."
+    },
+    {
+      "ids": [
+        "DB73"
+      ],
+      "action": "test",
+      "note": "Paczka Windows, badanie logu i testy punktów startowych.",
+      "ok": true,
+      "revision": "W660C112",
+      "evidence": "check112.json"
+    },
+    {
+      "ids": [
+        "DB73"
+      ],
+      "action": "render",
+      "note": "Zgodne kamery przed i po zmianach.",
+      "matched": true,
+      "views": [
+        "detail",
+        "front",
+        "left",
+        "pedestrian",
+        "right",
+        "street"
+      ],
+      "revision": "W660C112",
+      "evidence": "TarnowWalk-W660C112-Atlas.html"
+    },
+    {
+      "ids": [
+        "DABB"
+      ],
+      "action": "change",
+      "note": "Brama, dwa łuki, wsporniki, obróbka dachu i barwa parteru.",
+      "author": "A",
+      "revision": "W660C112",
+      "strategy": "Odtworzenie według osi z dokumentacji i ponowna próba z perspektywy pieszego."
+    },
+    {
+      "ids": [
+        "DABB"
+      ],
+      "action": "test",
+      "note": "Paczka Windows, badanie logu i testy punktów startowych.",
+      "ok": true,
+      "revision": "W660C112",
+      "evidence": "check112.json"
+    },
+    {
+      "ids": [
+        "DABB"
+      ],
+      "action": "render",
+      "note": "Zgodne kamery przed i po zmianach.",
+      "matched": true,
+      "views": [
+        "detail",
+        "front",
+        "left",
+        "pedestrian",
+        "right",
+        "street"
+      ],
+      "revision": "W660C112",
+      "evidence": "TarnowWalk-W660C112-Atlas.html"
+    },
+    {
+      "ids": [
+        "DABA"
+      ],
+      "action": "change",
+      "note": "Dwie dodatkowe lukarny oraz fryz arkadkowy.",
+      "author": "A",
+      "revision": "W660C112",
+      "strategy": "Odtworzenie według osi z dokumentacji i ponowna próba z perspektywy pieszego."
+    },
+    {
+      "ids": [
+        "DABA"
+      ],
+      "action": "test",
+      "note": "Paczka Windows, badanie logu i testy punktów startowych.",
+      "ok": true,
+      "revision": "W660C112",
+      "evidence": "check112.json"
+    },
+    {
+      "ids": [
+        "DABA"
+      ],
+      "action": "render",
+      "note": "Zgodne kamery przed i po zmianach.",
+      "matched": true,
+      "views": [
+        "detail",
+        "front",
+        "left",
+        "pedestrian",
+        "right",
+        "street"
+      ],
+      "revision": "W660C112",
+      "evidence": "TarnowWalk-W660C112-Atlas.html"
+    },
+    {
+      "ids": [
+        "DBAB"
+      ],
+      "action": "change",
+      "note": "Pilaster, kartusz, brąz i ekspozycje lokali.",
+      "author": "A",
+      "revision": "W660C112",
+      "strategy": "Odtworzenie według osi z dokumentacji i ponowna próba z perspektywy pieszego."
+    },
+    {
+      "ids": [
+        "DBAB"
+      ],
+      "action": "test",
+      "note": "Paczka Windows, badanie logu i testy punktów startowych.",
+      "ok": true,
+      "revision": "W660C112",
+      "evidence": "check112.json"
+    },
+    {
+      "ids": [
+        "DBAB"
+      ],
+      "action": "render",
+      "note": "Zgodne kamery przed i po zmianach.",
+      "matched": true,
+      "views": [
+        "detail",
+        "front",
+        "left",
+        "pedestrian",
+        "right",
+        "street"
+      ],
+      "revision": "W660C112",
+      "evidence": "TarnowWalk-W660C112-Atlas.html"
+    },
+    {
+      "ids": [
+        "D648"
+      ],
+      "action": "change",
+      "note": "Cokół skarpy i ekspozycje sklepowe.",
+      "author": "A",
+      "revision": "W660C112",
+      "strategy": "Odtworzenie według osi z dokumentacji i ponowna próba z perspektywy pieszego."
+    },
+    {
+      "ids": [
+        "D648"
+      ],
+      "action": "test",
+      "note": "Paczka Windows, badanie logu i testy punktów startowych.",
+      "ok": true,
+      "revision": "W660C112",
+      "evidence": "check112.json"
+    },
+    {
+      "ids": [
+        "D648"
+      ],
+      "action": "render",
+      "note": "Zgodne kamery przed i po zmianach.",
+      "matched": true,
+      "views": [
+        "detail",
+        "front",
+        "left",
+        "pedestrian",
+        "right",
+        "street"
+      ],
+      "revision": "W660C112",
+      "evidence": "TarnowWalk-W660C112-Atlas.html"
+    },
+    {
+      "ids": [
+        "E7C8"
+      ],
+      "action": "change",
+      "note": "Mur, ściągi i profil stopni.",
+      "author": "A",
+      "revision": "W660C112",
+      "strategy": "Odtworzenie według osi z dokumentacji i ponowna próba z perspektywy pieszego."
+    },
+    {
+      "ids": [
+        "E7C8"
+      ],
+      "action": "test",
+      "note": "Paczka Windows, badanie logu i testy punktów startowych.",
+      "ok": true,
+      "revision": "W660C112",
+      "evidence": "check112.json"
+    },
+    {
+      "ids": [
+        "E7C8"
+      ],
+      "action": "render",
+      "note": "Zgodne kamery przed i po zmianach.",
+      "matched": true,
+      "views": [
+        "detail",
+        "front",
+        "left",
+        "pedestrian",
+        "right",
+        "street"
+      ],
+      "revision": "W660C112",
+      "evidence": "TarnowWalk-W660C112-Atlas.html"
+    },
+    {
+      "ids": [
+        "D719"
+      ],
+      "action": "change",
+      "note": "Kruchta, portal, schody i nawa.",
+      "author": "A",
+      "revision": "W660C112",
+      "strategy": "Odtworzenie według osi z dokumentacji i ponowna próba z perspektywy pieszego."
+    },
+    {
+      "ids": [
+        "D719"
+      ],
+      "action": "test",
+      "note": "Paczka Windows, badanie logu i testy punktów startowych.",
+      "ok": true,
+      "revision": "W660C112",
+      "evidence": "check112.json"
+    },
+    {
+      "ids": [
+        "D719"
+      ],
+      "action": "render",
+      "note": "Zgodne kamery przed i po zmianach.",
+      "matched": true,
+      "views": [
+        "detail",
+        "front",
+        "left",
+        "pedestrian",
+        "right",
+        "street"
+      ],
+      "revision": "W660C112",
+      "evidence": "TarnowWalk-W660C112-Atlas.html"
+    },
+    {
+      "ids": [
+        "DABB"
+      ],
+      "action": "review",
+      "note": "30. Poprawne dwa łuki, brama, drzwi pod wykuszem, miętowy parter i czerwony dach. Dwie kolejne witryny powtarzają piramidy pudeł.",
+      "reviewer": "B",
+      "decision": "FAIL",
+      "blockers": [
+        "Zróżnicować witryny i uzupełnić profilowanie skrajnych boni oraz dekoracji nad oknami.",
+        "Sprawdzić dostęp do drzwi pod lewym łukiem od strony Wałowej."
+      ],
+      "scores": {
+        "shape": 17,
+        "facade": 16,
+        "openings": 13,
+        "roof": 8,
+        "ground": 8,
+        "materials": 8,
+        "details": 4,
+        "surroundings": 4,
+        "technical": 3
+      },
+      "evidence": "review-final112.md",
+      "revision": "W660C112"
+    },
+    {
+      "ids": [
+        "DAC3"
+      ],
+      "action": "review",
+      "note": "31. Trzy kondygnacje, pięć osi, ścięcie z balkonem i stoliki w witrynach. Górna część narożnika i gzyms nadal schematyczne.",
+      "reviewer": "B",
+      "decision": "FAIL",
+      "blockers": [
+        "Dopracować naczółek i wsporniki na ścięciu oraz płyciny między piętrami. Sprawdzić ujęcie wprost na narożnik."
+      ],
+      "scores": {
+        "shape": 17,
+        "facade": 14,
+        "openings": 12,
+        "roof": 6,
+        "ground": 8,
+        "materials": 7,
+        "details": 3,
+        "surroundings": 4,
+        "technical": 4
+      },
+      "evidence": "review-final112.md",
+      "revision": "W660C112"
+    },
+    {
+      "ids": [
+        "DABA"
+      ],
+      "action": "review",
+      "note": "32. Obok dużej lukarny są już dwie małe. Narożnik nadal pozbawiony wyraźnego fryzu i latarni na kutym wsporniku.",
+      "reviewer": "B",
+      "decision": "FAIL",
+      "blockers": [
+        "Odtworzyć ciemną środkową bramę, wysoki cokół oraz ostrołukowy fryz i bonie narożnika."
+      ],
+      "scores": {
+        "shape": 17,
+        "facade": 14,
+        "openings": 12,
+        "roof": 8,
+        "ground": 6,
+        "materials": 7,
+        "details": 3,
+        "surroundings": 4,
+        "technical": 3
+      },
+      "evidence": "review-final112.md",
+      "revision": "W660C112"
+    },
+    {
+      "ids": [
+        "DAC4"
+      ],
+      "action": "review",
+      "note": "33. Cztery osie, para szyldów TABAK, półki sklepowe. W kadrze roof widać dużą gładką ścianę o podwójnym szczycie.",
+      "reviewer": "B",
+      "decision": "FAIL",
+      "blockers": [
+        "Zweryfikować i odtworzyć nadbudowę nad gzymsem. Dodać płyciny nad witrynami."
+      ],
+      "scores": {
+        "shape": 16,
+        "facade": 14,
+        "openings": 11,
+        "roof": 4,
+        "ground": 8,
+        "materials": 7,
+        "details": 4,
+        "surroundings": 4,
+        "technical": 4
+      },
+      "evidence": "review-final112.md",
+      "revision": "W660C112"
+    },
+    {
+      "ids": [
+        "DC5F"
+      ],
+      "action": "review",
+      "note": "35. Poprawiony łuk szczytu, podwójna arkada i ceramiczna wystawa. Przy obu skrajach połaci widać ciemne kliny.",
+      "reviewer": "B",
+      "decision": "FAIL",
+      "blockers": [
+        "Usunąć ostro odcięte fragmenty połaci na styku z nr 37. Dopracować okulus, kulę i ciągłe ościeża."
+      ],
+      "scores": {
+        "shape": 17,
+        "facade": 16,
+        "openings": 12,
+        "roof": 7,
+        "ground": 8,
+        "materials": 8,
+        "details": 4,
+        "surroundings": 4,
+        "technical": 4
+      },
+      "evidence": "review-final112.md",
+      "revision": "W660C112"
+    },
+    {
+      "ids": [
+        "DB72"
+      ],
+      "action": "review",
+      "note": "37. Gładkie skosy lukarny, właściwy układ pięciu osi i zróżnicowanie stolarki. Płaska balustrada i powielone plakaty sklepowe.",
+      "reviewer": "B",
+      "decision": "FAIL",
+      "blockers": [
+        "Skorygować styk dachu z nr 35, wybrzuszyć balustradę, cofnąć drzwi w czwartej osi i dodać płyciny pod gzymsem."
+      ],
+      "scores": {
+        "shape": 18,
+        "facade": 16,
+        "openings": 13,
+        "roof": 8,
+        "ground": 8,
+        "materials": 8,
+        "details": 3,
+        "surroundings": 4,
+        "technical": 4
+      },
+      "evidence": "review-final112.md",
+      "revision": "W660C112"
+    },
+    {
+      "ids": [
+        "D7A6"
+      ],
+      "action": "review",
+      "note": "39. Okap omija kartusz, szyldy są czytelne i lokal po prawej ma drzwi. W pierwszej osi pozostała pełna witryna zamiast witryny z wejściem.",
+      "reviewer": "B",
+      "decision": "FAIL",
+      "blockers": [
+        "Wydzielić drzwi po prawej stronie otworu pod napisem KOSMETYKI, odtworzyć stopnie i sprawdzić dostęp do tego progu."
+      ],
+      "scores": {
+        "shape": 18,
+        "facade": 17,
+        "openings": 12,
+        "roof": 9,
+        "ground": 7,
+        "materials": 8,
+        "details": 4,
+        "surroundings": 4,
+        "technical": 4
+      },
+      "evidence": "review-final112.md",
+      "revision": "W660C112"
+    },
+    {
+      "ids": [
+        "DB73"
+      ],
+      "action": "review",
+      "note": "41. Zgodne trzy kondygnacje, pięć osi, cegła, bonie, naczółki, trzy balkony i zwieńczenie. Widać stopnie pośrodku. Potwierdzono dojście do trzech progów od Wałowej. Pozostaje uproszczone kucie balustrad.",
+      "reviewer": "B",
+      "decision": "PASS",
+      "blockers": [],
+      "scores": {
+        "shape": 18,
+        "facade": 18,
+        "openings": 13,
+        "roof": 8,
+        "ground": 9,
+        "materials": 8,
+        "details": 4,
+        "surroundings": 4,
+        "technical": 4
+      },
+      "evidence": "review-final112.md",
+      "revision": "W660C112"
+    },
+    {
+      "ids": [
+        "DBAB"
+      ],
+      "action": "finding",
+      "note": "Wymaga potwierdzenia pełnego frontu. W finalnym eksporcie zachowano geometrię third112.",
+      "revision": "W660C112",
+      "decision": "FAIL",
+      "reviewer": "B",
+      "evidence": "review-walowa112.md",
+      "scores": {
+        "shape": 18,
+        "facade": 17,
+        "openings": 12,
+        "roof": 6,
+        "ground": 8,
+        "materials": 8,
+        "details": 4,
+        "surroundings": 4,
+        "technical": 3
+      },
+      "blockers": [
+        "Wymaga potwierdzenia pełnego frontu. W finalnym eksporcie zachowano geometrię third112."
+      ]
+    },
+    {
+      "ids": [
+        "D648"
+      ],
+      "action": "finding",
+      "note": "Brak pełnego zdjęcia od Wałowej.",
+      "revision": "W660C112",
+      "decision": "PENDING_REFERENCE",
+      "reviewer": "B",
+      "evidence": "review-walowa112.md",
+      "blockers": [
+        "Potrzebne zdjęcie całej elewacji."
       ]
     }
   ]
