@@ -18,6 +18,7 @@ CONTACTS = ["E093_Planting", "Lot_E093"] * 3
 def audit(lines):
     lines=list(lines)
     shop47.check(lines,False)
+    shop47.check_roof(lines,False)
     cells, openings, entrances, checks = [], Counter(), [], []
     for line in lines:
         if line.startswith(("ERROR:", "SCRIPT ERROR:", "TW_START FAIL ")):
@@ -25,7 +26,9 @@ def audit(lines):
         if line.startswith('TW660 cell ["E093",'):
             cells.append(json.loads(line.split(" ",2)[2]))
         if line.startswith('TW660 bay ["E093",'):
-            openings[json.loads(line.split(" ",2)[2])[1]] += 1
+            _,index,level,*_=json.loads(line.split(" ",2)[2])
+            if index==5 and level!=0:raise ValueError("south wall must be blind upstairs")
+            openings[index]+=1
         if line.startswith('TW660 access path ["E093",'):
             entrances.append(json.loads(line.split(" ",3)[3]))
         if line.startswith("TW_WALOWA_47 "):
@@ -35,7 +38,7 @@ def audit(lines):
     wall = next(row for row in cells if row[1] == 1)
     if math.dist(wall[2:6], A+B) > .002 or math.dist(wall[8:10], NORMAL) > .002:
         raise ValueError("wrong wall")
-    if openings != {0:12, 2:3, 3:6, 5:12}:
+    if openings != {0:12, 2:3, 3:6, 5:4}:
         raise ValueError(("openings", openings))
     if len(entrances)!=4 or any(math.dist(row[5:7], NORMAL)<.01 for row in entrances):
         raise ValueError("unexpected doors")

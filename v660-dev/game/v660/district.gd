@@ -793,13 +793,16 @@ func block(row):
   if l<2.1:continue
   var main_street=i in M18.STREET.get(row[0],[])
   var primary=M18.ENTRIES.get(row[0],-1)==i
-  # Only the gable toward the square is blind. Keep the registered face,
+  # The square has a blind gable. Keep the registered face,
   # collision surface and random stream for the remaining elevations.
   var blind_gable=row[0]=="E093" and i==1
   var custom_return=row[0]=="twL02" and i in [0,1]
   var shop47=row[0]=="E093" and i==0
   if blind_gable:
    preload("res://v660/hungarian_square.gd").gable(self,mid,axis,front,l,yaw,low,high)
+  elif row[0]=="E093" and i==5:
+   preload("res://v660/square_gable.gd").south(self,mid,axis,front,l,yaw,low)
+   box(mid+Vector3.UP*(y+.17)+front*.116,Vector3(l,.61,.16),plaster,yaw,wall_color.darkened(.41))
   elif not custom_return and not shop47:
    if main_street:
     for ledge in [[.39,.136,.283],[.534,.043,.245]]:
@@ -873,16 +876,22 @@ func block(row):
    door=3
   if row[0]=="osm-999704095" and i==1:door=0
   if shop47:
+   preload("res://v660/square_gable.gd").street(self,mid,axis,front,l,yaw,y+pitch,pitch)
    preload("res://v660/walowa_47.gd").new().build(self,mid-axis*l*.5,axis,front,l,y+pitch)
    box(mid+Vector3.UP*(high-.17)+front*.105,Vector3(l+.08,.26,.23),trim,yaw)
    box(mid-axis*(l*.5-.192)+Vector3.UP*(high+y+pitch)*.5+front*.259,Vector3(.113,high-y-pitch,.129),metal,yaw)
   for floor_num in levels:
+   # The south wall of Wałowa 47 has no upper openings in the views
+   # across the fenced yard. Ground floor behind the gate is unconfirmed.
+   if row[0]=="E093" and i==5 and floor_num>0:
+    for unused in bays:rng.randf()
+    continue
    if shop47 and floor_num==0:
     for unused in bays:rng.randf()
     continue
    if joined and floor_num==0:continue
    var edge=y+pitch*floor_num
-   if floor_num==1:box(mid+Vector3.UP*edge+front*.16,Vector3(l,.17,.26),trim,yaw)
+   if floor_num==1 and not shop47:box(mid+Vector3.UP*edge+front*.16,Vector3(l,.17,.26),trim,yaw)
    for j in bays:
     if row[0]=="DDDE" and i==1 and floor_num==0 and j==1:continue
     var entry=floor_num==0 and door==j and (l>4.5 or (row[0]=="osm-999704095" and i==1))
@@ -928,6 +937,9 @@ func block(row):
 
 func draw_bay(face,pos,w,h,floor_num,j,entry,row,axis,yaw,primary,main_street,wall_color,styled,bays,l,glass):
  var front=face[6]
+ if row[0]=="E093" and face[1]==0 and floor_num>0:
+  preload("res://v660/square_gable.gd").sash(self,pos,axis,front,w,h,yaw,glass)
+  return
  # Face 3 is the narrow southern front at Żydowska 4. Keep its
  # surveyed entrance for the physical probe, but draw the joinery
  # just once in zydowska.gd, matching the opposite elevation.

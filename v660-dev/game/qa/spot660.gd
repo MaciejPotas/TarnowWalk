@@ -87,6 +87,7 @@ const SCOPES={
  "dac2":[["DAC2"],[298,-247],["DAC2-walowa","DAC2-gate","DAC2-corner","DAC2-rail","DAC2-dormer"]],
  "dbabsign":[["DBAB"],[270,-228],["DBAB-sign","DBAB-cassette"]],
  "dbab":[["DBAB"],[270,-228],["DBAB-front", "DBAB-left", "DBAB-walowa", "DBAB-return", "DBAB-oriel"]],
+ "roof47":[["E093"],[394,-165],["E093-square","E093-right","E093-eaves","E093-front"]],
  "shop47":[["E093"],[399,-164],["E093-front", "E093-right", "E093-detail"]],
  "lwshop":[["twL02"],[434,-140],["twL02-front","twL02-shop"]],
  "lwfront":[["twL02"],[434,-140],["twL02-front", "twL02-left", "twL02-detail"]],
@@ -137,7 +138,10 @@ func start():
    for pose in RYBNA29:
     if pose[0]==id:views.append(pose)
    continue
-  if group_name=="shop47":
+  if group_name=="roof47" and id=="E093-eaves":
+   views.append(["E093-eaves",411.4,10.43,-177.15,398.4,13.42,-168.15,52.])
+   continue
+  if group_name in ["shop47","roof47"] and id!="E093-square":
    for pose in SHOP47:
     if pose[0]==id:views.append(pose)
    continue
@@ -178,10 +182,15 @@ func start():
   scene.block(row)
   built.append(row[0])
  if "D6AD" in targets:preload("res://v660/moscickiego/fronts.gd").new().install(scene,"D6AD")
+ if group_name=="roof47":
+  if not survey_fragment(true) or not scene.has_node("E093_Gutters") or not scene.has_node("E093_South"):
+   push_error("Missing preserved E093 roof or gutters")
+   get_tree().quit(2)
+   return
  if "DAC2" in targets:
   for pair in JSON.parse_string(FileAccess.get_file_as_string("res://v660/infill.json")):
    if pair[0][0]!="DAC2":continue
-   if not old_gate():
+   if not survey_fragment():
     push_error("No original street wall")
     get_tree().quit(2)
     return
@@ -258,7 +267,7 @@ func start():
    push_error("Frontage approach or collision mismatch")
    get_tree().quit(2)
    return
- if group_name=="shop47":
+ if group_name in ["shop47","roof47"]:
   var checked=await check_steps47()
   if not checked:
    push_error("E093 step or door collision")
@@ -566,8 +575,8 @@ func check_lwfront():
  return samples.size()==9 and samples.all(func(v):return absf(v[3])<.2 and v[4]<.01)
 
 # Read the survey resource as data, never instantiate the city. Keep
-# only legacy triangles in the depth range of the new recessed door.
-func old_gate():
+# only the door recess or the eight triangles of the E093 roof.
+func survey_fragment(gable=false):
  var packed=load("res://world/district.glb")
  if not packed:return false
  var state=packed.get_state()
@@ -581,6 +590,12 @@ func old_gate():
  var plane=along.cross(Vector3.UP)
  var at=Transform3D(Basis(along,Vector3.UP,plane),center).affine_inverse()
  var bounds=AABB(Vector3(-1.22,-1.7,-.97),Vector3(2.44,3.54,1.43))
+ if gable:
+  center=Vector3(393.596,14.18,-162.515)
+  along=Vector3(-15.55,0.,5.82).normalized()
+  plane=along.cross(Vector3.UP)
+  at=Transform3D(Basis(along,Vector3.UP,plane),center).affine_inverse()
+  bounds=AABB(Vector3(-8.63,-3.22,-5.85),Vector3(17.26,9.37,11.76))
  for i in state.get_node_count():
   var pose=Transform3D.IDENTITY
   var mesh=null
@@ -602,7 +617,12 @@ func old_gate():
    var c=pose*pts[k+2]
    var tri=AABB(at*a,Vector3.ZERO).expand(at*b).expand(at*c).grow(.001)
    if not tri.intersects(bounds):continue
-   if count<12:print("TW_GATE_SOURCE ",state.get_node_name(i)," ",a," ",b," ",c)
+   if gable:
+    if not bounds.has_point(at*a) or not bounds.has_point(at*b) or not bounds.has_point(at*c):continue
+    plane=(c-a).cross(b-a).normalized()
+    if plane.y<-.01:plane=-plane
+    if count<24:print("TW_47_TILE ",a," ",b," ",c)
+   elif count<12:print("TW_GATE_SOURCE ",state.get_node_name(i)," ",a," ",b," ",c)
    for p in [a,b,c]:
     clip.set_normal(plane)
     clip.add_vertex(p)
@@ -611,9 +631,12 @@ func old_gate():
   var node=MeshInstance3D.new()
   node.name=state.get_node_name(i)
   node.mesh=clip.commit()
-  node.mesh.surface_set_material(0,scene.plaster)
+  node.mesh.surface_set_material(0,scene.material("b2a7a3",.86) if gable else scene.plaster)
   city.add_child(node)
   found+=count
+ if gable:
+  print("TW_47_TILE_COUNT ",found)
+  return found==8
  print("TW_GATE_LEGACY ",found)
  if found!=3:return false
  preload("res://v660/rebase.gd").trim(scene,[])
