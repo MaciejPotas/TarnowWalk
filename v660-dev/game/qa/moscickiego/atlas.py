@@ -163,6 +163,8 @@ def entries():
             r['renders']+=' mos-group2 mos-group4 mos-group5'
         if key=='N9249063048' and 'mos-cross3' in r['renders']:r['renders']+=' mos-back1'
         if key=='E0CF' and 'mos-12d' not in r['renders']:r['renders']+=' mos-12d'
+        if key=='E0CF':
+            r['renders']+=' mos-entryb0 mos-group6 mos-group7 mos-112step mos-112step2'
         if key=='DF80':
             r['renders']=r['renders'].replace('mos-16g','mos-16e mos-16f mos-16g')
         if key in ('DF80','DF7E','D7F4','E012','E013','DB29'):

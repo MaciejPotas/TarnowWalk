@@ -137,6 +137,9 @@ def check_log(log,area,preview):
         if area in ('mos12','mosgroup','mos112') and re.findall(r'^TW_MOS kana (.*)$',log,re.M)!=['7 80 true']:
             raise ValueError('incomplete KANA evidence')
         if area in ('mos12','mosgroup','mos112'):
+            profile=re.findall(r'^TW_MOS plinth 40 ([0-9.]+) ([0-9.]+)$',log,re.M)
+            if len(profile)!=2 or not all(.19<float(low)<float(high)<.56 for low,high in profile):
+                raise ValueError('check KANA stonework against the paving')
             landing=re.findall(r'^TW_MOS rear 15 ([0-9.]+) ',log,re.M)
             if re.findall(r'^TW_MOS access (.*)$',log,re.M)!=['160'] or len(landing)!=1 or float(landing[0])>.16:
                 raise ValueError('incomplete rear approach')

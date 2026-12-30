@@ -143,6 +143,9 @@ const MOS_VIEWS=[
  ["DF10-back", -1019.0, -12.74, 53.35, -1012.4, -13.0, 57.56, 55],
  ["DF10-plan", -1013.0, 8.0, 63.0, -1012.0, -14.0, 60.0, 62],
  ["DF10-walk", -1002.0, -12.54, 58.0, -1013.0, -12.97, 56.0, 55],
+ ["E0CF-base", -298.72,-8.728,31.28,-304.2,-9.61,24,61],
+ ["E0CF-stone-west", -317.8,-9.41,23.21,-314.9,-10.51,24.31,50],
+ ["E0CF-stone", -306.2,-8.826,20.36,-315,-9.97,24.51,64],
  ["E0CF-east", -284, -7.739, 22.64, -308, -6.359, 22, 65],
  ["D6AD-west", -324.63, -9.288, 22.984, -298, -6.782, 18, 63],
  ["E0CF-pass", -301.78, -8.613, 17.29, -315, -6.872, 22, 72],
@@ -223,7 +226,7 @@ const SCOPES={
  "mos7":[["D7D7"],[-286,15],["D7D7-front","D7D7-left","D7D7-right","D7D7-walk","D7D7-detail","D7D7-street","D7D7-roof"]],
  "mos9":[["D6AD"], [-310, 13], ["D6AD-front", "D6AD-left", "D6AD-right", "D6AD-walk", "D6AD-detail", "D6AD-street", "D6AD-roof","D6AD-arms"]],
  "mosgroup":[["E0CF", "D6AD", "D7D7", "E0D3"], [-305, 24], ["E0CF-east", "D6AD-west", "E0CF-pass", "E0D3-drive", "E0CF-return", "E0CF-plan", "E0CF-yard"]],
- "mos12":[["E0CF"], [-314, 24], ["E0CF-front", "E0CF-left", "E0CF-right", "E0CF-walk", "E0CF-detail", "E0CF-street", "E0CF-roof", "E0CF-side"]],
+ "mos12":[["E0CF"], [-314, 24], ["E0CF-front", "E0CF-left", "E0CF-right", "E0CF-walk", "E0CF-detail", "E0CF-street", "E0CF-roof", "E0CF-side", "E0CF-base", "E0CF-stone", "E0CF-stone-west"]],
  "mos10":[["E0D3"], [-282, 44], ["E0D3-front", "E0D3-left", "E0D3-right", "E0D3-walk", "E0D3-detail", "E0D3-street", "E0D3-roof","E0D3-sign","E0D3-canopy"]],
  "mosrail":[["osm-906074649"],[-1829,-240],["hut-front","hut-left","hut-right","hut-detail","hut-walk","hut-roof","hut-track","hut-street"]],
  "mosfork":[["E082","E18D","E18B","E189"],[-1690,-215],["fork-south","fork-drive","fork-stop","fork-turn","fork-plan","fork-north","fork-merge","fork-gore","fork-return","fork-sign","fork-refuge","fork-island","fork-noentry"]],
@@ -686,9 +689,42 @@ func start():
    sweep.shape=cap
    var clear=0
    var walls=0
+   var faces=scene.get_node("MOS_E0CF").mesh.get_faces()
    for edge in [[Vector3(-304.25,0.,22.85),Vector3(-323.28,0.,25.81),[2.19,5.75,9.63,13.51,17.07]],[Vector3(-302.12,0.,35.92),Vector3(-304.25,0.,22.85),[6.379,9.282]]]:
     var along=edge[0].direction_to(edge[1])
     var outward=along.cross(Vector3.UP)
+    # Recover the top edges of the individual stone courses from the baked mesh.
+    var ranges=[]
+    for i in range(0,faces.size(),3):
+     var a=faces[i]-edge[0]
+     if a.y> -9.45 or a.y< -10.67:continue
+     var b=faces[i+1]-edge[0]
+     var c=faces[i+2]-edge[0]
+     if absf(a.y-b.y)>.001 or absf(a.y-c.y)>.001:continue
+     var reach=maxf(a.dot(outward),maxf(b.dot(outward),c.dot(outward)))
+     if minf(absf(reach-.1775),absf(reach-.3545))>.002:continue
+     var x=a.dot(along)
+     var u=b.dot(along)
+     var v=c.dot(along)
+     ranges.append([minf(x,minf(u,v)),maxf(x,maxf(u,v)),a.y])
+    var levels=[]
+    for j in 40:
+     var p=edge[0].lerp(edge[1],(j+.5)/40.)+outward*.295
+     var floor_hit=ground.intersect_ray(PhysicsRayQueryParameters3D.create(p-Vector3.UP*9.4,p-Vector3.UP*12.))
+     if not floor_hit:
+      push_error("No ground near plinth "+str(p))
+      get_tree().quit(2)
+      return
+     var h=-INF
+     var station=(p-edge[0]).dot(along)
+     for segment in ranges:
+      if segment[0]<=station and station<=segment[1]:h=maxf(h,segment[2])
+     if not is_finite(h):
+      push_error("Plinth not found "+str(p))
+      get_tree().quit(2)
+      return
+     levels.append(snappedf(h-floor_hit.position.y,.001))
+    print("TW_MOS plinth ",levels.size()," ",levels.min()," ",levels.max())
     for dist in edge[2]:
      var q=edge[0]+along*dist
      q.y=preload("res://v660/promenade.gd").floor_sample(scene,q+outward)+1.55
@@ -1949,7 +1985,7 @@ func capture():
  add_child(panel)
  panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
  for v in views:
-  if v[0] in ["fork-south","bay-front","eight-front"] or v[0] in ["16-front","16-opposite","2a-front"]:
+  if v[0] in ["E0CF-base","fork-south","bay-front","eight-front"] or v[0] in ["16-front","16-opposite","2a-front"]:
    scene.mat.set_shader_parameter("winter",false)
    for roof in scene.roof_materials:roof.set_shader_parameter("winter",false)
   if v[0]=="E092-summer":

@@ -34,6 +34,9 @@ static func build_rows(d,rows,loader=null):
   if row[0]=="E9B5":datum=grade[-1]
   # Same ALS pass, same local reference. D7F4 roof fit 203.28 m
   # versus 203.54 m at the arch along Malczewskiego (8757 roof hits).
+  if row[0]=="E0CF":
+   # 203.809 m relative to 204.171 m pavement at the east corner.
+   datum=preload("res://v660/promenade.gd").floor_sample(d,Vector3(-304.4,0.,21.88))-.362
   if row[0]=="D7F4":
    datum=preload("res://v660/promenade.gd").floor_sample(d,Vector3(-343.635,0.,53.215))-.26
   if row[0] in ["E012","E013"]:

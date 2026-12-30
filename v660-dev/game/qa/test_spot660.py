@@ -63,7 +63,12 @@ class SpotTest(unittest.TestCase):
                 if area=='moscorner':start+='TW_MOS party 32 64\n'
                 if area=='mosfork':start+='TW_MOS refuge 384 200\n'
                 if area=='moswest':start+='TW_MOS footways 270\n'
-                if area in ('mos12','mosgroup','mos112'):start+='TW_MOS access 160\nTW_MOS rear 15 0.06 (-313,-10,38)\nTW_MOS kana 7 80 true\n'
+                if area in ('mos12','mosgroup','mos112'):
+                    start+='TW_MOS access 160\nTW_MOS rear 15 0.06 (-313,-10,38)\nTW_MOS kana 7 80 true\n'
+                    start+='TW_MOS plinth 40 0.274 0.52\nTW_MOS plinth 40 0.217 0.408\n'
+                    for token in ('plinth 40','0.274','0.408'):
+                        with self.assertRaises(ValueError):
+                            spot660.check_log(start.replace(token,'0')+'TW_SPOT geometry only 10\n',area,False)
                 if area in ('mos15','mosrow'):start+='TW_MOS shutters 128 128 8.81\n'
                 if area=='mosrow':start+='TW_MOS gap 20 64 2.83\n'
                 if area in ('mos13','mosbend'):start+='TW_MOS dormer_glass 5\nTW_MOS tower 256 256 5 5 26.45\n'

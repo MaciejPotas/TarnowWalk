@@ -460,19 +460,29 @@ func kana_label(text,x,y,z,scale,tone):
  l.font_size=64
  l.visibility_range_end=66.
 
-func kana_plinth(y):
- box(span*.5,y-.23,.074,span,1.173,.094,Color("89725a"))
- for j in 2:
-  var n=ceili(span/.58)
-  var w=span/n
-  for i in n:
-   box(w*(i+.5),y+.061+j*.183,.124,w-.015,.17,.025,Color("ab906d").darkened(.035*((i*7+j)%5)))
- box(span*.5,y+.344,.097,span,.052,.161,STONE)
+func kana_plinth(y,stages):
+ # The stonework steps down towards the street and again to the west.
+ var left=0.
+ for stage in stages:
+  var length=stage[0]-left
+  var x=left+length*.5
+  var top=y+stage[1]
+  var z=stage[2]
+  var n=ceili(length/.58)
+  var w=length/n
+  # Start behind the wall plane even below the projecting centre bay.
+  var depth=z+.161
+  box(x,top-.63,z+.121-depth*.5,length,1.173,depth,Color("89725a"))
+  for j in 3:
+   for i in n:
+    box(left+w*(i+.5),top-.141-j*.183,z+.124,w-.015,.17,.025,Color("ab906d").darkened(.035*((i*7+j)%5)))
+  box(x,top-.026,z+.097,length,.052,.161,STONE)
+  left=stage[0]
 
 func kana(y):
  var c=span*.5
- kana_plinth(y)
- box(c,y+4.63,.151,4.24,8.558,.203,HONEY)
+ kana_plinth(y,[[c-2.12,.638,0.],[c+2.12,.462,.177],[15.35,.296,0.],[span,.129,0.]])
+ box(c,y+4.554,.151,4.24,8.71,.203,HONEY)
  var axes=[2.19,5.75,c,span-5.75,span-2.19]
  for x in axes:
   var z=.18 if x==c else 0.
@@ -520,7 +530,7 @@ func kana(y):
  box(chimney,y+13.25,-5.22,1.24,.112,.849,SLATE)
 
 func kana_gable(y):
- kana_plinth(y)
+ kana_plinth(y,[[3.47,.913,0.],[7.98,.812,0.],[span,.709,0.]])
  for r in [[4.591,.122,.249],[4.696,.046,.314]]:
   box(span*.5,y+r[0],r[2]*.5,span,r[1],r[2],WHITE)
  for x in [6.379,9.282]:kana_window(x,y+2.34,.154,1.048,2.249,false)

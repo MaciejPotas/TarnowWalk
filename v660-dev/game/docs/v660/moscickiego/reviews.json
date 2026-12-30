@@ -290,9 +290,9 @@
   ],
   "E0CF": [
     "LOCAL_ACCEPTED",
-    "cd3715e",
-    "Niepotwierdzony tył, baner i parking uproszczone. Do wyjaśnienia zachodnia część dachu.",
-    "Zbadać przerwę 1,33 m między ogrodzeniem a D7F4 i chodnik przy autach.",
+    "MOS-035",
+    "Tył i pozycja wejścia niepotwierdzone. Uproszczone kamień, baner i kontekst parkingu.",
+    "Sprawdzić tył, chodnik i stanowiska w kwartale.",
     [
       [
         "mos-12b",
@@ -313,6 +313,16 @@
         "mos-12f",
         86,
         "19/17/13/9/7/8/4/4/5. Stabilny próg i 160 odcinków dojścia. Ogrodzenie wg zdjęcia. Grupę lokalnie potwierdzono w mos-group5."
+      ],
+      [
+        "mos-12step2",
+        83,
+        "18/17/13/9/7/8/4/4/3. Otwarty bok cokołu."
+      ],
+      [
+        "mos-12step3",
+        88,
+        "19/18/13/9/8/8/4/4/5. Spójne uskoki cokołu, układ szczytu i tablic. Porównano 27 kadrów."
       ]
     ]
   ],
