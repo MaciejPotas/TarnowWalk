@@ -15,6 +15,82 @@ const FACES={
  "osm-1034298916":[3,2],"osm-1034298918":[5,4],"osm-1034298929":[4],"osm-1034601497":[2,1,3]
 }
 
+# Small detached service buildings. Keep fittings on level eaves only.
+static func gutter(d,a,b,y,ring):
+ var span=a.distance_to(b)
+ if span<3.:return
+ var axis=Vector3(b.x-a.x,0.,b.y-a.y).normalized()
+ var yaw=atan2(-axis.z,axis.x)
+ var out=Vector3(axis.z,0.,-axis.x)
+ var mid=Vector3((a.x+b.x)*.5,y,(a.y+b.y)*.5)
+ if Geometry2D.is_point_in_polygon((a+b)*.5+Vector2(out.x,out.z)*.2,ring):out=-out
+ var trough=mid+out*.197-Vector3.UP*.061
+ d.box(mid+out*.064-Vector3.UP*.07,Vector3(span,.18,.16),d.plaster,yaw,Color("665347"))
+ d.box(trough,Vector3(span,.101,.139),d.metal,yaw)
+ d.box(trough+out*.061+Vector3.UP*.056,Vector3(span,.029,.045),d.trim,yaw)
+ for i in (2 if span>14. else 1):
+  var end=trough+axis*(span*.5-.34)*(1. if i==0 else -1.)
+  var h=end.y-d.height(end.x,end.z)-.145
+  if h<1.6:continue
+  d.box(end-Vector3.UP*h*.5,Vector3(.099,h,.099),d.metal,yaw)
+  for drop in [.104,h*.48,h-.145]:
+   d.box(end-Vector3.UP*drop-out*.054,Vector3(.132,.066,.247),d.metal,yaw)
+  d.box(end-Vector3.UP*h+out*.049,Vector3(.108,.116,.218),d.metal,yaw)
+
+static func cap(d,a,b,y,key):
+ var span=a.distance_to(b)
+ if span<2.:return
+ var axis=Vector3(b.x-a.x,0.,b.y-a.y).normalized()
+ var yaw=atan2(-axis.z,axis.x)
+ var mid=Vector3((a.x+b.x)*.5,y,(a.y+b.y)*.5)
+ d.box(mid,Vector3(span,.115,.22),d.plaster,yaw,Color("814a39"))
+ # Approximate masonry flues are embedded below the two roof planes.
+ if key in ["twSZ45","twPR4"]:return
+ var flue=mid+axis*span*(.238 if key in ["twPR2","twSZ46"] else -.21)
+ d.box(flue+Vector3.UP*.16,Vector3(.53,1.22,.444),d.plaster,yaw,Color("965c47"))
+ d.box(flue+Vector3.UP*.792,Vector3(.658,.108,.564),d.trim,yaw)
+ for s in [-1,1]:
+  d.box(flue+Vector3.UP*.921+axis*.119*s,Vector3(.161,.157,.161),d.metal,yaw)
+
+# Estimated joinery of the rear wings. Follow the generated bay and ground
+# heights. Use the existing material batches and keep all collision planes.
+static func joinery(d,key,p,axis,front,w,h,yaw,entry,level,bay):
+ var up=Vector3.UP
+ var variant=absi(hash(key))%4
+ var wood=[Color("38514c"),Color("654233"),Color("4b5864"),Color("673c36")][variant]
+ if not entry:
+  if w<.77:return
+  # Painted drip cap and a stone lintel with two end blocks.
+  d.box(p+up*(h*.5+.108)+front*.173,Vector3(w+.377,.112,.233),d.trim,yaw)
+  d.box(p-up*(h*.5+.048)+front*.264,Vector3(w+.241,.04,.341),d.metal,yaw)
+  for s in [-1,1]:
+   d.box(p+axis*s*(w*.5-.026)+front*.25,Vector3(.069,h+.045,.051),d.plaster,yaw,wood)
+   if variant in [1,3]:
+    d.box(p+up*(h*.5+.128)+axis*s*(w*.5+.045)+front*.208,Vector3(.142,.194,.182),d.trim,yaw)
+  if level==0 and (variant+bay)%3==0:
+   for bar in 5:
+    d.box(p+axis*(bar-2)*w*.172+front*.309,Vector3(.025,h,.028),d.metal,yaw)
+   for s in [-1,1]:
+    d.box(p+up*s*h*.272+front*.309,Vector3(w,.036,.043),d.metal,yaw)
+  return
+ var bottom=p-up*h*.5
+ var head=bottom+up*h
+ var leaf=h*.713
+ d.box(bottom+up*leaf*.5+front*.274,Vector3(w,leaf,.063),d.plaster,yaw,wood)
+ for s in [-1,1]:
+  var side=bottom+axis*s*w*.248
+  for panel in 2:
+   var mid=side+up*leaf*(.252+.487*panel)
+   d.box(mid+front*.323,Vector3(w*.398,leaf*.407,.047),d.plaster,yaw,wood.lightened(.18))
+   d.box(mid+front*.351,Vector3(w*.329,leaf*.35,.028),d.plaster,yaw,wood.darkened(.115))
+  d.box(side-axis*s*w*.189+up*.991+front*.405,Vector3(.036,.265,.074),d.metal,yaw)
+  d.box(head-up*.29+axis*s*(w*.5+.08-w*.248)+front*.211,Vector3(.123,.689,.215),d.trim,yaw)
+ d.box(bottom+up*leaf+front*.306,Vector3(w+.087,.083,.101),d.plaster,yaw,wood)
+ for i in [-1,0,1]:
+  d.box(head-up*(h-leaf)*.5+axis*w*.239*i+front*.284,Vector3(.042,h-leaf,.049),d.plaster,yaw,wood)
+ d.box(head+up*.121+front*.232,Vector3(w+.497,.162,.371),d.trim,yaw)
+ d.box(head+up*.233+front*.276,Vector3(w+.553,.061,.478),d.metal,yaw)
+
 static func retire_sunken_shop(d):
  # E9B5 is isolated. Retire only old triangles inside its rotated parcel.
  # Preserve the rest of the Krakowska batch, including surface materials.
@@ -65,9 +141,34 @@ static func panel(d,key,i,mid,axis,front,length,yaw,high,levels):
  var garage=key in ["osm-1036392811","osm-1034298929"] or (key=="11FD" and i==2)
  var count=maxi(1,roundi(length/(3.18 if garage else 3.64)))
  var pitch=length/count
+ # Derive a common lintel from the entire wall. Doors follow the pavement
+ # locally. Windows keep the same sill, even where the pavement falls away.
+ var curb=-INF
+ for sample in range(ceili(length*2.)+1):
+  var point=mid+axis*length*(sample/float(ceili(length*2.))-.5)+front*.418
+  curb=maxf(curb,d.height(point.x,point.z))
+ var sill_y=minf(high-1.304,maxf(curb+.611,high-2.313))
+ var sash_h=clampf(high-.511-sill_y,.688,1.386)
  var colors=["58635d","84584a","58646b","566b72","766355","675952"]
  var tone=Color(colors[absi(hash(key))%colors.size()])
- d.box(plinth+front*.072-up*.215,Vector3(length,.982,.097),d.plaster,yaw,Color("897c6c"))
+ if key=="E9B5":
+  var n=ceili(length/1.125)
+  var course=sill_y-.36
+  for k in 14:
+   var y=course-.165-k*.33
+   for c in n+1:
+    var left=maxf(0.,(c-.5*(k%2))*length/n)
+    var right=minf(length,(c+1.-.5*(k%2))*length/n)
+    if right-left<.02:continue
+    var u=.5*(left+right-length)
+    var tile=mid+axis*u+front*.097
+    if y<d.height(tile.x,tile.z)-.762:continue
+    # Ashlar is behind the door surround. Carry it right up to the
+    # jambs so there are no unfinished white rectangles on the slope.
+    d.box(tile+up*y,Vector3(right-left-.012,.314,.11),d.plaster,yaw,Color("948575").darkened(((k+7*c)%5)*.021))
+  d.box(mid+up*course+front*.106,Vector3(length,.083,.167),d.trim,yaw)
+ else:
+  d.box(plinth+front*.072-up*.215,Vector3(length,.982,.097),d.plaster,yaw,Color("897c6c"))
  d.box(eave+front*.088-up*.091,Vector3(length+.091,.183,.222),d.metal,yaw)
  d.box(eave+front*.079+up*.028,Vector3(length+.133,.059,.276),d.trim,yaw)
  var down=mid+axis*(length*.5-.169)+front*.197
@@ -78,12 +179,29 @@ static func panel(d,key,i,mid,axis,front,length,yaw,high,levels):
  d.box(down+up*(low-.083)+front*.066,Vector3(.112,.238,.126),d.metal,yaw,Color.WHITE,-.59*signf(front.dot(Vector3(sin(yaw),0.,cos(yaw)))))
  for j in count:
   var at=mid+axis*((j+.5)*pitch-length*.5)
-  var grade=d.height(at.x,at.z)
+  if key=="osm-1034601496" and i==4 and j==count-1:at-=axis*.594
+  var entry_point=at+front*.368
+  var grade=d.height(entry_point.x,entry_point.z)
+  for s in [-1,1]:
+   var edge=entry_point+axis*s*minf(.558,pitch*.321)
+   grade=maxf(grade,d.height(edge.x,edge.z))
+  if key=="osm-1034601496":
+   for sign_x in [-1,0,1]:
+    var toe=entry_point+axis*sign_x*.69+front*.329
+    grade=maxf(grade,d.height(toe.x,toe.z)+.074)
   var open_height=minf(2.27 if garage else 2.101,high-grade-.241)
   if open_height<1.6:continue
   if garage or (i==exposed[0] and j==0):
    var width=minf(pitch-.334,2.77 if garage else 1.152)
    var p=at+up*(grade+open_height*.5)
+   if not d.entrance_points.has(key):d.entrance_points[key]=[]
+   d.entrance_points[key].append([p,front,axis,open_height])
+   var local_ground=d.height(at.x,at.z)
+   var reveal=maxf(.133,grade-local_ground+.193)
+   d.box(at+up*(grade-reveal*.5)+front*.291,Vector3(width+.256,reveal,.631),d.plaster,yaw,Color("82786c"))
+   d.box(at+up*(grade+.038)+front*.439,Vector3(width+.277,.097,.408),d.trim,yaw)
+   d.box(p+up*(open_height*.5+.147)+front*.173,Vector3(width+.36,.149,.438),d.metal,yaw)
+   d.box(p+up*(open_height*.5+.233)+front*.173,Vector3(width+.409,.044,.46),d.trim,yaw)
    d.box(p+front*.161,Vector3(width+.165,open_height+.181,.162),d.metal,yaw)
    d.box(p+front*.251,Vector3(width,open_height,.061),d.plaster,yaw,tone)
    if garage:
@@ -95,12 +213,30 @@ static func panel(d,key,i,mid,axis,front,length,yaw,high,levels):
    else:
     for k in 6:
      d.box(p+axis*width*(k-2.5)/6.+front*.289,Vector3(.019,open_height,.028),d.plaster,yaw,tone.darkened(.21))
+   if not garage:
+    d.box(p+up*.461+front*.316,Vector3(width*.701,.59,.071),d.metal,yaw)
+    d.box(p+up*.461+front*.364,Vector3(width*.59,.468,.047),d.panes[absi(hash(key))%2],yaw)
+    d.box(p+up*.461+front*.403,Vector3(.043,.484,.038),d.metal,yaw)
+    d.box(p-up*.864+front*.338,Vector3(width*.869,.133,.067),d.metal,yaw)
+    for h in [-.713,.728]:
+     d.box(p-axis*(width*.443)+up*h+front*.354,Vector3(.097,.112,.09),d.metal,yaw)
    d.box(p+axis*(0. if garage else .34)+front*.351-up*.084,Vector3(.179,.042,.118),d.metal,yaw)
    d.box(at+up*(grade+.024)+front*.196,Vector3(width+.214,.092,.441),d.trim,yaw)
   else:
-   var center=at+up*(grade+minf(1.795,(high-grade)*.622))
+   var center=at+up*(sill_y+sash_h*.5)
    var w=minf(pitch-.46,1.681)
-   d.box(center+front*.139,Vector3(w,.934,.146),d.trim,yaw)
-   d.box(center+front*.221,Vector3(w-.149,.777,.054),d.panes[int((j+i)%7==0)],yaw)
-   for s in [-1,1]:d.box(center+front*.264+axis*s*w*.156,Vector3(.045,.814,.057),d.metal,yaw)
-   d.box(center+front*.192-up*.47,Vector3(w+.119,.088,.353),d.metal,yaw)
+   if w<.45:continue
+   var variant=absi(hash(key))%3
+   d.box(center+front*.159,Vector3(w+.13,sash_h+.142,.208),d.trim,yaw)
+   d.box(center+front*.268,Vector3(w,sash_h,.099),d.plaster,yaw,tone)
+   d.box(center+front*.341,Vector3(w-.149,sash_h-.149,.064),d.panes[int((j+i)%7==0)],yaw)
+   var panels=2 if variant==0 else 3
+   for k in range(1,panels):
+    d.box(center+front*.396+axis*w*(k/float(panels)-.5),Vector3(.051,sash_h-.108,.064),d.metal,yaw)
+   if variant==1:d.box(center+front*.392+up*sash_h*.157,Vector3(w-.073,.059,.068),d.metal,yaw)
+   if variant==2:
+    for s in [-1,1]:
+     d.box(center+front*.268+axis*s*(w*.5+.176),Vector3(.239,sash_h+.038,.106),d.plaster,yaw,tone)
+     for t in 8:d.box(center+front*.337+axis*s*(w*.5+.178)+up*(t-3.5)*sash_h*.117,Vector3(.203,.032,.054),d.metal,yaw)
+   d.box(center+front*.291-up*(sash_h*.5+.072),Vector3(w+.264,.119,.473),d.metal,yaw)
+   d.box(center+front*.311+up*(sash_h*.5+.127),Vector3(w+.215,.086,.374),d.trim,yaw)

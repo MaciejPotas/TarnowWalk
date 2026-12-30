@@ -165,5 +165,14 @@ func service():
     box(x,3.34,.356,.072,1.74,.043,metal)
 
  wall(Vector2(177.81,-329.98),Vector2(198.87,-328.51))
+ # Two roof levels above the measured service-house envelope.
+ for j in 5:
+  var u=width*(j+.5)/5.
+  var rise=5.258 if j==0 else 5.84
+  box(u,(rise+4.962)*.5,.117,width/5.+.013,rise-4.961,.129,render)
+  box(u,rise,.194,width/5.+.021,.117,.186,metal)
+ for u in [.047,4.611,21.014]:
+  box(u,2.69,.211,.233,5.352,.328,stone)
+  box(u,2.738,.427,.123,5.412,.134,metal)
  for part in [[2.391,5.761,5.171],[12.958,6.231,16.76]]:
   d.box(t*Vector3(part[0],part[1]+.081,-4.684),Vector3(part[2],.151,9.98),vent,yaw,Color.WHITE,-.115)

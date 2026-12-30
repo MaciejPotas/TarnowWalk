@@ -5,10 +5,11 @@ extends RefCounted
 # passage through D888 and the demolished D647 must remain open.
 static func attach(d):
  var rows=JSON.parse_string(FileAccess.get_file_as_string("res://v660/parcels.json"))
+ preload("res://v660/pavilion_pair.gd").new().build(d,rows)
  for row in rows:
   # The open cut across D888 remains untouched. D7C9 shares five party
   # walls with D7CA and retains its detailed northern elevation.
-  if row[0] not in ["DDB5","E16F","D889","D7C9","E191","E0D8","osm-213811649","osm-229322837"]:continue
+  if row[0] not in ["DDB5","E16F","D889","D7C9","E0D8","osm-213811649"]:continue
   var faces=PackedVector3Array()
   var ring=row[1]
   for i in ring.size():

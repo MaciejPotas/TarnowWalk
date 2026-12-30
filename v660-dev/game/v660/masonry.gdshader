@@ -37,9 +37,18 @@ void fragment(){
   float bloom=smoothstep(.35,.68,.39*pores.a+.18*frost.x+.43*patina.b);
   ALBEDO=mix(ALBEDO,vec3(.34,.268,.219),(.14+.24*weather+.39*bloom)*body);
   ALBEDO*=.81+.38*texture(powder,uv/.298).a;
+  // The foot of the brick drum and the strip under the eaves retain
+  // more moisture. Break their edges up vertically across courses.
+  float wash=texture(powder,uv*vec2(.99,.158)).a;
+  float height=wp.y-5.97541;
+  float foot=1.-smoothstep(1.94,3.38,height+.67*(wash-.5));
+  float drip=smoothstep(7.92,9.43,height+.78*(wash-.5));
+  ALBEDO*=vec3(1.09,1.084,1.07)*(1.-(.13+.21*wash)*max(foot,drip));
+  ALBEDO=mix(ALBEDO,vec3(.42,.341,.242),.29*smoothstep(.49,.69,patina.b*.58+wash*.42));
  }
  ROUGHNESS=.72+.21*pores.b;
  vec2 recess=(1.-brick)*sign(.5-fract(grid))*(1.-smoothstep(.007,.045,px));
  vec2 grad=.25*recess+.32*(pores.xy-.5);
+ if(curved)grad+=.19*recess+.14*(pores.xy-.5);
  NORMAL=normalize(NORMAL-mat3(VIEW_MATRIX)*vec3(tangent.x*grad.x,grad.y,tangent.y*grad.x));
 }

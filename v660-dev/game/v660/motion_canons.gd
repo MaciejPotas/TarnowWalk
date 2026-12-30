@@ -348,6 +348,8 @@ func _mansions():
 		d.box(p+Vector3.UP*1.153,Vector3(.535,.034,.312),carbon,c.angle)
 
 func _court():
+	var saved_pane=pane
+	pane=frontglass
 	_start(139.425,-167.988,152.435,-170.838)
 	_course(6.7,7.912,.054,13.43,1.66,.114,stone)
 	_course(6.652,17.066,.116,13.492,.166,.385,lead,-.041)
@@ -367,6 +369,7 @@ func _court():
 		if x<10.:
 			_course(x,8.618,.162,.842,.267,.115,carbon)
 			for k in 8:_course(x+(k-3.5)*.099,8.617,.237,.022,.267,.031,bronze)
+	pane=saved_pane
 	var x:=1.736
 	_course(x,9.962,.083,2.176,2.856,.194,coping)
 	_course(x,9.964,.145,1.71,2.562,.155,sable)

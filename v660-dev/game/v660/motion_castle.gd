@@ -115,8 +115,22 @@ func _tower():
 	_arc(x,4.619,.49,1.423,1.396,.262,brick)
 	_arc(x,4.619,.48,1.278,1.216,.061,ash)
 	_roundel(x,5.151,.568,.336)
-	_lancet(x,-.398,2.733,.532,2.06,.598,true)
-	_piece(x,.6,.6,1.935,2.26,.051,wood)
+	# Recess the closed gate behind the jambs. Segmental brick arch
+	# and the reveals project to the same plane as the flanking piers.
+	_piece(x,1.128,.451,2.29,3.207,.042,dark)
+	_piece(x,1.053,.479,1.987,3.092,.036,wood)
+	for j in 17:
+		var u:=(float(j)-8.)/8.5
+		var h:=.538*sqrt(1.-u*u)
+		_piece(x+u*1.164,2.721+h*.5,.459,.139,h+.036,.055,dark)
+		_piece(x+u*1.164,2.79+h,.661,.145,.141,.477,brick)
+	for s in [-1.,1.]:
+		_piece(x+s*1.121,1.17,.666,.131,3.169,.442,ash)
+		_piece(x+s*.479,1.172,.51,.849,2.528,.06,dark)
+		_piece(x+s*.479,1.172,.555,.698,2.399,.047,wood)
+	_arc(x,2.742,.913,1.152,.557,.218,brick)
+	_arc(x,2.742,.926,1.074,.47,.084,ash)
+	_piece(x,3.355,.957,.298,.437,.17,stone)
 	for s in [-1.,1.]:
 		_piece(x+float(s)*1.428,1.32,.585,.566,4.53,.621,brick)
 		_piece(x+float(s)*1.428,3.641,.585,.61,.173,.654,tile)
@@ -179,7 +193,12 @@ func _oriel():
 				var u:=(float(j)-8.)/8.5
 				var rise:=.342*sqrt(1.-u*u)
 				_piece(x+u*.467,4.28+rise*.5,.367,.056,rise+.02,.061,lime)
-		_lancet(x,7.318,8.853,.263,1.073,.176,false)
+	# Twin lights, shared pointed hood and a single stone sill.
+	for side in [-1.,1.]:
+		_lancet(.498*side,7.076,8.338,.263,.689,.448,false)
+		_piece(.641*side,9.151,.402,1.616,.177,.224,ash,-side*.657)
+		_piece(.641*side,9.362,.397,1.672,.178,.255,brick,-side*.657)
+	_piece(0.,6.976,.351,2.267,.186,.397,stone)
 	for p in [Vector3(-144.751,16.3,-118.16),Vector3(-146.792,14.64,-114.21)]:
 		d.box(p+Vector3.UP*.426,Vector3(.048,1.081,.048),iron)
 		d.box(p+Vector3.UP*.78,Vector3(.187,.187,.187),crest,.37,Color.WHITE,.663,.71)

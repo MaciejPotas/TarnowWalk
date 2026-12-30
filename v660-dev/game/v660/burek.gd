@@ -6,6 +6,9 @@ const A=.44
 const S=[-1.,1.]
 const FE=Color(.34,.369,.406)
 const PALE=Color(.58,.615,.637)
+const ZINC=Color("858b91")
+const SIGN=Color("172340")
+const INK=Color("f7c74d")
 const WOOD=Color(.722,.559,.387)
 const SNOW=Color(.898,.926,.953)
 const DARK=Color(.154,.168,.185)
@@ -20,6 +23,7 @@ var b=Basis(Vector3.UP,A)
 var fruit=[]
 var colors=[]
 var winter_nodes=[]
+var shop_index=0
 var glass
 
 static func build(district):
@@ -51,6 +55,45 @@ func signboard(xyz:Vector3,yaw,words:String,size):
  label.position=xyz
  label.rotation.y=yaw
  d.add_child(label)
+ return label
+
+# Reference for the paired directional signs and bolted capitals:
+# https://s.inyourpocket.com/gallery/162989.jpg
+# The sequence is illustrative. Individual vendor assignments are unknown.
+func aisle_sign(x,z,index,side):
+ var dir=-side
+ var y=3.417
+ var face=z+.155*dir
+ bx(x,y,face,.856,.181,.034,SIGN)
+ for turn in S:
+  var at=x+turn*.31
+  bx(at,y,face+.021*dir,.103,.015,.013,INK)
+  for slope in S:
+   bx(at+.036*turn,y+.019*slope,face+.021*dir,.062,.015,.013,INK,1,0.,-turn*slope*.721)
+ var k=1+index*2+(30 if side>0. else 0)
+ var text=signboard(pos(x,y,face+.028*dir),A+(0. if dir>0. else PI),"%02d, %02d"%[k,k+1],.106)
+ text.name="BurekPair_%02d"%k
+
+func column(x,z,floor_y,i,side):
+ var base=Vector3(x,floor_y-.14,z)
+ var top=Vector3(x,4.217,z)
+ m.tube(O+b*base,O+b*top,.127,ZINC,1,20)
+ for pair in [[floor_y,.159,.376],[floor_y+.227,.167,.041],[3.32,.154,.224],[3.418,.207,.054],[4.091,.167,.146]]:
+  pipe(Vector3(x,pair[0]-pair[2]*.5,z),Vector3(x,pair[0]+pair[2]*.5,z),pair[1],PALE,16)
+ for k in 8:
+  var t=k*PI*.25
+  var u=Vector3(x+cos(t)*.177,3.396,z+sin(t)*.177)
+  pipe(u,u-Vector3.UP*.1,.015,FE,6)
+ var body=StaticBody3D.new()
+ body.name="BurekColumn_%02d"%(i+(16 if side>0. else 0))
+ body.position=O+b*((base+top)*.5)
+ var collision=CollisionShape3D.new()
+ var shape=CylinderShape3D.new()
+ shape.height=top.y-base.y
+ shape.radius=.127
+ collision.shape=shape
+ body.add_child(collision)
+ d.add_child(body)
 
 func install(owner):
  d=owner
@@ -107,22 +150,22 @@ func roof():
   for i in 16:
    var x=-21.+2.8*i
    var floor_y=level(x,z)
-   pipe(Vector3(x,floor_y-.14,z),Vector3(x,4.217,z),.096,FE,16)
-   for pair in [[floor_y,.131,.376],[floor_y+.227,.145,.041],[3.32,.132,.224],[3.418,.185,.054],[4.091,.144,.146]]:
-    pipe(Vector3(x,pair[0]-pair[2]*.5,z),Vector3(x,pair[0]+pair[2]*.5,z),pair[1],PALE,12)
-   for k in 8:
-    var t=k*PI*.25
-    var u=Vector3(x+cos(t)*.122,3.376,z+sin(t)*.122)
-    pipe(u,u-Vector3.UP*.13,.017,FE,5)
-   d.barrier(pos(x,(floor_y+3.46)*.5,z),Vector3(.191,3.83-floor_y,.191))
+   column(x,z,floor_y,i,side)
+   for brace in S:
+    if (brace<0. and i==0) or (brace>0. and i==15):continue
+    bx(x+brace*.372,3.784,z,.982,.103,.136,ZINC,1,0.,brace*.764)
+    bx(x+brace*.211,3.643,z,.096,.399,.141,ZINC)
    if i==15:continue
+   aisle_sign(x+1.4,z,i,side)
+   # Slight sag in the cable beneath the gutter. Clamps are on the posts.
+   for j in 4:
+    var u=j*.25
+    var v=u+.25
+    pipe(Vector3(x+2.8*u,3.97-.074*sin(PI*u),z-side*.156),Vector3(x+2.8*v,3.97-.074*sin(PI*v),z-side*.156),.014,DARK,6)
+   bx(x,3.977,z-side*.163,.071,.091,.087,ZINC)
    for k in 4:
     bx(x+.35+k*.7,3.78,z,.969,.083,.086,FE,2,0.,(.793 if k%2==0 else -.793))
     bx(x+.35+k*.7,3.781,z,.953,.044,.099,PALE,2,0.,(.793 if k%2==0 else -.793))
-   if i%2==1:
-    var dir=-side
-    bx(x+1.4,3.393,z+.09*dir,.713,.162,.042,Color("283d6a"))
-    signboard(pos(x+1.4,3.393,z+.133*dir),0. if dir>0. else PI,"%02d · %02d"%[i*2-1,i*2],.095)
  for i in 16:
   var x=-21.+2.8*i
   for j in range(-9,9):
@@ -163,6 +206,13 @@ func roof():
  for j in range(-9,10):
   var z=j*.586
   bx(0.,arch(z)+.014,z,42.077,.052,.061,FE,2)
+ for s in S:
+  var z=s*3.516
+  bx(0.,arch(z)-.139,z,42.05,.116,.094,ZINC)
+  bx(0.,arch(z)-.197,z,42.05,.024,.178,PALE,2)
+  pipe(Vector3(-21.,arch(z)-.119,z+.089),Vector3(21.,arch(z)-.119,z+.089),.019,DARK,7)
+  for i in 16:
+   bx(-21.+2.8*i,arch(z)-.096,z,.054,.2,.238,FE,2)
 
 
 func ball(x,y,z,diameter,h,c):
@@ -205,8 +255,9 @@ func flowers(x,y,z):
     ball(q.x,q.y+.044,q.z,.042,.033,Color("f3bb5c"))
 
 func crate(x,y,z,palette,filled):
- var plastic=palette%3==0
- var c=Color("267252") if plastic else WOOD.darkened(.076*(palette%4))
+ var plastic=palette%3==0 or palette==4
+ var tints=["267252","3481a1","314d3a","266342","2c3940"]
+ var c=Color(tints[absi(roundi(x*7.+z*11.))%5]) if plastic else WOOD.darkened(.076*(palette%4))
  bx(x,y+.017,z,.779,.034,.563,c)
  for s in S:
   for t in S:bx(x+.364*s,y+.116,z+.251*t,.041,.223,.041,c.darkened(.16))
@@ -215,6 +266,8 @@ func crate(x,y,z,palette,filled):
    bx(x+.387*s,y+.065*j+.053,z,.019,.047,.566,c)
  if plastic:
   for s in S:
+   bx(x,y+.221,z+.282*s,.793,.037,.04,c.lightened(.094))
+   bx(x+s*.386,y+.221,z,.028,.037,.569,c.lightened(.094))
    for j in 17:
     bx(x+(j-8)*.04,y+.121,z+s*.284,.011,.162,.024,c)
    for j in 12:
@@ -236,22 +289,27 @@ func stalls():
  for j in 28:
   m.group="Stragany"
   var x=(j%14)*2.85-18.5
+  # Widen the gap across both rows for the mapped north-south footway.
+  if j%14==7:x+=.273
   var z=2.833 if j<14 else -2.833
   var y=level(x,z)
   var h=.758+(j%3)*.017
   for s in S:
    for end in S:
-    var g=level(x+s*.449,z+end*.976)
-    bx(x+s*.449,(y+h+g-.137)*.5,z+end*.976,.065,y+h-g+.137,.061,FE,2)
-    bx(x+s*.449,g+.035,z+end*.976,.083,.19,.075,DARK)
-   bx(x+.458*s,y+h-.035,z,.043,.074,2.284,PALE,2)
-   bx(x,y+h-.035,z+1.12*s,.914,.074,.038,PALE,2)
-   bx(x+.448*s,y+.202,z,.062,.047,2.12,FE,2)
-  for n in 13:
-   var tone=WOOD.lightened(.1*rng.randf())
-   bx(x,y+h-.021,z+(n-6)*.169,.883,.054,.165,tone)
-   bx(x,y+.235,z+(n-6)*.16,.876,.041,.156,tone.darkened(.212))
-  d.barrier(pos(x,y+.341,z),Vector3(.951,.886,2.271)).rotation.y=A
+    var g=level(x+s*.449,z+end*1.15)
+    bx(x+s*.449,(y+h+g-.137)*.5,z+end*1.15,.065,y+h-g+.137,.061,ZINC)
+    bx(x+s*.449,g+.035,z+end*1.15,.083,.19,.075,DARK)
+   bx(x+.458*s,y+h-.035,z,.043,.074,2.578,ZINC)
+   bx(x,y+h-.035,z+1.27*s,.914,.074,.038,ZINC)
+   bx(x+.448*s,y+.202,z,.062,.047,2.386,FE,2)
+  for n in 15:
+   var tone=WOOD.lightened(.113*sin(float(n*5+j*17))+.025)
+   bx(x,y+h-.021,z+(n-7)*.169,.883,.054,.164,tone)
+   bx(x,y+.235,z+(n-7)*.16,.876,.041,.156,tone.darkened(.212))
+   for s in S:bx(x+s*.39,y+h+.006,z+(n-7)*.169,.014,.003,.014,FE,2)
+  var stand=d.barrier(pos(x,y+(h-.14)*.5,z),Vector3(.959,h+.152,2.578))
+  stand.rotation.y=A
+  stand.name="BurekTable_%02d"%j
   m.group="Towar"
   if j%3!=0:crate(x,y+.264,z-.4,0,false)
   if j%7!=0 and j%2!=0:
@@ -261,14 +319,18 @@ func stalls():
    bx(px,y+h+.414,z+edge*.979,.223,.126,.017,DARK)
    signboard(pos(px,y+h+.417,z+edge*.995),PI+A if z>0. else A,["4,50","6,00","8,50","12 zł","9,00"][j%5],.057)
   for k in [-1,0,1]:
-   if j%7==0 or (j+k)%6==0:continue
+   if j%7==0:
+    if k==0:continue
+    crate(x,y+h+.009,z+k*.738,3,false)
+    continue
+   if (j+k)%6==0:continue
    if j%4==1 or (j+k)%9==2:
-    flowers(x,y+h,z+k*.682)
+    flowers(x,y+h+.006,z+k*.755)
    else:
     var high=(j+k)%5==0
     var shake=rng.randf_range(-.036,.036)
-    if high:crate(x,y+h+.009,z+k*.671,3,false)
-    crate(x+shake,y+h+(.235 if high else .009),z+k*.671,(j+k+6)%6,true)
+    if high:crate(x,y+h+.009,z+k*.748,3,false)
+    crate(x+shake,y+h+(.249 if high else .009),z+k*.748,(j+k+6)%6,true)
 
 
 # The survey traces both eaves across footway 1013386055. Set the kiosk
@@ -322,13 +384,15 @@ func pavilions():
    panel(face,0.,h-.243,.127,len_m+.056,.136,.183,WOOD)
    if len_m<.87:continue
    var pitch=minf(2.433,h-.253)
-   var eave=.836 if inward and not across else .373
+   var eave=.958 if inward and not across else .373
    if h>pitch+.42:
     for band in floori((h-pitch-.32)/.111):
      panel(face,0.,h-.339-.111*band,.127,len_m-.027,.104,.063,WOOD.darkened(.116+.038*(band%3)))
    var awning=face.translated_local(Vector3(0.,pitch+.146,eave*.46))
    awning.basis*=Basis(Vector3.RIGHT,.266)
    panel(awning,0.,0.,0.,len_m+.035,.083,eave,c)
+   for band in range(1,ceili(eave/.314)):
+    panel(awning,0.,.052,eave*.5-band*.314,len_m-.013,.038,.054,c.darkened(.166))
    for step in ceili(len_m/.184):
     panel(awning,-len_m*.5+.084+step*.184,.044,0.,.066,.054,eave+.014,c.lightened(.107))
    m.group="Snow"
@@ -371,10 +435,36 @@ func stripe(f:Transform3D,width:float,h:float):
  for s in S:
   m.tube(f*Vector3(width*.46*s,h-.589,.284),f*Vector3(width*.46*s,h-.229,1.147),.026,PALE,2,7)
  
+# Keep the display in the existing baked goods mesh. Leaf clusters and
+# flower heads share the single instanced produce mesh under the canopy.
+func herb_rack(f:Transform3D,w,h,n):
+ var top=h-.574
+ var rod=w*.406
+ m.tube(f*Vector3(-rod,top,.513),f*Vector3(rod,top,.513),.013,PALE,2,7)
+ for side in S:
+  panel(f,side*(rod-.014),top,.412,.027,.049,.245,ZINC,2)
+ for k in 6:
+  var x=(k-2.5)*rod*.327
+  var tie=top-.081-.019*((k+n)%3)
+  var stem=f*Vector3(x,tie,.511)
+  m.tube(stem,f*Vector3(x,top+.011,.513),.006,WOOD,1,5,false)
+  for j in 7:
+   var a=j*2.399+k
+   var size=.061+.022*((j+k+n)%4)
+   var tip=f*Vector3(x+.062*sin(a),tie-size,.511+.056*cos(a))
+   m.tube(stem,tip,.004,Color("98a55f"),1,4,false)
+   var axis=Basis(Vector3.UP,a)*Basis(Vector3.RIGHT,-.41)
+   fruit.append(Transform3D(axis.scaled_local(Vector3(.032,.118,.043)),tip))
+   colors.append(Color(GRASS[(k+n+j)%4]).lightened(.061*(k%3)))
+   if j%2==0:
+    fruit.append(Transform3D(axis.scaled_local(Vector3(.039,.042,.044)),tip-Vector3.UP*.047))
+    colors.append(Color(["ad85ad","edc687","c8bf8d"][(n+k)%3]))
+  m.tube(stem-Vector3.UP*.019,stem-Vector3.UP*.034,.024,Color("d4b68c"),1,7)
+
 func kiosk(f:Transform3D,w,h,front,across,n):
  var warm=front and n%3!=2
  var door=across or (not front and n%3==0)
- var shade=Color(["603d30","694433","534941","79402e"][n%4])
+ var shade=Color(["513328","613927","51423a","663729"][n%4])
  var yaw=atan2(f.basis.z.x,f.basis.z.z)
  panel(f,0.,h*.46,.155,w-.097,h*1.092,.15,shade)
  for s in S:
@@ -400,9 +490,21 @@ func kiosk(f:Transform3D,w,h,front,across,n):
   panel(f,0.,h-.098-j*.109,.342,w-.216,.103,.071,FE.lightened(.029*(j%3)),2)
  if not warm:
   panel(f,0.,.426,.392,.224,.056,.065,DARK)
+  panel(f,0.,.391,.414,.129,.026,.072,ZINC,2)
+  for side in S:
+   panel(f,(w*.5-.124)*side,h*.5,.397,.043,h,.042,ZINC,2)
   return
+ var slot=n%6
+ for j in 9:
+  panel(f,0.,1.029+j*.116,.292,w-.226,.108,.017,shade.lightened(.243+.044*((j+n)%3)))
+ for side in S:
+  panel(f,(w*.5-.153)*side,1.435,.367,.067,.932,.178,shade.lightened(.27))
  panel(f,0.,.938,.427,w-.174,.085,.528,WOOD)
  for j in 7:panel(f,0.,.849-j*.13,.346,w-.215,.121,.078,shade.lightened(.1))
+ for j in 5:panel(f,(w-.293)*(j-2)*.247,.469,.404,.051,.837,.049,shade.lightened(.204))
+ panel(f,0.,.928,.683,w-.167,.048,.036,ZINC,2)
+ m.group="Towar"
+ if slot==3:herb_rack(f,w,h,n)
  for row in 2:
   var y=1.006+row*.307
   panel(f,0.,y,.342,w-.197,.039,.187,WOOD)
@@ -412,12 +514,12 @@ func kiosk(f:Transform3D,w,h,front,across,n):
    var x=(w-.36)*((k+.5)/count-.5)
    var item=f*Vector3(x,y+.027,.387)
    var color=Color(GOODS[(n+row+k/3)%6])
-   var slot=n%6
    if slot in [2,3]:
     var cap=item+Vector3.UP*size
     m.tube(item,cap,.051,Color("d89e4a") if slot==2 else Color("4a6c45"),1,9)
     m.tube(cap,cap+Vector3.UP*.021,.048,Color("d9b677"),2,9)
-    panel(f,x,y+size*.46,.436,.059,.044,.014,Color("edcf98"))
+    panel(f,x,y+.027+size*.49,.436,.074,.061,.014,Color("edcf98"))
+    panel(f,x,y+.035+size*.49,.445,.053,.012,.006,Color("83482c"))
    elif slot==0:
     if k%2!=0:continue
     m.tube(item,item+Vector3.UP*.089,.066,BRICK,1,7)
@@ -434,10 +536,20 @@ func kiosk(f:Transform3D,w,h,front,across,n):
      fruit.append(Transform3D(f.basis.scaled_local(scale_m),loc))
      colors.append(Color("cf9664") if slot==5 else color.lightened(.041*j))
   panel(f,0.,y+.024,.492,w-.213,.048,.038,WOOD)
+  for div in [-1,0,1]:
+   var x=(w-.312)*div*.318
+   panel(f,x,y+.021,.518,.174,.075,.016,Color("eddabc"))
+   panel(f,x,y+.026,.529,.127,.013,.008,Color("944c3b"))
+   panel(f,x,y+.068,.517,.049,.024,.021,FE,2)
+ m.group="Pawilony"
  d.box(f*Vector3(0.,h-.511,.378),Vector3(w*.67,.049,.12),d.lit,yaw)
  if w>1.764:
   panel(f,0.,h-.233,.417,1.477,.293,.051,shade)
-  signboard(f*Vector3(0.,h-.235,.448),yaw,["KWIATY","WARZYWA","MIODY","ZIOŁA","OWOCE","PIECZYWO"][n%6],.15)
+  for side in S:
+   panel(f,0.,h-.233+side*.134,.443,1.481,.018,.019,WOOD)
+  var board=signboard(f*Vector3(0.,h-.235,.448),yaw,["KWIATY","WARZYWA","MIODY","ZIOŁA","OWOCE","PIECZYWO"][slot],.15)
+  board.name="BurekShop%02d"%shop_index
+  shop_index+=1
 
 
 # Only remove triangles from the five measured lots. Keep the rest of each

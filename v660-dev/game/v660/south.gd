@@ -21,6 +21,7 @@ func district_fronts(district,world):
   L=r[3]
   h=r[6]
   m.group="Rynek_%02d"%address
+  grades[m.group]=f.origin.y
   var base=world.get_node("Rynek/Rynek %02d"%address)
   clear_obsolete(base)
   match address:
@@ -35,12 +36,7 @@ func district_fronts(district,world):
  wekslarska()
  wekslarska_seven()
  rear_house()
- var meshes=m.bake()
- for group in meshes:
-  var item=MeshInstance3D.new()
-  item.name=group
-  item.mesh=meshes[group]
-  d.add_child(item)
+ install_fronts()
 
 # For the shared fronts these controls start and end on a surveyed wall.
 # The built-in aperture and detail routines retain the street-facing +Z axis.
@@ -49,23 +45,6 @@ func wall_field(color:Color,depth=.138):
  box(L*.5,.135,depth+.029,L,.868,.121,ROCK)
  rainwater(L-.084)
 
-func glass_arch(x,y,z,w,tall,frame:Color):
- var r=w*.5
- var rise=r*.891
- var top=y+tall-rise
- sash(x,(top+y)*.5,w,top-y,frame,2,false,z)
- for k in 18:
-  var a=PI*k/18.
-  var b=PI*(k+1)/18.
-  var p=Vector3(x,top,z+.116)
-  var aa=p+Vector3(r*cos(a),rise*sin(a),.0)
-  var bb=p+Vector3(r*cos(b),rise*sin(b),.0)
-  m.layer(1).quad(f*aa,f*bb,pt(bb.x,top-.026,z+.116),pt(aa.x,top-.026,z+.116),f.basis.z,Color("3e4650"))
- arc(x,top,z+.136,r,rise,.068,frame)
- arc(x,top,z+.061,r+.123,rise+.103,.093,LIME)
- box(x,top+rise+.094,z+.148,.199,.294,.164,LIMESTONE)
- beam(Vector3(x,top,z+.139),Vector3(x,top+rise,z+.139),.027,frame)
- 
 func attic_pane(x,y,z,w):
  box(x,y,z,w+.14,.507,.126,LIME)
  box(x,y,z+.064,w,.398,.086,STOUT)
@@ -97,13 +76,62 @@ func brick_house():
    box(u,5.042,.449,1.306,.984,.113,DARK_OAK)
    for s in S:box(u+.306*s,5.096,.528,.513,.801,.093,WOOD)
   if j in [0,4]:
-   door(u,.173,.206,1.294,3.113,STOUT)
-   for k in 3:box(u,.113-k*.087,.516+k*.191,1.687,.197,.384,ROCK)
+   if j==0:
+    # Stone landing, five treads and cast iron rails on the western entrance.
+    var rise=.157
+    var run=.283
+    var top=.849
+    door(u,top,.206,1.294,2.671,STOUT)
+    for k in 6:
+     var depth=.627 if k==0 else run
+     var z=.506 if k==0 else .8195+run*(k-.5)
+     var y=top-rise*k
+     box(u,(y-.236)*.5,z,1.743,y+.236,depth,ROCK)
+     box(u,y-.026,z+.021,1.779,.052,depth+.045,LIMESTONE)
+     var body=d.barrier(pt(u,(y-.236)*.5,z),Vector3(1.743,y+.236,depth))
+     body.basis=f.basis
+     body.name="Rynek22Stair"+str(k)
+    for side in S:
+     var rail=u+side*.783
+     for k in 7:
+      var z=.376 if k==0 else .766+run*(k-1)
+      var y=top-rise*maxi(0,k-1)
+      beam(Vector3(rail,y-.034,z),Vector3(rail,y+.891,z),.026,IRON,2)
+      if k<6:
+       var dy=.0 if k==0 else rise
+       var dz=.39 if k==0 else run
+       beam(Vector3(rail,y+.881,z),Vector3(rail,y+.881-dy,z+dz),.042,IRON,2)
+       beam(Vector3(rail,y+.257,z),Vector3(rail,y+.257-dy,z+dz),.023,IRON,2)
+       for offset in [-.116,.116]:
+        var at=Vector3(rail,y+.571-.5*dy+offset,z+dz*.5)
+        for t in 12:
+         var a=t*TAU/12.
+         var b=(t+1)*TAU/12.
+         beam(at+Vector3(0.,.122*sin(a),.103*cos(a)),at+Vector3(0.,.122*sin(b),.103*cos(b)),.013,IRON,2)
+     var guard=d.barrier(pt(rail,.925,1.229),Vector3(.079,1.304,1.843))
+     guard.basis=f.basis*Basis(Vector3.RIGHT,atan2(rise,run))
+     # A single guard body owns both shapes. The contact must not
+     # switch between separate bodies at the upper post.
+     guard.name="Rynek22RailWest" if side==1 else "Rynek22RailEast"
+     var landing=CollisionShape3D.new()
+     landing.shape=BoxShape3D.new()
+     landing.shape.size=Vector3(.079,.91,.39)
+     landing.transform=guard.transform.affine_inverse()*Transform3D(f.basis,pt(rail,1.30,.571))
+     guard.add_child(landing)
+   else:
+    door(u,.173,.206,1.294,3.113,STOUT)
+    for k in 2:
+     var depth=.614+k*.314
+     var edge=.184-k*.129
+     box(u,edge*.5-.154,depth,1.753,edge+.308,.353,ROCK)
+     box(u,edge-.022,depth+.026,1.787,.058,.364,LIMESTONE)
+     d.barrier(pt(u,edge*.5-.154,depth),Vector3(1.753,edge+.308,.353)).basis=f.basis
    continue
-  for k in 2:
-   var v=1.054+k*1.951
-   sash(u,v,1.034,1.307,STOUT,2,false,.185)
-   grill(u,v-.659,.389,1.169,1.332)
+  sash(u,.736,1.034,.756,STOUT,2,false,.185)
+  grill(u,.352,.389,1.169,.778)
+  box(u,.291,.317,1.381,.111,.378,ROCK)
+  sash(u,2.997,1.034,1.344,STOUT,2,false,.185)
+  grill(u,2.313,.389,1.169,1.365)
   box(u,1.991,.301,1.586,.303,.351,ROCK)
   for k in 24:
    dot(u+rng.randf_range(-.679,.666),2.182+rng.randf_range(-.071,.068),.395,.078,[PATINA,Color("566939"),Color("334533")][k%3],.168)
@@ -182,12 +210,38 @@ func dumplings():
  door(L*.166,.086,.221,1.386,2.746,STOUT)
  box(L*.166,.093,.494,1.692,.171,.623,ROCK)
  var x=L*.649
- display(x,.174,4.362,2.081,.523)
+ # Glazed window with a lit counter and hand-thrown dishes behind
+ # the menu boards. Do not mask the display with a second metal sheet.
+ box(x,1.561,.187,4.469,2.274,.095,STOUT)
+ box(x,.559,.353,4.498,.398,.365,WOOD)
+ box(x,2.584,.368,4.494,.203,.396,DARK_OAK)
+ for side in S:box(x+side*2.166,1.579,.39,.148,2.072,.369,WOOD)
+ var yaw=f.basis.get_euler().y
+ d.box(pt(x,2.452,.371),Vector3(4.187,.036,.113),d.lit,yaw)
+ for side in S:
+  var lamp=OmniLight3D.new()
+  lamp.position=pt(x+side*1.24,2.208,.439)
+  lamp.light_color=Color("ffcc94")
+  lamp.omni_range=1.71
+  lamp.light_energy=1.83
+  lamp.distance_fade_enabled=true
+  lamp.distance_fade_begin=27.
+  lamp.distance_fade_length=19.
+  d.add_child(lamp)
  awning(x,3.491,4.767,1.097,Color("353843"),.411)
  plaque(x,2.989,1.195,"PIEROGARNIA",.162,LIME)
  for k in 3:
   var u=x+(k-1)*1.408
-  box(u,1.678,.512,1.333,1.872,.057,Color("3c4651"),2)
+  d.box(pt(u,1.616,.263),Vector3(1.364,1.842,.023),d.panes[1],yaw)
+  box(u,.829,.383,1.393,.082,.232,WOOD)
+  for j in 3:
+   var px=u+.423*(j-1)
+   profile(px,.872,.38,[[0.,.061],[.022,.088],[.101,.146],[.118,.145],[.127,.128]],IVORY)
+   profile(px,.978,.38,[[.0,.141],[.019,.148]],PATINA)
+   for k2 in 3:
+    dot(px+(k2-1)*.061,1.006,.392,.041,OCHRE,.107)
+  for side in S:
+   beam(Vector3(u+.216*side,2.089,.597),Vector3(u+.216*side,2.411,.573),.009,GILD,2)
   box(u+.672,1.648,.559,.067,2.023,.081,STOUT)
   box(u,2.396,.563,1.378,.083,.061,STOUT)
   box(u,1.724,.577,.688,.824,.055,Color("744f32"))
@@ -204,6 +258,15 @@ func dumplings():
  for j in 18:
   var v=j/17.
   beam(left.lerp(right,v),rear_l.lerp(rear_r,v),.019,Color("3c3431"),1,6)
+ for u in [1.712,5.934]:
+  box(u,11.181,-2.469,1.297,1.252,1.837,LIME)
+  attic_pane(u,11.407,-1.509,.852)
+  for side in S:
+   var lo=Vector3(u+side*.742,11.799,-1.448)
+   var hi=Vector3(u,12.261,-1.448)
+   m.layer(1).quad(f*lo,pt(u,11.799,-1.448),f*hi,f*(hi+Vector3.RIGHT*.001*side),f.basis.z,LIME)
+   m.box(pt(u+.359*side,12.031,-2.731),Vector3(.899,.077,2.743),SLATE,1,0.,f.basis*Basis(Vector3.BACK,-side*.559))
+   beam(lo,hi,.047,IVORY)
  for s in S:
   var u=x+s*2.206
   box(u,.328,.714,.572,.739,.692,STOUT)
@@ -231,9 +294,129 @@ func cathedral_square():
   f=Transform3D(Basis(Vector3.UP,atan2(-delta.y,delta.x)),Vector3(r[0],main.origin.y,r[1]))
   var axes=[]
   for i in r[4]:axes.append((i+.5)/r[4])
-  chapter_front(axes,false)
+  episcopal_front(3 if r[1]<-140. else (1 if r[4]==1 else 2),r[4]==1)
  f=main
  
+func episcopal_front(count,central):
+ # The west face bends at both edges of the projecting entrance.
+ # The plinth and the ashlar bands follow each angle of the survey.
+ var stone=Color("836955")
+ var ochre=Color("dbab55")
+ wall_field(Color("e6cd9e"),.345)
+ box(L*.5,3.966,.34,L,9.015,.15,stone.darkened(.24))
+ for row in 24:
+  var y=-.336+row*.372
+  var x0=0.
+  var pitch=L/ceili(L/1.118)
+  for col in ceili(L/1.118)+1:
+   var stop=minf(L,(col+1.-.5*(row%2))*pitch)
+   if stop-x0<.022:break
+   var shade=stone.darkened(.019*((row*13+col*7)%5))
+   box((x0+stop)*.5,y,.41,stop-x0-.012,.316,.172,shade)
+   box((x0+stop)*.5,y+.148,.479,stop-x0-.014,.019,.058,shade.lightened(.139))
+   x0=stop
+ for y in [.438,4.311,8.576,14.301,14.575]:
+  step_band(L*.5,y,.516,L,ROCK if y<8. else LIME)
+ for k in int(L/.258):
+  box(.154+.258*k,14.076,.542,.122,.167,.218,ROCK)
+ for i in count:
+  var x=(i+.5)*L/count
+  if central:
+   door(x,-.071,.562,1.764,3.281,WOOD)
+   for s in S:
+    box(x+s*1.082,1.569,.651,.261,3.511,.342,ROCK)
+    box(x+s*1.086,3.233,.764,.343,.193,.513,LIME)
+   box(x,3.489,.753,2.669,.259,.637,LIME)
+   box(x,.063,.862,2.793,.193,1.01,ROCK)
+   display_light(x,3.546,1.148,4.382,1.554)
+   signboard(x+1.623,2.699,.568,.349,"1",.141,LIME,STOUT)
+  elif count==2:
+   # The two tall openings south of the central balcony are glazed doors.
+   var foot=d.height(pt(x,0.,.923).x,pt(x,0.,.923).z)-f.origin.y+.094
+   var tall=3.157-foot
+   door(x,foot,.567,1.571,tall,STOUT)
+   for side in S:
+    var leaf=x+.389*side
+    box(leaf,foot+tall*.642,.792,.601,tall*.564,.075,SLATE)
+    box(leaf,foot+tall*.792,.842,.617,.061,.041,WOOD)
+    box(leaf,foot+tall*.64,.842,.046,tall*.562,.046,WOOD)
+    box(x+side*.126,foot+1.123,.864,.043,.382,.083,GILD)
+   box(x,foot-.088,.733,2.009,.193,.812,LIMESTONE)
+   step_band(x,3.327,.65,2.081,ROCK)
+  else:
+   sash(x,1.852,1.133,2.133,WOOD,3,false,.565)
+   grill(x,.806,.783,1.249,2.047)
+  sash(x,6.277,1.449,2.305,WOOD,3,false,.603)
+  for s in S:box(x+s*.864,6.271,.593,.137,2.591,.168,ROCK)
+  box(x,7.597,.627,1.914,.097,.225,ROCK)
+  if central:continue
+  if count==2:
+   glass_arch(x,9.77,.487,1.46,3.118,WOOD)
+   step_band(x,9.839,.566,1.992,ROCK)
+   for j in 17:
+    var u=x+(j-8)*.104
+    box(u,10.252,.922,.027,.819,.029,IRON,2)
+    if j%2==1:arc(u,10.256,.932,.088,.203,.013,IRON,.0,TAU)
+   box(x,10.691,.922,1.798,.046,.069,IRON,2)
+  else:
+   sash(x,11.377,1.549,2.493,WOOD,3,false,.527)
+   step_band(x,12.855,.588,2.241,ROCK)
+   box(x,9.914,.533,1.971,.344,.133,LIME)
+ for i in range(count+1):
+  var u=clampf(i*L/count,.201,L-.201)
+  box(u,11.357,.498,.257,5.464,.167,LIME)
+  for y in [8.829,13.858]:step_band(u,y,.571,.447,ROCK)
+ d.barrier(pt(L*.5,1.665,.214),Vector3(L,4.367,.769)).basis=f.basis
+ if not central:return
+ var center=L*.5
+ box(center,11.412,.571,L-.477,5.631,.315,ochre)
+ glass_arch(center,9.019,.829,1.614,3.862,WOOD)
+ box(center,13.339,.809,.41,.474,.311,LIME)
+ relief(center,13.473,1.006,.169,ROCK)
+ for s in S:
+  var x=center+s*(L*.5-.286)
+  box(x,8.712,.943,.78,.449,.986,LIME)
+  step_band(x,8.924,1.024,.795,ROCK)
+  profile(x,9.074,.943,[[0.,.376],[.117,.391],[.188,.286],[.316,.257],[4.436,.216],[4.617,.317],[4.722,.361]],ROCK)
+  step_band(x,13.887,.972,.804,LIME)
+  box(x,8.287,.813,.621,.294,.746,ROCK)
+  var u=center+s*.886
+  for j in 8:box(u,8.117+.103*j,.861+.053*j,.343,.115,.532+j*.124,ROCK)
+  beam(Vector3(u,8.107,.688),Vector3(u,8.921,2.026),.089,IRON)
+  box(center+s*1.217,9.536,.935,.053,1.019,.796,IRON,2)
+ # Radial stone treads with a forged half-round guardrail.
+ for i in 32:
+  var a=PI*i/32.
+  var b=PI*(i+1)/32.
+  var lo=Vector3(center,8.889,.937)
+  var pa=lo+Vector3(1.218*cos(a),0.,1.218*sin(a))
+  var pb=lo+Vector3(1.218*cos(b),0.,1.218*sin(b))
+  var up=Vector3.UP*.174
+  m.layer(1).quad(f*pa,f*pb,f*(pb+up),f*(pa+up),f.basis*Vector3(cos(a),0.,sin(a)),ROCK)
+  m.layer(1).quad(f*(lo+up),f*(pa+up),f*(pb+up),f*(lo+up),Vector3.UP,LIME)
+  m.layer(1).quad(f*lo,f*pa,f*pb,f*lo,Vector3.DOWN,ROCK)
+  for y in [.207,.393,1.134,1.218]:beam(pa+Vector3.UP*y,pb+Vector3.UP*y,.027,IRON,2)
+  beam(pa+up,pa+Vector3.UP*1.223,.022,IRON,2)
+  if i%2==0:
+   var mid=pa+Vector3.UP*.769
+   var tangent=Vector3(-sin(a),0.,cos(a))
+   for side in S:
+    var edge=mid+tangent*(side*.103)
+    beam(mid+Vector3.UP*.322,edge,.015,IRON,2)
+    beam(edge,mid-Vector3.UP*.322,.015,IRON,2)
+ for y in [14.282,14.472,14.696]:step_band(center,y,.827,L+.348,LIME)
+ box(center,15.038,.534,L+.286,.674,.786,ochre)
+ step_band(center,15.429,.723,L+.421,ROCK)
+ box(center,16.269,.451,2.942,1.663,.931,ochre)
+ dot(center,16.886,.449,1.466,ochre,.921)
+ arc(center,16.886,.957,1.474,1.467,.121,LIME)
+ dot(center,16.897,.927,.568,LIME,.128)
+ relief(center,16.897,1.041,.497,ROCK)
+ for s in S:
+  box(center+s*1.35,16.193,.916,.188,1.564,.219,LIME)
+  arc(center+s*1.772,15.955,.806,.361,.401,.079,ROCK,.0,TAU)
+  urn(center+s*2.087,15.512,.767,.731)
+
 func chapter_front(axes,front):
  wall_field(Color("ebdebd"),.339)
  for y in [4.514,8.493,14.538]:step_band(L*.5,y,.439,L,LIME)
@@ -270,6 +453,7 @@ func chapter_front(axes,front):
    grill(x,.744,.764,1.172,1.938)
  if front:
   var head=L*.101
+  display_light(head,2.922,1.034,3.498,1.284)
   for s in S:
    box(head+s*.934,1.506,.493,.211,3.18,.236,ROCK)
    box(head+s*.949,2.892,.607,.337,.148,.299,LIME)
@@ -379,11 +563,21 @@ func dom_eight():
    var y=vendor[3]+.215+k*.538
    for j in 9:
     var u=center+(j-4)*vendor[2]*.092
+    if (k+int(center))%3==j/3:
+     if j%3==1:
+      for row in 5:
+       var length=vendor[2]*.236-.017*(row%3)
+       box(u,y+.028+.048*row,depth-.046,length,.046,.066,[BRICK,DARK_OAK,PATINA][row%3])
+       box(u+.009,y+.028+.048*row,depth-.009,length-.072,.029,.009,LIME)
+     continue
     var thick=vendor[2]*rng.randf_range(.047,.079)
     var extent=rng.randf_range(.187,.36)
     var cover=[GILD,BRICK,PATINA,ROCK,Color("755a43"),Color("ac9f5b")][(j+4*k)%6]
     box(u,y+extent*.5,depth-.041,thick,extent,.052,cover)
     box(u,y+extent*.673,depth-.011,thick*.721,.024,.004,LIME)
+    if j%2==0:
+     for line in [.15,.88]:
+      box(u,y+extent*line,depth-.011,thick*.938,.008,.006,GILD)
    d.box(pt(center,y+.379,depth-.034),Vector3(vendor[2]*.861,.021,.029),d.lit,f.basis.get_euler().y)
   var light=OmniLight3D.new()
   light.position=pt(center,1.797,.676)
@@ -510,19 +704,29 @@ func brewery():
  # In winter the canopy is furled. Leave the gate and its sightline clear.
  for x in [1.341,3.666,9.486,12.337]:
   var p=Vector3(x,.026,1.802)
+  var offset=.136*sin(x*3.)
   beam(p,p+Vector3.UP*.731,.039,IRON)
   beam(p+Vector3.UP*.711,p+Vector3.UP*.796,.454,STOUT,1,16)
   for s in S:
-   box(x+s*.616,.459,1.811,.382,.072,.401,IRON)
-   box(x+s*.776,.678,1.811,.041,.457,.411,IRON)
+   var chair_z=1.811+s*offset
+   box(x+s*.616,.459,chair_z,.382,.072,.401,WOOD)
+   box(x+s*.776,.678,chair_z,.041,.457,.411,WOOD)
    for k in S:
-    for side in S:box(x+s*.616+k*.155,.244,1.811+side*.146,.029,.44,.03,IRON)
+    for side in S:box(x+s*.616+k*.155,.244,chair_z+side*.146,.029,.44,.03,IRON)
   d.barrier(pt(x,.391,1.811),Vector3(1.67,.767,.691)).basis=f.basis
   if x in [1.341,12.337]:
    box(x,.119,2.657,.527,.145,.534,ASH)
    box(x,1.638,2.657,.062,3.041,.061,IRON)
    profile(x,1.022,2.657,[[0.,.267],[.676,.181],[.743,.216],[1.854,.083],[2.011,.019]],IVORY)
    profile(x,1.732,2.657,[[0.,.192],[.071,.188]],ROCK)
+   for j in 13:
+    var a=TAU*j/13.+x
+    var u=Vector3(cos(a),0.,sin(a))
+    var o=Vector3(x,1.022,2.657)
+    var c=Color("beb5a4") if j%3 else LIME
+    beam(o+u*.269,o+u*.19+Vector3.UP*.681,.016,c)
+    beam(o+u*.211+Vector3.UP*.747,o+u*.091+Vector3.UP*1.828,.014,c)
+   profile(x,3.017,2.657,[[0.,.061],[.117,.044],[.155,.017]],GILD,2)
    d.barrier(pt(x,1.479,2.657),Vector3(.289,2.957,.287)).basis=f.basis
 
 
@@ -542,8 +746,25 @@ func damaged_house():
    var w=rng.randf_range(.032,.197)
    var c=Color("694938").lightened(rng.randf_range(.034,.359)) if y>8 else Color("8c7d68").lightened(rng.randf_range(.0,.351))
    if y<.7:c=c.darkened(.411)
-   box(u,v,.258+.00037*k,w,w*.58,.015,c,1,rng.randf_range(-.49,.491))
-   if k%4==0:beam(Vector3(u,v,.279),Vector3(u+.017,v-.379,.279),.011,c)
+   var angle=rng.randf_range(-.49,.491)
+   var z=.253+.00037*k
+   var center=pt(u,v,z)
+   # Broken mineral edges. Each chip has a recessed dark core and a
+   # discontinuous, lighter lime rim following the same fracture.
+   var rx=w*(.58+.28*sin(k))
+   var ry=w*(.3+.16*cos(k*3.1))
+   var theta=angle
+   var start=Vector3(rx,0.,0.)
+   for j in 7:
+    var t=theta+TAU*(j+1)/7.
+    var tip=Vector3(rx*cos(t),ry*sin(t),0.)*(.83+.24*sin(j*14.39+k))
+    if j==6:tip=Vector3(rx,0.,0.)
+    var q=f.basis*start
+    var r=f.basis*tip
+    m.layer(1).quad(center+q,center+r,center+r*.709,center+q*.711,f.basis.z,c.lightened(.162))
+    m.layer(1).quad(center+q*.711,center+r*.709,center,center+q*.002,f.basis.z,c.darkened(.13))
+    start=tip
+   if k%11==0:beam(Vector3(u,v,.279),Vector3(u+.017,v-.234,.279),.006,c)
  for k in 3:
   var x=L*(.197+k*.309)
   box(x,10.512,.279,1.722,3.407,.121,Color("5a554a"))
@@ -594,6 +815,7 @@ func pizzeria():
    display(x,.262,width,2.197,.842)
    box(x,3.361,.304,width+.28,.487,.127,Color("dea251"))
    for s in S:box(x+s*.216,3.356,.391,.021,.485,.039,Color("9d713e"),1,s*-.193)
+   display_light(x,2.756,.864,2.643,1.219)
    signboard(x,2.193,.569,1.064,"Retro Pizza",.123,DARK_OAK,LIME)
  var x=L*.846
  door(x,.039,.266,2.591,2.362,STOUT)
@@ -602,12 +824,12 @@ func pizzeria():
  for s in S:
   box(x+s*1.437,1.409,.406,.273,3.023,.266,IRON)
   box(x+s*1.432,.291,.486,.361,.648,.39,SLATE)
-  box(x+s*.613,1.66,.541,1.021,1.797,.084,Color("25353c"),2)
+  d.box(pt(x+s*.613,1.66,.541),Vector3(1.021,1.797,.084),d.panes[1],f.basis.get_euler().y)
   box(x+s*.584,2.861,.492,.996,.372,.087,SLATE)
   box(x+s*.104,1.412,.637,.043,.423,.047,GILD)
   box(x+s*.802,1.83,.601,.359,.541,.057,Color("3d2922"))
   box(x+s*.802,1.829,.639,.302,.487,.025,Color("28312b"))
-  plaque(x+s*.802,1.939,.668,"MENU",.057,IVORY)
+  plaque(x+s*.802,1.939,.668,"MENU" if s<0 else "PIZZA",.057,IVORY)
   for q in 5:box(x+s*.802,1.844-.048*q,.658,.218-.028*(q%3),.011,.012,LIME)
   for i in 2:
    var u=x+s*(1.312-.066*i)
@@ -702,12 +924,13 @@ func wekslarska():
    door(x,.056,.282,1.783,2.628,Color("75452a"))
    for s in S:
     var u=x+s*2.765
-    box(u,1.537,.346,1.177,1.804,.114,Color("231e22"))
+    d.box(pt(u,1.537,.346),Vector3(1.177,1.804,.114),d.panes[1],f.basis.get_euler().y)
+    display_light(x+s*1.381,2.407,1.032,2.486,.729)
     lattice(u,.689,.442,1.133,1.709)
     lattice(x+s*1.221,.294,.443,.591,2.389)
     box(x+s*.472,1.748,.535,.718,1.471,.053,Color("342b2c"))
     box(x+s*.457,1.826,.592,.477,.762,.048,LIME)
-    plaque(x+s*.456,2.033,.623,"MENU",.108,DARK_OAK)
+    plaque(x+s*.456,2.033,.623,"MENU" if s<0 else "KARTA",.108,DARK_OAK)
     for k in 6:box(x+s*.457,1.912-.067*k,.621,.334-.03*(k%3),.013,.018,WOOD)
     var a=Vector3(x+s*1.696,2.213,.318)
     beam(a,a+Vector3(0.,.924,1.108),.076,DARK_OAK)
@@ -832,7 +1055,13 @@ func cobbler():
   box(left,1.138,.719,1.119,1.063,.028,Color(.378,.44,.454,.31),3)
  box(L*.723,.391,.59,.731,.529,.116,Color("984524"))
  for j in 5:box(L*.723,.173+.098*j,.663,.67,.011,.036,WOOD)
- box(L*.537,2.948,.383,1.414,.066,.213,ROCK)
+ for j in 2:
+  var lamp=L*(.101+j*.167)
+  display_light(lamp,1.878,1.017,2.38,.833)
+  box(lamp,2.228,.648,.757,.067,.117,STOUT)
+  d.box(pt(lamp,2.184,.658),Vector3(.658,.042,.087),d.lit,f.basis.get_euler().y)
+ display_light(L*.804,1.852,.926,3.124,.935)
+ box(L*.626,2.791,.332,.391,.412,.092,WOOD)
  signboard(L*.626,2.793,.381,.308,"3",.115,LIME,STOUT)
  box(L*.723,.246,.568,.753,.387,.421,Color("904825"))
  iron_lamp(.438,2.417,.785)
@@ -870,9 +1099,16 @@ func mansion():
    for j in 9:
     var tone=Color("dfd7c3").darkened((j%3)*.035)
     box(x-.436+j*.109,1.872,.368,.087,.134+.047*sin(j*.758),.036,tone)
+   if k==0 or k==3:
+    display_light(x,1.892,.94,2.335,.531 if k==0 else .776)
+    for i in 4:
+     var u=x-.329+.221*i
+     var height=.212+.071*((i+k)%3)
+     box(u,.552+height*.5,.485,.159,height,.115,[IVORY,PATINA,ROCK,WOOD][(i+k)%4])
+     box(u,.624,.546,.111,.023,.012,LIME)
    if k==2:
-    box(x,1.138,.369,.513,.441,.024,Color("7d3924"))
-    plaque(x,1.143,.385,"BIURO",.092,LIME)
+    box(x,1.138,.496,.556,.341,.036,Color("7d3924"))
+    plaque(x,1.143,.524,"BIURO",.092,LIME)
   else:
    box(x,.071,.649,1.577,.099,.694,ROCK)
    box(x,.174,.521,1.441,.117,.442,LIMESTONE)

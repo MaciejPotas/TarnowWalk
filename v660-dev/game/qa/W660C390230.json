@@ -1,0 +1,383 @@
+{
+  "tag": "W660C390230",
+  "pck": "4eda2c161aca19cbbeac68945564044a89dfa5404f024d5180cdab92286ce85c",
+  "speed": 3.01657251241864,
+  "raw_count": 57,
+  "junction": {
+    "count": 18,
+    "min_inside_m": 0.680040776729584,
+    "max_inside_m": 0.845437407493591
+  },
+  "origins": {
+    "count": 6,
+    "min_inside_m": 0.664985060691833,
+    "max_inside_m": 0.806967079639435
+  },
+  "walls": {
+    "aliases": 10,
+    "mapped": 4,
+    "shop": 1,
+    "tower": 2,
+    "drum": 2,
+    "hall": 3
+  },
+  "groups": {
+    "demolished_footprint": 8,
+    "crossed_by_passage": 4,
+    "upper_floor_profile": 8,
+    "recessed_arcade": 2,
+    "inspect_wall": 22,
+    "low_eave": 1,
+    "translated_outline": 6,
+    "inspect_posts_and_bays": 6
+  },
+  "edges": [
+    {
+      "id": "D647",
+      "edge": 1,
+      "source": "demolished_footprint"
+    },
+    {
+      "id": "D647",
+      "edge": 2,
+      "source": "demolished_footprint"
+    },
+    {
+      "id": "D647",
+      "edge": 3,
+      "source": "demolished_footprint"
+    },
+    {
+      "id": "D647",
+      "edge": 4,
+      "source": "demolished_footprint"
+    },
+    {
+      "id": "D647",
+      "edge": 5,
+      "source": "demolished_footprint"
+    },
+    {
+      "id": "D647",
+      "edge": 7,
+      "source": "demolished_footprint"
+    },
+    {
+      "id": "D647",
+      "edge": 8,
+      "source": "demolished_footprint"
+    },
+    {
+      "id": "D647",
+      "edge": 9,
+      "source": "demolished_footprint"
+    },
+    {
+      "id": "D887",
+      "edge": 2,
+      "source": "crossed_by_passage"
+    },
+    {
+      "id": "D887",
+      "edge": 9,
+      "source": "crossed_by_passage"
+    },
+    {
+      "id": "D888",
+      "edge": 2,
+      "source": "crossed_by_passage"
+    },
+    {
+      "id": "D888",
+      "edge": 8,
+      "source": "crossed_by_passage"
+    },
+    {
+      "id": "D887",
+      "edge": 10,
+      "source": "upper_floor_profile"
+    },
+    {
+      "id": "D887",
+      "edge": 12,
+      "source": "upper_floor_profile"
+    },
+    {
+      "id": "D888",
+      "edge": 3,
+      "source": "upper_floor_profile"
+    },
+    {
+      "id": "D888",
+      "edge": 4,
+      "source": "upper_floor_profile"
+    },
+    {
+      "id": "D888",
+      "edge": 5,
+      "source": "upper_floor_profile"
+    },
+    {
+      "id": "D889",
+      "edge": 2,
+      "source": "upper_floor_profile"
+    },
+    {
+      "id": "D889",
+      "edge": 3,
+      "source": "upper_floor_profile"
+    },
+    {
+      "id": "D889",
+      "edge": 4,
+      "source": "upper_floor_profile"
+    },
+    {
+      "id": "D7CC",
+      "edge": 7,
+      "source": "recessed_arcade"
+    },
+    {
+      "id": "D7CE",
+      "edge": 2,
+      "source": "recessed_arcade"
+    },
+    {
+      "id": "D7D1",
+      "edge": 4,
+      "source": "hall"
+    },
+    {
+      "id": "D7D1",
+      "edge": 5,
+      "source": "hall"
+    },
+    {
+      "id": "D7D1",
+      "edge": 6,
+      "source": "hall"
+    },
+    {
+      "id": "DD51",
+      "edge": 3,
+      "source": "shop"
+    },
+    {
+      "id": "osm-221182520",
+      "edge": 8,
+      "source": "aliases"
+    },
+    {
+      "id": "osm-221182520",
+      "edge": 9,
+      "source": "aliases"
+    },
+    {
+      "id": "osm-221182520",
+      "edge": 10,
+      "source": "aliases"
+    },
+    {
+      "id": "osm-221182520",
+      "edge": 11,
+      "source": "aliases"
+    },
+    {
+      "id": "osm-221182520",
+      "edge": 12,
+      "source": "aliases"
+    },
+    {
+      "id": "osm-221183206",
+      "edge": 0,
+      "source": "aliases"
+    },
+    {
+      "id": "osm-221183206",
+      "edge": 8,
+      "source": "aliases"
+    },
+    {
+      "id": "osm-1034601500",
+      "edge": 2,
+      "source": "mapped"
+    },
+    {
+      "id": "osm-221182652",
+      "edge": 8,
+      "source": "aliases"
+    },
+    {
+      "id": "osm-221182652",
+      "edge": 9,
+      "source": "aliases"
+    },
+    {
+      "id": "osm-221182652",
+      "edge": 10,
+      "source": "aliases"
+    },
+    {
+      "id": "osm-213811558",
+      "edge": 8,
+      "source": "mapped"
+    },
+    {
+      "id": "osm-213811558",
+      "edge": 12,
+      "source": "mapped"
+    },
+    {
+      "id": "osm-910126414",
+      "edge": 1,
+      "source": "tower"
+    },
+    {
+      "id": "osm-910126414",
+      "edge": 4,
+      "source": "drum"
+    },
+    {
+      "id": "osm-910126414",
+      "edge": 5,
+      "source": "drum"
+    },
+    {
+      "id": "osm-910126414",
+      "edge": 7,
+      "source": "tower"
+    },
+    {
+      "id": "osm-913610792",
+      "edge": 5,
+      "source": "mapped"
+    },
+    {
+      "id": "DE05",
+      "edge": 2,
+      "source": "low_eave"
+    },
+    {
+      "id": "osm-221182580",
+      "edge": 6,
+      "source": "translated_outline"
+    },
+    {
+      "id": "osm-221182580",
+      "edge": 10,
+      "source": "translated_outline"
+    },
+    {
+      "id": "osm-221182580",
+      "edge": 13,
+      "source": "translated_outline"
+    },
+    {
+      "id": "osm-221182648",
+      "edge": 7,
+      "source": "translated_outline"
+    },
+    {
+      "id": "osm-221182648",
+      "edge": 17,
+      "source": "translated_outline"
+    },
+    {
+      "id": "osm-221182648",
+      "edge": 18,
+      "source": "translated_outline"
+    },
+    {
+      "id": "osm-1032365459",
+      "edge": 0,
+      "source": "inspect_posts_and_bays"
+    },
+    {
+      "id": "osm-1032365459",
+      "edge": 2,
+      "source": "inspect_posts_and_bays"
+    },
+    {
+      "id": "osm-1225949162",
+      "edge": 0,
+      "source": "inspect_posts_and_bays"
+    },
+    {
+      "id": "osm-1225949162",
+      "edge": 1,
+      "source": "inspect_posts_and_bays"
+    },
+    {
+      "id": "osm-1225949162",
+      "edge": 2,
+      "source": "inspect_posts_and_bays"
+    },
+    {
+      "id": "osm-1225949162",
+      "edge": 3,
+      "source": "inspect_posts_and_bays"
+    }
+  ],
+  "hall": {
+    "casts": 57,
+    "exposed": 34,
+    "max_error_m": 0.0032336637290369397,
+    "cadastral_range_m": [
+      0.290498226881027,
+      0.526382803916931
+    ],
+    "missing": [
+      [
+        18,
+        7.1
+      ],
+      [
+        18,
+        7.88
+      ],
+      [
+        18,
+        10.05
+      ],
+      [
+        19,
+        7.1
+      ],
+      [
+        19,
+        7.88
+      ],
+      [
+        19,
+        10.05
+      ]
+    ],
+    "window_profile": [
+      [
+        13,
+        "stone60",
+        1.2487556380433704,
+        0.526382803916931
+      ],
+      [
+        14,
+        "stone60",
+        1.1985766098134438,
+        0.312098920345306
+      ],
+      [
+        15,
+        "stone60",
+        1.1926245812088752,
+        0.304900795221329
+      ],
+      [
+        16,
+        "frame60",
+        1.1839535379297015,
+        0.297682464122772
+      ]
+    ]
+  },
+  "scope": "geometry only"
+}

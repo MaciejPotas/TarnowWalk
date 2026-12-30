@@ -83,7 +83,7 @@ func build_wing(key,ring):
   L=p0.distance_to(p1)
   var yaw=atan2(-dir.z,dir.x)
   f=Transform3D(Basis(Vector3.UP,yaw),Vector3(a.x,0.,a.z))
-  var plaster=Color("c4b897") if workshop else Color("b8866d")
+  var plaster=Color("e5c27b") if workshop else Color("b8866d")
   m.layer(1).quad(p0,p1,b,a,normal,plaster)
   var foot=maxf(d.height(a.x,a.z),d.height(b.x,b.z))
   # Follow the same measured sloped row on all sides. Keep the lintel clear.
@@ -118,10 +118,10 @@ func build_wing(key,ring):
    box(x,lerpf(a.y,b.y,x/L)-.221-h*.5,.007,rng.randf_range(.009,.036),h,.009,plaster.darkened(rng.randf_range(.033,.187)))
   if workshop:
    if i==0:
-    for j in 6:
-     var x=L*(j+.5)/6.
-     if j==2:shutter(x,1.533,2.658,DOOR,false)
-     else:lights(x,frame_top-1.773,2.044,1.416,j%2==0)
+    # Western elevation beside the pitch in photo F138.
+    shutter(L*.435,1.642,2.731,DOOR,false)
+    box(L*.435,frame_top-.871,.108,.381,.237,.106,FACIA)
+    for k in 3:box(L*.435,frame_top-.932+.065*k,.164,.241,.021,.027,STONE)
     gutter(a,b)
    elif i==1:
     shutter(L*.5,2.894,3.376,MOSS,true)

@@ -86,7 +86,11 @@ static func edge(d,u,v,lo,hi,normal,yaw,index,color):
   var size=Vector3(width,hi-slice[2],.109)
   var pos=u+axis*(slice[0]+width*.5)+Vector3.UP*(hi+slice[2])*.5
   d.box(pos+normal*.016,size,d.plaster,yaw,color)
-  d.barrier(pos,size).rotation.y=yaw
+  var wall=d.barrier(pos,size)
+  wall.rotation.y=yaw
+  wall.set_meta("portal_edge",index)
+  wall.set_meta("address","OldTownEast/Lot_E0B4")
+  wall.name="Basztowa_"+str(index)+("_lintel" if slice[2]==CEILING else "_jamb")
   if slice[2]==lo:
    var base=d.height(pos.x,pos.z)
    d.box(Vector3(pos.x,base+.14,pos.z)+normal*.067,Vector3(width,.638,.16),d.plaster,yaw,color.darkened(.38))

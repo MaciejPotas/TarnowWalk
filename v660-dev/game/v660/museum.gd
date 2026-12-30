@@ -601,6 +601,17 @@ func cap_katedralny():
   for p in row:polygon.append(Vector2(p[0],p[2]))
   for k in Geometry2D.triangulate_polygon(polygon):
    pitch.add_vertex(Vector3(row[k][0],row[k][1],row[k][2]))
+ # The west gable meets the sloping high return 2.606 m behind
+ # the eave. Fill the wedge above the low porch, with 22 mm cover
+ # onto A483 and a folded apron against the adjacent vertical face.
+ var west=Vector3(191.256,22.228,-132.263)
+ var east=Vector3(191.904,22.095,-132.359)
+ var corner=Vector3(191.663,22.228,-129.514)
+ var toe=Vector3(191.675,22.022,-129.519)
+ var lip=Vector3(191.904,21.995,-132.359)
+ var heel=Vector3(191.256,22.166,-132.263)
+ for vertex in [west,east,corner,east,lip,corner,corner,lip,toe,west,heel,east,east,heel,lip,corner,toe,west,west,toe,heel]:
+  pitch.add_vertex(vertex)
  var roof=MeshInstance3D.new()
  roof.name="Katedralny_1_Return"
  pitch.generate_normals()

@@ -36,10 +36,13 @@ static func build(district,world):
  load("res://v660/south.gd").new().district_fronts(district,world)
 
  load("res://v660/museum.gd").new().courtyard(district)
+ load("res://v660/market_wings.gd").new().build_wings(district)
 
  load("res://v660/krus.gd").new().renew(district,world)
+ load("res://v660/walowa4.gd").new().renew(district,world)
 
  load("res://v660/gold.gd").new().crossroads(district)
+ preload("res://v660/market_collision.gd").new().build(district,world)
 
 func generate(district,world):
  d=district
@@ -52,17 +55,36 @@ func generate(district,world):
   var old=world.get_node("Rynek/Rynek %d"%address)
   clear_obsolete(old)
   m.group="Rynek_%d"%address
+  grades[m.group]=f.origin.y
   if address==18:townhouse()
   else:
    gallery()
    if address==19:mercury()
    if address==20:heraldry()
    if address==21:museum()
+ install_fronts()
+
+var grades={}
+func mineral(surface_height,pattern=false):
+ var mat=ShaderMaterial.new()
+ mat.shader=preload("res://v660/market_lime.gdshader")
+ mat.set_shader_parameter("grade",surface_height)
+ mat.set_shader_parameter("powder",d.a.detail.fields.powder)
+ mat.set_shader_parameter("sgraffito",pattern)
+ return mat
+
+func install_fronts():
  var meshes=m.bake()
  for group in meshes:
   var item=MeshInstance3D.new()
   item.name=group
   item.mesh=meshes[group]
+  if grades.has(group):
+   var finish=mineral(grades[group])
+   if group in ["Lwowska_twL10","Kosciuszki_9_DA65","Bandrowskiego_6_0F7F","Taras_5_D63B","Taras_5a_D63C"]:finish.set_shader_parameter("barracks",true)
+   for i in item.mesh.get_surface_count():
+    if item.mesh.surface_get_material(i)==m._material(1):
+     item.set_surface_override_material(i,finish)
   d.add_child(item)
 
 func clear_obsolete(old):
@@ -74,6 +96,9 @@ func clear_obsolete(old):
   var arrays=original.surface_get_arrays(i)
   var mat=old.get_active_material(i)
   var code=original.surface_get_material(i).resource_name
+  if address==21 and code=="diamond ashlar60":
+   mat=mineral(f.origin.y,true)
+   old.set_surface_override_material(i,mat)
   var points=arrays[Mesh.ARRAY_VERTEX]
   var indices=arrays[Mesh.ARRAY_INDEX]
   if indices==null or indices.is_empty():indices=PackedInt32Array(range(points.size()))
@@ -98,7 +123,7 @@ func clear_obsolete(old):
       if p.x<-.22 or p.x>L+.237 or p.z<-.642 or p.z>(1.77 if address in [9,10,22] and code in ["iron60","stone60"] else .836):
        remove=false
        break
-     elif address in [2,6,7]:
+     elif address in [2,5,6,7]:
       if p.x<-.198 or p.x>L+.198 or p.z<-.623 or p.z>.81:
        remove=false
        break
@@ -144,6 +169,17 @@ func beam(p:Vector3,q:Vector3,r,c:Color,kind=1,n=9):
  m.tube(f*p,f*q,r,c,kind,n,true)
 func dot(x,y,z,r,c:Color,depth=.038,kind=1):
  beam(Vector3(x,y,z-depth*.5),Vector3(x,y,z+depth*.5),r,c,kind,16)
+func display_light(x,y,z,reach,energy):
+ var fill=OmniLight3D.new()
+ fill.position=pt(x,y,z)
+ fill.light_color=Color("ffd8a1")
+ fill.light_energy=energy
+ fill.omni_range=reach
+ fill.distance_fade_enabled=true
+ fill.distance_fade_begin=22.
+ fill.distance_fade_length=12.
+ d.add_child(fill)
+
 func plaque(x,y,z,word:String,size,c:Color):
  var txt=Label3D.new()
  txt.text=word
@@ -206,21 +242,211 @@ func relief(x,y,z,r,c:Color):
 func townhouse():
  # The narrow return east of the surveyed frontage connects the front plane
  # to the projection of the corner turret. It was missing below the eaves.
- var grey=Color("858687")
- box(4.01,6.37,-.198,8.142,13.804,.383,RUSSET)
- box(8.679,6.227,-.41,1.416,13.539,2.411,RUSSET)
- box(4.02,1.821,.023,8.111,5.035,.13,grey)
+ var grey=Color("a29a8e")
+ # Three sealed arcades, not open shop windows. Build a recessed stone
+ # backing and return the voussoirs into it (Tarnow_III.JPG).
+ box(4.01,6.37,-.198,8.142,13.804,.383,Color("e59375"))
+ box(8.679,6.227,-.41,1.416,13.539,2.411,Color("e59375"))
+ box(4.02,1.821,.018,8.111,5.035,.112,grey.darkened(.21))
  box(8.675,1.791,.812,1.41,5.13,.124,grey)
  var jamb=Vector3(.32,4.677,1.91)
  d.barrier(pt(8.077,1.945,-.24),jamb).basis=f.basis
+ # The square and Plac Rybny have different fronts. The turret and
+ # the memorial face the far end of the east wall, not the Rynek gable.
+ for x in [2.03,5.975]:
+  blind_bay(x,1.725,2.019,grey)
+ for x in [.158,4.,7.867]:
+  for j in 8:
+   box(x,.09+j*.277,.193,.374,.269,.306,grey.darkened((j%3)*.033))
+  step_band(x,2.06,.169,.429,grey)
+ for x in [1.341,4.031,6.724]:
+  for y in [6.537,10.329]:
+   window(x,y,.111,1.261,2.197,ROCK,y<8.)
+   for side in S:
+    box(x+side*.819,y,.224,.098,2.377,.129,LIME)
+   box(x,y-1.189,.298,1.836,.131,.412,DARK)
+   if y<8.:
+    box(x,5.013,.129,1.716,.511,.169,LIME)
+    relief(x,5.026,.218,.193,ROCK)
+ for i in 15:
+  var x=.296+i*.531
+  arc(x,12.546,.089,.256,.139,.022,LIME,PI,TAU)
+  relief(x,12.562,.117,.072,LIME)
+ for x in [.186,7.877]:
+  box(x,8.658,.101,.312,8.518,.209,ROCK)
+  for k in 6:
+   box(x,4.597+k*1.398,.221,.238,1.22,.084,LIME)
+   relief(x,4.518+k*1.398,.258,.096,ROCK)
+ for i in 4:
+  var u=.211+i*2.519
+  box(u,13.338,.047,.427,.653,.463,ROCK)
+  step_band(u,13.689,.072,.426,LIME)
+  urn(u,13.761,.072,.939)
+ for side in S:
+  var u=4.003+side*2.743
+  for k in 10:
+   var dx=(k-4.5)*.216
+   box(u+dx,13.484,.167,.032,.729,.039,IRON)
+   arc(u+dx,13.486,.178,.098,.172,.013,IRON,.0,TAU)
+  box(u,13.856,.169,2.26,.051,.056,IRON)
+  box(u,13.169,.169,2.26,.049,.054,IRON)
+ for j in 16:
+  m.box(pt(4.036,13.128+.124*j,-.216-.197*j),Vector3(8.097,.071,.263),TERRA.darkened(.051*(j%3)),1,0.,f.basis*Basis(Vector3.RIGHT,.562))
+ dormer(4.038)
+ for x in [8.085,9.239]:
+  box(x,8.632,.848,.221,8.672,.17,ROCK)
+  for h in [6.545,10.629]:
+   box(x,h,.948,.168,3.334,.071,LIME)
+   relief(x,h-1.502,.989,.122,ROCK)
+ for y in [4.354,13.032]:
+  step_band(4.004,y,.102,8.075,LIME)
+  step_band(8.676,y,.911,1.445,LIME)
+ # Lit interior panes in the street windows continue around the corner.
+ var original=f
+ f=f*Transform3D(Basis(Vector3.UP,1.47),Vector3(9.398,0.,.795))
+ box(1.206,6.279,-.094,2.417,13.554,.247,RUSSET)
+ box(1.206,1.866,.056,2.416,4.937,.137,grey)
+ for y in [4.354,13.032]:step_band(1.205,y,.126,2.408,LIME)
+ for y in [6.351,10.392]:window(1.279,y,.098,1.0,2.204,LIME,y<7.)
+ f=original*Transform3D(Basis(Vector3.UP,1.496),Vector3(8.834,0.,-1.618))
+ box(8.516,6.171,-.126,17.121,13.842,.433,RUSSET)
+ box(8.516,1.781,.146,17.121,5.153,.171,grey)
+ for y in [4.384,13.064]:step_band(8.514,y,.224,17.109,LIME)
+ for x in [1.245,3.836,6.217,8.815,11.38,14.286]:
+  var offset=.757 if x in [6.217,11.38] else .197
+  for y in [6.451,10.492]:window(x,y,offset,1.219,2.13,LIME,y<7.)
+  box(x,1.585,offset+.111,1.454,3.354,.12,grey.darkened(.205))
+  dot(x,3.041,offset+.114,.731,grey.darkened(.205))
+  arc(x,3.041,offset+.241,.735,.731,.057,ROCK)
+ f=original
+ # Rynek 19 returns 4.836 metres to the left of the adjoining wing.
+ # Close the seam to the surveyed tile surface along both party walls.
+ var sage=Color("abb782")
+ box(-2.409,6.462,-.064,4.851,14.041,.409,sage)
+ box(-4.865,11.521,4.334,.443,3.887,8.981,PINK)
+ box(-2.416,1.896,.199,4.833,4.936,.167,grey)
+ for y in [4.375,8.448,12.868]:step_band(-2.413,y,.295,4.817,LIME)
+ for a in [-3.627,-1.267]:
+  window(a,6.393,.323,1.268,2.283,LIME)
+  window(a,10.22,.316,1.272,2.205,LIME)
+  attic_recess(a)
+  var before=f
+  f=f*Transform3D(Basis.IDENTITY,Vector3(0.,0.,.235))
+  blind_bay(a,1.025,2.644,grey)
+  f=before
+ for a in [-4.718,-2.419,-.144]:
+  box(a,8.536,.284,.227,8.146,.269,LIME)
+  for y in [4.679,7.986,8.827,12.126]:
+   step_band(a,y,.343,.315,ROCK)
+ for j in 10:
+  m.box(pt(-2.409,13.318+.117*j,-.127-.201*j),Vector3(4.837,.067,.261),TERRA,1,0.,f.basis*Basis(Vector3.RIGHT,.529))
+ # All three E08B faces now belong to zydowska.gd.
+ f=original
+ beam(Vector3(8.546,3.349,1.011),Vector3(8.559,3.742,1.741),.041,IRON,2)
+ d.box(pt(8.559,3.933,1.741),Vector3(.228,.429,.227),d.lit,f.basis.get_euler().y)
+ profile(8.559,4.099,1.741,[[.0,.21],[.079,.229],[.215,.055],[.29,.013]],IRON)
+ for s in S:box(8.559+.117*s,3.932,1.855,.032,.42,.032,IRON)
+ f=original*Transform3D(Basis(Vector3.UP,1.496),Vector3(8.834,0.,-1.618))
+ # The block continues over the cadastral seam between D8DC and DC6E.
+ # Keep the existing gabled roofs and both measured collision polygons.
+ f=f.translated_local(Vector3(16.897,0.,.419))
+ box(6.371,6.212,-.23,12.827,13.858,.497,RUSSET)
+ box(6.371,1.806,.081,12.827,5.067,.183,grey)
+ for y in [4.354,13.032]:step_band(6.371,y,.205,12.827,LIME)
+ for i in 5:
+  var x=1.293+2.544*i
+  for y in [6.351,10.392]:window(x,y,.147,1.186,2.184,LIME,y<7.)
+  blind_bay(x,1.065,2.627,grey)
+ f=f.translated_local(Vector3(12.707,0.,.038))
+ memorial_front(grey)
+ # North return above the lane to the cathedral.
+ f=Transform3D(Basis(Vector3.UP,-2.97125),Vector3(261.408,original.origin.y,-175.331))
+ box(4.884,6.372,-.153,9.831,13.831,.419,RUSSET)
+ box(4.881,1.876,.082,9.829,5.027,.192,grey)
+ for y in [4.354,13.032]:step_band(4.88,y,.184,9.828,LIME)
+ for x in [1.672,4.873,8.005]:
+  for y in [6.351,10.392]:
+   window(x,y,.143,1.184,2.182,LIME,y<7.)
+   box(x,y-1.651,.132,1.536,.548,.157,ROCK)
+   box(x,y-1.651,.222,1.332,.399,.083,LIME)
+   box(x,y-1.651,.263,1.168,.268,.067,RUSSET)
+   dot(x,y-1.651,.304,.105,LIME,.046)
+   for s in S:box(x+s*.369,y-1.651,.309,.354,.034,.051,LIME)
+   if y<7.:
+    step_band(x,y+1.611,.259,1.962,LIME)
+    for s in S:
+     box(x+s*.686,y+1.339,.271,.192,.305,.247,ROCK)
+     box(x+s*.686,y+1.375,.39,.147,.207,.167,LIME)
+  blind_bay(x,1.329,2.362,grey)
+ d.barrier(pt(4.88,2.217,.073),Vector3(9.824,4.598,.531)).basis=f.basis
+ f=original
+
+func attic_recess(x):
+ box(x,12.141,.186,.812,.443,.117,LIME)
+ box(x,12.146,.268,.687,.329,.074,IRON)
+ box(x,12.146,.311,.046,.33,.041,ROCK)
+
+func blind_bay(x,r,y,stone):
+ for k in 23:
+  var t=(k+.5)*PI/23.
+  box(x+r*cos(t),y+r*sin(t),.223,.235 if k==11 else .196,2.*r*tan(PI/46.)-.008,.302,stone.darkened(.023*(k%4)),1,t)
+ for k in 11:
+  var h=.156+.317*k
+  var edge=sqrt(maxf(.0,pow(r-.078,2.)-pow(maxf(.0,h+.153-y),2.)))
+  if edge<.03:continue
+  var n=4+k%2
+  for i in n:
+   box(x+edge*((i+.5)*2./n-1.),h,.113,2.*edge/n-.013,.307,.061,stone.darkened(.078+.033*((i+3*k)%5)))
+ for side in S:
+  box(x+side*r,y*.5,.221,.188,y,.296,stone)
+  box(x+side*r,y,.242,.291,.122,.355,LIME)
+ box(x,.055,.132,2.*r-.166,.173,.238,stone)
+
+func memorial_front(grey):
+ box(4.01,6.37,-.198,8.142,13.804,.383,Color("e59375"))
+ box(4.02,1.821,.018,8.111,5.035,.112,grey.darkened(.21))
+ for i in 4:
+  var x=.153+2.565*i
+  for k in 8:
+   box(x,.004+.34*k,.19,.317,.332,.29,grey.darkened(.026*((k+i)%4)))
+  box(x,2.526,.205,.415,.105,.389,LIME)
+  box(x,.111,.201,.431,.388,.385,ROCK)
+ for i in 25:
+  var x=(i+.5)*8.08/25.
+  box(x,4.041,.181,.318,.491,.261,grey.darkened(.021*(i%4)))
  for axis in [1.435,4.,6.565]:
   var center=axis==4.
-  box(axis,1.162,.094,2.242,2.845,.051,grey.darkened(.227))
-  dot(axis,2.529,.095,1.122,grey.darkened(.221))
-  arc(axis,2.529,.137,1.137,1.133,.056,ASH)
-  for s in S:box(axis+s*1.155,1.197,.133,.146,2.795,.155,ASH)
+  # Face joints are clipped against the circular head on every course.
+  for row in 13:
+   var y=-.166+row*.296
+   var w=sqrt(maxf(.0,1.115*1.115-pow(maxf(.0,y+.142-2.529),2.)))
+   if w<.04:continue
+   var start=-w
+   var edge=-.802-.34*(row%2)
+   for k in 5:
+    var stop=minf(w,edge+k*.729)
+    if stop-start>.018:
+     var tint=grey.darkened(.087+.031*((row*5+k*3)%5))
+     box(axis+(start+stop)*.5,y,.093,stop-start-.011,.286,.043,tint)
+     start=stop
+  for k in 19:
+   var t=(k+.5)*PI/19.
+   var r=1.187
+   var key=k==9
+   var shade=grey.lightened(.065 if key else .016*(k%3))
+   box(axis+r*cos(t),2.529+r*sin(t),.223,.232 if key else .178,.19,.372 if key else .29,shade,1,t)
+   var dx=1.104*cos(t)
+   var y0=2.529+1.11*sin(t)
+   box(axis+dx,y0,.167,.093,.194,.161,grey.darkened(.22),1,t)
+  for side in S:
+   box(axis+side*1.066,1.12,.166,.081,2.835,.171,grey.darkened(.22))
+  box(axis,.087,.136,2.134,.236,.234,grey.darkened(.28))
   if center:
-   arc(axis,2.529,.147,1.02,1.014,.078,Color("884030"))
+   arc(axis,2.529,.141,1.02,1.014,.078,Color("884030"))
+   for k in 27:
+    var dx=(k-13)*.071
+    var rise=sqrt(.954*.954-dx*dx)
+    box(axis+dx,2.53+rise*.5,.135,.071,rise,.031,Color("a34436").darkened((k%5)*.021))
    box(axis,2.085,.146,1.287,.661,.047,LIME)
    plaque(axis,2.273,.176,"TARNÓW",.113,IRON)
    plaque(axis,2.094,.177,"STARE MIASTO",.085,IRON)
@@ -229,9 +455,10 @@ func townhouse():
   else:
    box(axis,3.039,.137,.468,.435,.047,IRON)
    for j in 4:box(axis+(j-1.5)*.084,3.041,.157,.027,.421,.041,DARK)
- for x in [.095,2.694,5.298,7.898]:
-  for j in range(1,10):
-   box(x,j*.427,.102,.259,.023,.082,grey.darkened(.169))
+ for x in [.067,7.934]:
+  for j in range(4,13):
+   box(x,.587+j*.927,.063,.193,.907,.168,ROCK)
+   box(x,.192+j*.927,.126,.154,.039,.096,LIME)
  for x in [1.096,2.79,5.196,6.89]:
   window(x,6.351,.061,1.011,2.196,LIME)
   window(x,10.392,.057,1.063,2.139,LIME,false)
@@ -253,82 +480,31 @@ func townhouse():
    beam(Vector3(3.993,5.035-.008*i,.172),Vector3(3.993+s*(.285-.027*i),5.27-.055*i,.179),.027,DARK)
    beam(Vector3(3.993,4.997,.179),Vector3(3.993+s*.021*i,4.786+.014*i,.191),.02,DARK)
  relief(3.993,6.261,.207,.158,GILD)
- for x in [8.085,9.239]:
-  box(x,8.632,.848,.221,8.672,.17,ROCK)
-  for h in [6.545,10.629]:
-   box(x,h,.948,.168,3.334,.071,LIME)
-   relief(x,h-1.502,.989,.122,ROCK)
- for y in [4.354,13.032]:
-  step_band(4.004,y,.102,8.075,LIME)
-  step_band(8.676,y,.911,1.445,LIME)
- # Lit interior panes in the street windows continue around the corner.
- var original=f
- f=f*Transform3D(Basis(Vector3.UP,1.47),Vector3(9.398,0.,.795))
- box(1.206,6.279,-.094,2.417,13.554,.247,RUSSET)
- box(1.206,1.866,.056,2.416,4.937,.137,grey)
- for y in [4.354,13.032]:step_band(1.205,y,.126,2.408,LIME)
- for y in [6.351,10.392]:window(1.279,y,.098,1.0,2.204,LIME,y<7.)
- f=original*Transform3D(Basis(Vector3.UP,1.496),Vector3(8.834,0.,-1.618))
- box(12.611,6.171,-.126,25.298,13.842,.433,RUSSET)
- box(12.611,1.781,.146,25.298,5.153,.171,grey)
- for y in [4.384,13.064]:step_band(12.535,y,.224,25.169,LIME)
- for x in [1.245,3.836,6.217,8.815,11.38,14.286,17.177,20.129,23.41]:
-  var offset=.757 if x in [6.217,11.38] else .197
-  for y in [6.451,10.492]:window(x,y,offset,1.219,2.13,LIME,y<7.)
-  box(x,1.585,offset+.111,1.454,3.354,.12,grey.darkened(.205))
-  dot(x,3.041,offset+.114,.731,grey.darkened(.205))
-  arc(x,3.041,offset+.241,.735,.731,.057,ROCK)
- f=original
- # Rynek 19 returns 4.836 metres to the left of the adjoining wing.
- # Close the seam to the surveyed tile surface along both party walls.
- box(-2.409,11.551,-.155,4.851,3.911,.553,PINK)
- box(-4.865,11.521,4.334,.443,3.887,8.981,PINK)
- step_band(-2.421,12.858,.113,4.819,ROCK)
- for a in [-3.663,-1.316]:
-  window(a,7.955,.187,1.153,2.217,ROCK)
-  window(a,2.785,.226,1.097,1.786,ROCK)
-  box(a,1.713,.271,1.381,.238,.271,ROCK)
- box(-2.412,1.401,.116,4.806,3.371,.169,ROCK)
- # E08B across the lane, actual wall endpoints from GML.
- for row in [[274.27,-136.56,272.29,-144.30,3],[272.29,-144.3,268.94,-159.02,6],[289.44,-140.18,274.85,-136.24,6]]:
-  var delta=Vector2(row[2]-row[0],row[3]-row[1])
-  var w=delta.length()
-  f=Transform3D(Basis(Vector3.UP,PI-delta.angle()),Vector3(row[2],7.392,row[3]))
-  box(w*.5,1.888,.036,w,4.912,.195,Color("d2c3ab"))
-  for y in [4.166,8.202]:step_band(w*.5,y,.068,w,LIME)
-  for j in row[4]:
-   var xx=(j+.5)*w/row[4]
-   for y in [2.261,6.072,9.992]:
-    window(xx,y,.2,1.195,2.024,ROCK,y<9.)
- f=original
- beam(Vector3(8.546,3.349,1.011),Vector3(8.559,3.742,1.741),.041,IRON,2)
- d.box(pt(8.559,3.933,1.741),Vector3(.228,.429,.227),d.lit,f.basis.get_euler().y)
- profile(8.559,4.099,1.741,[[.0,.21],[.079,.229],[.215,.055],[.29,.013]],IRON)
- for s in S:box(8.559+.117*s,3.932,1.855,.032,.42,.032,IRON)
- # A pair of rounded dormers, with pilasters, cartouches and metal railings.
- box(4.028,14.041,-.728,7.79,2.132,.392,RUSSET)
- step_band(4.027,15.178,-.621,7.841,LIME)
- for x in [2.019,5.971]:
-  var outer=1.177
-  box(x,13.672,-.279,outer*2.,1.263,.684,RUSSET)
-  dot(x,14.242,-.164,outer,RUSSET,.493)
-  arc(x,14.241,.156,outer,outer,.109,LIME)
-  box(x,13.681,.147,1.166,1.168,.095,DARK)
-  dot(x,14.213,.152,.584,DARK,.117)
-  arc(x,14.213,.254,.648,.657,.061,ROCK)
-  for s in S:
-   box(x+s*.978,13.773,.186,.154,1.378,.217,LIME)
-   box(x+s*.975,14.398,.202,.328,.113,.28,ROCK)
-   arc(x+s*1.374,14.081,.128,.26,.312,.046,LIME,PI*.24,PI*1.81)
-  relief(x,15.029,.146,.169,LIME)
-  box(x,13.552,.222,.056,1.04,.046,IRON)
-  for k in 13:box(x+(k-6)*.131,13.351,.332,.024,.512,.028,IRON)
-  box(x,13.61,.327,1.678,.036,.051,IRON)
- for x in [.186,3.973,7.79]:urn(x,15.209,-.603,.937)
- profile(8.648,12.95,-.097,[[0.,.774],[.218,.851],[.382,.792],[2.102,.733],[2.143,.87],[2.332,.912]],RUSSET)
- profile(8.648,15.245,-.097,[[0.,.92],[.131,1.011],[.463,1.077],[.847,.879],[1.235,.47],[1.59,.195],[2.171,.091],[2.772,.012]],SLATE,2)
- for y in [13.147,15.08,15.191]:profile(8.648,y,-.097,[[0.,.856],[.077,.947],[.135,.897]],LIME)
+ for y in [4.354,13.032]:step_band(4.004,y,.103,8.075,LIME)
+ plaque(4.01,8.319,.246,"CENOTAPHIUM   YIDDISHER   HUIZ",.219,GILD)
+ for x in [2.019,5.971]:dormer(x)
+ for x in [.186,3.973,7.79]:urn(x,13.209,-.073,.937)
+ profile(7.444,12.95,-.097,[[0.,.774],[.218,.851],[.382,.792],[2.102,.733],[2.143,.87],[2.332,.912]],RUSSET)
+ profile(7.444,15.245,-.097,[[0.,.92],[.131,1.011],[.463,1.077],[.847,.879],[1.235,.47],[1.59,.195],[2.171,.091],[2.772,.012]],SLATE,2)
+ for y in [13.147,15.08,15.191]:profile(7.444,y,-.097,[[0.,.856],[.077,.947],[.135,.897]],LIME)
 
+
+func dormer(x):
+ var outer=1.177
+ box(x,13.672,-.279,outer*2.,1.263,.684,RUSSET)
+ dot(x,14.242,-.164,outer,RUSSET,.493)
+ arc(x,14.241,.156,outer,outer,.109,LIME)
+ box(x,13.681,.147,1.166,1.168,.095,DARK)
+ dot(x,14.213,.152,.584,DARK,.117)
+ arc(x,14.213,.254,.648,.657,.061,ROCK)
+ for s in S:
+  box(x+s*.978,13.773,.186,.154,1.378,.217,LIME)
+  box(x+s*.975,14.398,.202,.328,.113,.28,ROCK)
+  arc(x+s*1.374,14.081,.128,.26,.312,.046,LIME,PI*.24,PI*1.81)
+ relief(x,15.029,.146,.169,LIME)
+ box(x,13.552,.222,.056,1.04,.046,IRON)
+ for k in 13:box(x+(k-6)*.131,13.351,.332,.024,.512,.028,IRON)
+ box(x,13.61,.327,1.678,.036,.051,IRON)
 
 func buttress(x,width,depth):
  # Dressed stone in tapered courses. The collision follows the angled front.
@@ -341,9 +517,14 @@ func buttress(x,width,depth):
   var y1=h*(j+1)/11.
   var lower=lerpf(depth,.18,j/11.)
   var upper=lerpf(depth,.18,(j+1)/11.)
-  var tint=ROCK.darkened(.122*rng.randf())
+  var tint=Color("cbbb9d").darkened(.087*rng.randf()+.132*(1.-j/11.))
+  var pitch=f.basis*Basis(Vector3.RIGHT,-slope)
+  var seam=(-.21 if j%2==0 else .19)*width
+  m.box(pt(x+seam,(y0+y1)*.5,(upper+lower)*.5+.042),Vector3(.013,(y1-y0)/cos(slope),.009),tint.darkened(.35),1,0.,pitch)
+  m.box(pt(x,y0+.009,lower+.042),Vector3(width,.015,.013),tint.darkened(.33),1,0.,pitch)
   m.box(pt(x,(y0+y1)*.5,(upper+lower)*.5),Vector3(width,(y1-y0)/cos(slope)-.007,.085),tint,1,0.,f.basis*Basis(Vector3.RIGHT,-slope))
   for s in S:
+   box(x+(width*.5+.002)*s,y0+.006,lower*.5,.012,.014,lower+.051,tint.darkened(.31))
    var edge=x+width*.5*s
    m.layer(1).quad(pt(edge,y0,-.153),pt(edge,y1,-.153),pt(edge,y1,upper),pt(edge,y0,lower),f.basis.x*s,tint.darkened(.111))
  box(x,4.76,.025,width,.082,.376,ROCK)
@@ -383,6 +564,15 @@ func gallery():
    box(x,1.038,-3.684,.544,.266,.144,IRON)
    plaque(x,1.037,-3.595,str(n),.126,GILD)
  if n==21:
+  for u in [L*.254-1.088,L*.254+1.088,L-1.071]:
+   box(u,1.235,-3.636,1.194,.098,.414,LIME)
+   box(u,1.145,-3.664,1.028,.083,.234,ROCK)
+   box(u,2.697,-3.636,1.132,.144,.291,LIME)
+   for s in S:
+    box(u+s*.473,1.951,-3.618,.103,1.349,.228,LIME)
+    for y in [1.587,2.325]:dot(u+s*.41,y,-3.45,.039,IRON,.04)
+  for s in S:box(L*.5+s*.131,2.076,-3.617,.058,4.075,.127,LIME)
+  box(L*.5,.252,-3.614,.417,.599,.284,ROCK)
   beam(Vector3(L-.055,.051,.451),Vector3(L-.055,10.278,.451),.077,IRON,2)
   beam(Vector3(L-.055,3.503,.481),Vector3(L-.055,3.722,1.128),.039,IRON,2)
   d.box(pt(L-.055,3.991,1.127),Vector3(.284,.586,.291),d.lit,f.basis.get_euler().y)
@@ -420,6 +610,11 @@ func mercury():
   box(x,11.12,.314,.54,.861,.079,DARK)
   dot(x,11.478,.31,.267,DARK,.08)
   arc(x,11.418,.388,.303,.321,.047,ROCK)
+  arc(x,11.418,.403,.366,.387,.058,LIME)
+  for s in S:
+   box(x+s*.311,11.068,.398,.081,.773,.123,LIME)
+   box(x+s*.321,11.398,.431,.156,.085,.169,ROCK)
+  box(x,10.598,.377,.809,.064,.243,LIME)
   box(x,10.664,.361,.681,.094,.186,ROCK)
   box(x,11.197,.359,.049,.991,.031,IRON)
   box(x,11.293,.367,.524,.048,.042,IRON)
@@ -433,27 +628,38 @@ func mercury():
  box(L*.5,12.663,.032,L,.978,.332,BRICK.darkened(.21))
  for row in 9:
   box(L*.5,12.354+row*.081,.201,L,.01,.017,BRICK.darkened(.376))
- for i in 5:
-  var cx=.242+(L-.484)*i/4.
+ for i in 7:
+  var cx=.242+(L-.484)*i/6.
   box(cx,12.739,.294,.209,.914,.281,LIME)
   box(cx,13.038,.311,.376,.129,.332,ROCK)
- for i in 5:
-  var x=.242+(L-.484)*i/4.
-  urn(x,12.248,.345,.948)
-  urn(x,13.252,.173,.902)
- var cx=L*.49
- dot(cx,5.673,.164,.501,LIME,.176)
- for j in 12:
-  var a=TAU*j/12.
-  relief(cx+.485*cos(a),5.673+.485*sin(a),.24,.111,LIME)
- dot(cx,5.673,.267,.422,Color("ffcd5b"),.068)
- arc(cx,5.673,.345,.441,.441,.024,GILD,0.,TAU)
- arc(cx,5.673,.316,.399,.399,.036,IRON,0.,TAU)
- for j in 12:
-  var a=PI*j/6.
-  beam(Vector3(cx+.299*cos(a),5.673+.299*sin(a),.324),Vector3(cx+.375*cos(a),5.673+.375*sin(a),.324),.014,DARK)
- beam(Vector3(cx,5.667,.325),Vector3(cx-.229,5.951,.653),.025,IRON)
- plaque(cx,5.063,.226,"RYNEK 19",.108,DARK)
+ for i in 7:
+  var x=.242+(L-.484)*i/6.
+  urn(x,12.248,.453,1.038)
+  urn(x,13.252,.173,1.413 if i in [0,6] else 1.147)
+ # The 2018 north frontage shows a dark gilded medallion within
+ # a scalloped white cartouche. Relief inside is an approximation.
+ var cx=L*.466
+ var cy=5.649
+ var brass=Color("c8a05b")
+ dot(cx,cy,.174,.541,LIME,.176)
+ for j in 8:
+  var a=TAU*j/8.
+  var radius=.552 if j%2==0 else .474
+  var x=cx+radius*cos(a)
+  var y=cy+radius*sin(a)
+  relief(x,y,.258,.128,LIME)
+  dot(x,y,.315,.044,DARK)
+  for s in S:arc(x+.086*s*sin(a),y-.086*s*cos(a),.323,.068,.071,.019,ROCK,0.,TAU)
+ dot(cx,cy,.267,.434,Color("483934"),.088)
+ arc(cx,cy,.345,.442,.442,.036,LIME,0.,TAU)
+ arc(cx,cy,.362,.399,.399,.017,brass,0.,TAU)
+ box(cx,cy-.127,.339,.571,.059,.059,brass)
+ for side in S:
+  arc(cx+.082*side,cy-.028,.347,.137,.107,.041,brass,.0,PI)
+  relief(cx+.209*side,cy+.013,.361,.059,brass)
+  beam(Vector3(cx+side*.226,cy-.119,.354),Vector3(cx+side*.266,cy+.119,.354),.023,brass)
+ relief(cx,cy+.102,.384,.102,brass)
+ plaque(cx,4.423,.236,"A.D.",.124,DARK)
 
 func heraldry():
  box(L*.5,11.343,.039,L,2.853,.54,LIME)
@@ -473,7 +679,7 @@ func heraldry():
   for s in S:
    for j in 8:
     box(x+s*(.186+.044*j),13.227-j*.068,.084,.093,.173,.339,LIME)
-  urn(x,13.238,.066,.829)
+  urn(x,13.238,.066,1.182)
  step_band(L*.5,12.68,.288,L,LIME)
  box(L*.5,10.231,.392,L,.438,.223,LIME)
  box(L*.5,10.431,.459,L,.068,.296,TERRA)
@@ -491,6 +697,12 @@ func heraldry():
   relief(x,9.079,.238,.196,FRESCO)
  # Low-relief ochre cartouche, animal silhouette and flanking figures.
  var center=L*.5
+ for side in S:
+  arc(center+.339*side,5.273,.219,.182,.164,.032,FRESCO,PI,TAU)
+  arc(center+.42*side,5.418,.198,.176,.153,.033,FRESCO)
+  for k in 4:
+   dot(center+side*(.161+.043*k),5.001+.063*k,.223,.058,FRESCO)
+ for k in 7:box(center+(k-3)*.116,5.26,.189,.078,.293,.038,FRESCO.darkened(.147))
  box(center,5.197,.144,.729,.492,.064,FRESCO)
  box(center,5.483,.191,.976,.079,.087,FRESCO)
  for j in 9:
@@ -526,7 +738,7 @@ func museum():
  for j in 6:
   var x=L*(j+.5)/6.
   box(x,11.433,.236,1.872,2.418,.205,ROCK)
-  box(x,11.433,.319,1.283,1.869,.064,ASH.lightened(.226))
+  box(x,11.433,.319,1.283,1.869,.064,ASH.lightened(.433))
   for s in S:
    box(x+s*1.023,11.427,.216,.209,2.672,.225,LIME)
    for t in S:box(x+s*.774,11.435+t*1.063,.352,.391,.046,.048,ASH,1,s*t*.763)
@@ -536,6 +748,9 @@ func museum():
  step_band(L*.5,10.179,.313,L,LIME)
  box(L*.5,10.231,.392,L,.124,.453,TERRA)
  step_band(L*.5,12.939,.17,L,LIME)
+ box(L*.5,12.718,.297,L,.072,.187,ROCK)
+ box(L*.5,12.813,.323,L+.041,.109,.284,LIME)
+ for i in 36:box(L*(i+.5)/36.,12.611,.335,.164,.149,.171,LIME)
  box(L*.5,13.071,.241,L+.075,.084,.563,TERRA)
  for j in 6:
   var x=L*(j+.5)/6.
@@ -552,4 +767,7 @@ func museum():
    box(x+s*.999,7.435,.069,.109,3.514,.191,ASH)
   step_band(x,9.299,.131,2.378,ASH)
   box(x,5.708,.193,2.413,.129,.333,ROCK)
+  for side in S:
+   box(x+side*.946,7.431,.154,.08,3.319,.152,ROCK)
+   box(x+side*1.058,7.431,.155,.056,3.403,.147,LIME)
 

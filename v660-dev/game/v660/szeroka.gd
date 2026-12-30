@@ -101,6 +101,17 @@ func entry(x,y,w):
   bar(x+side*.126,y+1.286,.459,.048,.329,.082,zinc)
  bar(x,y+3.332,.356,w-.126,.483,.064,d.panes[1])
  bar(x,y+3.878,.248,w+.789,.178,.491,white)
+func soft_light(x,y,z,reach,power):
+ var lamp=OmniLight3D.new()
+ lamp.position=point(x,y,z)
+ lamp.light_color=Color("ffdaa6")
+ lamp.light_energy=power
+ lamp.omni_range=reach
+ lamp.distance_fade_enabled=true
+ lamp.distance_fade_begin=22.
+ lamp.distance_fade_length=11.
+ d.add_child(lamp)
+
 func arch(x,bottom,w,glass):
  var spring=3.116
  var radius=w*.5
@@ -130,6 +141,26 @@ func arch(x,bottom,w,glass):
  bar(x,spring,.369,w,.109,.133,dark)
  bar(x,bottom+.5*height,.376,.088,height,.091,dark)
  if glass:bar(x,bottom+.279,.319,w,.558,.249,grey)
+ else:
+  var brass=d.material("b68a49",.48,.61)
+  soft_light(x,spring+.741,1.068,5.88,2.67)
+  for s in [-1,1]:
+   for k in 3:
+    var y=bottom+(.157+(k+.5)*(height-.321)/3.)
+    var h=(height-.433)/3.
+    bar(x+s*w*.238,y,.425,w*.389,h,.046,dark)
+    bar(x+s*w*.238,y,.454,w*.354,h-.116,.037,frame)
+    for t in [-1,1]:
+     bar(x+s*w*.238+t*w*.145,y,.479,.031,h-.216,.061,sienna)
+     bar(x+s*w*.238,y+t*(h*.5-.108),.479,w*.303,.039,.061,sienna)
+   for step in [.442,height-.513]:
+    bar(x+s*.863,bottom+step,.508,.486,.072,.062,zinc)
+    for k in 3:bar(x+s*(.691+.154*k),bottom+step,.548,.028,.028,.03,brass)
+   bar(x+s*.154,bottom+1.316,.506,.122,.465,.064,brass)
+   bar(x+s*.154,bottom+1.326,.556,.046,.276,.073,dark)
+   bar(x+s*1.548,spring-.319,.47,.282,.649,.394,dark)
+   bar(x+s*1.548,spring-.311,.526,.223,.519,.313,d.lit)
+   soft_light(x+s*1.548,spring-.311,.98,3.377,1.179)
 func main(length,n,door,corner=false):
  var mid=length*.5
  bar(mid,6.64,.065,length+.011,15.872,.128,plaster)
@@ -277,14 +308,20 @@ func shop(length,tone,base,eave,sides):
      dress(x-.492,y+.411,.52,1.04,ink,.164)
      dress(x+.483,y+.411,.52,.913,plaster,-.27)
     else:
+     soft_light(x,y+2.012,1.057,3.584,1.257)
      for j in 3:
       bar(x,y+.523+j*.544,.443,w-.182,.048,.224,zinc)
-      for k in 5:
-       var cx=x+(k-2)*.406
-       var size=.14+.015*((k+j*3)%5)
-       bar(cx,y+.561+j*.544+size*.5,.436,.254,size,.178,[ashlar,sienna,blue][(k+j)%3])
-       bar(cx,y+.578+j*.544+size,.442,.271,.026,.186,white)
-       bar(cx,y+.636+j*.544,.529,.112,.049,.008,dark)
+      for k in 6-j:
+       var cx=x+(k-(5-j)*.5)*1.957/(6.-j)
+       var size=.12+.035*((k+j*3)%5)
+       var bottom=y+.554+j*.544
+       var span=.128+.046*((k*3+j)%4)
+       bar(cx,bottom+size*.5,.436,span,size,.178,[ashlar,sienna,blue,frame][(k+j)%4])
+       bar(cx,bottom+.016+size,.442,span+.016,.026,.186,white)
+       bar(cx,bottom+size*.56,.529,span*.522,.036,.008,dark)
+       if (k+j)%3==1:
+        bar(cx+.024,bottom+size+.091,.446,span*.654,.122,.112,grey)
+        bar(cx+.024,bottom+size+.162,.446,span*.681,.022,.122,white)
     bar(x,y+high-.194,.468,w-.192,.047,.097,d.lit)
     bar(x,y+.278,.427,w,.194,.193,trim)
     bar(x,y+high*.5,.443,.047,high,.044,trim)
@@ -295,7 +332,16 @@ func shop(length,tone,base,eave,sides):
     bar(x+.258*side,floor_y+1.579,.347,.402,2.046,.043,d.panes[0])
     bar(x+.267*side,floor_y+.319,.355,.392,.334,.036,frame)
    bar(x,floor_y+2.787,.354,1.044,.33,.041,d.panes[0])
-   bar(x+.426,floor_y+1.32,.392,.041,.443,.068,zinc)
+   if i==3:
+    soft_light(x,floor_y+2.241,1.079,3.554,1.214)
+    bar(x,floor_y+2.794,.422,.877,.192,.058,frame)
+    for s in [-1,1]:
+     bar(x+s*.292,floor_y+.748,.419,.233,.301,.092,grey)
+     for k in 6:bar(x+s*.292+.071*cos(k*2.7),floor_y+.941+.038*k,.438,.116,.147,.097,ink,.347*k)
+    bar(x-.431,floor_y+1.346,.41,.069,.657,.08,zinc)
+   else:
+    bar(x+.426,floor_y+1.32,.392,.041,.443,.068,zinc)
+    bar(x+.402,floor_y+1.339,.434,.143,.075,.062,white)
    bar(x,floor_y+.021,.315,1.364,.152,.532,grey)
   else:
    sash(x,floor_y+1.84,1.314,1.953,0,i==0)

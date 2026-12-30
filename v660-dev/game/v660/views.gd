@@ -17,15 +17,46 @@ func run(q,start:int,count:int):
  tree.current_scene.add_child(c)
  c.make_current()
  var rows=JSON.parse_string(FileAccess.get_file_as_string("res://v660/views.json"))
+ var street_cameras=JSON.parse_string(FileAccess.get_file_as_string("res://v660/street_cameras.json"))
  var offsets=JSON.parse_string(FileAccess.get_file_as_string("res://v660/view_offsets.json")) if FileAccess.file_exists("res://v660/view_offsets.json") else {}
  if "--revisit" in OS.get_cmdline_user_args():
   var order=JSON.parse_string(FileAccess.get_file_as_string("res://v660/revisit.json"))
   var index={}
   for row in rows:index[row[0]]=row
+  if "--facades" in OS.get_cmdline_user_args():
+   order=JSON.parse_string(FileAccess.get_file_as_string("res://v660/facade_review.json"))
+  # Targeted retests use the normal cameras, survey IDs and telemetry.
+  for flag in OS.get_cmdline_user_args():
+   if flag.begins_with("--only="):
+    order=Array(flag.trim_prefix("--only=").split(",",false))
+    var unique={}
+    for id in order:
+     if not index.has(id) or unique.has(id):
+      push_error("Unknown or repeated survey id "+id)
+      tree.quit(1)
+      return
+     unique[id]=true
+    if start!=0 or count!=order.size():
+     push_error("Targeted view count mismatch")
+     tree.quit(1)
+     return
   rows=order.map(func(id):return index[id])
  var output=qa.dir+"/views"
  DirAccess.make_dir_recursive_absolute(output)
  var space=qa.hub.a.get_world_3d().direct_space_state
+ var district=tree.current_scene.find_child("OldTownEast",true,false)
+ # Read the actual rendered instances. The headless renderer returns
+ # identity transforms for each MultiMesh instance.
+ if "--revisit" in OS.get_cmdline_user_args():
+  var batch=district.get_node("CarvedAttic")
+  var stones=[]
+  for i in batch.multimesh.instance_count:
+   var pose=batch.global_transform*batch.multimesh.get_instance_transform(i)
+   var radii=pose.basis.get_scale()
+   stones.append([pose.origin.x,pose.origin.y,pose.origin.z,radii.x,radii.y,radii.z])
+  print("TW660 attic stones ",JSON.stringify(stones))
+  preload("res://v660/market_checks.gd").weather(district)
+ var yards=preload("res://v660/yards.gd")
  if "--rider-views" in OS.get_cmdline_user_args():
   await preload("res://v660/rider_views.gd").run(qa,tree.current_scene.find_child("OldTownEast",true,false))
   return
@@ -109,7 +140,7 @@ func run(q,start:int,count:int):
     if j in [1,4]:face=Vector3(423.9,0.,-28.14)
    if r[0]=="0F7E":
     face=Vector3(10.98,0.,187.514)
-    p=Vector3([18.72,-1.69,28.22,8.52,10.64][j],0.,[199.31,206.72,192.34,197.19,164.31][j])
+    p=Vector3([18.72,-1.69,28.22,9.07,10.64][j],0.,[199.31,206.72,192.34,200.21,164.31][j])
     if j==3:face=Vector3(4.62,0.,190.94)
     if j==4:face=Vector3(16.29,0.,173.18)
    if r[0]=="D7D9" and j in [1,2]:
@@ -135,15 +166,16 @@ func run(q,start:int,count:int):
    if r[0]=="DB95":
     face=Vector3(133.68,0.,-209.131)
     p=Vector3([127.14,136.43,120.17,130.3,146.52][j],0.,[-219.15,-223.71,-211.66,-214.31,-222.86][j])
-    if j==4:face=Vector3(149.32,0.,-216.55)
+    if j==4:face=Vector3(146.77,0.,-215.4)
+    if j==3:face=Vector3(130.969,0.,-207.452)
    if r[0]=="D70A":
     face=Vector3(114.1,0.,-215.56)
     p=Vector3([121.2,110.2,131.55,118.21,122.711][j],0.,[-204.83,-203.02,-217.03,-209.61,-226.66][j])
     if j==3:face=Vector3(114.1,0.,-215.56)
     if j==4:face=Vector3(117.64,0.,-227.95)
    if r[0]=="D709":
-    face=Vector3(138.65,0.,-230.0)
-    p=Vector3([143.7,135.24,151.31,139.26,144.23][j],0.,[-221.24,-217.63,-224.81,-225.8,-222.86][j])
+    face=Vector3(134.12,0.,-228.05) if j==3 else Vector3(141.12,0.,-231.05)
+    p=Vector3([143.7,135.24,151.31,137.63,144.23][j],0.,[-221.24,-217.63,-224.81,-221.89,-222.86][j])
    if r[0]=="D651":
     p=Vector3([188.21,182.67,195.67,187.04,189.13][j],0.,[-235.25,-235.01,-237.94,-241.29,-236.13][j])
    if r[0]=="D650":
@@ -293,6 +325,251 @@ func run(q,start:int,count:int):
     var slide=[0.,-1.,1.,.317,rng.randf_range(-.764,.764)][j]
     p=face+out*st[4]*(.5 if j==3 else 1.)+turn*slide*minf(3.21,st[4]*.316)
     r[6]=st[5]
+   if r[0]=="DC6E":
+    face=Vector3(262.221,0.,-171.21)
+    p=Vector3([276.29,273.86,270.58,267.41,275.14][j],0.,[-174.48,-166.52,-179.749,-172.74,-176.421][j])
+   if r[0]=="E191":
+    face=Vector3(-527.756,0.,[132.41,135.22,129.33,127.727,129.56][j])
+    p=Vector3([-513.232,-514.124,-514.131,-520.07,-514.723][j],0.,[132.211,123.303,141.126,127.767,135.882][j])
+   if r[0]=="D888" and j in [1,4]:
+    p=Vector3(119.423 if j==1 else 118.62,0.,-50.722 if j==1 else -41.968)
+   if r[0]=="DC6E" and j==3:
+    p=Vector3(257.726,0.,-179.833)
+    face=Vector3(257.098,0.,-174.552)
+   if r[0]=="DECF" and j==3:
+    p=Vector3(-706.31,0.,419.171)
+    face=Vector3(-703.583,0.,417.049)
+   if r[0]=="DCF1":
+    face=Vector3(314.13,0.,-69.51)
+    p=Vector3([311.63,315.38,305.27,313.22,313.81][j],0.,[-77.24,-77.21,-75.68,-74.26,-77.84][j])
+   if r[0]=="DD20" and j==3:
+    p=Vector3(209.38,0.,-49.724)
+    face=Vector3(204.38,0.,-48.51)
+   if r[0]=="D7CA" and j==3:
+    face=Vector3(187.44,0.,-109.61)
+    p=Vector3(187.15,0.,-104.58)
+   if r[0]=="DD51" and j==3:
+    face=Vector3(193.72,0.,-92.046)
+    p=Vector3(198.889,0.,-93.419)
+   if r[0]=="DDB3" and j==3:
+    face=Vector3(273.55,0.,-125.194)
+    p=Vector3(267.91,0.,-123.796)
+   if r[0]=="DE03" and j==3:
+    p=Vector3(-534.077,0.,242.338)
+    face=Vector3(-534.806,0.,236.649)
+   if r[0]=="DD3F" and j==4:
+    c.look_at(Vector3(-723.66,-10.286,305.482))
+    c.fov=52.
+   if r[0]=="DC43" and j==3:
+    c.look_at(Vector3(131.65,1.433,84.534))
+    c.fov=52.
+   if r[0]=="D722" and j==3:
+    c.look_at(Vector3(-218.89,.94,-56.91))
+    c.fov=52.
+   if r[0]=="0F77" and j==0:c.fov=maxf(c.fov,74.)
+   if r[0]=="DC60" and j==3:
+    c.look_at(Vector3(346.171,9.417,-7.374))
+    c.fov=39.
+   if r[0]=="E16F" and j!=3:
+    c.look_at(Vector3(161.403,12.216,-181.481))
+    c.fov=58.
+   if r[0]=="0755" and j==3:
+    p=Vector3(327.,0.,10.22)
+    face=Vector3(346.161,0.,13.41)
+   if r[0]=="E1CB" and j==2:
+    p=Vector3(183.031,0.,-59.54)
+    face=Vector3(169.4,0.,-56.77)
+   if r[0]=="osm-1037212970" and j==4:p=Vector3(-378.65,0.,170.76)
+   if r[0]=="osm-221183016" and j==4:p=Vector3(-219.16,0.,208.54)
+   if r[0]=="osm-1225949162":
+    r[6]=3.42
+    p=Vector3([53.81,55.24,54.24,56.84,55.61][j],0.,[-92.42,-96.21,-90.84,-94.89,-92.96][j])
+    face=Vector3(59.56,0.,-94.04 if j==3 else -91.61)
+   if r[0] in ["D7D0","D7CF"] and j in [0,3]:
+    var pierogi=r[0]=="D7D0"
+    var axis=Basis(Vector3.UP,.3488154 if pierogi else .3179609)
+    var datum=Vector3(206.626,0.,-116.231) if pierogi else Vector3(213.852,0.,-118.859)
+    face=datum+axis*Vector3((4.99 if pierogi else 1.442) if j==3 else r[5]*.5,0.,.304)
+    p=face+axis*Vector3((-1.41 if pierogi else 1.128) if j==3 else -2.741,0.,(4.18 if pierogi else 5.217) if j==3 else 14.251)
+   if r[0]=="0F7F":
+    face=Vector3(-376.28,0.,[321.29,325.62,315.38,321.24,322.13][j])
+    p=Vector3([-349.37,-355.01,-353.804,-367.136,-351.938][j],0.,[320.141,350.956,292.348,321.17,337.513][j])
+   if r[0]=="DDB5":
+    face=Vector3(69.513,0.,-217.961)
+    p=Vector3([49.71,48.605,59.166,64.299,55.852][j],0.,[-206.433,-222.309,-200.672,-214.863,-211.257][j])
+   if r[0]=="E16F":
+    p=Vector3([170.12,160.8,171.18,166.513,171.874][j],0.,[-164.43,-161.216,-167.159,-171.401,-161.812][j])
+    face=Vector3(163.984,0.,-176.126)
+   if r[0]=="DC34" and j==3:
+    p=Vector3(322.874,0.,-49.879)
+    face=Vector3(324.844,0.,-45.696)
+   if r[0]=="D76F" and j==3:
+    p=Vector3(350.373,0.,-58.773)
+    face=Vector3(352.032,0.,-54.261)
+   if r[0]=="D7C9" and j==3:
+    p=Vector3(193.702,0.,-135.651)
+    face=Vector3(193.214,0.,-132.598)
+   if r[0]=="DF7E" and j in [3,4]:
+    p=Vector3(-348.518 if j==3 else -344.639,0.,55.16 if j==3 else 51.123)
+    face=Vector3(-354.94,0.,55.672)
+   if r[0]=="DD3F" and j==4:
+    c.look_at(Vector3(-723.66,-10.286,305.482))
+    c.fov=52.
+   if r[0]=="DC43" and j==3:
+    c.look_at(Vector3(131.65,1.433,84.534))
+    c.fov=52.
+   if r[0]=="D722" and j==3:
+    c.look_at(Vector3(-218.89,.94,-56.91))
+    c.fov=52.
+   if r[0]=="0F77" and j==0:c.fov=maxf(c.fov,74.)
+   if r[0]=="DC60" and j==3:
+    p=Vector3(357.104,0.,-11.236)
+    face=Vector3(346.171,0.,-7.374)
+   if r[0]=="DD66":
+    face=Vector3(-513.238,0.,[124.21,122.4,125.58,121.633,124.91][j])
+    p=Vector3([-523.68,-522.41,-522.67,-520.12,-521.69][j],0.,[124.55,116.144,133.112,121.639,128.33][j])
+   if r[0]=="D70B":
+    face=Vector3(110.2,0.,-244.51)
+    p=Vector3([118.36,118.17,116.119,116.7,118.123][j],0.,[-248.741,-236.132,-257.018,-247.27,-252.221][j])
+   if r[0]=="osm-1445886827":
+    face=Vector3(-320.61,0.,133.57)
+    p=Vector3([-320.76,-319.33,-318.185,-320.122,-317.78][j],0.,[131.21,131.142,130.44,131.06,131.123][j])
+   if r[0]=="osm-1034601498":
+    face=Vector3(-287.738,0.,194.573)
+    p=Vector3([-288.116,-290.413,-286.701,-287.906,-287.117][j],0.,[191.778,192.211,192.151,192.143,191.704][j])
+   if r[0]=="osm-1034601499":
+    face=Vector3(-301.654,0.,208.341)
+    p=Vector3([-298.411,-301.14,-297.242,-299.74,-299.178][j],0.,[213.163,212.561,210.463,211.264,214.549][j])
+    r[6]=3.21
+   if r[0]=="E937":
+    face=Vector3(-307.9,0.,210.75)
+    p=Vector3([-302.,-305.,-301.,-304.,-300.][j],0.,[211.5,208.3,215.,211.,213.9][j])
+   if r[0]=="osm-221183016" and j==1:p=Vector3(-220.073,0.,208.126)
+   if r[0]=="0EFF" and j==1:p=Vector3(-222.853,0.,172.661)
+   if r[0]=="E198" and j==2:p=Vector3(-397.714,0.,170.194)
+   if r[0]=="D718" and j==2:
+    p=Vector3(135.677,0.,-128.76)
+    face=Vector3(127.331,0.,-121.41)
+   if r[0]=="E170" and j==2:p=Vector3(149.598,0.,-161.919)
+   if r[0]=="DF83" and j==3:
+    p=Vector3(-603.811,0.,294.941)
+    face=Vector3(-602.158,0.,288.947)
+   if r[0]=="E052" and j==3:
+    p=Vector3(-417.394,0.,199.493)
+    face=Vector3(-412.927,0.,198.367)
+   if r[0]=="D72A" and j in [1,3]:
+    p=Vector3(187.193 if j==1 else 190.719,0.,-373.352)
+    face=Vector3(190.591,0.,-376.919)
+   if r[0]=="D7C9" and j!=3:
+    p=Vector3([195.133,197.036,191.884,193.771,194.143][j],0.,[-135.309,-135.088,-135.479,-135.93,-135.433][j])
+   if r[0]=="D7CC" and j==3:
+    p=Vector3(256.917,0.,-123.695)
+    face=Vector3(255.734,0.,-127.65)
+   if r[0] in ["E161","E165","E166"]:
+    var street_x={"E166":-49.68,"E165":-66.48,"E161":-82.203}[r[0]]
+    var street_z={"E166":-196.52,"E165":-197.24,"E161":-197.85}[r[0]]
+    var entry_x={"E166":-49.704,"E165":-60.656,"E161":-84.055}[r[0]]
+    face=Vector3(entry_x if j==3 else street_x,0.,street_z)
+    p=face+Vector3([.73,9.862,-9.41,1.45,-4.19][j],0.,[-13.482,-13.938,-13.601,-5.859,-12.79][j])
+   if r[0]=="D892":
+    p=Vector3([211.486,212.88,209.437,210.463,197.42][j],0.,[-29.812,-25.706,-37.186,-28.217,-34.76][j])
+    face=Vector3(195.055 if j==4 else 206.112,0.,-30.483 if j==4 else -27.731)
+    r[6]=11.56
+   if r[0]=="D945":
+    p=Vector3([214.132,214.433,212.624,211.884,213.67][j],0.,[-22.749,-18.295,-26.118,-22.426,-20.56][j])
+    face=Vector3(207.932,0.,-21.111)
+    r[6]=7.37
+   if r[0]=="E15E":
+    face=Vector3(213.11,0.,[8.4,6.314,.751,6.213,7.598][j])
+    p=Vector3([220.414,219.546,216.684,217.903,219.645][j],0.,[8.219,14.017,-5.339,7.39,3.717][j])
+    r[6]=11.682
+   if r[0]=="D891":
+    p=Vector3([177.712,172.137,182.74,177.577,179.91][j],0.,[-30.296,-28.844,-31.968,-28.767,-30.817][j])
+   if r[0]=="E16B":
+    p=Vector3([213.85,217.192,210.12,212.823,215.107][j],0.,[-170.924,-171.207,-171.375,-172.497,-169.936][j])
+   if r[0]=="D7CB":
+    p=Vector3([216.697,217.666,215.7,215.436,216.561][j],0.,[-149.617,-143.212,-154.026,-148.942,-146.582][j])
+   if r[0]=="E162":
+    p=Vector3([-134.71,-128.12,-133.63,-125.61,-97.74][j],0.,[-139.827,-155.711,-120.872,-139.84,-121.37][j])
+    face=Vector3(-95.669 if j==4 else -117.844,0.,-136.558 if j==4 else -139.592)
+    r[6]=10.72 if j==4 else 13.42
+   if r[0]=="osm-229322837":
+    p=Vector3([-646.341,-641.918,-655.61,-654.79,-653.91][j],0.,[384.2,389.54,389.825,392.92,385.611][j])
+    face=Vector3(-651.814 if j in [2,3] else -649.713,0.,392.042 if j in [2,3] else 390.207)
+    r[6]=3.46
+   if r[0]=="DC34" and j==1:p=Vector3(332.373,0.,-53.002)
+   if r[0]=="DDC1" and j==3:
+    p=Vector3(170.89,0.,-363.459)
+    face=Vector3(177.001,0.,-363.331)
+   if r[0]=="E86E":
+    face=Vector3([-171.441,-169.597,-175.043,-172.834,-170.432][j],0.,[178.283,177.997,179.113,177.451,177.081][j])
+    p=Vector3([-170.117,-153.062,-182.605,-171.843,-155.039][j],0.,[162.063,161.038,168.277,169.086,159.961][j])
+    r[6]=12.56
+   if r[0]=="D7D4":
+    face=Vector3([-222.312,-222.514,-218.11,-212.708,-212.501][j],0.,[39.401,39.442,41.193,41.39,41.23][j])
+    p=Vector3([-224.413,-232.264,-215.001,-208.529,-205.114][j],0.,[49.706,42.849,50.595,46.699,50.111][j])
+    r[6]=10.221
+   if r[0]=="0671":
+    p=Vector3([234.52, 235.63, 233.32, 236.25, 242.11][j],0.,[181.4, 186.8, 173.62, 182.27, 190.2][j])
+    face=Vector3([241.305, 241.305, 241.305, 241.69, 244.8][j],0.,[179.355, 179.355, 179.355, 180.64, 181.1][j])
+   if r[0]=="E011":
+    p=Vector3([-381.64, -383.52, -382.5, -384, -394.52][j],0.,[-1.34, -8.25, 5.75, -4.32, 13.07][j])
+    face=Vector3([-387.515, -387.515, -387.515, -388.67, -393.89][j],0.,[0.35, 0.35, 0.35, -4.21, 8.15][j])
+   if r[0]=="D7F4":
+    p=Vector3([-350.33, -357.74, -351.46, -345.16, -342][j],0.,[68.42, 84.16, 54.1, 67.17, 82.71][j])
+    face=Vector3([-340.03, -340.03, -342.86, -340.03, -334.49][j],0.,[65.94, 65.94, 54.5, 65.94, 67.14][j])
+   if r[0]=="DDF6":
+    p=Vector3([-638.7, -632, -636, -642.41, -640.5][j],0.,[227, 214, 235.9, 232.06, 229.9][j])
+    face=Vector3([-644.775, -644.775, -644.775, -645.279, -645][j],0.,[226.98, 226.98, 226.98, 233.655, 230][j])
+   if r[0]=="E0D1":
+    p=Vector3([-321.45, -315.07, -327.32, -326.4, -327.48][j],0.,[39.95, 39.98, 44, 47.02, 51.25][j])
+    face=Vector3([-320.6, -319.25, -323.1, -323.12, -323.1][j],0.,[43.35, 42.96, 46.28, 46.28, 46.28][j])
+   if r[0]=="E193":
+    p=Vector3([-420.12, -422.057, -423.479, -426.84, -436.453][j],0.,[202.458, 215.05, 181.012, 208.83, 217.926][j])
+    face=Vector3([-433.483, -432.314, -434.17, -431.55, -436.845][j],0.,[194.65, 203.394, 191.072, 205.785, 208.84][j])
+   if r[0]=="DC4D" and j==1:
+    p=Vector3(-110.62,0.,64.22)
+    face=Vector3(-124.7,0.,56.037)
+   if r[0]=="D8A3":
+    face=Vector3([-160.685,-165.4,-154.44,-155.112,-152.554][j],0.,[204.69,206.13,202.78,203.328,187.183][j])
+    p=Vector3([-155.25,-172.2,-141.9,-153.006,-151.075][j],0.,[222.45,222.9,211.5,211.467,174.077][j])
+    r[6]=8.392 if j!=4 else 12.11
+   if r[0]=="osm-213811713":
+    face=Vector3([168.267,168.767,167.12,173.026,169.367][j],0.,[39.181,39.395,38.666,40.973,39.593][j])
+    p=Vector3([160.974,151.841,178.644,170.038,166.891][j],0.,[55.295,49.768,57.828,47.544,57.351][j])
+    r[6]=6.145
+   if r[0]=="DD3F":r[6]=6.17 if j==3 else 23.52
+   if r[0]=="D88F":r[6]=16.4
+   if r[0]=="D773":
+    face=Vector3(166.41,0.,-23.813)
+    r[6]=12.81
+   if r[0]=="E08B":
+    face=Vector3([276.007,276.75,270.615,285.384,281.123][j],0.,[-161.078,-161.204,-151.634,-139.117,-137.93][j])
+   if r[0]=="D76E" and j in [2,4]:face=Vector3(285.231,0.,-163.572)
+   if r[0] in ["D63B","D63C"]:
+    face=Vector3(180.225 if r[0]=="D63B" else 165.231,0.,28.33 if r[0]=="D63B" else 25.964)
+    if j==4:face=Vector3(172.73,0.,27.14)
+   if r[0]=="D63D" and j in [1,3]:face=Vector3(220.548,0.,36.777)
+   if street_cameras.has(r[0]) and street_cameras[r[0]].has(str(j)):
+    var calibrated=street_cameras[r[0]][str(j)]
+    p=Vector3(calibrated[0],0.,calibrated[1])
+    face=Vector3(calibrated[2],0.,calibrated[3])
+   # For unlabelled service buildings, aim detail views at a real
+   # generated door, as long as it is visible from this side of the lot.
+   var opening=null
+   var courtyard_wing=r[0] in ["twF06w","twF08w","twB21w","twL02w","twL01e","twL03e","twPR1","twPR2","twPR4","twPR5","twSZ41","twSZ45","twSZ46","twSZ54"]
+   if j==3 and district and district.entrance_points.has(r[0]) and (courtyard_wing or yards.FACES.has(r[0]) or r[0] in ["DF7D","DF7E","D677","DAC9","D70B","E19A","DD66","E011"]):
+    var best=INF
+    for candidate in district.entrance_points[r[0]]:
+     var delta=p-candidate[0]
+     delta.y=0.
+     if delta.length()<1.38 or delta.length()>15. or delta.normalized().dot(candidate[1])<.63:continue
+     if delta.length()<best:
+      opening=candidate
+      best=delta.length()
+    if opening:
+     face=Vector3(opening[0].x,0.,opening[0].z)
+     p=face+(p-face).normalized()*minf(best,4.632)
    var ray=PhysicsRayQueryParameters3D.create(p+Vector3.UP*13.,p-Vector3.UP*24.,1)
    var hit=space.intersect_ray(ray)
    var key="views/"+r[0]+"-"+["front","left","right","detail","control"][j]
@@ -307,21 +584,366 @@ func run(q,start:int,count:int):
    low=dist*tan((up-down)*.5)
    c.look_at(Vector3(face.x,p.y+(.46 if j==3 else low),face.z))
    c.fov=43. if j==3 else clampf(rad_to_deg(up+down)+7.,59.,99.)
+   if r[0]=="1291" and j==4:
+    c.look_at(Vector3(-92.77,-1.34,73.28))
+    c.fov=52.
+   if r[0]=="DD3F" and j==4:
+    c.look_at(Vector3(-723.66,-10.286,305.482))
+    c.fov=52.
+   if r[0]=="DC43" and j==3:
+    c.look_at(Vector3(131.65,1.433,84.534))
+    c.fov=52.
+   if r[0]=="D722" and j==3:
+    c.look_at(Vector3(-218.89,.94,-56.91))
+    c.fov=52.
+   if r[0]=="0F77" and j==0:c.fov=maxf(c.fov,74.)
+   if r[0]=="DC60" and j==3:
+    c.look_at(Vector3(346.171,9.417,-7.374))
+    c.fov=39.
+   if r[0]=="E16F" and j!=3:
+    c.look_at(Vector3(161.403,12.216,-181.481))
+    c.fov=58.
+   if r[0]=="0755" and j==3:
+    c.look_at(Vector3(348.,10.734,13.91))
+    c.fov=39.
+   if j==4 and r[0] in ["E154","DDB4"]:
+    var yard=[326.,43.,-86.,314.,16.,-100.,41.] if r[0]=="E154" else [318.,34.,-119.,310.,16.,-106.,54.]
+    c.global_position=Vector3(yard[0],yard[1],yard[2])
+    c.look_at(Vector3(yard[3],yard[4],yard[5]))
+    c.fov=yard[6]
+   if r[0]=="DDB4" and j==3:
+    c.global_position=Vector3(278.155,8.05,-100.691)
+    c.look_at(Vector3(280.53,8.146,-101.435))
+    c.fov=65.
+   if r[0]=="D7CE" and j==3:
+    c.global_position=Vector3(233.21,9.039,-114.464)
+    c.look_at(Vector3(232.91,9.324,-120.312))
+    c.fov=53.
+   if r[0]=="D760" and j in [1,3,4]:
+    var west={1:[-262.,-5.096,38.85,-251.,-2.37,45.82,65.],3:[-254.34,-5.173,41.33,-250.95,-5.197,43.789,56.],4:[-261.,11.,42.,-249.93,-3.1,46.84,52.]}[j]
+    c.global_position=Vector3(west[0],west[1],west[2])
+    c.look_at(Vector3(west[3],west[4],west[5]))
+    c.fov=west[6]
+   if r[0]=="CEA2" and j in [3,4]:
+    c.global_position=Vector3(-226.05,-4.55,153.72) if j==3 else Vector3(-221.85,13.,151.12)
+    c.look_at(Vector3(-223.11,-2.61,160.41) if j==3 else Vector3(-225.37,-2.12,160.41))
+    c.fov=78. if j==3 else 61.
+   if r[0]=="osm-221182652" and j==4:
+    c.global_position=Vector3(-218.46,-3.86,152.87)
+    c.look_at(Vector3(-224.22,-1.41,160.11))
+    c.fov=76.
+   if r[0]=="osm-1034601500":
+    var alcove=[[-327.4,-7.39,216.37,-327.74,-7.03,219.02,82.],[-325.32,-7.38,216.34,-327.38,-7.08,219.33,71.],[-323.91,-7.38,219.5,-326.69,-7.01,219.92,79.],[-326.93,-7.44,217.37,-327.66,-7.63,218.99,76.],[-323.1,2.2,215.83,-327.45,-7.42,219.88,52.]][j]
+    c.global_position=Vector3(alcove[0],alcove[1],alcove[2])
+    c.look_at(Vector3(alcove[3],alcove[4],alcove[5]))
+    c.fov=alcove[6]
+   if r[0]=="osm-942539756" and j==4:
+    c.global_position=Vector3(-643.31,-6.34,398.88)
+    c.look_at(Vector3(-648.67,-11.27,392.67))
+    c.fov=58.
+   if r[0]=="DE05" and j in [2,4]:
+    c.global_position=Vector3(-466.81,-10.297,257.56) if j==2 else Vector3(-473.6,.01,256.32)
+    c.look_at(Vector3(-466.36,-11.01,262.34) if j==2 else Vector3(-469.8,-11.35,264.67))
+    c.fov=62. if j==2 else 55.
+   if r[0]=="osm-1570125472":
+    var platform=[[.12,1.61,6.52,.21,1.48,.57,43.],[-4.2,1.64,5.6,-.26,1.44,.38,45.],[4.83,1.62,4.76,.33,1.42,.26,43.],[3.91,1.49,1.33,1.73,1.24,.281,69.],[3.75,2.16,8.52,-3.18,1.27,1.13,49.]][j]
+    var booth=district.get_node("Lot_osm-1570125472")
+    c.global_position=booth.to_global(Vector3(platform[0],platform[1]-1.345,platform[2]))
+    c.look_at(booth.to_global(Vector3(platform[3],platform[4]-1.345,platform[5])))
+    c.fov=platform[6]
+   if r[0]=="D749" and j==1:
+    c.global_position=Vector3(-343.4,-6.47,118.45)
+    c.look_at(Vector3(-330.72,-1.19,105.1))
+    c.fov=65.
+   if r[0] in ["D749","osm-221182520"] and j==3:
+    c.global_position=Vector3(-308.62,-6.663,93.08) if r[0]=="D749" else Vector3(-309.532,-6.751,91.609)
+    c.look_at(Vector3(-313.29,-6.894,94.36))
+    c.fov=52.
+   if r[0]=="osm-221182520" and j==4:
+    c.global_position=Vector3(-281.,32.,143.)
+    c.look_at(Vector3(-312.,6.,138.))
+    c.fov=47.
+   if r[0]=="DE03" and j==4:
+    # Look across the north edge of the service lane from the road.
+    c.global_position=Vector3(-515.5,-6.49,178.42)
+    c.look_at(Vector3(-519.,-11.79,187.33))
+    c.fov=55.
+   if r[0]=="osm-910126414" and j==4:
+    c.global_position=Vector3(207.932,7.53,-232.4)
+    c.look_at(Vector3(207.932,12.578,-213.65))
+    c.fov=55.
    if r[0]=="D7D1" and j==0:
     c.global_position=Vector3(224.,7.95,-46.)
     c.look_at(Vector3(241.,16.22,-75.))
     c.fov=53.
+   if r[0]=="D7D1" and j==3:
+    c.global_position=Vector3(233.61,8.35,-98.64)
+    c.look_at(Vector3(238.16,10.61,-88.24))
+    c.fov=76.
+   if r[0]=="D7D1" and j in [1,2,4]:
+    var shot={1:[216.,8.26,-110.,236.,19.8,-83.,62.],2:[274.,8.17,-91.,241.,16.7,-81.,54.],4:[260.,23.3,-107.,245.,19.91,-91.,24.]}[j]
+    c.global_position=Vector3(shot[0],shot[1],shot[2])
+    c.look_at(Vector3(shot[3],shot[4],shot[5]))
+    c.fov=shot[6]
+   if r[0]=="E0B4" and j in [0,3,4]:
+    var portal={0:[222.11,11.31,-169.26,221.83,13.07,-177.82,71.],3:[221.55,11.02,-176.21,220.38,10.77,-193.55,77.],4:[219.85,10.43,-200.47,220.313,11.63,-194.018,72.]}[j]
+    c.global_position=Vector3(portal[0],portal[1],portal[2])
+    c.look_at(Vector3(portal[3],portal[4],portal[5]))
+    c.fov=portal[6]
+   if r[0]=="D7CC" and j==4:
+    c.global_position=Vector3(246.73,13.8,-179.5)
+    c.look_at(Vector3(248.442,14.54,-172.89))
+    c.fov=107.
+   if r[0]=="D72C" and j==3:
+    c.global_position=Vector3(237.816,10.192,-176.229)
+    c.look_at(Vector3(238.117,10.548,-171.286))
+    c.fov=56.
+   if r[0]=="DC6E" and j==3:
+    c.global_position=Vector3(255.42,12.412,-180.07)
+    c.look_at(Vector3(256.607,14.052,-174.605))
+    c.fov=68.
+   if r[0] in ["D887","D888"] and j==4:
+    var st0=Vector3(150.636,0.,-52.845)
+    var axis0=Vector3(35.077,0.,-7.246).normalized()
+    var dist0=31.6 if r[0]=="D887" else -15.85
+    c.global_position=st0+dist0*axis0+Vector3.UP*(8.18 if dist0>0. else 6.72)
+    c.look_at(st0+axis0*(dist0+8.)+Vector3.UP*(9.44 if dist0>0. else 7.59))
+    c.fov=65.
+   if r[0]=="DD51" and j==4:
+    c.global_position=Vector3(155.535,26.8,-78.327)
+    c.look_at(Vector3(164.8,17.92,-78.557))
+    c.fov=76.
+   if r[0]=="DD20" and j==4:
+    c.global_position=Vector3(168.85,11.642,-37.4)
+    c.look_at(Vector3(175.715,11.522,-39.298))
+    c.fov=81.
+   if r[0]=="D889" and j==4:
+    var basis0=Basis(Vector3.UP,atan2(7.246,35.077))
+    var pivot0=Vector3(150.636,0.,-52.845)
+    c.global_position=pivot0+basis0*Vector3(21.3,8.205,1.73)
+    c.look_at(pivot0+basis0*Vector3(33.81,10.28,-1.23))
+    c.fov=64.
+   if r[0]=="D889" and j in [0,1,2,3]:
+    var placement=[[164.647,7.64,-54.645,158.431,10.291,-56.322,74.],[151.44,7.66,-52.46,157.491,10.918,-56.386,76.],[169.427,7.51,-57.787,152.525,9.437,-54.232,52.],[158.021,7.32,-53.426,156.896,10.611,-56.134,48.]][j]
+    c.global_position=Vector3(placement[0],placement[1],placement[2])
+    c.look_at(Vector3(placement[3],placement[4],placement[5]))
+    c.fov=placement[6]
+   if j==3 and r[0] in ["D76F","DC34","D7C9","D70B","DDC1","E052","DF83","D72A","D677","DAC9","DF7E","DF7D"]:
+    c.look_at(Vector3(face.x,p.y-.483,face.z))
+    c.fov=65. if r[0]=="D7C9" else 53.
+   if r[0]=="D7C9" and j!=3:
+    if j==0:
+     c.global_position=Vector3(194.313,10.436,-135.357)
+     c.look_at(Vector3(194.115,11.946,-132.86))
+     c.fov=98.
+    else:
+     c.look_at(Vector3(face.x,p.y+.273,face.z))
+     c.fov=76.
+   if r[0]=="D825" and j==3:
+    c.look_at(Vector3(170.852,5.919,-225.61))
+    c.fov=61.
+   if j==3 and r[0] in ["D277","CEA4","D64C","DD04","D1C1","D933"]:
+    c.look_at(Vector3(face.x,p.y-.155,face.z))
+    c.fov=89. if r[0]=="DD04" else 45.
+   if j==3 and r[0] in ["DD00","D707","D71C","D720","DDB9","E09F","E3BD"]:
+    c.look_at(Vector3(face.x,p.y-.346,face.z))
+    c.fov=54.
+   if r[0]=="DDB9" and j==3:
+    c.look_at(Vector3(-72.14,2.142,-376.86))
+    c.fov=78.
+   if r[0]=="DC4C" and j==3:
+    c.look_at(Vector3(-156.26,3.966,-117.71))
+    c.fov=61.
+   if r[0]=="E810":
+    c.global_position.y=10.62 if j!=3 else 9.18
+    c.look_at(Vector3(face.x,8.945,face.z))
+    c.fov=61.
+   if r[0]=="E810" and j==4:
+    c.global_position.y=14.173
+    c.look_at(Vector3(face.x,7.757,face.z))
+    c.fov=83.
+   if r[0]=="0EFD" and j==3:
+    c.look_at(Vector3(face.x,.331,face.z))
+    c.fov=52.
+   if r[0]=="DDD5" and j==3:
+    c.look_at(Vector3(face.x,1.713,face.z))
+    c.fov=73.
+   if r[0]=="twL05" and j==3:
+    c.look_at(Vector3(471.396,5.021,-126.288))
+    c.fov=52.
+   if r[0]=="11AD" and j==3:
+    c.look_at(Vector3(-125.18,p.y+.773,349.63))
+    c.fov=57.
+   if r[0]=="DB7A" and j==3:
+    c.look_at(Vector3(248.26,-2.712,34.87))
+    c.fov=49.
+   if r[0]=="DD4F" and j==3:
+    c.look_at(Vector3(-252.125,p.y-.155,129.275))
+    c.fov=53.
+   if r[0]=="E174" and j==3:
+    c.look_at(Vector3(47.66,5.398,-104.53))
+    c.fov=49.
+   if r[0]=="D718" and j==4:
+    c.look_at(Vector3(143.2,9.687,-115.3))
+    c.fov=55.
+   if r[0]=="D718" and j==3:
+    c.look_at(Vector3(143.21,9.286,-114.55))
+    c.fov=52.
+   if r[0]=="D718" and j==2:
+    c.look_at(Vector3(141.51,11.337,-119.66))
+    c.fov=62.
    if r[0]=="D7C9" and j in [1,2]:
-    c.global_position.y+=3.85
-    c.look_at(Vector3(face.x,p.y+4.41,face.z))
+    if j==1:
+     c.global_position=Vector3(196.367,13.813,-135.284)
+     c.look_at(Vector3(193.91,15.137,-132.514))
+    else:c.look_at(Vector3(face.x,p.y+2.011,face.z))
+    c.fov=106.
+   if r[0]=="D7C9" and j==4:
+    c.global_position=Vector3(192.1,29.683,-134.785)
+    c.look_at(Vector3(192.542,21.57,-130.587))
+    c.fov=62.
+   if r[0]=="DD3E" and j==4:
+    c.global_position.y+=3.142
+    c.look_at(Vector3(-745.57,-11.228,298.421))
+    c.fov=51.
+   if r[0] in ["DCF8","DCF9","DCFA"] and j==3:
+    c.look_at(Vector3(face.x,p.y-.004,face.z))
+    c.fov=56.
+   if r[0]=="DDC1" and j==4:
+    c.global_position.y+=7.
+    c.look_at(Vector3(179.1,2.1,-361.731))
+    c.fov=53.
+   if r[0] in ["D70B","D677","DAC9","DF7D"] and j==4:
+    c.global_position.y+=r[6]*.694
+    c.look_at(Vector3(face.x,p.y+r[6]*.566,face.z))
+    c.fov=76.
+   if r[0]=="D677" and j==4:
+    c.global_position=Vector3(-422.65,-.229,154.79)
+    c.look_at(Vector3(-431.74,-2.14,155.34))
+    c.fov=65.
+   if r[0]=="DF7E" and j in [2,4]:
+    c.look_at(Vector3(face.x,p.y+1.381,face.z))
+    c.fov=77.
+   if yards.FACES.has(r[0]) and j==3:
+    c.look_at(Vector3(face.x,p.y-.357,face.z))
+    c.fov=clampf(rad_to_deg(2.*atan2(1.746,dist)),42.,82.)
+   if opening:
+    c.look_at(opening[0])
+    c.fov=clampf(rad_to_deg(2.*atan2(opening[3]*.82,dist)),39.,81.)
+   if j==3 and r[0] in ["D7CC","D7CF","DECF","osm-229322837"]:
+    c.look_at(Vector3(face.x,p.y-.239,face.z))
+    c.fov=clampf(rad_to_deg(2.*atan2(2.237,dist)),46.,76.)
+   if j==3 and r[0] in ["E161","E165","E166"]:
+    c.look_at(Vector3(face.x,p.y+1.04,face.z))
+    c.fov=65.
+   if j==3 and r[0] in ["D892","D945","E15E","D891","D7CB","E16B"]:
+    c.look_at(Vector3(face.x,p.y+.02,face.z))
+    c.fov=64.
+   if r[0] in ["D63B","D63C"]:
+    if j==3:
+     # An elevated detail shot complements the four street-level views.
+     c.global_position.y=6.704
+     face=Vector3(174.047,0.,29.731) if r[0]=="D63B" else Vector3(166.017,0.,26.096)
+    c.look_at(Vector3(face.x,10.164 if j==3 else 8.723,face.z))
+    c.fov=28. if j==3 else 46.
+   if r[0]=="osm-213811713":
+    c.look_at(Vector3(face.x,1.681 if j==3 else 3.273,face.z))
+    c.fov=55. if j==3 else 62.
+   if r[0]=="E86E":
+    c.look_at(Vector3(face.x,-2.681 if j==3 else .366,face.z))
+    c.fov=[58.,52.,74.,54.,55.][j]
+   if r[0]=="D7D4":
+    c.look_at(Vector3(face.x,-1.067 if j!=3 else .184,face.z))
+    c.fov=[68.,73.,72.,61.,57.][j]
+   if r[0]=="E193":
+    c.look_at(Vector3(face.x,-8.119 if j==3 else -2.937,face.z))
+    c.fov=[70.,65.,74.,48.,83.][j]
+    if j==2:
+     c.look_at(Vector3(face.x,-8.746,face.z))
+     c.fov=65.
+   if r[0]=="E0D1":
+    c.look_at(Vector3(face.x,[-7.98,-7.42,-7.86,-8.19,-7.91][j],face.z))
+    c.fov=[86.,63.,67.,61.,59.][j]
+   if r[0] in ["0671","D7F4"] and j==3:
+    c.look_at(Vector3(face.x,p.y-.4,face.z))
+    c.fov=44.
+   if r[0]=="E011" and j in [0,4]:c.fov=74. if j==0 else 62.
+   if r[0]=="DDF6":
+    if j in [0,4]:c.fov=90. if j==0 else 88.
+    if j==3:
+     c.look_at(Vector3(face.x,-11.66,face.z))
+     c.fov=59.
+   if r[0]=="D63B" and j==1:
+    c.global_position=Vector3(178.734,5.992,39.382)
+    c.look_at(Vector3(174.482,8.398,29.514))
+    c.fov=65.
    if r[0]=="E1CB":
     c.look_at(Vector3(face.x,p.y+.416,face.z))
     c.fov=69.
+   if r[0]=="112A" and j==3:
+    c.look_at(Vector3(-150.46,-1.67,380.06))
+    c.fov=67.
+   if r[0]=="D651" and j==3:
+    c.look_at(Vector3(face.x,p.y-.219,face.z))
+    c.fov=55.
+   if r[0]=="D888" and j==0:c.fov=maxf(c.fov,74.)
+   if r[0]=="11F6" and j==0:
+    c.look_at(Vector3(-101.92,4.27,212.71))
+    c.fov=72.
+   if j==3 and r[0] in ["DDB2","DDE6"]:
+    var third=r[0]=="DDB2"
+    c.global_position=Vector3(294.526,8.243,-138.719) if third else Vector3(306.843,8.035,-140.548)
+    c.look_at(Vector3(294.956,8.411,-134.979) if third else Vector3(306.474,7.769,-137.035))
+    c.fov=71. if third else 68.
+   if r[0] in ["E3B3","E3B4","E424","DDC3","E2B5"]:
+    preload("res://v660/market_checks.gd").compose(c,r[0],j)
    c.reset_physics_interpolation()
+   # Let shadow maps settle after loading the first remote street.
+   if i==start and j==0:
+    for warmup in 12:await RenderingServer.frame_post_draw
    await qa.shot(key)
   print("VIEWSET ",i," ",r[0])
  if "--crosscheck" in OS.get_cmdline_user_args():
   for view in [
+   ["D8DC-rybny",276.52,10.06,-174.44,262.23,14.71,-171.19,69.],
+   ["D8DC-corner",272.103,16.41,-180.218,261.65,16.71,-172.735,72.],
+   ["D8DC-east",267.63,9.921,-172.314,262.39,10.431,-171.19,62.],
+   ["DD51-windows",197.443,8.922,-85.997,193.159,9.087,-88.381,51.],
+   ["D7CA-door",190.342,9.508,-104.012,187.714,9.736,-109.597,54.],
+   ["DD20-TCK",210.92,7.92,-49.962,204.61,8.397,-48.369,56.],
+   ["D7CA-balcony",171.458,16.152,-122.891,180.543,19.474,-124.941,59.],
+   ["D7CA-gable",172.351,21.384,-126.108,180.543,24.313,-124.941,48.],
+   ["D7CA-west",162.478,10.26,-129.684,181.09,15.46,-126.44,62.],
+   ["DD51-return",173.285,9.278,-102.857,175.422,11.965,-95.146,74.],
+   ["D888-top",124.892,22.621,-46.836,136.72,24.924,-50.124,55.],
+   ["D888-bay",134.415,15.731,-31.521,139.006,16.449,-38.917,82.],
+   ["DAC2-oriel",273.184,8.48,-235.29,293.203,13.512,-245.973,57.],
+   ["D889-east",171.753,9.17,-57.586,185.584,13.418,-60.092,59.],
+   ["DD51-side",175.159,9.22,-104.391,186.33,13.33,-96.068,74.],
+   ["P6-stairs",208.31,7.019,-29.188,214.44,8.891,-24.619,73.],
+   ["E191-north",-521.444,2.117,88.983,-532.437,-2.116,102.559,73.],
+   ["E191-stairs",-522.11,-11.718,125.163,-527.534,-12.017,127.891,41.],
+   ["E191-landing",-524.414,-11.807,146.781,-527.614,-12.153,144.181,49.],
+   ["E16F-gate",168.443,10.542,-167.627,162.866,11.911,-178.451,49.],
+   ["D712-balcony",75.306,8.722,-154.933,83.477,9.381,-150.821,55.],
+   ["DDDE-street",182.733,9.763,-242.773,186.923,11.812,-230.777,67.],
+   ["E16F-court",163.142,10.245,-177.163,159.834,11.917,-185.514,67.],
+   ["E16F-return",161.142,9.981,-182.241,155.09,10.93,-178.27,61.],
+   ["0F7F-tympanum",-360.226,2.035,322.44,-376.299,3.126,321.348,36.],
+   ["0F7F-corner",-358.823,-2.61,305.24,-375.838,-.235,319.817,48.],
+   ["DDB5-square",45.21,1.128,-203.631,72.126,6.901,-217.75,47.],
+   ["E191-roof",-511.114,19.84,146.182,-533.332,5.318,126.551,64.],
+   ["DECF-roof",-706.45,-1.69,424.01,-700.13,-6.609,417.06,54.],
+   ["P6-mural",209.049,6.857,-24.511,213.489,8.39,-26.192,71.],
+   ["P6-slope",213.031,5.381,-13.919,213.818,8.87,-24.991,66.],
+   ["DC6E-lane",258.46,10.52,-180.19,257.24,14.35,-174.42,87.],
+   ["D889-arcade",155.47,8.06,-52.39,160.317,11.86,-56.847,72.],
+   ["D889-overhead",161.085,20.661,-51.84,158.473,10.333,-56.812,61.],
+   ["D888-square",116.23,7.881,-44.857,136.454,10.91,-51.782,54.],
+   ["D8DC-rynek",268.371,10.11,-117.938,263.35,14.635,-135.66,59.],
+   ["D7D0-roof",216.519,21.72,-98.094,209.83,18.483,-119.27,29.],
+   ["D7CD-emblem",242.69,12.67,-106.14,244.49,13.463,-120.173,35.],
+   ["D7D1-gallery",247.,39.,-103.,232.175,32.2,-85.438,35.],
    ["DABA-column",345.124,4.21,-221.17,350.,4.18,-224.81,44.],
    ["DABA-street",351.52,4.28,-216.,350.,6.38,-235.,68.],
    ["DBAC-utility",194.,24.,-351.,186.,4.,-333.,65.],
@@ -336,7 +958,7 @@ func run(q,start:int,count:int):
    ["DBAC-roof",137.,62.,-302.,180.,38.,-308.,46.],
    ["DBAC-west",139.91,13.63,-324.5,162.,21.49,-309.25,61.],
    ["DBAC-south",170.,18.,-260.,180.,22.,-299.,68.],
-   ["D706-gate",171.6,5.722,-236.3,169.81,5.83,-241.72,48.],
+   ["D706-gate",171.6,5.722,-236.3,167.99,5.83,-241.38,48.],
    ["D70A-corner",129.2,5.014,-216.7,119.56,13.66,-219.95,76.],
    ["D70A-frieze",123.4,16.53,-208.24,114.96,17.207,-216.11,49.],
    ["D706-roof",171.,25.,-231.,167.,15.,-251.,46.],
@@ -380,4 +1002,4 @@ func run(q,start:int,count:int):
    c.reset_physics_interpolation()
    await qa.shot("proof-"+view[0])
  qa.log.close()
- tree.quit()
+ tree.quit(1 if qa.bad else 0)

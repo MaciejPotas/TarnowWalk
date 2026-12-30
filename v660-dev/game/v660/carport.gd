@@ -14,8 +14,6 @@ static func build(d):
  var frame=StaticBody3D.new()
  frame.name="Lot_osm-1032365459"
  d.add_child(frame)
- var shape=BoxShape3D.new()
- shape.size=Vector3(.128,3.54,.128)
  for j in 7:
   var center=a.lerp(b,j/6.)
   for end in [0,1]:
@@ -27,6 +25,9 @@ static func build(d):
    d.box(p,Vector3(.283,.379,.275),curb,yaw)
    d.box(p+Vector3.UP*.197,Vector3(.226,.057,.223),seam,yaw)
    var hit=CollisionShape3D.new()
+   # Each footing stands at a different grade below the common roof plane.
+   var shape=BoxShape3D.new()
+   shape.size=Vector3(.128,h+.15,.128)
    hit.shape=shape
    hit.position=post
    hit.rotation.y=yaw
@@ -45,4 +46,5 @@ static func build(d):
  for x in [-12.34,-6.17,0.,6.17,12.34]:
   d.box(mid+axis*x-Vector3.UP*.264,Vector3(.094,.066,1.287),d.lit,yaw,Color.WHITE,.058)
  var roof=d.barrier(mid,Vector3(37.39,.082,5.266))
+ roof.name="CarportRoof_1032365459"
  roof.rotation=Vector3(.058,yaw,0.)

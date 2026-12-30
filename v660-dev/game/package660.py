@@ -7,9 +7,12 @@ game=Path(__file__).resolve().parent
 workspace=game.parent
 parser=argparse.ArgumentParser()
 parser.add_argument('revision',type=str)
-parser.add_argument('--stage',choices=['prepare','play','rescore','cadence','sources','all'],default='all')
+parser.add_argument('--stage',choices=['prepare','play','rescore','cadence','sources','snapshot','all'],default='all')
 parser.add_argument('--campaign',help='Use the exact source snapshot of a driving campaign')
+parser.add_argument('--candidate',help='Prepare from an isolated qa/<candidate>/game while a street campaign runs.')
 args=parser.parse_args()
+if args.candidate and (not args.candidate.isalnum() or args.campaign or args.stage not in ('prepare','snapshot')):
+ raise SystemExit('Use --candidate only for prepare or snapshot.')
 if args.campaign and not args.campaign.isdecimal():raise SystemExit('Expected campaign number')
 if not args.revision.isalnum():raise SystemExit('Use an alphanumeric revision name')
 revision=args.revision
@@ -20,6 +23,11 @@ zipname='TarnowWalk-6.6.0-dev-Windows-x64.zip'
 manifest=target/'manifest.json'
 def sha(p):
  with p.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
+def isolated_game():
+ staged=(workspace/'qa'/args.candidate/'game').resolve()
+ if not staged.is_relative_to((workspace/'qa').resolve()) or sha(staged/'build660.py')!=sha(game/'build660.py'):
+  raise ValueError('Different staging root or builder')
+ return staged
 def archive(file,paths,parent):
  with zipfile.ZipFile(file,'x',zipfile.ZIP_DEFLATED,compresslevel=2) as z:
   for path in sorted(set(paths)):
@@ -36,6 +44,16 @@ def prepare():
  target.mkdir(parents=True,exist_ok=False)
  snap=target/'snapshot/game'
  shutil.copytree(game,snap,ignore=shutil.ignore_patterns('.git','__pycache__','*.tmp','terrain.next'))
+ if args.candidate:
+  staged=isolated_game()
+  for sub in ('k63','citylife','v660'):
+   def inputs(folder):
+    return {f.relative_to(folder):sha(f) for f in folder.rglob('*') if f.is_file() and '__pycache__' not in f.parts}
+   expected=inputs(staged/sub)
+   if not expected or inputs(snap/sub).keys()-expected.keys():
+    raise ValueError('Incomplete candidate '+sub)
+   shutil.copytree(staged/sub,snap/sub,dirs_exist_ok=True,ignore=shutil.ignore_patterns('__pycache__'))
+   if inputs(snap/sub)!=expected or inputs(staged/sub)!=expected:raise ValueError('Unstable candidate '+sub)
  if args.campaign:
   frozen=workspace/'qa/streets/campaigns'/args.campaign/'src'
   if not (frozen.parent/'freeze.json').exists():raise FileNotFoundError(frozen.parent/'freeze.json')
@@ -122,6 +140,37 @@ def cadence():
  data['cadence']=entries
  manifest.write_text(json.dumps(data,indent=2))
  subprocess.run([sys.executable,'-X','utf8',str(game/'report660.py'),str(root),revision],check=True)
+def snapshot():
+ # Standalone rebuild kit for a targeted development export. The full
+ # geographic archive and release review remain separate.
+ data=json.loads(manifest.read_bytes())
+ snap=target/'snapshot/game'
+ production=('k63','citylife','v660')
+ for folder in (isolated_game() if args.candidate else game,snap):
+  current={p.relative_to(folder).as_posix():sha(p) for sub in ('k63','citylife','v660')
+           for p in (folder/sub).rglob('*') if p.is_file()}
+  if data['source']!=current:raise ValueError('Different production source '+str(folder))
+ if sha(game/'build660.py')!=sha(snap/'build660.py'):raise ValueError('Different builder')
+ # Runtime files always come from the verified export snapshot. Include current
+ # tooling and QA receipts without mixing runtime revisions in the rebuild kit.
+ paths=[p for p in game.rglob('*') if p.is_file() and p.relative_to(game).parts[0] not in production
+        and not {'.git','__pycache__','.venv'}.intersection(p.parts)
+        and p.suffix.lower() not in ('.tmp','.pyc','.next')]
+ paths.extend(snap/p for p in data['source'])
+ base=workspace/'base'
+ paths.extend(base/name for name in ('TarnowWalk.exe','TarnowWalk.pck','CREDITS.txt'))
+ paths.extend((base/'licenses').rglob('*'))
+ paths.extend([base/'music',manifest])
+ file=target/f'TarnowWalk-6.6.0-dev-{revision}-Sources.zip'
+ archive(file,paths,workspace)
+ rebuild=target/'rebuild-kit'
+ rebuild.mkdir()
+ with zipfile.ZipFile(file) as z:z.extractall(rebuild)
+ subprocess.run([sys.executable,'-B','game/build660.py','base','run'],cwd=rebuild,check=True)
+ for name in ('TarnowWalk.exe','TarnowWalk.pck'):
+  if sha(rebuild/'run'/name)!=data['files'][name]:raise ValueError('Rebuild mismatch '+name)
+ print('Source kit verified',flush=True)
+
 def sources():
  data=json.loads(manifest.read_bytes())
  snap=target/'snapshot/game'
@@ -163,6 +212,7 @@ def sources():
  if report['build_sha256']!=sha(root/'TarnowWalk.pck'):raise ValueError("Mismatched report")
  evidence.extend(workspace/p for p in report['captures'].values())
  archive(target/'TarnowWalk-6.6.0-dev-Review.zip',evidence,workspace)
+if args.stage=='snapshot':snapshot()
 if args.stage=='rescore':rescore()
 if args.stage in ('prepare','all'):prepare()
 if args.stage in ('play','all'):play()

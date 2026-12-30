@@ -9,6 +9,7 @@ static func build(h,world):
  var lime=ShaderMaterial.new()
  lime.shader=preload("res://v660/lime.gdshader")
  lime.set_shader_parameter("powder",h.d.a.detail.fields.powder)
+ lime.set_shader_parameter("hall_finish",true)
  var origin=Vector3(237.3,6.47157,-70.9)
  var angle=atan2(4.3,11.15)
  var facade=Transform3D(Basis(Vector3.UP,angle),origin)
@@ -16,6 +17,8 @@ static func build(h,world):
  var front_frame=Transform3D(Basis(Vector3.UP,atan2(9.88,25.39)),Vector3(228.10,6.47157,-70.61))
  var to_main=front_frame.affine_inverse()*hall.global_transform
  var from_main=to_main.affine_inverse()
+ var rear=Transform3D(Basis(Vector3.UP,atan2(-10.23,-25.43)),Vector3(248.73,6.47157,-92.38))
+ var to_rear=rear.affine_inverse()*hall.global_transform
  var mesh=ArrayMesh.new()
  var removed=0
  for i in hall.mesh.get_surface_count():
@@ -46,14 +49,17 @@ static func build(h,world):
   for k in range(0,indices.size(),3):
    var front=false
    var inside=true
+   var back_trim=code in ["frame60","stone60","iron60","glass60","wood60","oak60"]
    var first_window=code in ["frame60","stone60","iron60","glass60","wood60","oak60"]
    for j in 3:
     var p=to_local*points[indices[k+j]]
     var south=to_main*points[indices[k+j]]
+    var north=to_rear*points[indices[k+j]]
+    if north.x<23.33 or north.x>26.019 or absf(north.z)>.73 or north.y<4.64 or north.y>8.34:back_trim=false
     if south.x<1.46 or south.x>4.92 or absf(south.z)>.64 or south.y>.01+8.28 or south.y<.64:first_window=false
     front=front or p.z> -1.35
     if p.x<-.55 or p.x>12.52 or p.y>7.69 or p.z< -3.2:inside=false
-   if inside and front or first_window:removed+=1
+   if inside and front or first_window or back_trim:removed+=1
    else:
     for j in 3:keep.append(indices[k+j])
   if keep.is_empty():
@@ -87,6 +93,12 @@ static func build(h,world):
  var snow=h.d.material("cad0d1",.87)
  # Build the front and returns in masonry. A shallow recess holds the door.
  h.piece(5.974,2.38,-1.62,11.95,5.32,2.94,lime)
+ # The original market collider omitted the short western wall of the
+ # stair block. Stop at the back of the recessed entrance.
+ var stair_body=h.d.barrier(facade*Vector3(5.974,2.38,-1.62),Vector3(11.95,5.32,2.94))
+ stair_body.rotation.y=angle
+ stair_body.name="HallStairCore"
+ stair_body.set_meta("address","Rynek/Town Hall D7D1")
  h.piece(2.203,2.39,-.068,4.412,5.31,.188,lime)
  h.piece(9.241,2.39,-.068,5.41,5.31,.188,lime)
  plinth(h,.0,3.98,.061)
@@ -162,6 +174,8 @@ static func build(h,world):
  h.d.add_child(plaque)
  plaque.transform=facade*Transform3D(Basis.IDENTITY,Vector3(10.084,3.951,.139))
  east_return(h,lime)
+ north_elevation(h,lime,rear)
+ preload("res://v660/hall_crest.gd").new().build(h,rear)
 
 # D7D1, southern projection. The two endpoints of the measured facade are
 # (248.515,-74.968) and (254.765,-77.508), 3.34 and 3.24 m forward of the
@@ -266,3 +280,71 @@ static func plinth(h,a,b,z):
  var ash=h.d.material("42332d",.73)
  for k in count:
   h.piece(a+(k+.5)*width,.137,z,width-.01,.309,.093,ash)
+
+
+# North elevation from Ratusz_w_Tarnowie1.jpg and the surveyed wall.
+# The furthest bay is plastered over, with a square brick witness to its
+# left. The first bay at the opposite end keeps a blind stone surround.
+static func north_elevation(h,lime,rear):
+ h.base=rear.origin
+ h.frame=rear.basis
+ h.yaw=atan2(-10.23,-25.43)
+ var reveal=h.d.material("8c7762",.89)
+ var ash=h.d.material("dbc8a7",.81)
+ var grille=h.d.material("302a24",.54,.48)
+ var width=Vector2(25.43,10.23).length()
+ h.piece(width*.9,6.492,-.052,1.923,3.319,.123,lime)
+ h.piece(width*.9-1.024,5.336,.026,1.981,2.411,.044,h.brick)
+ for i in 18:
+  var t=(i+.5)*PI/18.
+  h.piece(width*.9-1.024+.72*cos(t),5.429+.72*sin(t),.056,.191,.116,.032,h.brick,t)
+ for row in [[.726,7.631,.287,.707],[width-.866,7.68,.478,.694],[width-3.891,3.154,.285,.28]]:
+  h.piece(row[0],row[1],.026,row[2]+.113,row[3]+.106,.069,reveal)
+  h.piece(row[0],row[1],.078,row[2],row[3],.062,grille)
+  for s in [-1,1]:h.piece(row[0]+s*row[2]*.217,row[1],.119,.022,row[3],.032,h.aged)
+ for i in 3:
+  var x=width*(.1+.2*i)
+  if i==0:h.piece(x,6.482,-.044,1.343,2.504,.088,lime)
+  for side in [-1,1]:
+   h.piece(x+side*.746,6.48,.064,.148,2.543,.189,reveal)
+   h.piece(x+side*.761,6.48,.142,.094,2.561,.117,ash)
+  h.piece(x,5.196,.134,1.806,.117,.375,h.stone)
+  h.piece(x,7.792,.074,1.744,.244,.268,reveal)
+  for k in 3:h.piece(x,7.881+.063*k,.172,1.819+.114*k,.072,.314+.075*k,ash if k!=1 else h.stone)
+  if i>0:
+   for j in 5:h.piece(x+(j-2)*.231,6.468,.021,.027,2.376,.043,grille)
+   for j in 6:h.piece(x,5.484+j*.392,.023,1.274,.027,.039,grille)
+ for u in [.09,.36,.56]:
+  var x=width*u
+  for side in [-1,1]:
+   h.piece(x+side*.609,2.19,.128,.053,2.19,.056,grille)
+   for j in 5:
+    var cx=x+side*(.061+.117*j)
+    h.piece(cx,2.231,.131,.026,2.122,.049,grille)
+    h.hoop(cx,3.382,.159,.061,.022,grille)
+    h.piece(cx,3.438,.147,.027,.177,.038,grille)
+  for j in 8:h.piece(x,1.144+j*.308,.149,1.258,.033,.036,grille)
+  for j in 7:h.hoop(x+(j-3)*.153,3.521+.139*(1.-absf(j-3)/3.),.135,.083,.026,grille)
+ for k in 3:h.piece(width*.5,8.448+.096*k,.061,width,.097,.192+.104*k,ash)
+ plinth(h,.0,width,.115)
+ h.base=Vector3(232.175,6.47157,-85.438)
+ h.yaw=atan2(.365,.931)+PI
+ h.frame=Basis(Vector3.UP,h.yaw)
+ # Enclose the actual projecting brick tower, down to its stone socle.
+ # The north market wall behind it belongs to the main hall.
+ var tower=h.d.barrier(h.base+h.frame*Vector3(0.,5.72,.92),Vector3(4.406,12.58,2.566))
+ tower.rotation.y=h.yaw
+ tower.name="HallTowerCore"
+ tower.set_meta("address","Rynek/Town Hall D7D1")
+ for y in [1.451,5.453]:
+  h.piece(0.,y,2.219,.391,.68,.054,grille)
+  for side in [-1,1]:
+   h.piece(side*.102,y+.414,2.223,.238,.189,.058,grille,-side*.693)
+   h.piece(side*.228,y,2.257,.082,.691,.117,h.brick)
+   h.piece(side*.137,y+.446,2.262,.353,.094,.101,h.brick,-side*.693)
+   if y>3.:h.piece(side*.079,y,2.266,.027,.694,.029,reveal)
+  h.piece(0.,y-.376,2.247,.508,.077,.131,h.stone)
+ for y in [12.034,13.368]:
+  h.piece(.0,y,2.253,4.594,.137,.201,h.brick)
+ h.piece(.0,.245,2.28,4.695,.537,.426,reveal)
+ h.piece(.0,.542,2.393,4.806,.094,.482,h.stone)

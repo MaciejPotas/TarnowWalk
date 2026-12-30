@@ -36,6 +36,15 @@ static func panel(d,key,i,center,axis,front,length,yaw,base):
   support.rotation.y=yaw
   support.name="GatePost"+str(i)
   d.box(p+Vector3.UP*3.1,Vector3(length+.22,.264,.307),brass,yaw)
+  d.box(p+Vector3.UP*3.236,Vector3(length+.24,.044,.319),d.trim,yaw)
+  d.box(post-Vector3.UP*1.333,Vector3(.216,.24,.216),brass,yaw)
+  if i==1:
+   # Recessed timber soffit between the two five-metre side beams.
+   for k in 16:
+    var board=p+axis*(k-7.5)*.303-front*1.286+Vector3.UP*3.092
+    d.box(board,Vector3(.296,.083,2.426),d.plaster,yaw,Color("947056" if k%3 else "85634e"))
+   for k in [-1,1]:
+    d.box(p+axis*1.31*k-front*1.282+Vector3.UP*3.003,Vector3(.091,.105,2.49),brass,yaw)
   return
  d.box(p+Vector3.UP*1.49+front*.056,Vector3(length,3.26,.15),d.plaster,yaw,tone)
  d.box(p+Vector3.UP*.262+front*.133,Vector3(length,.723,.047),d.plaster,yaw,tone.darkened(.41))
