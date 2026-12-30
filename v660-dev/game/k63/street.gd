@@ -40,6 +40,7 @@ func piece(parent,pos,size,tone,round_shape=true,metal=false):
  parent.add_child(obj)
  return obj
 
+const Wardrobe=preload("res://v660/wardrobe.gd")
 func dress(sk):
  models.refine(sk,false)
  var h=joint(sk,"head")
@@ -47,21 +48,25 @@ func dress(sk):
  var cloth=["#943e36","#29445d","#dec6a2","#467167","#683953","#ad773d"][serial%6]
  var band=["#edddbf","#182838","#7c4437"][serial%3]
  var lift=sk.get_child(0).mesh.get_aabb().end.y-sk.get_bone_global_rest(sk.find_bone("head")).origin.y
- var hat=piece(h,Vector3(0,lift-.038,-.012),Vector3(.257,.197,.282),cloth)
- hat.rotation.z=.095*(serial%3-1)
- piece(h,Vector3(0,lift-.068,-.006),Vector3(.267,.096,.289),band)
- if serial%3==0:piece(h,Vector3(.012,lift+.062,-.035),Vector3.ONE*.083,band)
  var collar=sk.get_bone_global_rest(sk.find_bone("head")).origin.y-sk.get_bone_global_rest(sk.find_bone("chest")).origin.y
- piece(chest,Vector3(0,collar-.092,0),Vector3(.357,.139,.312),cloth)
- var end=piece(chest,Vector3(.063,collar-.206,.131),Vector3(.11,.29,.062),cloth)
- end.rotation.z=.14
- for s in ["foreL","foreR"]:
-  var hand=joint(sk,s)
-  piece(hand,Vector3(0,-.258,0),Vector3(.111,.177,.131),band)
-  piece(hand,Vector3(0,-.213,0),Vector3(.114,.077,.124),cloth)
- sk.set_meta("coat_nodes",[h,chest,sk.get_node("TW_foreL"),sk.get_node("TW_foreR")])
+ var crown_y=Wardrobe.dress(h,chest,serial,collar,lift,cloth,band)
+ if serial%3==0:piece(h,Vector3(.012,crown_y+.113,-.021),Vector3.ONE*.083,band)
+ var winter_nodes=[h,chest]
+ for suffix in ["L","R"]:
+  var arm=joint(sk,"arm"+suffix)
+  var hand=joint(sk,"fore"+suffix)
+  winter_nodes.append(arm)
+  winter_nodes.append(hand)
+  var coat=Wardrobe.CLOTH[serial%8]
+  piece(arm,Vector3(0,-.082,0),Vector3(.169,.267,.177),coat)
+  piece(arm,Vector3(0,-.191,0),Vector3(.141,.206,.16),coat)
+  piece(hand,Vector3(0,-.084,0),Vector3(.136,.295,.154),coat)
+  piece(hand,Vector3(0,-.265,.008),Vector3(.138,.201,.154),band)
+  piece(hand,Vector3(0,-.203,0),Vector3(.127,.079,.139),cloth)
+ sk.set_meta("coat_nodes",winter_nodes)
 
 func trim_car(sk):
+ if not sk.visible:return
  if preload("res://v660/traffic660.gd").mount(sk):return
  models.refine(sk,true)
  var bounds=sk.get_child(0).mesh.get_aabb()

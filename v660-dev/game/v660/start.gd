@@ -99,6 +99,10 @@ func run(env):
   var qa=load("res://v660/verify.gd").new()
   add_child(qa)
   qa.call_deferred("run",self)
+ elif "--light-test" in OS.get_cmdline_user_args():
+  var test=load("res://v660/light_test.gd").new()
+  add_child(test)
+  test.call_deferred("run",self)
 func _process(_dt):
  if not ui or not is_instance_valid(ride) or not a.diagnostics:return
  if ui.start_menu_open and ui.overlay.visible:
@@ -219,7 +223,7 @@ func menu():
  var space=Control.new()
  space.size_flags_vertical=Control.SIZE_EXPAND_FILL
  ui.panel.add_child(space)
- ui.panel.add_child(ui.label("F1   Pomoc     •     Esc   Menu     •     F12   Zdjęcie",14))
+ ui.panel.add_child(ui.label("G   Złota godzina     •     F1   Pomoc     •     Esc   Menu",14))
  ui.panel.add_child(ui.label("GUGiK  CC BY 4.0     •     © OpenStreetMap  ODbL",12,Color("9fbcb7")))
  if is_instance_valid(preview):preview.stop()
  preview=preload("res://v660/promenade_menu.gd").new()
@@ -280,6 +284,10 @@ var mouse
 func _input(e):
  if not a or not a.diagnostics:return
  if not (e is InputEventKey and e.pressed and not e.echo):return
+ if e.keycode==KEY_G and not is_instance_valid(help_layer) and not ui.settings_open:
+  a.toggle_gold()
+  get_viewport().set_input_as_handled()
+  return
  if e.keycode==KEY_F1 or (e.keycode==KEY_ESCAPE and is_instance_valid(help_layer)):
   get_viewport().set_input_as_handled()
   if is_instance_valid(help_layer):
@@ -303,4 +311,4 @@ func _input(e):
   s.set_content_margin_all(36)
   panel.add_theme_stylebox_override("panel",s)
   center.add_child(panel)
-  panel.add_child(ui.label("TARNÓW WALK     /     STEROWANIE\n\nPieszo      WASD ruch     Shift bieg     Spacja skok     V kamera\n\nAuto         E wsiądź lub wysiądź     W gaz     S hamulec i cofanie\n                  A / D skręt     Spacja ręczny     C kamera     L światła     R odzyskaj auto\n\nDeska       B wyciągnij lub schowaj     W odpychanie     S hamowanie\n                  A / D skręt     S + A / D obrót     Spacja ollie     C kamera\n\nWidok       Mysz rozglądanie     F5 zmierzch     F6 profil     F8 stabilizacja\n                  F7 nagranie     F9 zgłoś widok     F12 zdjęcie     Esc menu\n\nDiagnostyka   F2 panel     F3 dalej     Shift+F3 wstecz     F4 A/B\n                     Shift+F4 oryginał     1-5 ocena z panelem     F10 detale\n\nF1 lub Esc     Zamknij pomoc",18))
+  panel.add_child(ui.label("TARNÓW WALK     /     STEROWANIE\n\nPieszo      WASD ruch     Shift bieg     Spacja skok     V kamera\n\nAuto         E wsiądź lub wysiądź     W gaz     S hamulec i cofanie\n                  A / D skręt     Spacja ręczny     C kamera     L światła     R odzyskaj auto\n\nDeska       B wyciągnij lub schowaj     W odpychanie     S hamowanie\n                  A / D skręt     S + A / D obrót     Spacja ollie     C kamera\n\nWidok       Mysz     G złota godzina     F5 zmierzch     F6 profil     F8 stabilizacja\n                  F7 nagranie     F9 zgłoś widok     F12 zdjęcie     Esc menu\n\nDiagnostyka   F2 panel     F3 dalej     Shift+F3 wstecz     F4 A/B\n                     Shift+F4 oryginał     1-5 ocena z panelem     F10 detale\n\nF1 lub Esc     Zamknij pomoc",18))

@@ -95,9 +95,18 @@ func winter(on:bool):
 	for part in winter_parts:
 		part.visible = on
 
+# Use the same accessories and anatomical anchors on the existing walker.
+# The walker's animation controller retains sole ownership of its pose.
 func _ready():
+	if figure:return
 	figure = FIGURE.instantiate()
 	add_child(figure)
+	dress(figure)
+	figure.rotation.y = 1.48
+	pose(0., 0., 0., 0., 0.)
+
+func dress(target:Node3D):
+	figure=target
 	for part in ["Pelvis", "Chest", "Head", "ArmL", "ArmR", "ForearmL", "ForearmR",
 			"ThighL", "ShinL", "ShoeL", "ThighR", "ShinR", "ShoeR"]:
 		joints[part] = figure.find_child(part, true, false)
@@ -106,14 +115,21 @@ func _ready():
 	if joints.ThighL.position.x > joints.ThighR.position.x:
 		lead = "L"
 		rear = "R"
-	figure.rotation.y = 1.48
-	_knit(joints.Head,Vector3(0.,.248,.021),Vector3(.269,.256,.298),"be6136")
-	_knit(joints.Head,Vector3(0.,.197,.008),Vector3(.279,.069,.308),"a2462c",true)
-	_knit(joints.Head,Vector3(0.,.182,.008),Vector3(.28,.011,.31),"f7cc85",true)
+	preload("res://v660/wardrobe.gd").portrait(joints.Head)
+	_knit(joints.Head,Vector3(0.,.248,.021),Vector3(.247,.238,.272),"be6136")
+	_knit(joints.Head,Vector3(0.,.236,.008),Vector3(.252,.055,.274),"a2462c",true)
+	_knit(joints.Head,Vector3(0.,.222,.008),Vector3(.253,.009,.275),"f7cc85",true)
 	_knit(joints.Head,Vector3(.0,.366,.052),Vector3(.074,.081,.074),"db8845")
-	_knit(joints.Chest,Vector3(0.,.435,0.),Vector3(.319,.156,.321),"933e2e")
-	_knit(joints.Chest,Vector3(0.,.407,0.),Vector3(.326,.031,.329),"b75d38",true)
+	_knit(joints.Chest,Vector3(0.,.434,0.),Vector3(.329,.167,.33),"933e2e")
+	_knit(joints.Chest,Vector3(0.,.403,0.),Vector3(.337,.031,.338),"b75d38",true)
 	_pack()
+	for j in 4:
+		var y=.095+j*.078
+		_knit(joints.Chest,Vector3(0.,y,-.014),Vector3(.424+.016*j,.167,.303+.005*j),"274946")
+	for s in [-1.,1.]:
+		_knit(joints.Chest,Vector3(s*.121,.212,-.15),Vector3(.042,.335,.045),"704635",true)
+		_knit(joints.Chest,Vector3(s*.12,.167,-.163),Vector3(.048,.019,.032),"d8a256",true)
+		_knit(joints.ForearmL if s>0 else joints.ForearmR,Vector3(0.,-.074,0.),Vector3(.141,.291,.143),"284d4d")
 	var pair=_boot()
 	for suffix in ["L","R"]:
 		var forearm:Node3D = joints["Forearm"+suffix]
@@ -123,7 +139,17 @@ func _ready():
 		_knit(arm,Vector3(0.,-.065,0.),Vector3(.174,.178,.174),"315352")
 		_knit(arm,Vector3(0.,-.119,0.),Vector3(.166,.015,.166),"dca465",true)
 	_knit(joints.Chest,Vector3(0.,.063,0.),Vector3(.403,.084,.269),"1b4143",true)
-	pose(0., 0., 0., 0., 0.)
+	var trim=Geometry.new()
+	for i in 28:
+		var theta=TAU*i/28.
+		trim.tube(Vector3(.126*cos(theta),.218,.008+.137*sin(theta)),Vector3(.125*cos(theta),.259,.008+.136*sin(theta)),.003,Color("d07441"),1,5)
+	trim.box(Vector3(.0,.237,.146),Vector3(.055,.032,.006),Color("704230"),1,.003)
+	winter_parts.append(Geometry._add(joints.Head,"Ribbing",trim.bake().shell,13.))
+	var scarf=Geometry.new()
+	scarf.box(Vector3(.098,.306,-.176),Vector3(.106,.262,.044),Color("983b2d"),1,.018,Basis(Vector3.BACK,.13))
+	for i in 3:
+		scarf.box(Vector3(.11,.195+i*.011,-.20),Vector3(.099,.005,.006),Color("e5a667"),1,.002,Basis(Vector3.BACK,.13))
+	winter_parts.append(Geometry._add(joints.Chest,"Scarf",scarf.bake().shell,16.))
 
 # Analytic two-link leg pose. Anchor each shoe in board coordinates. During
 # a push the rear foot leaves the deck, sweeps backwards, then returns.

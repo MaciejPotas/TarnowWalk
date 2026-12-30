@@ -24,6 +24,7 @@ var _last_contact_tick := -100
 var body:CharacterBody3D
 var cars:Array[CharacterBody3D] = []
 var board:CharacterBody3D
+var walking_outfit
 var rider
 var lights := false
 var cockpit := false
@@ -109,6 +110,12 @@ func setup(a, parking:Array):
 	rider = Rider.new()
 	board.get_child(0).add_child(rider)
 	rider.winter(snow)
+	var avatar=player.get_node_or_null("Avatar/Figure")
+	if avatar:
+		walking_outfit=Rider.new()
+		walking_outfit.dress(avatar)
+		add_child(walking_outfit)
+		walking_outfit.winter(snow)
 	camera = Camera3D.new()
 	camera.name = "RideCamera"
 	camera.near = .045
@@ -1063,6 +1070,7 @@ func _physics_process(dt:float):
 	if snow != _winter():
 		snow = _winter()
 		rider.winter(snow)
+		if walking_outfit:walking_outfit.winter(snow)
 		for car in cars:
 			if car != body:
 				Models.parked(car.get_child(0),snow)

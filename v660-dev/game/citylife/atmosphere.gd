@@ -51,6 +51,14 @@ var detail=preload("res://k63/sobieski_detail.gd").new()
 var snowfield=preload("res://k63/square_snow.gd").new()
 var plaza=preload("res://k63/plaza.gd").new()
 var quick_dusk=false
+var golden=true
+func toggle_gold():
+	golden=not (golden and city.settings.values.time==2 and not quick_dusk)
+	quick_dusk=false
+	if golden:city.settings.values.time=2
+	seasonal(city.settings.values)
+	update_light(0.,city.settings.values,get_viewport().get_camera_3d(),true)
+
 var stability=false
 var diagnostics
 var prior_filter=[]
@@ -287,7 +295,8 @@ func update_light(dt,v,cam,immediate=false):
 	snowfield.sync()
 	elapsed+=dt
 	photo.apply(env,sun,sky,v.quality,v.weather,v.time)
-	plaza.update_sky(sky,v.time==2)
+	var amber=golden and v.time==2 and not quick_dusk
+	plaza.update_sky(sky,v.time==2 and not amber)
 	var h=[7.2,14.5,18.8,23.3,fmod(14.5+elapsed/40.,24.)][v.time]
 	var elevation=sin((h-6)*PI/12.)
 	var night=1.-smoothstep(-.49,.17,elevation)
@@ -298,6 +307,9 @@ func update_light(dt,v,cam,immediate=false):
 	# The directional key stands in for diffuse twilight after sunset.
 	# At this time direct solar shadows should contribute very little.
 	# Local shadows and the baked sky visibility remain independent.
+	if amber:
+		blue=0.
+		night=.34
 	var strength=day_shadow_strength*lerpf(1.,.165,blue if detail.enabled else 0.)
 	if not is_equal_approx(sun.shadow_opacity,strength):sun.shadow_opacity=strength
 	var t=1. if immediate else 1.-exp(-dt*1.6)
@@ -305,7 +317,7 @@ func update_light(dt,v,cam,immediate=false):
 	var cloudy=float(v.weather!=0)
 	var dusk=1.-smoothstep(.05,.55,absf(elevation))
 	var cold=float(v.season==2)
-	var key=Vector3i(v.time,v.season,v.weather)
+	var key=Vector3i(5 if amber else v.time,v.season,v.weather)
 	if key!=last_light_key:
 		settling=4.5
 		last_light_key=key
@@ -356,6 +368,27 @@ func update_light(dt,v,cam,immediate=false):
 				sun.light_energy=lerpf(sun.light_energy,.055 if detail.enabled else .25,blue)
 				env.glow_hdr_threshold=lerpf(env.glow_hdr_threshold,.87,blue)
 				env.adjustment_saturation=lerpf(.985,.902 if detail.enabled else 1.04,blue)
+		if amber:
+			# Grazing southwest sun along Krakowska. Keep a cool sky fill
+			# so snow stays blue in shade, including the north side of the square.
+			var mist=float(v.weather==3)
+			var peach=Color("ffb270").lerp(Color("e5c4ad"),mist*.69)
+			sky.sky_top_color=Color("486890")
+			sky.sky_horizon_color=peach
+			sky.ground_horizon_color=peach
+			sky.ground_bottom_color=Color("797782")
+			sun.rotation=Vector3(deg_to_rad(-12.5),deg_to_rad(-59.),0.)
+			sun.light_color=Color("ffb975")
+			sun.light_energy=1.48-.55*mist
+			env.ambient_light_color=Color("c4d2ec")
+			env.ambient_light_energy=.42
+			env.fog_enabled=true
+			env.fog_density=.00094+.0019*mist
+			env.fog_light_color=Color("e9b898")
+			if photo.enabled:
+				env.glow_intensity=.38
+				env.glow_hdr_threshold=1.04
+				env.adjustment_saturation=.96
 	square.light(dark,v.quality,blue if plaza.enabled else 0.)
 	plaza.light(blue,dark)
 	detail.light(self,blue,dark,v.quality)

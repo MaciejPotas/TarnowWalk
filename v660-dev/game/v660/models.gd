@@ -420,8 +420,54 @@ func shell():
  cabin()
  faces()
  cabin_detail()
+ coachwork()
  parked_snow()
  wheels()
+
+func coachwork():
+ group="detail"
+ for s in SIDES:
+  # Raised arch mouldings follow the wheel cut-out, including the flare.
+  for end in SIDES:
+   var last=null
+   for i in 23:
+    var z=axle*end+(radius+.048)*cos(PI*i/22.)
+    var q=section(z,s)[0]+Vector3(s*.006,.004,0.)
+    if last!=null:tube(last,q,.014 if idx in [5,7] else .009,ALLOY if idx in [0,4] else RUBBER,METAL if idx in [0,4] else MATTE,7,false)
+    last=q
+  var edge=w+.008
+  if idx in [0,2,4,6]:
+   tube(Vector3(s*edge,belt-.194,-l+.379),Vector3(s*edge,belt-.194,l-.379),.006,ALLOY,METAL)
+  if idx in [0,4]:
+   for end in SIDES:
+    var bumper=Vector3(s*w*.624,sill+.12,end*(l+.069))
+    box(bumper,Vector3(.084,.202,.064),TRIM,MATTE,.029)
+    box(bumper+Vector3(0,0,end*.028),Vector3(.045,.174,.026),ALLOY,METAL,.012)
+   tube(Vector3(s*w*.845,sill+.128,-l-.061),Vector3(s*w*.559,sill+.128,-l-.061),.017,CHROME,METAL)
+  if idx in [1,3,5,6]:
+   var indicator=corner(s,-1.,.142)+Vector3(s*.182,.016,.059)
+   box(indicator,Vector3(.069,.015,.018),AMBER,0,.006)
+ if idx in [0,4]:
+  # Timber slats on chrome rain-gutter feet and a strapped valise.
+  group="shell"
+  var centre=(roof_a+roof_b)*.5
+  for s in SIDES:
+   for end in SIDES:
+    var foot=Vector3(s*crown*.83,h-.034,centre+end*.399)
+    tube(foot,foot+Vector3.UP*.135,.019,ALLOY,METAL)
+   tube(Vector3(s*crown*.83,h+.108,centre-.452),Vector3(s*crown*.83,h+.108,centre+.452),.016,CHROME,METAL)
+   box(Vector3(0,h+.083,centre+.396*s),Vector3(crown*1.72,.036,.048),ALLOY,METAL,.013)
+  for j in 7:
+   box(Vector3((j-3)*crown*.222,h+.112,centre),Vector3(.078,.023,.898),Color("945e3e"),1,.009)
+  if idx==4:
+   var bag=Vector3(.036,h+.243,centre)
+   box(bag,Vector3(.829,.244,.504),Color("824932"),1,.049)
+   box(bag+Vector3.UP*.036,Vector3(.835,.012,.51),Color("be8555"),1,.005)
+   for s in SIDES:
+    var buckle=bag+Vector3(s*.293,0,0)
+    box(buckle,Vector3(.047,.256,.521),Color("412926"),1,.018)
+    box(buckle+Vector3.BACK*.258,Vector3(.064,.046,.014),Color("d9a153"),2,.006)
+   box(bag+Vector3.BACK*.272,Vector3(.169,.031,.033),TRIM,1,.014)
 
 func corner(s:float,end:float,t:float):
  var a=cowl if end<0. else deck
@@ -569,7 +615,7 @@ func cabin():
    var c=windshield(1.,1.,xx)
    var d=windshield(1.,1.,x)
    if end<0.:
-    layer(PAINT).quad(a,b,c,d,Vector3.UP,paint)
+    layer(PAINT).quad(a,b,c,d,Vector3.UP,Color("eeddb8") if idx in [0,4] else paint)
     layer(MATTE).quad(a,b,c,d,Vector3.DOWN,LEATHER)
     var aa=a.lerp(d,.055+.026*sin(14.*x))
     var bb=b.lerp(c,.055+.026*sin(14.*xx))
