@@ -736,7 +736,7 @@ func block(row):
   if row[0]=="DB76" and i in [0,8,9,10] and front.z>.57:continue
   if row[0] in ["E3B3","E3B4","E424","DDC3","E2B5"]:continue
   if row[0] in ["DCF0","DCF1","DCEF"] and front.z<-.83:continue
-  if row[0]=="DD15" and i in [4,5]:continue
+  if row[0]=="DD15" and i in [2,3,4,5]:continue
   if row[0]=="DDDE" and i==1:continue
   if row[0]=="D64B" and i in [3,4,5,6]:continue
   if row[0]=="D64D" and i==2:continue

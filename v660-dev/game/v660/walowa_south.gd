@@ -2,7 +2,7 @@ extends RefCounted
 
 # Street edge indices run from vertex i - 1 to i. Leave the structural
 # walls, roof mesh, rear elevations and collision faces in district.gd.
-const STREET={"DAC3":[12,0],"DAC4":[1],"DC5F":[1],"DB72":[0,1],"D7A6":[1],"DB73":[1]}
+const STREET={"DAC3":[12,0],"DAC4":[1],"DC5F":[1],"DB72":[0,1],"D7A6":[1],"DB73":[1],"DB74":[1]}
 var f
 var key
 var ink
@@ -20,6 +20,7 @@ func build(host):
  tobacco33()
  ceramics35()
  balcony37()
+ forteczna()
 
 func start(id,a,b,level,cap,finish):
  key=id
@@ -43,6 +44,15 @@ func shop(x,w,entry,kind):
  if not f.d.entrance_points.has(key):f.d.entrance_points[key]=[]
  f.d.entrance_points[key].append([foot,f.basis.z,f.basis.x,h])
 
+func baluster(x,y,z,side):
+ var last=f.pos(x,y+.216,z)
+ for t in range(1,13):
+  var u=t/12.
+  var bow=.314*sin(PI*u)*(1.25-u)
+  var cur=f.pos(x+side*bow,y+.216+u*.823,z+(bow if side==0 else 0.))
+  f.merchandise.tube(last,cur,.021,Color("27211e"),2,6)
+  last=cur
+
 func rail(x,y,w,bowed):
  for side in [-1,1]:
   f.box(x+w*.321*side,y-.34,.552,.217,.59,.873,f.cream,.069*side)
@@ -52,13 +62,17 @@ func rail(x,y,w,bowed):
  f.box(x,y,.762,w+.165,.17,1.216,f.cream)
  f.box(x,y+.092,.802,w+.192,.044,1.219,f.zinc)
  for off in [.213,.907,1.049]:f.box(x,y+off,1.31,w,.048,.053,ink)
+ if bowed:
+  for side in [-1,1]:
+   for j in 6:baluster(x+side*(w*.5-.07),y,.367+j*.165,side)
+   f.box(x+side*(w*.5+.171),y+.561,.849,.049,.048,1.103,ink)
+   f.box(x+side*(w*.5-.07),y+.561,1.442,.05,.05,.314,ink)
+  f.box(x,y+.561,1.578,w,.049,.043,ink)
  for j in 17:
   var u=x+(j-8)*w/17.
-  if bowed:
-   for t in 9:
-    f.box(u,y+.19+t*.095,1.309+.141*sin(t*PI/8.),.031,.117,.038,ink)
+  if bowed:baluster(u,y,1.312,0)
   else:f.box(u,y+.607,1.307,.028,.851,.032,ink)
-  if j%2==1:f.arc(u,y+.543,1.457 if bowed else 1.335,.132,.231,.022,.031,ink,0.,TAU,13)
+  if j%2==1:f.arc(u,y+.543,1.579 if bowed else 1.335,.132,.231,.022,.031,ink,0.,TAU,13)
 
 func gable(x,y,w):
  for side in [-1,1]:
@@ -191,8 +205,28 @@ func tobacco33():
  f.box(blade,3.424,.994,.078,.067,1.231,ink)
  f.box(blade,3.087,1.14,.161,.32,.837,gold)
 
+# A continuous eaves course spans the exposed cut edges of the survey.
+# Follow the party wall to the rear instead of overlapping the neighbour.
+func apron(eave,rise,run,west,east):
+ var st=SurfaceTool.new()
+ st.begin(Mesh.PRIMITIVE_TRIANGLES)
+ var a=f.pos(-.021,eave,.108)
+ var b=f.pos(f.width+.021,eave,.108)
+ var c=f.pos(f.width+west,eave+rise,-run)
+ var d=f.pos(east,eave+rise,-run)
+ var n=(b-a).cross(d-a).normalized()
+ for pt in [a,c,b,a,d,c]:
+  st.set_normal(n)
+  st.add_vertex(pt)
+ var course=MeshInstance3D.new()
+ course.mesh=st.commit()
+ course.material_override=f.d.roof_material("756660")
+ f.d.add_child(course)
+ f.band(eave-.034,.142,.118,f.zinc,.204)
+
 func ceramics35():
  start("DC5F",Vector2(314.03,-224.59),Vector2(307.11,-226.59),3.599,7.974,rust)
+ apron(8.357,2.284,3.6,-.251,.271)
  f.band(1.624,.168,4.282,f.white,.073)
  var c=f.width*.5
  for j in 8:f.band(.219+j*.457,.217,.019,f.stone,.024)
@@ -204,7 +238,13 @@ func ceramics35():
    var dx=(i-11)*.097
    var h=.878*sqrt(maxf(.0,1.-dx*dx/1.26))
    f.box(x+dx,2.648+h*.5,.663,.1,h+.012,.046,f.d.glass)
-  for k in [-1,1]:f.box(x+k*1.189,1.412,.511,.172,2.498,.231,f.cream)
+  var foot=f.pos(x,0.,0.)
+  var low=f.d.height(foot.x,foot.z)-f.datum
+  for k in [-1,1]:
+   f.box(x+k*1.198,(2.671+low)*.5,.615,.171,2.671-low,.235,f.cream)
+   f.box(x+k*1.198,2.643,.652,.269,.111,.301,f.white)
+   f.box(x+k*1.103,(low+2.644)*.5,.671,.047,2.644-low,.146,f.white)
+  f.arc(x,2.648,.677,1.106,.84,.052,.149,f.white,0.,PI,31)
   f.window(x,5.446,.241,1.573,2.062,ink,side==-1)
   f.box(x,6.794,.287,2.024,.193,.183,f.white)
   f.box(x,7.375,.268,1.423,.51,.157,f.cream)
@@ -214,14 +254,17 @@ func ceramics35():
    f.box(x+k*.904,5.499,.313,.153,2.452,.182,f.white)
    for i in 4:f.box(x+k*1.044,4.551+i*.607,.295,.212,.133,.127,f.white)
  f.band(7.228,.172,1.042,f.white,.082)
- var prev=Vector2(c-3.24,8.033)
- for i in 48:
-  var dx=(i-23.5)*.135
-  var h=2.106*exp(-pow(absf(dx)/1.77,3.))
-  f.box(c+dx,7.91+h*.5,.17,.139,h+.15,.282,f.white)
-  var pt=Vector2(c+dx,8.032+h)
+ # Run the coping to the full extent of the wall.
+ var half=f.width*.5
+ var prev=Vector2(0.,8.267)
+ var copper=f.d.material("7d948c",.62)
+ for i in range(1,65):
+  var u=f.width*i/64.
+  var pt=Vector2(u,8.267+1.872*exp(-pow(absf(u-half)/1.77,3.)))
   var mid=prev.lerp(pt,.5)
-  f.box(mid.x,mid.y,.17,prev.distance_to(pt)+.044,.176,.413,f.zinc,(pt-prev).angle())
+  f.box(mid.x,(mid.y+7.884)*.5,.164,f.width/64.+.001,mid.y-7.884,.298,f.white)
+  f.box(mid.x,mid.y,.134,prev.distance_to(pt)+.041,.133,.583,copper,(pt-prev).angle())
+  f.box(mid.x,mid.y+.083,.138,prev.distance_to(pt)+.035,.051,.554,f.white,(pt-prev).angle())
   prev=pt
  # Recessed dark oculus inside the stone lip.
  var recess=MeshInstance3D.new()
@@ -237,7 +280,11 @@ func ceramics35():
  recess.visibility_range_end_margin=12.
  f.d.add_child(recess)
  f.arc(c,8.927,.376,.498,.498,.102,.127,f.stone,0.,TAU,32)
+ f.arc(c,8.927,.411,.602,.602,.054,.096,f.cream,0.,TAU,36)
+ for line in range(-2,3):
+  f.box(c,8.927+line*.143,.382,2.*sqrt(.206-line*line*.020449),.031,.033,f.zinc)
  f.box(c,10.277,.214,.359,.412,.357,f.cream)
+ f.box(c,10.456,.214,.441,.093,.436,copper)
  var globe=MeshInstance3D.new()
  var ball=SphereMesh.new()
  ball.radius=.219
@@ -255,6 +302,7 @@ func ceramics35():
 
 func balcony37():
  start("DB72",Vector2(329.18,-217.63),Vector2(314.03,-224.59),3.252,8.519,f.cream)
+ apron(8.704,2.284,3.6,-.264,-.207)
  var c=f.width*.5
  for i in 5:
   var x=f.width*(i+.5)/5.
@@ -286,9 +334,93 @@ func balcony37():
  f.window(c,9.64,.392,1.533,1.433,f.white,false)
  f.box(f.width-.16,4.026,.432,.139,8.889,.148,f.zinc)
  f.box(f.width-.277,3.869,.942,.108,.107,1.417,ink)
+ f.merchandise.ring(f.pos(f.width-.277,3.534,.769),f.basis.x,.286,.027,Color("28201b"),2,24)
  f.box(f.width-.277,3.496,1.51,.419,.516,.422,f.d.lit)
  for j in [-1,1]:f.box(f.width-.277,3.496+j*.281,1.51,.531,.079,.55,ink)
 
+# Forteczna corner. The two western axes (against 41) have photographic
+# coverage. The remaining rhythm and shop layout are provisional.
+func forteczna():
+ start("DB74",Vector2(369.74,-198.58),Vector2(354.8,-206.37),2.37,13.44,straw)
+ var shader=Shader.new()
+ shader.code="""
+shader_type spatial;
+varying vec2 facade;
+void vertex(){
+ vec3 world=(MODEL_MATRIX*vec4(VERTEX,1.)).xyz;
+ facade=vec2(dot(world.xz,normalize(MODEL_MATRIX[0].xz)),world.y);
+}
+void fragment(){
+ vec2 uv=facade/vec2(.269,.079);
+ vec2 footprint=fwidth(uv);
+ uv.x+=mod(floor(uv.y),2.)*.5;
+ vec2 edge=.5-abs(fract(uv)-.5);
+ float seed=fract(sin(dot(mod(floor(uv),53.),vec2(17.27,4.38)))*1583.71);
+ vec2 joint=smoothstep(vec2(.016,.038)-footprint*.48,vec2(.023,.061)+footprint*.48,edge);
+ vec3 fired=mix(vec3(.53,.384,.168),vec3(.785,.622,.358),seed);
+ ALBEDO=mix(mix(vec3(.36,.28,.187),fired,joint.x*joint.y),vec3(.614,.483,.273),smoothstep(.2,.88,footprint.y));
+ ROUGHNESS=.89;
+}
+"""
+ var brick=ShaderMaterial.new()
+ brick.shader=shader
+ f.band(8.576,.191,9.418,brick,.047)
+ f.band(1.962,.192,3.675,f.cream,.048)
+ for i in 8:f.band(.387+i*.433,.226,.018,f.stone,.021)
+ var spacing=f.width/6.
+ for i in 6:
+  var x=spacing*(i+.5)
+  var entry=i in [2,5]
+  shop(x,1.378 if entry else 2.094,entry,43 if i<3 else 44)
+  for level in 2:
+   var balcony=i==4 and level==1
+   var y=5.998+level*4.467
+   var h=3.086 if balcony else 2.382
+   if balcony:y-=.352
+   f.box(x,y,.294,1.661,h+.171,.148,f.cream)
+   f.box(x,y,.376,1.47,h,.097,f.white)
+   f.box(x,y,.437,1.293,h-.164,.051,f.d.panes[int(i==2 and level==0)])
+   f.box(x,y,.491,.068,h-.156,.059,f.white)
+   f.box(x,y+h*.5-.762,.498,1.403,.093,.063,f.white)
+   f.box(x,y-h*.5-.096,.448,1.873,.112,.388,f.zinc)
+   if not balcony:
+    f.box(x,y-h*.5-.503,.319,1.674,.617,.219,f.cream)
+    f.box(x,y-h*.5-.517,.442,1.408,.421,.079,straw)
+    for k in range(-2,3):f.box(x+k*.292,y-h*.5-.508,.493,.049,.433,.061,f.white)
+   if level==0:
+    f.box(x,7.636,.352,1.921,.138,.326,f.white)
+    for j in range(-3,4):f.box(x+j*.219,7.463,.371,.097,.171,.218,f.cream)
+   else:
+    f.box(x,12.254,.306,1.789,.832,.161,f.white)
+    f.arc(x,12.263,.442,.397,.227,.072,.089,f.stone,0.,TAU,24)
+    f.box(x,12.25,.466,.261,.261,.117,f.metal,.785)
+    for side in [-1,1]:
+     f.arc(x+side*.446,12.261,.459,.164,.129,.054,.079,f.cream,0.,TAU,14)
+  if i==4:rail(x,8.546,2.334,false)
+  if i in [0,5]:f.box(x+(1.218 if i else -1.218),6.433,.354,.112,13.513,.126,f.zinc)
+ # Only the western crown is visible on the photograph of number 41.
+ for i in [1,4]:
+  f.box(spacing*(i+.5),3.439,.363,spacing*2.83,.457,.172,f.red if i==4 else ink)
+  f.text(spacing*(i+.5),3.435,.477,"FINANSE" if i==4 else "USŁUGI",.193)
+
+ crown43(f.width*.75)
+
+func crown43(x):
+ var half=f.width*.25
+ var previous=Vector2(x-half,13.511)
+ for k in range(1,49):
+  var u=(k/24.-1.)*half
+  var h=.74+1.106*exp(-pow(absf(u)/1.346,2.))
+  var p=Vector2(x+u,13.497+h)
+  if k==1:previous.y=p.y
+  var center=previous.lerp(p,.5)
+  f.box(center.x,(center.y+13.396)*.5,.117,half/24.+.001,center.y-13.396,.308,f.white)
+  f.box(center.x,center.y,.179,p.distance_to(previous)+.026,.117,.459,f.zinc,(p-previous).angle())
+  previous=p
+ for j in range(-1,2):
+  var h=.839 if j==0 else .646
+  f.box(x+j*.547,13.857+h*.5,.312,.286,h,.123,ink)
+ f.box(x,13.804,.357,1.671,.095,.248,f.zinc)
 # Shallow shop interiors are illustrative. Glass at z + .418, opaque
 # backing at z + .216. Use turned profiles for the ceramic displays.
 static func display(host,x,b,w,z,kind):

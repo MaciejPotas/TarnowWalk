@@ -98,6 +98,36 @@ func retail(x,w,z,entry,kind):
   if kind in [31,33,35,37]:
    preload("res://v660/walowa_south.gd").display(self,x,bottom,w,z,kind)
    return
+  if kind in [34,43,44]:
+   # Roller shades in the low wing. Office furniture belongs behind glass.
+   var shade=.538 if kind==34 else .278
+   if x<4.:shade+=.417
+   box(x,2.994-shade*.5,z+.305,w-.198,shade,.043,cream if kind==34 else sage)
+   box(x,2.988-shade,z+.315,w-.182,.039,.084,walnut)
+   if kind==34:
+    if x<8.:
+     box(x,bottom+.513,z+.273,w-.228,.159,.079,white)
+     for j in range(-2,3):
+      box(x+j*.167,bottom+.717,z+.32,.106,.251-.024*j,.071,sage,.144*j)
+    return
+   box(x,bottom+.862,z+.297,w-.239,.103,.182,walnut)
+   for side in [-1,1]:
+    box(x+side*w*.333,bottom+.611,z+.269,.076,.431,.11,soot)
+   if kind==43:
+    var px=x+(.344 if x<3. else -.238)
+    box(px,bottom+1.062,z+.273,.088,.303,.065,soot)
+    box(px,bottom+1.311,z+.305,.691,.442,.089,soot)
+    box(px,bottom+1.315,z+.357,.631,.381,.021,d.panes[0])
+    for i in 3:box(x+(i-1)*.142,bottom+.931+i*.028,z+.328,.308,.026,.097,white)
+   else:
+    for side in [-1,1]:
+     var u=x+side*.393
+     var drop=.114 if side==1 else 0.
+     box(u,2.351+drop,z+.322,.014,.719,.023,soot)
+     box(u,1.814+drop,z+.333,.545,.758,.051,white)
+     box(u,2.098+drop,z+.37,.476,.106,.035,red)
+     for i in 4:box(u,1.941+drop-.096*i,z+.368,.391-i*.046,.021,.029,walnut)
+   return
   if kind==30:
    # The second window under the projecting bay, beside the door.
    for i in 2:
@@ -662,38 +692,104 @@ func gate23():
   for side in [-1,1]:
    arc(x+.302*side,2.778+.071*j,.491,.311,.117,.023,.042,iron,.0,PI,14)
 
+func low_bands():
+ var ivory=d.material("e4b789",.881)
+ var plinth=d.material("b2a08c",.82)
+ band(1.724,.112,5.206,white,.164)
+ band(6.854,.123,5.106,ivory,.176)
+ band(.457,.206,1.668,plinth,.134)
+ for y in [.477,.882]:band(y,.274,.016,stone,.012)
+ var tiles=roundi(width/.462)
+ for k in range(1,tiles):box(k*width/tiles,.457,.275,.015,1.66,.012,stone)
+ for y in [4.119,4.264,8.845,9.112,9.285]:band(y,.233,.125,white,.289)
+ band(9.419,.305,.154,soot,.236)
+
+func low_opening(x,blind=false):
+ box(x,6.389,.268,1.512,2.641,.161,cream if blind else white)
+ box(x,6.389,.384,1.265,2.467,.088,zinc if blind else d.panes[int(x>12. and x<16.)])
+ if blind:
+  box(x,6.389,.437,1.168,2.381,.029,d.material("afa796",.94))
+ else:
+  box(x,6.389,.467,.083,2.496,.077,white)
+  box(x,6.962,.467,1.272,.111,.077,white)
+  for side in [-1,1]:box(x+side*.594,6.389,.467,.053,2.496,.067,white)
+ box(x,4.993,.358,1.743,.151,.449,soot)
+
+func low_drain(x):
+ box(x,4.744,.372,.128,9.433,.161,soot)
+ for j in 5:box(x,1.058+1.777*j,.392,.179,.077,.198,zinc)
+
+func kupiecka():
+ # The corner shop has two display windows on the return and a single
+ # door centred on the chamfer. Keep the cadastral wall behind both.
+ front(Vector2(359.46,-230.82),Vector2(357.88,-220.5))
+ low_bands()
+ for x in [3.211,8.176]:
+  low_opening(x)
+  retail(x,1.436,.224,false,34)
+  box(x,8.651,.242,.464,.172,.143,soot)
+ low_drain(9.246)
+ front(Vector2(357.88,-220.5),Vector2(359.27,-217.91))
+ low_bands()
+ var x=width*.5
+ low_opening(x)
+ box(x,8.651,.242,.464,.172,.143,soot)
+ var pt=pos(x,0.,0.)
+ var grade=d.height(pt.x,pt.z)-datum
+ var h=3.155-grade
+ var y=grade+h*.5
+ box(x,y,.328,1.248,h,.182,walnut)
+ box(x,y+.133,.443,1.031,h-.521,.081,d.panes[0])
+ box(x,2.481,.519,1.093,.082,.107,walnut)
+ box(x-.437,grade+1.123,.573,.071,.452,.084,metal)
+ box(x,grade+.036,.272,1.429,.088,.523,stone)
+ register_door("DD15",x,3.155)
+ box(x,3.647,.349,2.584,.667,.215,red)
+ text(x-.29,3.64,.473,"Pasmanteria",.237)
+ for side in [-1,1]:
+  arc(x+.595,3.647+side*.103,.486,.074,.068,.017,.024,metal,0.,TAU,12)
+  box(x+.878,3.647,.481,.471,.041,.027,cream,side*.287)
+
 func hungarian_square():
  # The corner seen behind the square is a single low, stepped street wing.
  # Surveyed eave is 10.5 m, ridge ranges from 11.48 m to 13.13 m in world space.
  datum=1.18
  front(Vector2(359.27,-217.91),Vector2(395.68,-200.38))
  var stain=walnut
- var ivory=d.material("e4bf94",.881)
- var plinth=d.material("7a7169",.82)
- band(1.724,.112,5.206,white,.164)
- band(6.854,.123,5.106,ivory,.176)
- band(.457,.206,1.668,plinth,.134)
- for y in [4.119,4.264,8.845,9.112,9.285]:band(y,.233,.125,white,.289)
- band(9.419,.305,.154,soot,.236)
- var spacing=width/8.
- for i in 8:
-  var x=spacing*(i+.5)
-  for side in [-1,1]:
-   var u=x+side*.941
-   box(u,6.389,.268,1.512,2.641,.161,white)
-   box(u,6.389,.384,1.265,2.467,.088,d.panes[int((i+side)==3)])
-   box(u,6.389,.467,.083,2.496,.077,white)
-   box(u,6.962,.467,1.272,.111,.077,white)
-   box(u,4.993,.358,1.743,.151,.449,soot)
-  var entry=i in [1,3,6]
-  var w=2.081 if entry else 3.338
-  retail(x,w,.236,entry,(i+2)%7)
-  box(x,3.586,.319,w+.216,.427,.246,red if i in [2,3] else soot)
-  if i%2==0:
-   d.wall_lamp(pos(x+1.972,3.778,.292),basis.x,basis.z,yaw)
-  if i in [0,4,7]:
-   box(x-spacing*.473,4.424,.334,.123,9.831,.154,soot)
-   for k in 5:box(x-spacing*.473,.73+1.81*k,.342,.166,.074,.189,zinc)
+ low_bands()
+ for x in [1.223,3.856,6.461]:
+  retail(x,1.466,.221,false,34)
+ for row in [[9.167,1.349,true],[11.281,2.04,false],[14.666,1.402,true],[18.711,4.726,false]]:
+  retail(row[0],row[1],.247,row[2],34)
+  if row[2]:register_door("DD15",row[0],3.155)
+ for row in [[10.413,4.221],[17.511,7.48]]:
+  box(row[0],3.542,.372,row[1],.611,.22,peach if row[0]<12. else red)
+  box(row[0]-row[1]*.32,3.542,.496,row[1]*.333,.52,.056,white)
+ text(11.029,3.54,.51,"UBEZPIECZENIA",.137)
+ text(18.427,3.54,.51,"KREDYTY",.191)
+ for i in 3:
+  var x=18.711+(i-1)*1.577
+  box(x,2.127,.613,1.058,1.339,.048,red)
+  box(x,2.326,.643,.919,.296,.024,white)
+  for j in 3:box(x,1.907-j*.086,.647,.752-j*.119,.035,.017,cream)
+ for x in [7.512,22.31]:low_drain(x)
+ d.wall_lamp(pos(7.658,3.822,.452),basis.x,basis.z,yaw)
+ merchandise.ring(pos(7.658,3.766,.819),basis.x,.174,.022,Color("302927"),2,18)
+ # Oblique photograph, December 2019. West to east, the first opening
+ # is blocked, followed by two windows, three pairs, then five singles.
+ var axes=[1.14,3.93,6.02,8.75,10.69,13.53,15.62,18.12,20.26,24.04,26.51,29.98,34.0,37.8]
+ for x in axes:low_opening(x,x==axes[0])
+ for x in [1.14,6.02,10.69,15.62,20.26,26.51,34.0,37.8]:
+  box(x,8.652,.24,.452,.148,.135,soot)
+ for i in range(9,14):
+  var entry=i==12
+  var x=axes[i]
+  var w=1.414 if entry else 1.711
+  retail(x,w,.236,entry,34 if i<11 else 44)
+  if entry:register_door("DD15",x,3.155)
+ box(32.,3.612,.312,6.476,.494,.174,cream)
+ for i in 3:arc(32.+(i-1)*.52,3.611,.433,.18,.146,.028,.03,walnut,0.,TAU,16)
+ d.wall_lamp(pos(36.117,3.778,.292),basis.x,basis.z,yaw)
  # Roof tiles, vents and sheet-metal water table. Approximate dormers follow
  # the published square photograph. A small pitch change follows the ridge.
  var terracotta=d.roof_material("994331")
@@ -716,6 +812,8 @@ func hungarian_square():
   box(x,y+.934,-3.123,.773,.176,.834,soot)
   for j in [-1,1]:box(x+j*.148,y+.698,-2.76,.152,.118,.053,soot)
 
+
+ kupiecka()
 
 func advertising_column():
  # Free-standing poster drum by the return into Kupiecka. Independent of windows.
