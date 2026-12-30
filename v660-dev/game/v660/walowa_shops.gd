@@ -136,6 +136,16 @@ func cafe(w,h):
    m.ring(origin+Vector3(side*.279,.846,.373),Vector3.BACK,.034,.009,CREAM,1,10)
 
 func games(w):
+ if w<2.:
+  # Narrow entrance display. Reserve the large card fan for the wide bay.
+  for j in 3:
+   var y=.36+j*.493
+   part(0.,y,.318,w-.055,.049,.233,OAK)
+   for i in 4:
+    var height=.219+.036*((i+j)%4)
+    part((i-1.5)*.341,y+.026+height*.5,.34,.312,height,.133,PALETTE[(2*i+j)%5],0.,.013)
+    part((i-1.5)*.341,y+.082+height*.5,.416,.213,.041,.023,CREAM)
+  return
  # Dice, oversized card suits and an upright chessboard.
  part(0.,.285,.351,w-.033,.412,.267,OAK)
  part(0.,.507,.365,w-.021,.053,.29,BRASS)

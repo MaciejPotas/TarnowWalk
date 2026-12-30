@@ -13,7 +13,7 @@ SCRIPT = (ASSETS/'walowa_27.gd').read_text('utf-8-sig')
 RINGS = {r[0]:r[1] for r in json.loads((ASSETS/'blocks.json').read_bytes())}
 EDGES = json.loads(re.search('const EDGES=(.*)',SCRIPT)[1])
 EXPECTED = {('D648',0):(18,2),('D648',1):(23,1),('D648',12):(10,1),
-            ('DBAB',0):(0,0),('DBAB',1):(8,2),('DBAB',7):(10,1)}
+            ('DBAB',0):(0,0),('DBAB',1):(8,2),('DBAB',7):(8,3)}
 # top-window count includes lower windows on the returns but excludes doors
 def points(key,edge):
     p = RINGS[key]
@@ -36,7 +36,7 @@ def audit(log):
                 raise ValueError(('invalid threshold',key,x,z))
             access.append(key)
     if panels!=EXPECTED: raise ValueError(('elevations',panels))
-    if access.count('D648')<4 or access.count('DBAB')<3: raise ValueError(('entries',access))
+    if access.count('D648')<4 or access.count('DBAB')<5: raise ValueError(('entries',access))
     return {'facades':len(panels),'windows':sum(x for x,_ in panels.values()),'entries':len(access)}
 
 class Walowa(unittest.TestCase):
@@ -64,7 +64,7 @@ class Walowa(unittest.TestCase):
         raw=(ASSETS/'terrain.bin').read_bytes()
         x0,z0,w,_=struct.unpack_from('<4i',raw)
         entries=[('D648',0,4.64),('D648',0,14.944),('D648',1,11.417),('D648',12,8.403),
-                 ('DBAB',1,4.379),('DBAB',1,8.314),('DBAB',7,1.973)]
+                 ('DBAB',1,2.308),('DBAB',1,8.314),('DBAB',7,1.973),('DBAB',7,5.083),('DBAB',7,8.243)]
         heights=[]
         for k,i,station in entries:
             a,b=points(k,i)

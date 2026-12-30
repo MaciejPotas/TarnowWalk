@@ -38,7 +38,7 @@ class WalowaDetails(unittest.TestCase):
                 seen.append(kind[0] if kind else default)
                 self.assertGreater(8.13 - grade(key, i, x) - .317, 2.2)
             self.assertLess(edge, math.dist(RINGS[key][i - 1], RINGS[key][i]))
-        self.assertEqual(seen, [2, 2, 3, 0, 0, 0, 1, 1, 1])
+        self.assertEqual(seen, [2, 3, 3, 0, 0, 0, 1, 1, 1])
         self.assertEqual(re.findall(r"^  [0-3]:(\w+)\(", SHOPS, re.M),
                          ["grocery", "atelier", "cafe", "games"])
         self.assertNotIn("CollisionShape3D", SHOPS)

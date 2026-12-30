@@ -52,6 +52,12 @@ def check_log(log,area,preview):
         else:
             import lw_front
         lw_front.check(log)
+    if area=='dbab':
+        if __package__:
+            from . import rybna29
+        else:
+            import rybna29
+        rybna29.check(log)
     if area=='shop47':
         if __package__:
             from . import shop47
