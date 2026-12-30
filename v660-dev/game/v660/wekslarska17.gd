@@ -56,7 +56,7 @@ func balcony():
 func opening(k,i,x,w,low,top,door):
  var h=top-low
  var y=(low+top)*.5
- var p=at(x,0.,0.)
+ var p=at(x,y,0.)
  bays.append([k,i,x,w,low,top,door])
  if d.measuring:d.survey_bays.append(["DC35",3,k,i,door,p.x,p.z,y,w,h])
  if door:

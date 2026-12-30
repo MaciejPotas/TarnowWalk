@@ -6,6 +6,7 @@ from pathlib import Path
 from statistics import median
 import engine660
 import historic_report
+import entry_checks
 from test_burek import market_probe
 from test_walowa27 import audit
 from historic import VIEWS
@@ -60,6 +61,10 @@ C127_DETAILS=frozenset('historic-'+name for name in (
     'Waska-roof','DB72-yard','D7A6-yard','DB73-yard','DB74-yard',
     'E7C8-lane','E7C8-approach','E7C8-stairs','E7C8-north'))
 
+C131_DETAILS=frozenset('historic-'+name for name in (
+    'E7C8-portal','E7C8-risers','E7C8-landing','DC35-street','DC35-sign','DC35-roof','DC35-join',
+    'DC36-side','DC36-awning','DC36-lamp','Waska-upper','DB73-lane','E7C8-benches','E7C8-court'))
+
 def garden_transition(original,images):
     # The old door is now inside the garden wall. Only this one camera moves.
     for index,x,z in [(original,381.738,-122.195),(images,368.189,-141.67)]:
@@ -70,11 +75,15 @@ def garden_transition(original,images):
                4.65<point[1]<5.6 and fields[2]==43.,'unexpected garden camera')
     ensure(original[GARDEN_DOOR][1][3:]==images[GARDEN_DOOR][1][3:],'garden profile changed')
 
-def new_baselines(original,images,ids,new_ids,details=False,relocate=False,garden=False,returns=False,waska=False):
+def new_baselines(original,images,ids,new_ids,details=False,relocate=False,garden=False,returns=False,waska=False,court=False):
     """Only allow complete, explicitly requested baseline sets on new lots."""
     ensure(not set(ids).intersection(new_ids),'baseline-only lot cannot receive a review')
     ensure(len(new_ids)==len(set(new_ids)) and all(key.isalnum() for key in new_ids),'baseline-only ids')
     additions={'views/'+pid+'-'+view for pid in new_ids for view in VIEWS|{'control'}}
+    if court:
+        ensure(not any((details,relocate,garden,returns,waska)) and {'DB73','E7C8','DC35','DC36'}<=set(ids),
+               'court and Wekslarska views require the C129 pairs')
+        additions.update(C131_DETAILS)
     if waska:
         ensure(not any((details,relocate,garden)) and {'DB72','D7A6','DB73','DB74'}<=set(ids),
                'gallery views need all four existing sets')
@@ -99,7 +108,7 @@ def new_baselines(original,images,ids,new_ids,details=False,relocate=False,garde
     ensure(set(images)==set(original)|additions,'missing or unexpected camera(s)')
     return sorted(additions)
 
-def evidence(folder, before, ids, use_startup=False, baseline_only=(), details=False, relocate=False, garden=False, returns=False, waska=False):
+def evidence(folder, before, ids, use_startup=False, baseline_only=(), details=False, relocate=False, garden=False, returns=False, waska=False, court=False):
     from PIL import Image, ImageStat
     isolation=json.loads((folder/"isolation.json").read_bytes())
     ensure(engine660.focus_test(isolation),"window isolation")
@@ -107,9 +116,10 @@ def evidence(folder, before, ids, use_startup=False, baseline_only=(), details=F
     errors=[line[:140] for line in log.splitlines() if line.startswith(("ERROR:", "SCRIPT ERROR:", "NO FLOOR", "QA FAIL"))]
     ensure(not errors,errors[:8])
     ensure('"E7C8": 20' in log and "TW_BIMA perimeter 84 blocked []" in log,"retired survey or perimeter")
+    entries=entry_checks.check(log)
     images=historic_report.cameras(folder)
     original=historic_report.cameras(before)
-    additions=new_baselines(original,images,ids,baseline_only,details,relocate,garden,returns,waska)
+    additions=new_baselines(original,images,ids,baseline_only,details,relocate,garden,returns,waska,court)
     retired=[OLD_JUNCTION] if relocate else []
     if garden:
         garden_transition(original,images)
@@ -138,7 +148,7 @@ def evidence(folder, before, ids, use_startup=False, baseline_only=(), details=F
         for view in sorted(VIEWS):
             key='views/'+pid+'-'+view
             if key not in images:missing.append(key)
-    return dict(frames=len(rows),baseline_only=additions,baseline=len(original),retired=retired,matched=len(matched),mismatches=unmatched,
+    return dict(access=entries,frames=len(rows),baseline_only=additions,baseline=len(original),retired=retired,matched=len(matched),mismatches=unmatched,
                 missing=missing,public_views={pid:sorted(k for k in VIEWS if 'views/'+pid+'-'+k in matched) for pid in ids},
                 isolation_samples=isolation['foreground_samples'],seconds=round(isolation['seconds'],2),
                 bima_perimeter=84,market=startup_market(folder,log) if use_startup else market_probe(log),walowa=audit(log),
@@ -158,9 +168,10 @@ if __name__=='__main__':
     parser.add_argument('--c125-garden',action='store_true',help='Start garden detail and new street baselines after C124')
     parser.add_argument('--c126-returns',action='store_true',help='First street-level views of DCF3, DC36 and E092')
     parser.add_argument('--c127-waska',action='store_true',help='First detailed galleries and Bima paths')
+    parser.add_argument('--c131-court',action='store_true',help='First detailed upper landing, gallery and Wekslarska views')
     opt=parser.parse_args()
     report=evidence(opt.folder,opt.before,opt.ids.split(','),opt.startup_market,
-                    opt.baseline_only.split(',') if opt.baseline_only else [], opt.c121_details,opt.bp4_junction,opt.c125_garden,opt.c126_returns,opt.c127_waska)
+                    opt.baseline_only.split(',') if opt.baseline_only else [], opt.c121_details,opt.bp4_junction,opt.c125_garden,opt.c126_returns,opt.c127_waska,opt.c131_court)
     print({k:v for k,v in report.items() if k!='public_views'})
     if opt.output:opt.output.write_text(json.dumps(report,indent=2)+'\n','utf8')
     ensure(not report['missing'],'missing view(s)')

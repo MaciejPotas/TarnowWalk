@@ -1,6 +1,6 @@
 {
-  "published": "e9f174ccd608e4ec107ab36f01c5e8f37fa75eac",
-  "last_build": "W660C129",
+  "published": "36f791e419b0fcf338c357070a489a130570dc80",
+  "last_build": "W660C131",
   "active": "DC36",
   "blocked": {
     "D7D1": "Wstrzymano na życzenie użytkownika. Do oceny używać stanu W660C111. Wersja eksperymentalna zachodu nie weszła do gry."
@@ -4641,6 +4641,257 @@
       },
       "blockers": [],
       "evidence": "Atlas W660C129, views/DB74-* i historic-DB74-*"
+    },
+    {
+      "ids": [
+        "DC36"
+      ],
+      "action": "research",
+      "note": "Wekslarska 19 od ogrodu, w czwartej osi zielony daszek. Latarnia na narożniku.",
+      "revision": "W660C131",
+      "refs": [
+        "https://cleanwhale.pl/budynki/tarnow/ulica/wekslarska/19",
+        "https://commons.wikimedia.org/wiki/File:Miejsce_po_dawnej_bramie_Pilzneńskiej_w_Tarnowie.jpg",
+        "https://www.not-tarnow.pl/index.php/2025/07/ogrod-jednego-drzewa-nowy-projekt-w-tarnowie/"
+      ]
+    },
+    {
+      "ids": [
+        "DC36"
+      ],
+      "action": "baseline",
+      "note": "Pełne kadry C129.",
+      "revision": "W660C131",
+      "evidence": "Atlas W660C131, C129 views/DC36-*"
+    },
+    {
+      "ids": [
+        "DC36"
+      ],
+      "action": "change",
+      "note": "Trzy półkola, drzwi z daszkiem i wspornikami, cztery osie na piętrach. Domknięcie narożnika i cokołu.",
+      "revision": "W660C131",
+      "author": "implementation"
+    },
+    {
+      "ids": [
+        "DC36"
+      ],
+      "action": "test",
+      "note": "75 startów, 1431 próbek trasy, 54 pozycje przejść. Kontrola wejść i brył.",
+      "revision": "W660C131",
+      "ok": true,
+      "evidence": "check131.json"
+    },
+    {
+      "ids": [
+        "DC36"
+      ],
+      "action": "render",
+      "note": "Pełna scena. Zgodne ustawienia kamer w komplecie wymaganych par.",
+      "revision": "W660C131",
+      "matched": true,
+      "evidence": "check131.json",
+      "views": [
+        "detail",
+        "front",
+        "left",
+        "pedestrian",
+        "right",
+        "street"
+      ]
+    },
+    {
+      "ids": [
+        "DC36"
+      ],
+      "action": "review",
+      "note": "11 par i 3 nowe kadry. Układ i styk zgodne, forma drzwi i II piętro oszacowane. 12 pozycji kapsuły i 3 próby poprawne.",
+      "revision": "W660C131",
+      "reviewer": "square-review",
+      "decision": "FAIL",
+      "scores": {
+        "shape": 18,
+        "facade": 18,
+        "openings": 13,
+        "roof": 7,
+        "ground": 9,
+        "materials": 7,
+        "details": 4,
+        "surroundings": 4,
+        "technical": 2
+      },
+      "blockers": [
+        "Globalny pomiar wysokości środka drzwi wynosi zero. Sprawdzić trzy punkty dojścia i pięć na szerokości progu."
+      ],
+      "evidence": "Atlas W660C131, views/DC36-* i historic-DC36-*"
+    },
+    {
+      "ids": [
+        "DC35"
+      ],
+      "action": "research",
+      "note": "Wekslarska 17 od Bramy, niższy dach, dwie lukarny, balkon nad drugą osią.",
+      "revision": "W660C131",
+      "refs": [
+        "https://3.bp.blogspot.com/-cgLg8OkZkLo/VQ8o_wp4ZDI/AAAAAAAAD3Q/1mjYhGX4OK4/s1600/0.JPG",
+        "https://images.hive.blog/DQmUMWK9jjEYwYTBHZw2qvNJYPtBVWoZmo2RDzQHW43S6ph/IMG_9292-crop.jpg",
+        "https://cleanwhale.pl/budynki/tarnow/ulica/wekslarska/17"
+      ]
+    },
+    {
+      "ids": [
+        "DC35"
+      ],
+      "action": "baseline",
+      "note": "Pełne kadry C129.",
+      "revision": "W660C131",
+      "evidence": "Atlas W660C131, C129 views/DC35-*"
+    },
+    {
+      "ids": [
+        "DC35"
+      ],
+      "action": "change",
+      "note": "Usunięcie nadmiarowej kondygnacji otworów, żelazny balkon, lukarny i witryna.",
+      "revision": "W660C131",
+      "author": "implementation"
+    },
+    {
+      "ids": [
+        "DC35"
+      ],
+      "action": "test",
+      "note": "75 startów, 1431 próbek trasy, 54 pozycje przejść. Kontrola wejść i brył.",
+      "revision": "W660C131",
+      "ok": true,
+      "evidence": "check131.json"
+    },
+    {
+      "ids": [
+        "DC35"
+      ],
+      "action": "render",
+      "note": "Pełna scena. Zgodne ustawienia kamer w komplecie wymaganych par.",
+      "revision": "W660C131",
+      "matched": true,
+      "evidence": "check131.json",
+      "views": [
+        "detail",
+        "front",
+        "left",
+        "pedestrian",
+        "right",
+        "street"
+      ]
+    },
+    {
+      "ids": [
+        "DC35"
+      ],
+      "action": "review",
+      "note": "Siedem par i cztery ujęcia dodatkowe. Szyld i północ parteru przybliżone. Przejście w 94 miejscach wolne.",
+      "revision": "W660C131",
+      "reviewer": "street-review",
+      "decision": "FAIL",
+      "scores": {
+        "shape": 18,
+        "facade": 17,
+        "openings": 12,
+        "roof": 8,
+        "ground": 8,
+        "materials": 7,
+        "details": 4,
+        "surroundings": 5,
+        "technical": 3
+      },
+      "blockers": [
+        "Dwa wejścia z zerową wysokością w rejestrze. Potwierdzić dostęp i pomiar całej szerokości progów."
+      ],
+      "evidence": "Atlas W660C131, views/DC35-* i historic-DC35-*"
+    },
+    {
+      "ids": [
+        "E7C8"
+      ],
+      "action": "research",
+      "note": "Mur wzdłuż Wąskiej, portal zachodni, schody z poręczami, cztery ławki i aleja.",
+      "revision": "W660C131",
+      "refs": [
+        "https://www.trasadlabobasa.pl/image/10497.jpg",
+        "https://photos.wikimapia.org/p/00/06/60/28/56_full.jpg",
+        "https://s.inyourpocket.com/gallery/153558.jpg",
+        "https://visittarnow.com/images/zdjecia/Bima2.jpg"
+      ]
+    },
+    {
+      "ids": [
+        "E7C8"
+      ],
+      "action": "baseline",
+      "note": "Pełne kadry C129.",
+      "revision": "W660C131",
+      "evidence": "Atlas W660C131, C129 views/E7C8-*"
+    },
+    {
+      "ids": [
+        "E7C8"
+      ],
+      "action": "change",
+      "note": "Nowy przebieg muru i schodów, zmiana profilu terenu, bruk, zieleń i wyposażenie alejki.",
+      "revision": "W660C131",
+      "author": "implementation"
+    },
+    {
+      "ids": [
+        "E7C8"
+      ],
+      "action": "test",
+      "note": "75 startów, 1431 próbek trasy, 54 pozycje przejść. Kontrola wejść i brył.",
+      "revision": "W660C131",
+      "ok": true,
+      "evidence": "check131.json"
+    },
+    {
+      "ids": [
+        "E7C8"
+      ],
+      "action": "render",
+      "note": "Pełna scena. Zgodne ustawienia kamer w komplecie wymaganych par.",
+      "revision": "W660C131",
+      "matched": true,
+      "evidence": "check131.json",
+      "views": [
+        "detail",
+        "front",
+        "left",
+        "pedestrian",
+        "right",
+        "street"
+      ]
+    },
+    {
+      "ids": [
+        "E7C8"
+      ],
+      "action": "review",
+      "note": "18 par i pięć nowych ujęć. Odtworzono układ dojść bez regresji galerii i Bimy. Uproszczone kamienie, bruk i zachodnia krawędź placu. 1369 pozycji kapsuły i 30 punktów na stopniach.",
+      "revision": "W660C131",
+      "reviewer": "court-review",
+      "decision": "PASS",
+      "scores": {
+        "shape": 19,
+        "facade": 18,
+        "openings": 14,
+        "roof": 9,
+        "ground": 9,
+        "materials": 8,
+        "details": 5,
+        "surroundings": 4,
+        "technical": 5
+      },
+      "blockers": [],
+      "evidence": "Atlas W660C131, views/E7C8-* i historic-E7C8-*"
     }
   ]
 }

@@ -1,0 +1,625 @@
+{
+  "frames": 310,
+  "baseline_only": [
+    "historic-DB73-lane",
+    "historic-DC35-join",
+    "historic-DC35-roof",
+    "historic-DC35-sign",
+    "historic-DC35-street",
+    "historic-DC36-awning",
+    "historic-DC36-lamp",
+    "historic-DC36-side",
+    "historic-E7C8-benches",
+    "historic-E7C8-court",
+    "historic-E7C8-landing",
+    "historic-E7C8-portal",
+    "historic-E7C8-risers",
+    "historic-Waska-upper"
+  ],
+  "baseline": 296,
+  "retired": [],
+  "matched": 296,
+  "mismatches": {},
+  "missing": [],
+  "public_views": {
+    "DB74": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "E093": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "E090": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "E091": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "twL02": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "twL02w": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "DBAB": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "DAC2": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "BP4": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "E092": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "E094": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "DB72": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "D7A6": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "DB73": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "DCF3": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "DC36": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "E6DF": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "DDB3": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "E7C8": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "DC35": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "DCF6": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "DD16": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "E08D": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "E08F": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ]
+  },
+  "isolation_samples": 3239,
+  "seconds": 108.63,
+  "bima_perimeter": 84,
+  "market": {
+    "customers": 12,
+    "animated": 12,
+    "stacks": 9,
+    "baskets": 10,
+    "awnings": 12,
+    "produce": 5281,
+    "source": "menu.log",
+    "survey_animation_sample": false,
+    "pck_sha256": "517330aaf2e36444bf54470465d84dc2a37628e86f49427a158680dd0989b542"
+  },
+  "walowa": {
+    "facades": 6,
+    "windows": 67,
+    "entries": 13
+  },
+  "median_draw_calls": 4914.0,
+  "median_triangles": 10465993.0,
+  "revision": "W660C131",
+  "code": "36f791e419b0fcf338c357070a489a130570dc80",
+  "engine": "4.7.2 Windows",
+  "baseline_code": "e9f174ccd608e4ec107ab36f01c5e8f37fa75eac",
+  "windows_sha256": "98407e932ffd9aedc76b771d041bb512263639e469cbaf4a71c71a3a713ad2b6",
+  "pck_sha256": "517330aaf2e36444bf54470465d84dc2a37628e86f49427a158680dd0989b542",
+  "qa": 361,
+  "fleet": 6,
+  "assets": 287,
+  "starts": 75,
+  "start_errors": [],
+  "route_samples": 1431,
+  "obstructions": 0,
+  "passages": 54,
+  "max_step_m": 0.01594186,
+  "planting_hits": 6,
+  "retained_bays": 38,
+  "dbab_doors": 5,
+  "dbab_probes": 15,
+  "dac2_doors": 2,
+  "dac2_probes": 6,
+  "dac2_local_probes": 9,
+  "dac2_old_triangles": 3,
+  "gate_inset_m": 0.94,
+  "full": {
+    "before": {
+      "first_ms": 71565,
+      "last_ms": 104573,
+      "foreground_samples": 3256,
+      "exit": 0,
+      "right_focus_samples": 0,
+      "game_focused": false,
+      "visible_samples": 585,
+      "secondary_verified": true,
+      "seconds": 106.5403409999999
+    },
+    "after": {
+      "first_ms": 72456,
+      "last_ms": 106774,
+      "foreground_samples": 3239,
+      "exit": 0,
+      "right_focus_samples": 0,
+      "game_focused": false,
+      "visible_samples": 615,
+      "secondary_verified": true,
+      "seconds": 108.62553790000675
+    }
+  },
+  "local_only": [
+    {
+      "area": "weksjoin",
+      "frames": 8,
+      "lots": [
+        "DC35",
+        "DC36"
+      ],
+      "first_ms": 12792,
+      "last_ms": 13010,
+      "seconds": 13.781
+    },
+    {
+      "area": "court",
+      "frames": 10,
+      "lots": [
+        "E7C8"
+      ],
+      "first_ms": 9331,
+      "last_ms": 9579,
+      "seconds": 10.626
+    }
+  ],
+  "BP4_survey": [
+    345,
+    2.54778671264648,
+    3.0611686706543,
+    [
+      [
+        391.348175048828,
+        -139.352462768555,
+        "Lot_E092",
+        5.51
+      ],
+      [
+        391.876617431641,
+        -138.442443847656,
+        "Lot_BP4",
+        5.51
+      ],
+      [
+        391.348175048828,
+        -139.352462768555,
+        "Lot_E092",
+        9.41
+      ],
+      [
+        391.876617431641,
+        -138.442443847656,
+        "Lot_BP4",
+        9.41
+      ],
+      [
+        391.348175048828,
+        -139.352462768555,
+        "Lot_E092",
+        12.41
+      ],
+      [
+        391.876617431641,
+        -138.442443847656,
+        "Lot_BP4",
+        12.41
+      ]
+    ]
+  ],
+  "BP4_access": {
+    "windows": 29,
+    "approach": 3,
+    "gate": 13,
+    "yard_doors": 74,
+    "street": 132,
+    "max_step": 0.0216
+  },
+  "E092_access": {
+    "capsule": 130,
+    "max_step": 0.015,
+    "rays": 6,
+    "trunk": "GardenMaple",
+    "obstacles": [
+      "OpenLeaf",
+      "GardenBench"
+    ],
+    "clear_width": 1.339,
+    "tips": 270,
+    "portal": 3.195,
+    "cornices": 3
+  },
+  "DCF3_access": {
+    "capsules": 33,
+    "max_lateral": 0.1758,
+    "bays": 16,
+    "attic": 11,
+    "steps": 7,
+    "doors": 4,
+    "max_rise": 0.155
+  },
+  "DC36_access": {
+    "bays": 5,
+    "probes": 3,
+    "rise_m": 0.1735,
+    "side_windows": 11,
+    "door": 10.197,
+    "grade_m": 3.5824,
+    "capsules": 12
+  },
+  "DC35_access": {
+    "bays": 8,
+    "doors": 2,
+    "capsules": 94,
+    "max_step_m": 0.00278
+  },
+  "court": {
+    "furniture": [
+      6.15141296386719,
+      5.9465012550354,
+      6.17212820053101,
+      5.97135639190674,
+      6.28613376617432,
+      9.32430553436279
+    ],
+    "capsules": 1369,
+    "tread_centres": 30,
+    "paths": [
+      [
+        "alley",
+        0.0,
+        72,
+        0.00426435470581055,
+        5.42831945419312,
+        5.51158094406128
+      ],
+      [
+        "stairs",
+        -0.79,
+        55,
+        0.0584142208099365,
+        2.94368672370911,
+        4.68000030517578
+      ],
+      [
+        "stairs",
+        0.0,
+        55,
+        0.0644361972808838,
+        2.93694114685059,
+        4.68000030517578
+      ],
+      [
+        "stairs",
+        0.79,
+        55,
+        0.0609984397888184,
+        2.93149662017822,
+        4.68000030517578
+      ],
+      [
+        "south",
+        0.0,
+        130,
+        0.039179801940918,
+        3.84378266334534,
+        4.68000030517578
+      ],
+      [
+        "lip",
+        0.0,
+        31,
+        0.00826311111450195,
+        4.65261650085449,
+        4.68000030517578
+      ],
+      [
+        "join",
+        0.0,
+        136,
+        0.0448954105377197,
+        3.09601140022278,
+        4.76655197143555
+      ],
+      [
+        "court",
+        0.0,
+        338,
+        0.0380778312683105,
+        4.6263313293457,
+        5.28728771209717
+      ],
+      [
+        "portal",
+        0.0,
+        159,
+        0.0227622985839844,
+        3.83268666267395,
+        4.59896802902222
+      ],
+      [
+        "west",
+        0.0,
+        54,
+        0.0105166435241699,
+        4.59291934967041,
+        4.78887224197388
+      ],
+      [
+        "cross",
+        0.0,
+        238,
+        0.00278282165527344,
+        2.79756259918213,
+        3.2656717300415
+      ],
+      [
+        "island",
+        0.0,
+        46,
+        0.0729999542236328,
+        4.78900003433228,
+        5.08500003814697
+      ]
+    ]
+  },
+  "Waska": {
+    "D7A6": {
+      "capsules": 116,
+      "doors": 1,
+      "supports": 22,
+      "decks": 2,
+      "slab_checks": 6,
+      "max_step": 0.008
+    },
+    "DB72": {
+      "capsules": 150,
+      "doors": 2,
+      "supports": 10,
+      "decks": 1,
+      "slab_checks": 3,
+      "max_step": 0.0097
+    },
+    "DB73": {
+      "capsules": 124,
+      "doors": 2,
+      "supports": 20,
+      "decks": 2,
+      "slab_checks": 6,
+      "max_step": 0.0068
+    },
+    "DB74": {
+      "capsules": 156,
+      "doors": 1,
+      "supports": 26,
+      "decks": 2,
+      "slab_checks": 6,
+      "max_step": 0.0055
+    }
+  },
+  "review": {
+    "DC36": {
+      "ids": [
+        "DC36"
+      ],
+      "action": "review",
+      "note": "11 par i 3 nowe kadry. Uk\u0142ad i styk zgodne, forma drzwi i II pi\u0119tro oszacowane. 12 pozycji kapsu\u0142y i 3 pr\u00f3by poprawne.",
+      "revision": "W660C131",
+      "reviewer": "square-review",
+      "decision": "FAIL",
+      "scores": {
+        "shape": 18,
+        "facade": 18,
+        "openings": 13,
+        "roof": 7,
+        "ground": 9,
+        "materials": 7,
+        "details": 4,
+        "surroundings": 4,
+        "technical": 2
+      },
+      "blockers": [
+        "Globalny pomiar wysoko\u015bci \u015brodka drzwi wynosi zero. Sprawdzi\u0107 trzy punkty doj\u015bcia i pi\u0119\u0107 na szeroko\u015bci progu."
+      ],
+      "evidence": "Atlas W660C131, views/DC36-* i historic-DC36-*",
+      "total": 82
+    },
+    "DC35": {
+      "ids": [
+        "DC35"
+      ],
+      "action": "review",
+      "note": "Siedem par i cztery uj\u0119cia dodatkowe. Szyld i p\u00f3\u0142noc parteru przybli\u017cone. Przej\u015bcie w 94 miejscach wolne.",
+      "revision": "W660C131",
+      "reviewer": "street-review",
+      "decision": "FAIL",
+      "scores": {
+        "shape": 18,
+        "facade": 17,
+        "openings": 12,
+        "roof": 8,
+        "ground": 8,
+        "materials": 7,
+        "details": 4,
+        "surroundings": 5,
+        "technical": 3
+      },
+      "blockers": [
+        "Dwa wej\u015bcia z zerow\u0105 wysoko\u015bci\u0105 w rejestrze. Potwierdzi\u0107 dost\u0119p i pomiar ca\u0142ej szeroko\u015bci prog\u00f3w."
+      ],
+      "evidence": "Atlas W660C131, views/DC35-* i historic-DC35-*",
+      "total": 82
+    },
+    "E7C8": {
+      "ids": [
+        "E7C8"
+      ],
+      "action": "review",
+      "note": "18 par i pi\u0119\u0107 nowych uj\u0119\u0107. Odtworzono uk\u0142ad doj\u015b\u0107 bez regresji galerii i Bimy. Uproszczone kamienie, bruk i zachodnia kraw\u0119d\u017a placu. 1369 pozycji kapsu\u0142y i 30 punkt\u00f3w na stopniach.",
+      "revision": "W660C131",
+      "reviewer": "court-review",
+      "decision": "PASS",
+      "scores": {
+        "shape": 19,
+        "facade": 18,
+        "openings": 14,
+        "roof": 9,
+        "ground": 9,
+        "materials": 8,
+        "details": 5,
+        "surroundings": 4,
+        "technical": 5
+      },
+      "blockers": [],
+      "evidence": "Atlas W660C131, views/E7C8-* i historic-E7C8-*",
+      "total": 91
+    }
+  },
+  "empty_access_paths": {
+    "DC35": 2,
+    "DC36": 1
+  }
+}
