@@ -35,7 +35,7 @@
     "licenses/Walowa.txt": "403e2909bca3e755c6a5e6630063dd06deb0dbb91800e8d78de5481b9c232a92"
   },
   "files_revision": "W660C137",
-  "revision": "W660C137",
+  "revision": "W660C138",
   "source": {
     "k63/arch.gd": "e2b160e6071025f7a2d4372d7c4a0e180c832862d0951aa299b88aebfd62c059",
     "k63/backdrop.gd": "cb72f5c1cb45cad7cdc16d73e5ff59c6acf88e417a62bbe20fabd255e1a6f1ec",
@@ -89,7 +89,7 @@
     "v660/bema.gd": "982e7eea43ec0bdbda2eeb8b363f6d978689cef38c295ed8d1a3a0e75d3708d1",
     "v660/bernard.gd": "eb5e78bf1a4cecb99fc60e944046fc9b20e73dc2f11b3d2cd1b391b15d6f387b",
     "v660/bima.gd": "da4abb38c58ce0543f00518c8fe8196ae029c6f633f7d6f65c337e867d331834",
-    "v660/bima_court.gd": "d3d205881bca53359440998befb8eb7a5829df4b487c14465091d29b6413b1bb",
+    "v660/bima_court.gd": "9d57ad29cdce91718567a4c4bb0efec02d11be48f102605ec69284a10eb103a0",
     "v660/bima_detail.gd": "8282e6c302e2c95a00fb12cfdf83f060759aea712f6f5c367bdc077e85833fa9",
     "v660/blocks.json": "9d0be9571b6dc714448e80e9223f9afbebe323b81404c760b198e594163f114b",
     "v660/boot.gd": "54e7d24267bcea57ec5b7ca83c8204c12e999c08e788d1d6ea17329103219bda",
@@ -119,7 +119,7 @@
     "v660/diag_bench.gd": "431b57ccc3c955482e7e56f228cf447e280bfd4ec5abc586f53ca712850fc4ee",
     "v660/diag_store.gd": "fe43163c24cfa2413084ef5ce98da59fb20f41d7ff3932ae48b9a332542e7097",
     "v660/diag_test.gd": "fd781a4f4930e9dd4ace83f9235a28b1026bcac9718e8c6f3bf7cd8a739ea4cd",
-    "v660/district.gd": "b64e793134b80a700a80b701e9d03448795d0acabecd331e4193450b86c8b282",
+    "v660/district.gd": "746a30ac73d7dcc1fce1b0e99553cbd466556fca5aeefdf07cb80bb42722a2ca",
     "v660/door_audit.gd": "c84414270edbfeb816b104e40d7a6e23a3971a44fe40c0984d1d10bdf0fb203c",
     "v660/dress_window.gdshader": "9c073268dee2afb50707c7dfad78283c000222db0338427cc7984a6e492909f3",
     "v660/drive_checks.gd": "905503850fe34591ec2edf8dc61543cf8876ccecf7787e8da90c9b15f58a81b4",
@@ -283,7 +283,7 @@
     "v660/urszulanki.gd": "431f90f387c4018a6d02c0d5661df3ccd0f5289615f2a333bb828fa2df9c00aa",
     "v660/urszulanska.gd": "6a8a2c4b51dd5d574982ad454e81eb3ba2875dc655d3f32917927362a2bfca51",
     "v660/verify.gd": "7f6351d6100913b93384cac733cfd8b56922a2c588d3db56c524e82163e858f6",
-    "v660/views.gd": "90aff8f3977531568676bd38aa3243eea31be9db7d0f46e4d26dab2432b2715c",
+    "v660/views.gd": "5a72743712c790e30d630c0f4b2572872fb71bd867a130745b7c7d01d431c46a",
     "v660/views.json": "2db65ce414ae36186dab94004240a5ee8ec3e4ea0a9586c25b014b525ed8ae7a",
     "v660/view_offsets.json": "245331b191779aab5e860b03adcad152255f277393f54860cc44b6e43da2ef14",
     "v660/walowa.gd": "f85e9ff175a0ef15e90991e554f6e779828b4a4fe5a6392097c8c94ac9227394",
@@ -328,7 +328,9 @@
     "v660/misjonarzy/pews.gd": "9c81d388e6aff16d2104c8581d23856951640f9cc2d3b5c40ece64ea33c39208",
     "v660/misjonarzy/portal.gd": "3d9084c22258706c13e4ae870db26556b02b328755401565386c0099bfd9213d",
     "v660/misjonarzy/relief.gd": "e673aee3ab27633f9992d9c3c5dced85f23667ac19db4d8e54f96fe22fe846e8",
-    "v660/misjonarzy/vincent.jpg": "b4588d5dd5cb4fbf78755bc635af505b8e344a8aba841b0750976184358c74ed"
+    "v660/misjonarzy/vincent.jpg": "b4588d5dd5cb4fbf78755bc635af505b8e344a8aba841b0750976184358c74ed",
+    "v660/zydowska8.gd": "b54c17282a02b6450e48570d61d2cf09b947dabae420862511e0c51696f3c632",
+    "v660/rybny.gd": "82c80d03d9bc528697f9fa083f088da24f3e17bcf7a586c2515fbc0f4a76f2f3"
   },
-  "status": "Development build verified on Windows with the Zydowska 12 and 16, synagogue square path checks and a paired survey. Historic district review still in progress."
+  "status": "Zydowska 8 checked locally. Files describe W660C137 pending joint Windows verification."
 }

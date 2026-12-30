@@ -261,13 +261,16 @@ static func path(s,x):
  return A+LINE*s+RIGHT*x
 
 func grade(p):
+ return court_grade(d,p)
+
+static func court_grade(town,p):
  var x=floori(p.x)
  var z=floori(p.z)
  var u=p.x-x
  var v=p.z-z
  var result=0.
  for q in [[x,z,1.-maxf(u,v)],[x+1,z+1,minf(u,v)],[x+1,z,maxf(0.,u-v)],[x,z+1,maxf(0.,v-u)]]:
-  var y=d.height(q[0],q[1])
+  var y=town.height(q[0],q[1])
   if q[0]>=310 and q[0]<=350 and q[1]>=-198 and q[1]<=-167:
    y=level(Vector3(q[0],0.,q[1]),y)
   result+=q[2]*y

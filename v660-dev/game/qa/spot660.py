@@ -94,6 +94,12 @@ def check_log(log,area,preview):
         else:
             import wekslarska19
         wekslarska19.check(log)
+    if area=='heritage':
+        if __package__:
+            from . import zydowska8
+        else:
+            import zydowska8
+        zydowska8.check(log,True)
     if area in ('gable12','lanepair'):
         if __package__:
             from . import zydowska12
