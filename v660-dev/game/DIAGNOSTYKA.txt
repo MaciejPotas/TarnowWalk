@@ -24,6 +24,7 @@ Opcjonalnie uruchom Diagnostyka.cmd. Zawsze najpierw zamknij grę.
 Wybór GPU wymaga ponownego uruchomienia. Numer GPU sprawdź w GPU.log
 po uruchomieniu automatycznym. Sprawdź rzeczywisty adapter na panelu.
 Dostępność backendów zależy od eksportu, sprzętu i sterownika.
+Opcja 5 wymaga Pythona 3.11+ i czeka na wspólną kolejkę GPU.
 Opcja 5 zapisuje ok. 1,8 GB danych. Przed kolejnym pomiarem przenieś
 Diagnostics/benchmark w bezpieczne miejsce. Node.js służy wyłącznie
 do obliczeń po zakończeniu benchmarku. Do gry i ocen nie jest potrzebny.

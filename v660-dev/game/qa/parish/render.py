@@ -12,16 +12,18 @@ import build660
 import engine660
 
 
-def capture(base, out):
+def prepare(base, out, *, local=False):
     out.mkdir(parents=True, exist_ok=False)
     with tempfile.TemporaryDirectory(dir=out) as temp:
         stage = Path(temp)
         for folder in ('v660', 'k63', 'citylife'):
             shutil.copytree(ROOT / folder, stage / folder)
         (stage / 'qa').mkdir()
-        for asset in ('Diagnostyka.cmd', 'DIAGNOSTYKA.txt', 'qa/diag_geometry.cjs', 'qa/diag_metrics.cjs'):
+        for asset in build660.DIAGNOSTICS:
             shutil.copyfile(ROOT / asset, stage / asset)
         shutil.copyfile(Path(__file__).with_name('review.gd'), stage / 'v660/verify.gd')
+        if local:
+            shutil.copyfile(Path(__file__).with_name("local.gd"), stage / "v660/boot.gd")
         # Preserve the launcher's small window override in this export only.
         sky = stage / 'citylife/atmosphere.gd'
         resize = 'DisplayServer.window_set_size(Vector2i(1920,1080))'
@@ -32,25 +34,26 @@ def capture(base, out):
         if content.count(mode) != 1:
             raise RuntimeError("Unexpected window setup")
         sky.write_text(content.replace(resize, 'pass').replace(mode, 'pass'), encoding="utf8")
-        # Give Windows time to process the asynchronous hide before loading the city.
-        boot = stage / 'v660/boot.gd'
-        source = boot.read_text(encoding="utf8")
-        boot.write_text(source.replace('func _ready():', 'func _ready():\n for i in 30:await get_tree().process_frame'), encoding="utf8")
         previous = build660.root
         try:
             build660.root = stage
             build660.build(base, out)
         finally:
             build660.root = previous
+
+
+def capture(base, out):
+    prepare(base, out)
     args = [str(out / 'TarnowWalk.exe'), '--log-file', 'review.log', '--quit-after', '3600',
             '--', '--qa660', out.as_posix()]
-    env = dict(os.environ, APPDATA=str(out.parent / 'parish-shaders'))
-    engine660.run(args, cwd=out, env=env, mode='preview', timeout=420, check=True)
+    env = dict(os.environ, APPDATA=str(out / "qa-user"))
+    engine660.run(args, cwd=out, env=env, mode='preview', right_window=True, timeout=420, check=True)
     evidence = json.loads((out / 'isolation.json').read_bytes())
     log = (out / 'review.log').read_text(encoding='utf8')
     frames = [line for line in log.splitlines() if line.startswith('PARISH frame ')]
-    if not engine660.focus_test(evidence) or 'ERROR:' in log or 'PARISH route PASS' not in log:
-        raise RuntimeError('Preview incomplete or activation detected')
+    if (not evidence.get("right_window") or not engine660.focus_test(evidence) or 'ERROR:' in log
+            or 'TW_QUEUE accepted pid=' not in log or 'PARISH route PASS' not in log):
+        raise RuntimeError('Preview incomplete or window outside permitted area')
     if 'PARISH chapel link PASS 3852' not in log:
         raise RuntimeError('Chapel link not verified')
     if len(frames) != 52 or not all(line.endswith('(1920, 1080)') for line in frames):

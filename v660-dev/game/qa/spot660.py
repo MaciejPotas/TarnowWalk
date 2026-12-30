@@ -24,7 +24,7 @@ def prepare(dst):
         for sub in ('k63','citylife','v660'):
             shutil.copytree(GAME/sub,tmp/sub)
         (tmp/'qa').mkdir()
-        for name in ('build660.py','DIAGNOSTYKA.txt','Diagnostyka.cmd','qa/diag_geometry.cjs','qa/diag_metrics.cjs'):
+        for name in ('build660.py','DIAGNOSTYKA.txt','Diagnostyka.cmd','qa/diag_geometry.cjs','qa/engine660.py','qa/render_queue660.py','qa/preview660.py','qa/diag_metrics.cjs'):
             shutil.copyfile(GAME/name,tmp/name)
         shutil.copyfile(GAME/'qa/spot660.gd',tmp/'v660/boot.gd')
         subprocess.run([sys.executable,'-B',str(tmp/'build660.py'),str(GAME.parent/'base'),str(dst)],check=True)

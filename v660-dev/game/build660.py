@@ -1,6 +1,8 @@
 from pathlib import Path
 import struct,hashlib,sys,shutil
 root=Path(__file__).resolve().parent
+DIAGNOSTICS=('Diagnostyka.cmd','DIAGNOSTYKA.txt','qa/diag_metrics.cjs','qa/diag_geometry.cjs',
+             'qa/engine660.py','qa/render_queue660.py','qa/preview660.py')
 def u(n):return struct.pack("<I",n)
 def pad(b):return b+b'\0'*(-len(b)%4)
 def block(b):return u(len(b))+b
@@ -79,7 +81,7 @@ def build(base,out,*,audit_at=False):
   elif not (out/name).exists():shutil.copytree(base/name,out/name)
  # Keep Creative Commons credits available without extracting the PCK.
  shutil.copyfile(root/'v660/misjonarzy/ATTRIBUTION.md',out/'licenses/Misjonarzy.md')
- for asset in ('Diagnostyka.cmd','qa/diag_metrics.cjs','qa/diag_geometry.cjs','DIAGNOSTYKA.txt'):
+ for asset in DIAGNOSTICS:
   shutil.copyfile(root/asset,out/Path(asset).name)
  print('Built',len(items),'resources',len(changes),'overrides')
 if __name__=='__main__':

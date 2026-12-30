@@ -18,7 +18,7 @@ class SpotTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp, patch.object(spot660,'WORK',Path(tmp)/'qa'),patch.object(spot660,'GAME',Path(tmp)/'game'):
             root=spot660.GAME
             for sub in ('qa','k63','citylife','v660'):(root/sub).mkdir(parents=True)
-            for name in ('build660.py','DIAGNOSTYKA.txt','Diagnostyka.cmd','qa/diag_geometry.cjs','qa/diag_metrics.cjs','v660/boot.gd'):
+            for name in ('build660.py','DIAGNOSTYKA.txt','Diagnostyka.cmd','qa/diag_geometry.cjs','qa/engine660.py','qa/render_queue660.py','qa/preview660.py','qa/diag_metrics.cjs','v660/boot.gd'):
                 (root/name).write_bytes(b'original')
             (root/'qa/spot660.gd').write_bytes(b'local')
             def inspect(cmd,check):

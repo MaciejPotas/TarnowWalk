@@ -10,9 +10,11 @@ Krótka blokada rejestracji chroni kolejność wpisów. System utrzymuje otwarty
 
 Mechanizm obejmuje tryby preview, background i interactive uruchamiane przez launcher. Obowiązujące ograniczenia widoczności pozostają w mocy. Dozwolony render QA to wyłącznie mały podgląd na dodatkowym prawym ekranie. Po oczekiwaniu launcher ponownie sprawdza ekran. Headless pozostaje niezależny.
 
+Wspólny start `v660/boot.tscn` przed wywołaniem `_ready()` właściwej sceny sprawdza nazwę pierwszego zablokowanego biletu i plik z PID procesu utworzony przez launcher. Samo ustawienie zmiennej środowiska nie wystarcza. Dotyczy też prywatnych eksportów spot i kościoła. Kod 73 kończy próbę przed budową świata. Silnik może zainicjalizować okno przed skryptem, więc nigdy nie próbuj bezpośrednio uruchamiać graficznego EXE.
+
 ## Małe okno na prawym monitorze
 
-W trybie preview opcja `--right-window` pozwala zostawić widoczny podgląd 384 × 216 na ekranie po prawej stronie głównego. Należy ją podać przed ścieżką do rozpakowanej gry. Obowiązuje wyłącznie po zgodzie na widoczność i możliwość przejęcia fokusu. Program pozostawia no_focus i nie żąda aktywacji okna. Przypadkowe przejęcie fokusu przez zweryfikowane małe okno trafia do raportu i nie kończy próby.
+W trybie preview opcja `--right-window` pozwala zostawić widoczny podgląd 384 × 216 na ekranie po prawej stronie głównego. Należy ją podać przed ścieżką do rozpakowanej gry. Agenci mają zgodę na widoczność i fokus w tym małym oknie. Program pozostawia no_focus i nie żąda aktywacji okna. Przypadkowe przejęcie fokusu przez zweryfikowane małe okno trafia do raportu i nie kończy próby.
 
 Podgląd wymaga dostępności stanowiska i przydziału z kolejki. W tym wariancie launcher nie wysyła żądania ponownego ukrycia. Kontroluje widoczne okna procesu również na wątkach pomocniczych, monitor i prostokąt roboczy. Granica z ramką wynosi 520 × 360. Utrata prawego monitora, wyjście poza obszar lub aktywacja niezweryfikowanego okna gry przerywa próbę. Kontrola jest próbkowana. Po przerwaniu zachowaj logi i weryfikuj, czy pozostał override.cfg. Nie zastępuj niepełnego zapisu izolacji.
 

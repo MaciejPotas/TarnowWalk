@@ -9,17 +9,21 @@ Generuj wyłącznie to, co jest potrzebne do rozstrzygnięcia konkretnej zmiany.
 3. Relacja z sąsiadem, prześwit, ciągłość zabudowy. Dodaj tylko potrzebne sąsiedztwo. Łącz ujęcia w jednym procesie i wykorzystuj wcześniejszą bazę przy identycznych ustawieniach oraz znanej rewizji. Nie powtarzaj identycznych prób.
 4. Pełne miasto jest potrzebne do odbioru w otoczeniu, zintegrowanej fizyki i ruchu, oświetlenia świata, regresji wspólnych systemów lub kontroli paczki wydania. Grupuj takie testy po dopracowaniu lokalnym. Zapisz przyczynę, identyfikatory i wynik. Lokalny brak geometrii albo zdjęcia nie daje PASS.
 
+Agenci mogą otwierać widoczne okno 384 × 216 z fokusem na dodatkowym prawym monitorze przez `--mode preview --right-window`. Nie wymuszaj aktywacji. Nie używaj pełnego ekranu ani głównego monitora. Gdy nie ma prawego ekranu, kontynuuj testy bez okna i oznacz obraz jako `PENDING_VISUAL`.
+
+Do testu wnętrza użyj [próbnika kościoła](parish/README.md). Nie uruchamiaj pełnej gry z flagami `--spot660` ani `--parish-local`.
+
 ## Kolejka GPU
 
 Każdy agent na tym samym komputerze korzysta z aktualnego `qa/engine660.py` z main. Wywołanie `engine660.run` lub `engine660.process` oraz polecenie podglądu poniżej automatycznie rezerwują jedno miejsce na render. Kolejność wyznacza rejestracja biletu (FIFO). Czekający nie uruchamia Godota ani nie tworzy ustawień okna. Po zakończeniu poprzednika rusza automatycznie. Osobne procesy używają własnych wersji gry.
 
 - Wybierz unikalny katalog dla każdej próby. Nie współdziel zapisywalnego PCK, profilu, logów ani captures. W trakcie oczekiwania nie przebudowuj zgłoszonej kopii. Grupuj powiązane ujęcia. Nie rezerwuj kilku miejsc na tę samą próbę.
-- Testy Pythona i headless omijają kolejkę. Można je wykonywać równolegle w osobnych katalogach. Nie sprawdzaj dostępności GPU przez Get-Process. Użyj aktualnego launchera, również w nowym skrypcie QA. Bezpośredni start EXE, stare paczki lub odrębne komputery nie uczestniczą w FIFO.
+- Testy Pythona i headless omijają kolejkę. Można je wykonywać równolegle w osobnych katalogach. Nie sprawdzaj dostępności GPU przez Get-Process. Użyj aktualnego launchera, również w nowym skrypcie QA. W aktualnym eksporcie Windows start graficzny QA lub z procesu Codex wymaga pierwszego aktywnego biletu i zgodnego PID. Odmowa `TW_QUEUE denied` kończy próbę kodem 73 przed wczytaniem świata. Użyj bieżącego kompletu gry i launchera. Starsze paczki nie mają tej ochrony. Osobne komputery mają osobne kolejki.
 - Log na stderr podaje PID, numer biletu, pozycję i czas oczekiwania. Pierwsze miejsce może jeszcze czekać na zwolnienie blokady starszego launchera. Stan odczytasz z katalogu gry poleceniem `python -B qa/engine660.py --queue-status`. Zwrócona lista zawiera bilety w kolejności obsługi z numerem, PID launchera, trybem i identyfikatorem. Pusta lista oznacza brak zgłoszeń nowego launchera.
 - Domyślnie kolejka czeka bez limitu. Opcjonalne `--queue-timeout 900` przed ścieżką do gry ogranicza oczekiwanie do 900 sekund. W Pythonie użyj `queue_timeout=900`. Osobne `--timeout` dotyczy uruchomionej gry. Dostosuj też limit zewnętrznego zadania, aby narzędzie nie zabiło czekającego launchera. Ctrl+C przerywa własną próbę. Brak renderu po anulowaniu lub przekroczeniu limitu nie daje PASS.
 - Po błędzie stosuj [zasady izolacji](ISOLATION.md). Nie usuwaj ręcznie biletów ani blokad. Podczas oczekiwania możesz prowadzić analizę lub przygotowywać inną scenę.
 
-Test współbieżności bez okien i budowania miasta uruchom z katalogu gry poleceniem `python -B -m unittest discover -s qa -p test_render_queue660.py`.
+Test współbieżności bez okien i budowania miasta uruchom z katalogu gry poleceniem `python -B -m unittest discover -s qa -p test_render_queue660.py`. Sprawdź również `python -B qa/probe_render_guard660.py` na Windows z bazą. Próba w tymczasowej kopii używa silnika headless do sprawdzenia warunków startu GPU, w tym odrzucenia cudzego PID.
 
 ## Minimalne sceny
 

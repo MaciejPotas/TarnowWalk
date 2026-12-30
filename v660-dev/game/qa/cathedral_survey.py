@@ -17,7 +17,7 @@ def survey(base):
         stage=scratch/"game"
         for folder in ("v660","k63","citylife"):
             shutil.copytree(GAME/folder,stage/folder)
-        for f in ("Diagnostyka.cmd","qa/diag_metrics.cjs","qa/diag_geometry.cjs","DIAGNOSTYKA.txt"):
+        for f in build660.DIAGNOSTICS:
             (stage/f).parent.mkdir(exist_ok=True)
             shutil.copyfile(GAME/f,stage/f)
         script=stage/"v660/startup_test.gd"

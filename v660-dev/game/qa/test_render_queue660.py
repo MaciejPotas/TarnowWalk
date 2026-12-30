@@ -48,6 +48,35 @@ class QueueTests(unittest.TestCase):
         self.enterContext(patch.object(queue, "ROOT", self.root / "shared"))
         self.enterContext(patch.object(queue, "LEGACY", "Local\\TW-test-" + uuid4().hex))
 
+    def test_child_grant_requires_live_head_and_is_removed(self):
+        env = {}
+        with queue.reserve("preview", environment=env):
+            first = env["TW660_RENDER_TICKET"]
+            proof = queue.ROOT / (first + ".pid")
+            with queue.authorize(env, 420):
+                self.assertEqual(proof.read_bytes(), b"420")
+                with self.assertRaises(FileExistsError), queue.authorize(env, 421):
+                    self.fail("overwrote a grant")
+                self.assertEqual(proof.read_bytes(), b"420")
+            self.assertFalse(proof.exists())
+            later = "0000000000000002-123-preview-" + uuid4().hex + ".ticket"
+            with queue._hold(queue.ROOT / later):
+                with self.assertRaises(RuntimeError), queue.authorize({"TW660_RENDER_TICKET": later}, 422):
+                    self.fail("admitted a waiting renderer")
+        with self.assertRaises(RuntimeError), queue.authorize(env, 420):
+            self.fail("admitted an expired ticket")
+        self.assertEqual(queue.status(), [])
+
+    def test_orphan_grant_and_invalid_pid(self):
+        env = {}
+        with queue.reserve("preview", environment=env):
+            for pid in (None, True, 0, -1):
+                with self.assertRaises(ValueError), queue.authorize(env, pid):
+                    self.fail("invalid owner")
+            proof = queue.ROOT / (env["TW660_RENDER_TICKET"] + ".pid")
+            proof.write_bytes(b"456")
+        self.assertFalse(proof.exists())
+
     def until(self, condition):
         end = time.monotonic() + 10
         while not condition():

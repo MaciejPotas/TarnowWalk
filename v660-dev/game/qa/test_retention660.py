@@ -32,6 +32,8 @@ class RetentionTests(unittest.TestCase):
         payload = {"TarnowWalk.exe": b"exe", "TarnowWalk.pck": tag.encode(), "licenses/test": b"license",
                    "Diagnostyka.cmd": b"cmd", "DIAGNOSTYKA.txt": b"help",
                    "diag_geometry.cjs": b"geometry", "diag_metrics.cjs": b"metrics"}
+        if n >= 101:
+            payload.update({"engine660.py": b"engine", "render_queue660.py": b"queue", "preview660.py": b"preview"})
         with zipfile.ZipFile(archive, "x") as z:
             for k, data in payload.items():
                 z.writestr(k, data)

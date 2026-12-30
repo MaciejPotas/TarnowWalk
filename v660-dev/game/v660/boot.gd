@@ -22,6 +22,10 @@ func _ready():
  if OS.has_environment("TW660_ISOLATED") and DisplayServer.get_name()!="headless":
   print("TW_WINDOW ",DisplayServer.window_get_mode()," position=",DisplayServer.window_get_position())
  var args=OS.get_cmdline_user_args()
+ if "--spot660" in args or "--parish-local" in args:
+  push_error("Use the local QA export for a detail test")
+  get_tree().quit(2)
+  return
  var rendered=DisplayServer.get_name()!="headless"
  interactive=rendered and not OS.has_environment("TW660_ISOLATED") and args.is_empty()
  # Legacy probes build their own district or bypass Explore entirely.

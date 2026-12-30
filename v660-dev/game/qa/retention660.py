@@ -110,7 +110,8 @@ def valid(target):
             raise ValueError("Invalid archive members")
         for key in names:
             if key not in ("TarnowWalk.exe", "TarnowWalk.pck", "CREDITS.txt", "Diagnostyka.cmd",
-                           "DIAGNOSTYKA.txt", "diag_metrics.cjs", "diag_geometry.cjs") and not key.startswith("licenses/"):
+                           "DIAGNOSTYKA.txt", "diag_metrics.cjs", "diag_geometry.cjs",
+                           "engine660.py", "render_queue660.py", "preview660.py") and not key.startswith("licenses/"):
                 raise ValueError(f"Unexpected payload: {key}")
             if key in ("TarnowWalk.exe", "TarnowWalk.pck") and not z.getinfo(key).file_size:
                 raise ValueError("Empty game file")

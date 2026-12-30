@@ -29,7 +29,11 @@ set "gpu="
 if errorlevel 2 set "gpu=--gpu-index 0"
 if errorlevel 3 set "gpu=--gpu-index 1"
 if errorlevel 4 set "gpu=--gpu-index 2"
-start "" /wait "%~dp0TarnowWalk.exe" --verbose --log-file GPU.log --rendering-method %method% --rendering-driver %driver% %gpu% %bench%
+if "%mode%"=="5" (
+ python -B "%~dp0engine660.py" --mode interactive --timeout 1800 "%~dp0." --verbose --log-file GPU.log --rendering-method %method% --rendering-driver %driver% %gpu% %bench%
+) else (
+ start "" /wait "%~dp0TarnowWalk.exe" --verbose --log-file GPU.log --rendering-method %method% --rendering-driver %driver% %gpu%
+)
 if errorlevel 1 goto fail
 if not "%mode%"=="5" exit /b 0
 where node >nul 2>nul

@@ -6,17 +6,30 @@ Model scalony na `main` w a64297f1. Wybierz Kościół Misjonarzy w menu, podejd
 
 Z kaplicy różańcowej można przejść do prezbiterium. Stojąc twarzą do ołtarza kaplicy, skręć za ostatnią ławką w prawo. Po trzech stopniach wejdziesz obok końca stalli. Skręć w prawo i dalej w lewo przed ołtarzem głównym. Przejście jest dwukierunkowe.
 
-## Powtarzalny przegląd na Windows
+## Lokalne sprawdzenie wnętrza
 
-Użyj Pythona 3.11 lub nowszego, rozpakowanej bazy wymaganej przez `build660.py` i drugiego monitora. Z katalogu `v660-dev/game` wskaż bazę i nowy katalog wyników. Poczekaj na zakończenie innych sesji GPU.
+Z katalogu `v660-dev/game` wskaż nowy lub pusty katalog dla każdej próby. Domyślna baza to `../base`. Ścieżkę można zmienić przez `--base`.
+
+```powershell
+python -B qa/parish/qa.py ../parish-test test
+if ($LASTEXITCODE -ne 0) { throw 'Błąd geometrii kościoła' }
+# Tylko gdy do oceny potrzebny jest obraz
+python -B qa/parish/qa.py ../parish-preview preview
+```
+
+Tryby `test` i `measure` sprawdzają nawę, kolizje i ciągłość przejścia przez kaplicę bez GPU. Tryby `preview` i `render` zapisują kadr `nave.jpg`, log i raport izolacji. Obie próby pomijają budowę miasta. Kadr lokalny nie potwierdza poprawności fasady, wejścia z ulicy ani całej trasy. Dla detalu zewnętrznego przygotuj osobną scenę z potrzebną bryłą, sam skrypt exterior.gd zawiera tylko uzupełnienia.
+
+## Pełny odbiór integracji na Windows
+
+Użyj Pythona 3.11 lub nowszego, rozpakowanej bazy wymaganej przez `build660.py` i drugiego monitora. Z katalogu `v660-dev/game` wskaż bazę i nowy katalog wyników. Ten test buduje świat. Przed startem zapisz uzasadnienie integracji. Launcher sam czeka w kolejce.
 
 ```powershell
 python -B qa/parish/render.py C:/workspace/TW660/base ../review-parish-04
 ```
 
-Skrypt składa oddzielny eksport i korzysta wyłącznie z [trybu preview](../ISOLATION.md). Klient 384 x 216 na dodatkowym monitorze ma ustawione no_focus przed uruchomieniem. Docelowy obraz ma 1920 x 1080. Okno może być przez chwilę widoczne. Launcher sprawdza flagę WS_EX_NOACTIVATE, pozycję i aktywację procesu. W kopii testowej początek ładowania czeka 30 klatek na obsłużenie ukrycia okna, a kod pogody pomija ponowną zmianę rozmiaru i trybu okna. Normalny start gry pozostaje bez zmian. Po błędzie sprawdź `isolation.json` i `review.log`. Nie uruchamiaj eksportu testowego bez launchera.
+Skrypt składa oddzielny eksport i używa [trybu preview](../ISOLATION.md) z `--right-window`. Agenci mogą otwierać widoczne okno 384 × 216 z fokusem na dodatkowym prawym monitorze przez `--mode preview --right-window`. Nie wymuszaj aktywacji. Nie używaj pełnego ekranu ani głównego monitora. Gdy nie ma prawego ekranu, kontynuuj testy bez okna i oznacz obraz jako `PENDING_VISUAL`. Obraz ma 1920 × 1080. Sprawdź `isolation.json` i `review.log`. Nie uruchamiaj eksportu bez launchera.
 
-Kryteria techniczne obejmują zakończenie procesu z kodem 0, brak błędów silnika, 52 unikalne kadry i 52 miniatury, poprawny rozmiar, wynik `focus_test` oraz wpis `PARISH route PASS`. Sprawdzenie trasy wysyła F do obsługi portalu, kontroluje pauzę świata, sprawdza 2568 punktów w obu kierunkach między wejściem i kaplicą oraz kolizje z wyposażeniem. Drugi odcinek (`PARISH chapel link PASS 3852`) obejmuje 3852 próbki przejścia z kaplicy na podwyższenie prezbiterium i z powrotem, razem z zakrętami, kontrolą kierunku zmiany wysokości i jej ciągłości. Test weryfikuje pozycje 41 kamer na wysokości poniżej 2,2 m i 18 punktów niedostępnych dla gracza, w tym obudowę organów. Sprawdza też poziom oczu przy prezbiterium i wyjście klawiszem F. Nie symuluje fizycznej klawiatury użytkownika. Próby z niepełnym zapisem, przekroczeniem czasu lub aktywnym oknem nie zaliczają testu.
+Kryteria techniczne obejmują zakończenie procesu z kodem 0, brak błędów silnika, 52 unikalne kadry i 52 miniatury, poprawny rozmiar, wynik `focus_test` oraz wpis `PARISH route PASS`. Sprawdzenie trasy wysyła F do obsługi portalu, kontroluje pauzę świata, sprawdza 2568 punktów w obu kierunkach między wejściem i kaplicą oraz kolizje z wyposażeniem. Drugi odcinek (`PARISH chapel link PASS 3852`) obejmuje 3852 próbki przejścia z kaplicy na podwyższenie prezbiterium i z powrotem, razem z zakrętami, kontrolą kierunku zmiany wysokości i jej ciągłości. Test weryfikuje pozycje 41 kamer na wysokości poniżej 2,2 m i 18 punktów niedostępnych dla gracza, w tym obudowę organów. Sprawdza też poziom oczu przy prezbiterium i wyjście klawiszem F. Nie symuluje fizycznej klawiatury użytkownika. Próby z niepełnym zapisem, przekroczeniem czasu lub oknem poza dozwolonym obszarem nie zaliczają testu.
 
 ## Jak odczytywać kadry
 

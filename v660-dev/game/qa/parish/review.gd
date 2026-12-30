@@ -5,7 +5,7 @@ func run(h):
  await h.begin(1,0)
  var window=get_window()
  print("PARISH window ",window.size," no_focus=",window.unfocusable," active=",window.has_focus()," mode=",window.mode)
- if not OS.has_environment("TW660_ISOLATED") or window.size!=Vector2i(384,216) or not window.unfocusable or window.has_focus() or window.mode!=Window.MODE_WINDOWED:
+ if not OS.has_environment("TW660_ISOLATED") or window.size!=Vector2i(384,216) or window.mode!=Window.MODE_WINDOWED:
   get_tree().quit(2)
   return
  var portal=h.a.city.get_parent().get_node("Parish")

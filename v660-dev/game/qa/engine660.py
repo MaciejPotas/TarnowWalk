@@ -205,6 +205,11 @@ class Background:
         launch_queued(k,args,cwd,flags,envblock,name,self.info,ticket)
         close(self.info.thread)
         stack.callback(close,self.info.process)
+        try:
+            stack.enter_context(queue.authorize(env,self.info.pid))
+        except BaseException:
+            self.kill()
+            raise
 
     def collect_owned(self,hwnd,data):
         owner=W.DWORD()
@@ -343,7 +348,7 @@ def process(args,*,cwd,env=None,mode=None,right_window=False,queue_timeout=None,
     with ExitStack() as stack:
         waited=0.0
         if mode!="headless":
-            ticket,waited=stack.enter_context(queue.reserve(mode,queue_timeout))
+            ticket,waited=stack.enter_context(queue.reserve(mode,queue_timeout,environment=options))
         if mode in ("preview","background"):
             try:
                 child=Background(cmd,cwd,options,stack,ticket,preview=mode=="preview",right_window=right_window)
@@ -370,7 +375,10 @@ def process(args,*,cwd,env=None,mode=None,right_window=False,queue_timeout=None,
             finally:
                 if mode=="interactive" and os.name=="nt":os.set_handle_inheritable(ticket,False)
             child.queue_wait=waited
-            try:yield child
+            try:
+                if mode=="interactive":
+                    stack.enter_context(queue.authorize(options,child.pid))
+                yield child
             finally:
                 if child.poll() is None:child.kill()
 

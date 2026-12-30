@@ -81,6 +81,7 @@ def _live():
                 continue
         # A dead launcher leaves a name, never a permanent lock. An inherited
         # ticket stays locked until the renderer itself has also exited.
+        path.with_suffix(".ticket.pid").unlink(missing_ok=True)
         path.unlink(missing_ok=True)
     return sorted(active)
 
@@ -120,7 +121,26 @@ def _compatibility(deadline):
 
 
 @contextmanager
-def reserve(mode, timeout=None):
+def authorize(environment, pid):
+    """Publish a grant bound to the exact child. Never trust a flag alone."""
+    name = environment["TW660_RENDER_TICKET"]
+    if not TICKET.fullmatch(name) or type(pid) is not int or pid <= 0:
+        raise ValueError("Invalid GPU grant")
+    with _gate(time.monotonic() + 5):
+        live = _live()
+        if not live or live[0] != name:
+            raise RuntimeError("Renderer does not own the active ticket")
+        proof = ROOT / (name + ".pid")
+        with proof.open("x", encoding="ascii") as output:
+            output.write(str(pid))
+    try:
+        yield
+    finally:
+        proof.unlink(missing_ok=True)
+
+
+@contextmanager
+def reserve(mode, timeout=None, *, environment=None):
     if mode not in ("preview", "background", "interactive"):
         raise ValueError(mode)
     if timeout is not None and (not math.isfinite(timeout) or timeout < 0):
@@ -155,6 +175,8 @@ def reserve(mode, timeout=None):
                 waited = time.monotonic() - start
                 print(f"TW660 queue: granted ticket={number} waited={waited:.3f}s",
                       file=sys.stderr, flush=True)
+                if environment is not None:
+                    environment["TW660_RENDER_TICKET"] = name
                 yield handle, waited
     finally:
         if path is not None:
