@@ -252,3 +252,9 @@ Baza 3c8ef9d i zmiany main do f627e2c. Przywracanie 314 zasobów, 371 testów. W
 - Próba bay4 obejmuje 455 promieni na pięciu wysokościach, 182 ruchy kapsuły, sześć pomiarów stopni 69–81 mm oraz sześć podejść z move_and_slide i _walk_step po 41 taktów. Wspólny bay468 dodaje trzy podejścia do nr 8 i kontrole ścian obu sąsiadów. W mos-468a wyczerpano limit klatek przed rejestracją wyników. Próbę headless zsynchronizowano z fizyką przy 60 Hz. W mos-468b widoki zimowe, w mos-468c wariant dzienny bez śniegu na nawierzchni. Oba zestawy po 12 kadrów. Poza granicą wycinka widać fragmenty sąsiadów, dziedziniec wymaga sprawdzenia w pełnym mieście.
 
 mos-4i, 24 kadry oraz mos-468d, 12 kadrów. QA utrzymało lokalnie 91/100 dla nr 4 po korekcie boku frontonu i wystaw oraz po 86 dla nr 6 i 8. Zostaje wspólny szew z E4BE i przejście pod boczną reklamą. Odtworzenie 316 zasobów, 371 testów. Inspekcja mos038b po mos-4h objęła 985 parcel i 2075 wpisów dostępu. Zbiory usterek podparcia i krawędzi bez zmian względem mos036b, w tym wcześniejsza rozbieżność kontroli twL02. Powtórzyć build po aktualizacji z main.
+
+## MOS-039 · wspólna próba po integracji 8af5938
+
+Na branchu Mościckiego uwzględniono Żydowską 16 i 12. Zachowano bazę plików W660C134 zgodnie z manifestem W660C136. Sprawdzono 318 zasobów i 371 testów. QA sprawdziło 30 kadrów i 310 rekordów pomiarowych w mos-merge39a/b/c. Wszystkie zgodne z bazami, w tym 12/12 z mos-468d.
+
+Windows mos039a, dwie kompilacje zgodne bajtowo. SHA256 PCK 197e8fb5e09634ea5214c36ef66c3870a982e2a843f5e991b251a80ff5936f04, EXE d34d36f3be1a6c49c56525ae86469b92e4f417ddf0b43cf00dd80c385c4b0562. 84 próby startu headless, test podejść, 3 × 1822 próbki tras bez braków i usterek. 6 startów GPU bez błędów i zmian fokusu. Starty 25/26/27 dały 30/30/27 kl./s oraz 2763/6611/4046 wywołań rysowania w podglądzie, pamięć wideo do 2,93 GB. Są to pojedyncze próbki podczas startów, wydajność w ruchu wymaga oddzielnej próby.

@@ -1,0 +1,8 @@
+# W660C135 - front Żydowskiej 16
+
+[Ostatni pełny test Windows](checkpoint134.md), [instrukcje prób lokalnych](../../qa/README.md), [walidacja wejść](../../qa/zydowska16.py). Nadal 23 PASS i 287 otwartych.
+
+- [TCI](https://www.it.tarnow.pl/app/uploads/2019/02/TARNOW-Ul.-Zydowska-03.jpg) wyznacza wygląd dawnego Domu Wycieczkowego. Wybrano wariant z napisem w dwóch wierszach, kulistą lampą i jasnymi szprosami. [Nowsza wersja](https://commons.wikimedia.org/wiki/File:Tarnow_PTTK_1.jpg) ma inną tablicę. [Widok dachu](https://commons.wikimedia.org/wiki/File:Tarnow_PTTK_5.jpg) pozwolił przesunąć dwie lukarny z drewnianymi szczytami nad prawą część frontu. Ich dokładne wymiary, podział połaci, kolor tynku i małe tabliczki są przybliżone.
+- Na odcinku 7 E090 odtworzono trzy wysokie okna, wejście z kamiennym portalem i dwuskrzydłową bramę. Po ocenie zdjęć doszły ukośne deski, głębszy portal, czwarta para zawiasów, szafka, oznaczenie i korekta mocowań. Dolne krawędzie desek prowadzone po spadku nawierzchni. Kolizja nadal na linii ściany, skrzydła zamknięte.
+- W zakresie inn tylko E090 i 36 trójkątów zaimportowanego dachu. Sześć kadrów w 12,04 s po poprawkach. 104 pozycje kapsuły, 6 trafień ściany, 6 trafień dojść i 10 próbek progu. Maksymalna różnica sąsiednich próbek chodnika 1,104 cm. 363 testy QA i 6 floty. Dla siedmiu nowych kamer sprawdzono odległości od wszystkich obrysów.
+- Do wspólnego odbioru z nr 12 zachować 328 kadrów C134. Standardowe ujęcia E090 pokazują głównie ścianę zachodnią. Front częściowo widać w views/E091-right i historic-E091-front. Nowe ujęcia traktować osobno. Sprawdzić E090-link, dach przy nr 18 i ścianę od przejścia przy nr 12. Zachować wolną ścieżkę od Bimy do Żydowskiej. Bez zmian płyty Rynku, Ratusza i kościoła.
