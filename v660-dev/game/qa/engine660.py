@@ -1,4 +1,4 @@
-"""Tarnow Walk QA. Never switch desktops or fall back to visible rendering."""
+"""Tarnow Walk QA. A secondary window requires explicit preview mode."""
 import argparse
 import ctypes as C
 from ctypes import wintypes as W
@@ -13,19 +13,23 @@ from contextlib import contextmanager, ExitStack
 def command(args, mode="headless"):
     if mode == "interactive":
         return list(args)
-    if mode not in ("headless", "background"):
+    if mode not in ("headless", "background", "preview"):
         raise ValueError(mode)
     exe, *opts = map(str,args)
     cut = opts.index("--") if "--" in opts else len(opts)
     tail = opts[cut:]
     engine = [x for x in opts[:cut] if x not in ("--fullscreen","-f","--headless","--windowed")]
-    if any(x in engine for x in ("--audio-driver","--display-driver","--resolution","--position","--max-fps")):
+    if any(x in engine for x in ("--audio-driver","--display-driver","--resolution","--position","--max-fps","--wid","--screen","--maximized","--always-on-top","--path","--main-pack")):
         raise ValueError("QA owns display and audio flags")
     switches = ["--headless"] if mode=="headless" else ["--windowed","--resolution","1920x1080","--max-fps","30"]
+    if mode=="preview":switches[2]="384x216"
     return [exe,*switches,"--audio-driver","Dummy",*engine,*tail]
 
 def focus_test(report):
     """Strict test, run while the foreground application remains idle."""
+    if report.get("preview"):
+        return (report["exit"]==0 and report["foreground_samples"]>0 and report.get("secondary_verified")
+                and report.get("no_activate") and not report["game_focused"] and not report.get("failure"))
     return (report["exit"]==0 and report["embedded"] and not report["game_focused"]
             and report["foreground_samples"]>0 and report["same_foreground"] and report["changes"]==0)
 
@@ -72,7 +76,7 @@ def isolated_desktop(k,u,stack):
     return name
 
 class Background:
-    def __init__(self,args,cwd,env,stack):
+    def __init__(self,args,cwd,env,stack,preview=False):
         if sys.platform!="win32":
             raise RuntimeError("PENDING_VISUAL: Win32 host required")
         k=C.WinDLL("kernel32",use_last_error=True)
@@ -83,7 +87,21 @@ class Background:
         if not guard:raise C.WinError(C.get_last_error())
         stack.callback(close,guard)
         if C.get_last_error()==183:raise RuntimeError("A render is already running")
-        name=isolated_desktop(k,u,stack)
+        self.preview=preview
+        self.no_activate=False
+        self.positioned=set()
+        self.area=None
+        if preview:
+            if __package__:from . import preview660
+            else:import preview660
+            self.area,coordinate=preview660.monitors(u,api,stack)
+            self.valid_preview=preview660.valid
+            self.place=api(u,"SetWindowPos",W.BOOL,W.HWND,W.HWND,C.c_int,C.c_int,C.c_int,C.c_int,W.UINT)
+            if Path(args[0]).resolve().parent!=Path(cwd).resolve():raise ValueError("unverified QA folder")
+            stack.enter_context(preview660.settings(cwd))
+            name=None
+        else:
+            name=isolated_desktop(k,u,stack)
         self.foreground=api(u,"GetForegroundWindow",W.HWND)
         self.owner=api(u,"GetWindowThreadProcessId",W.DWORD,W.HWND,C.POINTER(W.DWORD))
         self.start=self.foreground()
@@ -115,12 +133,15 @@ class Background:
         self.enum=api(u,"EnumThreadWindows",W.BOOL,W.DWORD,callback,W.LPARAM)
         self.handles=[]
         self.visit=callback(lambda hwnd,_: self.handles.append(hwnd) or True)
-        area=W.RECT(-32400,-30400,-27600,-27600)
-        if self.monitor(C.byref(area),0):raise RuntimeError("QA coordinates overlap a display")
-        args[1:1]=["--wid",str(self.parent),"--position","-30000,-30000","--single-window","--accessibility","disabled"]
+        if preview:
+            args[1:1]=["--position","%d,%d"%coordinate,"--single-window","--accessibility","disabled"]
+        else:
+            area=W.RECT(-32400,-30400,-27600,-27600)
+            if self.monitor(C.byref(area),0):raise RuntimeError("QA coordinates overlap a display")
+            args[1:1]=["--wid",str(self.parent),"--position","-30000,-30000","--single-window","--accessibility","disabled"]
         launch=api(k,"CreateProcessW",W.BOOL,W.LPCWSTR,W.LPWSTR,W.LPVOID,W.LPVOID,W.BOOL,W.DWORD,
                    W.LPVOID,W.LPCWSTR,C.POINTER(Startup),C.POINTER(Handles))
-        si=Startup(cb=C.sizeof(Startup),desktop=name,flags=1,show=0)
+        si=Startup(cb=C.sizeof(Startup),desktop=name,flags=1,show=8 if preview else 0)
         self.info=Handles()
         envblock=C.create_unicode_buffer("".join(f"{key}={value}\0" for key,value in
                                             sorted(env.items(),key=lambda item:item[0].upper())))
@@ -154,6 +175,20 @@ class Background:
             ok=self.rect(hwnd,C.byref(rect))
             state=(hwnd,parent,owner.value,self.visible(hwnd),hex(self.getstyle(hwnd,-16)&0xffffffff),rect.left,rect.top,rect.right,rect.bottom)
             self.windows.add(state)
+            if self.preview and owner.value==self.info.pid:
+                style=self.getstyle(hwnd,-20)&0xffffffff
+                if not ok or not self.valid_preview(self.area,state[-4:]) or not style&0x08000000:
+                    self.failure={"bounds":state[-4:],"extended":hex(style),"area":self.area}
+                    self.kill()
+                    raise RuntimeError("Preview bounds or NOACTIVATE mismatch")
+                if hwnd not in self.positioned:
+                    # HWND_BOTTOM, SWP_NOSIZE | SWP_NOMOVE | SWP_NOACTIVATE | SWP_ASYNCWINDOWPOS
+                    if not self.place(hwnd,1,0,0,0,0,0x4013):
+                        self.kill()
+                        raise RuntimeError("Cannot lower preview")
+                    self.positioned.add(hwnd)
+                self.no_activate=True
+                continue
             if owner.value==self.info.pid and parent==self.parent and ok:self.embedded=True
             if owner.value==self.info.pid and (not ok or self.visible(hwnd) and self.monitor(C.byref(rect),0) or self.visible(self.parent)):
                 self.kill()
@@ -192,10 +227,11 @@ class Background:
         if self.returncode is None and self.poll() is None:self.kill()
         result=dict(pid=self.info.pid,seconds=time.perf_counter()-self.t0,foreground_samples=self.samples,
                     same_foreground=self.start==self.last,changes=self.changes,game_focused=self.stolen,
-                    exit=self.returncode,focus_failure=self.failure,private_desktop=True,hidden_parent=True,embedded=self.embedded,windows=sorted(self.windows,key=str))
+                    exit=self.returncode,failure=self.failure,private_desktop=not self.preview,preview=self.preview,
+                    secondary_verified=bool(self.positioned),no_activate=self.no_activate,area=self.area,hidden_parent=True,embedded=self.embedded,windows=sorted(self.windows,key=str))
         self.receipt.write_text(json.dumps(result,indent=2))
         print("TW660 isolation",result,flush=True)
-        if not self.embedded and self.returncode==0:raise RuntimeError("Cannot verify offscreen render window")
+        if not (self.embedded or self.positioned) and self.returncode==0:raise RuntimeError("Cannot verify offscreen render window")
 
 @contextmanager
 def process(args,*,cwd,env=None,mode=None,**kwargs):
@@ -207,10 +243,10 @@ def process(args,*,cwd,env=None,mode=None,**kwargs):
             options["APPDATA"]=str(Path(cwd).resolve()/"qa-user")
         options["LOCALAPPDATA"]=options["APPDATA"]
         options["TW660_ISOLATED"]="1"
-    if mode=="background":
+    if mode in ("preview","background"):
         with ExitStack() as stack:
             try:
-                child=Background(cmd,cwd,options,stack)
+                child=Background(cmd,cwd,options,stack,preview=mode=="preview")
             except OSError as exc:
                 pending=dict(status="PENDING_VISUAL",reason=str(exc),launched=False,exit=None,
                              embedded=False,private_desktop=False,game_focused=False,foreground_samples=0,
@@ -233,7 +269,7 @@ def run(args,*,timeout=None,check=False,**kwargs):
 
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--mode",choices=["background","headless","interactive"],default="headless")
+    p.add_argument("--mode",choices=["background","headless","interactive","preview"],default="headless")
     p.add_argument("--timeout",type=float,default=420)
     p.add_argument("folder",type=Path)
     p.add_argument("flags",nargs=argparse.REMAINDER)

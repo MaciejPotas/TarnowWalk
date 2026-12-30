@@ -1,4 +1,18 @@
-# Testy Godota na Windows od W660C111
+# Testy Godota na Windows od W660C112
+
+## Mały podgląd na dodatkowym monitorze
+
+Wybór jawny od W660C112. Bez drugiego monitora lub przy istniejącym override.cfg próba zostanie przerwana. Testuj w rozpakowanym katalogu QA. Zapisz bieżące captures, isolation.json i log przed kolejnym uruchomieniem.
+
+```powershell
+python -B game/qa/engine660.py --mode preview run --log-file historic.log --quit-after 4500 -- --qa660 --views=0 --count=3 --revisit --only=D7D1,D719,E7C8 --historic --inspect
+```
+
+Okno 384 × 216 trafia na dodatkowy monitor o najdalej wysuniętej prawej krawędzi. Silnik renderuje wewnętrznie 1920 × 1080. Tymczasowe ustawienia no_focus i viewport obowiązują przed powstaniem okna. Launcher usuwa plik po zakończeniu, jeżeli jego treść nie została zmieniona. Po awarii samego launchera sprawdzić pozostawiony plik ręcznie. Bez --wid. Włączony SW_SHOWNA, następnie HWND_BOTTOM z SWP_NOACTIVATE. Wymagany rzeczywisty WS_EX_NOACTIVATE i położenie w obszarze roboczym wybranego monitora. Zmiana monitora, aktywacja gry lub utrata stylu przerywają próbę. Okno może być widoczne na pustym pulpicie. Nie używać podczas odłączania monitorów.
+
+Wynik preview zapisuje położenie i zmianę aktywnego okna. Oceniana jest aktywacja procesu gry. Przełączanie innych aplikacji przez użytkownika jest dozwolone i rejestrowane. Kontrola próbkowana nie gwarantuje wykrycia zdarzeń krótszych od okresu próbkowania. Na stanowisku RTX 500 Ada pierwsze dwie próby wykazały 2832 i 1799 próbek bez przejęcia fokusu. Rzeczywisty prostokąt z ramką miał 400 × 255 pikseli na prawym monitorze. Pierwsze otwarcie nadal może długo kompilować shadery.
+
+## Tryb bez obrazu i osobny pulpit
 
 Z katalogu v660-dev, w Pythonie 3.11 lub nowszym, uruchom test po przygotowaniu eksportu. Pierwsze dwa polecenia sprawdzają 72 kombinacje startowe i pomiary Ratusza bez otwierania okna.
 
