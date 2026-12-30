@@ -191,8 +191,10 @@ def inventory(folder):
         ring = list(poly.exterior.coords)[:-1]
         rows.append([key,address,sector,side,round(s,2),round(distance,2),round(point.x,2),round(point.y,2),
                      t.get('building',''),t.get('building:levels',''),base,h,shell,osm_id,source,json.dumps(ring,separators=(',',':'))])
-        # DC72 already belongs to horizon. D6AD is for isolated QA only.
-        if (shell == 'survey' and key != 'DC72') or key == 'D6AD':
+        # DC72 is already on the horizon. DF0E is absent in both the
+        # 2025 surface scan and cadastral data. Keep it in the ledger.
+        # D6AD is for isolated QA only.
+        if (shell == 'survey' and key not in ('DC72','DF0E')) or key == 'D6AD':
             shells[key] = [base, faces]
     for full, poly, base, faces in lod2(folder/'1263.zip',axis):
         matches = [(overlaps(poly,buildings[ids[i]][0]),ids[i]) for i in tree.query(poly)]

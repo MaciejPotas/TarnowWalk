@@ -1,384 +1,384 @@
-id,address,sector,type,reference,confidence,iterations,previous,score,issues,status,reviewer,commit,renders,next
-DA14,Nowy Świat 5,1,1122.Dw,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Uzupełnić widoki uliczne i porównać obrys
-D9AB,Nowy Świat 3,1,1122.Dw,nid.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Porównać model z kartą i uzupełnić brakujące obserwacje
-E4BE,Krakowska 13,1,1122.Dw,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Uzupełnić widoki uliczne i porównać obrys
-E4C0,Krakowska 15,1,1122.Dw,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Uzupełnić widoki uliczne i porównać obrys
-E4BF,Ignacego Mościckiego 4,1,1122.Dw,starowolskiego.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Porównać model z kartą i uzupełnić brakujące obserwacje
-D7DA,Krakowska 11a,1,1220.Sf,poczatek.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Porównać model z kartą i uzupełnić brakujące obserwacje
-D7DB,Nowy Świat 4,1,1122.Dw,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Uzupełnić widoki uliczne i porównać obrys
-E0D4,Ignacego Mościckiego 6,1,1122.Dw,starowolskiego.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Porównać model z kartą i uzupełnić brakujące obserwacje
-E0E6,Krakowska 17,1,1220.Bk,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Uzupełnić widoki uliczne i porównać obrys
-DC6F,,1,1230.Ph,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Uzupełnić widoki uliczne i porównać obrys
-E253,,1,1242.Gr,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Uzupełnić widoki uliczne i porównać obrys
-osm-221182696,,1,yes,pomiary.md,unknown,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Uzupełnić widoki uliczne i porównać obrys
-D7D4,Józefa Sowińskiego 2,1,1122.Dw,poczatek.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Porównać model z kartą i uzupełnić brakujące obserwacje
-D7D3,Józefa Sowińskiego 4,1,1122.Dw,poczatek.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Porównać model z kartą i uzupełnić brakujące obserwacje
-D760,Ignacego Mościckiego 8,1,1261.Dk,dachy.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Porównać model z kartą i uzupełnić brakujące obserwacje
-DA5D,,1,1230.Ph,dachy.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Porównać model z kartą i uzupełnić brakujące obserwacje
-osm-1077489184,,1,garage,pomiary.md,unknown,0,,,Obrys bez potwierdzonej odrębnej bryły,RESEARCH,,,,Wyjaśnić dopasowanie i wysokość
-D724,Józefa Sowińskiego 6,1,1122.Dw,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Uzupełnić widoki uliczne i porównać obrys
-E022,,1,1242.Gr,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Uzupełnić widoki uliczne i porównać obrys
-D7D5,,1,1242.Gr,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Uzupełnić widoki uliczne i porównać obrys
-osm-1076154096,,1,yes,pomiary.md,unknown,0,,,Obrys bez potwierdzonej odrębnej bryły,RESEARCH,,,,Wyjaśnić dopasowanie i wysokość
-D7D6,Ignacego Mościckiego 5,1,1230.Ph,poczatek.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,mos-block1,Porównać model z kartą i uzupełnić brakujące obserwacje
-E0D3,Ignacego Mościckiego 10,1,1220.Ap,poczatek.md,bdot-id,3,78,81,Brak okien połaciowych i podziału placu. Sprawdzić rolety w ruchu.,LOCAL_ACCEPTED,audyt,4414ea0,mos-10a mos-10b mos-10c mos-block1 mos-group2 mos-group4 mos-group5,"Dopasować połać, dojście i odbicia wiatrołapu. Integracja z nr 12."
-D7D7,Ignacego Mościckiego 7,1,1122.Dw,poczatek.md,bdot-id,2,73,82,"Skrajna krata i cokół blisko gruntu, rury przy pałacu.",LOCAL_ACCEPTED,audyt,f0be88b,mos-7a mos-7b mos-block1 mos-group2 mos-group4 mos-group5,"Zmierzyć prześwit, poprawić antenę, sprawdzić w mieście."
-D6AD,Ignacego Mościckiego 9,1,1130.Dp,poczatek.md,bdot-id,3,80,82,"Ogród, napis na tablicy, fryz i luneta.",LOCAL_ACCEPTED,audyt,f0be88b,mos-9a mos-9b mos-9c mos-block1 mos-group2 mos-group4 mos-group5,"Sprawdzić styk z nr 7, migotanie i porównać w pełnym mieście."
-E0CF,Ignacego Mościckiego 12,1,1220.Sf,starowolskiego.md,bdot-id,4,84,86,"Niepotwierdzony tył, baner i parking uproszczone. Do wyjaśnienia zachodnia część dachu.",LOCAL_ACCEPTED,audyt,cd3715e,mos-12b mos-12c mos-12d mos-12f mos-group2 mos-group4 mos-group5,"Zbadać przerwę 1,33 m między ogrodzeniem a D7F4 i chodnik przy autach."
-E0D2,Ignacego Mościckiego 12,1,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Uzupełnić widoki uliczne i porównać obrys
-E0D1,,1,1230.Ph,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Uzupełnić widoki uliczne i porównać obrys
-osm-221183006,Ignacego Mościckiego 12,1,rozbieżny obrys,dachy.md,EGiB / ULDK,0,,,Dawny obrys 111_BUD w BDOT nie odpowiada obecnemu 112_BUD.,RESEARCH,,,,Opracować tylko tylny obiekt 112_BUD i ogrodzenie od ulicy.
-D7F4,Ignacego Mościckiego 14,1,1264.Po,starowolskiego.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Porównać model z kartą i uzupełnić brakujące obserwacje
-DA5F,Szymona Starowolskiego 4,2,1122.Dw,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Uzupełnić widoki uliczne i porównać obrys
-E013,Szymona Starowolskiego 2a,2,1122.Dw,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Uzupełnić widoki uliczne i porównać obrys
-DF80,Ignacego Mościckiego 16,2,1122.Dw,nid.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Porównać model z kartą i uzupełnić brakujące obserwacje
-E012,Ignacego Mościckiego 13 / Szymona Starowolskiego 2,2,1122.Dw,starowolskiego.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Porównać model z kartą i uzupełnić brakujące obserwacje
-DC72,Ignacego Mościckiego 15a,2,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Uzupełnić widoki uliczne i porównać obrys
-E010,,2,1242.Gr,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Uzupełnić widoki uliczne i porównać obrys
-E011,Ignacego Mościckiego 15a,2,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Uzupełnić widoki uliczne i porównać obrys
-DF7E,Ignacego Mościckiego 18,2,1130.Kl,dachy.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Porównać model z kartą i uzupełnić brakujące obserwacje
-DB29,Ignacego Mościckiego 15,2,1122.Dw,nid.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Porównać model z kartą i uzupełnić brakujące obserwacje
-osm-1144163856,,2,yes,pomiary.md,unknown,0,,,Obrys bez potwierdzonej odrębnej bryły,RESEARCH,,,,Wyjaśnić dopasowanie i wysokość
-DF7F,,2,1242.Gr,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Uzupełnić widoki uliczne i porównać obrys
-DF5C,Zygmunta Krasińskiego 21,2,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Uzupełnić widoki uliczne i porównać obrys
-DF7D,Ignacego Mościckiego 20,2,1122.Dw,dachy.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Porównać model z kartą i uzupełnić brakujące obserwacje
-E00F,Ignacego Mościckiego 17,2,1122.Dw,starowolskiego.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Porównać model z kartą i uzupełnić brakujące obserwacje
-D67A,Zygmunta Krasińskiego 15,2,1122.Dw,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Uzupełnić widoki uliczne i porównać obrys
-DF7C,Ignacego Mościckiego 22,2,1122.Dw,starowolskiego.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Porównać model z kartą i uzupełnić brakujące obserwacje
-osm-1144163767,,2,yes,pomiary.md,unknown,0,,,Obrys bez potwierdzonej odrębnej bryły,RESEARCH,,,,Wyjaśnić dopasowanie i wysokość
-DF7B,Ignacego Mościckiego 24,2,1122.Dw,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Uzupełnić widoki uliczne i porównać obrys
-E10E,Zygmunta Krasińskiego 10 / Zygmunta Krasińskiego 10a,2,1122.Dw,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Uzupełnić widoki uliczne i porównać obrys
-DF38,Zygmunta Krasińskiego 16,2,1122.Dw,nid.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Porównać model z kartą i uzupełnić brakujące obserwacje
-DF37,Ignacego Mościckiego 19,2,1122.Dw,nid.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Porównać model z kartą i uzupełnić brakujące obserwacje
-DF7A,,2,1242.Gr,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Uzupełnić widoki uliczne i porównać obrys
-osm-1141781255,,2,outbuilding,pomiary.md,unknown,0,,,Obrys bez potwierdzonej odrębnej bryły,RESEARCH,,,,Wyjaśnić dopasowanie i wysokość
-DF79,Ignacego Mościckiego 26,2,1122.Dw,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Uzupełnić widoki uliczne i porównać obrys
-osm-1490284855,,2,yes,pomiary.md,unknown,0,,,Obrys bez potwierdzonej odrębnej bryły,RESEARCH,,,,Wyjaśnić dopasowanie i wysokość
-E0D5,Przecznica Strusińska 16,2,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Uzupełnić widoki uliczne i porównać obrys
-E0D6,Przecznica Strusińska 14,2,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Uzupełnić widoki uliczne i porównać obrys
-E056,Ignacego Mościckiego 28,2,1122.Dw,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Uzupełnić widoki uliczne i porównać obrys
-osm-1036991611,,2,yes,pomiary.md,unknown,0,,,Obrys bez potwierdzonej odrębnej bryły,RESEARCH,,,,Wyjaśnić dopasowanie i wysokość
-DA10,Ignacego Mościckiego 23,2,1122.Dw,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Uzupełnić widoki uliczne i porównać obrys
-DA11,Powstańców Warszawy 13,2,1122.Dw,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-D74B,Ignacego Mościckiego 30,2,1122.Dw,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Uzupełnić widoki uliczne i porównać obrys
-E192,Powstańców Warszawy 7,2,1122.Dw,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Uzupełnić widoki uliczne i porównać obrys
-E6C1,,2,1230.Ph,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Uzupełnić widoki uliczne i porównać obrys
-E191,Powstańców Warszawy 6,2,1122.Dw,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Uzupełnić widoki uliczne i porównać obrys
-DF78,Ignacego Mościckiego 32,2,1122.Dw,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Uzupełnić widoki uliczne i porównać obrys
-D967,Ignacego Mościckiego 25,2,1220.Bk,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Uzupełnić widoki uliczne i porównać obrys
-E0E2,,2,1242.Gr,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Uzupełnić widoki uliczne i porównać obrys
-DF77,Ignacego Mościckiego 34,2,1122.Dw,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Uzupełnić widoki uliczne i porównać obrys
-DEBC,Ignacego Mościckiego 36,3,1230.Ph,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Uzupełnić widoki uliczne i porównać obrys
-E86B,,3,1252.Mg,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Uzupełnić widoki uliczne i porównać obrys
-DA70,,3,1220.Sf,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Uzupełnić widoki uliczne i porównać obrys
-osm-229322869,Kornela Ujejskiego 13a,3,yes,pomiary.md,unknown,0,,,Obrys bez potwierdzonej odrębnej bryły,RESEARCH,,,,Wyjaśnić dopasowanie i wysokość
-DEBD,Ignacego Mościckiego 40,3,1230.Ph,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Uzupełnić widoki uliczne i porównać obrys
-DF45,Ignacego Mościckiego 27A · Muzeum,3,1262.Mz,skrzyzowania.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Porównać model z kartą i uzupełnić brakujące obserwacje
-DEBE,Ignacego Mościckiego 40,3,1230.Ph,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Uzupełnić widoki uliczne i porównać obrys
-DEBA,Kornela Ujejskiego 13,3,1122.Dw,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Uzupełnić widoki uliczne i porównać obrys
-osm-229322765,,3,yes,pomiary.md,unknown,0,,,Obrys bez potwierdzonej odrębnej bryły,RESEARCH,,,,Wyjaśnić dopasowanie i wysokość
-DEB9,Kornela Ujejskiego 26,3,1122.Dw,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Uzupełnić widoki uliczne i porównać obrys
-DEB8,Kornela Ujejskiego 24,3,1122.Dw,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Uzupełnić widoki uliczne i porównać obrys
-DDFF,Kornela Ujejskiego 22,3,1220.Sf,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Uzupełnić widoki uliczne i porównać obrys
-DEBF,Ignacego Mościckiego 44,3,1122.Dw,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Uzupełnić widoki uliczne i porównać obrys
-DF44,Ignacego Mościckiego 27 / Ignacego Mościckiego 27A,3,1220.Sf,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Uzupełnić widoki uliczne i porównać obrys
-DEC0,Ignacego Mościckiego 46,3,1110.Dj,nid.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Porównać model z kartą i uzupełnić brakujące obserwacje
-DF43,Ignacego Mościckiego 29,3,1230.Ph,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Uzupełnić widoki uliczne i porównać obrys
-DEC2,Ignacego Mościckiego 48,3,1122.Dw,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Uzupełnić widoki uliczne i porównać obrys
-DB21,Ignacego Mościckiego 27a,3,1130.In,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-E0E1,Sokoła 2 / Sokoła 4,3,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Uzupełnić widoki uliczne i porównać obrys
-E7E6,Ignacego Mościckiego 31,3,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Uzupełnić widoki uliczne i porównać obrys
-E8F1,Ignacego Mościckiego 31,3,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Uzupełnić widoki uliczne i porównać obrys
-DC7B,,3,1230.Ph,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Uzupełnić widoki uliczne i porównać obrys
-osm-1021606367,Ignacego Mościckiego 31B,3,1110.Dj,pomiary.md,bdot-overlap,0,,,Obrys bez potwierdzonej odrębnej bryły,RESEARCH,,,,Wyjaśnić dopasowanie i wysokość
-E84A,Ignacego Mościckiego 50,3,1211.Rj,nid.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Porównać model z kartą i uzupełnić brakujące obserwacje
-DC7C,Sokoła 3,3,1122.Dw,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Uzupełnić widoki uliczne i porównać obrys
-DF76,,3,1252.Mg,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Uzupełnić widoki uliczne i porównać obrys
-D6A9,Ignacego Mościckiego 33,3,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Uzupełnić widoki uliczne i porównać obrys
-DF41,,3,1230.Ph,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Uzupełnić widoki uliczne i porównać obrys
-E01C,Ignacego Mościckiego 52,3,1230.Ph,nid.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-osm-229322893,,3,yes,pomiary.md,unknown,0,,,Obrys bez potwierdzonej odrębnej bryły,RESEARCH,,,,Wyjaśnić dopasowanie i wysokość
-DF42,Ignacego Mościckiego 35,3,1122.Dw,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-DEC3,Ignacego Mościckiego 52,3,1230.Ph,nid.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-DC79,Kazimierza Pułaskiego 27,3,1110.Dj,nid.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-DE7A,Kazimierza Pułaskiego 31,3,1122.Dw,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-DD24,Kazimierza Pułaskiego 33,3,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-D80E,Kazimierza Pułaskiego 26,4,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-DBBB,Ignacego Mościckiego 54,4,1230.Ph,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-DC0E,Kazimierza Pułaskiego 30,4,1122.Dw,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-DBBA,,4,1230.Ph,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-DBB9,Ignacego Mościckiego 56,4,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-DA2A,Kazimierza Pułaskiego 30a,4,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-osm-946412136,Ignacego Mościckiego 58a,4,1110.Dj,pomiary.md,bdot-overlap,0,,,Obrys bez potwierdzonej odrębnej bryły,RESEARCH,,,,Wyjaśnić dopasowanie i wysokość
-DB08,Ignacego Mościckiego 58,4,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-DF14,Ignacego Mościckiego 41,4,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-E8A5,Ignacego Mościckiego 60,4,1110.Dj,pomiary.md,bdot-overlap,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-DA6D,,4,1271.Bg,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-DB06,Ignacego Mościckiego 62,4,1110.Dj,wilsona-zachod.md,bdot-overlap,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-DF13,Ignacego Mościckiego 43,4,1122.Dw,pomiary.md,bdot-overlap,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-DF12,Ignacego Mościckiego 45,4,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-DB05,Ignacego Mościckiego 64,4,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-DB02,,4,1242.Gr,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-DB00,Ignacego Mościckiego 64b,4,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-DB01,Ignacego Mościckiego 64a,4,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-DB03,,4,1230.Ph,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-DB04,,4,1242.Gr,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-DF11,Ignacego Mościckiego 47,4,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-D870,Woodrowa Wilsona 1,4,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-D86F,Woodrowa Wilsona 3,4,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-E36B,Ignacego Mościckiego 66a,4,1110.Dj,wilsona-zachod.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-E1B1,Ignacego Mościckiego 66,4,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-E3B7,,4,1230.Ph,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-E0FE,Woodrowa Wilsona 2,4,1230.Dh,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-DAFF,Ignacego Mościckiego 68,4,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-D766,Ignacego Mościckiego 70,4,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-D96F,,4,1230.Ph,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-DAFE,,4,1230.Ph,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-DF10,Ignacego Mościckiego 51,4,1122.Dw,wilsona-zachod.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-E0E0,Ignacego Mościckiego 72 / Ignacego Mościckiego 72/1,4,1122.Dw,nid.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-DAFD,Ignacego Mościckiego 74,4,1122.Dw,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-DA4E,Ignacego Mościckiego 76,4,1122.Dw,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-DF0E,,4,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-DA4D,Ignacego Mościckiego 78,4,1122.Dw,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-DF0D,Ignacego Mościckiego 55,4,1110.Dj,nid.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-DA4C,,4,1230.Ph,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-DA48,Władysława Reymonta 35,4,1122.Dw,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-DF0B,Ignacego Mościckiego 57,4,1110.Dj,wilsona-zachod.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-DF0C,,4,1271.Bg,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-DF0A,Ignacego Mościckiego 59a,4,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-DE54,Ignacego Mościckiego 59,4,1230.Ph,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-DC10,Rolnicza 2,4,1122.Dw,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-DA4B,Ignacego Mościckiego 86,5,1122.Dw,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-DA63,Ignacego Mościckiego 86a,5,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-DE52,Ignacego Mościckiego 65,5,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-DA4A,,5,1230.Ph,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-E0CD,Ignacego Mościckiego 88,5,1122.Dw,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-DD2C,Ignacego Mościckiego 67,5,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-DE50,Ignacego Mościckiego 69,5,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-osm-229322773,Ignacego Mościckiego 69,5,1110.Dj,pomiary.md,bdot-overlap,0,,,Obrys bez potwierdzonej odrębnej bryły,RESEARCH,,,,Wyjaśnić dopasowanie i wysokość
-E0CB,Ignacego Mościckiego 90,5,1122.Dw,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-DE4E,Ignacego Mościckiego 75,5,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-DE4D,,5,1271.Bg,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-E0CC,Ignacego Mościckiego 92,5,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-E0CA,Ignacego Mościckiego 94,5,1122.Dw,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-E0FD,Ignacego Mościckiego 77,5,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-osm-1569562350,,5,1271.Bg,pomiary.md,bdot-overlap,0,,,Obrys bez potwierdzonej odrębnej bryły,RESEARCH,,,,Wyjaśnić dopasowanie i wysokość
-DD97,Ignacego Mościckiego 79,5,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-DD98,,5,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-osm-1017772985,,5,detached,pomiary.md,osm-tag,0,,,Obrys bez potwierdzonej odrębnej bryły,RESEARCH,,,,Wyjaśnić dopasowanie i wysokość
-DD96,Ignacego Mościckiego 79a,5,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-DE49,Ignacego Mościckiego 79b,5,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-D75E,Ignacego Mościckiego 96,5,1122.Dw,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-E080,Ignacego Mościckiego 81,5,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-D96A,Ignacego Mościckiego 81a,5,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-E0C9,Ignacego Mościckiego 98,5,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-E07E,Ignacego Mościckiego 83,5,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-osm-229326940,,5,1242.Gr,pomiary.md,bdot-overlap,0,,,Obrys bez potwierdzonej odrębnej bryły,RESEARCH,,,,Wyjaśnić dopasowanie i wysokość
-DFC5,Ignacego Mościckiego 85,5,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-E0C8,Ignacego Mościckiego 102,5,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-DFC2,Ignacego Mościckiego 85a,5,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-DFC3,Ignacego Mościckiego 87,5,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-E0C7,Ignacego Mościckiego 104,6,1110.Dj,wilsona-zachod.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-osm-1569562351,,6,yes,pomiary.md,unknown,0,,,Obrys bez potwierdzonej odrębnej bryły,RESEARCH,,,,Wyjaśnić dopasowanie i wysokość
-E0C6,,6,1271.Bg,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-E13D,Ignacego Mościckiego 89 / Osiedle 2,6,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-E0C5,,6,1271.Bg,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-DFC1,,6,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-DF5F,Ignacego Mościckiego 106,6,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-E0C2,,6,1230.Ph,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-osm-833077269,,6,roof,valdi.md,unknown,0,,,Obrys bez potwierdzonej odrębnej bryły,RESEARCH,,,,Wyjaśnić dopasowanie i wysokość
-osm-1157729925,,6,roof,valdi.md,unknown,0,,,Obrys bez potwierdzonej odrębnej bryły,RESEARCH,,,,Wyjaśnić dopasowanie i wysokość
-E0C3,,6,1230.Ph,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-osm-229322884,Ignacego Mościckiego 91,6,1230.Sp,valdi.md,bdot-overlap,0,,,Obrys bez potwierdzonej odrębnej bryły,RESEARCH,,,,Wyjaśnić dopasowanie i wysokość
-E00D,Ignacego Mościckiego 108,6,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-osm-833077268,,6,roof,valdi.md,unknown,0,,,Obrys bez potwierdzonej odrębnej bryły,RESEARCH,,,,Wyjaśnić dopasowanie i wysokość
-E00E,Ignacego Mościckiego 108a,6,1230.Ph,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-E00B,Ignacego Mościckiego 114,6,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-E082,Józefa Szujskiego 66,6,1130.Po,valdi.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-E00C,Ignacego Mościckiego 114a,6,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-E0DC,Chyszowska 32,6,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-E18E,,6,1230.Ph,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-osm-229326944,,6,1271.Bg,pomiary.md,bdot-overlap,0,,,Obrys bez potwierdzonej odrębnej bryły,RESEARCH,,,,Wyjaśnić dopasowanie i wysokość
-E18D,Ignacego Mościckiego 118,6,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-E18C,Ignacego Mościckiego 120,6,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-E84D,,6,1252.Mg,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-E18A,Ignacego Mościckiego 124,6,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-E84C,,6,1252.Mg,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-E18B,Ignacego Mościckiego 122,6,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-E189,,6,1230.Ph,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-D671,Dobra 4,6,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-osm-1095487842,,6,1110.Dj,pomiary.md,bdot-overlap,0,,,Obrys bez potwierdzonej odrębnej bryły,RESEARCH,,,,Wyjaśnić dopasowanie i wysokość
-E8C5,Ignacego Mościckiego 128,6,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-E8C4,Ignacego Mościckiego 130,6,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-E8C3,Ignacego Mościckiego 132,6,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-osm-906074649,Budynek przy przejeździe 115,7,yes,skrzyzowania.md,photo-2021,2,79,84,Wysokość i tylna ściana szacowane.,LOCAL_ACCEPTED,audyt,b0e94dd,mos-rail1 mos-rail2 mos-west8,Zweryfikować w ruchu w pełnym mieście.
-osm-229459938,,7,1271.Bg,hodowlana.md,bdot-overlap,0,,,Obrys bez potwierdzonej odrębnej bryły,RESEARCH,,,,Wyjaśnić dopasowanie i wysokość
-E846,Ignacego Mościckiego 134A,7,1110.Dj,hodowlana.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-osm-229460089,,7,yes,hodowlana.md,unknown,0,,,Obrys bez potwierdzonej odrębnej bryły,RESEARCH,,,,Wyjaśnić dopasowanie i wysokość
-0EE5,Ignacego Mościckiego 134,7,1110.Dj,hodowlana.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-D4CC,Ignacego Mościckiego 111,7,1110.Dj,hodowlana.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-0469,Ignacego Mościckiego 113,7,1110.Dj,hodowlana.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-0EE4,Ignacego Mościckiego 136,7,1110.Dj,hodowlana.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys
-osm-229346363,Ignacego Mościckiego 115,7,1110.Dj,hodowlana.md,bdot-overlap,0,,,Obrys bez potwierdzonej odrębnej bryły,RESEARCH,,,,Wyjaśnić dopasowanie i wysokość
-JOIN,Styk terenu przy Dembowskiego,4,infrastruktura,ulica.md,OSM / ortofoto,3,,86,Brak szerokiego dojścia do Dembowskiego.,LOCAL_ACCEPTED,audyt,4414ea0,mos-join1 mos-join2 mos-join3,Rozszerzyć otoczenie próby i sprawdzić w ruchu.
-HOD,Hodowlana · jezdnie i wyspa,7,infrastruktura,ulica.md,OSM / ortofoto,5,,72,"Ostre narożniki, za długa wyspa, brak parkingu i szpalerów.",REWORK,audyt,4414ea0,mos-west1 mos-west2 mos-west3 mos-west4 mos-west5 mos-west6 mos-west8,Odwzorować łuki i pola wyłączone z ruchu.
-ZEBRA,Hodowlana · przejście piesze,7,infrastruktura,ulica.md,OSM / ortofoto,1,,82,Do sprawdzenia ruch i dojścia.,LOCAL_ACCEPTED,audyt,4414ea0,mos-west5 mos-west6 mos-west8,Zweryfikować ponownie po zmianach wlotu.
-DECK,Płyty przejazdu kolejowego,7,infrastruktura,skrzyzowania.md,OSM / ortofoto,2,85,85,Pozostaje próba jazdy.,LOCAL_ACCEPTED,audyt,b0e94dd,mos-west7 mos-west8 mos-rail2,Zweryfikować w ruchu w pełnym mieście.
-GATES,Urządzenia przejazdu kolejowego,7,infrastruktura,skrzyzowania.md,OSM / ortofoto,2,74,81,Rozstaw północny szacowany. Brakuje izolatorów.,LOCAL_ACCEPTED,audyt,b0e94dd,mos-west7 mos-west8 mos-rail2,Zweryfikować w ruchu w pełnym mieście.
-BIKE,Hodowlana · przejazd rowerowy,7,infrastruktura,ulica.md,OSM / ortofoto,1,,76,Brak ciągłości przy krawędzi i piktogramów.,REWORK,audyt,4414ea0,mos-west5 mos-west6 mos-west8,Dopasować łuk trasy i obniżenia.
-PKP,Przejazd kolejowy · linia 115,7,infrastruktura,skrzyzowania.md,OSM / ortofoto,4,77,82,"Brak ogrodzenia, zieleni i kompletnego otoczenia. Przewody zanikają z odległości.",LOCAL_ACCEPTED,audyt,b0e94dd,mos-west5 mos-west6 mos-west7 mos-west8 mos-rail2,Zweryfikować w ruchu w pełnym mieście.
-W255877872,Mościckiego · węzły 0–6,1,jezdnia,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-W1190112978,Mościckiego · węzły 6–7,1,jezdnia,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-W1190112977,Mościckiego · węzły 7–17,1,jezdnia,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-W1190112976,Mościckiego · węzły 17–21,2,jezdnia,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-W1190112975,Mościckiego · węzły 21–24,2,jezdnia,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-W1190112972,Mościckiego · węzły 24–26,2,jezdnia,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-W1190112973,Mościckiego · węzły 26–27,2,jezdnia,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-W1190112974,Mościckiego · węzły 27–28,2,jezdnia,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-W676645345,Mościckiego · węzły 28–30,2,jezdnia,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-W949764354,Mościckiego · węzły 30–43,3,jezdnia,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-W173067537,Mościckiego · węzły 43–52,3,jezdnia,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-W539464871,Mościckiego · węzły 52–55,4,jezdnia,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-W1520545826,Mościckiego · węzły 55–59,5,jezdnia,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-W1520545827,Mościckiego · węzły 59–68,5,jezdnia,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-W1520545828,Mościckiego · węzły 68–69,5,jezdnia,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-W1520545830,Mościckiego · węzły 69–70,5,jezdnia,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-W1520545829,Mościckiego · węzły 70–71,6,jezdnia,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-W539464872,Mościckiego · węzły 71–74,6,jezdnia,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-W231807674,Mościckiego · węzły 74–80,6,jezdnia,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-W205220652,Mościckiego · węzły 80–82,6,jezdnia,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-W287851505,Mościckiego · węzły 82–86,7,jezdnia,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-W833077265,Mościckiego · węzły 86–87,7,jezdnia,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-N584467152,Sygnalizacja · X -612,3,traffic_signals,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-N1838930836,Sygnalizacja · X -819,3,traffic_signals,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-N3150258851,Kosz · X -533,2,waste_basket,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-N4958532748,Mościckiego 01 - Szkotnik,3,bus_stop,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-N4958532749,Mościckiego 02 - Pułaskiego,4,bus_stop,ulica.md,OSM / ortofoto,6,78,85,"Brak drzewa i lampy po stronie wschodniej, niepewne aktualne barwy.",LOCAL_ACCEPTED,audyt,MOS-014,mos-life1 mos-life2 mos-life3 mos-life4 mos-life5 mos-life6,"Sprawdzić mijanie, dojście do rozkładu oraz przejazd w mieście."
-N4958532750,Mościckiego 04 - Wiejska,5,bus_stop,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-N4958532751,Mościckiego 05 - Osiedle,5,bus_stop,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-N4958532752,Mościckiego 06 - Piekarnia,6,bus_stop,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-N6180949079,Przejście · X -597,2,crossing,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-N7196233078,Przejście · X -353,1,crossing,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-N7196233079,Przejście · X -361,2,crossing,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-N7196233080,Przejście · X -347,1,crossing,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-N7196233081,Przejście · X -355,2,crossing,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-N8596268617,Przejście · X -652,3,crossing,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-N8596268626,Przejście · X -759,3,crossing,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-N8994120690,Przejście · X -656,3,crossing,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-N8994120697,Przejście · X -631,3,crossing,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-N9217115734,Przejście · X -176,1,crossing,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-N9245939459,Przejście · X -430,2,crossing,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-N9245939461,Przejście · X -443,2,crossing,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-N9249063048,Przejście · X -802,3,crossing,ulica.md,OSM / ortofoto,3,82,84,"Wschodnia linia przesunięta o 4,5 m, zachodnia bez potwierdzenia. Brak wysięgnika.",LOCAL_ACCEPTED,audyt,MOS-015,mos-cross1 mos-cross2 mos-cross3 mos-back1,Poprawić oznakowanie. Zmierzyć położenie zderzaków i sprawdzić kolejkę.
-N9249145034,Przejście · X -167,1,crossing,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-N9422292867,Przejście · X -1472,5,crossing,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-N9422314946,Przejście · X -1281,5,crossing,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-N9550515131,Przejście · X -611,2,crossing,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-N9620753054,Przejście · X -1764,6,crossing,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-N9620796782,Przejście · X -1620,6,crossing,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-N9620796784,Przejście · X -1592,6,crossing,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-N9620796828,Przejście · X -1433,5,crossing,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-N9620796829,Przejście · X -1304,5,crossing,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-N9620796831,Przejście · X -1654,6,crossing,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-N12036608803,Przejście · X -1106,4,crossing,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-N14426949284,Przejście · X -957,4,crossing,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-T44,Mościckiego 03 - Rolnicza,4,bus_stop,ulica.md,ortofoto / IKC / wykaz miejski,2,74,87,"Trawniki i linie zatoki niekompletne, rozkład uproszczony.",LOCAL_ACCEPTED,audyt,MOS-014,mos-03a mos-03b,"Sprawdzić mijanie, dojście do rozkładu oraz przejazd w mieście."
-P309692896-1,Dojście · X -532,2,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P506087611-1,Dojście · X -885,4,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P527082558-1,Dojście · X -1847,7,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P660161593-1,Dojście · X -590,2,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P770922437-1,Dojście · X -362,2,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P770922439-1,Dojście · X -349,1,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P770922439-2,Dojście · X -353,1,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P770922440-1,Dojście · X -360,2,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P770922441-1,Dojście · X -345,1,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P770922442-1,Dojście · X -356,2,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P770922443-1,Dojście · X -362,2,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P770922444-1,Dojście · X -347,1,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P770922447-1,Dojście · X -354,2,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P922530005-1,Dojście · X -1239,5,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P922530006-1,Dojście · X -1283,5,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P922530007-1,Dojście · X -1268,5,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P922530007-2,Dojście · X -1246,5,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P922530010-1,Dojście · X -1239,5,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P922530011-1,Dojście · X -1239,5,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P922530012-1,Dojście · X -1216,5,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P922530016-1,Dojście · X -1338,5,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P922530017-1,Dojście · X -1383,5,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P922530018-1,Dojście · X -1383,5,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P922530019-1,Dojście · X -1383,5,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P922530020-1,Dojście · X -1386,5,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P922894826-1,Dojście · X -1121,4,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P922894827-1,Dojście · X -1216,5,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P922894831-1,Dojście · X -1122,4,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P922894832-1,Dojście · X -1191,5,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P922894833-1,Dojście · X -1165,5,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P922894834-1,Dojście · X -1153,4,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P922894835-1,Dojście · X -1140,4,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P922894838-1,Dojście · X -1111,4,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P926328140-1,Dojście · X -647,3,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P926328141-1,Dojście · X -646,3,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P926328142-1,Dojście · X -658,3,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P926328143-1,Dojście · X -810,3,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P926328148-1,Dojście · X -753,3,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P926328149-1,Dojście · X -764,3,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P971763573-1,Dojście · X -813,3,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P971763575-1,Dojście · X -631,3,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P1001735933-1,Dojście · X -440,2,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P1001735935-1,Dojście · X -431,2,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P1001735936-1,Dojście · X -451,2,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P1002129451-1,Dojście · X -802,3,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P1002129452-1,Dojście · X -823,4,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P1002129453-1,Dojście · X -757,3,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P1002137290-1,Dojście · X -171,1,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P1002137291-1,Dojście · X -171,1,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P1004516443-1,Dojście · X -177,1,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P1020114122-1,Dojście · X -1847,7,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P1020116965-1,Dojście · X -1890,7,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P1020116966-1,Dojście · X -1864,7,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P1020116967-1,Dojście · X -1833,7,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P1021615530-1,Dojście · X -1595,6,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P1021615531-1,Dojście · X -1176,5,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P1021615574-1,Dojście · X -938,4,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P1036649385-1,Dojście · X -596,2,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P1036649386-1,Dojście · X -528,2,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P1036649388-1,Dojście · X -603,2,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P1036649397-1,Dojście · X -518,2,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P1036991614-1,Dojście · X -480,2,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P1036991615-1,Dojście · X -481,2,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P1036991616-1,Dojście · X -445,2,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P1037212953-1,Dojście · X -435,2,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P1046152180-1,Dojście · X -1833,7,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P1046158291-1,Dojście · X -1661,6,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P1046158292-1,Dojście · X -1651,6,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P1046158293-1,Dojście · X -1597,6,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P1046158299-1,Dojście · X -1582,6,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P1046158300-1,Dojście · X -1329,5,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P1046866363-1,Dojście · X -1555,6,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P1077489233-1,Dojście · X -326,1,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P1078553384-1,Dojście · X -531,2,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P1078553385-1,Dojście · X -517,2,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P1135977694-1,Dojście · X -1864,7,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P1138961232-1,Dojście · X -692,3,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P1138961257-1,Dojście · X -727,3,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P1138961261-1,Dojście · X -714,3,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P1150768002-1,Dojście · X -1836,7,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P1299370405-1,Dojście · X -1115,4,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P1299370406-1,Dojście · X -1117,4,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P1299370407-1,Dojście · X -1111,4,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P1299370408-1,Dojście · X -1101,4,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P1299370409-1,Dojście · X -1059,4,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P1299370410-1,Dojście · X -1051,4,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P1299370412-1,Dojście · X -1080,4,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P1299370414-1,Dojście · X -1101,4,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P1299370428-1,Dojście · X -1277,5,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P1491922989-1,Dojście · X -658,3,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P1494461092-1,Dojście · X -602,2,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P1494461093-1,Dojście · X -597,2,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P1497633577-1,Dojście · X -602,2,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P1523622380-1,Dojście · X -1900,7,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P1523622381-1,Dojście · X -1902,7,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P1548465810-1,Dojście · X -1110,4,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P1569562348-1,Dojście · X -1475,6,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P1579799416-1,Dojście · X -177,1,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-P1579799417-1,Dojście · X -167,1,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
+id,address,sector,type,reference,confidence,iterations,previous,score,issues,status,reviewer,commit,renders,next,minimum,prior_decision,prior_visual,prior_note
+DA14,Nowy Świat 5,1,1122.Dw,pomiary.md,bdot-id,0,,,Pokazać rozwiązanie spadku,REJECTED,,,,Uzupełnić widoki uliczne i porównać obrys,80,REJECTED,65,Pokazać rozwiązanie spadku
+D9AB,Nowy Świat 3,1,1122.Dw,nid.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Porównać model z kartą i uzupełnić brakujące obserwacje,80,PASS,85,"Pogłębić loggie i poszerzyć owalne otwory, wyprofilować falę środkowego zwieńczenia i zaznaczyć czerwoną połać. Rozdzielić wywieszki obok drzwi. Podświetlić płyciny Nowy Świat 3. Dwa ceglane skrzydła, jasne podziały i kwadratowe płyciny, dwie zaokrąglone loggie, masywne wsporniki i dwa owalne otwory pod falistym szczytem. Do dopracowania głębokość loggii i kolor pokrycia."
+E4BE,Krakowska 13,1,1122.Dw,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Uzupełnić widoki uliczne i porównać obrys,80,PASS,81,"Pogłębić wysunięcie pod wieżą i obramienie przejścia. Zróżnicować profil otworów pięter względem parteru. Skierować detal na wejście Krakowska 13. Zaokrąglona podstawa i jasny narożnik z małym balkonem, wyróżnionym dachem wieży i lukarnami. Skosy pokazują obie pierzeje mimo drzewa na środku."
+E4C0,Krakowska 15,1,1122.Dw,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Uzupełnić widoki uliczne i porównać obrys,80,PASS,87,"Pogłębić profil nadproży i ościeża drzwi. Sprawdzić liternictwo na współczesnym zdjęciu lokali. Poszerzyć widok apteki Krakowska 15. Wyraźne podziały okien, wejścia, balkon oraz obniżona dwuwierszowa tablica gabinetów. Bez nałożenia liter. Nazwy przybliżone."
+E4BF,Ignacego Mościckiego 4,1,1122.Dw,starowolskiego.md,bdot-id,0,,,Przybliżyć oznakowanie bez cięcia,REJECTED,,,,Porównać model z kartą i uzupełnić brakujące obserwacje,80,REJECTED,79,Przybliżyć oznakowanie bez cięcia
+D7DA,Krakowska 11a,1,1220.Sf,poczatek.md,bdot-id,0,,,Wskazać wejście,REJECTED,,,,Porównać model z kartą i uzupełnić brakujące obserwacje,80,REJECTED,63,Wskazać wejście
+D7DB,Nowy Świat 4,1,1122.Dw,pomiary.md,bdot-id,0,,,Pokazać główne drzwi z bliska,REJECTED,,,,Uzupełnić widoki uliczne i porównać obrys,80,REJECTED,65,Pokazać główne drzwi z bliska
+E0D4,Ignacego Mościckiego 6,1,1122.Dw,starowolskiego.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Porównać model z kartą i uzupełnić brakujące obserwacje,80,PASS,86,"Dodać boczny wysięgnik przy bramie i wzmocnić rysunek jasnych bloków między witrynami. Piekarnia poza zakresem źródła. Zbliżyć nadproże i klamkę Mościckiego 6. Łuk i oba skrzydła, jasne obramienie okien, drewniana tabliczka SOPRANO i dwa oświetlone menu widoczne na ujęciu od lewej."
+E0E6,Krakowska 17,1,1220.Bk,pomiary.md,bdot-id,0,,,Zaznaczyć głębsze ościeża pod wspólnym gzymsem. Zweryfikować drzwi i napisy na zdjęciu z bliska. Poprawić kontrast oznakowania,REJECTED,,,,Uzupełnić widoki uliczne i porównać obrys,80,REJECTED,75,Zaznaczyć głębsze ościeża pod wspólnym gzymsem. Zweryfikować drzwi i napisy na zdjęciu z bliska. Poprawić kontrast oznakowania
+DC6F,,1,1230.Ph,pomiary.md,bdot-id,0,,,Doprecyzować próg,REJECTED,,,,Uzupełnić widoki uliczne i porównać obrys,80,REJECTED,71,Doprecyzować próg
+E253,,1,1242.Gr,pomiary.md,bdot-id,0,,,Zbliżyć kamerę,REJECTED,,,,Uzupełnić widoki uliczne i porównać obrys,80,REJECTED,63,Zbliżyć kamerę
+osm-221182696,,1,yes,pomiary.md,unknown,0,,,Wyodrębnić drzwi,REJECTED,,,,Uzupełnić widoki uliczne i porównać obrys,80,REJECTED,68,Wyodrębnić drzwi
+D7D4,Józefa Sowińskiego 2,1,1122.Dw,poczatek.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Porównać model z kartą i uzupełnić brakujące obserwacje,80,PENDING TECHNICAL REVIEW,84,"Uwydatnić ślimacznice szczytu i łuk nad drzwiami balkonowymi, zmniejszyć czarne otwory w cokole. Doświetlić ciemne przyziemie"
+D7D3,Józefa Sowińskiego 4,1,1122.Dw,poczatek.md,bdot-id,0,,,Zdjąć stronę drzwi,REJECTED,,,,Porównać model z kartą i uzupełnić brakujące obserwacje,80,REJECTED,65,Zdjąć stronę drzwi
+D760,Ignacego Mościckiego 8,1,1261.Dk,dachy.md,bdot-id,0,,,Zlokalizować drzwi,REJECTED,,,,Porównać model z kartą i uzupełnić brakujące obserwacje,80,REJECTED,64,Zlokalizować drzwi
+DA5D,,1,1230.Ph,dachy.md,bdot-id,0,,,Rozwinąć okap,REJECTED,,,,Porównać model z kartą i uzupełnić brakujące obserwacje,80,REJECTED,72,Rozwinąć okap
+osm-1077489184,,1,garage,pomiary.md,unknown,0,,,Obrys bez potwierdzonej odrębnej bryły,RESEARCH,,,,Wyjaśnić dopasowanie i wysokość,80,,,
+D724,Józefa Sowińskiego 6,1,1122.Dw,pomiary.md,bdot-id,0,,,Obniżyć detal drzwi,REJECTED,,,,Uzupełnić widoki uliczne i porównać obrys,80,REJECTED,69,Obniżyć detal drzwi
+E022,,1,1242.Gr,pomiary.md,bdot-id,0,,,Uwidocznić użytkową funkcję parteru,REJECTED,,,,Uzupełnić widoki uliczne i porównać obrys,80,REJECTED,66,Uwidocznić użytkową funkcję parteru
+D7D5,,1,1242.Gr,pomiary.md,bdot-id,0,,,Pokazać dostęp od spadku,REJECTED,,,,Uzupełnić widoki uliczne i porównać obrys,80,REJECTED,69,Pokazać dostęp od spadku
+osm-1076154096,,1,yes,pomiary.md,unknown,0,,,Obrys bez potwierdzonej odrębnej bryły,RESEARCH,,,,Wyjaśnić dopasowanie i wysokość,80,,,
+D7D6,Ignacego Mościckiego 5,1,1230.Ph,poczatek.md,bdot-id,0,,,Dodać okucia,REJECTED,,,mos-block1,Porównać model z kartą i uzupełnić brakujące obserwacje,80,REJECTED,72,Dodać okucia
+E0D3,Ignacego Mościckiego 10,1,1220.Ap,poczatek.md,bdot-id,3,78,81,Brak okien połaciowych i podziału placu. Sprawdzić rolety w ruchu.,LOCAL_ACCEPTED,audyt,4414ea0,mos-10a mos-10b mos-10c mos-block1 mos-group2 mos-group4 mos-group5,"Dopasować połać, dojście i odbicia wiatrołapu. Integracja z nr 12.",80,REJECTED,71,Objąć całe wejście
+D7D7,Ignacego Mościckiego 7,1,1122.Dw,poczatek.md,bdot-id,2,73,82,"Skrajna krata i cokół blisko gruntu, rury przy pałacu.",LOCAL_ACCEPTED,audyt,f0be88b,mos-7a mos-7b mos-block1 mos-group2 mos-group4 mos-group5,"Zmierzyć prześwit, poprawić antenę, sprawdzić w mieście.",80,REJECTED,68,Uwydatnić cokół
+D6AD,Ignacego Mościckiego 9,1,1130.Dp,poczatek.md,bdot-id,3,80,82,"Ogród, napis na tablicy, fryz i luneta.",LOCAL_ACCEPTED,audyt,f0be88b,mos-9a mos-9b mos-9c mos-block1 mos-group2 mos-group4 mos-group5,"Sprawdzić styk z nr 7, migotanie i porównać w pełnym mieście.",80,REJECTED,66,Odszukać wejście
+E0CF,Ignacego Mościckiego 12,1,1220.Sf,starowolskiego.md,bdot-id,4,84,86,"Niepotwierdzony tył, baner i parking uproszczone. Do wyjaśnienia zachodnia część dachu.",LOCAL_ACCEPTED,audyt,cd3715e,mos-12b mos-12c mos-12d mos-12f mos-group2 mos-group4 mos-group5,"Zbadać przerwę 1,33 m między ogrodzeniem a D7F4 i chodnik przy autach.",80,REJECTED,67,Odsłonić oba skosy
+E0D2,Ignacego Mościckiego 12,1,1110.Dj,pomiary.md,bdot-id,0,,,Opracować cokół,REJECTED,,,,Uzupełnić widoki uliczne i porównać obrys,80,REJECTED,69,Opracować cokół
+E0D1,,1,1230.Ph,pomiary.md,bdot-id,0,,,Skierować front na schody,REJECTED,,,,Uzupełnić widoki uliczne i porównać obrys,80,REJECTED,78,Skierować front na schody
+osm-221183006,Ignacego Mościckiego 12,1,rozbieżny obrys,dachy.md,EGiB / ULDK,0,,,Dawny obrys 111_BUD w BDOT nie odpowiada obecnemu 112_BUD.,RESEARCH,,,,Opracować tylko tylny obiekt 112_BUD i ogrodzenie od ulicy.,80,,,
+D7F4,Ignacego Mościckiego 14,1,1264.Po,starowolskiego.md,bdot-id,0,,,Oświetlić próg,REJECTED,,,,Porównać model z kartą i uzupełnić brakujące obserwacje,80,REJECTED,72,Oświetlić próg
+DA5F,Szymona Starowolskiego 4,2,1122.Dw,pomiary.md,bdot-id,0,,,Pokazać drzwi,REJECTED,,,,Uzupełnić widoki uliczne i porównać obrys,80,REJECTED,66,Pokazać drzwi
+E013,Szymona Starowolskiego 2a,2,1122.Dw,pomiary.md,bdot-id,0,,,Skorygować środek frontu,REJECTED,,,,Uzupełnić widoki uliczne i porównać obrys,80,REJECTED,63,Skorygować środek frontu
+DF80,Ignacego Mościckiego 16,2,1122.Dw,nid.md,bdot-id,0,,,Pokazać drzwi,REJECTED,,,,Porównać model z kartą i uzupełnić brakujące obserwacje,80,REJECTED,64,Pokazać drzwi
+E012,Ignacego Mościckiego 13 / Szymona Starowolskiego 2,2,1122.Dw,starowolskiego.md,bdot-id,0,,,Szerzej pokazać dół,REJECTED,,,,Porównać model z kartą i uzupełnić brakujące obserwacje,80,REJECTED,69,Szerzej pokazać dół
+DC72,Ignacego Mościckiego 15a,2,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+E010,,2,1242.Gr,pomiary.md,bdot-id,0,,,Zdjąć na wprost,REJECTED,,,,Uzupełnić widoki uliczne i porównać obrys,80,REJECTED,68,Zdjąć na wprost
+E011,Ignacego Mościckiego 15a,2,1110.Dj,pomiary.md,bdot-id,0,,,Urozmaicić przyziemie,REJECTED,,,,Uzupełnić widoki uliczne i porównać obrys,80,REJECTED,71,Urozmaicić przyziemie
+DF7E,Ignacego Mościckiego 18,2,1130.Kl,dachy.md,bdot-id,0,,,Dopracować zwieńczenie,REJECTED,,,,Porównać model z kartą i uzupełnić brakujące obserwacje,80,REJECTED,73,Dopracować zwieńczenie
+DB29,Ignacego Mościckiego 15,2,1122.Dw,nid.md,bdot-id,0,,,Zdjąć lewą bramę,REJECTED,,,,Porównać model z kartą i uzupełnić brakujące obserwacje,80,REJECTED,71,Zdjąć lewą bramę
+osm-1144163856,,2,yes,pomiary.md,unknown,0,,,Obrys bez potwierdzonej odrębnej bryły,RESEARCH,,,,Wyjaśnić dopasowanie i wysokość,80,,,
+DF7F,,2,1242.Gr,pomiary.md,bdot-id,0,,,Pokazać obiekt od przeciwnej strony z widoczną granicą sąsiada,REJECTED,,,,Uzupełnić widoki uliczne i porównać obrys,80,REJECTED,38,Pokazać obiekt od przeciwnej strony z widoczną granicą sąsiada
+DF5C,Zygmunta Krasińskiego 21,2,1110.Dj,pomiary.md,bdot-id,0,,,Objąć cały portal,REJECTED,,,,Uzupełnić widoki uliczne i porównać obrys,80,REJECTED,68,Objąć cały portal
+DF7D,Ignacego Mościckiego 20,2,1122.Dw,dachy.md,bdot-id,0,,,Opracować jednakowe powtarzalne osie,REJECTED,,,,Porównać model z kartą i uzupełnić brakujące obserwacje,80,REJECTED,72,Opracować jednakowe powtarzalne osie
+E00F,Ignacego Mościckiego 17,2,1122.Dw,starowolskiego.md,bdot-id,0,,,Zbliżyć skrajną bramę,REJECTED,,,,Porównać model z kartą i uzupełnić brakujące obserwacje,80,REJECTED,66,Zbliżyć skrajną bramę
+D67A,Zygmunta Krasińskiego 15,2,1122.Dw,pomiary.md,bdot-id,0,,,Doprecyzować klamki,REJECTED,,,,Uzupełnić widoki uliczne i porównać obrys,80,REJECTED,73,Doprecyzować klamki
+DF7C,Ignacego Mościckiego 22,2,1122.Dw,starowolskiego.md,bdot-id,0,,,Urozmaicić górne piętra,REJECTED,,,,Porównać model z kartą i uzupełnić brakujące obserwacje,80,REJECTED,73,Urozmaicić górne piętra
+osm-1144163767,,2,yes,pomiary.md,unknown,0,,,Obrys bez potwierdzonej odrębnej bryły,RESEARCH,,,,Wyjaśnić dopasowanie i wysokość,80,,,
+DF7B,Ignacego Mościckiego 24,2,1122.Dw,pomiary.md,bdot-id,0,,,Obniżyć kadr,REJECTED,,,,Uzupełnić widoki uliczne i porównać obrys,80,REJECTED,71,Obniżyć kadr
+E10E,Zygmunta Krasińskiego 10 / Zygmunta Krasińskiego 10a,2,1122.Dw,pomiary.md,bdot-id,0,,,Wyróżnić portal,REJECTED,,,,Uzupełnić widoki uliczne i porównać obrys,80,REJECTED,71,Wyróżnić portal
+DF38,Zygmunta Krasińskiego 16,2,1122.Dw,nid.md,bdot-id,0,,,Rozróżnić portale,REJECTED,,,,Porównać model z kartą i uzupełnić brakujące obserwacje,80,REJECTED,71,Rozróżnić portale
+DF37,Ignacego Mościckiego 19,2,1122.Dw,nid.md,bdot-id,0,,,Wyróżnić osie pięter,REJECTED,,,,Porównać model z kartą i uzupełnić brakujące obserwacje,80,REJECTED,72,Wyróżnić osie pięter
+DF7A,,2,1242.Gr,pomiary.md,bdot-id,0,,,Pokazać dostęp,REJECTED,,,,Uzupełnić widoki uliczne i porównać obrys,80,REJECTED,65,Pokazać dostęp
+osm-1141781255,,2,outbuilding,pomiary.md,unknown,0,,,Obrys bez potwierdzonej odrębnej bryły,RESEARCH,,,,Wyjaśnić dopasowanie i wysokość,80,,,
+DF79,Ignacego Mościckiego 26,2,1122.Dw,pomiary.md,bdot-id,0,,,Objąć próg w detalu,REJECTED,,,,Uzupełnić widoki uliczne i porównać obrys,80,REJECTED,69,Objąć próg w detalu
+osm-1490284855,,2,yes,pomiary.md,unknown,0,,,Obrys bez potwierdzonej odrębnej bryły,RESEARCH,,,,Wyjaśnić dopasowanie i wysokość,80,,,
+E0D5,Przecznica Strusińska 16,2,1110.Dj,pomiary.md,bdot-id,0,,,Obniżyć zbliżenie,REJECTED,,,,Uzupełnić widoki uliczne i porównać obrys,80,REJECTED,70,Obniżyć zbliżenie
+E0D6,Przecznica Strusińska 14,2,1110.Dj,pomiary.md,bdot-id,0,,,Skupić detal na drzwiach,REJECTED,,,,Uzupełnić widoki uliczne i porównać obrys,80,REJECTED,69,Skupić detal na drzwiach
+E056,Ignacego Mościckiego 28,2,1122.Dw,pomiary.md,bdot-id,0,,,Zbliżyć wejście,REJECTED,,,,Uzupełnić widoki uliczne i porównać obrys,80,REJECTED,66,Zbliżyć wejście
+osm-1036991611,,2,yes,pomiary.md,unknown,0,,,Obrys bez potwierdzonej odrębnej bryły,RESEARCH,,,,Wyjaśnić dopasowanie i wysokość,80,,,
+DA10,Ignacego Mościckiego 23,2,1122.Dw,pomiary.md,bdot-id,0,,,Zróżnicować parter,REJECTED,,,,Uzupełnić widoki uliczne i porównać obrys,80,REJECTED,69,Zróżnicować parter
+DA11,Powstańców Warszawy 13,2,1122.Dw,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+D74B,Ignacego Mościckiego 30,2,1122.Dw,pomiary.md,bdot-id,0,,,Opracować parter,REJECTED,,,,Uzupełnić widoki uliczne i porównać obrys,80,REJECTED,67,Opracować parter
+E192,Powstańców Warszawy 7,2,1122.Dw,pomiary.md,bdot-id,0,,,Dodać oprawę,REJECTED,,,,Uzupełnić widoki uliczne i porównać obrys,80,REJECTED,71,Dodać oprawę
+E6C1,,2,1230.Ph,pomiary.md,bdot-id,0,,,Ująć dostęp,REJECTED,,,,Uzupełnić widoki uliczne i porównać obrys,80,REJECTED,64,Ująć dostęp
+E191,Powstańców Warszawy 6,2,1122.Dw,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Uzupełnić widoki uliczne i porównać obrys,80,PASS,81,"Pogłębić wnęki okien i poszerzyć żółte obramienia przy klatkach. Sprawdzić stopnie i położenie balkonów po drugiej stronie na osobnych zdjęciach. Zróżnicować przeszklenia klatek Powstańców Warszawy 6. Pięć kondygnacji, piony ciemnych okien klatek, pas żółtego przyziemia, okna piwnicy oraz schody. Na elewacji od ulicy nie ma nadmiarowych balkonów. Potwierdzone 279 próbek dachu i 108 ścian."
+DF78,Ignacego Mościckiego 32,2,1122.Dw,pomiary.md,bdot-id,0,,,Objąć próg,REJECTED,,,,Uzupełnić widoki uliczne i porównać obrys,80,REJECTED,69,Objąć próg
+D967,Ignacego Mościckiego 25,2,1220.Bk,pomiary.md,bdot-id,0,,,Skupić zbliżenie na wejściu,REJECTED,,,,Uzupełnić widoki uliczne i porównać obrys,80,REJECTED,74,Skupić zbliżenie na wejściu
+E0E2,,2,1242.Gr,pomiary.md,bdot-id,0,,,Pokazać próg,REJECTED,,,,Uzupełnić widoki uliczne i porównać obrys,80,REJECTED,70,Pokazać próg
+DF77,Ignacego Mościckiego 34,2,1122.Dw,pomiary.md,bdot-id,0,,,Pokazać drzwi z bliska,REJECTED,,,,Uzupełnić widoki uliczne i porównać obrys,80,REJECTED,68,Pokazać drzwi z bliska
+DEBC,Ignacego Mościckiego 36,3,1230.Ph,pomiary.md,bdot-id,0,,,Pokazać próg,REJECTED,,,,Uzupełnić widoki uliczne i porównać obrys,80,REJECTED,71,Pokazać próg
+E86B,,3,1252.Mg,pomiary.md,bdot-id,0,,,Odróżnić wejścia,REJECTED,,,,Uzupełnić widoki uliczne i porównać obrys,80,REJECTED,69,Odróżnić wejścia
+DA70,,3,1220.Sf,pomiary.md,bdot-id,0,,,Wyróżnić właściwe drzwi,REJECTED,,,,Uzupełnić widoki uliczne i porównać obrys,80,REJECTED,69,Wyróżnić właściwe drzwi
+osm-229322869,Kornela Ujejskiego 13a,3,yes,pomiary.md,unknown,0,,,Obrys bez potwierdzonej odrębnej bryły,RESEARCH,,,,Wyjaśnić dopasowanie i wysokość,80,,,
+DEBD,Ignacego Mościckiego 40,3,1230.Ph,pomiary.md,bdot-id,0,,,Przesunąć detal na wejście,REJECTED,,,,Uzupełnić widoki uliczne i porównać obrys,80,REJECTED,68,Przesunąć detal na wejście
+DF45,Ignacego Mościckiego 27A · Muzeum,3,1262.Mz,skrzyzowania.md,bdot-id,0,,,Przesunąć detal na drzwi,REJECTED,,,,Porównać model z kartą i uzupełnić brakujące obserwacje,80,REJECTED,67,Przesunąć detal na drzwi
+DEBE,Ignacego Mościckiego 40,3,1230.Ph,pomiary.md,bdot-id,0,,,Zbliżyć drzwi,REJECTED,,,,Uzupełnić widoki uliczne i porównać obrys,80,REJECTED,67,Zbliżyć drzwi
+DEBA,Kornela Ujejskiego 13,3,1122.Dw,pomiary.md,bdot-id,0,,,Obrócić kamerę na budynek,REJECTED,,,,Uzupełnić widoki uliczne i porównać obrys,80,REJECTED,63,Obrócić kamerę na budynek
+osm-229322765,,3,yes,pomiary.md,unknown,0,,,Obrys bez potwierdzonej odrębnej bryły,RESEARCH,,,,Wyjaśnić dopasowanie i wysokość,80,,,
+DEB9,Kornela Ujejskiego 26,3,1122.Dw,pomiary.md,bdot-id,0,,,Ominąć bliski mur,REJECTED,,,,Uzupełnić widoki uliczne i porównać obrys,80,REJECTED,69,Ominąć bliski mur
+DEB8,Kornela Ujejskiego 24,3,1122.Dw,pomiary.md,bdot-id,0,,,Opracować portal,REJECTED,,,,Uzupełnić widoki uliczne i porównać obrys,80,REJECTED,72,Opracować portal
+DDFF,Kornela Ujejskiego 22,3,1220.Sf,pomiary.md,bdot-id,0,,,Doprecyzować okucia,REJECTED,,,,Uzupełnić widoki uliczne i porównać obrys,80,REJECTED,72,Doprecyzować okucia
+DEBF,Ignacego Mościckiego 44,3,1122.Dw,pomiary.md,bdot-id,0,,,Wzbogacić obramienia,REJECTED,,,,Uzupełnić widoki uliczne i porównać obrys,80,REJECTED,72,Wzbogacić obramienia
+DF44,Ignacego Mościckiego 27 / Ignacego Mościckiego 27A,3,1220.Sf,pomiary.md,bdot-id,0,,,Przybliżyć bramę,REJECTED,,,,Uzupełnić widoki uliczne i porównać obrys,80,REJECTED,67,Przybliżyć bramę
+DEC0,Ignacego Mościckiego 46,3,1110.Dj,nid.md,bdot-id,0,,,Pokazać główne wejście,REJECTED,,,,Porównać model z kartą i uzupełnić brakujące obserwacje,80,REJECTED,69,Pokazać główne wejście
+DF43,Ignacego Mościckiego 29,3,1230.Ph,pomiary.md,bdot-id,0,,,Pokazać drzwi w zbliżeniu,REJECTED,,,,Uzupełnić widoki uliczne i porównać obrys,80,REJECTED,70,Pokazać drzwi w zbliżeniu
+DEC2,Ignacego Mościckiego 48,3,1122.Dw,pomiary.md,bdot-id,0,,,Przesunąć kadr poza ścianę,REJECTED,,,,Uzupełnić widoki uliczne i porównać obrys,80,REJECTED,67,Przesunąć kadr poza ścianę
+DB21,Ignacego Mościckiego 27a,3,1130.In,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+E0E1,Sokoła 2 / Sokoła 4,3,1110.Dj,pomiary.md,bdot-id,0,,,Opracować głębię drzwi,REJECTED,,,,Uzupełnić widoki uliczne i porównać obrys,80,REJECTED,69,Opracować głębię drzwi
+E7E6,Ignacego Mościckiego 31,3,1110.Dj,pomiary.md,bdot-id,0,,,Doświetlić próg,REJECTED,,,,Uzupełnić widoki uliczne i porównać obrys,80,REJECTED,76,Doświetlić próg
+E8F1,Ignacego Mościckiego 31,3,1110.Dj,pomiary.md,bdot-id,0,,,Przybliżyć wejście,REJECTED,,,,Uzupełnić widoki uliczne i porównać obrys,80,REJECTED,69,Przybliżyć wejście
+DC7B,,3,1230.Ph,pomiary.md,bdot-id,0,,,Sprawdzić obrys i pokazać stronę od drzwi,REJECTED,,,,Uzupełnić widoki uliczne i porównać obrys,80,REJECTED,40,Sprawdzić obrys i pokazać stronę od drzwi
+osm-1021606367,Ignacego Mościckiego 31B,3,1110.Dj,pomiary.md,bdot-overlap,0,,,Obrys bez potwierdzonej odrębnej bryły,RESEARCH,,,,Wyjaśnić dopasowanie i wysokość,80,,,
+E84A,Ignacego Mościckiego 50,3,1211.Rj,nid.md,bdot-id,0,,,Pokazać drzwi,REJECTED,,,,Porównać model z kartą i uzupełnić brakujące obserwacje,80,REJECTED,68,Pokazać drzwi
+DC7C,Sokoła 3,3,1122.Dw,pomiary.md,bdot-id,0,,,Wycelować w próg,REJECTED,,,,Uzupełnić widoki uliczne i porównać obrys,80,REJECTED,70,Wycelować w próg
+DF76,,3,1252.Mg,pomiary.md,bdot-id,0,,,Pokazać wejście,REJECTED,,,,Uzupełnić widoki uliczne i porównać obrys,80,REJECTED,68,Pokazać wejście
+D6A9,Ignacego Mościckiego 33,3,1110.Dj,pomiary.md,bdot-id,0,,,Pokazać wejście,REJECTED,,,,Uzupełnić widoki uliczne i porównać obrys,80,REJECTED,65,Pokazać wejście
+DF41,,3,1230.Ph,pomiary.md,bdot-id,0,,,Zbliżyć wejście,REJECTED,,,,Uzupełnić widoki uliczne i porównać obrys,80,REJECTED,69,Zbliżyć wejście
+E01C,Ignacego Mościckiego 52,3,1230.Ph,nid.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+osm-229322893,,3,yes,pomiary.md,unknown,0,,,Obrys bez potwierdzonej odrębnej bryły,RESEARCH,,,,Wyjaśnić dopasowanie i wysokość,80,,,
+DF42,Ignacego Mościckiego 35,3,1122.Dw,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+DEC3,Ignacego Mościckiego 52,3,1230.Ph,nid.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+DC79,Kazimierza Pułaskiego 27,3,1110.Dj,nid.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+DE7A,Kazimierza Pułaskiego 31,3,1122.Dw,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+DD24,Kazimierza Pułaskiego 33,3,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+D80E,Kazimierza Pułaskiego 26,4,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+DBBB,Ignacego Mościckiego 54,4,1230.Ph,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+DC0E,Kazimierza Pułaskiego 30,4,1122.Dw,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+DBBA,,4,1230.Ph,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+DBB9,Ignacego Mościckiego 56,4,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+DA2A,Kazimierza Pułaskiego 30a,4,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+osm-946412136,Ignacego Mościckiego 58a,4,1110.Dj,pomiary.md,bdot-overlap,0,,,Obrys bez potwierdzonej odrębnej bryły,RESEARCH,,,,Wyjaśnić dopasowanie i wysokość,80,,,
+DB08,Ignacego Mościckiego 58,4,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+DF14,Ignacego Mościckiego 41,4,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+E8A5,Ignacego Mościckiego 60,4,1110.Dj,pomiary.md,bdot-overlap,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+DA6D,,4,1271.Bg,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+DB06,Ignacego Mościckiego 62,4,1110.Dj,wilsona-zachod.md,bdot-overlap,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+DF13,Ignacego Mościckiego 43,4,1122.Dw,pomiary.md,bdot-overlap,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+DF12,Ignacego Mościckiego 45,4,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+DB05,Ignacego Mościckiego 64,4,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+DB02,,4,1242.Gr,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+DB00,Ignacego Mościckiego 64b,4,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+DB01,Ignacego Mościckiego 64a,4,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+DB03,,4,1230.Ph,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+DB04,,4,1242.Gr,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+DF11,Ignacego Mościckiego 47,4,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+D870,Woodrowa Wilsona 1,4,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+D86F,Woodrowa Wilsona 3,4,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+E36B,Ignacego Mościckiego 66a,4,1110.Dj,wilsona-zachod.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+E1B1,Ignacego Mościckiego 66,4,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+E3B7,,4,1230.Ph,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+E0FE,Woodrowa Wilsona 2,4,1230.Dh,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+DAFF,Ignacego Mościckiego 68,4,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+D766,Ignacego Mościckiego 70,4,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+D96F,,4,1230.Ph,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+DAFE,,4,1230.Ph,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+DF10,Ignacego Mościckiego 51,4,1122.Dw,wilsona-zachod.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+E0E0,Ignacego Mościckiego 72 / Ignacego Mościckiego 72/1,4,1122.Dw,nid.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+DAFD,Ignacego Mościckiego 74,4,1122.Dw,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+DA4E,Ignacego Mościckiego 76,4,1122.Dw,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+DF0E,,4,1110.Dj,egib.md,WFS / NMPT 2025,0,,,Brak potwierdzenia bryły z 2017 r. w skanie i ewidencji.,RESEARCH,,MOS-017,,Zachować wolną przestrzeń i zweryfikować w otoczeniu nr 55.,80,,,
+DA4D,Ignacego Mościckiego 78,4,1122.Dw,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+DF0D,Ignacego Mościckiego 55,4,1110.Dj,nid.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+DA4C,,4,1230.Ph,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+DA48,Władysława Reymonta 35,4,1122.Dw,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+DF0B,Ignacego Mościckiego 57,4,1110.Dj,wilsona-zachod.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+DF0C,,4,1271.Bg,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+DF0A,Ignacego Mościckiego 59a,4,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+DE54,Ignacego Mościckiego 59,4,1230.Ph,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+DC10,Rolnicza 2,4,1122.Dw,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+DA4B,Ignacego Mościckiego 86,5,1122.Dw,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+DA63,Ignacego Mościckiego 86a,5,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+DE52,Ignacego Mościckiego 65,5,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+DA4A,,5,1230.Ph,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+E0CD,Ignacego Mościckiego 88,5,1122.Dw,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+DD2C,Ignacego Mościckiego 67,5,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+DE50,Ignacego Mościckiego 69,5,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+osm-229322773,Ignacego Mościckiego 69,5,1110.Dj,pomiary.md,bdot-overlap,0,,,Obrys bez potwierdzonej odrębnej bryły,RESEARCH,,,,Wyjaśnić dopasowanie i wysokość,80,,,
+E0CB,Ignacego Mościckiego 90,5,1122.Dw,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+DE4E,Ignacego Mościckiego 75,5,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+DE4D,,5,1271.Bg,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+E0CC,Ignacego Mościckiego 92,5,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+E0CA,Ignacego Mościckiego 94,5,1122.Dw,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+E0FD,Ignacego Mościckiego 77,5,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+osm-1569562350,,5,1271.Bg,pomiary.md,bdot-overlap,0,,,Obrys bez potwierdzonej odrębnej bryły,RESEARCH,,,,Wyjaśnić dopasowanie i wysokość,80,,,
+DD97,Ignacego Mościckiego 79,5,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+DD98,,5,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+osm-1017772985,,5,detached,pomiary.md,osm-tag,0,,,Obrys bez potwierdzonej odrębnej bryły,RESEARCH,,,,Wyjaśnić dopasowanie i wysokość,80,,,
+DD96,Ignacego Mościckiego 79a,5,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+DE49,Ignacego Mościckiego 79b,5,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+D75E,Ignacego Mościckiego 96,5,1122.Dw,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+E080,Ignacego Mościckiego 81,5,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+D96A,Ignacego Mościckiego 81a,5,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+E0C9,Ignacego Mościckiego 98,5,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+E07E,Ignacego Mościckiego 83,5,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+osm-229326940,,5,1242.Gr,pomiary.md,bdot-overlap,0,,,Obrys bez potwierdzonej odrębnej bryły,RESEARCH,,,,Wyjaśnić dopasowanie i wysokość,80,,,
+DFC5,Ignacego Mościckiego 85,5,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+E0C8,Ignacego Mościckiego 102,5,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+DFC2,Ignacego Mościckiego 85a,5,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+DFC3,Ignacego Mościckiego 87,5,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+E0C7,Ignacego Mościckiego 104,6,1110.Dj,wilsona-zachod.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+osm-1569562351,,6,yes,pomiary.md,unknown,0,,,Obrys bez potwierdzonej odrębnej bryły,RESEARCH,,,,Wyjaśnić dopasowanie i wysokość,80,,,
+E0C6,,6,1271.Bg,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+E13D,Ignacego Mościckiego 89 / Osiedle 2,6,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+E0C5,,6,1271.Bg,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+DFC1,,6,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+DF5F,Ignacego Mościckiego 106,6,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+E0C2,,6,1230.Ph,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+osm-833077269,,6,roof,valdi.md,unknown,0,,,Obrys bez potwierdzonej odrębnej bryły,RESEARCH,,,,Wyjaśnić dopasowanie i wysokość,80,,,
+osm-1157729925,,6,roof,valdi.md,unknown,0,,,Obrys bez potwierdzonej odrębnej bryły,RESEARCH,,,,Wyjaśnić dopasowanie i wysokość,80,,,
+E0C3,,6,1230.Ph,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+osm-229322884,Ignacego Mościckiego 91,6,1230.Sp,valdi.md,bdot-overlap,0,,,Obrys bez potwierdzonej odrębnej bryły,RESEARCH,,,,Wyjaśnić dopasowanie i wysokość,80,,,
+E00D,Ignacego Mościckiego 108,6,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+osm-833077268,,6,roof,valdi.md,unknown,0,,,Obrys bez potwierdzonej odrębnej bryły,RESEARCH,,,,Wyjaśnić dopasowanie i wysokość,80,,,
+E00E,Ignacego Mościckiego 108a,6,1230.Ph,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+E00B,Ignacego Mościckiego 114,6,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+E082,Józefa Szujskiego 66,6,1130.Po,valdi.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+E00C,Ignacego Mościckiego 114a,6,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+E0DC,Chyszowska 32,6,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+E18E,,6,1230.Ph,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+osm-229326944,,6,1271.Bg,pomiary.md,bdot-overlap,0,,,Obrys bez potwierdzonej odrębnej bryły,RESEARCH,,,,Wyjaśnić dopasowanie i wysokość,80,,,
+E18D,Ignacego Mościckiego 118,6,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+E18C,Ignacego Mościckiego 120,6,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+E84D,,6,1252.Mg,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+E18A,Ignacego Mościckiego 124,6,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+E84C,,6,1252.Mg,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+E18B,Ignacego Mościckiego 122,6,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+E189,,6,1230.Ph,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+D671,Dobra 4,6,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+osm-1095487842,,6,1110.Dj,pomiary.md,bdot-overlap,0,,,Obrys bez potwierdzonej odrębnej bryły,RESEARCH,,,,Wyjaśnić dopasowanie i wysokość,80,,,
+E8C5,Ignacego Mościckiego 128,6,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+E8C4,Ignacego Mościckiego 130,6,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+E8C3,Ignacego Mościckiego 132,6,1110.Dj,pomiary.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+osm-906074649,Budynek przy przejeździe 115,7,yes,skrzyzowania.md,photo-2021,2,79,84,Wysokość i tylna ściana szacowane.,LOCAL_ACCEPTED,audyt,b0e94dd,mos-rail1 mos-rail2 mos-west8,Zweryfikować w ruchu w pełnym mieście.,80,,,
+osm-229459938,,7,1271.Bg,hodowlana.md,bdot-overlap,0,,,Obrys bez potwierdzonej odrębnej bryły,RESEARCH,,,,Wyjaśnić dopasowanie i wysokość,80,,,
+E846,Ignacego Mościckiego 134A,7,1110.Dj,hodowlana.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+osm-229460089,,7,yes,hodowlana.md,unknown,0,,,Obrys bez potwierdzonej odrębnej bryły,RESEARCH,,,,Wyjaśnić dopasowanie i wysokość,80,,,
+0EE5,Ignacego Mościckiego 134,7,1110.Dj,hodowlana.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+D4CC,Ignacego Mościckiego 111,7,1110.Dj,hodowlana.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+0469,Ignacego Mościckiego 113,7,1110.Dj,hodowlana.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+0EE4,Ignacego Mościckiego 136,7,1110.Dj,hodowlana.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
+osm-229346363,Ignacego Mościckiego 115,7,1110.Dj,hodowlana.md,bdot-overlap,0,,,Obrys bez potwierdzonej odrębnej bryły,RESEARCH,,,,Wyjaśnić dopasowanie i wysokość,80,,,
+JOIN,Styk terenu przy Dembowskiego,4,infrastruktura,ulica.md,OSM / ortofoto,3,,86,Brak szerokiego dojścia do Dembowskiego.,LOCAL_ACCEPTED,audyt,4414ea0,mos-join1 mos-join2 mos-join3,Rozszerzyć otoczenie próby i sprawdzić w ruchu.,80,,,
+HOD,Hodowlana · jezdnie i wyspa,7,infrastruktura,ulica.md,OSM / ortofoto,5,,72,"Ostre narożniki, za długa wyspa, brak parkingu i szpalerów.",REWORK,audyt,4414ea0,mos-west1 mos-west2 mos-west3 mos-west4 mos-west5 mos-west6 mos-west8,Odwzorować łuki i pola wyłączone z ruchu.,80,,,
+ZEBRA,Hodowlana · przejście piesze,7,infrastruktura,ulica.md,OSM / ortofoto,1,,82,Do sprawdzenia ruch i dojścia.,LOCAL_ACCEPTED,audyt,4414ea0,mos-west5 mos-west6 mos-west8,Zweryfikować ponownie po zmianach wlotu.,80,,,
+DECK,Płyty przejazdu kolejowego,7,infrastruktura,skrzyzowania.md,OSM / ortofoto,2,85,85,Pozostaje próba jazdy.,LOCAL_ACCEPTED,audyt,b0e94dd,mos-west7 mos-west8 mos-rail2,Zweryfikować w ruchu w pełnym mieście.,80,,,
+GATES,Urządzenia przejazdu kolejowego,7,infrastruktura,skrzyzowania.md,OSM / ortofoto,2,74,81,Rozstaw północny szacowany. Brakuje izolatorów.,LOCAL_ACCEPTED,audyt,b0e94dd,mos-west7 mos-west8 mos-rail2,Zweryfikować w ruchu w pełnym mieście.,80,,,
+BIKE,Hodowlana · przejazd rowerowy,7,infrastruktura,ulica.md,OSM / ortofoto,1,,76,Brak ciągłości przy krawędzi i piktogramów.,REWORK,audyt,4414ea0,mos-west5 mos-west6 mos-west8,Dopasować łuk trasy i obniżenia.,80,,,
+PKP,Przejazd kolejowy · linia 115,7,infrastruktura,skrzyzowania.md,OSM / ortofoto,4,77,82,"Brak ogrodzenia, zieleni i kompletnego otoczenia. Przewody zanikają z odległości.",LOCAL_ACCEPTED,audyt,b0e94dd,mos-west5 mos-west6 mos-west7 mos-west8 mos-rail2,Zweryfikować w ruchu w pełnym mieście.,80,,,
+W255877872,Mościckiego · węzły 0–6,1,jezdnia,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+W1190112978,Mościckiego · węzły 6–7,1,jezdnia,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+W1190112977,Mościckiego · węzły 7–17,1,jezdnia,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+W1190112976,Mościckiego · węzły 17–21,2,jezdnia,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+W1190112975,Mościckiego · węzły 21–24,2,jezdnia,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+W1190112972,Mościckiego · węzły 24–26,2,jezdnia,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+W1190112973,Mościckiego · węzły 26–27,2,jezdnia,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+W1190112974,Mościckiego · węzły 27–28,2,jezdnia,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+W676645345,Mościckiego · węzły 28–30,2,jezdnia,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+W949764354,Mościckiego · węzły 30–43,3,jezdnia,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+W173067537,Mościckiego · węzły 43–52,3,jezdnia,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+W539464871,Mościckiego · węzły 52–55,4,jezdnia,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+W1520545826,Mościckiego · węzły 55–59,5,jezdnia,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+W1520545827,Mościckiego · węzły 59–68,5,jezdnia,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+W1520545828,Mościckiego · węzły 68–69,5,jezdnia,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+W1520545830,Mościckiego · węzły 69–70,5,jezdnia,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+W1520545829,Mościckiego · węzły 70–71,6,jezdnia,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+W539464872,Mościckiego · węzły 71–74,6,jezdnia,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+W231807674,Mościckiego · węzły 74–80,6,jezdnia,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+W205220652,Mościckiego · węzły 80–82,6,jezdnia,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+W287851505,Mościckiego · węzły 82–86,7,jezdnia,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+W833077265,Mościckiego · węzły 86–87,7,jezdnia,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+N584467152,Sygnalizacja · X -612,3,traffic_signals,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+N1838930836,Sygnalizacja · X -819,3,traffic_signals,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+N3150258851,Kosz · X -533,2,waste_basket,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+N4958532748,Mościckiego 01 - Szkotnik,3,bus_stop,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+N4958532749,Mościckiego 02 - Pułaskiego,4,bus_stop,ulica.md,OSM / ortofoto,6,78,85,"Brak drzewa i lampy po stronie wschodniej, niepewne aktualne barwy.",LOCAL_ACCEPTED,audyt,MOS-014,mos-life1 mos-life2 mos-life3 mos-life4 mos-life5 mos-life6,"Sprawdzić mijanie, dojście do rozkładu oraz przejazd w mieście.",80,,,
+N4958532750,Mościckiego 04 - Wiejska,5,bus_stop,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+N4958532751,Mościckiego 05 - Osiedle,5,bus_stop,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+N4958532752,Mościckiego 06 - Piekarnia,6,bus_stop,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+N6180949079,Przejście · X -597,2,crossing,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+N7196233078,Przejście · X -353,1,crossing,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+N7196233079,Przejście · X -361,2,crossing,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+N7196233080,Przejście · X -347,1,crossing,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+N7196233081,Przejście · X -355,2,crossing,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+N8596268617,Przejście · X -652,3,crossing,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+N8596268626,Przejście · X -759,3,crossing,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+N8994120690,Przejście · X -656,3,crossing,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+N8994120697,Przejście · X -631,3,crossing,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+N9217115734,Przejście · X -176,1,crossing,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+N9245939459,Przejście · X -430,2,crossing,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+N9245939461,Przejście · X -443,2,crossing,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+N9249063048,Przejście · X -802,3,crossing,ulica.md,OSM / ortofoto,3,82,84,"Wschodnia linia przesunięta o 4,5 m, zachodnia bez potwierdzenia. Brak wysięgnika.",LOCAL_ACCEPTED,audyt,MOS-015,mos-cross1 mos-cross2 mos-cross3 mos-back1,Poprawić oznakowanie. Zmierzyć położenie zderzaków i sprawdzić kolejkę.,80,,,
+N9249145034,Przejście · X -167,1,crossing,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+N9422292867,Przejście · X -1472,5,crossing,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+N9422314946,Przejście · X -1281,5,crossing,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+N9550515131,Przejście · X -611,2,crossing,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+N9620753054,Przejście · X -1764,6,crossing,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+N9620796782,Przejście · X -1620,6,crossing,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+N9620796784,Przejście · X -1592,6,crossing,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+N9620796828,Przejście · X -1433,5,crossing,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+N9620796829,Przejście · X -1304,5,crossing,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+N9620796831,Przejście · X -1654,6,crossing,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+N12036608803,Przejście · X -1106,4,crossing,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+N14426949284,Przejście · X -957,4,crossing,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+T44,Mościckiego 03 - Rolnicza,4,bus_stop,ulica.md,ortofoto / IKC / wykaz miejski,2,74,87,"Trawniki i linie zatoki niekompletne, rozkład uproszczony.",LOCAL_ACCEPTED,audyt,MOS-014,mos-03a mos-03b,"Sprawdzić mijanie, dojście do rozkładu oraz przejazd w mieście.",80,,,
+P309692896-1,Dojście · X -532,2,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P506087611-1,Dojście · X -885,4,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P527082558-1,Dojście · X -1847,7,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P660161593-1,Dojście · X -590,2,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P770922437-1,Dojście · X -362,2,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P770922439-1,Dojście · X -349,1,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P770922439-2,Dojście · X -353,1,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P770922440-1,Dojście · X -360,2,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P770922441-1,Dojście · X -345,1,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P770922442-1,Dojście · X -356,2,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P770922443-1,Dojście · X -362,2,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P770922444-1,Dojście · X -347,1,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P770922447-1,Dojście · X -354,2,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P922530005-1,Dojście · X -1239,5,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P922530006-1,Dojście · X -1283,5,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P922530007-1,Dojście · X -1268,5,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P922530007-2,Dojście · X -1246,5,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P922530010-1,Dojście · X -1239,5,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P922530011-1,Dojście · X -1239,5,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P922530012-1,Dojście · X -1216,5,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P922530016-1,Dojście · X -1338,5,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P922530017-1,Dojście · X -1383,5,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P922530018-1,Dojście · X -1383,5,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P922530019-1,Dojście · X -1383,5,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P922530020-1,Dojście · X -1386,5,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P922894826-1,Dojście · X -1121,4,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P922894827-1,Dojście · X -1216,5,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P922894831-1,Dojście · X -1122,4,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P922894832-1,Dojście · X -1191,5,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P922894833-1,Dojście · X -1165,5,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P922894834-1,Dojście · X -1153,4,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P922894835-1,Dojście · X -1140,4,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P922894838-1,Dojście · X -1111,4,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P926328140-1,Dojście · X -647,3,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P926328141-1,Dojście · X -646,3,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P926328142-1,Dojście · X -658,3,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P926328143-1,Dojście · X -810,3,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P926328148-1,Dojście · X -753,3,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P926328149-1,Dojście · X -764,3,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P971763573-1,Dojście · X -813,3,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P971763575-1,Dojście · X -631,3,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P1001735933-1,Dojście · X -440,2,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P1001735935-1,Dojście · X -431,2,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P1001735936-1,Dojście · X -451,2,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P1002129451-1,Dojście · X -802,3,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P1002129452-1,Dojście · X -823,4,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P1002129453-1,Dojście · X -757,3,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P1002137290-1,Dojście · X -171,1,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P1002137291-1,Dojście · X -171,1,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P1004516443-1,Dojście · X -177,1,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P1020114122-1,Dojście · X -1847,7,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P1020116965-1,Dojście · X -1890,7,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P1020116966-1,Dojście · X -1864,7,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P1020116967-1,Dojście · X -1833,7,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P1021615530-1,Dojście · X -1595,6,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P1021615531-1,Dojście · X -1176,5,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P1021615574-1,Dojście · X -938,4,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P1036649385-1,Dojście · X -596,2,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P1036649386-1,Dojście · X -528,2,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P1036649388-1,Dojście · X -603,2,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P1036649397-1,Dojście · X -518,2,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P1036991614-1,Dojście · X -480,2,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P1036991615-1,Dojście · X -481,2,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P1036991616-1,Dojście · X -445,2,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P1037212953-1,Dojście · X -435,2,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P1046152180-1,Dojście · X -1833,7,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P1046158291-1,Dojście · X -1661,6,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P1046158292-1,Dojście · X -1651,6,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P1046158293-1,Dojście · X -1597,6,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P1046158299-1,Dojście · X -1582,6,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P1046158300-1,Dojście · X -1329,5,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P1046866363-1,Dojście · X -1555,6,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P1077489233-1,Dojście · X -326,1,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P1078553384-1,Dojście · X -531,2,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P1078553385-1,Dojście · X -517,2,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P1135977694-1,Dojście · X -1864,7,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P1138961232-1,Dojście · X -692,3,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P1138961257-1,Dojście · X -727,3,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P1138961261-1,Dojście · X -714,3,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P1150768002-1,Dojście · X -1836,7,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P1299370405-1,Dojście · X -1115,4,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P1299370406-1,Dojście · X -1117,4,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P1299370407-1,Dojście · X -1111,4,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P1299370408-1,Dojście · X -1101,4,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P1299370409-1,Dojście · X -1059,4,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P1299370410-1,Dojście · X -1051,4,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P1299370412-1,Dojście · X -1080,4,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P1299370414-1,Dojście · X -1101,4,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P1299370428-1,Dojście · X -1277,5,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P1491922989-1,Dojście · X -658,3,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P1494461092-1,Dojście · X -602,2,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P1494461093-1,Dojście · X -597,2,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P1497633577-1,Dojście · X -602,2,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P1523622380-1,Dojście · X -1900,7,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P1523622381-1,Dojście · X -1902,7,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P1548465810-1,Dojście · X -1110,4,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P1569562348-1,Dojście · X -1475,6,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P1579799416-1,Dojście · X -177,1,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,
+P1579799417-1,Dojście · X -167,1,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje,80,,,

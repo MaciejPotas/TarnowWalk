@@ -24,7 +24,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}nav{gap:7px;margin:
 <form onsubmit="return false"><input type="search" id="search" aria-label="Adres lub ID" placeholder="Adres lub ID obiektu">
 <select id="status" aria-label="Status"><option value="">Wszystkie statusy</option></select>
 <select id="grade" aria-label="Ocena"><option value="">Wszystkie oceny</option><option value="yes">Ocenione</option>
-<option value="low">Poniżej 80</option><option value="ok">Od 80</option><option value="none">Bez oceny</option></select>
+<option value="low">Poniżej progu</option><option value="ok">Próg osiągnięty</option><option value="none">Bez oceny</option></select>
 <select id="kind" aria-label="Rodzaj"><option value="">Wszystkie obiekty</option><option>budynek</option><option>ulica</option></select>
 <span id="count"></span></form>
 <main><aside id="list"></aside><article id="details"></article></main>
@@ -41,6 +41,8 @@ function show(r){
  for(const b of $('list').children)b.setAttribute('aria-pressed',String(b.value===current));
  const fmt=escapeText;
  let html='<section><small>SEKTOR '+fmt(r.sector)+'　/　'+fmt(r.id)+'　/　'+fmt(r.status)+'</small><h2>'+fmt(r.address||r.id)+'</h2>';
+ html+='<p>Wymagany wynik　'+fmt(r.minimum)+'/100</p>';
+ if(r.prior_decision)html+='<p><strong>Poprzedni przegląd miasta</strong>　'+fmt(r.prior_decision)+' · '+fmt(r.prior_visual||'—')+'/100<br>'+fmt(r.prior_note)+'</p>';
  if(r.score!=null)html+='<h3>'+(r.previous!=null?r.previous+' → ':'')+r.score+'/100 · '+fmt(r.reviewer)+' · '+fmt(r.commit)+'</h3>';
  if(r.kind==='budynek')html+='<p>'+fmt(r.geometry)+' · '+fmt(r.station)+' m od początku · '+fmt(r.side)+' · Kondygnacje '+fmt(r.levels||'—')+' · '+fmt(r.confidence)+'</p>';
  html+='<p>'+fmt(r.issues)+'</p><p><strong>Kolejny krok</strong>　'+fmt(r.next)+'</p><nav>'+link(r.doc,'Karta źródłowa');
@@ -69,7 +71,7 @@ function show(r){
 function filter(){
  const q=fold($('search').value.trim()),g=$('grade').value;
  const rows=data.rows.filter(r=>fold(r.id+' '+r.address).includes(q)&&(!$('status').value||r.status===$('status').value)&&
- (!$('kind').value||r.kind===$('kind').value)&&(!g||(g==='yes'?r.score!=null:g==='none'?r.score==null:g==='ok'?r.score>=80:r.score!=null&&r.score<80)));
+ (!$('kind').value||r.kind===$('kind').value)&&(!g||(g==='yes'?r.score!=null:g==='none'?r.score==null:g==='ok'?r.score>=r.minimum:r.score!=null&&r.score<r.minimum)));
  $('count').textContent=rows.length+' / '+data.rows.length;
  $('list').replaceChildren();$('details').replaceChildren();
  for(const r of rows){

@@ -96,7 +96,7 @@ def run():
     ids=[r['id'] for r in inventory]
     assert len(set(ids))==len(ids) and ids==[r['id'] for r in read('levels.csv')]
     shells=json.loads((MOS/'shells.json').read_bytes())
-    assert set(shells)==({r['id'] for r in inventory if r['geometry']=='survey'}-{'DC72'})|{'D6AD'}
+    assert set(shells)==({r['id'] for r in inventory if r['geometry']=='survey'}-{'DC72','DF0E'})|{'D6AD'}
     for key,(base,faces) in shells.items():
         assert {k for k,_ in faces}=={'Wall','Roof'}
         assert all(len(r)>=3 and min(p[2] for p in r)>=base-.02 for _,r in faces),key

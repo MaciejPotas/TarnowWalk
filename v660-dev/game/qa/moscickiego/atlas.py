@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[2]
 DOC = ROOT/'docs/v660/moscickiego'
 SPOT = ROOT.parent/'qa/spot'
 DATA = ROOT/'v660/moscickiego'
-FIELDS = 'id address sector type reference confidence iterations previous score issues status reviewer commit renders next'.split()
+FIELDS = 'id address sector type reference confidence iterations previous score issues status reviewer commit renders next minimum prior_decision prior_visual prior_note'.split()
 
 
 def read(name):
@@ -59,12 +59,14 @@ def entries():
     cards=sources()
     levels={r['id']:r for r in read('levels.csv')}
     lots=read('INVENTORY.csv')
+    policy={r['physical_id']:r for r in read('../building_policy.csv')}
+    history={r['id']:r for r in read('../visual_scores.csv')}
     rows=[]
     for r in lots:
         key=r['id']
         source=levels[key]
         card,notes=cards.get(key,('pomiary.md',''))
-        building=r['geometry']=='survey' and key!='DC72'
+        building=r['geometry']=='survey' and key not in ('DC72','DF0E')
         state='IMPLEMENTING' if building else 'RESEARCH'
         issue='Brak potwierdzenia fasady i detali'
         action='Uzupełnić widoki uliczne i porównać obrys'
@@ -77,6 +79,11 @@ def entries():
                  type=source['usage'] or r['type'] or 'budynek',confidence=source['confidence'] or 'nieznana',
                  levels=source['levels'],commit='4ba15f4' if building else '',
                  link='way/'+r['osm'] if r['osm'] else '')
+        prior=policy.get(key,{})
+        row.update(minimum=max(80,int(prior.get('minimum',80))),prior_decision=prior.get('prior_decision',''),
+                   prior_visual=prior.get('visual',''),prior_note=history.get(key,{}).get('obserwacje',''))
+        if row['prior_decision']=='REJECTED':
+            row.update(status='REJECTED',issues=row['prior_note'] or 'Do ponownej weryfikacji po starszej ocenie')
         rows.append(row)
     for key,name,sector,kind,link in street_entries():
         rows.append(dict(id=key,address=name,sector=sector,type=kind,kind='ulica',reference='ulica.md',
@@ -84,6 +91,7 @@ def entries():
                     next='Zestawić położenie z ujęciem i sprawdzić kolizje',link=link))
     for r in rows:
         key=r['id']
+        r.setdefault('minimum',80)
         trials=[]
         if key in reviews:
             r['status'],r['commit'],r['issues'],r['next'],trials=reviews[key]
@@ -96,6 +104,8 @@ def entries():
         scores=[score for _,score,_ in trials if score is not None]
         if scores:
             r['score']=scores[-1]
+            if r['status']=='LOCAL_ACCEPTED' and scores[-1]<r['minimum']:
+                raise ValueError('Below required minimum '+key)
             if len(scores)>1:r['previous']=scores[-2]
         if key in ('D7D6','D7D7','D6AD','E0D3'):
             r['renders']=(r['renders']+' mos-block1').strip()
@@ -115,6 +125,10 @@ def entries():
             r.update(reference='dachy.md',type='rozbieżny obrys',confidence='EGiB / ULDK',levels='',
                      issues='Dawny obrys 111_BUD w BDOT nie odpowiada obecnemu 112_BUD.',
                      next='Opracować tylko tylny obiekt 112_BUD i ogrodzenie od ulicy.')
+        if key=='DF0E':
+            r.update(reference='egib.md',confidence='WFS / NMPT 2025',commit='MOS-017',
+                     issues='Brak potwierdzenia bryły z 2017 r. w skanie i ewidencji.',
+                     next='Zachować wolną przestrzeń i zweryfikować w otoczeniu nr 55.')
         if key=='DF45':r['address']='Ignacego Mościckiego 27A · Muzeum'
         if key=='osm-906074649':
             r['address']='Budynek przy przejeździe 115'
@@ -140,8 +154,8 @@ def export(rows,dest):
     buildings=[r for r in rows if r['kind']=='budynek']
     scores=[r['score'] for r in buildings if 'score' in r]
     stats=Counter(r['status'] for r in buildings)
-    summary={'Obrysy':len(buildings),'Karty fasad':sum(r['reference'] not in ('pomiary.md','hodowlana.md','dachy.md') for r in buildings),
-             'Nowe bryły':sum(r['geometry']=='survey' and r['id']!='DC72' for r in buildings),
+    summary={'Obrysy':len(buildings),'Karty fasad':sum(r['reference'] not in ('pomiary.md','hodowlana.md','dachy.md','zaplecza.md','dziedzince.md','egib.md') for r in buildings),
+             'Nowe bryły':sum(r['geometry']=='survey' and r['id'] not in ('DC72','DF0E') for r in buildings),
              'Lokalnie':stats['LOCAL_ACCEPTED'],'PASS':stats['PASS'],'Odrzucone':stats['REJECTED'],
              'Blokady':stats['BLOCKED'],'Średnia ocenionych':round(mean(scores),1) if scores else '—',
              'Minimum':min(scores,default='—'),'Oceny budynków':sum(r['iterations'] for r in buildings)}

@@ -35,7 +35,7 @@
     "licenses/Walowa.txt": "403e2909bca3e755c6a5e6630063dd06deb0dbb91800e8d78de5481b9c232a92"
   },
   "files_revision": "W660C124",
-  "revision": "MOS-016",
+  "revision": "MOS-017",
   "source": {
     "citylife/atmosphere.gd": "c352041034a5b16c8392121107129536de9c6143bd4d37f54d53c07c2261659d",
     "citylife/coach.gdshader": "33bf91aa6eebc50d7b23fe6368daed842e2f8307645ceea2602b94151636df1e",
@@ -206,7 +206,7 @@
     "v660/moscickiego/rail.gd": "e5c8a6c13a705b0e60ac30188d690dc432950d43ee3d42a7910f2224cf8af54a",
     "v660/moscickiego/roads.json": "dc47eb1437003d1eb83e4010287695cf79cfa35e1fe35c0afaf630a9507045c4",
     "v660/moscickiego/route_test.gd": "5617d2b3f3748e4ccf3f3d8a7466e348420f1d123592ab5588ed94e986de7515",
-    "v660/moscickiego/shells.json": "ff6cd6ce06828c5bbdaae5206a5f8484283a304ee1dcc5e01aed3685320e91b3",
+    "v660/moscickiego/shells.json": "4c40ae52cb59dd79293ebf627a1f3978e4b3299da700dd6e99e67d701596b7ca",
     "v660/moscickiego/shelter.gd": "638aea60164779568948773b1d529591d6cb7e54e7558aa6a82e774f15c67f92",
     "v660/moscickiego/street.gd": "ac60335561db55393d6d6e97010018110d61c994d920971376a809578016a783",
     "v660/moscickiego/survey.gd": "4458fc8fad7b75aa1ace034fdbc5ca15193b1785587815a66713ddba6a64dac8",
