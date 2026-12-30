@@ -71,6 +71,18 @@ func run(h):
   ["chapelorgan",-7.67,-23.83,1.72,3.14159,.139,64],
   ["choirdetail",0,10.43,7.23,3.14159,.435,66],
   ["bay",4.998,4.232,1.66,-1.774,.23,77],
+  ["chapelgate",-6.88,-24.29,1.66,-1.89,.059,73],
+  ["threshold",-7.5,-24.3,1.66,-1.23,-.063,67],
+  ["lamp",-3.03,-24.76,2.02,-.092,.07,84],
+  ["carpet",0,-19.8,2.02,0,-.24,62],
+  ["pier",-6.08,1.214,1.66,-2.16,.192,75],
+  ["link",-4.93,-25.23,1.66,-1.591,.094,77],
+  ["reversegate",-1.02,-23.753,2.02,1.11,-.07,71],
+  ["sanctuary",-2.99,-24.35,2.02,-1.21,.267,81],
+  ["westwall",-.643,-6.14,1.66,1.929,.281,73],
+  ["eastwall",-.171,-6.14,1.66,-1.947,.26,74],
+  ["sidewest",-5.86,-1.663,1.66,PI,.22,67],
+  ["sideeast",5.86,-1.663,1.66,PI,.22,67],
   ["vincent",5.18,5,1.66,-PI/2,.176,60]]:
   portal.cam.position=Vector3(shot[1],shot[3],shot[2])
   if portal.cam.position.y<2.2 and not portal.nave.clear_at(portal.cam.position):
@@ -99,7 +111,23 @@ func route(nave):
      push_error("Blocked or unexpected step at "+str(p))
      return false
   path.reverse()
- for p in [Vector3(2,0,2),Vector3(-7,0,-16),Vector3(-8,0,-17.2),Vector3(0,0,-18.5),Vector3(4,0,-3),Vector3(-6,0,-20),Vector3(-6.67,0,15.2),Vector3(10,0,-4),Vector3(-3.23,0,-4.32),Vector3(-3.23,0,-6.22),Vector3(6.38,0,-16),Vector3(-6.38,0,-16),Vector3(-7,0,-18)]:
+ # Walk from the chapel aisle between the last pew and the dais,
+ # across the raised threshold, around the end of the stalls, then back.
+ var link=[Vector3(-7.5,0,-24.3),Vector3(-5.048,0,-24.3),Vector3(-5.048,0,-25.23),Vector3(-3.055,0,-25.23),Vector3(-3.055,0,-24.245),Vector3(0,0,-24.245),Vector3(0,0,-20.)]
+ for trip in 2:
+  var y=1.66 if not trip else 2.02
+  for i in range(1,link.size()):
+   for j in 321:
+    var p=link[i-1].lerp(link[i],j/320.)
+    var h=nave.eye_height(p)
+    if not nave.clear_at(p) or abs(h-y)>.011 or (h-y)*(1 if trip else -1)>.0001:
+     push_error("Blocked chapel link or wrong height at "+str(p))
+     return false
+    y=h
+  if not is_equal_approx(y,2.02 if not trip else 1.66):return false
+  link.reverse()
+ print("PARISH chapel link PASS 3852")
+ for p in [Vector3(-4,0,-24.51),Vector3(-4,0,-25.97),Vector3(4,0,-25.23),Vector3(-3.28,0,-23.52),Vector3(0,0,-26),Vector3(2,0,2),Vector3(-7,0,-16),Vector3(-8,0,-17.2),Vector3(0,0,-18.5),Vector3(4,0,-3),Vector3(-6,0,-20),Vector3(-6.67,0,15.2),Vector3(10,0,-4),Vector3(-3.23,0,-4.32),Vector3(-3.23,0,-6.22),Vector3(6.38,0,-16),Vector3(-6.38,0,-16),Vector3(-7,0,-18)]:
   if nave.clear_at(p):
    push_error("Unexpected opening at "+str(p))
    return false

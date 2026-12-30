@@ -351,6 +351,25 @@ func carved_shrine(main,chapel):
  var work=sculpture()
  if main:
   work.family()
+  # Return panels face the side passage as well as the opposite stalls.
+  for s in [-1,1]:
+   for tier in [[2.28,.627,.82,.127,.862],[2.133,2.142,1.756,-.133,.634]]:
+    var x=s*tier[0]
+    var y=tier[1]
+    var h=tier[2]
+    var z=tier[3]
+    var w=tier[4]
+    panel(x,y,z,.082,h,w,OAK)
+    panel(x+s*.045,y,z,.026,h-.077,w-.09,DARK)
+    for k in [-1,1]:
+     var upright=z+k*(w*.5-.056)
+     spindle(x+s*.063,y,upright,.057,h,EDGE)
+     for ends in [-1,1]:
+      spindle(x+s*.063,y+ends*(h*.5-.079),upright,.081,.051,BRASS)
+     rod(Vector3(x+s*.062,y+h*.194,upright),Vector3(x+s*.062,y+h*.43,z),.032,BRASS)
+     panel(x+s*.064,y-h*.102,z+k*w*.21,.021,h*.536,.024,EDGE)
+    oval(x+s*.065,y+h*.148,z,.042,.078,.073,BRASS)
+    panel(x+s*.066,y-h*.42,z,.026,.031,w-.069,BRASS)
   panel(0,.067,0,4.86,.134,1.42,DARK)
   for y in [1.124,3.145]:
    panel(0,y,-.066,4.92,.109,1.26,OAK)
@@ -398,7 +417,22 @@ func carved_shrine(main,chapel):
    oval(i*.156,1.06,.685,.158,.121,.023,CREAM)
    oval(i*.156,1.046,.699,.038,.038,.013,GOLD)
   for side in [-1,1]:
-   flowers(Vector3(1.724*side,1.18,.413),.319)
+   var vase=Vector3(1.724*side,1.18,.413)
+   flowers(vase,.319)
+   for i in 2:
+    var bloom=vase+Vector3((.077-.195*i)*side,.731-.181*i,.097)
+    rod(vase+Vector3.UP*.095,bloom,.014,Color("3d5429"))
+    for j in 17:
+     var angle=j*TAU/17.
+     var petal=bloom+Vector3(cos(angle),sin(angle),0)*.083
+     part("oval",petal,Vector3(.039,.099,.022),Color("f6ae22") if j%2 else Color("fac742"),Basis(Vector3.BACK,angle-PI/2))
+    part("oval",bloom,Vector3(.126,.126,.055),Color("432616"))
+   for k in range(-4,5):
+    var tip=vase+Vector3(.092*k,.88-.028*abs(k),-.113)
+    var joint=vase+Vector3(.051*k,.548,-.073)
+    rod(vase+Vector3.UP*.142,joint,.008,Color("b89c65"))
+    rod(joint,tip,.008,Color("dac291"))
+    part("oval",tip,Vector3(.031,.129,.036),Color("dcc389"),Basis(Vector3.BACK,-.11*k))
    candle(1.03*side,1.18,.54,.616)
    for i in 5:
     var x=(1.34+.188*i)*side
@@ -686,6 +720,23 @@ func pulpit():
   spindle(0,ring[0],0,ring[1],.084,DARK)
   spindle(0,ring[0]-.048,0,ring[1]+.021,.025,BRASS)
  panel(-.68,3.126,0,.108,2.591,.825,OAK)
+ for k in [-1,1]:
+  panel(-.614,3.464,k*.307,.084,.886,.074,EDGE)
+  spindle(-.568,3.464,k*.294,.026,.833,GOLD)
+  panel(-.606,3.464+k*.422,0,.092,.057,.669,BRASS)
+  rod(Vector3(-.566,3.882,k*.292),Vector3(-.566,4.057,0),.044,GOLD)
+  oval(-.556,3.897,k*.265,.044,.069,.056,BRASS)
+ panel(-.583,3.019,0,.171,.075,.767,EDGE)
+ part("box",Vector3(.581,2.854,0),Vector3(.374,.049,.485),EDGE,Basis(Vector3.BACK,.29))
+ rod(Vector3(.596,2.79,-.292),Vector3(.52,3.109,-.242),.014,DARK)
+ rod(Vector3(.52,3.109,-.242),Vector3(.278,3.136,-.138),.017,DARK)
+ oval(.273,3.138,-.137,.087,.042,.044,DARK)
+ for i in 48:
+  var dir=Vector3.RIGHT.rotated(Vector3.UP,i*TAU/48.)
+  for ring in [[1.608,.782],[4.312,1.016]]:
+   var p=dir*ring[1]+Vector3.UP*ring[0]
+   spindle(p.x,p.y-.061,p.z,.074,.133,BRASS,"robe")
+   oval(p.x,p.y-.124,p.z,.037,.053,.037,GOLD)
  spindle(0,4.234,0,1.931,.093,DARK)
  spindle(0,4.177,0,1.673,.034,BLUE)
  for j in 24:
@@ -708,6 +759,12 @@ func pulpit():
    panel(0,2.161,.741,.423,.737,.049,DARK)
    for side in [-1,1]:
     spindle(side*.246,2.177,.762,.058,.948,BRASS)
+    for y in [1.761,2.437]:
+     spindle(side*.246,y,.762,.086,.055,GOLD)
+    for k in 4:
+     oval(side*(.231-k*.059),2.484+k*.054,.805,.045,.058,.042,BRASS)
+    rod(Vector3(side*.237,2.39,.801),Vector3(side*.122,2.419,.801),.021,BRASS)
+    rod(Vector3(side*.122,2.419,.801),Vector3(0,2.556,.801),.021,BRASS)
     rod(Vector3(side*.25,2.426,.801),Vector3(0,2.648,.801),.036,GOLD)
    spindle(0,1.755,.792,.267,.059,BRASS)
    saint(0,1.784,.804,.671,[RED,BLUE,CREAM,DARK][j%4],CREAM,false,j%2==1)
@@ -729,6 +786,11 @@ func pulpit():
   var z=-.712-i*.211
   panel(0,h-.049,z,.773,.098,.254,OAK)
   for side in [-1,1]:
+   if i<8:
+    var peak=Vector3(.357*side,h+.641,z-.106)
+    rod(peak,Vector3(.357*side,h+.602,z),.046,EDGE)
+    rod(peak,Vector3(.357*side,h+.423,z-.211),.046,EDGE)
+    oval(peak.x,peak.y,peak.z,.053,.071,.048,BRASS)
    spindle(.357*side,h+.36,z,.05,.783,OAK)
    for dh in [.109,.209,.509,.615]:
     spindle(.357*side,h+dh,z,.083,.045,BRASS)
@@ -739,6 +801,13 @@ func pulpit():
 
 func metalwork():
  for s in [-1,1]:
+  for j in (11 if s<0 else 14):
+   frame=Transform3D(Basis(Vector3.UP,-s*PI/2),Vector3(s*3.244,3.361,-17.534-j*.602))
+   finial(0,0,0,.574 if j%2 else .873,.107)
+   for k in [-1,1]:
+    finial(k*.273,-.162,0,.447,.056)
+    rod(Vector3(k*.273,-.068,0),Vector3(0,.094,0),.034,OAK)
+   oval(0,-.224,.035,.092,.096,.061,BRASS)
   for z in [-17.,-3.,2.33,7.67,13.]:
    frame=Transform3D(Basis(Vector3.UP,-s*PI/2),Vector3(3.488*s,2.96,z))
    oval(0,0,0,.131,.471,.152,BRASS)
@@ -757,6 +826,23 @@ func metalwork():
     oval(tip.x,tip.y+.109,tip.z,.124,.197,.126,FLAME)
     spindle(tip.x,tip.y+.139,tip.z,.143,.078,CREAM,"robe")
     oval(tip.x,tip.y+.197,tip.z,.053,.085,.054,FLAME)
+ # Sanctuary lamp beneath the north-west window.
+ frame=Transform3D(Basis.IDENTITY,Vector3(-3.113,2.69,-26.118))
+ rod(Vector3(-.638,1.7,0),Vector3(0,1.7,0),.032,BRASS)
+ rod(Vector3(-.638,1.39,0),Vector3(-.116,1.7,0),.022,BRASS)
+ rod(Vector3(0,1.7,0),Vector3(0,.734,0),.012,DARK)
+ for j in 3:
+  var d=Vector3.RIGHT.rotated(Vector3.UP,TAU*j/3)
+  rod(d*.192,Vector3.UP*.734,.008,BRASS)
+  oval(.192*d.x,0,.192*d.z,.045,.052,.045,GOLD)
+ spindle(0,-.047,0,.366,.154,BRASS,"robe")
+ spindle(0,.023,0,.411,.026,GOLD)
+ spindle(0,-.154,0,.111,.14,DARK)
+ oval(0,-.234,0,.058,.081,.058,GOLD)
+ spindle(0,.089,0,.083,.121,EDGE)
+ oval(0,.221,0,.136,.178,.136,Color("d5182b"))
+ spindle(0,.294,0,.115,.019,BRASS)
+ oval(0,.327,0,.022,.054,.022,FLAME)
  for pos in [[4.,-.335],[-4.,-.335],[4.,5.],[-4.,5.],[4.,10.335],[-4.,10.335],[0.,15.4],[-6.48,-23.86]]:
   frame=Transform3D(Basis.IDENTITY,Vector3(pos[0],3.98,pos[1]))
   for j in 16:

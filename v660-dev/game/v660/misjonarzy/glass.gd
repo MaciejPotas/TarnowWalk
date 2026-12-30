@@ -311,6 +311,18 @@ func texture(id):
  if PHOTOS.has(id):return photo(id)
  if textures.has(id):return textures[id]
  svg='<svg xmlns="http://www.w3.org/2000/svg" width="180" height="600" viewBox="0 0 180 600"><g stroke="#191d2c" stroke-width="1.6" stroke-linejoin="round">'
+ if id==13:
+  path("M0 0H180V600H0Z","fffcec")
+  path("M0 599V142Q0 77 90 2Q180 77 180 142V599Z","52a965")
+  path("M10 586V152Q10 77 90 21Q170 77 170 152V586Z","ec5c45")
+  path("M15 580V158Q15 90 90 30Q165 90 165 158V580Z","fffff5")
+  for y in [103,193,299,412,534]:
+   for i in 6:
+    disc(90+10*cos(i*TAU/6),y+9*sin(i*TAU/6),6,"f3b734")
+   disc(90,y,7,"fff8dd")
+  for y in [245,352,473]:
+   path("M5 %dh170v5H5Z"%y,"59494f")
+  return bake(id)
  path("M0 0H180V600H0Z","cee4ec")
  var rng=RandomNumberGenerator.new()
  rng.seed=id+81
@@ -432,3 +444,96 @@ func marian(id):
    path("M-14 -26L0 -54 14 -26Z","94232e")
    path("M-3 -5V-20H3V-5Z","5b4241")
    end()
+
+# Tall polychrome emblem in the side aisle beside the pulpit.
+func emblem(tower):
+ var key="tower" if tower else "star"
+ if textures.has(key):return textures[key]
+ svg='<svg xmlns="http://www.w3.org/2000/svg" width="216" height="780" viewBox="0 0 216 780"><g stroke="#96683b" stroke-width="1.5" stroke-linejoin="round">'
+ for k in [-1,1]:
+  group(108,0,k,1)
+  path("M0 739Q63 622 31 547T6 386Q41 468 43 555T0 739Z","c8965c")
+  for y in [702,614,530,447]:
+   group(0,y,1,1)
+   path("M0 23C23 -64 71 -109 90 -59Q61 -74 40 -32Q95 -58 77 -12Q63 -30 20 -2Z","819e99")
+   path("M28 -13Q44 -67 69 -48L52 -42Q74 -26 28 -13Z","c47257")
+   disc(89,-64,6,"e4b764")
+   end()
+  for i in 10:
+   var y=304-i*9
+   disc(36+sin(i*.46)*34,y,17-i*.63,"b7c8c0")
+   disc(34+sin(i*.46)*34,y-4,9,"e6d9bb")
+  end()
+ for j in 17:
+  var a=PI*j/16.
+  group(108,148,1,1)
+  path("M0 0L%s %s %s %sZ"%[92*cos(a),-109*sin(a),76*cos(a+.063),-74*sin(a+.063)],"e5be6d")
+  end()
+ if tower:
+  path("M70 248L83 123H133L146 248Z","c58c42")
+  for y in [137,179,229]:
+   group(108,y,1,1)
+   path("M-35 -7H35V5H-35Z","ce7751")
+   path("M-23 23V9H-10V23ZM10 23V9H23V23Z","785540")
+   end()
+  path("M73 122V97H87V108H98V97H118V108H129V97H143V122Z","a6573e")
+ else:
+  disc(108,154,61,"997445")
+  disc(108,154,55,"a7c7c1")
+  path("M108 87L123 139 171 141 131 166 145 210 108 184 71 210 85 166 45 141 93 139Z","f7e1a3")
+ for r in [75,69,55,43]:disc(108,355,r,"e9ca7a" if r in [75,55] else "f4e3ba")
+ for i in 12:
+  disc(108+61*cos(i*PI/6),355+61*sin(i*PI/6),4,"8a5843")
+ path("M73 367L141 367 129 382H87ZM101 314V361H77ZM109 311L137 358H109Z","7f9191")
+ return bake(key)
+
+func arms():
+ if textures.has("arms"):return textures.arms
+ svg='<svg xmlns="http://www.w3.org/2000/svg" width="200" height="368" viewBox="0 0 200 368"><g stroke="#ecd29b" stroke-width="1.9" stroke-linejoin="round">'
+ for k in [-1,1]:
+  group(100,0,k,1)
+  path("M0 333C12 258 94 303 51 325Q94 275 21 274 25 239C29 215 86 237 73 258Q66 226 39 252Q95 252 96 205L74 166 64 174Q126 219 30 223Z","8a5539")
+  path("M0 38Q55 59 78 46L60 100H0Z","923629")
+  path("M32 63L95 167Q101 190 82 195L31 84Z","916541")
+  disc(81,138,9,"9b7147")
+  end()
+ path("M35 105L96 78 165 104 154 196 100 232 46 198Z","254467")
+ path("M42 110L96 87V156H47ZM100 158H155L148 193 100 224Z","9a4733")
+ path("M66 103L60 141 89 128ZM117 105L128 135 151 105 145 144H113Z","e3bc69")
+ path("M59 174H91L76 199ZM126 168L138 197 108 185Z","e5cd93")
+ return bake("arms")
+
+func carpet():
+ if textures.has("rug"):return textures.rug
+ svg='<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400"><g stroke="#74322b" stroke-width="1.6" stroke-linejoin="round">'
+ for i in [0,6,12,39,45,54]:
+  path("M%d %dH%dV%dH%dZ"%[i,i,1200-i,400-i,i],"952433" if i in [0,12,45,54] else "ecd294")
+ for i in 36:
+  for y in [25,375]:
+   var x=40+i*32
+   disc(x,y,10,"d1ae77")
+   for k in 4:disc(x+7*cos(k*PI/2),y+7*sin(k*PI/2),5,"ffe1af")
+   disc(x,y,4,"5d6461")
+ for i in 10:
+  for x in [25,1175]:
+   disc(x,56+i*32,10,"d1ae77")
+   disc(x,56+i*32,6,"f3ddae")
+ for i in 13:
+  for j in 3:
+   group(96+i*84,116+j*84,1,1)
+   path("M0 -41L12 -16 41 0 12 16 0 41 -12 16 -41 0 -12 -16Z","b13d3e")
+   for k in 8:
+    disc(15*cos(k*PI/4),15*sin(k*PI/4),7,"caa174" if k%2 else "ebd49b")
+   disc(0,0,9,"586b69")
+   end()
+ for k in [-1,1]:
+  group(600,200,k,1)
+  path("M0 -135L65 -81 128 -86 171 -36 257 0 171 36 128 86 65 81 0 135Z","d4ab6f")
+  path("M0 -122L58 -68 121 -74 162 -26 220 0 162 26 121 74 58 68 0 122Z","6b2936")
+  for i in 9:
+   disc(124*cos((i-4)*PI/11.),68*sin((i-4)*PI/11.),10,"e8cc92")
+  end()
+ for k in 16:disc(600+55*cos(k*PI/8),200+55*sin(k*PI/8),24,"c58954" if k%2 else "f3d9a7")
+ disc(600,200,37,"576867")
+ disc(600,200,23,"eac68c")
+ return bake("rug")

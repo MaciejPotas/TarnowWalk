@@ -118,7 +118,12 @@ void fragment(){
   c*=.623+.31*patches+.29*strata+.19*grit+.29*flecks+.083*cloudy;
   c*=1.-.52*band(side-3.39,.264,.384)*band(p.z+21.74,4.421,.31);
   c*=1.-.46*band(side,1.13,.37)*band(p.z+18.47,.371,.36);
-  c*=1.-.22*edge(min(abs(fract(plane.x*1.1)-.5),abs(fract(plane.y*1.6)-.5)),.003);
+  vec2 tile=plane*vec2(1.43,2.13)+.5;
+  float slab=rand2(floor(tile));
+  float vein=grain(vec2(plane.x*3.,plane.y*18.+cloudy*3.5+slab*6.)+patches*.71);
+  c*=.77+.39*slab+.19*vein+.17*band(vein-.68,.025,.05);
+  c*=mix(vec3(.86,.95,1.),vec3(1.,.98,.93),slab);
+  c*=1.-.32*edge(min(abs(fract(tile.x+.5)-.5),abs(fract(tile.y+.5)-.5)),.004);
   ROUGHNESS=.32+.09*rag;
  }
  ALBEDO=c*shade;

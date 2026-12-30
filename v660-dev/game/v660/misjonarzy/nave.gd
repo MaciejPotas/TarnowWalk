@@ -7,6 +7,12 @@ const WOOD="48261c"
 const OCHRE="e8c99a"
 var batches={}
 var walls=[]
+# Opening at the far end of the shared chapel / sanctuary wall (plate 9).
+const LINK_Z=-25.23
+const LINK_R=.71
+const LINK_CLEAR=LINK_R-.32
+const LINK_START=-4.62
+const LINK_END=-3.68
 var shell=SurfaceTool.new()
 var masonry=SurfaceTool.new()
 
@@ -32,9 +38,12 @@ func pendant(x,z):
  for j in 16:
   var dir=Vector3.RIGHT.rotated(Vector3.UP,j*TAU/16.)
   var a=center+dir*.414
-  for y in [-.09,0.,.09]:
+  for y in [-.077,0.,.077]:
    var b=center+dir.rotated(Vector3.UP,TAU/16.)*.414
-   line(a+Vector3.UP*y,b+Vector3.UP*y,.058 if y==0 else .03,WOOD if y==0 else GOLD)
+   line(a+Vector3.UP*y,b+Vector3.UP*y,.132 if y==0 else .03,"23333a" if y==0 else GOLD)
+  if j%2==0:
+   box(a+Vector3.UP*.185,Vector3(.051,.094,.051),"fff2bd",Basis.IDENTITY,true,true)
+   gem(a+Vector3.UP*.122,Vector3(.078,.06,.078),GOLD)
   line(a-Vector3.UP*.15,a+Vector3.UP*.18,.032,GOLD)
   if j%4==0:line(a,center+Vector3.UP*2.15,.019,WOOD)
   var b2=center+dir.rotated(Vector3.UP,PI/8.)*.414
@@ -156,6 +165,49 @@ func lamp(p,r,energy,col):
   l.shadow_normal_bias=.874
   l.shadow_blur=1.64
 
+func mural(p,yaw,w,h,texture):
+ var item=MeshInstance3D.new()
+ var mat=StandardMaterial3D.new()
+ mat.albedo_texture=texture
+ mat.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+ mat.alpha_scissor_threshold=.43
+ mat.roughness=.91
+ item.mesh=QuadMesh.new()
+ item.mesh.size=Vector2(w,h)
+ item.material_override=mat
+ item.position=p
+ item.rotation.y=yaw
+ item.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+ add_child(item)
+
+func aisle_details(side):
+ for z in [-2.143,1.43,8.52,12.19]:
+  mural(Vector3(side*7.519,4.163,z),-side*PI/2,1.22,3.54,glazing.emblem(z<0 or z>10))
+ for z in [2.33,7.67]:
+  for dx in [-.16,0,.16]:
+   var p=Vector3(side*(7.373+abs(dx)*.45),0,z+dx)
+   line(p,p+Vector3.UP*5.25,.148,IVORY if dx else RED)
+   for y in [.11,.75,5.19]:
+    box(p+Vector3.UP*y,Vector3(.228,.105,.2),GOLD if y>5. else "a29586")
+ for z in [2.33,7.67,13.]:
+  var p=Vector3(3.479*side,1.968,z)
+  box(p+Vector3.RIGHT*.081*side,Vector3(.13,.681,.094),"645043")
+  box(p,Vector3(.121,.865,.177),"e0d9c9")
+  box(p-Vector3.RIGHT*.064*side,Vector3(.011,.78,.149),"b9b4ac")
+  for i in 12:
+   box(p+Vector3(-.072*side,.06*i-.33,0),Vector3(.007,.009,.137),"dad4c9")
+
+func sanctuary_carpet():
+ var rug=MeshInstance3D.new()
+ var mat=StandardMaterial3D.new()
+ mat.albedo_texture=glazing.carpet()
+ mat.roughness=.97
+ rug.mesh=PlaneMesh.new()
+ rug.mesh.size=Vector2(4.44,1.47)
+ rug.material_override=mat
+ rug.position=Vector3(0,.369,-24.497)
+ add_child(rug)
+
 func furnish():
  masonry.begin(Mesh.PRIMITIVE_TRIANGLES)
  masonry.set_smooth_group(-1)
@@ -167,9 +219,15 @@ func furnish():
  floor_mesh.position.z=-6
  floor_mesh.material_override=finish(0,IVORY)
  add_child(floor_mesh)
+ sanctuary_carpet()
  for i in 3:
   box(Vector3(0,.06+i*.12,-23.4-i*.2),Vector3(8-i*.32,.12,13.2-i*.4),"47454a" if i!=2 else "747477")
+ lamp(Vector3(-3.113,2.91,-26.118),.57,.82,"ff2614")
+ var painting=glazing.detail("altar37",331,709,118,149,0.,0)
+ painting.generate_mipmaps()
+ mural(Vector3(-3.831,3.464,-4.32),PI/2,.546,.789,ImageTexture.create_from_image(painting))
  for side in [-1,1]:
+  aisle_details(side)
   var x=side*4.0
   for z in [-17,-3,2.33,7.67,13]:
    block(x,z,1.12,1.12)
@@ -178,7 +236,7 @@ func furnish():
     console_at(Vector3(x,12.05,z))
     for k in [-1,1]:
      line(Vector3(x-.318*side,9.12,z+k*.318),Vector3(x-.318*side,12.05,z+k*.318),.137,RED)
-   for part in [[.4,.8,1.2,RED],[4,6.4,.85,OCHRE],[6.9,.26,1.1,RED],[7.1,.12,1.2,GOLD],[8.65,3,.74,IVORY]]:
+   for part in [[.081,.162,1.228,"877970"],[.382,.45,1.168,"ac9d8d"],[.639,.071,1.208,"c7b9a2"],[.734,.119,1.135,"b7a792"],[.811,.046,1.16,"d9cbb5"],[4,6.4,.85,OCHRE],[6.9,.26,1.1,RED],[7.1,.12,1.2,GOLD],[8.65,3,.74,IVORY]]:
     box(Vector3(x,part[0],z),Vector3(part[2],part[1],part[2]),part[3])
    for dx in [-.4,.4]:
     for dz in [-.4,.4]:line(Vector3(x+dx,.65,z+dz),Vector3(x+dx,10,z+dz),.135,RED)
@@ -210,8 +268,8 @@ func furnish():
   aisle_bay(side)
   for span in [[-.335,5.34],[12.835,10.34]]:
    box(Vector3(side*7.72,5,span[0]),Vector3(.36,10,span[1]),OCHRE)
-   for y in [.24,1.42,1.54]:
-    box(Vector3(7.46*side,y,span[0]),Vector3(.14,.12,span[1]),RED)
+   for y in [.153,.68]:
+    box(Vector3(7.495*side,y,span[0]),Vector3(.114,.077,span[1]),"ac9d8d")
   box(Vector3(side*10.2,8,-3),Vector3(5.2,16,.3),OCHRE)
   box(Vector3(side*12.7,8,-10),Vector3(.36,16,14),OCHRE)
   if side==1:
@@ -221,8 +279,14 @@ func furnish():
   for z in [-6,-14]:
    block(side*7.55,z,1.1,1.1)
    box(Vector3(side*7.55,6,z),Vector3(1.1,12,1.1),OCHRE)
-   for y in [.6,4.1,7.8,11.8]:
-    box(Vector3(side*7.55,y,z),Vector3(1.34,.27,1.34),RED)
+   for y in [4.1,7.8,11.8]:
+    box(Vector3(side*7.55,y,z),Vector3(1.27,.196,1.27),RED)
+   for dx in [-.48,.48]:
+    for dz in [-.48,.48]:
+     var foot=Vector3(side*7.55+dx,0,z+dz)
+     line(foot,foot+Vector3.UP*11.87,.194,RED)
+   for level in [[.1,.2,1.311],[.4,.4,1.229],[.648,.096,1.268],[.732,.072,1.194]]:
+    box(Vector3(side*7.55,level[0],z),Vector3(level[2],level[1],level[2]),"a29586")
   for i in [-1,0,1]:
    var art=(1 if side>0 else 2) if i==0 else (3 if i<0 else 4) if side>0 else -5*i
    glass(Vector3(side*12.45,4.75,-10+side*2.*i),Vector3.BACK*side,2.19 if not i else 1.31,7.82 if not i else 6.32,art)
@@ -240,15 +304,28 @@ func furnish():
    console_at(Vector3(12.49*side,11.88,z))
    console_at(Vector3(7.08*side,11.88,z))
    line(Vector3(12.44*side,1.53,z),Vector3(12.44*side,11.72,z),.121,RED)
-  box(Vector3(x,8,-22),Vector3(.55,16,10),IVORY)
+  if side>0:box(Vector3(x,8,-22),Vector3(.55,16,10),IVORY)
+  else:chapel_link()
   for z in [-19.25,-23.75]:
    glass(Vector3(side*3.65,4.2,z),Vector3.BACK,2.4,7.7,11)
    arch(Vector3(side*3.52,11.86,z),Vector3.BACK,2.12,2.66,.15,RED)
   var rot=Basis(Vector3.UP,-side*PI/4)
   box(Vector3(side*2.85,7.6,-28.3),Vector3(3.8,15.2,.36),OCHRE,rot)
   glass(Vector3(side*2.62,4.76,-28.01),rot.x,2.207,7.44,11)
+  var sill=Vector3(side*2.62,2.02,-28.01)
+  box(sill-Vector3.UP*.832-rot.z*.107,Vector3(2.93,1.576,.125),"a65637",rot)
+  var heraldry=sill-Vector3.UP*.847+rot.x*side*.831
+  box(heraldry-rot.z*.03,Vector3(1.02,1.548,.054),"d0965b",rot)
+  box(heraldry+rot.z*.004,Vector3(.961,1.494,.028),"b06a4b",rot)
+  mural(heraldry+rot.z*.032,-side*PI/4,.832,1.451,glazing.arms())
   for j in [-1,1]:
-   glass(Vector3(side*2.62,2.02,-28.01)+rot.x*.546*j,rot.x,.842,1.509,11)
+   var foot=sill+rot.x*.546*j
+   glass(foot,rot.x,.842,1.509,13)
+   var cusp=foot+Vector3.UP*1.433+rot.z*.046
+   arch(cusp+Vector3.UP*.246,rot.x,.181,.321,.046,IVORY)
+   for k in [-1,1]:
+    arch(cusp+rot.x*.274*k,rot.x,.13,.246,.044,IVORY)
+    line(cusp+rot.x*.274*k+Vector3.UP*.246,cusp+rot.x*.175*k+Vector3.UP*.246,.048,IVORY)
   box(Vector3(side*2.62,4.454,-28.01),Vector3(2.38,.331,.369),IVORY,rot)
   block(side*6.38,-16,3,1.4)
   var niche=Vector3(side*6.28,5.17,-16.975)
@@ -383,7 +460,35 @@ func furnish():
    var pos=shape.global_position
    block(pos.x,pos.z,size.x,size.z)
 
+func chapel_link():
+ var center=Vector3(-4.,2.55,LINK_Z)
+ var depth=.55
+ for edge in [[-27.,LINK_Z-LINK_R],[LINK_Z+LINK_R,-17.]]:
+  box(Vector3(-4.,8.,(edge[0]+edge[1])*.5),Vector3(depth,16.,edge[1]-edge[0]),IVORY)
+ arcade(center,Vector3.BACK,LINK_R,.946,depth,16.)
+ for side in [-1,1]:
+  for j in 3:
+   var p=center+Vector3.RIGHT*side*(.292+.032*j)
+   var r=LINK_R+j*.066
+   var c=[IVORY,"a67747",RED][j]
+   arch(p,Vector3.BACK,r,.946+j*.076,.077,c)
+   for k in [-1,1]:
+    var a=p+Vector3.BACK*r*k
+    var y=.36 if side>0 else 0.
+    line(Vector3(a.x,y,a.z),a,.071,c)
+    box(Vector3(a.x,2.543,a.z),Vector3(.137,.091,.092),IVORY)
+    box(Vector3(a.x,y+.137,a.z),Vector3(.144,.274,.087),"747477")
+ for j in 3:
+  var left=lerpf(LINK_START,LINK_END,j/3.)
+  var right=lerpf(LINK_START,LINK_END,(j+1)/3.)
+  var h=(j+1)*.12
+  box(Vector3((left+right)*.5,h*.5,LINK_Z),Vector3(right-left,h,1.416),"47454a" if j<2 else "747477")
+  box(Vector3(left,h-.019,LINK_Z),Vector3(.036,.036,1.415),"747477")
+ lamp(Vector3(-4.52,2.12,LINK_Z),3.2,.772,"ffdfa3")
+
 func eye_height(p):
+ if p.x<LINK_END and abs(p.z-LINK_Z)<LINK_R:
+  return 1.66+.36*smoothstep(LINK_START,LINK_END,p.x)
  return 1.66+.36*smoothstep(16.8,17.42,-p.z) if abs(p.x)<4 else 1.66
 
 func clear_at(p):
@@ -391,11 +496,13 @@ func clear_at(p):
  if p.z> -3.4 and abs(p.x)>7.1:
   var offset=abs(p.z-5.)
   if offset>2.31 or abs(p.x)>min(9.43,10.09-offset*1.25):return false
- if p.z< -16.65 and p.x< -3.36:
-  if p.x> -4.67 or p.x< -10.35 or p.z< -26.54:return false
-  if p.z> -17.9 and (p.x> -8.67 or p.x< -10.05):return false
-  if p.z< -24.8 and abs(p.x+7.5)<2.06:return false
- elif p.z< -16.65 and abs(p.x)>3.36:return false
+ if p.z< -16.65:
+  if p.x>3.36:return false
+  if p.x< -4.67:
+   if p.x< -10.35 or p.z< -26.54:return false
+   if p.z> -17.9 and (p.x> -8.67 or p.x< -10.05):return false
+   if p.z< -24.8 and abs(p.x+7.5)<2.06:return false
+  elif p.x< -3.36 and abs(p.z-LINK_Z)>LINK_CLEAR:return false
  if p.z< -26 and p.x> -4.67 and abs(p.x)>2.6:return false
  for rect in walls:
   if rect.has_point(Vector2(p.x,p.z)):return false
@@ -495,10 +602,14 @@ func trim():
   for z in [-17.,-3.]:
    box(Vector3(6.5*side,17,z),Vector3(13,3,.32),IVORY)
   box(Vector3(12.65*side,17,-10),Vector3(.34,3,14),IVORY)
+  var chairs=11 if side<0 else 14
+  var stop=-17.233-.602*chairs
+  var length=-17.09-stop
+  var middle=(stop-17.09)*.5
   for y in [.24,1.42,1.54]:
-   box(Vector3(3.62*side,y,-22),Vector3(.16,.12,10),WOOD)
+   box(Vector3(3.62*side,y,middle),Vector3(.16,.12,length),WOOD)
    box(Vector3(12.41*side,y,-10),Vector3(.16,.12,14),RED)
-  for j in 15:
+  for j in chairs:
    var z=-17.534-j*.602
    box(Vector3(side*3.65,1.17,z),Vector3(.085,1.63,.55),WOOD)
    box(Vector3(side*3.58,1.14,z),Vector3(.09,1.34,.44),"78412b")
@@ -514,28 +625,45 @@ func trim():
    for i in [-1,0,1]:
     box(Vector3(side*3.489,1.295,z+.118*i),Vector3(.036,.57,.037),"935f36")
    block(side*3.27,z,.622,.61)
-  for z in [-19.25,-23.75]:
-   box(Vector3(side*3.54,1.983,z),Vector3(.269,.104,4.51),WOOD)
-   for j in 6:
-    var post=Vector3(side*3.51,3.2,z-2.25+.9*j)
-    if j<5:arch(post+Vector3.BACK*.45,Vector3.BACK,.45,.61,.09,RED)
-    line(post-Vector3.UP*1.22,post,.092,RED)
-    for dy in [-1.18,-.07,0.]:
-     box(post+Vector3.UP*dy,Vector3(.164,.069,.165),IVORY)
-   box(Vector3(side*3.54,4,z),Vector3(.25,.15,4.52),GOLD)
-  for z in [-17.12,-26.]:
-   box(Vector3(side*3.55,1.16,z),Vector3(.25,1.62,.242),WOOD)
+  for y in [1.971,2.08,2.878,3.019]:
+   box(Vector3(side*3.48,y,middle),Vector3(.372,.098,length),WOOD)
+   box(Vector3(side*3.29,y+.036,middle),Vector3(.034,.026,length),GOLD if y>2.9 else "865033")
+  for j in chairs:
+   var z=-17.534-j*.602
+   var p=Vector3(side*3.421,2.595,z)
+   box(p-Vector3.UP*.096,Vector3(.145,.832,.595),"78412b")
+   box(p-Vector3(.084*side,.112,0),Vector3(.046,.681,.476),WOOD)
+   arch(p-Vector3.RIGHT*.129*side,Vector3.BACK,.211,.242,.043,"865033")
+   for k in [-1,1]:
+    var col=p+Vector3(-side*.177,0,k*.274)
+    line(col-Vector3.UP*.631,col+Vector3.UP*.598,.061,WOOD)
+    for h in [.303,.503,.623]:
+     box(col+Vector3.UP*h,Vector3(.107,.048,.086),GOLD if h==.503 else "78412b")
+    line(col+Vector3.UP*.435,p+Vector3(-.177*side,.79,0),.064,"78412b")
+    line(col+Vector3.UP*.365,p+Vector3(-.181*side,.699,0),.029,GOLD)
+   gem(p+Vector3(-side*.177,.459,0),Vector3(.066,.082,.084),GOLD)
+  for z in [-17.19,stop]:
+   box(Vector3(side*3.55,1.57,z),Vector3(.25,2.42,.122),WOOD)
+   box(Vector3(side*3.27,.867,z),Vector3(.73,1.013,.126),WOOD)
+   box(Vector3(side*3.26,1.412,z),Vector3(.766,.087,.162),"865033")
+  box(Vector3(side*3.54,4,-21.5),Vector3(.25,.15,9.02),GOLD)
   for k in 7:
-   var z=[-2.25,-.365,1.51,8.19,9.87,11.55,13.07][k]
-   for y in [1.21,2.18]:box(Vector3(side*7.36,y,z),Vector3(.12,.06,.77),GOLD)
-   box(Vector3(side*7.38,1.706,z),Vector3(.09,1.04,.74),WOOD)
+   # Some stations face the aisle from the compound piers.
+   var pier=k in [0,2,6]
+   var z=[-3.,-.365,2.33,8.487,9.87,11.55,13.][k]
+   var x=side*(4.559 if pier else 7.38)
+   var facing=side if pier else -side
+   if pier:
+    box(Vector3(x-side*.081,1.706,z),Vector3(.116,1.036,.645),WOOD)
+   for y in [1.21,2.18]:box(Vector3(x+facing*.02,y,z),Vector3(.12,.06,.77),GOLD)
+   box(Vector3(x,1.706,z),Vector3(.09,1.04,.74),WOOD)
    var number=Label3D.new()
    var index=k if side<0 else 13-k
    var icon=MeshInstance3D.new()
    icon.mesh=QuadMesh.new()
    icon.mesh.size=Vector2(.556,.637)
-   icon.position=Vector3(side*7.304,1.807,z)
-   icon.rotation.y=-side*PI/2
+   icon.position=Vector3(x+facing*.076,1.807,z)
+   icon.rotation.y=facing*PI/2
    var paint=StandardMaterial3D.new()
    paint.albedo_texture=glazing.station(index)
    paint.roughness=.74
@@ -548,21 +676,21 @@ func trim():
    number.font_size=42
    number.outline_size=0
    number.pixel_size=.0031
-   number.position=Vector3(side*7.294,1.365,z)
-   number.rotation.y=-side*PI/2
+   number.position=Vector3(x+facing*.086,1.365,z)
+   number.rotation.y=facing*PI/2
    number.modulate=Color("f7ce8a")
    add_child(number)
-   var crown=Vector3(side*7.293,2.142,z)
+   var crown=Vector3(x+facing*.087,2.142,z)
    for j in range(-6,7):
     var d=.047*j
     var h=.072+.123*rise(d/.321)
     box(crown+Vector3(0,h*.5,d),Vector3(.048,h,.053),WOOD)
-    gem(crown+Vector3(-side*.034,h-.039,d),Vector3(.044,.045,.047),GOLD)
+    gem(crown+Vector3(facing*.034,h-.039,d),Vector3(.044,.045,.047),GOLD)
    line(crown+Vector3.UP*.143,crown+Vector3.UP*.332,.036,"78412b")
    line(crown+Vector3(0,.282,-.065),crown+Vector3(0,.282,.065),.035,"78412b")
-   arch(Vector3(side*7.31,2.18,z),Vector3.BACK,.35,.167,.063,WOOD)
+   arch(Vector3(x+facing*.07,2.18,z),Vector3.BACK,.35,.167,.063,WOOD)
    for dz in [-.337,.337]:
-    box(Vector3(side*7.313,1.71,z+dz),Vector3(.09,1,.053),"78412b")
+    box(Vector3(x+facing*.067,1.71,z+dz),Vector3(.09,1,.053),"78412b")
   for x in [.053,.581,1.128,1.68]:
    box(Vector3(x*side,1.11,17.44),Vector3(.079,2.22,.16),WOOD)
   for y in [.08,.798,1.512,2.19]:
@@ -794,7 +922,7 @@ func chapel():
  box(Vector3(-9.38,10.15,-17.25),Vector3(1.81,11.5,.45),OCHRE)
  arch(Vector3(-9.38,3.15,-16.96),Vector3.RIGHT,.9,1.23,.135,RED)
  for side in [-1,1]:
-  box(Vector3(-7.5+3.41*side,5,-21.96),Vector3(.32,10.,9.26),IVORY)
+  if side<0:box(Vector3(-7.5+3.41*side,5,-21.96),Vector3(.32,10.,9.26),IVORY)
   var rot=Basis(Vector3.UP,-side*PI/4)
   box(Vector3(-7.5+side*2.35,5,-27.38),Vector3(3.08,10,.35),OCHRE,rot)
   glass(Vector3(-7.5+side*2.09,2.07,-27.14),rot.x,1.41,4.4,10 if side==1 else 12)
@@ -827,7 +955,7 @@ func chapel():
  icon.mesh=QuadMesh.new()
  icon.mesh.size=Vector2(.935,1.67)
  icon.rotation.y=-PI/2
- icon.position=Vector3(-4.336,2.62,-24.27)
+ icon.position=Vector3(-4.336,2.62,-23.593)
  var painting=StandardMaterial3D.new()
  painting.albedo_texture=glazing.portrait()
  icon.material_override=painting

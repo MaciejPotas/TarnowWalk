@@ -51,7 +51,9 @@ def capture(base, out):
     frames = [line for line in log.splitlines() if line.startswith('PARISH frame ')]
     if not engine660.focus_test(evidence) or 'ERROR:' in log or 'PARISH route PASS' not in log:
         raise RuntimeError('Preview incomplete or activation detected')
-    if len(frames) != 40 or not all(line.endswith('(1920, 1080)') for line in frames):
+    if 'PARISH chapel link PASS 3852' not in log:
+        raise RuntimeError('Chapel link not verified')
+    if len(frames) != 52 or not all(line.endswith('(1920, 1080)') for line in frames):
         raise RuntimeError('Incomplete captures or wrong viewport size')
     names = {line.split()[2] for line in frames}
     if len(names) != len(frames) or not all((out / (name + suffix)).is_file()
