@@ -169,6 +169,13 @@ def entries():
         for part in supplements:
             if sections.get(key,key) in part.split('\n')[0]:
                 r['notes']=r.get('notes','')+'\n\n'+part.strip()
+        if key in ('E00F','DF7E','DF7B','DF7C','DF37','DA10','DF7D'):
+            roof17,neighbours=(DOC/'references/krzywe17.md').read_text('utf-8-sig').split('### Sąsiednie oficyny i podwórza')
+            if key=='E00F':
+                r.update(reference='krzywe17.md',confidence='zdjęcia / NID / ALS / LoD2')
+                r['notes']=r.get('notes','')+'\n\n'+roof17
+            elif key in neighbours:
+                r['notes']=r.get('notes','')+'\n\n'+neighbours
         r.setdefault('minimum',80)
         trials=[]
         if key in reviews:
@@ -222,7 +229,7 @@ def entries():
             r['renders']=(r['renders']+' mos-16k').strip()
         if key=='DB29':r['renders']=r['renders'].replace('mos-15c','mos-15b mos-15c')
         if key in ('DB29','E012','E00F'):
-            r['renders']=(r['renders']+' mos-row3 mos-row4 mos-row5').strip()
+            r['renders']=(r['renders']+' mos-row3 mos-row4 mos-row5 mos-row6 mos-row7').strip()
         if key=='D7F4':r['renders']=r['renders'].replace('mos-14f','mos-14e mos-14f')
         if key=='E012':r['renders']=r['renders'].replace('mos-13e','mos-13d mos-13e')
         if key in ('E012','D7F4','E013','DB29','DF80'):

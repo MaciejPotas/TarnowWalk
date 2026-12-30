@@ -693,6 +693,9 @@ func block(row):
   if row[0] in ["D64A","DAC2","DBAB","D648","D7D7","E0D3"]:levels=3
   if row[0]=="DD15" and i in [2,3,4,5]:levels=2
   var high=maxf(y+2.35,eave)
+  if row[0]=="E00F" and i in [3,4,5,6,7]:
+   high=base+1.358
+   if i==3:preload("res://v660/moscickiego/house17.gd").deck_faces(faces,base)
   var a0=Vector3(u.x,low,u.y)
   var b0=Vector3(v.x,low,v.y)
   var c0=Vector3(v.x,high,v.y)
@@ -703,6 +706,9 @@ func block(row):
    continue
   # The recessed carriage door has separate front piers and a solid back in corner_house().
   if row[0]=="twL02" and i==6:continue
+  if row[0]=="E00F" and i==14:
+   preload("res://v660/moscickiego/house17.gd").portal_faces(faces,a0,b0,low,high,base)
+   continue
   if row[0]=="DAC2" and i==8:
    preload("res://v660/gold_portal.gd").collision(self,faces,mid,axis,front,l,low,high)
    continue
@@ -712,6 +718,9 @@ func block(row):
    faces.append_array(PackedVector3Array([a0,b0,c0,a0,c0,d0]))
    continue
   faces.append_array(PackedVector3Array([a0,b0,c0,a0,c0,d0]))
+  if row[0]=="E00F":
+   if i!=0:box(mid+Vector3.UP*(low+base)*.5,Vector3(l,base-low+.02,.11),plaster,yaw,Color("968479"))
+   continue
   # Loggias on the upper floors. Keep solid ground-floor collision.
   if row[0]=="DF80" and i==5:continue
   if row[0]=="D678" and i in [5,6,7,8,9,10]:continue

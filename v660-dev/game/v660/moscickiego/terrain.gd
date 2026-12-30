@@ -23,6 +23,27 @@ static func sowinskiego(d):
   d.data[i]=delta[j+2]
  print("TW_MOS Sowinskiego grade ",delta.size()/3)
 
+# Join the ALS frontage to the existing road and the driveway at no. 15.
+static func krasinskiego(d):
+ var along=Vector2(21.36,-7.43).normalized()
+ for z in range(14,55):
+  for x in range(-438,-395):
+   var k=((z-d.Z)*d.W+x-d.X)*3
+   var delta=Vector2(x+423.37,z-45.70)
+   var s=delta.dot(along)
+   var outward=along.cross(delta)
+   var weight=smoothstep(-5.,0.,s)*(1.-smoothstep(21.,26.1,s))
+   weight*=smoothstep(-8.,-1.,outward)*(1.-smoothstep(1.43,7.86,outward))
+   d.data[k]=lerpf(d.data[k],-12.623+clampf(s,0.,22.62)*.0092,weight)
+   # Keep the drive clear of both plinths, with a footway on the west.
+   var west=-s-outward*.0052
+   if west>-1. and west<6.:
+    var curb=west-2.55+maxf(0.,maxf(outward-1.6,-outward-16.))
+    d.data[k+1]=minf(d.data[k+1],curb)
+   elif s>21. and s<25.:
+    var curb=s-23.04+.049*outward+maxf(0.,outward-2.)
+    d.data[k+1]=minf(d.data[k+1],curb)
+
 static func connect_grid(d,west_needed=true):
  var delta=grid("join")
  for j in range(0,delta.size(),4):
@@ -30,6 +51,7 @@ static func connect_grid(d,west_needed=true):
   d.data[k]=delta[j+1]
   d.data[k+1]=delta[j+2]
   d.data[k+2]=delta[j+3]
+ krasinskiego(d)
  if not west_needed:return
  # The adjacent district owns only its terrain. Reuse the same triangulator,
  # material and physics as the centre without changing existing sample indices.

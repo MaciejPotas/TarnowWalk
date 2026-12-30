@@ -86,7 +86,7 @@ class SpotTest(unittest.TestCase):
                     with self.assertRaises(ValueError):
                         spot660.check_log(start.replace(token,'9')+'TW_SPOT geometry only 10\n',area,False)
             if area.startswith('mos'):
-                count={'mos2a':5,'mosstar':5,'mos16':5,'moscorner':5,'mosfork':120,'moswest':71,'mosjoin':17,'moslife':17,'mos03':2,'moscross':4,'mosreverse':4,'mosrail':3,'mosblock':5,'mos7':4,'mos9':4,'mos10':3,'mos12':5,'mos15':1,'mosrow':1,'mosbend':5,'mos13':5,'mos14':6,'mos112':4,'mosgroup':4}[area]
+                count={'mos2a':5,'mosstar':5,'mos16':5,'moscorner':5,'mosfork':120,'moswest':71,'mosjoin':17,'moslife':17,'mos03':2,'moscross':4,'mosreverse':4,'mosrail':3,'mosblock':5,'mos7':4,'mos9':4,'mos10':3,'mos12':5,'mos15':1,'mosrow':1,'mos17':3,'mosbend':5,'mos13':5,'mos14':6,'mos112':4,'mosgroup':4}[area]
                 start+=f'TW_MOS physical {count}\n'
                 if area in ('mos2a','mosstar'):start+='TW_MOS wing 192 192 -12.36\nTW_MOS section 20.25 22.36 22.9\nTW_MOS attic2a 4\n'
                 if area in ('mos16','moscorner'):start+='TW_MOS arc 48 0.15\nTW_MOS corner 256 256 14.42\nTW_MOS DF80 lights 10\n'
@@ -109,7 +109,8 @@ class SpotTest(unittest.TestCase):
                 if area in ('moslife','mos03'):
                     key='T44' if area=='mos03' else '4958532749'
                     start+=f'TW_MOS shelter_users 1 200\nTW_MOS shelter_paths {key} 80 80\nTW_MOS motion 4 1.1 3.2\n'
-                if area in ('mos7','mos9','mos10','mosrail','mos14','mos15','mosrow','mos16','moscorner'):
+                if area in ('mos17','mosrow'):start+='TW_MOS rail17 81\nTW_MOS court17 48 16 3\n'
+                if area in ('mos7','mos9','mos10','mosrail','mos14','mos15','mosrow','mos16','moscorner','mos17'):
                     start+=f'TW_MOS approach {lots[0]} 0.01 true\n'
             if area in ('lwfront','lwshop'):
                 import lw_front as lw
@@ -435,6 +436,10 @@ class SpotTest(unittest.TestCase):
             if area in ('mos15','mosrow'):
                 with self.assertRaises(ValueError):
                     spot660.check_log(head.replace('128 128 8.81','128 128 9.55'),area,False)
+            if area in ('mos17','mosrow'):
+                for line in ['rail17 81','court17 48 16 3']:
+                    with self.assertRaises(ValueError):
+                        spot660.check_log(head.replace(line,line+'0'),area,False)
             if area=='mosrow':
                 with self.assertRaises(ValueError):
                     spot660.check_log(head.replace('20 64 2.83','20 64 2.2'),area,False)

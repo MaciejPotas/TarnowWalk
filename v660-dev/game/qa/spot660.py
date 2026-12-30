@@ -217,7 +217,7 @@ def check_log(log,area,preview):
             raise ValueError('wheel contact or pavement step')
     if area.startswith('mos'):
         samples=[row for row in log.splitlines() if row.startswith('TW_MOS physical')]
-        expected={'mos2a':5,'mosstar':5,'mos16':5,'moscorner':5,'mosfork':120,'moswest':71,'mosjoin':17,'moslife':17,'mos03':2,'moscross':4,'mosreverse':4,'mosrail':3,'mosblock':5,'mos7':4,'mos9':4,'mos10':3,'mos12':5,'mos15':1,'mosrow':1,'mosbend':5,'mos13':5,'mos14':6,'mos112':4,'mosgroup':4}
+        expected={'mos2a':5,'mosstar':5,'mos16':5,'moscorner':5,'mosfork':120,'moswest':71,'mosjoin':17,'moslife':17,'mos03':2,'moscross':4,'mosreverse':4,'mosrail':3,'mosblock':5,'mos7':4,'mos9':4,'mos10':3,'mos12':5,'mos15':1,'mosrow':1,'mos17':3,'mosbend':5,'mos13':5,'mos14':6,'mos112':4,'mosgroup':4}
         if samples!=['TW_MOS physical '+str(expected[area])]:
             raise ValueError('incomplete street samples')
         if area in ('mos2a','mosstar'):
@@ -299,7 +299,11 @@ def check_log(log,area,preview):
             motion=re.findall(r'^TW_MOS motion (\d+) ([0-9.]+) ([0-9.]+)$',log,re.M)
             if len(motion)!=1 or int(motion[0][0])<3 or float(motion[0][1])<.7 or float(motion[0][2])<2:
                 raise ValueError('incomplete motion test')
-        if area in ('mos7','mos9','mos10','mosrail','mos14','mos15','mosrow','mos16','moscorner'):
+        if area in ('mos17','mosrow') and re.findall(r'^TW_MOS rail17 (.*)$',log,re.M)!=['81']:
+            raise ValueError('unguarded E00F landing')
+        if area in ('mos17','mosrow') and re.findall(r'^TW_MOS court17 (.*)$',log,re.M)!=['48 16 3']:
+            raise ValueError('incomplete E00F court checks')
+        if area in ('mos7','mos9','mos10','mosrail','mos14','mos15','mosrow','mos16','moscorner','mos17'):
             checks=[row for row in log.splitlines() if row.startswith('TW_MOS approach')]
             match=re.fullmatch(r'TW_MOS approach '+re.escape(lots[0])+r' ([0-9.]+) true',checks[0]) if len(checks)==1 else None
             if not match or not 0<=float(match[1])<=.19:
@@ -469,7 +473,7 @@ def probe(dst,area):
     check_package(dst)
     name=f'headless-{area}.log'
     subprocess.run([sys.executable,'-B',str(GAME/'qa/engine660.py'),'--mode','headless',
-                    '--timeout','65',str(dst),'--log-file',name,'--quit-after','1200' if area=='baylas' else '600',
+                    '--timeout','65',str(dst),'--log-file',name,'--quit-after','1200' if area in ('baylas','mos17','mosrow') else '600',
                     *(['--fixed-fps','60'] if area in ('bay468','baytower','baysow','baylas') else []),
                     '--','--spot660','--area='+area],check=True)
     check_log((dst/name).read_text('utf-8-sig'),area,False)

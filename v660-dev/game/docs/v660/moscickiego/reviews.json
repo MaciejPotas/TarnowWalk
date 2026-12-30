@@ -869,5 +869,38 @@
         "17/17/18/19/17. Bez regresji po dodaniu czterech pionowych ścianek."
       ]
     ]
+  ],
+  "E00F": [
+    "LOCAL_ACCEPTED",
+    "MOS-051",
+    "Domknięcie poręczy o 77 cm i liczba stopni przyjęte w modelu. Okna skrzydeł częściowo szacowane.",
+    "W mieście sprawdzić wjazd, ślad kół, chodnik i dojście od północy.",
+    [
+      [
+        "mos-17a",
+        36,
+        "14/5/3/5/2/4/0/1/2 · cztery kondygnacje i osiem osi, drzwi niemal 5 m od wnęki, brak balkonów, krat i kominów."
+      ],
+      [
+        "mos-17b",
+        75,
+        "16/17/12/6/8/7/4/2/3 · poprawione osie i wejście, cztery kominy wystają poza ścianę. Okna zaplecza mają odwrócone ramy."
+      ],
+      [
+        "mos-17c",
+        79,
+        "17/17/13/7/8/8/4/3/2 · tynk, ramy, wschodni szczyt i pokrycia lepsze. Nadal wysoki stopień, trzon od podwórza i niedopasowane podpory."
+      ],
+      [
+        "mos-17h",
+        86,
+        "18/17/13/8/9/8/4/4/5 · schody, podparcia i kominy po korekcie. Odbiór techniczny wycofany po mos-17i, kapsuła ominęła balustradę w 2 z 81 prób."
+      ],
+      [
+        "mos-17j",
+        86,
+        "18/17/13/8/9/8/4/4/5 · próg, dziedziniec i powrót sprawdzone. Barierka 81/81. Powtórzone w mos-row7 przy sąsiednich budynkach."
+      ]
+    ]
   ]
 }

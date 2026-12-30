@@ -47,10 +47,12 @@ static func build_rows(d,rows,loader=null):
    # 202.393 m ALS/LoD alignment. Match the threshold to the street.
    datum=preload("res://v660/promenade.gd").floor_sample(d,Vector3(-363.42,0.,39.82))-.55
    for v in polygons[4][1]:v[2]=maxf(v[2],10.77)
+  if row[0]=="E00F":datum=-12.816 # 202.03 m LoD2 base
   row[2]=datum
   if row[0]=="E013":preload("res://v660/moscickiego/starowolskiego2a.gd").new().build(d,row,polygons)
   if row[0]=="E012":preload("res://v660/moscickiego/starowolskiego.gd").new().build(d,row,polygons)
   d.block(row)
+  if row[0]=="E00F":preload("res://v660/moscickiego/house17.gd").new().build(d,datum)
   if row[0] in ["D7D7","E0D3","E0CF"]:preload("res://v660/moscickiego/fronts.gd").new().install(d,row[0],datum)
   if row[0]=="DF80":preload("res://v660/moscickiego/house16.gd").new().build(d,datum,polygons)
   if row[0]=="DB29":preload("res://v660/moscickiego/house15.gd").new().build(d,datum)
@@ -96,12 +98,21 @@ static func build_rows(d,rows,loader=null):
   var body=d.get_node_or_null("Lot_"+row[0])
   if not body:continue
   var mesh=ArrayMesh.new()
-  for category in ["Wall","Roof"]:
+  var layers=["Wall","Roof"]
+  if row[0]=="E00F":layers.append_array(["RedSheet","RearSheet"])
+  for layer in layers:
+   var category="Wall" if layer=="Wall" else "Roof"
    var st=SurfaceTool.new()
    st.begin(Mesh.PRIMITIVE_TRIANGLES)
    var added=0
    for face in polygons:
     if face[0]!=category:continue
+    if row[0]=="E00F":
+     if face in [polygons[13],polygons[14]]:continue
+     if category=="Roof":
+      var index=polygons.find(face)
+      var surface="RedSheet" if index==24 else ("RearSheet" if index>=28 else "Roof")
+      if surface!=layer:continue
     var world=PackedVector3Array()
     var gate=preload("res://v660/gold_portal.gd")
     var raised=row[0]=="DAC2" and gate.cut_face(row,face)
@@ -129,6 +140,20 @@ static func build_rows(d,rows,loader=null):
        var tmp=triangles[tri+1]
        triangles[tri+1]=triangles[tri+2]
        triangles[tri+2]=tmp
+    if row[0]=="E00F" and face==polygons[27]:
+     # A slightly sloped courtyard deck, not red pitched roofing.
+     var deck=SurfaceTool.new()
+     deck.begin(Mesh.PRIMITIVE_TRIANGLES)
+     for idx in triangles:
+      deck.set_normal(normal)
+      deck.add_vertex(world[idx])
+     var floor_node=MeshInstance3D.new()
+     floor_node.mesh=deck.commit()
+     floor_node.material_override=d.material("968479",.9)
+     floor_node.name="GalleryDeck"
+     body.add_child(floor_node)
+     floor_node.create_trimesh_collision()
+     continue
     for idx in triangles:
      var v=world[idx]
      st.set_normal(normal)
@@ -139,6 +164,7 @@ static func build_rows(d,rows,loader=null):
     st.commit(mesh)
     var style=absi(hash(row[0]))
     var finish=materials[style%3]
+    if row[0]=="E00F":finish=preload("res://v660/moscickiego/house17.gd").plaster17(d,Color("c4b5a2"))
     if row[0]=="DF80" and category=="Wall":finish=d.material("dfd6cc",.87)
     if row[0]=="E0CF" and category=="Wall":finish=d.material("dda956",.91)
     if row[0]=="E0D3" and category=="Wall":finish=d.material("c4bdbe",.85)
@@ -155,6 +181,10 @@ static func build_rows(d,rows,loader=null):
       finish=d.roof_material("413d3d")
       finish.set_shader_parameter("standing_seam",true)
      if row[0]=="DB29":finish=d.roof_material("a15a38")
+     if row[0]=="E00F":
+      finish=d.roof_material({"RedSheet":"923e42","RearSheet":"90695a","Roof":"8e705d"}[layer])
+      finish.set_shader_parameter("standing_seam",layer!="Roof")
+      if layer=="RedSheet":finish.set_shader_parameter("sheet_size",Vector2(.244,0.))
      if row[0] in ["E012","E013"]:
       finish=d.roof_material("714037")
       finish.set_shader_parameter("standing_seam",true)
