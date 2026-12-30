@@ -655,6 +655,9 @@ func trim():
    var facing=side if pier else -side
    if pier:
     box(Vector3(x-side*.081,1.706,z),Vector3(.116,1.036,.645),WOOD)
+   else:
+    # Backboard overlaps both the wall face (7.54) and the frame back (7.425).
+    box(Vector3(side*7.482,1.706,z),Vector3(.138,1.036,.645),WOOD)
    for y in [1.21,2.18]:box(Vector3(x+facing*.02,y,z),Vector3(.12,.06,.77),GOLD)
    box(Vector3(x,1.706,z),Vector3(.09,1.04,.74),WOOD)
    var number=Label3D.new()
