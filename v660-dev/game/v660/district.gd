@@ -269,6 +269,7 @@ func setup(env,loader=null):
  preload("res://v660/walowa.gd").new().build(self)
  preload("res://v660/walowa_east.gd").new().build(self)
  preload("res://v660/walowa_39.gd").new().build(self)
+ preload("res://v660/hungarian_square.gd").new().build(self)
  if loader:await loader.stage(82,"Targowisko Burek")
  await preload("res://v660/burek.gd").build(self,loader)
  if loader:await loader.stage(83,"Zabytki")
@@ -745,6 +746,7 @@ func block(row):
   if row[0]=="DC6E" and i in [0,1,2]:continue
   if row[0]=="D64A" and i in [2,3,4,5]:continue
   if row[0]=="DAC2" and i in range(2,13):continue
+  if row[0]=="DB74" and i==0:continue # square return in walowa_south.gd
   if i in preload("res://v660/walowa_south.gd").STREET.get(row[0],[]):continue
   if row[0]=="DABB" and i in [4,5,6,7,8,9,10]:continue
   if row[0]=="DABA" and i in [3,4,5,6,7,8,9]:continue

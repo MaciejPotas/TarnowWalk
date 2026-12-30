@@ -18,7 +18,7 @@ func run(q,start:int,count:int):
  c.make_current()
  # In-memory change after mobility tests. Do not write the player's
  # settings or alter the lighting of normal play.
- if "--survey-daylight" in OS.get_cmdline_user_args():
+ if "--survey-daylight" in OS.get_cmdline_user_args() and "--historic-physics" not in OS.get_cmdline_user_args():
   qa.hub.a.quick_dusk=false
   qa.hub.a.city.settings.values.time=1
   qa.hub.a.city.settings.values.season=0
@@ -54,6 +54,16 @@ func run(q,start:int,count:int):
  DirAccess.make_dir_recursive_absolute(output)
  var space=qa.hub.a.get_world_3d().direct_space_state
  var district=tree.current_scene.find_child("OldTownEast",true,false)
+ # The dummy renderer has no post-draw signal. Use the same collision probes
+ # as the historic camera run without reading MultiMesh transforms or images.
+ if "--historic-physics" in OS.get_cmdline_user_args():
+  await tree.physics_frame
+  await tree.physics_frame
+  historic_physics(district,space)
+  qa.log.close()
+  print("TW_HISTORIC_PHYSICS_END ",qa.bad)
+  tree.quit(int(qa.bad>0))
+  return
  # Read the actual rendered instances. The headless renderer returns
  # identity transforms for each MultiMesh instance.
  if "--revisit" in OS.get_cmdline_user_args():
@@ -1156,33 +1166,7 @@ func run(q,start:int,count:int):
    c.reset_physics_interpolation()
    await qa.shot("proof-"+view[0])
  if "--historic" in OS.get_cmdline_user_args():
-  if "--inspect" in OS.get_cmdline_user_args():
-   preload("res://v660/inspect.gd").check_accesses(district.get_parent(),space)
-  # Traverse the OSM centreline from Rybna to the Lwowska junction.
-  var walk=[[281.031, -240.384], [297.943, -237.776], [311.859, -233.888], [325.794, -228.2], [339.711, -221.321], [350.117, -215.217], [350.691, -214.932], [362.912, -208.787], [373.653, -203.036], [384.721, -196.315], [395.331, -188.76], [401.909, -182.242]]
-  var defects=[]
-  var tested=0
-  var jump=0.
-  for offset in [-.48,0.,.48]:
-   var last_floor=null
-   for segment in range(1,walk.size()):
-    var a=Vector3(walk[segment-1][0],0.,walk[segment-1][1])
-    var b=Vector3(walk[segment][0],0.,walk[segment][1])
-    var steps=ceili(a.distance_to(b)/.42)
-    for k in range(steps+int(segment==walk.size()-1)):
-     var p0=a.lerp(b,k/float(steps))+(b-a).normalized().cross(Vector3.UP)*offset
-     var hit0=space.intersect_ray(PhysicsRayQueryParameters3D.create(p0+Vector3.UP*7.,p0-Vector3.UP*9.,1))
-     tested+=1
-     if hit0.is_empty() or hit0.normal.y<.82:
-      defects.append(["surface",p0.x,p0.z])
-      continue
-     var level=hit0.position
-     if last_floor!=null:jump=maxf(jump,absf(last_floor.y-level.y))
-     var block0=space.intersect_ray(PhysicsRayQueryParameters3D.create(level+Vector3.UP*.21,level+Vector3.UP*1.94,1))
-     if block0:defects.append([str(block0.collider.name),p0.x,p0.z])
-     last_floor=level
-  print("TW_WALOWA_WALK ",JSON.stringify([tested,jump,defects]))
-  if not defects.is_empty() or jump>.21:qa.bad+=1
+  historic_physics(district,space)
   var island=district.get_node("Lot_E7C8")
   var blocked=[]
   var footing=[]
@@ -1220,6 +1204,13 @@ func run(q,start:int,count:int):
    ["DB74-door",365.587,4.53,-208.839,362.27,4.57,-202.475,72.0],
    ["DD15-end",383.42,5.25,-194.55,387.51,6.45,-204.32,68.0],
    ["DD15-chamfer",352.32,4.87,-215.33,358.58,6.07,-219.21,75.0],
+   ["DB74-forteczna",377.81,4.14,-199.78,366.97,9.37,-199.13,77.0],
+   ["DB74-east",375.91,5.08,-205.38,365.24,9.12,-200.85,74.0],
+   ["square-west",372.72,4.68,-200.64,384.18,5.16,-181.45,72.0],
+   ["square-east",400.42,3.83,-181.74,368.68,6.41,-191.67,71.0],
+   ["square-overview",387.26,27.23,-201.11,380.41,2.4,-182.95,76.0],
+   ["square-wall",383.57,4.66,-192.21,370.1,5.33,-173.05,64.0],
+   ["walowa-turn",386.15,3.78,-195.11,406.49,5.29,-173.21,69.0],
    ["DB74-roof",367.356,13.68,-212.229,362.27,15.77,-202.475,53.0],
    ["DABB-gate",312.13,5.64,-234.0,312.86,5.03,-240.38,56.0],
    ["DABB-arches",318.54,5.05,-229.4,321.0,5.46,-236.82,59.0],
@@ -1260,3 +1251,69 @@ func run(q,start:int,count:int):
    await qa.shot("historic-"+view[0])
  qa.log.close()
  tree.quit(1 if qa.bad else 0)
+
+func historic_physics(district,space):
+ if "--inspect" in OS.get_cmdline_user_args():
+  preload("res://v660/inspect.gd").check_accesses(district.get_parent(),space)
+ # Traverse the OSM centreline from Rybna to the Lwowska junction.
+ var walk=[[281.031, -240.384], [297.943, -237.776], [311.859, -233.888], [325.794, -228.2], [339.711, -221.321], [350.117, -215.217], [350.691, -214.932], [362.912, -208.787], [373.653, -203.036], [384.721, -196.315], [395.331, -188.76], [401.909, -182.242]]
+ var defects=[]
+ var tested=0
+ var jump=0.
+ for offset in [-.48,0.,.48]:
+  var last_floor=null
+  for segment in range(1,walk.size()):
+   var a=Vector3(walk[segment-1][0],0.,walk[segment-1][1])
+   var b=Vector3(walk[segment][0],0.,walk[segment][1])
+   var steps=ceili(a.distance_to(b)/.42)
+   for k in range(steps+int(segment==walk.size()-1)):
+    var p0=a.lerp(b,k/float(steps))+(b-a).normalized().cross(Vector3.UP)*offset
+    var hit0=space.intersect_ray(PhysicsRayQueryParameters3D.create(p0+Vector3.UP*7.,p0-Vector3.UP*9.,1))
+    tested+=1
+    if hit0.is_empty() or hit0.normal.y<.82:
+     defects.append(["surface",p0.x,p0.z])
+     continue
+    var level=hit0.position
+    if last_floor!=null:jump=maxf(jump,absf(last_floor.y-level.y))
+    var block0=space.intersect_ray(PhysicsRayQueryParameters3D.create(level+Vector3.UP*.21,level+Vector3.UP*1.94,1))
+    if block0:defects.append([str(block0.collider.name),p0.x,p0.z])
+    last_floor=level
+ print("TW_WALOWA_WALK ",JSON.stringify([tested,jump,defects]))
+ if not defects.is_empty() or jump>.21:qa.bad+=1
+ var pedestrian=CapsuleShape3D.new()
+ pedestrian.radius=.31
+ pedestrian.height=1.79
+ var fit=PhysicsShapeQueryParameters3D.new()
+ fit.shape=pedestrian
+ fit.collision_mask=1
+ var gate_errors=[]
+ var gate_samples=0
+ # Cross each arch along three lines perpendicular to the wall.
+ for portal in [[362.222,-179.188,.788,.615],[372.264,-166.592,.398,.917]]:
+  var along=Vector3(portal[2],0.,portal[3]).normalized()
+  var through=along.cross(Vector3.UP)
+  for offset in [-.42,0.,.42]:
+   for k in range(-4,5):
+    var sample=Vector3(portal[0],0.,portal[1])+along*offset+through*.321*k
+    var paving=space.intersect_ray(PhysicsRayQueryParameters3D.create(sample+Vector3.UP*4.,sample,1))
+    gate_samples+=1
+    if paving.is_empty() or paving.normal.y<.85:
+     gate_errors.append([portal[0],offset,k,"floor"])
+     continue
+    var base_pt=paving.position
+    var obstruction=space.intersect_ray(PhysicsRayQueryParameters3D.create(base_pt+Vector3.UP*.15,base_pt+Vector3.UP*2.,1))
+    if obstruction:gate_errors.append([portal[0],offset,k,"clearance"])
+    fit.transform=Transform3D(Basis.IDENTITY,base_pt+Vector3.UP*.956)
+    if not space.intersect_shape(fit,1).is_empty():gate_errors.append([portal[0],offset,k,"capsule"])
+ print("TW_SQUARE_PASSAGES ",JSON.stringify([gate_samples,gate_errors]))
+ if not gate_errors.is_empty():qa.bad+=1
+ # Positive controls. Missing blockers must also fail the test.
+ var controls=[]
+ for body in district.get_children():
+  if not body.has_meta("square_obstacle"):continue
+  var pt=body.global_position
+  var ray=PhysicsRayQueryParameters3D.create(pt+Vector3.UP*3.,pt,1)
+  if space.intersect_ray(ray).get("collider")==body:controls.append(body.get_meta("square_obstacle"))
+ controls.sort()
+ print("TW_SQUARE_SOLIDS ",JSON.stringify(controls))
+ if controls!=["back","back","bed","seat","seat","wall","wall","wall","wall"]:qa.bad+=1

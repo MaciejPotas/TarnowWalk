@@ -11,7 +11,7 @@ import test_walowa39
 
 ROOT=Path(__file__).resolve().parents[1]/'v660'
 VIEWS=(ROOT/'views.gd').read_text('utf8')
-ROUTE=json.loads(re.search(r'^  var walk=(\[\[.*\]\])$',VIEWS,re.M)[1])
+ROUTE=json.loads(re.search(r'^ var walk=(\[\[.*\]\])$',VIEWS,re.M)[1])
 N=3*(1+sum(math.ceil(math.dist(p,q)/.42) for p,q in zip(ROUTE,ROUTE[1:])))
 SOUTH=(ROOT/'walowa_south.gd').read_text('utf8')
 EDGES=json.loads(re.search(r'const STREET=(\{.*\})',SOUTH)[1])

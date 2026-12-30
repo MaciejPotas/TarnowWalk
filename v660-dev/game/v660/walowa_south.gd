@@ -373,7 +373,7 @@ void fragment(){
   var entry=i in [2,5]
   shop(x,1.378 if entry else 2.094,entry,43 if i<3 else 44)
   for level in 2:
-   var balcony=i==4 and level==1
+   var balcony=i==0 or (i==4 and level==1)
    var y=5.998+level*4.467
    var h=3.086 if balcony else 2.382
    if balcony:y-=.352
@@ -396,14 +396,74 @@ void fragment(){
     f.box(x,12.25,.466,.261,.261,.117,f.metal,.785)
     for side in [-1,1]:
      f.arc(x+side*.446,12.261,.459,.164,.129,.054,.079,f.cream,0.,TAU,14)
-  if i==4:rail(x,8.546,2.334,false)
+  if i==0:
+   for deck in [4.079,8.546]:iron43(x,deck)
+  if i==4:iron43(x,8.546)
   if i in [0,5]:f.box(x+(1.218 if i else -1.218),6.433,.354,.112,13.513,.126,f.zinc)
  # Only the western crown is visible on the photograph of number 41.
  for i in [1,4]:
-  f.box(spacing*(i+.5),3.439,.363,spacing*2.83,.457,.172,f.red if i==4 else ink)
-  f.text(spacing*(i+.5),3.435,.477,"FINANSE" if i==4 else "USŁUGI",.193)
+  # Leave the consoles above the first shop clear of the fascia.
+  var center=spacing*(i+.5) if i==4 else spacing*1.98
+  var length=spacing*2.83 if i==4 else spacing*1.844
+  f.box(center,3.439,.363,length,.457,.172,f.red if i==4 else ink)
+  f.text(center,3.435,.477,"FINANSE" if i==4 else "USŁUGI",.193)
 
  crown43(f.width*.75)
+ return43(brick)
+
+func iron43(x,deck):
+ rail(x,deck,2.334,false)
+ # Close both ends of the cantilever. Scrolls on the ironwork.
+ for side in [-1,1]:
+  var u=x+side*1.097
+  for i in 6:
+   f.box(u,deck+.609,.36+i*.158,.038,.826,.039,ink)
+  f.box(u,deck+.926,.776,.057,.032,1.128,ink)
+  f.box(u,deck+.603,1.308,.061,.948,.062,ink)
+  f.box(u,deck+1.108,1.308,.094,.094,.094,f.metal,.785)
+  for j in 3:
+   var a=x+side*(.142+.279*j)
+   f.arc(a,deck+.776,1.34,.097,.097,.019,.034,ink,0.,TAU,13)
+
+func return43(brick):
+ # Edge 0, facing the square. Keep the existing street door station.
+ start("DB74",Vector2(364.06,-189.27),Vector2(369.74,-198.58),2.37,13.44,straw)
+ var buff=f.d.material("d0ab71",.87)
+ var plinth=f.d.material("be8d78",.89)
+ f.band(1.534,.187,4.478,straw,.095)
+ f.band(.037,.266,.936,plinth,.096)
+ for i in 8:f.band(.542+i*.409,.236,.026,buff,.031)
+ f.band(8.486,.194,9.112,brick,.081)
+ for side in [-1,1]:
+  f.box(f.width*.5+side*(f.width*.5-.403),8.52,.252,.807,9.182,.135,buff)
+  f.box(f.width*.5+side*(f.width*.5-.821),8.49,.288,.087,9.246,.173,straw)
+ for y in [4.112,12.919]:
+  f.box(f.width*.5,y,.28,f.width-1.566,.235,.151,buff)
+  f.box(f.width*.5,y,.369,f.width-1.566,.067,.073,straw)
+ f.band(3.683,.296,.127,buff,.175)
+ var x=f.width*.625
+ var p=f.pos(x,0.,0.)
+ var grade=f.d.height(p.x,p.z)-f.datum
+ var lintel=grade+2.52
+ var center=grade+1.26
+ f.box(x,center,.335,1.618,2.592,.199,plinth)
+ f.box(x,center,.444,1.403,2.522,.133,ink)
+ for side in [-1,1]:
+  var u=x+side*.321
+  f.box(u,center,.519,.607,2.389,.061,f.walnut)
+  f.box(u,grade+1.724,.558,.475,1.169,.037,f.d.panes[0])
+  for j in 3:f.box(u,grade+1.411+j*.331,.59,.489,.048,.045,ink)
+  f.box(u,grade+.601,.56,.446,.72,.041,ink)
+  f.box(u,grade+.601,.592,.373,.62,.042,f.walnut)
+  f.box(x+side*.081,grade+1.044,.627,.041,.301,.073,f.metal)
+ f.box(x,grade+.021,.493,1.676,.092,.453,f.stone)
+ f.box(x,lintel+.053,.385,1.674,.117,.258,f.stone)
+ f.register_door("DB74",x,lintel)
+ f.box(x-1.916,grade+.529,.306,1.395,.568,.116,f.walnut)
+ f.box(x-1.916,grade+.531,.373,1.292,.492,.065,ink)
+ for k in 6:f.box(x-1.916,grade+.379+k*.057,.413,1.163,.021,.037,f.soot)
+ f.box(.311,6.531,.394,.108,13.39,.134,f.zinc)
+ for i in 7:f.box(.311,.65+i*1.87,.405,.148,.053,.172,ink)
 
 func crown43(x):
  var half=f.width*.25
