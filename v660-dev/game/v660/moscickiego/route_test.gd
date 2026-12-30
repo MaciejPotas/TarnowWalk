@@ -69,7 +69,7 @@ static func sample(report):
      last=foot
      count+=1
   print("TW_MOS routes ",side," samples ",count," missing ",missing," issues ",issues.size())
-  if side==0:report.verify(issues.is_empty(),"centreline collision")
+  report.verify(not missing and issues.is_empty(),"Mościckiego route "+str(side))
   out.append({"offset":side,"samples":count,"missing":missing,"issues":issues})
  var file=FileAccess.open(report.output.path_join("mos-route.json"),FileAccess.WRITE)
  file.store_string(JSON.stringify(out,"  "))

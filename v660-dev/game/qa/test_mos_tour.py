@@ -1,7 +1,7 @@
 import math
 import unittest
 
-from moscickiego.tour import check
+from moscickiego.tour import DEPARTURES, check, check_departures
 
 
 class TourEvidence(unittest.TestCase):
@@ -33,6 +33,25 @@ class TourEvidence(unittest.TestCase):
                 self.runs.append(dict(mode=mode,side=side,direction=direction,reason='end',samples=samples,stops=stops,
                                       contacts=0,events=[],recoveries=0,length=length,distance=length,
                                       max_gap=0,ticks=(len(samples)-1)*60,end=dict(mode=mode,position=samples[-1][2:5])))
+
+    def test_menu_departures(self):
+        rows=[]
+        for index,pair in DEPARTURES.items():
+            for mode in [0,1,2]:
+                a,b,length=pair[int(mode==1)]
+                trace=[[i*60,(length+.23)*i/10,a[0]+(b[0]-a[0])*i/10,0,a[1]+(b[1]-a[1])*i/10,0]
+                       for i in range(11)]
+                rows.append(dict(start=index,mode=mode,reason='end',samples=trace,ticks=600,max_gap=.2,
+                                 distance=length+.23,length=length+.33,events=[],contacts=0,recoveries=0,
+                                 end=dict(mode=mode,position=[b[0],0,b[1]])))
+        check_departures(rows)
+        for key,value in [('start',25),('mode',0),('events',[1]),('contacts',1),('recoveries',1),
+                          ('max_gap',2.),('distance',1.),('ticks',700),('reason','blocked')]:
+            with self.assertRaises(ValueError):
+                check_departures(rows[:-1]+[dict(rows[-1],**{key:value})])
+        with self.assertRaises(ValueError):check_departures(rows[1:])
+        rows[0]['samples'][6][2]+=12.
+        with self.assertRaises(ValueError):check_departures(rows)
 
     def test_complete(self):
         check(self.routes,self.runs)

@@ -87,6 +87,10 @@ func run(controller):
  if corridor:
   tour.append_array([25,26,27])
   if not rendered:preload("res://v660/moscickiego/route_test.gd").sample(self)
+  if not rendered and "--mos-departures" in flags:
+   await preload("res://v660/moscickiego/tour.gd").new().depart(self)
+   t.quit(0 if bad.is_empty() else 1)
+   return
   if not rendered and "--mos-tour" in flags:
    await preload("res://v660/moscickiego/tour.gd").new().run(self)
    t.quit(0 if bad.is_empty() else 1)
@@ -128,6 +132,10 @@ func run(controller):
    elif how==2:ok=ok and gap<1.5
    else:ok=ok and hub.ride.body in hub.ride.cars
    if index>=25:ok=ok and gap<16. and hub.near_moscickiego(position)
+   if corridor and not rendered and index>=25 and how==1:
+    var support=hub.ride._wheels(hub.ride.body)
+    verify(support.n==4 and not support.kerb and absf(support.camber)<.03,"Mościckiego parked "+str(index))
+    print("TW_MOS parked ",index," ",hub.ride.body.global_position," ",support.heights," ",support.camber," ",support.kerb," ",support.hit.get("collider"))
    if corridor and not rendered and index==26 and how==0:
     var life=hub.ext.get_node("MoscickiegoLife")
     var crossings=life.crossed

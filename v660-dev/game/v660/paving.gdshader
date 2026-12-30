@@ -178,6 +178,16 @@ void fragment(){
  float zone=strip(hatch.x,.89,pix)*strip(hatch.y,6.9,pix)*smoothstep(.15,.31,UV.x);
  float stroke=strip(fract(hatch.y*.793+.56*hatch.x)-.5,.117,pix);
  paint=max(paint,zone*max(stroke,smoothstep(.72,.79,abs(hatch.x))));
+ // White dashes delimit the parallel strip by Sowinskiego.
+ if(margin>.03 && p.x< -208. && p.x> -249. && p.y>33. && p.y<57.){
+  vec2 q=p-vec2(-203.594,51.483);
+  float s=dot(q,vec2(-.936526,-.350599));
+  float t=dot(q,vec2(-.350599,.936526));
+  t+=.01176*clamp(s,10.,42.)-.151;
+  float dash=strip(fract(s+.27)-.5,.249,pix);
+  paint=max(paint,strip(t-2.036,.063,pix)*strip(s-25.31,20.05,pix)*dash);
+  paint=max(paint,strip(s-5.26,.072,pix)*strip(t-3.065,1.035,pix)*strip(fract(t+.23)-.5,.265,pix));
+ }
  // Stop lines and gore surveyed separately from the OSM road nodes.
  if(margin>.03 && abs(p.x+354.)<4. && abs(p.y-29.)<8.){
   paint=max(paint,marking(p,vec2(-352.3,22.3),vec2(-350.9,27.3),.23,pix));

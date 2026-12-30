@@ -32,7 +32,8 @@ def sources():
 
 def street_entries():
     roads=json.loads((DATA/'roads.json').read_bytes())
-    for key,label,sector in [('SCREEN112','Ogrodzenie przy Mościckiego 12',1),('JOIN','Styk terenu przy Dembowskiego',4),
+    for key,label,sector in [('BAY25','Pas postojowy przy Sowińskiego · nr 6–8',1),
+                            ('SCREEN112','Ogrodzenie przy Mościckiego 12',1),('JOIN','Styk terenu przy Dembowskiego',4),
             ('FORK','Łącznik przy Szujskiego · węzły 74–82',6),
             ('HOD','Hodowlana · jezdnie i wyspa',7),('ZEBRA','Hodowlana · przejście piesze',7),
             ('DECK','Płyty przejazdu kolejowego',7),('GATES','Urządzenia przejazdu kolejowego',7),
@@ -92,6 +93,7 @@ def entries():
                     next='Zestawić położenie z ujęciem i sprawdzić kolizje',link=link))
     supplements=(DOC/'references/uzupelnienia.md').read_text('utf-8-sig').split('\n### ')[1:]
     east=(DOC/'references/wschod2.md').read_text('utf-8-sig').split('\n### ')[1:]
+    west=(DOC/'references/zachod1.md').read_text('utf-8-sig').split('\n### ')
     profiles=(DOC/'references/wschod3.md').read_text('utf-8-sig').split('\n### ')
     for r in rows:
         key=r['id']
@@ -100,6 +102,14 @@ def entries():
             sections.extend(p for p in profiles[1:] if p.startswith('Kominy '))
         if sections:
             r['notes']=r.get('notes','')+'\n\n'+'\n\n'.join([profiles[0].strip(),*sections])
+        if key=='BAY25':
+            r.update(reference='jezdnie.md',confidence='ortofoto / geometria Krakowskiej',
+                     notes=(DOC/'references/jezdnie.md').read_text('utf-8-sig').split('### Pas postojowy')[-1])
+        nearby=[p for p in west[1:] if key in p.split('\n')[0].split()]
+        if nearby:
+            if key in ('E00F','DF7B','DF7C','DF37','DA10','DF7E','DF7D'):
+                nearby.extend(p for p in west[1:] if p.startswith(('Chodniki,','Występy dachowe')))
+            r['notes']=r.get('notes','')+'\n\n'+'\n\n'.join([west[0].strip(),*nearby])
         for part in east:
             if key in part.split('\n')[0].split(' · ')[0].split(' i '):
                 r['notes']=r.get('notes','')+'\n\n'+part.strip()
@@ -167,6 +177,9 @@ def entries():
             r['renders']+=' mos-star1 mos-star2 mos-star3 mos-star4'
         if key=='E013':
             r.update(confidence='ALS 2012, 2017, 2025 / widok fragmentu')
+        if key=='osm-1144163767':
+            r.update(address='Zadaszenie przy Mościckiego 17',reference='zachod1.md',
+                     confidence='ALS / ortofoto / obrys OSM')
         if key=='DF0E':
             r.update(reference='egib.md',confidence='WFS / NMPT 2025',commit='MOS-017',
                      issues='Brak potwierdzenia bryły z 2017 r. w skanie i ewidencji.',
@@ -196,7 +209,7 @@ def export(rows,dest):
     buildings=[r for r in rows if r['kind']=='budynek']
     scores=[r['score'] for r in buildings if 'score' in r]
     stats=Counter(r['status'] for r in buildings)
-    summary={'Obrysy':len(buildings),'Karty fasad':sum(r['reference'] not in ('pomiary.md','hodowlana.md','dachy.md','zaplecza.md','zachod-dachy.md','dziedzince.md','egib.md') for r in buildings),
+    summary={'Obrysy':len(buildings),'Karty fasad':sum(r['reference'] not in ('pomiary.md','hodowlana.md','dachy.md','zaplecza.md','zachod-dachy.md','dziedzince.md','egib.md','zachod1.md') for r in buildings),
              'Nowe bryły':sum(r['geometry']=='survey' and r['id'] not in ('DC72','DF0E') for r in buildings),
              'Lokalnie':stats['LOCAL_ACCEPTED'],'PASS':stats['PASS'],'Odrzucone':stats['REJECTED'],
              'Blokady':stats['BLOCKED'],'Średnia ocenionych':round(mean(scores),1) if scores else '—',

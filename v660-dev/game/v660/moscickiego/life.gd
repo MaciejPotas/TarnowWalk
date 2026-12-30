@@ -121,6 +121,11 @@ static func footway(p,n,side,drift=0.):
   # Retained centre geometry includes a parallel parking bay and raised kerb.
   width=lerpf(width,5.08,minf(smoothstep(182.,199.,-p.x),smoothstep(-272.,-259.,p.x)))
   width-=.48*minf(smoothstep(243.,248.,-p.x),smoothstep(-256.,-252.,p.x))
+  # Keep both walking directions between the parking strip and
+  # the end of the projecting D760 frontage by Sowinskiego.
+  var parking=minf(smoothstep(208.,215.,-p.x),smoothstep(-249.,-243.,p.x))
+  width=lerpf(width,4.81,parking)
+  drift*=1.-.72*parking
   # D-6 post beside the western corner of the junction.
   width-=.48*minf(smoothstep(352.,356.,-p.x),smoothstep(-363.,-359.,p.x))
   width=lerpf(width,6.73,minf(smoothstep(1537.,1549.,-p.x),smoothstep(-1582.,-1569.,p.x)))

@@ -71,6 +71,52 @@ def check(routes, runs):
             require(math.dist(walks[side,direction][0],walks[side,-direction][1])<.6,'mismatched endpoints')
 
 
+# Menu anchors, exit targets and lower bounds on the distance travelled.
+# The pedestrian and board routes share a pavement. Cars start off it.
+DEPARTURES={
+    25:(((-217.,51.60),(-242.,42.14),26.),((-226.6,46.15),(-204.27,39.37),32.)),
+    26:(((-898.72,88.04),(-882.,88.14),16.),((-908.4,84.72),(-880.,82.70),28.)),
+    27:(((-1877.36,-257.14),(-1858.38,-252.19),19.),((-1891.15,-256.55),(-1863.,-258.25),33.))
+}
+
+
+def check_departures(rows):
+    expected={(index,mode) for index in DEPARTURES for mode in (0,1,2)}
+    for row in rows:
+        key=(row['start'],row['mode'])
+        require(key in expected,f'bad or duplicate departure {key}')
+        expected.remove(key)
+        index,mode=key
+        begin,end,minimum=DEPARTURES[index][int(mode==1)]
+        samples=row['samples']
+        require(row['end']['mode']==mode and row['reason']=='end' and not row['events'] and
+                row['contacts']==row['recoveries']==0,f'failed departure {key}')
+        require(minimum<row['distance']<=row['length']<=minimum+3. and
+                row['length']-row['distance']<.26 and 0<=row['max_gap']<1.45,f'bad departure distance {key}')
+        require(4<=len(samples)==1+row['ticks']//60,f'incomplete departure {key}')
+        require(math.dist(begin,samples[0][2:5:2])<.45 and samples[0][1]<.3,f'wrong spawn {key}')
+        last=samples[0]
+        limit=(4.,8.,6.)[mode]
+        for i,sample in enumerate(samples):
+            require(all(map(math.isfinite,sample)) and sample[0]==60*i and 0<=sample[5]<1.45
+                    and -.15<=sample[1]-last[1]<=limit and math.dist(last[2:5],sample[2:5])<=limit,
+                    f'discontinuous departure {key}')
+            last=sample
+        p=row['end']['position']
+        require(math.dist(end,p[::2])<.56 and math.dist(last[2:5],p)<=limit,f'wrong destination {key}')
+    require(not expected,'missing departures')
+
+
+def departures(folder):
+    log=(folder/'departures.log').read_text('utf8')
+    require(log.count('TW_MOS departure ')==9 and 'TW_MOS departures 9 failures []' in log,'departure log')
+    require(not any(s in log for s in ('ERROR:', 'WARNING:', 'TW_START FAIL')), 'engine diagnostics')
+    rows=json.loads((folder/'Startup/mos-departures.json').read_bytes())
+    check_departures(rows)
+    print('Nine departures, metres',round(sum(r['distance'] for r in rows),2),
+          'max drift',round(max(r['max_gap'] for r in rows),3))
+
+
 def validate(folder):
     log=(folder/'menu.log').read_text('utf8')
     require('TW_MOS tours 8 failures []' in log and log.count('TW_MOS tour ')==8,'incomplete log')
@@ -83,4 +129,7 @@ def validate(folder):
 
 
 if __name__=='__main__':
-    validate(Path(sys.argv[1]))
+    if sys.argv[1:2]==['--departures']:
+        departures(Path(sys.argv[2]))
+    else:
+        validate(Path(sys.argv[1]))

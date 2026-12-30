@@ -46,6 +46,16 @@ def check_log(log,area,preview):
     lots,_,ids=scopes()[area]
     if re.search(r'ERROR:|TW_BOOT|TW_START|TW660 sectors loaded|QA FAIL',log):
         raise ValueError('engine error or full game launched')
+    if area=='bay25':
+        hits=re.findall(r'^TW_MOS bay supports 644 (\[.*\]) (-?[0-9.]+) ([0-9.]+)$',log,re.M)
+        if len(hits)!=1 or log.count('TW_MOS bay 63 ')!=1 or log.count('TW_MOS bay edges 128 362')!=1:
+            raise ValueError('incomplete Sowinskiego parking survey')
+        levels,tilt,step=hits[0]
+        heights=json.loads(levels)
+        expected=(-6.418,-6.435,-6.476,-6.493)
+        if (len(heights)!=4 or not all(abs(y-ref)<.012 for y,ref in zip(heights,expected))
+                or abs(float(tilt))>.03 or not .1<float(step)<.19):
+            raise ValueError('wheel contact or pavement step')
     if area.startswith('mos'):
         samples=[row for row in log.splitlines() if row.startswith('TW_MOS physical')]
         expected={'mos2a':5,'mosstar':5,'mos16':5,'moscorner':5,'mosfork':120,'moswest':71,'mosjoin':17,'moslife':17,'mos03':2,'moscross':4,'mosreverse':4,'mosrail':3,'mosblock':5,'mos7':4,'mos9':4,'mos10':3,'mos12':5,'mos15':1,'mosrow':1,'mosbend':5,'mos13':5,'mos14':6,'mos112':4,'mosgroup':4}

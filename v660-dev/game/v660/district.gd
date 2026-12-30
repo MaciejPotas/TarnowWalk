@@ -173,6 +173,7 @@ func setup(env,loader=null):
   # shared clip while their surface materials are still owned by the mesh.
   n.tree_exiting.connect(func():n.material_override=null,CONNECT_ONE_SHOT)
  preload("res://v660/grade.gd").align(self,world)
+ preload("res://v660/moscickiego/bay.gd").build(self,world.get_node("Krakowska"))
  # DECF uses both entrance panes and the illuminated canopy during construction.
  for enabled in [false,true]:
   var pane=ShaderMaterial.new()

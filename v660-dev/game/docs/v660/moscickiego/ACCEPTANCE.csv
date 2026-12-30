@@ -45,7 +45,7 @@ DF7D,Ignacego Mościckiego 20,2,1122.Dw,dachy.md,bdot-id,0,,,Opracować jednakow
 E00F,Ignacego Mościckiego 17,2,1122.Dw,starowolskiego.md,bdot-id,0,,,Zbliżyć skrajną bramę,REJECTED,,,mos-row3 mos-row4 mos-row5,Porównać model z kartą i uzupełnić brakujące obserwacje,80,REJECTED,66,Zbliżyć skrajną bramę
 D67A,Zygmunta Krasińskiego 15,2,1122.Dw,zaplecza.md,bdot-id,0,,,Doprecyzować klamki,REJECTED,,,,Porównać model z kartą i uzupełnić brakujące obserwacje,80,REJECTED,73,Doprecyzować klamki
 DF7C,Ignacego Mościckiego 22,2,1122.Dw,starowolskiego.md,bdot-id,0,,,Urozmaicić górne piętra,REJECTED,,,,Porównać model z kartą i uzupełnić brakujące obserwacje,80,REJECTED,73,Urozmaicić górne piętra
-osm-1144163767,,2,yes,zaplecza.md,unknown,0,,,Obrys bez potwierdzonej odrębnej bryły,RESEARCH,,,,Wyjaśnić dopasowanie i wysokość,80,,,
+osm-1144163767,Zadaszenie przy Mościckiego 17,2,yes,zachod1.md,ALS / ortofoto / obrys OSM,0,,,Obrys bez potwierdzonej odrębnej bryły,RESEARCH,,,,Wyjaśnić dopasowanie i wysokość,80,,,
 DF7B,Ignacego Mościckiego 24,2,1122.Dw,zaplecza.md,bdot-id,0,,,Obniżyć kadr,REJECTED,,,,Porównać model z kartą i uzupełnić brakujące obserwacje,80,REJECTED,71,Obniżyć kadr
 E10E,Zygmunta Krasińskiego 10 / Zygmunta Krasińskiego 10a,2,1122.Dw,zaplecza.md,bdot-id,0,,,Wyróżnić portal,REJECTED,,,,Porównać model z kartą i uzupełnić brakujące obserwacje,80,REJECTED,71,Wyróżnić portal
 DF38,Zygmunta Krasińskiego 16,2,1122.Dw,nid.md,bdot-id,0,,,Rozróżnić portale,REJECTED,,,,Porównać model z kartą i uzupełnić brakujące obserwacje,80,REJECTED,71,Rozróżnić portale
@@ -220,6 +220,7 @@ D4CC,Ignacego Mościckiego 111,7,1110.Dj,hodowlana.md,bdot-id,0,,,Brak potwierdz
 0469,Ignacego Mościckiego 113,7,1110.Dj,hodowlana.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
 0EE4,Ignacego Mościckiego 136,7,1110.Dj,hodowlana.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
 osm-229346363,Ignacego Mościckiego 115,7,1110.Dj,hodowlana.md,bdot-overlap,0,,,Obrys bez potwierdzonej odrębnej bryły,RESEARCH,,,,Wyjaśnić dopasowanie i wysokość,80,,,
+BAY25,Pas postojowy przy Sowińskiego · nr 6–8,1,infrastruktura,jezdnie.md,ortofoto / geometria Krakowskiej,3,78,85,Dwa prześwity od C i D w kierunku nr 4 poza granicą pasa. Brakuje ścian i wyposażenia w tej próbie.,LOCAL_ACCEPTED,audyt,MOS-029,mos-25b mos-25c mos-25f,"Kontrola styku z E4BF, E0D4 i D760. Zweryfikować dojścia i krawężnik przy wlocie.",80,,,
 SCREEN112,Ogrodzenie przy Mościckiego 12,1,infrastruktura,dachy.md,ALS 2025 / zdjęcie częściowe,3,79,83,Wypełnienie i żywopłot przybliżone.,LOCAL_ACCEPTED,audyt,MOS-018,mos-112a mos-112b mos-112d mos-112e mos-112f mos-112g mos-112c,Sprawdzić całą szerokość chodnika na styku z nr 14.,80,,,
 JOIN,Styk terenu przy Dembowskiego,4,infrastruktura,ulica.md,OSM / ortofoto,3,,86,Brak szerokiego dojścia do Dembowskiego.,LOCAL_ACCEPTED,audyt,4414ea0,mos-join1 mos-join2 mos-join3,Rozszerzyć otoczenie próby i sprawdzić w ruchu.,80,,,
 FORK,Łącznik przy Szujskiego · węzły 74–82,6,infrastruktura,jezdnie.md,OSM / ortofoto,3,73,85,"Bez odbioru otoczenia 07, zieleni i dróg bocznych.",LOCAL_ACCEPTED,audyt,MOS-024,mos-fork1 mos-fork2 mos-fork3 mos-fork4 mos-fork5,"Sprawdzić niski krawężnik, trzeci tor i B-2 po przesunięciu.",80,,,

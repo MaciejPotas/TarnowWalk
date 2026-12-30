@@ -7,6 +7,16 @@ const SHOP47=[["E093-front", 416.326995849609, 4.05619192123413, -160.4400024414
 const RYBNA29=[["DBAB-sign",275.76,6.434,-237.79,270.32,7.36,-233.86,56],["DBAB-cassette",265.94,6.81,-237.453,270.27,7.68,-233.803,39],["DBAB-front", 282.265014648438, 5.96554517745972, -246.309005737305, 273.86762864981296, 9.910366743229865, -237.7367301706835, 59.0], ["DBAB-left", 275.5, 6.17000007629395, -243.600006103516, 268.52514928068814, 11.153848815454662, -233.83519901667017, 78.0], ["DBAB-walowa", 270.100006103516, 6.80000019073486, -244.699996948242, 267.18956848142665, 8.670989629468426, -233.05828947691603, 67.0], ["DBAB-return", 284.21, 6.63, -222.72, 273.48, 11.0, -224.05, 68.0], ["DBAB-oriel", 276.35, 12.88, -240.73, 268.54, 13.4, -233.79, 66.0]]
 const GOLD=[["DAC2-walowa",298.6,6.1,-230.73,300.6,11.46,-244.4,71],["DAC2-gate",297.24,5.92,-235.35,299.98,6.06,-244.48,46],["DAC2-corner",277.18,5.68,-233.9,291.5,11.67,-246.2,58],["DAC2-rail",281.87,5.85,-250.54,291.16,8.24,-250.01,56],["DAC2-dormer",296.91,17.23,-234.67,295.8,19.65,-245.49,48]]
 const MOS_VIEWS=[
+ ["bay-front",-218.5,-4.88,49.94,-226.6,-5.7,46.15,59],
+ ["bay-left",-230.8,-5.25,41.01,-226.6,-5.9,46.15,60],
+ ["bay-right",-220.5,-4.73,44.08,-226.6,-5.83,46.15,58],
+ ["bay-foot",-217.,-4.52,51.60,-226.6,-5.85,46.15,68],
+ ["bay-edge",-224.24,-5.64,48.91,-225.67,-6.25,47.23,54],
+ ["bay-plan",-226.,26.,44.,-226.,-6.,43.9,68],
+ ["bay-east",-207.9,-5.51,53.01,-204.59,-5.87,55.22,55],
+ ["bay-west",-253.12,-6.76,33.66,-257.,-7.15,34.37,58],
+ ["bay-north",-221.2,-5.73,44.22,-216.84,-6.09,43.13,52],
+ ["bay-exit",-246.,-4.82,39.14,-214.,-5.82,49.46,58],
  ["2a-front",-347.21,-4.32,-1.92,-365.98,-1.62,3.8,66],
  ["2a-left",-351.72,-8.19,21.07,-365.93,-3.68,5.25,69],
  ["2a-right",-359.29,-7.21,-14.53,-366.23,-3.85,3.92,76],
@@ -181,6 +191,7 @@ const MOS_VIEWS=[
  ["DF14-plan", -880, 41, 98, -880, -14, 81, 56]
 ]
 const SCOPES={
+ "bay25":[["survey25"],[-226,45],["bay-front","bay-left","bay-right","bay-foot","bay-edge","bay-plan","bay-exit","bay-east","bay-west","bay-north"]],
  "mos2a":[["E013"],[-366,9],["2a-front","2a-left","2a-right","2a-walk","2a-detail","2a-street","2a-roof","2a-attic","2a-base","2a-pitch"]],
  "mosstar":[["E013","E012","DB29","DF80","D7F4","E011"],[-366,9],["2a-front","2a-left","2a-walk","2a-street","2a-corner","2a-pitch","2a-stacks","2a-court","2a-north","2a-slope","13-flue","13-corner","13-street"]],
  "mos16":[["DF80"],[-363,41],["16-front","16-left","16-right","16-walk","16-detail","16-door","16-side","16-street","16-roof","16-ridge","16-return","16-loggia"]],
@@ -262,7 +273,7 @@ func start():
  var targets=SCOPES[group_name][0]
  var ids=SCOPES[group_name][2]
  for id in ids:
-  if group_name.begins_with("mos"):
+  if group_name=="bay25" or group_name.begins_with("mos"):
    for pose in MOS_VIEWS:
     if pose[0]==id:views.append(pose)
    continue
@@ -322,6 +333,8 @@ func start():
  scene.set_process(false)
  terrain_and_finishes(scene)
  var built=[]
+ if group_name=="bay25":
+  if await bay_sources():built.append("survey25")
  if group_name.begins_with("mos"):
   preload("res://v660/moscickiego/street.gd").furniture(scene,group_name)
   var rows=JSON.parse_string(FileAccess.get_file_as_string("res://v660/infill.json"))
@@ -1504,6 +1517,121 @@ func check_steps47():
  print("TW_47_STEPS ",JSON.stringify(samples))
  return samples.size()==6 and samples.all(func(v):return absf(v[2]-v[1]*.147)<.032 and v[3]<.002)
 
+func bay_sources():
+ var state=load("res://world/krakowska.glb").get_state()
+ var poses={}
+ var root=Node3D.new()
+ root.name="Lot_survey25"
+ scene.add_child(root)
+ for i in state.get_node_count():
+  var pose=Transform3D.IDENTITY
+  var mesh=null
+  for j in state.get_node_property_count(i):
+   var field=state.get_node_property_name(i,j)
+   if field=="transform":pose=state.get_node_property_value(i,j)
+   if field=="mesh":mesh=state.get_node_property_value(i,j)
+  if i>0:pose=poses.get(state.get_node_path(i,true),Transform3D.IDENTITY)*pose
+  poses[state.get_node_path(i)]=pose
+  var id=str(state.get_node_name(i))
+  if not mesh or not id in ["kerb650_3","sidewalk650_3","sidewalk650_4","asphalt650_3","asphalt650_4"]:continue
+  var node=MeshInstance3D.new()
+  node.name=id
+  node.mesh=mesh
+  node.transform=pose
+  root.add_child(node)
+  node.create_trimesh_collision()
+  node.get_child(0).name=id+"_col"
+  node.get_child(0).get_child(0).name="CollisionShape3D"
+ if root.get_child_count()!=5 or not preload("res://v660/moscickiego/bay.gd").build(scene,root):return false
+ await get_tree().physics_frame
+ await get_tree().physics_frame
+ var space=scene.get_world_3d().direct_space_state
+ var park=preload("res://v660/start.gd").PARK[10]
+ var car=preload("res://v660/models.gd").car(park[4])
+ root.add_child(car)
+ car.position=Vector3(park[0],park[1],park[2])
+ car.rotation.y=park[3]
+ var wheels=[]
+ for i in 4:
+  var p=car.get_node("Axle"+str(i)).global_position
+  var hit=space.intersect_ray(PhysicsRayQueryParameters3D.create(p+Vector3.UP,p-Vector3.UP))
+  if not hit or hit.collider.name!="MOS_Asphalt25":return false
+  wheels.append(hit.position.y)
+ car.position.y=(wheels[0]+wheels[1]+wheels[2]+wheels[3])*.25
+ car.rotation.x=atan2(wheels[0]-wheels[2],2.49)
+ car.rotation.z=atan2(wheels[1]-wheels[0],1.456)
+ if absf(car.rotation.z)>.03:return false
+ var axis=Vector3(-52.404,0.,-19.618).normalized()
+ var south=Vector3(axis.z,0.,-axis.x)
+ var checked=0
+ var max_step=0.
+ for i in 161:
+  var center=Vector3(-203.594,0.,51.483)+axis*(5.5+i*.25)
+  var last_y=0.
+  for t in [2.28,3.04,3.83,4.76]:
+   var p=center+south*t
+   var hit=space.intersect_ray(PhysicsRayQueryParameters3D.create(p-Vector3.UP*4.,p-Vector3.UP*9.))
+   if not hit or (t<4. and hit.collider.name!="MOS_Asphalt25") or (t>4. and not str(hit.collider.name).begins_with("sidewalk")):
+    push_error("Sowinskiego cross section "+str([i,t,hit]))
+    return false
+   if t>4.:max_step=maxf(max_step,hit.position.y-last_y)
+   last_y=hit.position.y
+   checked+=1
+ if max_step>.19:
+  push_error("Sowinskiego kerb height "+str(max_step))
+  return false
+ var query=PhysicsShapeQueryParameters3D.new()
+ var capsule=CapsuleShape3D.new()
+ capsule.radius=.38
+ capsule.height=1.76
+ query.shape=capsule
+ var walks=0
+ for i in 181:
+  var center=Vector3(-203.594,0.,51.483)+axis*(5.5+i*.25)+south*4.76
+  var hit=space.intersect_ray(PhysicsRayQueryParameters3D.create(center-Vector3.UP*4.,center-Vector3.UP*9.))
+  if not hit or not str(hit.collider.name).begins_with("sidewalk"):return false
+  query.transform=Transform3D(Basis.IDENTITY,hit.position+Vector3.UP*.97)
+  for sign0 in [-1.,1.]:
+   query.motion=axis*.25*sign0
+   if space.intersect_shape(query,1) or space.cast_motion(query)[0]<.999:return false
+   walks+=1
+ var seams=0
+ for edge in [[-204.8659,-5.9155,54.4767,-204.0745,-5.89931,55.9707],
+    [-257.5345,-7.22790,35.5777,-257.2248,-7.2178,34.8711],
+    [-257.2248,-7.2178,34.8711,-256.1027,-7.1929,31.8743],
+    [-254.9565,-7.1674,28.8865,-207.1474,-5.9523,46.7885]]:
+  var a=Vector3(edge[0],edge[1],edge[2])
+  var b=Vector3(edge[3],edge[4],edge[5])
+  var normal=a.direction_to(b).cross(Vector3.UP)
+  for i in 32:
+   var p=a.lerp(b,(i+.5)/32.)+Vector3.UP*.025
+   var hit=space.intersect_ray(PhysicsRayQueryParameters3D.create(p+normal*.008,p-normal*.008))
+   if not hit or hit.collider.name!="MOS_Asphalt25" or hit.position.distance_to(p)>.003:
+    push_error("Sowinskiego open kerb "+str([p,hit]))
+    return false
+   seams+=1
+ print("TW_MOS bay edges ",seams," ",walks)
+ print("TW_MOS bay supports ",checked," ",JSON.stringify(wheels)," ",car.rotation.z," ",max_step)
+ # The GLB has no seasonal materials in isolation. Give the
+ # retained geometry the district walk finish for this daylight view.
+ for mesh in root.get_children():
+  if not mesh is MeshInstance3D:continue
+  if str(mesh.name).begins_with("kerb"):
+   mesh.material_override=scene.material("9f9e99",.83)
+   continue
+  var clone=ArrayMesh.new()
+  for i in mesh.mesh.get_surface_count():
+   var arr=mesh.mesh.surface_get_arrays(i)
+   var uv=PackedVector2Array()
+   uv.resize(arr[Mesh.ARRAY_VERTEX].size())
+   uv.fill(Vector2(.8 if str(mesh.name).begins_with("asphalt") else -1.,1.))
+   arr[Mesh.ARRAY_TEX_UV]=uv
+   clone.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arr)
+  mesh.mesh=clone
+  mesh.material_override=scene.mat
+ preload("res://v660/models.gd").parked(car,false)
+ return true
+
 func terrain_and_finishes(d):
  var file=FileAccess.open("res://v660/terrain.bin",FileAccess.READ)
  var dims=file.get_buffer(16).to_int32_array()
@@ -1598,7 +1726,7 @@ func capture():
  add_child(panel)
  panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
  for v in views:
-  if v[0]=="fork-south" or v[0] in ["16-front","16-opposite","2a-front"]:
+  if v[0] in ["fork-south","bay-front"] or v[0] in ["16-front","16-opposite","2a-front"]:
    scene.mat.set_shader_parameter("winter",false)
    for roof in scene.roof_materials:roof.set_shader_parameter("winter",false)
   if v[0]=="E092-summer":

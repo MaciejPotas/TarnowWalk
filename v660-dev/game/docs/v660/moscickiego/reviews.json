@@ -537,5 +537,28 @@
         "19/18/10/9/7/8/4/4/4. Z mos-star3 potwierdzono ciągły dach, podparcie komina i usunięcie białej linii."
       ]
     ]
+  ],
+  "BAY25": [
+    "LOCAL_ACCEPTED",
+    "MOS-029",
+    "Dwa prześwity od C i D w kierunku nr 4 poza granicą pasa. Brakuje ścian i wyposażenia w tej próbie.",
+    "Kontrola styku z E4BF, E0D4 i D760. Zweryfikować dojścia i krawężnik przy wlocie.",
+    [
+      [
+        "mos-25b",
+        68,
+        "18/15/12/10/13. Przesunięcie auta od uskoku działa. Białe nawierzchnie uniemożliwiają porównanie."
+      ],
+      [
+        "mos-25c",
+        78,
+        "18/17/14/15/14. Widoczne materiały, sprawdzone także w mos029b. Brak zamknięć pionowych."
+      ],
+      [
+        "mos-25f",
+        85,
+        "19/18/16/16/16. Skorygowana linia i cztery domknięcia. Kontrola 10 ujęć, 128 promieni, 362 przesunięć kapsuły i 644 podpór."
+      ]
+    ]
   ]
 }

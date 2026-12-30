@@ -91,7 +91,7 @@ func drive_route(direction):
   bars.append(at(-445.05,62.05))
   bars.append(at(-356.13,33.02))
   # The first block to Nowy Świat is one-way. Exit onto Sowińskiego.
-  path.add_point(at(-212.13,49.85))
+  path.add_point(at(-212.13,49.12))
   add_turn(path,at(-203.19,53.79),at(-203.93,44.75))
   path.add_point(at(-204.27,39.37))
  stops=[]
@@ -135,7 +135,7 @@ func keys(action,strength):
 
 func control(mode,p,curve,s):
  var reach=[.9,5.4,2.4][mode]
- var bend=mode==1 and ((p.x< -1581. and p.x> -1630.) or p.x> -225.)
+ var bend=mode==1 and (p.x< -1872. or (p.x< -1581. and p.x> -1630.) or p.x> -225.)
  if bend:reach=3.61
  var target=curve.sample_baked(minf(curve.get_baked_length(),s+reach))
  var vec=target-p
@@ -160,7 +160,6 @@ func control(mode,p,curve,s):
 
 func travel(mode,side,direction):
  var path=path_for(mode,side,direction)
- var length0=path.get_baked_length()
  var origin=life.floor_at(path.sample_baked(0.))
  var angle=yaw(path.sample_baked(1.)-flat(origin))
  ride.start(0)
@@ -175,6 +174,10 @@ func travel(mode,side,direction):
   ride._enter(car)
  else:ride.start(mode)
  await qa.wait_physics(8)
+ await follow(path,origin,mode,side,direction)
+
+func follow(path,origin,mode,side,direction,index=0):
+ var length0=path.get_baked_length()
  var body=player if not mode else ride.body
  var s=0.
  var mark=0.
@@ -231,15 +234,71 @@ func travel(mode,side,direction):
  if mode==1:
   row.stops=waits
   qa.verify(stops.is_empty() and waits.all(func(stop):return stop[1]>.05 and stop[1]<1.05),"car stop "+str(direction))
- print("TW_MOS tour ",JSON.stringify(row))
+ if index:row.start=index
+ print("TW_MOS departure " if index else "TW_MOS tour ",JSON.stringify(row))
  qa.verify(reason=="end" and row.recoveries==0 and row.contacts==0,"tour %d %d %d"%[mode,side,direction])
  row.samples=samples
  row.takeoffs=jumps
  row.events=events
  records.append(row)
- var out=FileAccess.open(qa.output.path_join("mos-tour.json"),FileAccess.WRITE)
+ var out=FileAccess.open(qa.output.path_join("mos-departures.json" if index else "mos-tour.json"),FileAccess.WRITE)
  out.store_string(JSON.stringify(records))
  out.close()
+
+func depart(report):
+ qa=report
+ life=qa.hub.ext.get_node("MoscickiegoLife")
+ ride=qa.hub.ride
+ player=qa.hub.a.walker
+ var settings=qa.hub.a.city.settings.values
+ var old=[settings.people,settings.traffic]
+ settings.people=0
+ settings.traffic=0
+ # Select each of the nine combinations in the actual game. Do not
+ # move or align the player, parked car or board after launch.
+ for mode in [0,2,1]:
+  for index in [25,26,27]:
+   qa.hub.places.select(index)
+   qa.hub.choose(mode)
+   await qa.hub.launch()
+   await qa.wait_physics(18)
+   if ride.mode!=mode:
+    qa.verify(false,"launch "+str([mode,index]))
+    continue
+   var origin=player.global_position if mode==0 else ride.body.global_position
+   var path=Curve3D.new()
+   path.add_point(flat(origin))
+   if mode==1:
+    var support=ride._wheels(ride.body)
+    qa.verify(support.n==4 and not support.kerb and absf(support.camber)<.03,"parking "+str(index))
+    if index==25:
+     add_turn(path,at(-221.86,47.91),at(-217.4,46.94))
+     path.add_point(at(-212.13,49.12))
+     add_turn(path,at(-203.19,53.79),at(-203.93,44.75))
+     path.add_point(at(-204.27,39.37))
+    elif index==26:
+     add_turn(path,at(-903.,84.86),at(-899.,83.84))
+     path.add_point(at(-891.,82.67))
+     path.add_point(at(-880.,82.7))
+    else:
+     path.add_point(at(-1890.43,-260.55))
+     add_turn(path,at(-1889.42,-264.72),at(-1883.8,-263.24))
+     path.add_point(at(-1871.3,-260.24))
+     path.add_point(at(-1863.,-258.25))
+   elif index==25:
+    path.add_point(at(-225.,48.51))
+    path.add_point(at(-242.,42.14))
+   elif index==26:
+    path.add_point(at(-894.4,87.64))
+    path.add_point(at(-888.,87.62))
+    path.add_point(at(-882.,88.14))
+   else:
+    path.add_point(at(-1869.3,-255.19))
+    path.add_point(at(-1858.38,-252.19))
+   await follow(path,origin,mode,0,1,index)
+ settings.people=old[0]
+ settings.traffic=old[1]
+ print("TW_MOS departures ",records.size()," failures ",qa.bad)
 
 func run(report):
  qa=report
