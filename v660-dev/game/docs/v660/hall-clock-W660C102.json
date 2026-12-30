@@ -1,0 +1,34 @@
+{
+  "tag": "W660C102",
+  "pck": "bac3b903da100f2237d268b2ab3b7fb43149543fe1e180f610c37006538050f3",
+  "log": "6ae389da1633dd96b3c4141cec86ffc7d9e51b0867c4342ce02f225321ff8fae",
+  "parcels": "d71b42b668a35b08cf930116be322fa0b72cdfe7cc3e62ee7e254ccc95fb2b06",
+  "walls": 5224,
+  "profiles": 27089,
+  "entrances": 2057,
+  "sides": {
+    "south": {
+      "triangles": 724,
+      "markers": 12,
+      "angles_deg": [
+        38.61784430601382,
+        -54.315802187418434
+      ]
+    },
+    "north": {
+      "triangles": 724,
+      "markers": 12,
+      "angles_deg": [
+        38.61741492879993,
+        -54.316733265852264
+      ]
+    }
+  },
+  "views": {
+    "front": "4c2bb58c64192d4630da874f3f2d16d68b3216fab8cb55aafb895d1de1caff81",
+    "left": "19089cf2ecf354bf531d6afcc145367e8062feb677a8f773fcc41bb64dbce596",
+    "right": "5584c0dc2952fb87ad4c6dbd6f32f69b389cd66f57e9e12590e7f2dfe2882242",
+    "detail": "4e50f88ff8110274460ef9c31ec08da77c2c000a252e8398daa18b3efc91b902",
+    "control": "e7b0ce36e8771419a5c05b934570bccf2f97f6b6257cfea054272c6c4caa66e3"
+  }
+}

@@ -1,0 +1,428 @@
+{
+  "tag": "W660C102",
+  "pck": "bac3b903da100f2237d268b2ab3b7fb43149543fe1e180f610c37006538050f3",
+  "raw_count": 57,
+  "raw_records": 20,
+  "receipts": {
+    "edges": "d20ef3525e3e357e70effb7bef543c726bbc95653510c30ab09a61af5257d344",
+    "shared": "b17a2826b5afb142f78867788f389cc2e83bf78e7569c0c8ef6473e39ac74287",
+    "context": "c4157c937179863b1dfb70aa140828a92402785e35ec0710aa4b441288077949",
+    "aliases": "4a95f5f1e0420379873747d1954a0b30d519b05c72d1acceb8645ce11a7c130e",
+    "mapped": "97a6b742f36a00bc219225344f6808b89c22d1c6604557144b21aa9c18a62997",
+    "tower": "2e1a194be5e6f6c67740855fbc56a2485a40f3dda12ebe7fdf39ca4d286bd3f3",
+    "drum": "164593f1ff02db8a47f730b8bd5530b39e2afb6cd4705e4d82b87f21751a5f3f",
+    "shop": "d3ee8844916d5d8d8e5d2d32fda5dd795b3ba9fa0b73b0fa711e6ef33ecef2ec",
+    "hall": "72ffc80a11fdf00c721382c4488d79521801096ee0c6ad3d22cf24ebd97b2533"
+  },
+  "counts": {
+    "context": 35,
+    "hall": 3,
+    "shop": 1,
+    "aliases": 10,
+    "mapped": 4,
+    "tower": 2,
+    "drum": 2
+  },
+  "edges": [
+    {
+      "id": "D647",
+      "edge": 1,
+      "reason": "partial or multiple surfaces",
+      "context": "demolished_footprint",
+      "evidence": "context"
+    },
+    {
+      "id": "D647",
+      "edge": 2,
+      "reason": "partial or multiple surfaces",
+      "context": "demolished_footprint",
+      "evidence": "context"
+    },
+    {
+      "id": "D647",
+      "edge": 3,
+      "reason": "partial or multiple surfaces",
+      "context": "demolished_footprint",
+      "evidence": "context"
+    },
+    {
+      "id": "D647",
+      "edge": 4,
+      "reason": "no surface in search range",
+      "context": "demolished_footprint",
+      "evidence": "context"
+    },
+    {
+      "id": "D647",
+      "edge": 5,
+      "reason": "no surface in search range",
+      "context": "demolished_footprint",
+      "evidence": "context"
+    },
+    {
+      "id": "D647",
+      "edge": 7,
+      "reason": "neighbouring body",
+      "context": "demolished_footprint",
+      "evidence": "context"
+    },
+    {
+      "id": "D647",
+      "edge": 8,
+      "reason": "no surface in search range",
+      "context": "demolished_footprint",
+      "evidence": "context"
+    },
+    {
+      "id": "D647",
+      "edge": 9,
+      "reason": "no surface in search range",
+      "context": "demolished_footprint",
+      "evidence": "context"
+    },
+    {
+      "id": "D887",
+      "edge": 2,
+      "reason": "partial or multiple surfaces",
+      "context": "crossed_by_passage",
+      "evidence": "context"
+    },
+    {
+      "id": "D887",
+      "edge": 9,
+      "reason": "partial or multiple surfaces",
+      "context": "crossed_by_passage",
+      "evidence": "context"
+    },
+    {
+      "id": "D887",
+      "edge": 10,
+      "reason": "surface outside tolerance",
+      "context": "upper_floor_profile",
+      "evidence": "context"
+    },
+    {
+      "id": "D887",
+      "edge": 12,
+      "reason": "no surface in search range",
+      "context": "upper_floor_profile",
+      "evidence": "context"
+    },
+    {
+      "id": "D7CC",
+      "edge": 7,
+      "reason": "no surface in search range",
+      "context": "recessed_arcade",
+      "evidence": "context"
+    },
+    {
+      "id": "D7CE",
+      "edge": 2,
+      "reason": "no surface in search range",
+      "context": "recessed_arcade",
+      "evidence": "context"
+    },
+    {
+      "id": "D7D1",
+      "edge": 4,
+      "reason": "partial or multiple surfaces",
+      "context": "inspect_wall",
+      "evidence": "hall"
+    },
+    {
+      "id": "D7D1",
+      "edge": 5,
+      "reason": "surface outside tolerance",
+      "context": "inspect_wall",
+      "evidence": "hall"
+    },
+    {
+      "id": "D7D1",
+      "edge": 6,
+      "reason": "check ownership and alignment",
+      "context": "inspect_wall",
+      "evidence": "hall"
+    },
+    {
+      "id": "D888",
+      "edge": 2,
+      "reason": "partial or multiple surfaces",
+      "context": "crossed_by_passage",
+      "evidence": "context"
+    },
+    {
+      "id": "D888",
+      "edge": 3,
+      "reason": "partial or multiple surfaces",
+      "context": "upper_floor_profile",
+      "evidence": "context"
+    },
+    {
+      "id": "D888",
+      "edge": 4,
+      "reason": "partial or multiple surfaces",
+      "context": "upper_floor_profile",
+      "evidence": "context"
+    },
+    {
+      "id": "D888",
+      "edge": 5,
+      "reason": "partial or multiple surfaces",
+      "context": "upper_floor_profile",
+      "evidence": "context"
+    },
+    {
+      "id": "D888",
+      "edge": 8,
+      "reason": "partial or multiple surfaces",
+      "context": "crossed_by_passage",
+      "evidence": "context"
+    },
+    {
+      "id": "D889",
+      "edge": 2,
+      "reason": "surface outside tolerance",
+      "context": "upper_floor_profile",
+      "evidence": "context"
+    },
+    {
+      "id": "D889",
+      "edge": 3,
+      "reason": "partial or multiple surfaces",
+      "context": "upper_floor_profile",
+      "evidence": "context"
+    },
+    {
+      "id": "D889",
+      "edge": 4,
+      "reason": "no surface in search range",
+      "context": "upper_floor_profile",
+      "evidence": "context"
+    },
+    {
+      "id": "DE05",
+      "edge": 2,
+      "reason": "no surface in search range",
+      "context": "low_eave",
+      "evidence": "context"
+    },
+    {
+      "id": "DD51",
+      "edge": 3,
+      "reason": "partial or multiple surfaces",
+      "context": "inspect_wall",
+      "evidence": "shop"
+    },
+    {
+      "id": "osm-221182520",
+      "edge": 8,
+      "reason": "no surface in search range",
+      "context": "inspect_wall",
+      "evidence": "aliases"
+    },
+    {
+      "id": "osm-221182520",
+      "edge": 9,
+      "reason": "no surface in search range",
+      "context": "inspect_wall",
+      "evidence": "aliases"
+    },
+    {
+      "id": "osm-221182520",
+      "edge": 10,
+      "reason": "no surface in search range",
+      "context": "inspect_wall",
+      "evidence": "aliases"
+    },
+    {
+      "id": "osm-221182520",
+      "edge": 11,
+      "reason": "no surface in search range",
+      "context": "inspect_wall",
+      "evidence": "aliases"
+    },
+    {
+      "id": "osm-221182520",
+      "edge": 12,
+      "reason": "no surface in search range",
+      "context": "inspect_wall",
+      "evidence": "aliases"
+    },
+    {
+      "id": "osm-221182580",
+      "edge": 6,
+      "reason": "surface outside tolerance",
+      "context": "translated_outline",
+      "evidence": "context"
+    },
+    {
+      "id": "osm-221182580",
+      "edge": 10,
+      "reason": "surface outside tolerance",
+      "context": "translated_outline",
+      "evidence": "context"
+    },
+    {
+      "id": "osm-221182580",
+      "edge": 13,
+      "reason": "surface outside tolerance",
+      "context": "translated_outline",
+      "evidence": "context"
+    },
+    {
+      "id": "osm-221182648",
+      "edge": 7,
+      "reason": "surface outside tolerance",
+      "context": "translated_outline",
+      "evidence": "context"
+    },
+    {
+      "id": "osm-221182648",
+      "edge": 17,
+      "reason": "surface outside tolerance",
+      "context": "translated_outline",
+      "evidence": "context"
+    },
+    {
+      "id": "osm-221182648",
+      "edge": 18,
+      "reason": "surface outside tolerance",
+      "context": "translated_outline",
+      "evidence": "context"
+    },
+    {
+      "id": "osm-221183206",
+      "edge": 0,
+      "reason": "surface outside tolerance",
+      "context": "inspect_wall",
+      "evidence": "aliases"
+    },
+    {
+      "id": "osm-221183206",
+      "edge": 8,
+      "reason": "check ownership and alignment",
+      "context": "inspect_wall",
+      "evidence": "aliases"
+    },
+    {
+      "id": "osm-1034601500",
+      "edge": 2,
+      "reason": "check ownership and alignment",
+      "context": "inspect_wall",
+      "evidence": "mapped"
+    },
+    {
+      "id": "osm-221182652",
+      "edge": 8,
+      "reason": "partial or multiple surfaces",
+      "context": "inspect_wall",
+      "evidence": "aliases"
+    },
+    {
+      "id": "osm-221182652",
+      "edge": 9,
+      "reason": "no surface in search range",
+      "context": "inspect_wall",
+      "evidence": "aliases"
+    },
+    {
+      "id": "osm-221182652",
+      "edge": 10,
+      "reason": "no surface in search range",
+      "context": "inspect_wall",
+      "evidence": "aliases"
+    },
+    {
+      "id": "osm-1032365459",
+      "edge": 0,
+      "reason": "open shelter",
+      "context": "inspect_posts_and_bays",
+      "evidence": "context"
+    },
+    {
+      "id": "osm-1032365459",
+      "edge": 2,
+      "reason": "open shelter",
+      "context": "inspect_posts_and_bays",
+      "evidence": "context"
+    },
+    {
+      "id": "osm-213811558",
+      "edge": 8,
+      "reason": "partial or multiple surfaces",
+      "context": "inspect_wall",
+      "evidence": "mapped"
+    },
+    {
+      "id": "osm-213811558",
+      "edge": 12,
+      "reason": "neighbouring body",
+      "context": "inspect_wall",
+      "evidence": "mapped"
+    },
+    {
+      "id": "osm-910126414",
+      "edge": 1,
+      "reason": "no surface in search range",
+      "context": "inspect_wall",
+      "evidence": "tower"
+    },
+    {
+      "id": "osm-910126414",
+      "edge": 4,
+      "reason": "partial or multiple surfaces",
+      "context": "inspect_wall",
+      "evidence": "drum"
+    },
+    {
+      "id": "osm-910126414",
+      "edge": 5,
+      "reason": "partial or multiple surfaces",
+      "context": "inspect_wall",
+      "evidence": "drum"
+    },
+    {
+      "id": "osm-910126414",
+      "edge": 7,
+      "reason": "partial or multiple surfaces",
+      "context": "inspect_wall",
+      "evidence": "tower"
+    },
+    {
+      "id": "osm-913610792",
+      "edge": 5,
+      "reason": "check ownership and alignment",
+      "context": "inspect_wall",
+      "evidence": "mapped"
+    },
+    {
+      "id": "osm-1225949162",
+      "edge": 0,
+      "reason": "open shelter",
+      "context": "inspect_posts_and_bays",
+      "evidence": "context"
+    },
+    {
+      "id": "osm-1225949162",
+      "edge": 1,
+      "reason": "open shelter",
+      "context": "inspect_posts_and_bays",
+      "evidence": "context"
+    },
+    {
+      "id": "osm-1225949162",
+      "edge": 2,
+      "reason": "open shelter",
+      "context": "inspect_posts_and_bays",
+      "evidence": "context"
+    },
+    {
+      "id": "osm-1225949162",
+      "edge": 3,
+      "reason": "open shelter",
+      "context": "inspect_posts_and_bays",
+      "evidence": "context"
+    }
+  ],
+  "note": "Each row links to supplementary measurements. No map gaps removed or PASS awarded."
+}

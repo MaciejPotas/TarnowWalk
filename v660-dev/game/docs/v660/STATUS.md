@@ -1,3 +1,21 @@
+## 2026-12-30 - W660C103 na main
+
+C102 usuwa elementy stolarki ukryte w murach schodów na Bernardyńskiej. C103 zmienia dach, iglicę, cegłę i strzelnice Bastei przy Wałowej 25. Zachowano poprawki inicjalizacji materiałów DECF i zgodności z Godot 4.8. Prace są wstrzymane. Odbiór wizualny pozostaje otwarty.
+
+Po integracji zaliczono 226 testów QA i 6 testów pojazdów. Dwie kompilacje dały identyczne pliki PCK. Kontrola objęła 230 zasobów nakładki, 1656 wpisów PCK i 18 plików eksportu. [Manifest wersji na main](../../manifest660.json) zawiera sumy kontrolne.
+
+[Raport C102](buildings-W660C102.html), [raport C103](buildings-W660C103.html), [kontrola schodów](grand-wall-W660C102.json) i [pomiar Bastei](bastion-W660C103.json) dotyczą oryginalnych pakietów przed integracją. Potwierdzono sumy obu archiwów i powtórzono pomiary na danych z tych wersji. Po integracji nie uruchamiano ponownie gry.
+
+## Historia pomiarów
+
+## 2026-12-30 - W660C103, Basteja przy Wałowej 25
+
+Pokrycie z rąbkami i iglicą, trzy pasy strzelnic i zmieniona cegła. Widoczność połaci potwierdzona z poziomu ulicy. Oryginalny cokół i obie bryły kolizyjne zachowane. 110 ujęć, 1370 próbek ruchu, bez błędów w teście jazdy i deskorolki. Pomiary i niepewność proporcji w basteja-walowa.md. Bez odbioru 85/85.
+
+## 2026-12-30 - W660C102, schody na Bernardyńskiej
+
+W wersji roboczej usunięto 20 ukrytych okien i 2 drzwi na działkach D63D i DB7B. Zostały 2057 drzwi. Niezależny pomiar 22 otworów potwierdził co najmniej 6,89 cm zapasu w ścianach. Widoczny portal, okna i balustrady zachowane. Jedno uruchomienie graficzne dało 105 zdjęć i 1370 próbek bez błędów. Kampania C98 trwa.
+
 ## 2026-12-30 - W660C101 + winter, prace wstrzymane
 
 Połączono zweryfikowaną wersję C101 z poprawkami gałęzi winter (d14fa0a). Wczytywanie materiałów wejścia DECF poprzedza teraz tworzenie drzwi. Zmieniono też nazwy metod kolidujące z metodami klas bazowych i zachowano dodatkowe pomiary styku wieży Ratusza.

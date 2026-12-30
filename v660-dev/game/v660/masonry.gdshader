@@ -16,7 +16,8 @@ void fragment(){
  vec2 uv=vec2(dot(tangent,wp.xz),abs(n.y)>.9?wp.z:wp.y);
  if(curved){
   vec2 rel=wp.xz-vec2(207.932,-213.65);
-  uv.x=atan(rel.x,rel.y)*4.081;
+  // Keep the angular seam on the rear, with 104 bricks per course.
+  uv.x=atan(-rel.x,-rel.y)*(104.*.246/6.283185307);
  }
  vec4 patina=texture(powder,uv/3.91);
  vec4 pores=texture(powder,uv/.79);
@@ -47,7 +48,13 @@ void fragment(){
   float weather=smoothstep(.31,.67,texture(powder,uv/2.1).b);
   vec3 frost=texture(powder,uv/1.49).rgb;
   float bloom=smoothstep(.35,.68,.39*pores.a+.18*frost.x+.43*patina.b);
-  ALBEDO=mix(ALBEDO,vec3(.34,.268,.219),(.14+.24*weather+.39*bloom)*body);
+  float worn=random2(cell+vec2(17.,62.));
+  float iron=smoothstep(.28,.65,.59*weather+.41*worn);
+  vec3 clay=mix(vec3(.189,.078,.051),vec3(.574,.236,.119),iron);
+  float scale=smoothstep(.41,.70,.41*frost.r+.34*patina.a+.25*worn);
+  clay=mix(clay,vec3(.454,.387,.321),.66*scale+.19*bloom);
+  clay=mix(clay,vec3(.342,.169,.108),.53*smoothstep(.018,.1,max(px.x,px.y)));
+  ALBEDO=mix(vec3(.438,.357,.283),clay,body)*(.64+.46*pores.a+.29*patina.a);
   ALBEDO*=.81+.38*texture(powder,uv/.298).a;
   // The foot of the brick drum and the strip under the eaves retain
   // more moisture. Break their edges up vertically across courses.

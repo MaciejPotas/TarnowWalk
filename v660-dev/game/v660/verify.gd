@@ -81,6 +81,8 @@ func shot(id:String):
   camera_gap(id)
  elif id.begins_with("views/") and id.get_slice("/",1).rsplit("-",true,1)[0] in ["DCF8","DCF9","DCFA","E08C","E08E","E0B4","D648","DC31","DC32","DC33","DC34"]:
   camera_gap(id)
+ elif id.begins_with("views/DB7B-") or id.begins_with("views/D63D-"):
+  camera_gap(id)
  elif id.begins_with("views/D76E-") or id.begins_with("views/E167-") or (id.begins_with("views/") and id.get_slice("/",1).rsplit("-",true,1)[0] in preload("res://v660/door_audit.gd").IDS):
   camera_gap(id)
  # This controls QA storage only. Keep the unscaled full-screen image and rendering profile.

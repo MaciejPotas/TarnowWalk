@@ -569,6 +569,12 @@ func run(q,start:int,count:int):
     if j==0:
      p=Vector3(292.69,0.,-135.952)
      face=Vector3(291.64,0.,-140.718)
+   if r[0]=="DB7B" and j in [1,3]:
+    # Look across the real steps at the eastern return and at its
+    # independent portal above the last landing.
+    p=Vector3(223.22,0.,38.51) if j==1 else Vector3(222.668,0.,32.011)
+    face=Vector3(227.05,0.,33.63) if j==1 else Vector3(226.218,0.,29.733)
+    r[6]=10.544
    # For unlabelled service buildings, aim detail views at a real
    # generated door, as long as it is visible from this side of the lot.
    var opening=null
@@ -684,9 +690,13 @@ func run(q,start:int,count:int):
     c.look_at(Vector3(-519.,-11.79,187.33))
     c.fov=55.
    if r[0]=="osm-910126414" and j==4:
-    c.global_position=Vector3(207.932,7.53,-232.4)
-    c.look_at(Vector3(207.932,12.578,-213.65))
-    c.fov=55.
+    c.global_position=Vector3(206.91,7.53,-246.2)
+    c.look_at(Vector3(207.932,13.85,-213.65))
+    c.fov=32.
+   if r[0]=="osm-910126414" and j==1:
+    c.global_position=Vector3(213.4,22.94,-226.33)
+    c.look_at(Vector3(207.932,17.78,-213.65))
+    c.fov=37.
    if r[0]=="D7D1" and j==0:
     c.global_position=Vector3(224.,7.95,-46.)
     c.look_at(Vector3(241.,16.22,-75.))

@@ -1,3 +1,11 @@
+## 2026-12-30 - W660C103, Basteja przy Wałowej 25
+
+Zapis bastion-W660C103.json. 256 promieni względem faktycznych trójkątów dachu. 4, 5 i 8 otworów, wznios 3,96 m, w osi kontrolnej 2,68 m ponad promieniem przeprowadzonym przez okap. PCK 37570af989d916508895fd80b1701930db83cefb6fa488305b32ef0a8ac87a91. Pozostały surowe rozbieżności mapy D647 i krawędzi Bastei.
+
+## 2026-12-30 - W660C102, schody na Bernardyńskiej
+
+Pomiar z brył GrandWall_032 i 035 oraz osobnych elementów okiennych. Sprawdzono zdjęcia obu stron schodów, portalu i frontów. Łącznie 3988 wyłączonych otworów, w tym 566 drzwi i 3422 okna. PCK bac3b903da100f2237d268b2ab3b7fb43149543fe1e180f610c37006538050f3. Brak nowych odbiorów historycznych.
+
 ## 2026-12-30 - W660C101, paczki i analiza ścian przy schodach
 
 Po przygotowaniu źródeł C101 dodano lokalnie qa/test_grand_wall.py i grand-wall-W660C101.json. Na podstawie położenia przekrojów z eksportu i brył motion_grand.gd wyznaczono pełne obrysy ram do głębokości 46 cm. W ścianach mieszczą się 2 drzwi DB7B/3/0/4, D63D/5/0/3 i 20 okien. Najmniejszy margines 14,2 mm. Nie obniżać schodów bez dodatkowych dowodów. Sprawdzić wystające ozdoby i rzeczywiste bryły przed ukryciem elementów.

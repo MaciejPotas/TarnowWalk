@@ -71,7 +71,10 @@ def audit(tag):
     before,current=[json.loads((docs/f"stances-{t}.json").read_bytes()) for t in ("W660C98",tag)]
     verify(current["pck"]==meta["pck"],"different export")
     pending=set(before["pavement"]["for_review"])
-    verify(set(current["pavement"]["for_review"])==pending-{NAME},"unexpected change in stance list")
+    from test_grand_wall import resolve_stairs
+    expected=pending-{NAME}
+    resolve_stairs(root,current,expected)
+    verify(set(current["pavement"]["for_review"])==expected,"unexpected change in stance list")
     approach=profiles(read(log,"door approach"))
     verify(pending<=approach.keys(),"missing profiles")
     [(_,_,_,_,_,x,z,y,w,h)]=[r for r in bays if (r[0],r[1],r[3])==SLOT and r[4]]

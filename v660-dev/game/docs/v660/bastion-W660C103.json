@@ -1,0 +1,27 @@
+{
+  "tag": "W660C103",
+  "pck": "37570af989d916508895fd80b1701930db83cefb6fa488305b32ef0a8ac87a91",
+  "log": "d695fbe3a915b64f127640e9a30c6427cc39fc02312c4d9454e3b0fea028ae16",
+  "parcels": "d71b42b668a35b08cf930116be322fa0b72cdfe7cc3e62ee7e254ccc95fb2b06",
+  "walls": 5224,
+  "profiles": 27089,
+  "entrances": 2057,
+  "tower": {
+    "vertical_rays": 256,
+    "rise_m": 3.9598203120053816,
+    "needle_m": 16.02000144958496,
+    "visible_height_m": 2.680258474908344,
+    "openings_low_to_high": [
+      4,
+      5,
+      8
+    ]
+  },
+  "images": {
+    "osm-910126414-front.jpg": "7405dadf1a19d56262ec00ca65e4c4ef099536a3160e4861ec8660bb8191e8b3",
+    "osm-910126414-left.jpg": "f6483b0680da6448a1d19bca0b1d3d709d100504fc196d1c24a7e169171bf828",
+    "osm-910126414-right.jpg": "e94a67dde679680ace9d93e56baf17c38bc205963feac999216a8e33d72cb4fd",
+    "osm-910126414-detail.jpg": "9a489f3d7aec89f8e05578e0588140e2b1f741fcc77d93a6f437e5c886ef4793",
+    "osm-910126414-control.jpg": "6ef9d562c9b1f744349a89b472cdcf98822fe8aa535ddce502c33944f0bcdf09"
+  }
+}

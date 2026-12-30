@@ -1,0 +1,667 @@
+{
+  "tag": "W660C102",
+  "pck": "bac3b903da100f2237d268b2ab3b7fb43149543fe1e180f610c37006538050f3",
+  "raw_count": 57,
+  "counts": {
+    "demolished_footprint": 8,
+    "crossed_by_passage": 4,
+    "upper_floor_profile": 8,
+    "recessed_arcade": 2,
+    "inspect_wall": 22,
+    "low_eave": 1,
+    "translated_outline": 6,
+    "inspect_posts_and_bays": 6
+  },
+  "groups": {
+    "demolished_footprint": [
+      {
+        "id": "D647",
+        "edge": 1,
+        "reason": "partial or multiple surfaces"
+      },
+      {
+        "id": "D647",
+        "edge": 2,
+        "reason": "partial or multiple surfaces"
+      },
+      {
+        "id": "D647",
+        "edge": 3,
+        "reason": "partial or multiple surfaces"
+      },
+      {
+        "id": "D647",
+        "edge": 4,
+        "reason": "no surface in search range"
+      },
+      {
+        "id": "D647",
+        "edge": 5,
+        "reason": "no surface in search range"
+      },
+      {
+        "id": "D647",
+        "edge": 7,
+        "reason": "neighbouring body"
+      },
+      {
+        "id": "D647",
+        "edge": 8,
+        "reason": "no surface in search range"
+      },
+      {
+        "id": "D647",
+        "edge": 9,
+        "reason": "no surface in search range"
+      }
+    ],
+    "crossed_by_passage": [
+      {
+        "id": "D887",
+        "edge": 2,
+        "reason": "partial or multiple surfaces",
+        "crossings": [
+          {
+            "lane_m": -0.63,
+            "along_m": 50.989009529146976,
+            "edge_fraction": 0.7767122757790502
+          }
+        ],
+        "upper_layer": {
+          "batch": "Rynek/Rynek 04",
+          "corners": 18,
+          "covered": 71,
+          "samples": 72,
+          "unconfirmed": 1,
+          "levels_m": [
+            20.8790912628174,
+            26.5764560699463
+          ]
+        }
+      },
+      {
+        "id": "D887",
+        "edge": 9,
+        "reason": "partial or multiple surfaces",
+        "crossings": [
+          {
+            "lane_m": -0.63,
+            "along_m": 35.839350319184675,
+            "edge_fraction": 0.47876654990152445
+          },
+          {
+            "lane_m": 0.0,
+            "along_m": 35.88771418127611,
+            "edge_fraction": 0.3622234863237642
+          },
+          {
+            "lane_m": 0.63,
+            "along_m": 35.936078043367544,
+            "edge_fraction": 0.24568042274600396
+          }
+        ],
+        "upper_layer": {
+          "batch": "Rynek/Rynek 04",
+          "corners": 18,
+          "covered": 71,
+          "samples": 72,
+          "unconfirmed": 1,
+          "levels_m": [
+            20.8790912628174,
+            26.5764560699463
+          ]
+        }
+      },
+      {
+        "id": "D888",
+        "edge": 2,
+        "reason": "partial or multiple surfaces",
+        "crossings": [
+          {
+            "lane_m": -0.63,
+            "along_m": 0.06117081450676652,
+            "edge_fraction": 0.6854721825553571
+          },
+          {
+            "lane_m": 0.0,
+            "along_m": 0.06616874200687156,
+            "edge_fraction": 0.8091594135565282
+          },
+          {
+            "lane_m": 0.63,
+            "along_m": 0.07116666950697659,
+            "edge_fraction": 0.9328466445576994
+          }
+        ],
+        "upper_layer": {
+          "batch": "approaches/A602 Plac Kazimierza Wielkiego 2",
+          "corners": 10,
+          "covered": 96,
+          "samples": 96,
+          "unconfirmed": 0,
+          "levels_m": [
+            24.4748001098633,
+            28.7447147369385
+          ]
+        }
+      },
+      {
+        "id": "D888",
+        "edge": 8,
+        "reason": "partial or multiple surfaces",
+        "crossings": [
+          {
+            "lane_m": -0.63,
+            "along_m": -13.791961760322762,
+            "edge_fraction": 0.5331827312480378
+          },
+          {
+            "lane_m": 0.0,
+            "along_m": -13.785428593808021,
+            "edge_fraction": 0.5067825671286348
+          },
+          {
+            "lane_m": 0.63,
+            "along_m": -13.77889542729328,
+            "edge_fraction": 0.48038240300923174
+          }
+        ],
+        "upper_layer": {
+          "batch": "approaches/A602 Plac Kazimierza Wielkiego 2",
+          "corners": 10,
+          "covered": 96,
+          "samples": 96,
+          "unconfirmed": 0,
+          "levels_m": [
+            24.4748001098633,
+            28.7447147369385
+          ]
+        }
+      }
+    ],
+    "upper_floor_profile": [
+      {
+        "id": "D887",
+        "edge": 10,
+        "reason": "surface outside tolerance",
+        "profile": {
+          "owner": "approaches/A609 Rynek 4",
+          "material": "Render A609",
+          "levels_m": [
+            15.4,
+            15.95
+          ],
+          "count": 38,
+          "peak_m": 0.005074769340431885
+        }
+      },
+      {
+        "id": "D887",
+        "edge": 12,
+        "reason": "no surface in search range",
+        "profile": {
+          "owner": "approaches/A609 Rynek 4",
+          "material": "Render A609",
+          "levels_m": [
+            15.4,
+            15.95
+          ],
+          "count": 38,
+          "peak_m": 0.0043509137900091185
+        }
+      },
+      {
+        "id": "D888",
+        "edge": 3,
+        "reason": "partial or multiple surfaces",
+        "profile": {
+          "owner": "approaches/A602 Plac Kazimierza Wielkiego 2",
+          "material": "Render A602",
+          "levels_m": [
+            21.0,
+            23.0,
+            24.0
+          ],
+          "count": 57,
+          "peak_m": 0.003004102424384938
+        }
+      },
+      {
+        "id": "D888",
+        "edge": 4,
+        "reason": "partial or multiple surfaces",
+        "profile": {
+          "owner": "approaches/A602 Plac Kazimierza Wielkiego 2",
+          "material": "Render A602",
+          "levels_m": [
+            21.0,
+            23.0,
+            24.0
+          ],
+          "count": 57,
+          "peak_m": 0.0014571095794440102
+        }
+      },
+      {
+        "id": "D888",
+        "edge": 5,
+        "reason": "partial or multiple surfaces",
+        "profile": {
+          "owner": "approaches/A602 Plac Kazimierza Wielkiego 2",
+          "material": "Render A602",
+          "levels_m": [
+            21.0,
+            23.0,
+            24.0
+          ],
+          "count": 57,
+          "peak_m": 0.0029769240265798275
+        }
+      },
+      {
+        "id": "D889",
+        "edge": 2,
+        "reason": "surface outside tolerance",
+        "profile": {
+          "owner": "approaches/A602 Plac Kazimierza Wielkiego 2",
+          "material": "Render A602",
+          "levels_m": [
+            15.4,
+            15.95,
+            23.98
+          ],
+          "count": 57,
+          "peak_m": 0.001048555025185356
+        }
+      },
+      {
+        "id": "D889",
+        "edge": 3,
+        "reason": "partial or multiple surfaces",
+        "profile": {
+          "owner": "approaches/A602 Plac Kazimierza Wielkiego 2",
+          "material": "Render A602",
+          "levels_m": [
+            15.4,
+            15.95,
+            23.98
+          ],
+          "count": 57,
+          "peak_m": 0.00197955621573563
+        }
+      },
+      {
+        "id": "D889",
+        "edge": 4,
+        "reason": "no surface in search range",
+        "profile": {
+          "owner": "approaches/A602 Plac Kazimierza Wielkiego 2",
+          "material": "Render A602",
+          "levels_m": [
+            15.4,
+            15.95,
+            23.98
+          ],
+          "count": 57,
+          "peak_m": 0.004818953337771844
+        }
+      }
+    ],
+    "recessed_arcade": [
+      {
+        "id": "D7CC",
+        "edge": 7,
+        "reason": "no surface in search range",
+        "plan_depth_m": [
+          8.388497179517211,
+          8.278049815405131
+        ],
+        "rear_wall_m": 3.791,
+        "min_difference_m": 4.487049815405131
+      },
+      {
+        "id": "D7CE",
+        "edge": 2,
+        "reason": "no surface in search range",
+        "plan_depth_m": [
+          8.188731595583679,
+          8.005000506279785
+        ],
+        "rear_wall_m": 3.791,
+        "min_difference_m": 4.214000506279785
+      }
+    ],
+    "inspect_wall": [
+      {
+        "id": "D7D1",
+        "edge": 4,
+        "reason": "partial or multiple surfaces"
+      },
+      {
+        "id": "D7D1",
+        "edge": 5,
+        "reason": "surface outside tolerance"
+      },
+      {
+        "id": "D7D1",
+        "edge": 6,
+        "reason": "check ownership and alignment"
+      },
+      {
+        "id": "DD51",
+        "edge": 3,
+        "reason": "partial or multiple surfaces"
+      },
+      {
+        "id": "osm-221182520",
+        "edge": 8,
+        "reason": "no surface in search range"
+      },
+      {
+        "id": "osm-221182520",
+        "edge": 9,
+        "reason": "no surface in search range"
+      },
+      {
+        "id": "osm-221182520",
+        "edge": 10,
+        "reason": "no surface in search range"
+      },
+      {
+        "id": "osm-221182520",
+        "edge": 11,
+        "reason": "no surface in search range"
+      },
+      {
+        "id": "osm-221182520",
+        "edge": 12,
+        "reason": "no surface in search range"
+      },
+      {
+        "id": "osm-221183206",
+        "edge": 0,
+        "reason": "surface outside tolerance"
+      },
+      {
+        "id": "osm-221183206",
+        "edge": 8,
+        "reason": "check ownership and alignment"
+      },
+      {
+        "id": "osm-1034601500",
+        "edge": 2,
+        "reason": "check ownership and alignment"
+      },
+      {
+        "id": "osm-221182652",
+        "edge": 8,
+        "reason": "partial or multiple surfaces"
+      },
+      {
+        "id": "osm-221182652",
+        "edge": 9,
+        "reason": "no surface in search range"
+      },
+      {
+        "id": "osm-221182652",
+        "edge": 10,
+        "reason": "no surface in search range"
+      },
+      {
+        "id": "osm-213811558",
+        "edge": 8,
+        "reason": "partial or multiple surfaces"
+      },
+      {
+        "id": "osm-213811558",
+        "edge": 12,
+        "reason": "neighbouring body"
+      },
+      {
+        "id": "osm-910126414",
+        "edge": 1,
+        "reason": "no surface in search range"
+      },
+      {
+        "id": "osm-910126414",
+        "edge": 4,
+        "reason": "partial or multiple surfaces"
+      },
+      {
+        "id": "osm-910126414",
+        "edge": 5,
+        "reason": "partial or multiple surfaces"
+      },
+      {
+        "id": "osm-910126414",
+        "edge": 7,
+        "reason": "partial or multiple surfaces"
+      },
+      {
+        "id": "osm-913610792",
+        "edge": 5,
+        "reason": "check ownership and alignment"
+      }
+    ],
+    "low_eave": [
+      {
+        "id": "DE05",
+        "edge": 2,
+        "reason": "no surface in search range",
+        "min_grade": -11.6790494918823,
+        "max_grade": -11.5313987731934,
+        "exact_rays": [
+          38,
+          38,
+          38,
+          38,
+          38,
+          18,
+          0
+        ],
+        "owners": {
+          "Krakowska/wall650_1194/wall650_1194_col": 208
+        },
+        "peak_m": 4.31583721365314e-05,
+        "lower_m": 1.0294987731933904,
+        "upper_m": 1.1671494918822845
+      }
+    ],
+    "translated_outline": [
+      {
+        "id": "osm-221182580",
+        "edge": 6,
+        "reason": "surface outside tolerance",
+        "measured_edge": "E195-6",
+        "profile": {
+          "min_grade": -10.8043422698975,
+          "max_grade": -10.7947788238525,
+          "exact_rays": [
+            38,
+            38,
+            38
+          ],
+          "owners": {
+            "Krakowska/wall650_996/wall650_996_col": 114
+          },
+          "peak_m": 9.28155932342634e-05
+        }
+      },
+      {
+        "id": "osm-221182580",
+        "edge": 10,
+        "reason": "surface outside tolerance",
+        "measured_edge": "E195-10",
+        "profile": {
+          "min_grade": -10.6465063095093,
+          "max_grade": -10.6398687362671,
+          "exact_rays": [
+            38,
+            38,
+            38
+          ],
+          "owners": {
+            "Krakowska/wall650_996/wall650_996_col": 114
+          },
+          "peak_m": 3.41196900990326e-05
+        }
+      },
+      {
+        "id": "osm-221182580",
+        "edge": 13,
+        "reason": "surface outside tolerance",
+        "measured_edge": "E195-13",
+        "profile": {
+          "min_grade": -10.6531314849854,
+          "max_grade": -10.6149950027466,
+          "exact_rays": [
+            38,
+            38,
+            38
+          ],
+          "owners": {
+            "Krakowska/wall650_996/wall650_996_col": 114
+          },
+          "peak_m": 3.41196900990326e-05
+        }
+      },
+      {
+        "id": "osm-221182648",
+        "edge": 7,
+        "reason": "surface outside tolerance",
+        "measured_edge": "DEC6-7",
+        "profile": {
+          "min_grade": -10.3832511901855,
+          "max_grade": -10.3337488174438,
+          "exact_rays": [
+            38,
+            38,
+            38
+          ],
+          "owners": {
+            "Krakowska/wall650_896/wall650_896_col": 114
+          },
+          "peak_m": 3.41196900990326e-05
+        }
+      },
+      {
+        "id": "osm-221182648",
+        "edge": 17,
+        "reason": "surface outside tolerance",
+        "measured_edge": "DEC6-17",
+        "profile": {
+          "min_grade": -10.3945760726929,
+          "max_grade": -10.1174230575562,
+          "exact_rays": [
+            38,
+            38,
+            38
+          ],
+          "owners": {
+            "Krakowska/wall650_896/wall650_896_col": 114
+          },
+          "peak_m": 4.31583721365314e-05
+        }
+      },
+      {
+        "id": "osm-221182648",
+        "edge": 18,
+        "reason": "surface outside tolerance",
+        "measured_edge": "DEC6-18",
+        "profile": {
+          "min_grade": -10.4381628036499,
+          "max_grade": -10.4050874710083,
+          "exact_rays": [
+            38,
+            38,
+            38
+          ],
+          "owners": {
+            "Krakowska/wall650_896/wall650_896_col": 114
+          },
+          "peak_m": 0.00074830319499597
+        }
+      }
+    ],
+    "inspect_posts_and_bays": [
+      {
+        "id": "osm-1032365459",
+        "edge": 0,
+        "reason": "open shelter"
+      },
+      {
+        "id": "osm-1032365459",
+        "edge": 2,
+        "reason": "open shelter"
+      },
+      {
+        "id": "osm-1225949162",
+        "edge": 0,
+        "reason": "open shelter"
+      },
+      {
+        "id": "osm-1225949162",
+        "edge": 1,
+        "reason": "open shelter"
+      },
+      {
+        "id": "osm-1225949162",
+        "edge": 2,
+        "reason": "open shelter"
+      },
+      {
+        "id": "osm-1225949162",
+        "edge": 3,
+        "reason": "open shelter"
+      }
+    ]
+  },
+  "square": {
+    "clear": 176,
+    "old_height": 12.05,
+    "remaining_triangles": 0,
+    "samples": 176,
+    "state": "DEMOLISHED"
+  },
+  "arcade_rays": {
+    "19": 13,
+    "21": 19
+  },
+  "shelters": {
+    "carport": {
+      "clearance": [
+        3.2525782585144,
+        3.12315520644188,
+        2.99373358488083,
+        2.86431214213371,
+        2.73489147424698,
+        2.60546627640724
+      ],
+      "posts": 14,
+      "roofs": 6,
+      "spans": 12
+    },
+    "gate": {
+      "posts": 4,
+      "open_bays": 3,
+      "wall": true
+    }
+  },
+  "camera_counts": {
+    "inspect": 1
+  },
+  "cameras": {
+    "views/D63B-left": {
+      "position": [
+        178.733993530273,
+        5.99200010299683,
+        39.3819999694824
+      ],
+      "owners": [
+        "osm-213811713"
+      ],
+      "context": "inspect"
+    }
+  },
+  "note": "Diagnostic groups only. Retain all original measurements and review decisions."
+}

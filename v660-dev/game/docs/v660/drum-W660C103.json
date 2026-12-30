@@ -1,0 +1,68 @@
+{
+  "tag": "W660C103",
+  "pck": "37570af989d916508895fd80b1701930db83cefb6fa488305b32ef0a8ac87a91",
+  "samples": [
+    {
+      "edge": 4,
+      "fraction": 0.25,
+      "world_y": 7.955483690500262,
+      "inside_radius_m": 2.55256723973045,
+      "visible_m": 0.13879833640728714,
+      "contact_m": 0.139,
+      "delta_m": 0.0002016635927128696,
+      "tier": "Brick"
+    },
+    {
+      "edge": 4,
+      "fraction": 0.5,
+      "world_y": 7.926101089954376,
+      "inside_radius_m": 2.4371288334524244,
+      "visible_m": 0.21074167715699477,
+      "contact_m": 0.211,
+      "delta_m": 0.00025832284300522645,
+      "tier": "Brick"
+    },
+    {
+      "edge": 4,
+      "fraction": 0.75,
+      "world_y": 7.894857816576955,
+      "inside_radius_m": 2.415838987462799,
+      "visible_m": 0.2306362570824949,
+      "contact_m": 0.231,
+      "delta_m": 0.0003637429175050999,
+      "tier": "Brick"
+    },
+    {
+      "edge": 5,
+      "fraction": 0.25,
+      "world_y": 7.845843511819839,
+      "inside_radius_m": 2.410051231911514,
+      "visible_m": 0.23285250745218475,
+      "contact_m": 0.233,
+      "delta_m": 0.00014749254781526444,
+      "tier": "Stone"
+    },
+    {
+      "edge": 5,
+      "fraction": 0.5,
+      "world_y": 7.827152570724487,
+      "inside_radius_m": 2.4247036294026065,
+      "visible_m": 0.22286442748705954,
+      "contact_m": 0.223,
+      "delta_m": 0.00013557251294046835,
+      "tier": "Stone"
+    },
+    {
+      "edge": 5,
+      "fraction": 0.75,
+      "world_y": 7.80709235739708,
+      "inside_radius_m": 2.538319708082115,
+      "visible_m": 0.15774047850668121,
+      "contact_m": 0.158,
+      "delta_m": 0.00025952149331878727,
+      "tier": "Stone"
+    }
+  ],
+  "peak_delta_m": 0.0003637429175050999,
+  "note": "Raw offsets from the map remain open. No automatic acceptance."
+}

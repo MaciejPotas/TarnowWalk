@@ -9,7 +9,7 @@
   "files": {
     "CREDITS.txt": "4d8c0f4bc382bd7afde9bc84658ae44c906180a1c9bb2bda92cc849499262483",
     "TarnowWalk.exe": "d34d36f3be1a6c49c56525ae86469b92e4f417ddf0b43cf00dd80c385c4b0562",
-    "TarnowWalk.pck": "f4eb49aca29086b089b058ab086a00f1dc51fa51cbe55f6e0cc4b77096b0b67e",
+    "TarnowWalk.pck": "a7869cfa653609defbfbac58bf7e1654edca440b832c56d9da3c734e884fee56",
     "licenses/41-fidelity.json": "ac4da4b747a4337efc4c700b98dc5e963a665cc17850f754c4bc29e32db7463d",
     "licenses/50-evidence.json": "cf4a63fc4a6659d8b23d6e113b5d048a340458fba2451c3683d5a3d7b53a8fac",
     "licenses/52-surfaces.json": "791597f225fa0c92226af47c658213cbc5cffed53eeaad063189eb56e157ada8",
@@ -26,7 +26,7 @@
     "licenses/W6-52.json": "2577512c699433ee732fadf62a1116bc1813d5cb0dba3c2d3cced9b62b5130a3",
     "licenses/Walowa.txt": "403e2909bca3e755c6a5e6630063dd06deb0dbb91800e8d78de5481b9c232a92"
   },
-  "revision": "W660C101+winter",
+  "revision": "W660C103-main",
   "source": {
     "citylife/atmosphere.gd": "ea70c78138a05de1cde7e30717cf630ee4802e19a325597fba0837c92260efb3",
     "citylife/coach.gdshader": "33bf91aa6eebc50d7b23fe6368daed842e2f8307645ceea2602b94151636df1e",
@@ -73,7 +73,8 @@
     "v660/aliases.json": "e9f638cd59eb273de59df2dd9709034816e3b977c197dd2add28a768bd73bf95",
     "v660/annexes.json": "40f9c7cf58acea0959a065b30b368e76965a5457ea123e4842143ecae0501ea1",
     "v660/axes.gd": "8b835c555df95251832d81eea38bcfd226e8e6e1ca64ee74ab6b1abdeacfe254",
-    "v660/bastion.gd": "da65cb70996aea3552f375180c6d5bf5962ac9e04cef248d312f2803f6b4863e",
+    "v660/bastion.gd": "0990d9d63997f6522a630a29234bd9629512d9aadddc09f41da857e28f7ee6af",
+    "v660/bastion_roof.gd": "f20add00f3425b7fa75d74ddd06c35bcb2ca8a2fe6de49cadf0a2ac3787f903f",
     "v660/basztowa.gd": "29e79873b46576b5b71ca28dae0952c364ca7b219c2cf2faba83fbc24c04b248",
     "v660/bema.gd": "982e7eea43ec0bdbda2eeb8b363f6d978689cef38c295ed8d1a3a0e75d3708d1",
     "v660/bernard.gd": "eb5e78bf1a4cecb99fc60e944046fc9b20e73dc2f11b3d2cd1b391b15d6f387b",
@@ -94,7 +95,7 @@
     "v660/crossings.gd": "7a202da090565c632b4653f20aaada585e0960332ce29e7ccc4f6ebcf6398112",
     "v660/curia.json": "e5543ec2a2b16c9ed36fe6ed202ba73e23c4960f170e5b31bc3abbd0949c85ef",
     "v660/decf.gd": "8d83387872cf53c4897ecb62e28320b375b8f25ec3d3f93188c4280521779a61",
-    "v660/district.gd": "6618acd8d12cd14e897e628d3370994d47d76139554b467b21a1bda5f0ea3511",
+    "v660/district.gd": "29ab5432701de8ae9a0b286491ea31fddfeb8d16c1a6dc7443432e78642c1f29",
     "v660/door_audit.gd": "c84414270edbfeb816b104e40d7a6e23a3971a44fe40c0984d1d10bdf0fb203c",
     "v660/drive_checks.gd": "905503850fe34591ec2edf8dc61543cf8876ccecf7787e8da90c9b15f58a81b4",
     "v660/e191.gd": "7db632c5cc7d08bd788f78e2df242ac2b84e0adb7b17813153cfdac846d6029d",
@@ -116,7 +117,7 @@
     "v660/foundations.json": "4cc37d4f76d3edb2207807693915a85b9a5c2fcfd22dc95d2e9e7ace242ff618",
     "v660/frontages.json": "485fe9075ed1b9bcf2cddc9a82793362b41021030e076d238723dd2aca37954b",
     "v660/gallery.gd": "919b6a69ee82895aced058bf6f0ca31585e07872a7ca539e74715efebf3cfc72",
-    "v660/geometry_cache.gd": "e6b5e2df2e16cc8a07d9adc6344ae84605f87a33493653bca9a9bf70e55a1913",
+    "v660/geometry_cache.gd": "40fd032360562e6b26afa07f6720c9057f8880c25ea2cd2a39dd1d3ccb2e2593",
     "v660/glowackiego.gd": "b44c872e3918bced6c99e084235a6e0e269b23e75d3e61f171afffb9de288e54",
     "v660/gold.gd": "007ca07ff42caea866e6bbc08417591e16ff63dbeddbc4058404448d0c17a55b",
     "v660/goldhammera.gd": "397b9f5004467d6de475c34b3be3fb04d5344c7ed7d3d5c1fa83c2637e4149f1",
@@ -127,7 +128,7 @@
     "v660/hall_crest.gd": "05377df3f497d280d5c5ddb375b2f28c9425ec11c4a39d57eae06420e5efcb59",
     "v660/infill.gd": "283b792fd2231343dcee649a652967a4557b00d9b89d669c99cf85af6212da37",
     "v660/infill.json": "91440bf432954a865c3bd4f55e0a33aaeae0b429c1c2f8b2d60b32d353afd2bf",
-    "v660/inspect.gd": "2103ed043a56444fd453b0c4fb744ec6bb18603b05bd682d4af908b61865b7a1",
+    "v660/inspect.gd": "75955a0459595a1371f03411ea06e75c4df1e41c062b329183eee2f544f105d9",
     "v660/jets.gdshader": "75460897eb5cf308320dfe1c3813eb050c70502f17d938cf31078c275462c486",
     "v660/kaczkowskiego.gd": "8fde2a56a367aecb699fc84f5569df4bb88864af5836243a8acecdf59ea388e0",
     "v660/kazimierza.gd": "22ea2ae26d09bf469483fe2dfc37f49ff86e895214154916d1dfded2f9344b6f",
@@ -148,7 +149,7 @@
     "v660/market_wings.gd": "483b8e0c2247336d5e3361226e011b6d92f168838391973ff1a2192f3457ab86",
     "v660/market_wings.json": "23720ee3806af5b3a17c6b3db9884d0015d87a1e0aa5768e48a6533e8ecbb330",
     "v660/marzenie.gd": "e076ed8fa0ba1f4f4d0140bc4c834fccb5d4d15ab36a0d75eb50b5e6fe4eb60f",
-    "v660/masonry.gdshader": "8d12c53d6a01c96acbb6d2bf92c2e05663a00940d0044539ca79565111ff4456",
+    "v660/masonry.gdshader": "75922b8ccd54aadba9599659975efbf872791fcf45288ffe729bb3af6bf4b398",
     "v660/mobility.gd": "65b6f07dd3fe58b295b3ba8bc72a67c171464aea4243e82fe3b1b73829d5eded",
     "v660/models.gd": "76ef39d9b5cacf307230bafa1d1c8fafd52a4a2f11e8970247e209b23f1c55ba",
     "v660/moscickiego.gd": "73022bd77132f17a5c4fe91e35c5e1d6cb7c06d906346ca5c8ddfa485648f0d5",
@@ -240,9 +241,9 @@
     "v660/trees.gd": "50d1bfbd50480b4a353a469285563f36a4b7a606187814557e4a9830d5a0bfea",
     "v660/urszulanki.gd": "431f90f387c4018a6d02c0d5661df3ccd0f5289615f2a333bb828fa2df9c00aa",
     "v660/urszulanska.gd": "6a8a2c4b51dd5d574982ad454e81eb3ba2875dc655d3f32917927362a2bfca51",
-    "v660/verify.gd": "8cf7a69806297b584bb840b9cef4d0cd1c0d7b9898bb19f466dc4d6c6e4a12bd",
+    "v660/verify.gd": "7d11007455d0a99f56d6fc3b2aff38c7753888f614f2d74364d3ad72d0a1cf37",
     "v660/view_offsets.json": "f4b82393a658653affa44c253444deabcee7bc5a4286ed3b1d58c6d73a3ea0ac",
-    "v660/views.gd": "09fb9490af6974fa4a99f641e993eec630d2e3a375b7cfa435783ec2991cd73b",
+    "v660/views.gd": "2b965d558c8a8d1c48e0687a836ea8f3f388a185fde98173db64f393ac031e11",
     "v660/views.json": "2db65ce414ae36186dab94004240a5ee8ec3e4ea0a9586c25b014b525ed8ae7a",
     "v660/walowa.gd": "f85e9ff175a0ef15e90991e554f6e779828b4a4fe5a6392097c8c94ac9227394",
     "v660/walowa21.gd": "3e8300c6537e2b425f30d42673725c02741fd124dc967842f7bc263cd1516448",
@@ -258,5 +259,5 @@
     "v660/zakatna.gd": "27d9105a1aab49a5fa627604598d297ae7ca1ca33d664ea5aeeb04a035c7e965",
     "v660/zydowska.gd": "6d8f1c8260f6dcfdfeb8ec7495b2c9550a15702dda847cf752ee783429102231"
   },
-  "status": "Development snapshot. AT replay requires commit 0a6b33e. C101 live tests predate the winter merge."
+  "status": "Development snapshot on main. C102 and C103 survey receipts refer to their respective pre-integration builds. Historical AT replay requires commit 0a6b33e."
 }

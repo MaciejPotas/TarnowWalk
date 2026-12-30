@@ -1,10 +1,18 @@
-## 2026-12-30 - Pauza po scaleniu C101 i winter
+## 2026-12-30 - Przerwa po W660C103
 
-Prace wstrzymane na prośbę użytkownika. Po wznowieniu zacząć od źródeł z main. Potwierdzić działanie po scaleniu w Windows, sprawdzić wynik kampanii C98 i zweryfikować 22 potencjalnie zasłonięte otwory na Bernardyńskiej. Pozostają do sprawdzenia wejścia DB7B, D63D oraz DC6E i odbiór wizualny.
+Prace wstrzymane na prośbę użytkownika. Po wznowieniu zacząć od aktualnej gałęzi `main`. Zmiany C102 i C103 są w kodzie gry. Wcześniejsza łatka devC102 jest archiwalna i nie wymaga stosowania.
 
-W [łatce devC102](../../qa/drafts/devC102.patch) zachowano stan prac nad zasłoniętymi otworami w chwili scalenia. Łatka nie jest włączona do pakietu. Przed zastosowaniem sprawdź różnice względem C101 i winter.
+Do sprawdzenia po wznowieniu pozostają działanie po integracji w Windows, wyniki kampanii C98, pięć dojść do drzwi, rozbieżności mapy D647 i krawędzi Bastei oraz odbiór wizualny. Plan dalszych zmian w galerii przy Wałowej pozostaje poza C103.
 
-## Historia prac przed scaleniem
+## Historia prac
+
+## 2026-12-30 - W660C103, Basteja przy Wałowej 25
+
+Poprawić osiem przęseł od strony Wałowej i przeszklenie wejścia do galerii. Sprawdzić nową geometrię, zachować pomiary powłoki i porównać ujęcia. Nie zmieniać głównego projektu w trakcie kampanii C98.
+
+## 2026-12-30 - W660C102, schody na Bernardyńskiej
+
+Przeliczyć proporcje Bastei przy Wałowej 25, odtworzyć blachę dachu i strzelnice. Zachować osobną kopię do końca pomiaru tras. Do wyjaśnienia pozostało 5 przypadków dojść do drzwi.
 
 ## 2026-12-30 - W660C101, paczki i analiza ścian przy schodach
 

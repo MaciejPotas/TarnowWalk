@@ -1,0 +1,161 @@
+{
+  "tag": "W660C103",
+  "pck": "37570af989d916508895fd80b1701930db83cefb6fa488305b32ef0a8ac87a91",
+  "checks": [
+    {
+      "id": "D7CA",
+      "edge": 6,
+      "owner": "OldTownEast/Shell_D7C9",
+      "paired_edge": 6,
+      "length_m": 2.4561758894672203,
+      "casts": 190,
+      "maximum_deviation_m": 2e-05
+    },
+    {
+      "id": "D7CA",
+      "edge": 7,
+      "owner": "OldTownEast/Shell_D7C9",
+      "paired_edge": 5,
+      "length_m": 5.646813260592204,
+      "casts": 190,
+      "maximum_deviation_m": 0.0
+    },
+    {
+      "id": "D7CC",
+      "edge": 1,
+      "owner": "OldTownEast/Lot_DC6E",
+      "paired_edge": 0,
+      "length_m": 5.892070943225322,
+      "casts": 190,
+      "maximum_deviation_m": 0.0
+    },
+    {
+      "id": "D7CC",
+      "edge": 2,
+      "owner": "OldTownEast/Lot_DC6E",
+      "paired_edge": 9,
+      "length_m": 1.758465239918044,
+      "casts": 190,
+      "maximum_deviation_m": 0.0
+    },
+    {
+      "id": "D7CC",
+      "edge": 4,
+      "owner": "OldTownEast/Lot_DC6E",
+      "paired_edge": 5,
+      "length_m": 2.804014978561984,
+      "casts": 190,
+      "maximum_deviation_m": 0.0
+    },
+    {
+      "id": "D7CC",
+      "edge": 20,
+      "owner": "OldTownEast/Lot_D72C",
+      "paired_edge": 2,
+      "length_m": 5.897338382694326,
+      "casts": 190,
+      "maximum_deviation_m": 0.0
+    },
+    {
+      "id": "D7CC",
+      "edge": 21,
+      "owner": "OldTownEast/Lot_D72C",
+      "paired_edge": 1,
+      "length_m": 4.932838939191114,
+      "casts": 190,
+      "maximum_deviation_m": 0.0
+    },
+    {
+      "id": "D888",
+      "edge": 1,
+      "owner": "OldTownEast/Shell_D889",
+      "paired_edge": 5,
+      "length_m": 7.1924474276841295,
+      "casts": 190,
+      "maximum_deviation_m": 0.0
+    },
+    {
+      "id": "D946",
+      "edge": 2,
+      "owner": "OldTownEast/Lot_E15E",
+      "paired_edge": 0,
+      "length_m": 13.062208848429863,
+      "casts": 190,
+      "maximum_deviation_m": 0.0
+    },
+    {
+      "id": "D773",
+      "edge": 12,
+      "owner": "OldTownEast/Lot_D63B",
+      "paired_edge": 1,
+      "length_m": 9.353314920390508,
+      "casts": 190,
+      "maximum_deviation_m": 0.00235
+    },
+    {
+      "id": "D773",
+      "edge": 13,
+      "owner": "OldTownEast/Lot_D63C",
+      "paired_edge": 0,
+      "length_m": 14.937657112144468,
+      "casts": 190,
+      "maximum_deviation_m": 0.00235
+    },
+    {
+      "id": "D773",
+      "edge": 14,
+      "owner": "OldTownEast/Lot_D63C",
+      "paired_edge": 1,
+      "length_m": 2.0554804791094576,
+      "casts": 190,
+      "maximum_deviation_m": 0.00236
+    },
+    {
+      "id": "E154",
+      "edge": 0,
+      "owner": "OldTownEast/MarketWing_DDB4",
+      "paired_edge": 4,
+      "length_m": 3.0700162866017418,
+      "casts": 190,
+      "maximum_deviation_m": 1e-05
+    },
+    {
+      "id": "E154",
+      "edge": 11,
+      "owner": "OldTownEast/MarketWing_DDB4",
+      "paired_edge": 5,
+      "length_m": 6.975213258388581,
+      "casts": 190,
+      "maximum_deviation_m": 0.00091
+    },
+    {
+      "id": "DECB",
+      "edge": 9,
+      "owner": "OldTownEast/Lot_E023",
+      "paired_edge": 3,
+      "length_m": 3.7768902552231456,
+      "casts": 190,
+      "maximum_deviation_m": 3e-05
+    },
+    {
+      "id": "DECB",
+      "edge": 10,
+      "owner": "OldTownEast/Lot_E023",
+      "paired_edge": 4,
+      "length_m": 10.643768129755525,
+      "casts": 190,
+      "maximum_deviation_m": 3e-05
+    },
+    {
+      "id": "DECB",
+      "edge": 12,
+      "owner": "OldTownEast/Lot_E023",
+      "paired_edge": 6,
+      "length_m": 3.932696276093558,
+      "casts": 190,
+      "maximum_deviation_m": 3e-05
+    }
+  ],
+  "rejected": [],
+  "casts": 3230
+}

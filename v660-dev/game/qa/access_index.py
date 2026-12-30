@@ -175,6 +175,13 @@ def audit(tag,original=None):
         verify(not expected.keys()&measured.keys(),"double suppression")
         result["measured_doors"]=len(measured)
         expected.update(measured)
+    import test_grand_wall as stair
+    if stair.enabled(qa/tag):
+        extra,clearances=stair.checked(tag,cells,bays)
+        verify(not expected.keys()&extra.keys(),"stair returns double-counted")
+        expected.update(extra)
+        result["stair_openings"]=len(extra)
+        result["stair_minimum_margin_m"]=min(clearances.values())
     live=check_entries(entries,rings)
     plan=Counter(tuple(sorted((tuple(a),tuple(b)))) for ring in rings.values() for a,b in zip(ring,ring[1:]+ring[:1]))
     result.update(shared_plan=sum(v==2 for v in plan.values()),pairs=pairs,partial=partial,

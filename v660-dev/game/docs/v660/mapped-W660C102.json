@@ -1,0 +1,208 @@
+{
+  "tag": "W660C102",
+  "pck": "bac3b903da100f2237d268b2ab3b7fb43149543fe1e180f610c37006538050f3",
+  "raw_count": 57,
+  "profiles": [
+    {
+      "source": "osm-213811558",
+      "edge": 8,
+      "directions": [
+        {
+          "owner": "E16E",
+          "stations": [
+            {
+              "segment": 3,
+              "predicted_m": -0.3327534062143602,
+              "actual_m": -0.333
+            },
+            {
+              "segment": 2,
+              "predicted_m": -0.3934847761246947,
+              "actual_m": -0.393
+            },
+            {
+              "segment": 1,
+              "predicted_m": -0.27398915748298236,
+              "actual_m": -0.274
+            }
+          ],
+          "intersection_m2": 6.04163805378624,
+          "larger_fraction": 0.018419172759407194
+        },
+        {
+          "owner": "E16D",
+          "stations": [
+            {
+              "segment": 11,
+              "predicted_m": -0.33797636567123385,
+              "actual_m": -0.338
+            },
+            {
+              "segment": 10,
+              "predicted_m": -0.3987594455687642,
+              "actual_m": -0.399
+            },
+            {
+              "segment": 9,
+              "predicted_m": -0.27931552620946565,
+              "actual_m": -0.279
+            }
+          ],
+          "intersection_m2": 319.87665368895097,
+          "larger_fraction": 0.9752095861329324
+        }
+      ]
+    },
+    {
+      "source": "osm-213811558",
+      "edge": 12,
+      "directions": [
+        {
+          "owner": "E16D",
+          "stations": [
+            {
+              "segment": 5,
+              "predicted_m": 0.22604256518773144,
+              "actual_m": 0.226
+            },
+            {
+              "segment": 4,
+              "predicted_m": 0.3477131837610697,
+              "actual_m": 0.348
+            },
+            {
+              "segment": 4,
+              "predicted_m": 0.22718267758441113,
+              "actual_m": 0.227
+            }
+          ],
+          "intersection_m2": 319.87665368895097,
+          "larger_fraction": 0.9752095861329324
+        },
+        {
+          "owner": "E16D",
+          "stations": [
+            {
+              "segment": 5,
+              "predicted_m": 0.22604256518773144,
+              "actual_m": 0.226
+            },
+            {
+              "segment": 4,
+              "predicted_m": 0.3477131837610697,
+              "actual_m": 0.348
+            },
+            {
+              "segment": 4,
+              "predicted_m": 0.22718267758441113,
+              "actual_m": 0.227
+            }
+          ],
+          "intersection_m2": 319.87665368895097,
+          "larger_fraction": 0.9752095861329324
+        }
+      ]
+    },
+    {
+      "source": "osm-913610792",
+      "edge": 5,
+      "directions": [
+        {
+          "owner": "osm-913610792",
+          "stations": [
+            {
+              "segment": 5,
+              "predicted_m": -0.17086182168800265,
+              "actual_m": -0.171
+            },
+            {
+              "segment": 5,
+              "predicted_m": -0.23812255128852644,
+              "actual_m": -0.238
+            },
+            {
+              "segment": 6,
+              "predicted_m": -0.30065435312381344,
+              "actual_m": -0.301
+            }
+          ],
+          "intersection_m2": 96.90739739442891,
+          "larger_fraction": 0.9741324342368424
+        },
+        {
+          "owner": "osm-913610792",
+          "stations": [
+            {
+              "segment": 5,
+              "predicted_m": -0.17086182168800265,
+              "actual_m": -0.171
+            },
+            {
+              "segment": 5,
+              "predicted_m": -0.23812255128852644,
+              "actual_m": -0.238
+            },
+            {
+              "segment": 6,
+              "predicted_m": -0.30065435312381344,
+              "actual_m": -0.301
+            }
+          ],
+          "intersection_m2": 96.90739739442891,
+          "larger_fraction": 0.9741324342368424
+        }
+      ]
+    },
+    {
+      "source": "osm-1034601500",
+      "edge": 2,
+      "directions": [
+        {
+          "owner": "osm-1034601500",
+          "stations": [
+            {
+              "segment": 2,
+              "predicted_m": -0.17542778771815676,
+              "actual_m": -0.175
+            },
+            {
+              "segment": 2,
+              "predicted_m": -0.18261380349457776,
+              "actual_m": -0.183
+            },
+            {
+              "segment": 2,
+              "predicted_m": -0.18979981927099873,
+              "actual_m": -0.19
+            }
+          ],
+          "intersection_m2": 3.0522140942168514,
+          "larger_fraction": 0.8672581701353326
+        },
+        {
+          "owner": "osm-1034601500",
+          "stations": [
+            {
+              "segment": 2,
+              "predicted_m": -0.17542778771815676,
+              "actual_m": -0.175
+            },
+            {
+              "segment": 2,
+              "predicted_m": -0.18261380349457776,
+              "actual_m": -0.183
+            },
+            {
+              "segment": 2,
+              "predicted_m": -0.18979981927099873,
+              "actual_m": -0.19
+            }
+          ],
+          "intersection_m2": 3.0522140942168514,
+          "larger_fraction": 0.8672581701353326
+        }
+      ]
+    }
+  ],
+  "note": "Diagnostics only. All source discrepancies and pending reviews retained."
+}

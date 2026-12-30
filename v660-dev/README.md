@@ -4,11 +4,11 @@ To wersja robocza dla Windows x64. Źródła nakładki i testy są w katalogu ga
 Gra wykorzystuje bazową scenę i silnik Godot 4.7.2 z WIP64l-Photo01.
 Repozytorium nie zawiera bazowej gry ani lokalnego archiwum dowodów QA.
 
-## W660C101 + winter - 30.12.2026
+## W660C103 - 30.12.2026
 
-Prace wstrzymane. [Stan projektu](game/docs/v660/STATUS.md) obejmuje C101 i poprawki zgodności z Godot 4.8 z gałęzi winter. Obie kompilacje po scaleniu dały identyczny PCK. Sprawdzono 229 zasobów nakładki, 1655 wpisów PCK i 18 plików eksportu. Zaliczone testy Pythona obejmują 223 przypadki QA i 6 testów pojazdów.
+Prace wstrzymane. [Stan projektu](game/docs/v660/STATUS.md) obejmuje C102 i C103 na `main`. Wprowadzono poprawki schodów na Bernardyńskiej oraz [Bastei przy Wałowej 25](game/docs/v660/basteja-walowa.md). Poprzednie poprawki zgodności z Godot 4.8 pozostają w grze.
 
-Ostatnia sesja w grze dotyczyła C101 przed scaleniem. Odbiór wizualny pozostaje otwarty. [Wyniki C101](game/docs/v660/buildings-W660C101.html) i [wyniki oddzielnej próby w Godot 4.8](game/qa/W660C390230.md) opisują różne pakiety.
+Po integracji zaliczono 232 testy Pythona i dwukrotnie uzyskano identyczny PCK. Sprawdzono 230 zasobów nakładki, 1656 wpisów PCK i 18 plików eksportu. [Próby C102](game/docs/v660/buildings-W660C102.html) i [próby C103](game/docs/v660/buildings-W660C103.html) pochodzą z osobnych pakietów przed integracją. Odbiór wizualny pozostaje otwarty.
 
 ## Odtworzenie wersji
 

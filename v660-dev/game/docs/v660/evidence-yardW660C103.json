@@ -1,0 +1,8742 @@
+{
+  "tag": "W660C103",
+  "archive": "486e0fc3571d8738e31e922a3f671e0509c8de79d63101855edd3525a4f6b586",
+  "pck": "37570af989d916508895fd80b1701930db83cefb6fa488305b32ef0a8ac87a91",
+  "source_files": 230,
+  "smoke": [
+    "board",
+    "car",
+    "driving",
+    "spawn0",
+    "spawn1",
+    "spawn10",
+    "spawn11",
+    "spawn12",
+    "spawn2",
+    "spawn3",
+    "spawn4",
+    "spawn5",
+    "spawn6",
+    "spawn7",
+    "spawn8",
+    "spawn9",
+    "startup"
+  ],
+  "measured": 985,
+  "ground": 8359,
+  "probe_issues": {},
+  "camera_overlaps": {
+    "views/osm-910126414-front": [
+      "D647"
+    ],
+    "views/osm-910126414-left": [
+      "D647"
+    ],
+    "views/osm-910126414-right": [
+      "D647"
+    ],
+    "views/osm-910126414-detail": [
+      "D647"
+    ],
+    "views/osm-913610792-front": [
+      "D647"
+    ],
+    "views/osm-913610792-right": [
+      "D647"
+    ],
+    "views/osm-913610792-detail": [
+      "D647"
+    ],
+    "views/osm-913610792-control": [
+      "D647"
+    ],
+    "views/D647-detail": [
+      "D647"
+    ]
+  },
+  "clearance": {
+    "radius_m": 1.2,
+    "near": {
+      "views/D647-detail": {
+        "D647": 0.0
+      },
+      "views/DDDE-control": {
+        "D651": 0.7307
+      },
+      "views/DDDE-front": {
+        "D651": 0.949
+      },
+      "views/DDDE-right": {
+        "D706": 0.4207,
+        "osm-213811614": 0.3253
+      },
+      "views/osm-1034298929-left": {
+        "osm-221183016": 0.788
+      },
+      "views/osm-910126414-detail": {
+        "D647": 0.0
+      },
+      "views/osm-910126414-front": {
+        "D647": 0.0
+      },
+      "views/osm-910126414-left": {
+        "D647": 0.0
+      },
+      "views/osm-910126414-right": {
+        "D647": 0.0
+      },
+      "views/osm-913610792-control": {
+        "D647": 0.0
+      },
+      "views/osm-913610792-detail": {
+        "D647": 0.0
+      },
+      "views/osm-913610792-front": {
+        "D647": 0.0
+      },
+      "views/osm-913610792-left": {
+        "D647": 0.1463
+      },
+      "views/osm-913610792-right": {
+        "D647": 0.0
+      }
+    },
+    "repeated_stations": {}
+  },
+  "subjects": {
+    "1161": {
+      "minimum": 75,
+      "category": "Pozostała zabudowa",
+      "footprint": [
+        [
+          -69.67,
+          335.48
+        ],
+        [
+          -76.25,
+          333.16
+        ],
+        [
+          -82.26,
+          350.27
+        ],
+        [
+          -75.68,
+          352.58
+        ]
+      ],
+      "height": 5.93,
+      "status": "READY FOR REVIEW",
+      "samples": 4,
+      "ground": 4,
+      "direct_contacts": 4,
+      "issues": [],
+      "materials": [],
+      "unverified_edges": []
+    },
+    "11FD": {
+      "minimum": 70,
+      "category": "Zabudowa drugoplanowa",
+      "footprint": [
+        [
+          -163.32,
+          148.07
+        ],
+        [
+          -160.4,
+          154.22
+        ],
+        [
+          -184.83,
+          165.86
+        ],
+        [
+          -187.85,
+          159.52
+        ],
+        [
+          -184.66,
+          157.94
+        ],
+        [
+          -178.05,
+          154.93
+        ]
+      ],
+      "height": 3.48,
+      "status": "READY FOR REVIEW",
+      "samples": 6,
+      "ground": 6,
+      "direct_contacts": 6,
+      "issues": [],
+      "materials": [],
+      "unverified_edges": []
+    },
+    "D63D": {
+      "minimum": 75,
+      "category": "Pozostała zabudowa",
+      "footprint": [
+        [
+          206.35,
+          36.82
+        ],
+        [
+          198.95,
+          37.93
+        ],
+        [
+          199.48,
+          51.36
+        ],
+        [
+          199.86,
+          51.51
+        ],
+        [
+          222.22,
+          43.73
+        ],
+        [
+          218.45,
+          28.14
+        ],
+        [
+          205.27,
+          30.67
+        ]
+      ],
+      "height": 17.18,
+      "status": "READY FOR REVIEW",
+      "samples": 6,
+      "ground": 6,
+      "direct_contacts": 6,
+      "issues": [],
+      "materials": [],
+      "unverified_edges": []
+    },
+    "D647": {
+      "minimum": 75,
+      "category": "Pozostała zabudowa",
+      "footprint": [
+        [
+          215.12,
+          -235.24
+        ],
+        [
+          193.25,
+          -231.83
+        ],
+        [
+          194.33,
+          -225.46
+        ],
+        [
+          196.42,
+          -225.83
+        ],
+        [
+          200.59,
+          -225.49
+        ],
+        [
+          201.46,
+          -219.68
+        ],
+        [
+          201.94,
+          -219.75
+        ],
+        [
+          201.76,
+          -220.96
+        ],
+        [
+          216.54,
+          -223.08
+        ],
+        [
+          215.54,
+          -234.96
+        ]
+      ],
+      "height": 12.05,
+      "status": "CHECK REQUIRED",
+      "samples": 8,
+      "ground": 8,
+      "direct_contacts": 0,
+      "issues": [],
+      "materials": [],
+      "unverified_edges": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9
+      ]
+    },
+    "D76E": {
+      "minimum": 75,
+      "category": "Pozostała zabudowa",
+      "footprint": [
+        [
+          287.085,
+          -163.938
+        ],
+        [
+          290.025,
+          -154.118
+        ],
+        [
+          293.845,
+          -141.258
+        ],
+        [
+          289.435,
+          -140.178
+        ],
+        [
+          286.575,
+          -151.148
+        ],
+        [
+          285.905,
+          -153.748
+        ],
+        [
+          283.425,
+          -163.238
+        ]
+      ],
+      "height": 16.65,
+      "status": "READY FOR REVIEW",
+      "samples": 7,
+      "ground": 7,
+      "direct_contacts": 7,
+      "issues": [],
+      "materials": [],
+      "unverified_edges": []
+    },
+    "D7D1": {
+      "minimum": 85,
+      "category": "Zabytek lub dominanta",
+      "footprint": [
+        [
+          223.305,
+          -82.128
+        ],
+        [
+          230.265,
+          -84.688
+        ],
+        [
+          229.475,
+          -86.398
+        ],
+        [
+          233.075,
+          -88.048
+        ],
+        [
+          234.245,
+          -85.458
+        ],
+        [
+          241.915,
+          -89.228
+        ],
+        [
+          248.685,
+          -92.368
+        ],
+        [
+          254.765,
+          -77.508
+        ],
+        [
+          248.515,
+          -74.968
+        ],
+        [
+          248.405,
+          -75.268
+        ],
+        [
+          237.265,
+          -70.928
+        ],
+        [
+          236.305,
+          -73.588
+        ],
+        [
+          228.065,
+          -70.578
+        ]
+      ],
+      "height": 29.63,
+      "status": "CHECK REQUIRED",
+      "samples": 12,
+      "ground": 12,
+      "direct_contacts": 9,
+      "issues": [],
+      "materials": [],
+      "unverified_edges": [
+        4,
+        5,
+        6
+      ]
+    },
+    "DB7B": {
+      "minimum": 75,
+      "category": "Pozostała zabudowa",
+      "footprint": [
+        [
+          231.34,
+          26.85
+        ],
+        [
+          230.19,
+          22.66
+        ],
+        [
+          225.67,
+          23.99
+        ],
+        [
+          229.73,
+          41.54
+        ],
+        [
+          243.85,
+          36.42
+        ],
+        [
+          246.92,
+          35.31
+        ],
+        [
+          242.98,
+          23.11
+        ],
+        [
+          239.79,
+          24.14
+        ]
+      ],
+      "height": 13.42,
+      "status": "READY FOR REVIEW",
+      "samples": 8,
+      "ground": 8,
+      "direct_contacts": 8,
+      "issues": [],
+      "materials": [],
+      "unverified_edges": []
+    },
+    "DD3D": {
+      "minimum": 75,
+      "category": "Pozostała zabudowa",
+      "footprint": [
+        [
+          -760.83,
+          293.05
+        ],
+        [
+          -756.26,
+          292.1
+        ],
+        [
+          -756.34,
+          291.76
+        ],
+        [
+          -753.45,
+          291.16
+        ],
+        [
+          -753.38,
+          291.52
+        ],
+        [
+          -749.08,
+          290.63
+        ],
+        [
+          -748.71,
+          292.48
+        ],
+        [
+          -747.87,
+          296.77
+        ],
+        [
+          -748.57,
+          296.89
+        ],
+        [
+          -747.61,
+          301.32
+        ],
+        [
+          -758.7,
+          303.58
+        ]
+      ],
+      "height": 12.27,
+      "status": "READY FOR REVIEW",
+      "samples": 8,
+      "ground": 8,
+      "direct_contacts": 8,
+      "issues": [],
+      "materials": [],
+      "unverified_edges": []
+    },
+    "DDDE": {
+      "minimum": 80,
+      "category": "Główna ulica lub plac",
+      "footprint": [
+        [
+          193.18,
+          -232.22
+        ],
+        [
+          179.49,
+          -228.54
+        ],
+        [
+          184.54,
+          -208.88
+        ],
+        [
+          189.59,
+          -210.07
+        ],
+        [
+          188.36,
+          -217.06
+        ],
+        [
+          186.54,
+          -217.95
+        ],
+        [
+          187.0,
+          -219.37
+        ],
+        [
+          187.93,
+          -219.06
+        ],
+        [
+          190.59,
+          -219.66
+        ],
+        [
+          191.31,
+          -220.79
+        ],
+        [
+          192.52,
+          -221.01
+        ],
+        [
+          192.87,
+          -218.72
+        ],
+        [
+          194.12,
+          -211.07
+        ],
+        [
+          198.7,
+          -212.12
+        ],
+        [
+          202.69,
+          -213.03
+        ],
+        [
+          201.94,
+          -219.75
+        ],
+        [
+          201.46,
+          -219.68
+        ],
+        [
+          197.75,
+          -219.1
+        ],
+        [
+          196.42,
+          -225.83
+        ],
+        [
+          194.33,
+          -225.46
+        ],
+        [
+          193.25,
+          -231.83
+        ]
+      ],
+      "height": 17.45,
+      "status": "READY FOR REVIEW",
+      "samples": 18,
+      "ground": 18,
+      "direct_contacts": 18,
+      "issues": [],
+      "materials": [],
+      "unverified_edges": []
+    },
+    "E2B5": {
+      "minimum": 75,
+      "category": "Pozostała zabudowa",
+      "footprint": [
+        [
+          163.47,
+          132.57
+        ],
+        [
+          164.27,
+          134.27
+        ],
+        [
+          164.9,
+          135.6
+        ],
+        [
+          167.78,
+          141.71
+        ],
+        [
+          172.29,
+          139.59
+        ],
+        [
+          171.28,
+          137.45
+        ],
+        [
+          177.33,
+          134.59
+        ],
+        [
+          187.45,
+          129.82
+        ],
+        [
+          188.45,
+          131.96
+        ],
+        [
+          188.87,
+          131.76
+        ],
+        [
+          184.54,
+          122.63
+        ],
+        [
+          184.15,
+          122.82
+        ],
+        [
+          185.13,
+          124.9
+        ],
+        [
+          168.99,
+          132.5
+        ],
+        [
+          168.01,
+          130.43
+        ]
+      ],
+      "height": 5.79,
+      "status": "READY FOR REVIEW",
+      "samples": 13,
+      "ground": 13,
+      "direct_contacts": 13,
+      "issues": [],
+      "materials": [],
+      "unverified_edges": []
+    },
+    "E3B3": {
+      "minimum": 75,
+      "category": "Pozostała zabudowa",
+      "footprint": [
+        [
+          201.35,
+          96.04
+        ],
+        [
+          189.36,
+          101.67
+        ],
+        [
+          190.69,
+          104.39
+        ],
+        [
+          202.63,
+          98.77
+        ]
+      ],
+      "height": 4.38,
+      "status": "READY FOR REVIEW",
+      "samples": 4,
+      "ground": 4,
+      "direct_contacts": 4,
+      "issues": [],
+      "materials": [],
+      "unverified_edges": []
+    },
+    "E424": {
+      "minimum": 75,
+      "category": "Pozostała zabudowa",
+      "footprint": [
+        [
+          163.42,
+          113.85
+        ],
+        [
+          164.67,
+          116.6
+        ],
+        [
+          168.72,
+          114.69
+        ],
+        [
+          169.82,
+          114.17
+        ],
+        [
+          173.88,
+          112.27
+        ],
+        [
+          178.75,
+          109.97
+        ],
+        [
+          177.51,
+          107.24
+        ],
+        [
+          177.23,
+          107.38
+        ],
+        [
+          168.57,
+          111.43
+        ],
+        [
+          167.48,
+          111.95
+        ]
+      ],
+      "height": 4.47,
+      "status": "READY FOR REVIEW",
+      "samples": 9,
+      "ground": 9,
+      "direct_contacts": 9,
+      "issues": [],
+      "materials": [],
+      "unverified_edges": []
+    },
+    "osm-1034298929": {
+      "minimum": 70,
+      "category": "Zabudowa drugoplanowa",
+      "footprint": [
+        [
+          -210.068,
+          209.431
+        ],
+        [
+          -214.119,
+          210.639
+        ],
+        [
+          -215.988,
+          211.222
+        ],
+        [
+          -217.319,
+          206.689
+        ],
+        [
+          -211.465,
+          204.843
+        ]
+      ],
+      "height": 0.0,
+      "status": "READY FOR REVIEW",
+      "samples": 5,
+      "ground": 5,
+      "direct_contacts": 5,
+      "issues": [],
+      "materials": [],
+      "unverified_edges": []
+    },
+    "osm-1036392811": {
+      "minimum": 70,
+      "category": "Zabudowa drugoplanowa",
+      "footprint": [
+        [
+          -427.81,
+          330.012
+        ],
+        [
+          -431.736,
+          332.45
+        ],
+        [
+          -440.704,
+          318.737
+        ],
+        [
+          -447.119,
+          313.227
+        ],
+        [
+          -443.207,
+          309.188
+        ],
+        [
+          -441.489,
+          310.476
+        ],
+        [
+          -436.704,
+          314.529
+        ],
+        [
+          -436.235,
+          314.928
+        ],
+        [
+          -430.053,
+          324.591
+        ],
+        [
+          -427.881,
+          328.168
+        ]
+      ],
+      "height": 0.0,
+      "status": "READY FOR REVIEW",
+      "samples": 9,
+      "ground": 9,
+      "direct_contacts": 9,
+      "issues": [],
+      "materials": [],
+      "unverified_edges": []
+    },
+    "osm-910126414": {
+      "minimum": 85,
+      "category": "Zabytek lub dominanta",
+      "footprint": [
+        [
+          204.106,
+          -213.263
+        ],
+        [
+          212.123,
+          -214.054
+        ],
+        [
+          211.327,
+          -215.956
+        ],
+        [
+          209.91,
+          -217.253
+        ],
+        [
+          207.995,
+          -217.591
+        ],
+        [
+          206.033,
+          -217.283
+        ],
+        [
+          204.911,
+          -216.642
+        ],
+        [
+          203.798,
+          -215.678
+        ]
+      ],
+      "height": 0.0,
+      "status": "CHECK REQUIRED",
+      "samples": 8,
+      "ground": 8,
+      "direct_contacts": 4,
+      "issues": [],
+      "materials": [],
+      "unverified_edges": [
+        1,
+        4,
+        5,
+        7
+      ]
+    },
+    "osm-913610792": {
+      "minimum": 80,
+      "category": "Główna ulica lub plac",
+      "footprint": [
+        [
+          193.11,
+          -232.103
+        ],
+        [
+          193.177,
+          -231.715
+        ],
+        [
+          194.256,
+          -225.341
+        ],
+        [
+          196.346,
+          -225.719
+        ],
+        [
+          197.678,
+          -218.984
+        ],
+        [
+          203.371,
+          -219.602
+        ],
+        [
+          201.68,
+          -233.375
+        ]
+      ],
+      "height": 0.0,
+      "status": "CHECK REQUIRED",
+      "samples": 6,
+      "ground": 6,
+      "direct_contacts": 5,
+      "issues": [],
+      "materials": [],
+      "unverified_edges": [
+        5
+      ]
+    }
+  },
+  "approach": {
+    "lanes": 5,
+    "samples": 90,
+    "highest_step": 0.14200067520142046,
+    "carport": {
+      "clearance": [
+        3.2525782585144,
+        3.12315520644188,
+        2.99373358488083,
+        2.86431214213371,
+        2.73489147424698,
+        2.60546627640724
+      ],
+      "posts": 14,
+      "roofs": 6,
+      "spans": 12
+    },
+    "gate": {
+      "posts": 4,
+      "open_bays": 3,
+      "wall": true
+    },
+    "market": {
+      "wings": {
+        "D7CC": {
+          "coverage": 72.3448115587235,
+          "edges": [
+            3,
+            18,
+            19,
+            0
+          ],
+          "openings": 8,
+          "roof_planes": 2,
+          "wall_panels": 9,
+          "grid": 1036
+        },
+        "DDB4": {
+          "coverage": 161.956253107637,
+          "edges": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "openings": 26,
+          "roof_planes": 5,
+          "wall_panels": 11,
+          "grid": 2814
+        },
+        "E154": {
+          "coverage": 204.925047278404,
+          "edges": [
+            1,
+            2,
+            10
+          ],
+          "openings": 18,
+          "roof_planes": 6,
+          "wall_panels": 11,
+          "grid": 3008
+        }
+      },
+      "arcade_rays": {
+        "19": 13,
+        "21": 19
+      }
+    },
+    "shared": {
+      "party_rays": 3230,
+      "lane_rays": 218,
+      "seam": 1225,
+      "doors": 5
+    },
+    "foreground": [
+      [
+        "views/D7D1-left",
+        0,
+        false
+      ]
+    ],
+    "summer_daylight": 80,
+    "entries": {
+      "measured": 1,
+      "selected": {
+        "1161": {
+          "margin": 0.28408,
+          "view": {
+            "camera": [
+              -71.4656753540039,
+              -5.27964639663696,
+              352.139953613281
+            ],
+            "center": [
+              -74.7204971313477,
+              -5.79988288879395,
+              350.996002197266
+            ],
+            "ground": -6.80964660644531,
+            "height": 2.0862278632164,
+            "id": "1161",
+            "normal": [
+              0.943427324295044,
+              0.0,
+              0.331579446792603
+            ],
+            "openings": 4,
+            "original": [
+              -85.082878112793,
+              -2.78426694869995,
+              339.463562011719
+            ],
+            "paving": [
+              [
+                -71.8011169433594,
+                -6.80933904647827,
+                352.022064208984
+              ],
+              [
+                -72.1365585327148,
+                -6.80904531478882,
+                351.904174804688
+              ],
+              [
+                -72.4720001220703,
+                -6.80877113342285,
+                351.786254882813
+              ],
+              [
+                -72.8074417114258,
+                -6.80849742889404,
+                351.668365478516
+              ],
+              [
+                -73.1428756713867,
+                -6.80822372436523,
+                351.550476074219
+              ],
+              [
+                -73.4783172607422,
+                -6.80795001983643,
+                351.432586669922
+              ],
+              [
+                -73.8137588500977,
+                -6.80766296386719,
+                351.314666748047
+              ],
+              [
+                -74.1492004394531,
+                -6.8073673248291,
+                351.19677734375
+              ],
+              [
+                -74.4846420288086,
+                -6.80707216262817,
+                351.078887939453
+              ]
+            ],
+            "rays": 9,
+            "side": [
+              0.331579446792603,
+              0.0,
+              -0.943427324295044
+            ]
+          }
+        }
+      },
+      "unresolved": {}
+    },
+    "courts": {
+      "maps": {
+        "CEA2": {
+          "shift_m": [
+            0.09600000000000364,
+            -0.07299999999997908
+          ],
+          "matching_corners": 20,
+          "corners": [
+            28,
+            23
+          ],
+          "areas_m2": [
+            543.83194732666,
+            569.218284606934,
+            539.337822414935
+          ],
+          "source": "osm-221182652",
+          "raw_gaps": [
+            8,
+            9,
+            10
+          ]
+        },
+        "E195": {
+          "shift_m": [
+            0.1675000000000182,
+            -0.07600000000000762
+          ],
+          "matching_corners": 14,
+          "corners": [
+            14,
+            15
+          ],
+          "areas_m2": [
+            196.346218109131,
+            196.232326030731,
+            192.220720291138
+          ],
+          "source": "osm-221182580",
+          "raw_gaps": [
+            6,
+            10,
+            13
+          ]
+        },
+        "DEC6": {
+          "shift_m": [
+            0.15999999999996817,
+            -0.07600000000000762
+          ],
+          "matching_corners": 21,
+          "corners": [
+            22,
+            22
+          ],
+          "areas_m2": [
+            365.147899627686,
+            364.876465797424,
+            358.717546224594
+          ],
+          "source": "osm-221182648",
+          "raw_gaps": [
+            7,
+            17,
+            18
+          ]
+        },
+        "0F02": {
+          "shift_m": [
+            0.12000000000000455,
+            -0.10099999999999909
+          ],
+          "matching_corners": 5,
+          "corners": [
+            10,
+            9
+          ],
+          "areas_m2": [
+            165.875379085541,
+            164.664522171021,
+            161.172849655151
+          ],
+          "source": "osm-221183206",
+          "raw_gaps": [
+            0,
+            8
+          ]
+        },
+        "E16D": {
+          "shift_m": [
+            -0.07449999999998624,
+            0.10050000000001091
+          ],
+          "matching_corners": 14,
+          "corners": [
+            18,
+            14
+          ],
+          "areas_m2": [
+            325.400516033173,
+            328.008236885071,
+            319.876587867737
+          ],
+          "source": "osm-213811558",
+          "raw_gaps": [
+            8,
+            12
+          ]
+        }
+      },
+      "aligned": {
+        "osm-221182580-6": "E195-6",
+        "osm-221182580-10": "E195-10",
+        "osm-221182580-13": "E195-13",
+        "osm-221182648-7": "DEC6-7",
+        "osm-221182648-17": "DEC6-17",
+        "osm-221182648-18": "DEC6-18"
+      },
+      "profiles": {
+        "0EF9-1": {
+          "min_grade": -9.11116313934326,
+          "max_grade": -9.06908702850342,
+          "exact_rays": [
+            19,
+            19,
+            19
+          ],
+          "owners": {
+            "OldTownEast/Lot_osm-1034601500": 57,
+            "Krakowska/wall650_795/wall650_795_col": 57
+          },
+          "peak_m": 1.52587890625e-05,
+          "recessed_rays": [
+            19,
+            19,
+            19
+          ]
+        },
+        "0F02-0": {
+          "min_grade": -7.85963773727417,
+          "max_grade": -7.84035444259644,
+          "exact_rays": [
+            38,
+            38,
+            38
+          ],
+          "owners": {
+            "Krakowska/wall650_695/wall650_695_col": 114
+          },
+          "peak_m": 0.000768413010518998
+        },
+        "0F02-8": {
+          "min_grade": -7.83241653442383,
+          "max_grade": -7.7527756690979,
+          "exact_rays": [
+            38,
+            38,
+            38
+          ],
+          "owners": {
+            "Krakowska/wall650_695/wall650_695_col": 114
+          },
+          "peak_m": 6.103515625e-05
+        },
+        "0F02-9": {
+          "min_grade": -7.83898305892944,
+          "max_grade": -7.83358430862427,
+          "exact_rays": [
+            37,
+            37,
+            37
+          ],
+          "owners": {
+            "Krakowska/wall650_695/wall650_695_col": 114
+          },
+          "peak_m": 0.00132294674403965
+        },
+        "CD2C-3": {
+          "min_grade": -9.11967468261719,
+          "max_grade": -9.11382579803467,
+          "exact_rays": [
+            19,
+            19,
+            19
+          ],
+          "owners": {
+            "OldTownEast/Lot_osm-1034601500": 57,
+            "Krakowska/wall650_795/wall650_795_col": 57
+          },
+          "peak_m": 3.0517578125e-05,
+          "recessed_rays": [
+            19,
+            19,
+            19
+          ]
+        },
+        "CEA2-10": {
+          "min_grade": -6.45087814331055,
+          "max_grade": -6.33116054534912,
+          "exact_rays": [
+            38,
+            38,
+            38
+          ],
+          "owners": {
+            "Krakowska/wall650_597/wall650_597_col": 114
+          },
+          "peak_m": 0.0
+        },
+        "CEA2-9": {
+          "min_grade": -6.45496463775635,
+          "max_grade": -6.40363216400146,
+          "exact_rays": [
+            38,
+            38,
+            38
+          ],
+          "owners": {
+            "Krakowska/wall650_597/wall650_597_col": 114
+          },
+          "peak_m": 0.0
+        },
+        "DEC6-17": {
+          "min_grade": -10.3945760726929,
+          "max_grade": -10.1174230575562,
+          "exact_rays": [
+            38,
+            38,
+            38
+          ],
+          "owners": {
+            "Krakowska/wall650_896/wall650_896_col": 114
+          },
+          "peak_m": 4.31583721365314e-05
+        },
+        "DEC6-18": {
+          "min_grade": -10.4381628036499,
+          "max_grade": -10.4050874710083,
+          "exact_rays": [
+            38,
+            38,
+            38
+          ],
+          "owners": {
+            "Krakowska/wall650_896/wall650_896_col": 114
+          },
+          "peak_m": 0.00074830319499597
+        },
+        "DEC6-7": {
+          "min_grade": -10.3832511901855,
+          "max_grade": -10.3337488174438,
+          "exact_rays": [
+            38,
+            38,
+            38
+          ],
+          "owners": {
+            "Krakowska/wall650_896/wall650_896_col": 114
+          },
+          "peak_m": 3.41196900990326e-05
+        },
+        "E16D-10": {
+          "min_grade": 6.41272354125977,
+          "max_grade": 6.80268049240112,
+          "exact_rays": [
+            19,
+            19,
+            19
+          ],
+          "owners": {
+            "OldTownEast/Lot_E16D": 57,
+            "OldTownEast/Lot_E16E": 57
+          },
+          "peak_m": 0.0
+        },
+        "E16D-11": {
+          "min_grade": 6.83956480026245,
+          "max_grade": 7.19794225692749,
+          "exact_rays": [
+            19,
+            19,
+            19
+          ],
+          "owners": {
+            "OldTownEast/Lot_E16D": 57,
+            "OldTownEast/Lot_E16E": 47,
+            "approaches/Approach walls": 10
+          },
+          "peak_m": 1.52587890625e-05
+        },
+        "E16D-4": {
+          "min_grade": 5.91840314865112,
+          "max_grade": 6.30295276641846,
+          "exact_rays": [
+            38,
+            38,
+            38
+          ],
+          "owners": {
+            "OldTownEast/Lot_E16D": 114
+          },
+          "peak_m": 0.0
+        },
+        "E16D-5": {
+          "min_grade": 5.53790807723999,
+          "max_grade": 5.87729835510254,
+          "exact_rays": [
+            38,
+            38,
+            38
+          ],
+          "owners": {
+            "OldTownEast/Lot_E16D": 114
+          },
+          "peak_m": 1.52587890625e-05
+        },
+        "E16D-9": {
+          "min_grade": 5.62464189529419,
+          "max_grade": 6.34938383102417,
+          "exact_rays": [
+            19,
+            19,
+            19
+          ],
+          "owners": {
+            "OldTownEast/Lot_E16D": 57,
+            "OldTownEast/Lot_E16E": 57
+          },
+          "peak_m": 0.0
+        },
+        "E195-10": {
+          "min_grade": -10.6465063095093,
+          "max_grade": -10.6398687362671,
+          "exact_rays": [
+            38,
+            38,
+            38
+          ],
+          "owners": {
+            "Krakowska/wall650_996/wall650_996_col": 114
+          },
+          "peak_m": 3.41196900990326e-05
+        },
+        "E195-13": {
+          "min_grade": -10.6531314849854,
+          "max_grade": -10.6149950027466,
+          "exact_rays": [
+            38,
+            38,
+            38
+          ],
+          "owners": {
+            "Krakowska/wall650_996/wall650_996_col": 114
+          },
+          "peak_m": 3.41196900990326e-05
+        },
+        "E195-6": {
+          "min_grade": -10.8043422698975,
+          "max_grade": -10.7947788238525,
+          "exact_rays": [
+            38,
+            38,
+            38
+          ],
+          "owners": {
+            "Krakowska/wall650_996/wall650_996_col": 114
+          },
+          "peak_m": 9.28155932342634e-05
+        }
+      },
+      "low_wall": {
+        "min_grade": -11.6790494918823,
+        "max_grade": -11.5313987731934,
+        "exact_rays": [
+          38,
+          38,
+          38,
+          38,
+          38,
+          18,
+          0
+        ],
+        "owners": {
+          "Krakowska/wall650_1194/wall650_1194_col": 208
+        },
+        "peak_m": 4.31583721365314e-05,
+        "lower_m": 1.0294987731933904,
+        "upper_m": 1.1671494918822845
+      },
+      "grids": {
+        "osm-221182652": {
+          "hits": {
+            "Krakowska/ground650650_3/ground650650_3_col": 49
+          },
+          "minimum_m": 0.05199575424193981,
+          "maximum_m": 0.052001953125
+        },
+        "osm-1034601500": {
+          "hits": {
+            "OldTownEast/Lot_osm-1034601500": 49
+          },
+          "minimum_m": 4.362991333007811,
+          "maximum_m": 4.40013122558594
+        }
+      }
+    },
+    "ticket": {
+      "casts": 204,
+      "peak_m": 8.63167442730628e-05,
+      "floor_samples": 15,
+      "peak_step_m": 0.0022125244140998035,
+      "unobstructed": 6,
+      "retired": {
+        "render650_1590": [
+          60,
+          0
+        ],
+        "roof650_8": [
+          60,
+          0
+        ],
+        "wall650_1590": [
+          60,
+          60
+        ]
+      },
+      "datum": [
+        -666.565490722656,
+        -12.793755531311,
+        454.096252441406,
+        -2.49330937
+      ],
+      "other_courtyard_surfaces": {
+        "osm-221182652": {
+          "grid_count": 49,
+          "hits": 0,
+          "layers": []
+        },
+        "osm-1034601500": {
+          "grid_count": 49,
+          "hits": 49,
+          "layers": [
+            "Envelope",
+            "render650_795"
+          ]
+        }
+      }
+    },
+    "stop": {
+      "contacts": [
+        "PlantyBack",
+        "PlantyBench",
+        "PlantyRoof",
+        "PlantyBin",
+        "PlantyLeft",
+        "PlantyRight"
+      ],
+      "paths": 7,
+      "free_runs": 21,
+      "floor_samples": 287,
+      "peak_step_m": 0.0029420852660990704,
+      "height_delta_m": [
+        0.00756454467773438,
+        0.0120143890380859
+      ],
+      "vertices": 4158,
+      "visible_y_m": [
+        -12.8559398651123,
+        -12.7174005508423
+      ],
+      "max_rise_per_20cm_m": 0.00526794046163559
+    },
+    "passage": {
+      "length_m": 70,
+      "lanes": 3,
+      "stations": 423,
+      "through_rays": 1680,
+      "vertical_rays": 423,
+      "sections": 387,
+      "minimum_width_m": 3.23999655246734,
+      "minimum_side_m": 0.812799453735352,
+      "highest_step_m": 0.026297569274910337,
+      "layers": {
+        "D887": {
+          "batch": "Rynek/Rynek 04",
+          "corners": 18,
+          "covered": 71,
+          "samples": 72,
+          "unconfirmed": 1,
+          "levels_m": [
+            20.8790912628174,
+            26.5764560699463
+          ]
+        },
+        "D888": {
+          "batch": "approaches/A602 Plac Kazimierza Wielkiego 2",
+          "corners": 10,
+          "covered": 96,
+          "samples": 96,
+          "unconfirmed": 0,
+          "levels_m": [
+            24.4748001098633,
+            28.7447147369385
+          ]
+        },
+        "D889": {
+          "batch": "approaches/A602 Plac Kazimierza Wielkiego 2",
+          "corners": 7,
+          "covered": 105,
+          "samples": 105,
+          "unconfirmed": 0,
+          "levels_m": [
+            24.4748039245605,
+            28.2932376861572
+          ]
+        }
+      }
+    },
+    "tertil": {
+      "receipt": [
+        315,
+        "5026f68149b6b261d2861f7c681570edc1d860ce0c7729b52375dfecd2035a06",
+        "d57296b85565e45e35b559c023483584c63fb7c8871774e9d15bdef6b908024f"
+      ],
+      "eave": {
+        "index": 16,
+        "point": [
+          173.103332519531,
+          -61.0542488098145
+        ],
+        "inside_m": 0.0021178168936031305,
+        "first": [
+          20.111841357876322,
+          "approaches/A609 Rynek 4",
+          "stone60"
+        ],
+        "insets_m": [
+          0.001,
+          0.005,
+          0.05
+        ],
+        "tile_height_m": [
+          21.801046553974775,
+          21.803888154396596,
+          21.83585615914209
+        ]
+      },
+      "upper": {
+        "D889-2": {
+          "owner": "approaches/A602 Plac Kazimierza Wielkiego 2",
+          "material": "Render A602",
+          "levels_m": [
+            15.4,
+            15.95,
+            23.98
+          ],
+          "count": 57,
+          "peak_m": 0.001048555025185356
+        },
+        "D889-3": {
+          "owner": "approaches/A602 Plac Kazimierza Wielkiego 2",
+          "material": "Render A602",
+          "levels_m": [
+            15.4,
+            15.95,
+            23.98
+          ],
+          "count": 57,
+          "peak_m": 0.00197955621573563
+        },
+        "D889-4": {
+          "owner": "approaches/A602 Plac Kazimierza Wielkiego 2",
+          "material": "Render A602",
+          "levels_m": [
+            15.4,
+            15.95,
+            23.98
+          ],
+          "count": 57,
+          "peak_m": 0.004818953337771844
+        },
+        "D887-10": {
+          "owner": "approaches/A609 Rynek 4",
+          "material": "Render A609",
+          "levels_m": [
+            15.4,
+            15.95
+          ],
+          "count": 38,
+          "peak_m": 0.005074769340431885
+        },
+        "D887-12": {
+          "owner": "approaches/A609 Rynek 4",
+          "material": "Render A609",
+          "levels_m": [
+            15.4,
+            15.95
+          ],
+          "count": 38,
+          "peak_m": 0.0043509137900091185
+        },
+        "D888-3": {
+          "owner": "approaches/A602 Plac Kazimierza Wielkiego 2",
+          "material": "Render A602",
+          "levels_m": [
+            21.0,
+            23.0,
+            24.0
+          ],
+          "count": 57,
+          "peak_m": 0.003004102424384938
+        },
+        "D888-4": {
+          "owner": "approaches/A602 Plac Kazimierza Wielkiego 2",
+          "material": "Render A602",
+          "levels_m": [
+            21.0,
+            23.0,
+            24.0
+          ],
+          "count": 57,
+          "peak_m": 0.0014571095794440102
+        },
+        "D888-5": {
+          "owner": "approaches/A602 Plac Kazimierza Wielkiego 2",
+          "material": "Render A602",
+          "levels_m": [
+            21.0,
+            23.0,
+            24.0
+          ],
+          "count": 57,
+          "peak_m": 0.0029769240265798275
+        }
+      },
+      "arcade_end": [
+        {
+          "owner": "approaches/A602 Plac Kazimierza Wielkiego 2",
+          "material": "Render A602",
+          "levels_m": [
+            7.8,
+            8.6
+          ],
+          "count": 38,
+          "peak_m": 0.003143269342237443
+        },
+        {
+          "owner": "approaches/A609 Rynek 4",
+          "material": "Render A609",
+          "levels_m": [
+            7.8,
+            8.6
+          ],
+          "count": 38,
+          "peak_m": 0.003633163541644396
+        }
+      ],
+      "finish": {
+        "slab_samples": 639,
+        "separation_m": [
+          0.013763136645470908,
+          0.041486541221784634
+        ],
+        "threshold_pairs": 14,
+        "peak_m": 0.01447395489528347
+      },
+      "rynek5": {
+        "casts": 304,
+        "maximum_m": 0.00470149656757712,
+        "ground": {
+          "count": 340,
+          "max_m": 0.026392368862146576,
+          "min_m": -3.489017486923984e-05,
+          "joints": [
+            [
+              170.2959,
+              5.7602,
+              -34.2691
+            ],
+            [
+              172.5627,
+              5.91,
+              -34.6861
+            ],
+            [
+              177.953,
+              6.063,
+              -36.188
+            ]
+          ],
+          "infill_count": 229,
+          "infill_max_m": 0.003000231428883282,
+          "infill_triangles": 16
+        },
+        "roof_pairs": 76,
+        "offset_m": 0.035,
+        "low_m": 16.13467025756836,
+        "high_m": 16.62353701038984
+      },
+      "rynek2": {
+        "casts": 532,
+        "shared": 2,
+        "maximum_m": 0.0295857153832912,
+        "cleared": 19,
+        "roof": {
+          "points": 330,
+          "peak_m": 0.00010350032028938472,
+          "step_pairs": 19
+        },
+        "walls": [
+          {
+            "owner": "OldTownEast/MarketWing_DD51/Survey",
+            "material": "Render A944",
+            "levels_m": [
+              7.78,
+              10.64,
+              14.4,
+              17.31
+            ],
+            "count": 76,
+            "peak_m": 0.003286593826428659
+          },
+          {
+            "owner": "OldTownEast/MarketWing_DD51/Survey",
+            "material": "Render A944",
+            "levels_m": [
+              7.78,
+              10.64,
+              14.4,
+              17.31
+            ],
+            "count": 76,
+            "peak_m": 4.0303620895141765e-06
+          },
+          {
+            "owner": "OldTownEast/MarketWing_DD51/Survey",
+            "material": "Render A944",
+            "levels_m": [
+              7.78,
+              10.64,
+              14.4,
+              17.31
+            ],
+            "count": 76,
+            "peak_m": 3.558989599260513e-06
+          },
+          {
+            "owner": "OldTownEast/MarketWing_DD51/Survey",
+            "material": "Render A944",
+            "levels_m": [
+              7.78,
+              10.64,
+              14.4,
+              17.31
+            ],
+            "count": 76,
+            "peak_m": 3.4720554115056803e-06
+          },
+          {
+            "owner": "OldTownEast/MarketWing_DD51/Survey",
+            "material": "Render A944",
+            "levels_m": [
+              7.78,
+              10.64,
+              14.4,
+              17.31
+            ],
+            "count": 76,
+            "peak_m": 4.968928785058181e-06
+          },
+          {
+            "owner": "OldTownEast/MarketWing_DD51/Survey",
+            "material": "Render A944",
+            "levels_m": [
+              7.78,
+              10.64,
+              14.4,
+              17.31
+            ],
+            "count": 76,
+            "peak_m": 4.786234573479655e-06
+          }
+        ],
+        "bands": {
+          "owner": "approaches/A944 Rynek 2",
+          "material": "Render A944",
+          "levels_m": [
+            11.02,
+            14.12,
+            17.5
+          ],
+          "count": 57,
+          "peak_m": 0.0004114250920381866
+        },
+        "shop": {
+          "count": 140,
+          "behind_m": 0.0,
+          "ahead_m": -0.0,
+          "beyond_5cm": 0,
+          "profile": [
+            [
+              0.2,
+              1.32,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              0.2,
+              2.18,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              0.4,
+              1.32,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              0.4,
+              2.18,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              0.6,
+              1.32,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              0.0
+            ],
+            [
+              0.6,
+              2.18,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              0.0
+            ],
+            [
+              0.8,
+              1.32,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              0.8,
+              2.18,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              1.0,
+              1.32,
+              "MarketContact_02",
+              0.377,
+              0.377,
+              0.0
+            ],
+            [
+              1.0,
+              2.18,
+              "MarketContact_02",
+              0.377,
+              0.377,
+              0.0
+            ],
+            [
+              1.2,
+              1.32,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              0.0
+            ],
+            [
+              1.2,
+              2.18,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              0.0
+            ],
+            [
+              1.4,
+              1.32,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              -0.0
+            ],
+            [
+              1.4,
+              2.18,
+              "MarketContact_02",
+              0.628,
+              0.628,
+              0.0
+            ],
+            [
+              1.6,
+              1.32,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              -0.0
+            ],
+            [
+              1.6,
+              2.18,
+              "MarketContact_02",
+              0.628,
+              0.628,
+              -0.0
+            ],
+            [
+              1.8,
+              1.32,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              -0.0
+            ],
+            [
+              1.8,
+              2.18,
+              "MarketContact_02",
+              0.628,
+              0.628,
+              -0.0
+            ],
+            [
+              2.0,
+              1.32,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              0.0
+            ],
+            [
+              2.0,
+              2.18,
+              "MarketContact_02",
+              0.628,
+              0.628,
+              -0.0
+            ],
+            [
+              2.2,
+              1.32,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              -0.0
+            ],
+            [
+              2.2,
+              2.18,
+              "MarketContact_02",
+              0.628,
+              0.628,
+              -0.0
+            ],
+            [
+              2.4,
+              1.32,
+              "MarketContact_02",
+              0.6385,
+              0.6385,
+              -0.0
+            ],
+            [
+              2.4,
+              2.18,
+              "MarketContact_02",
+              0.6385,
+              0.6385,
+              -0.0
+            ],
+            [
+              2.6,
+              1.32,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              2.6,
+              2.18,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              2.8,
+              1.32,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              0.0
+            ],
+            [
+              2.8,
+              2.18,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              0.0
+            ],
+            [
+              3.0,
+              1.32,
+              "MarketContact_02",
+              0.377,
+              0.377,
+              -0.0
+            ],
+            [
+              3.0,
+              2.18,
+              "MarketContact_02",
+              0.377,
+              0.377,
+              -0.0
+            ],
+            [
+              3.2,
+              1.32,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              -0.0
+            ],
+            [
+              3.2,
+              2.18,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              -0.0
+            ],
+            [
+              3.4,
+              1.32,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              -0.0
+            ],
+            [
+              3.4,
+              2.18,
+              "MarketContact_02",
+              0.628,
+              0.628,
+              -0.0
+            ],
+            [
+              3.6,
+              1.32,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              -0.0
+            ],
+            [
+              3.6,
+              2.18,
+              "MarketContact_02",
+              0.628,
+              0.628,
+              0.0
+            ],
+            [
+              3.8,
+              1.32,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              0.0
+            ],
+            [
+              3.8,
+              2.18,
+              "MarketContact_02",
+              0.628,
+              0.628,
+              -0.0
+            ],
+            [
+              4.0,
+              1.32,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              -0.0
+            ],
+            [
+              4.0,
+              2.18,
+              "MarketContact_02",
+              0.628,
+              0.628,
+              0.0
+            ],
+            [
+              4.2,
+              1.32,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              -0.0
+            ],
+            [
+              4.2,
+              2.18,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              -0.0
+            ],
+            [
+              4.4,
+              1.32,
+              "MarketContact_02",
+              0.6385,
+              0.6385,
+              0.0
+            ],
+            [
+              4.4,
+              2.18,
+              "MarketContact_02",
+              0.6385,
+              0.6385,
+              0.0
+            ],
+            [
+              4.6,
+              1.32,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              4.6,
+              2.18,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              4.8,
+              1.32,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              4.8,
+              2.18,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              5.0,
+              1.32,
+              "MarketContact_02",
+              0.377,
+              0.377,
+              0.0
+            ],
+            [
+              5.0,
+              2.18,
+              "MarketContact_02",
+              0.377,
+              0.377,
+              0.0
+            ],
+            [
+              5.2,
+              1.32,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              -0.0
+            ],
+            [
+              5.2,
+              2.18,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              -0.0
+            ],
+            [
+              5.4,
+              1.32,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              0.0
+            ],
+            [
+              5.4,
+              2.18,
+              "MarketContact_02",
+              0.628,
+              0.628,
+              0.0
+            ],
+            [
+              5.6,
+              1.32,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              -0.0
+            ],
+            [
+              5.6,
+              2.18,
+              "MarketContact_02",
+              0.628,
+              0.628,
+              -0.0
+            ],
+            [
+              5.8,
+              1.32,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              0.0
+            ],
+            [
+              5.8,
+              2.18,
+              "MarketContact_02",
+              0.628,
+              0.628,
+              -0.0
+            ],
+            [
+              6.0,
+              1.32,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              0.0
+            ],
+            [
+              6.0,
+              2.18,
+              "MarketContact_02",
+              0.628,
+              0.628,
+              -0.0
+            ],
+            [
+              6.2,
+              1.32,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              -0.0
+            ],
+            [
+              6.2,
+              2.18,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              -0.0
+            ],
+            [
+              6.4,
+              1.32,
+              "MarketContact_02",
+              0.6385,
+              0.6385,
+              -0.0
+            ],
+            [
+              6.4,
+              2.18,
+              "MarketContact_02",
+              0.6385,
+              0.6385,
+              -0.0
+            ],
+            [
+              6.6,
+              1.32,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              0.0
+            ],
+            [
+              6.6,
+              2.18,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              0.0
+            ],
+            [
+              6.8,
+              1.32,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              6.8,
+              2.18,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              7.0,
+              1.32,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              7.0,
+              2.18,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              7.2,
+              1.32,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              7.2,
+              2.18,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              7.4,
+              1.32,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              0.0
+            ],
+            [
+              7.4,
+              2.18,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              0.0
+            ],
+            [
+              7.6,
+              1.32,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              7.6,
+              2.18,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              7.8,
+              1.32,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              7.8,
+              2.18,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              8.0,
+              1.32,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              8.0,
+              2.18,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              8.2,
+              1.32,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              8.2,
+              2.18,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              8.4,
+              1.32,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              8.4,
+              2.18,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              8.6,
+              1.32,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              0.0
+            ],
+            [
+              8.6,
+              2.18,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              0.0
+            ],
+            [
+              8.8,
+              1.32,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              0.0
+            ],
+            [
+              8.8,
+              2.18,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              0.0
+            ],
+            [
+              9.0,
+              1.32,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              9.0,
+              2.18,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              9.2,
+              1.32,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              9.2,
+              2.18,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              9.4,
+              1.32,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              9.4,
+              2.18,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              9.6,
+              1.32,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              0.0
+            ],
+            [
+              9.6,
+              2.18,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              0.0
+            ],
+            [
+              9.8,
+              1.32,
+              "MarketContact_02",
+              0.367,
+              0.367,
+              -0.0
+            ],
+            [
+              9.8,
+              2.18,
+              "MarketContact_02",
+              0.367,
+              0.367,
+              -0.0
+            ],
+            [
+              10.0,
+              1.32,
+              "MarketContact_02",
+              0.4965,
+              0.4965,
+              -0.0
+            ],
+            [
+              10.0,
+              2.18,
+              "MarketContact_02",
+              0.4965,
+              0.4965,
+              -0.0
+            ],
+            [
+              10.2,
+              1.32,
+              "MarketContact_02",
+              0.4965,
+              0.4965,
+              0.0
+            ],
+            [
+              10.2,
+              2.18,
+              "MarketContact_02",
+              0.6395,
+              0.6395,
+              0.0
+            ],
+            [
+              10.4,
+              1.32,
+              "MarketContact_02",
+              0.4965,
+              0.4965,
+              0.0
+            ],
+            [
+              10.4,
+              2.18,
+              "MarketContact_02",
+              0.67,
+              0.67,
+              0.0
+            ],
+            [
+              10.6,
+              1.32,
+              "MarketContact_02",
+              0.464,
+              0.464,
+              0.0
+            ],
+            [
+              10.6,
+              2.18,
+              "MarketContact_02",
+              0.67,
+              0.67,
+              0.0
+            ],
+            [
+              10.8,
+              1.32,
+              "MarketContact_02",
+              0.597,
+              0.597,
+              -0.0
+            ],
+            [
+              10.8,
+              2.18,
+              "MarketContact_02",
+              0.67,
+              0.67,
+              -0.0
+            ],
+            [
+              11.0,
+              1.32,
+              "MarketContact_02",
+              0.4965,
+              0.4965,
+              0.0
+            ],
+            [
+              11.0,
+              2.18,
+              "MarketContact_02",
+              0.67,
+              0.67,
+              -0.0
+            ],
+            [
+              11.2,
+              1.32,
+              "MarketContact_02",
+              0.4965,
+              0.4965,
+              0.0
+            ],
+            [
+              11.2,
+              2.18,
+              "MarketContact_02",
+              0.6395,
+              0.6395,
+              0.0
+            ],
+            [
+              11.4,
+              1.32,
+              "MarketContact_02",
+              0.4965,
+              0.4965,
+              0.0
+            ],
+            [
+              11.4,
+              2.18,
+              "MarketContact_02",
+              0.4965,
+              0.4965,
+              0.0
+            ],
+            [
+              11.6,
+              1.32,
+              "MarketContact_02",
+              0.367,
+              0.367,
+              0.0
+            ],
+            [
+              11.6,
+              2.18,
+              "MarketContact_02",
+              0.367,
+              0.367,
+              0.0
+            ],
+            [
+              11.8,
+              1.32,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              0.0
+            ],
+            [
+              11.8,
+              2.18,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              0.0
+            ],
+            [
+              12.0,
+              1.32,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              12.0,
+              2.18,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              12.2,
+              1.32,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              0.0
+            ],
+            [
+              12.2,
+              2.18,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              0.0
+            ],
+            [
+              12.4,
+              1.32,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              12.4,
+              2.18,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              12.6,
+              1.32,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              12.6,
+              2.18,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              12.8,
+              1.32,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              12.8,
+              2.18,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              13.0,
+              1.32,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              0.0
+            ],
+            [
+              13.0,
+              2.18,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              0.0
+            ],
+            [
+              13.2,
+              1.32,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              13.2,
+              2.18,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              13.4,
+              1.32,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              13.4,
+              2.18,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              13.6,
+              1.32,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              13.6,
+              2.18,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              13.8,
+              1.32,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              13.8,
+              2.18,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              14.0,
+              1.32,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              14.0,
+              2.18,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ]
+          ]
+        },
+        "eave": {
+          "count": 890,
+          "over_trim": 89,
+          "minimum_m": 0.02803722285015553
+        },
+        "extra": {
+          "count": 420,
+          "behind_m": 0.0225,
+          "ahead_m": -0.0,
+          "beyond_5cm": 0,
+          "profile": [
+            [
+              0.1,
+              0.52,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              0.1,
+              0.97,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              0.1,
+              1.58,
+              "MarketContact_02",
+              0.29,
+              0.307,
+              -0.017
+            ],
+            [
+              0.1,
+              1.91,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              0.1,
+              2.52,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              0.1,
+              2.97,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              0.3,
+              0.52,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              0.3,
+              0.97,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              0.3,
+              1.58,
+              "MarketContact_02",
+              0.29,
+              0.307,
+              -0.017
+            ],
+            [
+              0.3,
+              1.91,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              0.3,
+              2.52,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              0.3,
+              2.97,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              0.5,
+              0.52,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              0.5,
+              0.97,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              0.5,
+              1.58,
+              "MarketContact_02",
+              0.29,
+              0.307,
+              -0.017
+            ],
+            [
+              0.5,
+              1.91,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              0.5,
+              2.52,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              0.5,
+              2.97,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              0.7,
+              0.52,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              0.0
+            ],
+            [
+              0.7,
+              0.97,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              0.0
+            ],
+            [
+              0.7,
+              1.58,
+              "MarketContact_02",
+              0.29,
+              0.307,
+              -0.017
+            ],
+            [
+              0.7,
+              1.91,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              0.0
+            ],
+            [
+              0.7,
+              2.52,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              0.0
+            ],
+            [
+              0.7,
+              2.97,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              0.0
+            ],
+            [
+              0.9,
+              0.52,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              0.9,
+              0.97,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              0.9,
+              1.58,
+              "MarketContact_02",
+              0.29,
+              0.307,
+              -0.017
+            ],
+            [
+              0.9,
+              1.91,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              0.9,
+              2.52,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              0.9,
+              2.97,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              1.1,
+              0.52,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              0.0
+            ],
+            [
+              1.1,
+              0.97,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              0.0
+            ],
+            [
+              1.1,
+              1.58,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              0.0
+            ],
+            [
+              1.1,
+              1.91,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              0.0
+            ],
+            [
+              1.1,
+              2.52,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              0.0
+            ],
+            [
+              1.1,
+              2.97,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              0.0
+            ],
+            [
+              1.3,
+              0.52,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              1.3,
+              0.97,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              0.0
+            ],
+            [
+              1.3,
+              1.58,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              0.0
+            ],
+            [
+              1.3,
+              1.91,
+              "MarketContact_02",
+              0.628,
+              0.628,
+              0.0
+            ],
+            [
+              1.3,
+              2.52,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              0.0
+            ],
+            [
+              1.3,
+              2.97,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              0.0
+            ],
+            [
+              1.5,
+              0.52,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              1.5,
+              0.97,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              -0.0
+            ],
+            [
+              1.5,
+              1.58,
+              "MarketContact_02",
+              0.628,
+              0.628,
+              0.0
+            ],
+            [
+              1.5,
+              1.91,
+              "MarketContact_02",
+              0.628,
+              0.628,
+              0.0
+            ],
+            [
+              1.5,
+              2.52,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              -0.0
+            ],
+            [
+              1.5,
+              2.97,
+              "MarketContact_02",
+              1.1762,
+              1.1762,
+              0.0
+            ],
+            [
+              1.7,
+              0.52,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              1.7,
+              0.97,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              0.0
+            ],
+            [
+              1.7,
+              1.58,
+              "MarketContact_02",
+              0.628,
+              0.628,
+              -0.0
+            ],
+            [
+              1.7,
+              1.91,
+              "MarketContact_02",
+              0.628,
+              0.628,
+              -0.0
+            ],
+            [
+              1.7,
+              2.52,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              0.0
+            ],
+            [
+              1.7,
+              2.97,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              0.0
+            ],
+            [
+              1.9,
+              0.52,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              0.0
+            ],
+            [
+              1.9,
+              0.97,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              0.0
+            ],
+            [
+              1.9,
+              1.58,
+              "MarketContact_02",
+              0.628,
+              0.628,
+              -0.0
+            ],
+            [
+              1.9,
+              1.91,
+              "MarketContact_02",
+              0.628,
+              0.628,
+              -0.0
+            ],
+            [
+              1.9,
+              2.52,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              0.0
+            ],
+            [
+              1.9,
+              2.97,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              0.0
+            ],
+            [
+              2.1,
+              0.52,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              2.1,
+              0.97,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              0.0
+            ],
+            [
+              2.1,
+              1.58,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              0.0
+            ],
+            [
+              2.1,
+              1.91,
+              "MarketContact_02",
+              0.628,
+              0.628,
+              -0.0
+            ],
+            [
+              2.1,
+              2.52,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              0.0
+            ],
+            [
+              2.1,
+              2.97,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              0.0
+            ],
+            [
+              2.3,
+              0.52,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              2.3,
+              0.97,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              -0.0
+            ],
+            [
+              2.3,
+              1.58,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              -0.0
+            ],
+            [
+              2.3,
+              1.91,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              -0.0
+            ],
+            [
+              2.3,
+              2.52,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              -0.0
+            ],
+            [
+              2.3,
+              2.97,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              -0.0
+            ],
+            [
+              2.5,
+              0.52,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              2.5,
+              0.97,
+              "MarketContact_02",
+              0.377,
+              0.377,
+              0.0
+            ],
+            [
+              2.5,
+              1.58,
+              "MarketContact_02",
+              0.377,
+              0.377,
+              0.0
+            ],
+            [
+              2.5,
+              1.91,
+              "MarketContact_02",
+              0.377,
+              0.377,
+              0.0
+            ],
+            [
+              2.5,
+              2.52,
+              "MarketContact_02",
+              0.377,
+              0.377,
+              0.0
+            ],
+            [
+              2.5,
+              2.97,
+              "MarketContact_02",
+              0.377,
+              0.377,
+              0.0
+            ],
+            [
+              2.7,
+              0.52,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              2.7,
+              0.97,
+              "MarketContact_02",
+              0.29,
+              0.3105,
+              -0.0205
+            ],
+            [
+              2.7,
+              1.58,
+              "MarketContact_02",
+              0.29,
+              0.307,
+              -0.017
+            ],
+            [
+              2.7,
+              1.91,
+              "MarketContact_02",
+              0.29,
+              0.3105,
+              -0.0205
+            ],
+            [
+              2.7,
+              2.52,
+              "MarketContact_02",
+              0.29,
+              0.3105,
+              -0.0205
+            ],
+            [
+              2.7,
+              2.97,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              2.9,
+              0.52,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              2.9,
+              0.97,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              2.9,
+              1.58,
+              "MarketContact_02",
+              0.29,
+              0.307,
+              -0.017
+            ],
+            [
+              2.9,
+              1.91,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              2.9,
+              2.52,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              2.9,
+              2.97,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              3.1,
+              0.52,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              0.0
+            ],
+            [
+              3.1,
+              0.97,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              -0.0
+            ],
+            [
+              3.1,
+              1.58,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              -0.0
+            ],
+            [
+              3.1,
+              1.91,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              -0.0
+            ],
+            [
+              3.1,
+              2.52,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              -0.0
+            ],
+            [
+              3.1,
+              2.97,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              -0.0
+            ],
+            [
+              3.3,
+              0.52,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              3.3,
+              0.97,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              -0.0
+            ],
+            [
+              3.3,
+              1.58,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              -0.0
+            ],
+            [
+              3.3,
+              1.91,
+              "MarketContact_02",
+              0.628,
+              0.628,
+              -0.0
+            ],
+            [
+              3.3,
+              2.52,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              -0.0
+            ],
+            [
+              3.3,
+              2.97,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              -0.0
+            ],
+            [
+              3.5,
+              0.52,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              3.5,
+              0.97,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              -0.0
+            ],
+            [
+              3.5,
+              1.58,
+              "MarketContact_02",
+              0.628,
+              0.628,
+              0.0
+            ],
+            [
+              3.5,
+              1.91,
+              "MarketContact_02",
+              0.628,
+              0.628,
+              0.0
+            ],
+            [
+              3.5,
+              2.52,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              -0.0
+            ],
+            [
+              3.5,
+              2.97,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              -0.0
+            ],
+            [
+              3.7,
+              0.52,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              3.7,
+              0.97,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              -0.0
+            ],
+            [
+              3.7,
+              1.58,
+              "MarketContact_02",
+              0.628,
+              0.628,
+              0.0
+            ],
+            [
+              3.7,
+              1.91,
+              "MarketContact_02",
+              0.628,
+              0.628,
+              0.0
+            ],
+            [
+              3.7,
+              2.52,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              -0.0
+            ],
+            [
+              3.7,
+              2.97,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              -0.0
+            ],
+            [
+              3.9,
+              0.52,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              3.9,
+              0.97,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              -0.0
+            ],
+            [
+              3.9,
+              1.58,
+              "MarketContact_02",
+              0.628,
+              0.628,
+              -0.0
+            ],
+            [
+              3.9,
+              1.91,
+              "MarketContact_02",
+              0.628,
+              0.628,
+              0.0
+            ],
+            [
+              3.9,
+              2.52,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              -0.0
+            ],
+            [
+              3.9,
+              2.97,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              -0.0
+            ],
+            [
+              4.1,
+              0.52,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              0.0
+            ],
+            [
+              4.1,
+              0.97,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              -0.0
+            ],
+            [
+              4.1,
+              1.58,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              -0.0
+            ],
+            [
+              4.1,
+              1.91,
+              "MarketContact_02",
+              0.628,
+              0.628,
+              0.0
+            ],
+            [
+              4.1,
+              2.52,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              -0.0
+            ],
+            [
+              4.1,
+              2.97,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              -0.0
+            ],
+            [
+              4.3,
+              0.52,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              4.3,
+              0.97,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              -0.0
+            ],
+            [
+              4.3,
+              1.58,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              -0.0
+            ],
+            [
+              4.3,
+              1.91,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              -0.0
+            ],
+            [
+              4.3,
+              2.52,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              -0.0
+            ],
+            [
+              4.3,
+              2.97,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              -0.0
+            ],
+            [
+              4.5,
+              0.52,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              0.0
+            ],
+            [
+              4.5,
+              0.97,
+              "MarketContact_02",
+              0.377,
+              0.377,
+              0.0
+            ],
+            [
+              4.5,
+              1.58,
+              "MarketContact_02",
+              0.377,
+              0.377,
+              0.0
+            ],
+            [
+              4.5,
+              1.91,
+              "MarketContact_02",
+              0.377,
+              0.377,
+              0.0
+            ],
+            [
+              4.5,
+              2.52,
+              "MarketContact_02",
+              0.377,
+              0.377,
+              0.0
+            ],
+            [
+              4.5,
+              2.97,
+              "MarketContact_02",
+              0.377,
+              0.377,
+              0.0
+            ],
+            [
+              4.7,
+              0.52,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              4.7,
+              0.97,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              4.7,
+              1.58,
+              "MarketContact_02",
+              0.29,
+              0.307,
+              -0.017
+            ],
+            [
+              4.7,
+              1.91,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              4.7,
+              2.52,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              4.7,
+              2.97,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              4.9,
+              0.52,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              4.9,
+              0.97,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              4.9,
+              1.58,
+              "MarketContact_02",
+              0.29,
+              0.307,
+              -0.017
+            ],
+            [
+              4.9,
+              1.91,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              4.9,
+              2.52,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              4.9,
+              2.97,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              5.1,
+              0.52,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              5.1,
+              0.97,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              0.0
+            ],
+            [
+              5.1,
+              1.58,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              0.0
+            ],
+            [
+              5.1,
+              1.91,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              0.0
+            ],
+            [
+              5.1,
+              2.52,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              0.0
+            ],
+            [
+              5.1,
+              2.97,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              0.0
+            ],
+            [
+              5.3,
+              0.52,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              0.0
+            ],
+            [
+              5.3,
+              0.97,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              -0.0
+            ],
+            [
+              5.3,
+              1.58,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              -0.0
+            ],
+            [
+              5.3,
+              1.91,
+              "MarketContact_02",
+              0.628,
+              0.628,
+              0.0
+            ],
+            [
+              5.3,
+              2.52,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              -0.0
+            ],
+            [
+              5.3,
+              2.97,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              -0.0
+            ],
+            [
+              5.5,
+              0.52,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              5.5,
+              0.97,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              0.0
+            ],
+            [
+              5.5,
+              1.58,
+              "MarketContact_02",
+              0.628,
+              0.628,
+              0.0
+            ],
+            [
+              5.5,
+              1.91,
+              "MarketContact_02",
+              0.628,
+              0.628,
+              0.0
+            ],
+            [
+              5.5,
+              2.52,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              0.0
+            ],
+            [
+              5.5,
+              2.97,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              0.0
+            ],
+            [
+              5.7,
+              0.52,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              5.7,
+              0.97,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              0.0
+            ],
+            [
+              5.7,
+              1.58,
+              "MarketContact_02",
+              0.628,
+              0.628,
+              -0.0
+            ],
+            [
+              5.7,
+              1.91,
+              "MarketContact_02",
+              0.628,
+              0.628,
+              -0.0
+            ],
+            [
+              5.7,
+              2.52,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              0.0
+            ],
+            [
+              5.7,
+              2.97,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              0.0
+            ],
+            [
+              5.9,
+              0.52,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              5.9,
+              0.97,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              0.0
+            ],
+            [
+              5.9,
+              1.58,
+              "MarketContact_02",
+              0.628,
+              0.628,
+              -0.0
+            ],
+            [
+              5.9,
+              1.91,
+              "MarketContact_02",
+              0.628,
+              0.628,
+              -0.0
+            ],
+            [
+              5.9,
+              2.52,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              0.0
+            ],
+            [
+              5.9,
+              2.97,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              0.0
+            ],
+            [
+              6.1,
+              0.52,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              6.1,
+              0.97,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              -0.0
+            ],
+            [
+              6.1,
+              1.58,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              -0.0
+            ],
+            [
+              6.1,
+              1.91,
+              "MarketContact_02",
+              0.628,
+              0.628,
+              -0.0
+            ],
+            [
+              6.1,
+              2.52,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              -0.0
+            ],
+            [
+              6.1,
+              2.97,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              -0.0
+            ],
+            [
+              6.3,
+              0.52,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              6.3,
+              0.97,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              -0.0
+            ],
+            [
+              6.3,
+              1.58,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              -0.0
+            ],
+            [
+              6.3,
+              1.91,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              -0.0
+            ],
+            [
+              6.3,
+              2.52,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              -0.0
+            ],
+            [
+              6.3,
+              2.97,
+              "MarketContact_02",
+              0.583,
+              0.583,
+              -0.0
+            ],
+            [
+              6.5,
+              0.52,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              6.5,
+              0.97,
+              "MarketContact_02",
+              0.377,
+              0.377,
+              0.0
+            ],
+            [
+              6.5,
+              1.58,
+              "MarketContact_02",
+              0.377,
+              0.377,
+              0.0
+            ],
+            [
+              6.5,
+              1.91,
+              "MarketContact_02",
+              0.377,
+              0.377,
+              0.0
+            ],
+            [
+              6.5,
+              2.52,
+              "MarketContact_02",
+              0.377,
+              0.377,
+              0.0
+            ],
+            [
+              6.5,
+              2.97,
+              "MarketContact_02",
+              0.377,
+              0.377,
+              0.0
+            ],
+            [
+              6.7,
+              0.52,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              0.0
+            ],
+            [
+              6.7,
+              0.97,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              0.0
+            ],
+            [
+              6.7,
+              1.58,
+              "MarketContact_02",
+              0.29,
+              0.307,
+              -0.017
+            ],
+            [
+              6.7,
+              1.91,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              0.0
+            ],
+            [
+              6.7,
+              2.52,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              0.0
+            ],
+            [
+              6.7,
+              2.97,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              0.0
+            ],
+            [
+              6.9,
+              0.52,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              6.9,
+              0.97,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              6.9,
+              1.58,
+              "MarketContact_02",
+              0.29,
+              0.307,
+              -0.017
+            ],
+            [
+              6.9,
+              1.91,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              6.9,
+              2.52,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              6.9,
+              2.97,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              7.1,
+              0.52,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              7.1,
+              0.97,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              7.1,
+              1.58,
+              "MarketContact_02",
+              0.29,
+              0.307,
+              -0.017
+            ],
+            [
+              7.1,
+              1.91,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              7.1,
+              2.52,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              7.1,
+              2.97,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              7.3,
+              0.52,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              0.0
+            ],
+            [
+              7.3,
+              0.97,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              0.0
+            ],
+            [
+              7.3,
+              1.58,
+              "MarketContact_02",
+              0.29,
+              0.307,
+              -0.017
+            ],
+            [
+              7.3,
+              1.91,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              0.0
+            ],
+            [
+              7.3,
+              2.52,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              0.0
+            ],
+            [
+              7.3,
+              2.97,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              0.0
+            ],
+            [
+              7.5,
+              0.52,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              0.0
+            ],
+            [
+              7.5,
+              0.97,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              0.0
+            ],
+            [
+              7.5,
+              1.58,
+              "MarketContact_02",
+              0.29,
+              0.307,
+              -0.017
+            ],
+            [
+              7.5,
+              1.91,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              0.0
+            ],
+            [
+              7.5,
+              2.52,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              0.0
+            ],
+            [
+              7.5,
+              2.97,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              0.0
+            ],
+            [
+              7.7,
+              0.52,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              7.7,
+              0.97,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              7.7,
+              1.58,
+              "MarketContact_02",
+              0.29,
+              0.307,
+              -0.017
+            ],
+            [
+              7.7,
+              1.91,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              7.7,
+              2.52,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              7.7,
+              2.97,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              7.9,
+              0.52,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              7.9,
+              0.97,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              7.9,
+              1.58,
+              "MarketContact_02",
+              0.29,
+              0.307,
+              -0.017
+            ],
+            [
+              7.9,
+              1.91,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              7.9,
+              2.52,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              7.9,
+              2.97,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              8.1,
+              0.52,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              8.1,
+              0.97,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              8.1,
+              1.58,
+              "MarketContact_02",
+              0.29,
+              0.307,
+              -0.017
+            ],
+            [
+              8.1,
+              1.91,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              8.1,
+              2.52,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              8.1,
+              2.97,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              8.3,
+              0.52,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              8.3,
+              0.97,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              8.3,
+              1.58,
+              "MarketContact_02",
+              0.29,
+              0.307,
+              -0.017
+            ],
+            [
+              8.3,
+              1.91,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              8.3,
+              2.52,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              8.3,
+              2.97,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              8.5,
+              0.52,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              8.5,
+              0.97,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              8.5,
+              1.58,
+              "MarketContact_02",
+              0.29,
+              0.307,
+              -0.017
+            ],
+            [
+              8.5,
+              1.91,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              8.5,
+              2.52,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              8.5,
+              2.97,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              8.7,
+              0.52,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              0.0
+            ],
+            [
+              8.7,
+              0.97,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              0.0
+            ],
+            [
+              8.7,
+              1.58,
+              "MarketContact_02",
+              0.29,
+              0.307,
+              -0.017
+            ],
+            [
+              8.7,
+              1.91,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              0.0
+            ],
+            [
+              8.7,
+              2.52,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              0.0
+            ],
+            [
+              8.7,
+              2.97,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              0.0
+            ],
+            [
+              8.9,
+              0.52,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              8.9,
+              0.97,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              8.9,
+              1.58,
+              "MarketContact_02",
+              0.29,
+              0.307,
+              -0.017
+            ],
+            [
+              8.9,
+              1.91,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              8.9,
+              2.52,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              8.9,
+              2.97,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              9.1,
+              0.52,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              9.1,
+              0.97,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              9.1,
+              1.58,
+              "MarketContact_02",
+              0.29,
+              0.307,
+              -0.017
+            ],
+            [
+              9.1,
+              1.91,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              9.1,
+              2.52,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              9.1,
+              2.97,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              9.3,
+              0.52,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              9.3,
+              0.97,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              9.3,
+              1.58,
+              "MarketContact_02",
+              0.29,
+              0.307,
+              -0.017
+            ],
+            [
+              9.3,
+              1.91,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              9.3,
+              2.52,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              9.3,
+              2.97,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              9.5,
+              0.52,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              9.5,
+              0.97,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              9.5,
+              1.58,
+              "MarketContact_02",
+              0.29,
+              0.307,
+              -0.017
+            ],
+            [
+              9.5,
+              1.91,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              9.5,
+              2.52,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              9.5,
+              2.97,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              9.7,
+              0.52,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              9.7,
+              0.97,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              9.7,
+              1.58,
+              "MarketContact_02",
+              0.29,
+              0.307,
+              -0.017
+            ],
+            [
+              9.7,
+              1.91,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              9.7,
+              2.52,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              9.7,
+              2.97,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              9.9,
+              0.52,
+              "MarketContact_02",
+              0.464,
+              0.464,
+              0.0
+            ],
+            [
+              9.9,
+              0.97,
+              "MarketContact_02",
+              0.464,
+              0.464,
+              0.0
+            ],
+            [
+              9.9,
+              1.58,
+              "MarketContact_02",
+              0.464,
+              0.464,
+              0.0
+            ],
+            [
+              9.9,
+              1.91,
+              "MarketContact_02",
+              0.464,
+              0.464,
+              0.0
+            ],
+            [
+              9.9,
+              2.52,
+              "MarketContact_02",
+              0.464,
+              0.464,
+              0.0
+            ],
+            [
+              9.9,
+              2.97,
+              "MarketContact_02",
+              0.4345,
+              0.4345,
+              -0.0
+            ],
+            [
+              10.1,
+              0.52,
+              "MarketContact_02",
+              0.4965,
+              0.519,
+              -0.0225
+            ],
+            [
+              10.1,
+              0.97,
+              "MarketContact_02",
+              0.4965,
+              0.4965,
+              0.0
+            ],
+            [
+              10.1,
+              1.58,
+              "MarketContact_02",
+              0.6395,
+              0.6395,
+              0.0
+            ],
+            [
+              10.1,
+              1.91,
+              "MarketContact_02",
+              0.6395,
+              0.6395,
+              0.0
+            ],
+            [
+              10.1,
+              2.52,
+              "MarketContact_02",
+              0.6395,
+              0.6395,
+              0.0
+            ],
+            [
+              10.1,
+              2.97,
+              "MarketContact_02",
+              0.4345,
+              0.4345,
+              -0.0
+            ],
+            [
+              10.3,
+              0.52,
+              "MarketContact_02",
+              0.4965,
+              0.4965,
+              -0.0
+            ],
+            [
+              10.3,
+              0.97,
+              "MarketContact_02",
+              0.4965,
+              0.4965,
+              -0.0
+            ],
+            [
+              10.3,
+              1.58,
+              "MarketContact_02",
+              0.6395,
+              0.6395,
+              0.0
+            ],
+            [
+              10.3,
+              1.91,
+              "MarketContact_02",
+              0.6395,
+              0.6395,
+              0.0
+            ],
+            [
+              10.3,
+              2.52,
+              "MarketContact_02",
+              0.6395,
+              0.6395,
+              0.0
+            ],
+            [
+              10.3,
+              2.97,
+              "MarketContact_02",
+              0.4345,
+              0.4345,
+              -0.0
+            ],
+            [
+              10.5,
+              0.52,
+              "MarketContact_02",
+              0.4965,
+              0.4965,
+              0.0
+            ],
+            [
+              10.5,
+              0.97,
+              "MarketContact_02",
+              0.4965,
+              0.4965,
+              0.0
+            ],
+            [
+              10.5,
+              1.58,
+              "MarketContact_02",
+              0.6395,
+              0.6395,
+              0.0
+            ],
+            [
+              10.5,
+              1.91,
+              "MarketContact_02",
+              0.67,
+              0.67,
+              0.0
+            ],
+            [
+              10.5,
+              2.52,
+              "MarketContact_02",
+              0.6395,
+              0.6395,
+              0.0
+            ],
+            [
+              10.5,
+              2.97,
+              "MarketContact_02",
+              0.4345,
+              0.4345,
+              -0.0
+            ],
+            [
+              10.7,
+              0.52,
+              "MarketContact_02",
+              0.4345,
+              0.4345,
+              -0.0
+            ],
+            [
+              10.7,
+              0.97,
+              "MarketContact_02",
+              0.4345,
+              0.4345,
+              -0.0
+            ],
+            [
+              10.7,
+              1.58,
+              "MarketContact_02",
+              0.6395,
+              0.6395,
+              0.0
+            ],
+            [
+              10.7,
+              1.91,
+              "MarketContact_02",
+              0.67,
+              0.67,
+              0.0
+            ],
+            [
+              10.7,
+              2.52,
+              "MarketContact_02",
+              0.6395,
+              0.6395,
+              0.0
+            ],
+            [
+              10.7,
+              2.97,
+              "MarketContact_02",
+              0.4345,
+              0.4345,
+              -0.0
+            ],
+            [
+              10.9,
+              0.52,
+              "MarketContact_02",
+              0.4965,
+              0.4965,
+              0.0
+            ],
+            [
+              10.9,
+              0.97,
+              "MarketContact_02",
+              0.4965,
+              0.4965,
+              0.0
+            ],
+            [
+              10.9,
+              1.58,
+              "MarketContact_02",
+              0.6395,
+              0.6395,
+              0.0
+            ],
+            [
+              10.9,
+              1.91,
+              "MarketContact_02",
+              0.67,
+              0.67,
+              -0.0
+            ],
+            [
+              10.9,
+              2.52,
+              "MarketContact_02",
+              0.6395,
+              0.6395,
+              0.0
+            ],
+            [
+              10.9,
+              2.97,
+              "MarketContact_02",
+              0.4345,
+              0.4345,
+              0.0
+            ],
+            [
+              11.1,
+              0.52,
+              "MarketContact_02",
+              0.4965,
+              0.4965,
+              -0.0
+            ],
+            [
+              11.1,
+              0.97,
+              "MarketContact_02",
+              0.4965,
+              0.4965,
+              -0.0
+            ],
+            [
+              11.1,
+              1.58,
+              "MarketContact_02",
+              0.6395,
+              0.6395,
+              0.0
+            ],
+            [
+              11.1,
+              1.91,
+              "MarketContact_02",
+              0.6395,
+              0.6395,
+              0.0
+            ],
+            [
+              11.1,
+              2.52,
+              "MarketContact_02",
+              0.6395,
+              0.6395,
+              0.0
+            ],
+            [
+              11.1,
+              2.97,
+              "MarketContact_02",
+              0.4345,
+              0.4345,
+              -0.0
+            ],
+            [
+              11.3,
+              0.52,
+              "MarketContact_02",
+              0.4965,
+              0.519,
+              -0.0225
+            ],
+            [
+              11.3,
+              0.97,
+              "MarketContact_02",
+              0.4965,
+              0.4965,
+              0.0
+            ],
+            [
+              11.3,
+              1.58,
+              "MarketContact_02",
+              0.6395,
+              0.6395,
+              0.0
+            ],
+            [
+              11.3,
+              1.91,
+              "MarketContact_02",
+              0.6395,
+              0.6395,
+              0.0
+            ],
+            [
+              11.3,
+              2.52,
+              "MarketContact_02",
+              0.6395,
+              0.6395,
+              0.0
+            ],
+            [
+              11.3,
+              2.97,
+              "MarketContact_02",
+              0.4345,
+              0.4345,
+              -0.0
+            ],
+            [
+              11.5,
+              0.52,
+              "MarketContact_02",
+              0.464,
+              0.464,
+              -0.0
+            ],
+            [
+              11.5,
+              0.97,
+              "MarketContact_02",
+              0.464,
+              0.464,
+              -0.0
+            ],
+            [
+              11.5,
+              1.58,
+              "MarketContact_02",
+              0.464,
+              0.464,
+              -0.0
+            ],
+            [
+              11.5,
+              1.91,
+              "MarketContact_02",
+              0.464,
+              0.464,
+              -0.0
+            ],
+            [
+              11.5,
+              2.52,
+              "MarketContact_02",
+              0.464,
+              0.464,
+              -0.0
+            ],
+            [
+              11.5,
+              2.97,
+              "MarketContact_02",
+              0.4345,
+              0.4345,
+              -0.0
+            ],
+            [
+              11.7,
+              0.52,
+              "MarketContact_02",
+              0.367,
+              0.367,
+              0.0
+            ],
+            [
+              11.7,
+              0.97,
+              "MarketContact_02",
+              0.367,
+              0.367,
+              0.0
+            ],
+            [
+              11.7,
+              1.58,
+              "MarketContact_02",
+              0.367,
+              0.367,
+              0.0
+            ],
+            [
+              11.7,
+              1.91,
+              "MarketContact_02",
+              0.367,
+              0.367,
+              0.0
+            ],
+            [
+              11.7,
+              2.52,
+              "MarketContact_02",
+              0.367,
+              0.367,
+              0.0
+            ],
+            [
+              11.7,
+              2.97,
+              "MarketContact_02",
+              0.367,
+              0.367,
+              0.0
+            ],
+            [
+              11.9,
+              0.52,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              11.9,
+              0.97,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              11.9,
+              1.58,
+              "MarketContact_02",
+              0.29,
+              0.307,
+              -0.017
+            ],
+            [
+              11.9,
+              1.91,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              11.9,
+              2.52,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              11.9,
+              2.97,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              12.1,
+              0.52,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              0.0
+            ],
+            [
+              12.1,
+              0.97,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              0.0
+            ],
+            [
+              12.1,
+              1.58,
+              "MarketContact_02",
+              0.29,
+              0.307,
+              -0.017
+            ],
+            [
+              12.1,
+              1.91,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              0.0
+            ],
+            [
+              12.1,
+              2.52,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              0.0
+            ],
+            [
+              12.1,
+              2.97,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              0.0
+            ],
+            [
+              12.3,
+              0.52,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              12.3,
+              0.97,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              12.3,
+              1.58,
+              "MarketContact_02",
+              0.29,
+              0.307,
+              -0.017
+            ],
+            [
+              12.3,
+              1.91,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              12.3,
+              2.52,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              12.3,
+              2.97,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              12.5,
+              0.52,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              12.5,
+              0.97,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              12.5,
+              1.58,
+              "MarketContact_02",
+              0.29,
+              0.307,
+              -0.017
+            ],
+            [
+              12.5,
+              1.91,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              12.5,
+              2.52,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              12.5,
+              2.97,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              12.7,
+              0.52,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              12.7,
+              0.97,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              12.7,
+              1.58,
+              "MarketContact_02",
+              0.29,
+              0.307,
+              -0.017
+            ],
+            [
+              12.7,
+              1.91,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              12.7,
+              2.52,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              12.7,
+              2.97,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              12.9,
+              0.52,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              12.9,
+              0.97,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              12.9,
+              1.58,
+              "MarketContact_02",
+              0.29,
+              0.307,
+              -0.017
+            ],
+            [
+              12.9,
+              1.91,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              12.9,
+              2.52,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              12.9,
+              2.97,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              13.1,
+              0.52,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              0.0
+            ],
+            [
+              13.1,
+              0.97,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              0.0
+            ],
+            [
+              13.1,
+              1.58,
+              "MarketContact_02",
+              0.29,
+              0.307,
+              -0.017
+            ],
+            [
+              13.1,
+              1.91,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              0.0
+            ],
+            [
+              13.1,
+              2.52,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              0.0
+            ],
+            [
+              13.1,
+              2.97,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              0.0
+            ],
+            [
+              13.3,
+              0.52,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              13.3,
+              0.97,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              13.3,
+              1.58,
+              "MarketContact_02",
+              0.29,
+              0.307,
+              -0.017
+            ],
+            [
+              13.3,
+              1.91,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              13.3,
+              2.52,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              13.3,
+              2.97,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              13.5,
+              0.52,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              0.0
+            ],
+            [
+              13.5,
+              0.97,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              0.0
+            ],
+            [
+              13.5,
+              1.58,
+              "MarketContact_02",
+              0.29,
+              0.307,
+              -0.017
+            ],
+            [
+              13.5,
+              1.91,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              0.0
+            ],
+            [
+              13.5,
+              2.52,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              0.0
+            ],
+            [
+              13.5,
+              2.97,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              0.0
+            ],
+            [
+              13.7,
+              0.52,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              13.7,
+              0.97,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              13.7,
+              1.58,
+              "MarketContact_02",
+              0.29,
+              0.307,
+              -0.017
+            ],
+            [
+              13.7,
+              1.91,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              13.7,
+              2.52,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              13.7,
+              2.97,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              13.9,
+              0.52,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              13.9,
+              0.97,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              13.9,
+              1.58,
+              "MarketContact_02",
+              0.29,
+              0.307,
+              -0.017
+            ],
+            [
+              13.9,
+              1.91,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              13.9,
+              2.52,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ],
+            [
+              13.9,
+              2.97,
+              "MarketContact_02",
+              0.29,
+              0.29,
+              -0.0
+            ]
+          ]
+        },
+        "canopy": {
+          "count": 12,
+          "lowest_m": 2.60948896408081,
+          "highest_m": 3.38185453414917
+        }
+      },
+      "hall": {
+        "3": {
+          "casts": 57,
+          "exposed": 38,
+          "max_error_m": 0.00291063413721826,
+          "cadastral_range_m": [
+            0.11286498606205,
+            0.313119292259216
+          ],
+          "missing": [],
+          "window_profile": []
+        },
+        "4": {
+          "casts": 57,
+          "exposed": 34,
+          "max_error_m": 0.0032336637290369397,
+          "cadastral_range_m": [
+            0.290498226881027,
+            0.526382803916931
+          ],
+          "missing": [
+            [
+              18,
+              7.1
+            ],
+            [
+              18,
+              7.88
+            ],
+            [
+              18,
+              10.05
+            ],
+            [
+              19,
+              7.1
+            ],
+            [
+              19,
+              7.88
+            ],
+            [
+              19,
+              10.05
+            ]
+          ],
+          "window_profile": [
+            [
+              13,
+              "stone60",
+              1.2487556380433704,
+              0.526382803916931
+            ],
+            [
+              14,
+              "stone60",
+              1.1985766098134438,
+              0.312098920345306
+            ],
+            [
+              15,
+              "stone60",
+              1.1926245812088752,
+              0.304900795221329
+            ],
+            [
+              16,
+              "frame60",
+              1.1839535379297015,
+              0.297682464122772
+            ]
+          ]
+        },
+        "5": {
+          "casts": 57,
+          "exposed": 38,
+          "max_error_m": 0.0004010299812924334,
+          "cadastral_range_m": [
+            0.413697123527527,
+            0.986818790435791
+          ],
+          "missing": [],
+          "window_profile": [
+            [
+              1,
+              "iron60",
+              0.9300153180295283,
+              0.986818790435791
+            ],
+            [
+              2,
+              "glass60",
+              0.5661882694662821,
+              0.954984366893768
+            ],
+            [
+              3,
+              "stone60",
+              0.9941031617104451,
+              0.923136353492737
+            ],
+            [
+              14,
+              "glass60",
+              0.18405878268382625,
+              0.572896480560303
+            ],
+            [
+              15,
+              "glass60",
+              0.1523241415638166,
+              0.54106205701828
+            ]
+          ]
+        },
+        "6": {
+          "casts": 57,
+          "exposed": 38,
+          "max_error_m": 0.00023855936085742657,
+          "cadastral_range_m": [
+            0.0136742759495974,
+            0.361961275339127
+          ],
+          "missing": [],
+          "window_profile": [
+            [
+              13,
+              "glass60",
+              -0.2586344454434903,
+              0.129765495657921
+            ],
+            [
+              14,
+              "glass60",
+              -0.2778913578294709,
+              0.110424786806107
+            ]
+          ]
+        }
+      },
+      "junction": {
+        "count": 18,
+        "min_inside_m": 0.680040776729584,
+        "max_inside_m": 0.845437407493591
+      },
+      "small_sites": {
+        "osm-229322837": {
+          "casts": 285,
+          "peak_m": 0.00409663654863834,
+          "roof_points": 135,
+          "roof_m2": 11.082450691610575,
+          "walls": [
+            {
+              "owner": "OldTownEast/Lot_osm-229322837/Envelope",
+              "material": "",
+              "levels_m": [
+                -12.555,
+                -11.455,
+                -10.504999999999999
+              ],
+              "count": 57,
+              "peak_m": 1.2598406948402699e-05
+            },
+            {
+              "owner": "OldTownEast/Lot_osm-229322837/Envelope",
+              "material": "",
+              "levels_m": [
+                -12.555,
+                -11.455,
+                -10.504999999999999
+              ],
+              "count": 57,
+              "peak_m": 5.667136144048538e-06
+            },
+            {
+              "owner": "OldTownEast/Lot_osm-229322837/Envelope",
+              "material": "",
+              "levels_m": [
+                -12.555,
+                -11.455,
+                -10.504999999999999
+              ],
+              "count": 57,
+              "peak_m": 0.004017979540985375
+            },
+            {
+              "owner": "OldTownEast/Lot_osm-229322837/Envelope",
+              "material": "",
+              "levels_m": [
+                -12.555,
+                -11.455,
+                -10.504999999999999
+              ],
+              "count": 57,
+              "peak_m": 7.482471442291175e-06
+            },
+            {
+              "owner": "OldTownEast/Lot_osm-229322837/Envelope",
+              "material": "",
+              "levels_m": [
+                -12.555,
+                -11.455,
+                -10.504999999999999
+              ],
+              "count": 57,
+              "peak_m": 3.520572005996091e-06
+            }
+          ],
+          "original_outline_missing": []
+        },
+        "osm-942539756": {
+          "casts": 285,
+          "peak_m": 0.00402843579649925,
+          "roof_points": 135,
+          "roof_m2": 11.579216724261642,
+          "walls": [
+            {
+              "owner": "OldTownEast/Lot_osm-942539756/Envelope",
+              "material": "",
+              "levels_m": [
+                -12.555,
+                -11.455,
+                -10.504999999999999
+              ],
+              "count": 57,
+              "peak_m": 5.836743343075115e-06
+            },
+            {
+              "owner": "OldTownEast/Lot_osm-942539756/Envelope",
+              "material": "",
+              "levels_m": [
+                -12.555,
+                -11.455,
+                -10.504999999999999
+              ],
+              "count": 57,
+              "peak_m": 1.0058016857819898e-05
+            },
+            {
+              "owner": "OldTownEast/Lot_osm-942539756/Envelope",
+              "material": "",
+              "levels_m": [
+                -12.555,
+                -11.455,
+                -10.504999999999999
+              ],
+              "count": 57,
+              "peak_m": 1.1376284108410203e-05
+            },
+            {
+              "owner": "OldTownEast/Lot_osm-942539756/Envelope",
+              "material": "",
+              "levels_m": [
+                -12.555,
+                -11.455,
+                -10.504999999999999
+              ],
+              "count": 57,
+              "peak_m": 1.5840215053251632e-05
+            },
+            {
+              "owner": "OldTownEast/Lot_osm-942539756/Envelope",
+              "material": "",
+              "levels_m": [
+                -12.555,
+                -11.455,
+                -10.504999999999999
+              ],
+              "count": 57,
+              "peak_m": 0.004015251184219291
+            }
+          ],
+          "original_outline_missing": []
+        },
+        "osm-1034601500": {
+          "casts": 228,
+          "peak_m": 0.00403747102245688,
+          "roof_points": 108,
+          "roof_m2": 3.4842522284016013,
+          "walls": [
+            {
+              "owner": "OldTownEast/Lot_osm-1034601500/Envelope",
+              "material": "",
+              "levels_m": [
+                -8.709999999999999,
+                -7.609999999999999,
+                -6.659999999999999
+              ],
+              "count": 57,
+              "peak_m": 3.838023355847064e-06
+            },
+            {
+              "owner": "OldTownEast/Lot_osm-1034601500/Envelope",
+              "material": "",
+              "levels_m": [
+                -8.709999999999999,
+                -7.609999999999999,
+                -6.659999999999999
+              ],
+              "count": 57,
+              "peak_m": 1.2210995501652797e-05
+            },
+            {
+              "owner": "OldTownEast/Lot_osm-1034601500/Envelope",
+              "material": "",
+              "levels_m": [
+                -8.709999999999999,
+                -7.609999999999999,
+                -6.659999999999999
+              ],
+              "count": 57,
+              "peak_m": 0.004004606989905086
+            },
+            {
+              "owner": "OldTownEast/Lot_osm-1034601500/Envelope",
+              "material": "",
+              "levels_m": [
+                -8.709999999999999,
+                -7.609999999999999,
+                -6.659999999999999
+              ],
+              "count": 57,
+              "peak_m": 0.004012028680306332
+            }
+          ],
+          "original_outline_missing": [
+            2
+          ]
+        }
+      },
+      "leliwita": {
+        "walls": [
+          {
+            "owner": "OldTownEast/Lot_osm-913610792/Envelope",
+            "material": "",
+            "levels_m": [
+              5.90513475418091,
+              7.00513475418091,
+              7.95513475418091,
+              9.69513475418091
+            ],
+            "count": 76,
+            "peak_m": 6.62747558068206e-06
+          },
+          {
+            "owner": "OldTownEast/Lot_osm-913610792/Envelope",
+            "material": "",
+            "levels_m": [
+              5.90513475418091,
+              7.00513475418091,
+              7.95513475418091,
+              9.69513475418091
+            ],
+            "count": 76,
+            "peak_m": 2.796503984957897e-06
+          },
+          {
+            "owner": "OldTownEast/Lot_osm-913610792/Envelope",
+            "material": "",
+            "levels_m": [
+              5.90513475418091,
+              7.00513475418091,
+              7.95513475418091,
+              9.69513475418091
+            ],
+            "count": 76,
+            "peak_m": 6.083395862093333e-06
+          },
+          {
+            "owner": "OldTownEast/Lot_osm-913610792/Envelope",
+            "material": "",
+            "levels_m": [
+              5.90513475418091,
+              7.00513475418091,
+              7.95513475418091,
+              9.69513475418091
+            ],
+            "count": 76,
+            "peak_m": 1.3100889902753637e-06
+          },
+          {
+            "owner": "OldTownEast/Lot_osm-913610792/Envelope",
+            "material": "",
+            "levels_m": [
+              5.90513475418091,
+              7.00513475418091,
+              7.95513475418091,
+              9.69513475418091
+            ],
+            "count": 76,
+            "peak_m": 7.558134273383249e-06
+          },
+          {
+            "owner": "OldTownEast/Lot_osm-913610792/Envelope",
+            "material": "",
+            "levels_m": [
+              5.90513475418091,
+              7.00513475418091,
+              7.95513475418091,
+              9.69513475418091
+            ],
+            "count": 76,
+            "peak_m": 7.82329625597478e-06
+          },
+          {
+            "owner": "OldTownEast/Lot_osm-913610792/Envelope",
+            "material": "",
+            "levels_m": [
+              5.90513475418091,
+              7.00513475418091,
+              7.95513475418091,
+              9.69513475418091
+            ],
+            "count": 76,
+            "peak_m": 4.956706307717103e-06
+          },
+          {
+            "owner": "OldTownEast/Lot_osm-913610792/Envelope",
+            "material": "",
+            "levels_m": [
+              5.90513475418091,
+              7.00513475418091,
+              7.95513475418091,
+              9.69513475418091
+            ],
+            "count": 76,
+            "peak_m": 6.766610289631015e-06
+          },
+          {
+            "owner": "OldTownEast/Lot_osm-913610792/Envelope",
+            "material": "",
+            "levels_m": [
+              5.90513475418091,
+              7.00513475418091,
+              7.95513475418091,
+              9.69513475418091
+            ],
+            "count": 76,
+            "peak_m": 2.135276316026887e-06
+          }
+        ],
+        "casts": 684,
+        "peak_m": 1.52587890625e-05,
+        "roof_m2": 97.35946526855696,
+        "roof_points": 96,
+        "tower": {
+          "casts": 320,
+          "directions": 80,
+          "levels_m": [
+            1.13,
+            2.44,
+            4.63,
+            8.52
+          ],
+          "min_radius_m": 4.04680061340332,
+          "max_radius_m": 4.17263793945313,
+          "mesh_recorded": true,
+          "profiles": {
+            "Stone": {
+              "count": 80,
+              "minimum_offset_m": -0.0009791093633966241,
+              "maximum_offset_m": 0.0005385971261295808,
+              "peak_error_m": 1.333974082040612e-05
+            },
+            "Brick": {
+              "count": 240,
+              "minimum_offset_m": -0.0009113643703697605,
+              "maximum_offset_m": 0.001065194352514176,
+              "peak_error_m": 1.658280927063771e-05
+            }
+          },
+          "raw_offsets_m": {
+            "4": 0.211,
+            "5": 0.223
+          }
+        },
+        "raw_gaps": {
+          "osm-913610792": [
+            5
+          ],
+          "osm-910126414": [
+            1,
+            4,
+            5,
+            7
+          ]
+        }
+      },
+      "ground": {
+        "terrain_changes": 9,
+        "points": 524,
+        "pier_indices": [
+          47,
+          61,
+          63,
+          77
+        ],
+        "delta_m": [
+          0.005074977874759412,
+          0.01688528060912997
+        ],
+        "arcade_ground": 279,
+        "arcade_end_m": [
+          12.75,
+          13.0
+        ],
+        "free_interval_m": [
+          13.0,
+          35.0
+        ],
+        "free_rays": 792
+      },
+      "return_wall": {
+        "casts": 65,
+        "max_error_m": 1.5676021575983246e-05
+      }
+    },
+    "courtyard_apron_and_crest": {
+      "crest": {
+        "masks": 5,
+        "finials": 7,
+        "instances": 237
+      },
+      "gate": {
+        "clear": 6,
+        "solid": 4
+      },
+      "apron": {
+        "contacts": 85,
+        "peak_m": 2.1026611330965395e-06,
+        "covered": 14,
+        "exposed": 71
+      }
+    },
+    "market_and_entries": {
+      "hall": {
+        "column_casts": 128,
+        "signs": 30,
+        "clear_paths": 18
+      },
+      "tables": {
+        "samples": 140,
+        "peak_m": 4.768371617558387e-07
+      },
+      "facades": {
+        "casts": 42,
+        "minimum_reveal_m": 0.1924876560675785,
+        "maximum_reveal_m": 0.23100854731016343,
+        "steps": [
+          6.8892502784729,
+          6.7900004386901855,
+          6.690750598907471,
+          6.591500282287598,
+          6.732501506805421,
+          6.370293617248535,
+          6.590455055236816
+        ]
+      },
+      "apron": {
+        "measured": 85,
+        "max_error_m": 2.0864578388346544e-06,
+        "shared_powder": true
+      }
+    },
+    "shop_views": {
+      "E424": {
+        "sign": "ZIOŁA",
+        "samples": 11,
+        "minimum_gap_m": 0.44686915030241836
+      },
+      "E3B3": {
+        "sign": "ZIOŁA",
+        "samples": 11,
+        "minimum_gap_m": 0.1274846526337507
+      },
+      "E2B5": {
+        "sign": "KWIATY",
+        "samples": 11,
+        "minimum_gap_m": 0.5834746671069975
+      }
+    },
+    "zakatna": {},
+    "zakatna_plinth": [
+      [
+        2,
+        3.81722899468059,
+        3.66374561372822
+      ],
+      [
+        3,
+        3.66374561372822,
+        3.5383397702717
+      ],
+      [
+        4,
+        3.5383397702717,
+        3.50474952492368
+      ]
+    ],
+    "storefronts": {},
+    "walowa_10": {
+      "grade": [
+        -2.42032718658447,
+        3.62870264053345
+      ],
+      "openings": [
+        [
+          2,
+          5.32,
+          0.142,
+          0.2215
+        ],
+        [
+          4,
+          5.02,
+          0.0465,
+          0.2215
+        ],
+        [
+          6,
+          2.21,
+          0.1295,
+          0.2215
+        ],
+        [
+          6,
+          4.83,
+          0.0465,
+          0.2215
+        ],
+        [
+          8,
+          7.99,
+          0.142,
+          0.2215
+        ]
+      ],
+      "portal": [
+        0.189,
+        0.1146,
+        0.028,
+        0.028,
+        0.3385,
+        0.6985
+      ],
+      "piers": [
+        0.5345,
+        0.5345,
+        0.5345,
+        0.5345
+      ],
+      "crest": 0.284
+    },
+    "shared_limits": {
+      "party_lengths": [
+        7.915,
+        3.845,
+        7.452,
+        9.364,
+        6.048,
+        18.026,
+        14.348,
+        2.481
+      ],
+      "accesses": {
+        "DBC1": [
+          [
+            -834.244995117188,
+            440.684997558594,
+            -4.86526966094971,
+            2.80070956884499,
+            -0.999868154525757,
+            -0.0162408668547869
+          ]
+        ],
+        "CEBA": [],
+        "E931": [
+          [
+            -306.189971923828,
+            430.669982910156,
+            -9.52725028991699,
+            2.45295012054443,
+            -0.0591568984091282,
+            -0.998248636722565
+          ],
+          [
+            -304.203002929688,
+            441.328002929688,
+            -9.73668766021729,
+            1.8565,
+            0.998245060443878,
+            -0.0592181794345379
+          ]
+        ],
+        "10F0": [
+          [
+            -327.684020996094,
+            445.774993896484,
+            -10.3469610214233,
+            2.31470001004537,
+            0.034542553126812,
+            0.999403238296509
+          ],
+          [
+            -325.040832519531,
+            439.577484130859,
+            -10.1533451080322,
+            2.52,
+            -0.0503684878349304,
+            -0.998730719089508
+          ]
+        ],
+        "E4CB": [
+          [
+            -304.716430664063,
+            447.997863769531,
+            -9.42288494110107,
+            2.52,
+            0.999478340148926,
+            -0.0322968140244484
+          ],
+          [
+            -318.508728027344,
+            458.322509765625,
+            -9.9420051574707,
+            2.52,
+            -0.999969124794006,
+            0.00785284675657749
+          ],
+          [
+            -318.6533203125,
+            448.456665039063,
+            -9.94706344604492,
+            2.52,
+            -0.999875068664551,
+            0.0158086232841015
+          ]
+        ],
+        "E4CA": [
+          [
+            -311.075012207031,
+            494.057495117188,
+            -9.66300392150879,
+            2.52,
+            0.0341578386723995,
+            0.999416410923004
+          ],
+          [
+            -319.505004882813,
+            491.195007324219,
+            -9.95810604095459,
+            2.52,
+            0.031298566609621,
+            0.999510049819946
+          ],
+          [
+            -323.872497558594,
+            488.475006103516,
+            -10.1109094619751,
+            2.52,
+            0.034509290009737,
+            0.999404430389404
+          ],
+          [
+            -329.419982910156,
+            494.47998046875,
+            -10.2875032424927,
+            2.52,
+            0.999824464321136,
+            -0.0187324844300747
+          ],
+          [
+            -342.769989013672,
+            492.97998046875,
+            -10.7911405563354,
+            2.52,
+            -0.999526977539063,
+            0.0307553075253963
+          ],
+          [
+            -342.982513427734,
+            486.974975585938,
+            -10.7985820770264,
+            2.52,
+            -0.999685347080231,
+            0.0250837169587612
+          ],
+          [
+            -327.502502441406,
+            473.929992675781,
+            -10.2392196655273,
+            2.52,
+            -0.0347637049853802,
+            -0.999395549297333
+          ],
+          [
+            -320.760009765625,
+            472.600006103516,
+            -10.0032625198364,
+            2.52,
+            -0.0364115834236145,
+            -0.999336838722229
+          ]
+        ],
+        "10F1": [
+          [
+            -350.904998779297,
+            446.143341064453,
+            -11.0758666992188,
+            2.52,
+            -0.999571442604065,
+            0.0292737279087305
+          ],
+          [
+            -335.101013183594,
+            437.928985595703,
+            -10.5051383972168,
+            2.52,
+            -0.0331090949475765,
+            -0.999451756477356
+          ]
+        ],
+        "10F2": [
+          [
+            -331.472473144531,
+            447.25,
+            -10.3594064712524,
+            2.52,
+            0.996177554130554,
+            -0.0873518511652946
+          ],
+          [
+            -338.684997558594,
+            455.220001220703,
+            -10.7098379135132,
+            2.32391662648519,
+            0.998813569545746,
+            -0.0486973933875561
+          ],
+          [
+            -344.289978027344,
+            463.89501953125,
+            -10.8256120681763,
+            2.52,
+            0.0294985938817263,
+            0.999564826488495
+          ],
+          [
+            -350.283996582031,
+            462.430999755859,
+            -11.1653337478638,
+            2.29758331324259,
+            -0.999238550662994,
+            0.0390174649655819
+          ]
+        ]
+      },
+      "apex": [
+        -829.8800048828125,
+        -0.894914984703064,
+        440.8399963378906
+      ],
+      "rise": 5.35
+    },
+    "krasinskiego_8": {
+      "survey_edges": 13,
+      "lower_sills": [
+        0.353,
+        0.353,
+        0.353
+      ],
+      "tower_frames": [
+        0.1375,
+        0.1375
+      ],
+      "upper_windows": [
+        0.0555,
+        0.0555,
+        0.0555
+      ],
+      "portraits": [
+        0.5322,
+        0.5322
+      ],
+      "helmets": [
+        2.8943,
+        2.8943
+      ],
+      "balcony": 1.4695,
+      "arch_key": 0.291,
+      "medallion": 0.3554,
+      "brick_samples": 1045,
+      "max_deviation_m": 1.9731531723847506e-05,
+      "north_samples": 354,
+      "north_max_m": 8.971242278388303e-06,
+      "visor_bars": 10,
+      "gate_plates": 2
+    },
+    "seminary": {
+      "physics": {
+        "rays": [
+          [
+            1.26,
+            -10.06,
+            "WSD_Return",
+            0.0
+          ],
+          [
+            1.26,
+            -9.41,
+            "WSD_Return",
+            0.0
+          ],
+          [
+            1.26,
+            "ceiling",
+            "WSD_Soffit",
+            -7.8899998664856
+          ],
+          [
+            3.98,
+            -10.06,
+            "WSD_Door",
+            0.147992745041847
+          ],
+          [
+            3.98,
+            -9.41,
+            "WSD_Door",
+            0.147992745041847
+          ],
+          [
+            3.98,
+            "ceiling",
+            "WSD_Soffit",
+            -7.8899998664856
+          ],
+          [
+            6.74,
+            -10.06,
+            "WSD_Return",
+            -6.95111384629854e-06
+          ],
+          [
+            6.74,
+            -9.41,
+            "WSD_Return",
+            -6.95111384629854e-06
+          ],
+          [
+            6.74,
+            "ceiling",
+            "WSD_Soffit",
+            -7.8899998664856
+          ],
+          [
+            47,
+            "pier",
+            "WSD_Pier47"
+          ],
+          [
+            52,
+            "pier",
+            "WSD_Pier52"
+          ],
+          [
+            57,
+            "pier",
+            "WSD_Pier57"
+          ],
+          [
+            62,
+            "pier",
+            "WSD_Pier62"
+          ]
+        ],
+        "steps": [
+          -11.054497718811,
+          -11.1904973983765
+        ],
+        "treads": [
+          [
+            2.472,
+            0.52,
+            "WSD_Tread0",
+            -11.054497718811
+          ],
+          [
+            2.472,
+            0.83,
+            "WSD_Tread1",
+            -11.1904973983765
+          ],
+          [
+            2.472,
+            0.98,
+            "WSD_Tread1",
+            -11.1904973983765
+          ],
+          [
+            2.77,
+            0.52,
+            "WSD_Tread0",
+            -11.054497718811
+          ],
+          [
+            2.77,
+            0.83,
+            "WSD_Tread1",
+            -11.1904973983765
+          ],
+          [
+            2.77,
+            0.98,
+            "WSD_Tread1",
+            -11.1904973983765
+          ],
+          [
+            3.068,
+            0.52,
+            "WSD_Tread0",
+            -11.054497718811
+          ],
+          [
+            3.068,
+            0.83,
+            "WSD_Tread1",
+            -11.1904973983765
+          ],
+          [
+            3.068,
+            0.98,
+            "WSD_Tread1",
+            -11.1904973983765
+          ],
+          [
+            3.366,
+            0.52,
+            "WSD_Tread0",
+            -11.054497718811
+          ],
+          [
+            3.366,
+            0.83,
+            "WSD_Tread1",
+            -11.1904973983765
+          ],
+          [
+            3.366,
+            0.98,
+            "WSD_Tread1",
+            -11.1904973983765
+          ],
+          [
+            3.664,
+            0.52,
+            "WSD_Tread0",
+            -11.054497718811
+          ],
+          [
+            3.664,
+            0.83,
+            "WSD_Tread1",
+            -11.1904973983765
+          ],
+          [
+            3.664,
+            0.98,
+            "WSD_Tread1",
+            -11.1904973983765
+          ],
+          [
+            3.962,
+            0.52,
+            "WSD_Tread0",
+            -11.054497718811
+          ],
+          [
+            3.962,
+            0.83,
+            "WSD_Tread1",
+            -11.1904973983765
+          ],
+          [
+            3.962,
+            0.98,
+            "WSD_Tread1",
+            -11.1904973983765
+          ],
+          [
+            4.26,
+            0.52,
+            "WSD_Tread0",
+            -11.054497718811
+          ],
+          [
+            4.26,
+            0.83,
+            "WSD_Tread1",
+            -11.1904973983765
+          ],
+          [
+            4.26,
+            0.98,
+            "WSD_Tread1",
+            -11.1904973983765
+          ],
+          [
+            4.558,
+            0.52,
+            "WSD_Tread0",
+            -11.054497718811
+          ],
+          [
+            4.558,
+            0.83,
+            "WSD_Tread1",
+            -11.1904973983765
+          ],
+          [
+            4.558,
+            0.98,
+            "WSD_Tread1",
+            -11.1904973983765
+          ],
+          [
+            4.856,
+            0.52,
+            "WSD_Tread0",
+            -11.054497718811
+          ],
+          [
+            4.856,
+            0.83,
+            "WSD_Tread1",
+            -11.1904973983765
+          ],
+          [
+            4.856,
+            0.98,
+            "WSD_Tread1",
+            -11.1904973983765
+          ],
+          [
+            5.154,
+            0.52,
+            "WSD_Tread0",
+            -11.054497718811
+          ],
+          [
+            5.154,
+            0.83,
+            "WSD_Tread1",
+            -11.1904973983765
+          ],
+          [
+            5.154,
+            0.98,
+            "WSD_Tread1",
+            -11.1904973983765
+          ],
+          [
+            5.452,
+            0.52,
+            "WSD_Tread0",
+            -11.054497718811
+          ],
+          [
+            5.452,
+            0.83,
+            "WSD_Tread1",
+            -11.1904973983765
+          ],
+          [
+            5.452,
+            0.98,
+            "WSD_Tread1",
+            -11.1904973983765
+          ],
+          [
+            5.75,
+            0.52,
+            "WSD_Tread0",
+            -11.054497718811
+          ],
+          [
+            5.75,
+            0.83,
+            "WSD_Tread1",
+            -11.1904973983765
+          ],
+          [
+            5.75,
+            0.98,
+            "WSD_Tread1",
+            -11.1904973983765
+          ],
+          [
+            6.048,
+            0.52,
+            "WSD_Tread0",
+            -11.054497718811
+          ],
+          [
+            6.048,
+            0.83,
+            "WSD_Tread1",
+            -11.1904973983765
+          ],
+          [
+            6.048,
+            0.98,
+            "WSD_Tread1",
+            -11.1904973983765
+          ]
+        ]
+      },
+      "profiles": [
+        [
+          1.05,
+          1.3054218177003039,
+          -1.8189325239129057e-05,
+          1.305440007025543
+        ],
+        [
+          1.37,
+          1.5394676065778263,
+          -1.7699287125861252e-05,
+          1.5394853058649522
+        ],
+        [
+          1.69,
+          1.7506150772651348,
+          -1.720924901259345e-05,
+          1.7506322865141473
+        ],
+        [
+          3.54,
+          2.3266489847493976,
+          0.11799670819925942,
+          2.208652276550138
+        ],
+        [
+          4.02,
+          2.3478314574448844,
+          0.11799631137584861,
+          2.229835146069036
+        ],
+        [
+          4.46,
+          2.3244370308653295,
+          0.11799594762105538,
+          2.206441083244274
+        ],
+        [
+          6.46,
+          1.6271755410233246,
+          -9.904618386695275e-06,
+          1.6271854456417114
+        ],
+        [
+          6.78,
+          1.423526172679931,
+          -9.414580273427472e-06,
+          1.4235355872602045
+        ],
+        [
+          7.05,
+          1.1784547180432887,
+          -9.001110615357764e-06,
+          1.178463719153904
+        ]
+      ]
+    },
+    "seminary_grounds": {
+      "stems": 19,
+      "road_axis_m": 5.344028959561392,
+      "path_axis_m": 4.191222336516989,
+      "bed_vertices": [
+        14784,
+        48048
+      ]
+    },
+    "seminary_roof": {
+      "triangles": 453,
+      "geometry_sha256": "1ff82a35873edf87f4bd45ceecb935f4e2830ab51289009dd73d5445a66f0473"
+    },
+    "academy": {
+      "lamps": [
+        [
+          [
+            "arm",
+            112.793472290039,
+            10.298999786377,
+            -131.228759765625,
+            0.0679999962449074,
+            0.0529999993741512,
+            1.14699983596802
+          ],
+          [
+            "glass",
+            113.192642211914,
+            10.6020002365112,
+            -131.074340820313,
+            0.212999984622002,
+            0.0839999988675117,
+            0.212999984622002
+          ],
+          [
+            "cap",
+            113.192642211914,
+            11.0719995498657,
+            -131.074340820313,
+            0.493000000715256,
+            0.061999998986721,
+            0.493000000715256
+          ],
+          [
+            "light",
+            113.192642211914,
+            10.8020000457764,
+            -131.074340820313,
+            3.6800000667572,
+            18.0,
+            8.0
+          ]
+        ],
+        [
+          [
+            "arm",
+            118.599296569824,
+            10.4549999237061,
+            -146.235855102539,
+            0.0679999962449074,
+            0.0529999993741512,
+            1.14699983596802
+          ],
+          [
+            "glass",
+            118.998466491699,
+            10.7580003738403,
+            -146.081420898438,
+            0.212999984622002,
+            0.0839999988675117,
+            0.212999984622002
+          ],
+          [
+            "cap",
+            118.998466491699,
+            11.2279996871948,
+            -146.081420898438,
+            0.493000000715256,
+            0.061999998986721,
+            0.493000000715256
+          ],
+          [
+            "light",
+            118.998466491699,
+            10.9580001831055,
+            -146.081420898438,
+            3.6800000667572,
+            18.0,
+            8.0
+          ]
+        ],
+        [
+          [
+            "arm",
+            125.14338684082,
+            11.831000328064,
+            -161.527465820313,
+            0.068000003695488,
+            0.0529999993741512,
+            1.14699983596802
+          ],
+          [
+            "glass",
+            125.534393310547,
+            12.1339998245239,
+            -161.353408813477,
+            0.212999999523163,
+            0.0839999988675117,
+            0.212999999523163
+          ],
+          [
+            "cap",
+            125.534393310547,
+            12.6040000915527,
+            -161.353408813477,
+            0.493000000715256,
+            0.061999998986721,
+            0.493000000715256
+          ],
+          [
+            "light",
+            125.534393310547,
+            12.3339996337891,
+            -161.353408813477,
+            3.6800000667572,
+            18.0,
+            8.0
+          ]
+        ]
+      ],
+      "sills": [
+        [
+          "sill",
+          112.81192779541,
+          6.57999992370605,
+          -132.692718505859,
+          2.15399980545044,
+          0.0729999989271164,
+          0.291000008583069
+        ],
+        [
+          "sill",
+          114.382179260254,
+          6.72700023651123,
+          -136.751556396484,
+          2.15399980545044,
+          0.0729999989271164,
+          0.291000008583069
+        ],
+        [
+          "sill",
+          115.952438354492,
+          6.87400007247925,
+          -140.810394287109,
+          2.15399980545044,
+          0.0729999989271164,
+          0.291000008583069
+        ],
+        [
+          "sill",
+          119.09294128418,
+          7.16800022125244,
+          -148.928085327148,
+          2.15399980545044,
+          0.0729999989271164,
+          0.291000008583069
+        ]
+      ],
+      "upper_sills": [
+        [
+          "sill",
+          112.81192779541,
+          11.2569999694824,
+          -132.692718505859,
+          2.17400002479553,
+          0.0729999989271164,
+          0.291000008583069
+        ],
+        [
+          "sill",
+          114.382179260254,
+          11.3159999847412,
+          -136.751556396484,
+          2.17400002479553,
+          0.0729999989271164,
+          0.291000008583069
+        ],
+        [
+          "sill",
+          115.952438354492,
+          11.375,
+          -140.810394287109,
+          2.17400002479553,
+          0.0729999989271164,
+          0.291000008583069
+        ],
+        [
+          "sill",
+          117.522689819336,
+          11.4340000152588,
+          -144.869247436523,
+          2.17400002479553,
+          0.0729999989271164,
+          0.291000008583069
+        ],
+        [
+          "sill",
+          119.09294128418,
+          11.4930000305176,
+          -148.928085327148,
+          2.17400002479553,
+          0.0729999989271164,
+          0.291000008583069
+        ]
+      ],
+      "lintel": [
+        "lintel",
+        117.611289978027,
+        9.32400035858154,
+        -144.8349609375,
+        1.95200002193451,
+        0.245000004768372,
+        0.410999983549118
+      ],
+      "keystone": [
+        "key",
+        111.444206237793,
+        8.48900032043457,
+        -128.680206298828,
+        0.261000007390976,
+        0.331999987363815,
+        0.216000005602837
+      ]
+    },
+    "bernardynska": {
+      "setbacks": [
+        2.4229011475211735,
+        1.5992398093857325
+      ],
+      "wings": {
+        "twB24": {
+          "eaves": 12.3480745293498,
+          "peak": 14.801074981689453,
+          "contacts": 4
+        },
+        "twB24a": {
+          "eaves": 11.518308598279999,
+          "peak": 14.898308753967285,
+          "contacts": 6
+        }
+      },
+      "window_axes": [
+        [
+          0.44150906180156557,
+          0.44150906180156557,
+          0.5285043637882211
+        ],
+        [
+          0.44150360458513593,
+          0.44150360458513593,
+          0.5284989123220698
+        ],
+        [
+          0.4414981473687062,
+          0.44149814736870613,
+          0.5285024554428417
+        ],
+        [
+          0.4415016959453929,
+          0.4415016959453929,
+          0.5284970039766902
+        ]
+      ],
+      "lancets": [
+        0.32101,
+        0.32101,
+        0.32249,
+        0.32101,
+        0.32101,
+        0.32251,
+        0.32101,
+        0.32101,
+        0.3225,
+        0.32101,
+        0.32101,
+        0.3225,
+        0.32099,
+        0.32099,
+        0.32252,
+        0.32099,
+        0.32099,
+        0.32253,
+        0.32099,
+        0.32099,
+        0.32252,
+        0.32099,
+        0.32099,
+        0.32252
+      ],
+      "flashing": [
+        [
+          3,
+          0.16,
+          0.13352,
+          0.08503
+        ],
+        [
+          3,
+          0.5,
+          0.13353,
+          0.08504
+        ],
+        [
+          3,
+          0.84,
+          0.13354,
+          0.08506
+        ],
+        [
+          4,
+          0.16,
+          0.1335,
+          0.08502
+        ],
+        [
+          4,
+          0.5,
+          0.1335,
+          0.08502
+        ],
+        [
+          4,
+          0.84,
+          0.1335,
+          0.08502
+        ],
+        [
+          5,
+          0.16,
+          0.13346,
+          0.08495
+        ],
+        [
+          5,
+          0.5,
+          0.13346,
+          0.08496
+        ],
+        [
+          5,
+          0.84,
+          0.13348,
+          0.08498
+        ],
+        [
+          6,
+          0.16,
+          0.1335,
+          0.085
+        ],
+        [
+          6,
+          0.5,
+          0.1335,
+          0.08499
+        ],
+        [
+          6,
+          0.84,
+          0.1335,
+          0.08499
+        ],
+        [
+          7,
+          0.16,
+          0.13353,
+          0.08499
+        ],
+        [
+          7,
+          0.5,
+          0.13353,
+          0.085
+        ],
+        [
+          7,
+          0.84,
+          0.13353,
+          0.08501
+        ],
+        [
+          8,
+          0.16,
+          0.13355,
+          0.085
+        ],
+        [
+          8,
+          0.5,
+          0.13355,
+          0.085
+        ],
+        [
+          8,
+          0.84,
+          0.13355,
+          0.08499
+        ],
+        [
+          9,
+          0.16,
+          0.13349,
+          0.08504
+        ],
+        [
+          9,
+          0.5,
+          0.1335,
+          0.08503
+        ],
+        [
+          9,
+          0.84,
+          0.1335,
+          0.08501
+        ],
+        [
+          10,
+          0.16,
+          0.13349,
+          0.08504
+        ],
+        [
+          10,
+          0.5,
+          0.1335,
+          0.08503
+        ],
+        [
+          10,
+          0.84,
+          0.1335,
+          0.08501
+        ],
+        [
+          11,
+          0.16,
+          0.13349,
+          0.08501
+        ],
+        [
+          11,
+          0.5,
+          0.13349,
+          0.08503
+        ],
+        [
+          11,
+          0.84,
+          0.1335,
+          0.08504
+        ],
+        [
+          12,
+          0.16,
+          0.13349,
+          0.08498
+        ],
+        [
+          12,
+          0.5,
+          0.13348,
+          0.085
+        ],
+        [
+          12,
+          0.84,
+          0.13349,
+          0.08501
+        ]
+      ]
+    },
+    "west": {
+      "grade": -6.60283403530048,
+      "lift": 2.08306596469953,
+      "points": 31,
+      "panels": {
+        "roof650_3": [
+          14,
+          0
+        ],
+        "wall650_599": [
+          20,
+          20
+        ],
+        "wall650_600": [
+          4,
+          4
+        ],
+        "wall650_699": [
+          11,
+          11
+        ]
+      },
+      "areas": [
+        758.159610748291,
+        814.813459038734,
+        751.169408798218
+      ],
+      "overlap_larger": 0.9218912629209645,
+      "edges": {
+        "D749-8": {
+          "count": 114,
+          "peak_error_m": 0.00184277910739183,
+          "tiles": [
+            "Krakowska/wall650_797/wall650_797_col"
+          ]
+        },
+        "D760-0": {
+          "count": 114,
+          "peak_error_m": 7.62939453125e-06,
+          "tiles": [
+            "Krakowska/wall650_699/wall650_699_col"
+          ]
+        },
+        "D760-1": {
+          "count": 114,
+          "peak_error_m": 1.70598450495163e-05,
+          "tiles": [
+            "Krakowska/wall650_699/wall650_699_col"
+          ]
+        },
+        "D760-2": {
+          "count": 114,
+          "peak_error_m": 7.62939453125e-06,
+          "tiles": [
+            "Krakowska/wall650_599/wall650_599_col",
+            "Krakowska/wall650_699/wall650_699_col"
+          ]
+        }
+      },
+      "entries": {
+        "D749": {
+          "clear": 6,
+          "ground": 12,
+          "max_step_m": 0.017087936401368964
+        },
+        "D760": {
+          "clear": 6,
+          "ground": 12,
+          "max_step_m": 0.007762432098390448
+        },
+        "D7CC": {
+          "clear": 6,
+          "ground": 12,
+          "max_step_m": 0.019842147827150214
+        }
+      }
+    },
+    "camera_gaps": {
+      "views/osm-910126414-front": {
+        "radius": 0.230000004172325,
+        "blocked": [],
+        "nearest": null
+      },
+      "views/osm-910126414-left": {
+        "radius": 0.230000004172325,
+        "blocked": [],
+        "nearest": null
+      },
+      "views/osm-910126414-right": {
+        "radius": 0.230000004172325,
+        "blocked": [],
+        "nearest": [
+          2.13209533691406,
+          "/root/Tarnow/OldTownEast/Lot_osm-913610792"
+        ]
+      },
+      "views/osm-910126414-detail": {
+        "radius": 0.230000004172325,
+        "blocked": [],
+        "nearest": null
+      },
+      "views/osm-910126414-control": {
+        "radius": 0.230000004172325,
+        "blocked": [],
+        "nearest": [
+          2.52220153808594,
+          "/root/Tarnow/OldTownEast/Lot_D650"
+        ]
+      },
+      "views/osm-913610792-front": {
+        "radius": 0.230000004172325,
+        "blocked": [],
+        "nearest": null
+      },
+      "views/osm-913610792-left": {
+        "radius": 0.230000004172325,
+        "blocked": [],
+        "nearest": null
+      },
+      "views/osm-913610792-right": {
+        "radius": 0.230000004172325,
+        "blocked": [],
+        "nearest": null
+      },
+      "views/osm-913610792-detail": {
+        "radius": 0.230000004172325,
+        "blocked": [],
+        "nearest": null
+      },
+      "views/osm-913610792-control": {
+        "radius": 0.230000004172325,
+        "blocked": [],
+        "nearest": null
+      },
+      "views/D647-front": {
+        "radius": 0.230000004172325,
+        "blocked": [],
+        "nearest": null
+      },
+      "views/D647-left": {
+        "radius": 0.230000004172325,
+        "blocked": [],
+        "nearest": null
+      },
+      "views/D647-right": {
+        "radius": 0.230000004172325,
+        "blocked": [],
+        "nearest": null
+      },
+      "views/D647-detail": {
+        "radius": 0.230000004172325,
+        "blocked": [],
+        "nearest": null
+      },
+      "views/D647-control": {
+        "radius": 0.230000004172325,
+        "blocked": [],
+        "nearest": null
+      },
+      "views/D63D-front": {
+        "radius": 0.230000004172325,
+        "blocked": [],
+        "nearest": null
+      },
+      "views/D63D-left": {
+        "radius": 0.230000004172325,
+        "blocked": [],
+        "nearest": [
+          1.36089980602264,
+          "/root/Tarnow/OldTownEast/GrandWall_035"
+        ]
+      },
+      "views/D63D-right": {
+        "radius": 0.230000004172325,
+        "blocked": [],
+        "nearest": null
+      },
+      "views/D63D-detail": {
+        "radius": 0.230000004172325,
+        "blocked": [],
+        "nearest": [
+          2.06117987632751,
+          "/root/Tarnow/OldTownEast/GrandWall_035"
+        ]
+      },
+      "views/D63D-control": {
+        "radius": 0.230000004172325,
+        "blocked": [],
+        "nearest": null
+      },
+      "views/DB7B-front": {
+        "radius": 0.230000004172325,
+        "blocked": [],
+        "nearest": [
+          2.82389616966248,
+          "/root/Tarnow/OldTownEast/Lot_074E"
+        ]
+      },
+      "views/DB7B-left": {
+        "radius": 0.230000004172325,
+        "blocked": [],
+        "nearest": [
+          1.67870318889618,
+          "/root/Tarnow/OldTownEast/GrandWall_032"
+        ]
+      },
+      "views/DB7B-right": {
+        "radius": 0.230000004172325,
+        "blocked": [],
+        "nearest": null
+      },
+      "views/DB7B-detail": {
+        "radius": 0.230000004172325,
+        "blocked": [],
+        "nearest": [
+          1.380206823349,
+          "/root/Tarnow/OldTownEast/GrandPlinth_031"
+        ]
+      },
+      "views/DB7B-control": {
+        "radius": 0.230000004172325,
+        "blocked": [],
+        "nearest": null
+      },
+      "views/D76E-front": {
+        "radius": 0.230000004172325,
+        "blocked": [],
+        "nearest": [
+          1.31047058105469,
+          "/root/Tarnow/OldTownEast/@StaticBody3D@7344"
+        ]
+      },
+      "views/D76E-left": {
+        "radius": 0.230000004172325,
+        "blocked": [],
+        "nearest": [
+          2.1627197265625,
+          "/root/Tarnow/Rynek/Market walls"
+        ]
+      },
+      "views/D76E-right": {
+        "radius": 0.230000004172325,
+        "blocked": [],
+        "nearest": null
+      },
+      "views/D76E-detail": {
+        "radius": 0.230000004172325,
+        "blocked": [],
+        "nearest": [
+          1.83776557445526,
+          "/root/Tarnow/Rynek/Market walls"
+        ]
+      },
+      "views/D76E-control": {
+        "radius": 0.230000004172325,
+        "blocked": [],
+        "nearest": null
+      },
+      "views/1161-front": {
+        "radius": 0.230000004172325,
+        "blocked": [],
+        "nearest": null
+      },
+      "views/1161-left": {
+        "radius": 0.230000004172325,
+        "blocked": [],
+        "nearest": null
+      },
+      "views/1161-right": {
+        "radius": 0.230000004172325,
+        "blocked": [],
+        "nearest": null
+      },
+      "views/1161-detail": {
+        "radius": 0.230000004172325,
+        "blocked": [],
+        "nearest": null
+      },
+      "views/1161-control": {
+        "radius": 0.230000004172325,
+        "blocked": [],
+        "nearest": null
+      },
+      "views/E424-front": {
+        "radius": 0.230000004172325,
+        "blocked": [],
+        "nearest": null
+      },
+      "views/E424-left": {
+        "radius": 0.230000004172325,
+        "blocked": [],
+        "nearest": null
+      },
+      "views/E424-right": {
+        "radius": 0.230000004172325,
+        "blocked": [],
+        "nearest": null
+      },
+      "views/E424-detail": {
+        "radius": 0.230000004172325,
+        "blocked": [],
+        "nearest": [
+          0.504321813583374,
+          "/root/Tarnow/OldTownEast/BurekColumn_03"
+        ]
+      },
+      "views/E424-control": {
+        "radius": 0.230000004172325,
+        "blocked": [],
+        "nearest": null
+      },
+      "views/E3B3-front": {
+        "radius": 0.230000004172325,
+        "blocked": [],
+        "nearest": null
+      },
+      "views/E3B3-left": {
+        "radius": 0.230000004172325,
+        "blocked": [],
+        "nearest": [
+          2.91887187957764,
+          "/root/Tarnow/OldTownEast/BurekColumn_28"
+        ]
+      },
+      "views/E3B3-right": {
+        "radius": 0.230000004172325,
+        "blocked": [],
+        "nearest": null
+      },
+      "views/E3B3-detail": {
+        "radius": 0.230000004172325,
+        "blocked": [],
+        "nearest": [
+          2.46873784065247,
+          "/root/Tarnow/OldTownEast/Lot_E3B3"
+        ]
+      },
+      "views/E3B3-control": {
+        "radius": 0.230000004172325,
+        "blocked": [],
+        "nearest": null
+      },
+      "views/E2B5-front": {
+        "radius": 0.230000004172325,
+        "blocked": [],
+        "nearest": null
+      },
+      "views/E2B5-left": {
+        "radius": 0.230000004172325,
+        "blocked": [],
+        "nearest": null
+      },
+      "views/E2B5-right": {
+        "radius": 0.230000004172325,
+        "blocked": [],
+        "nearest": null
+      },
+      "views/E2B5-detail": {
+        "radius": 0.230000004172325,
+        "blocked": [],
+        "nearest": null
+      },
+      "views/E2B5-control": {
+        "radius": 0.230000004172325,
+        "blocked": [],
+        "nearest": null
+      }
+    },
+    "driving": {
+      "sha256": "a4efbf1a271393822da76c10eddc0209dffb77caad4e102456156dafc6f44a24",
+      "samples": 1370,
+      "observations": 56,
+      "cars": [
+        {
+          "model": 0,
+          "speed_mps": 1.58921758879017,
+          "distance_m": 0.456956373941201,
+          "braking_m": 0.23562241133453046,
+          "egress_m": 1.4395132129627815,
+          "face_visible": true,
+          "surface": "bruk"
+        },
+        {
+          "model": 1,
+          "speed_mps": 2.21096776555832,
+          "distance_m": 0.6573819574951034,
+          "braking_m": 0.4631128754038132,
+          "egress_m": 1.527774997364902,
+          "face_visible": true,
+          "surface": "bruk"
+        },
+        {
+          "model": 2,
+          "speed_mps": 2.16456061774118,
+          "distance_m": 0.6319196224073581,
+          "braking_m": 0.3321054403776563,
+          "egress_m": 1.5670616343717259,
+          "face_visible": true,
+          "surface": "asfalt"
+        },
+        {
+          "model": 3,
+          "speed_mps": 2.10324401563236,
+          "distance_m": 0.6174868918708855,
+          "braking_m": 0.4182367070305961,
+          "egress_m": 1.5816663092291152,
+          "face_visible": true,
+          "surface": "bruk"
+        },
+        {
+          "model": 4,
+          "speed_mps": 1.44270554731221,
+          "distance_m": 0.41789675030048035,
+          "braking_m": 0.14336320536757635,
+          "egress_m": 1.5130567962213797,
+          "face_visible": true,
+          "surface": "asfalt"
+        },
+        {
+          "model": 5,
+          "speed_mps": 2.93758286312874,
+          "distance_m": 0.904407044522498,
+          "braking_m": 0.8255673969896545,
+          "egress_m": 1.6260701643409854,
+          "face_visible": true,
+          "surface": "bruk"
+        },
+        {
+          "model": 6,
+          "speed_mps": 2.38397895106032,
+          "distance_m": 0.6948946687159678,
+          "braking_m": 0.5399744782457022,
+          "egress_m": 1.5965585978587884,
+          "face_visible": true,
+          "surface": "bruk"
+        },
+        {
+          "model": 7,
+          "speed_mps": 1.42913898788486,
+          "distance_m": 0.41636376775450173,
+          "braking_m": 0.18931970925086786,
+          "egress_m": 1.6457506156256732,
+          "face_visible": true,
+          "surface": "bruk"
+        }
+      ],
+      "ollie_rise_m": 0.3027917146682799,
+      "coast_m": 0.31774126141200515,
+      "skate_turn_deg": 5.73133467596267,
+      "skate_braking_m": 0.3611782409089977,
+      "impact_mps": 2.1040725460892,
+      "step_m": 0.17999940509867482,
+      "reverse_m": 0.22492658839759738,
+      "failures": [],
+      "captures": {
+        "car0": "bf8f1f12adf785c9a0e5f4cbf38133d367de989d60b99963816f6324311df138",
+        "car1": "e746a8bcc2d904211b1914cd083750071428c35b890b9cef117966d31403a953",
+        "car2": "7ce4d2633ce2095adfa2700c3d87e9fdc263415effc9ced64009fbd15b9b452d",
+        "car3": "fcfc0461390ac4c234da661ab5cda2035407eb516d83dca6931eadd5607c9800",
+        "car4": "1f4dc189c9930f3a4112a761758ed52a6dcdc5d00953cc7afaca919e91e6347b",
+        "car5": "7a30b7bdda759c2b9bc56c1ca4209bd3786c083981f741e78e7ff293c21f70f2",
+        "car6": "c157af71b116313ecc002bcb723ee3c205c5bad20fa6044e9bbf2efbf240c84e",
+        "car7": "96869a813a400d4f706e88fb00843abe74c7bc319a993d5e5d62a9b0c65be39d",
+        "dismount": "df89fa92d73771143ecaa7c2a25879c1e47226e3f68c133769dcd28305495bf9"
+      },
+      "estate_boom_clearance_m": 3.2516044806566318
+    }
+  },
+  "captures": {
+    "osm-910126414-front.jpg": "7405dadf1a19d56262ec00ca65e4c4ef099536a3160e4861ec8660bb8191e8b3",
+    "osm-910126414-left.jpg": "f6483b0680da6448a1d19bca0b1d3d709d100504fc196d1c24a7e169171bf828",
+    "osm-910126414-right.jpg": "e94a67dde679680ace9d93e56baf17c38bc205963feac999216a8e33d72cb4fd",
+    "osm-910126414-detail.jpg": "9a489f3d7aec89f8e05578e0588140e2b1f741fcc77d93a6f437e5c886ef4793",
+    "osm-910126414-control.jpg": "6ef9d562c9b1f744349a89b472cdcf98822fe8aa535ddce502c33944f0bcdf09",
+    "osm-913610792-front.jpg": "528553ed780acb08888fc7fac9d62eb2ffa59706449ea921e084eeadd1ccc63c",
+    "osm-913610792-left.jpg": "5f5490a30996598cfb14dde6b98b141273a13384b62e6d932d7a0514fc2124cd",
+    "osm-913610792-right.jpg": "127d3c106f5ff9ee0079806c39d758ff5f689916130d2e195c8c75f482f7dbc3",
+    "osm-913610792-detail.jpg": "258c6cbadf93cd703149f7e060bf7a32a7ca7e5b6207cb5ed91aaaefb579df77",
+    "osm-913610792-control.jpg": "c4f7ad3f7c15d830b09307e66026194e4f19b3c32fc6373e5a3022337434dbd8",
+    "D647-front.jpg": "4bfa301fa9fd08706044f781eb6cc77a3ff63797b89f471c27f3728fac8b80c0",
+    "D647-left.jpg": "37bd09fc117d707f027bd450a33582c14f42ba3e3a9bcfccbe10867c1ea49ae4",
+    "D647-right.jpg": "b0f1fd0056c3a78d73edc27e40fef319676511e705e03d9fa493c1c92a348f3d",
+    "D647-detail.jpg": "6b1919a7b97776f25be9ee3f60529b3edd5d29659b303e7ab206a9410c1d6bb5",
+    "D647-control.jpg": "02fbaf0c0fed663fbfec6cf9e87c64ea74c32e2bcd2d9e77689782f243822686",
+    "DDDE-front.jpg": "6f4174e554696f0c4d7b1c355d4c7fcc03442dbf8197fae1f73b9e45ead16c02",
+    "DDDE-left.jpg": "e45ecde3809d6f53617bad55962ff9be5e456a644a124edf762fd0db79c1f635",
+    "DDDE-right.jpg": "2cea02e1bf5fee57b0cd398bf7b3a254e0e2464a8428516d718355cc766328c1",
+    "DDDE-detail.jpg": "16f8b6af93b376349247ee66ba82b832deb08f08670f4ac85cc5b8241f4468d3",
+    "DDDE-control.jpg": "bf6c3e5540ac471c696a91037286983968da4abca54b1a3a5d021fa8123e5a44",
+    "D63D-front.jpg": "7602ca0c83ace239024409d734a14bf58ed8c42b75aaf740807cbfb81f96ce46",
+    "D63D-left.jpg": "79174b3106360e80140291815fd680474760c2a25d99e3dd6e71c411533fcff1",
+    "D63D-right.jpg": "be7748010ca94a4c97783fe710b137937f5b99a3b15ea8f90a9211771ffc3a90",
+    "D63D-detail.jpg": "bdce9faef1dbf20b124ec72a995d59adb32eae1b1c6d5d428f2a75bd7b5b1b3f",
+    "D63D-control.jpg": "3f334969c2286e29b5e23034c79a92a74893ffa55c298bce487c4ff235678e42",
+    "DB7B-front.jpg": "a5119092d34e9c02bc86b8a4f870158e378d9c6665955a92d418abebf57cd4b4",
+    "DB7B-left.jpg": "13f3200f9d749178b937751406b198d8976006bb23c40f533affa22723fd68cb",
+    "DB7B-right.jpg": "f3161140f2398e6db6fb9ebeda575bb631921b3dbe42805b1db7e7a0f5e2bd70",
+    "DB7B-detail.jpg": "d28a91e519d74db38ce86dd3a8e2ee711c8c99d4df2e4611d677c1a144776e78",
+    "DB7B-control.jpg": "b36176df7f1cfa2b74b7b21b9e15813efd31193340d19020cbcd8e8f1b6ba134",
+    "D76E-front.jpg": "9fc13376ca943a8f6265952b550066fa191dcbf8c082850908d5de0060a82a48",
+    "D76E-left.jpg": "b5bbd2447f62ed4edd9b428fa58bca7b8f8a1a1f705738d72297ad21b7b02f64",
+    "D76E-right.jpg": "5e80a05904232ff73590afc1bcd06e7e12e47964c3dec7c20fb42b1e504e42ba",
+    "D76E-detail.jpg": "f3ad4bd28f11f98a617376ea0525e28bea214067519449ba53e28314ada0ca8c",
+    "D76E-control.jpg": "464592ca508b0fa29c9befdf69f4868af9caff4ead3354d875c1d1ee66e8f83c",
+    "DD3D-front.jpg": "b4efce923f8deb16a7a4390e3dc392596c16875fd2c077c166b085f86312da4c",
+    "DD3D-left.jpg": "fcf6f515ed416881bf83233ccc3cd7f0fbf7264bf7a49ec57e9087700f2692ff",
+    "DD3D-right.jpg": "67b3e955fd0049530cb1397ce52b2572b5148cd68599051156a7e3dc53b6b05e",
+    "DD3D-detail.jpg": "5da72fb07a6723573526644f9a5a025cc1abb844b7859913a9b900bc8b86f13e",
+    "DD3D-control.jpg": "562238c0b28fc0a97f11bad43ee7f82e0248cc9babc9933faacac5c6fb5619c8",
+    "1161-front.jpg": "522c66a2449a64bee7d49245daece6be4142bf599b881969d6c0d57b70f9c3f8",
+    "1161-left.jpg": "01e7c1574109fdf19a14d18aa5e463504c6b5e09aa4ea7310622adfa10a2f590",
+    "1161-right.jpg": "849cb139d4bd8c9d2085f3859e06ee2209c8323c80147f6842fe6b3b304b963b",
+    "1161-detail.jpg": "1cde4e6aaedeaf754b379d4cb690054bd8099ece10350f5e57519ea880436882",
+    "1161-control.jpg": "ae21aecbd75fd2da80966db6f6fb48731328c7bf301b6c3352d5854698eccbb4",
+    "D7D1-front.jpg": "4c2bb58c64192d4630da874f3f2d16d68b3216fab8cb55aafb895d1de1caff81",
+    "D7D1-left.jpg": "19089cf2ecf354bf531d6afcc145367e8062feb677a8f773fcc41bb64dbce596",
+    "D7D1-right.jpg": "5584c0dc2952fb87ad4c6dbd6f32f69b389cd66f57e9e12590e7f2dfe2882242",
+    "D7D1-detail.jpg": "4e50f88ff8110274460ef9c31ec08da77c2c000a252e8398daa18b3efc91b902",
+    "D7D1-control.jpg": "e7b0ce36e8771419a5c05b934570bccf2f97f6b6257cfea054272c6c4caa66e3",
+    "11FD-front.jpg": "1061b108e0cd92a1ae4fc82d37237ed4a06549d42f2c40c41a46d9d9b26a1de2",
+    "11FD-left.jpg": "4baa192538d470165c0de4a31e17634a227994675e564243006a8efb146f3543",
+    "11FD-right.jpg": "5fcbcfa8e739cdaf006a12a779488e18c6f1b1abd1ae9f391bd7c4a01e33782d",
+    "11FD-detail.jpg": "2cf8edb561d274d8af65948114407c0b2f301d90ff1c27b1bc60bd7a78c541f9",
+    "11FD-control.jpg": "8b9df9b4282c51236a440ecbb7d2214f74e41c1f4ea47a10ee60b879f377070a",
+    "osm-1036392811-front.jpg": "d24f29847fcbd1bae0498e41eec151bf2421642e317294b821ac2db185bc96c5",
+    "osm-1036392811-left.jpg": "7143bb52dab32ebd79030afae5d0597ca7ee241510f8c3492ad2e7cc1a62123e",
+    "osm-1036392811-right.jpg": "f7555fff141954297458c47feeb68d9b10f6fc95ccd496b014c58563354c90ea",
+    "osm-1036392811-detail.jpg": "3244843c9260e8ee0fefbc822f7608476a52f11f3cc6d885562fba4e10a1cccb",
+    "osm-1036392811-control.jpg": "73bb825588121238f2bb51f900620a9228806fdeff8b6fc0c251b5d62bba53ce",
+    "osm-1034298929-front.jpg": "fc5f5583e12997c22e4e78939c29baf8d953a0e4c3dc871c079fea450e389c2e",
+    "osm-1034298929-left.jpg": "7f1e3310b394dcde20c0795bb3ec0ae01c91d197233e5dbdfd2e7f0408293894",
+    "osm-1034298929-right.jpg": "bb90370f2762c8ffcda9d67ea7ba426a0632b6eb450be4e47436a25dbe0dc241",
+    "osm-1034298929-detail.jpg": "b52b70825da4e89f98bee5fa9bbc2954a9c7c89180949d90bc2866a799a5efef",
+    "osm-1034298929-control.jpg": "d2d273f7fc8a895e6182b52dfa02ece69873141e6a4703e9df5068d9b39f3419",
+    "E424-front.jpg": "f17172258f9e45286ceab836c26e01bbab69e71478291ed47312930cd6c73821",
+    "E424-left.jpg": "cdaac8a510b0e66e131db0d7b34f0c02ef85db84875d15099fdeea186fe1dc4f",
+    "E424-right.jpg": "f752ffca778b7c3b8a06ef9d183d03fd614837ca279e851b25633a2f679e3157",
+    "E424-detail.jpg": "9e484b5bb46c733c826875f0d8791f638ee007823d4593d4fcfb92e170f2dc66",
+    "E424-control.jpg": "42f239a02192bce1df0de2506e75a54e42a66f3f7d284e12aaf51174ccc02c2c",
+    "E3B3-front.jpg": "3672b959060a7db44a315a608f52ba02764ee387463360f91ae6d0f5b3a0b7a7",
+    "E3B3-left.jpg": "db913472aa6e8b7dd77b6ab0da7a246d3469471376a39c533343a5019a7afe58",
+    "E3B3-right.jpg": "6dc5795a3b1fd5500d99cd98e8f64b3636a45ea6f33859308e3b0afbd134ca7d",
+    "E3B3-detail.jpg": "d14be2ebeba9ea74b80968cfa79d6969c1ae1ed1740044ef8fab23e5c25be7ee",
+    "E3B3-control.jpg": "59605d69c3d2264c3dd2f7daade4d7dd23cbb2a2b28fddf613913b6f2b5748df",
+    "E2B5-front.jpg": "6bc056cf1c331bc76e231de6a04c3af8ae645053f67d955e52280efe65b8c3ca",
+    "E2B5-left.jpg": "90e442df8cc48430a1b59abb2f1f4c1fb73f5fa1d9ed2b782a734a1fcdc54a3f",
+    "E2B5-right.jpg": "43f98e457fbed5d69771f5357c719175f97913e029a0661b91b405ea02acd257",
+    "E2B5-detail.jpg": "39113c012518dbe78e0f977508063490492a92eed86caf26daffe2c11dd53cf9",
+    "E2B5-control.jpg": "68ac01c0f5d0d604a7328daf52fb9a9b390d70cdd6381252777a485bb9b8f885"
+  },
+  "thresholds": {
+    "1161": 75,
+    "11FD": 70,
+    "D63D": 75,
+    "D647": 75,
+    "D76E": 75,
+    "D7D1": 85,
+    "DB7B": 75,
+    "DD3D": 75,
+    "DDDE": 80,
+    "E2B5": 75,
+    "E3B3": 75,
+    "E424": 75,
+    "osm-1034298929": 70,
+    "osm-1036392811": 70,
+    "osm-910126414": 85,
+    "osm-913610792": 80
+  },
+  "count": 16,
+  "batch": "yardW660C103",
+  "scores": {},
+  "sheets": {},
+  "both_scores_met": [],
+  "release": "NOT VERIFIED"
+}

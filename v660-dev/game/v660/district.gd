@@ -516,6 +516,28 @@ func enclosed_by(face,p,w,h):
   match_face=other
  return match_face
 
+# The stair returns have their own openings in motion_grand.gd.
+# Suppress only standard joinery entirely inside the actual solid box.
+# Use the deepest threshold, widest trim and tallest lintel, even on
+# bays without mouldings. Keep partial overlaps and survey all doors.
+func stair_return(bay):
+ var face=bay[0]
+ if not ((face[0]=="DB7B" and face[1]==3) or (face[0]=="D63D" and face[1]==5)):return ""
+ if bay[10] or bay[7][6]=="PLAN":return ""
+ var wall=get_node_or_null("GrandWall_035" if face[0]=="DB7B" else "GrandWall_032")
+ if not wall or wall.get_child_count()!=1:return ""
+ var box_shape=wall.get_child(0)
+ if not (box_shape is CollisionShape3D) or box_shape.disabled or not (box_shape.shape is BoxShape3D):return ""
+ var inverse=(wall.transform*box_shape.transform).affine_inverse()
+ var half=box_shape.shape.size*.5-Vector3.ONE*.01
+ for dx in [-1,1]:
+  for dy in [-bay[3]*.5-.165,bay[3]*.5+.27]:
+   for dz in [0.,.58 if bay[6] else .395]:
+    var point=bay[1]+bay[8]*dx*(bay[2]*.5+.235)+Vector3.UP*dy+face[6]*dz
+    var local_point=(inverse*point).abs()
+    if local_point.x>half.x or local_point.y>half.y or local_point.z>half.z:return ""
+ return str(wall.name)
+
 func finish_joinery():
  for bay in pending_bays:
   var face=bay[0]
@@ -533,6 +555,12 @@ func finish_joinery():
    if panel and Vector3(panel[1],panel[3],panel[2]).distance_to(pos)<.001 and absf(panel[4]-bay[2])<.001 and absf(panel[5]-bay[3])<.001 and Vector3(panel[6],0.,panel[7]).distance_to(front)<.001:
     enclosed_count+=1
     if measuring:print("TW660 enclosed ",JSON.stringify([face[0],face[1],bay[4],bay[5],panel[0],-1]))
+    continue
+  if face[0]=="DB7B" or face[0]=="D63D":
+   var stair=stair_return(bay)
+   if stair!="":
+    enclosed_count+=1
+    if measuring:print("TW660 enclosed ",JSON.stringify([face[0],face[1],bay[4],bay[5],stair,-2]))
     continue
   draw_bay.callv(bay)
  if measuring:print("TW660 joinery ",JSON.stringify([pending_bays.size(),enclosed_count]))

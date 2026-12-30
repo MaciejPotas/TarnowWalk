@@ -1,0 +1,769 @@
+{
+  "tag": "W660C102",
+  "pck": "bac3b903da100f2237d268b2ab3b7fb43149543fe1e180f610c37006538050f3",
+  "log": "6ae389da1633dd96b3c4141cec86ffc7d9e51b0867c4342ce02f225321ff8fae",
+  "parcels": "d71b42b668a35b08cf930116be322fa0b72cdfe7cc3e62ee7e254ccc95fb2b06",
+  "walls": 5224,
+  "profiles": 27089,
+  "entrances": 2057,
+  "changed": 28,
+  "max_error_m": 5.473796825614108e-05,
+  "before_m": 0.598293304443359,
+  "after_m": 0.1429615020751957,
+  "checks": {
+    "D63D/5/3": [
+      {
+        "distance": 0.52,
+        "free": 0,
+        "level": 0,
+        "centre": [
+          0.0359842777252197,
+          0.994007527828217,
+          0,
+          [
+            1,
+            4,
+            2
+          ]
+        ],
+        "surfaces": [
+          "OldTownEast/Public_1056_480/Public_1056_480_col",
+          "OldTownEast/GrandWall_032",
+          "OldTownEast/GrandStair_018",
+          "OldTownEast/GrandStair_017",
+          "OldTownEast/GrandStair_019",
+          "OldTownEast/GrandStair_020"
+        ]
+      },
+      {
+        "distance": 0.7,
+        "free": 0,
+        "level": 0,
+        "centre": [
+          0.193215847015381,
+          1.0,
+          2,
+          [
+            1
+          ]
+        ],
+        "surfaces": [
+          "OldTownEast/GrandStair_017",
+          "OldTownEast/GrandWall_032",
+          "OldTownEast/GrandStair_018",
+          "OldTownEast/GrandStair_019"
+        ]
+      },
+      {
+        "distance": 0.92,
+        "free": 0,
+        "level": 0,
+        "centre": [
+          0.193215847015381,
+          1.0,
+          2,
+          [
+            1
+          ]
+        ],
+        "surfaces": [
+          "OldTownEast/GrandStair_017",
+          "OldTownEast/GrandWall_032",
+          "OldTownEast/GrandStair_018",
+          "OldTownEast/GrandStair_019"
+        ]
+      },
+      {
+        "distance": 1.22,
+        "free": 5,
+        "level": 3,
+        "centre": [
+          0.193215847015381,
+          1.0,
+          1,
+          []
+        ],
+        "surfaces": [
+          "OldTownEast/GrandStair_017",
+          "OldTownEast/GrandStair_018",
+          "OldTownEast/GrandStair_019"
+        ]
+      },
+      {
+        "distance": 1.55,
+        "free": 4,
+        "level": 3,
+        "centre": [
+          0.193215847015381,
+          1.0,
+          1,
+          []
+        ],
+        "surfaces": [
+          "OldTownEast/GrandStair_017",
+          "OldTownEast/GrandStair_018",
+          "OldTownEast/GrandStair_019",
+          "OldTownEast/GrandStair_020"
+        ]
+      },
+      {
+        "distance": 1.85,
+        "free": 4,
+        "level": 3,
+        "centre": [
+          0.193215847015381,
+          1.0,
+          1,
+          []
+        ],
+        "surfaces": [
+          "OldTownEast/GrandStair_017",
+          "OldTownEast/GrandStair_018",
+          "OldTownEast/GrandStair_019",
+          "OldTownEast/GrandStair_020"
+        ]
+      }
+    ],
+    "D76E/3/1": [
+      {
+        "distance": 0.52,
+        "free": 0,
+        "level": 0,
+        "centre": [
+          0.243085861206055,
+          1.0,
+          0,
+          [
+            1,
+            2
+          ]
+        ],
+        "surfaces": [
+          "OldTownEast/@StaticBody3D@7363",
+          "OldTownEast/@StaticBody3D@7361",
+          "OldTownEast/@StaticBody3D@7359"
+        ]
+      },
+      {
+        "distance": 0.7,
+        "free": 0,
+        "level": 0,
+        "centre": [
+          0.243085861206055,
+          1.0,
+          0,
+          [
+            1,
+            2
+          ]
+        ],
+        "surfaces": [
+          "OldTownEast/@StaticBody3D@7363",
+          "OldTownEast/@StaticBody3D@7361",
+          "OldTownEast/@StaticBody3D@7359"
+        ]
+      },
+      {
+        "distance": 0.92,
+        "free": 0,
+        "level": 0,
+        "centre": [
+          0.0267090797424316,
+          0.997277915477753,
+          0,
+          [
+            1
+          ]
+        ],
+        "surfaces": [
+          "OldTownEast/Public_1152_288/Public_1152_288_col",
+          "OldTownEast/@StaticBody3D@7363"
+        ]
+      },
+      {
+        "distance": 1.22,
+        "free": 5,
+        "level": 5,
+        "centre": [
+          0.0197315216064453,
+          0.997277915477753,
+          0,
+          []
+        ],
+        "surfaces": [
+          "OldTownEast/Public_1152_288/Public_1152_288_col"
+        ]
+      },
+      {
+        "distance": 1.55,
+        "free": 5,
+        "level": 5,
+        "centre": [
+          0.00819540023803711,
+          0.994961082935333,
+          0,
+          []
+        ],
+        "surfaces": [
+          "OldTownEast/Public_1152_288/Public_1152_288_col"
+        ]
+      },
+      {
+        "distance": 1.85,
+        "free": 5,
+        "level": 5,
+        "centre": [
+          -0.0174655914306641,
+          0.994961082935333,
+          0,
+          []
+        ],
+        "surfaces": [
+          "OldTownEast/Public_1152_288/Public_1152_288_col"
+        ]
+      }
+    ],
+    "D7C8/7/1": [
+      {
+        "distance": 0.52,
+        "free": 5,
+        "level": 5,
+        "centre": [
+          0.0360069274902344,
+          0.999852418899536,
+          0,
+          []
+        ],
+        "surfaces": [
+          "OldTownEast/Public_1056_288/Public_1056_288_col"
+        ]
+      },
+      {
+        "distance": 0.7,
+        "free": 5,
+        "level": 5,
+        "centre": [
+          0.0370578765869141,
+          0.999852418899536,
+          0,
+          []
+        ],
+        "surfaces": [
+          "OldTownEast/Public_1056_288/Public_1056_288_col"
+        ]
+      },
+      {
+        "distance": 0.92,
+        "free": 5,
+        "level": 5,
+        "centre": [
+          0.0383424758911133,
+          0.999852418899536,
+          0,
+          []
+        ],
+        "surfaces": [
+          "OldTownEast/Public_1056_288/Public_1056_288_col"
+        ]
+      },
+      {
+        "distance": 1.22,
+        "free": 5,
+        "level": 5,
+        "centre": [
+          0.0400943756103516,
+          0.999852418899536,
+          0,
+          []
+        ],
+        "surfaces": [
+          "OldTownEast/Public_1056_288/Public_1056_288_col"
+        ]
+      },
+      {
+        "distance": 1.55,
+        "free": 5,
+        "level": 5,
+        "centre": [
+          0.0419425964355469,
+          0.999853134155273,
+          0,
+          []
+        ],
+        "surfaces": [
+          "OldTownEast/Public_1056_288/Public_1056_288_col"
+        ]
+      },
+      {
+        "distance": 1.85,
+        "free": 5,
+        "level": 5,
+        "centre": [
+          0.0436582565307617,
+          0.999858915805817,
+          0,
+          []
+        ],
+        "surfaces": [
+          "OldTownEast/Public_1056_288/Public_1056_288_col"
+        ]
+      }
+    ],
+    "DB7B/3/4": [
+      {
+        "distance": 0.52,
+        "free": 0,
+        "level": 0,
+        "centre": [
+          0.0360064506530762,
+          0.992324233055115,
+          0,
+          [
+            1,
+            2
+          ]
+        ],
+        "surfaces": [
+          "OldTownEast/Public_1104_480/Public_1104_480_col",
+          "OldTownEast/GrandStair_011",
+          "OldTownEast/GrandWall_035",
+          "OldTownEast/GrandStair_012"
+        ]
+      },
+      {
+        "distance": 0.7,
+        "free": 0,
+        "level": 0,
+        "centre": [
+          0.248563528060913,
+          1.0,
+          2,
+          [
+            1
+          ]
+        ],
+        "surfaces": [
+          "OldTownEast/GrandStair_012",
+          "OldTownEast/GrandWall_035",
+          "OldTownEast/GrandStair_011"
+        ]
+      },
+      {
+        "distance": 0.92,
+        "free": 0,
+        "level": 0,
+        "centre": [
+          0.248563528060913,
+          1.0,
+          2,
+          [
+            1
+          ]
+        ],
+        "surfaces": [
+          "OldTownEast/GrandStair_012",
+          "OldTownEast/GrandWall_035",
+          "OldTownEast/GrandStair_011"
+        ]
+      },
+      {
+        "distance": 1.22,
+        "free": 4,
+        "level": 0,
+        "centre": [
+          0.248563528060913,
+          1.0,
+          0,
+          []
+        ],
+        "surfaces": [
+          "OldTownEast/GrandStair_011",
+          "OldTownEast/GrandStair_012"
+        ]
+      },
+      {
+        "distance": 1.55,
+        "free": 4,
+        "level": 0,
+        "centre": [
+          0.248563528060913,
+          1.0,
+          0,
+          []
+        ],
+        "surfaces": [
+          "OldTownEast/GrandStair_011",
+          "OldTownEast/GrandStair_012"
+        ]
+      },
+      {
+        "distance": 1.85,
+        "free": 4,
+        "level": 0,
+        "centre": [
+          0.248563528060913,
+          1.0,
+          0,
+          []
+        ],
+        "surfaces": [
+          "OldTownEast/GrandStair_011",
+          "OldTownEast/GrandStair_012"
+        ]
+      }
+    ],
+    "DC6E/3/1": [
+      {
+        "distance": 0.52,
+        "free": 0,
+        "level": 0,
+        "centre": [
+          0.0359764099121094,
+          0.998828768730164,
+          0,
+          [
+            1
+          ]
+        ],
+        "surfaces": [
+          "OldTownEast/Public_1104_240/Public_1104_240_col",
+          "OldTownEast/MarketContact_18"
+        ]
+      },
+      {
+        "distance": 0.7,
+        "free": 0,
+        "level": 0,
+        "centre": [
+          0.0294389724731445,
+          0.998414099216461,
+          0,
+          [
+            1
+          ]
+        ],
+        "surfaces": [
+          "OldTownEast/Public_1104_240/Public_1104_240_col",
+          "OldTownEast/MarketContact_18"
+        ]
+      },
+      {
+        "distance": 0.92,
+        "free": 0,
+        "level": 0,
+        "centre": [
+          0.0200691223144531,
+          0.998414099216461,
+          0,
+          [
+            1
+          ]
+        ],
+        "surfaces": [
+          "OldTownEast/Public_1104_240/Public_1104_240_col",
+          "OldTownEast/MarketContact_18"
+        ]
+      },
+      {
+        "distance": 1.22,
+        "free": 5,
+        "level": 5,
+        "centre": [
+          0.00729274749755859,
+          0.998414099216461,
+          0,
+          []
+        ],
+        "surfaces": [
+          "OldTownEast/Public_1104_240/Public_1104_240_col"
+        ]
+      },
+      {
+        "distance": 1.55,
+        "free": 5,
+        "level": 5,
+        "centre": [
+          -0.00711345672607422,
+          0.998389840126038,
+          0,
+          []
+        ],
+        "surfaces": [
+          "OldTownEast/Public_1104_240/Public_1104_240_col"
+        ]
+      },
+      {
+        "distance": 1.85,
+        "free": 5,
+        "level": 5,
+        "centre": [
+          -0.0207023620605469,
+          0.998272478580475,
+          0,
+          []
+        ],
+        "surfaces": [
+          "OldTownEast/Public_1104_240/Public_1104_240_col"
+        ]
+      }
+    ],
+    "DD3D/10/1": [
+      {
+        "distance": 0.52,
+        "free": 5,
+        "level": 5,
+        "centre": [
+          0.0213422775268555,
+          0.94678670167923,
+          0,
+          []
+        ],
+        "surfaces": [
+          "OldTownEast/Public_96_720/Public_96_720_col"
+        ]
+      },
+      {
+        "distance": 0.7,
+        "free": 5,
+        "level": 5,
+        "centre": [
+          0.0519323348999023,
+          0.972735702991486,
+          0,
+          []
+        ],
+        "surfaces": [
+          "OldTownEast/Public_96_720/Public_96_720_col"
+        ]
+      },
+      {
+        "distance": 0.92,
+        "free": 5,
+        "level": 5,
+        "centre": [
+          0.0838861465454102,
+          0.948309242725372,
+          0,
+          []
+        ],
+        "surfaces": [
+          "OldTownEast/Public_96_720/Public_96_720_col"
+        ]
+      },
+      {
+        "distance": 1.22,
+        "free": 5,
+        "level": 3,
+        "centre": [
+          0.129559516906738,
+          0.948309242725372,
+          0,
+          []
+        ],
+        "surfaces": [
+          "OldTownEast/Public_96_720/Public_96_720_col"
+        ]
+      },
+      {
+        "distance": 1.55,
+        "free": 5,
+        "level": 1,
+        "centre": [
+          0.179817199707031,
+          0.948309242725372,
+          0,
+          []
+        ],
+        "surfaces": [
+          "OldTownEast/Public_96_720/Public_96_720_col"
+        ]
+      },
+      {
+        "distance": 1.85,
+        "free": 5,
+        "level": 0,
+        "centre": [
+          0.306389808654785,
+          0.88908189535141,
+          0,
+          []
+        ],
+        "surfaces": [
+          "OldTownEast/Public_96_720/Public_96_720_col"
+        ]
+      }
+    ],
+    "E16E/6/2": [
+      {
+        "distance": 0.52,
+        "free": 5,
+        "level": 5,
+        "centre": [
+          0.0359725952148438,
+          0.973511517047882,
+          0,
+          []
+        ],
+        "surfaces": [
+          "OldTownEast/Public_1008_240/Public_1008_240_col"
+        ]
+      },
+      {
+        "distance": 0.7,
+        "free": 5,
+        "level": 5,
+        "centre": [
+          0.0506258010864258,
+          0.973511517047882,
+          0,
+          []
+        ],
+        "surfaces": [
+          "OldTownEast/Public_1008_240/Public_1008_240_col"
+        ]
+      },
+      {
+        "distance": 0.92,
+        "free": 5,
+        "level": 5,
+        "centre": [
+          0.0684852600097656,
+          0.974556922912598,
+          0,
+          []
+        ],
+        "surfaces": [
+          "OldTownEast/Public_1008_240/Public_1008_240_col"
+        ]
+      },
+      {
+        "distance": 1.22,
+        "free": 5,
+        "level": 5,
+        "centre": [
+          0.0911960601806641,
+          0.974556922912598,
+          0,
+          []
+        ],
+        "surfaces": [
+          "OldTownEast/Public_1008_240/Public_1008_240_col"
+        ]
+      },
+      {
+        "distance": 1.55,
+        "free": 5,
+        "level": 5,
+        "centre": [
+          0.116326332092285,
+          0.974539816379547,
+          0,
+          []
+        ],
+        "surfaces": [
+          "OldTownEast/Public_1008_240/Public_1008_240_col"
+        ]
+      },
+      {
+        "distance": 1.85,
+        "free": 5,
+        "level": 5,
+        "centre": [
+          0.138726234436035,
+          0.975533664226532,
+          0,
+          []
+        ],
+        "surfaces": [
+          "OldTownEast/Public_1008_240/Public_1008_240_col"
+        ]
+      }
+    ],
+    "osm-221182839/1/2": [
+      {
+        "distance": 0.52,
+        "free": 5,
+        "level": 5,
+        "centre": [
+          0.110748291015625,
+          0.99968683719635,
+          0,
+          []
+        ],
+        "surfaces": [
+          "Krakowska/sidewalk650_4/sidewalk650_4_col"
+        ]
+      },
+      {
+        "distance": 0.7,
+        "free": 5,
+        "level": 5,
+        "centre": [
+          0.1151123046875,
+          0.99968683719635,
+          0,
+          []
+        ],
+        "surfaces": [
+          "Krakowska/sidewalk650_4/sidewalk650_4_col"
+        ]
+      },
+      {
+        "distance": 0.92,
+        "free": 5,
+        "level": 5,
+        "centre": [
+          0.120445251464844,
+          0.99968683719635,
+          0,
+          []
+        ],
+        "surfaces": [
+          "Krakowska/sidewalk650_4/sidewalk650_4_col"
+        ]
+      },
+      {
+        "distance": 1.22,
+        "free": 5,
+        "level": 5,
+        "centre": [
+          0.127717018127441,
+          0.99968683719635,
+          0,
+          []
+        ],
+        "surfaces": [
+          "Krakowska/sidewalk650_4/sidewalk650_4_col"
+        ]
+      },
+      {
+        "distance": 1.55,
+        "free": 5,
+        "level": 5,
+        "centre": [
+          0.135716438293457,
+          0.99968683719635,
+          0,
+          []
+        ],
+        "surfaces": [
+          "Krakowska/sidewalk650_4/sidewalk650_4_col"
+        ]
+      },
+      {
+        "distance": 1.85,
+        "free": 5,
+        "level": 5,
+        "centre": [
+          0.142989158630371,
+          0.99968683719635,
+          0,
+          []
+        ],
+        "surfaces": [
+          "Krakowska/sidewalk650_4/sidewalk650_4_col"
+        ]
+      }
+    ]
+  }
+}

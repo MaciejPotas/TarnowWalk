@@ -39,10 +39,9 @@ static func build(d,square):
  body.name="Lot_osm-910126414"
  d.add_child(body)
  var center=Vector3(207.932,d.height(207.93,-216.86)-.54,-213.65)
- var bronze=d.material("7caaa3",.64,.32)
  var stone=d.material("988d79",.85)
  var dark=d.material("291f1a",.9)
- for tier in [[4.13,4.27,2.52,.62,stone],[4.05,4.13,7.61,5.67,brick],[4.29,4.29,.19,9.43,dark],[.14,4.51,2.47,10.736,bronze],[.025,.082,1.33,12.58,bronze]]:
+ for tier in [[4.13,4.27,2.52,.62,stone],[4.05,4.13,7.61,5.67,brick],[4.29,4.29,.19,9.43,dark]]:
   var cylinder=CylinderMesh.new()
   cylinder.radial_segments=40
   cylinder.top_radius=tier[0]
@@ -117,15 +116,7 @@ static func build(d,square):
  rockery.material_override=sandstone
  body.add_child(rockery)
  rockery.visibility_range_end=91.
- for i in 24:
-  var a=TAU*i/24.
-  var f=Basis(Vector3.UP,a)
-  d.box(center+f*Vector3(0,10.759,2.32),Vector3(.039,.042,4.95),bronze,a,Color.WHITE,.513)
-  if i%2:continue
-  for level in [[8.34,.71],[6.02,.66],[3.25,.48]]:
-   var p=center+f*Vector3(0,level[0],4.153-.0104*level[0])
-   d.box(p,Vector3(.168,level[1],.067),dark,a)
-   d.box(p+Vector3.UP*(level[1]*.5+.063),Vector3(.391,.123,.14),brick,a)
+ preload("res://v660/bastion_roof.gd").build(body,center)
  # Sandstone retaining wall, bronze relief panels and lamp at the gallery entrance.
  var p=Vector3(211.94,d.height(211.94,-230.3),-230.3)
  var f=Basis(Vector3.UP,.15)

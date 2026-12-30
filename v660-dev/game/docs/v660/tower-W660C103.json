@@ -1,0 +1,57 @@
+{
+  "tag": "W660C103",
+  "pck": "37570af989d916508895fd80b1701930db83cefb6fa488305b32ef0a8ac87a91",
+  "id": "osm-910126414",
+  "raw_edges": [
+    1,
+    4,
+    5,
+    7
+  ],
+  "edge_1": {
+    "max_radius_in_plan_m": 2.6538307532742156,
+    "minimum_drum_apothem_m": 4.037515201619168
+  },
+  "edge_7": {
+    "owner": "OldTownEast/@StaticBody3D@1697",
+    "contacts": [
+      {
+        "fraction": 0.25,
+        "face_m": 0.29,
+        "along_m": -0.7076183599380311,
+        "expected_m": 0.7882598089884097,
+        "hit_m": 0.788
+      },
+      {
+        "fraction": 0.5,
+        "face_m": -0.29,
+        "along_m": -0.9071396691265018,
+        "expected_m": 1.2788764519188165,
+        "hit_m": 1.279
+      },
+      {
+        "fraction": 0.5,
+        "face_m": 0.29,
+        "along_m": -0.05163638425675611,
+        "expected_m": 0.2452972965451581,
+        "hit_m": 0.245
+      },
+      {
+        "fraction": 0.75,
+        "face_m": -0.29,
+        "along_m": -0.251157693445227,
+        "expected_m": 0.7359139394755649,
+        "hit_m": 0.736
+      },
+      {
+        "fraction": 0.75,
+        "face_m": 0.29,
+        "along_m": 0.6043455914245187,
+        "expected_m": -0.2976652158980935,
+        "hit_m": -0.298
+      }
+    ],
+    "peak_delta_m": 0.00033478410190646013
+  },
+  "note": "Plan geometry only. No raw edge or acceptance status changed."
+}

@@ -64,10 +64,14 @@ def audit(tag):
     live={door_key(k,x,z,y,h) for k,x,z,y,h,*_ in entries}
     active={slot for slot,key in slots.items() if key in live}
     measured={f"{k}/{i}/{j}":peer for k,i,f,j,peer,edge in removed if edge==-1}
+    stairs={f"{k}/{i}/{j}":peer for k,i,f,j,peer,edge in removed if edge==-2 and f==0
+            and f"{k}/{i}/{j}" in slots}
+    import test_grand_wall as stair
+    verify(stairs==(stair.DOORS if stair.enabled(qa/tag) else {}),"invalid stair schedule")
     # Hand-modelled entrances are registered too, but do not use automatic bays.
     custom=live-set(slots.values())
     verify(len(active)+len(custom)==len(entries) and active.isdisjoint(measured),"entry mapping")
-    samples=decode(read(log,"door stance"),active|measured.keys())
+    samples=decode(read(log,"door stance"),active|measured.keys()|stairs.keys())
     floor_samples=read(log,"door paving")
     ground,alternates=None,set()
     if int(tag[5:])>=93:
@@ -84,6 +88,11 @@ def audit(tag):
     docs=game/"docs/v660"
     access=json.loads((docs/f"access-{tag}.json").read_bytes())
     verify(all(access[key]==value for key,value in meta.items()),"different access report")
+    if stairs:
+        verify(access["stair_openings"]==22 and access["stair_minimum_margin_m"]>.01,"stair evidence")
+        for slot,owner in stairs.items():
+            verify(slot not in active and slot.split("/")[0] in alternates,("no clear alternate",slot))
+            verify(all("OldTownEast/"+owner in hits for hits in samples[slot]),("stair wall",slot))
     # Isolate the pedestrian rule on this same export. Require a clear alternate door.
     before=review(tag,rings,cells,bays,alignment(cells,bays),check_clearance=True,
                   split_tiles=True,backing=True)
@@ -126,6 +135,7 @@ def audit(tag):
                 clear_positions_per_door=dict(histogram),
                 blocked_for_review=blocked,confirmed=changed)
     if ground is not None:report["pavement"]=ground
+    if stairs:report["stair_returns"]=stairs
     path=docs/f"stances-{tag}.json"
     if path.exists():verify(json.loads(path.read_bytes())==report,"preserve stance report")
     else:

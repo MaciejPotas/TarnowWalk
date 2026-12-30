@@ -334,8 +334,32 @@ static func sample_landing(world,space,fit,p,n,h,item,depth):
   pavement.append([surface.position.y-base.y,surface.normal.y,supports.find(ground_name),blocks])
  return [supports,pavement]
 
+static func stair_geometry(town):
+ # Inspect the batches used for rendering and the solid bodies separately.
+ # Include the sill and frame positions of both neighbouring elevations.
+ var area=AABB(Vector3(215.,-6.,22.),Vector3(18.,18.,24.))
+ for child in town.get_children():
+  if child is StaticBody3D and str(child.name).begins_with("GrandWall_"):
+   var hit=child.get_child(0)
+   var shape_pose=hit.global_transform
+   var centre=shape_pose.origin
+   var dims=hit.shape.size
+   print("TW660 stair wall ",JSON.stringify([str(child.name),centre.x,centre.y,centre.z,dims.x,dims.y,dims.z,shape_pose.basis.x.x,shape_pose.basis.x.z,shape_pose.basis.z.x,shape_pose.basis.z.z,hit.disabled,child.collision_layer]))
+  if not (child is MultiMeshInstance3D) or not child.multimesh or not child.is_visible_in_tree():continue
+  if not (child.global_transform*child.get_aabb()).intersects(area):continue
+  var multi=child.multimesh
+  if not (multi.mesh is BoxMesh) or not multi.mesh.size.is_equal_approx(Vector3.ONE):continue
+  for j in multi.instance_count:
+   var pose=child.global_transform*multi.get_instance_transform(j)
+   var p=pose.origin
+   if not area.has_point(p):continue
+   var size=pose.basis.get_scale().abs()
+   if size.x<.4 or size.y<.3:continue
+   print("TW660 stair fitting ",JSON.stringify([p.x,p.y,p.z,size.x,size.y,size.z,pose.basis.x.x/size.x,pose.basis.x.z/size.x,pose.basis.z.x/size.z,pose.basis.z.z/size.z]))
+
 static func check_accesses(world,space):
  var town=world.get_node("OldTownEast")
+ stair_geometry(town)
  var entries=0
  var pedestrian=CapsuleShape3D.new()
  pedestrian.radius=.31

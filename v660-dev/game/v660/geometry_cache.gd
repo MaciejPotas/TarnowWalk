@@ -32,7 +32,7 @@ static func write(world,path):
   names.append("OldTownEast/"+site)
  names.append("OldTownEast/Lot_osm-913610792/Envelope")
  names.append("OldTownEast/Rynek05Floor")
- for drum in ["StoneDrum","BrickDrum"]:names.append("OldTownEast/Lot_osm-910126414/"+drum)
+ for drum in ["StoneDrum","BrickDrum","StandingCopper","LoopHoles"]:names.append("OldTownEast/Lot_osm-910126414/"+drum)
  for site in preload("res://v660/pavilion_pair.gd").KEYS:
   names.append("OldTownEast/Lot_"+site+"/Envelope")
  var yard=AABB(Vector3(149.,5.72,-64.7),Vector3(39.,1.24,15.2))

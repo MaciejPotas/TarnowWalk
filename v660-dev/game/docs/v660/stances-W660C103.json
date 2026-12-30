@@ -1,0 +1,414 @@
+{
+  "blocked_for_review": {
+    "0F3D/10/0": [
+      "OldTownEast/Public_528_768/Public_528_768_col"
+    ],
+    "0F7F/7/0": [
+      "Krakowska/ground650650_5/ground650650_5_col"
+    ],
+    "0F7F/8/0": [
+      "Krakowska/ground650650_5/ground650650_5_col"
+    ],
+    "11AF/8/0": [
+      "OldTownEast/Public_768_720/Public_768_720_col"
+    ],
+    "11F9/2/0": [
+      "Krakowska/ground650650_2/ground650650_2_col"
+    ],
+    "D76E/3/1": [
+      "OldTownEast/@StaticBody3D@7357",
+      "OldTownEast/@StaticBody3D@7359",
+      "OldTownEast/@StaticBody3D@7361"
+    ],
+    "D7C8/7/1": [
+      "approaches/Approach walls"
+    ],
+    "DBC2/0/0": [
+      "OldTownEast/Public_48_912/Public_48_912_col"
+    ],
+    "DBC2/12/0": [
+      "OldTownEast/Public_48_912/Public_48_912_col"
+    ],
+    "DBC3/9/1": [
+      "OldTownEast/Public_48_864/Public_48_864_col"
+    ],
+    "DC6E/3/1": [
+      "OldTownEast/MarketContact_18"
+    ],
+    "DE04/1/0": [
+      "Krakowska/ground650650_7/ground650650_7_col"
+    ],
+    "DE04/15/0": [
+      "Krakowska/ground650650_7/ground650650_7_col",
+      "OldTownEast/Lot_osm-1036649359"
+    ],
+    "E022/0/4": [
+      "Krakowska/sidewalk650_4/sidewalk650_4_col"
+    ],
+    "E023/4/3": [
+      "Krakowska/ground650650_10/ground650650_10_col"
+    ],
+    "E16E/6/2": [
+      "OldTownEast/Public_1008_240/Public_1008_240_col",
+      "approaches/Approach walls"
+    ],
+    "E9B3/3/2": [
+      "Krakowska/ground650650_2/ground650650_2_col"
+    ],
+    "osm-1000027256/0/0": [
+      "City/Walk surface"
+    ],
+    "osm-1000027256/3/0": [
+      "City/Walk surface"
+    ],
+    "osm-1036095918/0/1": [
+      "Krakowska/ground650650_5/ground650650_5_col"
+    ],
+    "osm-1036095918/1/1": [
+      "Krakowska/sidewalk650_5/sidewalk650_5_col"
+    ],
+    "osm-1036095918/2/1": [
+      "Krakowska/ground650650_5/ground650650_5_col"
+    ],
+    "osm-1036095918/3/0": [
+      "Krakowska/sidewalk650_5/sidewalk650_5_col"
+    ],
+    "osm-1036649358/0/0": [
+      "Krakowska/ground650650_7/ground650650_7_col",
+      "OldTownEast/DH_Swit_DE03/@StaticBody3D@12602"
+    ],
+    "osm-1036649358/1/0": [
+      "Krakowska/ground650650_7/ground650650_7_col"
+    ],
+    "osm-1036649358/3/0": [
+      "Krakowska/ground650650_7/ground650650_7_col"
+    ],
+    "osm-1377050598/0/0": [
+      "Krakowska/sidewalk650_9/sidewalk650_9_col"
+    ],
+    "osm-1377050598/1/0": [
+      "Krakowska/sidewalk650_9/sidewalk650_9_col"
+    ],
+    "osm-1377050598/2/0": [
+      "Krakowska/sidewalk650_9/sidewalk650_9_col"
+    ],
+    "osm-1377050598/3/0": [
+      "Krakowska/sidewalk650_9/sidewalk650_9_col"
+    ],
+    "osm-213811527/1/0": [
+      "City/Walk surface"
+    ],
+    "osm-213811527/6/0": [
+      "City/Walk surface"
+    ],
+    "osm-213811542/10/0": [
+      "City/Walk surface"
+    ],
+    "osm-213811670/2/2": [
+      "City/Walk surface"
+    ],
+    "osm-221182839/1/2": [
+      "Krakowska/sidewalk650_4/sidewalk650_4_col"
+    ],
+    "osm-221182839/4/1": [
+      "Krakowska/ground650650_4/ground650650_4_col"
+    ],
+    "osm-221182839/6/1": [
+      "Krakowska/ground650650_4/ground650650_4_col"
+    ]
+  },
+  "clear_positions_per_door": {
+    "0": 37,
+    "1": 11,
+    "2": 28,
+    "3": 50,
+    "4": 74,
+    "5": 1768
+  },
+  "confirmed": {
+    "D67A/2/2": "OldTownEast/Lot_DF7D",
+    "DDDE/20/0": "OldTownEast/Lot_osm-913610792/Envelope",
+    "DF7D/17/2": "OldTownEast/Lot_D67A",
+    "E149/17/2": "OldTownEast/Lot_E14A",
+    "E14A/3/1": "OldTownEast/Lot_E149",
+    "E16E/8/0": "OldTownEast/@StaticBody3D@7141",
+    "osm-213811942/0/0": "OldTownEast/Foundation_Rynek_06_5",
+    "osm-999704096/0/0": "City/District walls",
+    "twB24b/1/3": "OldTownEast/Lot_twB24"
+  },
+  "custom_outside_grid": 89,
+  "entrances": 2057,
+  "log": "d695fbe3a915b64f127640e9a30c6427cc39fc02312c4d9454e3b0fea028ae16",
+  "mesh_checks": {
+    "DDDE/20/0": {
+      "overlaps": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "roof": [
+        10.124135017395018,
+        10.12413501739502,
+        10.12413501739502,
+        10.12413501739502,
+        10.12413501739502
+      ],
+      "wall": {
+        "count": 57,
+        "levels_m": [
+          5.769043235778811,
+          6.27904323577881,
+          6.759043235778811
+        ],
+        "material": "",
+        "owner": "OldTownEast/Lot_osm-913610792/Envelope",
+        "peak_m": 2.7965039850639046e-06
+      }
+    }
+  },
+  "parcels": "d71b42b668a35b08cf930116be322fa0b72cdfe7cc3e62ee7e254ccc95fb2b06",
+  "pavement": {
+    "clear_positions": {
+      "0": 5,
+      "1": 2,
+      "2": 5,
+      "3": 3,
+      "4": 2,
+      "5": 1951
+    },
+    "for_review": {
+      "D76E/3/1": [
+        [
+          0.000486373901367188,
+          0.998548567295074,
+          "OldTownEast/Public_1152_288/Public_1152_288_col",
+          [
+            "OldTownEast/@StaticBody3D@7361",
+            "OldTownEast/@StaticBody3D@7359",
+            "OldTownEast/@StaticBody3D@7357"
+          ]
+        ],
+        [
+          0.00801372528076172,
+          0.992508232593536,
+          "OldTownEast/Public_1152_288/Public_1152_288_col",
+          [
+            "OldTownEast/@StaticBody3D@7361",
+            "OldTownEast/@StaticBody3D@7359",
+            "OldTownEast/@StaticBody3D@7357"
+          ]
+        ],
+        [
+          0.0267243385314941,
+          0.992508232593536,
+          "OldTownEast/Public_1152_288/Public_1152_288_col",
+          [
+            "OldTownEast/@StaticBody3D@7361",
+            "OldTownEast/@StaticBody3D@7359",
+            "OldTownEast/@StaticBody3D@7357"
+          ]
+        ],
+        [
+          0.0454344749450684,
+          0.992508232593536,
+          "OldTownEast/Public_1152_288/Public_1152_288_col",
+          [
+            "OldTownEast/@StaticBody3D@7361",
+            "OldTownEast/@StaticBody3D@7359",
+            "OldTownEast/@StaticBody3D@7357"
+          ]
+        ],
+        [
+          0.0641450881958008,
+          0.992508232593536,
+          "OldTownEast/Public_1152_288/Public_1152_288_col",
+          [
+            "OldTownEast/@StaticBody3D@7361",
+            "OldTownEast/@StaticBody3D@7359",
+            "OldTownEast/@StaticBody3D@7357"
+          ]
+        ]
+      ],
+      "D7C8/7/1": [
+        [
+          0.0422792434692383,
+          0.999845325946808,
+          "OldTownEast/Public_1056_288/Public_1056_288_col",
+          [
+            "approaches/Approach walls"
+          ]
+        ],
+        [
+          0.0385932922363281,
+          0.999846458435059,
+          "OldTownEast/Public_1056_288/Public_1056_288_col",
+          [
+            "approaches/Approach walls"
+          ]
+        ],
+        [
+          0.0348930358886719,
+          0.999846458435059,
+          "OldTownEast/Public_1056_288/Public_1056_288_col",
+          [
+            "approaches/Approach walls"
+          ]
+        ],
+        [
+          0.031224250793457,
+          0.999843835830688,
+          "OldTownEast/Public_1056_288/Public_1056_288_col",
+          [
+            "approaches/Approach walls"
+          ]
+        ],
+        [
+          0.0275192260742188,
+          0.999843835830688,
+          "OldTownEast/Public_1056_288/Public_1056_288_col",
+          [
+            "approaches/Approach walls"
+          ]
+        ]
+      ],
+      "DC6E/3/1": [
+        [
+          0.0581092834472656,
+          0.998828768730164,
+          "OldTownEast/Public_1104_240/Public_1104_240_col",
+          [
+            "OldTownEast/MarketContact_18"
+          ]
+        ],
+        [
+          0.0502958297729492,
+          0.998828768730164,
+          "OldTownEast/Public_1104_240/Public_1104_240_col",
+          [
+            "OldTownEast/MarketContact_18"
+          ]
+        ],
+        [
+          0.0430583953857422,
+          0.998751997947693,
+          "OldTownEast/Public_1104_240/Public_1104_240_col",
+          [
+            "OldTownEast/MarketContact_18"
+          ]
+        ],
+        [
+          0.0360603332519531,
+          0.9987473487854,
+          "OldTownEast/Public_1104_240/Public_1104_240_col",
+          [
+            "OldTownEast/MarketContact_18"
+          ]
+        ],
+        [
+          0.0290241241455078,
+          0.9987473487854,
+          "OldTownEast/Public_1104_240/Public_1104_240_col",
+          [
+            "OldTownEast/MarketContact_18"
+          ]
+        ]
+      ],
+      "E16E/6/2": [
+        [
+          0.119405746459961,
+          0.973587393760681,
+          "OldTownEast/Public_1008_240/Public_1008_240_col",
+          [
+            "approaches/Approach walls"
+          ]
+        ],
+        [
+          0.0699977874755859,
+          0.973587393760681,
+          "OldTownEast/Public_1008_240/Public_1008_240_col",
+          [
+            "approaches/Approach walls"
+          ]
+        ],
+        [
+          0.0205869674682617,
+          0.973587393760681,
+          "OldTownEast/Public_1008_240/Public_1008_240_col",
+          [
+            "approaches/Approach walls"
+          ]
+        ],
+        [
+          -0.0288238525390625,
+          0.973587393760681,
+          "OldTownEast/Public_1008_240/Public_1008_240_col",
+          [
+            "approaches/Approach walls"
+          ]
+        ],
+        [
+          -0.0809288024902344,
+          0.963263034820557,
+          "OldTownEast/Public_1008_240/Public_1008_240_col",
+          [
+            "approaches/Approach walls"
+          ]
+        ]
+      ],
+      "osm-221182839/1/2": [
+        [
+          -0.0316915512084961,
+          0.999687671661377,
+          "Krakowska/ground650650_4/ground650650_4_col",
+          [
+            "Krakowska/sidewalk650_4/sidewalk650_4_col"
+          ]
+        ],
+        [
+          -0.0302982330322266,
+          0.999687671661377,
+          "Krakowska/ground650650_4/ground650650_4_col",
+          [
+            "Krakowska/sidewalk650_4/sidewalk650_4_col"
+          ]
+        ],
+        [
+          -0.0289039611816406,
+          0.999687671661377,
+          "Krakowska/ground650650_4/ground650650_4_col",
+          [
+            "Krakowska/sidewalk650_4/sidewalk650_4_col"
+          ]
+        ],
+        [
+          -0.0275087356567383,
+          0.999687671661377,
+          "Krakowska/ground650650_4/ground650650_4_col",
+          [
+            "Krakowska/sidewalk650_4/sidewalk650_4_col"
+          ]
+        ],
+        [
+          -0.0261144638061523,
+          0.999687671661377,
+          "Krakowska/ground650650_4/ground650650_4_col",
+          [
+            "Krakowska/sidewalk650_4/sidewalk650_4_col"
+          ]
+        ]
+      ]
+    },
+    "positions": 10380
+  },
+  "pck": "37570af989d916508895fd80b1701930db83cefb6fa488305b32ef0a8ac87a91",
+  "positions": 10380,
+  "profiles": 27089,
+  "stair_returns": {
+    "D63D/5/3": "GrandWall_032",
+    "DB7B/3/4": "GrandWall_035"
+  },
+  "tag": "W660C103",
+  "walls": 5224
+}

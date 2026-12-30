@@ -67,6 +67,8 @@ def audit(tag):
         from test_tarnovia_bank import audit as check_bank, NAME
         check_bank(tag)
         pending.remove(NAME)
+        from test_grand_wall import resolve_stairs
+        resolve_stairs(root,current,pending)
     verify(set(current["pavement"]["for_review"])==pending,"unexplained changes elsewhere")
     report=dict(**meta,vertices=count,checks=checks,pending=sorted(pending))
     path=docs/f"sill-grades-{tag}.json"

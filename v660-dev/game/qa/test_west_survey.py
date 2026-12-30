@@ -98,6 +98,8 @@ def additional_cameras(files):
         cameras.add("DDB9")
     if "v660/geometry_cache.gd" in files and "Zydowska_4_D76E" in files["v660/geometry_cache.gd"].read_text("utf8"):
         cameras.add("D76E")
+    if "v660/district.gd" in files and "func stair_return(" in files["v660/district.gd"].read_text("utf8"):
+        cameras.update(["D63D","DB7B"])
     if "v660/motion_academy.gd" in files and "AcademyLantern" in files["v660/motion_academy.gd"].read_text("utf8"):
         cameras.add("DD1B")
     if "v660/geometry_cache.gd" in files and "Bernardynska_24a_Apse" in files["v660/geometry_cache.gd"].read_text("utf8"):
