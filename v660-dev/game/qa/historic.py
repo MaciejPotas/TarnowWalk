@@ -225,6 +225,10 @@ def inventory():
             tier = 'A'
         refs = [v['reference'] for v in records if v['reference'].startswith('http')] + photos[pid]
         refs.extend('https://www.openstreetmap.org/node/'+node for node in nodes)
+        if pid=='DC94':
+            addr='Brama Pilzneńska 3'
+            addresses=[addr]
+            refs.append('https://komunikacja.tarnow.pl/kontakt/')
         if pid=='E094':
             addr='Brama Pilzneńska 5'
             addresses=[addr]

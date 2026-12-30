@@ -121,6 +121,38 @@ class SpotTest(unittest.TestCase):
                 start+='TW_19_APPROACH '+json.dumps([[x,.001,[3.54]*3] for x in side])+'\n'
                 for token in ('13.305','2.088','1.436','9.491','3.41','3.546','10.197','3.54','11.7729','TW_19_APPROACH'):
                     with self.assertRaises(ValueError):w.check(start[mark:].replace(token,'0',1))
+            if area=='tickets':
+                import pilznenska3 as bp3
+                fixture='TW_ARCH_SLOPES {"DC94":5}\n'
+                def add3(key,value):
+                    return key+' '+json.dumps(value)+'\n'
+                doors=[]
+                for (s,i),(x,b,y,h) in bp3.DOORS.items():
+                    doors.append([s,i,x,b,y,h])
+                    paths=[]
+                    for j,delta in enumerate(bp3.DROP[s,i]):
+                        node='town/BP3Stair'+str(i) if s==2 and (j==0 or i==0) else 'road'
+                        paths.append([y-h*.5-delta,node,0,'town/Lot_DC94'])
+                    fixture+=add3('TW660 access path',['DC94',x,b,y,h,0,1,paths])
+                    node='town/BP3Landing'+str(i) if s==2 else 'road'
+                    fixture+=add3('TW660 door paving',['DC94',s,i,[node],[[0,1,0,[]]]*5])
+                bays=[]
+                for s,row in bp3.AXES.items():
+                    for i,x in enumerate(row):
+                        for k in range(3):
+                            door=k==0 and (s,i) in bp3.DOORS
+                            y=[5.336,8.897,12.048][k] if s==2 else 4.582+3.702*k
+                            h=2.1
+                            if door:y,h=bp3.DOORS[s,i][2:]
+                            bays.append([s,k,i,x,y,1.3,h,door])
+                fixture+=add3('TW_BP3',[bays,doors,bp3.TREADS])
+                fixture+=add3('TW_BP3_RAIL',[.766,.766])
+                tracks=[[a+(b-a)*j/(n-1) for j in range(n)] for n,(a,b) in zip(bp3.COUNTS,bp3.STOPS)]
+                fixture+=add3('TW_BP3_FOOT',tracks)
+                for token in ('TW_BP3_FOOT','12.048','3.53956','5.386','town/Lot_DC94','3.2341',
+                              'BP3Stair0','BP3Landing2','0.766','TW660 door paving','"DC94":5','394.60156'):
+                    with self.assertRaises(ValueError,msg=token):bp3.check(fixture.replace(token,'0',1),True)
+                start+=fixture
             if area=='bp5':
                 import pilznenska5 as bp
                 fixture='TW_ARCH_SLOPES {"E094":41}\n'
