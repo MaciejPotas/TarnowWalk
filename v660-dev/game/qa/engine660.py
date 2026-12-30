@@ -1,0 +1,210 @@
+"""Tarnow Walk QA. Never switch desktops or fall back to visible rendering."""
+import argparse
+import ctypes as C
+from ctypes import wintypes as W
+import json
+import os
+from pathlib import Path
+import subprocess as sp
+import sys
+import time
+from contextlib import contextmanager, ExitStack
+
+def command(args, mode="headless"):
+    if mode == "interactive":
+        return list(args)
+    if mode not in ("headless", "background"):
+        raise ValueError(mode)
+    exe, *opts = map(str,args)
+    cut = opts.index("--") if "--" in opts else len(opts)
+    tail = opts[cut:]
+    engine = [x for x in opts[:cut] if x not in ("--fullscreen","-f","--headless","--windowed")]
+    if any(x in engine for x in ("--audio-driver","--display-driver","--resolution","--position","--max-fps")):
+        raise ValueError("QA owns display and audio flags")
+    switches = ["--headless"] if mode=="headless" else ["--windowed","--resolution","1920x1080","--max-fps","30"]
+    return [exe,*switches,"--audio-driver","Dummy",*engine,*tail]
+
+def focus_test(report):
+    """Strict test, run while the foreground application remains idle."""
+    return (report["exit"]==0 and report["embedded"] and not report["game_focused"]
+            and report["foreground_samples"]>0 and report["same_foreground"] and report["changes"]==0)
+
+def valid_display(row):
+    # Old recordings retain their original fullscreen contract.
+    return (row["fullscreen"]==0 and row["size"]==[1920,1080]
+            if row.get("isolated") else row["fullscreen"] in (3,4))
+
+class Startup(C.Structure):
+    _fields_ = [("cb",W.DWORD),("reserved",W.LPWSTR),("desktop",W.LPWSTR),("title",W.LPWSTR),
+                *((x,W.DWORD) for x in ("x","y","width","height","cols","rows","fill","flags")),
+                ("show",W.WORD),("size",W.WORD),("data",W.LPVOID),
+                ("stdin",W.HANDLE),("stdout",W.HANDLE),("stderr",W.HANDLE)]
+
+class Handles(C.Structure):
+    _fields_ = [("process",W.HANDLE),("thread",W.HANDLE),("pid",W.DWORD),("tid",W.DWORD)]
+
+def api(lib,name,result,*args):
+    f=getattr(lib,name)
+    f.restype,f.argtypes=result,args
+    return f
+
+class Background:
+    def __init__(self,args,cwd,env,stack):
+        if sys.platform!="win32":
+            raise RuntimeError("PENDING_VISUAL: Win32 host required")
+        k=C.WinDLL("kernel32",use_last_error=True)
+        u=C.WinDLL("user32",use_last_error=True)
+        close=api(k,"CloseHandle",W.BOOL,W.HANDLE)
+        mutex=api(k,"CreateMutexW",W.HANDLE,W.LPVOID,W.BOOL,W.LPCWSTR)
+        guard=mutex(None,False,r"Local\TarnowWalk660Background")
+        if not guard:raise C.WinError(C.get_last_error())
+        stack.callback(close,guard)
+        if C.get_last_error()==183:raise RuntimeError("A render is already running")
+        self.foreground=api(u,"GetForegroundWindow",W.HWND)
+        self.owner=api(u,"GetWindowThreadProcessId",W.DWORD,W.HWND,C.POINTER(W.DWORD))
+        self.start=self.foreground()
+        self.changes=self.samples=0
+        self.last=self.start
+        self.stolen=False
+        self.t0=time.perf_counter()
+        # Parent exists before the engine starts and is never shown. A child
+        # of a hidden parent remains hidden even on ShowWindow(SW_SHOW).
+        create=api(u,"CreateWindowExW",W.HWND,W.DWORD,W.LPCWSTR,W.LPCWSTR,W.DWORD,
+                   C.c_int,C.c_int,C.c_int,C.c_int,W.HWND,W.HMENU,W.HINSTANCE,W.LPVOID)
+        self.parent=create(0x08000080,"STATIC","TW660 GPU",0x80000000,
+                           -30000,-30000,1920,1080,None,None,None,None)
+        if not self.parent:raise C.WinError(C.get_last_error())
+        stack.callback(api(u,"DestroyWindow",W.BOOL,W.HWND),self.parent)
+        self.peek=api(u,"PeekMessageW",W.BOOL,C.POINTER(W.MSG),W.HWND,W.UINT,W.UINT,W.UINT)
+        self.dispatch=api(u,"DispatchMessageW",C.c_ssize_t,C.POINTER(W.MSG))
+        self.visible=api(u,"IsWindowVisible",W.BOOL,W.HWND)
+        self.find=api(u,"FindWindowExW",W.HWND,W.HWND,W.HWND,W.LPCWSTR,W.LPCWSTR)
+        self.rect=api(u,"GetWindowRect",W.BOOL,W.HWND,C.POINTER(W.RECT))
+        self.monitor=api(u,"MonitorFromRect",W.HANDLE,C.POINTER(W.RECT),W.DWORD)
+        self.embedded=False
+        self.windows=set()
+        self.getparent=api(u,"GetParent",W.HWND,W.HWND)
+        self.getstyle=api(u,"GetWindowLongW",W.LONG,W.HWND,C.c_int)
+        # Godot for Windows can implement --wid as an owned popup.
+        # Watch its native bounds, including the first splash, not just children.
+        callback=C.WINFUNCTYPE(W.BOOL,W.HWND,W.LPARAM)
+        self.enum=api(u,"EnumThreadWindows",W.BOOL,W.DWORD,callback,W.LPARAM)
+        self.handles=[]
+        self.visit=callback(lambda hwnd,_: self.handles.append(hwnd) or True)
+        area=W.RECT(-32400,-30400,-27600,-27600)
+        if self.monitor(C.byref(area),0):raise RuntimeError("QA coordinates overlap a display")
+        args[1:1]=["--wid",str(self.parent),"--position","-30000,-30000","--single-window","--accessibility","disabled"]
+        launch=api(k,"CreateProcessW",W.BOOL,W.LPCWSTR,W.LPWSTR,W.LPVOID,W.LPVOID,W.BOOL,W.DWORD,
+                   W.LPVOID,W.LPCWSTR,C.POINTER(Startup),C.POINTER(Handles))
+        si=Startup(cb=C.sizeof(Startup),flags=1,show=0)
+        self.info=Handles()
+        envblock=C.create_unicode_buffer("".join(f"{key}={value}\0" for key,value in
+                                            sorted(env.items(),key=lambda item:item[0].upper())))
+        flags=sp.CREATE_NO_WINDOW|sp.BELOW_NORMAL_PRIORITY_CLASS|0x400
+        self.args=args
+        self.returncode=None
+        self.wait_for=api(k,"WaitForSingleObject",W.DWORD,W.HANDLE,W.DWORD)
+        self.exit_code=api(k,"GetExitCodeProcess",W.BOOL,W.HANDLE,C.POINTER(W.DWORD))
+        self.terminate_process=api(k,"TerminateProcess",W.BOOL,W.HANDLE,W.UINT)
+        self.receipt=Path(cwd)/"isolation.json"
+        if not launch(str(Path(args[0]).resolve()),C.create_unicode_buffer(sp.list2cmdline(args)),
+                      None,None,False,flags,envblock,str(cwd),C.byref(si),C.byref(self.info)):
+            raise C.WinError(C.get_last_error())
+        close(self.info.thread)
+        stack.callback(close,self.info.process)
+
+    def poll(self):
+        if self.returncode is not None:return self.returncode
+        msg=W.MSG()
+        while self.peek(C.byref(msg),self.parent,0,0,1):self.dispatch(C.byref(msg))
+        self.handles.clear()
+        self.enum(self.info.tid,self.visit,0)
+        child=self.find(self.parent,None,None,None)
+        if child:self.handles.append(child)
+        for hwnd in self.handles:
+            if not self.visible(hwnd) and hwnd!=child:continue
+            owner=W.DWORD()
+            self.owner(hwnd,C.byref(owner))
+            parent=self.getparent(hwnd)
+            rect=W.RECT()
+            ok=self.rect(hwnd,C.byref(rect))
+            state=(hwnd,parent,owner.value,self.visible(hwnd),hex(self.getstyle(hwnd,-16)&0xffffffff),rect.left,rect.top,rect.right,rect.bottom)
+            self.windows.add(state)
+            if owner.value==self.info.pid and parent==self.parent and ok:self.embedded=True
+            if owner.value==self.info.pid and (not ok or self.visible(hwnd) and self.monitor(C.byref(rect),0) or self.visible(self.parent)):
+                self.kill()
+                raise RuntimeError("QA child became visible")
+        window=self.foreground()
+        pid=W.DWORD()
+        if window:self.owner(window,C.byref(pid))
+        self.samples+=1
+        self.changes+=int(window!=self.last)
+        self.last=window
+        if pid.value==self.info.pid:
+            self.stolen=True
+            self.kill()
+            raise RuntimeError("Foreground isolation failed")
+        if self.wait_for(self.info.process,0)==0:
+            code=W.DWORD()
+            if not self.exit_code(self.info.process,C.byref(code)):raise C.WinError(C.get_last_error())
+            self.returncode=code.value
+        return self.returncode
+
+    def wait(self,timeout=None):
+        deadline=time.monotonic()+timeout if timeout is not None else None
+        while self.poll() is None:
+            if deadline is not None and time.monotonic()>=deadline:raise sp.TimeoutExpired(self.args,timeout)
+            if self.wait_for(self.info.process,20)==0xffffffff:raise C.WinError(C.get_last_error())
+        return self.returncode
+
+    def kill(self):
+        self.terminate_process(self.info.process,1)
+        self.wait_for(self.info.process,5000)
+
+    terminate=kill
+
+    def finish(self):
+        if self.returncode is None and self.poll() is None:self.kill()
+        result=dict(pid=self.info.pid,seconds=time.perf_counter()-self.t0,foreground_samples=self.samples,
+                    same_foreground=self.start==self.last,changes=self.changes,game_focused=self.stolen,
+                    exit=self.returncode,hidden_parent=True,embedded=self.embedded,windows=sorted(self.windows,key=str))
+        self.receipt.write_text(json.dumps(result,indent=2))
+        print("TW660 isolation",result,flush=True)
+        if not self.embedded and self.returncode==0:raise RuntimeError("Cannot verify offscreen render window")
+
+@contextmanager
+def process(args,*,cwd,env=None,mode=None,**kwargs):
+    mode=mode or ("background" if "--headless" not in args and ("--qa660" in args or "--render-profiles" in args) else "headless")
+    cmd=command(args,mode)
+    options=dict(os.environ if env is None else env)
+    if mode!="interactive":
+        if options.get("APPDATA")==os.environ.get("APPDATA"):
+            options["APPDATA"]=str(Path(cwd).resolve()/"qa-user")
+        options["LOCALAPPDATA"]=options["APPDATA"]
+        options["TW660_ISOLATED"]="1"
+    if mode=="background":
+        with ExitStack() as stack:
+            child=Background(cmd,cwd,options,stack)
+            try:yield child
+            finally:child.finish()
+    else:
+        with sp.Popen(cmd,cwd=cwd,env=options,creationflags=sp.CREATE_NO_WINDOW if os.name=="nt" else 0,**kwargs) as child:
+            try:yield child
+            finally:
+                if child.poll() is None:child.kill()
+
+def run(args,*,timeout=None,check=False,**kwargs):
+    with process(args,**kwargs) as child:
+        result=sp.CompletedProcess(child.args,child.wait(timeout))
+    if check:result.check_returncode()
+    return result
+
+if __name__=="__main__":
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--mode",choices=["background","headless","interactive"],default="headless")
+    p.add_argument("--timeout",type=float,default=420)
+    p.add_argument("folder",type=Path)
+    p.add_argument("flags",nargs=argparse.REMAINDER)
+    opt=p.parse_args()
+    folder=opt.folder.resolve()
+    run([str(folder/"TarnowWalk.exe"),*opt.flags],mode=opt.mode,cwd=folder,timeout=opt.timeout,check=True)
