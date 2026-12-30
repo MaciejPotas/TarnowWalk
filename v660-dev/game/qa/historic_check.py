@@ -51,6 +51,10 @@ C125_DETAILS=frozenset('historic-'+name for name in (
     'E092-gable', 'E092-street', 'E092-entry', 'E092-side', 'E092-plan',
     'BP4-west', 'BP4-roof', 'BP4-door', 'BP4-walk', 'BP4-lamps'))
 
+C126_DETAILS=frozenset('historic-'+name for name in (
+    'E092-upper','E092-portal','E092-plaster','DCF3-red','DCF3-south',
+    'DCF3-upper','DCF3-steps','DC36-blends','DC36-upper','DC36-lantern'))
+
 def garden_transition(original,images):
     # The old door is now inside the garden wall. Only this one camera moves.
     for index,x,z in [(original,381.738,-122.195),(images,368.189,-141.67)]:
@@ -61,11 +65,15 @@ def garden_transition(original,images):
                4.65<point[1]<5.6 and fields[2]==43.,'unexpected garden camera')
     ensure(original[GARDEN_DOOR][1][3:]==images[GARDEN_DOOR][1][3:],'garden profile changed')
 
-def new_baselines(original,images,ids,new_ids,details=False,relocate=False,garden=False):
+def new_baselines(original,images,ids,new_ids,details=False,relocate=False,garden=False,returns=False):
     """Only allow complete, explicitly requested baseline sets on new lots."""
     ensure(not set(ids).intersection(new_ids),'baseline-only lot cannot receive a review')
     ensure(len(new_ids)==len(set(new_ids)) and all(key.isalnum() for key in new_ids),'baseline-only ids')
     additions={'views/'+pid+'-'+view for pid in new_ids for view in VIEWS|{'control'}}
+    if returns:
+        ensure(not any((details,relocate,garden)) and {'DCF3','DC36','E092'}<=set(ids),
+               'street returns need all three original pairs')
+        additions.update(C126_DETAILS)
     if garden:
         ensure(not details and not relocate and 'E092' not in ids and 'E092' not in new_ids
                and 'BP4' in ids and GARDEN_DOOR in original,'garden migration scope')
@@ -82,7 +90,7 @@ def new_baselines(original,images,ids,new_ids,details=False,relocate=False,garde
     ensure(set(images)==set(original)|additions,'missing or unexpected camera(s)')
     return sorted(additions)
 
-def evidence(folder, before, ids, use_startup=False, baseline_only=(), details=False, relocate=False, garden=False):
+def evidence(folder, before, ids, use_startup=False, baseline_only=(), details=False, relocate=False, garden=False, returns=False):
     from PIL import Image, ImageStat
     isolation=json.loads((folder/"isolation.json").read_bytes())
     ensure(engine660.focus_test(isolation),"window isolation")
@@ -92,7 +100,7 @@ def evidence(folder, before, ids, use_startup=False, baseline_only=(), details=F
     ensure('"E7C8": 20' in log and "TW_BIMA perimeter 84 blocked []" in log,"retired survey or perimeter")
     images=historic_report.cameras(folder)
     original=historic_report.cameras(before)
-    additions=new_baselines(original,images,ids,baseline_only,details,relocate,garden)
+    additions=new_baselines(original,images,ids,baseline_only,details,relocate,garden,returns)
     retired=[OLD_JUNCTION] if relocate else []
     if garden:
         garden_transition(original,images)
@@ -139,9 +147,10 @@ if __name__=='__main__':
     parser.add_argument('--c121-details',action='store_true',help='First complete supplemental set for DAC2, DBAB, BP4')
     parser.add_argument('--bp4-junction',action='store_true',help='Retire the view inside BP4 and start the east junction baseline')
     parser.add_argument('--c125-garden',action='store_true',help='Start garden detail and new street baselines after C124')
+    parser.add_argument('--c126-returns',action='store_true',help='First street-level views of DCF3, DC36 and E092')
     opt=parser.parse_args()
     report=evidence(opt.folder,opt.before,opt.ids.split(','),opt.startup_market,
-                    opt.baseline_only.split(',') if opt.baseline_only else [], opt.c121_details,opt.bp4_junction,opt.c125_garden)
+                    opt.baseline_only.split(',') if opt.baseline_only else [], opt.c121_details,opt.bp4_junction,opt.c125_garden,opt.c126_returns)
     print({k:v for k,v in report.items() if k!='public_views'})
     if opt.output:opt.output.write_text(json.dumps(report,indent=2)+'\n','utf8')
     ensure(not report['missing'],'missing view(s)')

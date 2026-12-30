@@ -168,8 +168,10 @@ const SCOPES={
  "moslife":[["DF14","E8A5","DB06","DB05"],[-881,81],["DF14-stop","DF14-drive","DF14-walk","DF14-plan","DF14-shelter","DF14-bench","DF14-back"]],
  "mos03":[["DF10"], [-1013, 58], ["DF10-shelter", "DF10-angle", "DF10-bench", "DF10-drive", "DF10-back", "DF10-plan", "DF10-walk"]],
  "mosjoin":[["DF14", "E8A5", "DB06", "DB05"], [-881, 81], ["DF14-east", "DF14-west", "DF14-plan"]],
+ "weks19":[["DC36"],[385,-108],["DC36-corner","DC36-blends","DC36-upper","DC36-lantern"]],
+ "kreta10":[["DCF3"],[365,-120],["DCF3-east","DCF3-door","DCF3-corner","DCF3-red","DCF3-south","DCF3-upper","DCF3-steps"]],
  "garden":[["E092","BP4"],[384,-136],["E092-gable","E092-street","E092-entry","E092-side","E092-plan","E092-garden","E092-leaf","E092-bench","E092-gate","BP4-west","E092-summer"]],
- "z22":[["E092"],[381,-135],["E092-gable","E092-street","E092-entry","E092-side","E092-plan"]],
+ "z22":[["E092"],[381,-135],["E092-upper","E092-portal","E092-plaster","E092-entry","E092-gate"]],
  "bp4west":[["BP4"],[399,-134],["BP4-west","BP4-roof","BP4-door","BP4-walk","BP4-lamps"]],
  "bp4join":[["E092","E093","BP4"],[396,-143],["BP4-arch","BP4-plan","BP4-yard","BP4-bend","BP4-corner"]],
  "bp4":[["BP4"],[399,-134],["BP4-corner","BP4-front","BP4-plan","BP4-clock","BP4-east","BP4-door"]],
@@ -321,6 +323,8 @@ func start():
    initial_doors=scene.entrance_points.get("twL02",[]).size()
    built.append(row[0])
  await scene.finish_joinery()
+ if "DC36" in targets:preload("res://v660/wekslarska19.gd").new().build(scene)
+ if "DCF3" in targets:preload("res://v660/kreta10.gd").new().build(scene)
  if "E092" in targets:preload("res://v660/ogrod22.gd").new().build(scene)
  if "DAC2" in targets:
   load("res://v660/gold.gd").new().local_offices(scene)
@@ -398,6 +402,20 @@ func start():
   var valid=await check_lwfront()
   if not valid:
    push_error("Frontage approach or collision mismatch")
+   get_tree().quit(2)
+   return
+ if "DC36" in targets:
+  await get_tree().physics_frame
+  await get_tree().physics_frame
+  if not preload("res://v660/wekslarska19.gd").probes(scene.get_world_3d().direct_space_state):
+   push_error("Wekslarska 19 pavement")
+   get_tree().quit(2)
+   return
+ if "DCF3" in targets:
+  await get_tree().physics_frame
+  await get_tree().physics_frame
+  if not preload("res://v660/kreta10.gd").probes(scene.get_world_3d().direct_space_state):
+   push_error("Kręta 10 thresholds")
    get_tree().quit(2)
    return
  if "E092" in targets:

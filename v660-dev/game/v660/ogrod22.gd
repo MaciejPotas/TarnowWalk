@@ -24,6 +24,11 @@ var wood
 var frame=preload("res://v660/models.gd").new()
 var rng=RandomNumberGenerator.new()
 var tips=[]
+var grate_count=0
+var clear_width=0.
+var ridge_y=0.
+var front_bays=[]
+var groups=[]
 
 func orient(a,b):
  base=a
@@ -64,6 +69,7 @@ func end_wall():
  var node=MeshInstance3D.new()
  node.name="Z22_Gable"
  node.mesh=st.commit()
+ ridge_y=node.mesh.get_aabb().end.y
  node.material_override=lime
  d.add_child(node)
  box(l*.5,5.651,.11,l,7.93,.042,sand)
@@ -85,11 +91,18 @@ func end_wall():
   box(7.451+side*.438,11.24,.287,.045,.58,.087,iron)
  box(7.451,10.96,.28,.958,.053,.08,iron)
  orient(Vector3(383.73,0.,-136.0),Vector3(387.01,0.,-137.14))
+ for h in [13.416,9.994]:
+  box(1.039,h,.052,1.128,1.52,.118,sand)
+ for h in [4.23,7.035,9.83,12.641,15.422,17.989]:
+  box(.176,h,.123,.149,.061,.282,iron)
  pane(1.039,13.416,.961,1.326,wood)
  pane(1.039,9.994,.961,1.286,wood)
  box(.176,10.457,.179,.104,16.134,.109,beam)
 
 func grate(x,y,w,h,bulge):
+ for side in [-1,1]:
+  for dy in [-.368,.368]:
+   box(x+side*w*.464,y+h*dy,.251,.049,.058,.202,iron)
  for j in 9:
   var dx=(j-4)*w*.116
   box(x+dx,y+.096,.337,.025,h-.192,.028,iron)
@@ -116,17 +129,25 @@ func frontage():
  for x in [.213,l-.208]:
   box(x,9.092,.261,.113,11.803,.122,beam)
   for j in 6:box(x,4.02+j*1.877,.269,.171,.089,.16,iron)
+ for group in [[0,1],[2,4],[5,6]]:
+  var center=(bays[group[0]]+bays[group[1]])*.5
+  var span=bays[group[1]]-bays[group[0]]+1.655
+  groups.append([center,span])
+  for band in [[7.973,.141,.434],[10.592,.143,.439],[10.695,.088,.486],[11.552,.127,.403]]:
+   box(center,band[0],.106+band[2]*.5,span,band[1],band[2],beam)
+   box(center,band[0]+band[1]*.512,.123+band[2]*.5,span+.039,.035,band[2],sand)
+  box(center,10.421,.187,span-.058,.179,.137,sand)
  for i in bays.size():
   var x=bays[i]
   for y in [9.141,12.767]:
    pane(x,y,1.151,2.203,chalk)
    if d.measuring:d.survey_bays.append(["E092",4,1 if y<11. else 2,i,false,at(x,0.,0.).x,at(x,0.,0.).z,y,1.151,2.203])
    for side in [-1,1]:
-    box(x+side*.669,y,.211,.116,2.398,.159,stone_color(i))
-   box(x,y+1.241,.204,1.549,.177,.22,stone_color(i))
+    box(x+side*.669,y,.211,.116,2.398,.159,beam)
+   box(x,y+1.241,.204,1.549,.177,.22,beam)
    if y>11.:
-    box(x,y+1.417,.237,.248,.291,.203,stone_color(i))
-    box(x,y-1.244,.267,1.481,.078,.297,iron)
+    box(x,y+1.417,.237,.248,.291,.203,beam)
+    box(x,y-1.284,.258,1.474,.062,.293,iron)
    else:
     box(x,y-1.581,.168,1.403,.576,.103,beam)
     box(x,y-1.592,.239,1.239,.436,.089,sand)
@@ -151,15 +172,32 @@ func frontage():
    label.rotation.y=yaw
    label.visibility_range_end=32.
    d.add_child(label)
+  elif i==4:
+   # The photograph shows a tall, dark opening. Its use is uncertain.
+   var h=6.639-foot
+   box(x,foot+h*.5,.189,1.254,h,.066,wood)
+   box(x,foot+h*.5,.235,1.103,h-.054,.055,iron)
+   box(x,6.682,.173,1.398,.128,.241,sand)
+   for side in [-1,1]:
+    box(x+side*.625,foot+h*.5,.244,.114,h,.195,cream)
+   for dy in [6.127,6.492]:box(x,dy,.279,1.085,.06,.037,wood)
+   box(x,foot+.044,.287,1.132,.093,.261,ash)
   else:
    var h=1.926 if i<5 else 1.736
    var y=5.188
    pane(x,y,1.064,h,wood)
-   if i in [0,2,3,4]:grate(x,y,1.102,h,.142)
-  if d.measuring:d.survey_bays.append(["E092",4,0,i,i==1,at(x,0.,0.).x,at(x,0.,0.).z,foot+1.251 if i==1 else 5.188,1.321 if i==1 else 1.064,2.502 if i==1 else (1.926 if i<5 else 1.736)])
-
-func stone_color(i):
- return brick if i in [0,1,5,6] else beam
+   if i in [0,2,3,6]:grate(x,y,1.102,h,.142)
+   if i==3:
+    box(x,6.545,.228,2.273,.554,.124,iron)
+    box(x,6.545,.312,2.169,.47,.058,ash)
+   if i>4:
+    for side in [-1,1]:box(x+side*.628,5.193,.232,.207,2.071,.212,sand)
+  front_bays.append([x,foot,6.639-foot if i==4 else 0.])
+  if d.measuring:
+   var cy=foot+1.251 if i==1 else ((foot+6.639)*.5 if i==4 else 5.188)
+   var width=1.321 if i==1 else (1.254 if i==4 else 1.064)
+   var height=2.502 if i==1 else (6.639-foot if i==4 else (1.926 if i<5 else 1.736))
+   d.survey_bays.append(["E092",4,0,i,i==1,at(x,0.,0.).x,at(x,0.,0.).z,cy,width,height])
 
 func solid(x,y,w,h,depth,name_):
  var body=StaticBody3D.new()
@@ -179,6 +217,40 @@ func piece(start,end,low,top):
  box(center,(low+top)*.5,-.177,width,top-low,.354,lime)
  solid(center,(low+top)*.5,width,top-low,.354,"GardenPier"+str(roundi(start*100.)))
 
+func scars(length):
+ # Thin, irregular islands of old lime plaster. Keep the four openings clear.
+ var weather=RandomNumberGenerator.new()
+ weather.seed=126022
+ for k in 86:
+  var cx=weather.randf_range(.27,length-.176)
+  var cy=weather.randf_range(3.736,6.536)
+  var rx=weather.randf_range(.08,.422)
+  if cx>9.9:rx*=1.412
+  rx=minf(rx,minf(cx,length-cx)*.85)
+  var ry=minf(weather.randf_range(.094,.483),(6.75-cy)*.8)
+  var clear=true
+  for x in [1.617,GATE,6.435,8.738]:
+   if absf(x-cx)<.734+rx and cy-ry<6.129 and (x==GATE or cy+ry>4.382):clear=false
+  if not clear:continue
+  var tint=Color("948070").lerp(Color("c3afa2"),weather.randf_range(.0,.8))
+  var z=.006+.00032*k
+  var center=at(cx,cy,z)
+  var first=at(cx+rx,cy,z)
+  var prev=first
+  for j in range(1,21):
+   var a=TAU*j/20.
+   var f=weather.randf_range(.572,1.)
+   var p=at(cx+rx*f*cos(a),cy+ry*f*sin(a),z) if j!=20 else first
+   frame.layer(1).quad(center,prev,p,center,face,tint)
+   prev=p
+ for part in [[0.,GATE-.679],[GATE+.679,length]]:
+  var n=ceili((part[1]-part[0])/.437)
+  var step=(part[1]-part[0])/n
+  for j in n:
+   var x=part[0]+step*(j+.5)
+   var floor_at=floor_y(x,.084)
+   box(x,floor_at+.034,.041,step-.009,.261,.115,beam if j%4 else ash)
+
 func garden_wall():
  orient(A,CORNER)
  var length=A.distance_to(CORNER)
@@ -191,11 +263,14 @@ func garden_wall():
   piece(start,left,2.369,6.768)
   piece(left,right,6.116,6.768)
   if i!=1:
+   grate_count+=1
    piece(left,right,2.369,4.428)
    box(x,4.419,-.141,w+.026,.092,.424,ash)
    for j in 10:box(left+.071+j*(w-.142)/9.,5.262,-.14,.029,1.719,.041,iron)
    for y in [4.614,5.838]:box(x,y,-.132,w,.038,.045,iron)
    solid(x,5.266,w,1.737,.152,"GardenBars"+str(i))
+  else:
+   clear_width=right-left
   for j in 15:
    var dx=(j-7)*w/15.
    var height=.054+.349*dx*dx
@@ -212,6 +287,7 @@ func garden_wall():
    box(x,3.319+.093*k,.012,.273,.086,.038,brick if j%3 else ash)
  box(length*.5,6.834,-.164,length+.06,.106,.521,brick,.252)
  for k in 63:box(.08+k*length/63.,6.913,-.161,.098,.067,.538,brick if k%4 else beam,.252)
+ scars(length)
  var gate=at(GATE,0.,0.)
  orient(CORNER,BEND)
  var width=CORNER.distance_to(BEND)
@@ -242,6 +318,8 @@ func furniture():
  for k in 11:
   box(hinge,(bottom+top)*.5,-.398-.121*k,.034,top-bottom,.032,iron)
  for y in [bottom,top,4.416,5.558]:box(hinge,y,-1.003,.049,.043,1.267,iron)
+ for h in [bottom+.251,top-.26]:
+  box(hinge+.046,h,-.348,.141,.098,.173,iron)
  var plaque=at(hinge-.04,5.126,-1.112)
  frame.tube(plaque,plaque-axis*.056,.267,Color("c99b69"),1,32)
  for side in [-1,1]:
@@ -266,6 +344,14 @@ func furniture():
  shape.rotation.y=yaw
  leaf.add_child(shape)
  d.add_child(leaf)
+ # Two signs on different faces in the street photographs.
+ var pole=7.284
+ box(pole,6.476,.191,.054,1.623,.065,iron)
+ box(pole,6.267,.257,.541,.497,.069,chalk)
+ box(pole,6.761,.257,.414,.421,.069,chalk)
+ for j in 3:box(pole,6.153+.094*j,.295,.375-.05*j,.014,.021,ash)
+ frame.tube(at(pole,7.372,.198),at(pole,7.372,.259),.34,Color("9e2620"),1,32)
+ frame.tube(at(pole,7.372,.265),at(pole,7.372,.276),.27,Color("f7f5ea"),1,32)
  var post=9.789
  box(post,6.031,.382,.056,.06,.801,iron)
  box(post,5.752,.519,.077,.482,.533,wood)
@@ -397,7 +483,8 @@ func build(scene):
  node.visibility_range_end=119.
  d.add_child(node)
  if "--spot660" in OS.get_cmdline_user_args() or d.measuring:
-  print("TW_22_GARDEN ",JSON.stringify([gate.x,gate.z,3,1.339,21.414,node.mesh.get_faces().size(),tips.size()]))
+  print("TW_22_FACADE ",JSON.stringify([front_bays,groups]))
+  print("TW_22_GARDEN ",JSON.stringify([gate.x,gate.z,grate_count,snappedf(clear_width,.001),snappedf(ridge_y,.001),node.mesh.get_faces().size(),tips.size()]))
 
 static func probes(space):
  var along=A.direction_to(CORNER)
