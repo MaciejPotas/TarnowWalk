@@ -114,6 +114,8 @@ def streets(osm):
             if axis.distance(p) <= 16:
                 features.append([i, nodes[i], t.get('highway') or t.get('natural') or t.get('amenity'),
                                  t.get('name',''), t.get('crossing','')])
+    # Municipal stop no. 44 has no bus_stop node in this OSM extract.
+    features.append(['T44',[-1018.9,57.0],'bus_stop','Mościckiego 03 - Rolnicza',''])
     save(OUT/'roads.json', dict(axis=list(axis.coords), parts=parts, links=links, paths=paths, features=features))
     return axis, buildings, addresses
 

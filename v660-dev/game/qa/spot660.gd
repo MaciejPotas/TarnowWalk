@@ -7,6 +7,16 @@ const SHOP47=[["E093-front", 416.326995849609, 4.05619192123413, -160.4400024414
 const RYBNA29=[["DBAB-sign",275.76,6.434,-237.79,270.32,7.36,-233.86,56],["DBAB-cassette",265.94,6.81,-237.453,270.27,7.68,-233.803,39],["DBAB-front", 282.265014648438, 5.96554517745972, -246.309005737305, 273.86762864981296, 9.910366743229865, -237.7367301706835, 59.0], ["DBAB-left", 275.5, 6.17000007629395, -243.600006103516, 268.52514928068814, 11.153848815454662, -233.83519901667017, 78.0], ["DBAB-walowa", 270.100006103516, 6.80000019073486, -244.699996948242, 267.18956848142665, 8.670989629468426, -233.05828947691603, 67.0], ["DBAB-return", 284.21, 6.63, -222.72, 273.48, 11.0, -224.05, 68.0], ["DBAB-oriel", 276.35, 12.88, -240.73, 268.54, 13.4, -233.79, 66.0]]
 const GOLD=[["DAC2-walowa",298.6,6.1,-230.73,300.6,11.46,-244.4,71],["DAC2-gate",297.24,5.92,-235.35,299.98,6.06,-244.48,46],["DAC2-corner",277.18,5.68,-233.9,291.5,11.67,-246.2,58],["DAC2-rail",281.87,5.85,-250.54,291.16,8.24,-250.01,56],["DAC2-dormer",296.91,17.23,-234.67,295.8,19.65,-245.49,48]]
 const MOS_VIEWS=[
+ ["DF14-shelter", -891.21, -12.47, 82.04, -891.23, -12.765, 89.095, 46],
+ ["DF14-bench", -893.9, -12.46, 86.23, -890.8, -12.94, 89.41, 59],
+ ["DF14-back", -886.6, -12.47, 90.68, -892.0, -12.72, 89.66, 64],
+ ["DF10-shelter", -1013.86, -12.64, 64.12, -1013.0, -13.0, 57.5, 49],
+ ["DF10-angle", -1008.97, -12.66, 60.68, -1013.14, -13.0, 57.54, 57],
+ ["DF10-bench", -1014.58, -12.75, 60.09, -1012.81, -13.17, 57.0, 62],
+ ["DF10-drive", -1025.0, -12.71, 63.38, -1013.04, -13.01, 57.5, 44],
+ ["DF10-back", -1019.0, -12.74, 53.35, -1012.4, -13.0, 57.56, 55],
+ ["DF10-plan", -1013.0, 8.0, 63.0, -1012.0, -14.0, 60.0, 62],
+ ["DF10-walk", -1002.0, -12.54, 58.0, -1013.0, -12.97, 56.0, 55],
  ["E0CF-east", -284, -7.739, 22.64, -308, -6.359, 22, 65],
  ["D6AD-west", -324.63, -9.288, 22.984, -298, -6.782, 18, 63],
  ["E0CF-pass", -301.78, -8.613, 17.29, -315, -6.872, 22, 72],
@@ -79,7 +89,8 @@ const SCOPES={
  "mosrail":[["osm-906074649"],[-1829,-240],["hut-front","hut-left","hut-right","hut-detail","hut-walk","hut-roof","hut-track","hut-street"]],
  "moswest":[["osm-906074649","0EE4", "0EE5", "D4CC", "0469", "E846"], [-1858, -260], ["0EE4-east", "0EE4-north", "0EE4-west", "0EE4-plan","0EE4-cycle"]],
  "moscross":[["E01C","DF42","DE7A"],[-803,83],["E01C-cross","E01C-cars","E01C-plan"]],
- "moslife":[["DF14","E8A5","DB06","DB05"],[-881,81],["DF14-stop","DF14-drive","DF14-walk","DF14-plan"]],
+ "moslife":[["DF14","E8A5","DB06","DB05"],[-881,81],["DF14-stop","DF14-drive","DF14-walk","DF14-plan","DF14-shelter","DF14-bench","DF14-back"]],
+ "mos03":[["DF10"], [-1013, 58], ["DF10-shelter", "DF10-angle", "DF10-bench", "DF10-drive", "DF10-back", "DF10-plan", "DF10-walk"]],
  "mosjoin":[["DF14", "E8A5", "DB06", "DB05"], [-881, 81], ["DF14-east", "DF14-west", "DF14-plan"]],
  "dac2gate":[["DAC2"],[298,-247],["DAC2-gate","DAC2-corner"]],
  "dac2roof":[["DAC2"],[298,-247],["DAC2-walowa","DAC2-corner","DAC2-dormer"]],
@@ -400,6 +411,35 @@ func start():
     return
   var sampled=0
   var probes=JSON.parse_string(FileAccess.get_file_as_string("res://v660/moscickiego/roads.json")).axis
+  if group_name in ["moslife","mos03"]:
+   var north=group_name=="mos03"
+   var id="T44" if north else "4958532749"
+   if not scene.has_node("Shelter_"+id):
+    push_error("Missing shelter mesh "+id)
+    get_tree().quit(2)
+    return
+   var query=PhysicsShapeQueryParameters3D.new()
+   var cap=CapsuleShape3D.new()
+   cap.height=1.76
+   cap.radius=.38
+   query.shape=cap
+   var stop_x=-1013. if north else -891.23
+   var gradient=.123 if north else -.0074
+   for z in ([58.74,55.75] if north else [87.655,90.48]):
+    for i in 80:
+     var dx=i*.125-5.
+     var p=Vector3(stop_x+dx,0.,z+dx*gradient)
+     var q=p+Vector3(.125,0.,.125*gradient)
+     p.y=preload("res://v660/promenade.gd").floor_sample(scene,p)
+     q.y=preload("res://v660/promenade.gd").floor_sample(scene,q)
+     var ray=ground.intersect_ray(PhysicsRayQueryParameters3D.create(p+Vector3.UP*.15,p-Vector3.UP*.15))
+     query.motion=q-p
+     query.transform=Transform3D(Basis.IDENTITY,p+Vector3.UP*.949)
+     if not ray or absf(ray.position.y-p.y)>.025 or ground.intersect_shape(query,1) or ground.cast_motion(query)[0]<.999:
+      push_error("Shelter route blocked "+str(p))
+      get_tree().quit(2)
+      return
+   print("TW_MOS shelter_paths ",id," 80 80")
   if group_name in ["mosjoin","moslife"]:
    for x in [-881.,-880.1,-880.,-879.9,-879.]:
     for offset in [-4.4,0.,4.4]:probes.append([x,81.18+offset])
@@ -492,17 +532,48 @@ func start():
    get_tree().quit(2)
    return
   eye.queue_free()
- if group_name=="moslife":
+ if group_name in ["moslife","mos03"]:
   var life=preload("res://v660/moscickiego/life.gd").new()
   life.setup(scene)
   var eye=Camera3D.new()
   surface.add_child(eye)
-  eye.position=Vector3(-881,-12.,81.)
+  eye.position=Vector3(-881,-12.,81.) if group_name=="moslife" else Vector3(-1013.,-12.,66.)
   var settings={"people":2,"people_pct":46,"traffic":1,"traffic_pct":30,"season":2}
   for lane in life.lanes:
-   var s=lane.path.get_closest_offset(Vector3(-881.,-14.,81.))
+   var s=lane.path.get_closest_offset(eye.position)
    lane.acquire(s-20.)
-  var anchor=life.at_node(44)
+  var anchor=life.at_node(44) if group_name=="moslife" else life.station.get_closest_offset(eye.position)
+  var test=PhysicsShapeQueryParameters3D.new()
+  var body=CapsuleShape3D.new()
+  body.radius=.38
+  body.height=1.76
+  test.shape=body
+  var north=group_name=="mos03"
+  var waiting=life.walkers.filter(func(w):return w.role=="wait" and w.position.distance_to(eye.position)<19.)
+  if waiting.size()!=1:
+   push_error("Missing waiting person")
+   get_tree().quit(2)
+   return
+  var ground=scene.get_world_3d().direct_space_state
+  test.transform=Transform3D(Basis.IDENTITY,waiting[0].position+Vector3.UP*.94)
+  if ground.intersect_shape(test,1):
+   push_error("Passenger in shelter furniture")
+   get_tree().quit(2)
+   return
+  var s0=life.station.get_closest_offset(waiting[0].position)
+  for drift in [-.32,.32]:
+   var w={"role":"walk","side":1 if north else -1,"drift":drift}
+   for step in 100:
+    var s=s0+(step-50)*.136
+    var p=life.target(w,s)
+    var q=life.target(w,s+.137)
+    test.transform=Transform3D(Basis.IDENTITY,p+Vector3.UP*.94)
+    test.motion=q-p
+    if ground.intersect_shape(test,1) or ground.cast_motion(test)[0]<.999:
+     push_error("Walker lane blocked "+str(p))
+     get_tree().quit(2)
+     return
+  print("TW_MOS shelter_users 1 200")
   for i in [0,1]:
    var w=life.walkers[i]
    w.s=anchor-6.*i

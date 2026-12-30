@@ -44,6 +44,9 @@ def street_entries():
     for key,(x,z),kind,name,_ in roads['features']:
         if kind=='tree' or key in ('2151934899','5469407194'):continue
         label={'crossing':'Przejście','traffic_signals':'Sygnalizacja','waste_basket':'Kosz'}
+        if key=='T44':
+            yield key,name,sector(x),kind,''
+            continue
         yield 'N'+key,name or f'{label.get(kind,kind)} · X {x:.0f}',sector(x),kind,'node/'+key
     pieces=Counter()
     for key,line in roads['paths']:
@@ -103,10 +106,7 @@ def entries():
             for trial in ['mos-rail2','mos-west8']:
                 if trial not in r['renders']:r['renders']+=' '+trial
         if key in ('HOD','BIKE','ZEBRA'):r['renders']+=' mos-west8'
-        if key in ('N4958532749','N9249063048') and key not in reviews:
-            r.update(commit='MOS-010',status='INDEPENDENT_REVIEW',
-                     renders='mos-life1 mos-life2 mos-life3 mos-life4' if key=='N4958532749' else 'mos-cross1 mos-cross2',
-                     issues='Próba ruchu, brak odbioru wyposażenia',next='Ocenić w pełnym otoczeniu')
+        if key=='T44':r['confidence']='ortofoto / IKC / wykaz miejski'
         if key in ('E0CF','D7D7','D6AD','E0D3'):
             r['renders']+=' mos-group2 mos-group4 mos-group5'
         if key=='E0CF' and 'mos-12d' not in r['renders']:r['renders']+=' mos-12d'

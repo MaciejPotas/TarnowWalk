@@ -253,7 +253,7 @@ N584467152,Sygnalizacja · X -612,3,traffic_signals,ulica.md,OSM / ortofoto,0,,,
 N1838930836,Sygnalizacja · X -819,3,traffic_signals,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
 N3150258851,Kosz · X -533,2,waste_basket,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
 N4958532748,Mościckiego 01 - Szkotnik,3,bus_stop,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
-N4958532749,Mościckiego 02 - Pułaskiego,4,bus_stop,ulica.md,OSM / ortofoto,4,,62,"Brak wiaty OSM 1523677710, ławki, kosza, nazwy i pasa dotykowego.",REWORK,audyt,b0e94dd,mos-life1 mos-life2 mos-life3 mos-life4,Odtworzyć wyposażenie i zbadać prześwit.
+N4958532749,Mościckiego 02 - Pułaskiego,4,bus_stop,ulica.md,OSM / ortofoto,6,78,85,"Brak drzewa i lampy po stronie wschodniej, niepewne aktualne barwy.",LOCAL_ACCEPTED,audyt,MOS-014,mos-life1 mos-life2 mos-life3 mos-life4 mos-life5 mos-life6,"Sprawdzić mijanie, dojście do rozkładu oraz przejazd w mieście."
 N4958532750,Mościckiego 04 - Wiejska,5,bus_stop,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
 N4958532751,Mościckiego 05 - Osiedle,5,bus_stop,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
 N4958532752,Mościckiego 06 - Piekarnia,6,bus_stop,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
@@ -282,6 +282,7 @@ N9620796829,Przejście · X -1304,5,crossing,ulica.md,OSM / ortofoto,0,,,Wymagan
 N9620796831,Przejście · X -1654,6,crossing,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
 N12036608803,Przejście · X -1106,4,crossing,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
 N14426949284,Przejście · X -957,4,crossing,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
+T44,Mościckiego 03 - Rolnicza,4,bus_stop,ulica.md,ortofoto / IKC / wykaz miejski,2,74,87,"Trawniki i linie zatoki niekompletne, rozkład uproszczony.",LOCAL_ACCEPTED,audyt,MOS-014,mos-03a mos-03b,"Sprawdzić mijanie, dojście do rozkładu oraz przejazd w mieście."
 P309692896-1,Dojście · X -532,2,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
 P506087611-1,Dojście · X -885,4,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje
 P527082558-1,Dojście · X -1847,7,ciąg pieszy,ulica.md,OSM / ortofoto,0,,,Wymagana kontrola lokalna,RESEARCH,,,,Zestawić położenie z ujęciem i sprawdzić kolizje

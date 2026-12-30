@@ -62,6 +62,8 @@ func setup(scene,controller=null):
   var s=station.get_closest_offset(p)
   traveler("wait",s,1 if (p-station.sample_baked(s)).dot(normal(s))>0. else -1,s,s)
   walkers[-1].position=floor_at(p+direction_at(s)*1.44-normal(s)*walkers[-1].side*.61)
+  if row[0]=="4958532749":walkers[-1].position=floor_at(Vector3(-891.72,0.,88.635))
+  if row[0]=="T44":walkers[-1].position=floor_at(Vector3(-1012.61,0.,57.959))
  for index in [15,22,29,42,48,63,73]:
   var s=at_node(index)
   traveler("cross",s,1,-6.84 if index==42 else -4.58,9.12 if index==42 else 4.58)
@@ -96,23 +98,34 @@ func traveler(role,s,side,low,high):
  state.drift=.32*state.dir
  if role=="walk":state.position=target(state,s)
 
-func third_lane(x):
+static func third_lane(x):
  return minf(smoothstep(759.,778.,-x),smoothstep(-827.,-815.,x))
 
 func target(w,value):
  if w.role=="wait":return w.position
  if w.role=="cross":return floor_at(station.sample_baked(w.s)+normal(w.s)*value)
  var p=station.sample_baked(value)
+ return floor_at(footway(p,normal(value),w.side,w.drift))
+
+static func footway(p,n,side,drift=0.):
  var width=lerpf(4.05,4.52,smoothstep(605.,619.,-p.x))
- width=lerpf(width,6.57 if w.side<0 else 7.72,smoothstep(1760.,1804.,-p.x))
+ width=lerpf(width,6.57 if side<0 else 7.72,smoothstep(1760.,1804.,-p.x))
  width+=1.33*third_lane(p.x)
- if w.side>0:
+ if side>0:
   var strip_weight=minf(smoothstep(743.,777.,-p.x),smoothstep(-827.,-813.,p.x))
   width=lerpf(width,9.08,strip_weight)
   width=lerpf(width,7.63,minf(smoothstep(819.,835.,-p.x),smoothstep(-937.,-918.,p.x)))
  else:
   width=lerpf(width,6.53,minf(smoothstep(752.,776.,-p.x),smoothstep(-822.,-803.,p.x)))
- return floor_at(p+normal(value)*(width*w.side+w.drift))
+  width=lerpf(width,9.43,minf(smoothstep(869.,881.,-p.x),smoothstep(-919.,-901.,p.x)))
+ if side>0:
+  width=lerpf(width,10.48,minf(smoothstep(966.,998.,-p.x),smoothstep(-1052.,-1033.,p.x)))
+ var out=p+n*(width*side+drift)
+ var bend=smoothstep(-337.,-322.,p.x)*smoothstep(291.,304.,-p.x)
+ if bend>0.:
+  var curb=14.05+maxf(0.,-out.x-309.)*.091 if side>0 else 21.713-.1555*(out.x+304.25)
+  out.z=lerpf(out.z,curb-drift*.81,bend)
+ return out
 
 func spawn(w,season):
  var person=load("res://citylife/person.gd").new()

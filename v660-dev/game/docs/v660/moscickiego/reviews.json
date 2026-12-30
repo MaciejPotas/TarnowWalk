@@ -228,10 +228,10 @@
     ]
   ],
   "N4958532749": [
-    "REWORK",
-    "b0e94dd",
-    "Brak wiaty OSM 1523677710, ławki, kosza, nazwy i pasa dotykowego.",
-    "Odtworzyć wyposażenie i zbadać prześwit.",
+    "LOCAL_ACCEPTED",
+    "MOS-014",
+    "Brak drzewa i lampy po stronie wschodniej, niepewne aktualne barwy.",
+    "Sprawdzić mijanie, dojście do rozkładu oraz przejazd w mieście.",
     [
       [
         "mos-life1",
@@ -252,6 +252,16 @@
         "mos-life4",
         62,
         "19/10/11/10/12. Poprawiono chodnik. Ruch 5 osób, 1,308 m pieszy #0 i 4,336 m auto w 1,25 s."
+      ],
+      [
+        "mos-life5",
+        78,
+        "19/17/14/13/15. Pułaskiego. Zanikający pas ostrzegawczy."
+      ],
+      [
+        "mos-life6",
+        85,
+        "19/17/15/16/18. Pułaskiego. Jasna rama, odkryty pas i 360 odcinków prześwitu."
       ]
     ]
   ],
@@ -298,6 +308,24 @@
         "mos-12f",
         86,
         "19/17/13/9/7/8/4/4/5. Stabilny próg i 160 odcinków dojścia. Ogrodzenie wg zdjęcia. Grupę lokalnie potwierdzono w mos-group5."
+      ]
+    ]
+  ],
+  "T44": [
+    "LOCAL_ACCEPTED",
+    "MOS-014",
+    "Trawniki i linie zatoki niekompletne, rozkład uproszczony.",
+    "Sprawdzić mijanie, dojście do rozkładu oraz przejazd w mieście.",
+    [
+      [
+        "mos-03a",
+        74,
+        "19/14/13/14/14. Rolnicza. Zanikający pas ostrzegawczy. Pręty i wyspa na zatoce."
+      ],
+      [
+        "mos-03b",
+        87,
+        "19/18/16/16/18. Rolnicza. Jasna rama, odkryty pas i 360 odcinków prześwitu."
       ]
     ]
   ]

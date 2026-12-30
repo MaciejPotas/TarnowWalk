@@ -61,6 +61,17 @@ def run():
     grid=np.concatenate([west[:,:-1],east],axis=1)
     routes=json.loads((MOS/'roads.json').read_bytes())
     pts=routes['axis']
+    assert [r[3].split()[1] for r in routes['features'] if r[2]=='bus_stop']==['01','02','04','05','06','03']
+    for x0,x1,z0,slope,direction in [(-900,-883,87.02,.0047,-1),(-1023,-1009,59.055,.123,1)]:
+        for x in range(x0,x1+1):
+            kerb=z0+slope*(x+(891.23 if direction<0 else 1013.))
+            # At integral X the collision grid is linear along Z.
+            for off in np.arange(.36,5.75,.12):
+                z=kerb+direction*off
+                iz=math.floor(z)
+                m=grid[iz+402:iz+404,x+1936,1]
+                width=m[0]+(z-iz)*(m[1]-m[0])
+                assert width>.12,('false bay kerb',x,z,width)
     assert len(set(way[0] for way in routes['parts']))==len(routes['parts'])
     assert pts[:8]==[[-167.685,56.933],[-172.422,59.049],[-176.13,60.236],[-179.782,60.589],
                      [-183.416,59.963],[-188.812,57.772],[-203.594,51.483],[-255.998,31.865]]

@@ -48,7 +48,7 @@ def check_log(log,area,preview):
         raise ValueError('engine error or full game launched')
     if area.startswith('mos'):
         samples=[row for row in log.splitlines() if row.startswith('TW_MOS physical')]
-        expected={'moswest':71,'mosjoin':17,'moslife':17,'moscross':4,'mosrail':3,'mosblock':5,'mos7':4,'mos9':4,'mos10':3,'mos12':5,'mosgroup':4}
+        expected={'moswest':71,'mosjoin':17,'moslife':17,'mos03':2,'moscross':4,'mosrail':3,'mosblock':5,'mos7':4,'mos9':4,'mos10':3,'mos12':5,'mosgroup':4}
         if samples!=['TW_MOS physical '+str(expected[area])]:
             raise ValueError('incomplete street samples')
         if area=='moswest' and re.findall(r'^TW_MOS footways (.*)$',log,re.M)!=['270']:
@@ -74,7 +74,12 @@ def check_log(log,area,preview):
             if (int(frames)!=(405 if preview else 1620) or not int(brakes) or float(gap)<.35 or
                     stop!='true' or (not preview and (not int(done) or resume!='true'))):
                 raise ValueError('failed yield')
-        if area=='moslife':
+        if area in ('moslife','mos03'):
+            key='T44' if area=='mos03' else '4958532749'
+            if re.findall(r'^TW_MOS shelter_paths (.*)$',log,re.M)!=[key+' 80 80']:
+                raise ValueError('incomplete shelter routes')
+            if re.findall(r'^TW_MOS shelter_users (.*)$',log,re.M)!=['1 200']:
+                raise ValueError('missing passenger or footway conflict')
             motion=re.findall(r'^TW_MOS motion (\d+) ([0-9.]+) ([0-9.]+)$',log,re.M)
             if len(motion)!=1 or int(motion[0][0])<3 or float(motion[0][1])<.7 or float(motion[0][2])<2:
                 raise ValueError('incomplete motion test')

@@ -14,15 +14,17 @@ static func sample(report):
   var missing=0
   var issues=[]
   for part in roads.parts:
-   var width=4.65 if part[4]==3 else 3.32 if part[3]=="tertiary" else 2.92
    for i in range(int(part[1]),int(part[2])):
     var start=axis[i]
     var delta=axis[i+1]-start
-    var edge=delta.normalized().orthogonal()*(width+1.12)*side
+    var normal=Vector3(delta.x,0.,delta.y).normalized().cross(Vector3.UP)
     var steps=ceili(delta.length())
     for k in steps:
-     var q=start+edge+delta*(float(k)/steps)
+     var q=start+delta*(float(k)/steps)
      var foot=Vector3(q.x,0.,q.y)
+     if side:
+      foot=preload("res://v660/moscickiego/life.gd").footway(foot,normal,side)
+      q=Vector2(foot.x,foot.z)
      foot.y=preload("res://v660/promenade.gd").floor_sample(d,foot)
      var hit=space.intersect_ray(PhysicsRayQueryParameters3D.create(foot+Vector3.UP*.46,foot-Vector3.UP*.46))
      if hit.is_empty():

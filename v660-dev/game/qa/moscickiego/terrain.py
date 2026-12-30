@@ -78,6 +78,19 @@ def build(tiff):
     # The north pavement runs behind a planting strip at Dembowskiego.
     for a,b in [((-924,73.2),(-885.3,73.4)),((-885.3,73.4),(-826.7,74.1))]:
         segment(foot,a,b,1.04)
+    # Boarding areas, with through routes behind the shelters.
+    for a,b in [((-910,90.34),(-877,90.32)),((-1033,53.79),(-997,58.22))]:
+        segment(foot,a,b,1.52)
+    # Concrete bays. Fill the space from the lane to the outside kerb.
+    for a,b,c,d in [
+            ((-913,83.2),(-901,85.22),(-882,85.31),(-868,83.34)),
+            ((-1042,60.9),(-1024,59.45),(-1008,61.421),(-987,67.1))]:
+        for u,v in [(a,b),(b,c),(c,d)]:
+            segment(margin,u,v,1.75)
+    # Overlap both distance fields to prevent a false kerb at the
+    # centre of the northern bay even between the 1 m sample points.
+    segment(margin,(-1035,60.89),(-998,65.44),1.81)
+    segment(margin,(-905,83.5),(-877,83.79),1.49)
     margin = np.maximum(margin,main)
     z,x = np.mgrid[Z:Z+H,X:X+W]
     # Do not change the D760 landing, or reopen voids over the base terrain.

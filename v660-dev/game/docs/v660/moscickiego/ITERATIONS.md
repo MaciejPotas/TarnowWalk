@@ -83,3 +83,9 @@ Próby techniczne bez renderów. mos-12a i mos-group1 ujawniły błędną przewi
 ## MOS-013 • W660C123
 
 Włączono 889cb18 ze zmianami Wałowej 47 i dodatkowymi testami szczytów. Wspólny runner zachowuje wszystkie lokalne próby. Przeszło 357 testów, 3605 próbek i powtórka geometrii KANY mos-12g.
+
+## MOS-014 • przystanki Mościckiego 02 i 03
+
+Przy Pułaskiego po 62 w mos-life4 odtworzono [wiatę 4,30 × 1,42 m](https://www.openstreetmap.org/way/1523677710) i [wyposażenie](https://www.openstreetmap.org/node/4958532749). Kolorystyka 02 szacowana. Rolnicza, T44, osobny wpis wg [relacji IKC i pomiarów](references/ulica.md). W obu przypadkach szyby, rama, ławka, gablota, łukowy dach, pole ostrzegawcze i betonowa zatoka. Układ graficzny rozkładu jest przybliżony. Dwie kolejne serie po 7 ujęć na przystanek. Oceny mos-life5 78, mos-03a 74. W drugim przebiegu skorygowano kontrast, usunięto wystające pręty i fałszywy krawężnik przy zatoce. Audyt przyznał w mos-life6 85, mos-03b 87, oba lokalnie. Wspólne PCK 365d7c46, źródła 7130d7fe.
+
+Przy każdej z dwóch wiat zweryfikowano kapsułą dwa odcinki po 10 m przed i za konstrukcją, 200 przesunięć na rzeczywistych torach pieszych i jedno miejsce oczekującej osoby. Przez 75 kroków pieszy nr 0 przemieścił się o 1,273 i 1,338 m, auto nr 0 o 4,336 i 4,339 m. Kontrola Python sprawdza ciągłość jezdni w 33 przekrojach. Przeszło 357 testów. Wymagane dalsze badania mijania, dojścia do rozkładu i ruchu gracza, szczególnie po zmianie przebiegu chodników w pobliżu zatok i wlotu Pułaskiego. Otwarte lampa i drzewo, linie zatok, trawniki i detal gablot.

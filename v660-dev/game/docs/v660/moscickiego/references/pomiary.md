@@ -1,31 +1,31 @@
 # Pomiary 221 obrysów przy Mościckiego
 
-Karty pomiarowe z 30 grudnia 2026 r. Łączyć po ID z [inwentaryzacją i obrysami](../INVENTORY.csv), [źródłami](../REFERENCES.md), [kondygnacjami](../levels.csv) i [ortofotomapą całej ulicy](ulica.md). Kolejność od centrum. Adresy i obrysy bez LoD2 pochodzą z [OpenStreetMap](https://www.openstreetmap.org/copyright). Pozostałe obrysy i pomiary dachu pochodzą z [GUGiK LoD2](https://opendata.geoportal.gov.pl/InneDane/Budynki3D/LOD2/1263_gml.zip), a liczby kondygnacji w większości z [BDOT10k](https://opendata.geoportal.gov.pl/bdot10k/12/1263_GML.zip). Pomiar nie potwierdza stanu po przebudowach. Kreska oznacza brak ustalenia.
+Karty pomiarowe z 30 grudnia 2026 r. Łączyć po ID z [inwentaryzacją i obrysami](../INVENTORY.csv), [porównaniem 221 obrysów z EGiB](egib.md), [źródłami](../REFERENCES.md), [kondygnacjami](../levels.csv) i [ortofotomapą całej ulicy](ulica.md). Kolejność od centrum. Adresy i obrysy bez LoD2 pochodzą z [OpenStreetMap](https://www.openstreetmap.org/copyright). Pozostałe obrysy i pomiary dachu pochodzą z [GUGiK LoD2](https://opendata.geoportal.gov.pl/InneDane/Budynki3D/LOD2/1263_gml.zip), a liczby kondygnacji w większości z [BDOT10k](https://opendata.geoportal.gov.pl/bdot10k/12/1263_GML.zip). Pomiar nie potwierdza stanu po przebudowach. Kreska oznacza brak ustalenia.
 
 - ID prowadzi do dopasowanego obiektu OSM. Kilku bryłom może odpowiadać jedna pozycja OSM. WGS84 to szerokość i długość środka obrysu. Odległość od osi dotyczy najbliższego punktu obrysu.
 - Ściana to pojedynczy odcinek najbardziej zwrócony do osi Mościckiego według miary długość × kwadrat dodatniej części cosinusa kąta między normalną a kierunkiem na oś / (odległość od osi + 2 m). Podano długość odcinka i azymut normalnej zewnętrznej od północy zgodnie z ruchem wskazówek zegara. To oszacowanie do ustawienia kamery o średniej pewności, niższej przy bryłach dzielonych i narożnych. Sumę szerokości ryzalitów i korpusu oraz orientację wejścia zweryfikować osobno. Sąsiad to najbliższa inna bryła z listy wraz z minimalną odległością obrysów.
 - Dach podaje liczbę powierzchni RoofSurface w modelu oraz najniższy i najwyższy punkt względem poziomu podstawy budynku. Wysoka pewność geometrii źródłowej. Z liczby powierzchni nie wynika rodzaj pokrycia ani to, ile połaci widać od ulicy.
 - Przy kondygnacjach G oznacza zgodność pełnego identyfikatora GUGiK, M dopasowanie na podstawie obrysu OSM, O wartość z tagu OSM. F oznacza kondygnację widoczną na fotografii z 2021 r. Pewność przypisania odpowiednio wysoka, średnia i zależna od aktualności wpisu. Przy braku poziomów potrzebny dodatkowy pomiar.
-- Kolumna „Widok” odsyła do kart z obserwacjami z poziomu ulicy i ich ograniczeniami lub do pomiarów wyłącznie z góry. Dla każdej pozycji bez ujęcia ulicznego pozostają niepotwierdzone osie i podziały okien, kolorystyka, materiały, gzymsy, drzwi i bramy, balkony, witryny oraz szyldy. Przed oceną wymagane jest porównanie z widokami ulicznymi odpowiedniej posesji.
+- Kolumna „Widok” oznacza „elewacja” dla kart ze zdjęciem ulicznym, w tym widokiem częściowym. „Z góry” oznacza karty samego dachu lub rzutu, bez czytelnej fasady. Pozycja osm-221183006 dokumentuje zmianę obrysu według późniejszej ewidencji i skanu terenu. Dla każdej pozycji bez ujęcia ulicznego pozostają niepotwierdzone osie i podziały okien, kolorystyka, materiały, gzymsy, drzwi i bramy, balkony, witryny oraz szyldy. Przed oceną wymagane jest porównanie z widokami ulicznymi odpowiedniej posesji.
 
 ## Sektor 1
 
 | ID | Adres | WGS84 | m² | Od osi m | Ściana m / ° | Dach / m | Kond. | Sąsiad / m | Widok |
 |---|---|---|---:|---:|---:|---:|---:|---|---|
 | [DA14](https://www.openstreetmap.org/way/221182635) | Nowy Świat 5 | 50.011761, 20.982790 | 299 | 39.8 | 8.1 / 167 | 7 / 4.4–12.6 | 3 G | D9AB / 3.8 | — |
-| [D9AB](https://www.openstreetmap.org/way/221183150) | Nowy Świat 3 | 50.011520, 20.982798 | 364 | 10.5 | 27.5 / 254 | 8 / 14.5–21.1 | 4 G | DA14 / 3.8 | [karta](nid.md) |
+| [D9AB](https://www.openstreetmap.org/way/221183150) | Nowy Świat 3 | 50.011520, 20.982798 | 364 | 10.5 | 27.5 / 254 | 8 / 14.5–21.1 | 4 G | DA14 / 3.8 | [elewacja](nid.md) |
 | [E4BE](https://www.openstreetmap.org/way/221182552) | Krakowska 13 | 50.011129, 20.982369 | 348 | 7.1 | 7.2 / 26 | 7 / 19.1–24.4 | 5 G | E4BF / 0.0 | — |
 | [E4C0](https://www.openstreetmap.org/way/221182595) | Krakowska 15 | 50.011045, 20.982127 | 290 | 20.3 | 12.2 / 59 | 6 / 10.0–13.1 | 2 G | E0E6 / 0.0 | — |
-| [E4BF](https://www.openstreetmap.org/way/221182516) | Mościckiego 4 | 50.011236, 20.982227 | 166 | 6.3 | 18.5 / 25 | 5 / 19.2–24.9 | 5 G | E0D4 / 0.0 | [karta](starowolskiego.md) |
-| [D7DA](https://www.openstreetmap.org/way/221182661) | Krakowska 11a | 50.011553, 20.982380 | 543 | 9.0 | 16.0 / 180 | 1 / 21.9–21.9 | 4 G | D7DB / 0.0 | [karta](poczatek.md) |
+| [E4BF](https://www.openstreetmap.org/way/221182516) | Mościckiego 4 | 50.011236, 20.982227 | 166 | 6.3 | 18.5 / 25 | 5 / 19.2–24.9 | 5 G | E0D4 / 0.0 | [elewacja](starowolskiego.md) |
+| [D7DA](https://www.openstreetmap.org/way/221182661) | Krakowska 11a | 50.011553, 20.982380 | 543 | 9.0 | 16.0 / 180 | 1 / 21.9–21.9 | 4 G | D7DB / 0.0 | [elewacja](poczatek.md) |
 | [D7DB](https://www.openstreetmap.org/way/221182917) | Nowy Świat 4 | 50.011751, 20.982342 | 222 | 32.4 | 13.6 / 163 | 1 / 17.1–18.6 | 4 G | D7DA / 0.0 | — |
-| [E0D4](https://www.openstreetmap.org/way/221182501) | Mościckiego 6 | 50.011297, 20.982012 | 223 | 5.9 | 18.4 / 22 | 4 / 7.0–9.2 | 2 G | D760 / 0.0 | [karta](starowolskiego.md) |
+| [E0D4](https://www.openstreetmap.org/way/221182501) | Mościckiego 6 | 50.011297, 20.982012 | 223 | 5.9 | 18.4 / 22 | 4 / 7.0–9.2 | 2 G | D760 / 0.0 | [elewacja](starowolskiego.md) |
 | [E0E6](https://www.openstreetmap.org/way/221182657) | Krakowska 17 | 50.010965, 20.981762 | 973 | 25.3 | 15.1 / 59 | 8 / 14.9–19.4 | 3 G | E253 / 0.0 | — |
 | [DC6F](https://www.openstreetmap.org/way/221183194) | — | 50.011685, 20.982207 | 53 | 27.9 | 6.3 / 164 | 2 / 3.3–4.2 | 1 G | D7DA / 0.0 | — |
 | [E253](https://www.openstreetmap.org/way/221182975) | — | 50.011024, 20.981759 | 129 | 39.7 | 15.9 / 59 | 2 / 6.0–15.5 | 1 G | E0E6 / 0.0 | — |
 | [osm-221182696](https://www.openstreetmap.org/way/221182696) | — | 50.011183, 20.981770 | 36 | 26.4 | 9.0 / 341 | — | — | E0E6 / 0.0 | — |
-| [D7D4](https://www.openstreetmap.org/way/221182505) | Józefa Sowińskiego 2 | 50.011550, 20.981918 | 218 | 4.6 | 17.1 / 202 | 5 / 10.7–13.5 | 3 G | D7D3 / 0.0 | [karta](poczatek.md) |
-| [D7D3](https://www.openstreetmap.org/way/221183074) | Józefa Sowińskiego 4 | 50.011684, 20.981904 | 164 | 15.2 | 9.8 / 169 | 2 / 7.8–11.6 | 2 G | D7D4 / 0.0 | [karta](poczatek.md) |
+| [D7D4](https://www.openstreetmap.org/way/221182505) | Józefa Sowińskiego 2 | 50.011550, 20.981918 | 218 | 4.6 | 17.1 / 202 | 5 / 10.7–13.5 | 3 G | D7D3 / 0.0 | [elewacja](poczatek.md) |
+| [D7D3](https://www.openstreetmap.org/way/221183074) | Józefa Sowińskiego 4 | 50.011684, 20.981904 | 164 | 15.2 | 9.8 / 169 | 2 / 7.8–11.6 | 2 G | D7D4 / 0.0 | [elewacja](poczatek.md) |
 | [D760](https://www.openstreetmap.org/way/221182934) | Mościckiego 8 | 50.011378, 20.981682 | 498 | 5.4 | 29.5 / 21 | 5 / 3.1–12.1 | 1 G | E0D4 / 0.0 | [z góry](dachy.md) |
 | [DA5D](https://www.openstreetmap.org/way/221183023) | — | 50.011655, 20.981784 | 66 | 12.1 | 10.8 / 256 | 2 / 3.4–7.8 | 1 G | D7D3 / 0.0 | [z góry](dachy.md) |
 | [osm-1077489184](https://www.openstreetmap.org/way/1077489184) | — | 50.011762, 20.981747 | 30 | 24.5 | 5.7 / 165 | — | — | D7D5 / 0.1 | — |
@@ -33,15 +33,15 @@ Karty pomiarowe z 30 grudnia 2026 r. Łączyć po ID z [inwentaryzacją i obrysa
 | [E022](https://www.openstreetmap.org/way/221182754) | — | 50.011167, 20.981235 | 91 | 38.9 | 6.1 / 351 | 1 / 3.2–3.4 | 1 G | E0D3 / 0.1 | — |
 | [D7D5](https://www.openstreetmap.org/way/221183189) | — | 50.011837, 20.981620 | 171 | 20.7 | 9.4 / 165 | 7 / 3.2–6.6 | 1 G | D724 / 0.0 | — |
 | [osm-1076154096](https://www.openstreetmap.org/way/1076154096) | — | 50.011255, 20.981022 | 25 | 40.3 | 4.8 / 351 | — | — | E0D3 / 3.2 | — |
-| [D7D6](https://www.openstreetmap.org/way/221183083) | Mościckiego 5 | 50.011728, 20.981327 | 311 | 5.8 | 20.4 / 202 | 5 / 7.4–12.0 | 2 G | D7D7 / 0.0 | [karta](poczatek.md) |
-| [E0D3](https://www.openstreetmap.org/way/221182546) | Mościckiego 10 | 50.011382, 20.981085 | 604 | 12.2 | 34.0 / 351 | 10 / 10.9–16.6 | 3 G | E022 / 0.1 | [karta](poczatek.md) |
-| [D7D7](https://www.openstreetmap.org/way/221183044) | Mościckiego 7 | 50.011791, 20.981023 | 342 | 5.8 | 23.3 / 194 | 2 / 13.4–17.8 | 3 G | D6AD / 0.0 | [karta](poczatek.md) |
-| [D6AD](https://www.openstreetmap.org/way/221182662) | Mościckiego 9 | 50.011891, 20.980729 | 674 | 5.7 | 11.9 / 176 | 11 / 10.6–15.1 | 2 G | D7D7 / 0.0 | [karta](poczatek.md) |
-| [E0CF](https://www.openstreetmap.org/way/221182912) | Mościckiego 12 | 50.011597, 20.980626 | 256 | 4.5 | 19.3 / 351 | 2 / 9.3–12.5 | 2 G | osm-221183006 / 0.0 | [karta](starowolskiego.md) |
+| [D7D6](https://www.openstreetmap.org/way/221183083) | Mościckiego 5 | 50.011728, 20.981327 | 311 | 5.8 | 20.4 / 202 | 5 / 7.4–12.0 | 2 G | D7D7 / 0.0 | [elewacja](poczatek.md) |
+| [E0D3](https://www.openstreetmap.org/way/221182546) | Mościckiego 10 | 50.011382, 20.981085 | 604 | 12.2 | 34.0 / 351 | 10 / 10.9–16.6 | 3 G | E022 / 0.1 | [elewacja](poczatek.md) |
+| [D7D7](https://www.openstreetmap.org/way/221183044) | Mościckiego 7 | 50.011791, 20.981023 | 342 | 5.8 | 23.3 / 194 | 2 / 13.4–17.8 | 3 G | D6AD / 0.0 | [elewacja](poczatek.md) |
+| [D6AD](https://www.openstreetmap.org/way/221182662) | Mościckiego 9 | 50.011891, 20.980729 | 674 | 5.7 | 11.9 / 176 | 11 / 10.6–15.1 | 2 G | D7D7 / 0.0 | [elewacja](poczatek.md) |
+| [E0CF](https://www.openstreetmap.org/way/221182912) | Mościckiego 12 | 50.011597, 20.980626 | 256 | 4.5 | 19.3 / 351 | 2 / 9.3–12.5 | 2 G | osm-221183006 / 0.0 | [elewacja](starowolskiego.md) |
 | [E0D2](https://www.openstreetmap.org/way/221182903) | Mościckiego 12 | 50.011351, 20.980575 | 186 | 27.1 | 6.6 / 345 | 2 / 10.6–14.0 | 2 G | E0D1 / 0.0 | — |
 | [E0D1](https://www.openstreetmap.org/way/221182907) | — | 50.011468, 20.980518 | 28 | 22.7 | 3.7 / 345 | 3 / 3.4–3.9 | 1 G | E0D2 / 0.0 | — |
-| [osm-221183006](https://www.openstreetmap.org/way/221183006) | Mościckiego 12 | 50.011558, 20.980471 | 67 | 6.9 | 5.0 / 345 | — | 1 M | E0CF / 0.0 | — |
-| [D7F4](https://www.openstreetmap.org/way/221182518) | Mościckiego 14 | 50.011448, 20.980296 | 541 | 8.1 | 18.3 / 346 | 8 / 18.3–23.5 | 5 G | osm-221183006 / 0.1 | [karta](starowolskiego.md) |
+| [osm-221183006](https://www.openstreetmap.org/way/221183006) | Mościckiego 12 | 50.011558, 20.980471 | 67 | 6.9 | 5.0 / 345 | — | 1 M | E0CF / 0.0 | [z góry](dachy.md) |
+| [D7F4](https://www.openstreetmap.org/way/221182518) | Mościckiego 14 | 50.011448, 20.980296 | 541 | 8.1 | 18.3 / 346 | 8 / 18.3–23.5 | 5 G | osm-221183006 / 0.1 | [elewacja](starowolskiego.md) |
 
 ## Sektor 2
 
@@ -49,25 +49,25 @@ Karty pomiarowe z 30 grudnia 2026 r. Łączyć po ID z [inwentaryzacją i obrysa
 |---|---|---|---:|---:|---:|---:|---:|---|---|
 | [DA5F](https://www.openstreetmap.org/way/221182953) | Szymona Starowolskiego 4 | 50.011984, 20.979767 | 164 | 36.4 | 11.3 / 166 | 2 / 6.4–10.4 | 1 G | E013 / 0.0 | — |
 | [E013](https://www.openstreetmap.org/way/221183190) | Szymona Starowolskiego 2a | 50.011851, 20.979802 | 193 | 20.3 | 7.5 / 166 | 2 / 21.0–23.3 | 5 G | DA5F / 0.0 | — |
-| [DF80](https://www.openstreetmap.org/way/221182574) | Mościckiego 16 | 50.011467, 20.979932 | 184 | 7.6 | 6.7 / 341 | 7 / 10.9–15.0 | 3 G | DF7E / 0.0 | [karta](nid.md) |
-| [E012](https://www.openstreetmap.org/way/221182569) | Mościckiego 13 / Szymona Starowolskiego 2 | 50.011712, 20.979798 | 260 | 7.5 | 13.5 / 159 | 7 / 20.9–27.0 | 5 G | DB29 / 0.0 | [karta](starowolskiego.md) |
+| [DF80](https://www.openstreetmap.org/way/221182574) | Mościckiego 16 | 50.011467, 20.979932 | 184 | 7.6 | 6.7 / 341 | 7 / 10.9–15.0 | 3 G | DF7E / 0.0 | [elewacja](nid.md) |
+| [E012](https://www.openstreetmap.org/way/221182569) | Mościckiego 13 / Szymona Starowolskiego 2 | 50.011712, 20.979798 | 260 | 7.5 | 13.5 / 159 | 7 / 20.9–27.0 | 5 G | DB29 / 0.0 | [elewacja](starowolskiego.md) |
 | [DC72](https://www.openstreetmap.org/way/221182534) | Mościckiego 15a | 50.011980, 20.979502 | 79 | 44.3 | 6.7 / 167 | 2 / 4.8–7.9 | 1 G | E011 / 0.0 | — |
 | [E010](https://www.openstreetmap.org/way/221182952) | — | 50.011783, 20.979598 | 40 | 21.7 | 3.8 / 164 | 1 / 2.4–4.6 | 1 G | E011 / 1.0 | — |
 | [E011](https://www.openstreetmap.org/way/221182483) | Mościckiego 15a | 50.011879, 20.979544 | 91 | 31.8 | 7.0 / 165 | 1 / 4.0–7.7 | 1 G | DC72 / 0.0 | — |
 | [DF7E](https://www.openstreetmap.org/way/221182643) | Mościckiego 18 | 50.011302, 20.979770 | 540 | 17.6 | 9.1 / 341 | 15 / 10.5–15.3 | 3 G | DF7D / 0.0 | [z góry](dachy.md) |
-| [DB29](https://www.openstreetmap.org/way/221182532) | Mościckiego 15 | 50.011657, 20.979529 | 308 | 7.2 | 21.2 / 161 | 4 / 2.7–9.2 | 1 G | E012 / 0.0 | [karta](nid.md) |
+| [DB29](https://www.openstreetmap.org/way/221182532) | Mościckiego 15 | 50.011657, 20.979529 | 308 | 7.2 | 21.2 / 161 | 4 / 2.7–9.2 | 1 G | E012 / 0.0 | [elewacja](nid.md) |
 | [osm-1144163856](https://www.openstreetmap.org/way/1144163856) | — | 50.011883, 20.979338 | 10 | 41.0 | 2.5 / 165 | — | — | DF5C / 5.5 | — |
 | [DF7F](https://www.openstreetmap.org/way/221182829) | — | 50.011126, 20.979660 | 63 | 39.4 | 7.0 / 340 | 1 / 5.3–5.8 | 1 G | DF7D / 0.0 | — |
 | [DF5C](https://www.openstreetmap.org/way/221182769) | Zygmunta Krasińskiego 21 | 50.011882, 20.979188 | 101 | 39.2 | 7.2 / 164 | 1 / 9.8–12.6 | 4 G | osm-1144163856 / 5.5 | — |
 | [DF7D](https://www.openstreetmap.org/way/221182651) | Mościckiego 20 | 50.011231, 20.979416 | 379 | 17.6 | 11.4 / 340 | 3 / 9.6–14.8 | 2 G | DF7C / 0.0 | [z góry](dachy.md) |
-| [E00F](https://www.openstreetmap.org/way/221182537) | Mościckiego 17 | 50.011623, 20.979178 | 544 | 7.1 | 22.6 / 161 | 9 / 1.4–19.5 | 3 G | DB29 / 2.8 | [karta](starowolskiego.md) |
+| [E00F](https://www.openstreetmap.org/way/221182537) | Mościckiego 17 | 50.011623, 20.979178 | 544 | 7.1 | 22.6 / 161 | 9 / 1.4–19.5 | 3 G | DB29 / 2.8 | [elewacja](starowolskiego.md) |
 | [D67A](https://www.openstreetmap.org/way/221183033) | Zygmunta Krasińskiego 15 | 50.011166, 20.979203 | 91 | 22.0 | 5.4 / 346 | 2 / 7.0–8.5 | 2 G | DF7D / 0.2 | — |
-| [DF7C](https://www.openstreetmap.org/way/221182543) | Mościckiego 22 | 50.011288, 20.979041 | 231 | 7.1 | 9.5 / 343 | 7 / 13.2–16.5 | 3 G | DF7D / 0.0 | [karta](starowolskiego.md) |
+| [DF7C](https://www.openstreetmap.org/way/221182543) | Mościckiego 22 | 50.011288, 20.979041 | 231 | 7.1 | 9.5 / 343 | 7 / 13.2–16.5 | 3 G | DF7D / 0.0 | [elewacja](starowolskiego.md) |
 | [osm-1144163767](https://www.openstreetmap.org/way/1144163767) | — | 50.011671, 20.978830 | 5 | 30.3 | 2.5 / 165 | — | — | E00F / 9.5 | — |
 | [DF7B](https://www.openstreetmap.org/way/221182625) | Mościckiego 24 | 50.011204, 20.978679 | 295 | 7.4 | 17.3 / 345 | 7 / 8.8–12.2 | 2 G | DF79 / 0.0 | — |
 | [E10E](https://www.openstreetmap.org/way/221182568) | Zygmunta Krasińskiego 10 / Zygmunta Krasińskiego 10a | 50.010930, 20.978760 | 395 | 28.1 | 6.1 / 351 | 3 / 11.3–11.9 | 3 G | DF7B / 0.0 | — |
-| [DF38](https://www.openstreetmap.org/way/221182617) | Zygmunta Krasińskiego 16 | 50.011651, 20.978515 | 270 | 23.8 | 9.5 / 166 | 8 / 10.0–12.7 | 3 G | DF37 / 0.0 | [karta](nid.md) |
-| [DF37](https://www.openstreetmap.org/way/221182882) | Mościckiego 19 | 50.011453, 20.978449 | 453 | 7.6 | 24.8 / 166 | 5 / 14.2–16.0 | 4 G | DA10 / 0.0 | [karta](nid.md) |
+| [DF38](https://www.openstreetmap.org/way/221182617) | Zygmunta Krasińskiego 16 | 50.011651, 20.978515 | 270 | 23.8 | 9.5 / 166 | 8 / 10.0–12.7 | 3 G | DF37 / 0.0 | [elewacja](nid.md) |
+| [DF37](https://www.openstreetmap.org/way/221182882) | Mościckiego 19 | 50.011453, 20.978449 | 453 | 7.6 | 24.8 / 166 | 5 / 14.2–16.0 | 4 G | DA10 / 0.0 | [elewacja](nid.md) |
 | [DF7A](https://www.openstreetmap.org/way/221183162) | — | 50.011103, 20.978529 | 47 | 20.3 | 3.2 / 347 | 1 / 3.2–3.9 | 1 G | DF79 / 0.0 | — |
 | [osm-1141781255](https://www.openstreetmap.org/way/1141781255) | — | 50.011709, 20.978291 | 30 | 41.8 | 6.0 / 168 | — | — | DF38 / 1.2 | — |
 | [DF79](https://www.openstreetmap.org/way/221183021) | Mościckiego 26 | 50.011190, 20.978449 | 159 | 7.9 | 11.8 / 345 | 3 / 11.9–15.9 | 3 G | DF7A / 0.0 | — |
@@ -96,7 +96,7 @@ Karty pomiarowe z 30 grudnia 2026 r. Łączyć po ID z [inwentaryzacją i obrysa
 | [DA70](https://www.openstreetmap.org/way/229322697) | — | 50.010974, 20.976213 | 157 | 17.6 | 7.1 / 2 | 4 / 4.3–5.8 | 2 G | DEBC / 0.0 | — |
 | [osm-229322869](https://www.openstreetmap.org/way/229322869) | Kornela Ujejskiego 13a | 50.010815, 20.976144 | 35 | 39.3 | 8.0 / 5 | — | — | E86B / 0.0 | — |
 | [DEBD](https://www.openstreetmap.org/way/229322937) | Mościckiego 40 | 50.011069, 20.976120 | 100 | 9.3 | 12.2 / 1 | 2 / 2.7–5.6 | 2 G | DA70 / 0.0 | — |
-| [DF45](https://www.openstreetmap.org/way/229322824) | — | 50.011410, 20.976030 | 226 | 18.5 | 22.5 / 176 | 2 / 4.3–7.7 | 1 G | DF44 / 9.9 | [karta](skrzyzowania.md) |
+| [DF45](https://www.openstreetmap.org/way/229322824) | — | 50.011410, 20.976030 | 226 | 18.5 | 22.5 / 176 | 2 / 4.3–7.7 | 1 G | DF44 / 9.9 | [elewacja](skrzyzowania.md) |
 | [DEBE](https://www.openstreetmap.org/way/229322928) | Mościckiego 40 | 50.011071, 20.975987 | 55 | 9.2 | 4.2 / 1 | 2 / 2.7–5.6 | 2 G | DEBD / 0.0 | — |
 | [DEBA](https://www.openstreetmap.org/way/229323007) | Kornela Ujejskiego 13 | 50.010813, 20.975976 | 164 | 34.2 | 9.6 / 5 | 4 / 5.2–8.5 | 1 G | osm-229322869 / 0.3 | — |
 | [osm-229322765](https://www.openstreetmap.org/way/229322765) | — | 50.010973, 20.975957 | 36 | 20.1 | 4.2 / 5 | — | — | DEBE / 2.6 | — |
@@ -105,7 +105,7 @@ Karty pomiarowe z 30 grudnia 2026 r. Łączyć po ID z [inwentaryzacją i obrysa
 | [DDFF](https://www.openstreetmap.org/way/229322952) | Kornela Ujejskiego 22 | 50.010782, 20.975625 | 150 | 40.0 | 11.7 / 1 | 1 / 14.1–15.5 | 4 G | DEB8 / 0.0 | — |
 | [DEBF](https://www.openstreetmap.org/way/229322850) | Mościckiego 44 | 50.011070, 20.975492 | 163 | 8.7 | 13.6 / 0 | 1 / 9.2–10.2 | 2 G | DEB9 / 0.0 | — |
 | [DF44](https://www.openstreetmap.org/way/229323017) | Mościckiego 27 / Mościckiego 27A | 50.011445, 20.975502 | 375 | 19.9 | 32.8 / 176 | 4 / 5.6–9.2 | 2 G | DF43 / 9.8 | — |
-| [DEC0](https://www.openstreetmap.org/way/229322728) | Mościckiego 46 | 50.010794, 20.975154 | 180 | 37.7 | 7.3 / 5 | 3 / 5.0–9.2 | 2 G | DEC2 / 10.5 | [karta](nid.md) |
+| [DEC0](https://www.openstreetmap.org/way/229322728) | Mościckiego 46 | 50.010794, 20.975154 | 180 | 37.7 | 7.3 / 5 | 3 / 5.0–9.2 | 2 G | DEC2 / 10.5 | [elewacja](nid.md) |
 | [DF43](https://www.openstreetmap.org/way/229322797) | Mościckiego 29 | 50.011379, 20.974999 | 199 | 12.1 | 20.4 / 177 | 2 / 3.8–6.7 | 1 G | DF44 / 9.8 | — |
 | [DEC2](https://www.openstreetmap.org/way/229322747) | Mościckiego 48 | 50.010964, 20.974796 | 706 | 8.8 | 17.9 / 0 | 10 / 14.4–18.3 | 5 G | DC7B / 1.1 | — |
 | [DB21](https://www.openstreetmap.org/way/229322898) | Mościckiego 27a | 50.012020, 20.974702 | 2824 | 42.1 | 20.5 / 176 | 24 / 3.4–13.1 | 2 G | E7E6 / 11.8 | — |
@@ -114,12 +114,12 @@ Karty pomiarowe z 30 grudnia 2026 r. Łączyć po ID z [inwentaryzacją i obrysa
 | [E8F1](https://www.openstreetmap.org/way/229323022) | Mościckiego 31 | 50.011400, 20.974521 | 98 | 14.0 | 9.3 / 179 | 5 / 1.5–9.0 | 2 G | E7E6 / 0.0 | — |
 | [DC7B](https://www.openstreetmap.org/way/229322734) | — | 50.011094, 20.974454 | 25 | 11.4 | 4.6 / 0 | 1 / 2.7–3.2 | 1 G | DEC2 / 1.1 | — |
 | [osm-1021606367](https://www.openstreetmap.org/way/1021606367) | Mościckiego 31B | 50.011433, 20.974267 | 112 | 11.7 | 3.8 / 178 | — | 2 M | D6A9 / 6.5 | — |
-| [E84A](https://www.openstreetmap.org/way/229322963) | Mościckiego 50 | 50.011094, 20.974142 | 270 | 8.8 | 21.2 / 0 | 3 / 4.7–9.4 | 1 G | DEC3 / 0.0 | [karta](nid.md) |
+| [E84A](https://www.openstreetmap.org/way/229322963) | Mościckiego 50 | 50.011094, 20.974142 | 270 | 8.8 | 21.2 / 0 | 3 / 4.7–9.4 | 1 G | DEC3 / 0.0 | [elewacja](nid.md) |
 | [DC7C](https://www.openstreetmap.org/way/229323033) | Sokoła 3 | 50.010812, 20.974120 | 275 | 38.0 | 11.4 / 2 | 3 / 4.1–9.4 | 1 G | DF76 / 0.0 | — |
 | [DF76](https://www.openstreetmap.org/way/229322980) | — | 50.010937, 20.974070 | 109 | 27.2 | 7.3 / 2 | 2 / 4.2–7.0 | 1 G | DC7C / 0.0 | — |
 | [D6A9](https://www.openstreetmap.org/way/229322716) | Mościckiego 33 | 50.011553, 20.974058 | 85 | 28.7 | 3.4 / 177 | 5 / 3.7–9.5 | 3 G | DF41 / 0.0 | — |
 | [DF41](https://www.openstreetmap.org/way/229322999) | — | 50.011515, 20.973970 | 101 | 21.4 | 4.8 / 177 | 2 / 1.8–5.3 | 1 G | D6A9 / 0.0 | — |
-| [E01C](https://www.openstreetmap.org/way/229322681) | Mościckiego 52 | 50.011095, 20.973928 | 171 | 8.9 | 13.3 / 1 | 3 / 5.7–8.2 | 2 G | DEC3 / 0.0 | [karta](nid.md) |
+| [E01C](https://www.openstreetmap.org/way/229322681) | Mościckiego 52 | 50.011095, 20.973928 | 171 | 8.9 | 13.3 / 1 | 3 / 5.7–8.2 | 2 G | DEC3 / 0.0 | [elewacja](nid.md) |
 | [osm-229322893](https://www.openstreetmap.org/way/229322893) | — | 50.010905, 20.973910 | 25 | 36.0 | 12.5 / 1 | — | — | DC7C / 0.0 | — |
 | [DF42](https://www.openstreetmap.org/way/229322677) | Mościckiego 35 | 50.011390, 20.973923 | 140 | 10.6 | 11.3 / 180 | 2 / 6.7–8.8 | 1 G | DE7A / 0.0 | — |
 | [DEC3](https://www.openstreetmap.org/way/229322722) | Mościckiego 52 | 50.010983, 20.973898 | 181 | 19.1 | 8.9 / 0 | 8 / 6.3–8.1 | 2 G | DF76 / 0.0 | — |
@@ -142,7 +142,7 @@ Karty pomiarowe z 30 grudnia 2026 r. Łączyć po ID z [inwentaryzacją i obrysa
 | [DF14](https://www.openstreetmap.org/way/229322827) | Mościckiego 41 | 50.011409, 20.972781 | 140 | 9.6 | 7.5 / 181 | 2 / 5.4–9.0 | 1 G | DC0E / 0.1 | — |
 | [E8A5](https://www.openstreetmap.org/way/229326954) | Mościckiego 60 | 50.011137, 20.972531 | 89 | 10.3 | 7.4 / 0 | 2 / 10.3–11.7 | 2 M | DB06 / 0.0 | — |
 | [DA6D](https://www.openstreetmap.org/way/229326789) | — | 50.010980, 20.972429 | 47 | 30.1 | 6.0 / 1 | 1 / 2.7–2.9 | 1 G | DB02 / 7.5 | — |
-| [DB06](https://www.openstreetmap.org/way/229327221) | Mościckiego 62 | 50.011139, 20.972386 | 161 | 10.3 | 13.3 / 0 | 1 / 8.1–10.2 | 2 M | DB02 / 0.0 | [karta](wilsona-zachod.md) |
+| [DB06](https://www.openstreetmap.org/way/229327221) | Mościckiego 62 | 50.011139, 20.972386 | 161 | 10.3 | 13.3 / 0 | 1 / 8.1–10.2 | 2 M | DB02 / 0.0 | [elewacja](wilsona-zachod.md) |
 | [DF13](https://www.openstreetmap.org/way/229322819) | Mościckiego 43 | 50.011911, 20.972411 | 840 | 36.3 | 12.9 / 176 | 1 / 15.4–16.3 | 5 M | DF12 / 16.7 | — |
 | [DF12](https://www.openstreetmap.org/way/229322847) | Mościckiego 45 | 50.011421, 20.972329 | 148 | 9.2 | 14.3 / 180 | 2 / 4.3–7.5 | 1 G | DF11 / 0.0 | — |
 | [DB05](https://www.openstreetmap.org/way/229327257) | Mościckiego 64 | 50.011137, 20.972208 | 126 | 12.2 | 12.0 / 1 | 2 / 9.1–11.1 | 3 G | DB02 / 0.0 | — |
@@ -154,7 +154,7 @@ Karty pomiarowe z 30 grudnia 2026 r. Łączyć po ID z [inwentaryzacją i obrysa
 | [DF11](https://www.openstreetmap.org/way/229323040) | Mościckiego 47 | 50.011447, 20.972133 | 161 | 9.2 | 15.8 / 194 | 4 / 8.0–12.0 | 2 G | DF12 / 0.0 | — |
 | [D870](https://www.openstreetmap.org/way/229322995) | Woodrowa Wilsona 1 | 50.011595, 20.972041 | 87 | 25.5 | 5.2 / 171 | 3 / 10.5–13.4 | 3 G | D86F / 0.0 | — |
 | [D86F](https://www.openstreetmap.org/way/229322960) | Woodrowa Wilsona 3 | 50.011698, 20.972016 | 136 | 33.3 | 9.1 / 173 | 2 / 7.3–10.7 | 2 G | D870 / 0.0 | — |
-| [E36B](https://www.openstreetmap.org/way/229326811) | Mościckiego 66a | 50.010980, 20.971750 | 227 | 30.1 | 12.1 / 359 | 4 / 4.2–10.3 | 2 G | E1B1 / 0.0 | [karta](wilsona-zachod.md) |
+| [E36B](https://www.openstreetmap.org/way/229326811) | Mościckiego 66a | 50.010980, 20.971750 | 227 | 30.1 | 12.1 / 359 | 4 / 4.2–10.3 | 2 G | E1B1 / 0.0 | [elewacja](wilsona-zachod.md) |
 | [E1B1](https://www.openstreetmap.org/way/229326619) | Mościckiego 66 | 50.011110, 20.971759 | 122 | 20.1 | 11.9 / 359 | 5 / 6.1–10.3 | 2 G | E36B / 0.0 | — |
 | [E3B7](https://www.openstreetmap.org/way/229327284) | — | 50.011119, 20.971579 | 67 | 20.6 | 7.3 / 1 | 2 / 2.3–6.0 | 1 G | E1B1 / 3.2 | — |
 | [E0FE](https://www.openstreetmap.org/way/229322719) | Woodrowa Wilsona 2 | 50.011654, 20.971554 | 574 | 12.3 | 12.4 / 190 | 9 / 3.3–4.2 | 1 G | D96F / 0.0 | — |
@@ -162,16 +162,16 @@ Karty pomiarowe z 30 grudnia 2026 r. Łączyć po ID z [inwentaryzacją i obrysa
 | [D766](https://www.openstreetmap.org/way/229327279) | Mościckiego 70 | 50.011175, 20.971296 | 80 | 17.6 | 5.9 / 2 | 1 / 8.7–9.3 | 3 G | DAFF / 0.0 | — |
 | [D96F](https://www.openstreetmap.org/way/229322822) | — | 50.011799, 20.971422 | 75 | 39.6 | 6.0 / 188 | 1 / 3.3–3.5 | 1 G | E0FE / 0.0 | — |
 | [DAFE](https://www.openstreetmap.org/way/229326809) | — | 50.011277, 20.971207 | 26 | 10.8 | 4.3 / 1 | 1 / 3.0–3.1 | 1 G | D766 / 3.6 | — |
-| [DF10](https://www.openstreetmap.org/way/229322702) | Mościckiego 51 | 50.011617, 20.971228 | 268 | 16.6 | 20.7 / 193 | 10 / 8.6–12.4 | 2 G | E0FE / 2.1 | [karta](wilsona-zachod.md) |
-| [E0E0](https://www.openstreetmap.org/way/229327353) | Mościckiego 72 / Mościckiego 72/1 | 50.011277, 20.971016 | 155 | 10.1 | 12.6 / 9 | 4 / 9.6–12.9 | 3 G | DAFD / 0.0 | [karta](nid.md) |
+| [DF10](https://www.openstreetmap.org/way/229322702) | Mościckiego 51 | 50.011617, 20.971228 | 268 | 16.6 | 20.7 / 193 | 10 / 8.6–12.4 | 2 G | E0FE / 2.1 | [elewacja](wilsona-zachod.md) |
+| [E0E0](https://www.openstreetmap.org/way/229327353) | Mościckiego 72 / Mościckiego 72/1 | 50.011277, 20.971016 | 155 | 10.1 | 12.6 / 9 | 4 / 9.6–12.9 | 3 G | DAFD / 0.0 | [elewacja](nid.md) |
 | [DAFD](https://www.openstreetmap.org/way/229326736) | Mościckiego 74 | 50.011284, 20.970774 | 271 | 10.8 | 7.7 / 9 | 4 / 11.2–14.0 | 3 G | DA4E / 0.0 | — |
 | [DA4E](https://www.openstreetmap.org/way/229327170) | Mościckiego 76 | 50.011343, 20.970584 | 83 | 8.7 | 8.3 / 7 | 1 / 10.2–11.0 | 3 G | DA4D / 0.0 | — |
 | DF0E | — | 50.011890, 20.970687 | 117 | 40.9 | 11.1 / 171 | 2 / 5.7–9.3 | 1 G | DF0D / 11.6 | — |
 | [DA4D](https://www.openstreetmap.org/way/229327566) | Mościckiego 78 | 50.011355, 20.970453 | 109 | 8.6 | 5.7 / 7 | 3 / 10.2–11.6 | 3 G | DA4E / 0.0 | — |
-| [DF0D](https://www.openstreetmap.org/way/229322841) | Mościckiego 55 | 50.011693, 20.970461 | 163 | 17.3 | 15.1 / 181 | 4 / 5.8–9.2 | 1 G | DF0E / 11.6 | [karta](nid.md) |
+| [DF0D](https://www.openstreetmap.org/way/229322841) | Mościckiego 55 | 50.011693, 20.970461 | 163 | 17.3 | 15.1 / 181 | 4 / 5.8–9.2 | 1 G | DF0E / 11.6 | [elewacja](nid.md) |
 | [DA4C](https://www.openstreetmap.org/way/229327433) | — | 50.011342, 20.970085 | 105 | 15.9 | 11.2 / 10 | 3 / 4.8–16.7 | 1 G | DA48 / 0.0 | — |
 | [DA48](https://www.openstreetmap.org/way/229326667) | Władysława Reymonta 35 | 50.011235, 20.970052 | 331 | 22.0 | 18.2 / 9 | 2 / 16.4–17.3 | 5 G | DA4C / 0.0 | — |
-| [DF0B](https://www.openstreetmap.org/way/229322676) | Mościckiego 57 | 50.011703, 20.970065 | 147 | 13.8 | 8.6 / 188 | 1 / 10.7–11.8 | 3 G | DF0C / 5.8 | [karta](wilsona-zachod.md) |
+| [DF0B](https://www.openstreetmap.org/way/229322676) | Mościckiego 57 | 50.011703, 20.970065 | 147 | 13.8 | 8.6 / 188 | 1 / 10.7–11.8 | 3 G | DF0C / 5.8 | [elewacja](wilsona-zachod.md) |
 | [DF0C](https://www.openstreetmap.org/way/229322781) | — | 50.011885, 20.970007 | 96 | 30.6 | 5.9 / 181 | 4 / 2.5–2.8 | 1 G | DF0B / 5.8 | — |
 | [DF0A](https://www.openstreetmap.org/way/229322866) | Mościckiego 59a | 50.011694, 20.969809 | 81 | 10.7 | 8.0 / 187 | 2 / 4.1–7.4 | 1 G | DE54 / 0.0 | — |
 | [DE54](https://www.openstreetmap.org/way/229322813) | Mościckiego 59 | 50.011705, 20.969700 | 79 | 10.5 | 7.9 / 187 | 2 / 4.2–7.5 | 1 G | DF0A / 0.0 | — |
@@ -216,7 +216,7 @@ Karty pomiarowe z 30 grudnia 2026 r. Łączyć po ID z [inwentaryzacją i obrysa
 
 | ID | Adres | WGS84 | m² | Od osi m | Ściana m / ° | Dach / m | Kond. | Sąsiad / m | Widok |
 |---|---|---|---:|---:|---:|---:|---:|---|---|
-| [E0C7](https://www.openstreetmap.org/way/229327467) | Mościckiego 104 | 50.012915, 20.964310 | 125 | 14.5 | 4.9 / 27 | 9 / 5.2–9.8 | 2 G | osm-1569562351 / 2.1 | [karta](wilsona-zachod.md) |
+| [E0C7](https://www.openstreetmap.org/way/229327467) | Mościckiego 104 | 50.012915, 20.964310 | 125 | 14.5 | 4.9 / 27 | 9 / 5.2–9.8 | 2 G | osm-1569562351 / 2.1 | [elewacja](wilsona-zachod.md) |
 | [osm-1569562351](https://www.openstreetmap.org/way/1569562351) | — | 50.012869, 20.964136 | 31 | 26.7 | 4.0 / 26 | — | — | E0C7 / 2.1 | — |
 | [E0C6](https://www.openstreetmap.org/way/229327112) | — | 50.012963, 20.964023 | 52 | 19.1 | 4.8 / 356 | 1 / 2.3–2.7 | 1 G | E0C5 / 0.0 | — |
 | [E13D](https://www.openstreetmap.org/way/229322729) | Mościckiego 89 / Osiedle 2 | 50.013323, 20.964292 | 208 | 13.1 | 14.7 / 208 | 6 / 4.8–11.1 | 2 G | DFC1 / 0.0 | — |
@@ -254,7 +254,7 @@ Karty pomiarowe z 30 grudnia 2026 r. Łączyć po ID z [inwentaryzacją i obrysa
 
 | ID | Adres | WGS84 | m² | Od osi m | Ściana m / ° | Dach / m | Kond. | Sąsiad / m | Widok |
 |---|---|---|---:|---:|---:|---:|---:|---|---|
-| [osm-906074649](https://www.openstreetmap.org/way/906074649) | — | 50.014389, 20.959572 | 7 | 10.1 | 2.6 / 7 | — | 1 F | osm-229459938 / 27.3 | [karta](skrzyzowania.md) |
+| [osm-906074649](https://www.openstreetmap.org/way/906074649) | — | 50.014389, 20.959572 | 7 | 10.1 | 2.6 / 7 | — | 1 F | osm-229459938 / 27.3 | [elewacja](skrzyzowania.md) |
 | [osm-229459938](https://www.openstreetmap.org/way/229459938) | — | 50.014196, 20.959211 | 35 | 36.7 | 5.6 / 6 | — | 1 M | osm-229460089 / 0.0 | [z góry](hodowlana.md) |
 | [E846](https://www.openstreetmap.org/way/229459435) | Mościckiego 134A | 50.014098, 20.959140 | 129 | 44.8 | 11.8 / 6 | 6 / 4.8–8.8 | 2 G | osm-229459938 / 4.0 | [z góry](hodowlana.md) |
 | [osm-229460089](https://www.openstreetmap.org/way/229460089) | — | 50.014246, 20.959157 | 36 | 31.8 | 4.9 / 4 | — | — | osm-229459938 / 0.0 | [z góry](hodowlana.md) |

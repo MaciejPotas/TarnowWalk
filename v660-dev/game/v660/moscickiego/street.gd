@@ -17,10 +17,17 @@ static func furniture(d,scope=""):
  var data=JSON.parse_string(FileAccess.get_file_as_string("res://v660/moscickiego/roads.json"))
  for row in data.features:
   if row[2]!="bus_stop":continue
-  if scope!="" and (scope not in ["mosjoin","moslife"] or row[0]!="4958532749"):continue
+  if scope!="":
+   if scope in ["mosjoin","moslife"]:
+    if row[0]!="4958532749":continue
+   elif scope=="mos03":
+    if row[0]!="T44":continue
+   else:continue
+  if row[0] in ["4958532749","T44"]:
+   preload("res://v660/moscickiego/shelter.gd").new().build(d,m,row[0])
   var p=ground(d,row[1][0],row[1][1])
   m.group="Stop_"+row[0]
-  var yaw=.02 if p.x> -1000 else .46
+  var yaw=.02 if p.x> -1000 else (.1225 if row[0]=="T44" else .46)
   var rot=Basis(Vector3.UP,-yaw)
   m.tube(p-Vector3.UP*.13,p+Vector3.UP*3.2,.041,INOX,2,12)
   m.box(p+Vector3.UP*2.88,Vector3(.104,.76,.62),Color("16478b"),1,.02,rot)

@@ -194,6 +194,21 @@ void fragment(){
   paint=max(paint,mos_arrow(vec2(-p.x-790.,-side),-1.,pix));
   paint=max(paint,mos_arrow(vec2(-p.x-790.,-side-3.1),0.,pix));
  }
+ if((abs(p.x+891.)<27. && abs(p.y-85.)<8.) || (abs(p.x+1013.)<31. && abs(p.y-61.)<11.)){
+  bool south=p.x> -950.;
+  float u=south?p.x+891.23:p.x+1013.;
+  float v=south?p.y-87.02-.0047*u:59.055+.123*u-p.y;
+  float span=strip(u+(south?.2:2.),south?9.5:7.,.21);
+  float bay=strip(v+1.35,1.36,.16)*span;
+  float gap=strip(fract(u*.31)-.5,.008,pix*.31);
+  road=mix(road,blocks*.73*(1.-gap*.6),bay);
+  float marks=strip(v+.155,.055,pix)*strip(fract(u)-.5,.295,pix);
+  paint=max(paint,span*marks);
+  float pad=span*strip(v-.328,.143,pix);
+  vec2 dots=fract(vec2(u,v)*16.)-.5;
+  warning=max(warning,pad);
+  rib=max(rib,pad*strip(length(dots),.225,pix*16.));
+ }
  float wear=smoothstep(.13,.5,grain.a*.64+drift.a*.36);
  road=mix(road,vec3(.69,.67,.61),paint*wear);
  float grassland=max(smoothstep(383.,417.,p.x),smoothstep(258.,293.,p.x)*smoothstep(17.,42.,p.y));
@@ -211,6 +226,8 @@ void fragment(){
   mos_path=(1.-smoothstep(.48,.72,UV.y))*smoothstep(.6,1.1,-margin);
   verges*=1.-mos_path;
  }
+ if(abs(p.x+891.)<23. && p.y>84. && p.y<91.7)verges=0.;
+ if(abs(p.x+1013.)<24. && abs(p.y-57.5-.123*(p.x+1013.))<3.12)verges=0.;
  // Seasonal margins for the distant tree line at the end of the square.
  float north=(1.-smoothstep(-444.,-411.,p.y))*smoothstep(134.,175.,p.x)*(1.-smoothstep(441.,482.,p.x));
  verges=max(verges,north*smoothstep(2.61,7.19,-margin));
@@ -360,6 +377,13 @@ void fragment(){
  float pavers=floodplain*smoothstep(1.7,1.94,UV.y)*(1.-smoothstep(2.05,2.4,UV.y));
  float trim=pavers*(1.-smoothstep(.067,.119,abs(UV.x-.118)));
  base=mix(base,blocks*vec3(1.02,.31,.217)*(.82+.41*grain.a),trim);
+ if((abs(p.x+891.)<27. && abs(p.y-85.)<8.) || (abs(p.x+1013.)<31. && abs(p.y-61.)<11.)){
+  float x=p.x+(p.x> -950.?891.23:1013.);
+  float z=p.x> -950.?p.y-89.095+.0074*x:p.y-57.5-.123*x;
+  float canopy=strip(x,2.06,.22)*strip(z,.781,.29);
+  cover*=1.-.91*max(canopy,warning);
+  cover*=1.-.61*paint;
+ }
  cover*=1.-snow_clear;
  cover*=1.-bank*.67;
  cover*=1.-trim*.54;
