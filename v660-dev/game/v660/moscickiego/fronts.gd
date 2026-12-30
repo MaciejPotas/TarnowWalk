@@ -93,7 +93,7 @@ func entrance(x,z,w,h):
  var p=pt(x,0.,z)
  var y=WALK.floor_sample(d,p+normal*.22)
  if not d.entrance_points.has(key):d.entrance_points[key]=[]
- d.entrance_points[key].append([p+Vector3.UP*y,normal])
+ d.entrance_points[key].append([pt(x,y+h*.5,z-.0005),normal,axis,h])
  var body=d.barrier(pt(x,y+h*.5,z-.065),Vector3(w,h,.129))
  body.rotation.y=yaw
  body.name="MOS_Entry_"+key

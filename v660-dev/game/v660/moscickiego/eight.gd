@@ -247,7 +247,9 @@ func portal():
   var z=-.374+.358*k
   box(2.6,high-.351,z,1.239,.702,.358,STONE)
   d.barrier(pt(2.6,high-.351,z),Vector3(1.24,.702,.358)).rotation.y=yaw
- d.barrier(pt(2.6,y,-.614),Vector3(1.235,h,.15)).rotation.y=yaw
+ var leaf=d.barrier(pt(2.6,y,-.614),Vector3(1.235,h,.15))
+ leaf.rotation.y=yaw
+ leaf.name="MOS_Entry_D760"
  if not d.entrance_points.has(key):d.entrance_points[key]=[]
  d.entrance_points[key].append([pt(2.6,y,-.539),normal,axis,h])
  var text=sign_text("PIÙ",2.57,y0+4.794,.069)

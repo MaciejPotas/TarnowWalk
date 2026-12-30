@@ -95,6 +95,7 @@ def entries():
     east=(DOC/'references/wschod2.md').read_text('utf-8-sig').split('\n### ')[1:]
     west=(DOC/'references/zachod1.md').read_text('utf-8-sig').split('\n### ')
     start=(DOC/'references/start2.md').read_text('utf-8-sig').split('\n### ')
+    fronts=(DOC/'references/fronty3.md').read_text('utf-8-sig').split('\n### ')
     profiles=(DOC/'references/wschod3.md').read_text('utf-8-sig').split('\n### ')
     for r in rows:
         key=r['id']
@@ -116,6 +117,9 @@ def entries():
             if part.startswith(key+' · '):
                 r['notes']=r.get('notes','')+'\n\n'+start[0].strip()+'\n\n'+part.strip()
                 r['confidence']='ortofoto / ALS' if key.startswith('osm-') else 'zdjęcia / ALS / LoD2'
+        for part in fronts[1:]:
+            if part.startswith(key+' · '):
+                r['notes']=r.get('notes','')+'\n\n'+fronts[0].strip()+'\n\n'+part.strip()
         for part in east:
             if key in part.split('\n')[0].split(' · ')[0].split(' i '):
                 r['notes']=r.get('notes','')+'\n\n'+part.strip()

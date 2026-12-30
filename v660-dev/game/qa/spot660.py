@@ -42,7 +42,47 @@ def scopes():
             raise ValueError('invalid scope '+key)
     return data
 
+# Door-centre registration, collision face and the three approach heights.
+# Catalogue values are rounded to the nearest millimetre. The common
+# survey separately checks for missing support on the other entries.
+STREET_DOORS={
+    'mosgroup':{
+        'D7D7':(-286.294,15.916,-7.772,3.228,-.235,.972),
+        'E0D3':(-279.069,42.138,-7.593,2.710,-.164,-.986),
+        'D6AD':(-309.872,12.951,-8.351,4.324,.067,.998)},
+    'mosstar':{
+        'D7F4':(-343.420,53.164,-9.712,3.126,-.973,.233),
+        'DF80':(-363.427,39.763,-10.709,2.367,-.326,-.945),
+        'DB29':(-383.040,31.878,-11.396,2.316,.333,.943)},
+    'mosrail':{'osm-906074649':(-1827.978,-241.201,-14.706,2.050,.118,-.993)},
+    'bay8':{'D760':(-224.557,50.480,-4.277,3.168,.366,-.931)}}
+
+
+def street_entries(log,area):
+    if __package__:
+        from . import entry_checks
+    else:
+        import entry_checks
+    entry_checks.check(log,[] if area else None)
+    pending=STREET_DOORS[area].copy() if area else {k:v for block in STREET_DOORS.values() for k,v in block.items()}
+    for line in log.splitlines():
+        if not line.startswith('TW660 access path '):continue
+        key,x,z,y,h,nx,nz,scans=json.loads(line.removeprefix('TW660 access path '))
+        if key not in pending:continue
+        if not all(abs(u-v)<.004 for u,v in zip((x,z,y,h,nx,nz),pending[key])):continue
+        for i,(g,support,miss,wall) in enumerate(scans):
+            if (g is None or not support or miss is None or not 0<=miss<.002
+                    or not wall.endswith('/MOS_Entry_'+key)):
+                raise ValueError('wrong entrance contact '+key)
+            offset=(-.186,-.351,-.364)[i] if key=='D760' else 0.
+            limit=.015 if key=='D760' else .12
+            if not abs(g-(y-h*.5)-offset)<limit:raise ValueError('wrong sill or step '+key)
+        del pending[key]
+    if pending:raise ValueError('missing registered door centres '+str(list(pending)))
+
+
 def check_log(log,area,preview):
+    if area in STREET_DOORS:street_entries(log,area)
     lots,_,ids=scopes()[area]
     if re.search(r'ERROR:|TW_BOOT|TW_START|TW660 sectors loaded|QA FAIL',log):
         raise ValueError('engine error or full game launched')

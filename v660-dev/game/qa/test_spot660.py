@@ -34,6 +34,17 @@ class SpotTest(unittest.TestCase):
     def test_geometry_and_images(self):
         for area,(lots,_,views) in spot660.scopes().items():
             start=f'TW_SPOT begin {area} 100\nTW_SPOT built {json.dumps(lots)} 200\n'
+            if area in spot660.STREET_DOORS:
+                targets=spot660.STREET_DOORS[area]
+                for key,(x,z,y,h,nx,nz) in targets.items():
+                    offsets=(-.186,-.351,-.364) if key=='D760' else (0.,0.,0.)
+                    paths=[[y-h*.5+o,'ground',.0001,'street/MOS_Entry_'+key] for o in offsets]
+                    start+='TW660 access path '+json.dumps([key,x,z,y,h,nx,nz,paths])+'\n'
+                start+='TW660 access totals '+json.dumps([0,0,len(targets)])+'\n'
+                for bad in (start.replace(str(y)+',',str(y-h*.5)+',',1),
+                            start.replace('ground','',1),start.replace('MOS_Entry_','Lot_',1),
+                            start.replace('0.0001','0.005',1),start.replace('TW660 access path','x',1)):
+                    with self.assertRaises(ValueError):spot660.street_entries(bad,area)
             if area=='bay8':
                 start+='TW_MOS eight 580 290 9 6.151\n'
                 start+='TW_MOS eight approach x\n'*3+'TW_MOS eight entries 3\n'

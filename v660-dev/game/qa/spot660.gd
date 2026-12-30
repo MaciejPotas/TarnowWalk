@@ -1259,6 +1259,20 @@ func start():
    get_tree().quit(2)
    return
   eye.queue_free()
+ if group_name in ["mosgroup","mosstar","mosrail","bay8"]:
+  if group_name=="mosgroup" and not rear_support():
+   push_error("Missing E0D3 rear sidewalk")
+   get_tree().quit(2)
+   return
+  await get_tree().physics_frame
+  await get_tree().physics_frame
+  for id in scene.entrance_points:
+   for item in scene.entrance_points[id]:
+    if item.size()!=4 or absf(item[1].dot(item[2]))>.001 or item[3]<1.8:
+     push_error("Invalid door centre or basis "+str([id,item]))
+     get_tree().quit(2)
+     return
+  preload("res://v660/inspect.gd").check_thresholds(surface,scene.get_world_3d().direct_space_state,scene)
  print("TW_SPOT built ",JSON.stringify(built)," ",Time.get_ticks_msec())
  if DisplayServer.get_name()=="headless":
   print("TW_SPOT geometry only ",views.size())
@@ -1674,6 +1688,39 @@ func check_steps_eight():
  print("TW_MOS eight entries ",passed)
  return passed==3
 
+
+func rear_support():
+ # At the back of the health centre the local DEM has a cutout for
+ # Krakowska. Keep only the original triangle under all three probes.
+ var state=load("res://world/krakowska.glb").get_state()
+ var poses={}
+ for i in state.get_node_count():
+  var pose=Transform3D.IDENTITY
+  var mesh=null
+  for j in state.get_node_property_count(i):
+   var field=state.get_node_property_name(i,j)
+   if field=="transform":pose=state.get_node_property_value(i,j)
+   if field=="mesh":mesh=state.get_node_property_value(i,j)
+  if i>0:pose=poses.get(state.get_node_path(i,true),Transform3D.IDENTITY)*pose
+  poses[state.get_node_path(i)]=pose
+  if str(state.get_node_name(i))!="sidewalk650_4" or not mesh:continue
+  var faces=mesh.get_faces()
+  for k in range(0,faces.size(),3):
+   var a=pose*faces[k]
+   if a.distance_to(Vector3(-272.1581,-7.397316,70.50319))>.002:continue
+   var b=pose*faces[k+1]
+   var c=pose*faces[k+2]
+   if b.distance_to(Vector3(-279.9963,-7.535635,80.34239))>.002:continue
+   if c.distance_to(Vector3(-276.9749,-7.482317,71.29815))>.002:continue
+   var body=StaticBody3D.new()
+   var shape=CollisionShape3D.new()
+   body.name="sidewalk650_4"
+   shape.shape=ConcavePolygonShape3D.new()
+   shape.shape.set_faces(PackedVector3Array([a,b,c]))
+   body.add_child(shape)
+   scene.add_child(body)
+   return true
+ return false
 
 func bay_sources():
  var state=load("res://world/krakowska.glb").get_state()

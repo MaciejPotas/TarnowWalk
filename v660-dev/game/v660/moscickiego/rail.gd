@@ -82,7 +82,7 @@ func hut(scene):
  var door=d.barrier(point(x,1.027,.1),Vector3(1.,2.05,.094))
  door.name="MOS_Entry_"+KEY
  door.basis=rot
- d.entrance_points[KEY]=[[point(x,0.,.147),rot.z]]
+ d.entrance_points[KEY]=[[point(x,1.027,.147),rot.z,rot.x,2.05]]
  var mesh=GEO._add(d,"MOS_"+KEY,m.bake()[KEY],185.)
  mesh.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_ON
  mesh.reparent(hit,true)
