@@ -2,9 +2,11 @@
 
 Aktualny etap [6.6.0-dev W660C101 + winter](v660-dev/README.md) zawiera źródła, instrukcję odtworzenia pakietu i [wyniki audytu budynków](v660-dev/game/docs/v660/STATUS.md). Prace wstrzymane 30.12.2026. Wersja rozwojowa dla Windows x64. Do zbudowania potrzebna jest baza WIP64l-Photo01.
 
+Rozwój gry i publikacja zmian odbywają się wyłącznie na `main`. [Zasady pracy w repozytorium](AGENTS.md).
+
 ## Photo01 - wcześniejsza wersja
 
-Źródła nakładki do gry Tarnów Walk. Gałąź robocza to `tarnow-walk/winter`. Zmiany obejmują rekonstrukcję Krakowskiej, materiały, pogodę, oświetlenie i dodatki do animowanych modeli. Bazowa scena, modele i animacje wymagają osobnego pakietu gry. To nie jest samodzielny projekt edytora Godot.
+Źródła nakładki do gry Tarnów Walk. Zmiany obejmują rekonstrukcję Krakowskiej, materiały, pogodę, oświetlenie i dodatki do animowanych modeli. Bazowa scena, modele i animacje wymagają osobnego pakietu gry. To nie jest samodzielny projekt edytora Godot.
 
 ## Jak sprawdzić grafikę
 

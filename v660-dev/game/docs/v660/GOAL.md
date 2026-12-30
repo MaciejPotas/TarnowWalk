@@ -5,11 +5,9 @@
 
 Kontynuuj rozwój istniejącego projektu Tarnów Walk 3D.
 
-Rozpocznij od najnowszych dostępnych źródeł projektu na branchu
-tarnow-walk/winter.
-
-Ostatni znany checkpoint to 6.5.3 WIP64l.
-Jeżeli istnieje nowszy checkpoint, wykorzystaj go.
+Jedyną gałęzią roboczą i docelową projektu jest `main` w `MaciejPotas/TarnowWalk`.
+Zaczynaj od aktualnego zdalnego `main` i zapisuj zweryfikowane zmiany bezpośrednio na `main`.
+Przed publikacją sprawdź, czy zdalny `main` nie zmienił się w trakcie pracy. Uwzględnij równoległe zmiany i zachowaj lokalne pliki robocze. Nie używaj force push.
 
 Docelowa wersja to 6.6.0.
 
