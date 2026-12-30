@@ -83,6 +83,19 @@ class ExtraBaselines(unittest.TestCase):
             with self.assertRaises(ValueError):new_baselines(old,old|extra,ids,[],**opts)
         with self.assertRaises(ValueError):new_baselines(old,old|extra,ids[:-1],[],skwer=True)
 
+    def test_heritage_keeps_original_pairs(self):
+        from historic_check import C139_DETAILS as extra
+        ids=["E08D","DCF7","E7C8","DCF6","DCF3","E08F","DD16"]
+        old={'views/'+pid+'-'+v for pid in ids for v in VIEWS|{'control'}}
+        self.assertEqual(len(extra),31)
+        self.assertEqual(new_baselines(old,old|extra,ids,[],heritage=True),sorted(extra))
+        for key in old|extra:
+            with self.assertRaises(ValueError):
+                new_baselines(old,(old|extra)-{key},ids,[],heritage=True)
+        for opts in [dict(heritage=True,skwer=True),{}]:
+            with self.assertRaises(ValueError):new_baselines(old,old|extra,ids,[],**opts)
+        with self.assertRaises(ValueError):new_baselines(old,old|extra,ids[:-1],[],heritage=True)
+
     def test_passage_keeps_all_pairs(self):
         from historic_check import C134_DETAILS as extra
         ids=["E091","DD16","DCF6","DCF3","E092","DC35","DC36"]
