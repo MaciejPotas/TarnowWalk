@@ -68,6 +68,18 @@ class SpotTest(unittest.TestCase):
                     with self.assertRaises(ValueError):w.check(start.replace('6.899','7.396',1),lots)
                 for token in ('3.32','0.003','3.2, 3.2',str(floors[0]),str(doors[0]),'TW_WASKA_SLOPES','TW_WASKA_ACCESS'):
                     with self.assertRaises(ValueError):w.check(start.replace(token,'9',1),lots)
+            if 'E7C8' in lots:
+                import bima_court as w
+                start+='TW_COURT '+json.dumps(w.MODEL)+'\n'
+                for key,x,count in w.LANES:
+                    limits=[4.65,4.68] if key=='lip' else [2.94,4.68]
+                    start+='TW_COURT_WALK '+json.dumps([key,x,count,.008,*limits])+'\n'
+                start+='TW_COURT_SEATS [5.9,5.9,6.1,6.1,6.4,9.3]\n'
+                start+='TW_COURT_STEPS '+json.dumps([4.68-(i//3+.5)*.158 for i in range(30)])+'\n'
+                for token in ('0.158','4.65','338','TW_COURT_STEPS','0.79','cross','west','portal'):
+                    with self.assertRaises(ValueError):w.check(start.replace(token,'0',1))
+                for bad in (start+start,start.replace('.008','.109'),start.replace('4.601','3.998',1)):
+                    with self.assertRaises(ValueError):w.check(bad)
             if 'DC35' in lots:
                 import wekslarska17 as w
                 roofs={key:dict(DC35=6,DC36=4)[key] for key in lots}

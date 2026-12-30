@@ -16,7 +16,7 @@
     "preview660.py": "7dc913a4b902f0548a47a45caf816c2beeae54c99ed1b40cf3dcfc62c27363a0",
     "render_queue660.py": "abe7e3cfe7ed2a815018b45385c6af25d50c9e0c5d9d48e57c75adc230135d64",
     "TarnowWalk.exe": "d34d36f3be1a6c49c56525ae86469b92e4f417ddf0b43cf00dd80c385c4b0562",
-    "TarnowWalk.pck": "82a61ca2db5957d410a2b9cdaf82e2c5430c5a0fd6dbf80b40cc5c4d749130d0",
+    "TarnowWalk.pck": "517330aaf2e36444bf54470465d84dc2a37628e86f49427a158680dd0989b542",
     "licenses/41-fidelity.json": "ac4da4b747a4337efc4c700b98dc5e963a665cc17850f754c4bc29e32db7463d",
     "licenses/50-evidence.json": "cf4a63fc4a6659d8b23d6e113b5d048a340458fba2451c3683d5a3d7b53a8fac",
     "licenses/52-surfaces.json": "791597f225fa0c92226af47c658213cbc5cffed53eeaad063189eb56e157ada8",
@@ -34,8 +34,8 @@
     "licenses/W6-52.json": "2577512c699433ee732fadf62a1116bc1813d5cb0dba3c2d3cced9b62b5130a3",
     "licenses/Walowa.txt": "403e2909bca3e755c6a5e6630063dd06deb0dbb91800e8d78de5481b9c232a92"
   },
-  "files_revision": "W660C129",
-  "revision": "W660C130",
+  "files_revision": "W660C131",
+  "revision": "W660C131",
   "source": {
     "k63/arch.gd": "e2b160e6071025f7a2d4372d7c4a0e180c832862d0951aa299b88aebfd62c059",
     "k63/backdrop.gd": "cb72f5c1cb45cad7cdc16d73e5ff59c6acf88e417a62bbe20fabd255e1a6f1ec",
@@ -88,8 +88,9 @@
     "v660/basztowa.gd": "29e79873b46576b5b71ca28dae0952c364ca7b219c2cf2faba83fbc24c04b248",
     "v660/bema.gd": "982e7eea43ec0bdbda2eeb8b363f6d978689cef38c295ed8d1a3a0e75d3708d1",
     "v660/bernard.gd": "eb5e78bf1a4cecb99fc60e944046fc9b20e73dc2f11b3d2cd1b391b15d6f387b",
-    "v660/bima.gd": "412a3b19743a55f19ecc800d66111b499b396cc86a5b6626a9022d737330d089",
-    "v660/bima_detail.gd": "8e3b715ac06ca5a00bcbd67db117caab2383d6f6c9396300f8f388a67fbff270",
+    "v660/bima.gd": "da4abb38c58ce0543f00518c8fe8196ae029c6f633f7d6f65c337e867d331834",
+    "v660/bima_court.gd": "d3d205881bca53359440998befb8eb7a5829df4b487c14465091d29b6413b1bb",
+    "v660/bima_detail.gd": "8282e6c302e2c95a00fb12cfdf83f060759aea712f6f5c367bdc077e85833fa9",
     "v660/blocks.json": "9d0be9571b6dc714448e80e9223f9afbebe323b81404c760b198e594163f114b",
     "v660/boot.gd": "54e7d24267bcea57ec5b7ca83c8204c12e999c08e788d1d6ea17329103219bda",
     "v660/boot.tscn": "4e79a475b620be1ef1d73e05c1abe839c72f8352755c49589a639c1f3f7aedf0",
@@ -218,7 +219,7 @@
     "v660/parcels.json": "d71b42b668a35b08cf930116be322fa0b72cdfe7cc3e62ee7e254ccc95fb2b06",
     "v660/passage_survey.gd": "109386c00b78150750fe2405bee1102ef69ce8a03ad7762d228c10c0a10da5bb",
     "v660/pavilion_pair.gd": "99f7aa590963dae00b84162d31b20c392b146c1518e0aabefb36f972fff2bb9a",
-    "v660/paving.gdshader": "daaa987681de3fe0c78c2d7604b9e0bdbdbec417bbd13ec2e86e8fa0e68d51ca",
+    "v660/paving.gdshader": "6aeb4df84703eb89337961803d222d51ff019da0f11f795bc95a20e356226dd0",
     "v660/pilznenska4.gd": "ca3d4289e5bd9c9ccb03cfc0c3e7f7093271eb23ac805e6cf7216cffc584968c",
     "v660/planty_paving.gdshader": "fc1eac8c7c9071413a8011c646e9d8d8af860115c89fef90241ccd97991ebff5",
     "v660/planty_stop.gd": "c3613632dc7e47b5d5c436dbecdf08641465673e47f58f9e6ff2e0910a8c84b7",
@@ -280,7 +281,7 @@
     "v660/urszulanki.gd": "431f90f387c4018a6d02c0d5661df3ccd0f5289615f2a333bb828fa2df9c00aa",
     "v660/urszulanska.gd": "6a8a2c4b51dd5d574982ad454e81eb3ba2875dc655d3f32917927362a2bfca51",
     "v660/verify.gd": "7f6351d6100913b93384cac733cfd8b56922a2c588d3db56c524e82163e858f6",
-    "v660/views.gd": "65babf8363df4403818f8c67efb31a032caa9062db244acb6c36bd2db4446e00",
+    "v660/views.gd": "c49881998d45816cc95ee078ce08f09b09572497baf5cb5318b9ec6d1f6c4944",
     "v660/views.json": "2db65ce414ae36186dab94004240a5ee8ec3e4ea0a9586c25b014b525ed8ae7a",
     "v660/view_offsets.json": "245331b191779aab5e860b03adcad152255f277393f54860cc44b6e43da2ef14",
     "v660/walowa.gd": "f85e9ff175a0ef15e90991e554f6e779828b4a4fe5a6392097c8c94ac9227394",
@@ -324,5 +325,5 @@
     "v660/misjonarzy/relief.gd": "e673aee3ab27633f9992d9c3c5dced85f23667ac19db4d8e54f96fe22fe846e8",
     "v660/misjonarzy/vincent.jpg": "b4588d5dd5cb4fbf78755bc635af505b8e344a8aba841b0750976184358c74ed"
   },
-  "status": "Wekslarska 17 and 19 verified in focused scenes. Files refer to W660C129 pending the next integrated survey."
+  "status": "Development build verified on Windows with the two Wekslarska elevations, the Bima courtyard and a paired survey. Historic district review still in progress."
 }

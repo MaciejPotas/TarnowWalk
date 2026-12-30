@@ -7,6 +7,7 @@ const SHOP47=[["E093-front", 416.326995849609, 4.05619192123413, -160.4400024414
 const RYBNA29=[["DBAB-sign",275.76,6.434,-237.79,270.32,7.36,-233.86,56],["DBAB-cassette",265.94,6.81,-237.453,270.27,7.68,-233.803,39],["DBAB-front", 282.265014648438, 5.96554517745972, -246.309005737305, 273.86762864981296, 9.910366743229865, -237.7367301706835, 59.0], ["DBAB-left", 275.5, 6.17000007629395, -243.600006103516, 268.52514928068814, 11.153848815454662, -233.83519901667017, 78.0], ["DBAB-walowa", 270.100006103516, 6.80000019073486, -244.699996948242, 267.18956848142665, 8.670989629468426, -233.05828947691603, 67.0], ["DBAB-return", 284.21, 6.63, -222.72, 273.48, 11.0, -224.05, 68.0], ["DBAB-oriel", 276.35, 12.88, -240.73, 268.54, 13.4, -233.79, 66.0]]
 const GOLD=[["DAC2-walowa",298.6,6.1,-230.73,300.6,11.46,-244.4,71],["DAC2-gate",297.24,5.92,-235.35,299.98,6.06,-244.48,46],["DAC2-corner",277.18,5.68,-233.9,291.5,11.67,-246.2,58],["DAC2-rail",281.87,5.85,-250.54,291.16,8.24,-250.01,56],["DAC2-dormer",296.91,17.23,-234.67,295.8,19.65,-245.49,48]]
 const SCOPES={
+ "court":[["E7C8"],[330,-181],["E7C8-lane","E7C8-north","E7C8-stairs","E7C8-wall","E7C8-portal","E7C8-risers","E7C8-landing","E7C8-corner","E7C8-benches","E7C8-court"]],
  "waska":[["DB72","D7A6","DB73","DB74"],[336,-198],["Waska-west","Waska-east","Waska-bima","DB72-gallery","D7A6-gallery","DB73-gallery","DB74-gallery","Waska-walk","Waska-roof"]],
  "waska8":[["DB72"],[317,-212],["DB72-gallery","DB72-yard"]],
  "waska10":[["D7A6"],[332,-206],["D7A6-gallery","D7A6-yard"]],
@@ -68,27 +69,6 @@ func start():
  for id in ids:
   if id=="E092-summer":
    views.append([id,378.908,5.057,-130.336,381.902,6.12,-124.03,76.])
-   continue
-  if id=="DC35-street":
-   views.append([id,374.189,5.571,-94.614,384.55,7.833,-97.101,58])
-   continue
-  if id=="DC35-sign":
-   views.append([id,379.189,5.053,-99.911,384.167,5.653,-99.171,63])
-   continue
-  if id=="DC35-roof":
-   views.append([id,377.699,13.787,-97.866,384.614,11.535,-96.916,60])
-   continue
-  if id=="DC35-join":
-   views.append([id,377.316,5.648,-102.118,383.448,7.466,-101.646,72])
-   continue
-  if id=="DC36-side":
-   views.append([id,373.33,6.41,-105.438,382.251,9.198,-107.4,79.])
-   continue
-  if id=="DC36-awning":
-   views.append([id,379.389,5.463,-102.872,383.178,5.52,-103.194,62.])
-   continue
-  if id=="DC36-lamp":
-   views.append([id,378.621,5.568,-116.542,380.987,7.166,-113.167,58.])
    continue
   if id=="BP4-arch":
    views.append([id,386.45,4.914,-118.763,391.429,5.476,-124.47,66.])
@@ -161,7 +141,8 @@ func start():
    body.add_child(corner_shape)
    scene.add_child(body)
   if row[0] not in targets:continue
-  scene.block(row)
+  if row[0]=="E7C8":preload("res://v660/bima.gd").new().build(scene)
+  else:scene.block(row)
   built.append(row[0])
  if "E092" in targets and not original22():
   push_error("Incomplete E092 surface or overlap with DD16")
@@ -276,6 +257,13 @@ func start():
   await get_tree().physics_frame
   if not preload("res://v660/waska.gd").probes(scene.get_world_3d().direct_space_state,targets):
    push_error("Waska approach")
+   get_tree().quit(2)
+   return
+ if "E7C8" in targets:
+  await get_tree().physics_frame
+  await get_tree().physics_frame
+  if not preload("res://v660/bima_court.gd").probes(scene.get_world_3d().direct_space_state):
+   push_error("Bima courtyard")
    get_tree().quit(2)
    return
  if "DC35" in targets:
@@ -646,10 +634,24 @@ func terrain_and_finishes(d):
  d.mat.set_shader_parameter("stone",preload("res://world/district_setts.jpg"))
  d.mat.set_shader_parameter("slabs",preload("res://world/district_walk41.jpg"))
  d.mat.set_shader_parameter("powder",powder)
+ var saved={}
+ if "E7C8" in SCOPES[group_name][0]:
+  # The bank cut is outside the preview. Require the court to remain
+  # disjoint from all existing surveyed threshold corrections.
+  for name in ["threshold_grades","tarnovia_bank"]:
+   var records=JSON.parse_string(FileAccess.get_file_as_string("res://v660/"+name+".json"))
+   for rows in (records.values() if records is Dictionary else [records]):
+    for item in rows:
+     if Rect2(310.,-198.,41.,32.).has_point(Vector2(item[0],item[1])):
+      push_error("Court overlaps a threshold")
+      get_tree().quit(2)
+      return
+  preload("res://v660/bima.gd").landing(d,saved)
  var center=SCOPES[group_name][1]
  var half=48 if SCOPES[group_name][0].size()>1 or group_name=="twL02" else 24
  for x in range(int(center[0])-d.X-half,int(center[0])-d.X+half,48):
   for z in range(int(center[1])-d.Z-half,int(center[1])-d.Z+half,48):d.terrain(x,z)
+ for idx in saved:d.data[idx]=saved[idx]
  for warm in [false,true]:
   var pane=ShaderMaterial.new()
   pane.shader=preload("res://v660/panes.gdshader")

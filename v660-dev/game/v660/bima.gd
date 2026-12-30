@@ -202,22 +202,18 @@ func enclosure():
  finish("CanopySupportsAndChains",iron)
 
 static func landing(town,saved):
- # Fit the DEM below the salvaged paving. Limit the transition to the square.
- for z in range(-189,-167):
-  for x in range(317,339):
+ # Taper the original platform into the court and keep adjacent door grades.
+ for z in range(-198,-166):
+  for x in range(310,351):
    var at=3*((z-town.Z)*town.W+x-town.X)
-   var pt=(Vector3(x,0.,z)-ORIGIN).rotated(Vector3.UP,-YAW)
+   if saved.has(at):continue
+   var p=Vector3(x,0.,z)
+   var pt=(p-ORIGIN).rotated(Vector3.UP,-YAW)
    var reach=maxf(absf(pt.x),absf(pt.z))
-   if reach>8.94 or saved.has(at):continue
+   var y=preload("res://v660/bima_court.gd").level(p,town.data[at])
+   var apron=lerpf(ORIGIN.y-.323,y,smoothstep(6.51,9.42,reach))
+   if is_equal_approx(apron,town.data[at]):continue
    saved[at]=town.data[at]
-   var target=ORIGIN.y-.323
-   var apron=lerpf(target,saved[at],smoothstep(6.51,8.94,reach))
-   # Retaining edge at the lower path. Let the stones carry the court
-   # instead of raising the snow on the downhill side over the whole wall.
-   if pt.z< -5.05 and absf(pt.x)<6.71:
-    var cut=smoothstep(5.05,6.12,-pt.z)*(1.-smoothstep(8.13,9.12,-pt.z))
-    var verge=1.-smoothstep(5.21,6.71,absf(pt.x))
-    apron=lerpf(apron,minf(apron,ORIGIN.y-1.11),cut*verge)
    town.data[at]=apron
 
 func plaza():

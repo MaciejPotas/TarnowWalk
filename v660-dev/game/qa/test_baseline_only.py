@@ -69,6 +69,19 @@ class ExtraBaselines(unittest.TestCase):
         with self.assertRaises(ValueError):
             new_baselines(old,old|extra,ids[1:],[],returns=True,waska=True)
 
+    def test_court_keeps_old_angles(self):
+        from historic_check import C131_DETAILS as extra
+        ids=['DB73','E7C8','DC35','DC36']
+        old={'views/'+pid+'-'+v for pid in ids for v in VIEWS|{'control'}}
+        old.update({'historic-Waska-bima','historic-DB73-gallery'})
+        self.assertEqual(len(extra),14)
+        self.assertEqual(new_baselines(old,old|extra,ids,[],court=True),sorted(extra))
+        for key in old|extra:
+            with self.assertRaises(ValueError):
+                new_baselines(old,(old|extra)-{key},ids,[],court=True)
+        for opts in [dict(court=True,waska=True),dict(court=True,returns=True),{}]:
+            with self.assertRaises(ValueError):new_baselines(old,old|extra,ids,[],**opts)
+
     def test_details_are_extra_only_once(self):
         from historic_check import C121_DETAILS
         old={'views/DAC2-'+v for v in VIEWS|{'control'}}

@@ -326,6 +326,42 @@ void fragment(){
   base=mix(base,mix(clay,vec3(.107,.073,.043)*(.76+.58*grain.a),root),garden);
   cover*=1.-garden*(.496+.348*root+.216*cobbles);
  }
+ // Courtyard paving and the two public footways west and north of the Bima.
+ if(p.x>308. && p.x<354. && p.y> -201. && p.y< -149.){
+  vec2 rel=p-vec2(316.542,-189.447);
+  float s=dot(rel,vec2(.998535,.054106));
+  float t=dot(rel,vec2(.054106,-.998535));
+  float walk=dot(rel,vec2(.16605,.98612));
+  float away=abs(dot(rel,vec2(.98612,-.16605)));
+  float fore=min(min(walk+1.12,38.85-walk),1.565-away);
+  float bay=min(min(walk-24.55,30.65-walk),2.382-away);
+  vec2 court_p=p-vec2(327.576,-177.61);
+  vec2 podium=vec2(dot(court_p,vec2(.99715,-.07543)),dot(court_p,vec2(.07543,.99715)));
+  float band131=min(min(podium.x+11.23,6.45-podium.x),1.184-abs(podium.y-7.12));
+  float plaza131=min(min(podium.x+10.83,6.44-podium.x),min(podium.y+11.22,7.44-podium.y));
+  fore=max(fore,max(bay,band131));
+  float north=min(min(s+4.55,21.04-s),1.936-abs(t-.226));
+  vec2 turn=p-vec2(339.866,-190.377);
+  float along=dot(turn,vec2(.578655,-.815573));
+  float side=abs(dot(turn,vec2(.815573,.578655)));
+  float stair=min(min(along+2.01,6.51-along),2.064-side);
+  float arch=min(min(p.y+199.458,-188.103-p.y),1.04-abs(p.x-312.342+.107*(p.y+189.269)));
+  float strip131=max(max(fore,north),max(stair,arch));
+  float lawn=smoothstep(-.073,.081,min(min(walk-20.4,36.73-walk),5.528-away));
+  float path131=smoothstep(-.059,.063,strip131);
+  float tiles131=smoothstep(-.087,.084,plaza131);
+  vec2 seams=abs(fract(podium/.792)-.5);
+  float joint131=smoothstep(.483-pix,.497+pix,max(seams.x,seams.y));
+  base=mix(base,paving*.892*(1.-joint131*.32),tiles131);
+  cover=mix(cover,float(winter)*(.301+.393*drift.a),tiles131);
+  vec3 turf=vec3(.113,.17,.059)*(.57+.86*grain.a);
+  base=mix(base,turf,lawn);
+  cover=mix(cover,float(winter)*(.834+.16*drift.a),lawn);
+  float border=1.-smoothstep(.055,.105,abs(strip131-.082));
+  base=mix(base,blocks*vec3(1.37,1.31,1.21)*(.96-.32*border),path131);
+  cover=mix(cover,float(winter)*(.16+.27*drift.a+.117*grain.r),path131);
+  edge=mix(edge,1.,max(lawn,path131));
+ }
  // Water collects first at drains and in irregular hollows between setts.
  float wet=water*(.72+.28*smoothstep(.33,.66,drift.a+gutter*.35));
  float pool=wet*smoothstep(.59,.79,drift.a+.078*grain.a+.24*gutter)*(1.-curb)*(1.-bank);
