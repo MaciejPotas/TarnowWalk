@@ -22,3 +22,14 @@ Prywatne próby w v660-dev/qa/spot. Recenzent audyt. Pierwsze zdjęcie i długo�
 |mos-9b|D6AD|5,765 / 6,745|80 (19/16/13/8/8/7/3/2/4)|LOCAL_ACCEPTED. Usunięta kolizja wizualna, podejście 6,45 mm. Do integracji herb, skrzynki i sąsiedztwo.|
 |mos-7a|D7D7|8,266 / 10,054|73 (17/15/12/8/7/6/3/2/3)|REWORK. Fałszywe czwarte piętro i boczne drzwi, zanik cokołu. Podejście 11,84 mm.|
 |mos-10a|E0D3|5,494 / 6,462|70 (17/14/11/7/7/7/3/2/2)|REWORK. Boczne okna, przeszklony szczyt, styk dachu, oznakowanie i kolizja szyb. Podejście 7,32 mm.|
+
+## MOS-004 i MOS-005 • ponowna kontrola lokalna
+
+Włączono 8357750 z main, zachowując obie grupy próbników. 351 testów Python OK. Na tych samych kadrach z dodatkowymi detalami i osobną grupą sąsiadów sprawdzono 31 obrazów. PCK d9189554. Audytor audyt.
+
+|Próba|Obiekt|Pierwsze / proces|Ocena|Wynik|
+|---|---|---|---|---|
+|mos-9c|D6AD|6,384 / 7,189|82 (19/16/13/8/8/7/4/3/4)|LOCAL_ACCEPTED. Tarcza i skrzynki poprawione. Sprawdzić ogród, lunetę, treść tablicy i migotanie.|
+|mos-7b|D7D7|6,001 / 6,778|82 (19/16/13/9/8/7/3/3/4)|LOCAL_ACCEPTED. Skasowano dodatkową kondygnację, drzwi i okna szczytowe. Do kontroli skrajna krata, antena, rury i schodki na cokole.|
+|mos-10b|E0D3|8,719 / 9,709|w recenzji|Przesunięty szczyt i wejście, podział 4+7, fizyczne osłony szyb, boczne ściany, tablice. Dolny napis wychodzi poza ramkę.|
+|mos-block1|D7D6, D7D7, D6AD, E0D3|5,411 / 6,217|bez oceny|Siedem kadrów. Sprawdzić sąsiadujące rury na styku pałacu i nr 7, pięć próbek jezdni nie obejmuje progów.|

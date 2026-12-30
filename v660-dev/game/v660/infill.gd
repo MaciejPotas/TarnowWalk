@@ -120,6 +120,8 @@ static func lots(d,rows,loader=null):
      finish=snow
      if row[4]-row[3]>2.64:finish=pitched[style%pitched.size()]
      if row[0]=="D706":finish=ochre
+     if row[0] in ["D7D7","D7D6"]:finish=pitched[2]
+     if row[0]=="E0D3":finish=pitched[0]
      if row[0]=="D709":finish=red
     mesh.surface_set_material(mesh.get_surface_count()-1,finish)
   if not mesh.get_surface_count():continue

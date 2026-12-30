@@ -660,7 +660,7 @@ func block(row):
   if row.size()>8 and row[8].size()==pts.size() and i<row[8].size() and float(row[8][i])>1.85:
    eave=base+float(row[8][i])
    if row[5]==0 and not styles.has(row[0]):levels=clampi(roundi((eave-y)/3.48),1,6)
-  if row[0] in ["D64A","DAC2","DBAB","D648"]:levels=3
+  if row[0] in ["D64A","DAC2","DBAB","D648","D7D7","E0D3"]:levels=3
   if row[0]=="DD15" and i in [2,3,4,5]:levels=2
   var high=maxf(y+2.35,eave)
   var a0=Vector3(u.x,low,u.y)
@@ -682,7 +682,7 @@ func block(row):
   if row[0]=="D678" and i in [5,6,7,8,9,10]:continue
   if preload("res://v660/walowa_27.gd").panel(self,row[0],i,u,v,low,high,front):continue
   box(mid+Vector3.UP*(low+high)*.5+front*.016,Vector3(l,high-low,.11),plaster,yaw,wall_color)
-  if (row[0]=="D7D7" and i==4) or (row[0]=="E0D3" and i==1):continue
+  if (row[0]=="D7D7" and i in [3,4,5,6]) or (row[0]=="E0D3" and i==1) or (row[0]=="D7D6" and i==0):continue
   if row[0]=="DBC1":
    preload("res://v660/office7.gd").panel(self,i,mid,axis,front,l,yaw,base,high)
    continue

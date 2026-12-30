@@ -194,13 +194,17 @@ func palace_light(x,papal):
  if papal:
   for s in BOTH:
    box(x,-2.575,.501,.073,.93,.084,BRASS,.77*s)
+  m.tube(pt(x,-2.98,.513),pt(x,-2.98,.604),.237,SLATE,1,24)
+  for s in BOTH:
+   m.ring(pt(x+.31*s,-2.936,.51),normal,.065,.021,BRASS,2,14)
+   box(x+s*.311,-2.265,.529,.116,.065,.061,BRASS,s*.77)
   box(x,-2.792,.553,.474,.583,.104,SLATE)
   box(x,-2.791,.625,.069,.589,.063,WHITE)
   box(x,-2.724,.628,.489,.069,.066,WHITE)
   for j in 3:box(x,-2.434+.051*j,.558,.293-.061*j,.043,.125,BRASS)
   for s in BOTH:
    box(x+.123+s*.061,-2.906,.62,.018,.137,.025,WHITE)
-   box(x+.123+s*.029,-2.878,.62,.017,.089,.025,WHITE,.661*s)
+   box(x+.123+s*.029,-2.878,.62,.017,.089,.025,WHITE,-.661*s)
 
 func palace_door(x):
  var base=entrance(x,.422,2.,4.324)
@@ -224,7 +228,7 @@ func palace_door(x):
  box(x+1.184,-9.064,.647,.136,.346,.081,SLATE)
  for j in 5:box(x+1.184,-9.154+.044*j,.695,.083,.012,.024,IVORY)
  for side in BOTH:
-  var u=x+side*2.914
+  var u=x+(3.338 if side<0. else 4.837)
   var foot=WALK.floor_sample(d,pt(u,0.,.384))
   box(u,foot+.351,.374,.504,.751,.323,Color("bf962e") if side>0. else OXBLOOD)
   box(u,foot+.725,.371,.523,.061,.356,STONE)
@@ -244,7 +248,14 @@ func convent(datum):
  var bottom=datum-1.6
  box(c,(top+bottom)*.5,.121,span,top-bottom,.178,Color("d4caba"))
  box(c,datum-.432,.225,span,2.38,.166,Color("a49990"))
- for y in [datum+.75,datum+4.73,datum+8.99,top-.224]:
+ for i in 23:
+  var x=(i+.5)*span/23.
+  if absf(x-c)<1.07:continue
+  var foot=WALK.floor_sample(d,pt(x,0.,.327))
+  var cap=maxf(datum+.75,foot+.448)
+  box(x,(cap+foot-.42)*.5,.248,span/23.-.008,cap-foot+.42,.191,Color("968f86"))
+  box(x,cap,.279,span/23.-.005,.099,.302,IVORY)
+ for y in [datum+4.73,datum+8.99,top-.224]:
   box(c,y,.281,span+.062,.135,.309,WHITE)
   box(c,y-.143,.263,span,.127,.234,IVORY)
  for x in [.279,6.655,span-6.655,span-.279]:
@@ -270,34 +281,57 @@ func convent(datum):
       box(u,foot+(k+.5)*h/3.,.527,.723,h/3.-.253,.038,Color("bbad88"))
      box(x+s*.115,foot+1.184,.593,.039,.266,.103,BRASS)
      box(x+s*1.243,foot+h*.5+.423,.391,.233,h+.935,.366,IVORY)
-    glazing(x,datum+3.55,.374,2.138,.893)
+    box(x,datum+3.55,.374,2.138,.893,.065,SLATE)
+    for i in 5:box(x+(i-2)*.364,datum+3.55,.424,.028,.893,.055,WOOD)
     box(x,datum+4.088,.412,2.83,.219,.569,WHITE)
     continue
-   glass_frame(x,y,.228,w,2.3,WHITE,.184)
+   glass_frame(x,y,.228,w,2.3,Color("d4cbb8"),.184)
+   if level==1:box(x,y+1.23,.526,.266,.342,.119,IVORY)
    for s in BOTH:box(x+s*(w*.5+.132),y,.351,.153,2.611,.216,IVORY)
    box(x,y+1.314,.394,w+.55,.163,.349,WHITE)
    if level==0:
-    box(x,y+1.468,.431,w+.747,.121,.511,IVORY)
+    box(x,y+1.468,.473,w+.747,.121,.674,IVORY)
     for k in 8:box(x+(k-3.5)*.151,y,.436,.027,2.248,.033,SLATE)
     for k in BOTH:box(x,y+k*.557,.453,w,.031,.039,SLATE)
-    if j<4:box(x,datum+.412,.323,.673,.311,.065,SLATE)
+    var foot=WALK.floor_sample(d,pt(x,0.,.377))
+    if foot<datum+.387:box(x,foot+.214,.383,.673,.269,.079,SLATE)
  for s in BOTH:
   var x=c+s*(c-.137)
   tube(Vector3(x,bottom,.535),Vector3(x,top,.535),.071,Color("77695a"),2)
- for j in 5:
-  box(1.71+j*4.85,top+3.905,-6.18,.909,2.551,.793,Color("924e3c"))
-  box(1.71+j*4.85,top+5.183,-6.18,1.088,.165,.917,STONE)
+ for stack in [[2.153,5.165,.961],[3.307,4.915,.664],[10.577,5.456,1.174],[19.251,4.896,.927],[20.418,5.099,.631]]:
+  box(stack[0],top+stack[1]-1.322,-6.18,stack[2],2.65,.793,Color("924e3c"))
+  box(stack[0],top+stack[1],-6.18,stack[2]+.176,.165,.917,STONE)
+ tube(Vector3(2.162,top+4.983,-6.),Vector3(2.162,top+6.977,-6.),.028,SLATE,2)
+ for j in 4:box(2.162,top+6.434+j*.13,-6.,.875,.021,.029,SLATE)
+
+func sign_text(text,x,y,z):
+ var label=Label3D.new()
+ label.text=text
+ label.font_size=42
+ label.pixel_size=.00217
+ label.outline_size=0
+ label.modulate=Color.WHITE
+ label.position=pt(x,y,z)
+ label.rotation.y=yaw
+ label.visibility_range_end=32.
+ label.visibility_range_end_margin=3.
+ d.add_child(label)
 
 func clinic(datum):
- var c=span*.5
+ # The crest is 13.22 m from the left corner in the LoD2 gable.
+ var c=13.22
  var h=11.016
  var base=entrance(c,1.206,2.37,2.71)
- box(c,datum+4.453,.133,span,11.817,.202,Color("c4bdbe"))
- box(c,datum+9.536,.206,span,2.939,.218,OXBLOOD)
+ box(span*.5,datum+4.453,.133,span,11.817,.202,Color("c4bdbe"))
  for j in 205:
-  box((j+.5)*span/205.,datum+9.527,.326,.032,2.928,.052,Color("953e45"))
- for j in 8:
-  var x=c+(-1. if j<4 else 1.)*(4.469+(j%4)*3.437)
+  var u=(j+.5)*span/205.
+  var rise=11.07 if u<10.02 else 11.89+.06*(u-17.)/17.
+  var roof_edge=14.03-(c-u)*.557 if u<c else 14.03-(u-c)*.537
+  if u>10.02:rise=maxf(rise,roof_edge)
+  box(u,datum+(rise+8.065)*.5,.206,span/205.+.001,rise-8.065,.218,OXBLOOD)
+  box(u,datum+(rise+8.065)*.5,.326,.032,rise-8.065,.052,Color("953e45"))
+ for j in 11:
+  var x=c+(-1. if j<4 else 1.)*(3.974+(j if j<4 else j-4)*2.591)
   for level in 3:
    var y=datum+[1.912,5.522,9.52][level]
    var w=1.998 if level<2 else 1.169
@@ -311,7 +345,7 @@ func clinic(datum):
   var x=c+s*2.88
   tube(Vector3(x,datum-.71,.546),Vector3(x,datum+h,.546),.098,OXBLOOD,2)
   box(x,datum+5.31,.353,.691,11.391,.321,Color("d3c9c1"))
- glazing(c,datum+6.701,.444,5.02,8.602)
+ box(c,datum+6.701,.444,5.02,8.602,.106,Color("37536a"))
  for j in 7:box(c+(j-3)*.839,datum+6.699,.532,.078,8.64,.126,WHITE)
  for j in 7:box(c,datum+2.449+1.419*j,.529,5.021,.067,.123,WHITE)
  for s in BOTH:
@@ -326,14 +360,25 @@ func clinic(datum):
   for x0 in [1.035,2.101]:
    box(c+s*x0,base+1.558,1.259,.083,3.188,.141,WHITE)
   box(c+s*.178,base+1.14,1.401,.048,.572,.119,STONE)
- glazing(c,base+1.629,1.163,5.017,3.215)
+ box(c,base+1.629,1.163,5.017,3.215,.123,Color("2e4750"))
+ for s in BOTH:
+  var wing=d.barrier(pt(c+s*1.841,base+1.59,1.141),Vector3(1.315,3.18,.13))
+  wing.rotation.y=yaw
+  for x0 in [1.035,2.101]:
+   box(c+s*x0,base+1.22,1.332,.079,2.42,.053,WHITE)
  box(c,base+1.573,1.244,.098,3.175,.153,WHITE)
  box(c,base+2.467,1.248,5.071,.124,.136,WHITE)
- for j in 9:
-  var x=c+(j-4)*.532
-  var top=4.47-absf(x-c)*.485
-  glazing(x,base+(3.221+top)*.5,1.143,.506,top-3.221)
-  box(x,base+(3.221+top)*.5,1.244,.042,top-3.221,.079,WHITE)
+ for side in BOTH:
+  m.layer(1).quad(pt(c,base+3.19,1.223),pt(c+2.55*side,base+3.19,1.223),pt(c+2.55*side,base+3.389,1.223),pt(c,base+4.67,1.223),normal,Color("2e4750"))
+ for j in [-2.101,-1.035,0.,1.035,2.101]:
+  var top=4.669-absf(j)*.505
+  box(c+j,base+(3.139+top)*.5,1.265,.081,top-3.139,.094,WHITE)
+ box(c,base+3.194,1.257,5.07,.112,.129,WHITE)
+ for badge in [[c-2.656,base+2.486,1.306],[c,base+4.368,3.187]]:
+  var pos=pt(badge[0],badge[1],badge[2])
+  m.tube(pos-normal*.093,pos,.184,Color("a32224"),1,18)
+  for s in BOTH:box(badge[0]+s*.054,badge[1]+.017,badge[2]+.017,.125,.061,.031,WHITE,.42*s)
+  box(badge[0],badge[1],badge[2]+.016,.057,.207,.033,WHITE)
  # Three ventilation risers with curved steel elbows and dark mouths.
  var bank=c-5.664
  for j in 3:
@@ -351,7 +396,8 @@ func clinic(datum):
   var y=base+2.111+s*.303
   box(bank,y,4.336,1.411,.601,.091,WHITE)
   box(bank,y,4.397,1.344,.551,.04,Color("9d232b"))
-  for j in 3:box(bank,y+.127*j-.127,4.428,1.074-.112*j,.018,.02,IVORY)
+  var title="PAŃSTWOWY POWIATOWY\nINSPEKTOR SANITARNY\nw TARNOWIE" if s>0. else "POWIATOWA STACJA\nSANITARNO-EPIDEMIOLOGICZNA\nw TARNOWIE"
+  sign_text(title,bank,y,4.444)
  for j in 9:
   var x=c-2.95-j*1.454
   var y=WALK.floor_sample(d,pt(x,0.,2.55))
@@ -360,5 +406,6 @@ func clinic(datum):
   var y0=WALK.floor_sample(d,pt(x+1.454,0.,2.55))
   for rise in [.492,1.041]:
    tube(Vector3(x,y+rise,2.55),Vector3(x+1.454,y0+rise,2.55),.035,WOOD,2)
+  box(x+.727,(y+y0)*.5-.07,2.55,1.461,.529,.25,STONE,atan2(y0-y,1.454))
   var rail=d.barrier(pt(x+.727,(y+y0)*.5+.52,2.55),Vector3(1.468,1.069,.091))
   rail.rotation.y=yaw
