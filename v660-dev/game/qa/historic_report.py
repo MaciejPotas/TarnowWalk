@@ -41,6 +41,10 @@ EXTRA['historic-DD16-join']=['DD16','E092']
 EXTRA['historic-DD16-roof']=['DD16','E092']
 EXTRA['historic-DCF6-drain']=['DCF6','DCF3']
 EXTRA['historic-DCF6-walk']=['DCF6','DCF3','E091']
+# Matched pedestrian pairs at the two occluded historic camera positions.
+EXTRA['historic-E092-side']=['E092','E091','DCF6']
+EXTRA['historic-DCF3-east']=['DCF3','DCF6']
+EXTRA['views/DD16-left']=['DD16','DCF6']
 
 def cameras(root):
     if not root: return {}

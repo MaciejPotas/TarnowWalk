@@ -1,0 +1,20 @@
+# W660C134 - Żydowska i pomiary wejść
+
+[Kod gry](https://github.com/MaciejPotas/TarnowWalk/commit/3c40ba829471146ae0e73010c153dcbae6a18555), [wyniki](check134.json), [stan odbioru](historic_state.json), [lokalne QA](../../qa/README.md), [pomiary Wekslarskiej](checkpoint132.md), [Żydowska 19](checkpoint133.md).
+
+## Żydowska 18 i 20
+
+- [Zdjęcie miejskie](https://tarnow.pl/var/ezwebin_site/storage/images/3/5/0/9/1969053-1-pol-PL/002.jpg), [Dom Florencki](https://commons.wikimedia.org/wiki/File:Tarnow_zydowska_20_kolb9615.JPG), [od ulicy](https://commons.wikimedia.org/wiki/File:Tarnow_PTTK_1.jpg). Po odsłonięciu dwóch skrajnych arkadek w szerszym ujęciu skorygowano ich liczbę z pięciu do siedmiu. Pod nimi dwie kraty w romby, tablica i okno piwniczne. Nad nimi litery PTTK i dwie osie piętra. Na wysuniętej części osobne wejście z naświetlem, latarnia i jedno okno. Na powrocie wąska oś z kratami. Dwie lukarny i komin w przybliżonym położeniu. Uproszczone opisy małych tablic i faktury. Po uwagach poprawiono podbitki, wysokość okien lukarn, pokrycie dachu i światło pod gzymsem. Zlikwidowano otwory na wspólnej ścianie nr 22, w tym dwie szyby przecięte połacią. Pozostawiono front i ogród.
+- [Perspektywa w kierunku nr 18](https://commons.wikimedia.org/wiki/File:Tarnow_zydowska_20_kolb9638.JPG), [zbliżenie](https://commons.wikimedia.org/wiki/File:Tarnow_zydowska_20_kolb9639.JPG), [od strony Fortecznej](https://commons.wikimedia.org/wiki/File:Tarnow_zydowska_20_kolb6601.JPG). Trzy osie piętra, okno ze ściętymi narożnikami i kratą, drzwi z rombem i osobne wejście w przejściu, dwa wsporniki latarni po przeciwnych stronach uliczki. Przebieg długiej elewacji poza udokumentowanym fragmentem, drobne elementy stolarki i wysokość płaskiego łuku oszacowano.
+- W lokalnym podglądzie obu budynków wykorzystano 73 trójkąty z zaimportowanych połaci. Do kontroli styku dołożono fragment nr 22 bez ogrodu. Po uwagach pięć kadrów w 14,32 s. W osobnej izolacji sprawdzono Wekslarską 17 i 19. Kontrole wejść i przejść są statyczne.
+
+## Niezależny odbiór Windows
+
+- Wekslarska 17 i 19 PASS 84 i 85. Trzy poprawne środki drzwi, 9/9 trafień ścieżki, 15/15 wolnych punktów progu. Brak całkowicie pustych pomiarów gruntu w 2082 rejestracjach. Żydowska 18, 19 i 20 PASS odpowiednio 89, 87 i 86. Od strony 22 zachowane wejścia, dostęp i ogród. Pod łukiem i na podejściach 225 pozycji, prześwit pomiarowy co najmniej 4,107 m. Przy nr 19 sprawdzono 18 pozycji w trzech wejściach i 78 na chodniku.
+- 363 testy QA i 6 floty, 289 zasobów. 75 startów i 12 animowanych klientów. Na Wałowej 1431 próbek i 54 pozycje przejść bez przeszkód. Pełny podgląd trwał 109,59 s bez zmiany fokusu. 310 par z C131 i 18 nowych ujęć. Dla E091 i DCF6 ściana zasłania standardowy widok pedestrian w obu wersjach. Do oceny użyto zgodnych par historic-E092-side dla E091 oraz historic-DCF3-east i views/DD16-left dla DCF6. Ujęcie historic-DCF6-walk jest nowe.
+- Łącznie 23 PASS, 287 otwartych. Kolejny E090. Do porównań zachować wszystkie 328 kamer C134 bez flagi migracji C134. Sprawdzić również kamerę pieszą nowego obiektu przed zmianą.
+
+## Do kolejnych iteracji
+
+- [Widok od wschodu](https://s2.dmcdn.net/v/VYvJ41clVXaC8NmtA/x720), [szczyt Żydowskiej 8](https://www.mzb.tarnow.pl/uploads/z8_po_wschod.jpg), [od ulicy](https://www.mzb.tarnow.pl/uploads/z8_po_poludnie.jpg). Sprawdzić taras przy E08D z siedmioma tablicami, niskie ceglane obrzeża, poręcze, poziom parkingu i styki z istniejącą bramą. Zachować wolną aleję, arkady i wejścia. E08F po przeciwnej stronie. [Żydowska 16](https://commons.wikimedia.org/wiki/File:Tarnow_PTTK_1.jpg) ma dwa łukowe wejścia i trzy osie piętra. Skontrolować E090, DCF7 i dojścia. [Nr 15](https://www.mzb.tarnow.pl/uploads/z15_po_polnoc.jpg), [13](https://www.mzb.tarnow.pl/uploads/z13_po_polnoc.jpg) oraz [11](https://www.mzb.tarnow.pl/uploads/z11_po_polnoc.jpg) porównać najpierw z istniejącym modelem. Nie powtarzać poprawnych elementów.
+- Następne ulice przy Rynku obejmują Zakątną i Szeroką. D7D1 wstrzymany. Płyta Rynku, Ratusz i kościół bez zmian.
