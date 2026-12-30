@@ -1,6 +1,6 @@
 {
-  "published": "19cbeae270d07622dba56ef3f446d8608b946713",
-  "last_build": "W660C117",
+  "published": "18042bbc646786214f239e29abd128709e32c6f0",
+  "last_build": "W660C118",
   "active": "DB74",
   "blocked": {
     "D7D1": "Wstrzymano na życzenie użytkownika. Do oceny używać stanu W660C111. Wersja eksperymentalna zachodu nie weszła do gry."
@@ -2922,6 +2922,177 @@
       "revision": "W660C117",
       "evidence": "check117.json",
       "ok": true
+    },
+    {
+      "ids": [
+        "twL02"
+      ],
+      "action": "research",
+      "note": "Widok od Wałowej i placu w 2012 r. Dach zamknięty połacią od północy, dwie pary lukarn i podział długiej elewacji.",
+      "revision": "W660C118",
+      "refs": [
+        "https://commons.wikimedia.org/wiki/File:Uk%C5%82ad_urbanistyczny_miasta_Tarnowa_-_ul._Wa%C5%82owa_-_15..JPG",
+        "https://commons.wikimedia.org/wiki/File:Uk%C5%82ad_urbanistyczny_miasta_Tarnowa_-_ul._Wa%C5%82owa-pl._Bema_-_18..JPG"
+      ]
+    },
+    {
+      "ids": [
+        "twL02"
+      ],
+      "action": "baseline",
+      "note": "C116 z kamerami C117 i C118. Widoczny klin ściany nad długą elewacją, brak właściwego zamknięcia od placu.",
+      "revision": "W660C118",
+      "evidence": "Atlas C118, przed, historic-twL02-hip i historic-twL02-pitch"
+    },
+    {
+      "ids": [
+        "twL02"
+      ],
+      "action": "change",
+      "note": "Zamknięcie od placu, załamanie nad narożnikiem, podział połaci, cztery lukarny i trzy kominy. Obrys i wysokość kalenicy zachowane.",
+      "revision": "W660C118",
+      "author": "implementation"
+    },
+    {
+      "ids": [
+        "twL02"
+      ],
+      "action": "test",
+      "note": "Godot 4.7.2 Windows. Pokrycie rzutu 521,76 m2, nachylenie 38,66 do 51,84 stopnia. 75 startów i 1431 próbek trasy bez błędów.",
+      "revision": "W660C118",
+      "ok": true,
+      "evidence": "check118.json"
+    },
+    {
+      "ids": [
+        "twL02"
+      ],
+      "action": "render",
+      "note": "Pełna scena C118 względem C116 z ośmioma dodatkowymi kamerami. 113 zgodnych par.",
+      "revision": "W660C118",
+      "evidence": "check118.json",
+      "matched": true,
+      "views": [
+        "detail",
+        "front",
+        "left",
+        "pedestrian",
+        "right",
+        "street"
+      ]
+    },
+    {
+      "ids": [
+        "twL02"
+      ],
+      "action": "review",
+      "note": "Zniknął klin, czytelne załamanie dachu i dwie pary lukarn. Zachować front Lwowskiej.",
+      "revision": "W660C118",
+      "reviewer": "corner-review",
+      "decision": "FAIL",
+      "scores": {
+        "shape": 17,
+        "facade": 11,
+        "openings": 8,
+        "roof": 8,
+        "ground": 4,
+        "materials": 7,
+        "details": 3,
+        "surroundings": 4,
+        "technical": 5
+      },
+      "blockers": [
+        "Jedno okno piętra od placu zamiast czterech. Na długim boku jasna stolarka z dwiema poprzeczkami i zróżnicowane wejścia sklepowe.",
+        "Rozdzielić tynk i parter w osi ogniomuru."
+      ],
+      "evidence": "Atlas W660C118, views/twL02 i dodatkowe kadry historyczne. checkpoint118.md"
+    },
+    {
+      "ids": [
+        "DB74"
+      ],
+      "action": "render",
+      "note": "Pełna scena C118 względem C116 z ośmioma dodatkowymi kamerami. 113 zgodnych par. Model bez zmian względem C117.",
+      "revision": "W660C117",
+      "evidence": "check118.json",
+      "matched": true,
+      "views": [
+        "detail",
+        "front",
+        "left",
+        "pedestrian",
+        "right",
+        "street"
+      ]
+    },
+    {
+      "ids": [
+        "DB74"
+      ],
+      "action": "review",
+      "note": "Potwierdzono barierkę, płyciny i dwa balkony. Poszerzyć napis, dodać zielone pola i ocieplić parter od placu.",
+      "revision": "W660C117",
+      "reviewer": "front-review",
+      "decision": "FAIL",
+      "scores": {
+        "shape": 16,
+        "facade": 17,
+        "openings": 13,
+        "roof": 8,
+        "ground": 8,
+        "materials": 8,
+        "details": 5,
+        "surroundings": 4,
+        "technical": 5
+      },
+      "blockers": [
+        "Brak rozstrzygającej referencji dla sześciu osi, parteru od placu i wschodniej połaci."
+      ],
+      "evidence": "Atlas W660C118, views/DB74 i dodatkowe kadry historyczne. checkpoint118.md"
+    },
+    {
+      "ids": [
+        "E093"
+      ],
+      "action": "render",
+      "note": "Pełna scena C118 względem C116 z ośmioma dodatkowymi kamerami. 113 zgodnych par. Model bez zmian względem C117.",
+      "revision": "W660C117",
+      "evidence": "check118.json",
+      "matched": true,
+      "views": [
+        "detail",
+        "front",
+        "left",
+        "pedestrian",
+        "right",
+        "street"
+      ]
+    },
+    {
+      "ids": [
+        "E093"
+      ],
+      "action": "review",
+      "note": "Szczyt bez okien i drzwi, zieleń na właściwej krawędzi. Brak żywopłotu, tabliczki i pomnika.",
+      "revision": "W660C117",
+      "reviewer": "square-review",
+      "decision": "FAIL",
+      "scores": {
+        "shape": 17,
+        "facade": 9,
+        "openings": 9,
+        "roof": 6,
+        "ground": 5,
+        "materials": 5,
+        "details": 1,
+        "surroundings": 2,
+        "technical": 5
+      },
+      "blockers": [
+        "Granica koloru pod trójkątem szczytu, brak obróbki i dekoracji od placu.",
+        "Zweryfikować otwory, witryny i wejścia od ulicy."
+      ],
+      "evidence": "Atlas W660C118, views/E093 i dodatkowe kadry historyczne. checkpoint118.md"
     }
   ]
 }

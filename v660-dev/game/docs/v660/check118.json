@@ -1,0 +1,143 @@
+{
+  "frames": 113,
+  "baseline": 113,
+  "matched": 113,
+  "mismatches": {},
+  "missing": [],
+  "public_views": {
+    "DB74": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "E093": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "E090": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "E091": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "twL02": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "twL02w": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ]
+  },
+  "isolation_samples": 2714,
+  "seconds": 95.59,
+  "bima_perimeter": 84,
+  "market": {
+    "customers": 12,
+    "animated": 12,
+    "stacks": 9,
+    "baskets": 10,
+    "awnings": 12,
+    "produce": 5281
+  },
+  "walowa": {
+    "facades": 6,
+    "windows": 69,
+    "entries": 11
+  },
+  "median_draw_calls": 5195.0,
+  "median_triangles": 10395079.0,
+  "revision": "W660C118",
+  "code": "18042bbc646786214f239e29abd128709e32c6f0",
+  "engine": "4.7.2 Windows",
+  "baseline_code": "W660C116 + 8 views",
+  "windows_sha256": "f20068e330485997c4af4f4c6fc53cfad9bf4ea8c2aa1755af9fb3d436a806f7",
+  "pck_sha256": "798e33cebb876757aeda539ab58ca94043e1fe26d96ec49ce83071a2c5a5f4e9",
+  "qa": 327,
+  "fleet": 6,
+  "assets": 257,
+  "starts": 75,
+  "start_errors": [],
+  "route_samples": 1431,
+  "obstructions": 0,
+  "passages": 54,
+  "max_step_m": 0.01594186,
+  "planting_hits": 6,
+  "roof": {
+    "plan_m2": 521.7617,
+    "min_pitch": 38.66,
+    "max_pitch": 51.84,
+    "dormers": 4,
+    "chimneys": 3
+  },
+  "full": {
+    "before": {
+      "first_ms": 79539,
+      "last_ms": 95345,
+      "foreground_samples": 2777,
+      "exit": 0,
+      "right_focus_samples": 0,
+      "game_focused": false,
+      "visible_samples": 726,
+      "secondary_verified": true,
+      "seconds": 97.60702989999845
+    },
+    "after": {
+      "first_ms": 78066,
+      "last_ms": 93430,
+      "foreground_samples": 2714,
+      "exit": 0,
+      "right_focus_samples": 0,
+      "game_focused": false,
+      "visible_samples": 706,
+      "secondary_verified": true,
+      "seconds": 95.594087700003
+    }
+  },
+  "local_only": [
+    {
+      "area": "corner",
+      "frames": 6,
+      "first_ms": 10389,
+      "last_ms": 10519,
+      "seconds": 11.974
+    },
+    {
+      "area": "street",
+      "frames": 14,
+      "first_ms": 10860,
+      "last_ms": 11249,
+      "seconds": 13.23
+    }
+  ],
+  "review": {
+    "twL02": 67,
+    "DB74": 84,
+    "E093": 59
+  }
+}
