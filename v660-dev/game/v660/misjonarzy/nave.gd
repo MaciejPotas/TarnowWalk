@@ -202,7 +202,11 @@ func furnish():
    glass(Vector3(7.43*side,2.4,mid),Vector3.BACK,2.15,2.4,6+row)
    lamp(Vector3(6*side,4,mid),6,1.02,"b7dcff")
    if side==1:vault(0,mid,12.05,4,half)
-  vault(side*5.82,15.5,2.23,1.82,2.5)
+  vault(side*5.82,15.38,2.23,1.82,2.38)
+  for z in [13.,17.76]:
+   box(Vector3(side*4.,1.16,z),Vector3(.41,2.32,.42),RED)
+   console_at(Vector3(side*4.,2.34,z))
+   block(side*4.,z,.41,.42)
   lamp(Vector3(side*5.47,3.69,15.34),4.6,.89,"ffdb98")
   box(Vector3(side*7.72,5,7.5),Vector3(.36,10,21),OCHRE)
   box(Vector3(side*10.2,8,-3),Vector3(5.2,16,.3),OCHRE)
@@ -241,6 +245,21 @@ func furnish():
   box(Vector3(side*2.85,7.6,-28.3),Vector3(3.8,15.2,.36),OCHRE,rot)
   glass(Vector3(side*2.62,3.8,-28.01),rot.x,2.45,8.35)
   block(side*7,-16,3,1.4)
+  var niche=Vector3(side*6.28,5.17,-16.975)
+  for i in 3:
+   var r=1.69+i*.107
+   var origin=niche+Vector3.BACK*.056*i
+   arch(origin,Vector3.RIGHT,r,2.012+i*.124,.107,[GOLD,IVORY,RED][i])
+   for dx in [-r,r]:
+    var a=origin+Vector3.RIGHT*dx
+    line(a-Vector3.UP*5.06,a,.114,[GOLD,IVORY,RED][i])
+  for j in 35:
+   var u=(j-17)/17.5
+   var h=4.9+1.93*rise(u)
+   box(Vector3(side*6.28+u*1.63,h*.5,-16.999),Vector3(.095,h,.031),"b88b60")
+  for y in [7.85,8.05]:
+   box(Vector3(side*6.22,y,-16.954),Vector3(3.91,.132,.19),RED)
+  arch(Vector3(side*6.23,9.21,-16.916),Vector3.RIGHT,1.79,2.43,.136,RED)
   block(side*10.08,-3.93,3.16,1.13)
   lamp(Vector3(side*10,3.7,-6.14),4.6,1.28,"ffd695")
   confessional(side)
@@ -400,12 +419,25 @@ func trim():
     arch(Vector3(side*3.51,3.2,z+dz),Vector3.BACK,.39,.61,.09,RED)
     line(Vector3(side*3.51,1.98,z+dz-.39),Vector3(side*3.51,3.2,z+dz-.39),.075,RED)
    box(Vector3(side*3.54,4,z),Vector3(.25,.15,4.52),GOLD)
-  for k in 6:
-   var z=1.95*k+1
-   for y in [1.32,2.38]:box(Vector3(side*7.36,y,z),Vector3(.12,.06,.77),GOLD)
-   box(Vector3(side*7.38,1.85,z),Vector3(.09,1.04,.74),WOOD)
-   line(Vector3(side*7.31,1.48,z),Vector3(side*7.31,2.21,z),.055,GOLD)
-   line(Vector3(side*7.31,1.96,z-.21),Vector3(side*7.31,1.96,z+.21),.055,GOLD)
+  for k in 7:
+   var z=1.95*k+.12
+   for y in [1.21,2.18]:box(Vector3(side*7.36,y,z),Vector3(.12,.06,.77),GOLD)
+   box(Vector3(side*7.38,1.706,z),Vector3(.09,1.04,.74),WOOD)
+   line(Vector3(side*7.31,1.52,z),Vector3(side*7.31,2.066,z),.055,GOLD)
+   line(Vector3(side*7.31,1.897,z-.21),Vector3(side*7.31,1.897,z+.21),.055,GOLD)
+   var number=Label3D.new()
+   var index=k if side<0 else 13-k
+   number.text=["I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII","XIII","XIV"][index]
+   number.font_size=42
+   number.outline_size=0
+   number.pixel_size=.0031
+   number.position=Vector3(side*7.294,1.365,z)
+   number.rotation.y=-side*PI/2
+   number.modulate=Color("f7ce8a")
+   add_child(number)
+   arch(Vector3(side*7.31,2.18,z),Vector3.BACK,.35,.167,.063,WOOD)
+   for dz in [-.337,.337]:
+    box(Vector3(side*7.313,1.71,z+dz),Vector3(.09,1,.053),"78412b")
   for i in 3:
    for j in 3:
     box(Vector3(side*(.3+i*.51),.45+j*.75,17.56),Vector3(.44,.67,.08),"18362e")
@@ -444,11 +476,19 @@ func choir():
   arcade(Vector3(x,2.73,14),Vector3.RIGHT,r,h,.46,5.51)
   for j in 2:
    arch(Vector3(x,2.73,13.71-j*.042),Vector3.RIGHT,r+j*.092,h+j*.108,.102,[IVORY,RED][j])
-  for k in [-1,1]:
-   arch(Vector3(x+k*r*.47,4.99,13.64),Vector3.RIGHT,r*.42,.31,.06,RED)
+  # Short blind arches above the central opening, larger cusps to either side.
+  var count=7 if i==0 else 2
+  var step=1.89*r/count
+  for k in count:
+   var p=Vector3(x+(k-(count-1)*.5)*step,5.08 if i==0 else 4.85,13.69)
+   arch(p,Vector3.RIGHT,step*.46,.19 if i==0 else .42,.079,RED)
    for edge in [-1,1]:
-    var root=Vector3(x+k*r*.47+edge*r*.42,4.99,13.64)
-    line(root-Vector3.UP*.13,root,.073,RED)
+    var root=p+Vector3.RIGHT*edge*step*.46
+    line(root-Vector3.UP*.226,root,.068,RED)
+    box(root-Vector3.UP*.216,Vector3(.09,.068,.106),IVORY)
+ for x in [-3.88,-1.66,1.66,3.88]:
+  box(Vector3(x,5.48,13.63),Vector3(.19,2.09,.22),RED)
+  for y in [5.4,6.47]:box(Vector3(x,y,13.6),Vector3(.26,.1,.24),IVORY)
  for x in [-1.66,1.66]:
   box(Vector3(x,1.36,14),Vector3(.42,2.72,.47),RED)
   block(x,14,.42,.47)
@@ -470,10 +510,20 @@ func choir():
    var length=h-.18-abs(j)*.117
    box(Vector3(x+j*.111,7.73+length/2,z),Vector3(.094,length,.14),"c6c3b9")
    box(Vector3(x+j*.111,8.11+.045*abs(j),z-.078),Vector3(.083,.064,.022),WOOD)
+  # Openwork gable, finial and crockets on the organ case.
+  var peak=Vector3(x,7.81+h,z-.16)
+  box(peak+Vector3.UP*.15,Vector3(.065,.42,.092),GOLD)
+  box(peak+Vector3.UP*.23,Vector3(.168,.065,.09),GOLD)
   for side in [-1,1]:
    var col=x+side*.519
    box(Vector3(col,7.71+h*.48,z),Vector3(.09,h+.25,.32),GOLD)
-   line(Vector3(col,7.7+h-.51,z-.16),Vector3(x,7.7+h+.11,z-.16),.087,GOLD)
+   var corner=Vector3(col,7.7+h-.51,z-.16)
+   line(corner,peak,.12,WOOD)
+   line(corner+Vector3.FORWARD*.064,peak+Vector3.FORWARD*.064,.051,GOLD)
+   for u in [.22,.48,.74]:
+    box(corner.lerp(peak,u)+Vector3(side*.034,.06,0),Vector3(.076,.108,.103),GOLD,Basis(Vector3.BACK,-side*.61))
+   for y in [7.88,7.7+h-.53,7.7+h+.32]:
+    box(Vector3(col,y,z),Vector3(.151,.073,.384),WOOD)
    line(Vector3(col,7.7+h,z),Vector3(col,7.7+h+.55,z),.059,GOLD)
   for y in [7.6,7.74]:box(Vector3(x,y,z),Vector3(1.12,.086,.37),GOLD)
  lamp(Vector3(0,10.35,13.16),6,2.6,"9bb5ff")

@@ -174,8 +174,15 @@ func doors():
 # Build the brick upstand and its flashing on the exposed side of that joint.
 func sacristy():
  box(Vector3(5.43,15.92,-44.55),Vector3(.51,2.52,3.04),BRICK)
- box(Vector3(5.43,13.7,-49.27),Vector3(.57,2.04,2.65),BRICK)
- box(Vector3(5.52,14.74,-49.27),Vector3(.62,.152,2.73),STONE)
+ # Replace the cut-off lower sash with a complete clerestory light and sill.
+ box(Vector3(5.43,14.75,-49.27),Vector3(.53,4.36,2.64),BRICK)
+ box(Vector3(5.52,14.93,-49.27),Vector3(.62,.142,2.52),STONE)
+ for k in [-1,1]:
+  lancet(Vector3(5.695,15.07,-49.27+.418*k),1,.344,.805,.066,GLASS)
+  for y in [15.43,15.8]:
+   box(Vector3(5.772,y,-49.27+.418*k),Vector3(.031,.035,.68),"36434a")
+ for i in 12:
+  box(Vector3(5.54,16.98,-50.5+i*.222),Vector3(.43,.139,.118),TRIM)
  for i in 6:
   var y=14.32+.33*i
   box(Vector3(5.61,y,-46.58+.424*i),Vector3(.24,.125,.64),COPPER,Basis(Vector3.RIGHT,-.65))
@@ -191,10 +198,10 @@ func sacristy():
  var b=Vector3(5.69,17.29,-51.22)
  var center=(a+b)*.5
  var slope=Basis(Vector3.BACK,atan2(b.y-a.y,b.x-a.x))
- box(center+Vector3.FORWARD*2.589,Vector3(a.distance_to(b),.105,5.19),COPPER,slope)
+ box(center+Vector3.FORWARD*2.589,Vector3(a.distance_to(b),.105,5.19),"76908b",slope)
  for j in 13:
-  var offset=Vector3(0,.064,-.417*j)
-  bar(a+offset,b+offset,.039,"365451")
+  var offset=slope.y*.061+Vector3.FORWARD*.417*j
+  bar(a+offset,b+offset,.035,"40585a")
  for z in [-51.24,-53.,-56.36]:
   box(Vector3(5.37,16.98,z),Vector3(.64,.32,.76),STONE)
   box(Vector3(5.61,17.29,z),Vector3(.42,.22,.78),COPPER,Basis(Vector3.BACK,-.64))

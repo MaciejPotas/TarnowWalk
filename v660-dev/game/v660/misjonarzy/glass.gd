@@ -28,6 +28,19 @@ func figure(x,y,s,c,cloak):
  disc(0,4,4,"ffe47a")
  end()
 
+# Mirror the kneeling angels towards the central light.
+func kneeling():
+ disc(112,299,36,"eab941")
+ disc(112,299,29,"ffe28b")
+ path("M110 316 Q83 304 61 345 L41 408 Q39 440 78 444 L147 444 L148 429 L104 397 Q180 401 140 374 L109 359Z","a8172c")
+ path("M86 334 Q62 380 73 415 L117 435 L61 436 Q27 409 67 353Z","711934")
+ path("M105 318Q81 291 102 278Q119 264 142 288L147 296L141 300Q145 323 132 320L120 316L117 330Z","f1bb91")
+ path("M94 303Q66 272 103 262Q130 254 143 286L119 282L115 304L106 315Z","773b21")
+ path("M96 328Q102 363 126 371L151 332L139 327L124 345L117 328Z","f44536")
+ path("M138 330L145 311L154 301L152 320L148 337Z","fed5a0")
+ path("M81 341Q122 380 134 385L143 397Q103 399 65 373Z","cd2235")
+ path("M117 281L112 291 M126 292L136 295 M136 308L141 309 M51 420L110 441 M65 411L101 428","a7533b")
+
 func portrait():
  if textures.has("portrait"):return textures.portrait
  svg='<svg xmlns="http://www.w3.org/2000/svg" width="160" height="270" viewBox="0 0 160 270"><g stroke="#4b3529" stroke-width="1.25" stroke-linejoin="round">'
@@ -95,7 +108,7 @@ func texture(id):
    group(0,i*12,1,1)
    path("M125 215Q80 66 8 48Q24 159 125 215Z",["a91431","ef503a","ebc670","16716b","166379","2277b8"][i/2])
    end()
-  figure(102,312,1.11,"ffd98e","b61930")
+  kneeling()
   for i in 7:disc(27+i*18,479+13*cos(i*2),24,"fff6e6")
   end()
  elif id==5:
