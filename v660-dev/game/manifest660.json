@@ -35,7 +35,7 @@
     "licenses/Walowa.txt": "403e2909bca3e755c6a5e6630063dd06deb0dbb91800e8d78de5481b9c232a92"
   },
   "files_revision": "W660C131",
-  "revision": "W660C131",
+  "revision": "W660C132",
   "source": {
     "k63/arch.gd": "e2b160e6071025f7a2d4372d7c4a0e180c832862d0951aa299b88aebfd62c059",
     "k63/backdrop.gd": "cb72f5c1cb45cad7cdc16d73e5ff59c6acf88e417a62bbe20fabd255e1a6f1ec",
@@ -156,7 +156,7 @@
     "v660/hungarian_square.gd": "d89c790b558cd0b93c6405c0944b997c91468cdca83a9799a64ea21e87e5eec4",
     "v660/infill.gd": "a9449e37ab8976cd870f8ee5f3c9c16dafa791f94cc6c82d5e4513c54de53fc6",
     "v660/infill.json": "91440bf432954a865c3bd4f55e0a33aaeae0b429c1c2f8b2d60b32d353afd2bf",
-    "v660/inspect.gd": "75955a0459595a1371f03411ea06e75c4df1e41c062b329183eee2f544f105d9",
+    "v660/inspect.gd": "558ba530d874b4a19ba68aa6c5ed92c892fd1356fb83d154785949ff372a290a",
     "v660/jets.gdshader": "75460897eb5cf308320dfe1c3813eb050c70502f17d938cf31078c275462c486",
     "v660/kaczkowskiego.gd": "8fde2a56a367aecb699fc84f5569df4bb88864af5836243a8acecdf59ea388e0",
     "v660/kazimierza.gd": "22ea2ae26d09bf469483fe2dfc37f49ff86e895214154916d1dfded2f9344b6f",
@@ -299,8 +299,8 @@
     "v660/ways.json": "6f1b83993714a4a5b8ba142b4765cc386af28e745730a7cecee66e49e822818f",
     "v660/weather_test.gd": "f1db885b4c2ea40e031e2fef7714e85cf4660f8f732d81826d4cf9be7ca0ea82",
     "v660/weather_views.gd": "98363245ce754a47b60dd6d142963b18b02da2278bea6c51c46dcdd3e98e1dc4",
-    "v660/wekslarska17.gd": "2e48e5f1d899762f52cb0640468af9e2c11dee4d3d207e3f84c2c7b4a4cf27fd",
-    "v660/wekslarska19.gd": "487fc68645aa28c0cf49053b686bd5f5ecf3624eb4162329d20fabd88e7504c6",
+    "v660/wekslarska17.gd": "e6ac3a351e6440e7ff321d3c8d2da7d44e82a101abfe9a4f8ad1fe9066f326c0",
+    "v660/wekslarska19.gd": "de6170e49550129b9a99bd8ab404634fb8e93ea25bcb99feca77ebf06f51ce03",
     "v660/west.gd": "961c222845c1b75687aa6901fc1c369abf441288bb27e36fcfc8bcec8b6bc256",
     "v660/west_fill.json": "ee2e8781c42c2b99ee3d384623e4e18026754b856e036a486e4c6d597276b35f",
     "v660/wsd_roof.gdshader": "eb0acf619b95c4196f4378351d0c5cc291f0f18d10442de921a5d62b716142cc",
@@ -325,5 +325,5 @@
     "v660/misjonarzy/relief.gd": "e673aee3ab27633f9992d9c3c5dced85f23667ac19db4d8e54f96fe22fe846e8",
     "v660/misjonarzy/vincent.jpg": "b4588d5dd5cb4fbf78755bc635af505b8e344a8aba841b0750976184358c74ed"
   },
-  "status": "Development build verified on Windows with the two Wekslarska elevations, the Bima courtyard and a paired survey. Historic district review still in progress."
+  "status": "Three Wekslarska entry centres corrected and probed locally. Files describe W660C131, held from distribution after access review. Awaiting joint Windows verification."
 }

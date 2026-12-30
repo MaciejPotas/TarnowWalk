@@ -6,6 +6,7 @@ from pathlib import Path
 from statistics import median
 import engine660
 import historic_report
+import entry_checks
 from test_burek import market_probe
 from test_walowa27 import audit
 from historic import VIEWS
@@ -114,6 +115,7 @@ def evidence(folder, before, ids, use_startup=False, baseline_only=(), details=F
     errors=[line[:140] for line in log.splitlines() if line.startswith(("ERROR:", "SCRIPT ERROR:", "NO FLOOR", "QA FAIL"))]
     ensure(not errors,errors[:8])
     ensure('"E7C8": 20' in log and "TW_BIMA perimeter 84 blocked []" in log,"retired survey or perimeter")
+    entries=entry_checks.check(log)
     images=historic_report.cameras(folder)
     original=historic_report.cameras(before)
     additions=new_baselines(original,images,ids,baseline_only,details,relocate,garden,returns,waska,court)
@@ -145,7 +147,7 @@ def evidence(folder, before, ids, use_startup=False, baseline_only=(), details=F
         for view in sorted(VIEWS):
             key='views/'+pid+'-'+view
             if key not in images:missing.append(key)
-    return dict(frames=len(rows),baseline_only=additions,baseline=len(original),retired=retired,matched=len(matched),mismatches=unmatched,
+    return dict(access=entries,frames=len(rows),baseline_only=additions,baseline=len(original),retired=retired,matched=len(matched),mismatches=unmatched,
                 missing=missing,public_views={pid:sorted(k for k in VIEWS if 'views/'+pid+'-'+k in matched) for pid in ids},
                 isolation_samples=isolation['foreground_samples'],seconds=round(isolation['seconds'],2),
                 bima_perimeter=84,market=startup_market(folder,log) if use_startup else market_probe(log),walowa=audit(log),

@@ -76,6 +76,12 @@ def check_log(log,area,preview):
         else:
             import bima_court
         bima_court.check(log)
+    if {'DC35','DC36'}.intersection(lots):
+        if __package__:
+            from . import entry_checks
+        else:
+            import entry_checks
+        entry_checks.check(log,lots)
     if 'DC35' in lots:
         if __package__:
             from . import wekslarska17

@@ -97,6 +97,7 @@ func entrance():
  var p=at(x,0.,0.)
  var y=preload("res://v660/promenade.gd").floor_sample(d,p+normal*.511)
  var h=6.519-y
+ p.y=y+h*.5
  if not d.entrance_points.has("DC36"):d.entrance_points["DC36"]=[]
  d.entrance_points["DC36"].append([p,normal,axis,h])
  if d.measuring:

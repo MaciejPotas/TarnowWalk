@@ -122,6 +122,8 @@ func start():
  surface.add_child(scene)
  scene.set_process(false)
  terrain_and_finishes(scene)
+ var measure_entries="DC35" in targets or "DC36" in targets
+ if measure_entries:scene.measuring=true
  var built=[]
  for row in JSON.parse_string(FileAccess.get_file_as_string("res://v660/blocks.json")):
   if group_name.begins_with("waska") and "DB72" in targets and row[0]=="DC5F":
@@ -266,6 +268,10 @@ func start():
    push_error("Bima courtyard")
    get_tree().quit(2)
    return
+ if measure_entries:
+  await get_tree().physics_frame
+  await get_tree().physics_frame
+  preload("res://v660/inspect.gd").check_thresholds(surface,scene.get_world_3d().direct_space_state,scene)
  if "DC35" in targets:
   await get_tree().physics_frame
   await get_tree().physics_frame

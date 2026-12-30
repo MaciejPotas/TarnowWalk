@@ -360,6 +360,9 @@ static func stair_geometry(town):
 static func check_accesses(world,space):
  var town=world.get_node("OldTownEast")
  stair_geometry(town)
+ check_thresholds(world,space,town)
+
+static func check_thresholds(world,space,town):
  var entries=0
  var pedestrian=CapsuleShape3D.new()
  pedestrian.radius=.31

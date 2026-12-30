@@ -80,6 +80,24 @@ class SpotTest(unittest.TestCase):
                     with self.assertRaises(ValueError):w.check(start.replace(token,'0',1))
                 for bad in (start+start,start.replace('.008','.109'),start.replace('4.601','3.998',1)):
                     with self.assertRaises(ValueError):w.check(bad)
+            if {'DC35','DC36'}.intersection(lots):
+                import entry_checks
+                n=0
+                for (key,i),(x,z,y) in entry_checks.WEKS.items():
+                    if key not in lots:continue
+                    n+=1
+                    paths=[[y-1.42,'paving',.0001,'street/Lot_'+key]]*3
+                    start+='TW660 access path '+json.dumps([key,x,z,y,2.84,-.97,.22,paths])+'\n'
+                    hits=[[.013,.998,0,[]]]*5
+                    start+='TW660 door paving '+json.dumps([key,3,i,['paving'],hits])+'\n'
+                start+='TW660 access totals '+json.dumps([10,28,n])+'\n'
+                for bad in (start.replace('0.013','0.14',1),start.replace('0.998','0.81',1),
+                            start.replace('street/Lot_','street/other_',1),
+                            start.replace('TW660 access path','missing',1),
+                            start.replace('TW660 door paving','missing',1),
+                            start.replace('TW660 access totals','missing',1),
+                            start.replace('paving"','"',1).replace('paving"','"',2)):
+                    with self.assertRaises(ValueError):entry_checks.check(bad,lots)
             if 'DC35' in lots:
                 import wekslarska17 as w
                 roofs={key:dict(DC35=6,DC36=4)[key] for key in lots}

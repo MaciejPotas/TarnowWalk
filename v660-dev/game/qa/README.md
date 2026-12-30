@@ -1,5 +1,9 @@
 # QA Tarnów Walk 3D 6.6.0
 
+## Rejestr wejść od C132
+
+Przy zmianie otworów do entrance_points i survey_doors przekazuj środek drzwi w 3D. Rzędna środka to wysokość progu plus połowa wysokości otworu. Dla weks17, weks19 i weksjoin próba lokalna korzysta z check_thresholds z gry. Dla kolejnych adresów korzystaj z tej samej funkcji. Sprawdzaj trzy odległości od fasady i pięć punktów na szerokości progu. Brak kontaktu z nawierzchnią we wszystkich trzech próbach pojedynczego wejścia zatrzymuje odbiór całej paczki w historic_check.py. Dotyczy też obiektów poza listą kamer. Log C131 zachowaj jako bazę obrazów oraz negatywny przypadek pomiarowy.
+
 ## Wybór testu
 
 Generuj wyłącznie to, co jest potrzebne do rozstrzygnięcia konkretnej zmiany. Przed startem zapisz cel, identyfikatory obiektów, wymagane ujęcia i kryterium powodzenia. Ustal aktualne SHA main, sprawdź najnowszy checkpoint, [stan odbioru](../docs/v660/historic_state.json) i uwagi niezależnego recenzenta. Zachowuj poprzednie dowody. Każdy agent zgłasza własne rendery do wspólnej kolejki. Publikacje koordynuje jedna osoba.
