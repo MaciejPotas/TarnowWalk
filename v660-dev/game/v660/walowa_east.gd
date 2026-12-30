@@ -187,6 +187,7 @@ func number30():
    for x in [2.841,6.443]:
     # Deep undercroft. Only two arched openings below the bay.
     retail(x,1.534,.217,x<4.,6)
+    if x<4.:register_door("DABB",x,3.155)
     arc(x,2.407,.779,1.769,1.248,.174,.688,cream,0.,PI,31)
     arc(x,2.407,1.135,1.734,1.173,.067,.088,white,0.,PI,31)
     for j in 28:
@@ -218,7 +219,9 @@ func number30():
      for i in 16:box(mid+side*(mid-.215),4.09+.482*i,.408,.419,.022,.021,ash)
      box(mid+side*1.126,6.874,.286,.413,.088,.106,cream)
      box(mid+side*.526,7.391,.303,1.197,.082,.141,white,-.388*side)
-   if k==0:oak_gate(mid)
+   if k==0:
+    oak_gate(mid)
+    register_door("DABB",mid,3.071)
    else:retail(mid,width-.641 if k==2 else width-.968,.239,false,k)
    if k==5:
     box(mid,3.352,.434,2.964,.42,.161,soot)
@@ -287,6 +290,68 @@ func oak_gate(x):
  for side in [-1,1]:box(x+side*1.385,3.414,.527,.052,.538,.062,metal)
  text(x,3.432,.522,"RESTAURACJA",.185)
 
+func register_door(lot,x,lintel):
+ var pt=pos(x,0.,0.)
+ var grade=d.height(pt.x,pt.z)
+ var h=datum+lintel-grade
+ pt.y=grade+h*.5
+ if not d.entrance_points.has(lot):d.entrance_points[lot]=[]
+ d.entrance_points[lot].append([pt,basis.z,basis.x,h])
+
+func gate32(x):
+ var foot=pos(x,0.,0.)
+ var base=d.height(foot.x,foot.z)-datum
+ var oak=d.material("39221c",.62)
+ var h=3.186-base
+ box(x,base+h*.5,.297,1.73,h,.199,oak)
+ for side in [-1,1]:
+  var u=x+side*.366
+  box(u,2.822,.454,.659,.492,.078,d.glass)
+  box(u,2.514,.435,.727,.125,.189,walnut)
+  box(u,(base+2.493)*.5,.424,.651,2.418-base,.088,walnut)
+  box(u,1.682,.475,.454,1.194,.047,oak)
+  box(u,1.682,.503,.346,1.043,.021,d.panes[0])
+  box(u,base+.522,.474,.453,.668,.05,oak)
+  box(u,base+.522,.507,.342,.543,.05,walnut)
+  box(x+side*.775,base+h*.5,.451,.114,h,.127,oak)
+  box(x+side*.111,1.217,.566,.054,.271,.097,metal)
+ box(x,base+.04,.329,1.761,.097,.642,zinc)
+ box(x,3.313,.34,.286,.247,.233,white)
+ register_door("DABA",x,3.186)
+
+func lamp32(x):
+ # The wrought bracket on Kupiecka has a circular stay and a tapered glass lantern.
+ box(x,2.803,.478,.068,1.424,.114,soot)
+ box(x-.481,3.366,.528,1.121,.064,.117,soot)
+ arc(x-.308,3.039,.534,.28,.284,.054,.091,soot,0.,TAU,22)
+ box(x-.896,3.261,.542,.061,.266,.078,soot)
+ var u=x-.896
+ for j in 8:
+  var sz=.269+.017*j
+  box(u,2.772+j*.046,.521,sz,.048,sz,d.lit)
+  for side in [-1,1]:box(u+side*sz*.5,2.772+j*.046,.534+sz*.5,.037,.057,.032,soot)
+ box(u,2.717,.529,.303,.066,.296,soot)
+ box(u,3.135,.529,.506,.082,.496,soot)
+ box(u,3.201,.529,.321,.062,.316,soot)
+ box(u,2.639,.529,.077,.136,.076,soot)
+
+func frieze32():
+ var count=ceili(width/.721)
+ var step=width/count
+ band(11.326,.353,.579,cream,.105)
+ for i in count:
+  var x=(i+.5)*step
+  for side in [-1,1]:
+   var last=Vector2(x+side*step*.435,11.021)
+   for j in range(1,8):
+    var t=j/7.
+    var pt=Vector2(x+side*step*.435*(1.-t*t),11.021+.462*t)
+    var c=pt.lerp(last,.5)
+    box(c.x,c.y,.464,pt.distance_to(last)+.021,.067,.157,white,(pt-last).angle())
+    last=pt
+  box(x-step*.5,11.014,.444,.168,.132,.206,cream)
+  box(x-step*.5,10.965,.475,.137,.076,.228,white)
+
 func number32():
  datum=2.633
  var pts=[Vector2(331.55,-233.41),Vector2(342.39,-229.09),Vector2(342.23,-228.67),Vector2(348.07,-226.3),Vector2(348.75,-227.04),Vector2(349.95,-234.77),Vector2(349.67,-234.82),Vector2(352.63,-253.07)]
@@ -304,6 +369,11 @@ func number32():
    box(x,11.251,.239,.159,.537,.177,cream)
    box(x,11.072,.317,.215,.136,.212,white)
    box(x,11.441,.318,.341,.13,.256,cream)
+  if width>1.6:frieze32()
+  if k in [0,2,3,4]:
+   for i in 8:
+    band(8.344+.397*i,.248,.041,cream,.074)
+   for i in 4:band(.053+i*.132,.273,.118,stone,.139)
   if width<1.6:
    band(5.762,.225,2.38,sage,.047)
    continue
@@ -331,7 +401,7 @@ func number32():
     arc(x,7.515,.356,.169,.241,.052,.079,white)
   if k==0:
    retail(2.312,3.15,.269,false,1)
-   retail(5.973,1.623,.267,true,2)
+   gate32(5.973)
    retail(9.143,2.71,.281,false,3)
    box(7.391,2.492,.263,.421,.328,.085,soot)
    text(7.391,2.492,.313,"32",.165)
@@ -340,13 +410,11 @@ func number32():
     box(dormer,12.363,.421,.595,.788,.105,cream)
     box(dormer,12.374,.489,.432,.623,.059,d.glass)
     box(dormer,12.952,.153,.969,.105,.839,zinc)
-   for i in 16:
-    var u=width*(i+.5)/16.
-    arc(u,10.994,.347,.303,.326,.065,.114,white,0.,PI,12)
-    box(u-.306,10.883,.347,.079,.253,.119,cream)
    for j in 3:box(2.309+(j-1)*.834,3.307,.347,.713,.411,.113,cream)
   if k==2:
    retail(mid,3.438,.223,true,1)
+   register_door("DABA",mid,3.155)
+   lamp32(width-.455)
    box(mid,3.453,.711,width+.077,.243,1.414,cream)
    box(mid,3.297,.857,width+.052,.123,1.013,white)
    box(mid,3.484,1.435,2.73,.361,.056,walnut)

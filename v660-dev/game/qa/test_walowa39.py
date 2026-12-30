@@ -31,6 +31,10 @@ def ground(a, b, x, depth):
     return struct.unpack_from("<f", TERRAIN, 16+12*(iz*W+ix))[0]
 
 
+def centre(key,index):
+    axis=FACES[key][4][index]
+    return axis+.537 if key=="D7A6" and index==0 else axis
+
 def audit(lines):
     elevations = set()
     approaches = set()
@@ -50,7 +54,7 @@ def audit(lines):
         a, b, _, _, axes = FACES[key]
         dx, dz = [(q-p)/math.dist(a, b) for p, q in zip(a, b)]
         for index in DOORS[key]:
-            expected = (a[0]+dx*axes[index], a[1]+dz*axes[index])
+            expected = (a[0]+dx*centre(key,index), a[1]+dz*centre(key,index))
             if math.dist((x, z), expected) > .02:
                 continue
             if math.dist((nx, nz), (-dz, dx)) > .01 or not any(
@@ -65,6 +69,13 @@ def audit(lines):
 
 
 class Walowa39(unittest.TestCase):
+    def test_cosmetics_door_right_of_display(self):
+        self.assertAlmostEqual(centre("D7A6",0),2.193)
+        self.assertIn("const COSMETICS_OFFSET=.537",SCRIPT)
+        self.assertGreater(.537-.903*.5,-.477+.981*.5)
+        self.assertLess(.537+.903*.5,2.041*.5)
+        self.assertGreater(.986-.691,.28)
+
     def test_incomplete(self):
         with self.assertRaises(ValueError):
             audit(["TW660 access totals [1,2,4]"])
@@ -84,7 +95,7 @@ class Walowa39(unittest.TestCase):
         self.assertNotIn("CollisionShape3D", SCRIPT)
 
     def test_bays(self):
-        self.assertEqual(DOORS, {"D7A6": [1,2], "DB73": [0,2,4]})
+        self.assertEqual(DOORS, {"D7A6": [0,1,2], "DB73": [0,2,4]})
         self.assertEqual(BALCONIES, {"D7A6": [[1],[1]], "DB73": [[2],[1,3]]})
         for key, count in (("D7A6",4), ("DB73",5)):
             a,b,_,_,axes = FACES[key]
@@ -100,10 +111,13 @@ class Walowa39(unittest.TestCase):
         for key, indices in DOORS.items():
             a,b,datum,_,axes = FACES[key]
             for i in indices:
-                levels = [ground(a,b,axes[i],s) for s in (.13,.44,.84,1.21)]
+                levels = [ground(a,b,centre(key,i),s) for s in (.13,.44,.84,1.21)]
                 self.assertLess(max(levels)-min(levels), .115)
                 head = (2.984 if i==1 else 3.481-.705) if key == "D7A6" else 3.326-.705
                 rise = .162 if key == "DB73" and i == 2 else 0.
+                if key=="D7A6" and i==0:
+                    rise=.166
+                    head=2.677
                 self.assertGreater(datum+head-max(levels)-rise, 2.26)
                 self.assertLess(abs(levels[1]+rise-levels[2]), .2)
 

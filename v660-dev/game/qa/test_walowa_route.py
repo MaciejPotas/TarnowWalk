@@ -16,14 +16,43 @@ N=3*(1+sum(math.ceil(math.dist(p,q)/.42) for p,q in zip(ROUTE,ROUTE[1:])))
 SOUTH=(ROOT/'walowa_south.gd').read_text('utf8')
 EDGES=json.loads(re.search(r'const STREET=(\{.*\})',SOUTH)[1])
 
+# First two doors on each even-numbered elevation. Measurements are
+# taken in the street frame, independent of doors generated on rear wings.
+FRONTS={
+    'DABB':[((310.97,-241.22),(314.83,-239.71),.5),
+            ((316.93,-238.54),(327.22,-234.37),2.841)],
+    'DABA':[((331.55,-233.41),(342.39,-229.09),5.973),
+            ((342.23,-228.67),(348.07,-226.3),.5)]}
+
+def target(edge):
+    a,b,u=edge
+    length=math.dist(a,b)
+    dx,dz=[(j-i)/length for i,j in zip(a,b)]
+    x=length*.5 if u==.5 else u
+    return (a[0]+x*dx,a[1]+x*dz),(-dz,dx)
+
+def match(key,point,normal):
+    for i,edge in enumerate(FRONTS[key]):
+        where,out=target(edge)
+        if math.dist(where,point)<.015 and math.dist(out,normal)<.01:return i
+    return None
+
 def audit(log):
     walk=[]
+    even={key:[] for key in FRONTS}
     doors={key:[] for key in ('DAC3','DAC4','DC5F','DB72')}
     for line in log:
         if line.startswith('TW_WALOWA_WALK '):
             walk.append(json.loads(line.split(' ',1)[1]))
         if line.startswith('TW660 access path '):
             key,x,z,y,h,nx,nz,scans=json.loads(line.split(' ',3)[3])
+            if key in even:
+                index=match(key,(x,z),(nx,nz))
+                if index is not None:
+                    if not any(probe[0] is not None and abs(probe[0]-y+h*.5)<.2 and
+                               probe[2] is not None and probe[2]<.10 for probe in scans):
+                        raise ValueError(('blocked front',key,index))
+                    even[key].append(index)
             # Omit rear and side entrances facing Waska and Rybna.
             # Street faces and the chamfer both point north (nz < -.8).
             if key in doors and nz < -.8:
@@ -35,9 +64,20 @@ def audit(log):
         raise ValueError((count,rise,obstructions[:4]))
     for key,n in zip(doors,[2,2,1,2]):
         if doors[key]!=[True]*n:raise ValueError((key,doors[key]))
-    return dict(samples=count,max_step_m=rise,obstructions=len(obstructions),doors=doors)
+    for key,seen in even.items():
+        if sorted(seen)!=[0,1]:raise ValueError(('front access',key,seen))
+    return dict(even=even,samples=count,max_step_m=rise,obstructions=len(obstructions),doors=doors)
 
 class Walk(unittest.TestCase):
+    def test_front_in_place_and_facing_street(self):
+        for key,edges in FRONTS.items():
+            for i,edge in enumerate(edges):
+                pos,direction=target(edge)
+                self.assertGreater(direction[1],.9)
+                self.assertEqual(match(key,pos,direction),i)
+                self.assertIsNone(match(key,pos,[-a for a in direction]))
+                self.assertIsNone(match(key,[pos[0]+.16,pos[1]],direction))
+
     def test_from_rybna(self):
         points=historic.route(historic.read(historic.ASSETS/'ways.json'))
         self.assertEqual(ROUTE,[p for p in points if 281.0<p[0]<402.])

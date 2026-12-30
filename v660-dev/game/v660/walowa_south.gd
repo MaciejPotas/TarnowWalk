@@ -75,6 +75,11 @@ func corner31():
   shop(x,1.922,i==1,3)
   for j in 3:f.box(x+(j-1)*.517,12.761,.304,.177,.394,.268,f.cream)
  f.band(8.028,.235,.161,f.white,.291)
+ for j in 5:
+  var u=f.width*(j+.5)/5.
+  f.box(u,8.48,.272,1.795,.49,.103,f.cream)
+  f.box(u,8.48,.343,1.59,.334,.061,straw)
+  f.box(u,8.48,.416,.247,.247,.084,f.white,.785)
  f.band(3.432,.337,.439,ink,.118)
  f.text(f.width*.5,3.421,.419,"FTAROWSKI",.241)
  start("DAC3",Vector2(284.9,-231.12),Vector2(282.81,-229.7),4.115,13.335,straw)
@@ -84,6 +89,11 @@ func corner31():
  f.window(c,9.979,.281,1.346,2.483,ink,true)
  rail(c,3.881,2.238,false)
  gable(c,11.816,2.242)
+ for side in [-1,1]:
+  var endpoint=c+side*.737
+  for j in 5:f.box(endpoint,3.119+.131*j,.478+j*.062,.231+.042*j,.136,.471+.175*j,f.cream)
+  f.arc(endpoint,3.431,1.074,.146,.172,.051,.094,f.white,0.,TAU,14)
+  f.box(c+side*.551,12.049,.498,1.246,.112,.154,f.cream,-side*.381)
  for side in [-1,1]:f.box(c+side*1.099,8.491,.224,.198,9.412,.183,f.cream)
 
 func tobacco33():
@@ -93,7 +103,13 @@ func tobacco33():
   for level in 2:
    f.window(x,5.872+3.766*level,.228,1.343,2.336,ink,i==level)
    f.box(x,7.196+3.766*level,.362,1.707,.162,.209,f.cream)
-  f.box(x,3.993,.298,.766,.208,.135,f.cream)
+  f.box(x,4.031,.312,1.092,.328,.13,f.cream)
+  f.box(x,4.031,.381,.928,.216,.041,straw)
+  for side in [-1,1]:
+   f.box(x+.534*side,4.037,.411,.043,.329,.074,f.white)
+   f.box(x,4.031+.138*side,.407,1.052,.043,.068,f.white)
+ # Raised roof behind the parapet remains unconfirmed. Keep the surveyed silhouette.
+ f.band(11.748,.227,.075,f.cream,.173)
  for pair in [1,3]:
   for y in [7.417,11.173]:
    f.box(f.width*pair*.25,y,.355,4.286,.162,.316,f.white)

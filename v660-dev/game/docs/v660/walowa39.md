@@ -11,7 +11,7 @@ Obie kamienice mają parter i dwa piętra. W modelu rysunek elewacji powstał na
 
 Cztery osie liczone od lewej z perspektywy pieszego. Nad czarną bramą w drugiej osi znajdują się dwa kamienne balkony na wolutach i pionowe zwieńczenie z kartuszem i sylwetką orła. W pierwszym piętrze zachowano półkoliste podziały naświetli, a poniżej pasa okien biegnie meander. Wzory reliefów i kształty balustrad stanowią interpretację detali widocznych na zdjęciu.
 
-Archiwalne szyldy wskazują na sprzedaż kosmetyków i lokal gastronomiczny. Adres [Elit Kebab](https://teatr.tarnow.pl/bez-kategorii/elit-kebab-ul-walowa-39/) podaje także tarnowski teatr. W trzeciej osi jest oddzielne wejście do lokalu gastronomicznego. W pierwszej i czwartej osi znajdują się ekspozycje za szkłem. Aktualnego układu lokali i rodzaju kosmetyków nie potwierdzono.
+Archiwalne szyldy wskazują na sprzedaż kosmetyków i lokal gastronomiczny. Adres [Elit Kebab](https://teatr.tarnow.pl/bez-kategorii/elit-kebab-ul-walowa-39/) podaje także tarnowski teatr. W trzeciej osi jest oddzielne wejście do lokalu gastronomicznego. Od W660C113 pierwsza oś ma wystawę po lewej i węższe drzwi po prawej. Dwa stopnie mają szacunkowo 16,6 cm łącznej wysokości. Czwarta oś mieści ekspozycję za szkłem. Aktualnego układu lokali i rodzaju kosmetyków nie potwierdzono.
 
 ## Wałowa 41
 
@@ -21,4 +21,4 @@ Adres potwierdza [pizzeria VANNI](https://vanni.pl/). [Zdjęcie wejścia](https:
 
 ## Kontrola
 
-Moduł `v660/walowa_39.gd` wykorzystuje ściany, dachy i kolizje dzielnicy. Pięć progów dodaje do `entrance_points`, uwzględniając nachylenie chodnika i podwyższenie środkowych drzwi nr 41. Schody są wizualne i nie modyfikują kolizji. Polecenie `python -B qa/test_walowa39.py` sprawdza końce ścian i orientację, wymiary, rozstaw osi, układ balkonów oraz teren przy progach. Po podaniu ścieżki do logu z --inspect jako argumentu test weryfikuje utworzenie obu fasad oraz próby dojścia do pięciu progów. Do porównania wizualnego służą kadry D7A6-front, D7A6-door, D7A6-roof, DB73-front, DB73-door i DB73-roof.
+Moduł `v660/walowa_39.gd` wykorzystuje ściany, dachy i kolizje dzielnicy. Sześć progów dodaje do `entrance_points`, uwzględniając nachylenie chodnika i podwyższenie środkowych drzwi nr 41. Schody są wizualne i nie modyfikują kolizji. Polecenie `python -B qa/test_walowa39.py` sprawdza końce ścian i orientację, wymiary, rozstaw osi, układ balkonów oraz teren przy progach. Po podaniu ścieżki do logu z --inspect jako argumentu test weryfikuje utworzenie obu fasad oraz próby dojścia do sześciu progów. Do porównania wizualnego służą kadry D7A6-front, D7A6-door, D7A6-roof, DB73-front, DB73-door i DB73-roof.

@@ -5,7 +5,8 @@ extends RefCounted
 const FACES={
  "D7A6":[[340.91,-212.54],[329.18,-217.63],2.92,16.73,[1.656,4.876,8.059,11.154]],
  "DB73":[[354.8,-206.37],[340.91,-212.54],2.625,16.22,[1.412,4.568,7.621,10.692,13.755]]}
-const DOORS={"D7A6":[1,2],"DB73":[0,2,4]}
+const COSMETICS_OFFSET=.537
+const DOORS={"D7A6":[0,1,2],"DB73":[0,2,4]}
 const BALCONIES={"D7A6":[[1],[1]],"DB73":[[2],[1,3]]}
 const MODELS=preload("res://v660/models.gd")
 const SIDES=[-1.,1.]
@@ -334,6 +335,52 @@ func crest(x):
    var start=bird+Vector3(s*(.273+j*.066),.401+.023*j,.0)
    m.tube(start,end,.062,IRON,2,8)
 
+func cosmetics(x):
+ # The street door takes the right 44 percent of the first bay.
+ var hinge=x+COSMETICS_OFFSET
+ var base=grade(hinge)
+ var sill=base+.166
+ var lintel=2.677
+ var height=lintel-sill
+ var middle=(lintel+sill)*.5
+ var left=x-.477
+ box(x,middle,.293,2.035,height+.067,.141,OAK)
+ box(x,3.073,.289,2.041,.811,.127,OAK)
+ box(x,3.062,.374,1.889,.672,.058,BONE)
+ signboard(x,3.176,.418,"Kosmetyki",.262,SHADE)
+ signboard(x,2.941,.418,"z natury",.174,OAK)
+ # Fixed pane, recessed shop display and timber kick panel.
+ box(left,middle,.403,1.014,height,.094,SHADE)
+ box(left,sill+.227,.486,1.018,.473,.077,OAK)
+ box(left,sill+.23,.533,.883,.314,.051,CLAY)
+ for j in 2:
+  var y=sill+.568+.394*j
+  box(left,y,.483,.965,.042,.148,STONE)
+  for k in 6:
+   var p=Vector3(left+(k-2.5)*.142,y+.022,.506)
+   var h=.167+.047*((j+k)%3)
+   m.tube(p,p+Vector3.UP*h,.054,[BONE,ROSE,HONEY][(j+k)%3],1,12)
+   m.tube(p+Vector3.UP*h,p+Vector3.UP*(h+.044),.037,GOLD,2,12)
+ pane(left,middle+.229,.577,.981,height-.584,glazing)
+ # Door leaf and its own handle. Nothing crosses the shop name.
+ box(hinge,middle,.392,.903,height,.127,OAK)
+ pane(hinge,middle+.229,.481,.717,height-.707,d.panes[0])
+ box(hinge,sill+.279,.478,.661,.308,.071,CLAY)
+ for side in SIDES:
+  box(hinge+side*.408,middle,.502,.087,height,.082,OAK)
+  box(x+side*.995,middle,.456,.082,height+.108,.191,OAK)
+ box(hinge-.317,sill+1.062,.568,.055,.239,.093,GOLD)
+ box(hinge-.237,sill+1.127,.613,.185,.054,.056,GOLD)
+ box(hinge+.13,sill+1.652,.516,.307,.183,.034,Color("85a550"))
+ box(x,lintel,.44,2.041,.112,.216,OAK)
+ for j in 2:
+  var depth=.986-j*.291
+  var rise=.083*(j+1)
+  box(hinge,base+rise*.5-.035,.213+depth*.5,1.045,rise+.07,depth,ASH)
+  box(hinge,base+rise-.013,.228+depth*.5,1.058,.026,depth+.019,STONE)
+ if not d.entrance_points.has(key):d.entrance_points[key]=[]
+ d.entrance_points[key].append([pos(hinge,middle,0.),frame.basis.z,frame.basis.x,height])
+
 func shop(x,w,entry,kind):
  var base=grade(x)
  var top=3.326 if key=="DB73" else 3.481
@@ -381,11 +428,11 @@ func shop(x,w,entry,kind):
  if key=="DB73":
   if kind==4:value="VANNI"
   if kind==0:value="41"
- else:value="KOSMETYKI" if kind==0 else ("KEBAB" if kind==2 else "")
+ else:value="KEBAB" if kind==2 else ""
  if value!="":
-  var panel=Color("f6e8cb") if key=="D7A6" and kind==0 else (CLAY if key=="D7A6" else SHADE)
+  var panel=CLAY if key=="D7A6" else SHADE
   box(x,top-.356,.501,w-.138,.586,.092,panel)
-  signboard(x,top-.302,.556,value,.225 if kind==4 else .18,IRON if panel==Color("f6e8cb") else WHITE)
+  signboard(x,top-.302,.556,value,.225 if kind==4 else .18,WHITE)
   if kind==4:signboard(x,top-.514,.555,"pizzeria",.119,BONE)
  else:
   pane(x,top-.351,.427-back,w-.174,.533,d.panes[0])
@@ -396,18 +443,7 @@ func merchandise(x,w,base,kind):
  var at=base+.575
  box(x,base+.287,.42,w-.129,.568,.161,OAK)
  box(x,at,.427,w-.136,.054,.169,CREAM)
- if key=="D7A6" and kind==0:
-  for j in 2:
-   var shelf=at+j*.454
-   box(x,shelf,.422,w-.145,.044,.176,STONE)
-   for k in 7:
-    var px=x+(k-3)*w*.116
-    var y=shelf+.022
-    var bottle=Vector3(px,y,.43)
-    var h=.156+.045*((j+k)%3)
-    m.tube(bottle,bottle+Vector3.UP*h,.061,[CREAM,ROSE,HONEY][(k+j)%3],1,10)
-    m.tube(bottle+Vector3.UP*h,bottle+Vector3.UP*(h+.034),.044,GOLD,2,10)
- elif key=="DB73" and kind==1:
+ if key=="DB73" and kind==1:
   for j in 3:
    var px=x+(j-1)*.434
    var y=at+.31+.123*(j%2)
@@ -479,7 +515,8 @@ func ochre(axes):
  box(axes[1],(4.391+roof)*.5,.163,3.376,roof-4.391,.075,Color("c9b491"))
  for j in axes.size():
   var x=axes[j]
-  if j==1:iron_gate(x)
+  if j==0:cosmetics(x)
+  elif j==1:iron_gate(x)
   else:shop(x,2.041 if j!=2 else 1.375,j in DOORS[key],j)
   for level in 2:upper(x,level,j in BALCONIES[key][level],false)
  var fascia=(axes[2]+axes[3])*.5
