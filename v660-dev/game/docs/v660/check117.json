@@ -1,0 +1,106 @@
+{
+  "revision": "W660C117",
+  "commit": "19cbeae270d07622dba56ef3f446d8608b946713",
+  "base": "2b8c3e6fe8bc820b233cba1ced716ccbc31eafad",
+  "engine": "Godot 4.8 stable Linux headless",
+  "process_exit": {
+    "physics": 0,
+    "startup": 0
+  },
+  "walk": {
+    "even": {
+      "DABB": [
+        0,
+        1
+      ],
+      "DABA": [
+        0,
+        1
+      ]
+    },
+    "samples": 1431,
+    "max_step_m": 0.015941858291626,
+    "obstructions": 0,
+    "doors": {
+      "DAC3": [
+        true,
+        true
+      ],
+      "DAC4": [
+        true,
+        true
+      ],
+      "DC5F": [
+        true
+      ],
+      "DB72": [
+        true,
+        true
+      ]
+    }
+  },
+  "west": {
+    "fronts": 2,
+    "doors": 6
+  },
+  "corner": {
+    "DB74": [
+      7.02,
+      15.445
+    ],
+    "DD15": [
+      9.167,
+      14.666,
+      34.0
+    ],
+    "chamfer": [
+      1.47
+    ]
+  },
+  "square": {
+    "solids": [
+      "back",
+      "back",
+      "bed",
+      "seat",
+      "seat",
+      "wall",
+      "wall",
+      "wall",
+      "wall"
+    ],
+    "passage_samples": 54,
+    "defects": [],
+    "side_door": [
+      367.61,
+      -195.089
+    ]
+  },
+  "gable": {
+    "cells": 6,
+    "other_bays": 33,
+    "other_doors": 3,
+    "square_bays": 0,
+    "sprays": 209,
+    "ray_hits": [
+      "E093_Planting",
+      "Lot_E093",
+      "E093_Planting",
+      "Lot_E093",
+      "E093_Planting",
+      "Lot_E093"
+    ]
+  },
+  "starts": 75,
+  "qa": 314,
+  "fleet": 6,
+  "source_count": 256,
+  "pck": "8e2a8336c3836e089a48ed9da5fe25f6021ed4458e9a7d5944d1b2747355a2f9",
+  "exe": "d34d36f3be1a6c49c56525ae86469b92e4f417ddf0b43cf00dd80c385c4b0562",
+  "windows": "2756e9352b4f1a02b17274be68e20536e24900cf0860ab89a9362b24d26a7fd6",
+  "physics_log_sha256": "0411a198a268db2b8c92380c3df24bc5bad7e24f1327eceb03f9a52461007a9f",
+  "startup_log_sha256": "a4365f250d7adff2dfd60ccf670dbae7b6b137149d631bb77a26de8b22b01719",
+  "visual": "PENDING_VISUAL",
+  "matched": 0,
+  "native_windows_run": false
+}

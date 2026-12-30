@@ -1,6 +1,6 @@
 {
-  "published": "07d42e9bef1cc2bd542dc9c3cc183ffba4c55555",
-  "last_build": "W660C116",
+  "published": "19cbeae270d07622dba56ef3f446d8608b946713",
+  "last_build": "W660C117",
   "active": "DB74",
   "blocked": {
     "D7D1": "Wstrzymano na życzenie użytkownika. Do oceny używać stanu W660C111. Wersja eksperymentalna zachodu nie weszła do gry."
@@ -2882,6 +2882,46 @@
       "action": "baseline",
       "note": "W historic-walowa-turn po prawej błędne okna i drzwi na szczycie od placu.",
       "evidence": "TarnowWalk-W660C116-Atlas.html"
+    },
+    {
+      "ids": [
+        "DB74"
+      ],
+      "action": "research",
+      "note": "Powiększenie od nr 41 potwierdza niską barierkę na pierwszym piętrze, brązową stolarkę i trzy płyciny. Brak pełnego frontu.",
+      "revision": "W660C117",
+      "refs": [
+        "https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Walowa_41.jpg"
+      ]
+    },
+    {
+      "ids": [
+        "DB74"
+      ],
+      "action": "change",
+      "note": "Skrajne wejście, barierka, płyciny i dwie oprawy medalionów po stronie nr 41. Zachowane balkony i boczne wejście C116.",
+      "revision": "W660C117",
+      "author": "implementation"
+    },
+    {
+      "ids": [
+        "E093"
+      ],
+      "action": "change",
+      "note": "Wałowa 47. Ślepy szczyt od placu Węgierskiego, pas nasadzeń z kolizją i osobna kamera. Bez muralu. Zachowano pozostałe 33 otwory.",
+      "revision": "W660C117",
+      "author": "implementation"
+    },
+    {
+      "ids": [
+        "DB74",
+        "E093"
+      ],
+      "action": "test",
+      "note": "Kontrola niezależna zmian technicznych i logów. 1431 próbek do P6, 24 dojścia, 54 pozycje w przejściach, 6 sond E093, 75 startów. Bez odbioru obrazu.",
+      "revision": "W660C117",
+      "evidence": "check117.json",
+      "ok": true
     }
   ]
 }
