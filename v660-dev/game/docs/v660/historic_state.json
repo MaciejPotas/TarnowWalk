@@ -1,7 +1,7 @@
 {
-  "published": "605db58beb63bdfb33eae716f2a4a5a814487720",
+  "published": "a34e97d6ed33da84dfce951715c7c1a5da64d4a0",
   "last_build": "W660C111",
-  "active": "D7D1",
+  "active": "D719",
   "blocked": {
     "D7D1": "PENDING_VISUAL. Potrzebny wydzielony pulpit GPU. Na tym stanowisku CreateDesktopW zwraca WinError 5."
   },
@@ -720,6 +720,40 @@
       "revision": "W660C111",
       "evidence": "check111.json",
       "ok": true
+    },
+    {
+      "ids": [
+        "D719"
+      ],
+      "action": "research",
+      "note": "Zweryfikowana wschodnia wnęka i dojście wzdłuż nawy.",
+      "refs": [
+        "https://images.polskaniezwykla.pl/user/item/280908.jpg",
+        "https://visittarnow.com/images/zdjecia/Katedra2.jpg",
+        "https://upload.wikimedia.org/wikipedia/commons/5/5e/Tarn%C3%B3w_-_Bazylika_katedralna_01.jpg"
+      ]
+    },
+    {
+      "ids": [
+        "D719"
+      ],
+      "action": "baseline",
+      "note": "Południe i pomiary dojścia w silniku. Potrzebny kadr wschodni.",
+      "evidence": "Atlas C110, D719-detail i D719-left. cathedral111.json"
+    },
+    {
+      "ids": [
+        "D719"
+      ],
+      "action": "finding",
+      "revision": "W660C111",
+      "reviewer": "B",
+      "decision": "FAIL",
+      "evidence": "cathedral111.md i D719-detail",
+      "note": "Półkoliste wejście znajduje się na wschodnim powrocie. Od południa powinna być figura w ostrołuku.",
+      "blockers": [
+        "Usunąć południowe drzwi i błędne schody. Przygotować wschodni kadr i sprawdzić narożnik, dolne okna, przypory i szczyt."
+      ]
     }
   ]
 }
