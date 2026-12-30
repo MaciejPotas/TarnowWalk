@@ -1,3 +1,7 @@
+## 2026-12-30 - W660C131
+
+[Bima i dojście od Wąskiej](checkpoint131.md) PASS 91/100. 18 PASS, 292 otwarte. Wekslarska 17 i 19 wymagają korekty rejestru progów. [Pomiary](check131.json). C131 tylko do porównań. [QA lokalne](../../qa/README.md) przed kolejną wspólną próbą z Żydowską.
+
 ## 2026-12-30 - W660C129
 
 [Wąska i dojścia przy Bimie](checkpoint129.md). Cztery podwórza i siedem galerii. Żydowska 22 i Kręta 10 odebrane. 17 PASS, 293 otwarte. Następna ściana Wekslarskiej 19, potem okolice synagogi i ulice Rynku. [QA lokalne](../../qa/README.md) obejmuje sąsiednie powierzchnie kolizji przy wystających narożnikach. [Wyniki](check129.json).
