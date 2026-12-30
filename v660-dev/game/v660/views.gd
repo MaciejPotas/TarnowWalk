@@ -32,6 +32,8 @@ func run(q,start:int,count:int):
   var order=JSON.parse_string(FileAccess.get_file_as_string("res://v660/revisit.json"))
   var index={}
   for row in rows:index[row[0]]=row
+  # The supplemental building has no row in the frozen 985-parcel survey.
+  index["BP4"]=["BP4",402.456,-126.73,401.97,-119.27,17.74,15.1]
   if "--facades" in OS.get_cmdline_user_args():
    order=JSON.parse_string(FileAccess.get_file_as_string("res://v660/facade_review.json"))
   # Targeted retests use the normal cameras, survey IDs and telemetry.
@@ -582,6 +584,11 @@ func run(q,start:int,count:int):
     face=Vector3(180.225 if r[0]=="D63B" else 165.231,0.,28.33 if r[0]=="D63B" else 25.964)
     if j==4:face=Vector3(172.73,0.,27.14)
    if r[0]=="D63D" and j in [1,3]:face=Vector3(220.548,0.,36.777)
+   if r[0]=="BP4":
+    var marks=[[400.61,-118.43,402.349,-126.69],[386.45,-118.763,391.429,-124.47],[417.44,-140.748,409.8,-134.603],[396.965,-120.674,396.257,-125.327],[412.91,-147.48,404.291,-153.196]]
+    var mark=marks[j]
+    p=Vector3(mark[0],0.,mark[1])
+    face=Vector3(mark[2],0.,mark[3])
    if street_cameras.has(r[0]) and street_cameras[r[0]].has(str(j)):
     var calibrated=street_cameras[r[0]][str(j)]
     p=Vector3(calibrated[0],0.,calibrated[1])
@@ -1216,7 +1223,7 @@ func run(q,start:int,count:int):
    ["DB74-west-upper",360.561,12.41,-211.369,357.29,13.58,-205.072,65.0],
    ["twL02-walowa",404.3,4.54,-171.0,417.1,7.27,-160.93,69.0],
    ["twL02-hip",392.13,11.71,-194.92,416.95,12.07,-180.08,54.0],
-   ["twL02-junction",408.16,13.71,-132.83,426.52,12.41,-147.14,56.0],
+   ["twL02-junction-east",412.2,13.42,-135.98,426.52,12.41,-147.14,56.0],
    ["twL02-pitch",396.18,19.66,-151.97,421.98,11.27,-158.77,59.0],
    ["walowa-exit",404.0,3.6,-179.66,419.39,4.2,-124.501,69.0],
    ["DB74-roof",367.356,13.68,-212.229,362.27,15.77,-202.475,53.0],
@@ -1300,6 +1307,7 @@ func survey_pilznenska(space):
 
 func historic_physics(district,space):
  survey_pilznenska(space)
+ if not preload("res://v660/pilznenska4.gd").probes(space):push_error("BP4 junction or threshold inaccessible")
  if "--inspect" in OS.get_cmdline_user_args():
   preload("res://v660/inspect.gd").check_accesses(district.get_parent(),space)
  # Traverse the OSM centreline from Rybna to the Lwowska junction.

@@ -247,6 +247,7 @@ func setup(env,loader=null):
  if loader:await loader.stage(65,"Dachy wschodnich kwartałów")
  await preload("res://v660/eastern.gd").build(self,loader)
  await finish_joinery(loader)
+ if not "--baseline-geometry" in OS.get_cmdline_user_args():preload("res://v660/pilznenska4.gd").new().build(self)
  if loader:await loader.stage(74,"Aleje i przejścia")
  preload("res://v660/watok.gd").build(self)
  preload("res://v660/promenade.gd").build(self)

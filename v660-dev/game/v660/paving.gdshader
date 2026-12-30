@@ -62,11 +62,27 @@ void fragment(){
   margin=max(margin,min(approach,min(p.y-308.0,319.14-p.y)));
   margin=max(margin,min(thru,111.0-abs(p.x-414.52)));
  }
+ // Connect the end of Żydowska with Lwowska on the existing terrain.
+ float pilot=0.;
+ float channel=0.;
+ if(p.x>371. && p.x<425. && p.y> -132. && p.y< -108.){
+  vec2 a=vec2(376.865,-115.501);
+  vec2 b=vec2(395.4,-120.63);
+  vec2 c=vec2(419.39,-124.501);
+  vec2 ab=b-a, bc=c-b;
+  float dist=min(length(p-a-ab*clamp(dot(p-a,ab)/dot(ab,ab),0.,1.)),
+                 length(p-b-bc*clamp(dot(p-b,bc)/dot(bc,bc),0.,1.)));
+  margin=max(margin,2.77-dist);
+  pilot=(1.-smoothstep(2.61,2.83,dist))*smoothstep(375.,381.,p.x)*(1.-smoothstep(415.,421.,p.x));
+  channel=(1.-smoothstep(.082,.154,dist))*pilot;
+ }
  float lane=smoothstep(-.08,.12,margin);
  float edge=smoothstep(.02,.08,abs(margin));
  vec3 paving=texture(slabs,p/2.1).rgb;
  vec3 blocks=texture(stone,p/2.8).rgb;
  vec3 road=mix(vec3(.066,.070,.075)*(.74+.52*grain.a),blocks,smoothstep(1.25,1.75,UV.y));
+ road=mix(road,blocks*vec3(1.13,1.083,1.041),pilot);
+ road*=1.-.39*channel;
  float pix=clamp(max(length(dFdx(p)),length(dFdy(p))),.003,.25);
  float paint=0.;
  float warning=0.;

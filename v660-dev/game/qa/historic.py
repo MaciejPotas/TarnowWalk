@@ -251,6 +251,18 @@ def inventory():
                           floors=2 if pid=='D7D1' else 3 if pid in ('DABA','DABB','DBAB') else int(r['floors']) if r['floors'] else None,
                           details=details, refs=list(dict.fromkeys(refs)), warnings=warnings,
                           legacy=r['issues'], kind='archive' if pid=='D647' else 'model')
+    # Supplemental lot outside the frozen 985-record import.
+    outline=[[393.78,-124.89],[411.134,-128.571],[407.961,-143.528],
+             [391.537,-140.044],[391.973,-137.99],[391.043,-137.793]]
+    items['BP4']=dict(id='BP4',address='Brama Pilzneńska 4',addresses=['Brama Pilzneńska 4'],
+         area='D',tier='A',poly=outline,pos=[400.87,-134.22],route=list(along((400.87,-134.22),walk)),
+         ids=['BP4'],source='Estimated fit to cadastral envelope 126301_1.0228.121_BUD',
+         node='OldTownEast/Lot_BP4',height=15.1,floors=3,
+         details='Dwie elewacje po pięć osi, zegar słoneczny i brama od strony Rynku.',
+         refs=['https://gabinetytarnow.pl/zegar/',
+               'https://gabinetytarnow.pl/wp-content/uploads/2025/04/Kamienica-z04-1024x768.jpg'],
+         warnings=['Szacowany obrys, cofnięcie przy E092, dach, podwórze i pozycja furtki.'],
+         legacy='',kind='model')
     for candidate in osm['unmatched']:
         p = candidate['poly']
         a,b,c,d = box(p)

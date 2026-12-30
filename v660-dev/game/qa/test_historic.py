@@ -13,7 +13,9 @@ class Atlas(unittest.TestCase):
 
     def test_inventory(self):
         sites = self.sites
-        self.assertEqual(len([s for s in sites.values() if s['kind']=='model']),307)
+        self.assertEqual(len([s for s in sites.values() if s['kind']=='model']),308)
+        self.assertEqual(self.sites['BP4']['node'],'OldTownEast/Lot_BP4')
+        self.assertFalse(h.inside([391.42,-139.11],sites['BP4']['poly']))
         self.assertEqual(len([s for s in sites.values() if s['kind']=='candidate']),2)
         self.assertEqual(sites['D647']['status'],'ARCHIVE')
         self.assertNotIn('D647',self.data['queue'])

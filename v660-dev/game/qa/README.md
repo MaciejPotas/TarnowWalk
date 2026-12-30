@@ -39,6 +39,8 @@ Test współbieżności bez okien i budowania miasta uruchom z katalogu gry pole
 - Generator przygotowuje prywatną kopię zasobów w PCK. Dopiero przy uruchomieniu tworzy bryły objęte próbą. Nigdy nie publikuj ani nie dystrybuuj tej kopii. Własne światło dzienne i 1280 × 720 ułatwiają kontrolę detalu. Nie ma m.in. części importowanych dachów E093 i DB74, dalszych pierzei, ruchu i pełnej pogody. Wskaż jawnie, których elementów nie można ocenić.
 - Dla nowego zakresu dodaj do SCOPES unikalne identyfikatory, środek terenu i wyłącznie potrzebne kamery z views.gd. Podłącz rzeczywisty generator. Sprawdź fizyczną obecność docelowych węzłów i cech obiektu. Dodaj test odrzucający niekompletne wykonanie i porównaj pierwszy wynik z istniejącym kadrem pełnej sceny.
 
+- bp4 tworzy jedną kamienicę z bramą, murem i ogrodzeniem. Pokazuje sześć kadrów, w tym zbliżenie progu. bp4join jest potrzebne wyłącznie do kontroli połączeń z E092 i E093. Obejmuje te trzy posesje, osiem trójkątów dachu E093 i pięć kadrów. Sprawdź lukarny, ciągłość ceglanego muru, łuk, cokoły i ościeża. Bez okna i w podglądzie qa/pilznenska4.py sprawdza próg względem płaszczyzny drzwi cofniętej o 20,5 cm, 5 promieni przez ogrodzenie i 219 pozycji kapsuły na czterech trasach. Sam bp4 nie dowodzi drożności przy ścianach sąsiadów. W wydaniu powtórz kontrolę na historic.log.
+
 ## Przykład kontroli fasady
 
 Windows, Python 3.11+, Pillow, katalog v660-dev/game i prywatna baza w ../base. Po każdej zmianie źródeł używaj nowej nazwy. Nie kontynuuj po błędzie. Nie otwieraj próbnego EXE bezpośrednio.
@@ -78,3 +80,5 @@ Przy odbiorze wydania zachowaj oryginalne logi obu prób w jednym katalogu unpac
 ## Wspólny przebieg odbioru i zbieranie bazy
 
 Jeśli trwa odbiór wydania i następne obiekty nie mają zestawu porównawczego, dopisz ich identyfikatory na końcu --only i zwiększ --count o tę samą liczbę. W historic_check.py podaj je wyłącznie po `--baseline-only`, rozdzielone przecinkami. Narzędzie wymaga każdej dotychczasowej pary i dokładnie siedmiu nowych widoków na każdy wskazany obiekt. Weryfikuje ustawienia, kompletność i obrazy. Dodatkowe kadry służą wyłącznie jako baza do następnej iteracji. Nigdy nie licz ich jako par ani jako odbioru. Bez tej opcji zestawy muszą być identyczne. Dla C120 oczekuj 113 par C119, 14 nowych kadrów DBAB i DAC2, razem 127. Nie generuj bazy ponownie po uzyskaniu prawidłowych zdjęć.
+
+Przy przejściu z C122 do C124 kamera historic-twL02-junction znalazła się w obrysie nowej kamienicy. Tylko przy dodawaniu BP4 do bazy użyj jednorazowo --bp4-junction łącznie z --baseline-only. Wymaga to usunięcia dokładnie tej kamery z nowego zestawu i dodania historic-twL02-junction-east. Zachowaj oryginalny kadr w archiwum. Bez pary pozostają oba widoki skrzyżowania. Wszystkie pozostałe kamery muszą się zgadzać. Od porównania z C124 obowiązuje nowy kadr.
