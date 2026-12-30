@@ -67,6 +67,14 @@ def build():
     floor = data[:,:,0]
     use = (blend>0) & (data[:,:,2]>=0)
     floor[use] = np.round((floor+(grade-floor)*blend)[use],3)
+    # The old infill plateau at -6.2 rose nearly 3 m between the road
+    # and PSSE. Bring the approach to the revised E0D3 ground-floor datum.
+    forecourt = np.clip(np.minimum(-x-260,x+312)/11,0,1)*np.clip((76-z)/16,0,1)
+    forecourt *= np.clip((z-23+.255*(x+280))/9,0,1)
+    forecourt *= forecourt*(3-2*forecourt)
+    use = (forecourt>0) & (data[:,:,2]>=0) & (main < -1.6)
+    target = np.clip(-9.075+.044*(x+282),-9.78,-8.51)
+    floor[use] = np.round((floor+(target-floor)*forecourt)[use],3)
     # Store only the changed samples on the east side. Each record is
     # (flat float offset, height, road margin, surface), all exact in f32.
     r,c = np.where(np.any(data[:,west:] != raw[Z+450:Z+450+H,:W-west],axis=2))

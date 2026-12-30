@@ -1,0 +1,364 @@
+extends RefCounted
+
+# Façade coordinates run left to right as seen from the street.
+# Keep the surveyed collision and roof. Coordinates are absolute in Y.
+const GEO=preload("res://v660/models.gd")
+const WALK=preload("res://v660/promenade.gd")
+const WHITE=Color("f1e7d6")
+const IVORY=Color("e2d4bc")
+const STONE=Color("948477")
+const WOOD=Color("58301f")
+const SLATE=Color("393740")
+const BRASS=Color("c49a54")
+const OXBLOOD=Color("853538")
+const BOTH=[-1.,1.]
+var m=GEO.new()
+var d
+var start:Vector3
+var axis:Vector3
+var normal:Vector3
+var yaw:float
+var span:float
+var rot:Basis
+var key:String
+
+func plane(x,z,x1,z1):
+ start=Vector3(x,0,z)
+ var edge=Vector3(x1,0,z1)-start
+ span=edge.length()
+ axis=edge/span
+ normal=axis.cross(Vector3.UP)
+ yaw=atan2(-axis.z,axis.x)
+ rot=Basis(Vector3.UP,yaw)
+
+func pt(x,y,z):
+ return start+axis*x+Vector3.UP*y+normal*z
+
+func box(x,y,z,w,h,depth,tone,tilt=0.):
+ m.box(pt(x,y,z),Vector3(w,h,depth),tone,1,0.,rot*Basis(Vector3.BACK,tilt))
+
+func tube(a,b,r,c,kind=1):
+ m.tube(pt(a.x,a.y,a.z),pt(b.x,b.y,b.z),r,c,kind,12)
+
+func glazing(x,y,z,w,h,warm=false):
+ d.box(pt(x,y,z),Vector3(w,h,.048),d.panes[int(warm)],yaw)
+
+func glass_frame(x,y,z,w,h,color,split=.19):
+ box(x,y,z-.05,w+.16,h+.16,.127,SLATE)
+ glazing(x,y,z+.046,w,h,int(x*11+y*3)%4==0)
+ for s in BOTH:
+  box(x+s*w*.5,y,z+.106,.089,h+.117,.139,color)
+  box(x,y+s*h*.5,z+.105,w,.11,.14,color)
+ box(x,y,z+.098,.081,h,.093,color)
+ box(x,y+h*split,z+.102,w,.091,.113,color)
+ box(x,y-h*.5-.087,z+.14,w+.32,.106,.42,IVORY)
+
+func install(scene,id,datum=0.):
+ d=scene
+ key=id
+ m.group="MOS_"+key
+ if key=="D6AD":
+  plane(-322.85,13.82,-315.79,13.4)
+  palace(true,-.08)
+  plane(-315.84,12.93,-303.96,12.13)
+  palace(false,-.08)
+  plane(-303.92,12.61,-297.53,12.33)
+  palace(true,-.08)
+ elif key=="D7D7":
+  plane(-297.53,12.74,-274.85,18.23)
+  convent(datum)
+ elif key=="E0D3":
+  plane(-265.83,41.16,-299.34,46.73)
+  clinic(datum)
+ var mesh=m.bake()[m.group]
+ var node=GEO._add(d,m.group,mesh,0.)
+ node.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+
+func entrance(x,z,w,h):
+ var p=pt(x,0.,z)
+ var y=WALK.floor_sample(d,p+normal*.22)
+ if not d.entrance_points.has(key):d.entrance_points[key]=[]
+ d.entrance_points[key].append([p+Vector3.UP*y,normal])
+ var body=d.barrier(pt(x,y+h*.5,z-.065),Vector3(w,h,.129))
+ body.rotation.y=yaw
+ body.name="MOS_Entry_"+key
+ print("TW_MOS door ",JSON.stringify([key,p.x,y,p.z,normal.x,normal.z,w,h]))
+ return y
+
+func palace(pair,top):
+ var center=span*.5
+ var bays=[center-.94,center+.94] if pair else [1.89,center,span-1.89]
+ var base=-10.89
+ var podium=-9.34
+ var belt=-5.34
+ # Cut rustication, projecting courses and separate brickwork on each return.
+ box(center,-10.51,.086,span,2.38,.215,Color("696465"))
+ box(center,-7.34,.084,span,4.02,.192,Color("b89784"))
+ for j in 13:
+  box(center,podium+.154+j*.305,.192,span-.012,.279,.112,Color("efcebd"))
+  box(center,podium+.294+j*.305,.21,span-.02,.022,.03,Color("987062"))
+ box(center,-2.82,.076,span,5.08,.181,Color("9d7363"))
+ for j in 49:
+  var n=ceili(span/.273)
+  var pitch=span/n
+  for i in n+(j%2):
+   var u=maxf(0.,(i-.5*(j%2))*pitch)
+   var v=minf(span,u+pitch if i>0 or j%2==0 else .5*pitch)
+   var shade=Color("a64e3c").darkened(.065+.057*sin(i*8.46+j*5.13))
+   box((u+v)*.5,-4.63+.087*j,.176,v-u-.009,.078,.057,shade)
+ for band in [[podium,.142,.365],[-9.17,.109,.293],[belt,.151,.353],[-5.19,.084,.307],[-4.86,.603,.217],[-4.49,.112,.351],[top-.47,.164,.317],[top-.11,.201,.439]]:
+  if not pair and band[0]<-8.:
+   var width=center-1.189
+   for side in BOTH:box(center+side*(center-width*.5),band[0],band[2]*.5+.103,width,band[1],band[2],IVORY)
+  else:box(center,band[0],band[2]*.5+.103,span+.031,band[1],band[2],IVORY)
+ for x in [.235,span-.235] if pair else [.236,center-1.55,center+1.55,span-.236]:
+  for j in 12:box(x,-4.27+.319*j,.276,.46,.305,.203,WHITE)
+  box(x,-.61,.38,.594,.273,.225,IVORY)
+  box(x,-.402,.396,.663,.13,.299,WHITE)
+ box(center,top-.346,.309,span,.226,.103,SLATE)
+ for j in floori(span/.49):
+  box(.297+j*.49,top-.305,.407,.161,.287,.411,STONE)
+  m.ring(pt(.54+j*.49,top-.346,.376),normal,.067,.013,BRASS,2,10)
+ for j in floori(span/.83):
+  var u=.417+j*.83
+  if pair or absf(u-center)>1.38:
+   box(u,-10.228,.199,.819,1.583,.047,Color("766e69").darkened(.035+.031*sin(j*9.)))
+ for x in bays:
+  box(x,-4.878,.248,1.51,.476,.152,WHITE)
+  box(x,-4.88,.328,1.332,.351,.033,IVORY)
+  if pair or x!=center:
+   box(x,-9.045,.331,1.269,.278,.142,IVORY)
+   box(x,-9.045,.411,1.186,.214,.048,WHITE)
+ var width=4.82 if pair else 3.73
+ box(center,-5.56,.342,width,.432,.224,STONE)
+ for j in 12:
+  box(center+(j-5.5)*width/12.,-5.559,.477,.178,.389,.262,WHITE)
+  box(center+(j-5.5)*width/12.,-5.535,.619,.099,.149,.054,IVORY)
+ for y in [-5.305,-5.828]:box(center,y,.415,width+.26,.12,.593,WHITE)
+ for x in bays:
+  var portal=not pair and x==center
+  var papal=not pair and x==bays[-1]
+  palace_light(x,papal)
+  if portal:
+   palace_door(x)
+   continue
+  glass_frame(x,-7.595,.219,1.31,2.27,WOOD)
+  for s in BOTH:
+   box(x+s*.802,-7.618,.339,.187,2.61,.249,WHITE)
+   box(x+s*.735,-6.271,.396,.228,.255,.284,IVORY)
+   box(x+s*.779,-9.048,.378,.186,.335,.268,STONE)
+  box(x,-6.288,.336,1.65,.194,.22,IVORY)
+  box(x,-6.06,.387,1.934,.147,.397,WHITE)
+  box(x,-5.961,.447,2.011,.068,.497,IVORY)
+  box(x,-9.904,.207,.68,.362,.084,SLATE)
+  m.tube(pt(x,-9.736,.214),pt(x,-9.736,.25),.339,SLATE,1,20)
+  for j in 5:box(x+(j-2)*.12,-9.789,.27,.031,.51,.027,STONE)
+ if pair:
+  tube(Vector3(center,-8.93,.494),Vector3(center,-6.29,.494),.164,Color("bda47d"))
+  for y in [-8.876,-6.362]:box(center,y,.49,.45,.187,.412,IVORY)
+  var pipe=.136 if start.x< -320. else span-.136
+  tube(Vector3(pipe,base-.55,.439),Vector3(pipe,top,.439),.063,Color("6d6055"),2)
+  for j in 6:
+   box(pipe,base+.626+j*1.891,.32,.137,.064,.351,STONE)
+   m.ring(pt(pipe,base+.626+j*1.891,.439),Vector3.UP,.071,.015,SLATE,2,12)
+
+func palace_light(x,papal):
+ var y=-3.021
+ glass_frame(x,y,.209,1.327,2.497,WOOD)
+ for s in BOTH:
+  box(x+s*.818,y,.381,.249,2.638,.234,WHITE)
+  box(x+s*.819,y,.505,.13,2.254,.025,IVORY)
+  box(x+s*.817,-1.749,.394,.337,.165,.357,IVORY)
+ box(x,-1.283,.242,1.828,.931,.07,Color("3e3532"))
+ for j in 22:
+  var a=PI*(j+.5)/22.
+  box(x+.823*cos(a),-1.71+.823*sin(a),.383,.127,.218,.221,WHITE,a-PI*.5)
+  box(x+.745*cos(a),-1.71+.745*sin(a),.506,.112,.033,.059,IVORY,a-PI*.5)
+ box(x,-.897,.494,.188,.345,.208,IVORY)
+ box(x,-.736,.362,2.112,.091,.492,WHITE)
+ box(x,-.641,.391,2.23,.093,.526,IVORY)
+ for offset in [-.401,0.,.401]:
+  var r=.224 if offset==0. else .114
+  m.ring(pt(x+offset,-1.594+r,.296),normal,r,.023,BRASS,2,18)
+  for j in 6:
+   var a=TAU*j/6.
+   box(x+offset+r*.57*cos(a),-1.594+r+r*.57*sin(a),.303,.075,.035,.038,BRASS,a)
+ for side in BOTH:
+  var prev=Vector3(x,-1.62,.324)
+  for j in 19:
+   var theta=.35*j
+   var r=.244-.009*j
+   var next=Vector3(x+side*(.401+r*sin(theta)),-1.398-r*cos(theta),.324)
+   tube(prev,next,.018,BRASS,2)
+   prev=next
+ if papal:
+  for s in BOTH:
+   box(x,-2.575,.501,.073,.93,.084,BRASS,.77*s)
+  box(x,-2.792,.553,.474,.583,.104,SLATE)
+  box(x,-2.791,.625,.069,.589,.063,WHITE)
+  box(x,-2.724,.628,.489,.069,.066,WHITE)
+  for j in 3:box(x,-2.434+.051*j,.558,.293-.061*j,.043,.125,BRASS)
+  for s in BOTH:
+   box(x+.123+s*.061,-2.906,.62,.018,.137,.025,WHITE)
+   box(x+.123+s*.029,-2.878,.62,.017,.089,.025,WHITE,.661*s)
+
+func palace_door(x):
+ var base=entrance(x,.422,2.,4.324)
+ box(x,(base-6.12)*.5,.268,2.32,-6.12-base,.177,WOOD)
+ box(x,-7.04,.408,1.893,.993,.062,Color("28212a"))
+ for j in 13:box(x+(j-6)*.141,-7.04,.45,.019,.968,.022,SLATE)
+ for j in 6:box(x,-7.04+(j-2.5)*.167,.451,1.893,.021,.022,SLATE)
+ for s in BOTH:
+  var leaf=x+s*.487
+  box(leaf,(base-7.625)*.5,.385,.942,-7.625-base,.131,Color("90451e"))
+  for panel in [[.266,.343],[1.566,2.067]]:
+   var y=base+panel[0]
+   box(leaf,y,.466,.737,panel[1],.067,WOOD)
+   box(leaf,y,.505,.618,panel[1]-.1,.042,Color("9a5429"))
+   for edge in BOTH:box(leaf+edge*.349,y,.501,.034,panel[1],.046,Color("ae7146"))
+  box(x+s*1.17,(base-6.072)*.5,.428,.216,-6.072-base,.382,Color("bc9c76"))
+  box(x+s*1.646,-7.037,.259,.175,.192,.076,SLATE)
+  for q in BOTH:tube(Vector3(x+s*1.646,-7.037,.281),Vector3(x+s*1.646+q*.134,-6.833,.584),.024,SLATE,2)
+  box(x+s*.126,-9.31,.576,.051,.365,.096,BRASS)
+ box(x,-6.239,.476,2.732,.313,.526,Color("c4a878"))
+ box(x+1.184,-9.064,.647,.136,.346,.081,SLATE)
+ for j in 5:box(x+1.184,-9.154+.044*j,.695,.083,.012,.024,IVORY)
+ for side in BOTH:
+  var u=x+side*2.914
+  var foot=WALK.floor_sample(d,pt(u,0.,.384))
+  box(u,foot+.351,.374,.504,.751,.323,Color("bf962e") if side>0. else OXBLOOD)
+  box(u,foot+.725,.371,.523,.061,.356,STONE)
+  box(u,foot+.574,.553,.202,.037,.023,SLATE)
+ box(x,-7.604,.437,2.067,.139,.177,WOOD)
+ m.tube(pt(x-1.945,-8.224,.291),pt(x-1.945,-8.224,.417),.365,SLATE,1,24)
+ box(x-1.945,-8.555,.354,.732,.811,.144,SLATE)
+ m.tube(pt(x-1.945,-8.256,.43),pt(x-1.945,-8.256,.469),.161,Color("84623f"),2,18)
+ m.ring(pt(x-1.945,-8.313,.434),normal,.249,.032,BRASS,2,22)
+ for j in 4:box(x-1.945,-8.67-j*.054,.438,.482,.017,.026,BRASS)
+ m.ring(pt(x+1.648,-7.448,.284),normal,.079,.019,SLATE,1,15)
+ box(x+1.706,-7.533,.29,.034,.18,.036,SLATE,-.239)
+
+func convent(datum):
+ var c=span*.5
+ var top=datum+13.81
+ var bottom=datum-1.6
+ box(c,(top+bottom)*.5,.121,span,top-bottom,.178,Color("d4caba"))
+ box(c,datum-.432,.225,span,2.38,.166,Color("a49990"))
+ for y in [datum+.75,datum+4.73,datum+8.99,top-.224]:
+  box(c,y,.281,span+.062,.135,.309,WHITE)
+  box(c,y-.143,.263,span,.127,.234,IVORY)
+ for x in [.279,6.655,span-6.655,span-.279]:
+  box(x,datum+8.986,.256,.421,8.925,.187,WHITE)
+  for y in [datum+4.91,datum+8.738,datum+9.178,top-.589]:
+   box(x,y,.345,.599,.198,.252,IVORY)
+ for j in 42:
+  box((j+.5)*span/42.,top-.479,.369,.154,.302,.238,STONE)
+ for j in 7:
+  var x=c+(j-3)*3.155
+  for level in 3:
+   var y=datum+[2.654,6.818,11.186][level]
+   var w=1.255 if level!=1 else 1.323
+   if j==3 and level==0:
+    var foot=entrance(x,.444,2.183,datum+3.99-WALK.floor_sample(d,pt(x,0.,.651)))
+    var h=datum+3.088-foot
+    box(x,foot+h*.5,.306,2.232,h,.144,SLATE)
+    for s in BOTH:
+     var u=x+s*.527
+     box(u,foot+h*.5,.41,1.023,h,.122,Color("a99c77"))
+     for k in 3:
+      box(u,foot+(k+.5)*h/3.,.479,.813,h/3.-.165,.079,Color("786644"))
+      box(u,foot+(k+.5)*h/3.,.527,.723,h/3.-.253,.038,Color("bbad88"))
+     box(x+s*.115,foot+1.184,.593,.039,.266,.103,BRASS)
+     box(x+s*1.243,foot+h*.5+.423,.391,.233,h+.935,.366,IVORY)
+    glazing(x,datum+3.55,.374,2.138,.893)
+    box(x,datum+4.088,.412,2.83,.219,.569,WHITE)
+    continue
+   glass_frame(x,y,.228,w,2.3,WHITE,.184)
+   for s in BOTH:box(x+s*(w*.5+.132),y,.351,.153,2.611,.216,IVORY)
+   box(x,y+1.314,.394,w+.55,.163,.349,WHITE)
+   if level==0:
+    box(x,y+1.468,.431,w+.747,.121,.511,IVORY)
+    for k in 8:box(x+(k-3.5)*.151,y,.436,.027,2.248,.033,SLATE)
+    for k in BOTH:box(x,y+k*.557,.453,w,.031,.039,SLATE)
+    if j<4:box(x,datum+.412,.323,.673,.311,.065,SLATE)
+ for s in BOTH:
+  var x=c+s*(c-.137)
+  tube(Vector3(x,bottom,.535),Vector3(x,top,.535),.071,Color("77695a"),2)
+ for j in 5:
+  box(1.71+j*4.85,top+3.905,-6.18,.909,2.551,.793,Color("924e3c"))
+  box(1.71+j*4.85,top+5.183,-6.18,1.088,.165,.917,STONE)
+
+func clinic(datum):
+ var c=span*.5
+ var h=11.016
+ var base=entrance(c,1.206,2.37,2.71)
+ box(c,datum+4.453,.133,span,11.817,.202,Color("c4bdbe"))
+ box(c,datum+9.536,.206,span,2.939,.218,OXBLOOD)
+ for j in 205:
+  box((j+.5)*span/205.,datum+9.527,.326,.032,2.928,.052,Color("953e45"))
+ for j in 8:
+  var x=c+(-1. if j<4 else 1.)*(4.469+(j%4)*3.437)
+  for level in 3:
+   var y=datum+[1.912,5.522,9.52][level]
+   var w=1.998 if level<2 else 1.169
+   var height=1.877 if level<2 else 1.597
+   glass_frame(x,y,.318,w,height,WHITE,.173)
+   if level==0:
+    box(x,y+1.104,.493,2.158,.236,.297,Color("554540"))
+    if j==1 or j==6:
+     for k in 17:box(x,y+.882-.095*k,.557,2.,.087,.058,IVORY)
+ for s in BOTH:
+  var x=c+s*2.88
+  tube(Vector3(x,datum-.71,.546),Vector3(x,datum+h,.546),.098,OXBLOOD,2)
+  box(x,datum+5.31,.353,.691,11.391,.321,Color("d3c9c1"))
+ glazing(c,datum+6.701,.444,5.02,8.602)
+ for j in 7:box(c+(j-3)*.839,datum+6.699,.532,.078,8.64,.126,WHITE)
+ for j in 7:box(c,datum+2.449+1.419*j,.529,5.021,.067,.123,WHITE)
+ for s in BOTH:
+  var x=c+s*1.626
+  box(x,base+3.838,1.596,3.682,.173,2.878,OXBLOOD,-s*.468)
+  box(x,base+3.827,3.016,3.728,.196,.181,Color("a44448"),-s*.468)
+  for j in 11:
+   box(x,base+3.968,.321+.252*j,3.688,.036,.047,Color("673136"),-s*.468)
+  box(c+s*2.619,base+1.529,.737,.256,3.176,1.019,IVORY)
+  var wall=d.barrier(pt(c+s*2.619,base+1.529,.737),Vector3(.256,3.176,1.019))
+  wall.rotation.y=yaw
+  for x0 in [1.035,2.101]:
+   box(c+s*x0,base+1.558,1.259,.083,3.188,.141,WHITE)
+  box(c+s*.178,base+1.14,1.401,.048,.572,.119,STONE)
+ glazing(c,base+1.629,1.163,5.017,3.215)
+ box(c,base+1.573,1.244,.098,3.175,.153,WHITE)
+ box(c,base+2.467,1.248,5.071,.124,.136,WHITE)
+ for j in 9:
+  var x=c+(j-4)*.532
+  var top=4.47-absf(x-c)*.485
+  glazing(x,base+(3.221+top)*.5,1.143,.506,top-3.221)
+  box(x,base+(3.221+top)*.5,1.244,.042,top-3.221,.079,WHITE)
+ # Three ventilation risers with curved steel elbows and dark mouths.
+ var bank=c-5.664
+ for j in 3:
+  var x=bank+(j-1)*.71
+  var foot=WALK.floor_sample(d,pt(x,0.,4.065))
+  tube(Vector3(x,foot-.242,4.065),Vector3(x,base+2.816,4.065),.282,OXBLOOD)
+  for k in 8:
+   var a=k*PI/16.
+   var b=a+PI/16.
+   tube(Vector3(x,base+2.816+.516*sin(a),4.581-.516*cos(a)),Vector3(x,base+2.816+.516*sin(b),4.581-.516*cos(b)),.275,Color("bec1c2"),2)
+  tube(Vector3(x,base+3.332,4.59),Vector3(x,base+3.332,4.613),.256,SLATE)
+ var blocker=d.barrier(pt(bank,base+1.385,4.065),Vector3(2.011,2.969,.59))
+ blocker.rotation.y=yaw
+ for s in BOTH:
+  var y=base+2.111+s*.303
+  box(bank,y,4.336,1.411,.601,.091,WHITE)
+  box(bank,y,4.397,1.344,.551,.04,Color("9d232b"))
+  for j in 3:box(bank,y+.127*j-.127,4.428,1.074-.112*j,.018,.02,IVORY)
+ for j in 9:
+  var x=c-2.95-j*1.454
+  var y=WALK.floor_sample(d,pt(x,0.,2.55))
+  tube(Vector3(x,y-.05,2.55),Vector3(x,y+1.055,2.55),.033,WOOD,2)
+  if j==0:continue
+  var y0=WALK.floor_sample(d,pt(x+1.454,0.,2.55))
+  for rise in [.492,1.041]:
+   tube(Vector3(x,y+rise,2.55),Vector3(x+1.454,y0+rise,2.55),.035,WOOD,2)
+  var rail=d.barrier(pt(x+.727,(y+y0)*.5+.52,2.55),Vector3(1.468,1.069,.091))
+  rail.rotation.y=yaw

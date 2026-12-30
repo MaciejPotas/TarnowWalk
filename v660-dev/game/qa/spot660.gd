@@ -5,6 +5,14 @@ extends CanvasLayer
 const LW_FRONT=[["twL02-shop",445.58,4.14,-139.34,439.03,4.07,-141.27,54.],["twL02-front", 438.0, 4.34600019454956, -124.0, 435.08957246255875, 7.2436759285277965, -135.64170999249268, 59.0], ["twL02-left", 416.0, 4.4850001335144, -127.0, 425.11107958406603, 7.141463874827071, -134.8094960665087, 59.0], ["twL02-detail", 432.0, 4.37300062179565, -133.0, 430.02721235206917, 5.280482940310627, -144.83672711927463, 43.0]]
 const SHOP47=[["E093-front", 416.326995849609, 4.05619192123413, -160.440002441406, 404.9430253539383, 8.093473637318965, -164.2354228072812, 59.0], ["E093-right", 412.898010253906, 4.02925157546997, -151.434005737305, 405.2691230826147, 7.711779011712142, -160.69683902565188, 59.0], ["E093-detail", 410.196990966797, 3.92513227462769, -162.483993530273, 398.81292546032677, 4.5187250868162065, -166.27912890920155, 43.0]]
 const MOS_VIEWS=[
+ ["D6AD-arms",-305.6,-2.79,16.9,-305.79,-2.71,12.734,49.],
+ ["D7D7-front",-291,-7.26,36,-286,-2.4,15,57],
+ ["D7D7-left",-301,-8.32,22,-286,-3.3,15,63],
+ ["D7D7-right",-270,-6.43,29,-286,-3.1,15,64],
+ ["D7D7-walk",-293,-7.96,21,-285,-5.27,15,62],
+ ["D7D7-detail",-287,-7.8,20.2,-286,-7.49,15.48,51],
+ ["D7D7-street",-307,-8.98,20,-282,-4.53,16,63],
+ ["D7D7-roof",-291,17,29,-284,3,9,65],
  ["D6AD-front", -309, -8.6, 32, -310, -5, 13, 57],
  ["D6AD-left", -326, -9.6, 22, -310, -6, 13, 60],
  ["D6AD-right", -294, -8, 21, -310, -6, 13, 60],
@@ -28,7 +36,8 @@ const MOS_VIEWS=[
  ["DF14-plan", -880, 41, 98, -880, -14, 81, 56]
 ]
 const SCOPES={
- "mos9":[["D6AD"], [-310, 13], ["D6AD-front", "D6AD-left", "D6AD-right", "D6AD-walk", "D6AD-detail", "D6AD-street", "D6AD-roof"]],
+ "mos7":[["D7D7"],[-286,15],["D7D7-front","D7D7-left","D7D7-right","D7D7-walk","D7D7-detail","D7D7-street","D7D7-roof"]],
+ "mos9":[["D6AD"], [-310, 13], ["D6AD-front", "D6AD-left", "D6AD-right", "D6AD-walk", "D6AD-detail", "D6AD-street", "D6AD-roof","D6AD-arms"]],
  "mos10":[["E0D3"], [-282, 44], ["E0D3-front", "E0D3-left", "E0D3-right", "E0D3-walk", "E0D3-detail", "E0D3-street", "E0D3-roof"]],
  "moswest":[["0EE4", "0EE5", "D4CC", "0469", "E846"], [-1858, -260], ["0EE4-east", "0EE4-north", "0EE4-west", "0EE4-plan"]],
  "mosjoin":[["DF14", "E8A5", "DB06", "DB05"], [-881, 81], ["DF14-east", "DF14-west", "DF14-plan"]],
@@ -113,6 +122,7 @@ func start():
   if row[0] not in targets:continue
   scene.block(row)
   built.append(row[0])
+ if "D6AD" in targets:preload("res://v660/moscickiego/fronts.gd").new().install(scene,"D6AD")
  var initial_doors=0
  if "twL02" in targets:
   for row in JSON.parse_string(FileAccess.get_file_as_string("res://v660/eastern.json")):
@@ -180,16 +190,42 @@ func start():
     return
   var center=SCOPES[group_name][1]
   var ground=scene.get_world_3d().direct_space_state
+  if group_name in ["mos9","mos10","mos7"]:
+   var id=targets[0]
+   if not scene.has_node("MOS_"+id) or not scene.has_node("MOS_Entry_"+id):
+    push_error("Missing specific entrance "+id)
+    get_tree().quit(2)
+    return
+   var door=scene.get_node("MOS_Entry_"+id)
+   var threshold=door.position-Vector3.UP*door.get_child(0).shape.size.y*.5
+   var front=door.basis.z
+   var error=0.
+   for offset in [.45,.85,1.3]:
+    var point=threshold+front*offset
+    var ray=ground.intersect_ray(PhysicsRayQueryParameters3D.create(point+Vector3.UP,point-Vector3.UP))
+    if not ray:
+     push_error("No approach")
+     get_tree().quit(2)
+     return
+    error=maxf(error,absf(ray.position.y-threshold.y))
+   var wall=ground.intersect_ray(PhysicsRayQueryParameters3D.create(door.position+front,door.position-front))
+   print("TW_MOS approach ",id," ",error," ",wall.get("collider")==door)
+   if error>.19 or wall.get("collider")!=door:
+    push_error("Door mismatch")
+    get_tree().quit(2)
+    return
   var sampled=0
   var probes=JSON.parse_string(FileAccess.get_file_as_string("res://v660/moscickiego/roads.json")).axis
   if group_name=="mosjoin":
    for x in [-881.,-880.1,-880.,-879.9,-879.]:
     for offset in [-4.4,0.,4.4]:probes.append([x,81.18+offset])
   if group_name=="moswest":
+   for x in [-1833.,-1832.,-1831.,-1830.]:
+    for z in [-255.,-252.6,-250.]:probes.append([x,z])
    for j in 18:probes.append([-1864.348+j,-275.21+.125*j])
   for p in probes:
    var q=Vector3(p[0],0.,p[1])
-   if q.distance_to(Vector3(center[0],0.,center[1]))>26.:continue
+   if q.distance_to(Vector3(center[0],0.,center[1]))>(33. if group_name=="moswest" else 26.):continue
    var y=preload("res://v660/promenade.gd").floor_sample(scene,q)
    var hit=ground.intersect_ray(PhysicsRayQueryParameters3D.create(q+Vector3.UP*(y+1.),q+Vector3.UP*(y-1.)))
    if not hit or absf(hit.position.y-y)>.025:

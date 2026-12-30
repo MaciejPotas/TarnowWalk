@@ -33,6 +33,7 @@ static func lots(d,rows,loader=null):
   if row[0]=="E9B5":datum=grade[-1]
   row[2]=datum
   d.block(row)
+  if row[0] in ["D7D7","E0D3"]:preload("res://v660/moscickiego/fronts.gd").new().install(d,row[0],datum)
   if row[0]=="E86D":preload("res://v660/sikorskiego_return.gd").new().finish_return(d,row,polygons)
   if row[0]=="11AD":preload("res://v660/urszulanska.gd").new().renew(d,datum)
   if row[0]=="D6B6":preload("res://v660/municipal_school.gd").new().rebuild(d,row,datum)

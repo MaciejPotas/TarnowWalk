@@ -682,6 +682,7 @@ func block(row):
   if row[0]=="D678" and i in [5,6,7,8,9,10]:continue
   if preload("res://v660/walowa_27.gd").panel(self,row[0],i,u,v,low,high,front):continue
   box(mid+Vector3.UP*(low+high)*.5+front*.016,Vector3(l,high-low,.11),plaster,yaw,wall_color)
+  if (row[0]=="D7D7" and i==4) or (row[0]=="E0D3" and i==1):continue
   if row[0]=="DBC1":
    preload("res://v660/office7.gd").panel(self,i,mid,axis,front,l,yaw,base,high)
    continue

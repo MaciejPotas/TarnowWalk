@@ -23,14 +23,14 @@ static func furniture(d,scope=""):
   var yaw=.02 if p.x> -1000 else .46
   var rot=Basis(Vector3.UP,-yaw)
   m.tube(p-Vector3.UP*.13,p+Vector3.UP*3.2,.041,INOX,2,12)
-  m.box(p+Vector3.UP*2.88,Vector3(.048,.76,.62),Color("16478b"),1,.02,rot)
-  m.box(p+Vector3.UP*2.925,Vector3(.055,.48,.504),ENAMEL,1,.012,rot)
-  m.box(p+Vector3.UP*2.91,Vector3(.061,.154,.413),BLACK,1,.013,rot)
+  m.box(p+Vector3.UP*2.88,Vector3(.104,.76,.62),Color("16478b"),1,.02,rot)
+  m.box(p+Vector3.UP*2.925,Vector3(.116,.48,.504),ENAMEL,1,.012,rot)
+  m.box(p+Vector3.UP*2.91,Vector3(.129,.154,.413),BLACK,1,.013,rot)
   for j in 5:
-   m.box(p+Vector3.UP*2.943+rot.z*(j-2)*.076,Vector3(.064,.061,.061),ENAMEL,1,0.,rot)
+   m.box(p+Vector3.UP*2.943+rot.z*(j-2)*.076,Vector3(.142,.061,.061),ENAMEL,1,0.,rot)
   for side in [-1,1]:
    var c=p+Vector3.UP*2.838+rot.z*side*.125
-   m.tube(c-rot.x*.034,c+rot.x*.034,.044,BLACK,1,12)
+   m.tube(c-rot.x*.079,c+rot.x*.079,.044,BLACK,1,12)
   m.box(p+Vector3.UP*1.52,Vector3(.09,.64,.41),Color("992c32"),1,.02,rot)
   m.box(p+Vector3.UP*1.52,Vector3(.095,.58,.35),ENAMEL,1,0.,rot)
   for j in 12:

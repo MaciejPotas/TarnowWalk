@@ -1,0 +1,24 @@
+# Dziennik prób Mościckiego
+
+## MOS-001 • 60ebc65
+
+Pomiary bazowe i granice opisuje [metryka](REFERENCES.md). Odcinek od Nowego Światu do ul. Krasińskiego ma priorytet. Dalej sektory 2–7 kończą się na węzłach X −612, −819, −1154, −1475, −1797 i przy obu wlotach Hodowlanej. 221 kandydatów, w tym 83 rozpoznane w starych danych. Po dopasowaniu BDOT10k i OSM 204 mają liczbę kondygnacji.
+
+## MOS-002 • 4ba15f4
+
+Próbnik mosjoin buduje cztery bryły przy X −880, moswest pięć przy Hodowlanej. Każdy osobno na lokalnych kaflach. Zastosowano wspólną kolejkę preview z prawym oknem. Niezależny audyt pierwszych 7 kadrów mos-join1 i mos-west1 wykazał brak torów, zachodniego wylotu i niewystarczający test granicy. Seria mos-join2 po naprawie ma 17 punktów fizyki na osi i chodnikach, 3 kadry w 4,758 s. Mos-west2, mos-west3 i mos-west4 korygują wloty, oznakowanie, przejazd i artefakty w śniegu. Ostatnie 4 ujęcia do 7,903 s i 22 pomiary. Recenzent potwierdził szew, do poprawy prześwit słupa przystanku, skrajnia przejazdu, wyspa i oznakowanie. Nie ma odbioru.
+
+Kontrola NumPy obejmuje 3605 próbek, min. zapas na osi 2,317 m, maks. spadek 14,72% w istniejącej części. Zachowano oryginalną bazę terenu i osobne poprawki. Szacowane nachylenie pochodzi z otoczenia budynków, wymagany NMT. D6AD jest istniejącą bryłą, dane GML w shells.json służą tylko lokalnej próbie. DC72 należy do panoramy. 109 nowych brył LoD2 to etap pomiaru ścian i dachów, nie odbiór elewacji.
+
+349 testów QA. Integracja Windows headless mos002, 75 startów i 23 455 węzłów przed zmianami podglądu. Po TW_START END błąd material_get_instance_shader_parameters w sterowniku dummy. Próba niezaliczona jako całość.
+
+## MOS-003 • początek ulicy
+
+Prywatne próby w v660-dev/qa/spot. Recenzent audyt. Pierwsze zdjęcie i długość procesu w sekundach. Osiem ujęć w mos-9b, po siedem w pozostałych. Podejście na osi mierzone w odległościach 0,45, 0,85 i 1,3 m, z kontrolą trafienia w collider drzwi. Kolejność kategorii zgodna z rubryką MOS.
+
+|Próba|Obiekt|Pierwsze / proces|Ocena|Wynik|
+|---|---|---|---|---|
+|mos-9a|D6AD|8,566 / 9,725|75 (19/15/12/8/7/6/3/2/3)|REWORK. Cokół przecinał drzwi. Poprawić płyciny, rury i fryz.|
+|mos-9b|D6AD|5,765 / 6,745|80 (19/16/13/8/8/7/3/2/4)|LOCAL_ACCEPTED. Usunięta kolizja wizualna, podejście 6,45 mm. Do integracji herb, skrzynki i sąsiedztwo.|
+|mos-7a|D7D7|8,266 / 10,054|73 (17/15/12/8/7/6/3/2/3)|REWORK. Fałszywe czwarte piętro i boczne drzwi, zanik cokołu. Podejście 11,84 mm.|
+|mos-10a|E0D3|5,494 / 6,462|70 (17/14/11/7/7/7/3/2/2)|REWORK. Boczne okna, przeszklony szczyt, styk dachu, oznakowanie i kolizja szyb. Podejście 7,32 mm.|

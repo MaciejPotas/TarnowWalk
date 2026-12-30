@@ -27,12 +27,14 @@ static func build(d):
  done+=preload("res://v660/kaczkowskiego.gd").new().streets(d)
  done+=preload("res://v660/goldhammera.gd").new().streets(d)
  preload("res://v660/urszulanki.gd").new().streets(d)
+ preload("res://v660/moscickiego/fronts.gd").new().install(d,"D6AD")
  var restored=[]
  var openings={}
  var adjusted=[]
  var entrance={}
  for row_i in rows.size():
   var r=rows[row_i]
+  if r[0]=="D6AD" and r[6]>.99 and r[2]>11.:continue
   if r[0]=="11F6" or (r[0]=="11FA" and r[5]<-.94):continue
   if preload("res://v660/kaczkowskiego.gd").owns(r):continue
   if preload("res://v660/goldhammera.gd").owns(r):continue
