@@ -45,6 +45,11 @@ class SpotTest(unittest.TestCase):
                             start.replace('ground','',1),start.replace('MOS_Entry_','Lot_',1),
                             start.replace('0.0001','0.005',1),start.replace('TW660 access path','x',1)):
                     with self.assertRaises(ValueError):spot660.street_entries(bad,area)
+            if area=='baylas':
+                start+='TW_MOS roofD7D3 8 10\nTW_MOS las profile 316 172 [0.073,0.081,0.088]\n'
+                start+='TW_MOS las approach sample\n'*6+'TW_MOS las visible 24\nTW_MOS las entries 6\n'
+                for action in ('collisions','replacement'):
+                    start+='TW_MOS las '+action+' {"wall650_600":2}\n'
             if area=='baytower':
                 start+='TW_MOS tower hall 48 turns 144 clear 52 paving 11\n'
                 start+='TW_MOS tower approach sample\n'*9+'TW_MOS tower entries 9\n'
@@ -70,6 +75,7 @@ class SpotTest(unittest.TestCase):
             if area in ('bay25','bay8','bay6','bay68','bay4','bay468','baysow','baylas','baytower'):
                 start+='TW_MOS bay 81 []\nTW_MOS bay edges 224 362\nTW_MOS bay supports 644 [-6.418,-6.435,-6.476,-6.493] -0.012 0.153\n'
                 extra=('rear8 24','gable 10','580','290',' 9 ','6.151','entries 3','approach','-6.603','2.083','31','11,11') if area in ('bay8','bay68','bay468') else ()
+                if area=='baylas':extra+=('8 10','316 172','0.081','las approach','las entries 6','las visible 24','las collisions','las replacement')
                 if area=='baytower':extra+=('hall 48','turns 144','clear 52','paving 11','approach','entries 9','848','424','0.094','33 31','collisions','1091','1258','replacement')
                 if area in ('baysow','baylas'):extra+=('approach','turns','setback 70','grade 2870','entries 9','549','366','0.067','17 17','collisions','wall650_600','replacement')
                 if area in ('bay4','bay468'):extra+=('four entries','four approach','four collisions','455','182','0.081','17 18','m4patina','12518','282','rooms650')

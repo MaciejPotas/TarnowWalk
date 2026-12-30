@@ -202,7 +202,7 @@ def entries():
         if key in ('E4BF','E0D4'):
             r['renders']+=' mos-kr10'
         if key=='D7D4':
-            r['renders']+=' mos-sow9'
+            r['renders']+=' mos-sow9 mos-la12'
         if key in ('D760','E0D4','E4BF'):
             r['renders']+=' mos-468b mos-468c mos-468d mos-468e'
         if key=='E0CF':

@@ -301,3 +301,9 @@ Podgląd 384 × 216 po prawej bez przejęcia fokusu. Starty 6/6, odczyty 31, 26 
 ## MOS-045 · synchronizacja z W660C140
 
 Po 9e422b5 włączono e3515e4. Manifest zachowuje kontrolę 324 źródeł i pliki bazowe W660C140. 373 testy oraz kontrole terenu i ruchu przeszły. mos-merge45a 14 widoków Żydowskiej 17 i skrętu przy Krętej, mos-merge45b 26 widoków Sowińskiego 2 identycznych z mos-la8. Oba podglądy na prawym ekranie, bez aktywacji. Statusy bez zmian. Następna zmiana D7D3.
+
+## MOS-046 · Sowińskiego 4
+
+- Poprzedni commit 1f950a4. [Parter Łasucha](references/partery2.md), [profil](references/wloty1.md). Usunięto dwie stare ściany kolizji i zastąpiono osiem trójkątów dachu z zachowaniem 10 punktów, w lokalnym układzie wysokości z nr 2. Dwie kondygnacje, pięć osi, dwa daszki. Potwierdzone wejście w osi drugiej. Funkcja prawego otworu nieznana. Podwórze oparte na zastanej geometrii gry, bez widoku źródłowego.
+- Od mos-la2 (35) do mos-la9 (76) ujawniono kolizję tylnego komina ze ścianą, zaniżony okap i kafle w świetle obu otworów. W mos-la11 (85) odsłonięto oba progi, odsunięto komin o ponad 10 cm od szczytu i dopasowano okap w granicach 3–9 cm od skanu. W mos-la12 (86) przerwano listwę na skrzynce i poprawiono szyld. Delikatne schodkowanie linii w las-seam i zależność od czcionki systemowej pozostają do kontroli w ruchu.
+- Próba baylas 20 kadrów na prawym monitorze. 24 przekroje przez dolne partie portali, 5 przez pole skrzynki, 316 promieni i 172 przesunięcia kapsuły. Osobne sumy dla 9 dojść D7D4 i 6 D7D3. Próg 73–88 mm z przodu, 69 mm z tyłu. 373 testy. Pełna scena mos046a przed ostatnią zmianą oznaczeń, 8/8 styków D7D3. Względem mos044c bez zmiany kontaktów i problemów 985 parcel. Nadal występują dwa wcześniejsze sygnały twL02 i check_grade z MOS-044. Brak odbioru z ruchem ulicznym.

@@ -58,6 +58,10 @@ static func build(d,local_lot=""):
   if r[0]=="D722" and (r[5]<-.99 or r[6]>.99):continue
   if r[0]=="DA65" and r[6]>.91:continue
   if r[0]=="E193" and (r[6]>.91 or (absf(r[5])>.91 and absf(r[4]-r[2])>30.)):continue
+  if r[0]=="D7D3" and r[5]>.9:
+   if not preload("res://v660/moscickiego/lasuch.gd").new().build(d):push_error("Sowinskiego 4")
+   done+=1
+   continue
   if r[0]=="D7D4" and (r[5]>.9 or r[6]>.7 or r[1]< -230.):continue
   if r[0] in ["E86E","D8A3"]:continue
   # School complex and Goldhammera 4,6. Their fronts are rebuilt in
@@ -87,6 +91,7 @@ static func build(d,local_lot=""):
    if is_equal_approx(r[1],-227.05):
     done+=1
     continue
+  if r[0]=="D7D3":high+=preload("res://v660/moscickiego/lasuch.gd").LIFT4
   var height=high-floor_y
   # r[7] describes the pre-correction terrain. Compare a like-for-like
   # height before rejecting a row, then position every opening on the live mesh.

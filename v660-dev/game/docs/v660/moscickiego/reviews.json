@@ -772,15 +772,30 @@
     ]
   ],
   "D7D3": [
-    "REJECTED",
-    "MOS-044",
-    "Brak Łasucha w drugiej osi. Dach bez kominów.",
-    "Po korekcie terenu odtworzyć obie kondygnacje i wejście, sprawdzić krawędź drugiego daszku.",
+    "LOCAL_ACCEPTED",
+    "MOS-046",
+    "Niepotwierdzone drzwi na tyłach i funkcja północnego portalu. Schodki podkreślenia w las-seam. Czcionka zależy od systemu.",
+    "Sprawdzić z miejscami skośnymi, w ruchu i z podwórza w mieście.",
     [
       [
         "mos-la2",
         35,
         "11/6/4/5/1/4/1/1/2. Na miejscu dwóch kondygnacji widoczny jeden rząd pięciu ciemnych okien. Brak wejścia i szyldu."
+      ],
+      [
+        "mos-la9",
+        76,
+        "17/17/12/7/5/8/4/2/4. Dwie kondygnacje, szyld i kominy. Ubytki widoczności na dole obu portali, komin w ścianie szczytowej, za niski okap."
+      ],
+      [
+        "mos-la11",
+        85,
+        "17/18/13/9/9/8/4/2/5. Odsłonięte portale, 24 testy widoczności. Zapas 100 mm przy tylnym kominie. Okap w granicach 3–9 cm poniżej ALS."
+      ],
+      [
+        "mos-la12",
+        86,
+        "17/18/13/9/9/8/5/2/5. Odsłonięte G, szyld z szeryfami, zachowany odstęp pod napisem. Bez regresji geometrii i dojść."
       ]
     ]
   ]

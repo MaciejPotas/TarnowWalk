@@ -480,6 +480,7 @@ static func run(env,path):
  if "--mos-access" in OS.get_cmdline_user_args():
   var town=world.get_node("OldTownEast")
   if not preload("res://v660/moscickiego/tower.gd").new().check13(town):push_error("K13 integrated profile")
+  if not preload("res://v660/moscickiego/lasuch.gd").new().check4(town):push_error("D7D3 integrated profile")
   if not preload("res://v660/sowinskiego.gd").new().check_corner(town):push_error("D7D4 integrated profile")
   if not preload("res://v660/moscickiego/four.gd").new().check4(town):push_error("E4BF integrated profile")
   if not preload("res://v660/moscickiego/six.gd").new().check6(town):push_error("E0D4 integrated profile")

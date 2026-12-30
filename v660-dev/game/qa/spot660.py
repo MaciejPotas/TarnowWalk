@@ -62,7 +62,8 @@ STREET_DOORS={
     'bay8':{'D760':(-224.557,50.480,-4.277,3.168,.366,-.931)}}
 
 
-STREET_DOORS['baylas']=STREET_DOORS['baysow'].copy()
+STREET_DOORS['baylas']={**STREET_DOORS['baysow'],
+    'D7D3':(-215.708,19.982,-5.446,2.08,.979,-.204)}
 STREET_DOORS['baytower']={**STREET_DOORS['bay4'],**STREET_DOORS['bay6'],
     'E4BE_Sajbazar':(-187.759,90.402,-4.3405,2.181,.518,.856),
     'E4BE_hall':(-183.638,87.851,-3.7495,3.237,.518,.856),
@@ -103,6 +104,19 @@ def check_log(log,area,preview):
     lots,_,ids=scopes()[area]
     if re.search(r'ERROR:|TW_BOOT|TW_START|TW660 sectors loaded|QA FAIL',log):
         raise ValueError('engine error or full game launched')
+    if area=='baylas':
+        steps=re.findall(r'^TW_MOS las profile 316 172 (.+)$',log,re.M)
+        if (len(steps)!=1 or log.count('TW_MOS roofD7D3 8 10')!=1 or
+                log.count('TW_MOS las visible 24')!=1 or
+                log.count('TW_MOS las entries 6')!=1 or log.count('TW_MOS las approach ')!=6):
+            raise ValueError('incomplete Łasuch frontage')
+        values=json.loads(steps[0])
+        if len(values)!=3 or not all(abs(v-y)<.004 for v,y in zip(values,(.073,.081,.088))):
+            raise ValueError('unexpected height at Łasuch')
+        for action in ('collisions','replacement'):
+            parts=re.findall(r'^TW_MOS las '+action+r' (.+)$',log,re.M)
+            if len(parts)!=1 or json.loads(parts[0])!={'wall650_600':2}:
+                raise ValueError('legacy facade at Łasuch')
     if area=='baytower':
         profile=re.findall(r'^TW_MOS tower profile 848 424 (.+)$',log,re.M)
         if (len(profile)!=1 or log.count('TW_MOS roofE4BE 33 31')!=1 or

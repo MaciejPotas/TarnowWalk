@@ -10,15 +10,22 @@ const MOS_VIEWS=[
  ["las-front",-200.81,-2.613,14.07,-216.041,-1.56,17.254,53],
  ["las-left",-203.05,-2.871,30.23,-216.,-1.6,17.15,59],
  ["las-right",-205.2,-2.66,2.4,-216.,-1.744,17.15,57],
- ["las-entry",-210.36,-3.095,18.86,-215.46,-3.12,19.94,58],
- ["las-walk",-212.96,-3.04,13.32,-215.46,-2.963,19.271,63],
- ["las-sign",-210.91,-2.93,21.385,-214.863,-2.51,22.882,51],
- ["las-door2",-212.018,-3.19,9.638,-217.36,-3.074,10.957,59],
+ ["las-entry",-210.36,-4.915,18.86,-215.46,-4.938,19.94,58],
+ ["las-walk",-212.96,-5.04,13.32,-215.46,-4.963,19.271,63],
+ ["las-sign",-210.13,-4.79,21.385,-214.863,-4.51,22.882,51],
+ ["las-door2",-212.018,-5.19,9.638,-217.36,-5.074,10.957,59],
  ["las-upper",-209.02,-.147,19.04,-215.38,-1.241,19.507,44],
  ["las-roof",-209.484,11.31,9.26,-221.19,1.311,18.234,61],
  ["las-back",-239.2,5.62,13.016,-222.931,1.519,19.12,58],
  ["las-seam",-209.315,-2.4,23.71,-214.456,-1.355,24.78,58],
  ["las-context",-194.91,2.15,32.12,-213.81,.1,24.76,67],
+ ["las-step",-213.47,-5.381,19.442,-215.594,-6.181,19.96,45],
+ ["las-jamb",-213.81,-4.951,21.127,-215.676,-5.211,19.921,65],
+ ["las-canopy",-214.573,-4.737,19.73,-215.375,-3.844,19.927,61],
+ ["las-masonry",-211.385,-4.1,14.4,-216.543,-4.544,14.982,48],
+ ["las-seam2",-212.106,-5.131,22.69,-214.477,-5.421,24.78,61],
+ ["las-ridge",-216.,6.86,14.711,-221.44,4.677,16.732,53],
+ ["las-rear-step",-228.03,-4.091,11.849,-227.38,-4.54,14.482,61],
  ["las-yard",-230.14,10.22,5.69,-221.1,1.51,15.209,54],
  ["tower-saj",-184.54,-3.19,96.32,-188.103,-2.62,90.68,56],
  ["tower-hall",-181.57,-3.86,91.54,-183.581,-3.12,88.22,61],
@@ -342,7 +349,7 @@ const MOS_VIEWS=[
 ]
 const SCOPES={
 
- "baylas":[["D7D3","D7D4"],[-216,20],["las-front","las-left","las-right","las-entry","las-walk","las-sign","las-door2","las-upper","las-roof","las-back","las-seam","las-context","las-yard"]],
+ "baylas":[["D7D3","D7D4"],[-216,20],["las-front","las-left","las-right","las-entry","las-walk","las-sign","las-door2","las-upper","las-roof","las-back","las-seam","las-context","las-yard","las-step","las-jamb","las-canopy","las-masonry","las-seam2","las-ridge","las-rear-step"]],
  "baysow":[["D7D4"],[-220,34],["sow-winter","sow-snow","sow-front","sow-left","sow-right","sow-walk","sow-base","sow-pair","sow-frieze","sow-corner","sow-balcony","sow-crest","sow-side","sow-door","sow-yarddoor","sow-run","sow-cross","sow-roof","sow-back","sow-west","sow-context","sow-steps","sow-rake","sow-plate","sow-stacks","sow-eaves"]],
  "baytower":[["E4BE","E4BF","E0D4"],[-187,76],["tower-winter","tower-front","tower-left","tower-right","tower-walk","tower-east","tower-street","tower-short","tower-bow","tower-balcony","tower-door","tower-shop","tower-rib","tower-dome","tower-crown","tower-roof","tower-ridge","tower-seam","tower-seamtop","tower-yard","tower-join","tower-context","tower-arch","tower-lower","tower-saj","tower-hall","tower-jamb","tower-toe","tower-pharmacy","tower-return","tower-sill","tower-10joint","tower-12joint"]],
  "bay4":[["E4BF"],[-197,62],["four-front","four-left","four-right","four-walk","four-door","four-number","four-bay","four-sign","four-roof","four-context","four-upper","four-shop","four-return","four-attic","four-base","four-brick","four-eastsign","four-rear","four-elbow","four-sill","four-westwalk","four-skylight","four-advert","four-atticside"]],
@@ -682,7 +689,9 @@ func start():
  scene.flush()
  for key in targets:
   var lot=scene.get_node_or_null("Lot_"+key)
-  if group_name=="baylas" and key=="D7D3":lot=surface.get_node_or_null("Krakowska/wall650_600")
+  if group_name=="baylas" and key=="D7D3":
+   lot=scene.get_node_or_null("MOS_Entry_D7D3")
+   if not scene.has_node("Lasuch_D7D3") or not scene.has_node("MOS_D7D3_Slopes"):lot=null
   if group_name in ["baytower","bay6","bay68","bay4","bay468"]:
    if key=="E4BE" and scene.has_node("Krakowska_13_E4BE") and scene.has_node("MOS_E4BE_Slopes") and built.count(key)==1:continue
    lot=scene.get_node_or_null("MOS_Entry_"+key)
@@ -2025,25 +2034,7 @@ func shops_source(with_eight):
 
 class LasSurvey:
  const PARTS={"roof650_3":25,"wall650_599":3,"wall650_600":40}
- const LOT=[
-  Vector3(-228.63,-9.866,14.77),
-  Vector3(-228.63,-0.296,14.77),
-  Vector3(-228.23,-9.866,16.38),
-  Vector3(-228.23,-0.316,16.38),
-  Vector3(-225.63,-9.866,26.95),
-  Vector3(-225.63,-0.456,26.95),
-  Vector3(-224.2,-9.866,11.29),
-  Vector3(-224.2,2.964,11.29),
-  Vector3(-224.12,-9.866,26.66),
-  Vector3(-224.12,0.504,26.66),
-  Vector3(-223.66,3.314,11.16),
-  Vector3(-223.63,-9.866,13.62),
-  Vector3(-223.63,2.934,13.62),
-  Vector3(-220.13,3.064,25.88),
-  Vector3(-217.61,-9.866,9.73),
-  Vector3(-217.61,-0.446,9.73),
-  Vector3(-214.47,-9.866,24.78),
-  Vector3(-214.47,-0.416,24.78)]
+ const LOT=preload("res://v660/moscickiego/lasuch.gd").LOT
  static func belongs(p):
   if preload("res://v660/sowinskiego.gd").belongs(p):return true
   if p.x< -229. or p.x> -214. or p.z<9. or p.z>27.:return false
@@ -2088,6 +2079,7 @@ func eight_sources(corner=false):
    print("TW_MOS D7D4 strip ",JSON.stringify(samples))
   await get_tree().physics_frame
   await get_tree().physics_frame
+  if group_name=="baylas" and not preload("res://v660/moscickiego/lasuch.gd").new().check4(scene):return false
   if not model.check_corner(scene):return false
   return await check_steps_four(model)
  if lot.get_child_count()!=4:return false
@@ -2131,9 +2123,18 @@ func check_steps_four(corner=null,tower=false):
   for entry in corner.DOORS:doors.append([entry[1],entry[2],entry[3],entry[0]])
  else:doors=[[3.05,corner.SILL_M,-.17,0],[10.25,corner.SILL_S,-.17,2]] if corner else [[2.363,-5.45,-.236],[9.04,-5.565,-.153]]
  if corner and not tower:doors.append([0.,-6.00768,0.,3])
- var passed=0
+ if group_name=="baylas":
+  doors.append([4.95,-6.486,-.232,4])
+  doors.append([0.,-5.35018,0.,5])
+ var passed={}
  for target in doors:
-  if tower:facade.plane(corner.EDGE[target[3]],corner.EDGE[target[3]+1])
+  if group_name=="baylas":label="las" if target[3]>=4 else "sow"
+  if group_name=="baylas" and target[3]==4:
+   facade.plane(Vector2(-214.47,24.78),Vector2(-217.61,9.73))
+  elif group_name=="baylas" and target[3]==5:
+   var rear=Vector2(-227.38,14.4825)
+   facade.plane(rear,rear+Vector2(-.974555,.224148))
+  elif tower:facade.plane(corner.EDGE[target[3]],corner.EDGE[target[3]+1])
   elif corner and target[3]==3:
    var rear=Vector2(-227.31749,31.1625)
    facade.plane(rear,rear+Vector2(-.9285846,-.3711208))
@@ -2154,10 +2155,14 @@ func check_steps_four(corner=null,tower=false):
    Input.action_release("forward")
    var p=facade.f.affine_inverse()*walker.global_position
    print("TW_MOS ",label," approach ",x," ",p," ",rises)
-   if absf(p.x-x)<.06 and absf(p.y-target[1])<.012 and absf(p.z-target[2]-.31)<.022 and rises>=3:passed+=1
+   if absf(p.x-x)<.06 and absf(p.y-target[1])<.012 and absf(p.z-target[2]-.31)<.022 and rises>=3:
+    passed[label]=passed.get(label,0)+1
  controller.queue_free()
- print("TW_MOS ",label," entries ",passed)
- return passed==doors.size()*3
+ var total=0
+ for key in passed:
+  print("TW_MOS ",key," entries ",passed[key])
+  total+=passed[key]
+ return total==doors.size()*3
 
 func check_steps_eight():
  var controller=shop_walker()
