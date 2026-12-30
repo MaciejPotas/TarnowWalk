@@ -1,0 +1,132 @@
+{
+  "DAC4": {
+    "points": [
+      18,
+      17,
+      14,
+      8,
+      8,
+      8,
+      4,
+      4,
+      5
+    ],
+    "decision": "PASS",
+    "note": "33. W historic-DAC4-roof widać cztery otwory i dwie grupy ze ściętymi narożami i czerwonym nakryciem. DAC4-detail w świetle zachodu potwierdza pełne K jasnego napisu TABAK na ciemnym pasie oraz ciemnobrązowe litery na złotym tle małego szyldu. Zdjęcia skośne nie rozstrzygają głębokości nadbudowy. Oba dojścia potwierdzone.",
+    "blockers": []
+  },
+  "DAC3": {
+    "points": [
+      18,
+      17,
+      14,
+      8,
+      8,
+      8,
+      4,
+      4,
+      4
+    ],
+    "decision": "PASS",
+    "note": "31. W historic-DAC3-corner nad drzwiami balkonu widać trójkątny naczółek i profilowane opaski, w DAC3-right latarnię na wsporniku. Prostokątny cień w DAC3-front występuje także we wzorcu w świetle zachodu. Pełny front czytelny w historic-DAC3-front. Oba progi dostępne.",
+    "blockers": []
+  },
+  "DC5F": {
+    "points": [
+      18,
+      17,
+      13,
+      9,
+      9,
+      8,
+      4,
+      4,
+      4
+    ],
+    "decision": "PASS",
+    "note": "35. W historic-DC5F-roof zniknęły ciemne trójkąty przy styku z 37, pozostała cienka spoina śniegu. W szczycie widać kratę okulusa, złotą kulę i zielone obrzeże. DC5F-detail pokazuje łuki i ekspozycję ceramiki. Połać od 33 jest częściowo zasłonięta. Dojście potwierdzone.",
+    "blockers": []
+  },
+  "DB72": {
+    "points": [
+      18,
+      17,
+      13,
+      9,
+      8,
+      8,
+      4,
+      4,
+      5
+    ],
+    "decision": "PASS",
+    "note": "37. W DB72-left i DB72-right oraz historic-DB72-door wybrzuszone pręty zamykają przód oraz oba boki balkonu. Historic-DB72-roof pokazuje cztery płyciny i lukarnę bez poszarpanych zakończeń. DB72-street potwierdza zróżnicowane wystawy i cofnięte wejście w osi czwartej. Oba dojścia dostępne.",
+    "blockers": []
+  },
+  "DABB": {
+    "points": [
+      18,
+      17,
+      13,
+      8,
+      9,
+      8,
+      4,
+      4,
+      4
+    ],
+    "decision": "PASS",
+    "note": "30. W historic-DABB-arches w jednej witrynie są cztery talerze, w sąsiedniej małe opakowania. W DABB-front widać pogłębione skrajne bonie i cztery kartusze. Ornament nadal uproszczony. Ciepłe światło zachodu utrudnia ocenę dziennej barwy tynku. Oba progi dostępne.",
+    "blockers": []
+  },
+  "DABA": {
+    "points": [
+      17,
+      17,
+      14,
+      8,
+      8,
+      8,
+      4,
+      4,
+      5
+    ],
+    "decision": "PASS",
+    "note": "32. W DABA-detail widoczne spoiny bloków i naprzemienne pasy narożnika. W DABA-front są profilowane płyciny i fryz arkadkowy. Słup częściowo zasłania narożnik w DABA-right, fakturę cokołu potwierdza DABA-pedestrian. Oba dojścia potwierdzone.",
+    "blockers": []
+  },
+  "DB74": {
+    "points": [
+      15,
+      15,
+      12,
+      8,
+      8,
+      8,
+      4,
+      4,
+      5
+    ],
+    "decision": "FAIL",
+    "note": "W DB74-front i DB74-street widać już cały parter. Historic-DB74-door pokazuje stanowiska komputerowe i oferty za szkłem. W historic-DB74-roof pozostał jeden udokumentowany szczyt z trzema prześwitami. Na zdjęciu od 41 widać skrajne wejście i fragment balkonu w drugiej osi od zachodu. Oba dojścia dostępne.",
+    "blockers": [
+      "Potwierdzić na zdjęciu wschodnią połowę fasady od Fortecznej, liczbę osi, układ parteru i linię dachu. Kadr z 41 nie potwierdza całego sześcioosiowego frontu."
+    ]
+  },
+  "DD15": {
+    "points": [
+      19,
+      18,
+      14,
+      8,
+      8,
+      8,
+      4,
+      3,
+      4
+    ],
+    "decision": "PASS",
+    "note": "Historic-DD15-chamfer potwierdza dwie osie boczne, drzwi pasmanterii i okno na ścięciu. DD15-left, DD15-front oraz historic-DD15-end pokazują 14 osi piętra w grupach 3, 6 i 5. Pierwszy otwór od zachodu jest zaślepiony. Dostępne są trzy wejścia od Wałowej i czwarte na ścięciu. Drobne uskoki gzymsu przy ścięciu oraz powtarzalne osłony witryn pozostają widoczne. Na zdjęciu drzewo częściowo zasłania parter, w grze brakuje donicy z drzewem.",
+    "blockers": []
+  }
+}

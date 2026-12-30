@@ -1,0 +1,479 @@
+{
+  "frames": 210,
+  "baseline": 210,
+  "matched": 210,
+  "mismatches": {},
+  "missing": [],
+  "public_views": {
+    "DAC3": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "DAC4": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "DC5F": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "DB72": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "D7A6": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "DB73": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "D7D1": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "D64A": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "D64B": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "DBAB": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "D648": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "DABB": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "DABA": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "E7C8": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "E424": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "E2B5": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "E3B3": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "E3B4": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "D719": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "DDC3": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "DB74": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "DD15": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ]
+  },
+  "isolation_samples": 3151,
+  "seconds": 112.15,
+  "bima_perimeter": 84,
+  "market": {
+    "customers": 12,
+    "animated": 12,
+    "stacks": 9,
+    "baskets": 10,
+    "awnings": 12,
+    "produce": 5281
+  },
+  "walowa": {
+    "facades": 6,
+    "windows": 69,
+    "entries": 11
+  },
+  "median_draw_calls": 5041.5,
+  "median_triangles": 12042852.5,
+  "walk": {
+    "even": {
+      "DABB": [
+        0,
+        1
+      ],
+      "DABA": [
+        0,
+        1
+      ]
+    },
+    "samples": 990,
+    "max_step_m": 0.015941858291626,
+    "obstructions": 0,
+    "doors": {
+      "DAC3": [
+        true,
+        true
+      ],
+      "DAC4": [
+        true,
+        true
+      ],
+      "DC5F": [
+        true
+      ],
+      "DB72": [
+        true,
+        true
+      ]
+    }
+  },
+  "fronts39": {
+    "fronts": 2,
+    "doors": 6
+  },
+  "east": {
+    "DB74": [
+      7.02,
+      15.445
+    ],
+    "DD15": [
+      9.167,
+      14.666,
+      34.0
+    ],
+    "chamfer": [
+      1.47
+    ]
+  },
+  "revision": "W660C115",
+  "headless": 75,
+  "tests": 306,
+  "fleet_tests": 6,
+  "archive": "379d12eb5e3f219178ec33b09d7ad87e0b80eb648464ebec0fb8f4aed34983d0",
+  "pck": "90a848ece6957a7ccbe6f2b7ca08da30ce44dd5ff534318360bfc8f62d17a21f",
+  "source_count": 255,
+  "focus": [
+    {
+      "stage": "cold114",
+      "accepted": false,
+      "timeout": true,
+      "foreground_samples": 141,
+      "game_focused": false,
+      "visible_samples": 59,
+      "hidden_samples": 20,
+      "no_activate": true,
+      "secondary_verified": true,
+      "exit": 1
+    },
+    {
+      "stage": "trial",
+      "accepted": true,
+      "timeout": false,
+      "foreground_samples": 2973,
+      "game_focused": false,
+      "visible_samples": 41,
+      "hidden_samples": 675,
+      "no_activate": true,
+      "secondary_verified": true,
+      "exit": 0
+    },
+    {
+      "stage": "coldRef",
+      "accepted": false,
+      "timeout": true,
+      "foreground_samples": 107,
+      "game_focused": false,
+      "visible_samples": 63,
+      "hidden_samples": 16,
+      "no_activate": true,
+      "secondary_verified": true,
+      "exit": 1
+    },
+    {
+      "stage": "coldRef2",
+      "accepted": false,
+      "timeout": true,
+      "foreground_samples": 87,
+      "game_focused": false,
+      "visible_samples": 58,
+      "hidden_samples": 11,
+      "no_activate": true,
+      "secondary_verified": true,
+      "exit": 1
+    },
+    {
+      "stage": "ref114",
+      "accepted": true,
+      "timeout": false,
+      "foreground_samples": 2583,
+      "game_focused": false,
+      "visible_samples": 37,
+      "hidden_samples": 524,
+      "no_activate": true,
+      "secondary_verified": true,
+      "exit": 0
+    },
+    {
+      "stage": "ref43",
+      "accepted": true,
+      "timeout": false,
+      "foreground_samples": 1951,
+      "game_focused": false,
+      "visible_samples": 36,
+      "hidden_samples": 427,
+      "no_activate": true,
+      "secondary_verified": true,
+      "exit": 0
+    },
+    {
+      "stage": "ref43b",
+      "accepted": true,
+      "timeout": false,
+      "foreground_samples": 1856,
+      "game_focused": false,
+      "visible_samples": 36,
+      "hidden_samples": 457,
+      "no_activate": true,
+      "secondary_verified": true,
+      "exit": 0
+    },
+    {
+      "stage": "first115",
+      "accepted": true,
+      "timeout": false,
+      "foreground_samples": 2501,
+      "game_focused": false,
+      "visible_samples": 28,
+      "hidden_samples": 378,
+      "no_activate": true,
+      "secondary_verified": true,
+      "exit": 0
+    },
+    {
+      "stage": "second115",
+      "accepted": true,
+      "timeout": false,
+      "foreground_samples": 8058,
+      "game_focused": false,
+      "visible_samples": 28,
+      "hidden_samples": 379,
+      "no_activate": true,
+      "secondary_verified": true,
+      "exit": 0
+    },
+    {
+      "stage": "coldDD",
+      "accepted": false,
+      "timeout": true,
+      "foreground_samples": 114,
+      "game_focused": false,
+      "visible_samples": 56,
+      "hidden_samples": 19,
+      "no_activate": true,
+      "secondary_verified": true,
+      "exit": 1
+    },
+    {
+      "stage": "refDD15",
+      "accepted": true,
+      "timeout": false,
+      "foreground_samples": 9106,
+      "game_focused": false,
+      "visible_samples": 38,
+      "hidden_samples": 722,
+      "no_activate": true,
+      "secondary_verified": true,
+      "exit": 0
+    },
+    {
+      "stage": "coldFinal",
+      "accepted": false,
+      "timeout": true,
+      "foreground_samples": 130,
+      "game_focused": false,
+      "visible_samples": 58,
+      "hidden_samples": 10,
+      "no_activate": true,
+      "secondary_verified": true,
+      "exit": 1
+    },
+    {
+      "stage": "third115",
+      "accepted": true,
+      "timeout": false,
+      "foreground_samples": 3638,
+      "game_focused": false,
+      "visible_samples": 46,
+      "hidden_samples": 625,
+      "no_activate": true,
+      "secondary_verified": true,
+      "exit": 0
+    },
+    {
+      "stage": "earlyWarm",
+      "accepted": false,
+      "timeout": true,
+      "foreground_samples": 88,
+      "game_focused": false,
+      "visible_samples": 53,
+      "hidden_samples": 10,
+      "no_activate": true,
+      "secondary_verified": true,
+      "exit": 1
+    },
+    {
+      "stage": "earlyWarm2",
+      "accepted": false,
+      "timeout": true,
+      "foreground_samples": 79,
+      "game_focused": false,
+      "visible_samples": 53,
+      "hidden_samples": 12,
+      "no_activate": true,
+      "secondary_verified": true,
+      "exit": 1
+    },
+    {
+      "stage": "warmRef",
+      "accepted": true,
+      "timeout": false,
+      "foreground_samples": 4306,
+      "game_focused": false,
+      "visible_samples": 48,
+      "hidden_samples": 685,
+      "no_activate": true,
+      "secondary_verified": true,
+      "exit": 0
+    },
+    {
+      "stage": "earlyWFinal",
+      "accepted": false,
+      "timeout": true,
+      "foreground_samples": 104,
+      "game_focused": false,
+      "visible_samples": 55,
+      "hidden_samples": 18,
+      "no_activate": true,
+      "secondary_verified": true,
+      "exit": 1
+    },
+    {
+      "stage": "W660C115",
+      "accepted": true,
+      "timeout": false,
+      "foreground_samples": 3151,
+      "game_focused": false,
+      "visible_samples": 37,
+      "hidden_samples": 563,
+      "no_activate": true,
+      "secondary_verified": true,
+      "exit": 0
+    }
+  ],
+  "commit": "fa1093708ab9818adb384a34691ca9150bc651b0"
+}

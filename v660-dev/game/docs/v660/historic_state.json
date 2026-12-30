@@ -1,7 +1,7 @@
 {
-  "published": "5c2b47147314b384cf7858d681eb3d90cace73e0",
-  "last_build": "W660C113",
-  "active": "DAC4",
+  "published": "fa1093708ab9818adb384a34691ca9150bc651b0",
+  "last_build": "W660C115",
+  "active": "DB74",
   "blocked": {
     "D7D1": "Wstrzymano na życzenie użytkownika. Do oceny używać stanu W660C111. Wersja eksperymentalna zachodu nie weszła do gry."
   },
@@ -2399,6 +2399,425 @@
       "ok": true,
       "evidence": "checkpoint114.md, qa/probe_walowa.gd",
       "note": "Godot 4.8 headless, test konstrukcji detali i rejestracji 11 progów na sześciu frontach. Bez badania przejść, renderu i eksportu Windows."
+    },
+    {
+      "ids": [
+        "DB74"
+      ],
+      "action": "research",
+      "note": "Potwierdzenie strony przy nr 41 i zdjęcie obok balkonu. Granica nr 43 pozostaje przybliżona.",
+      "revision": "W660C115",
+      "refs": [
+        "https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Walowa_41.jpg",
+        "https://fotopolska.eu/Tarnow/WszystkieZdjecia/u24219%2CUlica_Walowa.html"
+      ]
+    },
+    {
+      "ids": [
+        "DD15"
+      ],
+      "action": "research",
+      "note": "Widok w stronę Kupieckiej. Pełen widok piętra i narożnika z 2019 r. oraz widok parteru do drugiej rury.",
+      "revision": "W660C115",
+      "refs": [
+        "https://i.st-nieruchomosci-online.pl/gy7xdsl/budynek-uzytkowy-tarnow.jpg",
+        "https://commons.wikimedia.org/wiki/File:Tarnow_Walowa_4.jpg"
+      ]
+    },
+    {
+      "ids": [
+        "DC5F",
+        "DB72",
+        "DB74",
+        "DD15"
+      ],
+      "action": "baseline",
+      "note": "Porównanie z geometrią C113 i oświetleniem 1848201.",
+      "revision": "W660C115",
+      "evidence": "TarnowWalk-W660C115-Atlas.html"
+    },
+    {
+      "ids": [
+        "DC5F"
+      ],
+      "action": "change",
+      "note": "35. Ciągłe wykończenie dachu do sąsiedniej połaci, zielona obróbka, żaluzje okulusa i pionowe ościeża do chodnika.",
+      "revision": "W660C115",
+      "author": "A",
+      "strategy": "Korekta po kontroli widoków z ulicy, pomiar osi i odstępów detali."
+    },
+    {
+      "ids": [
+        "DB72"
+      ],
+      "action": "change",
+      "note": "37. Łączenie połaci z 35, wygięte żelazne pręty z przodu i po bokach balkonu, kolista podpora latarni.",
+      "revision": "W660C115",
+      "author": "A",
+      "strategy": "Korekta po kontroli widoków z ulicy, pomiar osi i odstępów detali."
+    },
+    {
+      "ids": [
+        "DB74"
+      ],
+      "action": "change",
+      "note": "Pierzeja od strony Wałowej. Trzy kondygnacje, żółta cegła, medaliony, balkon, falisty szczyt z trzema prześwitami. Część wschodnia przybliżona.",
+      "revision": "W660C115",
+      "author": "A",
+      "strategy": "Korekta po kontroli widoków z ulicy, pomiar osi i odstępów detali."
+    },
+    {
+      "ids": [
+        "DD15"
+      ],
+      "action": "change",
+      "note": "Rozdzielone wejścia i witryny od Kupieckiej. 14 osi piętra od Wałowej, w tym zachodnia blenda. Dwie witryny od Kupieckiej i pasmanteria na ścięciu. Rozstaw przybliżony z perspektywy.",
+      "revision": "W660C115",
+      "author": "A",
+      "strategy": "Korekta po kontroli widoków z ulicy, pomiar osi i odstępów detali."
+    },
+    {
+      "ids": [
+        "DC5F",
+        "DB72",
+        "DB74",
+        "DD15"
+      ],
+      "action": "test",
+      "note": "Eksport Windows, 75 startów, 990 sond trasy i 23 dojścia do progów.",
+      "revision": "W660C115",
+      "ok": true,
+      "evidence": "check115.json"
+    },
+    {
+      "ids": [
+        "DAC4"
+      ],
+      "action": "render",
+      "note": "W660C115, porównanie w tym samym oświetleniu i z tych samych kamer.",
+      "revision": "W660C114",
+      "evidence": "TarnowWalk-W660C115-Atlas.html",
+      "matched": true,
+      "views": [
+        "detail",
+        "front",
+        "left",
+        "pedestrian",
+        "right",
+        "street"
+      ]
+    },
+    {
+      "ids": [
+        "DAC4"
+      ],
+      "action": "review",
+      "note": "33. W historic-DAC4-roof widać cztery otwory i dwie grupy ze ściętymi narożami i czerwonym nakryciem. DAC4-detail w świetle zachodu potwierdza pełne K jasnego napisu TABAK na ciemnym pasie oraz ciemnobrązowe litery na złotym tle małego szyldu. Zdjęcia skośne nie rozstrzygają głębokości nadbudowy. Oba dojścia potwierdzone.",
+      "revision": "W660C114",
+      "decision": "PASS",
+      "reviewer": "B",
+      "scores": {
+        "shape": 18,
+        "facade": 17,
+        "openings": 14,
+        "roof": 8,
+        "ground": 8,
+        "materials": 8,
+        "details": 4,
+        "surroundings": 4,
+        "technical": 5
+      },
+      "blockers": [],
+      "evidence": "review115.json"
+    },
+    {
+      "ids": [
+        "DAC3"
+      ],
+      "action": "render",
+      "note": "W660C115, porównanie w tym samym oświetleniu i z tych samych kamer.",
+      "revision": "W660C114",
+      "evidence": "TarnowWalk-W660C115-Atlas.html",
+      "matched": true,
+      "views": [
+        "detail",
+        "front",
+        "left",
+        "pedestrian",
+        "right",
+        "street"
+      ]
+    },
+    {
+      "ids": [
+        "DAC3"
+      ],
+      "action": "review",
+      "note": "31. W historic-DAC3-corner nad drzwiami balkonu widać trójkątny naczółek i profilowane opaski, w DAC3-right latarnię na wsporniku. Prostokątny cień w DAC3-front występuje także we wzorcu w świetle zachodu. Pełny front czytelny w historic-DAC3-front. Oba progi dostępne.",
+      "revision": "W660C114",
+      "decision": "PASS",
+      "reviewer": "B",
+      "scores": {
+        "shape": 18,
+        "facade": 17,
+        "openings": 14,
+        "roof": 8,
+        "ground": 8,
+        "materials": 8,
+        "details": 4,
+        "surroundings": 4,
+        "technical": 4
+      },
+      "blockers": [],
+      "evidence": "review115.json"
+    },
+    {
+      "ids": [
+        "DC5F"
+      ],
+      "action": "render",
+      "note": "W660C115, porównanie w tym samym oświetleniu i z tych samych kamer.",
+      "revision": "W660C115",
+      "evidence": "TarnowWalk-W660C115-Atlas.html",
+      "matched": true,
+      "views": [
+        "detail",
+        "front",
+        "left",
+        "pedestrian",
+        "right",
+        "street"
+      ]
+    },
+    {
+      "ids": [
+        "DC5F"
+      ],
+      "action": "review",
+      "note": "35. W historic-DC5F-roof zniknęły ciemne trójkąty przy styku z 37, pozostała cienka spoina śniegu. W szczycie widać kratę okulusa, złotą kulę i zielone obrzeże. DC5F-detail pokazuje łuki i ekspozycję ceramiki. Połać od 33 jest częściowo zasłonięta. Dojście potwierdzone.",
+      "revision": "W660C115",
+      "decision": "PASS",
+      "reviewer": "B",
+      "scores": {
+        "shape": 18,
+        "facade": 17,
+        "openings": 13,
+        "roof": 9,
+        "ground": 9,
+        "materials": 8,
+        "details": 4,
+        "surroundings": 4,
+        "technical": 4
+      },
+      "blockers": [],
+      "evidence": "review115.json"
+    },
+    {
+      "ids": [
+        "DB72"
+      ],
+      "action": "render",
+      "note": "W660C115, porównanie w tym samym oświetleniu i z tych samych kamer.",
+      "revision": "W660C115",
+      "evidence": "TarnowWalk-W660C115-Atlas.html",
+      "matched": true,
+      "views": [
+        "detail",
+        "front",
+        "left",
+        "pedestrian",
+        "right",
+        "street"
+      ]
+    },
+    {
+      "ids": [
+        "DB72"
+      ],
+      "action": "review",
+      "note": "37. W DB72-left i DB72-right oraz historic-DB72-door wybrzuszone pręty zamykają przód oraz oba boki balkonu. Historic-DB72-roof pokazuje cztery płyciny i lukarnę bez poszarpanych zakończeń. DB72-street potwierdza zróżnicowane wystawy i cofnięte wejście w osi czwartej. Oba dojścia dostępne.",
+      "revision": "W660C115",
+      "decision": "PASS",
+      "reviewer": "B",
+      "scores": {
+        "shape": 18,
+        "facade": 17,
+        "openings": 13,
+        "roof": 9,
+        "ground": 8,
+        "materials": 8,
+        "details": 4,
+        "surroundings": 4,
+        "technical": 5
+      },
+      "blockers": [],
+      "evidence": "review115.json"
+    },
+    {
+      "ids": [
+        "DABB"
+      ],
+      "action": "render",
+      "note": "W660C115, porównanie w tym samym oświetleniu i z tych samych kamer.",
+      "revision": "W660C114",
+      "evidence": "TarnowWalk-W660C115-Atlas.html",
+      "matched": true,
+      "views": [
+        "detail",
+        "front",
+        "left",
+        "pedestrian",
+        "right",
+        "street"
+      ]
+    },
+    {
+      "ids": [
+        "DABB"
+      ],
+      "action": "review",
+      "note": "30. W historic-DABB-arches w jednej witrynie są cztery talerze, w sąsiedniej małe opakowania. W DABB-front widać pogłębione skrajne bonie i cztery kartusze. Ornament nadal uproszczony. Ciepłe światło zachodu utrudnia ocenę dziennej barwy tynku. Oba progi dostępne.",
+      "revision": "W660C114",
+      "decision": "PASS",
+      "reviewer": "B",
+      "scores": {
+        "shape": 18,
+        "facade": 17,
+        "openings": 13,
+        "roof": 8,
+        "ground": 9,
+        "materials": 8,
+        "details": 4,
+        "surroundings": 4,
+        "technical": 4
+      },
+      "blockers": [],
+      "evidence": "review115.json"
+    },
+    {
+      "ids": [
+        "DABA"
+      ],
+      "action": "render",
+      "note": "W660C115, porównanie w tym samym oświetleniu i z tych samych kamer.",
+      "revision": "W660C114",
+      "evidence": "TarnowWalk-W660C115-Atlas.html",
+      "matched": true,
+      "views": [
+        "detail",
+        "front",
+        "left",
+        "pedestrian",
+        "right",
+        "street"
+      ]
+    },
+    {
+      "ids": [
+        "DABA"
+      ],
+      "action": "review",
+      "note": "32. W DABA-detail widoczne spoiny bloków i naprzemienne pasy narożnika. W DABA-front są profilowane płyciny i fryz arkadkowy. Słup częściowo zasłania narożnik w DABA-right, fakturę cokołu potwierdza DABA-pedestrian. Oba dojścia potwierdzone.",
+      "revision": "W660C114",
+      "decision": "PASS",
+      "reviewer": "B",
+      "scores": {
+        "shape": 17,
+        "facade": 17,
+        "openings": 14,
+        "roof": 8,
+        "ground": 8,
+        "materials": 8,
+        "details": 4,
+        "surroundings": 4,
+        "technical": 5
+      },
+      "blockers": [],
+      "evidence": "review115.json"
+    },
+    {
+      "ids": [
+        "DB74"
+      ],
+      "action": "render",
+      "note": "W660C115, porównanie w tym samym oświetleniu i z tych samych kamer.",
+      "revision": "W660C115",
+      "evidence": "TarnowWalk-W660C115-Atlas.html",
+      "matched": true,
+      "views": [
+        "detail",
+        "front",
+        "left",
+        "pedestrian",
+        "right",
+        "street"
+      ]
+    },
+    {
+      "ids": [
+        "DB74"
+      ],
+      "action": "review",
+      "note": "W DB74-front i DB74-street widać już cały parter. Historic-DB74-door pokazuje stanowiska komputerowe i oferty za szkłem. W historic-DB74-roof pozostał jeden udokumentowany szczyt z trzema prześwitami. Na zdjęciu od 41 widać skrajne wejście i fragment balkonu w drugiej osi od zachodu. Oba dojścia dostępne.",
+      "revision": "W660C115",
+      "decision": "FAIL",
+      "reviewer": "B",
+      "scores": {
+        "shape": 15,
+        "facade": 15,
+        "openings": 12,
+        "roof": 8,
+        "ground": 8,
+        "materials": 8,
+        "details": 4,
+        "surroundings": 4,
+        "technical": 5
+      },
+      "blockers": [
+        "Potwierdzić na zdjęciu wschodnią połowę fasady od Fortecznej, liczbę osi, układ parteru i linię dachu. Kadr z 41 nie potwierdza całego sześcioosiowego frontu."
+      ],
+      "evidence": "review115.json"
+    },
+    {
+      "ids": [
+        "DD15"
+      ],
+      "action": "render",
+      "note": "W660C115, porównanie w tym samym oświetleniu i z tych samych kamer.",
+      "revision": "W660C115",
+      "evidence": "TarnowWalk-W660C115-Atlas.html",
+      "matched": true,
+      "views": [
+        "detail",
+        "front",
+        "left",
+        "pedestrian",
+        "right",
+        "street"
+      ]
+    },
+    {
+      "ids": [
+        "DD15"
+      ],
+      "action": "review",
+      "note": "Historic-DD15-chamfer potwierdza dwie osie boczne, drzwi pasmanterii i okno na ścięciu. DD15-left, DD15-front oraz historic-DD15-end pokazują 14 osi piętra w grupach 3, 6 i 5. Pierwszy otwór od zachodu jest zaślepiony. Dostępne są trzy wejścia od Wałowej i czwarte na ścięciu. Drobne uskoki gzymsu przy ścięciu oraz powtarzalne osłony witryn pozostają widoczne. Na zdjęciu drzewo częściowo zasłania parter, w grze brakuje donicy z drzewem.",
+      "revision": "W660C115",
+      "decision": "PASS",
+      "reviewer": "B",
+      "scores": {
+        "shape": 19,
+        "facade": 18,
+        "openings": 14,
+        "roof": 8,
+        "ground": 8,
+        "materials": 8,
+        "details": 4,
+        "surroundings": 3,
+        "technical": 4
+      },
+      "blockers": [],
+      "evidence": "review115.json"
     }
   ]
 }
