@@ -169,6 +169,11 @@ def build(tiff):
     distance=z-30.08+.2447*(x+327.44)
     zone=(x>=-348)&(x<=-326)&(distance>-3.85)&(distance<1.6)&(data[:,:,2]>=0)
     data[:,:,1][zone]=np.round(margin[zone],3)
+    # Skip a second old service strip on the walk in front of no. 16.
+    # Retain the drive and the terminating street at the corner.
+    setback=z-38.28+.3439*(x+356.98)
+    zone=(x>=-374)&(x<=-356)&(setback>-4.5)&(setback<1.6)&(data[:,:,2]>=0)
+    data[:,:,1][zone]=np.round(margin[zone],3)
     # The imported Malczewskiego surface climbed four metres above the
     # actual pavement within one building length. Fit the side entrance
     # and adjacent street to the WCS, retaining the Mościckiego junction.

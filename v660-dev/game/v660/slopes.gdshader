@@ -4,6 +4,7 @@ uniform sampler2D powder : filter_linear_mipmap_anisotropic, repeat_enable;
 uniform vec3 clay : source_color = vec3(.52,.263,.20);
 uniform bool winter=true;
 uniform bool profiled=true;
+uniform bool standing_seam=false;
 varying vec3 world_p;
 varying vec3 up;
 varying vec2 tile;
@@ -21,6 +22,16 @@ void fragment(){
  vec2 uv=fract(tile);
  float row=smoothstep(.01,.14,uv.y)*(1.-smoothstep(.94,1.,uv.y));
  float barrel=.5-.5*cos(6.283185*uv.x);
+ float fold=0.;
+ if(standing_seam){
+  float t=tile.x*.208/.523;
+  float aa=max(.002,fw.x*.208/.523);
+  float q=fract(t+.5)-.5;
+  mask=1.-smoothstep(.15,.55,aa);
+  fold=(1.-smoothstep(.026-aa,.026+aa,abs(q)))*mask;
+  row=1.;
+  barrel=1.-fold;
+ }
  float shade=mix(.88,.53+.26*row+.22*barrel,mask);
  vec3 tile_color=clay*1.29*(.674+.531*age.b+.308*age.a)*shade;
  float frost=smoothstep(.43,.91,abs(up.y));
@@ -29,5 +40,6 @@ void fragment(){
  ROUGHNESS=mix(.598+.203*age.b,.91,cover);
  vec3 across=normalize(vec3(up.z+.00001,0.,-up.x));
  vec3 slope=across*sin(6.283185*uv.x)*.243+cross(up,across)*.145*(1.-row);
+ if(standing_seam)slope=across*fold*.43;
  NORMAL=normalize(NORMAL+mat3(VIEW_MATRIX)*slope*mask*(1.-cover));
 }

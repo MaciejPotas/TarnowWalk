@@ -40,10 +40,15 @@ static func build_rows(d,rows,loader=null):
    datum=preload("res://v660/promenade.gd").floor_sample(d,Vector3(-361.02,0.,23.49))-.59
   if row[0]=="DB29":
    datum=preload("res://v660/promenade.gd").floor_sample(d,Vector3(-382.967,0.,32.086))-.40
+  if row[0]=="DF80":
+   # 202.393 m ALS/LoD alignment. Match the threshold to the street.
+   datum=preload("res://v660/promenade.gd").floor_sample(d,Vector3(-363.42,0.,39.82))-.55
+   for v in polygons[4][1]:v[2]=maxf(v[2],10.77)
   row[2]=datum
   if row[0]=="E012":preload("res://v660/moscickiego/starowolskiego.gd").new().build(d,row,polygons)
   d.block(row)
   if row[0] in ["D7D7","E0D3","E0CF"]:preload("res://v660/moscickiego/fronts.gd").new().install(d,row[0],datum)
+  if row[0]=="DF80":preload("res://v660/moscickiego/house16.gd").new().build(d,datum,polygons)
   if row[0]=="DB29":preload("res://v660/moscickiego/house15.gd").new().build(d,datum)
   if row[0]=="D7F4":preload("res://v660/moscickiego/mpl.gd").new().build(d,datum)
   if row[0]=="E86D":preload("res://v660/sikorskiego_return.gd").new().finish_return(d,row,polygons)
@@ -130,6 +135,7 @@ static func build_rows(d,rows,loader=null):
     st.commit(mesh)
     var style=absi(hash(row[0]))
     var finish=materials[style%3]
+    if row[0]=="DF80" and category=="Wall":finish=d.material("dfd6cc",.87)
     if row[0]=="E0CF" and category=="Wall":finish=d.material("dda956",.91)
     if row[0]=="E0D3" and category=="Wall":finish=d.material("c4bdbe",.85)
     if category=="Wall" and row[0]=="D678":
@@ -141,6 +147,9 @@ static func build_rows(d,rows,loader=null):
      if row[0]=="D706":finish=ochre
      if row[0] in ["D7D7","D7D6"]:finish=pitched[2]
      if row[0]=="E0D3":finish=pitched[0]
+     if row[0]=="DF80":
+      finish=d.roof_material("413d3d")
+      finish.set_shader_parameter("standing_seam",true)
      if row[0]=="DB29":finish=d.roof_material("a15a38")
      if row[0]=="E012":finish=d.roof_material("714037")
      if row[0]=="E0CF":finish=d.roof_material("494448")

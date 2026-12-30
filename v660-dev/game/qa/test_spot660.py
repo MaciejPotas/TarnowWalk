@@ -35,8 +35,10 @@ class SpotTest(unittest.TestCase):
         for area,(lots,_,views) in spot660.scopes().items():
             start=f'TW_SPOT begin {area} 100\nTW_SPOT built {json.dumps(lots)} 200\n'
             if area.startswith('mos'):
-                count={'mosfork':120,'moswest':71,'mosjoin':17,'moslife':17,'mos03':2,'moscross':4,'mosreverse':4,'mosrail':3,'mosblock':5,'mos7':4,'mos9':4,'mos10':3,'mos12':5,'mos15':1,'mosrow':1,'mosbend':5,'mos13':5,'mos14':6,'mos112':4,'mosgroup':4}[area]
+                count={'mos16':5,'moscorner':5,'mosfork':120,'moswest':71,'mosjoin':17,'moslife':17,'mos03':2,'moscross':4,'mosreverse':4,'mosrail':3,'mosblock':5,'mos7':4,'mos9':4,'mos10':3,'mos12':5,'mos15':1,'mosrow':1,'mosbend':5,'mos13':5,'mos14':6,'mos112':4,'mosgroup':4}[area]
                 start+=f'TW_MOS physical {count}\n'
+                if area in ('mos16','moscorner'):start+='TW_MOS arc 48 0.15\nTW_MOS corner 256 256 14.42\nTW_MOS DF80 lights 10\n'
+                if area=='moscorner':start+='TW_MOS party 32 64\n'
                 if area=='mosfork':start+='TW_MOS refuge 384 200\n'
                 if area=='moswest':start+='TW_MOS footways 270\n'
                 if area in ('mos12','mosgroup','mos112'):start+='TW_MOS access 160\nTW_MOS rear 15 0.06 (-313,-10,38)\nTW_MOS kana 7 80 true\n'
@@ -50,7 +52,7 @@ class SpotTest(unittest.TestCase):
                 if area in ('moslife','mos03'):
                     key='T44' if area=='mos03' else '4958532749'
                     start+=f'TW_MOS shelter_users 1 200\nTW_MOS shelter_paths {key} 80 80\nTW_MOS motion 4 1.1 3.2\n'
-                if area in ('mos7','mos9','mos10','mosrail','mos14','mos15','mosrow'):
+                if area in ('mos7','mos9','mos10','mosrail','mos14','mos15','mosrow','mos16','moscorner'):
                     start+=f'TW_MOS approach {lots[0]} 0.01 true\n'
             if area in ('lwfront','lwshop'):
                 import lw_front as lw

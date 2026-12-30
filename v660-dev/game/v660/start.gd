@@ -26,7 +26,7 @@ const PLACES=[
  ["Wałowa - wejście na plac Rybny",281.031,5.2,-240.384,2.961,.11],
  ["Mościckiego – Sowińskiego",-217.,-6.7,51.12,1.20,.12],
  ["Mościckiego – przystanek Pułaskiego",-898.72,-14.,88.06,-1.51,.027],
- ["Mościckiego – Hodowlana",-1820.,-15.7,-243.25,1.32,.08]]
+ ["Mościckiego – Hodowlana",-1877.36,-15.7,-257.14,-1.437,.072]]
 const PARK=[
  [-32.,-.80,15.46,-1.071,0],
  [-115.,-3.35,61.77,2.08,1],
@@ -64,8 +64,13 @@ func near_moscickiego(p):
 
 func run(env):
  a=env
- for pair in JSON.parse_string(FileAccess.get_file_as_string("res://v660/moscickiego/roads.json")).axis:
-  mos_axis.append(Vector2(pair[0],pair[1]))
+ var roads=JSON.parse_string(FileAccess.get_file_as_string("res://v660/moscickiego/roads.json"))
+ for pair in roads.axis:mos_axis.append(Vector2(pair[0],pair[1]))
+ # Include the western approach that is part of the junction in the
+ # street label. The pedestrian route ends at the intersection itself.
+ for link in roads.links:
+  if link[0]=="833077265":
+   mos_axis.append(Vector2(link[3][0][0],link[3][0][1]))
  process_mode=PROCESS_MODE_ALWAYS
  var world=a.city.get_parent()
  var loader=get_node_or_null("/root/WinterLoading")

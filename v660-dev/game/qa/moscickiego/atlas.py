@@ -91,8 +91,12 @@ def entries():
                     confidence='OSM / ortofoto',status='RESEARCH',issues='Wymagana kontrola lokalna',
                     next='Zestawić położenie z ujęciem i sprawdzić kolizje',link=link))
     supplements=(DOC/'references/uzupelnienia.md').read_text('utf-8-sig').split('\n### ')[1:]
+    east=(DOC/'references/wschod2.md').read_text('utf-8-sig').split('\n### ')[1:]
     for r in rows:
         key=r['id']
+        for part in east:
+            if key in part.split('\n')[0].split(' · ')[0].split(' i '):
+                r['notes']=r.get('notes','')+'\n\n'+part.strip()
         sections={'osm-221183006':'112_BUD','N4958532749':'przystanek 02','T44':'przystanek 03',
                   'N9249063048':'Pułaskiego','D7F4':'112_BUD'}
         for part in supplements:
@@ -133,6 +137,10 @@ def entries():
             r['renders']+=' mos-group2 mos-group4 mos-group5'
         if key=='N9249063048' and 'mos-cross3' in r['renders']:r['renders']+=' mos-back1'
         if key=='E0CF' and 'mos-12d' not in r['renders']:r['renders']+=' mos-12d'
+        if key=='DF80':
+            r['renders']=r['renders'].replace('mos-16g','mos-16e mos-16f mos-16g')
+        if key in ('DF80','DF7E','D7F4','E012','E013','DB29'):
+            r['renders']=(r['renders']+' mos-16k').strip()
         if key=='DB29':r['renders']=r['renders'].replace('mos-15c','mos-15b mos-15c')
         if key in ('DB29','E012','E00F'):
             r['renders']=(r['renders']+' mos-row3 mos-row4 mos-row5').strip()

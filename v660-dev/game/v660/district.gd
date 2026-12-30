@@ -646,6 +646,7 @@ func block(row):
   wall_color=Color(row[9])
   if row[10] in ["stone","cornice"]:styles[row[0]]=[row[9],regular_levels]
  if row[0]=="E0CF":styles[row[0]]=["dda956",2]
+ if row[0]=="DF80":wall_color=Color("dfd6cc")
  if row[0]=="DB29":wall_color=Color("dfd8ca")
  if row[0]=="E012":wall_color=Color("b9a998")
  if row[0]=="D7F4":wall_color=Color("c68e53")
@@ -699,9 +700,12 @@ func block(row):
    faces.append_array(PackedVector3Array([a0,b0,c0,a0,c0,d0]))
    continue
   faces.append_array(PackedVector3Array([a0,b0,c0,a0,c0,d0]))
+  # Loggias on the upper floors. Keep solid ground-floor collision.
+  if row[0]=="DF80" and i==5:continue
   if row[0]=="D678" and i in [5,6,7,8,9,10]:continue
   if preload("res://v660/walowa_27.gd").panel(self,row[0],i,u,v,low,high,front):continue
   box(mid+Vector3.UP*(low+high)*.5+front*.016,Vector3(l,high-low,.11),plaster,yaw,wall_color)
+  if row[0]=="DF80" and i in [0,1,2,3,4,6,7,8]:continue
   if row[0]=="DB29" and i in [0,8,9,10]:continue
   if row[0]=="E012" and i in [3,4,5,6,7,8,9,10]:continue
   if row[0]=="D7F4" and i in [0,11,12,13,14]:continue

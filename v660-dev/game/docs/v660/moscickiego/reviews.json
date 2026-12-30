@@ -471,5 +471,28 @@
         "19/17/16/15/18. Łącznik i oznakowanie manewru. Azyl, 2 STOP, B-2, rozdział przy Dobrej."
       ]
     ]
+  ],
+  "DF80": [
+    "LOCAL_ACCEPTED",
+    "MOS-026",
+    "Biały pasek na cokole ryzalitu. Brak zieleni i B-2 w otoczeniu.",
+    "Przy opracowaniu nr 18 zachować jeden wspólny komin. Sprawdzić cokół i brakujące wyposażenie.",
+    [
+      [
+        "mos-16d",
+        78,
+        "18/16/11/7/8/7/4/3/4. Kalibracja i wnęka odpowiadają skanowi."
+      ],
+      [
+        "mos-16g",
+        86,
+        "18/18/12/8/9/8/4/4/5. Poprawiona rynna, ściana boczna, rąbki i stopień."
+      ],
+      [
+        "mos-16j",
+        89,
+        "19/18/12/9/9/9/4/4/5. Potwierdzone 14 podpór oraz 10 okien. W mos-16k połączenie z DF7E 83/100."
+      ]
+    ]
   ]
 }

@@ -62,6 +62,11 @@ def run():
             tile=east[iz:iz+2,ix:ix+2,1]
             margin=(1-max(u,v))*tile[0,0]+min(u,v)*tile[1,1]+max(0,u-v)*tile[0,1]+max(0,v-u)*tile[1,0]
             assert margin<-.12,(x,z,margin)
+    # The public approach to DF80 must stay on the sidewalk.
+    for x in range(-371,-357):
+        z=38.28-.3439*(x+356.98)
+        for offset in (1.,1.5,2.):
+            assert east[round(z-offset)+402,x+880,1]<-.1,(x,z,offset)
     west=unpack('west').reshape(577,1057,3)
     assert np.array_equal(east[:,0],west[:,-1])
     grid=np.concatenate([west[:,:-1],east],axis=1)
@@ -82,6 +87,21 @@ def run():
     assert pts[:8]==[[-167.685,56.933],[-172.422,59.049],[-176.13,60.236],[-179.782,60.589],
                      [-183.416,59.963],[-188.812,57.772],[-203.594,51.483],[-255.998,31.865]]
     assert pts[-1]==[-1863.435,-259.983]
+    import ast
+    start=(ROOT/'v660/start.gd').read_text('utf8')
+    places=ast.literal_eval(start.split('const PLACES=')[1].split('const PARK=')[0].strip())
+    cars=ast.literal_eval(start.split('const PARK=')[1].split('\nvar ')[0].strip())
+    walk=places[27][1:4:2]
+    parked=cars[12][0:3:2]
+    assert math.dist(walk,parked)<16 and math.dist(walk,pts[-1])<16
+    approach=next(link[3] for link in routes['links'] if link[0]=='833077265')
+    assert approach[-1]==pts[-1]
+    # Walkway 1020116967 and the side drive must stay clear of all three lanes.
+    for point in (walk,parked):
+        offset=np.subtract(point,approach[0])
+        street=np.subtract(approach[1],approach[0])
+        t=np.dot(offset,street)/np.dot(street,street)
+        assert 0<t<1 and 5.8<np.linalg.norm(offset-t*street)<12
     fork={row[0]:row[3] for row in routes['links'] if row[0] in ('173067542','173066536')}
     north,westbound=fork['173067542'][::-1],fork['173066536'][::-1]
     assert north[0]==pts[74] and north[-1]==westbound[0] and westbound[-1]==pts[82]

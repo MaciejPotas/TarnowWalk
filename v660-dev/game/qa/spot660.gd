@@ -7,6 +7,23 @@ const SHOP47=[["E093-front", 416.326995849609, 4.05619192123413, -160.4400024414
 const RYBNA29=[["DBAB-sign",275.76,6.434,-237.79,270.32,7.36,-233.86,56],["DBAB-cassette",265.94,6.81,-237.453,270.27,7.68,-233.803,39],["DBAB-front", 282.265014648438, 5.96554517745972, -246.309005737305, 273.86762864981296, 9.910366743229865, -237.7367301706835, 59.0], ["DBAB-left", 275.5, 6.17000007629395, -243.600006103516, 268.52514928068814, 11.153848815454662, -233.83519901667017, 78.0], ["DBAB-walowa", 270.100006103516, 6.80000019073486, -244.699996948242, 267.18956848142665, 8.670989629468426, -233.05828947691603, 67.0], ["DBAB-return", 284.21, 6.63, -222.72, 273.48, 11.0, -224.05, 68.0], ["DBAB-oriel", 276.35, 12.88, -240.73, 268.54, 13.4, -233.79, 66.0]]
 const GOLD=[["DAC2-walowa",298.6,6.1,-230.73,300.6,11.46,-244.4,71],["DAC2-gate",297.24,5.92,-235.35,299.98,6.06,-244.48,46],["DAC2-corner",277.18,5.68,-233.9,291.5,11.67,-246.2,58],["DAC2-rail",281.87,5.85,-250.54,291.16,8.24,-250.01,56],["DAC2-dormer",296.91,17.23,-234.67,295.8,19.65,-245.49,48]]
 const MOS_VIEWS=[
+ ["16-front",-369.49,-8.19,24.51,-364.17,-6.46,40.5,50],
+ ["16-left",-345.47,-10.03,19.58,-357.03,-7.1,38.39,43],
+ ["16-right",-382.55,-10.64,36.73,-362.31,-7.55,40.41,52],
+ ["16-walk",-373.1,-10.45,39.13,-362.65,-9.6,39.92,62],
+ ["16-detail",-356.14,-6.44,30.23,-359.18,-5.64,38.92,51],
+ ["16-door",-364.81,-10.36,35.22,-363.37,-10.28,40.02,48],
+ ["16-side",-340.23,-9.71,40.53,-355.33,-6.53,45.01,54],
+ ["16-street",-348.56,-10.24,26.24,-362.45,-8.61,39.63,64],
+ ["16-roof",-363.73,20.,42.61,-362.92,-1.47,46.7,58],
+ ["16-ridge",-373.64,5.9,28.96,-364.81,1.52,46.24,36],
+ ["16-return",-349.97,-9.99,54.1,-354.87,-7.53,42.15,59],
+ ["16-opposite",-367.58,-9.43,29.61,-364.17,-6.56,40.5,72],
+ ["16-across",-349.22,-9.71,37.78,-355.33,-6.53,45.01,77],
+ ["16-join",-346.44,-9.41,49.12,-354.88,-6.27,52.74,74],
+ ["16-party",-354.12,15.54,51.13,-359.41,-5.24,52.74,64],
+ ["16-court",-377.42,3.54,44.38,-363.27,-5.24,49.52,61],
+ ["16-loggia",-360.34,-5.38,34.69,-359.82,-6.95,39.38,61],
  ["fork-south",-1585.5,-14.5,-159.9,-1604.1,-15.86,-171.3,55],
  ["fork-drive",-1603.2,-14.8,-187.8,-1608.2,-16.3,-230.,50],
  ["fork-stop",-1609.48,-14.94,-237.66,-1611.,-16.5,-251.,55],
@@ -148,6 +165,8 @@ const MOS_VIEWS=[
  ["DF14-plan", -880, 41, 98, -880, -14, 81, 56]
 ]
 const SCOPES={
+ "mos16":[["DF80"],[-363,41],["16-front","16-left","16-right","16-walk","16-detail","16-door","16-side","16-street","16-roof","16-ridge","16-return","16-loggia"]],
+ "moscorner":[["DF80","D7F4","E012","E013","DB29","DF7E"],[-363,41],["16-opposite","16-left","16-right","16-walk","16-across","16-street","16-return","13-cross","13-block","16-join","16-court","16-party"]],
  "mos15":[["DB29"],[-389,34],["15-front","15-left","15-right","15-walk","15-detail","15-gable","15-door","15-roof","15-stack","15-street","15-oblique","15-oblique2"]],
  "mosrow":[["DB29","E012","E00F"],[-389,34],["15-front","15-left","15-walk","15-door","15-entry","15-context","13-boundary","13-row","13-attic"]],
  "mosbend":[["E012","E013","DB29","DF80","D7F4"],[-366,24],["13-cross","13-boundary","13-row","13-block","13-join","13-corner","13-street"]],
@@ -283,6 +302,7 @@ func start():
  if group_name.begins_with("mos"):
   preload("res://v660/moscickiego/street.gd").furniture(scene,group_name)
   var rows=JSON.parse_string(FileAccess.get_file_as_string("res://v660/infill.json"))
+  if "DF7E" in targets:rows.append_array(JSON.parse_string(FileAccess.get_file_as_string("res://v660/repairs.json")))
   var selected=rows.filter(func(pair):return pair[0][0] in targets)
   if selected:
    await preload("res://v660/infill.gd").build_rows(scene,selected)
@@ -600,7 +620,7 @@ func start():
     get_tree().quit(2)
     return
    print("TW_MOS kana ",walls," ",clear," ",scene.has_node("MOS_E0CF"))
-  if group_name in ["mos14","mos13","mosbend","mos15","mosrow"]:
+  if group_name in ["mos14","mos13","mosbend","mos15","mosrow","mos16","moscorner"]:
    var sweep=PhysicsShapeQueryParameters3D.new()
    var shape=CapsuleShape3D.new()
    shape.radius=.38
@@ -618,6 +638,10 @@ func start():
     corners=[Vector3(-402.68,0.,25.46),Vector3(-399.37,0.,37.20),Vector3(-379.35,0.,30.13)]
     walls=[0,1]
     wall_names=["Lot_DB29","MOS_Entry_DB29"]
+   if group_name in ["mos16","moscorner"]:
+    corners=[Vector3(-353.72,0.,51.69),Vector3(-356.98,0.,38.28),Vector3(-361.67,0.,39.89),Vector3(-361.77,0.,39.6),Vector3(-365.16,0.,40.77),Vector3(-365.06,0.,41.06),Vector3(-371.43,0.,43.25)]
+    walls=[0,1,3,5]
+    wall_names=["Lot_DF80","MOS_Entry_DF80"]
    for i in walls:
     var edge=corners[i].direction_to(corners[i+1])
     var normal=edge.cross(Vector3.UP)
@@ -656,6 +680,61 @@ func start():
     get_tree().quit(2)
     return
    print("TW_MOS tower 256 256 5 5 ",top-foot)
+  if group_name in ["mos16","moscorner"]:
+   var roof=scene.get_node("Lot_DF80/Envelope").mesh
+   var high=-INF
+   for v in roof.surface_get_arrays(1)[Mesh.ARRAY_VERTEX]:high=maxf(high,v.y)
+   var floor0=preload("res://v660/promenade.gd").floor_sample(scene,Vector3(-363.42,0.,39.82))
+   if absf(high-floor0-14.42)>.025:
+    push_error("DF80 eave datum changed")
+    get_tree().quit(2)
+    return
+   var arc=PhysicsShapeQueryParameters3D.new()
+   var cap=CapsuleShape3D.new()
+   cap.height=1.76
+   cap.radius=.38
+   arc.shape=cap
+   var origin=Vector3(-356.98,0.,38.28)
+   for i in 48:
+    var angle=lerpf(-1.9015,-.2385,i/48.)
+    var q=origin+Vector3(cos(angle),0.,sin(angle))*1.172
+    q.y=preload("res://v660/promenade.gd").floor_sample(scene,q)
+    arc.motion=Vector3(-sin(angle),0.,cos(angle))*.043
+    arc.transform=Transform3D(Basis.IDENTITY,q+Vector3.UP*.96)
+    if ground.intersect_shape(arc,1) or ground.cast_motion(arc)[0]<.999:
+     push_error("Blocked DF80 arc "+str(i))
+     get_tree().quit(2)
+     return
+   var step=scene.get_node("DF80_Step")
+   var delta=step.position.y+step.get_child(0).shape.size.y*.5-floor0
+   if delta<.09 or delta>.19:
+    push_error("DF80 step "+str(delta))
+    get_tree().quit(2)
+    return
+   print("TW_MOS corner 256 256 ",high-floor0)
+   print("TW_MOS arc 48 ",delta)
+   if group_name=="moscorner":
+    var first=Vector3(-355.52,0.,52.4)
+    var end=Vector3(-362.4,0.,55.1)
+    var outward=Vector3(.929,0.,.37).normalized()
+    for i in 32:
+     var q=first.lerp(end,(i+.5)/32.)
+     q.y=preload("res://v660/promenade.gd").floor_sample(scene,q)+1.62
+     var hit=ground.intersect_ray(PhysicsRayQueryParameters3D.create(q+Vector3.UP*.15+Vector3(.14,0.,.36),q+Vector3.UP*.15-Vector3(.14,0.,.36)))
+     if not hit or not hit.collider.name in ["Lot_DF7E","Lot_DF80"]:
+      push_error("Open DF80/DF7E wall "+str(i))
+      get_tree().quit(2)
+      return
+    for i in 64:
+     var p=Vector3(-354.61,0.,49.).lerp(Vector3(-352.95,0.,57.),i/64.)+outward*1.65
+     p.y=preload("res://v660/promenade.gd").floor_sample(scene,p)
+     arc.motion=Vector3(.026,0.,.125)
+     arc.transform=Transform3D(Basis.IDENTITY,p+Vector3.UP*.98)
+     if ground.intersect_shape(arc,1) or ground.cast_motion(arc)[0]<.999:
+      push_error("Blocked DF80/DF7E footway "+str(i))
+      get_tree().quit(2)
+      return
+    print("TW_MOS party 32 64")
   if group_name=="mos14":
    var crown=-INF
    var envelope=scene.get_node("Lot_D7F4/Envelope").mesh
@@ -707,7 +786,7 @@ func start():
     get_tree().quit(2)
     return
    print("TW_MOS shutters 128 128 ",delta)
-  if group_name in ["mos9","mos10","mos7","mosrail","mos14","mos15","mosrow"]:
+  if group_name in ["mos9","mos10","mos7","mosrail","mos14","mos15","mosrow","mos16","moscorner"]:
    var id=targets[0]
    var visual="Lot_"+id+"/Envelope" if group_name=="mosrail" else "MOS_"+id
    if not scene.has_node(visual) or not scene.has_node("MOS_Entry_"+id):
@@ -1341,7 +1420,9 @@ func capture():
  add_child(panel)
  panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
  for v in views:
-  if v[0]=="fork-south":scene.mat.set_shader_parameter("winter",false)
+  if v[0]=="fork-south" or v[0] in ["16-front","16-opposite"]:
+   scene.mat.set_shader_parameter("winter",false)
+   for roof in scene.roof_materials:roof.set_shader_parameter("winter",false)
   if v[0]=="E092-summer":
    for canopy in scene.canopies:canopy.show()
    scene.mat.set_shader_parameter("winter",false)
