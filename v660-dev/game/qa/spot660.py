@@ -771,6 +771,11 @@ def check_log(log,area,preview):
         zydowska11.check(log,True)
     if area in ('zyd2','zyd4','zyd6') and log.splitlines().count('TW_RYBNY_SNOW (1024.0, 768.0)')!=1:
         raise ValueError('missing roof shelter mask')
+    if area=='square15':
+        profiles,=[json.loads(line.split('TW_R15_PROFILE ')[1]) for line in log.splitlines() if line.startswith('TW_R15_PROFILE ')]
+        if len(profiles)!=15 or any(len(row)!=3 or not all(abs(v-(.29 if 6<=i<9 else .37))<.003 for v in row)
+                                    for i,row in enumerate(profiles)):
+            raise ValueError('Rynek 15 contacts')
     if area=='kap8':
         if __package__:
             from . import kap8

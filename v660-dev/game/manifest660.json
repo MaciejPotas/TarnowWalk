@@ -35,7 +35,7 @@
     "licenses/Walowa.txt": "403e2909bca3e755c6a5e6630063dd06deb0dbb91800e8d78de5481b9c232a92"
   },
   "files_revision": "W660C194",
-  "revision": "W660C198",
+  "revision": "W660C199",
   "source": {
     "citylife/atmosphere.gd": "c352041034a5b16c8392121107129536de9c6143bd4d37f54d53c07c2261659d",
     "citylife/coach.gdshader": "33bf91aa6eebc50d7b23fe6368daed842e2f8307645ceea2602b94151636df1e",
@@ -124,7 +124,7 @@
     "v660/dress_window.gdshader": "9c073268dee2afb50707c7dfad78283c000222db0338427cc7984a6e492909f3",
     "v660/drive_checks.gd": "905503850fe34591ec2edf8dc61543cf8876ccecf7787e8da90c9b15f58a81b4",
     "v660/e191.gd": "ef57f791a5c1e569e2b68485cf61051d09b1bfaa0cfcf355c05a7f1fb68eb881",
-    "v660/east.gd": "00b0be32f33014bd5706562c95ee67acbd4fc8e4fbecaf0d0411fe961a07b433",
+    "v660/east.gd": "66080fae664de51206d15e4c3a39a53ba7860e5c0701dc526bba2073b9513870",
     "v660/eastern.gd": "f9d7e24f090bfe2033d2117aad7ddf3fdf86b96757b70591c85b0e892deffa88",
     "v660/eastern.json": "bb1538ef98a36d6a6f20bc2d75930f97a901acdac4aa55c2d500c6774af04788",
     "v660/edge_trace.gd": "32fb4256f03148f7247ef9a794e0f8ba3f9b4be04a48bdc335b2c994b6ffc6a7",
@@ -370,7 +370,7 @@
     "v660/urszulanska.gd": "6a8a2c4b51dd5d574982ad454e81eb3ba2875dc655d3f32917927362a2bfca51",
     "v660/verify.gd": "7f6351d6100913b93384cac733cfd8b56922a2c588d3db56c524e82163e858f6",
     "v660/view_offsets.json": "245331b191779aab5e860b03adcad152255f277393f54860cc44b6e43da2ef14",
-    "v660/views.gd": "e0a91c8e6071556c8e2034d2a83f59e88b90b2be48f50082edd7274068791cca",
+    "v660/views.gd": "73794bfd52c5d50f2fa8211f52a4ce5d2044ed13c88f402e2a6d9329ce0518d6",
     "v660/views.json": "2db65ce414ae36186dab94004240a5ee8ec3e4ea0a9586c25b014b525ed8ae7a",
     "v660/walowa.gd": "f85e9ff175a0ef15e90991e554f6e779828b4a4fe5a6392097c8c94ac9227394",
     "v660/walowa21.gd": "3e8300c6537e2b425f30d42673725c02741fd124dc967842f7bc263cd1516448",
@@ -410,5 +410,5 @@
     "v660/zydowska9.gd": "f086a0a685e7e0a3a8e95a298e12f894b62f05087bbbf77268dfca2842b1c7b2",
     "v660/kapitulna8.gd": "d8c2548a04186d2bc327da4be276e5b1e0ef97963f23891bfa89202498c0f320"
   },
-  "status": "Kapitulna 8 both facades and shop approaches, local review. Windows comparison pending."
+  "status": "Rynek 15 separate shop doors and windows with measured collision profile. Local review, Windows pairs pending."
 }

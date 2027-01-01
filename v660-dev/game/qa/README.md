@@ -1,5 +1,9 @@
 # QA Tarnów Walk 3D 6.6.0
 
+## Rynek 15 od C199
+
+Użyj square15 dla frontu DDB4 i wing15 dla oficyny. W square15 wybieraj tylko Rynek 15 z market.glb, lokalny styk z podłożem i MarketContact_15. Wymagaj 12 kadrów i 45 trafień w 5 przekrojach. To pomiar brył kolizji. Oświetlenie losowanych szyb, drzewo, faktyczną nawierzchnię i styk z sąsiadem sprawdź w Windows. Przejście z C194 wymaga --market-fronts oraz zachowania wcześniejszych ujęć obu oficyn.
+
 ## Kapitulna 8 od C198
 
 Wybierz kap8. Generuj tylko E0B4, DC66 przy wspólnym styku z lampą, wycinek terenu i lokalne trójkąty kafla 2 2 potrzebne do wycięcia otworów. Wymagaj kap8.check dla obu logów i pełnego pomiaru Windows. Kontroler w headless potrzebuje 6 przejść po 440 klatek przy 60 Hz. Obejrzyj oba łuki w całości, widok w obu kierunkach, 4 wnęki, latarnię i bruk. Do --baseline-only dodaj E0B4 po D7CD, zachowując starsze kadry. Sprawdź też obie fasady, kotwy, wejścia i położenie oprawy między rurą a oknem sąsiada. Wymagaj 27 ujęć, czterech przekrojów ścian, 24 otworów E0B4, dwóch podejść po pięć stanowisk i trzech pomiarów każdego wejścia. Pełny Windows ma zachować 1167 kadrów C194 oraz dodać 22 + 22 + 34 ujęcia D72C, D7CD i E0B4.

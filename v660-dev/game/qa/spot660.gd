@@ -1790,6 +1790,7 @@ const SCOPES={
  "kap9":[["D7CD"],[231,-170],["D7CD-front9","D7CD-grid9","D7CD-middle9","D7CD-high9","D7CD-pipe9","D7CD-step9","D7CD-gate9","D7CD-crown9","D7CD-wall9","D7CD-walk9","D7CD-back9","D7CD-join11","D7CD-corner9","D7CD-pitch9","D7CD-entry9"]],
  "kap11":[["D72C"],[241,-172],["D72C-front11","D72C-arc11","D72C-niche11","D72C-last11","D72C-sill11","D72C-window11","D72C-shield11","D72C-gable11","D72C-arch11","D72C-lion11","D72C-tile11","D72C-join13","D72C-join9","D72C-from13","D72C-from9"]],
  "kap13":[["D7CC"],[248,-173],["D7CC-front13","D7CC-arch13","D7CC-door13","D7CC-blind13","D7CC-rail13","D7CC-crown13","D7CC-rose13","D7CC-attic13","D7CC-east13","D7CC-west13","D7CC-low13","D7CC-side13"]],
+ "square15":[["DDB4"],[276,-99],["DDB4-square15","DDB4-ground15","DDB4-artes15","DDB4-pub15","DDB4-panel15","DDB4-bar15","DDB4-ironwork15","DDB4-balcony15","DDB4-sill15","DDB4-pipes15","DDB4-frieze15","DDB4-oblique15"]],
  "wing15":[["DDB4","osm-213811661"],[319,-111],["DDB4-south15","DDB4-north15","DDB4-door15","DDB4-step15","DDB4-lamp15","DDB4-lit15","DDB4-bays15","DDB4-iron15","DDB4-joint15","DDB4-attic15","DDB4-from9","DDB4-gable15","DDB4-end15","DDB4-yard15","DDB4-high15","DDB4-gate15","DDB4-post15","DDB4-lane15","DDB4-back15","DDB4-sign15","DDB4-map15"]],
  "school8":[["E08E"],[294,-164],["E08E-school8","E08E-ground8","E08E-door8","E08E-step8","E08E-tile8","E08E-shade8","E08E-iron8","E08E-lamp8","E08E-logo8","E08E-light8","E08E-east8","E08E-pipe8","E08E-roof8","E08E-west8","E08E-attic8","E08E-right8","E08E-corner8","E08E-ties8"]],
  "zyd2":[["D76E","E08B"],[280,-150],["E08B-opt2","E08B-leaf2","E08B-sign2","E08B-counter2","E08B-mem2","E08B-levels2","E08B-from4","E08B-from1","E08B-steps2","E08B-ryb10","E08B-pipe10","E08B-joint10","E08B-entry10","E08B-left10","E08B-right10","E08B-upper10","E08B-roof10","E08B-north3","E08B-west3","E08B-south3","E08B-upper3","E08B-east3","E08B-mid1","E08B-upper1","E08B-bend1","E08B-end10","E08B-lower10","E08B-public0","E08B-public1","E08B-public2","D76E-cap4"]],
@@ -2070,6 +2071,15 @@ func start():
   neighbour.install_fronts()
   preload("res://v660/market_wings.gd").new().build_wings(scene,"D7CC")
   built.append("D7CC")
+ if group_name=="square15":
+  if not market_one("DDB4"):
+   push_error("Rynek 15 survey")
+   get_tree().quit(2)
+   return
+  var east=load("res://v660/east.gd")
+  east.new().install(scene,surface,15)
+  preload("res://v660/market_collision.gd").new().install(scene,east.EAST[2],15)
+  built.append("DDB4")
  if group_name=="wing15":
   preload("res://v660/market_wings.gd").new().build_wings(scene,"DDB4")
   built.append("DDB4")
@@ -2381,6 +2391,7 @@ func start():
  scene.flush()
  for key in targets:
   var lot=scene.get_node_or_null("Survey "+key if key in ["DCF2","E08B"] else "Lot_"+key)
+  if group_name=="square15" and scene.has_node("Rynek_15"):lot=scene.get_node_or_null("MarketContact_15")
   if group_name=="kap9" and scene.has_node("Kapitulna_9_D7CD/Pitch"):
    lot=scene.get_node_or_null("Kapitulna_9_D7CD")
   if group_name in ["wing15","kap13"] and scene.has_node("MarketWing_"+key+"/Survey"):
@@ -2423,6 +2434,13 @@ func start():
   push_error("Missing Lwowska corner frontage")
   get_tree().quit(2)
   return
+ if group_name=="square15":
+  await get_tree().physics_frame
+  await get_tree().physics_frame
+  if not load("res://v660/east.gd").check15(scene.get_world_3d().direct_space_state):
+   push_error("Rynek 15 street contact")
+   get_tree().quit(2)
+   return
  if group_name in ["lwfront","lwshop"]:
   var valid=await check_lwfront()
   if not valid:
@@ -3689,6 +3707,7 @@ func check_lwfront():
 func corner_floor(points,pose):
  var triangle=PackedVector3Array()
  var clip=AABB(Vector3(268.,5.,-140.),Vector3(10.,6.,7.))
+ if group_name=="square15":clip=AABB(Vector3(264.,3.,-111.),Vector3(23.,7.,23.))
  for i in range(0,points.size(),3):
   var a=pose*points[i]
   var b=pose*points[i+1]
@@ -3724,13 +3743,23 @@ func market_one(lot="DCF2"):
    if key=="mesh":mesh=state.get_node_property_value(i,j)
   if i>0:pose=poses.get(state.get_node_path(i,true),Transform3D.IDENTITY)*pose
   poses[state.get_node_path(i)]=pose
-  if lot=="E08B" and ("Market floor" in str(state.get_node_path(i)) or "Market stones" in str(state.get_node_path(i))):
+  if lot in ["E08B","DDB4"] and ("Market floor" in str(state.get_node_path(i)) or "Market stones" in str(state.get_node_path(i))):
    print("TW_E08B_BASE ",state.get_node_path(i)," ",mesh!=null)
    if "Market floor" in str(state.get_node_path(i)):
     if mesh:corner_floor(mesh.get_faces(),pose)
     for k in state.get_node_property_count(i):
      if state.get_node_property_name(i,k)=="shape":corner_floor(state.get_node_property_value(i,k).get_faces(),pose)
-  if str(state.get_node_name(i))!="Survey "+lot or mesh==null:continue
+  if lot=="DDB4" and mesh!=null and str(state.get_node_name(i))=="Rynek 15":
+   var root=Node3D.new()
+   root.name="Rynek"
+   surface.add_child(root)
+   var old=MeshInstance3D.new()
+   old.name="Rynek 15"
+   old.mesh=mesh
+   old.transform=pose
+   root.add_child(old)
+   count+=1
+  if lot=="DDB4" or str(state.get_node_name(i))!="Survey "+lot or mesh==null:continue
   var n=MeshInstance3D.new()
   n.name="Survey "+lot
   n.mesh=mesh

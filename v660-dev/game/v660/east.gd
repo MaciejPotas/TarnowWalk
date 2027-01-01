@@ -17,10 +17,11 @@ const STOUT=Color("352923")
 var h:float
 var tint:Color
 
-func install(district,world):
+func install(district,world,only=0):
  d=district
  rng.seed=1314151617
  for i in 5:
+  if only and i+13!=only:continue
   var r=EAST[i]
   address=i+13
   f=Transform3D(Basis(Vector3.UP,r[4]),Vector3(r[0],r[1],r[2]))
@@ -43,7 +44,17 @@ func install(district,world):
    2:jeweller()
    3:coffee()
    4:travel()
-  rainwater(.069)
+  if address==15:
+   var run=[Vector3(.089,-.141,.208),Vector3(.089,3.935,.208),Vector3(.089,4.212,.484),Vector3(.089,12.453,.484),Vector3(.621,12.682,.509),Vector3(.621,h+.054,.509),Vector3(.621,h+.054,.386)]
+   for j in run.size()-1:beam(run[j],run[j+1],.084,STOUT,2)
+   for j in 7:
+    var x=.089 if j<6 else .621
+    var y=.83+j*2.227
+    var z=.208 if j<2 else (.484 if j<6 else .509)
+    beam(Vector3(x,y,.005),Vector3(x,y,z),.029,IRON)
+    beam(Vector3(x,y-.033,z),Vector3(x,y+.033,z),.096,STOUT)
+   beam(Vector3(.092,h+.054,.386),Vector3(L-.063,h+.054,.386),.094,IRON,2)
+  else:rainwater(.069)
   step_band(L*.5,h-.269,.093,L,IVORY)
   box(L*.5,h-.054,.061,L,.171,.577,ROCK)
   box(L*.5,h+.059,.071,L+.032,.086,.741,STOUT)
@@ -72,7 +83,7 @@ func sash(x,y,w,b,wood:Color,rows=2,lintel=true,z=.158):
   var yy=y+b*(.24 if rows==2 else (float(j)/rows-.5))
   box(x,yy,z+.121,w,.061,.071,wood)
  for s in S:box(x+s*(w*.5+.106),y,z+.048,.11,b+.201,.104,LIME)
- box(x,y-b*.5-.089,z+.101,w+.359,.111,.251,ROCK)
+ if address!=15 or b<3.:box(x,y-b*.5-.089,z+.101,w+.359,.111,.251,ROCK)
  if lintel:step_band(x,y+b*.5+.361,z+.061,w+.449,IVORY)
 
 func grill(x,y,z,w,height,scroll=false):
@@ -82,6 +93,15 @@ func grill(x,y,z,w,height,scroll=false):
  for i in count+1:
   var xx=x+w*(float(i)/count-.5)
   box(xx,y+height*.5,z,.026,height,.027,IRON,2)
+  if address==15:
+   if i<count:
+    var pitch=w/count
+    for side in S:
+     var cx=xx+pitch*.5
+     arc(cx,y+height*.5+side*.142,z,pitch*.45,.129,.011,IRON,.03,TAU-.03)
+     beam(Vector3(xx,y+height*.5+side*.395,z),Vector3(cx,y+height*.5+side*.274,z),.01,IRON,2)
+     beam(Vector3(xx+pitch,y+height*.5+side*.395,z),Vector3(cx,y+height*.5+side*.274,z),.01,IRON,2)
+   continue
   if i%2==0:
    dot(xx,y+height*.5,z+.02,.051,GILD if scroll else IRON)
    if scroll:
@@ -142,25 +162,8 @@ func display(x,z,w,b,bottom=.436):
   for i in 4:
    var u=x+(.2+i*.2-.5)*w
    var h1=rng.randf_range(.119,.319)
-   if address==15:
-    # Keep the existing random sequence for the next shop.
-    var pearl=IVORY if (i+j)%2==0 else Color("ffc970")
-    var velvet=PATINA if x<L*.5 else Color("613936")
-    box(u,v+.057,z+.174,.356,.061,.132,velvet)
-    if j==0:
-     box(u,v+.151,z+.17,.273,.129,.054,IVORY)
-     for s in S:arc(u+s*.061,v+.16,z+.211,.036,.036,.008,GILD,0.,TAU)
-    else:
-     box(u,v+.202,z+.173,.218,.268,.067,velvet)
-     box(u,v+.347,z+.171,.132,.102,.069,velvet)
-     for s in S:
-      box(u+s*.105,v+.288,z+.173,.093,.092,.063,velvet,1,s*.667)
-      beam(Vector3(u+s*.106,v+.32,z+.22),Vector3(u,v+.184,z+.224),.009,pearl,1,6)
-     dot(u,v+.158,z+.224,.026,pearl,.022)
-    continue
    box(u,v+h1*.5,z+.19,.161,h1,.073,[GILD,BRICK,PATINA,ROCK][(address+j+i)%4])
-  if address==15:d.box(pt(x,v+.459,z+.206),Vector3(w-.216,.015,.029),d.lit,f.basis.get_euler().y)
- box(x,y,z+.255,w-.051,b-.039,.018,Color(.24,.34,.39,.23 if address==15 else .45),3)
+ box(x,y,z+.255,w-.051,b-.039,.018,Color(.24,.34,.39,.45),3)
  for s in S:box(x+s*w*.466,y,z+.284,.074,b,.071,DARK_OAK)
  box(x,y+b*.298,z+.277,w,.084,.093,DARK_OAK)
  d.box(pt(x,bottom+b-.164,z+.206),Vector3(w-.198,.032,.054),d.lit,f.basis.get_euler().y)
@@ -315,10 +318,103 @@ func euro():
   m.box(p+axis.y*.147,Vector3(.062,.04,1.102),IRON,1,0.,axis)
 
 
+static func check15(space):
+ var r=EAST[2]
+ var frame=Transform3D(Basis(Vector3.UP,r[4]),Vector3(r[0],r[1],r[2]))
+ var paths=[]
+ var good=true
+ for spot in [[1.89,.37],[3.415,.37],[5.926,.29],[8.462,.37],[9.982,.37]]:
+  for side in [-.29,0.,.29]:
+   var x=spot[0]+side
+   var row=[]
+   for y in [.51,1.52,2.38]:
+    var a=frame*Vector3(x,y,1.04)
+    var hit=space.intersect_ray(PhysicsRayQueryParameters3D.create(a,frame*Vector3(x,y,-.19),1))
+    var depth=(frame.affine_inverse()*hit.position).z if hit else -1.
+    row.append(depth)
+    if not hit or hit.collider.name!="MarketContact_15" or absf(depth-spot[1])>.003:good=false
+   paths.append(row)
+ print("TW_R15_PROFILE ",JSON.stringify(paths))
+ return good
+
+func shop15(s):
+ var left=s<0.
+ var x=1.89 if left else 9.982
+ var entry=3.415 if left else 8.462
+ var oak=Color("76432f") if left else Color("3b2521")
+ # Preserve the 12 display choices per side for the adjoining shops.
+ for i in 12:rng.randf_range(.119,.319)
+ box(x,1.763,.078,1.104,2.52,.148,oak)
+ box(x,1.758,.169,.948,2.372,.055,Color("263036") if left else Color("271d1c"))
+ if left:
+  for i in 3:
+   var y=.792+i*.535
+   box(x,y,.224,.929,.049,.119,WOOD)
+   for side in S:
+    var px=x+side*.211
+    box(px,y+.131,.225,.245,.238,.052,PATINA)
+    arc(px,y+.233,.263,.102,.164,.009,IVORY,PI,TAU)
+    dot(px,y+.064,.273,.024,GILD)
+  d.box(pt(x,2.775,.266),Vector3(.862,.041,.045),d.lit,f.basis.get_euler().y)
+  box(x,1.753,.289,.926,2.289,.015,Color(.25,.36,.38,.26),3)
+ else:
+  box(x,1.713,.238,.902,2.219,.059,Color("402827"))
+  for t in S:box(x+t*.21,1.763,.282,.346,1.987,.046,Color("211d1a"))
+ box(x,.526,.18,1.161,.089,.323,ROCK)
+ for y in [.612,1.286,2.605,3.081]:
+  box(x,y,.361,1.164,.032,.031,IRON,2)
+  for t in S:beam(Vector3(x+t*.533,y,.008),Vector3(x+t*.533,y,.366),.019,IRON,2)
+ for j in 7:
+  var u=x+(j-3)*.166
+  box(u,1.929,.354,.024,2.702,.028,IRON,2)
+  dot(u,3.286,.355,.033,IRON,.05)
+  for y in [.71,1.287,3.081]:
+   for t in S:arc(u+t*.063,y+.046,.366,.054,.072,.009,IRON,-1.15,PI*1.52)
+ box(x,.206,.083,.466,.272,.061,STOUT)
+ for j in 5:box(x+(j-2)*.074,.211,.125,.024,.263,.031,IRON)
+ # Each commercial entrance is inside its own transom and frame.
+ box(entry,1.533,.106,1.191,3.046,.2,oak)
+ box(entry,1.347,.217,1.035,2.399,.051,oak.lightened(.061))
+ box(entry,1.51,.252,.829,1.526,.038,Color("232426"))
+ box(entry,2.765,.219,1.032,.412,.048,Color("201d1b"))
+ box(entry,2.463,.245,1.206,.076,.114,oak)
+ box(entry,.443,.261,.889,.398,.041,oak.darkened(.142))
+ for j in 7:box(entry+(j-3)*.154,2.849,.296,.019,.666,.032,IRON)
+ for t in S:beam(Vector3(entry+t*.458,2.623,.183),Vector3(entry+t*.458,2.623,.304),.023,IRON)
+ for y in [2.614,3.106]:box(entry,y,.292,1.139,.032,.081,IRON)
+ if left:
+  for j in 3:
+   for i in 3:
+    var u=entry+(j-1)*.243
+    var y=1.061+i*.438
+    arc(u,y,.294,.117,.211,.012,IRON,0.,TAU)
+    dot(u,y-.206,.305,.032,GILD)
+  for t in S:box(entry+t*.352,1.498,.287,.019,1.535,.039,IRON)
+ else:
+  box(entry,2.815,.31,1.116,.494,.066,Color("19181a"))
+  plaque(entry,2.815,.357,"PUB",.328,IVORY)
+  for side in S:
+   arc(entry+.124*side,1.503+.354*side,.29,.221,.291,.016,IRON,-.91,4.33)
+   beam(Vector3(entry+.347*side,2.211,.29),Vector3(entry-.347*side,.806,.29),.014,IRON)
+   box(entry+.347*side,1.503,.281,.022,1.489,.067,IRON)
+  box(entry,1.987,.28,.811,.054,.084,oak)
+ var handle=entry+s*.435
+ for y in [1.124,1.421]:beam(Vector3(handle,y,.214),Vector3(handle,y,.342),.018,GILD)
+ beam(Vector3(handle,1.124,.342),Vector3(handle,1.421,.342),.021,GILD)
+ box(entry,.036,.235,1.272,.136,.303,ROCK)
+ if not left:box(entry,.101,.21,1.252,.056,.245,ROCK)
+ var sign_x=2.701 if left else 9.154
+ box(sign_x,3.738,.077,3.144,.58,.181,STOUT)
+ plaque(sign_x,3.738,.179,"ARTES  JUBILER" if left else "HELL’S  KUŹNIA",.216,IVORY if left else Color("d36b60"))
+
 func jeweller():
  for x in [L*.167,L*.293,L*.521,L*.738,L*.867]:
   var middle=absf(x-L*.521)<.01
-  for y in [6.545,10.919]:sash(x,y,1.121,2.447,DARK_OAK,3,false)
+  for y in [6.545,10.919]:
+   if middle and y<7.:
+    sash(x,6.239,1.121,3.058,DARK_OAK,3,false)
+    box(x,5.082,.302,1.119,.053,.049,DARK_OAK)
+   else:sash(x,y,1.121,2.447,DARK_OAK,3,false)
   for y in [4.951,8.231]:
    if middle and y<5.:continue
    box(x,y,.086,1.447,.641,.144,IVORY)
@@ -340,13 +436,18 @@ func jeweller():
    step_band(x,y+.331,.184,w+.204,IVORY)
   box(x,9.614,.153,w,.098,.356,IVORY)
  for y in [13.091,13.964,14.755]:step_band(L*.5,y,.156,L,IVORY)
- for i in 11:
-  var x=L*(i+1)/12.
-  var vent=i in [1,2,5,8,9]
-  box(x,13.509,.098,.809,.391,.152,IVORY)
-  if vent:box(x,13.506,.184,.727,.296,.057,STOUT)
-  else:
-   for s in S:box(x+s*.149,13.507,.177,.319,.033,.039,ROCK,1,s*.286)
+ # Five vents separate four fields. The inner two carry paired diamonds.
+ for i in [2,3,6,9,10]:
+  var x=L*i/12.
+  box(x,13.509,.083,.814,.393,.152,DARK_OAK)
+  box(x,13.506,.177,.727,.296,.057,Color("28211f"))
+ for i in [1.,4.5,7.5,11.]:
+  var pair=i>1. and i<11.
+  var x=L*i/12.
+  box(x,13.509,.078,1.81 if pair else .829,.396,.152,IVORY)
+  for offset in ([-.415,.415] if pair else [0.]):
+   for s in S:
+    for t in S:beam(Vector3(x+offset+s*.283,13.507,.16),Vector3(x+offset,13.507+t*.086,.16),.017,ROCK)
  var mid=L*.519
  box(mid,4.629,.518,2.977,.178,1.031,IVORY)
  grill(mid,4.693,.984,2.879,1.126,true)
@@ -355,15 +456,29 @@ func jeweller():
   f=f*Transform3D(Basis(Vector3.UP,s*PI*.5),Vector3(mid+s*1.436,0.,.505))
   grill(0.,4.693,0.,.966,1.126)
   f=old
- door(mid,.117,.164,1.371,2.964,Color("974a2a"))
- for i in 4:box(mid,.091-i*.043,.419+i*.126,1.886,.112,.232,ROCK)
+ var wood=Color("895035")
+ box(mid,1.602,.091,1.526,3.072,.17,wood)
  for s in S:
-  var x=L*(.516+.287*s)
-  display(x,.127,2.568,2.481,.483)
-  grill(x,1.151,.46,2.485,2.009,true)
-  signboard(x,3.737,.121,3.052,"ARTES   JUBILER" if s<0. else "HELL’S  KUŹNIA",.163,STOUT,IVORY if s<0. else PINK)
- for i in 2:signboard(mid-1.11,1.827+.625*i,.213,.641,"15" if i==0 else "ARTES",.138,GILD,DARK)
- rainwater(L-.077)
+  var cx=mid+s*.353
+  box(cx,1.438,.184,.671,2.552,.061,wood.darkened(.21))
+  for j in 3:
+   var y=.582+.849*j
+   box(cx,y,.218,.549,.708,.052,wood)
+   for t in S:
+    for u in S:beam(Vector3(cx+t*.205,y,.255),Vector3(cx,y+u*.284,.255),.028,wood.lightened(.086),1,6)
+  box(mid+s*.085,1.442,.259,.052,.261,.073,GILD,2)
+ for i in 4:box(mid,.091-i*.043,.419+i*.126,1.886,.112,.232,ROCK)
+ for s in S:shop15(s)
+ box(mid,2.921,.211,1.341,.376,.101,Color("2b2220"))
+ box(mid,2.921,.281,.058,.381,.063,WOOD)
+ box(mid,2.722,.174,1.408,.069,.246,STOUT)
+ box(mid-1.339,2.94,.081,.234,.289,.148,IVORY)
+ plaque(mid-1.339,2.94,.168,"15",.142,DARK)
+ for y in [1.894,2.427]:
+  box(mid-1.287,y,.082,.638,.382,.151,GILD)
+  for j in 3:box(mid-1.287,y+.074-j*.078,.162,.437,.016,.02,DARK)
+ beam(Vector3(L-.084,-.18,.212),Vector3(L-.084,h,.212),.072,STOUT,2)
+ for j in 7:beam(Vector3(L-.084,1.12+j*2.15,.016),Vector3(L-.084,1.12+j*2.15,.213),.026,IRON)
 
 
 func coffee():

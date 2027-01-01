@@ -478,6 +478,9 @@ class SpotTest(unittest.TestCase):
                 for token in ('72.345','0.035','0.106','0.444711','8.270319','8.468277','TW_K13_FOOT'):
                     with self.assertRaises(ValueError):kap13.check(fixture.replace(token,'99',1),True)
                 start+=fixture
+            if area=='square15':
+                profiles=[[.29 if 6<=i<9 else .37]*3 for i in range(15)]
+                start+='TW_R15_PROFILE '+json.dumps(profiles)+'\n'
             if area=='wing15':
                 import stara15 as rear
                 wall=dict(coverage=161.956,edges=list(range(1,9)),openings=26,roof_planes=5,wall_panels=11)
