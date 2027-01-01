@@ -49,7 +49,7 @@ osm-1144163767,Zadaszenie przy Mościckiego 17,2,yes,zachod1.md,ALS / ortofoto /
 DF7B,Ignacego Mościckiego 24,2,1122.Dw,dom24.md,ALS / ortofoto / widoki częściowe,0,,,Obniżyć kadr,REJECTED,,,,Porównać model z kartą i uzupełnić brakujące obserwacje,80,REJECTED,71,Obniżyć kadr
 E10E,Zygmunta Krasińskiego 10 / Zygmunta Krasińskiego 10a,2,1122.Dw,zaplecza.md,bdot-id,0,,,Wyróżnić portal,REJECTED,,,,Porównać model z kartą i uzupełnić brakujące obserwacje,80,REJECTED,71,Wyróżnić portal
 DF38,Zygmunta Krasińskiego 16,2,1122.Dw,styki.md,zdjęcie częściowe / ALS,0,,,Rozróżnić portale,REJECTED,,,,Porównać model z kartą i uzupełnić brakujące obserwacje,80,REJECTED,71,Rozróżnić portale
-DF37,Ignacego Mościckiego 21 · narożnik nr 19 w OSM,2,1122.Dw,dom19.md,PRG / NID / ALS / LoD2,0,,,Wyróżnić osie pięter,REJECTED,,,,Porównać model z kartą i uzupełnić brakujące obserwacje,80,REJECTED,72,Wyróżnić osie pięter
+DF37,Ignacego Mościckiego 21 · narożnik nr 19 w OSM,2,1122.Dw,dom19.md,PRG / NID / ALS / LoD2,3,75,86,"Strop szacowany. Występ komina przy DA10, faktura dachu, uproszczone wyposażenie i przesłony.",LOCAL_ACCEPTED,audyt,MOS-058,mos-21a mos-21b mos-21d,"Ocenić styk komina przy nr 23, skręt, t15–37 i zieleń w mieście.",80,REJECTED,72,Wyróżnić osie pięter
 DF7A,,2,1242.Gr,dom26.md,ALS / ortofoto / widoki częściowe,0,,,Pokazać dostęp,REJECTED,,,,Porównać model z kartą i uzupełnić brakujące obserwacje,80,REJECTED,65,Pokazać dostęp
 osm-1141781255,,2,outbuilding,zaplecza.md,unknown,0,,,Obrys bez potwierdzonej odrębnej bryły,RESEARCH,,,,Wyjaśnić dopasowanie i wysokość,80,,,
 DF79,Ignacego Mościckiego 26,2,1122.Dw,dom26.md,ALS / ortofoto / widoki częściowe,0,,,Objąć próg w detalu,REJECTED,,,,Porównać model z kartą i uzupełnić brakujące obserwacje,80,REJECTED,69,Objąć próg w detalu
@@ -58,14 +58,14 @@ E0D5,Przecznica Strusińska 16,2,1110.Dj,zaplecza.md,bdot-id,0,,,Obniżyć zbli�
 E0D6,Przecznica Strusińska 14,2,1110.Dj,zaplecza.md,bdot-id,0,,,Skupić detal na drzwiach,REJECTED,,,,Porównać model z kartą i uzupełnić brakujące obserwacje,80,REJECTED,69,Skupić detal na drzwiach
 E056,Ignacego Mościckiego 28,2,1122.Dw,dom28.md,ALS / ortofoto / widoki częściowe,0,,,Zbliżyć wejście,REJECTED,,,,Porównać model z kartą i uzupełnić brakujące obserwacje,80,REJECTED,66,Zbliżyć wejście
 osm-1036991611,,2,yes,zaplecza.md,unknown,0,,,Obrys bez potwierdzonej odrębnej bryły,RESEARCH,,,,Wyjaśnić dopasowanie i wysokość,80,,,
-DA10,Ignacego Mościckiego 23,2,1122.Dw,dom23.md,PRG / zdjęcia / ALS / LoD2,0,,,Zróżnicować parter,REJECTED,,,,Porównać model z kartą i uzupełnić brakujące obserwacje,80,REJECTED,69,Zróżnicować parter
+DA10,Ignacego Mościckiego 23,2,1122.Dw,dom23.md,PRG / zdjęcia / ALS / LoD2,0,,,Zróżnicować parter,REJECTED,,,mos-21d,Porównać model z kartą i uzupełnić brakujące obserwacje,80,REJECTED,69,Zróżnicować parter
 DA11,Powstańców Warszawy 13,2,1122.Dw,zaplecza.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
 D74B,Ignacego Mościckiego 30,2,1122.Dw,dom30.md,ALS / ortofoto / widoki częściowe,0,,,Opracować parter,REJECTED,,,,Porównać model z kartą i uzupełnić brakujące obserwacje,80,REJECTED,67,Opracować parter
 E192,Powstańców Warszawy 7,2,1122.Dw,narozniki.md,bdot-id,0,,,Dodać oprawę,REJECTED,,,,Porównać model z kartą i uzupełnić brakujące obserwacje,80,REJECTED,71,Dodać oprawę
 E6C1,,2,1230.Ph,zaplecza.md,bdot-id,0,,,Ująć dostęp,REJECTED,,,,Porównać model z kartą i uzupełnić brakujące obserwacje,80,REJECTED,64,Ująć dostęp
 E191,Powstańców Warszawy 6,2,1122.Dw,partery2.md,zdjęcie częściowe / ALS,0,,,Brak potwierdzenia fasady i detali,RESEARCH,,,,Porównać model z kartą i uzupełnić brakujące obserwacje,80,PASS,81,"Pogłębić wnęki okien i poszerzyć żółte obramienia przy klatkach. Sprawdzić stopnie i położenie balkonów po drugiej stronie na osobnych zdjęciach. Zróżnicować przeszklenia klatek Powstańców Warszawy 6. Pięć kondygnacji, piony ciemnych okien klatek, pas żółtego przyziemia, okna piwnicy oraz schody. Na elewacji od ulicy nie ma nadmiarowych balkonów. Potwierdzone 279 próbek dachu i 108 ścian."
 DF78,Ignacego Mościckiego 32,2,1122.Dw,zaplecza.md,bdot-id,0,,,Objąć próg,REJECTED,,,,Porównać model z kartą i uzupełnić brakujące obserwacje,80,REJECTED,69,Objąć próg
-D967,Ignacego Mościckiego 25,2,1220.Bk,fronty4.md,zdjęcie częściowe / ALS,0,,,Skupić zbliżenie na wejściu,REJECTED,,,,Porównać model z kartą i uzupełnić brakujące obserwacje,80,REJECTED,74,Skupić zbliżenie na wejściu
+D967,Ignacego Mościckiego 25,2,1220.Bk,dom25.md,ALS / ortofoto / widoki częściowe,0,,,Skupić zbliżenie na wejściu,REJECTED,,,,Porównać model z kartą i uzupełnić brakujące obserwacje,80,REJECTED,74,Skupić zbliżenie na wejściu
 E0E2,,2,1242.Gr,zaplecza.md,bdot-id,0,,,Pokazać próg,REJECTED,,,,Porównać model z kartą i uzupełnić brakujące obserwacje,80,REJECTED,70,Pokazać próg
 DF77,Ignacego Mościckiego 34,2,1122.Dw,zaplecza.md,bdot-id,0,,,Pokazać drzwi z bliska,REJECTED,,,,Porównać model z kartą i uzupełnić brakujące obserwacje,80,REJECTED,68,Pokazać drzwi z bliska
 DEBC,Ignacego Mościckiego 36,3,1230.Ph,zaplecza.md,bdot-id,0,,,Pokazać próg,REJECTED,,,,Porównać model z kartą i uzupełnić brakujące obserwacje,80,REJECTED,71,Pokazać próg
@@ -81,7 +81,7 @@ DEB9,Kornela Ujejskiego 26,3,1122.Dw,fronty4.md,zdjęcie częściowe / ALS,0,,,O
 DEB8,Kornela Ujejskiego 24,3,1122.Dw,fronty4.md,zdjęcie częściowe / ALS,0,,,Opracować portal,REJECTED,,,,Porównać model z kartą i uzupełnić brakujące obserwacje,80,REJECTED,72,Opracować portal
 DDFF,Kornela Ujejskiego 22,3,1220.Sf,zaplecza.md,bdot-id,0,,,Doprecyzować okucia,REJECTED,,,,Porównać model z kartą i uzupełnić brakujące obserwacje,80,REJECTED,72,Doprecyzować okucia
 DEBF,Ignacego Mościckiego 44,3,1122.Dw,zaplecza.md,bdot-id,0,,,Wzbogacić obramienia,REJECTED,,,,Porównać model z kartą i uzupełnić brakujące obserwacje,80,REJECTED,72,Wzbogacić obramienia
-DF44,Ignacego Mościckiego 27 / Ignacego Mościckiego 27A,3,1220.Sf,fronty4.md,zdjęcie częściowe / ALS,0,,,Przybliżyć bramę,REJECTED,,,,Porównać model z kartą i uzupełnić brakujące obserwacje,80,REJECTED,67,Przybliżyć bramę
+DF44,Ignacego Mościckiego 27 / Ignacego Mościckiego 27A,3,1220.Sf,dom27.md,ALS / ortofoto / widoki częściowe,0,,,Przybliżyć bramę,REJECTED,,,,Porównać model z kartą i uzupełnić brakujące obserwacje,80,REJECTED,67,Przybliżyć bramę
 DEC0,Ignacego Mościckiego 46,3,1110.Dj,nid.md,bdot-id,0,,,Pokazać główne wejście,REJECTED,,,,Porównać model z kartą i uzupełnić brakujące obserwacje,80,REJECTED,69,Pokazać główne wejście
 DF43,Ignacego Mościckiego 29,3,1230.Ph,zaplecza.md,bdot-id,0,,,Pokazać drzwi w zbliżeniu,REJECTED,,,,Porównać model z kartą i uzupełnić brakujące obserwacje,80,REJECTED,70,Pokazać drzwi w zbliżeniu
 DEC2,Ignacego Mościckiego 48,3,1122.Dw,pulaskiego.md,bdot-id,0,,,Przesunąć kadr poza ścianę,REJECTED,,,,Porównać model z kartą i uzupełnić brakujące obserwacje,80,REJECTED,67,Przesunąć kadr poza ścianę

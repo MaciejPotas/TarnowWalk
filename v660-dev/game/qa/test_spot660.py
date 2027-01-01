@@ -86,11 +86,12 @@ class SpotTest(unittest.TestCase):
                     with self.assertRaises(ValueError):
                         spot660.check_log(start.replace(token,'9')+'TW_SPOT geometry only 10\n',area,False)
             if area.startswith('mos'):
-                count={'mos2a':5,'mosstar':5,'mos16':5,'moscorner':5,'mosfork':120,'moswest':71,'mosjoin':17,'moslife':17,'mos03':2,'moscross':4,'mosreverse':4,'mosrail':3,'mosblock':5,'mos7':4,'mos9':4,'mos10':3,'mos12':5,'mos15':1,'mosrow':1,'mos17':3,'mos18':1,'mos20':2,'mosgardens':1,'mos22':5,'mosortho':5,'mosbend':5,'mos13':5,'mos14':6,'mos112':4,'mosgroup':4}[area]
+                count={'mos2a':5,'mosstar':5,'mos16':5,'moscorner':5,'mosfork':120,'moswest':71,'mosjoin':17,'moslife':17,'mos03':2,'moscross':4,'mosreverse':4,'mosrail':3,'mosblock':5,'mos7':4,'mos9':4,'mos10':3,'mos12':5,'mos15':1,'mosrow':1,'mos17':3,'mos18':1,'mos20':2,'mosgardens':1,'mos22':5,'mosortho':5,'mos21':2,'mosbend':5,'mos13':5,'mos14':6,'mos112':4,'mosgroup':4}[area]
                 start+=f'TW_MOS physical {count}\n'
                 if area in ('mos2a','mosstar'):start+='TW_MOS wing 192 192 -12.36\nTW_MOS section 20.25 22.36 22.9\nTW_MOS attic2a 4\n'
                 if area in ('mos16','moscorner'):start+='TW_MOS arc 48 0.15\nTW_MOS corner 256 256 14.42\nTW_MOS DF80 lights 10\n'
                 if area=='moscorner':start+='TW_MOS party 32 64\n'
+                if area=='mos21':start+='TW_MOS DF37 112 4\nTW_MOS passage21 40 20 20\nTW_MOS lane21 6 720 2880\n'
                 if area=='mosfork':start+='TW_MOS refuge 384 200\n'
                 if area=='moswest':start+='TW_MOS footways 270\n'
                 if area in ('mos12','mosgroup','mos112'):
@@ -587,6 +588,10 @@ class SpotTest(unittest.TestCase):
             if area in ('mos15','mosrow'):
                 with self.assertRaises(ValueError):
                     spot660.check_log(head.replace('128 128 8.81','128 128 9.55'),area,False)
+            if area=='mos21':
+                for token in ('112 4','40 20 20','6 720 2880'):
+                    with self.assertRaises(ValueError):
+                        spot660.check_log(head.replace(token,'0'),area,False)
             if area=='mosortho':
                 for a,b in [('154 2.018','154 1.82'),('560 0.157','560 0.281'),('6 1055','6 799')]:
                     with self.assertRaises(ValueError):

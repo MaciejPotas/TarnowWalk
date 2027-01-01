@@ -162,6 +162,37 @@ static func garden20(d):
     d.data[k]=level
     d.street_correction[key]=before-level
 
+# Passage below the west loggia. Keep a single continuous terrain mesh
+# through both openings. In the covered part the grade is interpolated.
+static func strusinska(d):
+ var along=Vector2(34.43,-8.33).normalized()
+ for x in range(-499,-443):
+  for z in range(22,72):
+   var delta=Vector2(x+485.19,z-61.86)
+   var s=along.dot(delta)
+   var t=-along.cross(delta)
+   var k=((z-d.Z)*d.W+x-d.X)*3
+   var old=d.data[k]
+   var off=absf(s+1.709-.037*t+.0019*maxf(t-12.,0.))
+   var level=old
+   var apron=smoothstep(-6.,-1.,s)*(1.-smoothstep(35.,39.,s))*(1.-smoothstep(1.38,4.,absf(t)))
+   level=lerpf(level,-13.106+.008*s,apron)
+   var court=smoothstep(8.,11.,t)*(1.-smoothstep(13.5,17.,t))
+   court*=smoothstep(-2.,1.,s)*(1.-smoothstep(25.,28.,s))
+   level=lerpf(level,-12.883,court)
+   var lane=(1.-smoothstep(1.85,4.27,off))*smoothstep(-6.,-2.,t)*(1.-smoothstep(34.,38.,t))
+   var target=-13.094+.025*clampf(t,-3.,11.)-.018*clampf(t-11.,0.,6.)-.005*maxf(t-17.,0.)
+   level=lerpf(level,target,lane)
+   if off<3.7 and t> -6. and t<38.:
+    var span=1.745+.35*(1.-smoothstep(-3.,.1,t))
+    var dist=minf(span-off,37.-t)
+    if t> -.5 and t<11.5:d.data[k+1]=dist
+    else:d.data[k+1]=maxf(d.data[k+1],dist)
+   if absf(level-old)<.0001:continue
+   var key=Vector2i(x,z)
+   d.street_correction[key]=d.street_correction.get(key,0.)+old-level
+   d.data[k]=level
+
 static func connect_grid(d,west_needed=true):
  var delta=grid("join")
  for j in range(0,delta.size(),4):
@@ -171,6 +202,7 @@ static func connect_grid(d,west_needed=true):
   d.data[k+2]=delta[j+3]
  krasinskiego(d)
  convent(d)
+ strusinska(d)
  if not west_needed:return
  # The adjacent district owns only its terrain. Reuse the same triangulator,
  # material and physics as the centre without changing existing sample indices.

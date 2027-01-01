@@ -708,6 +708,7 @@ static func run(env,path):
     var inset=Vector3(1.908*signf(direction.x),0.,0.) if absf(direction.x)>.7 else Vector3(0.,0.,1.681*signf(direction.z))
     seam=shop.to_global(Vector3(3.794,1.635,8.305)+inset)
    var delta=Vector3(normal.x,0.,normal.y)*.176
+   var lane21=(key=="DF37" and i==5) or (key=="DA10" and i==7)
    var direct=false
    for side in [1.,-1.]:
     query.from=seam+side*delta
@@ -726,12 +727,15 @@ static func run(env,path):
       query.exclude=skipped
       continue
      # Count a recessed entrance only once, after its full profile below.
-     if not ((key=="12D7" and i==90) or (key=="12D5" and i==0) or (key=="DF7C" and i in [0,1,3,5])):
+     if not lane21 and not ((key=="12D7" and i==90) or (key=="12D5" and i==0) or (key=="DF7C" and i in [0,1,3,5])):
       ownership[name_hit]=ownership.get(name_hit,0)+1
      direct=true
      break
     query.exclude=omit
     if direct:break
+   if lane21:
+    direct=preload("res://v660/moscickiego/house21.gd").passage_profile(space)
+    if direct:ownership["OldTownEast/Lot_DF37:passage"]=1
    if key=="DF7C" and i in [0,1,3,5]:
     # The midpoint ray on the short projection and the west elevation
     # falls inside a doorway. Require both jambs and the inset leaf.

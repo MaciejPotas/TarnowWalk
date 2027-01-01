@@ -241,11 +241,15 @@ def entries():
             r.update(address='Ignacego Mościckiego 21 · narożnik nr 19 w OSM',
                      reference='dom19.md',confidence='PRG / NID / ALS / LoD2')
             r['notes']=r.get('notes','')+'\n\n'+(DOC/'references/dom19.md').read_text('utf-8-sig')
+        if key in ('DF37','DA10'):
+            r['notes']+='\n\n'+(DOC/'references/brama21.md').read_text('utf-8-sig')
+        if key=='DA10':
+            r['renders']=(r['renders']+' mos-21d').strip()
         if key in ('DF7C','DF7D','D67A'):
             r['renders']=(r['renders']+' mos-22e mos-22g mos-22h').strip()
         if key=='DF7C':
             r['renders']=r['renders'].replace('mos-22f','mos-22d mos-22f')
-        west_cards={'DF7B':24,'DF79':26,'DF7A':26,'E056':28,'D74B':30}
+        west_cards={'D967':25,'DF44':27,'DF7B':24,'DF79':26,'DF7A':26,'E056':28,'D74B':30}
         if key in west_cards:
             name='dom'+str(west_cards[key])+'.md'
             r.update(reference=name,confidence='ALS / ortofoto / widoki częściowe')

@@ -727,6 +727,11 @@ func settle(d,loader=null):
                Vector2(-398.796,61.224),Vector2(-409.71,59.35),Vector2(-410.71,64.35)]
  var stems=records.duplicate()
  stems.append_array(JSON.parse_string(FileAccess.get_file_as_string("res://v660/moscickiego/groves.json")))
+ # Surveyed trunks on the strip in front of no. 21. Last two fields
+ # are the top elevation relative to H214.846 and horizontal diameter.
+ stems.append_array([[-475.791,63.507,1.,8,1.644,7.1],
+                     [-464.675,60.51,1.,8,-6.326,4.3],
+                     [-458.198,58.781,1.,8,-6.886,2.4]])
  var replaced_garden=0
  rng.seed=613849
  for r in stems:
@@ -738,6 +743,12 @@ func settle(d,loader=null):
   var size=Vector3(rnd(.77,1.05),rnd(.958,1.18),rnd(.76,1.04))*scale0
   var pose=Transform3D(twist.scaled_local(size),foot)
   var pattern=templates[rng.randi()%5]
+  if r.size()==6 and r[3]==8:
+   var bounds=pattern["Canopy"].get_aabb()
+   var width=r[5]/maxf(bounds.size.x,bounds.size.z)
+   size=Vector3(width,(r[4]-foot.y)/bounds.end.y,width)
+   pose=Transform3D(twist.scaled_local(size),foot)
+   print("TW_MOS tree21 ",foot," ",size)
   if Vector2(x,z) in measured:
    replaced_garden+=1
    continue

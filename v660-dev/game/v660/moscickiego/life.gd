@@ -112,6 +112,11 @@ static func footway(p,n,side,drift=0.):
  width=lerpf(width,6.57 if side<0 else 7.72,smoothstep(1760.,1804.,-p.x))
  width+=1.33*third_lane(p.x)
  if side>0:
+  # Footway 1078553384 follows the house side of the tree strip.
+  # At no. 21 the pavement centre lies 1.3 to 1.75 m off the facade.
+  var frontage=minf(smoothstep(450.,457.,-p.x),smoothstep(-487.,-478.,p.x))
+  width=lerpf(width,6.18,frontage)
+  drift*=1.-.44*frontage
   # Public footway 971763573 runs behind stop 01 and its boarding apron.
   var strip_weight=minf(smoothstep(612.,631.,-p.x),smoothstep(-827.,-813.,p.x))
   width-=.55*minf(smoothstep(208.,214.,-p.x),smoothstep(-235.,-229.,p.x))
