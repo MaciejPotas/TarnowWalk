@@ -1,0 +1,7 @@
+# W660C154 - Zakątna 14, zaplecze Wekslarskiej 13
+
+[Baza C153](checkpoint153.md), [QA](../../qa/README.md), [balustrada przy lewej krawędzi](https://fotopolska.eu/1631/1631870/Tarnow_Wekslarska_15.jpg), [widok od Bernardyńskiej](https://fotopolska.eu/1496/1496597/Tarnow_ul_Zakatna.jpg).
+
+- DC38. Osobny balkon z prostą stalową balustradą, wspornikami i wysokim oknem z żaluzjami. Rura, gzyms, cokół i okna. Zachowano trzy osie parteru i środkowe drzwi. Na zdjęciu tę część zasłania żywopłot. Otwory poza osią balkonową są przybliżone. Próg oparto na lokalnej rzędnej gruntu, maksymalna odchyłka podstawy drzwi spadła z 50,77 do 12,13 mm. Górna powierzchnia stopnia 19 mm powyżej podstawy.
+- zak14 obejmuje DC38 i sąsiadów DC39 i DC37. 12 par. Lokalny audyt DC38 razem z C153 dał 84/100. Po audycie wydłużono listwy do ramy i dodano żaluzję górnej części prawego skrzydła. Płyta wchodzi w mur na 85 mm i kończy się 280 mm przed stykiem z nr 15. 5 punktów progu, 324 pozycje kapsuły, maksymalny skok 5,08 mm. Podgląd 16,738 s. 377 testów QA i 6 floty.
+- Następnie [Wekslarska 15](https://fotopolska.eu/2249/2249753/Tarnow_Wekslarska_15.webp). Balkon z zadaszeniem na ścianie 3, przeszklona konstrukcja przy uskoku, ogrodzenie i żywopłot. Sprawdzić [przejście](https://images.hive.blog/DQmaqxCe8iFYxdYwo7m1EjKYeqyaTKhxfdc8YWSSLcRiD8c/IMG_9288-crop.jpg) w stronę hotelu. Windows nadal C151, 33 PASS i 277 otwartych. Wymagać 589 par, 17 nowych ujęć DC39 i 24 DC38 oraz nowych ujęć DC37. Do sprawdzenia pełna scena i ponowna ocena.
