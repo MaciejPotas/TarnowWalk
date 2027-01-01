@@ -901,7 +901,7 @@ func block(row):
      M18.foundation(self,mid,axis,front,l,y,yaw)
     else:box(mid+Vector3.UP*(y+.17)+front*.095,Vector3(l,.61,.16),plaster,yaw,wall_color.darkened(.41))
    var close_street=mid.x>250. or mid.z>23. or mid.z< -168.
-   if close_street and l>4.2 and high-y>3.97:
+   if close_street and l>4.2 and high-y>3.97 and row[0]!="D76E":
     var edge_pos=mid-axis*(l*.5-.24)
     box(edge_pos+Vector3.UP*(high+y)*.5+front*.19,Vector3(.107,high-y,.117),metal,yaw)
     for band in range(1,int(high-y),2):

@@ -31,12 +31,18 @@ def audit(tag):
     rings,*_,meta=survey(tag)
     root=qa/("probe"+tag)
     data=surfaces(root,(root/"engine.log").read_text("utf-8-sig"))
+    report=planes(data,rings,modern=int(tag.removeprefix('W660C'))>=185)
+    return save_report(tag,meta,report)
+
+
+def planes(data,rings,modern=True):
     panels=data["OldTownEast/Zydowska_4_D76E"]
     verify(panels,"no D76E mesh")
     ring=rings["D76E"]
     report={}
     for side,face,axes,levels,door in (
             ("south",3,(1.107,3.358),(12.417,15.419),1.091),
+            ("north",0,(1.372,2.923),(12.111,15.147,18.251),1.372) if modern else
             ("north",0,(1.01,2.683),(11.397,13.663,15.919),1.01)):
         a,b=ring[face],ring[face-1]
         triangles=[]
@@ -60,6 +66,10 @@ def audit(tag):
         leaf=depth(triangles,door+.138,8.48)
         verify(.315<leaf<.39,("door",side,leaf))
         report[side]=dict(sashes=details,door_depth=leaf,triangles=len(triangles))
+    return report
+
+
+def save_report(tag,meta,report):
     docs=game/"docs/v660"
     evidence=json.loads((docs/f"evidence-yard{tag}.json").read_bytes())
     verify(meta["pck"]==evidence["pck"],"different export")

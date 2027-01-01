@@ -1,0 +1,8 @@
+# W660C185 - Żydowska 4 i plac Rybny 9
+
+[Południe MZB](https://www.mzb.tarnow.pl/uploads/z4_po_poludnie.jpg), [północ MZB](https://www.mzb.tarnow.pl/uploads/z4_po_polnoc.jpg), [widok z placu](https://fotopolska.eu/1717/1717574/Tarnow_Rybny_9.jpg), [QA](../../qa/README.md).
+
+- Od Żydowskiej zachowano dwa piętra i gzyms. Dodano numer, tło witryny z kartką bez odtwarzania treści i zamek szafki. Usunięto automatyczną latarnię i zdublowane rury. Od placu przebudowano trzy piętra do wysokości zmierzonego okapu 20,084-20,154 m i przesunięto osie. Odtworzono gładką ścianę, kratę w drzwiach i naświetlu oraz spust. Rysunek kraty i dokładne osie są przybliżone.
+- Na wycinku jednej działki porównano po 16 ujęć w dwóch iteracjach. Ostatni podgląd 12,856 s, pierwszy kadr po 11,512 s. Niezależna ocena lokalna 88/100. Zapis geometrii z testu bez okna potwierdza 4 i 6 ościeży o głębokości 144,49-144,51 mm oraz dwa skrzydła drzwi. Zachowano archiwalny profil pomiarowy do C184.
+- Dwanaście tras, 510 próbek, do 5,969 mm różnicy wysokości. 18 promieni potwierdza barierę zamkniętego portalu na 418,5 mm. Po obniżeniu stopni o 80 i 15 mm kontroler wszedł bez skoku po trzy razy z każdej strony. W każdej próbie 25 klatek na stopniu. Wysokości od południa 114-156 mm, od północy 124-140 mm. Testy QA 387, floty 6, wszystkie przeszły.
+- Następne jest E08B. Sprawdzić połączenie spustu z placem Rybnym 10 oraz sąsiednie krawędzie. Historyczna oś pomiarowa od Żydowskiej została zachowana, rzeczywiste dojścia mają osobny pomiar. W wydaniu Windows porównać C182, zebrać 7 kamer D76E i 16 detali oraz ponowić pomiar geometrii. Status odbioru pozostaje otwarty.

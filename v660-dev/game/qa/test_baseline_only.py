@@ -3,6 +3,16 @@ from historic_check import new_baselines, VIEWS
 
 
 class ExtraBaselines(unittest.TestCase):
+    def test_both_rybny9_facades_required(self):
+        from historic_check import RYBNY9_DETAILS,C182_DETAILS
+        ids=['DD17','DDE6','DDB2']
+        old={'views/'+pid+'-'+v for pid in ids for v in VIEWS|{'control'}}|C182_DETAILS
+        extra={'views/D76E-'+v for v in VIEWS|{'control'}}|RYBNY9_DETAILS
+        self.assertEqual(len(extra),23)
+        self.assertEqual(new_baselines(old,old|extra,ids,['D76E']),sorted(extra))
+        for key in extra:
+            with self.assertRaises(ValueError):new_baselines(old,(old|extra)-{key},ids,['D76E'])
+
     def test_pharmacy_needs_all_views_and_stara(self):
         from historic_check import PHARMACY_DETAILS,C182_DETAILS
         ids=['DD17','DDE6','DDB2']
