@@ -664,9 +664,13 @@ func block(row):
  # Single arcaded terrace in front of Taras 5/5a. The OSM footprint has
  # no measured height. A three-storey default hid both historic facades.
  if row[0]=="osm-213811713":top=3.553
+ # Low flat enclosure visible below the first floor of Kreta 2.
+ if row[0]=="osm-213811661":
+  top=base+2.42
+  if measuring:print("TW_DCFA_LOW ",JSON.stringify([base,top]))
  var regular_levels=int(row[5]) if row[5]>0 else clampi(roundi(row[3]/3.55),1,6)
  var wall_color=Color(["cdafa0","dbc89d","c4c5b7","caaf87","cab99c","cbb7ad","b5b4ac","c5b596"][seed_id%8])
- var styles={"D650":["e5d6b3",2],"D651":["e7be68",3],"D706":["e6d9af",2],"D709":["e2dcc8",2],"DDE6":["e3cbcc",3],"DD17":["dbbcb0",3],"D828":["efd2c4",3],"DCF9":["cdb5a8",3],"DCFA":["eedda4",3],"DDB2":["edddbf",2],"D76E":["dedacd",2],"E08C":["e6dfc9",2],"DB79":["d6a195",3],"DB78":["dec8b6",3],"DB77":["efd9aa",2]}
+ var styles={"D650":["e5d6b3",2],"D651":["e7be68",3],"D706":["e6d9af",2],"D709":["e2dcc8",2],"DDE6":["e3cbcc",3],"DD17":["dbbcb0",3],"D828":["efd2c4",3],"DCF9":["cdb5a8",3],"DCFA":["dfae9a",3],"DDB2":["edddbf",2],"D76E":["dedacd",2],"E08C":["e6dfc9",2],"DB79":["d6a195",3],"DB78":["dec8b6",3],"DB77":["efd9aa",2]}
  if row[6]=="PLAN":
   wall_color=Color(row[9])
   if row[10] in ["stone","cornice"]:styles[row[0]]=[row[9],regular_levels]
@@ -677,6 +681,7 @@ func block(row):
  if row[0]=="E012":wall_color=Color("b9a998")
  if row[0]=="D7F4":wall_color=Color("c68e53")
  if row[0]=="E0D3":wall_color=Color("c4bdbe")
+ if row[0]=="osm-213811661":wall_color=Color("c47c64")
  if row[0] in styles:
   wall_color=Color(styles[row[0]][0])
   regular_levels=styles[row[0]][1]
@@ -844,6 +849,10 @@ func block(row):
   if row[0]=="D825" and i==2:continue
   if row[0]=="112A" and i==0:continue
   if row[0]=="osm-213811713":continue
+  if row[0]=="osm-213811661":
+   box(mid+Vector3.UP*(top-.046)+front*.061,Vector3(l+.093,.107,.166),trim,yaw,Color("483934"))
+   box(mid+Vector3.UP*(top-.192)+front*.073,Vector3(l+.078,.198,.091),plaster,yaw,Color("bd715b"))
+   continue
   if row[0]=="E0D1" and i in [0,1,4]:continue
   if row[0]=="E08E" and i in [0,4]:continue
   if row[0]=="E0B1" and i==12:continue
@@ -914,7 +923,7 @@ func block(row):
   # DC36 has two shared walls and two custom elevations. At DC35
   # preserve only the exposed rear segment (0) and the original collision.
   # No. 9 abuts no. 7 and Zakatna 12 along both flanks.
-  var custom_return=row[0]=="D828" or (row[0]=="DCF1" and i in [1,2,3,4,5]) or (row[0]=="DCF0" and i in [1,3,4,5,6]) or (row[0]=="DCEF" and i in [0,1,3,5,6,10,11]) or row[0] in ["D9A4","DC39"] or row[0]=="DC38" or row[0]=="DC37" or (row[0]=="twL02" and i in [0,1]) or (row[0]=="E092" and i in [3,4,5,7]) or (row[0]=="DCF3" and i in [0,1,7,8]) or (row[0]=="DD16" and i in [1,2,3,4,5,6,7]) or row[0] in ["E08F","E08D","E6DF","E094","DC94","DCF4","DCF5"] or (row[0]=="E090" and (i==7 or i in preload("res://v660/skwer.gd").EDGES)) or (row[0]=="E091" and i in [0,2,3]) or row[0]=="DCF7" or row[0]=="DCF6" or row[0]=="DC36" or (row[0]=="DC35" and i in [1,2,3,4,5]) or preload("res://v660/waska.gd").owns(row[0],i)
+  var custom_return=row[0] in ["D828","DCFA"] or (row[0]=="DCF1" and i in [1,2,3,4,5]) or (row[0]=="DCF0" and i in [1,3,4,5,6]) or (row[0]=="DCEF" and i in [0,1,3,5,6,10,11]) or row[0] in ["D9A4","DC39"] or row[0]=="DC38" or row[0]=="DC37" or (row[0]=="twL02" and i in [0,1]) or (row[0]=="E092" and i in [3,4,5,7]) or (row[0]=="DCF3" and i in [0,1,7,8]) or (row[0]=="DD16" and i in [1,2,3,4,5,6,7]) or row[0] in ["E08F","E08D","E6DF","E094","DC94","DCF4","DCF5"] or (row[0]=="E090" and (i==7 or i in preload("res://v660/skwer.gd").EDGES)) or (row[0]=="E091" and i in [0,2,3]) or row[0]=="DCF7" or row[0]=="DCF6" or row[0]=="DC36" or (row[0]=="DC35" and i in [1,2,3,4,5]) or preload("res://v660/waska.gd").owns(row[0],i)
   var shop47=row[0]=="E093" and i==0
   if blind_gable:
    preload("res://v660/hungarian_square.gd").gable(self,mid,axis,front,l,yaw,low,high)

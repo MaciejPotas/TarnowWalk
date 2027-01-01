@@ -1,5 +1,13 @@
 # QA Tarnów Walk 3D 6.6.0
 
+## Żydowska 13 i Kręta 4 od C172
+
+Wycinek zyd13 obejmuje DCF9 z sąsiadem DCFA. Wykonaj 21 porównań DCF9 i dodatkowe DCFA-corner11, w tym kontrolę styku na DCF9-ridge13 i czytelności liter na DCF9-sign13. Osiem tras ma łącznie 864 pozycje. W pełnym logu sprawdź zydowska13.check(log) oraz dotychczasowe testy witryn i Krętej. Z DCF9 dochodzi siedem bazowych i 21 nowych szczegółów. Dla całej trójki D828, DCFA, DCF9 potrzebne jest 914 kadrów łącznie z 830 z C169. Nie licz ponownie DCFA-corner11 jako nowej kamery.
+
+## Żydowska 11 i Kręta 2 od C171
+
+Wycinek zyd11 buduje DCFA, D828 oraz przyległą niską przybudówkę. Stosuj procedurę zyd9 z podmianą nazwy obszaru. Zachowaj 21 kamer i oba zestawy tras. Kontroluj wyjście na Krętą, wysokość przybudówki, balkon, kierunek ściany i podwórze. Trzy trasy za D828 kończą się 0,542 m przed narożnikiem. Ich przedłużenia muszą trafić w Lot_DCFA. W logu Windows zydowska11.check(log) obejmuje również zydowska9.check(log). Sprawdź pełną tabelę zamkniętych wejść po usunięciu dwóch zapisów przy przybudówce. Dla pary D828 i DCFA do 830 kadrów C169 dochodzi 14 bazowych i 42 szczegóły. Oba adresy wymagają porównania po pierwszym zapisie bazy.
+
 ## Żydowska 9 od C170
 
 Do korekt D828 używaj tylko wycinka zyd9. Uruchom python -B qa/spot660.py NAZWA --probe zyd9, po sukcesie jeden podgląd przez kolejkę engine660.py --mode preview --right-window według procedury poniżej, następnie python -B qa/spot660.py NAZWA --verify zyd9. Weryfikuj 21 widoków, siedem trójkątów dachu, oba progi, sześć dojść i 834 pozycje TW_D828_FOOT. Przy zmianach walidatora w Pythonie ponownie sprawdź zachowany log i obrazy. Dla kontroli styku dodaj wyłącznie potrzebnego sąsiada. W pełnym logu wywołaj zydowska9.check(log), zachowaj 830 dotychczasowych kadrów i dodaj siedem bazowych D828 oraz 21 szczegółów. Pierwsze ujęcia D828 są bazą do porównania.
