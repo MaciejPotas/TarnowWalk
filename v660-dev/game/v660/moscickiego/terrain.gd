@@ -234,6 +234,39 @@ static func corner24(d):
    d.street_correction[key]=d.street_correction.get(key,0.)+old-level
    d.data[k]=level
 
+static func approach27(d):
+ var axis=Vector2(32.67,-2.42).normalized()
+ for x in range(-723,-634):
+  for z in range(31,83):
+   var k=((z-d.Z)*d.W+x-d.X)*3
+   var old=d.data[k]
+   var offset=Vector2(x+695.09,z-64.38)
+   var s=axis.dot(offset)
+   var v=axis.cross(offset)
+   var apron=.147+.047*(1.-smoothstep(4.,8.,s))
+   var yard=.019+.08*smoothstep(1.,11.,s)-.177*smoothstep(14.,25.,s)
+   var rise=smoothstep(1.94,4.64,v)*(.23+.291*smoothstep(3.,21.,s))
+   rise*=smoothstep(1.,8.,s)*(1.-smoothstep(26.,29.,s))
+   var path=.176+.061*clampf(v-1.42,0.,8.12)
+   var east=.036+.096*smoothstep(-1.,3.,v)+.094*smoothstep(1.8,5.6,s-32.76)
+   var h=lerpf(yard,apron+rise,smoothstep(-11.,-2.,v))
+   h=lerpf(h,path,(1.-smoothstep(1.12,4.,absf(s-2.45)))*smoothstep(.59,1.66,v))
+   h=lerpf(h,east,smoothstep(30.,34.,s))
+   h+=.379*smoothstep(6.11,12.486,v)*smoothstep(25.8,29.,s)
+   h=lerpf(h,.042+.632*smoothstep(-4.3,9.2,v),1.-smoothstep(2.14,6.51,absf(s+4.48)))
+   h=lerpf(h,.105+.392*smoothstep(.04,13.,v),smoothstep(34.4,38.2,s))
+   h=lerpf(h,.684+.021*(v-8.),smoothstep(3.21,8.52,v)*(1.-smoothstep(2.1,4.8,absf(s+1.85))))
+   # Tie both approaches to the unchanged public road before fading.
+   h=lerpf(h,.636,smoothstep(72.,78.,z))
+   var weight=smoothstep(-24.,-4.1,s)*(1.-smoothstep(38.1,58.,s))
+   weight*=smoothstep(-29.,-14.,v)*(1.-smoothstep(12.,23.,v))
+   weight*=1.-smoothstep(76.,82.,z)
+   var level=lerpf(old,-14.346+h,weight)
+   if absf(level-old)<.00001:continue
+   var key=Vector2i(x,z)
+   d.street_correction[key]=d.street_correction.get(key,0.)+old-level
+   d.data[k]=level
+
 static func passage26(d):
  var axis=Vector2(-11.39,3.15).normalized()
  for x in range(-482,-449):
@@ -304,6 +337,7 @@ static func connect_grid(d,west_needed=true):
  strusinska(d)
  front23(d)
  bank25(d)
+ approach27(d)
  if not west_needed:return
  # The adjacent district owns only its terrain. Reuse the same triangulator,
  # material and physics as the centre without changing existing sample indices.

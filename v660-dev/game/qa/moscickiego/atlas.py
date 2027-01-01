@@ -256,6 +256,9 @@ def entries():
         if key in ('DF79','DF7A'):
             r['notes']+='\n\n'+(DOC/'references/przejazd26.md').read_text('utf-8-sig')
             r['renders']=r['renders'].replace('mos-26d3','mos-26c2 mos-26d3 mos-26e1')+' mos-26g1 mos-26h1'
+        if key=='DF44':
+            r['notes']+='\n\n'+(DOC/'references/wejscia27.md').read_text('utf-8-sig')
+            r['renders']=r['renders'].replace('mos-27d2','mos-27c mos-27d2 mos-27e1').replace('mos-27h1','mos-27g1 mos-27h1')
         if key=='DF7B':
             r['renders']=r['renders'].replace('mos-24g','mos-24f mos-24g')
         if key in ('DF7B','DF37','DF7C'):

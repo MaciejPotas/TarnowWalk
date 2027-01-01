@@ -661,6 +661,18 @@ void fragment(){
  }
  // DF7D raised planting beds, with a continuous drive from the
  // opening in the wall. Keep the existing wet and snow response.
+ if(p.x> -697. && p.x< -660. && p.y>61. && p.y<76.){
+  vec2 rel27=p-vec2(-695.09,64.38);
+  vec2 q27=vec2(dot(rel27,vec2(.99727,-.07387)),dot(rel27,vec2(.07387,.99727)));
+  float walk27=abs(q27.x-1.79+.032*q27.y)-.94;
+  float bed27=min(min(q27.x-.04,29.07-q27.x),min(q27.y-1.91,10.45-q27.y));
+  bed27=min(bed27,walk27);
+  float mask27=smoothstep(.022,.137,bed27);
+  vec3 turf27=mix(vec3(.028,.063,.014),vec3(.132,.172,.051),drift.a)*(.56+.87*grain.a);
+  base=mix(base,turf27,mask27);
+  base=mix(base,vec3(.27,.238,.218),1.-smoothstep(.028,.074,abs(bed27)));
+  cover=mix(cover,float(winter)*(.672+.209*drift.a),mask27);
+ }
  if(p.x< -391. && p.x> -418. && p.y>50. && p.y<70.){
   vec2 garden20=p-vec2(-391.81,61.11);
   vec2 uv20=vec2(dot(garden20,vec2(-.93810,.34635)),dot(garden20,vec2(-.34635,-.93810)));

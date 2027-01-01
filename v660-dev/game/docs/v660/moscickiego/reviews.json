@@ -1174,5 +1174,38 @@
         "18/15/11/9/9/8/4/5/5 · 47 ujęć. Po zmianie 1458 próbek ze spadkiem do 4,63%, 1528 kontaktów kół."
       ]
     ]
+  ],
+  "DF44": [
+    "LOCAL_ACCEPTED",
+    "MOS-063",
+    "Witryny sklepu, konstrukcja belki i tylne otwory przybliżone. Skarpa w trawie za niska lokalnie o ok. 41 cm.",
+    "Zbadać oddzielny profil skarpy, drzewa, płot i skręty w dojazdy.",
+    [
+      [
+        "mos-27a",
+        29,
+        "13/3/3/4/0/3/0/1/2 · 30 widoków. Kalenica ponad metr za wysoko, brak lukarn i obu wejść we właściwych miejscach."
+      ],
+      [
+        "mos-27b",
+        66,
+        "15/15/11/3/8/7/4/2/1 · 30 ujęć. Szczyt i schody gabinetu oraz wejście sklepu."
+      ],
+      [
+        "mos-27d2",
+        84,
+        "18/17/13/8/9/8/5/3/3 · 40 ujęć. Poprawione lukarny, panele i oświetlenie. 1355 kroków, 1815 pomiarów dojazdów."
+      ],
+      [
+        "mos-27f2",
+        86,
+        "18/17/13/7/9/8/5/4/5 · 44 ujęcia. Zniknął szew jezdni. 1562 trójkąty oraz 2240 kontaktów kół."
+      ],
+      [
+        "mos-27h1",
+        88,
+        "18/17/13/9/9/8/5/4/5 · 47 ujęć z trzema sąsiadami. 1239 dodatkowych próbek na brzegu parkingu, maksimum 9,45%."
+      ]
+    ]
   ]
 }
