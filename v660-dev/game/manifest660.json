@@ -35,7 +35,7 @@
     "licenses/Walowa.txt": "403e2909bca3e755c6a5e6630063dd06deb0dbb91800e8d78de5481b9c232a92"
   },
   "files_revision": "W660C189",
-  "revision": "MOS-081",
+  "revision": "MOS-082",
   "source": {
     "citylife/atmosphere.gd": "c352041034a5b16c8392121107129536de9c6143bd4d37f54d53c07c2261659d",
     "citylife/coach.gdshader": "33bf91aa6eebc50d7b23fe6368daed842e2f8307645ceea2602b94151636df1e",
@@ -258,12 +258,13 @@
     "v660/moscickiego/starowolskiego.gd": "db7b3c892fdcb9a1583abe67d57bfe3c3d49483d5a613486a8b245ffa40dc620",
     "v660/moscickiego/starowolskiego2a.gd": "7016ff789beff097a0e815ad6df6427445b862d0be105b74fa4c9216d67b4978",
     "v660/moscickiego/street.gd": "260d00bd20debd5aa81ba7f510fb9542b757afcc3f78a5fdd55392f8e65ed574",
-    "v660/moscickiego/survey.gd": "90c6f0067e5a913efb0e603dfb01586476b21af729ce0d34ab55ed5d60ef78a2",
-    "v660/moscickiego/terrain.gd": "a7bba9065a7d6867117553e900cbec5acf4d4b69e29d5fdba9a9cfb29c4af236",
+    "v660/moscickiego/survey.gd": "25cafccfb4dfcc474531406dfb9d1aa4b3d01f1f8a4460318d43731b375cfeb9",
+    "v660/moscickiego/terrain.gd": "00205b121fb675e6ead9953dd8a9dfd1ca5891e328eb92aefd4dde8e20094808",
     "v660/moscickiego/tile.gd": "ab20eb788eb4cb112ae9a386c763a51072737eb2001db134f29bd66f0dd28fcc",
     "v660/moscickiego/tour.gd": "b1ab90a166c79616fefe900fa67ee6267173dc9fcbddb1e42634b93c41eaaa65",
     "v660/moscickiego/tower.gd": "dc08fbd768aa7e6cd363f0f791f19f2fa1b0a4957a35986ffc7fd50654a7c03d",
     "v660/moscickiego/west.deflate": "1c5f6d05808b836fbf48b21ed9ba734dae7751bbfea40b81d0a18dcbfe3c30c7",
+    "v660/moscickiego/wilsona1.gd": "bf7b4804ce7273ca836989cdf3b381d8dc8e47ba3e59913399230521737126cd",
     "v660/moscickiego/yard.deflate": "168ba5a1fb5fc8a8f6ed7b8be161fbe1fd4e75069e898db305bc70020e1f09ad",
     "v660/motion_academy.gd": "2df0aec67223394f21c6c11f2393dc0cb3863827554d3845a51deb22029b155b",
     "v660/motion_ashlar.gdshader": "679fbcf5d7c102c35642bf83df44f634a65bf49fcb95e09a2f2a5ea1893bfbef",
@@ -407,5 +408,5 @@
     "v660/zydowska8.gd": "b54c17282a02b6450e48570d61d2cf09b947dabae420862511e0c51696f3c632",
     "v660/zydowska9.gd": "f086a0a685e7e0a3a8e95a298e12f894b62f05087bbbf77268dfca2842b1c7b2"
   },
-  "status": "Moscickiego 47 in development on W660C189. Packaged files refer to W660C189."
+  "status": "Wilsona 1 in development on W660C189. Packaged files refer to W660C189."
 }
