@@ -325,6 +325,7 @@ func setup(env,loader=null):
  if loader:await loader.stage(85,"Dawna dzielnica żydowska")
  load("res://v660/zydowska.gd").new().streets(self)
  load("res://v660/kreta.gd").new().streets(self)
+ load("res://v660/zydowska9.gd").new().street9(self)
  load("res://v660/walowa21.gd").new().streets(self)
  load("res://v660/targowa.gd").new().streets(self)
  load("res://v660/sowinskiego.gd").new().streets(self)
@@ -665,7 +666,7 @@ func block(row):
  if row[0]=="osm-213811713":top=3.553
  var regular_levels=int(row[5]) if row[5]>0 else clampi(roundi(row[3]/3.55),1,6)
  var wall_color=Color(["cdafa0","dbc89d","c4c5b7","caaf87","cab99c","cbb7ad","b5b4ac","c5b596"][seed_id%8])
- var styles={"D650":["e5d6b3",2],"D651":["e7be68",3],"D706":["e6d9af",2],"D709":["e2dcc8",2],"DDE6":["e3cbcc",3],"DD17":["dbbcb0",3],"D828":["e3d6af",3],"DCF9":["cdb5a8",3],"DCFA":["eedda4",3],"DDB2":["edddbf",2],"D76E":["dedacd",2],"E08C":["e6dfc9",2],"DB79":["d6a195",3],"DB78":["dec8b6",3],"DB77":["efd9aa",2]}
+ var styles={"D650":["e5d6b3",2],"D651":["e7be68",3],"D706":["e6d9af",2],"D709":["e2dcc8",2],"DDE6":["e3cbcc",3],"DD17":["dbbcb0",3],"D828":["efd2c4",3],"DCF9":["cdb5a8",3],"DCFA":["eedda4",3],"DDB2":["edddbf",2],"D76E":["dedacd",2],"E08C":["e6dfc9",2],"DB79":["d6a195",3],"DB78":["dec8b6",3],"DB77":["efd9aa",2]}
  if row[6]=="PLAN":
   wall_color=Color(row[9])
   if row[10] in ["stone","cornice"]:styles[row[0]]=[row[9],regular_levels]
@@ -797,7 +798,8 @@ func block(row):
   if row[0]=="DF80" and i==5:continue
   if row[0]=="D678" and i in [5,6,7,8,9,10]:continue
   if preload("res://v660/walowa_27.gd").panel(self,row[0],i,u,v,low,high,front):continue
-  box(mid+Vector3.UP*(low+high)*.5+front*.016,Vector3(l,high-low,.11),plaster,yaw,wall_color)
+  var backing=-.023 if row[0]=="D828" else .016
+  box(mid+Vector3.UP*(low+high)*.5+front*backing,Vector3(l,high-low,.11),plaster,yaw,wall_color)
   if row[0]=="DF80" and i in [0,1,2,3,4,6,7,8]:continue
   if row[0]=="DB29" and i in [0,8,9,10]:continue
   if row[0]=="E013" and i!=9:continue
@@ -909,7 +911,7 @@ func block(row):
   # DC36 has two shared walls and two custom elevations. At DC35
   # preserve only the exposed rear segment (0) and the original collision.
   # No. 9 abuts no. 7 and Zakatna 12 along both flanks.
-  var custom_return=(row[0]=="DCF1" and i in [1,2,3,4,5]) or (row[0]=="DCF0" and i in [1,3,4,5,6]) or (row[0]=="DCEF" and i in [0,1,3,5,6,10,11]) or row[0] in ["D9A4","DC39"] or row[0]=="DC38" or row[0]=="DC37" or (row[0]=="twL02" and i in [0,1]) or (row[0]=="E092" and i in [3,4,5,7]) or (row[0]=="DCF3" and i in [0,1,7,8]) or (row[0]=="DD16" and i in [1,2,3,4,5,6,7]) or row[0] in ["E08F","E08D","E6DF","E094","DC94","DCF4","DCF5"] or (row[0]=="E090" and (i==7 or i in preload("res://v660/skwer.gd").EDGES)) or (row[0]=="E091" and i in [0,2,3]) or row[0]=="DCF7" or row[0]=="DCF6" or row[0]=="DC36" or (row[0]=="DC35" and i in [1,2,3,4,5]) or preload("res://v660/waska.gd").owns(row[0],i)
+  var custom_return=row[0]=="D828" or (row[0]=="DCF1" and i in [1,2,3,4,5]) or (row[0]=="DCF0" and i in [1,3,4,5,6]) or (row[0]=="DCEF" and i in [0,1,3,5,6,10,11]) or row[0] in ["D9A4","DC39"] or row[0]=="DC38" or row[0]=="DC37" or (row[0]=="twL02" and i in [0,1]) or (row[0]=="E092" and i in [3,4,5,7]) or (row[0]=="DCF3" and i in [0,1,7,8]) or (row[0]=="DD16" and i in [1,2,3,4,5,6,7]) or row[0] in ["E08F","E08D","E6DF","E094","DC94","DCF4","DCF5"] or (row[0]=="E090" and (i==7 or i in preload("res://v660/skwer.gd").EDGES)) or (row[0]=="E091" and i in [0,2,3]) or row[0]=="DCF7" or row[0]=="DCF6" or row[0]=="DC36" or (row[0]=="DC35" and i in [1,2,3,4,5]) or preload("res://v660/waska.gd").owns(row[0],i)
   var shop47=row[0]=="E093" and i==0
   if blind_gable:
    preload("res://v660/hungarian_square.gd").gable(self,mid,axis,front,l,yaw,low,high)
@@ -1091,7 +1093,7 @@ func draw_bay(face,pos,w,h,floor_num,j,entry,row,axis,yaw,primary,main_street,wa
  elif entry:decorated_door(pos,front,axis,w,h,yaw,wall_color)
  if styled and not entry:
   box(pos+Vector3.UP*(h*.5+.196)+front*.17,Vector3(w+.43,.127,.275),trim,yaw)
-  if floor_num==1 and j==bays/2 and row[0] in ["DB79","DB78","D828"] and l>6.:balcony(pos-Vector3.UP*h*.58,axis,front,yaw,w+.46)
+  if floor_num==1 and j==bays/2 and row[0] in ["DB79","DB78"] and l>6.:balcony(pos-Vector3.UP*h*.58,axis,front,yaw,w+.46)
  if row[6]=="PLAN" and not entry:
   if row[10]=="modern" and j%2==0 and floor_num>=1:
    balcony(pos-Vector3.UP*h*.58,axis,front,yaw,w+.23)

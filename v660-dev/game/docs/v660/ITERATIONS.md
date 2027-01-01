@@ -1,3 +1,7 @@
+## 2027-01-01 - W660C169
+
+[Wekslarska 7, 5, 3 i 1 z Zakątną](checkpoint169.md), [pomiary](check169.json), [QA](../../qa/README.md). Odbiór czterech posesji. 84 starty, 776 par i 54 nowe ujęcia. 40 PASS, 270 otwartych pozycji. Zachować 830 kamer. Dalej D828, DCFA i DCF9 przy Bimie. Mościckiego pozostaje wstrzymana.
+
 ## 2027-01-01 - W660C164
 
 [Wekslarska 7, 5, 3 i 1](checkpoint164.md), [pomiary](check164.json), [QA](../../qa/README.md). 84 starty, 679 par i 97 nowych ujęć. Zachować 776 kamer. 36 PASS i 274 otwarte pozycje, cztery nowe bazy bez ostatecznego odbioru. Dalej Zakątna 8 i 6, potem 4 i 2. Mościckiego pozostaje wstrzymana na nr 20.

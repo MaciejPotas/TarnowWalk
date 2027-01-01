@@ -331,6 +331,20 @@ class SpotTest(unittest.TestCase):
                     with self.assertRaises(ValueError):z2.check(fixture.replace(token,'99',1),True)
                 with self.assertRaises(ValueError):z2.check(fixture+'TW660 access path ["DCF2",309,-47]\n')
                 start+=fixture
+            if area=='zyd9':
+                import zydowska9 as z9
+                fixture='TW_ARCH_SLOPES {"D828":7}\n'
+                for s,k,i,*ref in z9.WINDOWS:
+                    fixture+='TW660 bay '+json.dumps(['D828',s,k,i,(s,k,i) in z9.ENTRIES,*ref])+'\n'
+                    if (s,k,i) in z9.ENTRIES:
+                        fixture+='TW660 door paving '+json.dumps(['D828',s,i,['road'],[[.012,1.,0,[]]]*5])+'\n'
+                        samples=[[v,'road',.00018,'town/Lot_D828'] for v in z9.GROUND[z9.ENTRIES.index((s,k,i))]]
+                        fixture+='TW660 access path '+json.dumps(['D828',*ref[:3],ref[-1],0.,1.,samples])+'\n'
+                tracks=[[a+(b-a)*j/(n-1) for j in range(n)] for n,a,b in z9.TRACKS]
+                fixture+='TW_D828_FOOT '+json.dumps(tracks)+'\n'
+                for token in ('TW_D828_FOOT','321.961823','2.45','2.14','5.696053','5.866096','5.713218','0.012','0.00018','Lot_D828','false'):
+                    with self.assertRaises(ValueError):z9.check(fixture.replace(token,'99',1),True)
+                start+=fixture
             if area=='zak4':
                 import zakatna4 as z4
                 fixture='TW_ARCH_SLOPES {"DCF1":6}\n'
