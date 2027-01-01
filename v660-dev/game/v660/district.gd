@@ -859,7 +859,9 @@ func block(row):
   if row[0]=="E08E" and i in [0,4]:continue
   if row[0]=="E0B1" and i==12:continue
   if row[0]=="E0B2" and i==1:continue
-  if row[0]=="E08C" and i==2:continue
+  # E08C backs directly onto E08E. E08D and D76E touch the two sides.
+  # Keep the solid walls above and only the custom pharmacy entrance.
+  if row[0]=="E08C":continue
   if row[0]=="D63B" and i==3:continue
   if row[0]=="D63C" and i in [3,4]:continue
   if row[0] in ["DDB2","DDE6"] and i==0:continue
