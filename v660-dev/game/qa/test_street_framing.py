@@ -68,7 +68,7 @@ class FramingTest(unittest.TestCase):
         west={'DCF3-west','DCF3-elbow','DCF3-lantern','DCF3-shallow','DCF3-attic','DCF3-oblique','DCF3-seam','DCF3-courtwest','DCF3-bibi'}
         views.extend(view for line in lines if line.strip().startswith('["DCF3-')
                      for view in [json.loads(line.strip().rstrip(','))] if view[0] in west)
-        self.assertEqual(len(views),384)
+        self.assertEqual(len(views),426)
         for key,x,y,z,*_ in views:
             for lot,poly in lots.items():
                 self.assertTrue(clear(x,z,poly),key+' too close to '+lot)

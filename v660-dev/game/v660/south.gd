@@ -1094,7 +1094,227 @@ func wekslarska(single=false):
  for i in 6:rng.randf()
  if not single:weks_pair()
 
+static func six_probes(space):
+ var west=Vector3(324.715,0.,-52.108)
+ var east=Vector3(334.295,0.,-55.288)
+ var along=west.direction_to(east)
+ var street=along.cross(Vector3.UP)
+ var routes=[]
+ for offset in [.915,1.25,1.66]:
+  routes.append([west+street*offset,east+street*offset,104])
+ for offset in [.776,1.073]:
+  routes.append([west+street*offset+along*5.45,west+street*offset+along*9.88,52])
+ return preload("res://v660/wekslarska13.gd").check_tracks(space,routes,"TW_Z6_FOOT ")
+
+func six_window(k,i,x,y,w,tall,parcel="DCF0",side=4):
+ var p=pt(x,y,0.)
+ if d.measuring:d.survey_bays.append([parcel,side,k,i,false,p.x,p.z,p.y,w,tall])
+ var lime=Color("f1e9d8")
+ var grey=Color("ad9f8c")
+ box(x,y,.111,w+.198,tall+.209,.121,grey)
+ box(x,y,.181,w+.07,tall+.07,.032,Color("3d332f"))
+ box(x,y,.203,w,tall,.046,lime)
+ box(x,y,.226,w-.111,tall-.125,.031,Color("535055") if k else Color("444e48"),2)
+ for sign in [-1,1]:
+  box(x+sign*(w*.5-.084),y,.25,.034,tall-.091,.035,lime)
+  box(x,y+sign*(tall*.5-.081),.25,w-.114,.036,.035,lime)
+ box(x,y,.266,.074,tall-.054,.041,lime)
+ box(x,y+tall*.179,.269,w-.066,.071,.047,lime)
+ if parcel=="DCF0" and k==1 and i==2:
+  box(x,y-tall*.32,.252,w-.124,tall*.264,.037,Color("ded1bb"))
+  box(x,y-tall*.187,.273,w-.095,.062,.032,lime)
+ else:
+  box(x,y-tall*.5-.074,.221,w+.234,.118,.324,grey)
+  box(x,y-tall*.5-.01,.242,w+.253,.032,.362,Color("716760"))
+
+func six_rosette(start,across,iron):
+ for j in 28:
+  var a=TAU*j/28.
+  var b=TAU*(j+1)/28.
+  var p=start+(across*cos(a)+Vector3.UP*sin(a))*(.145+.063*cos(a*6.))
+  var q=start+(across*cos(b)+Vector3.UP*sin(b))*(.145+.063*cos(b*6.))
+  beam(p,q,.012,iron,1,6)
+ for dir in [-1.,1.]:
+  beam(start+Vector3.UP*.334*dir,start+Vector3.UP*.069*dir,.012,iron,1,6)
+  for sign in [-1.,1.]:
+   var last=start+across*.275*sign+Vector3.UP*.321*dir
+   for j in 14:
+    var angle=(j+1)*.349
+    var radius=.156-.008*j
+    var next=start+across*(.275-sin(angle)*radius)*sign+Vector3.UP*(.165+cos(angle)*radius)*dir
+    beam(last,next,.011,iron,1,5)
+    last=next
+
+func zakatna_six():
+ m.group="Zakatna_06"
+ var delta=Vector2(9.58,-3.18)
+ f=Transform3D(Basis(Vector3.UP,atan2(-delta.y,delta.x)),Vector3(324.715,0.,-52.108))
+ var lime=Color("ece2ce")
+ var grey=Color("b8a68e")
+ var timber=Color("493832")
+ var iron=Color("332b26")
+ var copper=Color("8b3826")
+ var span=delta.length()
+ box(span*.5,10.437,.042,span,11.154,.113,lime)
+ box(span*.5,5.451,.124,span,1.12,.071,grey)
+ for i in 23:
+  var x=.195+.441*i
+  box(x,15.854,.299,.128,.187,.812,timber)
+ box(span*.5,15.961,.356,span+.034,.143,.923,timber)
+ # Close the measured 160 mm rise along the street eave.
+ var fascia=m.layer(1)
+ for e in [[0.,15.994,9.92,16.154],[9.92,16.154,span,16.024]]:
+  var a=Vector3(e[0],e[1]+.026,-.036)
+  var b=Vector3(e[2],e[3]+.026,-.036)
+  fascia.quad(pt(a.x,15.92,.109),pt(b.x,15.92,.109),pt(b.x,b.y,.109),pt(a.x,a.y,.109),f.basis.z,timber)
+  fascia.quad(f*a,f*b,pt(b.x,b.y,.109),pt(a.x,a.y,.109),Vector3.UP,timber)
+ box(7.502,7.194,.153,.118,.612,.119,iron)
+ box(7.502,7.412,.228,.176,.057,.091,iron)
+ for item in [[4.735,10.241,.393],[5.177,10.169,.126]]:
+  beam(Vector3(item[0],item[1],.083),Vector3(item[0],item[1],item[2]),.019,iron)
+ for j in 17:
+  var a=j/17.
+  var b=(j+1)/17.
+  beam(Vector3(.193+4.542*a,10.392-.151*a-.293*sin(a*PI),.466),Vector3(.193+4.542*b,10.392-.151*b-.293*sin(b*PI),.466),.009,iron,1,6)
+ beam(Vector3(.193,10.392,.352),Vector3(.193,10.392,.466),.016,iron)
+ beam(Vector3(4.735,10.241,.39),Vector3(4.735,10.241,.466),.016,iron)
+ beam(Vector3(4.735,10.241,.466),Vector3(5.177,10.169,.126),.011,iron)
+ beam(Vector3(0.,15.986,.821),Vector3(span,15.986,.821),.093,Color("5d4b44"),1,12)
+ for x in [.193,9.886]:
+  beam(Vector3(x,5.065,.271),Vector3(x,15.621,.271),.084,copper,1,12)
+  beam(Vector3(x,15.621,.271),Vector3(x,15.98,.818),.089,copper,1,12)
+  for j in 6:
+   var y=5.875+j*1.831
+   box(x,y,.169,.145,.055,.183,iron)
+   beam(Vector3(x,y-.05,.271),Vector3(x,y+.05,.271),.094,copper,1,12)
+  beam(Vector3(x,5.064,.271),Vector3(x,6.258,.271),.102,iron,1,12)
+ six_window(0,0,1.368,7.199,1.113,1.826)
+ for k in [1,2]:
+  for i in 4:
+   var door=k==1 and i==2
+   six_window(k,i,[1.36,3.737,6.166,8.535][i],10.288 if door else (10.566 if k==1 else 13.846),1.127,2.411 if door else 1.851)
+ # Wall box, conduit and flower box against the west rainwater pipe.
+ box(3.017,7.176,.175,.391,.654,.197,iron)
+ box(3.017,7.171,.28,.317,.549,.023,Color("534943"))
+ box(3.017,7.298,.313,.228,.057,.068,iron)
+ beam(Vector3(3.017,5.375,.122),Vector3(3.017,6.904,.122),.024,iron)
+ box(1.368,6.373,.455,1.201,.215,.239,Color("823e2a"))
+ for x in [.941,1.792]:
+  box(x,6.222,.33,.06,.092,.511,iron)
+  box(x,6.351,.58,.06,.232,.053,iron)
+ for i in 15:
+  var x=.824+i*.078
+  var y=6.522+.073*sin(i*3.71)
+  beam(Vector3(x,6.457,.464),Vector3(x,y+.089,.464),.014,Color("394629"),1,5)
+  dot(x,y+.056,.486,.057,Color("45562f"),.083)
+  if i%3!=1:dot(x,y+.119,.521,.047,Color("983b32"),.045)
+ # Slab and projecting corbels under the two eastern axes.
+ var left=5.177
+ var right=9.465
+ box(7.321,8.951,.718,4.343,.211,1.397,Color("897769"))
+ box(7.321,9.051,.72,4.415,.064,1.431,Color("d8d1c4"))
+ for i in 6:
+  var x=5.417+i*.759
+  box(x,8.758,.626,.184,.199,1.214,Color("64584d"))
+  box(x,8.587,.344,.202,.171,.596,grey)
+ for side in [[Vector3(left,0.,1.394),Vector3.RIGHT,6],[Vector3(left,0.,.108),Vector3.BACK,2],[Vector3(right,0.,.108),Vector3.BACK,2]]:
+  var start=side[0]
+  var across=side[1]
+  var count=side[2]
+  var gap=(right-left)/6. if count==6 else .643
+  for y in [9.163,9.34,10.002,10.169]:
+   beam(start+Vector3.UP*y,start+Vector3.UP*y+across*count*gap,.027 if y>10.1 else .018,iron)
+  for i in count+1:
+   if count==2 and i==count:continue
+   var p=start+across*i*gap
+   beam(p+Vector3.UP*9.053,p+Vector3.UP*10.182,.024,iron,1,8)
+   if i<count:six_rosette(p+across*gap*.5+Vector3.UP*9.671,across,iron)
+
+static func four_probes(space):
+ var west=Vector3(314.675,0.,-49.068)
+ var east=Vector3(324.715,0.,-52.108)
+ var along=west.direction_to(east)
+ var street=along.cross(Vector3.UP)
+ var routes=[]
+ for offset in [.896,1.276,1.601]:
+  routes.append([west+street*offset,east+street*offset,108])
+ for offset in [-.345,0.,.345]:
+  var p=Vector3(320.908325,0.,-50.951332)+along*offset
+  routes.append([p+street*.771,p+street*1.72,18])
+ return preload("res://v660/wekslarska13.gd").check_tracks(space,routes,"TW_Z4_FOOT ")
+
+func zakatna_four():
+ m.group="Zakatna_04"
+ var wall=Color("dfd5ba")
+ var base=Color("998c76")
+ var metal=Color("615249")
+ var wood=Color("614333")
+ var cream=Color("e5dfcd")
+ var start=Vector3(314.675,0.,-49.068)
+ var bend=Vector3(322.155,0.,-51.328)
+ var finish=Vector3(324.715,0.,-52.108)
+ for side in [4,3]:
+  var a=start if side==4 else bend
+  var b=bend if side==4 else finish
+  var delta=b-a
+  var span=delta.length()
+  f=Transform3D(Basis(Vector3.UP,atan2(-delta.z,delta.x)),a)
+  var eave=13.844 if side==4 else 13.754
+  var drop=.09 if side==4 else .03
+  var pitch=atan2(-drop,span)
+  box(span*.5,9.08,.048,span,9.275,.096,wall)
+  box(span*.5,5.201,.106,span,1.416,.081,base)
+  box(span*.5,5.932,.131,span,.058,.094,Color("c5b697"))
+  box(span*.5,eave-drop*.5-.132,.21,span,.289,.612,wood,1,pitch)
+  box(span*.5,eave-drop*.5-.307,.142,span,.113,.351,cream,1,pitch)
+  beam(Vector3(0.,eave-.096,.495),Vector3(span,eave-drop-.096,.495),.088,metal,1,12)
+  if side==4:
+   for j in 3:
+    var x=[1.239,3.892,6.531][j]
+    six_window(1,j,x,11.632,1.112,1.896,"DCF1",side)
+    if j<2:six_window(0,2-j,x,7.254+j*.045,1.117,1.765,"DCF1",side)
+   # Keep the existing entrance centre, surveyed width and original height.
+   # The threshold follows the measured ground at the approach.
+   var x=span*5./6.
+   var p=pt(x,6.589,0.)
+   if d.measuring:
+    d.survey_bays.append(["DCF1",4,0,0,true,p.x,p.z,p.y,1.51,2.52])
+    d.survey_doors.append(["DCF1",p,f.basis.z,f.basis.x,2.52,1.51,4,0])
+   if not d.entrance_points.has("DCF1"):d.entrance_points["DCF1"]=[]
+   d.entrance_points["DCF1"].append([p,f.basis.z,f.basis.x,2.52])
+   box(x,6.615,.128,1.766,2.606,.139,Color("baab8e"))
+   box(x,6.589,.202,1.51,2.52,.053,Color("382d26"))
+   for sign in [-1,1]:
+    var leaf=x+sign*.363
+    box(leaf,6.398,.233,.711,2.138,.025,wood)
+    for k in 5:box(leaf+(k-2)*.131,6.401,.252,.113,2.032,.024,Color("78533d"))
+    for y in [5.477,6.226,7.294]:box(leaf,y,.273,.687,.112,.03,wood)
+    box(leaf,7.641,.238,.673,.287,.034,Color("514943"),2)
+   box(x-.104,6.33,.291,.071,.165,.052,metal)
+   box(x-.171,6.364,.327,.195,.037,.044,Color("a28157"))
+   box(x,7.96,.237,1.915,.113,.44,cream)
+  else:
+   six_window(1,0,1.283,11.637,1.085,1.864,"DCF1",side)
+   six_window(0,0,1.312,7.363,1.095,1.845,"DCF1",side)
+   box(1.312,6.513,.461,1.149,.204,.243,Color("704530"))
+   for x in [.952,1.672]:
+    box(x,6.381,.343,.066,.081,.518,metal)
+    box(x,6.506,.59,.056,.244,.056,metal)
+   for i in 12:
+    var x=.826+i*.088
+    var y=6.623+.041*sin(i*2.7)
+    dot(x,y,.442,.078,Color("44542c"),.103)
+    if i%2==1:dot(x,y+.064,.499,.048,Color("93392c"))
+   beam(Vector3(.112,5.154,.248),Vector3(.112,13.421,.248),.073,metal,1,11)
+   beam(Vector3(.112,13.421,.248),Vector3(.112,13.664,.494),.081,metal,1,11)
+   for y in [6.104,8.126,10.521,12.882]:
+    box(.112,y,.177,.155,.061,.215,wood)
+    beam(Vector3(.112,y-.045,.248),Vector3(.112,y+.045,.248),.084,metal)
+   beam(Vector3(.112,5.115,.248),Vector3(.112,6.167,.248),.094,Color("342e29"),1,11)
+
 func weks_pair(only=0):
+ if only!=5:zakatna_four()
+ if only!=3:zakatna_six()
  for building in [[318.965,-70.978,309.105,-67.848,5.77,7.95,3],[329.965,-74.338,318.965,-70.978,5.68,9.4,5]]:
   if only and building[6]!=only:continue
   var delta=Vector2(building[2]-building[0],building[3]-building[1])
@@ -1535,6 +1755,116 @@ static func seven_probes(space):
    routes.append([p+street*.82,p+street*1.78,17])
  return preload("res://v660/wekslarska13.gd").check_tracks(space,routes,"TW_W7_FOOT ")
 
+static func eight_probes(space):
+ var west=Vector3(334.30,0.,-55.29)
+ var east=Vector3(343.56,0.,-58.02)
+ var along=west.direction_to(east)
+ var street=along.cross(Vector3.UP)
+ var routes=[]
+ for offset in [1.035,1.31,1.68]:
+  routes.append([west+street*offset,east+street*offset,99])
+ for offset in [.965,1.12]:
+  routes.append([west+street*offset+along*2.35,west+street*offset+along*4.12,37])
+ return preload("res://v660/wekslarska13.gd").check_tracks(space,routes,"TW_Z8_FOOT ")
+
+func zakatna_eight():
+ m.group="Zakatna_08"
+ var delta=Vector2(9.26,-2.73)
+ f=Transform3D(Basis(Vector3.UP,atan2(-delta.y,delta.x)),Vector3(334.30,0.,-55.29))
+ var cream=Color("f1ddba")
+ var base=Color("737780")
+ var oak=Color("534138")
+ var rail=Color("30614a")
+ var metal=Color("63524a")
+ # The imported roof rises to a ridge at the buttress, then
+ # steps down at the narrower wing to the east.
+ var skin=m.layer(1)
+ for row in [[0.,2.751,12.584,15.424],[2.751,3.387,15.424,16.094],[3.387,3.562,16.094,15.924],[3.562,7.054,15.924,12.494]]:
+  skin.quad(pt(row[0],4.93,.083),pt(row[1],4.93,.083),pt(row[1],row[3],.083),pt(row[0],row[2],.083),f.basis.z,cream)
+  var a=Vector3(row[0],row[2],.632)
+  var b=Vector3(row[1],row[3],.632)
+  var lip=Vector3.UP*.091
+  skin.quad(pt(a.x,a.y,-.034)-lip,pt(b.x,b.y,-.034)-lip,f*b-lip,f*a-lip,Vector3.DOWN,oak)
+  beam(Vector3(a.x,a.y-.079,.169),Vector3(b.x,b.y-.079,.169),.082,oak,1,6)
+  beam(a,b,.107,oak,1,6)
+  beam(a+Vector3.UP*.072,b+Vector3.UP*.072,.057,metal)
+ beam(Vector3(3.387,15.934,.095),Vector3(3.387,15.934,.635),.084,oak,1,8)
+ box(8.35,7.016,.031,2.603,4.23,.118,cream)
+ box(4.826,5.51,.115,9.653,1.328,.098,base)
+ box(4.826,6.17,.169,9.653,.035,.038,Color("aca293"))
+ # Close the exposed cheek and cover the terrace below it.
+ skin.quad(pt(7.05,9.,.082),pt(7.231,9.,-6.105),pt(7.231,12.424,-6.105),pt(7.059,12.494,.082),f.basis.x,cream)
+ box(8.32,9.083,-2.95,2.671,.156,6.19,metal)
+ box(8.36,9.157,.266,2.598,.182,.842,oak)
+ beam(Vector3(7.048,9.128,.702),Vector3(9.63,9.128,.702),.079,Color("824538"),1,12)
+ beam(Vector3(7.048,9.128,.702),Vector3(6.926,9.128,.272),.058,Color("824538"))
+ for i in 7:box(7.117+i*.39,9.016,.262,.111,.156,.797,oak)
+ for y in [9.363,10.122,10.252]:
+  box(8.36,y,.644,2.501,.044,.059,rail)
+  for x in [7.108,9.588]:box(x,y,.327,.055,.044,.638,rail)
+ for i in 17:
+  var x=7.108+i*.155
+  box(x,9.752,.64,.029,1.014,.033,rail)
+  if i%2==1:dot(x,9.739,.647,.062,rail)
+ for x in [7.108,9.588]:
+  for j in 4:box(x,9.752,.078+j*.142,.035,1.014,.035,rail)
+ # Sloping rendered masonry over the original footprint.
+ for section in [[4.83,6.17,.615,.602,base],[6.17,11.86,.602,.119,cream]]:
+  var y=section[0]
+  var t=section[1]
+  var z=section[2]
+  var tip=section[3]
+  skin.quad(pt(2.748,y,z),pt(3.57,y,z),pt(3.57,t,tip),pt(2.748,t,tip),f.basis*Vector3(0.,z-tip,t-y).normalized(),section[4])
+  var shade=section[4].darkened(.157)
+  skin.quad(pt(2.748,y,.073),pt(2.748,y,z),pt(2.748,t,tip),pt(2.748,t,.073),-f.basis.x,shade)
+  skin.quad(pt(3.57,y,z),pt(3.57,y,.073),pt(3.57,t,.073),pt(3.57,t,tip),f.basis.x,shade)
+ box(3.159,11.858,.112,.904,.078,.164,metal)
+ for k in 2:
+  var y=7.445 if k==0 else 10.798
+  eight_window(6,k,0,1.422,y,1.087,1.706)
+  eight_window(10,k,0,4.851,y,1.128,1.719)
+  if k:eight_window(10,k,1,6.28,y,.76,1.681)
+ eight_window(10,0,1,8.094,7.453,1.278,1.747)
+ eight_pipe(6.926)
+ beam(Vector3(4.11,10.27,.061),Vector3(4.11,10.27,.371),.024,metal)
+ beam(Vector3(6.92,10.27,.341),Vector3(6.92,10.27,.371),.024,metal)
+ for j in 12:
+  var a=j/12.
+  var b=(j+1)/12.
+  beam(Vector3(4.11+2.81*a,10.27-.37*sin(a*PI),.371),Vector3(4.11+2.81*b,10.27-.37*sin(b*PI),.371),.009,metal,1,5)
+
+func eight_window(side,level,index,x,y,w,tall):
+ var p=pt(x,y,0.)
+ if d.measuring:d.survey_bays.append(["DCEF",side,level,index,false,p.x,p.z,p.y,w,tall])
+ var white=Color("f4f1de")
+ var stone=Color("d9c39d")
+ box(x,y,.111,w+.195,tall+.174,.098,stone)
+ box(x,y,.167,w+.072,tall+.072,.035,Color("564e42"))
+ box(x,y,.192,w,tall,.044,white)
+ box(x,y,.218,w-.122,tall-.125,.018,Color("46535a"),2)
+ for sign in [-1,1]:
+  box(x+sign*(w*.5-.088),y,.236,.037,tall-.095,.035,white)
+  box(x,y+sign*(tall*.5-.083),.237,w-.107,.043,.039,white)
+ box(x,y,.244,.079,tall-.086,.043,white)
+ box(x,y+tall*.179,.252,w-.078,.092,.057,white)
+ box(x,y-tall*.5-.048,.195,w+.225,.094,.263,Color("a89b88"))
+ box(x,y-tall*.5+.002,.205,w+.24,.036,.281,Color("555356"))
+
+func eight_pipe(x):
+ var clay=Color("973d2b")
+ var iron=Color("413938")
+ beam(Vector3(x,6.21,.272),Vector3(x,11.307,.272),.073,clay,1,12)
+ beam(Vector3(x,11.307,.272),Vector3(x,12.354,.272),.074,clay,1,12)
+ beam(Vector3(x,12.354,.272),Vector3(x,12.565,.623),.077,clay,1,12)
+ for y in [6.24,7.99,9.874,11.293]:
+  beam(Vector3(x,y-.038,.272),Vector3(x,y+.038,.272),.086,clay,1,12)
+  box(x,y,.155,.066,.059,.139,iron)
+ beam(Vector3(x,5.202,.272),Vector3(x,6.231,.272),.091,iron,1,12)
+ for y in [5.934,6.19]:
+  beam(Vector3(x,y-.039,.272),Vector3(x,y+.039,.272),.107,iron,1,12)
+ box(x,6.047,.357,.172,.252,.078,iron)
+ for i in 4:box(x,5.972+i*.047,.401,.136,.017,.024,Color("221c1a"))
+
 func seven_bay(level,index,x,bottom,width,height):
  var p=pt(x,bottom+height*.5,0.)
  if d.measuring:d.survey_bays.append(["DCEF",2,level,index,level==0,p.x,p.z,p.y,width,height])
@@ -1602,6 +1932,7 @@ func seven_dormer(x):
    box(u,9.497-.171*i,-.239,.248,.158,.099,red,1,-s*.884)
 
 func wekslarska_seven():
+ zakatna_eight()
  m.group="Wekslarska_07"
  address=7
  var delta=Vector2(329.97-339.03,76.91-74.34)

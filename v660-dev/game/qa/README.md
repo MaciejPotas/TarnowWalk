@@ -1,5 +1,17 @@
 # QA Tarnów Walk 3D 6.6.0
 
+## Zakątna 4 od C167
+
+Do poprawek przy progu i dwóch odcinkach elewacji używaj zak4. Wśród 14 kadrów DCF1-toe4 i DCF1-toe4e pokazują styk skrzydeł z pochyłym brukiem. Dla pełnego Windows uruchom zakatna4.check(log) i wekslarska3.check(log). Zachowaj kontrolę 3 dojść od Zakątnej i 9 od Wekslarskiej.
+
+## Zakątna 6 od C166
+
+Do zmian przy balkonie i okapie używaj zak6 z samym DCF0. Sprawdź 16 kamer, w tym DCF0-eave6 z góry, DCF0-cabinet6 na zachodnią skrzynkę i DCF0-box6 pod balkonem. Test zakatna6.check(log) kontroluje dziewięć otworów, brak fikcyjnego dojścia pod balkon i 416 pozycji przejścia. W pełnym logu sprawdź też wekslarska5.check(log).
+
+## Zakątna 8 od C165
+
+Wycinek zak8 buduje DCEF. Zacznij od qa/spot660.py z --probe zak8, po sukcesie ustaw --spot660 --area=zak8 w małym prawym podglądzie przez engine660.py i wykonaj --verify zak8. Porównuj 12 ujęć, w tym szczyt, przyporę, podparcie balustrady i prześwit przy rurze. W logu integracyjnym wywołaj zakatna8.check(log) obok wekslarska7.check(log). Jedno dawne wejście od Zakątnej zastąpiło okno. Dopilnuj zachowania trzech wejść od Wekslarskiej.
+
 ## Wekslarska 1 i wspólne ściany od C164
 
 Do zmian przy Wekslarskiej 1 używaj najpierw weks1. Wycinek ładuje tylko Survey DCF2 i tworzy własną kolizję. Pełny Windows korzysta z Rynek/Market walls. Nie wykluczaj całej tej bryły z pomiaru, bo obsługuje też inne ściany. Dla obu wejść DCF2 sprawdź po 15 wolnych promieni od 5 mm przed fasadą, 5 podpartych pozycji przy progu i 3 trafienia powrotne w ścianę z błędem poniżej 2 mm. Numery 0 i 4 oznaczają końcowy wierzchołek krawędzi. Przed podglądem integracyjnym połącz pełną macierz startów bez okna z --qa-startup --historic --inspect --mos-check --mos-access. Sprawdź TW660 access totals, obecność dojść i błędy silnika nawet przy kodzie wyjścia 0. Nie buduj całego miasta dla iteracji nad detalem.

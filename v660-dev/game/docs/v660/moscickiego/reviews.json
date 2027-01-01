@@ -1385,5 +1385,33 @@
         "18/16/12/9/10/8/4/4/5 · Poręcz zamknięta, ściana pod okapem, taras dostępny."
       ]
     ]
+  ],
+  "osm-1021606367": [
+    "LOCAL_ACCEPTED",
+    "MOS-069",
+    "Drobna przerwa listwy na uskoku. Osie okien, drzwi i kolory przybliżone.",
+    "Sprawdzić styk z nr 33 i widok spod koron.",
+    [
+      [
+        "mos-31ba1",
+        34,
+        "18/2/0/7/2/2/0/1/2 · Obrys BDOT 119,72 m² i dwa dachy."
+      ],
+      [
+        "mos-31bb",
+        74,
+        "18/14/11/8/7/7/4/2/3 · Właściwe rzędne dziedzińca, 26 okien, wejście."
+      ],
+      [
+        "mos-31bd",
+        80,
+        "18/15/11/8/9/7/4/4/4 · Jasny dach i próby kontrolerów."
+      ],
+      [
+        "mos-31bf1",
+        86,
+        "19/16/12/9/9/8/4/4/5 · 47 kadrów z sąsiadem. 24 próby ścianki i 49 przekrojów przestrzeni nad dziedzińcem."
+      ]
+    ]
   ]
 }
