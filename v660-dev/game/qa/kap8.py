@@ -14,7 +14,8 @@ def check(log,local=False,walking=False):
     def data(prefix):
         row,=[json.loads(line[len(prefix):]) for line in lines if line.startswith(prefix)]
         return row
-    if local and data('TW660 access totals ')!=[27,100,10]:raise ValueError('Kapitulna scope')
+    if local and data('TW660 access totals ')!=[27,97,10]:raise ValueError('Kapitulna scope')
+    if local and data('TW_K8_BARS ')!=[30,30]:raise ValueError('loose upper balusters')
     if local and data('TW_K8_PORTALS ')!=[4,5,11,12]:raise ValueError('portal faces')
     def many(prefix):
         return [json.loads(line[len(prefix):]) for line in lines if line.startswith(prefix)]
@@ -22,12 +23,18 @@ def check(log,local=False,walking=False):
         return [r[1:] for r in many('TW660 '+prefix+' ') if r[0]=='E0B4']
     windows=lot('bay')
     slots={(e,k,i) for e,k,i,*_ in windows}
-    expected_slots={(8,k,0) for k in range(4)}|{(e,0,i) for e in [11,12] for i in [0,1]}
+    expected_slots={(8,2,0)}|{(e,0,i) for e in [11,12] for i in [0,1]}
     for level in (1,2):
         expected_slots.update((edge,level,i) for edge,indices in
                               [(2,[0,1]),(4,[0]),(11,[0,1]),(12,[2,3,4])] for i in indices)
-    if len(windows)!=24 or slots!=expected_slots or {(r[0],r[2]) for r in windows if r[3]}!={(11,1),(12,0)}:
+    if len(windows)!=21 or slots!=expected_slots or {(r[0],r[2]) for r in windows if r[3]}!={(11,1),(12,0)}:
         raise ValueError('Kapitulna bays')
+    for edge,k,i,_,x,z,y,w,h in windows:
+        if edge==8 and not math.dist([x,z,y,w,h],[215.7043,-195.42218,19.067,1.398,1.797])<.002:
+            raise ValueError('glass blocks')
+        if edge==4 or (edge==2 and i==1):
+            if not math.dist([y-h*.5,h],[13.6145+(k-1)*4.23,2.487])<.004:
+                raise ValueError('balcony threshold')
     entries=many('TW_K8_ENTRY ')
     paths=lot('access path')
     if len(paths)!=2 or len(entries)!=2:raise ValueError('missing Kapitulna doors')

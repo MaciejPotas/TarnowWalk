@@ -150,21 +150,32 @@ func gallery():
  # At Basztowa the east wing projects 1.1 m beyond the portal.
  var axis=Vector3(-4.35,0.,.48).normalized()
  f=Transform3D(Basis(axis,Vector3.UP,axis.cross(Vector3.UP)),Vector3(225.73,0.,-195.81))
- var slate=Color("645f52")
+ var slate=Color("4e5051")
  var brass=Color("c39750")
- box(2.188,15.31,.078,4.366,13.191,.046,slate)
+ var clay=Color("de886a")
+ box(2.188,12.929,.077,4.366,9.206,.046,slate)
+ box(2.188,19.754,.077,4.366,4.444,.046,clay)
+ # The opening at the top of the stairs must remain unobstructed.
+ box(5.96,15.319,-1.021,3.239,4.432,.071,slate)
+ box(5.96,19.969,-1.021,3.239,4.868,.071,clay)
+ box(4.414,15.318,-.492,.166,4.434,1.161,slate)
+ box(4.414,19.756,-.492,.166,4.442,1.161,clay)
  for y in [14.946,19.176]:
   var level=1 if y<16. else 2
+  var trim=slate if level==1 else clay
+  var door_y=y-.085
   glazing_record(1.134,y,1.043,2.02,0.,2,level,0)
-  glazing_record(2.775,14.861 if level==1 else y,1.066,2.487 if level==1 else 2.02,0.,2,level,1)
-  glazing_record(5.533,y,1.13,2.02,-1.102,4,level,0)
-  glazed(1.134,y,1.043,2.02,.083,COAL)
-  if level==1:
-   glazed(2.775,14.861,1.066,2.487,.083,COAL)
-  else:glazed(2.775,y,1.066,2.02,.083,COAL)
-  glazed(5.533,y,1.13,2.02,-1.022,COAL)
+  glazing_record(2.775,door_y,1.066,2.487,0.,2,level,1)
+  glazing_record(5.533,door_y,1.13,2.487,-1.102,4,level,0)
+  glazed(1.134,y,1.043,2.02,.083,trim)
+  glazed(2.775,door_y,1.066,2.487,.083,trim)
+  glazed(5.533,door_y,1.13,2.487,-1.022,trim)
+ for band in [[2.187,4.434,.171,21.921],[5.98,3.316,-.927,22.341]]:
+  box(band[0],band[3],band[2],band[1],.146,.321,IRON)
+  box(band[0],band[3]-.144,band[2]-.03,band[1],.158,.205,clay.darkened(.13))
+ upper_deck()
  box(3.538,13.521,.618,6.767,.187,1.261,COAL)
- box(5.643,13.521,-.543,2.564,.184,1.102,COAL)
+ box(5.643,13.521,-.553,2.564,.187,1.081,COAL)
  for i in 7:
   var x=.23+1.092*i
   var back=.051 if i<4 else -1.104
@@ -184,8 +195,50 @@ func gallery():
  for i in 11:
   box(6.784,14.105,1.028-.187*i,.026,1.04,.031,IRON)
   if i<5:box(.228,14.105,1.028-.187*i,.026,1.04,.031,IRON)
- beam(Vector3(7.041,8.85,-.934),Vector3(7.041,21.98,-.934),.061,IRON)
+ beam(Vector3(7.041,8.85,-.934),Vector3(7.041,22.304,-.934),.061,IRON)
  for i in 7:
   var y=9.781+i*1.889
   beam(Vector3(7.041,y,-1.082),Vector3(7.041,y,-.934),.023,IRON)
   beam(Vector3(7.041,y-.035,-.934),Vector3(7.041,y+.035,-.934),.074,COAL)
+
+ glass_blocks()
+
+func upper_deck():
+ var y=17.751
+ box(3.538,y,.618,6.767,.187,1.261,COAL)
+ box(5.643,y,-.553,2.564,.187,1.081,COAL)
+ box(3.538,y+.056,1.249,6.781,.064,.043,TIN)
+ for i in 7:
+  var x=.23+1.092*i
+  var back=.051 if i<4 else -1.104
+  beam(Vector3(x,y-.465,back),Vector3(x,y-.084,1.133),.046,IRON)
+  box(x,y-.085,(1.204+back)*.5,.087,.134,1.204-back,IRON)
+  box(x,y+.625,1.212,.049,1.104,.056,IRON)
+  if i<6:
+   for j in range(1,6):box(x+j*.182,y+.613,1.212,.021,1.054,.026,IRON)
+ for lift in [.184,.917,1.137]:
+  box(3.506,y+lift,1.216,6.617,.042,.064,IRON)
+  box(.228,y+lift,.642,.042,.044,1.176,IRON)
+  box(6.784,y+lift,.093,.042,.044,2.285,IRON)
+ for i in 11:
+  box(6.784,y+.611,1.028-.187*i,.026,1.041,.031,IRON)
+  if i<5:box(.228,y+.611,1.028-.187*i,.026,1.041,.031,IRON)
+
+func glass_blocks():
+ var axis=Vector3(-4.84,0.,.70).normalized()
+ f=Transform3D(Basis(axis,Vector3.UP,axis.cross(Vector3.UP)),Vector3(218.04,0.,-195.76))
+ var lime=Color("c9c4b8")
+ box(2.438,15.911,.083,4.891,15.158,.063,lime)
+ box(2.438,23.474,.096,4.933,.097,.252,TIN)
+ var x=2.36
+ var y=19.067
+ glazing_record(x,y,1.398,1.797,0.,8,2,0)
+ box(x,y,.132,1.581,1.976,.096,lime.darkened(.12))
+ box(x,y,.181,1.427,1.827,.061,INK)
+ for i in 7:
+  for j in 9:
+   var u=x+(i-3)*.199
+   var h=y+(j-4)*.199
+   box(u,h,.213,.184,.184,.041,BLUE.lightened(.041*((i*13+j*3)%5)))
+   box(u,h+.072,.235,.148,.019,.011,TIN)
+ box(x,y-.959,.188,1.606,.076,.279,TIN)

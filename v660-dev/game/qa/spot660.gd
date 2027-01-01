@@ -1789,7 +1789,7 @@ const SCOPES={
  "kap14":[["E0B3","E0B2","E0B1"],[266,-197],["E0B2-front14","E0B2-shop14","E0B2-panel14","E0B2-door14","E0B2-frame14","E0B2-top14","E0B2-join14","E0B2-lamp14","E0B2-stone14","E0B2-angle14","E0B2-back14","E0B2-square2","E0B2-edge2","E0B2-ground2","E0B2-gate2","E0B2-iron2","E0B2-blind2","E0B2-rail2","E0B2-middle2","E0B2-right2","E0B2-roof2","E0B2-toward2","E0B2-name2"]],
  "kap12":[["DC66","E0B3","E0B2"],[248,-189],["E0B3-front12","E0B3-toward12","E0B3-back12","E0B3-left12","E0B3-right12","E0B3-gate12","E0B3-lamp12","E0B3-panel12","E0B3-pipe12","E0B3-frame12","E0B3-green12","E0B3-vents12","E0B3-cornice12","E0B3-base12","E0B3-join12"]],
  "kap10":[["E0B4","DC66","E0B3"],[239,-185],["DC66-row10","DC66-east10","DC66-west10","DC66-main10","DC66-end10","DC66-shop10","DC66-door10","DC66-gate10","DC66-post10","DC66-bars10","DC66-grille10","DC66-step10","DC66-pipe10","DC66-light10","DC66-upper10","DC66-attic10","DC66-roof10"]],
- "kap8":[["E0B4","DC66"],[221,-186],["E0B4-front8","E0B4-row8","E0B4-left8","E0B4-right8","E0B4-shop8","E0B4-number8","E0B4-grille8","E0B4-steps8","E0B4-first8","E0B4-top8","E0B4-pair8","E0B4-end8","E0B4-angle8","E0B4-gallery8","E0B4-gold8","E0B4-rail8","E0B4-high8","E0B4-south8","E0B4-north8","E0B4-toward8","E0B4-back8","E0B4-box8","E0B4-window8","E0B4-east8","E0B4-west8","E0B4-lamp8","E0B4-paving8"]],
+ "kap8":[["E0B4","DC66"],[221,-186],["E0B4-tiers8","E0B4-return8","E0B4-tiles8","E0B4-front8","E0B4-row8","E0B4-left8","E0B4-right8","E0B4-shop8","E0B4-number8","E0B4-grille8","E0B4-steps8","E0B4-first8","E0B4-top8","E0B4-pair8","E0B4-end8","E0B4-angle8","E0B4-gallery8","E0B4-gold8","E0B4-rail8","E0B4-high8","E0B4-south8","E0B4-north8","E0B4-toward8","E0B4-back8","E0B4-box8","E0B4-window8","E0B4-east8","E0B4-west8","E0B4-lamp8","E0B4-paving8"]],
  "kap9":[["D7CD"],[231,-170],["D7CD-front9","D7CD-grid9","D7CD-middle9","D7CD-high9","D7CD-pipe9","D7CD-step9","D7CD-gate9","D7CD-crown9","D7CD-wall9","D7CD-walk9","D7CD-back9","D7CD-join11","D7CD-corner9","D7CD-pitch9","D7CD-entry9"]],
  "kap11":[["D72C"],[241,-172],["D72C-front11","D72C-arc11","D72C-niche11","D72C-last11","D72C-sill11","D72C-window11","D72C-shield11","D72C-gable11","D72C-arch11","D72C-lion11","D72C-tile11","D72C-join13","D72C-join9","D72C-from13","D72C-from9"]],
  "kap13":[["D7CC"],[248,-173],["D7CC-front13","D7CC-arch13","D7CC-door13","D7CC-blind13","D7CC-rail13","D7CC-crown13","D7CC-rose13","D7CC-attic13","D7CC-east13","D7CC-west13","D7CC-low13","D7CC-side13"]],
@@ -2591,7 +2591,7 @@ func start():
    if cell[0]=="E0B4" and cell[1] in [4,5,11,12] and trace.portal_edge(space,ray,Vector2(cell[2],cell[3]),Vector2(cell[4],cell[5]),cell[1]):
     edges.append(cell[1])
   print("TW_K8_PORTALS ",JSON.stringify(edges))
-  if edges!=[4,5,11,12] or not trace.basztowa(space,ray) or (DisplayServer.get_name()=="headless" and not await museum_cross(true)):
+  if edges!=[4,5,11,12] or not upper_balusters() or not trace.basztowa(space,ray) or (DisplayServer.get_name()=="headless" and not await museum_cross(true)):
    push_error("Basztowa route")
    get_tree().quit(2)
    return
@@ -7135,6 +7135,27 @@ func museum_cross(tunnel=false):
  print("TW_K8_WALK " if tunnel else "TW_K9_WALK ",JSON.stringify(results))
  controller.queue_free()
  return passed==6
+
+func upper_balusters():
+ var gallery=scene.get_node("Kapitulna_8")
+ var axis=Vector3(-4.35,0.,.48).normalized()
+ var out=axis.cross(Vector3.UP)
+ var bars={}
+ for i in gallery.mesh.get_surface_count():
+  for vertex in gallery.mesh.surface_get_arrays(i)[Mesh.ARRAY_VERTEX]:
+   if vertex.y<17.8 or vertex.y>18.91:continue
+   var delta=vertex-Vector3(225.73,0.,-195.81)
+   if absf(delta.dot(out)-1.212)>.016:continue
+   var x=delta.dot(axis)-.23
+   var j=roundi(x/.182)
+   if j<1 or j>35 or j%6==0 or absf(absf(x-j*.182)-.0105)>.001:continue
+   if not bars.has(j):bars[j]=Vector2(vertex.y,vertex.y)
+   bars[j]=Vector2(minf(bars[j].x,vertex.y),maxf(bars[j].y,vertex.y))
+ var joined=0
+ for span in bars.values():
+  if span.x<=17.8445 and span.y>=18.867:joined+=1
+ print("TW_K8_BARS ",JSON.stringify([bars.size(),joined]))
+ return joined==30
 
 func four_steps():
  var controller=shop_walker()

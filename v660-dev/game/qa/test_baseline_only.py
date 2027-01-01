@@ -47,6 +47,18 @@ class ExtraBaselines(unittest.TestCase):
             with self.assertRaises(ValueError):new_baselines(old,(old|extra)-{key},ids,['DC66'])
         with self.assertRaises(ValueError):new_baselines(old-KAP8_DETAILS,old|extra,ids,['DC66'])
 
+    def test_balconies8(self):
+        from historic_check import KAP8_DETAILS,GALLERY8_DETAILS
+        ids=['E0B4']
+        old={'views/E0B4-'+v for v in VIEWS|{'control'}}|KAP8_DETAILS
+        current=old|GALLERY8_DETAILS
+        self.assertEqual(len(current)-len(old),3)
+        self.assertEqual(new_baselines(old,current,ids,[],gallery=True),sorted(GALLERY8_DETAILS))
+        for key in GALLERY8_DETAILS:
+            with self.assertRaises(ValueError):new_baselines(old,current-{key},ids,[],gallery=True)
+        with self.assertRaises(ValueError):new_baselines(old-KAP8_DETAILS,current,ids,[],gallery=True)
+        with self.assertRaises(ValueError):new_baselines(current,current,ids,[],gallery=True)
+
     def test_kapitulna8(self):
         from historic_check import KAP8_DETAILS,KAP9_DETAILS
         ids=['D7CD']

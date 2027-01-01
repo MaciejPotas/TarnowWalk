@@ -1,5 +1,9 @@
 # QA Tarnów Walk 3D 6.6.0
 
+## Balkony Kapitulnej 8 od C205
+
+Wybierz kap8. Tylko E0B4 i DC66, lokalny teren i dach. Sprawdź 30 kadrów oraz TW_K8_BARS [30,30] pobierane z wierzchołków gotowego modelu. W kap8.check wymagaj progów na obu płytach, luksferów i sześciu przejść kontrolerem bez okna. Sprawdź też kap10 po wymianie okien na luksfery. Dla Windows po C201 użyj --kap-gallery wraz z --baseline-only DC66,E0B3,E0B2. Do 1278 ujęć dochodzi 79. Zachowaj pierwotne kadry przejazdu.
+
 ## Kapitulna 14 i plac Rybny 2 od C204
 
 Wybierz kap14. Wczytaj tylko E0B1, E0B2, E0B3, lokalny teren i wybrane trójkąty z dwóch kafli dachów. W obu logach wymagaj kap14.check, a bez okna także sześciu dojść kontrolerem. Po zmianie E0B2 sprawdź sąsiednią bramę w kap12. Dla Windows po C201 użyj --baseline-only DC66,E0B3,E0B2. Do 1278 ujęć dochodzi 24 + 22 + 30. Porównaj szczególnie dach z widokiem pełnej sceny.

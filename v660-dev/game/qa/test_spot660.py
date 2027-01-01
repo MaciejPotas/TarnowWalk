@@ -460,7 +460,7 @@ class SpotTest(unittest.TestCase):
                 start+=walk
             if area=='kap10':
                 import kap10
-                fixture='TW660 access totals [31,140,12]\n'
+                fixture='TW660 access totals [31,137,12]\n'
                 for level in range(2):
                     for i in range(5):
                         door=not level and i in (1,2,4)
@@ -484,13 +484,16 @@ class SpotTest(unittest.TestCase):
                 start+=walk
             if area=='kap8':
                 import kap8
-                fixture='TW660 access totals [27,100,10]\nTW_K8_PORTALS [4,5,11,12]\n'
-                for face,levels in [(2,[[],[0,1],[0,1]]),(4,[[],[0],[0]]),(8,[[0]]*4),
+                fixture='TW660 access totals [27,97,10]\nTW_K8_PORTALS [4,5,11,12]\nTW_K8_BARS [30,30]\n'
+                for face,levels in [(2,[[],[0,1],[0,1]]),(4,[[],[0],[0]]),(8,[[],[],[0]]),
                                     (11,[[0,1]]*3),(12,[[0,1],[2,3,4],[2,3,4]])]:
                     for level,indices in enumerate(levels):
                         for i in indices:
                             door=level==0 and (face,i) in [(11,1),(12,0)]
-                            fixture+='TW660 bay '+json.dumps(['E0B4',face,level,i,door,0,0,0,1,2])+'\n'
+                            dims=[0,0,0,1,2]
+                            if face==8:dims=[215.7043,-195.42218,19.067,1.398,1.797]
+                            if face==4 or (face==2 and i==1):dims=[0,0,14.861+(level-1)*4.23,1,2.487]
+                            fixture+='TW660 bay '+json.dumps(['E0B4',face,level,i,door,*dims])+'\n'
                 for row in kap8.ENTRIES:
                     edge,index,x,z,grade,w=row
                     fixture+='TW_K8_ENTRY '+json.dumps(row)+'\n'
@@ -506,7 +509,7 @@ class SpotTest(unittest.TestCase):
                 fixture+='TW_K8_RIBS '+json.dumps([kap8.DEPTHS,2160,12.018])+'\n'
                 fixture+='TW_K8_WALK '+json.dumps(moves)+'\n'
                 self.assertEqual(kap8.check(fixture,True,True)['crossings'],6)
-                for token in ('0.62','4.11','12.018','2160','440','TW660 bay','TW_K8_WALK','218.705017','Basztowa_12','0.9999','TW_K8_PORTALS','null'):
+                for token in ('1.797','2.487','0.62','4.11','12.018','2160','440','TW660 bay','TW_K8_WALK','218.705017','Basztowa_12','0.9999','TW_K8_PORTALS','TW_K8_BARS','null'):
                     with self.assertRaises(ValueError,msg=token):kap8.check(fixture.replace(token,'99',1),True,True)
                 start+=fixture
             if area=='kap9':
