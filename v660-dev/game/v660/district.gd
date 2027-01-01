@@ -711,6 +711,9 @@ func block(row):
    continue
   # The recessed carriage door has separate front piers and a solid back in corner_house().
   if row[0]=="twL02" and i==6:continue
+  if row[0]=="DA10":
+   preload("res://v660/moscickiego/house23.gd").collision(faces,i,b0,a0,low,high)
+   continue
   if row[0]=="DF37":
    if i==5:preload("res://v660/moscickiego/house21.gd").passage(faces,low,high)
    else:faces.append_array(PackedVector3Array([a0,b0,c0,a0,c0,d0]))
@@ -736,7 +739,6 @@ func block(row):
    faces.append_array(PackedVector3Array([a0,b0,c0,a0,c0,d0]))
    continue
   faces.append_array(PackedVector3Array([a0,b0,c0,a0,c0,d0]))
-  if row[0]=="DA10" and i==7:continue
   if row[0]=="DF7D":
    if i not in [0,18]:box(mid+Vector3.UP*(low+base)*.5,Vector3(l,base-low+.02,.11),plaster,yaw,Color("a2917d"))
    continue

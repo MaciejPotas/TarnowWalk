@@ -193,6 +193,23 @@ static func strusinska(d):
    d.street_correction[key]=d.street_correction.get(key,0.)+old-level
    d.data[k]=level
 
+# ALS pavement H201.56 to 201.73 at the corner house.
+static func front23(d):
+ var along=Vector2(31.15,-6.47).normalized()
+ for x in range(-521,-486):
+  for z in range(58,74):
+   var delta=Vector2(x+516.34,z-68.33)
+   var s=along.dot(delta)
+   var t=along.cross(delta)
+   var mix=smoothstep(-3.,.4,s)*(1.-smoothstep(25.3,28.,s))*(1.-smoothstep(1.37,4.7,absf(t)))
+   if mix<=0.:continue
+   var k=((z-d.Z)*d.W+x-d.X)*3
+   var old=d.data[k]
+   var level=lerpf(old,-13.294+.00645*s,mix)
+   var key=Vector2i(x,z)
+   d.street_correction[key]=d.street_correction.get(key,0.)+old-level
+   d.data[k]=level
+
 static func connect_grid(d,west_needed=true):
  var delta=grid("join")
  for j in range(0,delta.size(),4):
@@ -203,6 +220,7 @@ static func connect_grid(d,west_needed=true):
  krasinskiego(d)
  convent(d)
  strusinska(d)
+ front23(d)
  if not west_needed:return
  # The adjacent district owns only its terrain. Reuse the same triangulator,
  # material and physics as the centre without changing existing sample indices.

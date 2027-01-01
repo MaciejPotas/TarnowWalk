@@ -1029,5 +1029,28 @@
         "18/17/13/9/9/8/5/3/4 · 29 kadrów. 20 przekrojów bramy. Pieszy i furgon w obu kierunkach, 4 dojścia."
       ]
     ]
+  ],
+  "DA10": [
+    "LOCAL_ACCEPTED",
+    "MOS-059",
+    "Brak połączeń rynien. Uproszczone reklamy, wyposażenie tyłu i wschodniej części szacowane.",
+    "Domknąć rynny, sprawdzić zejście z podestu, później próg drogowy i zieleń.",
+    [
+      [
+        "mos-23a1",
+        29,
+        "12/3/3/5/1/2/0/1/2 · 26 kadrów. Trzy kondygnacje zamiast dwóch."
+      ],
+      [
+        "mos-23b",
+        75,
+        "18/16/11/8/8/6/4/2/2 · 29 kadrów. Dwie kondygnacje, portal, 46 otworów okiennych."
+      ],
+      [
+        "mos-23d",
+        85,
+        "18/17/13/8/9/8/4/3/5 · 30 kadrów, 60 promieni, cztery dojścia i ponowne próby DF37."
+      ]
+    ]
   ]
 }

@@ -395,3 +395,10 @@ Na prośbę użytkownika zakończono ten etap na nr 20. Główny zestaw źróde�
 - 376 testów. Inspekcja mos058c bez zmian liczby kontaktów, podłoża, luk i problemów na 985 parcelach względem mos057b. Kontrola 84 krawędzi, 15 wejść i 45 podejść, w tym 12 próbek przy nr 21 z progiem 18 mm. Bez zmian znanych rozbieżności ogólnej liczby odsłoniętych elewacji i starej kontroli twL02.
 
 - mos058c, 84 starty headless i 6 GPU bez błędów. 3 × 1822 próbki tras bez przerw i kolizji. Prawy ekran 384 × 216, gra nie uzyskała fokusu. Próbki 25–27 dały 30 / 28 / 28 kl./s przy limicie testowym i 2836 / 6640 / 4074 wywołania rysowania. Pozostaje pomiar podczas jazdy.
+
+## MOS-059 · Mościckiego 23 · 2027-01-01
+
+- mos-23a i mos-23a1. Dodano cztery pomiary gruntu. Ocena niezależna przed modelowaniem 29/100, 26 ujęć. [Front](references/dom23.md), [portal](references/partery2.md), [podwórze](references/brama21.md). Różnice przy drugiej osi pomiędzy widokiem z 2020 r. i zdjęciem od nr 28. Przyjęto wspólną reklamę i otwory piwniczne. Brak pewności co do czynnych drzwi pod reklamą, aktualności szyldów i szczegółów wschodniej części.
+- mos-23b, 29 kadrów i 75/100. Zastąpiono trzy poziomy i sztuczne wejścia dwiema kondygnacjami, dziewięcioma osiami frontu, dwoma balkonami i czterema dojściami do drzwi. Dziesięć grup kominów. Po ocenie poprawiono łuk i obie opaski, stopnie, materiały, górne okna i poziom chodnika.
+- mos-23c zaliczyła cztery wejścia, ale zakończyła próbę przed końcem trasy DF37. W mos-23d poszerzono wycinek terenu i użyto 60 Hz headless. 30 kadrów i lokalnie 85/100. H chodnika przy portalu 201,64. 60 próbek profili, cztery wejścia kontrolerem z różnicą do 15 mm, maksymalny krok pionowy 165 mm. Powtórzono przejazd i przejście pod nr 21. Pozostają połączenia rynien i zejście z podestu.
+- Windows mos059a na W660C148. 376 testów. 985 parceli bez zmiany kontaktów i luk. Kontrola 84 krawędzi, 19 drzwi i 57 podejść. 84 próby startu i 3 × 1822 próbek bez błędów.

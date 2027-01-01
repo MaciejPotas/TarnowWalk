@@ -25,6 +25,9 @@ def check(folder):
     for name in ('Shop','Rent','Gate','East'):
         require(parcels['DF7C']['verified_bodies'].get('OldTownEast/DF7C_'+name+':profile')==1,
                 'missing DF7C profile '+name)
+    for name in ('Main','West','Wing','Court'):
+        require(parcels['DA10']['verified_bodies'].get('OldTownEast/DA10_'+name+':profile')==1,
+                'missing DA10 profile '+name)
     for key in ('DF37','DA10'):
         require(parcels[key]['verified_bodies'].get('OldTownEast/Lot_DF37:passage')==1,
                 key+' passage ownership')
@@ -37,6 +40,10 @@ def check(folder):
     # Check the landing, approach heights and physical door owners. Last two
     # courtyard samples are on lower treads, not isolated single steps.
     expected={
+        'OldTownEast/DA10_Main':(-503.09,65.029,-12.826,.253,.38),
+        'OldTownEast/DA10_West':(-518.639,52.556,-12.386,.257,.385),
+        'OldTownEast/DA10_Wing':(-508.855,46.562,-12.23,.029,.029),
+        'OldTownEast/DA10_Court':(-505.469,52.903,-12.609,.146,.291),
         'OldTownEast/DF37_East':(-452.933,44.127,-12.882,.018,.018),
         'OldTownEast/DF37_North':(-453.564,41.502,-12.882,.018,.018),
         'OldTownEast/DF37_Court1':(-469.596,45.888,-12.865,.018,.018),
@@ -60,20 +67,21 @@ def check(folder):
         key,x,z,y,h,_,_,scans=json.loads(line[len(prefix):])
         if key=='D67A':
             require(math.dist((x,z),(-410.47,80.34))>1.25,'door inside gable gap')
-        if key not in ('DF37','DF7C','DF7D','DF7E','D67B'):
+        if key not in ('DA10','DF37','DF7C','DF7D','DF7E','D67B'):
             continue
         owner=scans[0][3]
         require(owner in expected and len(scans)==3 and
                 all(s[3]==owner and abs(s[2])<.006 for s in scans),key+' obstruction')
         sill=y-h/2
         # The first sample on each DF7C approach falls on a lower tread.
-        first_drop={'OldTownEast/DF7C_East':.047,'OldTownEast/DF7C_Gate':.163,
+        first_drop={'OldTownEast/DA10_Main':.127,'OldTownEast/DA10_West':.128,
+                    'OldTownEast/DF7C_East':.047,'OldTownEast/DF7C_Gate':.163,
                     'OldTownEast/DF7C_Shop':.150,'OldTownEast/DF7C_Rent':.047}
         require(abs(sill-scans[0][0]-first_drop.get(owner,.018 if key=="DF37" else 0.))<.003 and
                 math.dist((x,z,sill,sill-scans[1][0],sill-scans[2][0]),expected.pop(owner))<.006,
                 key+' door shift')
     require(not expected,('missing doors',list(expected)))
-    print('Corner and gardens: 84 edge checks, 15 doors, 45 approach samples')
+    print('Corner and gardens: 84 edge checks, 19 doors, 57 approach samples')
 
 
 if __name__=='__main__':

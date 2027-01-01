@@ -709,6 +709,7 @@ static func run(env,path):
     seam=shop.to_global(Vector3(3.794,1.635,8.305)+inset)
    var delta=Vector3(normal.x,0.,normal.y)*.176
    var lane21=(key=="DF37" and i==5) or (key=="DA10" and i==7)
+   var door23=key=="DA10" and i in [0,2,3,10]
    var direct=false
    for side in [1.,-1.]:
     query.from=seam+side*delta
@@ -727,12 +728,17 @@ static func run(env,path):
       query.exclude=skipped
       continue
      # Count a recessed entrance only once, after its full profile below.
-     if not lane21 and not ((key=="12D7" and i==90) or (key=="12D5" and i==0) or (key=="DF7C" and i in [0,1,3,5])):
+     if not lane21 and not door23 and not ((key=="12D7" and i==90) or (key=="12D5" and i==0) or (key=="DF7C" and i in [0,1,3,5])):
       ownership[name_hit]=ownership.get(name_hit,0)+1
      direct=true
      break
     query.exclude=omit
     if direct:break
+   if door23:
+    var model23=preload("res://v660/moscickiego/house23.gd")
+    var direction23=Vector3(first.x-last.x,0.,first.y-last.y).normalized()
+    direct=model23.profile(space,i,Vector3(last.x,0.,last.y),direction23)
+    if direct:ownership["OldTownEast/DA10_"+model23.ENTRIES[i][4]+":profile"]=1
    if lane21:
     direct=preload("res://v660/moscickiego/house21.gd").passage_profile(space)
     if direct:ownership["OldTownEast/Lot_DF37:passage"]=1

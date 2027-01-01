@@ -217,7 +217,7 @@ def check_log(log,area,preview):
             raise ValueError('wheel contact or pavement step')
     if area.startswith('mos'):
         samples=[row for row in log.splitlines() if row.startswith('TW_MOS physical')]
-        expected={'mos2a':5,'mosstar':5,'mos16':5,'moscorner':5,'mosfork':120,'moswest':71,'mosjoin':17,'moslife':17,'mos03':2,'moscross':4,'mosreverse':4,'mosrail':3,'mosblock':5,'mos7':4,'mos9':4,'mos10':3,'mos12':5,'mos15':1,'mosrow':1,'mos17':3,'mos18':1,'mos20':2,'mosgardens':1,'mos22':5,'mosortho':5,'mos21':2,'mosbend':5,'mos13':5,'mos14':6,'mos112':4,'mosgroup':4}
+        expected={'mos2a':5,'mosstar':5,'mos16':5,'moscorner':5,'mosfork':120,'moswest':71,'mosjoin':17,'moslife':17,'mos03':2,'moscross':4,'mosreverse':4,'mosrail':3,'mosblock':5,'mos7':4,'mos9':4,'mos10':3,'mos12':5,'mos15':1,'mosrow':1,'mos17':3,'mos18':1,'mos20':2,'mosgardens':1,'mos22':5,'mosortho':5,'mos21':2,'mos23':5,'mosbend':5,'mos13':5,'mos14':6,'mos112':4,'mosgroup':4}
         if samples!=['TW_MOS physical '+str(expected[area])]:
             raise ValueError('incomplete street samples')
         if area in ('mos2a','mosstar'):
@@ -310,7 +310,16 @@ def check_log(log,area,preview):
                 raise ValueError('DF7C corner walk incomplete')
         if area=='mosortho' and re.findall(r'^TW_MOS gap22 (.*)$',log,re.M)!=['17 17']:
             raise ValueError('DF7D/D67A boundary')
-        if area=='mos21':
+        if area=='mos23':
+            profiles=re.findall(r'^TW_MOS DA10 profile (.*)$',log,re.M)
+            walks=re.findall(r'^TW_MOS walk23 (\w+) (\S+) (\S+) ',log,re.M)
+            if (profiles!=['10 15','0 15','2 15','3 15'] or
+                [w[0] for w in walks]!=['Main','West','Wing','Court'] or
+                any(not (0<=float(gap)<.045 and 0<=float(peak)<.19) for _,gap,peak in walks) or
+                re.findall(r'^TW_MOS visits23 (.*)$',log,re.M)!=['4'] or
+                re.findall(r'^TW_MOS DA10 (\d+ \d+)$',log,re.M)!=['46 4']):
+                raise ValueError('DA10 doors or steps')
+        if area in ('mos21','mos23'):
             for key,expected21 in [('DF37','112 4'),('passage21','40 20 20'),('lane21','6 720 2880')]:
                 if re.findall('^TW_MOS '+key+' (.*)$',log,re.M)!=[expected21]:
                     raise ValueError('DF37 '+key)
@@ -559,8 +568,8 @@ def probe(dst,area):
     check_package(dst)
     name=f'headless-{area}.log'
     subprocess.run([sys.executable,'-B',str(GAME/'qa/engine660.py'),'--mode','headless',
-                    '--timeout','65',str(dst),'--log-file',name,'--quit-after','4800' if area in ('mosgardens','mosortho','mos21') else '2200' if area in ('mos18','moscorner','mos20','mos22') else '1200' if area in ('baylas','mos17','mosrow') else '600',
-                    *(['--fixed-fps','60'] if area in ('bay468','baytower','baysow','baylas') else []),
+                    '--timeout','65',str(dst),'--log-file',name,'--quit-after','4800' if area in ('mosgardens','mosortho','mos21','mos23') else '2200' if area in ('mos18','moscorner','mos20','mos22') else '1200' if area in ('baylas','mos17','mosrow') else '600',
+                    *(['--fixed-fps','60'] if area in ('mos23','bay468','baytower','baysow','baylas') else []),
                     '--','--spot660','--area='+area],check=True)
     check_log((dst/name).read_text('utf-8-sig'),area,False)
     (dst/'probe.json').write_text(json.dumps({'area':area,'log':digest(dst/name)}),'utf8')

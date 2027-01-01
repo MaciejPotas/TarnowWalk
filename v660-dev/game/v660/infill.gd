@@ -61,6 +61,7 @@ static func build_rows(d,rows,loader=null):
   if row[0]=="E013":preload("res://v660/moscickiego/starowolskiego2a.gd").new().build(d,row,polygons)
   if row[0]=="E012":preload("res://v660/moscickiego/starowolskiego.gd").new().build(d,row,polygons)
   d.block(row)
+  if row[0]=="DA10":preload("res://v660/moscickiego/house23.gd").new().build(d,row)
   if row[0]=="DF37":preload("res://v660/moscickiego/house21.gd").new().build(d,row)
   if row[0]=="DF7C":preload("res://v660/moscickiego/house22.gd").new().build(d,row)
   if row[0]=="DF7D":preload("res://v660/moscickiego/house20.gd").new().build(d)
@@ -124,6 +125,9 @@ static func build_rows(d,rows,loader=null):
     if face[0]!=category:continue
     if row[0]=="DA10":
      if face==polygons[6]:continue
+     if polygons.find(face) in [0,1,2,3,4,5,7,9,11,12]:
+      for v in face[1]:
+       if v[2]==0.:v[2]=10.158
      if category=="Roof" and (layer=="Grey")!=(face in [polygons[17],polygons[24]]):continue
     if row[0]=="DF37" and polygons.find(face) in [0,1,2,3,4,5,6]:continue
     if row[0]=="DF7C" and polygons.find(face) in [0,2,4,6,9,11]:continue

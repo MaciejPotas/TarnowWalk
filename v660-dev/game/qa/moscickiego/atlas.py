@@ -244,7 +244,11 @@ def entries():
         if key in ('DF37','DA10'):
             r['notes']+='\n\n'+(DOC/'references/brama21.md').read_text('utf-8-sig')
         if key=='DA10':
-            r['renders']=(r['renders']+' mos-21d').strip()
+            r['renders']=('mos-21d '+r['renders']).strip()
+        if key=='DF37':
+            r['renders']+=' mos-23d'
+        if key in ('DF7B','DF37','DF7C'):
+            r['notes']+='\n\n'+(DOC/'references/krzyzowka24.md').read_text('utf-8-sig')
         if key in ('DF7C','DF7D','D67A'):
             r['renders']=(r['renders']+' mos-22e mos-22g mos-22h').strip()
         if key=='DF7C':
