@@ -1,5 +1,9 @@
 # QA Tarnów Walk 3D 6.6.0
 
+## Stara od C190
+
+Oficynę Rynku 15 weryfikuj przez wing15. Ładuj tylko DDB4 z market_wings i teren. Sprawdź 15 kadrów, 5 połaci, 11 paneli ścian i 26 otworów, 417 próbek na 6 trasach, 9 promieni i trzy wejścia kontrolerem w headless. Użyj stara15.check w obu logach i w pełnym Windows. Nadal wymagaj osobnego potwierdzenia podwórza i pozostałych okien. W pełnym teście zachowaj 47 adresów C189 i 1120 ujęć, dla DDB4 dodaj 7 kamer bazowych i 15 detali przez --baseline-only. Kontroluj narożnik od Zakątka Bibi Sary i przejście wzdłuż Starej.
+
 ## Dachy i kamery od C189
 
 W zyd6, zyd4 i zyd2 wymagana jest rzeczywista maska śniegu 1024 x 768. Porównaj E08C-roof6 i D76E-cap4 z pełną sceną. W E08B-north3 wymagaj odstępu od wysuniętej ściany D8DC. Wysokości porównawcze DDE6-right i DDE6-control z C182 są stałe, gdyż po przebudowie apteki zmieniły się kolizje za kamerą. Zawsze sprawdź też chodnik niezależnie od punktów widokowych.

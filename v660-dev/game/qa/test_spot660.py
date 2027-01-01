@@ -415,6 +415,18 @@ class SpotTest(unittest.TestCase):
                     if area=='kreta4' and token=='0.963355':continue
                     with self.assertRaises(ValueError):z13.check(fixture.replace(token,'99',1),True,single=area=='kreta4')
                 start+=fixture
+            if area=='wing15':
+                import stara15 as rear
+                wall=dict(coverage=161.956,edges=list(range(1,9)),openings=26,roof_planes=5,wall_panels=11)
+                fixture='TW660 market wings '+json.dumps({'DDB4':wall})+'\n'
+                probes=[[rear.TREAD,h,*([rear.DEPTH]*3)] for h in rear.GROUND]
+                walks=[[rear.AXIS,s,s,rear.DEPTH+.31,rear.TREAD,19] for s in [-.25,0.,.25]]
+                routes=[[a+(b-a)*j/(n-1) for j in range(n)] for n,a,b in rear.ROUTES]
+                for k,v in [('STEP',[rear.AXIS,rear.TREAD]),('PORTALS',probes),('FOOT',routes),('WALK',walks)]:
+                    fixture+='TW_DDB4_'+k+' '+json.dumps(v)+'\n'
+                for token in ('161.956','TW_DDB4_STEP','5.67481','TW_DDB4_WALK','9.487357',str(rear.DEPTH)):
+                    with self.assertRaises(ValueError):rear.check(fixture.replace(token,'99',1),True,True)
+                start+=fixture
             if area=='school8':
                 import school8
                 fixture='TW_ARCH_SLOPES {"E08E":7}\nTW_E08E_STEP [6.858417,6.837748]\n'

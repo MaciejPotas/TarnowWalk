@@ -1906,5 +1906,33 @@
         "18/16/12/9/9/8/5/4/5 · 53 ujęcia. Zamknięto lukarny i pas nad klatką, osadzono ramy. Cztery progi i wjazd sprawdzone."
       ]
     ]
+  ],
+  "D870": [
+    "LOCAL_ACCEPTED",
+    "MOS-082",
+    "Liczba stopni, drzwi, boki i tył częściowo szacowane. Skarpa wewnątrz ogrodu do 36,25%, przy podejściu od ulicy 13,9%.",
+    "Sprawdzić zmianę nachylenia chodnika po korekcie wlotu Wilsona.",
+    [
+      [
+        "mos-wia",
+        25,
+        "15/1/0/5/0/1/0/1/2 · 15 ujęć, prawidłowy uskok i kalenica."
+      ],
+      [
+        "mos-wib",
+        72,
+        "16/15/11/6/6/8/4/4/2 · 34 ujęcia. Przebieg schodów, daszek i dwie osie na powrocie zgodne z TAR24M."
+      ],
+      [
+        "mos-wih",
+        84,
+        "18/16/12/8/9/8/4/5/4 · 44 ujęcia. Domknięcie podestu i dachu, 6 tui."
+      ],
+      [
+        "mos-wil",
+        86,
+        "18/16/12/9/9/8/4/5/5 · 50 ujęć, kolana i stopy rur połączone. Podejście po 11 stopniach z kontrolą podestu."
+      ]
+    ]
   ]
 }

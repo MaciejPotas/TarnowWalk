@@ -123,7 +123,10 @@ def check(folder):
             sum(line.count('"DF12"') for line in lines if line.startswith('TW_MOS shells '))==1,'45 shell')
     require(lines.count('TW_MOS DF11 13 4')==1 and
             sum(line.count('"DF11"') for line in lines if line.startswith('TW_MOS shells '))==1,'47 shell')
+    require(lines.count('TW_MOS D870 22 1')==1 and
+            sum(line.count('"D870"') for line in lines if line.startswith('TW_MOS shells '))==1,'Wilsona 1 shell')
     expected={
+        'OldTownEast/D870_Landing':(-926.678,51.541,-12.159,0.,0.),
         'OldTownEast/DF11_Door0':(-926.146,67.643,-13.439,.365,.507),
         'OldTownEast/DF11_Door1':(-922.877,68.236,-13.445,.183,.36),
         'OldTownEast/DF11_Door2':(-915.586,70.337,-13.43,.182,.531),
@@ -191,7 +194,7 @@ def check(folder):
         key,x,z,y,h,_,_,scans=json.loads(line[len(prefix):])
         if key=='D67A':
             require(math.dist((x,z),(-410.47,80.34))>1.25,'door inside gable gap')
-        if key not in ('DF11','DF12','DF13','DF14','DC0E','DE7A','DEBC','DEBD','DEBE','DF42','DF77','D6A9','DF41','DF78','osm-1021606367','E7E6','E8F1','D74B','DF43','E056','DF44','DF79','D967','DF7B','DA10','DF37','DF7C','DF7D','DF7E','D67B'):
+        if key not in ('D870','DF11','DF12','DF13','DF14','DC0E','DE7A','DEBC','DEBD','DEBE','DF42','DF77','D6A9','DF41','DF78','osm-1021606367','E7E6','E8F1','D74B','DF43','E056','DF44','DF79','D967','DF7B','DA10','DF37','DF7C','DF7D','DF7E','D67B'):
             continue
         owner=scans[0][3]
         require(owner in expected and len(scans)==3 and
@@ -212,7 +215,7 @@ def check(folder):
                 math.dist((x,z,sill,sill-scans[1][0],sill-scans[2][0]),expected.pop(owner))<.006,
                 key+' door shift')
     require(not expected,('missing doors',list(expected)))
-    print('Corner and gardens: 257 edge checks, 59 doors, 177 approach samples')
+    print('Corner and gardens: 257 edge checks, 60 doors, 180 approach samples')
 
 
 if __name__=='__main__':

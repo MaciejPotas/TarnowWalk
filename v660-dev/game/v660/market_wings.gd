@@ -5,12 +5,13 @@ extends "res://v660/east.gd"
 const WING_DATA="res://v660/market_wings.json"
 const BAYS={"E154":{1:[4,3],2:[1,3],10:[3,1]},"DDB4":{2:[4,2],3:[4,2],6:[2,2],7:[3,2]},"D7CC":{0:[2,4]}}
 
-func build_wings(district):
+func build_wings(district,only_lot=""):
  d=district
  rng.seed=1415660
  var data=JSON.parse_string(FileAccess.get_file_as_string(WING_DATA))
  var totals={}
  for key in ["E154","DDB4","D7CC"]:
+  if only_lot!="" and only_lot!=key:continue
   var wing=data.wings[key]
   address={"E154":14,"DDB4":15,"D7CC":19}[key]
   m.group="Courtyard_"+key
@@ -52,6 +53,8 @@ func build_wings(district):
    var points=PackedVector3Array()
    var shared=(key=="E154" and edge in [0,3,11]) or (key=="DDB4" and edge==0) or (key=="D7CC" and edge in [1,2,4,20,21])
    var pigment=Color("dfd5ba") if key=="E154" else Color("d4b8a0")
+   if key=="DDB4" and edge==3:pigment=Color("b1503e")
+   if key=="DDB4" and edge==2:pigment=Color("a15a44")
    if key=="D7CC":pigment=Color("dcc5b2")
    if edge==-1:pigment=pigment.darkened(.074)
    for v in ring:
@@ -80,6 +83,7 @@ func build_wings(district):
    f=Transform3D(Basis(Vector3.UP,atan2(-axis.z,axis.x)),a+Vector3.UP*wing.level)
    var bays=BAYS[key][edge]
    if key=="D7CC":openings+=kapitulna()
+   elif key=="DDB4" and edge==3:openings+=stara_wall()
    else:openings+=fit_return(key,edge,bays[0],bays[1])
   var body=StaticBody3D.new()
   body.name="MarketWing_"+key
@@ -133,6 +137,127 @@ func kapitulna():
  for j in 6:box(L-.169,sill+.443+2.377*j,.17,.186,.057,.219,IRON,2)
  return 8
 
+# DDB4, Stara, northern corner seen from Zakatek Bibi Sary (2026).
+func stara_entry(x,foot):
+ var wood=Color("92462f")
+ var nut=Color("ac6144")
+ var height=2.276
+ var top=foot+height
+ var mid=foot+height*.5
+ var wall=f
+ f=f.translated_local(Vector3(0.,0.,-.157))
+ box(x,mid+.194,.064,1.294,height+.469,.152,Color("552d24"),2)
+ box(x,mid,.161,1.278,height,.086,wood,2)
+ for s in [-1.,1.]:
+  var cx=x+s*.305
+  for j in 3:
+   var y=foot+.409+j*.727
+   box(cx,y,.212,.492,.589,.044,nut,2)
+   box(cx,y,.239,.417,.505,.026,wood,2)
+   box(cx,y,.251,.351,.447,.031,Color("8b4832"),2)
+ box(x-.508,foot+1.098,.213,.043,.245,.153,IRON,2)
+ box(x-.452,foot+1.126,.31,.152,.026,.067,ROCK,2)
+ dot(x-.511,foot+1.626,.246,.032,GILD,.089,2)
+ box(x,top+.229,.165,1.287,.379,.087,wood,2)
+ box(x,top+.232,.209,1.155,.269,.029,Color("201e1c"),2)
+ d.box(pt(x,top+.232,.232),Vector3(1.151,.266,.016),d.panes[0],f.basis.get_euler().y)
+ f=wall
+ box(x,foot-.137,.329,1.614,.274,.689,ROCK,2)
+ box(x,foot-.027,.343,1.654,.054,.706,LIME,2)
+ d.barrier(pt(x,foot-.137,.343),Vector3(1.654,.274,.706)).basis=f.basis
+ d.barrier(pt(x,mid+.182,.013),Vector3(1.282,height+.389,.068)).basis=f.basis
+ if d.measuring:print("TW_DDB4_STEP ",JSON.stringify([x,foot+f.origin.y]))
+ var iron=Color("282521")
+ var lamp_x=x+1.267
+ var y=3.478
+ box(lamp_x,y-.237,.244,.092,.524,.102,iron,2)
+ beam(Vector3(lamp_x,y-.321,.229),Vector3(lamp_x,y,.616),.031,iron,2)
+ box(lamp_x,y,.433,.056,.042,.547,iron,2)
+ box(lamp_x,y,.627,.182,.036,.045,iron,2)
+ for i in 12:
+  var r=.106+.0096*i
+  box(lamp_x,y+.16+i*.044,.627,2.*r,.045,2.*r,Color("c49f83"),3)
+ for s in [-1.,1.]:
+  box(lamp_x,y+.406+s*.28,.627,.403+s*.117,.058,.403+s*.117,iron,2)
+  box(lamp_x+s*.071,y+.063,.627,.019,.152,.022,iron,2)
+  for t in [-1.,1.]:
+   beam(Vector3(lamp_x+s*.113,y+.13,.627+t*.113),Vector3(lamp_x+s*.221,y+.686,.627+t*.221),.018,iron,2)
+   beam(Vector3(lamp_x+s*.22,y+.691,.627+t*.22),Vector3(lamp_x,y+.796,.627),.018,iron,2)
+ dot(lamp_x,y+.805,.627,.047,iron,.073,2)
+ box(lamp_x-.055,foot+.804,.236,.253,.511,.068,Color("983e38"),2)
+ dot(lamp_x-.155,foot+.804,.278,.021,iron,.044,2)
+
+func stara_wall():
+ var threshold=preload("res://v660/promenade.gd")
+ var gate=L*.825
+ var low=threshold.floor_sample(d,pt(gate,0.,.717))-f.origin.y
+ for dx in [-.58,.58]:low=maxf(low,threshold.floor_sample(d,pt(gate+dx,0.,.717))-f.origin.y)
+ var stone=Color("c4b197")
+ var edge=low+.381
+ var paint=Color("c9624b")
+ for pair in [[0.,gate-.642],[gate+.642,L]]:
+  var width=pair[1]-pair[0]
+  var x=(pair[0]+pair[1])*.5
+  box(x,edge-.506,.118,width,1.012,.258,stone)
+  box(x,edge,.153,width,.067,.267,ROCK)
+  box(x,(edge+9.454)*.5,.098,width,9.454-edge,.223,paint)
+  d.barrier(pt(x,2.127,.074),Vector3(width,6.99,.27)).basis=f.basis
+ var head=low+2.807
+ box(gate,(9.454+head)*.5,.098,1.284,9.454-head,.223,paint)
+ stara_entry(gate,low+.111)
+ var old=f
+ f=f.translated_local(Vector3(0.,0.,.207))
+ for band in [[4.034,.254,.123,ROCK],[4.171,.119,.262,LIME],[4.245,.074,.291,Color("85807b")],[3.869,.071,.168,IVORY],[9.354,.143,.213,ROCK],[9.461,.084,.311,LIME]]:
+  box(.5*L,band[0],.065,L,band[1],band[2],band[3])
+ for j in 4:
+  var x=L*(j+.5)/4.
+  if j==3:
+   # Preserve the seeded panes on the remaining wings.
+   rng.randf()
+   continue
+  else:
+   sash(x,1.97,1.107,1.78,Color("503932"),3,true,.112)
+   grill(x,1.089,.321,1.105,1.744)
+ for j in 4:
+  var x=L*(j+.5)/4.
+  sash(x,6.331,1.193,1.977,Color("553a32"),2,true,.112)
+  box(x,5.222,.123,1.621,.109,.264,LIME)
+ var drain=L-.186
+ var oxide=Color("8f4637")
+ var bottom=threshold.floor_sample(d,pt(drain,0.,.316))-f.origin.y
+ beam(Vector3(drain,bottom-.09,.161),Vector3(drain,9.562,.161),.076,oxide,2,12)
+ for y in [.571,2.911,4.633,6.831,9.198]:
+  box(drain,y,.069,.075,.051,.205,IRON,2)
+  beam(Vector3(drain,y-.027,.161),Vector3(drain,y+.027,.161),.09,IRON,2,12)
+ f=old
+ return 8
+
+static func stara_walk(space):
+ var routes=[]
+ var a=Vector3(323.645,0.,-104.218)
+ var b=Vector3(320.495,0.,-115.278)
+ var axis=a.direction_to(b)
+ var out=axis.cross(Vector3.UP)
+ var entries=[]
+ for z in [1.341,1.614,1.883]:routes.append([a+out*z,b+out*z,116])
+ for dx in [-.33,0.,.33]:
+  var start=a.lerp(b,.825)+axis*dx
+  routes.append([start+out*2.365,start+out*1.152,23])
+  var sample=[]
+  for z in [.49,.851]:
+   var point=start+out*z
+   var top=space.intersect_ray(PhysicsRayQueryParameters3D.create(point+Vector3.UP*7.755,point+Vector3.UP*5.,1))
+   if not top:return false
+   sample.append(top.position.y)
+  for y in [6.254,7.064,7.884]:
+   var eye=start+Vector3.UP*y
+   var door=space.intersect_ray(PhysicsRayQueryParameters3D.create(eye+out*1.92,eye-out*.03,1))
+   if not door:return false
+   sample.append((door.position-eye).dot(out))
+  entries.append(sample)
+ print("TW_DDB4_PORTALS ",JSON.stringify(entries))
+ return preload("res://v660/wekslarska13.gd").check_tracks(space,routes,"TW_DDB4_FOOT ")
+
 func fit_return(key,edge,count,storeys):
  var timber=Color("58483c") if key=="DDB4" else Color("5b6052")
  var pitch=3.665 if key=="E154" else 4.029
@@ -158,6 +283,7 @@ func fit_return(key,edge,count,storeys):
     if level>0 and j%2==0:
      box(u,center-1.306,.071,1.354,.293,.137,ROCK)
      box(u,center-1.306,.132,1.174,.218,.048,LIME)
+ if key=="DDB4" and edge==2:return storeys*count
  var pipe=Vector3(.182,.138,.169)
  var end=Vector3(.182,pitch*storeys-.015,.169)
  beam(pipe,end,.049,IRON,2)
