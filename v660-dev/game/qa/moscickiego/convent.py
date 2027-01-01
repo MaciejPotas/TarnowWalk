@@ -118,8 +118,13 @@ def check(folder):
             sum(line.count('"DF13"') for line in lines if line.startswith('TW_MOS shells '))==1,'43 shell')
     trees=[tuple(map(float,line.split('(',1)[1].split(')',1)[0].split(','))) for line in lines if line.startswith('TW_MOS tree43 ')]
     require(len(trees)==4 and all(math.dist(a,b)<.012 for a,b in zip(trees,[
-            (-889.255,-14.162,45.017),(-891.63,-14.127,47.498),(-903.23,-14.119,49.82),(-895.44,-13.328,55.33)])),'trees by 43')
+            (-889.255,-14.162,45.017),(-891.63,-14.127,47.498),(-903.23,-14.119,49.82),(-895.44,-14.030,55.33)])),'trees by 43')
+    require(lines.count('TW_MOS DF12 3 3')==1 and
+            sum(line.count('"DF12"') for line in lines if line.startswith('TW_MOS shells '))==1,'45 shell')
     expected={
+        'OldTownEast/DF12_Door0':(-906.176,70.814,-13.503,.154,.402),
+        'OldTownEast/DF12_Door1':(-903.026,70.658,-13.516,.146,.293),
+        'OldTownEast/DF12_Door2':(-906.440,61.515,-13.509,.182,.358),
         'OldTownEast/DF13_Gate0':(-893.694,36.92,-14.128,.048,.048),
         'OldTownEast/DF13_Gate1':(-894.633,24.155,-14.182,.048,.048),
         'OldTownEast/DF13_Gate2':(-895.601,10.99,-14.193,.037,.037),
@@ -180,7 +185,7 @@ def check(folder):
         key,x,z,y,h,_,_,scans=json.loads(line[len(prefix):])
         if key=='D67A':
             require(math.dist((x,z),(-410.47,80.34))>1.25,'door inside gable gap')
-        if key not in ('DF13','DF14','DC0E','DE7A','DEBC','DEBD','DEBE','DF42','DF77','D6A9','DF41','DF78','osm-1021606367','E7E6','E8F1','D74B','DF43','E056','DF44','DF79','D967','DF7B','DA10','DF37','DF7C','DF7D','DF7E','D67B'):
+        if key not in ('DF12','DF13','DF14','DC0E','DE7A','DEBC','DEBD','DEBE','DF42','DF77','D6A9','DF41','DF78','osm-1021606367','E7E6','E8F1','D74B','DF43','E056','DF44','DF79','D967','DF7B','DA10','DF37','DF7C','DF7D','DF7E','D67B'):
             continue
         owner=scans[0][3]
         require(owner in expected and len(scans)==3 and
@@ -201,7 +206,7 @@ def check(folder):
                 math.dist((x,z,sill,sill-scans[1][0],sill-scans[2][0]),expected.pop(owner))<.006,
                 key+' door shift')
     require(not expected,('missing doors',list(expected)))
-    print('Corner and gardens: 257 edge checks, 52 doors, 156 approach samples')
+    print('Corner and gardens: 257 edge checks, 55 doors, 165 approach samples')
 
 
 if __name__=='__main__':

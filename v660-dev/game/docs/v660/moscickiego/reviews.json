@@ -1855,5 +1855,33 @@
         "18/17/13/9/9/8/5/4/5 · 59 ujęć, progi i okap zamknięte, pięć ławek i cztery przebiegi."
       ]
     ]
+  ],
+  "DF12": [
+    "LOCAL_ACCEPTED",
+    "MOS-080",
+    "IKC potwierdza zarys. Stolarka, tylna elewacja i otwartość wiaty są interpretacją.",
+    "Sprawdzić styk po zmianie DF11 oraz dojścia przy samochodach na parkingu.",
+    [
+      [
+        "mos-45a1",
+        26,
+        "14/1/0/6/0/2/0/1/2 · 15 ujęć, wysokości dachu i przebieg zachodniej ściany zgodne ze skanem."
+      ],
+      [
+        "mos-45b",
+        71,
+        "18/14/11/6/8/7/3/2/2 · 31 ujęć. Rytm osi, wysokości okapów i trzy głowice."
+      ],
+      [
+        "mos-45f",
+        82,
+        "18/15/11/8/9/8/4/4/5 · 40 ujęć, przez wiatę po 1334 kroki w każdą stronę, trzy podejścia drożne."
+      ],
+      [
+        "mos-45g",
+        84,
+        "18/15/11/9/10/8/4/4/5 · 40 ujęć, bez przebicia podbitki. Pięć wizyt na górnych stopniach z odchyleniem do 0,843 mm."
+      ]
+    ]
   ]
 }

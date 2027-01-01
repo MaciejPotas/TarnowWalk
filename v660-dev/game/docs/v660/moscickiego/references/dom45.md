@@ -45,3 +45,7 @@ Zestawienie przekrojów z 2012 i 2017 r. potwierdza w obu wnękach od ulicy kole
 | 10,03 | −0,85 | 205,22 | 210,51 | 5,30 |
 
 Po drugiej stronie tej granicy działa pod adresem nr 47 [KA Hurtownia Kosmetyczna](https://www.beautynailhairsalons.com/PL/Tarn%C3%B3w/1016502071550849/KA-Hurtownia-Kosmetyczna). Na [obrazie profilowym hurtowni](https://graph.facebook.com/1016502071550849/picture?type=large) złoty napis K&A na różowym tle. Brak podstaw, by umieszczać to oznaczenie przy drzwiach nr 45.
+
+### DF12 · fragment od ulicy w tle zdjęcia IKC
+
+[Widok od Rolniczej ze stycznia 2022 r.](https://tarnow.ikc.pl/wp-content/uploads/2022/01/20220110_122102-scaled.jpg) z [relacji IKC](https://tarnow.ikc.pl/przy-ul-moscickiego-w-tarnowie-powstal-nowy-przystanek-obsluguje-3-linie-autobusowe/). Po prawej od czterech osi piętra [nr 47](dom47.md), na x ok. 669–701 w kadrze 1600 × 1067, widać fragment niskiej zabudowy z czerwonawą połacią, jasnym pasem nad ciemnymi pionowymi otworami. Lokalizacja i proporcja do sąsiedniego domu zgodne z nr 45. Pień drzewa, zaparkowany samochód i mała rozdzielczość tego fragmentu uniemożliwiają rozpoznanie drzwi, szyldu i koloru stolarki. To częściowy widok z daleka, bez potwierdzenia położenia lokalu.

@@ -814,6 +814,29 @@ void fragment(){
   curb*=1.-mask;
   cover=mix(cover,float(winter)*(.194+.522*lawn+.176*drift.a),mask);
  }
+ if(p.x> -915. && p.x< -881. && p.y>44. && p.y<77.){
+  vec2 q=vec2(p.x+913.28,71.22-p.y);
+  float walk=min(3.1-abs(q.y+1.91),12.71-abs(q.x-10.59));
+  float parking=min(12.32-abs(q.y-13.52),6.87-abs(q.x-20.38));
+  float apron=min(3.13-abs(q.y-.45),6.87-abs(q.x-20.38));
+  float turn=min(3.27-abs(q.y-22.83),10.18-abs(q.x-20.9));
+  float path=min(2.49-abs(q.y-12.31),5.58-abs(q.x-10.66));
+  float pavement=max(max(walk,path),max(max(apron,parking),turn));
+  float lawn=min(1.31-abs(q.y+4.25),4.89-abs(q.x-6.));
+  float mask=smoothstep(-.044,.059,max(pavement,lawn));
+  vec2 pv=q*vec2(4.,8.);
+  pv.x+=.5*mod(floor(pv.y),2.);
+  vec2 brick=abs(fract(pv)-.5);
+  vec3 block=mix(vec3(.272,.265,.249),vec3(.317,.111,.068),strip(q.x-26.37,.64,pix));
+  block*=(.73+.44*grain.a)*(1.-.252*smoothstep(.425,.493,max(brick.x,brick.y)));
+  vec3 grass=mix(vec3(.018,.04,.011),vec3(.125,.157,.041),drift.a)*(.68+.74*grain.a);
+  float green=smoothstep(-.04,.046,lawn);
+  base=mix(base,mix(block,grass,green),mask);
+  edge=mix(edge,1.,mask);
+  gutter*=1.-mask;
+  curb*=1.-mask;
+  cover=mix(cover,float(winter)*(.209+.478*green+.172*drift.a),mask);
+ }
  if(p.x> -917. && p.x< -866. && p.y> -27. && p.y<56.){
   vec2 rel=p-vec2(-893.17,43.60);
   vec2 q=vec2(dot(rel,vec2(-.073336,-.997307)),dot(rel,vec2(.997307,-.073336)));

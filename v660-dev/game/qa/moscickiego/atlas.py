@@ -285,7 +285,11 @@ def entries():
         west_cards={'D967':25,'DF44':27,'DF7B':24,'DF79':26,'DF7A':26,'E056':28,'D74B':30,'DF78':32,'D6A9':33,'DF41':33,'DF77':34,'DF42':35,'DEBC':36,'DEBD':40,'DEBE':40,'DA70':40}
         if key=='DF77':
             r['notes']+='\n\n'+(DOC/'references/sikorskiego.md').read_text('utf-8-sig')
+        if key=='DF12':
+            r.update(reference='dom45.md',confidence='ALS / ortofoto / IKC z 2022 r. / wejście tylne szacowane')
+            r['notes']+='\n\n'+(DOC/'references/dom45.md').read_text('utf-8-sig')
         if key=='DF13':
+            r['renders']+=' mos-45g'
             r.update(reference='dom43.md',confidence='ALS / ortofoto / fotografia Tarnowska.tv z 2025 r.')
             r['notes']+='\n\n'+(DOC/'references/dom43.md').read_text('utf-8-sig')
         if key=='DF14':

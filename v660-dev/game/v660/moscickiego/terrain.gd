@@ -323,6 +323,26 @@ static func courtyard28(d):
    d.street_correction[key]=d.street_correction.get(key,0.)+old-level
    d.data[k]=level
 
+static func court45(d):
+ for x in range(maxi(d.X,-925),mini(d.X+d.W,-879)):
+  for z in range(49,78):
+   var k=((z-d.Z)*d.W+x-d.X)*3
+   var s=x+913.28
+   var t=71.22-z
+   var blend=smoothstep(-10.,-1.,s)*(1.-smoothstep(21.,32.,s))
+   blend*=smoothstep(-6.6,-2.61,t)*(1.-smoothstep(18.14,22.214,t))
+   if blend<=0.:continue
+   var old=d.data[k]
+   var h=.079-.014*smoothstep(8.,14.,s)
+   h*=smoothstep(-4.91,-2.25,t)
+   h+=.026*smoothstep(-1.61,.14,t)
+   h=lerpf(h,-.05+.047*smoothstep(7.,15.,s),smoothstep(.41,10.,t))
+   h=lerpf(h,-.117,smoothstep(13.71,21.,t))
+   var level=lerpf(old,-13.996+h,blend)
+   var key=Vector2i(x,z)
+   d.street_correction[key]=d.street_correction.get(key,0.)+old-level
+   d.data[k]=level
+
 static func court43(d):
  for x in range(maxi(d.X,-926),mini(d.X+d.W,-859)):
   for z in range(-38,57):
@@ -789,6 +809,7 @@ static func connect_grid(d,west_needed=true):
  west.data=grid("west")
  garden41(west)
  court43(west)
+ court45(west)
  d.west=west
 
 static func build(d,loader):
