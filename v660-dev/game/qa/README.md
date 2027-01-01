@@ -1,5 +1,9 @@
 # QA Tarnów Walk 3D 6.6.0
 
+## Żydowska 15 i Kręta 6 od C173
+
+Użyj zyd15 przy poprawkach szczytów i wejść. Potrzebne są trzy obrysy (DCF7, DCF8, DCF9) i 23 kamery. Sprawdź kratę, wycieraczkę, dwa stopnie oraz obydwa styki dachów. Najbliższa trasa jest oddalona od obrysu o 1,289 m. Nie przesuwaj jej po kolizji ze schodami. Wymagaj 288 próbek, 48 trójkątów dachów i obu oznaczeń TW_DCF8_FRONT oraz TW_DCF8_JOIN. Przy weryfikacji pełnej gry użyj zydowska15.check(log), zachowaj testy nr 17 i starsze kontrole witryn. Do porównania z C169 dochodzi łącznie 86 szczegółów i 28 widoków bazowych.
+
 ## Żydowska 13 i Kręta 4 od C172
 
 Wycinek zyd13 obejmuje DCF9 z sąsiadem DCFA. Wykonaj 21 porównań DCF9 i dodatkowe DCFA-corner11, w tym kontrolę styku na DCF9-ridge13 i czytelności liter na DCF9-sign13. Osiem tras ma łącznie 864 pozycje. W pełnym logu sprawdź zydowska13.check(log) oraz dotychczasowe testy witryn i Krętej. Z DCF9 dochodzi siedem bazowych i 21 nowych szczegółów. Dla całej trójki D828, DCFA, DCF9 potrzebne jest 914 kadrów łącznie z 830 z C169. Nie licz ponownie DCFA-corner11 jako nowej kamery.
