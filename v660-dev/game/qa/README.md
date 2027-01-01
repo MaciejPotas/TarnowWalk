@@ -14,7 +14,7 @@ Użyj zyd5 z numerem 7 dla styku obu ścian. Elewacje nr 5 i 3 wymagają uruchom
 
 ## Żydowska 7 i Stara od C178
 
-Dla DD17 użyj zyd7. Wymagaj 13 ujęć i 7 trójkątów dachu. Uskok sprawdź z góry w DD17-split7, ościeża w DD17-reveal7 i DD17-door7. W obu logach uruchom zydowska7.check z local=True. Wymagaj jednego wejścia, siedmiu okien, pięciu pomiarów progu, trzech dojść i 996 próbek TW_DD17_FOOT. Przy zmianach nr 5 sprawdź też wspólną ścianę oraz rurę między budynkami. Zachowaj pełny test zydowska7.check bez local w paczce Windows.
+Dla DD17 użyj zyd7. Wymagaj 15 ujęć i 7 trójkątów dachu. Od C183 w zyd7 i zyd5 sprawdzaj TW_DD17_SNOW (1024.0, 768.0) z produkcyjną maską osłon. W zyd7 porównaj dodatkowo DD17-lower7 i DD17-across7. Na dolnej połaci nie może być ciemnego klina, na ścianie uskoku ani gzymsie nie może przybyć śniegu. Uskok sprawdź z góry w DD17-split7, ościeża w DD17-reveal7 i DD17-door7. W obu logach uruchom zydowska7.check z local=True. Wymagaj jednego wejścia, siedmiu okien, pięciu pomiarów progu, trzech dojść i 996 próbek TW_DD17_FOOT. Przy zmianach nr 5 sprawdź też wspólną ścianę oraz rurę między budynkami. Zachowaj pełny test zydowska7.check bez local w paczce Windows.
 
 ## Latarnia i bramka Żydowskiej 9 od C177
 

@@ -445,6 +445,8 @@ def check_log(log,area,preview):
             from . import zydowska7
         else:
             import zydowska7
+        if log.splitlines().count('TW_DD17_SNOW (1024.0, 768.0)')!=1:
+            raise ValueError('DD17 shelter texture missing or unexpected size')
         if sum(s.startswith('TW_DD17_BACKING ') for s in log.splitlines())!=2:
             raise ValueError('missing survey wall behind Stara glazing')
         zydowska7.check(log,area=='zyd7')

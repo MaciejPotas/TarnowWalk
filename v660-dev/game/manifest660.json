@@ -35,7 +35,7 @@
     "licenses/Walowa.txt": "403e2909bca3e755c6a5e6630063dd06deb0dbb91800e8d78de5481b9c232a92"
   },
   "files_revision": "W660C182",
-  "revision": "W660C182",
+  "revision": "W660C183",
   "source": {
     "k63/arch.gd": "e2b160e6071025f7a2d4372d7c4a0e180c832862d0951aa299b88aebfd62c059",
     "k63/backdrop.gd": "cb72f5c1cb45cad7cdc16d73e5ff59c6acf88e417a62bbe20fabd255e1a6f1ec",
@@ -76,7 +76,7 @@
     "citylife/flakes.gdshader": "164328670435a804ee94483d43fc8e9e4781d53a06fbec48ca7003cda37fea88",
     "citylife/glazing.gdshader": "fd19059d7be44e7b1fa98daa369d301b5e420b94dcfd2785c775dbf491344911",
     "citylife/interior.gdshader": "d1a0fa046a5fbe34d7a11a48cbfeaa759694d7b93e90f0d5adf176cad279542e",
-    "citylife/snow.gdshader": "e32c21f82b6c3f2dae947d1d246008da93336ff33c00f170766142343045991d",
+    "citylife/snow.gdshader": "cbf8aa94c1f9cf9353171cf9b054aeae503fa8dea8725f73487f7e1ff447aa1b",
     "citylife/snow_local.gdshader": "8d3bc2fd3fa6e930529327571cbabd1a378bd686b3847457c05d419bcc11c1c1",
     "citylife/sobieski_stone.gdshader": "c19fc39eb0136a42cde2cbe5d9bd4b3daab73dd3c5d318921ce76c3472f2f603",
     "v660/afterglow.gdshader": "123749157ec3031adf52d0a65a05227bb99aac8fae0555e3ec49e87de5e03e42",
@@ -381,5 +381,5 @@
     "v660/moscickiego/west.deflate": "1c5f6d05808b836fbf48b21ed9ba734dae7751bbfea40b81d0a18dcbfe3c30c7",
     "v660/moscickiego/yard.deflate": "168ba5a1fb5fc8a8f6ed7b8be161fbe1fd4e75069e898db305bc70020e1f09ad"
   },
-  "status": "W660C182 integrated Windows QA: 84 starts, 944 matched views, 75 new Zydowska baselines. Independent decisions in docs/v660/historic_state.json."
+  "status": "W660C183 isolated DD17 roof snow correction. Windows baseline W660C182, integrated comparison pending."
 }

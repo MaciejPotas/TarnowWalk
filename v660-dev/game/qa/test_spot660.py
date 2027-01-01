@@ -308,7 +308,7 @@ class SpotTest(unittest.TestCase):
             if area in ('zyd3','zyd5','zyd7'):
                 import zydowska7 as z7
                 fixture='TW_ARCH_SLOPES {"DD17":7}\n'
-                if area!='zyd3':fixture+='TW_DD17_BACKING survey triangle\n'*2
+                if area!='zyd3':fixture+='TW_DD17_SNOW (1024.0, 768.0)\n'+'TW_DD17_BACKING survey triangle\n'*2
                 for s,k,i,*ref in z7.WINDOWS:
                     fixture+='TW660 bay '+json.dumps(['DD17',s,k,i,k==i==0,*ref])+'\n'
                 fixture+='TW660 door paving '+json.dumps(['DD17',1,0,['road'],[[.012,1.,0,[]]]*5])+'\n'
@@ -1006,6 +1006,9 @@ class SpotTest(unittest.TestCase):
             log=start+''.join(f'TW_SPOT shot {name} {300+i}\n' for i,name in enumerate(views))
             log+=f'TW_SPOT preview only {len(views)}'
             self.assertEqual(len(spot660.check_log(log,area,True)),len(views))
+            if area in ('zyd7','zyd5'):
+                with self.assertRaisesRegex(ValueError,'shelter texture'):
+                    spot660.check_log(log.replace('TW_DD17_SNOW','missing'),area,True)
             for bad in [log+'\nTW_BOOT ready_ms=78420', log+'\nSCRIPT ERROR: bad',
                         log.replace(json.dumps(lots),json.dumps(lots[1:])),
                         log.replace('begin '+area,'begin wrong'), log+'\n'+log.splitlines()[-1],
