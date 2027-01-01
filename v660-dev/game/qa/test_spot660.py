@@ -86,11 +86,15 @@ class SpotTest(unittest.TestCase):
                     with self.assertRaises(ValueError):
                         spot660.check_log(start.replace(token,'9')+'TW_SPOT geometry only 10\n',area,False)
             if area.startswith('mos'):
-                count={'mos2a':5,'mosstar':5,'mos16':5,'moscorner':5,'mosfork':120,'moswest':71,'mosjoin':17,'moslife':17,'mos03':2,'moscross':4,'mosreverse':4,'mosrail':3,'mosblock':5,'mos7':4,'mos9':4,'mos10':3,'mos12':5,'mos15':1,'mosrow':1,'mos17':3,'mos18':1,'mos20':2,'mosgardens':1,'mos22':5,'mosortho':5,'mos21':2,'mos23':5,'mos24':6,'mos24group':6,'mos25':4,'mosbend':5,'mos13':5,'mos14':6,'mos112':4,'mosgroup':4}[area]
+                count={'mos2a':5,'mosstar':5,'mos16':5,'moscorner':5,'mosfork':120,'moswest':71,'mosjoin':17,'moslife':17,'mos03':2,'moscross':4,'mosreverse':4,'mosrail':3,'mosblock':5,'mos7':4,'mos9':4,'mos10':3,'mos12':5,'mos15':1,'mosrow':1,'mos17':3,'mos18':1,'mos20':2,'mosgardens':1,'mos22':5,'mosortho':5,'mos21':2,'mos23':5,'mos24':6,'mos24group':6,'mos25':4,'mos26':6,'mos26group':6,'mosbend':5,'mos13':5,'mos14':6,'mos112':4,'mosgroup':4}[area]
                 start+=f'TW_MOS physical {count}\n'
                 if area in ('mos2a','mosstar'):start+='TW_MOS wing 192 192 -12.36\nTW_MOS section 20.25 22.36 22.9\nTW_MOS attic2a 4\n'
                 if area in ('mos16','moscorner'):start+='TW_MOS arc 48 0.15\nTW_MOS corner 256 256 14.42\nTW_MOS DF80 lights 10\n'
                 if area=='moscorner':start+='TW_MOS party 32 64\n'
+                if area in ('mos26','mos26group'):
+                    start+='TW_MOS DF79 23 1\nTW_MOS DF7A 0 0\nTW_MOS front26 15 497 0.03685\nTW_MOS gates26 6\n'
+                    start+='TW_MOS apron26 1458 0.0463 (1,2,3)\n'
+                    start+='TW_MOS walk26 3 130 0.177\nTW_MOS walk26 5 938 0.0026\nTW_MOS garage26 382 1528\n'
                 if area=='mos25':
                     start+='TW_MOS D967 26 1\nTW_MOS bank25 21 2 630 0.083\nTW_MOS walk25 3 184 0.005\nTW_MOS walk25 5 575 0.011\nTW_MOS walk25 4 422 0.006\n'
                 if area in ('mos24','mos24group'):
@@ -666,6 +670,10 @@ class SpotTest(unittest.TestCase):
             if area in ('mos15','mosrow'):
                 with self.assertRaises(ValueError):
                     spot660.check_log(head.replace('128 128 8.81','128 128 9.55'),area,False)
+            if area in ('mos26','mos26group'):
+                for token in ('23 1','0 0','497','0.03685','0.0463','1458','gates26 6','3 130','5 938','0.177','1528'):
+                    with self.assertRaises(ValueError):
+                        spot660.check_log(head.replace(token,'nan'),area,False)
             if area=='mos25':
                 for token in ('26 1','630','0.083','3 184','5 575','4 422','0.006'):
                     with self.assertRaises(ValueError):

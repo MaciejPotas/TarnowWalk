@@ -234,6 +234,40 @@ static func corner24(d):
    d.street_correction[key]=d.street_correction.get(key,0.)+old-level
    d.data[k]=level
 
+static func passage26(d):
+ var axis=Vector2(-11.39,3.15).normalized()
+ for x in range(-482,-449):
+  for z in range(66,111):
+   var k=((z-d.Z)*d.W+x-d.X)*3
+   var old=d.data[k]
+   var offset=Vector2(x+462.52,z-72.49)
+   var s=axis.dot(offset)
+   var t=-axis.cross(offset)
+   var w=smoothstep(-1.3,.77,s)*(1.-smoothstep(16.6,20.5,s))
+   w*=smoothstep(-6.,-1.6,t)*(1.-smoothstep(23.,31.,t))
+   var level=-12.94-.0096*clampf(s,0.,16.)
+   level+=.02*smoothstep(-.8,.7,t)-.035*smoothstep(.55,3.,-t)
+   var drive=-13.121+.018*clampf(z-76.75,-4.,30.)
+   level=lerpf(level,drive,smoothstep(12.4,15.92,s))
+   var court=-12.836+.083*smoothstep(88.,92.5,z)+.182*smoothstep(95.,104.,z)
+   court+=.027*smoothstep(1.,7.,s)
+   var back=smoothstep(81.,87.,z)*(1.-smoothstep(14.,18.,s))
+   level=lerpf(level,court,back)
+   w=maxf(w,smoothstep(-1.,2.,s)*(1.-smoothstep(16.,21.,s))*smoothstep(81.,87.,z)*(1.-smoothstep(103.,110.,z)))
+   # Blend the east apron with the higher landing at no. 24.
+   var east=smoothstep(-464.,-458.8,x)*smoothstep(80.,85.,z)
+   var garden=1.-smoothstep(.85,5.75,Vector2(x+465.493,z-97.845).length())
+   level=lerpf(level,-12.486,garden)
+   level=lerpf(level,-12.506,east)
+   w=maxf(w,east*(1.-smoothstep(-455.5,-449.,x))*(1.-smoothstep(93.,100.,z)))
+   # Preserve the measured stair landing and the unchanged grid around it.
+   w*=smoothstep(2.61,5.,Vector2(x+450.43,z-83.62).length())
+   level=lerpf(old,level,w)
+   if absf(level-old)<.00001:continue
+   var key=Vector2i(x,z)
+   d.street_correction[key]=d.street_correction.get(key,0.)+old-level
+   d.data[k]=level
+
 static func bank25(d):
  var along=Vector2(26.4,-4.62).normalized()
  for x in range(-577,-533):
@@ -269,7 +303,6 @@ static func connect_grid(d,west_needed=true):
  convent(d)
  strusinska(d)
  front23(d)
- corner24(d)
  bank25(d)
  if not west_needed:return
  # The adjacent district owns only its terrain. Reuse the same triangulator,
