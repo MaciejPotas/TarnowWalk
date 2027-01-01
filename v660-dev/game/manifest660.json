@@ -16,7 +16,7 @@
     "preview660.py": "7dc913a4b902f0548a47a45caf816c2beeae54c99ed1b40cf3dcfc62c27363a0",
     "render_queue660.py": "abe7e3cfe7ed2a815018b45385c6af25d50c9e0c5d9d48e57c75adc230135d64",
     "TarnowWalk.exe": "d34d36f3be1a6c49c56525ae86469b92e4f417ddf0b43cf00dd80c385c4b0562",
-    "TarnowWalk.pck": "5f84e4f701c0b063e85ed8523a478b1dc43ad0810611372a0d869a12761b6d97",
+    "TarnowWalk.pck": "79f8ebfe9e05f68d45e04253c48bca5a6a35cf3d83717a53eb30eb37f374a510",
     "licenses/41-fidelity.json": "ac4da4b747a4337efc4c700b98dc5e963a665cc17850f754c4bc29e32db7463d",
     "licenses/50-evidence.json": "cf4a63fc4a6659d8b23d6e113b5d048a340458fba2451c3683d5a3d7b53a8fac",
     "licenses/52-surfaces.json": "791597f225fa0c92226af47c658213cbc5cffed53eeaad063189eb56e157ada8",
@@ -34,7 +34,7 @@
     "licenses/W6-52.json": "2577512c699433ee732fadf62a1116bc1813d5cb0dba3c2d3cced9b62b5130a3",
     "licenses/Walowa.txt": "403e2909bca3e755c6a5e6630063dd06deb0dbb91800e8d78de5481b9c232a92"
   },
-  "files_revision": "W660C164",
+  "files_revision": "W660C169",
   "revision": "MOS-070",
   "source": {
     "citylife/atmosphere.gd": "c352041034a5b16c8392121107129536de9c6143bd4d37f54d53c07c2261659d",
@@ -123,7 +123,7 @@
     "v660/door_audit.gd": "c84414270edbfeb816b104e40d7a6e23a3971a44fe40c0984d1d10bdf0fb203c",
     "v660/dress_window.gdshader": "9c073268dee2afb50707c7dfad78283c000222db0338427cc7984a6e492909f3",
     "v660/drive_checks.gd": "905503850fe34591ec2edf8dc61543cf8876ccecf7787e8da90c9b15f58a81b4",
-    "v660/e191.gd": "4d34dd7c97837ffe42d16759f1d0d6ddbcd2905ac2f66efa0f1621e49128691b",
+    "v660/e191.gd": "ef57f791a5c1e569e2b68485cf61051d09b1bfaa0cfcf355c05a7f1fb68eb881",
     "v660/east.gd": "00b0be32f33014bd5706562c95ee67acbd4fc8e4fbecaf0d0411fe961a07b433",
     "v660/eastern.gd": "f9d7e24f090bfe2033d2117aad7ddf3fdf86b96757b70591c85b0e892deffa88",
     "v660/eastern.json": "bb1538ef98a36d6a6f20bc2d75930f97a901acdac4aa55c2d500c6774af04788",
@@ -229,7 +229,7 @@
     "v660/moscickiego/house30.gd": "da8947e19ffbe6eb8540d34228bed83f1d58d4d6478d1ed544bed7f05bc7a34e",
     "v660/moscickiego/house31.gd": "b91c2d516511198182777768481228a97b6b8d23d29aac496846f7ae469bfc54",
     "v660/moscickiego/house31b.gd": "cd5392be5dacb022245ed4f246b89baf2b8b16dbba25127eb03fc644fee304a1",
-    "v660/moscickiego/house32.gd": "a48d7af08130fe20206fd5a34fc905c20a7d845f13779281aa8c57006db2f57e",
+    "v660/moscickiego/house32.gd": "a164447bff6e82ce1c2a4cee2c387f3be2b4a295e912d0250f43751418dbb2be",
     "v660/moscickiego/join.deflate": "bcb47eca59094491ca2863ab0c557d4103ce49e2e91c3fa04cb3a993208528dc",
     "v660/moscickiego/lasuch.gd": "2e8e2a18c46cc4de49fd509fded5b8eca0fa193a40feea81c5f73b3f0fedf92e",
     "v660/moscickiego/life.gd": "382ba48250a6fa28dd6766ea581a71ba3ed71aab87dde97d20966ef8e36583bb",
@@ -328,7 +328,7 @@
     "v660/skwer.gd": "29e9617f81300dd281ca9c7a51c82f8d41a5b803d0fdb758587844884b030295",
     "v660/slopes.gdshader": "df9a1e5c8fc54f1492584c8e192e38a57c337967084919c8ea750f34b1962e11",
     "v660/smolik.gd": "c381685b8ab8b5b4eb3041106dea045c6ffe6a116f8f9078b5a050ac3d3c81f6",
-    "v660/south.gd": "27b1437c64c60ffd6116b689f9ec823a5793e5052be3812ca9be5558167fd6f9",
+    "v660/south.gd": "0cd57df90df73df849a83fd4448ea958088ceaa3794774b6172e35c56b029e8b",
     "v660/sowinskiego.gd": "2a29ef9506c88c7a1b63c6c3db361846bb1be5ec9da1ba9b10ea05bdd5540faa",
     "v660/spillway.gdshader": "ef6d2e7dce9e1172663adea0384f7fc48475b4e33047e7a8e522f31d24a6b3c6",
     "v660/square.gd": "4fb7004617376bfe8ed401f36080609a3fbc165ae5814e14bb72db7f3035ff57",
@@ -355,7 +355,7 @@
     "v660/urszulanska.gd": "6a8a2c4b51dd5d574982ad454e81eb3ba2875dc655d3f32917927362a2bfca51",
     "v660/verify.gd": "7f6351d6100913b93384cac733cfd8b56922a2c588d3db56c524e82163e858f6",
     "v660/view_offsets.json": "245331b191779aab5e860b03adcad152255f277393f54860cc44b6e43da2ef14",
-    "v660/views.gd": "38d1d8406b83abb0b7764307c05d42b9025d8c7167a623bed33d29cfb64d9757",
+    "v660/views.gd": "bafd59d3b611024fb64f9d73bf730e302f6c4402590dd066c1716c4ce3ed69b1",
     "v660/views.json": "2db65ce414ae36186dab94004240a5ee8ec3e4ea0a9586c25b014b525ed8ae7a",
     "v660/walowa.gd": "f85e9ff175a0ef15e90991e554f6e779828b4a4fe5a6392097c8c94ac9227394",
     "v660/walowa21.gd": "3e8300c6537e2b425f30d42673725c02741fd124dc967842f7bc263cd1516448",
@@ -393,5 +393,5 @@
     "v660/zydowska19.gd": "954647314c3ff87b8fa71c7e67ba11b30166e23365db1b88479a57918e59d6db",
     "v660/zydowska8.gd": "b54c17282a02b6450e48570d61d2cf09b947dabae420862511e0c51696f3c632"
   },
-  "status": "Moscickiego 32 in development on W660C167. Packaged files refer to W660C167."
+  "status": "Moscickiego 32 in development on W660C169. Packaged files refer to W660C169."
 }

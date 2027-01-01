@@ -1074,9 +1074,153 @@ func one_alley():
  beam(Vector3(.122,7.592,.29),Vector3(L,7.592,.29),.076,Color("543733"),2)
  beam(Vector3(.264,3.129,.191),Vector3(L,2.629,.191),.014,IRON,2)
  for j in 14:box(.293+j*1.391,3.129-j*.037,.146,.039,.073,.116,IRON)
- one_light(17.823,2.744,.877)
+
+
+static func two_probes(space):
+ var west=Vector3(307.965,0.,-47.138)
+ var east=Vector3(314.675,0.,-49.068)
+ var along=west.direction_to(east)
+ var street=along.cross(Vector3.UP)
+ var routes=[]
+ for offset in [.914,1.291,1.674]:
+  routes.append([west+street*offset,east+street*offset,73])
+ for offset in [.873,1.254]:
+  var p=Vector3(307.365,0.,-47.348)
+  var path=p.direction_to(west)
+  var n=path.cross(Vector3.UP)
+  routes.append([p+n*offset,west+n*offset,14])
+ var ground=[]
+ for x in [3.632,5.996]:
+  for dx in [-.367,0.,.367]:
+   var u=west+along*(x+dx)+street*.322
+   var hit=space.intersect_ray(PhysicsRayQueryParameters3D.create(u+Vector3.UP*5.82,u+Vector3.UP*4.,1))
+   if not hit:return false
+   ground.append(hit.position.y)
+ print("TW_Z2_GRADES ",JSON.stringify(ground))
+ for i in 6:
+  if ground[i]+.03>(5.084 if i<3 else 5.156):return false
+ return preload("res://v660/wekslarska13.gd").check_tracks(space,routes,"TW_Z2_FOOT ")
+
+func two_lantern():
+ var iron=Color("2e2723")
+ var x=.26
+ var z=.981
+ box(x,8.376,.194,.132,.529,.169,iron)
+ beam(Vector3(x,8.534,.214),Vector3(x,8.534,z),.033,iron)
+ beam(Vector3(x,8.208,.214),Vector3(x,8.525,z),.024,iron)
+ for i in 18:
+  var a=TAU*i/18.
+  var b=TAU*(i+1)/18.
+  beam(Vector3(x,8.397+.105*sin(a),.463+.105*cos(a)),Vector3(x,8.397+.105*sin(b),.463+.105*cos(b)),.015,iron,1,6)
+ for i in 2:
+  var y=8.454+i*.031
+  var u=.655+i*.159
+  var r=.071-i*.021
+  var last=Vector3(x,y+r,u)
+  for j in 17:
+   var a=(j+1)*.3696
+   var size=r*(1.-.033*j)
+   var point=Vector3(x,y+size*cos(a),u+size*sin(a))
+   beam(last,point,.012,iron,1,6)
+   last=point
+ beam(Vector3(x,8.425,z),Vector3(x,8.664,z),.047,iron)
+ box(x,8.656,z,.249,.073,.249,iron)
+ box(x,9.047,z,.418,.068,.418,iron)
+ d.box(pt(x,8.844,z),Vector3(.229,.358,.229),d.lit,f.basis.get_euler().y)
+ for s in S:
+  for t in S:
+   beam(Vector3(x+s*.115,8.661,z+t*.115),Vector3(x+s*.189,9.047,z+t*.189),.017,iron)
+   var a=pt(x+s*.218,9.077,z+t*.218)
+   var b=pt(x-s*.218,9.077,z+t*.218)
+   var tip=pt(x,9.282,z)
+   if s>0:m.layer(1).quad(a,b,tip,tip,f.basis*Vector3(0.,.75,t*.66),iron)
+   if t>0:m.layer(1).quad(a,pt(x+s*.218,9.077,z-t*.218),tip,tip,f.basis*Vector3(s*.66,.75,0.),iron)
+ box(x,9.106,z,.44,.037,.44,iron)
+ beam(Vector3(x,9.23,z),Vector3(x,9.359,z),.036,iron)
+ display_light(x,8.756,z+.181,2.127,.518)
+
+func zakatna_two():
+ m.group="Zakatna_02"
+ var corner=Vector3(307.365,0.,-47.348)
+ var west=Vector3(307.965,0.,-47.138)
+ var east=Vector3(314.675,0.,-49.068)
+ var brick=Color("e28e70")
+ var red=Color("c8583b")
+ var stone=Color("786b62")
+ var dark=Color("302521")
+ var cream=Color("e3dfce")
+ # Wrap the two outside corners between the wall normals, continuing
+ # the joint courses rather than extending both boxes through each other.
+ for joint in [[Vector3(301.615,0.,-65.148),corner,west],[corner,west,east]]:
+  var left=joint[0].direction_to(joint[1])
+  var right=joint[1].direction_to(joint[2])
+  var nl=left.cross(Vector3.UP)
+  var nr=right.cross(Vector3.UP)
+  var layers=[[4.41,12.884,.125,brick],[4.46,8.032,.155,red],[4.483,5.595,.206,stone.darkened(.29)],[5.574,5.647,.296,stone],[12.68,12.884,.307,cream]]
+  for i in 4:layers.append([4.596+i*.248,4.829+i*.248,.24,stone.lightened(.018*i)])
+  for layer in layers:
+   var p=joint[1]+nl*layer[2]-left*.024
+   var q=joint[1]+nr*layer[2]+right*.024
+   m.layer(1).quad(p+Vector3.UP*layer[0],q+Vector3.UP*layer[0],q+Vector3.UP*layer[1],p+Vector3.UP*layer[1],(nl+nr).normalized(),layer[3])
+ for side in [3,2]:
+  var a=corner if side==3 else west
+  var b=west if side==3 else east
+  var delta=b-a
+  var span=delta.length()
+  f=Transform3D(Basis(Vector3.UP,atan2(-delta.z,delta.x)),a)
+  box(span*.5,8.649,.042,span+.036,8.492,.166,brick)
+  box(span*.5,6.248,.132,span+.071,3.575,.045,red)
+  box(span*.5,5.043,.164,span+.094,1.091,.082,stone.darkened(.29))
+  box(span*.5,12.781,.169,span+.128,.195,.275,Color("eed2ac"))
+  beam(Vector3(-.085,12.906,.284),Vector3(span+.094,12.906,.284),.069,dark)
+  var count=1 if side==3 else 13
+  for i in count:
+   for j in 4:
+    var tone=stone.lightened(((i*3+j)%5)*.032)
+    box(span*(i+.5)/count,4.712+j*.248,.209,span/count-.009,.233,.061,tone)
+  box(span*.5,5.612,.233,span+.087,.064,.125,stone)
+  if side==3:
+   two_lantern()
+   continue
+  for i in 3:
+   var x=[1.428,3.686,5.852][i]
+   var p=pt(x,10.572,0.)
+   if d.measuring:d.survey_bays.append(["DCF2",2,1,i,false,p.x,p.z,p.y,1.159,1.997])
+   box(x,10.572,.147,1.351,2.134,.099,Color("a85846"))
+   box(x,10.572,.205,1.159,1.997,.059,cream)
+   box(x,10.572,.241,1.041,1.892,.024,Color("474d55"),2)
+   box(x,10.572,.266,.078,1.922,.054,cream)
+   for sign in S:box(x,10.572+.331*sign,.263,1.073,.04,.031,cream)
+   box(x,9.536,.281,1.37,.063,.364,Color("57382f"))
+  var u=1.428
+  var shutter=pt(u,6.614,0.)
+  if d.measuring:d.survey_bays.append(["DCF2",2,0,0,false,shutter.x,shutter.z,6.614,1.407,1.941])
+  box(u,6.614,.174,1.457,1.941,.108,Color("231e1f"))
+  for i in 14:box(u+(i-6.5)*.098,6.426,.246,.094,1.506,.053,dark.lightened(.009*(i%3)))
+  for y in [5.824,7.138]:
+   for sign in S:
+    box(u+sign*.362,y,.293,.658,.061,.045,IRON)
+    dot(u+sign*.572,y,.326,.032,IRON)
+  for s in S:
+   var x=u+.308*s
+   box(x,7.68,.358,.071,.067,.443,IRON)
+   beam(Vector3(x,7.593,.158),Vector3(x,7.671,.502),.021,IRON)
+  box(u,8.044,.389,.993,.681,.466,cream)
+  dot(u-.144,8.045,.631,.274,ASH,.052)
+  for i in range(-7,8):
+   var w=sqrt(.274*.274-i*i*.034*.034)*2.
+   box(u-.144+i*.034,8.045,.665,.013,w,.021,cream)
+  for i in 10:box(u+.302,7.862+i*.04,.634,.251,.017,.024,ASH)
+  for item in [[3.632,5.084],[5.996,5.156]]:
+   var x=item[0]
+   var tall=5.52-item[1]
+   var y=item[1]+tall*.5
+   box(x,y,.263,.733,tall,.061,Color("261f1e"))
+   for j in 6:box(x+(j-2.5)*.111,y,.305,.025,tall,.041,IRON)
+   box(x,y,.314,.743,.038,.057,IRON)
 
 func wekslarska(single=false):
+ zakatna_two()
  m.group="Wekslarska_01"
  address=1
  h=7.833

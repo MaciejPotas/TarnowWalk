@@ -163,6 +163,15 @@ func passage():
   solid(-2.06,3.784,-t,.243,.053,1.134,"Lamp"+str(int(t)))
 
 func gallery():
+ # The survey line follows the plinth. Recess the upper walls so
+ # that the rails run along t=11.2 over the entire rear facade.
+ part(7.265,.209,.017,14.53,1.514,.069,SOCK)
+ part(7.265,1.077,-.263,14.53,.345,.57,PLASTER)
+ part(span*.5,16.528,0.,span+.102,.176,.196,BRICK)
+ part(span*.5,15.557,-.184,span,.148,.496,PLASTER)
+ var a0=vertex(14.381,10.578,0.)
+ var b0=vertex(-4.429,10.578,0.)
+ plane(a0[0],a0[1],b0[0],b0[1])
  for i in 5:
   var y=TIERS[i]
   var a=0.
@@ -172,7 +181,7 @@ func gallery():
    var x=1.98+j*3.536
    seats.append([x-.405,1.66,y+.899,1.481])
    seats.append([x+1.018,.909,y+.051,2.329,"balcony"])
-  band(a,b,-.88 if i==0 else y-.501,15.62 if i==4 else TIERS[i+1]-.501,seats,PLASTER)
+  band(a,b,1.165 if i==0 else y-.501,15.62 if i==4 else TIERS[i+1]-.501,seats,PLASTER)
   var length=b-a
   var mid=(a+b)*.5
   part(mid,y-.083,.336,length,.166,.733,SLAB)
@@ -189,8 +198,7 @@ func gallery():
    part(x,y+.423,.622,.053,.936,.05,METAL)
    rod(x,y+.904,.622,x,y+.904,0.,.031,METAL)
    for k in 5:part(x,y+.46,.056+k*.116,.022,.891,.021,METAL)
- part(7.265,.209,.017,14.53,1.514,.069,SOCK)
- part(span*.5,16.528,0.,span+.102,.176,.196,BRICK)
+ part(span-.037,9.797,.193,.108,11.616,.419,PLASTER)
 
 func stacks():
  for side in [[-4.27,0.,-4.46,10.95],[12.97,0.,14.41,10.71]]:

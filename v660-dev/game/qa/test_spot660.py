@@ -97,9 +97,9 @@ class SpotTest(unittest.TestCase):
                     start+='TW_MOS walk30 8 566 0.00785\nTW_MOS walk30 3 546 0.00108\nTW_MOS walk30 4 947 0.00112\n'
                 if area in ('mos32','mos32group'):
                     start+='TW_MOS DF78 71 1\nTW_MOS grade32 2057 0.0922 (1,2,3) 1173 3.5178\n'
-                    start+='TW_MOS width32 25 3.423 6 3.5156\nTW_MOS passage32 32 15 0.160376\n'
+                    start+='TW_MOS width32 30 3.423 6 3.5156\nTW_MOS passage32 32 15 0.160376\n'
                     start+='TW_MOS walk32 5 395 0.00466\nTW_MOS walk32 4 775 0.00454\nTW_MOS drive32 400 400\n'
-                    if area=='mos32group':start+='TW_MOS E191foot 21\n'
+                    if area=='mos32group':start+='TW_MOS E191foot 33\n'
                 if area in ('mos31b','mos31bgroup'):
                     start+='TW_MOS court31B 24 49\nTW_MOS panes31B 26 1\nTW_MOS 31B 106 7\nTW_MOS grade31B 8733 15 201.172 201.176 0.044598 0.073231 (1,2,3)\n'
                     start+='TW_MOS walk310 7 938 0.004666\nTW_MOS drive31B 420 420\n'
@@ -314,6 +314,18 @@ class SpotTest(unittest.TestCase):
                 fixture+='TW_W3_FOOT '+json.dumps(tracks)+'\n'
                 for token in ('TW_W3_FOOT','5.80258','1.055','5.777019','0.004','Lot_DCF1','TW_ARCH_SLOPES'):
                     with self.assertRaises(ValueError):w3.check(fixture.replace(token,'99',1),True)
+                start+=fixture
+            if area=='zak2':
+                import zakatna2 as z2
+                fixture='TW_W1_SURVEY 123 sample\n'
+                for s,k,i,*ref in z2.WINDOWS:
+                    fixture+='TW660 bay '+json.dumps(['DCF2',s,k,i,False,*ref])+'\n'
+                tracks=[[a+(b-a)*j/(n-1) for j in range(n)] for n,a,b in z2.TRACKS]
+                fixture+='TW_Z2_GRADES [5.009764,5.023096,5.038139,5.090371,5.101881,5.110178]\n'
+                fixture+='TW_Z2_FOOT '+json.dumps(tracks)+'\n'
+                for token in ('TW_Z2_FOOT','5.110178','309.337341','1.407','4.834074','5.085521','TW_W1_SURVEY','false'):
+                    with self.assertRaises(ValueError):z2.check(fixture.replace(token,'99',1),True)
+                with self.assertRaises(ValueError):z2.check(fixture+'TW660 access path ["DCF2",309,-47]\n')
                 start+=fixture
             if area=='zak4':
                 import zakatna4 as z4
@@ -898,12 +910,12 @@ class SpotTest(unittest.TestCase):
                     with self.assertRaises(ValueError):
                         spot660.check_log(head.replace(token,'nan'),area,False)
             if area in ('mos32','mos32group'):
-                for token in ('71 1','2057','1173','0.0922','3.5178','25 3.423','3.5156','32 15','0.160376','5 395','4 775','0.00454','400 400'):
+                for token in ('71 1','2057','1173','0.0922','3.5178','30 3.423','3.5156','32 15','0.160376','5 395','4 775','0.00454','400 400'):
                     with self.assertRaises(ValueError):
                         spot660.check_log(head.replace(token,'nan'),area,False)
             if area=='mos32group':
                 with self.assertRaises(ValueError):
-                    spot660.check_log(head.replace('E191foot 21','E191foot 20'),area,False)
+                    spot660.check_log(head.replace('E191foot 33','E191foot 20'),area,False)
             if area in ('mos31b','mos31bgroup'):
                 for token in ('26 1','24 49','106 7','8733 15','201.172','201.176','0.044598','0.073231','7 938','0.004666','420 420'):
                     with self.assertRaises(ValueError):

@@ -325,13 +325,13 @@ def check_log(log,area,preview):
                 raise ValueError('D74B street elevations or recessed entrance')
         if area in ('mos32','mos32group'):
             ground=re.findall(r'^TW_MOS grade32 2057 (\S+) .* 1173 (\S+)$',log,re.M)
-            width=re.findall(r'^TW_MOS width32 25 (\S+) 6 (\S+)$',log,re.M)
+            width=re.findall(r'^TW_MOS width32 30 (\S+) 6 (\S+)$',log,re.M)
             step=re.findall(r'^TW_MOS passage32 32 15 (\S+)$',log,re.M)
             trip=re.findall(r'^TW_MOS walk32 (\d+) (\d+) (\S+)$',log,re.M)
             if (len(ground)!=1 or not 0<=float(ground[0][0])<.12 or not 3.44<float(ground[0][1])<3.86 or
                 len(width)!=1 or not 3.41<float(width[0][0])<3.55 or not 3.44<float(width[0][1])<3.86 or
                 len(step)!=1 or not 0<float(step[0])<.19 or
-                (area=='mos32group' and log.splitlines().count('TW_MOS E191foot 21')!=1) or
+                (area=='mos32group' and log.splitlines().count('TW_MOS E191foot 33')!=1) or
                 any(log.splitlines().count('TW_MOS '+line)!=1 for line in ('DF78 71 1','drive32 400 400')) or
                 [r[0] for r in trip]!=['5','4'] or
                 any(not (int(steps)>=minimum and 0<=float(peak)<.19)
@@ -582,6 +582,12 @@ def check_log(log,area,preview):
         except ImportError:
             import wekslarska3
         wekslarska3.check(log,area!='weks357')
+    if area=='zak2':
+        if __package__:
+            from . import zakatna2
+        else:
+            import zakatna2
+        zakatna2.check(log,True)
     if area=='zak4':
         if __package__:
             from . import zakatna4

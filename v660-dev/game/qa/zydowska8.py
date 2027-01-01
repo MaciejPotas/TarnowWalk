@@ -21,7 +21,11 @@ def check(log,local=False):
         raise ValueError('roof')
     (bays,doors,steps),=data('TW_Z8 ')
     (panels,*dims),=data('TW_TERRACE8 ')
-    tracks,=data('TW_Z8_FOOT ')
+    if __package__:
+        from . import routes8
+    else:
+        import routes8
+    tracks=routes8.paths(data('TW_Z8_FOOT '),routes8.ZYD,local)
     axes={(side,k,i):x for (side,k),xs in AXES.items() for i,x in enumerate(xs)}
     if len(bays)!=len(axes) or len(doors)!=4 or len(steps)!=2:
         raise ValueError('opening count')

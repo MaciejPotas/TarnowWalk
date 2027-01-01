@@ -87,7 +87,7 @@ static func envelope(d):
   var count=3
   for storey in 5:
    var line=a+Vector3.UP*(grade+2.564+storey*3.431-a.y)
-   var run=width-1.947 if i==7 else width
+   var run=width-2.564 if i==7 else width
    var trim_y=line+axis*run*.5+front*.098-Vector3.UP*1.382
    trim.box(trim_y,Vector3(run,.103,.179),STUCCO.darkened(.17),1,0.,frame)
    for k in count:

@@ -1413,5 +1413,33 @@
         "19/16/12/9/9/8/4/4/5 · 47 kadrów z sąsiadem. 24 próby ścianki i 49 przekrojów przestrzeni nad dziedzińcem."
       ]
     ]
+  ],
+  "DF78": [
+    "LOCAL_ACCEPTED",
+    "MOS-070",
+    "Położenie tylnych drzwi i malatura szacowane, galerie bez wejścia z ziemi i odrębnej fizyki poręczy.",
+    "Skontrolować wspólną ścianę i komin przy nr 34 oraz drzewa w mieście.",
+    [
+      [
+        "mos-32a1",
+        26,
+        "9/4/3/3/1/4/0/0/2 · Pięć kondygnacji i podstawowy obrys przy ziemi."
+      ],
+      [
+        "mos-32b",
+        76,
+        "17/16/12/8/7/8/4/2/2 · Trzy osie i pion klatki, pięć galerii, nadwieszenie."
+      ],
+      [
+        "mos-32e",
+        85,
+        "18/16/12/9/9/8/5/4/4 · 52 kadry, 1173 próby prześwitu i 6 pomiarów opraw."
+      ],
+      [
+        "mos-32f",
+        87,
+        "18/17/12/9/9/8/5/4/5 · 52 kadry, t poręczy 11,20. 33 trafienia w podstawy E191. Światło 3,422 × 3,516 m w najwęższych próbach."
+      ]
+    ]
   ]
 }

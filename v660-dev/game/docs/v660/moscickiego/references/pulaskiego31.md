@@ -1,0 +1,45 @@
+### DE7A · Pułaskiego 31, narożnik przy Mościckiego 35
+
+[PRG dla północnej pierzei](https://ogcapi.geoportal.gov.pl/res/ims/maps/prg_ad/apiFeatures/collections/PunktAdresowy/items?bbox=20.97243,50.01075,20.97444,50.01181&f=json&limit=250) zwraca 19 adresów. Za nr 35 znajdują się Pułaskiego 31 [−812.19,65.81], Pułaskiego 30 [−828.05,59.53] i dopiero Mościckiego 41 [−876.01,71.05]. [PRG dla południowej pierzei](https://ogcapi.geoportal.gov.pl/res/ims/maps/prg_ad/apiFeatures/collections/PunktAdresowy/items?bbox=20.97546,50.01075,20.97704,50.01140&f=json&limit=250) zwraca 8 adresów. Po nr 34 występuje 40 w [−633.94,96.06], [odnośniki do nr 36 i 40](dom36.md). Dla numerów 37 i 38 w tych dwóch zapytaniach i w [rejestrze projektu](../INVENTORY.csv) brak osobnych pozycji. [DC0E i DF14 po drugiej stronie skrzyżowania](pulaskiego.md).
+
+[EGiB](egib.md) 126301_1.0230.1_BUD. [OSM](https://www.openstreetmap.org/way/229322700) identyfikuje narożną kamienicę. [BDOT10k](../levels.csv) podaje trzy kondygnacje. Na zdjęciach widać wysokie przyziemie, trzy rzędy dużych okien i małe otwory pod attyką. [Ortofotomapa narożnika](https://mapy.geoportal.gov.pl/wss/service/PZGIK/ORTO/WMS/HighResolution?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Raster&STYLES=&SRS=EPSG:2180&BBOX=641354.51,240088.15,641388.51,240122.15&WIDTH=1000&HEIGHT=1000&FORMAT=image/jpeg), [ALS 2012, 2017, 2025 i przesunięcia wysokości](dom29.md). H w m PL-EVRF2007-NH.
+
+### Widoki z ulicy
+
+- [Cały narożnik w 2014 r.](https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Pulaskiego_31_1.jpg), [portal i zachodnia ściana](https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Pulaskiego_31_2.jpg), [detal drzwi z numerem](https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Pulaskiego_31_3.jpg) i [obie elewacje w czerwcu 2019 r.](https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Pulaskiego_31_4.jpg). W ostatnim kadrze także duża część nr 35. Kształty i oznaczenia odpowiadają obrysom. Brak zdjęcia potwierdzającego stan tynków po 2019 r.
+- Od strony Mościckiego jasny, ciepły szarokremowy tynk, od Pułaskiego szary z dużym ubytkiem odsłaniającym cegłę w południowej części pod attyką. Cokół ciemniejszy z wyraźnymi pionowymi spoinami i cienkim poziomym gzymsem. Wysokie przyziemie z kratami z wystających pionowych i poziomych prętów. Powyżej trzy rzędy dużych okien, w głównych osiach białe trójdzielne z wąskimi pionowymi słupkami. Drugi wąski gzyms ok. H 209,4. Małe pojedyncze otwory pod ciemnym obramieniem attyki.
+- Trzy wysunięte płyty zaokrąglonego narożnika na H ok. 206,0 / 209,37 / 212,70. Na każdej ciemna balustrada z czterech wyraźnych poziomych rur i wąskich grup pionowych prętów. Zaokrąglone są płyty i barierki. Pod nimi prostokątna bryła z oknami na obu prostopadłych ścianach. Drugi stos półokrągłych płyt na tych samych rzędnych znajduje się na północnym końcu elewacji przy Pułaskiego.
+
+### Od Mościckiego
+
+[X,Z] = [−808.85,72.83] + s [0.999938,−0.011129] + t [−0.011129,−0.999938]. Dodatnie s ku [nr 35](dom35.md), t w głąb posesji, t = −d. Szerokość głównej ściany 11,68 m. Patrząc od ulicy od lewej do prawej występują cztery pola.
+
+| s | Pomiar i widok |
+|---|---|
+| −3,38 do 0 | Cofnięcie ściany do t≈1,09, szerokie okno przy narożniku w osi s ok. −2,0. Płyta nad nim sięga do t≈−0,30, od zachodu do s≈−4,7 i zawija wzdłuż Pułaskiego. W 2025 r. górna płyta H 212,66–212,73. |
+| ok. 2,35 | W głębi t 0,00–0,43 na s 1,69–3,08 H ok. 203,42, następnie w s 1,54–3,09 do t 0,50 H ok. 206,84, w s 1,73–3,12 do t 0,36 H ok. 210,23. |
+| ok. 5,80 | s 5,22–6,57 na H ok. 203,42, s 5,06–6,60 na H 206,84, s 4,85–6,61 na H 210,23. Łącznie oba środkowe otwory mają szerokość po ok. 1,7–1,9 m. Nad każdym małe ciemne okienko pod attyką. |
+| ok. 7,9–11,4 | Ostatnie pole od strony nr 35 to głęboka loggia. Na dole niski murek przyziemia, wyżej dwie balustrady z trzema poziomymi pasami i grupami pionowych prętów. Odczyty płyt na H ok. 206 i 209,4 sięgają przynajmniej do t 0,87 i 0,77. Na H 212,7 zamknięcie od góry i nad nim pionowe okienko. |
+
+Wzdłuż całej elewacji poziome występy na t ok. −0,20 do −0,27 i H 203,4 / 209,4. Lico powyżej przy t ok. −0,10. Wysokość dużych okien z proporcji w fotografii ok. 1,8–2 m. Z ulicy Mościckiego wejścia nie widać.
+
+### Wejście od Pułaskiego
+
+[X,Z] = [−812.24,71.79] + u [−0.072561,−0.997364] + v [−0.997364,0.072561]. u rośnie ku północy do 21,09 m, v ku jezdni. W u≈11,4 następuje uskok ściany o ok. 0,22 m. Zestawienie skanów ze zdjęciem od strony zachodniej daje przybliżony rozstaw osi. Niepewność tego przeliczenia ze zdjęcia ok. 0,4 m.
+
+- Przy u≈1,6 oś narożnego okna z balkonami. Na u≈2,4–6,6 szerokie pole bez okien. Około u 7,7 pierwsza główna oś, u ok. 9,8–10,2 wąskie okna klatki ponad wejściem, następnie u ok. 13,5–14,0 kolejna szeroka oś. Ostatnie okno ok. u 19,4. W u 0–2,4 oraz 17,3–21 górne płyty balkonów sięgają do v 1,29 i 1,17. Chodnik przy u 1 / 5 / 9 / 11 na H 200,89 / 200,86 / 200,79 / 200,80.
+- Skrajne odbicia daszku od u≈6,6 do 11,6, v 0,1–0,44 i H 205,25–205,35. [Zbliżenie](https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Pulaskiego_31_3.jpg) pokazuje przybliżoną szerokość całego portalu 2,1 m, drzwi 1,4 m, wysokość od progu do poprzeczki 2,6 m i łącznie z nadświetlem ok. 4 m. Dwa brązowe skrzydła, po jednej wysokiej szybie z czterema poprzecznymi listwami ułożonymi parami. Na dole pełne płyciny. Na prawym skrzydle pionowy metalowy uchwyt. Nadświetle podzielone na trzy pola. Ościeże z ukośnym wzorem kratowym i pionowymi żłobieniami, nad drzwiami relief meandra z polem daty pośrodku. Niebiesko-biała tabliczka z numerem 31 po lewej. Próg niemal na poziomie chodnika.
+- W przyziemiu dwie większe prostokątne kraty w osiach szerokich okien oraz mniejsze na końcach. Na zdjęciu z czerwca 2019 r. przy drzwiach od jezdni znak ograniczenia do 3,5 t i pod nim zakaz zatrzymywania. Bliżej narożnika strzałka na niebieskim polu i znak przejścia. Nie ma pewności co do bieżącego zestawu tarcz.
+
+### Dach i kominy
+
+- Z 2025 r. w układzie s,t główna część blaszana od Mościckiego H≈215,464 + 0,0016s − 0,0402t, 1408 próbek dla s 3,3–10,2 i t 0,32–13,0. Od Pułaskiego przy s −3,1 do −0,4 oraz t 5,9–12,45 H≈215,206 − 0,0408s − 0,0027t, 261 próbek. Skośny szew idzie od ok. s −1,1 t 4 do s 5,7 t 12,5. Na północ od uskoku połać niższa H≈214,42 − 0,046s − 0,0012t na t 12,9–22,4, 1108 próbek. Na zdjęciu lotniczym ciemna ceglastobrązowa powierzchnia ze śladami napraw i jaśniejszymi szwami. Attyka w 2025 r. od ulicy do H 216,63 i na zachodzie do H ok. 216,55. W starszych skanach przy krawędzi od ulicy H ok. 215,8, dalej na północ widać niższy poziom, także na zdjęciu z 2019 r. Przyjąć nowsze pomiary.
+- Osiem grup kominowych w s / t / H wierzchu. Od frontu 0,4 / 4,9 / 216,05, następnie 3,6 / 5,6 / 215,92 oraz 8,3 / 7,6 / 216,0. W środku −0,2 / 9,7 / 216,01 oraz 1,8 / 9,7 / 215,85, dalej 1,5 / 13,0 / 215,90. W części tylnej −0,3 / 16,3 / 215,95 i większy komin w kształcie litery L na s 1,2–2,9 t 18–19,8 H ok. 215,85. Pojedyncze wyższe wyloty do H 217,25.
+
+### Korekta widoku DF42 od ulicy
+
+Tu s i t zgodne z [dom35.md](dom35.md). [Pełna rozdzielczość fotografii z 26 czerwca 2019 r.](https://upload.wikimedia.org/wikipedia/commons/c/cb/Tarnow_kamienica_Pulaskiego_31_4.jpg), w obrazie 6000 × 4000 px skrajny prawy fragment x 5150–6000. [Kadr z 2014 r.](https://upload.wikimedia.org/wikipedia/commons/5/55/Tarnow_kamienica_Pulaskiego_31_1.jpg) pokazuje wcześniejsze drzewo i reklamę pomiędzy oknami. [Kadr z 22 czerwca 2019 r.](https://upload.wikimedia.org/wikipedia/commons/5/5b/Tarnow_kamienica_Pulaskiego_31_2.jpg) pokazuje młodsze drzewo na zieleńcu oraz czerwone ogrodzenie i osłonę z czerwonego pokrycia za domem.
+
+- Trzy beżowe stopnie i jasnoszare przeszklone drzwi z ciemnym pionowym uchwytem i wysokim nadświetlem w osi s≈1,10. Dwa środkowe okna w parze, prawe pojedyncze. Potwierdza to trzy osie s≈3,7 / 5,6 / 9,0. Okno dwuskrzydłowe z pojedynczym szerokim górnym nadświetlem zajmującym ok. 30% wysokości. Każde skrzydło dolne ma smukłą białą ramę.
+- **Rzędna H 202,11–202,19 to zwieńczenie cokołu.** Parapet jest blisko metr wyżej. Z proporcji fotografii i odbić w głębi okna przyjąć parapet H ok. 203,1–203,2 i górę szklenia ok. 205,15–205,35. Nad każdym otworem białe płaskie nadproże i łukowate pole z reliefem roślinnym. Dwa środkowe otwory mają wspólne nadproże, ale dwa osobne reliefy. Wzdłuż boków wąskie białe opaski z małymi wystającymi kostkami. Pod parapetami po dwie niewielkie podpórki.
+- Grafitowy cokół, szaroliliowa gładka wyprawa, za drzwiami na wschód jasny relief z głową i owalnym polem. Pomiędzy oknami poziomy biały pas ornamentu na wysokości podziału skrzydeł, H ok. 204,35. Przy podstawie ściany na prawo od pary okien ubytek tynku. Nad reliefami poziomy jasny gzyms i pas podokapowy, w nim prostokątne płyciny. Pod wysuniętym okapem pięć widocznych ciemnobrązowych kroksztynów z ukośnymi podpórkami, nad nimi szara rynna. Zachodni skraj ukryty za wyższym domem. Odcienie oraz rozmiary ornamentów pochodzą ze zdjęcia, bez potwierdzenia zmian po 2019 r.

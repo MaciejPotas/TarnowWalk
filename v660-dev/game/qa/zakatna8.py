@@ -24,7 +24,11 @@ def check(log,local=False):
         if not math.dist(ref,bay[5:])<.001:raise ValueError('window geometry')
     if any(v[0]=='DCEF' and v[2]>-60 for v in data('TW660 access path ')):
         raise ValueError('phantom rear entry')
-    routes,=data('TW_Z8_FOOT ')
+    if __package__:
+        from . import routes8
+    else:
+        import routes8
+    routes=routes8.paths(data('TW_Z8_FOOT '),routes8.ZAK,local)
     for t,(count,a,b) in zip(routes,TRACKS,strict=True):
         if len(t)!=count or not all(map(math.isfinite,t)) or abs(t[0]-a)+abs(t[-1]-b)>.004:
             raise ValueError('alley route')
