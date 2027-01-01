@@ -1,5 +1,11 @@
 # QA Tarnów Walk 3D 6.6.0
 
+## Plac Rybny 8 od C187
+
+Dla E08E wybierz school8. Buduj tylko szkołę, jej 7 trójkątów dachu i podłoże. Uruchom najpierw headless z kontrolerem, potem preview przez kolejkę na prawym monitorze. Porównaj 18 kadrów, 5 osi, 10 oznaczeń, 9 balustrad, kratę, daszek i reflektory na boku. Wymagaj school8.check w obu logach i trzech podejść do progu w headless. Podgląd wycinka nie zawiera ścian sąsiadów z district.glb. Sprawdź mocowania także w Windows.
+
+Przy integracji z C182 zachowaj 1019 ujęć oraz 47 adresów do porównań. Dodaj --baseline-only E08C,D76E,E08B,E08E, 28 ujęć adresowych i 73 detale, łącznie 1120. Nie powtarzaj --c182-stara. Wymagaj również school8.check(log) i testu pięciu witryn z nowym położeniem wejścia E08E. Oddziel ocenę lokalną od odbioru po powtórnym porównaniu wydań.
+
 ## Integracja Starej i Żydowskiej od C182
 
 Zachowaj 40 adresów C174 i wszystkie 944 ujęcia. Przy pierwszym porównaniu dodaj --baseline-only DD17,DDE6,DDB2 --c182-stara. Wymagaj 21 nowych kamer adresowych i 54 szczegółów, razem 1019 ujęć. Sprawdź zydowska3, zydowska5, zydowska7, a także wcześniejsze 9-15 z Krętą. Wymagaj niezależnej kontroli porównań z C174 i oddzielnej oceny nowych kadrów. Nowy adres pozostaje w toku do porównania kolejnych paczek. Dla detali korzystaj wyłącznie z wycinków. C181 odrzucono po kontroli przeszklenia i kamer. W zyd5 i zyd7 wymagaj dwóch trójkątów TW_DD17_BACKING z oryginalnej ściany. Pominięcie ich ukrywa przenikanie szkła. Sprawdź oba ujęcia piesze, pełny front oraz widoczność żaluzji także w pełnym mieście.
@@ -13,6 +19,8 @@ Użyj zyd3 z DDB2 i DDE6. Wymagaj 25 ujęć oraz 13 trójkątów dachów. DDB2-w
 Użyj zyd5 z numerem 7 dla styku obu ścian. Elewacje nr 5 i 3 wymagają uruchomienia odpowiednio number_five i number_three z zydowska.gd. Samo wczytanie działek nie odtwarza frontu. Nie buduj pozostałych ulic z funkcji streets. Dla zyd5 wymagaj 29 kadrów i 14 trójkątów dachów, kontroli zydowska5 i zydowska7. Bez okna stosuj stałe 60 klatek symulacji na sekundę i sprawdź sześć wejść na stopnie w TW_DDE6_WALK. W obu trybach sprawdź także TW_DDE6_STEPS, TW_DDE6_FOOT, TW_DDE6_RECESS, tylny próg i brak otworów na wspólnych ścianach. Sprawdź wspornik w DDE6-bracket5 i zamknięcie tylnej ściany w DDE6-roof5 oraz DDE6-rake5. Wymagaj zydowska5.check także w pełnej paczce.
 
 ## Żydowska 7 i Stara od C178
+
+Dla E08B użyj zyd2. Wyłącznie pomiarowa bryła narożnika z market.glb, sąsiad D76E do sprawdzenia wspólnego spustu i 28 trójkątów podłoża z Market floor przy styku Piekarskiej. Szary fragment podłoża w podglądzie pokazuje geometrię kolizji. Nie służy do oceny materiału. Sprawdź 27 widoków, zydowska2.check w obu logach, dodatkowo 21 prób dojścia do stopni i 6 przejść przez styk bez skoku w headless. Na styku trzy lokalne różnice wysokości 24,9-45,2 mm mają osobny pomiar. Dla Windows dodaj E08B do --baseline-only, zachowaj 7 kamer adresowych i 27 dodatkowych oraz powtórz zydowska2.check(log).
 
 Dla D76E uruchom zyd4. Jedna działka, 16 ujęć, 9 trójkątów dachu i 13 ścian z tła pomiarowego. Bezokienkowy probe wymaga sześciu dojść kontrolerem bez skoku i bada geometrię 10 okien oraz obu skrzydeł przez zydowska4.survey. W obu logach sprawdź zydowska4.check. Dla Windows zachowaj dotychczasowe sondy, dodaj D76E do --baseline-only i zweryfikuj 7 kamer adresowych oraz 16 dodatkowych kadrów. Po próbie --tw-probe --expanded --inspect sprawdź zydowska4.survey na zapisanej geometrii. Dla archiwalnych wersji do C184 obowiązują pierwotne osie z test_zydowska_four.
 

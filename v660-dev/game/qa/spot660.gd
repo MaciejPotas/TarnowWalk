@@ -1593,6 +1593,8 @@ const SCOPES={
  "zyd11":[["DCFA","D828","osm-213811661"],[325,-130],["DCFA-front11","DCFA-door11","DCFA-shop11","DCFA-feet11","DCFA-rise11","DCFA-roof11","DCFA-to911","DCFA-from911","DCFA-joint11","DCFA-yard11","DCFA-grate11","DCFA-east11","DCFA-west11","DCFA-balcony11","DCFA-rails11","DCFA-vents11","DCFA-return11","DCFA-sash11","DCFA-corner11","DCFA-behind911","DCFA-upper911"]],
  "zyd3":[["DDB2","DDE6"],[300,-131],["DDB2-front3","DDB2-row3","DDB2-step3","DDB2-entry3","DDB2-mail3","DDB2-glass3","DDB2-utility3","DDB2-window3","DDB2-lamp3","DDB2-upper3","DDB2-eave3","DDB2-angle3","DDB2-east3","DDB2-join5","DDB2-roof5","DDB2-rear3","DDB2-gable3","DDB2-whole3","DDB2-both3","DDB2-lip3","DDB2-fixing3","DDB2-seam3","DDE6-door5","DDE6-west5","DDE6-roof5"]],
  "zyd5":[["DDE6","DD17"],[307,-132],["DDE6-front5","DDE6-row5","DDE6-entry5","DDE6-step5","DDE6-windows5","DDE6-door5","DDE6-above5","DDE6-attic5","DDE6-joint7","DDE6-pipe7","DDE6-stara5","DDE6-west5","DDE6-yard5","DDE6-roof5","DDE6-bracket5","DDE6-rake5","DDE6-recess5","DD17-public0","DD17-public1","DD17-public2","DD17-public3","DD17-public4","DD17-walk","DDE6-walk","DD17-door7","DD17-split7","DD17-glass7","DD17-front7","DD17-roof7"]],
+ "school8":[["E08E"],[294,-164],["E08E-school8","E08E-ground8","E08E-door8","E08E-step8","E08E-tile8","E08E-shade8","E08E-iron8","E08E-lamp8","E08E-logo8","E08E-light8","E08E-east8","E08E-pipe8","E08E-roof8","E08E-west8","E08E-attic8","E08E-right8","E08E-corner8","E08E-ties8"]],
+ "zyd2":[["D76E","E08B"],[280,-150],["E08B-opt2","E08B-leaf2","E08B-sign2","E08B-counter2","E08B-mem2","E08B-levels2","E08B-from4","E08B-from1","E08B-steps2","E08B-ryb10","E08B-pipe10","E08B-joint10","E08B-entry10","E08B-left10","E08B-right10","E08B-upper10","E08B-roof10","E08B-north3","E08B-west3","E08B-south3","E08B-upper3","E08B-east3","E08B-mid1","E08B-upper1","E08B-bend1","E08B-end10","E08B-lower10"]],
  "zyd4":[["D76E"],[289,-152],["D76E-south4","D76E-front4","D76E-shop4","D76E-door4","D76E-foot4","D76E-level4","D76E-east4","D76E-cap4","D76E-north4","D76E-square4","D76E-iron4","D76E-fan4","D76E-step4","D76E-pane4","D76E-upper4","D76E-drain4"]],
  "zyd6":[["E08C"],[299,-147],["E08C-front6","E08C-west6","E08C-east6","E08C-door6","E08C-sign6","E08C-iron6","E08C-bars6","E08C-side6","E08C-step6","E08C-top6","E08C-roof6","E08C-pipe6"]],
  "zyd7":[["DD17"],[314,-132],["DD17-front7","DD17-door7","DD17-glass7","DD17-ledge7","DD17-attic7","DD17-corner7","DD17-stara7","DD17-return7","DD17-side7","DD17-back7","DD17-roof7","DD17-split7","DD17-reveal7","DD17-lower7","DD17-across7"]],
@@ -1741,7 +1743,7 @@ func start():
  surface.add_child(scene)
  scene.set_process(false)
  terrain_and_finishes(scene)
- var measure_entries=group_name in ["zyd4","zyd6","kreta4","kreta6","zyd15","zyd13","zyd11","zyd3","zyd5","zyd7","zyd9detail","zyd9","zak2","zak4","zak6","zak8","weks1","weks357","weks3","weks5","weks7","zak16","pass15","weks15","zak14","weks13","weks11","weks9return","weks9","bibi","weksyard","weks46","weks4","weks6","tickets","bp5","hotel","gate17","heritage","gable12","inn","innroof","lanepair"] or "DD16" in targets or "DCF3" in targets or "DCF6" in targets or "DC35" in targets or "DC36" in targets
+ var measure_entries=group_name in ["school8","zyd2","zyd4","zyd6","kreta4","kreta6","zyd15","zyd13","zyd11","zyd3","zyd5","zyd7","zyd9detail","zyd9","zak2","zak4","zak6","zak8","weks1","weks357","weks3","weks5","weks7","zak16","pass15","weks15","zak14","weks13","weks11","weks9return","weks9","bibi","weksyard","weks46","weks4","weks6","tickets","bp5","hotel","gate17","heritage","gable12","inn","innroof","lanepair"] or "DD16" in targets or "DCF3" in targets or "DCF6" in targets or "DC35" in targets or "DC36" in targets
  if measure_entries:scene.measuring=true
  var built=[]
  if group_name in ["baytower","baylas","baysow","bay25","bay8","bay6","bay68","bay4","bay468"] and await bay_sources():
@@ -1843,8 +1845,35 @@ func start():
    return
   load("res://v660/kreta.gd").new().streets(scene,["DCFA"])
   load("res://v660/zydowska9.gd").new().street9(scene)
- if group_name=="zyd4":
+ if group_name=="school8":
   if not slopes(targets):
+   push_error("No Rybny 8 roof")
+   get_tree().quit(2)
+   return
+  var school=load("res://v660/zydowska.gd").new()
+  school.d=scene
+  school.rng.seed=204055
+  school.address=8
+  school.m.group="Plac_Rybny_8_E08E"
+  school.grades[school.m.group]=6.83
+  school.school_front()
+  school.install_fronts()
+ if group_name=="zyd2":
+  if not market_one("E08B"):
+   push_error("No Zydowska 2 survey")
+   get_tree().quit(2)
+   return
+  var optics=load("res://v660/zydowska.gd").new()
+  optics.d=scene
+  optics.rng.seed=204055
+  optics.address=2
+  optics.m.group="Zydowska_2_E08B"
+  optics.grades[optics.m.group]=7.19
+  optics.number_two()
+  optics.install_fronts()
+  built.append("E08B")
+ if group_name in ["zyd4","zyd2"]:
+  if not slopes(["D76E"]):
    push_error("No Zydowska 4 roof")
    get_tree().quit(2)
    return
@@ -2116,7 +2145,7 @@ func start():
   print("TW_MOS dormer_glass ",panes)
  scene.flush()
  for key in targets:
-  var lot=scene.get_node_or_null("Survey DCF2" if key=="DCF2" else "Lot_"+key)
+  var lot=scene.get_node_or_null("Survey "+key if key in ["DCF2","E08B"] else "Lot_"+key)
   if group_name=="baylas" and key=="D7D3":
    lot=scene.get_node_or_null("MOS_Entry_D7D3")
    if not scene.has_node("Lasuch_D7D3") or not scene.has_node("MOS_D7D3_Slopes"):lot=null
@@ -2208,7 +2237,14 @@ func start():
    push_error("Zakatna 14 courtyard")
    get_tree().quit(2)
    return
- if group_name=="zyd4" and DisplayServer.get_name()=="headless":
+ if group_name=="zyd2" and DisplayServer.get_name()=="headless":
+  if not await piekarska_cross():
+   push_error("Piekarska pavement seam")
+   get_tree().quit(2)
+   return
+  await get_tree().physics_frame
+  await get_tree().physics_frame
+ if group_name in ["zyd4","zyd2","school8"] and DisplayServer.get_name()=="headless":
   if not await four_steps():
    push_error("Zydowska 4 steps")
    get_tree().quit(2)
@@ -2252,6 +2288,16 @@ func start():
  if group_name in ["zyd3","zyd5"]:
   if not load("res://v660/zydowska.gd").walk5(scene.get_world_3d().direct_space_state):
    push_error("Zydowska 5 pavement")
+   get_tree().quit(2)
+   return
+ if group_name=="zyd2":
+  if not load("res://v660/zydowska.gd").walks_two(scene.get_world_3d().direct_space_state):
+   push_error("Zydowska 2 access")
+   get_tree().quit(2)
+   return
+ if group_name=="school8":
+  if not load("res://v660/zydowska.gd").school_walk(scene.get_world_3d().direct_space_state):
+   push_error("Rybny 8 entry")
    get_tree().quit(2)
    return
  if group_name=="zyd4":
@@ -3331,7 +3377,32 @@ func check_lwfront():
  return samples.size()==9 and samples.all(func(v):return absf(v[3])<.2 and v[4]<.01)
 
 # Read the named survey lot only. No siblings or other market geometry.
-func market_one():
+func corner_floor(points,pose):
+ var triangle=PackedVector3Array()
+ var clip=AABB(Vector3(268.,5.,-140.),Vector3(10.,6.,7.))
+ for i in range(0,points.size(),3):
+  var a=pose*points[i]
+  var b=pose*points[i+1]
+  var c=pose*points[i+2]
+  if not clip.intersects(AABB(a,Vector3.ZERO).expand(b).expand(c)):continue
+  if absf((b-a).cross(c-a).normalized().y)<.7:continue
+  triangle.append_array(PackedVector3Array([a,b,c]))
+ print("TW_E08B_RIM ",triangle.size())
+ if triangle.is_empty():return
+ var st=SurfaceTool.new()
+ st.begin(Mesh.PRIMITIVE_TRIANGLES)
+ for point in triangle:
+  st.set_normal(Vector3.UP)
+  st.add_vertex(point)
+ var node=MeshInstance3D.new()
+ node.name="Piekarska_Rim"
+ node.mesh=st.commit()
+ node.material_override=scene.material("aaa69e",.94)
+ node.material_override.cull_mode=BaseMaterial3D.CULL_DISABLED
+ scene.add_child(node)
+ node.create_trimesh_collision()
+
+func market_one(lot="DCF2"):
  var state=load("res://world/market.glb").get_state()
  var poses={}
  var count=0
@@ -3344,9 +3415,15 @@ func market_one():
    if key=="mesh":mesh=state.get_node_property_value(i,j)
   if i>0:pose=poses.get(state.get_node_path(i,true),Transform3D.IDENTITY)*pose
   poses[state.get_node_path(i)]=pose
-  if str(state.get_node_name(i))!="Survey DCF2" or mesh==null:continue
+  if lot=="E08B" and ("Market floor" in str(state.get_node_path(i)) or "Market stones" in str(state.get_node_path(i))):
+   print("TW_E08B_BASE ",state.get_node_path(i)," ",mesh!=null)
+   if "Market floor" in str(state.get_node_path(i)):
+    if mesh:corner_floor(mesh.get_faces(),pose)
+    for k in state.get_node_property_count(i):
+     if state.get_node_property_name(i,k)=="shape":corner_floor(state.get_node_property_value(i,k).get_faces(),pose)
+  if str(state.get_node_name(i))!="Survey "+lot or mesh==null:continue
   var n=MeshInstance3D.new()
-  n.name="Survey DCF2"
+  n.name="Survey "+lot
   n.mesh=mesh
   n.transform=pose
   scene.add_child(n)
@@ -3356,8 +3433,9 @@ func market_one():
   for v in mesh.get_faces():
    var point=pose*v
    if point not in vertices:vertices.append(point)
-  print("TW_W1_POINTS ",vertices)
-  print("TW_W1_SURVEY ",mesh.get_faces().size()," ",pose*mesh.get_aabb())
+  var prefix="TW_W1_" if lot=="DCF2" else "TW_E08B_"
+  print(prefix,"POINTS ",vertices)
+  print(prefix,"SURVEY ",mesh.get_faces().size()," ",pose*mesh.get_aabb())
  return count==1
 
 # Read the survey resource as data, never instantiate the city. Keep
@@ -3449,7 +3527,7 @@ func slopes(targets):
  var poses={}
  var box=AABB(Vector3(309.,11.69,-225.),Vector3(61.,11.,36.))
  var weks="DC35" in targets
- var arch="D76E" in targets or "E08C" in targets or "DDB2" in targets or "DD17" in targets or "DCF9" in targets or "DCF8" in targets or "DCFA" in targets or "D828" in targets or "DCF1" in targets or "DCF0" in targets or "DCEF" in targets or "DC37" in targets or "DC38" in targets or "DC39" in targets or "D9A4" in targets or "DCF5" in targets or "DCF4" in targets or "DC94" in targets or "E094" in targets or "E6DF" in targets or "DCF7" in targets or "E08D" in targets or "E08F" in targets or "DD16" in targets or "E090" in targets
+ var arch="E08E" in targets or "D76E" in targets or "E08C" in targets or "DDB2" in targets or "DD17" in targets or "DCF9" in targets or "DCF8" in targets or "DCFA" in targets or "D828" in targets or "DCF1" in targets or "DCF0" in targets or "DCEF" in targets or "DC37" in targets or "DC38" in targets or "DC39" in targets or "D9A4" in targets or "DCF5" in targets or "DCF4" in targets or "DC94" in targets or "E094" in targets or "E6DF" in targets or "DCF7" in targets or "E08D" in targets or "E08F" in targets or "DD16" in targets or "E090" in targets
  if arch:box=AABB(Vector3(360.,7.14,-172.),Vector3(26.,10.,27.))
  if "E090" in targets:box=AABB(Vector3(351.,11.18,-186.),Vector3(14.,11.,37.))
  if "E08F" in targets:box=AABB(Vector3(332.,14.61,-172.),Vector3(16.,10.,25.))
@@ -3458,6 +3536,7 @@ func slopes(targets):
  if "DC38" in targets:box=AABB(Vector3(354.,12.11,-86.),Vector3(17.,14.,19.))
  if "DCEF" in targets:box=AABB(Vector3(329.,9.,-78.),Vector3(16.,15.,24.))
  if "DCF0" in targets:box=AABB(Vector3(317.,10.,-75.),Vector3(19.,17.,25.))
+ if "E08E" in targets:box=AABB(Vector3(285.,13.,-171.),Vector3(20.,13.,20.))
  if "D76E" in targets:box=AABB(Vector3(281.,13.,-166.),Vector3(16.,13.,29.))
  if "E08C" in targets:box=AABB(Vector3(288.,12.,-159.),Vector3(20.,13.,20.))
  if "DD17" in targets:box=AABB(Vector3(307.,11.,-141.),Vector3(13.,14.,19.))
@@ -3525,7 +3604,7 @@ func slopes(targets):
    var mid=Vector2(a.x+b.x+c.x,a.z+b.z+c.z)/3.
    for id in targets:
     if not Geometry2D.is_point_in_polygon(mid,ring[id]):continue
-    var floors={"DC35":12.44,"DC36":15.22,"E091":11.03,"DD16":7.21,"E090":11.59,"E08F":15.16,"E08D":10.63,"DCF7":10.47,"E6DF":9.21,"E094":11.44,"DC94":11.28,"DCF4":10.44,"DCF5":10.44,"D9A4":12.39,"DCF1":12.88,"D76E":16.4,"E08C":14.5,"DDB2":14.16,"DDE6":14.48,"DD17":13.3,"D828":13.88,"DCFA":14.21,"DCF9":12.7,"DCF8":10.61,"DCF0":14.59,"DCEF":11.6,"DC38":12.46,"DC37":15.59,"DC39":12.21}
+    var floors={"DC35":12.44,"DC36":15.22,"E091":11.03,"DD16":7.21,"E090":11.59,"E08F":15.16,"E08D":10.63,"DCF7":10.47,"E6DF":9.21,"E094":11.44,"DC94":11.28,"DCF4":10.44,"DCF5":10.44,"D9A4":12.39,"DCF1":12.88,"E08E":15.85,"D76E":16.4,"E08C":14.5,"DDB2":14.16,"DDE6":14.48,"DD17":13.3,"D828":13.88,"DCFA":14.21,"DCF9":12.7,"DCF8":10.61,"DCF0":14.59,"DCEF":11.6,"DC38":12.46,"DC37":15.59,"DC39":12.21}
     var eave=floors[id] if floors.has(id) else preload("res://v660/waska.gd").LOTS[id][4]
     if minf(a.y,minf(b.y,c.y))<eave-.061:continue
     for p in [a,b,c]:
@@ -6285,19 +6364,60 @@ func check_steps_four(corner=null,tower=false):
   total+=passed[key]
  return total==doors.size()*3
 
+func piekarska_cross():
+ var controller=shop_walker()
+ var walker=controller.player
+ var face=load("res://v660/zydowska.gd").shops_two().back()
+ var axis=face[0].direction_to(face[1])
+ var out=axis.cross(Vector3.UP)
+ var results=[]
+ var passed=0
+ for distance in [1.419,1.641,1.841]:
+  for direction in [-1.,1.]:
+   var start=face[0]+axis*(4.981-direction*1.25)+out*distance
+   var hit=scene.get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(start+Vector3.UP*8.15,start+Vector3.UP*5.61,1))
+   if not hit:
+    controller.queue_free()
+    return false
+   walker.rig.basis=Basis(out*direction,Vector3.UP,-axis*direction)
+   walker.global_position=hit.position+Vector3.UP*.004
+   Input.action_press("forward")
+   var airborne=0
+   for i in 69:
+    await get_tree().physics_frame
+    walker.velocity=axis*direction*(2.55 if i>5 else 0.)-Vector3.UP*.52
+    walker.move_and_slide()
+    controller._walk_step(1./60.)
+    if i>5 and not walker.is_on_floor():airborne+=1
+   Input.action_release("forward")
+   var delta=walker.global_position-start
+   results.append([distance,direction,delta.dot(axis)*direction,delta.dot(out),airborne])
+   if delta.dot(axis)*direction>2.54 and absf(delta.dot(out))<.055 and airborne<=3:passed+=1
+ print("TW_E08B_CROSS ",JSON.stringify(results))
+ controller.queue_free()
+ return passed==6
+
 func four_steps():
  var controller=shop_walker()
  var walker=controller.player
  var results=[]
  var passed=0
- for face in [[Vector3(289.435,0.,-140.178),Vector3(293.845,0.,-141.258),1.091,6.900205],[Vector3(287.085,0.,-163.938),Vector3(283.425,0.,-163.238),1.372,7.103122]]:
+ var faces=[[Vector3(289.435,0.,-140.178),Vector3(293.845,0.,-141.258),1.091,6.900205],[Vector3(287.085,0.,-163.938),Vector3(283.425,0.,-163.238),1.372,7.103122]]
+ if group_name=="school8":
+  faces=[[Vector3(300.895,0.,-167.658),Vector3(293.505,0.,-165.798),6.858417,6.837748]]
+ if group_name=="zyd2":
+  faces.clear()
+  var treads=[7.393205,7.186147,7.237448,7.80813,7.596637,7.484953,7.47654]
+  for side in load("res://v660/zydowska.gd").shops_two():
+   for x in side[2]:faces.append([side[0],side[1],x,treads[faces.size()]])
+ for face in faces:
   var axis=face[0].direction_to(face[1])
   var out=axis.cross(Vector3.UP)
   walker.rig.basis=Basis(axis,Vector3.UP,out)
   var center=face[0]+axis*face[2]
   for dx in [-.25,0.,.25]:
    var start=center+axis*dx+out*1.65
-   var hit=scene.get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(start+Vector3.UP*7.61,start+Vector3.UP*5.,1))
+   var hit=scene.get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(start+Vector3.UP*8.41,start+Vector3.UP*5.,1))
    if not hit:
     controller.queue_free()
     return false
@@ -6313,10 +6433,11 @@ func four_steps():
    Input.action_release("forward")
    var delta=walker.global_position-center
    results.append([face[2],dx,delta.dot(axis),delta.dot(out),delta.y,count])
-   if absf(delta.dot(axis)-dx)<.041 and delta.dot(out)<.82 and absf(delta.y-face[3])<.012 and count>4:passed+=1
- print("TW_D76E_WALK ",JSON.stringify(results))
+   var finish=.82 if face[2]==1.997 else (.6675 if face[2]==3.149 else .7285)
+   if absf(delta.dot(axis)-dx)<.041 and absf(delta.dot(out)-finish)<.018 and absf(delta.y-face[3])<.012 and count>4:passed+=1
+ print({"school8":"TW_E08E_WALK ","zyd2":"TW_E08B_WALK ","zyd4":"TW_D76E_WALK "}[group_name],JSON.stringify(results))
  controller.queue_free()
- return passed==6
+ return passed==3*faces.size()
 
 func walk_entries(third):
  var controller=shop_walker()

@@ -366,7 +366,7 @@
     "v660/urszulanska.gd": "6a8a2c4b51dd5d574982ad454e81eb3ba2875dc655d3f32917927362a2bfca51",
     "v660/verify.gd": "7f6351d6100913b93384cac733cfd8b56922a2c588d3db56c524e82163e858f6",
     "v660/view_offsets.json": "245331b191779aab5e860b03adcad152255f277393f54860cc44b6e43da2ef14",
-    "v660/views.gd": "aa22e5c22c10cbd93e099bcc7fd0f9e6a3a36fdde42e34a769a4cec2335e3169",
+    "v660/views.gd": "5fd6db6e08975d36dc3587ed683f1a07a590609f8121d0e1f6f35178bf4eceec",
     "v660/views.json": "2db65ce414ae36186dab94004240a5ee8ec3e4ea0a9586c25b014b525ed8ae7a",
     "v660/walowa.gd": "f85e9ff175a0ef15e90991e554f6e779828b4a4fe5a6392097c8c94ac9227394",
     "v660/walowa21.gd": "3e8300c6537e2b425f30d42673725c02741fd124dc967842f7bc263cd1516448",
@@ -384,7 +384,7 @@
     "v660/weather_test.gd": "f1db885b4c2ea40e031e2fef7714e85cf4660f8f732d81826d4cf9be7ca0ea82",
     "v660/weather_views.gd": "98363245ce754a47b60dd6d142963b18b02da2278bea6c51c46dcdd3e98e1dc4",
     "v660/wekslarska11.gd": "624b4383064916ee0c21a666404244efd69a1fdbd5078f474e58059e790eb817",
-    "v660/wekslarska13.gd": "e74ddd1ab4dc0b588e7489d47d5533fdef4942d9c5cddef3e2abb88c007e969a",
+    "v660/wekslarska13.gd": "fccdf4214432ff76c74513d5e61870c312a918391740fb3085e9e0bad018337e",
     "v660/wekslarska15.gd": "470e6a087bce5feeb9e71df4ed9d3f9a473324d29135b69aaa0a190630e77a4b",
     "v660/wekslarska17.gd": "e6ac3a351e6440e7ff321d3c8d2da7d44e82a101abfe9a4f8ad1fe9066f326c0",
     "v660/wekslarska19.gd": "de6170e49550129b9a99bd8ab404634fb8e93ea25bcb99feca77ebf06f51ce03",
@@ -397,7 +397,7 @@
     "v660/yards.gd": "adc63354f3398a8975c4fdd7d60da074eae73fa36b3347f912f5726effcb16b2",
     "v660/zakatna.gd": "27d9105a1aab49a5fa627604598d297ae7ca1ca33d664ea5aeeb04a035c7e965",
     "v660/zakatna19.gd": "10fe785c5d58106d9d748dd3d904b21108493411238c74680395dfaa724c8907",
-    "v660/zydowska.gd": "9fc59a63022fbec3a299a2c1d66e54fd79645f5bc00fb68a247c6ac5855fa4c4",
+    "v660/zydowska.gd": "e23e4b0983c4ac3da1a7273213ddefa3fcf450f2baedd82f6da0c364c365c51a",
     "v660/zydowska12.gd": "6c9225cb72c37650c88567c44433bf98376d86a1dae116f3b187347eb8d6a58b",
     "v660/zydowska16.gd": "70c7843f19cfca5cb5bd9ad16a1e04b823fc00870ccc91dc73cd2d2f8ae0ab9d",
     "v660/zydowska17.gd": "f2520200e800c004467cefdfd9009f48fb8b7910ecc8988b367b99ff52134383",
@@ -405,5 +405,5 @@
     "v660/zydowska8.gd": "b54c17282a02b6450e48570d61d2cf09b947dabae420862511e0c51696f3c632",
     "v660/zydowska9.gd": "f086a0a685e7e0a3a8e95a298e12f894b62f05087bbbf77268dfca2842b1c7b2"
   },
-  "status": "Moscickiego 43 in development on W660C185. Packaged files refer to W660C185."
+  "status": "Moscickiego 43 in development on W660C187. Packaged files refer to W660C187."
 }
