@@ -683,6 +683,7 @@ func block(row):
  if row[0]=="E013":wall_color=Color("dfd3b9")
  if row[0]=="E012":wall_color=Color("b9a998")
  if row[0]=="D7F4":wall_color=Color("c68e53")
+ if row[0]=="E0B4":wall_color=Color("645f52")
  if row[0]=="E0D3":wall_color=Color("c4bdbe")
  if row[0]=="osm-213811661":wall_color=Color("c47c64")
  if row[0] in styles:
@@ -812,6 +813,9 @@ func block(row):
   var backing=-.023 if row[0] in ["DD17","D828"] else .016
   if row[0]=="DD17" and i==1:backing=-.129
   box(mid+Vector3.UP*(low+high)*.5+front*backing,Vector3(l,high-low,.11),plaster,yaw,wall_color)
+  # Kapitulna 8. The two doors belong on the south frontage. Edges
+  # 0 and 10 coincide with DC66 and E16B. Gallery joinery on edge 2.
+  if row[0]=="E0B4" and i in [0,2,10]:continue
   if row[0]=="DF80" and i in [0,1,2,3,4,6,7,8]:continue
   if row[0]=="DB29" and i in [0,8,9,10]:continue
   if row[0]=="E013" and i!=9:continue
@@ -955,7 +959,7 @@ func block(row):
     box(edge_pos+Vector3.UP*(high+y)*.5+front*.19,Vector3(.107,high-y,.117),metal,yaw)
     for band in range(1,int(high-y),2):
      box(edge_pos+Vector3.UP*(y+band)+front*.185,Vector3(.151,.073,.162),metal,yaw)
-    if l>6. or row[0] in styles:
+    if (l>6. or row[0] in styles) and not (row[0]=="DC66" and i==12):
      wall_lamp(edge_pos+Vector3.UP*(y+3.41)+axis*(.17 if row[0]=="E0CF" else .44),axis,front,yaw)
     if row[0] in styles:
      for band in 8:

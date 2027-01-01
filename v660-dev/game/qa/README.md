@@ -1,8 +1,8 @@
 # QA Tarnów Walk 3D 6.6.0
 
-## Kapitulna 8 od C197
+## Kapitulna 8 od C198
 
-Wybierz kap8. Generuj tylko E0B4, wycinek terenu i lokalne trójkąty kafla 2 2 potrzebne do wycięcia otworów. Wymagaj kap8.check dla obu logów i pełnego pomiaru Windows. Kontroler w headless potrzebuje 6 przejść po 440 klatek przy 60 Hz. Obejrzyj oba łuki w całości, widok w obu kierunkach, 4 wnęki, latarnię i bruk. Do --baseline-only dodaj E0B4 po D7CD, zachowując starsze kadry. Odbiór wnętrza nie zamyka obu fasad.
+Wybierz kap8. Generuj tylko E0B4, DC66 przy wspólnym styku z lampą, wycinek terenu i lokalne trójkąty kafla 2 2 potrzebne do wycięcia otworów. Wymagaj kap8.check dla obu logów i pełnego pomiaru Windows. Kontroler w headless potrzebuje 6 przejść po 440 klatek przy 60 Hz. Obejrzyj oba łuki w całości, widok w obu kierunkach, 4 wnęki, latarnię i bruk. Do --baseline-only dodaj E0B4 po D7CD, zachowując starsze kadry. Sprawdź też obie fasady, kotwy, wejścia i położenie oprawy między rurą a oknem sąsiada. Wymagaj 27 ujęć, czterech przekrojów ścian, 24 otworów E0B4, dwóch podejść po pięć stanowisk i trzech pomiarów każdego wejścia. Pełny Windows ma zachować 1167 kadrów C194 oraz dodać 22 + 22 + 34 ujęcia D72C, D7CD i E0B4.
 
 ## Kapitulna 9 od C196
 

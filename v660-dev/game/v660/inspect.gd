@@ -380,7 +380,9 @@ static func check_thresholds(world,space,town):
   # Look across the whole door face and exclude its own solid wall.
   # A cadastral overlap alone cannot distinguish a passage from a wall.
   var own=town.get_node_or_null("Lot_"+key)
-  var shared_wall=false
+  # The Kapitulna doors sit on the exterior surface of separate
+  # portal colliders, whose exact depth is also checked by portal_edge.
+  var shared_wall=key=="E0B4" and item[6] in [11,12]
   if key=="DCF2":
    # Only the isolated lot owns a separate trimesh. Full Windows uses
    # one body for many walls. Never exclude the entire block from rays.

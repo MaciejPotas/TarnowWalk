@@ -35,7 +35,7 @@
     "licenses/Walowa.txt": "403e2909bca3e755c6a5e6630063dd06deb0dbb91800e8d78de5481b9c232a92"
   },
   "files_revision": "W660C194",
-  "revision": "W660C197",
+  "revision": "W660C198",
   "source": {
     "citylife/atmosphere.gd": "c352041034a5b16c8392121107129536de9c6143bd4d37f54d53c07c2261659d",
     "citylife/coach.gdshader": "33bf91aa6eebc50d7b23fe6368daed842e2f8307645ceea2602b94151636df1e",
@@ -85,7 +85,7 @@
     "v660/axes.gd": "8b835c555df95251832d81eea38bcfd226e8e6e1ca64ee74ab6b1abdeacfe254",
     "v660/bastion.gd": "0990d9d63997f6522a630a29234bd9629512d9aadddc09f41da857e28f7ee6af",
     "v660/bastion_roof.gd": "f20add00f3425b7fa75d74ddd06c35bcb2ca8a2fe6de49cadf0a2ac3787f903f",
-    "v660/basztowa.gd": "8bb512dbdc7566220cb1e6ebd549989217b8ff3c0a7db528ac58823d73ca852a",
+    "v660/basztowa.gd": "de462b63cdd4968e3a8e5760263d6e3a70306a677271afcc618a776ec5c7c4c6",
     "v660/bema.gd": "982e7eea43ec0bdbda2eeb8b363f6d978689cef38c295ed8d1a3a0e75d3708d1",
     "v660/bernard.gd": "eb5e78bf1a4cecb99fc60e944046fc9b20e73dc2f11b3d2cd1b391b15d6f387b",
     "v660/bima.gd": "da4abb38c58ce0543f00518c8fe8196ae029c6f633f7d6f65c337e867d331834",
@@ -119,7 +119,7 @@
     "v660/diag_store.gd": "fe43163c24cfa2413084ef5ce98da59fb20f41d7ff3932ae48b9a332542e7097",
     "v660/diag_test.gd": "fd781a4f4930e9dd4ace83f9235a28b1026bcac9718e8c6f3bf7cd8a739ea4cd",
     "v660/diagnostics.gd": "33b94e2e4652a1c6520547cb1ba325ba63ef62d4c42234b9c308a2fb94187473",
-    "v660/district.gd": "b67c9cd3c484e9db9be6b384fdf743922ac2307e9ae823b19385a787a187ff95",
+    "v660/district.gd": "40aa6601fc8b2c16f60256f3bb82ad2f6e7c13f25c36ed2bd886bea1878c015e",
     "v660/door_audit.gd": "c84414270edbfeb816b104e40d7a6e23a3971a44fe40c0984d1d10bdf0fb203c",
     "v660/dress_window.gdshader": "9c073268dee2afb50707c7dfad78283c000222db0338427cc7984a6e492909f3",
     "v660/drive_checks.gd": "905503850fe34591ec2edf8dc61543cf8876ccecf7787e8da90c9b15f58a81b4",
@@ -157,7 +157,7 @@
     "v660/hungarian_square.gd": "d89c790b558cd0b93c6405c0944b997c91468cdca83a9799a64ea21e87e5eec4",
     "v660/infill.gd": "622729b9c287653f77776a19942046dd16f5cd7745f5ba4aaac17dd3061e6f54",
     "v660/infill.json": "91440bf432954a865c3bd4f55e0a33aaeae0b429c1c2f8b2d60b32d353afd2bf",
-    "v660/inspect.gd": "e6095fd636bc33cc68ed76bfaa0bd29eef7e4f2abde7ef6e439c3534403008d9",
+    "v660/inspect.gd": "37e937f6713f9edbc72cdda70e05449a52d5121e4b2ba10c57c8c9fe1de881de",
     "v660/jets.gdshader": "75460897eb5cf308320dfe1c3813eb050c70502f17d938cf31078c275462c486",
     "v660/kaczkowskiego.gd": "8fde2a56a367aecb699fc84f5569df4bb88864af5836243a8acecdf59ea388e0",
     "v660/kazimierza.gd": "22ea2ae26d09bf469483fe2dfc37f49ff86e895214154916d1dfded2f9344b6f",
@@ -370,7 +370,7 @@
     "v660/urszulanska.gd": "6a8a2c4b51dd5d574982ad454e81eb3ba2875dc655d3f32917927362a2bfca51",
     "v660/verify.gd": "7f6351d6100913b93384cac733cfd8b56922a2c588d3db56c524e82163e858f6",
     "v660/view_offsets.json": "245331b191779aab5e860b03adcad152255f277393f54860cc44b6e43da2ef14",
-    "v660/views.gd": "35f091e1b72e2e5d8c9ba824e28870ff7891dda8ca5bba5be5f8d8a2396de85c",
+    "v660/views.gd": "e0a91c8e6071556c8e2034d2a83f59e88b90b2be48f50082edd7274068791cca",
     "v660/views.json": "2db65ce414ae36186dab94004240a5ee8ec3e4ea0a9586c25b014b525ed8ae7a",
     "v660/walowa.gd": "f85e9ff175a0ef15e90991e554f6e779828b4a4fe5a6392097c8c94ac9227394",
     "v660/walowa21.gd": "3e8300c6537e2b425f30d42673725c02741fd124dc967842f7bc263cd1516448",
@@ -407,7 +407,8 @@
     "v660/zydowska17.gd": "f2520200e800c004467cefdfd9009f48fb8b7910ecc8988b367b99ff52134383",
     "v660/zydowska19.gd": "954647314c3ff87b8fa71c7e67ba11b30166e23365db1b88479a57918e59d6db",
     "v660/zydowska8.gd": "b54c17282a02b6450e48570d61d2cf09b947dabae420862511e0c51696f3c632",
-    "v660/zydowska9.gd": "f086a0a685e7e0a3a8e95a298e12f894b62f05087bbbf77268dfca2842b1c7b2"
+    "v660/zydowska9.gd": "f086a0a685e7e0a3a8e95a298e12f894b62f05087bbbf77268dfca2842b1c7b2",
+    "v660/kapitulna8.gd": "d8c2548a04186d2bc327da4be276e5b1e0ef97963f23891bfa89202498c0f320"
   },
-  "status": "Kapitulna 8 covered passage, local review only. Both facades and Windows validation pending."
+  "status": "Kapitulna 8 both facades and shop approaches, local review. Windows comparison pending."
 }

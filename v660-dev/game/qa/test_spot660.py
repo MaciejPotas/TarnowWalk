@@ -421,15 +421,30 @@ class SpotTest(unittest.TestCase):
                 start+=fixture
             if area=='kap8':
                 import kap8
-                fixture='TW660 access totals [13,52,2]\n'
+                fixture='TW660 access totals [27,114,8]\nTW_K8_PORTALS [4,5,11,12]\n'
+                for face,levels in [(2,[[],[0,1],[0,1]]),(4,[[],[0],[0]]),(8,[[0]]*4),
+                                    (11,[[0,1]]*3),(12,[[0,1],[2,3,4],[2,3,4]])]:
+                    for level,indices in enumerate(levels):
+                        for i in indices:
+                            door=level==0 and (face,i) in [(11,1),(12,0)]
+                            fixture+='TW660 bay '+json.dumps(['E0B4',face,level,i,door,0,0,0,1,2])+'\n'
+                for row in kap8.ENTRIES:
+                    edge,index,x,z,grade,w=row
+                    fixture+='TW_K8_ENTRY '+json.dumps(row)+'\n'
+                    casts=[[grade,'floor',.0006,f'/Basztowa_{edge}_jamb']]*3
+                    path=['E0B4',x,z,grade+1.3155,2.631,.136935,.99058,casts]
+                    fixture+='TW660 access path '+json.dumps(path)+'\n'
+                    for k,v in [('grid',[None]*9),('clearance',[None]*15),('stance',[[]]*5),
+                                ('paving',[[.001,.9999,0,[]]]*5)]:
+                        fixture+='TW660 door '+k+' '+json.dumps(['E0B4',edge,index,[],v])+'\n'
                 moves=[[s,x,x,-9.17*s,440] for s,x in kap8.ROUTES]
                 tracks=[[[9.,1.,3.7,[True,True]]]*3]*19
                 fixture+='TW660 basztowa '+json.dumps(tracks)+'\n'
                 fixture+='TW_K8_RIBS '+json.dumps([kap8.DEPTHS,2160,12.018])+'\n'
                 fixture+='TW_K8_WALK '+json.dumps(moves)+'\n'
                 self.assertEqual(kap8.check(fixture,True,True)['crossings'],6)
-                for token in ('0.62','4.11','12.018','2160','440','true','TW_K8_WALK'):
-                    with self.assertRaises(ValueError):kap8.check(fixture.replace(token,'99',1),True,True)
+                for token in ('0.62','4.11','12.018','2160','440','TW660 bay','TW_K8_WALK','218.705017','Basztowa_12','0.9999','TW_K8_PORTALS','null'):
+                    with self.assertRaises(ValueError,msg=token):kap8.check(fixture.replace(token,'99',1),True,True)
                 start+=fixture
             if area=='kap9':
                 import kap9

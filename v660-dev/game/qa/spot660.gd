@@ -1786,7 +1786,7 @@ const SCOPES={
  "zyd11":[["DCFA","D828","osm-213811661"],[325,-130],["DCFA-front11","DCFA-door11","DCFA-shop11","DCFA-feet11","DCFA-rise11","DCFA-roof11","DCFA-to911","DCFA-from911","DCFA-joint11","DCFA-yard11","DCFA-grate11","DCFA-east11","DCFA-west11","DCFA-balcony11","DCFA-rails11","DCFA-vents11","DCFA-return11","DCFA-sash11","DCFA-corner11","DCFA-behind911","DCFA-upper911"]],
  "zyd3":[["DDB2","DDE6"],[300,-131],["DDB2-front3","DDB2-row3","DDB2-step3","DDB2-entry3","DDB2-mail3","DDB2-glass3","DDB2-utility3","DDB2-window3","DDB2-lamp3","DDB2-upper3","DDB2-eave3","DDB2-angle3","DDB2-east3","DDB2-join5","DDB2-roof5","DDB2-rear3","DDB2-gable3","DDB2-whole3","DDB2-both3","DDB2-lip3","DDB2-fixing3","DDB2-seam3","DDE6-door5","DDE6-west5","DDE6-roof5"]],
  "zyd5":[["DDE6","DD17"],[307,-132],["DDE6-front5","DDE6-row5","DDE6-entry5","DDE6-step5","DDE6-windows5","DDE6-door5","DDE6-above5","DDE6-attic5","DDE6-joint7","DDE6-pipe7","DDE6-stara5","DDE6-west5","DDE6-yard5","DDE6-roof5","DDE6-bracket5","DDE6-rake5","DDE6-recess5","DD17-public0","DD17-public1","DD17-public2","DD17-public3","DD17-public4","DD17-walk","DDE6-walk","DD17-door7","DD17-split7","DD17-glass7","DD17-front7","DD17-roof7"]],
- "kap8":[["E0B4"],[221,-186],["E0B4-south8","E0B4-north8","E0B4-toward8","E0B4-back8","E0B4-box8","E0B4-window8","E0B4-east8","E0B4-west8","E0B4-lamp8","E0B4-paving8"]],
+ "kap8":[["E0B4","DC66"],[221,-186],["E0B4-front8","E0B4-row8","E0B4-left8","E0B4-right8","E0B4-shop8","E0B4-number8","E0B4-grille8","E0B4-steps8","E0B4-first8","E0B4-top8","E0B4-pair8","E0B4-end8","E0B4-angle8","E0B4-gallery8","E0B4-gold8","E0B4-rail8","E0B4-high8","E0B4-south8","E0B4-north8","E0B4-toward8","E0B4-back8","E0B4-box8","E0B4-window8","E0B4-east8","E0B4-west8","E0B4-lamp8","E0B4-paving8"]],
  "kap9":[["D7CD"],[231,-170],["D7CD-front9","D7CD-grid9","D7CD-middle9","D7CD-high9","D7CD-pipe9","D7CD-step9","D7CD-gate9","D7CD-crown9","D7CD-wall9","D7CD-walk9","D7CD-back9","D7CD-join11","D7CD-corner9","D7CD-pitch9","D7CD-entry9"]],
  "kap11":[["D72C"],[241,-172],["D72C-front11","D72C-arc11","D72C-niche11","D72C-last11","D72C-sill11","D72C-window11","D72C-shield11","D72C-gable11","D72C-arch11","D72C-lion11","D72C-tile11","D72C-join13","D72C-join9","D72C-from13","D72C-from9"]],
  "kap13":[["D7CC"],[248,-173],["D7CC-front13","D7CC-arch13","D7CC-door13","D7CC-blind13","D7CC-rail13","D7CC-crown13","D7CC-rose13","D7CC-attic13","D7CC-east13","D7CC-west13","D7CC-low13","D7CC-side13"]],
@@ -2536,7 +2536,14 @@ func start():
    return
  if group_name=="kap8":
   var ray=PhysicsRayQueryParameters3D.create(Vector3.ZERO,Vector3.UP,1)
-  if not preload("res://v660/edge_trace.gd").basztowa(scene.get_world_3d().direct_space_state,ray) or (DisplayServer.get_name()=="headless" and not await museum_cross(true)):
+  var trace=preload("res://v660/edge_trace.gd")
+  var space=scene.get_world_3d().direct_space_state
+  var edges=[]
+  for cell in scene.survey_cells:
+   if cell[0]=="E0B4" and cell[1] in [4,5,11,12] and trace.portal_edge(space,ray,Vector2(cell[2],cell[3]),Vector2(cell[4],cell[5]),cell[1]):
+    edges.append(cell[1])
+  print("TW_K8_PORTALS ",JSON.stringify(edges))
+  if edges!=[4,5,11,12] or not trace.basztowa(space,ray) or (DisplayServer.get_name()=="headless" and not await museum_cross(true)):
    push_error("Basztowa route")
    get_tree().quit(2)
    return
@@ -7395,6 +7402,7 @@ func terrain_and_finishes(d):
   preload("res://v660/bima.gd").landing(d,saved)
  var center=SCOPES[group_name][1]
  var half=144 if group_name=="mosfork" else 83 if group_name in ["mos43","mos43group"] else 65 if group_name in ["mosw2","mosw2group"] else 72 if group_name=="mos23" else 48 if SCOPES[group_name][0].size()>1 or group_name in ["twL02","heritage","mos18","mos20","mos22","mos21","mos23","mos24","mos25","mos27","mos28","mos120","mos29","mos30","mos31b","mos32","mos34"] else 24
+ if group_name=="kap8":half=24
  if group_name=="baytower":
   for x in [624,672,720]:
    for z in [480,528]:d.terrain(x,z)

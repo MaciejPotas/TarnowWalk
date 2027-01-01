@@ -12,6 +12,7 @@ static func build(d):
  var tile=preload("res://v660/bastion.gd")
  tile.open_square(d.get_parent(),[[218.18,-193.77],[221.49,-194.12],[221.49,-194.34],[218.18,-194.01]])
  tile.open_square(d.get_parent(),[[220.61,-177.48],[227.35,-178.41],[227.35,-178.65],[220.61,-177.72]])
+ preload("res://v660/kapitulna8.gd").new().install(d)
  var axis=(SOUTH-NORTH).normalized()
  var across=Vector3(axis.z,0.,-axis.x)
  var yaw=atan2(axis.x,axis.z)
@@ -121,7 +122,7 @@ static func build(d):
 
 # Split the actual wall plane on the edge, including the second segment of
 # the stepped northern return. No collision or plinth across the opening.
-static func edge(d,u,v,lo,hi,normal,yaw,index,color):
+static func edge(d,u,v,lo,hi,normal,yaw,index,_color):
  var side=1 if index>9 else -1
  var target=SOUTH if side>0 else NORTH
  var diff=v-u
@@ -135,31 +136,10 @@ static func edge(d,u,v,lo,hi,normal,yaw,index,color):
   if width<.016:continue
   var size=Vector3(width,hi-slice[2],.109)
   var pos=u+axis*(slice[0]+width*.5)+Vector3.UP*(hi+slice[2])*.5
-  d.box(pos+normal*.016,size,d.plaster,yaw,color)
+  var finish=Color("c18e50") if side>0 else Color("645f52")
+  d.box(pos+normal*.016,size,d.plaster,yaw,finish)
   var wall=d.barrier(pos,size)
   wall.rotation.y=yaw
   wall.set_meta("portal_edge",index)
   wall.set_meta("address","OldTownEast/Lot_E0B4")
   wall.name="Basztowa_"+str(index)+("_lintel" if slice[2]==CEILING else "_jamb")
-  if slice[2]==lo:
-   var base=d.height(pos.x,pos.z)
-   d.box(Vector3(pos.x,base+.14,pos.z)+normal*.067,Vector3(width,.638,.16),d.plaster,yaw,color.darkened(.38))
-   if width>3.1:
-    var win=Vector3(pos.x,base+1.691,pos.z)
-    d.box(win+normal*.124,Vector3(1.48,2.104,.181),d.trim,yaw)
-    d.box(win+normal*.22,Vector3(1.27,1.896,.091),d.panes[int(side>0)],yaw)
-    d.box(win+normal*.27,Vector3(.067,1.89,.063),d.metal,yaw)
-    d.box(win+normal*.27+Vector3.UP*.425,Vector3(1.27,.065,.063),d.metal,yaw)
- var mid=(u+v)*.5
- d.box(mid+Vector3.UP*(hi-.186)+normal*.128,Vector3(length,.246,.276),d.trim,yaw)
- var bays=maxi(1,roundi(length/2.95))
- for floor_idx in 2:
-  var y=lerpf(CEILING+.61,hi-.38,(floor_idx+.5)*.5)
-  for j in bays:
-   var pos=u+axis*(j+.5)*length/bays+Vector3.UP*y
-   var w=minf(1.261,length/bays*.67)
-   d.box(pos+normal*.125,Vector3(w+.24,2.19,.176),d.trim,yaw)
-   d.box(pos+normal*.215,Vector3(w,1.957,.079),d.panes[int((index+j+floor_idx)%4==0)],yaw)
-   d.box(pos+normal*.25,Vector3(.068,1.958,.06),d.metal,yaw)
-   d.box(pos+normal*.25+Vector3.UP*.466,Vector3(w,.07,.07),d.metal,yaw)
-   d.box(pos+normal*.243-Vector3.UP*1.127,Vector3(w+.336,.143,.286),d.trim,yaw)

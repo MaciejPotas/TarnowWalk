@@ -71,7 +71,7 @@ C134_DETAILS=frozenset('historic-'+name for name in (
     'E091-front','E091-grille','E091-arch','E091-return','E091-roof','DD16-join'))
 
 KAP8_DETAILS=frozenset('historic-E0B4-'+v for v in
-    'south8 north8 toward8 back8 box8 window8 east8 west8 lamp8 paving8'.split())
+    'front8 row8 left8 right8 shop8 number8 grille8 steps8 first8 top8 pair8 end8 angle8 gallery8 gold8 rail8 high8 south8 north8 toward8 back8 box8 window8 east8 west8 lamp8 paving8'.split())
 KAP9_DETAILS=frozenset('historic-D7CD-'+v for v in
     'front9 grid9 middle9 high9 pipe9 step9 gate9 crown9 wall9 walk9 back9 join11 corner9 pitch9 entry9'.split())
 KAP11_DETAILS=frozenset('historic-D72C-'+v for v in
