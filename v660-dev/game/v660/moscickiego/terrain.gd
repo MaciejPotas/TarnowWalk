@@ -332,7 +332,7 @@ static func approach35(d):
    var offset=Vector2(x+797.17,z-72.7)
    var s=axis.dot(offset)
    var t=-axis.cross(offset)
-   var guard=smoothstep(-16.,-3.,s)*(1.-smoothstep(10.,12.71,s))
+   var guard=smoothstep(-16.,-3.,s)*(1.-smoothstep(8.31,10.86,s))
    guard*=smoothstep(-6.31,-2.36,t)*(1.-smoothstep(25.,32.,t))
    var h=.012+.038*smoothstep(5.,12.3,s)
    h-=lerpf(.342,.249,smoothstep(1.,6.,s))*smoothstep(-.21,11.,t)
