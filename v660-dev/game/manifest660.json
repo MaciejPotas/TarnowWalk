@@ -16,7 +16,7 @@
     "preview660.py": "7dc913a4b902f0548a47a45caf816c2beeae54c99ed1b40cf3dcfc62c27363a0",
     "render_queue660.py": "abe7e3cfe7ed2a815018b45385c6af25d50c9e0c5d9d48e57c75adc230135d64",
     "TarnowWalk.exe": "d34d36f3be1a6c49c56525ae86469b92e4f417ddf0b43cf00dd80c385c4b0562",
-    "TarnowWalk.pck": "79f8ebfe9e05f68d45e04253c48bca5a6a35cf3d83717a53eb30eb37f374a510",
+    "TarnowWalk.pck": "b7d90ee2ff06258a735d5ae4462446c640bae2b4315b2982dcd0d86b4079c055",
     "licenses/41-fidelity.json": "ac4da4b747a4337efc4c700b98dc5e963a665cc17850f754c4bc29e32db7463d",
     "licenses/50-evidence.json": "cf4a63fc4a6659d8b23d6e113b5d048a340458fba2451c3683d5a3d7b53a8fac",
     "licenses/52-surfaces.json": "791597f225fa0c92226af47c658213cbc5cffed53eeaad063189eb56e157ada8",
@@ -34,8 +34,8 @@
     "licenses/W6-52.json": "2577512c699433ee732fadf62a1116bc1813d5cb0dba3c2d3cced9b62b5130a3",
     "licenses/Walowa.txt": "403e2909bca3e755c6a5e6630063dd06deb0dbb91800e8d78de5481b9c232a92"
   },
-  "files_revision": "W660C169",
-  "revision": "W660C173",
+  "files_revision": "W660C174",
+  "revision": "W660C174",
   "source": {
     "k63/arch.gd": "e2b160e6071025f7a2d4372d7c4a0e180c832862d0951aa299b88aebfd62c059",
     "k63/backdrop.gd": "cb72f5c1cb45cad7cdc16d73e5ff59c6acf88e417a62bbe20fabd255e1a6f1ec",
@@ -325,6 +325,7 @@
     "v660/zydowska17.gd": "f2520200e800c004467cefdfd9009f48fb8b7910ecc8988b367b99ff52134383",
     "v660/zydowska19.gd": "954647314c3ff87b8fa71c7e67ba11b30166e23365db1b88479a57918e59d6db",
     "v660/zydowska8.gd": "b54c17282a02b6450e48570d61d2cf09b947dabae420862511e0c51696f3c632",
+    "v660/zydowska9.gd": "f086a0a685e7e0a3a8e95a298e12f894b62f05087bbbf77268dfca2842b1c7b2",
     "v660/misjonarzy/altar.gd": "eea87fe2f5bab58e51b8f0619557b4e814d0c3e06c5201453cdc92852e437809",
     "v660/misjonarzy/altar37.jpg": "ceccfe3249bd7a6d3009820e8a8cb23dcc1882973f83fecc3968acf902ec8bb6",
     "v660/misjonarzy/altar38.png": "656cb91ec0e1a20b5894c0191cc7b8dbe5614c12820b9d441556d723d04d112d",
@@ -377,8 +378,7 @@
     "v660/moscickiego/tour.gd": "b1ab90a166c79616fefe900fa67ee6267173dc9fcbddb1e42634b93c41eaaa65",
     "v660/moscickiego/tower.gd": "dc08fbd768aa7e6cd363f0f791f19f2fa1b0a4957a35986ffc7fd50654a7c03d",
     "v660/moscickiego/west.deflate": "1c5f6d05808b836fbf48b21ed9ba734dae7751bbfea40b81d0a18dcbfe3c30c7",
-    "v660/moscickiego/yard.deflate": "168ba5a1fb5fc8a8f6ed7b8be161fbe1fd4e75069e898db305bc70020e1f09ad",
-    "v660/zydowska9.gd": "f086a0a685e7e0a3a8e95a298e12f894b62f05087bbbf77268dfca2842b1c7b2"
+    "v660/moscickiego/yard.deflate": "168ba5a1fb5fc8a8f6ed7b8be161fbe1fd4e75069e898db305bc70020e1f09ad"
   },
-  "status": "Zydowska 15 and Kreta 6, 23 local views, six mat heights, 288 positions. Windows baseline pending."
+  "status": "W660C174 integrated Windows QA: 84 starts, 830 matched views, 114 new Zydowska baselines. Independent decisions in docs/v660/historic_state.json."
 }

@@ -1,5 +1,9 @@
 # QA Tarnów Walk 3D 6.6.0
 
+## Pierwsza pełna baza Żydowskiej 9-15 w C174
+
+Dla C169 do C174 zachowaj 36 starszych identyfikatorów i użyj --baseline-only D828,DCFA,DCF9,DCF8 --c174-bima-row. Kontrola wymaga 830 par, 28 nowych widoków adresowych oraz 86 nowych szczegółów. W kolejnej paczce zachowaj wszystkie 944 kamery, w tym słabsze ujęcia D828-lamp9 i D828-sidegate9. Dodatkowe kadry umieszczaj pod nowymi nazwami. Wymagaj logów zydowska11, zydowska13 i zydowska15 oraz kontroli sklepowych drzwi DCFA, DCF9, DCF8. Ujęcie DCF7-rear pokazuje wysunięcie obudowy bramy Krętej 6. Przy lokalnej korekcie buduj tylko DCF8 i DCF7 z tym ujęciem i próbkami dojścia.
+
 ## Żydowska 15 i Kręta 6 od C173
 
 Użyj zyd15 przy poprawkach szczytów i wejść. Potrzebne są trzy obrysy (DCF7, DCF8, DCF9) i 23 kamery. Sprawdź kratę, wycieraczkę, dwa stopnie oraz obydwa styki dachów. Najbliższa trasa jest oddalona od obrysu o 1,289 m. Nie przesuwaj jej po kolizji ze schodami. Wymagaj 288 próbek, 48 trójkątów dachów i obu oznaczeń TW_DCF8_FRONT oraz TW_DCF8_JOIN. Przy weryfikacji pełnej gry użyj zydowska15.check(log), zachowaj testy nr 17 i starsze kontrole witryn. Do porównania z C169 dochodzi łącznie 86 szczegółów i 28 widoków bazowych.
