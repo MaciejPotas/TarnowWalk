@@ -1,0 +1,7 @@
+# W660C160 - Wekslarska 5
+
+[Baza](checkpoint159.md) | [QA](../../qa/README.md) | [od nr 7](https://fotopolska.eu/1717/1717643/Tarnow_Wekslarska_5.jpg) | [od nr 3](https://fotopolska.eu/1772/1772347/Tarnow_Wekslarska_5.jpg)
+
+- DCF0, odcinki 0 i 7. Cztery nierówno rozstawione osie, prostokątne drzwi z nadświetlem i domofonem, ciemne okno, dwie donice, piętrowe obramienia, attyka, drewniana wystawka. Usunięto dawne stopnie, szyld i otwory na wspólnych ścianach 1, 3, 5 i 6. Geometria wystawki przybliżona na podstawie zdjęć i 14 trójkątów dachu. Bez zmiany kolizji.
+- weks5 tylko DCF0. 13 par i 3 dodatkowe skosy po uwagach audytora. Połączono rynnę ze spustem, poprawiono nadświetle, boki wystawki i przebijającą belkę. Po kontroli ridge5 domknięto ścianę szczytową do skosów. Przy wymiarach odniesienia 936 x 526,5 w prostokątach (265,194,298,214) i (640,187,680,213) po przeskalowaniu współrzędnych do 1280 x 720 liczba pikseli o odległości L1 od RGB (143,186,229) poniżej 22 zmalała ze 131 i 1647 do zera.
+- Ostatni podgląd 16 kadrów w 14,993 s. 12 otworów, 5 pomiarów progu do 6 mm, trzy dojścia i 399 pozycji bez blokad, maksymalny skok 2,95 mm. QA 380 i flota 6 przeszły. Ocena niezależna frontu 87/100 po potwierdzeniu domknięcia obu skosów. Do odbioru budynku pozostają Zakątna 6 i styki z 3 i 7. Windows C157, 36 odebranych, 274 otwarte. W pełnym porównaniu zachować 679 par i dodać 3 ujęcia C158, 12 C159 oraz 16 C160.

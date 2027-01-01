@@ -507,6 +507,28 @@ def check_log(log,area,preview):
         else:
             import wekslarska19
         wekslarska19.check(log)
+    if area=='weks357':
+        roofs=[json.loads(line.split(' ',1)[1]) for line in log.splitlines() if line.startswith('TW_ARCH_SLOPES ')]
+        if sorted(roofs,key=lambda row:sorted(row))!=[{'DCEF':19},{'DCF0':14},{'DCF1':6}]:
+            raise ValueError('incomplete Wekslarska roof set')
+    if area in ('weks5','weks357'):
+        try:
+            from . import wekslarska5
+        except ImportError:
+            import wekslarska5
+        wekslarska5.check(log,area!='weks357')
+    if area in ('weks3','weks357'):
+        try:
+            from . import wekslarska3
+        except ImportError:
+            import wekslarska3
+        wekslarska3.check(log,area!='weks357')
+    if area in ('weks7','weks357'):
+        try:
+            from . import wekslarska7
+        except ImportError:
+            import wekslarska7
+        wekslarska7.check(log,area!='weks357')
     if area=='zak16':
         try:
             from . import zakatna16

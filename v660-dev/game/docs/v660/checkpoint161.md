@@ -1,0 +1,7 @@
+# W660C161 - Wekslarska 3 i styki z 5 i 7
+
+[Baza](checkpoint160.md) | [QA](../../qa/README.md) | [ulica](https://fotopolska.eu/1492/1492181/Tarnow_ul_Wekslarska.jpg) | [od nr 1](https://s.inyourpocket.com/gallery/125174.jpg) | [styk z nr 5](https://fotopolska.eu/1772/1772347/Tarnow_Wekslarska_5.jpg) | [widok z wieży](https://fotopolska.eu/604/604446/Tarnow_Hotel_Euro_i_Restauracja_U_Jana.jpg)
+
+- DCF1 ściana 0. Żółty i łososiowy parter, trzy otwory drzwiowe, wąskie okno, gablota, urządzenie na wspornikach, latarnia i piętro w rytmie 2+1+2. Dachówki według przebiegu dwóch trójkątów przedniej połaci. Bez losowych otworów na wspólnych ścianach 1, 2 i 5. Zachowano obrys i losowania. Aktualne napisy niepotwierdzone. Prawa część lokalu i kolory dachu przybliżone na podstawie starszych ujęć.
+- weks3 tylko DCF1, 13 par. Po audycie dołożono denka i poprawiono osadzenie prętów latarni. weks357 tylko trzy budynki, po 10 kadrach kontrolnych dodano dwa dla połaci i frontu nr 3. Wspólny spust wydłużono do górnej rynny nr 5, domknięto ścianę między dachami 3 i 5. W DCF1-roof3 prostokąt (333,202,448,223) przy 1280 x 720 miał 1602 piksele o odległości L1 od RGB (143,186,229) poniżej 22. Po naprawie zero.
+- Ostatni podgląd weks357 12 kadrów w 17,242 s. Siedem wejść, 35 próbek progów i 1314 pozycji bez blokad, największy skok 4,17 mm. QA 380 i flota 6 przeszły. Ocena niezależna frontu nr 3 88/100. Dalej narożnik nr 1, tyły od Zakątnej i odbiór Windows. Baza C157, 36 odebranych, 274 otwarte. Zachować 679 par i dodać 3 ujęcia C158, 12 C159, 16 C160 i 17 C161.
