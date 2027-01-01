@@ -62,7 +62,8 @@ func window7(x,y,w,h,story,index,side,door=false):
   if d.measuring:d.survey_doors.append(["DD17",p,f.basis.z,f.basis.x,h,w,side,index])
  var sill=y-h*.5
  var saved=f
- if not story:f.origin=pt(0.,0.,-.144)
+ # Keep glazing outside the measured street wall present in the complete scene.
+ if not story:f.origin=pt(0.,0.,-.078)
  var color=SASH if story else Color("30261d")
  box(x,y,.084,w+.112,h+.108,.023,TRIM if story else Color("ad8545"))
  box(x,y,.103,w,h,.025,DARK)

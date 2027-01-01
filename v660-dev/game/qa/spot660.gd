@@ -9,7 +9,7 @@ const GOLD=[["DAC2-walowa",298.6,6.1,-230.73,300.6,11.46,-244.4,71],["DAC2-gate"
 const MOS_VIEWS=[
  ["p31-zebra",-814.126,-12.341,67.917,-819.811,-13.946,68.33,74],
  ["p31-reverse",-825.107,-12.252,68.716,-817.816,-14.046,68.185,74],
- ["p31-ramp",-819.711,-0.046,68.323,-819.711,-14.046,68.323,63],
+ ["p31-ramp",-819.711,-0.046,68.985,-819.711,-14.046,68.323,63],
  ["p31-driver",-817.508,-12.406,75.181,-819.684,-13.046,56.289,74],
  ["p31-lane",-820.546,-8.046,40.31,-819.322,-14.046,61.276,66],
  ["p31-snow",-804.594,-11.596,95.784,-804.854,-6.065,72.486,49],
@@ -1463,8 +1463,8 @@ const SCOPES={
  "zyd13":[["DCFA","DCF9"],[333,-132],["DCF9-front13","DCF9-row13","DCF9-steps13","DCF9-wood13","DCF9-case13","DCF9-sign13","DCF9-shop13","DCF9-rise13","DCF9-eave13","DCF9-from1113","DCF9-to1113","DCF9-pipes13","DCF9-roof1113","DCF9-yard13","DCF9-west13","DCF9-east13","DCF9-grates13","DCF9-upper13","DCF9-ridge13","DCF9-seam13","DCF9-sight13","DCFA-corner11"]],
  "zyd11":[["DCFA","D828","osm-213811661"],[325,-130],["DCFA-front11","DCFA-door11","DCFA-shop11","DCFA-feet11","DCFA-rise11","DCFA-roof11","DCFA-to911","DCFA-from911","DCFA-joint11","DCFA-yard11","DCFA-grate11","DCFA-east11","DCFA-west11","DCFA-balcony11","DCFA-rails11","DCFA-vents11","DCFA-return11","DCFA-sash11","DCFA-corner11","DCFA-behind911","DCFA-upper911"]],
  "zyd3":[["DDB2","DDE6"],[300,-131],["DDB2-front3","DDB2-row3","DDB2-step3","DDB2-entry3","DDB2-mail3","DDB2-glass3","DDB2-utility3","DDB2-window3","DDB2-lamp3","DDB2-upper3","DDB2-eave3","DDB2-angle3","DDB2-east3","DDB2-join5","DDB2-roof5","DDB2-rear3","DDB2-gable3","DDB2-whole3","DDB2-both3","DDB2-lip3","DDB2-fixing3","DDB2-seam3","DDE6-door5","DDE6-west5","DDE6-roof5"]],
- "zyd5":[["DDE6","DD17"],[307,-132],["DDE6-front5","DDE6-row5","DDE6-entry5","DDE6-step5","DDE6-windows5","DDE6-door5","DDE6-above5","DDE6-attic5","DDE6-joint7","DDE6-pipe7","DDE6-stara5","DDE6-west5","DDE6-yard5","DDE6-roof5","DDE6-bracket5","DDE6-rake5","DDE6-recess5","DD17-glass7","DD17-front7","DD17-roof7"]],
- "zyd7":[["DD17"],[314,-132],["DD17-front7","DD17-door7","DD17-glass7","DD17-ledge7","DD17-attic7","DD17-corner7","DD17-stara7","DD17-return7","DD17-side7","DD17-back7","DD17-roof7","DD17-split7","DD17-reveal7"]],
+ "zyd5":[["DDE6","DD17"],[307,-132],["DDE6-front5","DDE6-row5","DDE6-entry5","DDE6-step5","DDE6-windows5","DDE6-door5","DDE6-above5","DDE6-attic5","DDE6-joint7","DDE6-pipe7","DDE6-stara5","DDE6-west5","DDE6-yard5","DDE6-roof5","DDE6-bracket5","DDE6-rake5","DDE6-recess5","DD17-public0","DD17-public1","DD17-public2","DD17-public3","DD17-public4","DD17-walk","DDE6-walk","DD17-door7","DD17-split7","DD17-glass7","DD17-front7","DD17-roof7"]],
+ "zyd7":[["DD17"],[314,-132],["DD17-front7","DD17-door7","DD17-glass7","DD17-ledge7","DD17-attic7","DD17-corner7","DD17-stara7","DD17-return7","DD17-side7","DD17-back7","DD17-roof7","DD17-split7","DD17-reveal7","DD17-lower7","DD17-across7"]],
  "zyd9detail":[["D828"],[320,-134],["D828-lamp9","D828-lantern9","D828-sidegate9","D828-leaf9"]],
  "zyd9":[["D828"],[320,-134],["D828-front9","D828-row9","D828-left9","D828-middle9","D828-right9","D828-rise9","D828-ridge9","D828-east9","D828-west9","D828-lamp9","D828-wire9","D828-yard9","D828-rear9","D828-sash9","D828-vent9","D828-high9","D828-side9","D828-sidegate9","D828-lane9","D828-vents9","D828-hinge9"]],
  "zak2":[["DCF2"],[311,-48],["DCF2-yard2","DCF2-unit2","DCF2-shutter2","DCF2-lamp2","DCF2-turn2","DCF2-west2","DCF2-east2","DCF2-cellar2","DCF2-detail2","DCF2-up2","DCF2-edge2","DCF2-roof2"]],
@@ -1546,6 +1546,12 @@ func start():
   if group_name in ["baytower","baylas","baysow","bay25","bay8","bay6","bay68","bay4","bay468"] or group_name.begins_with("mos"):
    for pose in MOS_VIEWS:
     if pose[0]==id:views.append(pose)
+   continue
+  if id=="DD17-lower7":
+   views.append([id,316.35,19.40,-131.18,315.31,16.56,-131.96,34.])
+   continue
+  if id=="DD17-across7":
+   views.append([id,314.48,18.05,-129.3,315.31,16.56,-131.96,44.])
    continue
   if id=="E092-summer":
    views.append([id,378.908,5.057,-130.336,381.902,6.12,-124.03,76.])
@@ -3293,9 +3299,21 @@ func slopes(targets):
   var pts=m.get_faces()
   for k in range(0,pts.size(),3):
    var a=pose*pts[k]
-   if not box.has_point(a):continue
    var b=pose*pts[k+1]
    var c=pose*pts[k+2]
+   if "DD17" in targets:
+    var origin=Vector3(313.925,0.,-138.538)
+    var axis=origin.direction_to(Vector3(309.255,0.,-137.348))
+    var outside=axis.cross(Vector3.UP)
+    var street_wall=true
+    for v in [a,b,c]:
+     if absf((v-origin).dot(outside))>.037 or (v-origin).dot(axis)<-.055 or (v-origin).dot(axis)>4.875:street_wall=false
+    if street_wall and minf(a.y,minf(b.y,c.y))<9.5:
+     for v in [a,b,c]:
+      st.set_normal(outside)
+      st.add_vertex(v)
+     print("TW_DD17_BACKING ",a," ",b," ",c)
+   if not box.has_point(a):continue
    if not box.has_point(b) or not box.has_point(c):continue
    var normal=(c-a).cross(b-a).normalized()
    if absf(normal.y)<.02:continue
@@ -3318,6 +3336,15 @@ func slopes(targets):
  node.mesh=st.commit()
  node.material_override=scene.material("9e9691",.893)
  node.material_override.cull_mode=BaseMaterial3D.CULL_DISABLED
+ if "DD17" in targets:
+  # The uncoated survey mesh cannot expose errors at a roof height change.
+  var coat=ShaderMaterial.new()
+  coat.shader=load("res://citylife/snow.gdshader")
+  coat.set_shader_parameter("shelter",load("res://citylife/assets/shelter.png"))
+  coat.set_shader_parameter("cover",.86)
+  node.material_override=node.material_override.duplicate()
+  node.material_override.next_pass=coat
+  print("TW_DD17_SNOW ",coat.get_shader_parameter("shelter").get_size())
  scene.add_child(node)
  return true
 

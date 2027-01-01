@@ -222,7 +222,12 @@ void fragment(){
     bool square_walk=slab && veranda.x>-.11 && veranda.x<32.8 && veranda.y>.49 && veranda.y<1.96;
     bool kerb=granite_kerb && relief_pass && wn.y>-.11 &&
         abs(wp.x-22.)<53. && abs(wp.z+17.)<36.;
-    if((wn.y<.40 && !kerb) || (!hotel_walk && !targowa_walk && !side_walk && !square_walk && !frontage && corner_gap>1.12 && !apron && !rear_slab && legacy_shelter && wp.x> -179. && h>wp.y+1.6))discard;
+    // Zydowska 7. The 50 cm shelter map samples the high edge over
+    // the exposed lower slope. Keep masking the wall and pavement below.
+    vec3 step_delta=wp-vec3(315.58,16.364,-132.58);
+    bool lower_roof=wn.y>.80 && abs(step_delta.x)<.80 && abs(step_delta.z)<1.70 &&
+        abs(dot(step_delta,vec3(.490,.863,-.126)))<.04;
+    if((wn.y<.40 && !kerb) || (!lower_roof && !hotel_walk && !targowa_walk && !side_walk && !square_walk && !frontage && corner_gap>1.12 && !apron && !rear_slab && legacy_shelter && wp.x> -179. && h>wp.y+1.6))discard;
     // The stones share a material with their mortar. Only draw snow
     // once, on the continuous receiving surface.
     if(rail_only && UV2.x>.01)discard;

@@ -1,16 +1,20 @@
 # QA Tarnów Walk 3D 6.6.0
 
+## Integracja Starej i Żydowskiej od C182
+
+Zachowaj 40 adresów C174 i wszystkie 944 ujęcia. Przy pierwszym porównaniu dodaj --baseline-only DD17,DDE6,DDB2 --c182-stara. Wymagaj 21 nowych kamer adresowych i 54 szczegółów, razem 1019 ujęć. Sprawdź zydowska3, zydowska5, zydowska7, a także wcześniejsze 9-15 z Krętą. Wymagaj niezależnej kontroli porównań z C174 i oddzielnej oceny nowych kadrów. Nowy adres pozostaje w toku do porównania kolejnych paczek. Dla detali korzystaj wyłącznie z wycinków. C181 odrzucono po kontroli przeszklenia i kamer. W zyd5 i zyd7 wymagaj dwóch trójkątów TW_DD17_BACKING z oryginalnej ściany. Pominięcie ich ukrywa przenikanie szkła. Sprawdź oba ujęcia piesze, pełny front oraz widoczność żaluzji także w pełnym mieście.
+
 ## Żydowska 3 od C180
 
 Użyj zyd3 z DDB2 i DDE6. Wymagaj 25 ujęć oraz 13 trójkątów dachów. DDB2-whole3 musi pokazywać wszystkie stopnie i nadproże, DDB2-both3 oba wejścia. W DDB2-lip3, DDB2-seam3, DDB2-fixing3 i DDE6-roof5 sprawdź styk dachu, lampę i rurę. Bez okna stosuj stałe 60 klatek symulacji na sekundę. TW_DDB2_WALK musi potwierdzić kontakt ze wszystkimi stopniami na każdym z trzech torów. Oba logi wymagają zydowska3.check i zydowska5.check, przy czym dla nr 5 użyj kontroli bez lokalnej pary dachów. W paczce sprawdź także głębokości wnęk i stopnie w test_burek.shopfronts.
 
 ## Żydowska 5 od C179
 
-Użyj zyd5 z numerem 7 dla styku obu ścian. Elewacje nr 5 i 3 wymagają uruchomienia odpowiednio number_five i number_three z zydowska.gd. Samo wczytanie działek nie odtwarza frontu. Nie buduj pozostałych ulic z funkcji streets. Dla zyd5 wymagaj 20 kadrów i 14 trójkątów dachów, kontroli zydowska5 i zydowska7. Bez okna stosuj stałe 60 klatek symulacji na sekundę i sprawdź sześć wejść na stopnie w TW_DDE6_WALK. W obu trybach sprawdź także TW_DDE6_STEPS, TW_DDE6_FOOT, TW_DDE6_RECESS, tylny próg i brak otworów na wspólnych ścianach. Sprawdź wspornik w DDE6-bracket5 i zamknięcie tylnej ściany w DDE6-roof5 oraz DDE6-rake5. Wymagaj zydowska5.check także w pełnej paczce.
+Użyj zyd5 z numerem 7 dla styku obu ścian. Elewacje nr 5 i 3 wymagają uruchomienia odpowiednio number_five i number_three z zydowska.gd. Samo wczytanie działek nie odtwarza frontu. Nie buduj pozostałych ulic z funkcji streets. Dla zyd5 wymagaj 29 kadrów i 14 trójkątów dachów, kontroli zydowska5 i zydowska7. Bez okna stosuj stałe 60 klatek symulacji na sekundę i sprawdź sześć wejść na stopnie w TW_DDE6_WALK. W obu trybach sprawdź także TW_DDE6_STEPS, TW_DDE6_FOOT, TW_DDE6_RECESS, tylny próg i brak otworów na wspólnych ścianach. Sprawdź wspornik w DDE6-bracket5 i zamknięcie tylnej ściany w DDE6-roof5 oraz DDE6-rake5. Wymagaj zydowska5.check także w pełnej paczce.
 
 ## Żydowska 7 i Stara od C178
 
-Dla DD17 użyj zyd7. Wymagaj 13 ujęć i 7 trójkątów dachu. Uskok sprawdź z góry w DD17-split7, ościeża w DD17-reveal7 i DD17-door7. W obu logach uruchom zydowska7.check z local=True. Wymagaj jednego wejścia, siedmiu okien, pięciu pomiarów progu, trzech dojść i 996 próbek TW_DD17_FOOT. Przy zmianach nr 5 sprawdź też wspólną ścianę oraz rurę między budynkami. Zachowaj pełny test zydowska7.check bez local w paczce Windows.
+Dla DD17 użyj zyd7. Wymagaj 15 ujęć i 7 trójkątów dachu. Od C183 w zyd7 i zyd5 sprawdzaj TW_DD17_SNOW (1024.0, 768.0) z produkcyjną maską osłon. W zyd7 porównaj dodatkowo DD17-lower7 i DD17-across7. Na dolnej połaci nie może być ciemnego klina, na ścianie uskoku ani gzymsie nie może przybyć śniegu. Uskok sprawdź z góry w DD17-split7, ościeża w DD17-reveal7 i DD17-door7. W obu logach uruchom zydowska7.check z local=True. Wymagaj jednego wejścia, siedmiu okien, pięciu pomiarów progu, trzech dojść i 996 próbek TW_DD17_FOOT. Przy zmianach nr 5 sprawdź też wspólną ścianę oraz rurę między budynkami. Zachowaj pełny test zydowska7.check bez local w paczce Windows.
 
 ## Latarnia i bramka Żydowskiej 9 od C177
 

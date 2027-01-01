@@ -285,7 +285,12 @@ def entries():
         west_cards={'D967':25,'DF44':27,'DF7B':24,'DF79':26,'DF7A':26,'E056':28,'D74B':30,'DF78':32,'D6A9':33,'DF41':33,'DF77':34,'DF42':35,'DEBC':36,'DEBD':40,'DEBE':40,'DA70':40}
         if key=='DF77':
             r['notes']+='\n\n'+(DOC/'references/sikorskiego.md').read_text('utf-8-sig')
+        if key=='DE7A':
+            r.update(reference='pulaskiego31.md',confidence='ALS / ortofoto / zdjęcia z 2019, 2024 i 2026')
+            for name in ['pulaskiego31.md','pulaskiego-naroza.md','pulaskiego.md']:
+                r['notes']+='\n\n'+(DOC/'references'/name).read_text('utf-8-sig')
         if key=='DF42':
+            r['renders']+=' mos-pui'
             r['notes']+='\n\n'+(DOC/'references/pulaskiego31.md').read_text('utf-8-sig')
         if key in ('DEBC','DEBD','DEBE','DA70'):
             other='dom40.md' if key=='DEBC' else 'dom36.md'

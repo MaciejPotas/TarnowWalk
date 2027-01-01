@@ -70,6 +70,22 @@ C134_DETAILS=frozenset('historic-'+name for name in (
     'DD16-sign','DD16-portal','DD16-street','DD16-roof','DD16-north',
     'E091-front','E091-grille','E091-arch','E091-return','E091-roof','DD16-join'))
 
+C182_DETAILS=frozenset('historic-'+name for name in (
+    'D828-lantern9','D828-leaf9','DD17-front7','DD17-door7',
+    'DD17-glass7','DD17-ledge7','DD17-attic7','DD17-corner7',
+    'DD17-stara7','DD17-return7','DD17-side7','DD17-back7',
+    'DD17-roof7','DD17-split7','DD17-reveal7','DDE6-front5',
+    'DDE6-row5','DDE6-entry5','DDE6-step5','DDE6-windows5',
+    'DDE6-door5','DDE6-above5','DDE6-attic5','DDE6-joint7',
+    'DDE6-pipe7','DDE6-stara5','DDE6-west5','DDE6-yard5',
+    'DDE6-roof5','DDE6-bracket5','DDE6-rake5','DDE6-recess5',
+    'DDB2-front3','DDB2-row3','DDB2-step3','DDB2-entry3',
+    'DDB2-mail3','DDB2-glass3','DDB2-utility3','DDB2-window3',
+    'DDB2-lamp3','DDB2-upper3','DDB2-eave3','DDB2-angle3',
+    'DDB2-east3','DDB2-join5','DDB2-roof5','DDB2-rear3',
+    'DDB2-gable3','DDB2-whole3','DDB2-both3','DDB2-lip3',
+    'DDB2-fixing3','DDB2-seam3',
+))
 C174_DETAILS=frozenset('historic-'+name for name in (
     'D828-front9','D828-row9','D828-left9','D828-middle9',
     'D828-right9','D828-rise9','D828-ridge9','D828-east9',
@@ -222,11 +238,16 @@ def garden_transition(original,images):
                4.65<point[1]<5.6 and fields[2]==43.,'unexpected garden camera')
     ensure(original[GARDEN_DOOR][1][3:]==images[GARDEN_DOOR][1][3:],'garden profile changed')
 
-def new_baselines(original,images,ids,new_ids,details=False,relocate=False,garden=False,returns=False,waska=False,court=False,passage=False,skwer=False,heritage=False,hotel=False,weks=False,bibi=False,zakatna=False,sightlines=False,corner=False,rear=False,bima_row=False):
+def new_baselines(original,images,ids,new_ids,details=False,relocate=False,garden=False,returns=False,waska=False,court=False,passage=False,skwer=False,heritage=False,hotel=False,weks=False,bibi=False,zakatna=False,sightlines=False,corner=False,rear=False,bima_row=False,stara=False):
     """Only allow complete, explicitly requested baseline sets on new lots."""
     ensure(not set(ids).intersection(new_ids),'baseline-only lot cannot receive a review')
     ensure(len(new_ids)==len(set(new_ids)) and all(key.isalnum() for key in new_ids),'baseline-only ids')
     additions={'views/'+pid+'-'+view for pid in new_ids for view in VIEWS|{'control'}}
+    if stara:
+        ensure(not any((details,relocate,garden,returns,waska,court,passage,skwer,heritage,hotel,weks,bibi,zakatna,sightlines,corner,rear,bima_row))
+               and set(new_ids)=={'DD17','DDE6','DDB2'} and {'D828','DCFA','DCF9','DCF8'}<=set(ids)
+               and C174_DETAILS<=set(original),'retain Zydowska 9 to 15 before adding 3 to 7')
+        additions.update(C182_DETAILS)
     if bima_row:
         ensure(not any((details,relocate,garden,returns,waska,court,passage,skwer,heritage,hotel,weks,bibi,zakatna,sightlines,corner,rear))
                and set(new_ids)=={'D828','DCFA','DCF9','DCF8'} and 'DCF7' in ids
@@ -312,7 +333,7 @@ def new_baselines(original,images,ids,new_ids,details=False,relocate=False,garde
     ensure(set(images)==set(original)|additions,'missing or unexpected camera(s)')
     return sorted(additions)
 
-def evidence(folder, before, ids, use_startup=False, baseline_only=(), details=False, relocate=False, garden=False, returns=False, waska=False, court=False, passage=False, skwer=False, heritage=False, hotel=False, weks=False,bibi=False,zakatna=False,sightlines=False,corner=False,rear=False,bima_row=False):
+def evidence(folder, before, ids, use_startup=False, baseline_only=(), details=False, relocate=False, garden=False, returns=False, waska=False, court=False, passage=False, skwer=False, heritage=False, hotel=False, weks=False,bibi=False,zakatna=False,sightlines=False,corner=False,rear=False,bima_row=False,stara=False):
     from PIL import Image, ImageStat
     isolation=json.loads((folder/"isolation.json").read_bytes())
     ensure(engine660.focus_test(isolation),"window isolation")
@@ -323,7 +344,7 @@ def evidence(folder, before, ids, use_startup=False, baseline_only=(), details=F
     entries=entry_checks.check(log)
     images=historic_report.cameras(folder)
     original=historic_report.cameras(before)
-    additions=new_baselines(original,images,ids,baseline_only,details,relocate,garden,returns,waska,court,passage,skwer,heritage,hotel,weks,bibi,zakatna,sightlines,corner,rear,bima_row)
+    additions=new_baselines(original,images,ids,baseline_only,details,relocate,garden,returns,waska,court,passage,skwer,heritage,hotel,weks,bibi,zakatna,sightlines,corner,rear,bima_row,stara)
     retired=[OLD_JUNCTION] if relocate else []
     if garden:
         garden_transition(original,images)
@@ -340,7 +361,7 @@ def evidence(folder, before, ids, use_startup=False, baseline_only=(), details=F
         with Image.open(folder/(key+'.jpg')) as im:
             ensure(im.size==(1920,1080),key)
             stats=ImageStat.Stat(im.convert('L'))
-            minimum=12 if key in C143_DETAILS or key in C146_DETAILS or key in C151_DETAILS or key in C157_DETAILS or key in C158_DETAILS or key in C163_DETAILS or key in C169_DETAILS or key in C174_DETAILS else 3
+            minimum=12 if key in C143_DETAILS or key in C146_DETAILS or key in C151_DETAILS or key in C157_DETAILS or key in C158_DETAILS or key in C163_DETAILS or key in C169_DETAILS or key in C174_DETAILS or key in C182_DETAILS or (stara and key in ('views/DDE6-pedestrian','views/DD17-pedestrian')) else 3
             ensure(4<stats.mean[0]<249 and stats.stddev[0]>minimum,'flat frame '+key)
         code=hashlib.sha256(images[key][0]).hexdigest()
         ensure(code not in seen,'duplicate frame '+key)
@@ -376,6 +397,7 @@ if __name__=='__main__':
     parser.add_argument('--c131-court',action='store_true',help='First detailed upper landing, gallery and Wekslarska views')
     parser.add_argument('--c134-passage',action='store_true',help='First detailed views at Zydowska 18-20')
     parser.add_argument('--c137-skwer',action='store_true',help='First detailed views at Zydowska 12 and 16')
+    parser.add_argument('--c182-stara',action='store_true',help='First views of Zydowska 3 to 7 plus two details at 9')
     parser.add_argument('--c174-bima-row',action='store_true',help='First views of Zydowska 9 through 15')
     parser.add_argument('--c169-rear',action='store_true',help='First views at Zakatna 2, 4, 6 and 8')
     parser.add_argument('--c163-corner',action='store_true',help='First integrated views at Wekslarska 1, 3, 5 and 7')
@@ -387,7 +409,7 @@ if __name__=='__main__':
     parser.add_argument('--c139-heritage',action='store_true',help='First detailed views at Zydowska 8 and 17')
     opt=parser.parse_args()
     report=evidence(opt.folder,opt.before,opt.ids.split(','),opt.startup_market,
-                    opt.baseline_only.split(',') if opt.baseline_only else [], opt.c121_details,opt.bp4_junction,opt.c125_garden,opt.c126_returns,opt.c127_waska,opt.c131_court,opt.c134_passage,opt.c137_skwer,opt.c139_heritage,opt.c143_hotel,opt.c146_weks,opt.c151_bibi,opt.c157_zakatna,opt.c158_sightlines,opt.c163_corner,opt.c169_rear,opt.c174_bima_row)
+                    opt.baseline_only.split(',') if opt.baseline_only else [], opt.c121_details,opt.bp4_junction,opt.c125_garden,opt.c126_returns,opt.c127_waska,opt.c131_court,opt.c134_passage,opt.c137_skwer,opt.c139_heritage,opt.c143_hotel,opt.c146_weks,opt.c151_bibi,opt.c157_zakatna,opt.c158_sightlines,opt.c163_corner,opt.c169_rear,opt.c174_bima_row,opt.c182_stara)
     print({k:v for k,v in report.items() if k!='public_views'})
     if opt.output:opt.output.write_text(json.dumps(report,indent=2)+'\n','utf8')
     ensure(not report['missing'],'missing view(s)')

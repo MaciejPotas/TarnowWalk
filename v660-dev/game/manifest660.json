@@ -16,7 +16,7 @@
     "preview660.py": "7dc913a4b902f0548a47a45caf816c2beeae54c99ed1b40cf3dcfc62c27363a0",
     "render_queue660.py": "abe7e3cfe7ed2a815018b45385c6af25d50c9e0c5d9d48e57c75adc230135d64",
     "TarnowWalk.exe": "d34d36f3be1a6c49c56525ae86469b92e4f417ddf0b43cf00dd80c385c4b0562",
-    "TarnowWalk.pck": "b7d90ee2ff06258a735d5ae4462446c640bae2b4315b2982dcd0d86b4079c055",
+    "TarnowWalk.pck": "bbf396737dd93e6a45cf272e8cc36625fb739cb0143338dbe534dd82e44061bd",
     "licenses/41-fidelity.json": "ac4da4b747a4337efc4c700b98dc5e963a665cc17850f754c4bc29e32db7463d",
     "licenses/50-evidence.json": "cf4a63fc4a6659d8b23d6e113b5d048a340458fba2451c3683d5a3d7b53a8fac",
     "licenses/52-surfaces.json": "791597f225fa0c92226af47c658213cbc5cffed53eeaad063189eb56e157ada8",
@@ -34,7 +34,7 @@
     "licenses/W6-52.json": "2577512c699433ee732fadf62a1116bc1813d5cb0dba3c2d3cced9b62b5130a3",
     "licenses/Walowa.txt": "403e2909bca3e755c6a5e6630063dd06deb0dbb91800e8d78de5481b9c232a92"
   },
-  "files_revision": "W660C174",
+  "files_revision": "W660C182",
   "revision": "MOS-076",
   "source": {
     "citylife/atmosphere.gd": "c352041034a5b16c8392121107129536de9c6143bd4d37f54d53c07c2261659d",
@@ -43,7 +43,7 @@
     "citylife/flakes.gdshader": "164328670435a804ee94483d43fc8e9e4781d53a06fbec48ca7003cda37fea88",
     "citylife/glazing.gdshader": "fd19059d7be44e7b1fa98daa369d301b5e420b94dcfd2785c775dbf491344911",
     "citylife/interior.gdshader": "d1a0fa046a5fbe34d7a11a48cbfeaa759694d7b93e90f0d5adf176cad279542e",
-    "citylife/snow.gdshader": "e32c21f82b6c3f2dae947d1d246008da93336ff33c00f170766142343045991d",
+    "citylife/snow.gdshader": "cbf8aa94c1f9cf9353171cf9b054aeae503fa8dea8725f73487f7e1ff447aa1b",
     "citylife/snow_local.gdshader": "8d3bc2fd3fa6e930529327571cbabd1a378bd686b3847457c05d419bcc11c1c1",
     "citylife/sobieski_stone.gdshader": "c19fc39eb0136a42cde2cbe5d9bd4b3daab73dd3c5d318921ce76c3472f2f603",
     "k63/arch.gd": "e2b160e6071025f7a2d4372d7c4a0e180c832862d0951aa299b88aebfd62c059",
@@ -339,7 +339,7 @@
     "v660/spillway.gdshader": "ef6d2e7dce9e1172663adea0384f7fc48475b4e33047e7a8e522f31d24a6b3c6",
     "v660/square.gd": "4fb7004617376bfe8ed401f36080609a3fbc165ae5814e14bb72db7f3035ff57",
     "v660/square_gable.gd": "6f390fa1fcf50c96afe588e2b423dd3c2b1eb30c88009bbb8174ab949e92712e",
-    "v660/stara.gd": "ec985764c282467dc9db229559875e889497d934fcd95470400af444e792ef2b",
+    "v660/stara.gd": "5462109df8031e11cf37c2520f5909a43f7ac007523d86a21dbc3ab9eb3dc646",
     "v660/start.gd": "4c41b1712e8342150d0581f9eb6b29c46a8df6dd3f32f0f7f6acbcc327b4e39c",
     "v660/startup_test.gd": "e0508d5922b83e7780b765c2e4b17755ab5c0f2090cd250cd099d440849f0fb5",
     "v660/storefronts.gd": "53bac25061c59b082b5741924a87883f63a0b91475e186ce9fb1d66dcfa8f5cc",
@@ -362,7 +362,7 @@
     "v660/urszulanska.gd": "6a8a2c4b51dd5d574982ad454e81eb3ba2875dc655d3f32917927362a2bfca51",
     "v660/verify.gd": "7f6351d6100913b93384cac733cfd8b56922a2c588d3db56c524e82163e858f6",
     "v660/view_offsets.json": "245331b191779aab5e860b03adcad152255f277393f54860cc44b6e43da2ef14",
-    "v660/views.gd": "bfc39d57e9332766c24665d3ee4df87d058859c5292d07be4172f99948248fef",
+    "v660/views.gd": "2d762538e8ea29c128c802361e561b74321b7d30c2c50b5238959b8e5def188f",
     "v660/views.json": "2db65ce414ae36186dab94004240a5ee8ec3e4ea0a9586c25b014b525ed8ae7a",
     "v660/walowa.gd": "f85e9ff175a0ef15e90991e554f6e779828b4a4fe5a6392097c8c94ac9227394",
     "v660/walowa21.gd": "3e8300c6537e2b425f30d42673725c02741fd124dc967842f7bc263cd1516448",
@@ -401,5 +401,5 @@
     "v660/zydowska8.gd": "b54c17282a02b6450e48570d61d2cf09b947dabae420862511e0c51696f3c632",
     "v660/zydowska9.gd": "f086a0a685e7e0a3a8e95a298e12f894b62f05087bbbf77268dfca2842b1c7b2"
   },
-  "status": "Pulaskiego 31 in development on W660C180. Packaged files refer to W660C180."
+  "status": "Pulaskiego 31 in development on W660C183. Packaged files refer to W660C183."
 }

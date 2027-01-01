@@ -102,7 +102,10 @@ def check(folder):
             sum(line.count('"DF42"') for line in lines if line.startswith('TW_MOS shells '))==1,'35 shell')
     trees=[tuple(map(float,line.split('(',1)[1].split(')',1)[0].split(','))) for line in lines if line.startswith('TW_MOS tree35 ')]
     require(len(trees)==1 and math.dist(trees[0],(-791.8,-13.826,76.32))<.01,'tree at 35')
+    require(lines.count('TW_MOS DE7A 69 1')==1 and
+            sum(line.count('"DE7A"') for line in lines if line.startswith('TW_MOS shells '))==1,'Pulaskiego 31 shell')
     expected={
+        'OldTownEast/DE7A_Entry':(-812.862,61.658,-14.023,.0274,.0324),
         'OldTownEast/DEBC_Shop0':(-623.390,95.764,-13.509,.068,.069),
         'OldTownEast/DEBD_Shop0':(-631.616,93.905,-13.540,.137,.142),
         'OldTownEast/DEBD_Shop1':(-635.625,93.810,-13.540,.074,.078),
@@ -153,14 +156,14 @@ def check(folder):
         key,x,z,y,h,_,_,scans=json.loads(line[len(prefix):])
         if key=='D67A':
             require(math.dist((x,z),(-410.47,80.34))>1.25,'door inside gable gap')
-        if key not in ('DEBC','DEBD','DEBE','DF42','DF77','D6A9','DF41','DF78','osm-1021606367','E7E6','E8F1','D74B','DF43','E056','DF44','DF79','D967','DF7B','DA10','DF37','DF7C','DF7D','DF7E','D67B'):
+        if key not in ('DE7A','DEBC','DEBD','DEBE','DF42','DF77','D6A9','DF41','DF78','osm-1021606367','E7E6','E8F1','D74B','DF43','E056','DF44','DF79','D967','DF7B','DA10','DF37','DF7C','DF7D','DF7E','D67B'):
             continue
         owner=scans[0][3]
         require(owner in expected and len(scans)==3 and
                 all(s[3]==owner and abs(s[2])<.006 for s in scans),key+' obstruction')
         sill=y-h/2
         # The first sample on each DF7C approach falls on a lower tread.
-        first_drop={'OldTownEast/DEBC_Shop0':.064,'OldTownEast/DEBD_Shop0':.124,
+        first_drop={'OldTownEast/DE7A_Entry':.0233,'OldTownEast/DEBC_Shop0':.064,'OldTownEast/DEBD_Shop0':.124,
                     'OldTownEast/DEBD_Shop1':.062,'OldTownEast/DEBE_Shop0':.073,
                     'OldTownEast/DF42_Entry':.16,'OldTownEast/DF77_Main':.092,'OldTownEast/DF77_Side':.033,
                     'OldTownEast/DF41_Entry':.064,'OldTownEast/D6A9_Entry':.113,
@@ -171,7 +174,7 @@ def check(folder):
                 math.dist((x,z,sill,sill-scans[1][0],sill-scans[2][0]),expected.pop(owner))<.006,
                 key+' door shift')
     require(not expected,('missing doors',list(expected)))
-    print('Corner and gardens: 257 edge checks, 42 doors, 126 approach samples')
+    print('Corner and gardens: 257 edge checks, 43 doors, 129 approach samples')
 
 
 if __name__=='__main__':

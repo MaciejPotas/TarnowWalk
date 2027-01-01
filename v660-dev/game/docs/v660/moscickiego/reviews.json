@@ -1723,5 +1723,38 @@
         "18/16/12/9/9/8/4/4/5 · Pięć łat i obróbki osadzone. Dwie wyrwy i zieleń. Ciągłość z DA70, próby chodnika oraz obu przejść."
       ]
     ]
+  ],
+  "DE7A": [
+    "LOCAL_ACCEPTED",
+    "MOS-076",
+    "Nieustalona ostatnia cyfra daty, treść tablic, podziały tyłu przybliżone.",
+    "Wraz z DC0E sprawdzić łuk, skrajne pasy i kamerę nad zebrą.",
+    [
+      [
+        "mos-pua2",
+        25,
+        "12/1/0/4/1/3/0/2/2 · 39 ujęć wyjściowych."
+      ],
+      [
+        "mos-pub",
+        66,
+        "16/15/10/7/2/8/4/2/2 · 42 kadry, zaokrąglenia balkonów i portal."
+      ],
+      [
+        "mos-puc",
+        73,
+        "16/15/10/6/8/8/4/3/3 · 44 ujęcia z nr 35 i DC0E. 69 otworów i portal."
+      ],
+      [
+        "mos-pug",
+        84,
+        "18/16/12/9/9/8/4/4/4 · Skos domknięty. Przejście od nr 35 do portalu, dalej pod balkony i z powrotem."
+      ],
+      [
+        "mos-pui",
+        87,
+        "18/17/13/9/9/8/4/4/5 · Murek H203,442, płyta H202,644. Weryfikacja 49 kadrów, 55 trafień portalu, dwóch tras pieszych i przejazdu vana."
+      ]
+    ]
   ]
 }
