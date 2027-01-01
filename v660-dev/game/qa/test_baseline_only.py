@@ -94,6 +94,22 @@ class ExtraBaselines(unittest.TestCase):
             for bad in ([],[a,b,record],[a[:-1],b],[a,b[:-1]],[record,record]):
                 with self.assertRaises(ValueError):paths(bad,expected,False)
 
+    def test_stara_requires_retained_zydowska_and_all_three_lots(self):
+        from historic_check import C174_DETAILS,C182_DETAILS
+        ids=['D828','DCFA','DCF9','DCF8']
+        lots=['DD17','DDE6','DDB2']
+        old={'views/'+pid+'-'+v for pid in ids for v in VIEWS|{'control'}}|C174_DETAILS
+        extra={'views/'+pid+'-'+v for pid in lots for v in VIEWS|{'control'}}|C182_DETAILS
+        self.assertEqual(len(extra),75)
+        self.assertEqual(new_baselines(old,old|extra,ids,lots,stara=True),sorted(extra))
+        for key in old|extra:
+            with self.assertRaises(ValueError):new_baselines(old,(old|extra)-{key},ids,lots,stara=True)
+        for key in C174_DETAILS:
+            with self.assertRaises(ValueError):new_baselines(old-{key},(old|extra)-{key},ids,lots,stara=True)
+        with self.assertRaises(ValueError):new_baselines(old,old|extra,ids,lots)
+        with self.assertRaises(ValueError):new_baselines(old,old|extra,ids[:-1],lots,stara=True)
+        with self.assertRaises(ValueError):new_baselines(old,old|extra,ids,lots[:-1],stara=True)
+
     def test_zydowska_needs_four_new_lots_and_retained_zakatna(self):
         from historic_check import C169_DETAILS,C174_DETAILS
         ids=['DCF7']

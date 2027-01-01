@@ -308,6 +308,7 @@ class SpotTest(unittest.TestCase):
             if area in ('zyd3','zyd5','zyd7'):
                 import zydowska7 as z7
                 fixture='TW_ARCH_SLOPES {"DD17":7}\n'
+                if area!='zyd3':fixture+='TW_DD17_BACKING survey triangle\n'*2
                 for s,k,i,*ref in z7.WINDOWS:
                     fixture+='TW660 bay '+json.dumps(['DD17',s,k,i,k==i==0,*ref])+'\n'
                 fixture+='TW660 door paving '+json.dumps(['DD17',1,0,['road'],[[.012,1.,0,[]]]*5])+'\n'

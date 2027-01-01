@@ -1,4 +1,13 @@
 extends Node
+const STARA_VIEWS=[
+ ["DD17-public0",310.281,8.231,-144.08,311.583,11.316,-137.927,88],
+ ["DD17-public1",308.306,7.903,-141.332,311.548,9.221,-137.96,80],
+ ["DD17-public2",315.358,7.751,-141.121,312.02,9.453,-138.048,79],
+ ["DD17-public3",311.639,7.832,-140.89,311.747,7.542,-137.98,68],
+ ["DD17-public4",312.023,7.946,-142.263,311.683,9.444,-137.963,70],
+ ["DD17-walk",310.741,8.88,-141.235,311.618,7.801,-137.936,69],
+ ["DDE6-walk",305.789,8.85,-140.304,304.626,7.854,-136.453,69],
+]
 var qa
 var c
 var tree
@@ -595,6 +604,10 @@ func run(q,start:int,count:int):
     var calibrated=street_cameras[r[0]][str(j)]
     p=Vector3(calibrated[0],0.,calibrated[1])
     face=Vector3(calibrated[2],0.,calibrated[3])
+   if r[0]=="DD17" and "--historic" in OS.get_cmdline_user_args():
+    var street7=STARA_VIEWS[j]
+    p=Vector3(street7[1],0.,street7[3])
+    face=Vector3(street7[4],0.,street7[6])
    if r[0]=="D76E":
     r[6]=11.87
     if j==0:
@@ -1063,13 +1076,21 @@ func run(q,start:int,count:int):
     c.look_at(Vector3(309.651519775391,7.46117258071899,-144.268295288086))
     c.fov=52.677490234375
     c.reset_physics_interpolation()
+   if r[0]=="DD17" and "--historic" in OS.get_cmdline_user_args():
+    var shot7=STARA_VIEWS[j]
+    c.look_at(Vector3(shot7[4],shot7[5],shot7[6]))
+    c.fov=shot7[7]
+    c.reset_physics_interpolation()
    await qa.shot(key)
    if j==4 and "--historic" in OS.get_cmdline_user_args():
     var eye_walk=c.global_position-c.global_basis.x*1.15
+    var lane=STARA_VIEWS[5] if r[0]=="DD17" else (STARA_VIEWS[6] if r[0]=="DDE6" else [])
+    if lane:eye_walk=Vector3(lane[1],lane[2],lane[3])
     if r[0]=="D7D1":eye_walk=Vector3(257.,8.55,-98.)
     var pavement_walk=space.intersect_ray(PhysicsRayQueryParameters3D.create(eye_walk,eye_walk-Vector3.UP*3.2,1))
     if pavement_walk and pavement_walk.normal.y>.84:
      var target_walk=c.global_position-c.global_basis.z*maxf(3.,dist)
+     if lane:target_walk=Vector3(lane[4],lane[5],lane[6])
      if r[0]=="D7D1":target_walk=Vector3(243.,12.5,-85.)
      c.global_position=pavement_walk.position+Vector3.UP*1.59
      if r[0]=="E7C8":c.global_position=Vector3(311.719085693359,7.23396253585815,-176.208908081055)

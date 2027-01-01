@@ -16,7 +16,7 @@
     "preview660.py": "7dc913a4b902f0548a47a45caf816c2beeae54c99ed1b40cf3dcfc62c27363a0",
     "render_queue660.py": "abe7e3cfe7ed2a815018b45385c6af25d50c9e0c5d9d48e57c75adc230135d64",
     "TarnowWalk.exe": "d34d36f3be1a6c49c56525ae86469b92e4f417ddf0b43cf00dd80c385c4b0562",
-    "TarnowWalk.pck": "b7d90ee2ff06258a735d5ae4462446c640bae2b4315b2982dcd0d86b4079c055",
+    "TarnowWalk.pck": "bbf396737dd93e6a45cf272e8cc36625fb739cb0143338dbe534dd82e44061bd",
     "licenses/41-fidelity.json": "ac4da4b747a4337efc4c700b98dc5e963a665cc17850f754c4bc29e32db7463d",
     "licenses/50-evidence.json": "cf4a63fc4a6659d8b23d6e113b5d048a340458fba2451c3683d5a3d7b53a8fac",
     "licenses/52-surfaces.json": "791597f225fa0c92226af47c658213cbc5cffed53eeaad063189eb56e157ada8",
@@ -34,8 +34,8 @@
     "licenses/W6-52.json": "2577512c699433ee732fadf62a1116bc1813d5cb0dba3c2d3cced9b62b5130a3",
     "licenses/Walowa.txt": "403e2909bca3e755c6a5e6630063dd06deb0dbb91800e8d78de5481b9c232a92"
   },
-  "files_revision": "W660C174",
-  "revision": "W660C180",
+  "files_revision": "W660C182",
+  "revision": "W660C182",
   "source": {
     "k63/arch.gd": "e2b160e6071025f7a2d4372d7c4a0e180c832862d0951aa299b88aebfd62c059",
     "k63/backdrop.gd": "cb72f5c1cb45cad7cdc16d73e5ff59c6acf88e417a62bbe20fabd255e1a6f1ec",
@@ -266,6 +266,7 @@
     "v660/spillway.gdshader": "ef6d2e7dce9e1172663adea0384f7fc48475b4e33047e7a8e522f31d24a6b3c6",
     "v660/square.gd": "4fb7004617376bfe8ed401f36080609a3fbc165ae5814e14bb72db7f3035ff57",
     "v660/square_gable.gd": "6f390fa1fcf50c96afe588e2b423dd3c2b1eb30c88009bbb8174ab949e92712e",
+    "v660/stara.gd": "5462109df8031e11cf37c2520f5909a43f7ac007523d86a21dbc3ab9eb3dc646",
     "v660/start.gd": "4c41b1712e8342150d0581f9eb6b29c46a8df6dd3f32f0f7f6acbcc327b4e39c",
     "v660/startup_test.gd": "e0508d5922b83e7780b765c2e4b17755ab5c0f2090cd250cd099d440849f0fb5",
     "v660/storefronts.gd": "53bac25061c59b082b5741924a87883f63a0b91475e186ce9fb1d66dcfa8f5cc",
@@ -287,7 +288,7 @@
     "v660/urszulanki.gd": "431f90f387c4018a6d02c0d5661df3ccd0f5289615f2a333bb828fa2df9c00aa",
     "v660/urszulanska.gd": "6a8a2c4b51dd5d574982ad454e81eb3ba2875dc655d3f32917927362a2bfca51",
     "v660/verify.gd": "7f6351d6100913b93384cac733cfd8b56922a2c588d3db56c524e82163e858f6",
-    "v660/views.gd": "bfc39d57e9332766c24665d3ee4df87d058859c5292d07be4172f99948248fef",
+    "v660/views.gd": "2d762538e8ea29c128c802361e561b74321b7d30c2c50b5238959b8e5def188f",
     "v660/views.json": "2db65ce414ae36186dab94004240a5ee8ec3e4ea0a9586c25b014b525ed8ae7a",
     "v660/view_offsets.json": "245331b191779aab5e860b03adcad152255f277393f54860cc44b6e43da2ef14",
     "v660/walowa.gd": "f85e9ff175a0ef15e90991e554f6e779828b4a4fe5a6392097c8c94ac9227394",
@@ -378,8 +379,7 @@
     "v660/moscickiego/tour.gd": "b1ab90a166c79616fefe900fa67ee6267173dc9fcbddb1e42634b93c41eaaa65",
     "v660/moscickiego/tower.gd": "dc08fbd768aa7e6cd363f0f791f19f2fa1b0a4957a35986ffc7fd50654a7c03d",
     "v660/moscickiego/west.deflate": "1c5f6d05808b836fbf48b21ed9ba734dae7751bbfea40b81d0a18dcbfe3c30c7",
-    "v660/moscickiego/yard.deflate": "168ba5a1fb5fc8a8f6ed7b8be161fbe1fd4e75069e898db305bc70020e1f09ad",
-    "v660/stara.gd": "ec985764c282467dc9db229559875e889497d934fcd95470400af444e792ef2b"
+    "v660/moscickiego/yard.deflate": "168ba5a1fb5fc8a8f6ed7b8be161fbe1fd4e75069e898db305bc70020e1f09ad"
   },
-  "status": "Zydowska 3 entrance and party walls, local audit 88/100. Windows baseline C174."
+  "status": "W660C182 integrated Windows QA: 84 starts, 944 matched views, 75 new Zydowska baselines. Independent decisions in docs/v660/historic_state.json."
 }

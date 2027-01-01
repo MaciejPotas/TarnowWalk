@@ -445,6 +445,8 @@ def check_log(log,area,preview):
             from . import zydowska7
         else:
             import zydowska7
+        if sum(s.startswith('TW_DD17_BACKING ') for s in log.splitlines())!=2:
+            raise ValueError('missing survey wall behind Stara glazing')
         zydowska7.check(log,area=='zyd7')
     if area=='zyd3':
         if __package__:
