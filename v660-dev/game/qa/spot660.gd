@@ -529,6 +529,7 @@ const SCOPES={
  "zak4":[["DCF1"],[320,-51],["DCF1-alley4","DCF1-west4","DCF1-east4","DCF1-window4","DCF1-walk4","DCF1-return4","DCF1-join4","DCF1-upper4","DCF1-roof4","DCF1-sill4","DCF1-grade4","DCF1-eave4","DCF1-toe4","DCF1-toe4e"]],
  "weks3":[["DCF1"],[317,-61],["DCF1-front3","DCF1-shop3","DCF1-centre3","DCF1-right3","DCF1-bracket","DCF1-iron3","DCF1-upper3","DCF1-from5","DCF1-from1","DCF1-base3","DCF1-threshold3","DCF1-roof3","DCF1-unit3"]],
  "weks357":[["DCF0","DCF1","DCEF"],[325,-66],["DCF0-join7","DCF0-join3","DCF0-pipe7","DCF0-pipe3","DCF0-from3","DCF0-from7","DCF1-from5","DCEF-west7","DCF1-iron3","DCF0-plate5","DCF1-roof3","DCF1-front3"]],
+ "kreta6":[["DCF8","DCF7"],[345,-127],["DCF8-yard15","DCF8-grille15","DCF8-gate15","DCF8-stairs15","DCF8-kreta15","DCF8-kroof15","DCF7-rear","DCF7-arch","DCF7-wing"]],
  "zyd15":[["DCF9","DCF8","DCF7"],[340,-134],["DCF8-front15","DCF8-doors15","DCF8-left15","DCF8-lamp15","DCF8-sign15","DCF8-shop15","DCF8-rise15","DCF8-roof15","DCF8-join15","DCF8-along15","DCF8-to1515","DCF8-yard15","DCF8-grille15","DCF8-gate15","DCF8-stairs15","DCF8-sash15","DCF8-ridge15","DCF8-seam15","DCF8-lane15","DCF8-end15","DCF8-endroof15","DCF8-kreta15","DCF8-kroof15"]],
  "zyd13":[["DCFA","DCF9"],[333,-132],["DCF9-front13","DCF9-row13","DCF9-steps13","DCF9-wood13","DCF9-case13","DCF9-sign13","DCF9-shop13","DCF9-rise13","DCF9-eave13","DCF9-from1113","DCF9-to1113","DCF9-pipes13","DCF9-roof1113","DCF9-yard13","DCF9-west13","DCF9-east13","DCF9-grates13","DCF9-upper13","DCF9-ridge13","DCF9-seam13","DCF9-sight13","DCFA-corner11"]],
  "zyd11":[["DCFA","D828","osm-213811661"],[325,-130],["DCFA-front11","DCFA-door11","DCFA-shop11","DCFA-feet11","DCFA-rise11","DCFA-roof11","DCFA-to911","DCFA-from911","DCFA-joint11","DCFA-yard11","DCFA-grate11","DCFA-east11","DCFA-west11","DCFA-balcony11","DCFA-rails11","DCFA-vents11","DCFA-return11","DCFA-sash11","DCFA-corner11","DCFA-behind911","DCFA-upper911"]],
@@ -665,7 +666,7 @@ func start():
  surface.add_child(scene)
  scene.set_process(false)
  terrain_and_finishes(scene)
- var measure_entries=group_name in ["zyd15","zyd13","zyd11","zyd9","zak2","zak4","zak6","zak8","weks1","weks357","weks3","weks5","weks7","zak16","pass15","weks15","zak14","weks13","weks11","weks9return","weks9","bibi","weksyard","weks46","weks4","weks6","tickets","bp5","hotel","gate17","heritage","gable12","inn","innroof","lanepair"] or "DD16" in targets or "DCF3" in targets or "DCF6" in targets or "DC35" in targets or "DC36" in targets
+ var measure_entries=group_name in ["kreta6","zyd15","zyd13","zyd11","zyd9","zak2","zak4","zak6","zak8","weks1","weks357","weks3","weks5","weks7","zak16","pass15","weks15","zak14","weks13","weks11","weks9return","weks9","bibi","weksyard","weks46","weks4","weks6","tickets","bp5","hotel","gate17","heritage","gable12","inn","innroof","lanepair"] or "DD16" in targets or "DCF3" in targets or "DCF6" in targets or "DC35" in targets or "DC36" in targets
  if measure_entries:scene.measuring=true
  var built=[]
  if group_name in ["baytower","baylas","baysow","bay25","bay8","bay6","bay68","bay4","bay468"] and await bay_sources():
@@ -738,6 +739,13 @@ func start():
    initial_doors=scene.entrance_points.get("twL02",[]).size()
    built.append(row[0])
  await scene.finish_joinery()
+ if group_name=="kreta6":
+  if not slopes(["DCF8","DCF7"]):
+   push_error("No Kreta 6 roofs")
+   get_tree().quit(2)
+   return
+  load("res://v660/kreta.gd").new().streets(scene,["DCF8"])
+  preload("res://v660/zydowska17.gd").new().build(scene)
  if group_name=="zyd15":
   if not slopes(["DCF9","DCF8","DCF7"]):
    push_error("No Zydowska 15 roof pair")
@@ -1075,7 +1083,14 @@ func start():
    push_error("Zakatna 14 courtyard")
    get_tree().quit(2)
    return
- if group_name=="zyd15":
+ if group_name=="kreta6" and DisplayServer.get_name()=="headless":
+  if not await walk6():
+   push_error("Kreta 6 walk")
+   get_tree().quit(2)
+   return
+  await get_tree().physics_frame
+  await get_tree().physics_frame
+ if group_name in ["zyd15","kreta6"]:
   if not load("res://v660/kreta.gd").tracks15(scene.get_world_3d().direct_space_state):
    push_error("Kreta 6 pavement")
    get_tree().quit(2)
@@ -3071,6 +3086,41 @@ func check_steps_four(corner=null,tower=false):
   print("TW_MOS ",key," entries ",passed[key])
   total+=passed[key]
  return total==doors.size()*3
+
+func walk6():
+ var controller=shop_walker()
+ var walker=controller.player
+ var edge=Vector3(347.35,0.,-124.10)-Vector3(343.46,0.,-123.2)
+ var axis=edge.normalized()
+ var out=axis.cross(Vector3.UP)
+ var center=Vector3(343.46,0.,-123.2)+edge*.721
+ walker.rig.basis=Basis(axis,Vector3.UP,out)
+ var results=[]
+ var passed=0
+ for side in [-.223,0.,.223]:
+  var origin=center+axis*side+out*1.41
+  var ground=scene.get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(origin+Vector3.UP*5.7,origin+Vector3.UP*4.38,1))
+  if not ground:
+   controller.queue_free()
+   return false
+  walker.global_position=ground.position+Vector3.UP*.004
+  var first=0
+  var second=0
+  Input.action_press("forward")
+  for i in 49:
+   await get_tree().physics_frame
+   walker.velocity=out*(-2.55 if i>5 else 0.)-Vector3.UP*.52
+   walker.move_and_slide()
+   controller._walk_step(1./60.)
+   if absf(walker.global_position.y-5.067)<.015:first+=1
+   if absf(walker.global_position.y-5.244)<.015:second+=1
+  Input.action_release("forward")
+  var p=walker.global_position-center
+  results.append([side,p.dot(axis),p.dot(out),p.y,first,second])
+  if absf(p.dot(axis)-side)<.041 and absf(p.dot(out)-.421)<.025 and absf(p.y-5.244)<.012 and first and second:passed+=1
+ print("TW_DCF8_WALK ",JSON.stringify(results))
+ controller.queue_free()
+ return passed==3
 
 func check_steps_eight():
  var controller=shop_walker()

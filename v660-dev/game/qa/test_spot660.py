@@ -275,16 +275,23 @@ class SpotTest(unittest.TestCase):
                     with self.assertRaises(ValueError):z2.check(fixture.replace(token,'99',1),True)
                 with self.assertRaises(ValueError):z2.check(fixture+'TW660 access path ["DCF2",309,-47]\n')
                 start+=fixture
-            if area=='zyd15':
+            if area in ('zyd15','kreta6'):
                 import zydowska15 as z15
                 fixture='TW_ARCH_SLOPES {"DCF7":20,"DCF8":15,"DCF9":13}\n'
+                if area=='kreta6':fixture=fixture.replace(',"DCF9":13','')
+                fixture+='TW_DCF8_STEP '+json.dumps([[5.244,5.067,y,.110501] for y in [4.94655,4.929,4.908025]])+'\n'
                 for key,v in z15.PROFILES.items():
                     fixture+='TW_DCF8_'+key+' '+json.dumps(v)+'\n'
                 tracks=[[a+(b-a)*j/47 for j in range(48)] for a,b in z15.TRACKS]
                 fixture+='TW_DCF8_FOOT '+json.dumps(tracks)+'\n'
-                for token in ('4.945744','9.947342','11.21','4.783434','4.858175','TW_DCF8_FOOT','"DCF7":20'):
-                    with self.assertRaises(ValueError):z15.check(fixture.replace(token,'99',1),True)
-                start+=fixture
+                if area=='kreta6':
+                    walk=fixture+'TW_DCF8_WALK '+json.dumps([[v,v,.422,5.244,4,26] for v in [-.223,0.,.223]])+'\n'
+                    z15.check(walk,True,True,True)
+                    for bad in (fixture,walk.replace('0.422','0.55'),walk.replace('4, 26','0, 26')):
+                        with self.assertRaises(ValueError):z15.check(bad,True,True,True)
+                for token in ('0.110501','5.067','5.244','4.908025','4.945744','9.947342','11.21','4.783434','4.858175','TW_DCF8_FOOT','"DCF7":20'):
+                    with self.assertRaises(ValueError):z15.check(fixture.replace(token,'99',1),True,gate=area=="kreta6")
+                start+=walk if area=='kreta6' else fixture
             if area=='zyd13':
                 import zydowska13 as z13
                 fixture='TW_ARCH_SLOPES {"DCFA":21,"DCF9":13}\n'

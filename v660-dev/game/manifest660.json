@@ -35,7 +35,7 @@
     "licenses/Walowa.txt": "403e2909bca3e755c6a5e6630063dd06deb0dbb91800e8d78de5481b9c232a92"
   },
   "files_revision": "W660C174",
-  "revision": "W660C174",
+  "revision": "W660C175",
   "source": {
     "k63/arch.gd": "e2b160e6071025f7a2d4372d7c4a0e180c832862d0951aa299b88aebfd62c059",
     "k63/backdrop.gd": "cb72f5c1cb45cad7cdc16d73e5ff59c6acf88e417a62bbe20fabd255e1a6f1ec",
@@ -166,7 +166,7 @@
     "v660/kopernika.gd": "8fb1d6b3fd5dec7215853a7efbf19081e4f1a996955f201206a58dba534bf729",
     "v660/kosciuszki.gd": "a0b65415fa06d7441e9536ef14d371d6afcd25ed0a8863731ab11a004461d27e",
     "v660/krasinskiego.gd": "29874f43341f5e2b9db1998f294c310a0687348025e85a61b551145d8a256e52",
-    "v660/kreta.gd": "1f35fc35c27677166273230673e3a138b7b83f91731216a29889a86dca2aeb6c",
+    "v660/kreta.gd": "30f8ab81f7f57e9011a8e55707a21823fa16429bfe88e245eece47eb80038eea",
     "v660/kreta10.gd": "3d47742082aa3b429262b1a55fa1bd3ac993d63d2cb8999f90c205aab63116cd",
     "v660/kreta_edge.gd": "66df370b5d63cb4dc592ee8ea18ea8f329979c4a8bd5d56020de3b809bb9aeec",
     "v660/krus.gd": "53c87c316017f0ba86bf434c21e281d42000246fe24c4d6164b56940248556f4",
@@ -380,5 +380,5 @@
     "v660/moscickiego/west.deflate": "1c5f6d05808b836fbf48b21ed9ba734dae7751bbfea40b81d0a18dcbfe3c30c7",
     "v660/moscickiego/yard.deflate": "168ba5a1fb5fc8a8f6ed7b8be161fbe1fd4e75069e898db305bc70020e1f09ad"
   },
-  "status": "W660C174 integrated Windows QA: 84 starts, 830 matched views, 114 new Zydowska baselines. Independent decisions in docs/v660/historic_state.json."
+  "status": "Kreta 6 recessed gate and two walkable steps, local review 89/100. Windows baseline C174."
 }
