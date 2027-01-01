@@ -291,6 +291,12 @@ def entries():
             other='dom40.md' if key=='DEBC' else 'dom36.md'
             for extra in [other,'sikorskiego.md']:
                 r['notes']+='\n\n'+(DOC/'references'/extra).read_text('utf-8-sig')
+        if key in ('E86B','DA70'):
+            r['notes']+='\n\n'+(DOC/'references/e86b.md').read_text('utf-8-sig')
+            if key=='E86B':
+                r.update(reference='e86b.md',confidence='ALS / ortofoto / fotografia z 2020 r.')
+            else:
+                r['renders']+=' mos-86e mos-86g'
         if key in west_cards:
             name='dom'+str(west_cards[key])+'.md'
             r.update(reference=name,confidence='ALS / ortofoto / widoki częściowe')

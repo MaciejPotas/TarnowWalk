@@ -14,7 +14,7 @@ def check(folder):
     lines=(folder/'inspect.log').read_text('utf-8-sig').splitlines()
     require(not any('ERROR:' in line or 'WARNING:' in line for line in lines),'city log')
     parcels={r['id']:r for r in map(json.loads,(folder/'parcels.jsonl').read_text('utf8').splitlines())}
-    for key,n in [('DF7E',16),('DF7D',17),('DF7F',4),('D67B',12),('DF7C',10),('D67A',5),('DF37',9),('DA10',11),('DF7B',14),('D967',12),('DF79',6),('DF7A',8),('DF44',6),('E056',9),('DF43',4),('D74B',14),('E8F1',10),('E7E6',7),('DF78',4),('E191',8),('D6A9',13),('DF41',7),('DF77',15),('DEBC',5),('DEBD',5),('DEBE',5),('DA70',12)]:
+    for key,n in [('DF7E',16),('DF7D',17),('DF7F',4),('D67B',12),('DF7C',10),('D67A',5),('DF37',9),('DA10',11),('DF7B',14),('D967',12),('DF79',6),('DF7A',8),('DF44',6),('E056',9),('DF43',4),('D74B',14),('E8F1',10),('E7E6',7),('DF78',4),('E191',8),('D6A9',13),('DF41',7),('DF77',15),('DEBC',5),('DEBD',5),('DEBE',5),('DA70',12),('E86B',9)]:
         row=parcels[key]
         require(not row['issues'] and not row['unverified_edges'] and
                 row['direct_contacts']==row['ground']==row['samples']==n,key)
@@ -171,7 +171,7 @@ def check(folder):
                 math.dist((x,z,sill,sill-scans[1][0],sill-scans[2][0]),expected.pop(owner))<.006,
                 key+' door shift')
     require(not expected,('missing doors',list(expected)))
-    print('Corner and gardens: 248 edge checks, 42 doors, 126 approach samples')
+    print('Corner and gardens: 257 edge checks, 42 doors, 126 approach samples')
 
 
 if __name__=='__main__':

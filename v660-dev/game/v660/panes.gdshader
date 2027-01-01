@@ -2,6 +2,7 @@ shader_type spatial;
 render_mode cull_disabled;
 uniform bool warm=false;
 uniform bool shopfront=false;
+uniform bool counter=false;
 uniform float evening=1.;
 uniform sampler2D powder:filter_linear_mipmap_anisotropic, repeat_enable;
 varying vec3 seed;
@@ -54,12 +55,12 @@ void fragment(){
   if(hit==t.y && wall.y<0.){
    vec2 grout=abs(fract(vec2(wall.x,hit)*2.)-.5);
    room=vec3(.67,.62,.56)*mix(1.,.51,smoothstep(.467,.5,max(grout.x,grout.y)));
-  }else if(hit==depth){
+  }else if(counter && hit==depth){
    vec2 board=wall-vec2(.34,.48);
    room=mix(room,vec3(.38,.022,.021),rect(board,vec2(1.38,.49),pixel));
    room+=vec3(.68,.53,.27)*rect(board,vec2(1.21,.397),pixel)*step(.81,fract(board.y*8.));
   }
-  if(hit>1.91){
+  if(counter && hit>1.91){
    vec2 bar=pos+direction*1.91+vec2(.42,.646);
    room=mix(room,vec3(.52,.026,.016),rect(bar,vec2(1.374,.526),pixel));
    room=mix(room,vec3(.76,.652,.49),rect(bar-vec2(0.,.533),vec2(1.42,.041),pixel));

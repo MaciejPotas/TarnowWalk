@@ -50,6 +50,7 @@ func opening(x,w,y,h,door=false,yellow=false):
   if not cafe:
    cafe=d.panes[0].duplicate()
    cafe.set_shader_parameter("shopfront",true)
+   cafe.set_shader_parameter("counter",key=="DEBD")
   d.box(pt(x,BASE+cy,.063),Vector3(w,h,.048),cafe,yaw)
  else:glazing(x,BASE+cy,.063,w,h)
  for j in BOTH:
@@ -158,6 +159,11 @@ func wing():
   part(11.629,1.23,-t,.083,2.021,.083,TIN)
   d.barrier(pt(12.59,BASE+.797,-t),Vector3(1.99,1.21,.112)).rotation.y=yaw
  d.barrier(pt(13.547,BASE+.797,-15.75),Vector3(.112,1.21,10.68)).rotation.y=yaw
+ # Close the inner edge before the falling roof reaches standing height.
+ for h in [.649,1.196]:
+  rod(11.629,h,-10.43,11.629,h,-21.08,.042,TIN)
+ part(11.629,1.23,-15.79,.083,2.021,.083,TIN)
+ d.barrier(pt(11.629,BASE+.797,-15.75),Vector3(.104,1.21,10.68)).rotation.y=yaw
  var body=d.barrier(pt(11.821,BASE+2.241,-15.77),Vector3(3.79,.09,10.99))
  body.basis=rot*Basis(Vector3.BACK,-.13255)
 
@@ -242,6 +248,7 @@ func build(scene,row):
      part(-1.317+j*.17,.231,.316,.028,.518,.027,TIN)
      part(-1.317+j*.17,.42,.625,.028,.894,.027,TIN)
     part(-1.317,.49,.466,.406,.051,.391,RED)
+    d.barrier(pt(-1.317,BASE+.414,.466),Vector3(.405,.854,.394)).rotation.y=yaw
     part(-1.317,.843,.624,.413,.139,.043,RED)
    if i==0:pipe(1.06,5.46)
   if key=="DA70":
@@ -250,6 +257,12 @@ func build(scene,row):
     triangle(.051,1.688)
     part(1.63,1.861,.083,3.163,1.51,.097,Color("eee3cf"))
     for j in 5:part(1.65,2.34-j*.224,.142,2.616-.18*j,.081,.013,RED if j==0 else TIN)
+   if i==5:
+    # The sign projects from the blind wall in all four surveys.
+    part(3.381,2.489,.083,5.34,2.543,.178,TIN)
+    part(3.381,2.489,.178,5.244,2.462,.025,IVORY)
+    part(3.381,1.602,.199,5.241,.611,.021,Color("824538"))
+    for j in 4:part(2.917,3.311-.33*j,.202,3.679-.54*j,.092,.017,TRIM)
    if i==10:
     for y in [1.1,3.31]:opening(1.97,1.162,y,1.361)
    if i==11:

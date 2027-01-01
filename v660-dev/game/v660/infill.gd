@@ -69,6 +69,9 @@ static func build_rows(d,rows,loader=null):
    datum=-13.896
    preload("res://v660/moscickiego/house31.gd").prepare(row,polygons)
   var shops=row[0] in ["DEBC","DEBD","DEBE","DA70"]
+  if row[0]=="E86B":
+   datum=-13.606
+   preload("res://v660/moscickiego/e86b.gd").prepare(polygons)
   if shops:
    datum=-13.606
    preload("res://v660/moscickiego/house36.gd").prepare(row[0],polygons)
@@ -91,6 +94,7 @@ static func build_rows(d,rows,loader=null):
   if row[0]=="E013":preload("res://v660/moscickiego/starowolskiego2a.gd").new().build(d,row,polygons)
   if row[0]=="E012":preload("res://v660/moscickiego/starowolskiego.gd").new().build(d,row,polygons)
   d.block(row)
+  if row[0]=="E86B":preload("res://v660/moscickiego/e86b.gd").new().build(d,row)
   if shops:preload("res://v660/moscickiego/house36.gd").new().build(d,row)
   if row[0]=="DF77":preload("res://v660/moscickiego/house34.gd").new().build(d,row)
   if row[0] in ["D6A9","DF41"]:preload("res://v660/moscickiego/house33.gd").new().build(d,row)
@@ -276,6 +280,9 @@ static func build_rows(d,rows,loader=null):
     var style=absi(hash(row[0]))
     var finish=materials[style%3]
     if row[0] in ["E8F1","E7E6"]:finish=d.material("e7d6b7",.83)
+    if row[0]=="E86B":
+     finish=preload("res://v660/moscickiego/house17.gd").plaster17(d,Color("c7c1af"))
+     finish.set_shader_parameter("grade",datum+.27)
     if shops:
      finish=preload("res://v660/moscickiego/house17.gd").plaster17(d,Color("eadbc1" if row[0] in ["DEBD","DEBE"] else "d3d1c9"))
      finish.set_shader_parameter("grade",datum)
@@ -318,6 +325,7 @@ static func build_rows(d,rows,loader=null):
       finish=d.roof_material("505560" if layer=="Roof" else "aaaead")
       finish.set_shader_parameter("standing_seam",true)
      if row[0] in ["E8F1","E7E6"]:finish=d.roof_material("aa5037")
+     if row[0]=="E86B":finish=d.roof_material("524e4b")
      if shops:
       finish=d.roof_material({"DEBC":"a34a3c","DEBD":"b37364","DEBE":"9a4337","DA70":"51504e"}[row[0]])
       finish.set_shader_parameter("standing_seam",true)

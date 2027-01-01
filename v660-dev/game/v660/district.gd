@@ -749,7 +749,7 @@ func block(row):
   if row[0]=="DF77":
    preload("res://v660/moscickiego/house34.gd").collision(faces,i,a0,b0,high)
    continue
-  if row[0] in ["DEBC","DEBD","DEBE","DA70","D6A9","DF78","E8F1","E7E6","D74B","DF43","E056","DF44","DF7A","D967"]:
+  if row[0] in ["E86B","DEBC","DEBD","DEBE","DA70","D6A9","DF78","E8F1","E7E6","D74B","DF43","E056","DF44","DF7A","D967"]:
    faces.append_array(PackedVector3Array([a0,b0,c0,a0,c0,d0]))
    continue
   if row[0]=="DF7B":

@@ -345,6 +345,34 @@ static func approach35(d):
    d.street_correction[key]=d.street_correction.get(key,0.)+old-level
    d.data[k]=level
 
+static func sikorskiego_yard(d):
+ for x in range(-642,-609):
+  for z in range(110,140):
+   var k=((z-d.Z)*d.W+x-d.X)*3
+   var old=d.data[k]
+   var offset=Vector2(x+624.,z-94.21)
+   var s=Vector2(-.999706,-.024252).dot(offset)
+   var t=Vector2(-.024252,.999706).dot(offset)
+   var h=.264+.014*clampf(t-20.,0.,8.)+.022*maxf(0.,t-28.)
+   h+=.045*exp(-pow((t-24.)/2.2,2.))
+   var yard=.318+.02*clampf(t-25.,0.,17.)
+   var level=-13.606+lerpf(h,yard,smoothstep(-3.,4.,s))
+   var curb=-8.12-.099*(t-22.)-.117*maxf(t-30.,0.)
+   var blend=smoothstep(curb-3.1,curb-.68,s)*(1.-smoothstep(11.,16.8,s))
+   blend*=smoothstep(17.,20.5,t)*(1.-smoothstep(39.,44.,t))
+   if blend<=0.:continue
+   var fall=.072+.042*smoothstep(31.,36.,t)
+   level-=fall*clampf((-s-5.)/(-curb-5.),0.,1.)
+   level-=.129*smoothstep(-.16,1.66,curb-s)
+   if t>21. and s< -3.4:
+    var factor=smoothstep(21.,24.,t)*(1.-smoothstep(41.,44.,t))
+    d.data[k+1]=lerpf(d.data[k+1],curb-s,factor)
+    if d.data[k+2]>=0.:d.data[k+2]=1.
+   level=lerpf(old,level,blend)
+   var key=Vector2i(x,z)
+   d.street_correction[key]=d.street_correction.get(key,0.)+old-level
+   d.data[k]=level
+
 static func approach36(d):
  # H201.24 by the shops. Rise to H201.55 at the end of the rear wing.
  for x in range(-656,-616):
@@ -631,6 +659,7 @@ static func connect_grid(d,west_needed=true):
  approach33(d)
  approach34(d)
  approach36(d)
+ sikorskiego_yard(d)
  approach35(d)
  if not west_needed:return
  # The adjacent district owns only its terrain. Reuse the same triangulator,
