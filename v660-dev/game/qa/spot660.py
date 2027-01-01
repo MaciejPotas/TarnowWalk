@@ -217,7 +217,7 @@ def check_log(log,area,preview):
             raise ValueError('wheel contact or pavement step')
     if area.startswith('mos'):
         samples=[row for row in log.splitlines() if row.startswith('TW_MOS physical')]
-        expected={'mos2a':5,'mosstar':5,'mos16':5,'moscorner':5,'mosfork':120,'moswest':71,'mosjoin':17,'moslife':17,'mos03':2,'moscross':4,'mosreverse':4,'mosrail':3,'mosblock':5,'mos7':4,'mos9':4,'mos10':3,'mos12':5,'mos15':1,'mosrow':1,'mos17':3,'mos18':1,'mos20':2,'mosgardens':1,'mos22':5,'mosortho':5,'mos21':2,'mos23':5,'mos24':6,'mos24group':6,'mos25':4,'mos120':6,'mos120group':6,'mos28':6,'mos28group':6,'mos31b':6,'mos31bgroup':6,'mos32':4,'mos32group':4,'mos86':3,'mos86group':3,'mos36':5,'mos36group':5,'mos35':7,'mos35group':7,'mos34':6,'mos34group':6,'mos33':4,'mos33group':4,'mos31':6,'mos31group':6,'mos30':5,'mos30group':5,'mos29':6,'mos29group':6,'mos27':4,'mos27group':4,'mos26':6,'mos26group':6,'mosbend':5,'mos13':5,'mos14':6,'mos112':4,'mosgroup':4}
+        expected={'mos2a':5,'mosstar':5,'mos16':5,'moscorner':5,'mosfork':120,'moswest':71,'mosjoin':17,'moslife':17,'mos03':2,'moscross':4,'mosreverse':4,'mosrail':3,'mosblock':5,'mos7':4,'mos9':4,'mos10':3,'mos12':5,'mos15':1,'mosrow':1,'mos17':3,'mos18':1,'mos20':2,'mosgardens':1,'mos22':5,'mosortho':5,'mos21':2,'mos23':5,'mos24':6,'mos24group':6,'mos25':4,'mos120':6,'mos120group':6,'mos28':6,'mos28group':6,'mos31b':6,'mos31bgroup':6,'mos32':4,'mos32group':4,'mospu31':7,'mospu31group':7,'mos86':3,'mos86group':3,'mos36':5,'mos36group':5,'mos35':7,'mos35group':7,'mos34':6,'mos34group':6,'mos33':4,'mos33group':4,'mos31':6,'mos31group':6,'mos30':5,'mos30group':5,'mos29':6,'mos29group':6,'mos27':4,'mos27group':4,'mos26':6,'mos26group':6,'mosbend':5,'mos13':5,'mos14':6,'mos112':4,'mosgroup':4}
         if samples!=['TW_MOS physical '+str(expected[area])]:
             raise ValueError('incomplete street samples')
         if area in ('mos2a','mosstar'):
@@ -323,6 +323,21 @@ def check_log(log,area,preview):
                 any(not (int(steps)>=minimum and 0<=float(peak)<.19)
                     for (_,steps,peak),minimum in zip(travel,(551,532,924)))):
                 raise ValueError('D74B street elevations or recessed entrance')
+        if area in ('mospu31','mospu31group'):
+            ground=re.findall(r'^TW_MOS gradeP 5064 (\S+) (\S+) (\d+)$',log,re.M)
+            entry=re.findall(r'^TW_MOS portalP 55 (\S+) (\S+)$',log,re.M)
+            trip=re.findall(r'^TW_MOS walk731 8 (\d+) (\S+)$',log,re.M)
+            yard=re.findall(r'^TW_MOS yardP 147 (\S+) (\S+) (\S+) (\S+)$',log,re.M)
+            back=re.findall(r'^TW_MOS walk732 8 (\d+) (\S+)$',log,re.M)
+            if (log.splitlines().count('TW_MOS driveP 360 360')!=1 or len(yard)!=1 or
+                not all(1.81<float(z)<2.35 for z in yard[0][:3]) or not 0<=float(yard[0][3])<.08 or
+                len(back)!=2 or any(int(n)<420 or not 0<=float(d)<.19 for n,d in back)):
+                raise ValueError('Pulaskiego 31 courtyard, balconies or van')
+            if (len(ground)!=1 or not 0<=float(ground[0][0])<.12 or not 2.65<float(ground[0][1])<4.37 or
+                int(ground[0][2])<450 or len(entry)!=1 or not 0<=float(entry[0][0])<.162 or
+                not 0<=float(entry[0][1])<.08 or log.splitlines().count('TW_MOS DE7A 69 1')!=1 or
+                len(trip)!=2 or any(int(n)<1030 or not 0<=float(d)<.19 for n,d in trip)):
+                raise ValueError('Pulaskiego 31 portal, two facades or balcony clearance')
         if area in ('mos86','mos86group'):
             ground=re.findall(r'^TW_MOS grade86 1746 (\S+) (\S+) 582$',log,re.M)
             trip=re.findall(r'^TW_MOS walk86 5 (\d+) (\S+)$',log,re.M)
@@ -901,8 +916,8 @@ def probe(dst,area):
     check_package(dst)
     name=f'headless-{area}.log'
     subprocess.run([sys.executable,'-B',str(GAME/'qa/engine660.py'),'--mode','headless',
-                    '--timeout','65',str(dst),'--log-file',name,'--quit-after','9000' if area in ('mos86','mos86group','mos36','mos36group','mos34','mos34group') else '4800' if area in ('mos35','mos35group','mos33','mos33group','mos32','mos32group','mos31b','mos31bgroup','mos31','mos31group','mos30','mos30group','mos29','mos29group','mos120','mos120group','mos28','mos28group','mos27','mos27group','mos26','mos26group','mos25','mos24','mos24group','mosgardens','mosortho','mos21','mos23') else '2200' if area in ('mos18','moscorner','mos20','mos22') else '1200' if area in ('baylas','mos17','mosrow') else '600',
-                    *(['--fixed-fps','60'] if area in ('mos86','mos86group','mos36','mos36group','mos35','mos35group','mos34','mos34group','mos33','mos33group','mos32','mos32group','mos31b','mos31bgroup','mos31','mos31group','mos30','mos30group','mos29','mos29group','mos120','mos120group','mos28','mos28group','mos27','mos27group','mos26','mos26group','mos25','mos24','mos24group','mos23','zyd3','zyd5','bay468','baytower','baysow','baylas') else []),
+                    '--timeout','65',str(dst),'--log-file',name,'--quit-after','9000' if area in ('mospu31','mospu31group','mos86','mos86group','mos36','mos36group','mos34','mos34group') else '4800' if area in ('mos35','mos35group','mos33','mos33group','mos32','mos32group','mos31b','mos31bgroup','mos31','mos31group','mos30','mos30group','mos29','mos29group','mos120','mos120group','mos28','mos28group','mos27','mos27group','mos26','mos26group','mos25','mos24','mos24group','mosgardens','mosortho','mos21','mos23') else '2200' if area in ('mos18','moscorner','mos20','mos22') else '1200' if area in ('baylas','mos17','mosrow') else '600',
+                    *(['--fixed-fps','60'] if area in ('mospu31','mospu31group','mos86','mos86group','mos36','mos36group','mos35','mos35group','mos34','mos34group','mos33','mos33group','mos32','mos32group','mos31b','mos31bgroup','mos31','mos31group','mos30','mos30group','mos29','mos29group','mos120','mos120group','mos28','mos28group','mos27','mos27group','mos26','mos26group','mos25','mos24','mos24group','mos23','zyd3','zyd5','bay468','baytower','baysow','baylas') else []),
                     '--','--spot660','--area='+area],check=True)
     check_log((dst/name).read_text('utf-8-sig'),area,False)
     (dst/'probe.json').write_text(json.dumps({'area':area,'log':digest(dst/name)}),'utf8')

@@ -170,7 +170,16 @@ void fragment(){
  vec2 bumps=vec2(0.);
  if(margin> -1.08){
   for(int i=p.x< -158. ? 0 : 27;i<zebra.length();i++){
-   if(i==16 || i==2 || i==6 || i==9)continue; // Sikorskiego is surveyed in the corner frame below.
+   if(i==25 && abs(p.x+820.)<12. && abs(p.y-68.)<8.){
+    vec2 delta=p-vec2(-812.24,71.79);
+    vec2 q=vec2(dot(delta,vec2(-.072561,-.997364)),dot(delta,vec2(-.997364,.072561)));
+    float band=strip(fract(q.y+.2)-.5,.249,pix);
+    float wear=mix(.56,.94,smoothstep(6.4,7.2,q.y));
+    paint=max(paint,strip(q.x-4.,2.,pix)*strip(q.y-7.3,4.46,pix)*band*wear*smoothstep(.03,.24,margin));
+    ramp=max(ramp,strip(q.x-4.,1.93,pix));
+    continue;
+   }
+   if(i==25 || i==16 || i==2 || i==6 || i==9)continue; // Sikorskiego is surveyed in the corner frame below.
    vec2 offset=p-zebra[i].xy;
    if(dot(offset,offset)>(i==30?77.:(i==13?49.:31.)))continue;
    vec2 axis=zebra[i].zw;

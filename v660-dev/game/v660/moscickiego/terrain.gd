@@ -323,6 +323,42 @@ static func courtyard28(d):
    d.street_correction[key]=d.street_correction.get(key,0.)+old-level
    d.data[k]=level
 
+static func pulaskiego31(d):
+ # The street lies more than a metre below the old interpolated courtyard.
+ # Keep the threshold and existing service court of 35 on their own profile.
+ for x in range(-835,-797):
+  for z in range(28,87):
+   var k=((z-d.Z)*d.W+x-d.X)*3
+   var old=d.data[k]
+   var offset=Vector2(x+812.24,z-71.79)
+   var u=Vector2(-.072561,-.997364).dot(offset)
+   var v=Vector2(-.997364,.072561).dot(offset)
+   var s=.999938*(x+808.85)-.011129*(z-72.83)
+   var t=-.011129*(x+808.85)-.999938*(z-72.83)
+   var front=.176+.037*smoothstep(-.4,4.,s)
+   front-=.096*smoothstep(.87,4.9,-t)
+   var west=.104-.0101*clampf(u,0.,10.1)-.0061*clampf(u-10.1,0.,12.)
+   west-=.039*smoothstep(.3,2.52,v)+.082*smoothstep(2.26,3.54,v)
+   var crown=.052-.014*clampf(u,0.,10.)-.0049*clampf(u-10.,0.,25.)
+   var road=lerpf(west,crown,smoothstep(3.47,6.32,v))
+   road-=.082*smoothstep(6.32,9.94,v)-.143*smoothstep(10.,14.52,v)
+   var level=lerpf(road,front,smoothstep(-2.87,.715,s))
+   var court=-.07-.012*clampf(t-13.,0.,12.)
+   level=lerpf(level,court,smoothstep(-2.81,5.86,s)*smoothstep(2.,13.14,t))
+   var blend=smoothstep(-23.51,-17.84,s)*(1.-smoothstep(7.46,10.81,s))
+   blend*=smoothstep(-11.,-2.95,t)*(1.-smoothstep(23.54,32.12,t-10.*smoothstep(0.,3.45,v)))
+   if blend<=0.:continue
+   if u> -4. and u<40. and v> -2. and v<19.:
+    var curb=2.61-.006*clampf(u-7.,0.,28.)-.105*pow(maxf(2.19-u,0.),2.)
+    var opposite=23.01-sqrt(maxf(0.,160.0225-pow(maxf(0.,8.53-u),2.)))-.015*maxf(0.,u-8.53)
+    var mask=smoothstep(-4.,-.55,u)*(1.-smoothstep(35.,40.,u))
+    mask*=smoothstep(-2.,.28,v)*(1.-smoothstep(15.,19.,v))
+    d.data[k+1]=lerpf(d.data[k+1],minf(v-curb,opposite-v),mask)
+   level=lerpf(old,-14.046+level,blend)
+   var key=Vector2i(x,z)
+   d.street_correction[key]=d.street_correction.get(key,0.)+old-level
+   d.data[k]=level
+
 static func approach35(d):
  var axis=Vector2(.999968,-.007943)
  for x in range(-815,-780):
@@ -661,6 +697,7 @@ static func connect_grid(d,west_needed=true):
  approach36(d)
  sikorskiego_yard(d)
  approach35(d)
+ pulaskiego31(d)
  if not west_needed:return
  # The adjacent district owns only its terrain. Reuse the same triangulator,
  # material and physics as the centre without changing existing sample indices.
