@@ -23,6 +23,8 @@ def check(log,local=False):
     bays=[v for v in data('TW660 bay ') if v[0]=='DCF2']
     edges=[v for v in data('TW660 door paving ') if v[0]=='DCF2']
     paths=[v for v in data('TW660 access path ') if v[0]=='DCF2']
+    profiles=[v for v in data('TW660 door clearance ') if v[0]=='DCF2']
+    if len(profiles)!=2:raise ValueError('missing profile')
     if (len(bays),len(edges),len(paths))!=(15,2,2):raise ValueError('missing facade')
     for (side,k),positions in BAYS.items():
         for i,axis in enumerate(positions):
@@ -30,6 +32,8 @@ def check(log,local=False):
             bay,=[v for v in bays if v[1:5]==[side,k,i,entry]]
             if not math.dist(bay[5:7],axis)<.001:raise ValueError('bay')
             if not entry:continue
+            profile,=[v for v in profiles if v[1:3]==[side,i]]
+            if profile[3:]!=[[],[None]*15]:raise ValueError('obstruction')
             ref,heights=DOORS[side,i]
             if not math.dist(bay[7:],ref)<.001:raise ValueError('door')
             edge,=[v for v in edges if v[1:3]==[side,i]]
@@ -39,7 +43,7 @@ def check(log,local=False):
             if len(path[-1])!=3:raise ValueError('entry samples')
             for (height,node,miss,wall),expected in zip(path[-1],heights):
                 if not (height is not None and abs(height-expected)<.004 and node and miss is not None
-                        and 0<=miss<.002 and '/Survey DCF2/' in wall):raise ValueError('landing')
+                        and 0<=miss<.002 and ('/Survey DCF2/' in wall if local else wall=='Rynek/Market walls')):raise ValueError('landing')
     tracks,=data('TW_W1_FOOT ')
     if list(map(len,tracks))!=COUNTS or any(not all(map(math.isfinite,t)) or
             abs(t[0]-a)+abs(t[-1]-b)>.006 for t,(a,b) in zip(tracks,STOPS)):raise ValueError('route')

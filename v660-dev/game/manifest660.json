@@ -16,7 +16,7 @@
     "preview660.py": "7dc913a4b902f0548a47a45caf816c2beeae54c99ed1b40cf3dcfc62c27363a0",
     "render_queue660.py": "abe7e3cfe7ed2a815018b45385c6af25d50c9e0c5d9d48e57c75adc230135d64",
     "TarnowWalk.exe": "d34d36f3be1a6c49c56525ae86469b92e4f417ddf0b43cf00dd80c385c4b0562",
-    "TarnowWalk.pck": "61c7ec1432c87fcc4b2ec691021e3aeb72bf49556420bd00b2b2f3e0143f3b1d",
+    "TarnowWalk.pck": "5f84e4f701c0b063e85ed8523a478b1dc43ad0810611372a0d869a12761b6d97",
     "licenses/41-fidelity.json": "ac4da4b747a4337efc4c700b98dc5e963a665cc17850f754c4bc29e32db7463d",
     "licenses/50-evidence.json": "cf4a63fc4a6659d8b23d6e113b5d048a340458fba2451c3683d5a3d7b53a8fac",
     "licenses/52-surfaces.json": "791597f225fa0c92226af47c658213cbc5cffed53eeaad063189eb56e157ada8",
@@ -34,8 +34,8 @@
     "licenses/W6-52.json": "2577512c699433ee732fadf62a1116bc1813d5cb0dba3c2d3cced9b62b5130a3",
     "licenses/Walowa.txt": "403e2909bca3e755c6a5e6630063dd06deb0dbb91800e8d78de5481b9c232a92"
   },
-  "files_revision": "W660C157",
-  "revision": "W660C162",
+  "files_revision": "W660C164",
+  "revision": "W660C164",
   "source": {
     "k63/arch.gd": "e2b160e6071025f7a2d4372d7c4a0e180c832862d0951aa299b88aebfd62c059",
     "k63/backdrop.gd": "cb72f5c1cb45cad7cdc16d73e5ff59c6acf88e417a62bbe20fabd255e1a6f1ec",
@@ -157,7 +157,7 @@
     "v660/hungarian_square.gd": "d89c790b558cd0b93c6405c0944b997c91468cdca83a9799a64ea21e87e5eec4",
     "v660/infill.gd": "ad5d113cfd031e246fb95fe7d3f1b540311883df588bd3c2f57524749249397f",
     "v660/infill.json": "91440bf432954a865c3bd4f55e0a33aaeae0b429c1c2f8b2d60b32d353afd2bf",
-    "v660/inspect.gd": "a6bc8c46b96c34c4963ac1721c451e4ef62a297422aa5c387de66f91bc1579d5",
+    "v660/inspect.gd": "e71b7a0e1937215c3d7372289412c3d4a65225c79e432f3d2514328ad0353186",
     "v660/jets.gdshader": "75460897eb5cf308320dfe1c3813eb050c70502f17d938cf31078c275462c486",
     "v660/kaczkowskiego.gd": "8fde2a56a367aecb699fc84f5569df4bb88864af5836243a8acecdf59ea388e0",
     "v660/kazimierza.gd": "22ea2ae26d09bf469483fe2dfc37f49ff86e895214154916d1dfded2f9344b6f",
@@ -379,5 +379,5 @@
     "v660/moscickiego/west.deflate": "1c5f6d05808b836fbf48b21ed9ba734dae7751bbfea40b81d0a18dcbfe3c30c7",
     "v660/moscickiego/yard.deflate": "168ba5a1fb5fc8a8f6ed7b8be161fbe1fd4e75069e898db305bc70020e1f09ad"
   },
-  "status": "Wekslarska 1 and Zakatna side. Local audit 88. Integrated Windows retained at C157."
+  "status": "W660C164 integrated Windows QA: 84 starts, 679 matched views, 69 new details and 28 initial lot views. Independent decisions in docs/v660/historic_state.json."
 }
