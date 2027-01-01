@@ -3,6 +3,17 @@ from historic_check import new_baselines, VIEWS
 
 
 class ExtraBaselines(unittest.TestCase):
+    def test_pharmacy_needs_all_views_and_stara(self):
+        from historic_check import PHARMACY_DETAILS,C182_DETAILS
+        ids=['DD17','DDE6','DDB2']
+        old={'views/'+pid+'-'+v for pid in ids for v in VIEWS|{'control'}}|C182_DETAILS
+        extra={'views/E08C-'+v for v in VIEWS|{'control'}}|PHARMACY_DETAILS
+        self.assertEqual(len(extra),19)
+        self.assertEqual(new_baselines(old,old|extra,ids,['E08C']),sorted(extra))
+        for key in old|extra:
+            with self.assertRaises(ValueError):new_baselines(old,(old|extra)-{key},ids,['E08C'])
+        with self.assertRaises(ValueError):new_baselines(old,old|extra,ids[:-1],['E08C'])
+
     def test_junction_migration_must_be_explicit_and_complete(self):
         from historic_check import OLD_JUNCTION,NEW_JUNCTION
         keep={'historic-BP4-corner','historic-BP4-front','historic-BP4-plan'}

@@ -720,32 +720,148 @@ func school_front():
      if v-u>.032:beam(Vector3(axis+u*sign_x,y+1.52*u,.558),Vector3(axis+v*sign_x,y+1.52*v,.558),.019,IRON,2)
   if !west:downpipe(.152,19.914)
 
-# MZB, south facade Żydowska 6, 19.09.2019.
+# MZB 2019 and views from both directions on Zydowska, 2020-21.
+static func pharmacy_walk(space):
+ var a=Vector3(293.845,0.,-141.258)
+ var b=Vector3(305.745,0.,-144.078)
+ var axis=a.direction_to(b)
+ var out=axis.cross(Vector3.UP)
+ var routes=[]
+ for offset in [1.12,1.42,1.72]:
+  routes.append([a+out*offset,b+out*offset,154])
+ var entry=a+axis*5.568
+ for dx in [-.301,0.,.301]:
+  var line=entry+axis*dx
+  routes.append([line+out*2.1,line+out*.748,24])
+ var depths=[]
+ var owner=null
+ for dx in [-.406,0.,.406]:
+  for y in [6.87,7.59,8.32]:
+   var target=entry+Vector3.UP*y+axis*dx
+   var hit=space.intersect_ray(PhysicsRayQueryParameters3D.create(target+out*2.9,target,1))
+   if not hit:return false
+   if owner!=null and owner!=hit.collider:return false
+   owner=hit.collider
+   var depth=(hit.position-target).dot(out)
+   if absf(depth-.349)>.002:return false
+   depths.append(depth)
+ print("TW_E08C_DEPTH ",JSON.stringify(depths))
+ return preload("res://v660/wekslarska13.gd").check_tracks(space,routes,"TW_E08C_FOOT ")
+
+func pharmacy_entry(x,paint):
+ var r=.581
+ var foot=maxf(level(x),maxf(level(x-.51),level(x+.51)))+.039
+ var spring=foot+2.056
+ var low=foot-1.6
+ var top=15.194
+ var face_z=.349
+ for side in [[0.,x-r],[x+r,L]]:
+  var mid=(side[0]+side[1])*.5
+  var span=side[1]-side[0]
+  box(mid,(top+low)*.5,.205,span,top-low,.288,paint)
+  d.barrier(pt(mid,8.,.205),Vector3(span,7.,.288)).basis=f.basis
+ # Closed masonry above the arch and a barrel reveal to the dark timber.
+ for j in 28:
+  var a=PI*j/28.
+  var b=PI*(j+1)/28.
+  var u=x+r*cos(a)
+  var v=x+r*cos(b)
+  var y=spring+r*sin(a)
+  var h=spring+r*sin(b)
+  m.layer(1).quad(pt(v,h,face_z),pt(u,y,face_z),pt(u,top,face_z),pt(v,top,face_z),f.basis.z,paint)
+  var n=f.basis*Vector3(-cos((a+b)*.5),-sin((a+b)*.5),0.)
+  m.layer(1).quad(pt(u,y,.065),pt(v,h,.065),pt(v,h,face_z),pt(u,y,face_z),n,paint)
+ box(x,top-.073,.198,r*2.,.146,.278,paint)
+ var oak=Color("463529")
+ box(x,foot+1.028,.078,2.*r,2.056,.04,oak,2)
+ fan_head(x,spring,.098,r,oak,2)
+ for s in S:
+  box(x+s*.537,foot+1.028,.109,.075,2.056,.049,EBONY,2)
+  box(x+s*.263,foot+1.007,.102,.434,1.841,.018,Color("665043"),2)
+ arc(x,spring,.114,.546,.546,.031,EBONY)
+ box(x,spring,.116,1.11,.062,.032,EBONY,2)
+ box(x-.094,foot+1.054,.155,.031,.194,.044,GILD,2)
+ box(x,foot-.088,.291,1.16,.176,.47,ASHLAR_BASE)
+ # Shop QA aims at the mouth of the arch. Keep the existing survey axis.
+ var center=pt(x,foot+1.028,.452)
+ d.storefronts["E08C"]=[center,f.basis.x,f.basis.z,1.162,2.056]
+ d.barrier(pt(x,foot+1.028,.294),Vector3(1.162,2.056,.11)).basis=f.basis
+ box(x+.81,spring+.568,.378,.181,.223,.041,IVORY,2)
+ plaque(x+.81,spring+.568,.402,"6",.127,EBONY)
+ box(x-.944,foot+1.35,.372,.226,.312,.04,ASHLAR_BASE,2)
+ box(x-.944,foot+1.38,.398,.157,.18,.021,EBONY,2)
+ var sx=x-.904
+ var sy=foot+2.961
+ for s in S:
+  box(sx,sy+s*.194,.383,.082,.135,.068,IRON,2)
+  box(sx,sy+s*.194,.485,.042,.043,.245,IRON,2)
+ var green=Color("188740")
+ box(sx,sy,.885,.107,.639,.557,green,2)
+ for s in S:
+  var fx=sx+s*.059
+  box(fx,sy,.885,.014,.595,.156,IVORY,2)
+  box(fx,sy,.885,.013,.162,.522,IVORY,2)
+  box(fx+s*.009,sy,.885,.008,.446,.048,green,2)
+  box(fx+s*.009,sy,.885,.007,.048,.42,green,2)
+  for corner in S:
+   for end in S:
+    box(fx,sy+corner*.181,.885+end*.167,.014,.026,.097,IVORY,2)
+    box(fx,sy+corner*.149,.885+end*.209,.014,.064,.022,IVORY,2)
+ if d.measuring:print("TW_E08C_ENTRY ",JSON.stringify([x,foot,spring,r,face_z,.098,sx,sy]))
+
+func pharmacy_grille(x,low):
+ plain_sash(x,low+.798,.886,1.596,EBONY,.406)
+ # Shallow projecting diamond lattice, returned to the plaster on both sides.
+ for s in S:
+  for j in range(-2,7):
+   var y=low+j*.534
+   var u=maxf(-.652,(low-.14-y)/1.689)
+   var v=minf(.652,(low+1.752-y)/1.689)
+   if v<=u:continue
+   var z=.677+s*.011
+   beam(Vector3(x+s*u,y+u*1.689,z),Vector3(x+s*v,y+v*1.689,z),.008,IRON,2,6)
+   for t in [u,v]:
+    if absf(t)<.651:continue
+    var joint=Vector3(x+s*t,y+t*1.689,z)
+    var base=joint+Vector3(-s*signf(t)*.05,0.,.349-z)
+    beam(joint,base,.012,IRON,2,6)
+    dot(base.x,base.y,.356,.025,IRON,.024,2)
+ if d.measuring:print("TW_E08C_IRON ",JSON.stringify([x,low,.666,.688]))
+
 func number_six():
  m.group="Zydowska_6_E08C"
  grades[m.group]=6.178
  plane(Vector2(293.845,-141.258),Vector2(305.745,-144.078))
- wall(15.149,9.714,Color("dfd8cc"),Color("e2dacf"))
- box(L*.5,9.715,.243,L,.23,.17,Color("e2dacf"))
+ pharmacy_entry(5.568,Color("eae2d7"))
+ step_band(L*.5,15.148,.374,L,ALMOND)
+ box(L*.5,15.193,.477,L+.058,.066,.328,EBONY)
  for x in [1.341,3.892,9.786]:
   var w=2.153 if x>8. else 1.601
-  plain_sash(x,12.034,w,2.182,EBONY,.294)
-  for y in [11.673,12.015,12.391]:
-   box(x,y,.442,w,.048,.045,EBONY,2)
-  box(x,13.682,.282,w+.557,.129,.229,ASHLAR_BASE)
-  for s in S:box(x+s*.486,14.515,.274,.682,.397,.109,EBONY)
- for x in [.952,3.117,8.438,10.943]:
-  var low=level(x)+.976
-  plain_sash(x,low+.798,.886,1.596,EBONY,.305)
-  for sign_x in S:
-   for j in range(-2,7):
-    var y=low+j*.534
-    var u=maxf(-.652,(low-.14-y)/1.689)
-    var v=minf(.652,(low+1.752-y)/1.689)
-    if v>u:beam(Vector3(x+sign_x*u,y+u*1.689,.493),Vector3(x+sign_x*v,y+v*1.689,.493),.019,IRON,2)
- var x=5.568
- portal(x,1.162,8.766,.114,1,EBONY,true)
+  plain_sash(x,12.034,w,2.182,EBONY,.406)
+  for y in [11.539,12.035]:
+   box(x,y,.543,w-.052,.039,.037,EBONY,2)
+  box(x,13.682,.405,w+.557,.129,.229,ASHLAR_BASE)
+  for s in S:
+   box(x+s*.486,14.515,.359,.682,.397,.043,EBONY)
+   box(x+s*.486,14.308,.415,.742,.056,.158,ASHLAR_BASE)
+ for x in [1.235,3.493,8.438,10.943]:
+  pharmacy_grille(x,level(x)+.976)
  for vx in [2.468,9.638]:hatch(vx,level(vx)+.149,level(vx)+.478,.451)
- box(4.264,9.462,.374,.806,.437,.089,Color("386035"))
- plaque(4.264,9.467,.443,"6",.253,IVORY)
- downpipe(L-.154,15.116)
+ box(3.488,level(3.488)+.464,.382,.693,.655,.063,EBONY,2)
+ for s in S:box(3.488+s*.164,level(3.488)+.464,.419,.303,.604,.019,Color("433f3c"),2)
+ box(1.915,level(1.915)+.507,.372,.204,.381,.035,Color("cdab5e"),2)
+ box(1.915,level(1.915)+.507,.396,.13,.224,.016,Color("ae5327"),2)
+ var pipe=L-.145
+ var base=level(pipe)+.05
+ beam(Vector3(pipe,base,.486),Vector3(pipe,base+1.78,.486),.079,EBONY,2)
+ beam(Vector3(pipe,base+1.78,.486),Vector3(pipe,15.13,.486),.057,Color("b8bdb9"),2)
+ for band in [.16,1.59,1.78,4.14,6.51,8.48]:
+  box(pipe,base+band,.45,.168,.049,.245,IRON,2)
+ # A low sheet-metal dormer visible over the front slope in oblique photos.
+ var dx=8.433
+ box(dx,16.128,-2.015,2.184,1.122,1.826,Color("554c47"),2)
+ box(dx,16.175,-1.084,1.916,.603,.048,EBONY,2)
+ for s in S:box(dx+s*.449,16.18,-1.051,.844,.477,.026,Color("384449"),2)
+ box(dx,16.703,-2.079,2.33,.092,2.195,Color("754a3e"),2)
+ box(dx,16.764,-2.079,2.35,.037,2.214,Color("805145"),2)
+ if d.measuring:print("TW_E08C_DORMER ",JSON.stringify([dx,16.764,-2.079]))

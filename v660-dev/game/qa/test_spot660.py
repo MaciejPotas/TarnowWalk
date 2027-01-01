@@ -305,6 +305,18 @@ class SpotTest(unittest.TestCase):
                     if area=='kreta4' and token=='0.963355':continue
                     with self.assertRaises(ValueError):z13.check(fixture.replace(token,'99',1),True,single=area=='kreta4')
                 start+=fixture
+            if area=='zyd6':
+                import zydowska6 as z6
+                fixture='TW_ARCH_SLOPES {"E08C":2}\n'
+                fixture+=''.join('TW660 cell '+json.dumps(['E08C',i])+'\n' for i in range(4))
+                tracks=[[a+(b-a)*i/(n-1) for i in range(n)] for n,a,b in z6.TRACKS]
+                for key,values in [('ENTRY',[z6.ENTRY]),('IRON',z6.IRON),('DEPTH',[[.349]*9]),
+                                   ('DORMER',[[8.433,16.764,-2.079]]),('FOOT',[tracks])]:
+                    fixture+=''.join('TW_E08C_'+key+' '+json.dumps(v)+'\n' for v in values)
+                for token in ('0.349','6.627162','7.587247','8.433','TW_E08C_DEPTH','"E08C":2','TW660 cell'):
+                    with self.assertRaises(ValueError):z6.check(fixture.replace(token,'99',1),True)
+                with self.assertRaises(ValueError):z6.check(fixture+'TW660 bay ["E08C",0]\n',True)
+                start+=fixture
             if area in ('zyd3','zyd5','zyd7'):
                 import zydowska7 as z7
                 fixture='TW_ARCH_SLOPES {"DD17":7}\n'
