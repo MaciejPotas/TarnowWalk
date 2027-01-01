@@ -94,6 +94,22 @@ class ExtraBaselines(unittest.TestCase):
             for bad in ([],[a,b,record],[a[:-1],b],[a,b[:-1]],[record,record]):
                 with self.assertRaises(ValueError):paths(bad,expected,False)
 
+    def test_zydowska_needs_four_new_lots_and_retained_zakatna(self):
+        from historic_check import C169_DETAILS,C174_DETAILS
+        ids=['DCF7']
+        lots=['D828','DCFA','DCF9','DCF8']
+        old={'views/DCF7-'+v for v in VIEWS|{'control'}}|C169_DETAILS
+        extra={'views/'+pid+'-'+v for pid in lots for v in VIEWS|{'control'}}|C174_DETAILS
+        self.assertEqual(len(extra),114)
+        self.assertEqual(new_baselines(old,old|extra,ids,lots,bima_row=True),sorted(extra))
+        for key in old|extra:
+            with self.assertRaises(ValueError):new_baselines(old,(old|extra)-{key},ids,lots,bima_row=True)
+        for key in C169_DETAILS:
+            with self.assertRaises(ValueError):new_baselines(old-{key},(old|extra)-{key},ids,lots,bima_row=True)
+        with self.assertRaises(ValueError):new_baselines(old,old|extra,ids,lots)
+        with self.assertRaises(ValueError):new_baselines(old,old|extra,[],lots,bima_row=True)
+        with self.assertRaises(ValueError):new_baselines(old,old|extra,ids,lots[:-1],bima_row=True)
+
     def test_rear_requires_retained_fronts_and_sightlines(self):
         from historic_check import C158_DETAILS,C163_DETAILS,C169_DETAILS
         ids=['DCEF','DCF0','DCF1','DCF2']

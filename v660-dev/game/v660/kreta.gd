@@ -31,7 +31,8 @@ func streets(district,only=[]):
    if rear:kreta_side(top)
    else:zydowska_side(top)
   if key=="DCFA":return11()
-  if key=="DCF9":join13()
+  if key=="DCF9" and (not only or "DCFA" in only):join13()
+  if key=="DCF8":seam15()
  install_fronts()
  print("TW660 Kreta ",JSON.stringify(built))
 
@@ -48,7 +49,7 @@ func sash_k(x,y,w,b,col,z=.221):
  box(x,y,z+.064,w,b,.067,col)
  d.box(pt(x,y,z+.107),Vector3(w-.127,b-.106,.03),d.panes[0],f.basis.get_euler().y)
  box(x,y,z+.149,.063,b,.049,col)
- box(x,y+.204*b,z+.151,w,.066,.049,col)
+ if not (address==15 and col==SHELL):box(x,y+.204*b,z+.151,w,.066,.049,col)
  box(x,y-.5*b-.038,z+.129,w+.136,.063,.213,UMBER)
  if col==UMBER:box(x,y-.116*b,z+.149,w,.038,.045,UMBER)
 
@@ -59,7 +60,7 @@ func shop_leaf(x,w,head,pane=false):
  box(x,cy,.214,w+.123,h+.127,.117,DARK_KR)
  box(x,cy,.291,w,h,.067,UMBER)
  box(x,cy+.031,.351,w-.131,h-.163,.038,Color("26343c"),2)
- if address!=13:box(x,cy-.214,.398,w,.079,.049,UMBER)
+ if address==11 or (address==15 and not pane):box(x,cy-.214,.398,w,.079,.049,UMBER)
  if pane:
   box(x,bottom-.048,.354,w+.13,.066,.29,ROCK)
  else:
@@ -115,12 +116,10 @@ func zydowska_side(top):
    sash_k(x,top-1.437,1.009,1.615,UMBER,.294)
   for y in [top-2.541,top-3.177]:
    box(.5*L,y,.229,L,.1,.152,ALMOND)
-  portal(.202*L,.869,base+2.317,.076,1,UMBER)
+  entry15(.202*L,base+2.317)
   shop_leaf(.57*L,.943,base+2.317)
   shop_leaf(.811*L,.916,base+2.317,true)
-  signboard(.688*L,base+2.695,.349,2.077,"ANIA",.225,Color("443039"),SHELL)
-  iron_lamp(.317*L,base+2.87,.929)
-  downpipe(L-.309,top-.062)
+  shop15(base,top)
 
 func kreta_side(top):
  var foot=level(.5*L)
@@ -136,15 +135,30 @@ func kreta_side(top):
    for j in 5:box(x,top-1.038+j*.092,.286,.442,.039,.058,IRON)
   else:sash_k(x,top-1.837,1.083,1.761,SHELL)
   if address==15 and t>.5:
-   portal(x,1.136,foot+2.768,.362,2,DARK_KR)
+   var threshold=maxf(level(x-.5),maxf(level(x),level(x+.5)))+.362
+   var h=foot+2.768-threshold
+   box(x,threshold+h*.5,.373,1.261,h+.11,.433,Color("483934"))
+   d.barrier(pt(x,threshold+h*.5,.452),Vector3(1.298,h,.234)).basis=f.basis
+   for j in 2:
+    var lip=threshold-j*.181
+    var depth=.263*(j+1)
+    var centre=.344+depth*.5
+    box(x,lip-.227,centre,1.327,.454,depth,ROCK)
+    box(x,lip-.037,centre,1.35,.074,depth+.025,LIME)
+    d.barrier(pt(x,lip-.227,centre),Vector3(1.35,.454,depth+.025)).basis=f.basis
+   box(x,threshold+h*.5,.614,1.112,h,.097,Color("251e1d"))
+   for dy in [.713,1.429,2.113]:
+    arc(x,foot+dy,.673,.236,.249,.017,IRON,0.,TAU)
+    for s in S:arc(x+s*.189,foot+dy,.674,.157,.142,.017,IRON,0.,TAU)
+   dot(x-.409,foot+1.4,.686,.064,ASH,.082)
    continue
   var sill=level(x)+.864
   sash_k(x,sill+.904,1.038,1.802,UMBER)
-  grill(x,sill-.085,.513,1.214,1.978)
-  if address in [11,13]:
-   for s in S:
-    for h in [-.054,1.893]:box(x+s*.607,sill+h,.329,.046,.048,.396,IRON)
-    for h in [.352,1.459]:box(x+s*.607,sill+h,.341,.021,.022,.342,IRON)
+  if address==15:diamond15(x,sill-.085)
+  else:grill(x,sill-.085,.513,1.214,1.978)
+  for s in S:
+   for h in [-.054,1.893]:box(x+s*.607,sill+h,.329,.046,.048,.396,IRON)
+   for h in [.352,1.459]:box(x+s*.607,sill+h,.341,.021,.022,.342,IRON)
   arc(x,sill+1.896,.516,.568,.244,.017,IRON)
   for s in S:arc(x+s*.146,sill+2.128,.515,.122,.115,.014,IRON,0.,TAU)
   box(x,sill+2.187,.516,.031,.416,.03,IRON,2)
@@ -152,7 +166,10 @@ func kreta_side(top):
  elif address==13:
   beam(Vector3(.223,level(.223),.273),Vector3(.223,top-.07,.273),.069,IRON)
   for y in [6.231,8.54,10.972,13.497]:box(.223,y,.214,.16,.069,.132,IRON)
- else:downpipe(L-.327,top-.072)
+ else:
+  beam(Vector3(L-.133,level(L-.133),.259),Vector3(L-.133,top-.041,.259),.069,IRON)
+  for dy in [1.035,3.456,6.406]:box(L-.133,foot+dy,.206,.153,.059,.163,IRON)
+  dot(L-.133,level(L-.133)+.417,.324,.083,DARK_KR,.123)
 
 static func tracks11(space):
  var routes=[]
@@ -343,3 +360,142 @@ func boutique13(base):
  dot(x+.116,sill+1.185,.382,.113,Color("eae2ca"),.031)
  box(x-.5,sill+1.122,.42,.048,.314,.117,GILD)
  if d.measuring:print("TW_DCF9_SHOP ",JSON.stringify([x,y,sill,a,b,L]))
+
+static func tracks15(space):
+ var routes=[]
+ var v=Vector3(338.64,0.,-143.12)-Vector3(342.99,0.,-143.72)
+ var door=Vector3(342.99,0.,-143.72)+v*.57
+ var mat=[]
+ for offset in [.431,.883]:
+  for dx in [-.39,0.,.39]:
+   var p=door+v.normalized()*dx+v.normalized().cross(Vector3.UP)*offset
+   var hit=space.intersect_ray(PhysicsRayQueryParameters3D.create(p+Vector3.UP*5.299,p+Vector3.UP*4.456,1))
+   if not hit:return false
+   mat.append(hit.position.y)
+ print("TW_DCF8_MAT ",JSON.stringify(mat))
+ for edge in [[Vector3(342.99,0.,-143.72),Vector3(338.64,0.,-143.12)],[Vector3(343.46,0.,-123.2),Vector3(347.35,0.,-124.1)]]:
+  var out=edge[0].direction_to(edge[1]).cross(Vector3.UP)
+  for offset in [1.289,1.522,1.785]:
+   routes.append([edge[0]+out*offset,edge[1]+out*offset,48])
+ return preload("res://v660/wekslarska13.gd").check_tracks(space,routes,"TW_DCF8_FOOT ")
+
+func diamond15(x,y):
+ for h in [0.,1.978]:box(x,y+h,.513,1.246,.056,.059,IRON)
+ for s in S:
+  box(x+s*.607,y+.989,.513,.043,2.018,.046,IRON)
+  for j in range(-4,16):
+   var u=j*.197
+   var a=maxf(0.,-u/.439)
+   var b=minf(1.978,(1.214-u)/.439)
+   if b<=a:continue
+   beam(Vector3(x+s*(u+.439*a-.607),y+a,.513),Vector3(x+s*(u+.439*b-.607),y+b,.513),.011,IRON,2,6)
+
+func entry15(x,head):
+ var floor15=level(x)
+ var h=head-floor15
+ box(x,floor15+h*.5,.227,.929,h+.064,.191,DARK_KR)
+ box(x,floor15+h*.5,.33,.859,h,.075,UMBER)
+ for i in 4:
+  box(x,floor15+h*(i+.5)*.25,.375,.767,h*.228,.041,Color("502c24"))
+  box(x,floor15+h*(i+.5)*.25,.401,.693,h*.215,.029,UMBER)
+ box(x-.322,floor15+1.121,.424,.044,.194,.053,GILD)
+ box(x-.259,floor15+1.164,.448,.149,.032,.042,GILD)
+ box(x,floor15-.044,.361,.997,.117,.459,ROCK)
+ d.barrier(pt(x,floor15+h*.5,.359),Vector3(.929,h,.157)).basis=f.basis
+
+func lamp15(x,y):
+ box(x,y,.173,.092,.454,.161,IRON)
+ box(x,y,.722,.057,.061,1.137,IRON)
+ beam(Vector3(x,y-.182,.158),Vector3(x,y,1.197),.029,IRON)
+ for j in 17:
+  var r=.151-.006*j
+  var a=j*.352
+  var b=(j+1)*.352
+  beam(Vector3(x,y-.162+r*cos(a),.586+r*sin(a)),Vector3(x,y-.162+(r-.006)*cos(b),.586+(r-.006)*sin(b)),.014,IRON)
+ for i in 16:
+  var a=TAU*i/16.
+  var b=TAU*(i+1)/16.
+  beam(Vector3(x,y-.088+.091*cos(a),.413+.091*sin(a)),Vector3(x,y-.088+.091*cos(b),.413+.091*sin(b)),.014,IRON)
+ box(x,y+.13,1.213,.072,.264,.079,IRON)
+ box(x,y+.246,1.213,.306,.058,.306,IRON)
+ for j in 6:
+  var w=.221+j*.026
+  box(x,y+.315+.077*j,1.213,w,.079,w,Color("f6dfac"))
+ for s in S:
+  for t in S:beam(Vector3(x+s*.126,y+.243,1.213+t*.126),Vector3(x+s*.201,y+.743,1.213+t*.201),.019,IRON)
+ profile(x,y+.731,1.213,[[0.,.311],[.054,.302],[.218,.063],[.348,.028]],IRON)
+ display_light(x,y+.502,1.477,3.717,.47)
+
+func mat15(x):
+ # Two strips use the six pavement heights verified by tracks15.
+ var border=[]
+ for row in [[.431,4.913206,4.928403,4.945744],[.883,4.895995,4.909865,4.922692]]:
+  for i in 3:border.append(pt(x+(i-1)*.39,row[i+1]+.029,row[0]))
+ for i in 2:
+  var a=border[i]
+  var b=border[i+1]
+  var c=border[i+4]
+  var e=border[i+3]
+  m.layer(1).quad(a,b,c,e,Vector3.UP,DARK_KR)
+  for j in 8:
+   var t=(j+.5)/8.
+   m.tube(a.lerp(b,t),e.lerp(c,t),.006,IRON,1,6)
+ for pair in [[0,1],[1,2],[2,5],[5,4],[4,3],[3,0]]:
+  var a=border[pair[0]]
+  var b=border[pair[1]]
+  m.layer(1).quad(a,b,b-Vector3.UP*.036,a-Vector3.UP*.036,Vector3.UP.cross(b-a),DARK_KR)
+
+func shop15(base,top):
+ var x=.692*L
+ var y=base+2.691
+ box(x,y,.212,2.073,.631,.107,Color("49323c"))
+ plaque(x+.142,y+.131,.271,"FIRMA HANDLOWA",.133,SHELL)
+ plaque(x+.12,y-.108,.272,"ANIA",.202,SHELL)
+ dot(x-.789,y,.262,.152,Color("a96d84"),.058)
+ dot(x-.789,y+.071,.303,.051,SHELL,.045)
+ box(.364*L,base+1.147,.206,.229,.464,.089,DARK_KR)
+ box(.817*L,base+.362,.201,.237,.309,.074,DARK_KR)
+ mat15(.57*L)
+ for i in 3:box(.817*L+.063*(i-1),base+.362,.254,.014,.305,.058,IRON)
+ var u=.811*L
+ for i in 3:
+  var a=u-.216+i*.213
+  var b=level(u)+1.037+i*.124
+  var tint=[Color("4a7281"),Color("865363"),Color("54807b")][i]
+  box(a,b+.341,.383,.197,.692,.033,tint)
+  for s in S:box(a+s*.078,b+.661,.387,.087,.134,.039,tint,1,s*.32)
+ lamp15(.359*L,base+2.582)
+ for y0 in [top-.183,top-.291,top-.375]:box(L*.5,y0,.261,L,.079,.208,SHELL)
+ var r=L-.109
+ var low=level(r)
+ beam(Vector3(r,low,.261),Vector3(r,top-.045,.261),.067,ASH)
+ beam(Vector3(r,low-.056,.261),Vector3(r,low+.852,.261),.088,IRON)
+ for dy in [.771,2.887,4.995]:box(r,low+dy,.213,.161,.064,.149,IRON)
+ if d.measuring:print("TW_DCF8_FRONT ",JSON.stringify([base,top,x,y,L]))
+
+func seam15():
+ plane(Vector2(343.46,-123.2),Vector2(347.35,-124.10))
+ m.layer(1).quad(pt(0.,13.21,.074),pt(L,13.21,.074),pt(L,13.545,.074),pt(0.,13.755,.074),f.basis.z,ORANGE)
+ beam(Vector3(0.,13.755,.088),Vector3(L,13.545,.088),.063,UMBER)
+ # Street gable shared with 13. Keep the cadastral wall behind the plaster.
+ plane(Vector2(338.64,-143.12),Vector2(340.89,-133.83))
+ m.layer(1).quad(pt(0.,10.996,-.128),pt(L,10.996,-.128),pt(L,20.224,-.128),pt(0.,15.574,-.128),-f.basis.z,SHELL)
+ beam(Vector3(0.,15.574,-.136),Vector3(L,20.224,-.136),.07,UMBER)
+ box(.067,13.245,-.065,.166,4.692,.237,SHELL)
+ # No. 17 rises on both sides of the short central roof.
+ plane(Vector2(347.35,-124.10),Vector2(342.99,-143.72))
+ var ridge=Vector3(345.19,20.944,-133.81)
+ var mid=f.affine_inverse()*ridge
+ for e in [[0.,14.954,mid.x,mid.y],[mid.x,mid.y,L,14.644]]:
+  m.layer(1).quad(pt(e[0],10.986,-.092),pt(e[2],10.986,-.092),pt(e[2],e[3],-.092),pt(e[0],e[1],-.092),-f.basis.z,Color("e8dac7"))
+  beam(Vector3(e[0],e[1],-.102),Vector3(e[2],e[3],-.102),.068,UMBER)
+ box(L-.057,12.775,-.057,.162,3.737,.178,Color("e8dac7"))
+ box(.062,13.919,-.068,.17,2.088,.183,Color("e8dac7"))
+ var a=Vector3(340.7392,17.9041,-136.9904)
+ var b=Vector3(344.2894,17.8041,-137.8806)
+ var c=Vector3(345.299,17.694,-133.3205)
+ var e=Vector3(341.7699,17.874,-132.5403)
+ for pair in [[a,b],[b,c],[c,e],[e,a]]:
+  var normal=Vector3.UP.cross(pair[1]-pair[0]).normalized()
+  m.layer(1).quad(pair[0],pair[1],pair[1]-Vector3.UP*3.86,pair[0]-Vector3.UP*3.86,normal,Color("d9c6af"))
+ if d.measuring:print("TW_DCF8_JOIN ",JSON.stringify([mid.x,mid.y,L]))
