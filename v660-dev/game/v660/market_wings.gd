@@ -116,7 +116,16 @@ static func kap_walk(space):
  var axis=a.direction_to(b)
  var out=axis.cross(Vector3.UP)
  var paths=[]
- for depth in [.768,1.018,1.302]:
+ # DC6E projects 0.445 m from the survey line. Follow its face
+ # through the junction before approaching the recessed arches.
+ var seam=a+Vector3.UP*6.53
+ var corner=space.intersect_ray(PhysicsRayQueryParameters3D.create(seam+out,seam-out*.1,1))
+ if not corner:return false
+ print("TW_K13_CORNER ",JSON.stringify((corner.position-seam).dot(out)))
+ var pivot=a+axis*.677+out*.768
+ paths.append([a-axis*.58+out*.91,pivot,16])
+ paths.append([pivot,b+out*.768,68])
+ for depth in [1.018,1.302]:
   paths.append([a+out*depth,b+out*depth,75])
  for offset in [-.377,0.,.377]:
   var gate=a.lerp(b,.75)+axis*offset

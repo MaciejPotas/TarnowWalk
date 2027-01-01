@@ -2,7 +2,7 @@
 
 ## Kapitulna od C192
 
-Dla nr 13 wybierz kap13. Buduj tylko oficynę D7CC i teren. Sprawdź 12 ujęć, 2 połacie, 9 paneli i 10 otworów, w tym 4 strychowe. Wymagaj kap13.check w obu logach i w pełnym Windows. Pomiary obejmują 3 ścieżki wzdłuż arkad, 3 dojścia do wrót i 6 promieni. Zachowaj kamery C189. Dodaj do --baseline-only DDB4 i D7CC, razem 47 nowych kadrów. Sprawdź styki z DC6E i D72C w mieście. Próbki kapsuły nie dokumentują ruchu kontrolera.
+Dla nr 13 wybierz kap13. Buduj wyłącznie oficynę D7CC, odcinek fasady DC6E przy narożniku i teren. Bez sąsiedniej fasady test nie wykrywa kolizji z C193. Sprawdź 12 ujęć, 2 połacie, 9 paneli i 10 otworów, w tym 4 strychowe. Wymagaj kap13.check w obu logach i w pełnym Windows. Pomiary obejmują 4 odcinki wzdłuż arkad, 3 dojścia do wrót i 7 promieni. Potwierdź wysunięcie narożnika o 445 mm i sprawdź wszystkie 306 pozycji. Zachowaj kamery C189. Dodaj do --baseline-only DDB4 i D7CC, razem 47 nowych kadrów. Sprawdź styki z DC6E i D72C w mieście. Próbki kapsuły nie dokumentują ruchu kontrolera.
 
 ## Stara od C190
 

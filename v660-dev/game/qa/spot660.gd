@@ -786,6 +786,12 @@ func start():
   load("res://v660/kreta.gd").new().streets(scene,["DCFA"])
   load("res://v660/zydowska9.gd").new().street9(scene)
  if group_name=="kap13":
+  var neighbour=preload("res://v660/north.gd").new()
+  neighbour.d=scene
+  neighbour.m.group="Kapitulna_15"
+  neighbour.grades[neighbour.m.group]=neighbour.FRONT[0][1]
+  neighbour.kapitulna15()
+  neighbour.install_fronts()
   preload("res://v660/market_wings.gd").new().build_wings(scene,"D7CC")
   built.append("D7CC")
  if group_name=="wing15":

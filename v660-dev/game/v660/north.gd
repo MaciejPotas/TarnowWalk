@@ -367,8 +367,13 @@ func townhouse():
   blind_bay(x,1.065,2.627,grey)
  f=f.translated_local(Vector3(12.707,0.,.038))
  memorial_front(grey)
- # North return above the lane to the cathedral.
- f=Transform3D(Basis(Vector3.UP,-2.97125),Vector3(261.408,original.origin.y,-175.331))
+ kapitulna15()
+ f=original
+
+# Reuse the measured return, including its corner collider, in the local test.
+func kapitulna15():
+ var grey=Color("a29a8e")
+ f=Transform3D(Basis(Vector3.UP,-2.97125),Vector3(261.408,FRONT[0][1],-175.331))
  box(4.884,6.372,-.153,9.831,13.831,.419,RUSSET)
  box(4.881,1.876,.082,9.829,5.027,.192,grey)
  for y in [4.354,13.032]:step_band(4.88,y,.184,9.828,LIME)
@@ -387,7 +392,6 @@ func townhouse():
      box(x+s*.686,y+1.375,.39,.147,.207,.167,LIME)
   blind_bay(x,1.329,2.362,grey)
  d.barrier(pt(4.88,2.217,.073),Vector3(9.824,4.598,.531)).basis=f.basis
- f=original
 
 func attic_recess(x):
  box(x,12.141,.186,.812,.443,.117,LIME)
