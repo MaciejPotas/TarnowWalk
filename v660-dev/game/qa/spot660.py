@@ -669,12 +669,24 @@ def check_log(log,area,preview):
         else:
             import zydowska11
         zydowska11.check(log,True)
-    if area=='zyd7':
+    if area in ('zyd5','zyd7'):
         if __package__:
             from . import zydowska7
         else:
             import zydowska7
-        zydowska7.check(log,True)
+        zydowska7.check(log,area=='zyd7')
+    if area=='zyd3':
+        if __package__:
+            from . import zydowska3
+        else:
+            import zydowska3
+        zydowska3.check(log,True,walking=not preview)
+    if area in ('zyd3','zyd5'):
+        if __package__:
+            from . import zydowska5
+        else:
+            import zydowska5
+        zydowska5.check(log,area=="zyd5",walking=area=="zyd5" and not preview)
     if area in ('zyd9','zyd9detail'):
         if __package__:
             from . import zydowska9
@@ -890,7 +902,7 @@ def probe(dst,area):
     name=f'headless-{area}.log'
     subprocess.run([sys.executable,'-B',str(GAME/'qa/engine660.py'),'--mode','headless',
                     '--timeout','65',str(dst),'--log-file',name,'--quit-after','9000' if area in ('mos86','mos86group','mos36','mos36group','mos34','mos34group') else '4800' if area in ('mos35','mos35group','mos33','mos33group','mos32','mos32group','mos31b','mos31bgroup','mos31','mos31group','mos30','mos30group','mos29','mos29group','mos120','mos120group','mos28','mos28group','mos27','mos27group','mos26','mos26group','mos25','mos24','mos24group','mosgardens','mosortho','mos21','mos23') else '2200' if area in ('mos18','moscorner','mos20','mos22') else '1200' if area in ('baylas','mos17','mosrow') else '600',
-                    *(['--fixed-fps','60'] if area in ('mos86','mos86group','mos36','mos36group','mos35','mos35group','mos34','mos34group','mos33','mos33group','mos32','mos32group','mos31b','mos31bgroup','mos31','mos31group','mos30','mos30group','mos29','mos29group','mos120','mos120group','mos28','mos28group','mos27','mos27group','mos26','mos26group','mos25','mos24','mos24group','mos23','bay468','baytower','baysow','baylas') else []),
+                    *(['--fixed-fps','60'] if area in ('mos86','mos86group','mos36','mos36group','mos35','mos35group','mos34','mos34group','mos33','mos33group','mos32','mos32group','mos31b','mos31bgroup','mos31','mos31group','mos30','mos30group','mos29','mos29group','mos120','mos120group','mos28','mos28group','mos27','mos27group','mos26','mos26group','mos25','mos24','mos24group','mos23','zyd3','zyd5','bay468','baytower','baysow','baylas') else []),
                     '--','--spot660','--area='+area],check=True)
     check_log((dst/name).read_text('utf-8-sig'),area,False)
     (dst/'probe.json').write_text(json.dumps({'area':area,'log':digest(dst/name)}),'utf8')
