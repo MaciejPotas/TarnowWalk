@@ -33,6 +33,29 @@ class FramingTest(unittest.TestCase):
                     for key,poly in lots.items():
                         self.assertTrue(clear(u,v,poly,.88),f'{lot}/{k} {u},{v} too close to {key}')
 
+    def test_sightline_migration_keeps_originals(self):
+        from historic_check import new_baselines,C157_DETAILS,C158_DETAILS
+        ids=['DC37','DC38','DCF6']
+        original=C157_DETAILS|{'views/DCF6-pedestrian'}
+        updated=original|C158_DETAILS
+        self.assertEqual(new_baselines(original,updated,ids,[],sightlines=True),sorted(C158_DETAILS))
+        for bad in [updated-{'views/DCF6-pedestrian'},updated-{'historic-DC38-clear14'},updated|{'extra'}]:
+            with self.assertRaises(ValueError):
+                new_baselines(original,bad,ids,[],sightlines=True)
+
+    def test_supplemental_courtyard_sightlines(self):
+        from math import hypot
+        lines=(ROOT/'views.gd').read_text('utf8').splitlines()
+        views=[json.loads(line.strip().rstrip(',')) for line in lines
+               if line.strip().startswith(('["DC38-inside14"', '["DC38-clear14"'))]
+        self.assertEqual(len(views),2)
+        # Both endpoints on the facade side of the entire hedge strip.
+        # The signed normal distance varies linearly over each sightline.
+        for key,x,y,z,a,b,c,fov in views:
+            for u,v in [(x,z),(a,c)]:
+                depth=((u-369.17)*2.8+(v+71.56)*9.14)/hypot(2.8,9.14)
+                self.assertLessEqual(depth,2.948-.55-.35,key)
+
     def test_cameras_clear_even_unloaded_neighbours(self):
         lots={r[0]:r[1] for r in json.loads((ROOT/'parcels.json').read_bytes())}
         from historic import BP4_OUTLINE
@@ -45,7 +68,7 @@ class FramingTest(unittest.TestCase):
         west={'DCF3-west','DCF3-elbow','DCF3-lantern','DCF3-shallow','DCF3-attic','DCF3-oblique','DCF3-seam','DCF3-courtwest','DCF3-bibi'}
         views.extend(view for line in lines if line.strip().startswith('["DCF3-')
                      for view in [json.loads(line.strip().rstrip(','))] if view[0] in west)
-        self.assertEqual(len(views),315)
+        self.assertEqual(len(views),318)
         for key,x,y,z,*_ in views:
             for lot,poly in lots.items():
                 self.assertTrue(clear(x,z,poly),key+' too close to '+lot)
