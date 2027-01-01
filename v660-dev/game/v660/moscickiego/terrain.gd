@@ -323,6 +323,29 @@ static func courtyard28(d):
    d.street_correction[key]=d.street_correction.get(key,0.)+old-level
    d.data[k]=level
 
+static func court47(d):
+ for x in range(-936,-909):
+  for z in range(46,76):
+   var k=((z-d.Z)*d.W+x-d.X)*3
+   var s=.968401*(x+928.54)+.249398*(z-67.29)
+   var t=.249398*(x+928.54)-.968401*(z-67.29)
+   var blend=smoothstep(-7.3,-4.71,s)*(1.-smoothstep(15.,18.,s+.303*t))
+   blend*=smoothstep(-6.34,-2.14,t)*(1.-smoothstep(14.55,20.71,t))
+   blend*=smoothstep(-936.,-933.12,x)*smoothstep(46.,50.,z)*(1.-smoothstep(73.,76.,z))
+   if blend<=0.:continue
+   var old=d.data[k]
+   var h=.13-.027*smoothstep(5.,9.,s)+.016*smoothstep(10.,15.,s)
+   h=lerpf(h,.064,smoothstep(.86,10.8,t))
+   h=lerpf(h,.076,1.-smoothstep(-4.66,-1.781,t))
+   var yard=.05-.061*clampf(-s,0.,4.61)
+   h=lerpf(h,yard,smoothstep(-2.,2.83,t)*(1.-smoothstep(-.17,1.53,s)))
+   h-=.127*smoothstep(0.,4.17,-s)*(1.-smoothstep(-2.,2.83,t))
+   blend*=1.-smoothstep(4.23,6.34,-s)
+   var level=lerpf(old,-14.076+h,blend)
+   var key=Vector2i(x,z)
+   d.street_correction[key]=d.street_correction.get(key,0.)+old-level
+   d.data[k]=level
+
 static func court45(d):
  for x in range(maxi(d.X,-925),mini(d.X+d.W,-879)):
   for z in range(49,78):
@@ -810,6 +833,7 @@ static func connect_grid(d,west_needed=true):
  garden41(west)
  court43(west)
  court45(west)
+ court47(west)
  d.west=west
 
 static func build(d,loader):

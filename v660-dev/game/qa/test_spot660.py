@@ -86,7 +86,7 @@ class SpotTest(unittest.TestCase):
                     with self.assertRaises(ValueError):
                         spot660.check_log(start.replace(token,'9')+'TW_SPOT geometry only 10\n',area,False)
             if area.startswith('mos'):
-                count={'mos2a':5,'mosstar':5,'mos16':5,'moscorner':5,'mosfork':120,'moswest':71,'mosjoin':17,'moslife':17,'mos03':2,'moscross':4,'mosreverse':4,'mosrail':3,'mosblock':5,'mos7':4,'mos9':4,'mos10':3,'mos12':5,'mos15':1,'mosrow':1,'mos17':3,'mos18':1,'mos20':2,'mosgardens':1,'mos22':5,'mosortho':5,'mos21':2,'mos23':5,'mos24':6,'mos24group':6,'mos25':4,'mos120':6,'mos120group':6,'mos28':6,'mos28group':6,'mos31b':6,'mos31bgroup':6,'mos32':4,'mos32group':4,'mos45':7,'mos45group':7,'mos43':6,'mos43group':6,'mos41':5,'mos41group':5,'mospu30':5,'mospu30group':5,'mospu31':7,'mospu31group':7,'mos86':3,'mos86group':3,'mos36':5,'mos36group':5,'mos35':7,'mos35group':7,'mos34':6,'mos34group':6,'mos33':4,'mos33group':4,'mos31':6,'mos31group':6,'mos30':5,'mos30group':5,'mos29':6,'mos29group':6,'mos27':4,'mos27group':4,'mos26':6,'mos26group':6,'mosbend':5,'mos13':5,'mos14':6,'mos112':4,'mosgroup':4}[area]
+                count={'mos2a':5,'mosstar':5,'mos16':5,'moscorner':5,'mosfork':120,'moswest':71,'mosjoin':17,'moslife':17,'mos03':2,'moscross':4,'mosreverse':4,'mosrail':3,'mosblock':5,'mos7':4,'mos9':4,'mos10':3,'mos12':5,'mos15':1,'mosrow':1,'mos17':3,'mos18':1,'mos20':2,'mosgardens':1,'mos22':5,'mosortho':5,'mos21':2,'mos23':5,'mos24':6,'mos24group':6,'mos25':4,'mos120':6,'mos120group':6,'mos28':6,'mos28group':6,'mos31b':6,'mos31bgroup':6,'mos32':4,'mos32group':4,'mos47':7,'mos47group':7,'mos45':7,'mos45group':7,'mos43':6,'mos43group':6,'mos41':5,'mos41group':5,'mospu30':5,'mospu30group':5,'mospu31':7,'mospu31group':7,'mos86':3,'mos86group':3,'mos36':5,'mos36group':5,'mos35':7,'mos35group':7,'mos34':6,'mos34group':6,'mos33':4,'mos33group':4,'mos31':6,'mos31group':6,'mos30':5,'mos30group':5,'mos29':6,'mos29group':6,'mos27':4,'mos27group':4,'mos26':6,'mos26group':6,'mosbend':5,'mos13':5,'mos14':6,'mos112':4,'mosgroup':4}[area]
                 start+=f'TW_MOS physical {count}\n'
                 if area in ('mos2a','mosstar'):start+='TW_MOS wing 192 192 -12.36\nTW_MOS section 20.25 22.36 22.9\nTW_MOS attic2a 4\n'
                 if area in ('mos16','moscorner'):start+='TW_MOS arc 48 0.15\nTW_MOS corner 256 256 14.42\nTW_MOS DF80 lights 10\n'
@@ -95,6 +95,12 @@ class SpotTest(unittest.TestCase):
                     start+='TW_MOS D74B 62 1\nTW_MOS D74B profile 42\nTW_MOS grade30 2178 0.01713 0.02938 (1,2,3)\n'
                     start+='TW_MOS seam30 584 0.11783 (1,2,3)\nTW_MOS slab30 198 0.000003\n'
                     start+='TW_MOS walk30 8 566 0.00785\nTW_MOS walk30 3 546 0.00108\nTW_MOS walk30 4 947 0.00112\n'
+                if area in ('mos47','mos47group'):
+                    start+='TW_MOS DF11 13 4\nTW_MOS entry47 308 176 0.134 0.184\nTW_MOS grade47 3840 0.07012\n'
+                    for i in [2,5,8,16,8,11,14]:
+                        start+=f'TW_MOS landing47 {i} 0.000842\n'
+                    start+='TW_MOS van47 160 160\n'
+                    start+='TW_MOS walk47 17 1525 0.18706\nTW_MOS walk47 17 1525 0.18686\n'
                 if area in ('mos45','mos45group'):
                     start+='TW_MOS DF12 3 3\nTW_MOS entry45 231 132 0.09506 0.182\nTW_MOS grade45 3840 0.0145\n'
                     for i in [2,5,13,8,11]:
@@ -1104,6 +1110,10 @@ class SpotTest(unittest.TestCase):
                     spot660.check_log(head.replace('128 128 8.81','128 128 9.55'),area,False)
             if area in ('mos30','mos30group'):
                 for token in ('62 1','profile 42','2178','0.01713','0.02938','584','0.11783','198','0.000003','8 566','3 546','4 947','0.00112'):
+                    with self.assertRaises(ValueError):
+                        spot660.check_log(head.replace(token,'nan'),area,False)
+            if area in ('mos47','mos47group'):
+                for token in ['DF11','308','176','0.134','0.184','3840','0.07012','1525','landing47 16','0.000842','160 160','0.18706','0.18686']:
                     with self.assertRaises(ValueError):
                         spot660.check_log(head.replace(token,'nan'),area,False)
             if area in ('mos45','mos45group'):

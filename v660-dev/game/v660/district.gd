@@ -425,7 +425,7 @@ func terrain(x0,z0):
  # sparsification cuts across its toe and buries the two lower sills.
  # Use the same one-metre cells as promenade.floor_sample for this tile.
  # Keep the approaches to 43 and 45 and the parking surface on the surveyed grid.
- var detailed=Rect2i(X+x0,Z+z0,w,h).intersects(Rect2i(-919,-25,42,103))
+ var detailed=Rect2i(X+x0,Z+z0,w,h).intersects(Rect2i(-936,-25,59,103))
  var sparse=not detailed and not (x0==768 and z0==768)
  for dy in range(0,h,4):
   if not sparse:break

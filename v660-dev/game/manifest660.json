@@ -35,7 +35,7 @@
     "licenses/Walowa.txt": "403e2909bca3e755c6a5e6630063dd06deb0dbb91800e8d78de5481b9c232a92"
   },
   "files_revision": "W660C182",
-  "revision": "MOS-080",
+  "revision": "MOS-081",
   "source": {
     "citylife/atmosphere.gd": "c352041034a5b16c8392121107129536de9c6143bd4d37f54d53c07c2261659d",
     "citylife/coach.gdshader": "33bf91aa6eebc50d7b23fe6368daed842e2f8307645ceea2602b94151636df1e",
@@ -119,7 +119,7 @@
     "v660/diag_store.gd": "fe43163c24cfa2413084ef5ce98da59fb20f41d7ff3932ae48b9a332542e7097",
     "v660/diag_test.gd": "fd781a4f4930e9dd4ace83f9235a28b1026bcac9718e8c6f3bf7cd8a739ea4cd",
     "v660/diagnostics.gd": "33b94e2e4652a1c6520547cb1ba325ba63ef62d4c42234b9c308a2fb94187473",
-    "v660/district.gd": "0d0cc397828cd764105666b9e48d77788538dc84d7966b42e133da8403cd3318",
+    "v660/district.gd": "e76e25ebab8a445df1d0aaf2566083d6459fa03dcdbcaacc194508afa2780843",
     "v660/door_audit.gd": "c84414270edbfeb816b104e40d7a6e23a3971a44fe40c0984d1d10bdf0fb203c",
     "v660/dress_window.gdshader": "9c073268dee2afb50707c7dfad78283c000222db0338427cc7984a6e492909f3",
     "v660/drive_checks.gd": "905503850fe34591ec2edf8dc61543cf8876ccecf7787e8da90c9b15f58a81b4",
@@ -239,6 +239,7 @@
     "v660/moscickiego/house41.gd": "bb7a192fa0c62ab455be972c3a2114e9e81d47839551f069f4d64c85c10fd394",
     "v660/moscickiego/house43.gd": "257d0fcc6a38f5c0c4e044913bcd829e2953b0161291fbceb365fb8997949b48",
     "v660/moscickiego/house45.gd": "58fc91a0305c3a327caaf8cd757a86607ffb68c9f66a147bcd2ff6b0e385efbf",
+    "v660/moscickiego/house47.gd": "38d16b71f89a02a826adfaf0b865798a651c65c517d8239eeb4c61af55badee7",
     "v660/moscickiego/join.deflate": "bcb47eca59094491ca2863ab0c557d4103ce49e2e91c3fa04cb3a993208528dc",
     "v660/moscickiego/lasuch.gd": "2e8e2a18c46cc4de49fd509fded5b8eca0fa193a40feea81c5f73b3f0fedf92e",
     "v660/moscickiego/life.gd": "382ba48250a6fa28dd6766ea581a71ba3ed71aab87dde97d20966ef8e36583bb",
@@ -257,8 +258,8 @@
     "v660/moscickiego/starowolskiego.gd": "db7b3c892fdcb9a1583abe67d57bfe3c3d49483d5a613486a8b245ffa40dc620",
     "v660/moscickiego/starowolskiego2a.gd": "7016ff789beff097a0e815ad6df6427445b862d0be105b74fa4c9216d67b4978",
     "v660/moscickiego/street.gd": "260d00bd20debd5aa81ba7f510fb9542b757afcc3f78a5fdd55392f8e65ed574",
-    "v660/moscickiego/survey.gd": "a5a5a9be5e41f669eb3cdcb35aa97669f1c6f76372a58e76ca41d04b890d0e9d",
-    "v660/moscickiego/terrain.gd": "4f70ed5e3741ae37a0e9f4730efe2bb3f1949c3b5859e1b9a900746ecbcd4104",
+    "v660/moscickiego/survey.gd": "90c6f0067e5a913efb0e603dfb01586476b21af729ce0d34ab55ed5d60ef78a2",
+    "v660/moscickiego/terrain.gd": "a7bba9065a7d6867117553e900cbec5acf4d4b69e29d5fdba9a9cfb29c4af236",
     "v660/moscickiego/tile.gd": "ab20eb788eb4cb112ae9a386c763a51072737eb2001db134f29bd66f0dd28fcc",
     "v660/moscickiego/tour.gd": "b1ab90a166c79616fefe900fa67ee6267173dc9fcbddb1e42634b93c41eaaa65",
     "v660/moscickiego/tower.gd": "dc08fbd768aa7e6cd363f0f791f19f2fa1b0a4957a35986ffc7fd50654a7c03d",
@@ -299,7 +300,7 @@
     "v660/parcels.json": "d71b42b668a35b08cf930116be322fa0b72cdfe7cc3e62ee7e254ccc95fb2b06",
     "v660/passage_survey.gd": "109386c00b78150750fe2405bee1102ef69ce8a03ad7762d228c10c0a10da5bb",
     "v660/pavilion_pair.gd": "99f7aa590963dae00b84162d31b20c392b146c1518e0aabefb36f972fff2bb9a",
-    "v660/paving.gdshader": "e7e5e185490f6c6d4853323e65610a5d6b6dccb1073757d5b442dcd832fdda63",
+    "v660/paving.gdshader": "22600995f3438aaaf4cded06634e5696bf82f6bc47c8414f74fab463d4d25a72",
     "v660/pilznenska3.gd": "45c6fbb03d9ea7f3b8e25983d3e9c290c37dc0d979e53e1c975c74febaa0a58a",
     "v660/pilznenska4.gd": "ca3d4289e5bd9c9ccb03cfc0c3e7f7093271eb23ac805e6cf7216cffc584968c",
     "v660/pilznenska5.gd": "d1949f7ac6214451ec52167f5971dc0145244509eeda5e60ad41d1b01ce48518",
@@ -406,5 +407,5 @@
     "v660/zydowska8.gd": "b54c17282a02b6450e48570d61d2cf09b947dabae420862511e0c51696f3c632",
     "v660/zydowska9.gd": "f086a0a685e7e0a3a8e95a298e12f894b62f05087bbbf77268dfca2842b1c7b2"
   },
-  "status": "Moscickiego 45 in development on W660C187. Packaged files refer to W660C187."
+  "status": "Moscickiego 47 in development on W660C187. Packaged files refer to W660C187."
 }

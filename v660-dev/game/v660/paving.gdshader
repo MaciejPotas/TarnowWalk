@@ -814,6 +814,22 @@ void fragment(){
   curb*=1.-mask;
   cover=mix(cover,float(winter)*(.194+.522*lawn+.176*drift.a),mask);
  }
+ if(p.x> -936. && p.x< -911. && p.y>48. && p.y<77.){
+  vec2 rel=p-vec2(-928.54,67.29);
+  vec2 q=vec2(dot(rel,vec2(.968401,.249398)),dot(rel,vec2(.249398,-.968401)));
+  float walk=min(min(q.x+5.33,16.9-q.x),min(q.y+6.85-.087*q.x,2.-q.y));
+  float yard=min(min(q.x+6.52+.148*q.y,14.54-q.x),min(q.y+1.,16.8-q.y));
+  float mask=smoothstep(-.032,.042,max(walk,yard));
+  vec2 pv=q*vec2(4.,8.);
+  pv.x+=.5*mod(floor(pv.y),2.);
+  vec2 brick=abs(fract(pv)-.5);
+  vec3 block=vec3(.263,.256,.238)*(.73+.44*grain.a)*(1.-.225*smoothstep(.425,.492,max(brick.x,brick.y)));
+  base=mix(base,block,mask);
+  edge=mix(edge,1.,mask);
+  gutter*=1.-mask;
+  curb*=1.-mask;
+  cover=mix(cover,float(winter)*(.209+.172*drift.a),mask);
+ }
  if(p.x> -915. && p.x< -881. && p.y>44. && p.y<77.){
   vec2 q=vec2(p.x+913.28,71.22-p.y);
   float walk=min(3.1-abs(q.y+1.91),12.71-abs(q.x-10.59));
