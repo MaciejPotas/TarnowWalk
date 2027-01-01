@@ -1013,6 +1013,26 @@ void fragment(){
   cover=mix(cover,float(winter)*(.24+.54*grass20+.15*drift.a),mask20);
   edge=mix(edge,1.,mask20);
  }
+ // Small square setts in the covered Basztowa walk. Keep the terrain
+ // elevation and blend into the exterior pavement only at the two mouths.
+ if(p.x>219. && p.x<223. && p.y> -194.2 && p.y< -177.5){
+  vec2 rel=p-vec2(220.313,-194.018);
+  vec2 run=vec2(dot(rel,vec2(.996078,-.088474)),dot(rel,vec2(.088474,.996078)));
+  if(abs(run.x)<1.03 && run.y>0. && run.y<16.4){
+   vec2 squares=run/.052;
+   vec2 lines=abs(fract(squares)-.5);
+   float blur=min(.49,max(fwidth(squares.x),fwidth(squares.y))*.5);
+   float grout=smoothstep(.429-blur,.489+blur,max(lines.x,lines.y));
+   float shade=fract(sin(dot(mod(floor(squares),47.),vec2(17.23,31.76)))*93.76);
+   vec3 setts=vec3(.183,.157,.128)*(.71+.36*shade+.29*grain.a)*(1.-.49*grout);
+   setts=mix(setts,vec3(.155,.132,.11)*(.78+.36*grain.a),smoothstep(.16,.45,blur));
+   float sheltered=smoothstep(0.,.39,min(run.y,16.4-run.y));
+   base=mix(base,setts,sheltered);
+   cover*=1.-sheltered;
+   edge=mix(edge,1.,sheltered);
+   bumps*=1.-sheltered;
+  }
+ }
  // Water collects first at drains and in irregular hollows between setts.
  float wet=water*(.72+.28*smoothstep(.33,.66,drift.a+gutter*.35));
  float pool=wet*smoothstep(.59,.79,drift.a+.078*grain.a+.24*gutter)*(1.-curb)*(1.-bank);

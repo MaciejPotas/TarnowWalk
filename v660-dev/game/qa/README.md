@@ -1,5 +1,9 @@
 # QA Tarnów Walk 3D 6.6.0
 
+## Kapitulna 8 od C197
+
+Wybierz kap8. Generuj tylko E0B4, wycinek terenu i lokalne trójkąty kafla 2 2 potrzebne do wycięcia otworów. Wymagaj kap8.check dla obu logów i pełnego pomiaru Windows. Kontroler w headless potrzebuje 6 przejść po 440 klatek przy 60 Hz. Obejrzyj oba łuki w całości, widok w obu kierunkach, 4 wnęki, latarnię i bruk. Do --baseline-only dodaj E0B4 po D7CD, zachowując starsze kadry. Odbiór wnętrza nie zamyka obu fasad.
+
 ## Kapitulna 9 od C196
 
 Wybierz kap9. Wycinek obejmuje tylko oficynę D7CD, mur z furtką, oba brzegi bramy muzeum i teren. Sprawdź 15 ujęć, 543 próbki na 9 trasach i 5 promieni. W headless kontroler ma przejść przez bramę w obie strony trzema torami. Mała furtka pozostaje zamknięta. Wymagaj kap9.check w obu logach i w pełnym Windows. Dodaj D7CD razem z D72C do --baseline-only (44 nowe kadry łącznie). Sprawdź zbliżenie narożnika, wyjście na dziedziniec i obie strony furtki.

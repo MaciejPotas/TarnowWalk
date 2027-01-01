@@ -64,15 +64,20 @@ class FramingTest(unittest.TestCase):
         self.assertFalse(clear(374.259,-140.301,lots['E092']))
         self.assertFalse(clear(373.962,-139.497,lots['E092']))
         lines=(ROOT/'views.gd').read_text('utf8').splitlines()
-        views=[json.loads(s.strip().rstrip(',')) for s in lines if 'D7CD-emblem' not in s and s.strip().startswith(('["DCF6-','["E091-','["DD16-','["E090-','["E08F-','["E08D-','["DCF8-','["DCF9-','["DCFA-','["DDB2-','["DDE6-','["D7CD-','["D72C-','["D7CC-','["DDB4-','["E08E-','["E08B-','["D76E-','["E08C-','["DD17-','["D828-','["DCF7-','["E6DF-','["E094-','["DC94-','["DCF4-','["DCF5-','["DC37-','["DC38-','["DCEF-','["DCF0-','["DCF1-','["DCF2-','["DC39-','["D9A4-'))]
+        views=[json.loads(s.strip().rstrip(',')) for s in lines if 'D7CD-emblem' not in s and s.strip().startswith(('["DCF6-','["E091-','["DD16-','["E090-','["E08F-','["E08D-','["DCF8-','["DCF9-','["DCFA-','["DDB2-','["DDE6-','["E0B4-','["D7CD-','["D72C-','["D7CC-','["DDB4-','["E08E-','["E08B-','["D76E-','["E08C-','["DD17-','["D828-','["DCF7-','["E6DF-','["E094-','["DC94-','["DCF4-','["DCF5-','["DC37-','["DC38-','["DCEF-','["DCF0-','["DCF1-','["DCF2-','["DC39-','["D9A4-'))]
         west={'DCF3-west','DCF3-elbow','DCF3-lantern','DCF3-shallow','DCF3-attic','DCF3-oblique','DCF3-seam','DCF3-courtwest','DCF3-bibi'}
         views.extend(view for line in lines if line.strip().startswith('["DCF3-')
                      for view in [json.loads(line.strip().rstrip(','))] if view[0] in west)
-        self.assertEqual(len(views),724)
+        self.assertEqual(len(views),734)
         # Allow for the blind bay beyond the cadastral D8DC wall.
         north,=[r for r in views if r[0]=='E08B-north3']
         self.assertTrue(clear(north[1],north[3],lots['D8DC'],1.55))
         self.assertFalse(clear(265.381,-156.158,lots['D8DC'],1.55))
         for key,x,y,z,*_ in views:
             for lot,poly in lots.items():
+                if lot=='E0B4' and key.startswith('E0B4-') and not clear(x,z,poly):
+                    along=(z+194.018)*.996078+(x-220.313)*.088474
+                    lateral=(x-220.313)*.996078-(z+194.018)*.088474
+                    self.assertTrue(.35<along<16.05 and abs(lateral)<.56 and 10.<y<11.6,key)
+                    continue
                 self.assertTrue(clear(x,z,poly),key+' too close to '+lot)

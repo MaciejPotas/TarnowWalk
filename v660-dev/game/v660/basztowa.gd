@@ -17,57 +17,107 @@ static func build(d):
  var yaw=atan2(axis.x,axis.z)
  var mid=(SOUTH+NORTH)*.5
  var length=NORTH.distance_to(SOUTH)
- var cornice=d.material("b9a789",.82)
- var stone=d.material("796c60",.84)
- var inner=d.material("c4bcb0",.91)
+ var frame=Transform3D(Basis(Vector3.UP,yaw),NORTH)
+ var brick=ShaderMaterial.new()
+ brick.shader=preload("res://v660/masonry.gdshader")
+ brick.set_shader_parameter("powder",d.a.detail.fields.powder)
+ var lime=d.material("dbcdb5",.92)
  for side in [-1,1]:
   var loc=mid+across*1.119*side+Vector3.UP*10.343
   var size=Vector3(.191,4.84,length-.014)
-  d.box(loc,size,inner,yaw)
+  d.box(loc,size,brick,yaw)
+  # Continue the reveal to the north face beyond the survey endpoint.
+  d.box(loc-axis*(length*.5+.092),Vector3(.191,4.84,.216),brick,yaw)
+  for end in [-1,1]:
+   var jamb=frame*Vector3(1.116*side,10.474,-.14 if end<0 else length+.048)
+   d.box(jamb,Vector3(.223,5.24,.375),lime,yaw)
+   d.box(jamb+Vector3.UP*2.235,Vector3(.245,.78,.399),lime,yaw)
+  d.box(frame*Vector3(side*1.043,10.562,1.622),Vector3(.074,4.458,3.239),lime,yaw)
   d.barrier(loc,size).rotation.y=yaw
-  d.box(loc-Vector3.UP*.989,Vector3(.214,1.598,length),stone,yaw)
-  d.box(loc+Vector3.UP*1.79,Vector3(.292,.108,length),cornice,yaw)
-  for i in 5:
-   d.box(loc+axis*(i-2)*3.864,Vector3(.271,4.811,.214),d.trim,yaw)
  var roof=mid+Vector3.UP*(CEILING+.15)
  var cap=Vector3(2.184,.312,length)
- d.box(roof,cap,d.trim,yaw)
+ d.box(roof,cap,lime,yaw)
  d.barrier(roof,cap).rotation.y=yaw
- for i in 3:
-  var lamp=mid+axis*(i-1)*5.226+Vector3.UP*12.486
-  d.box(lamp,Vector3(.429,.418,.429),d.metal,yaw)
-  d.box(lamp-Vector3.UP*.182,Vector3(.332,.095,.33),d.lit,yaw)
-  var light=OmniLight3D.new()
-  d.add_child(light)
-  light.position=lamp-Vector3.UP*.32
-  light.light_color=Color("ffcd92")
-  light.light_energy=.94
-  light.omni_range=5.81
-  light.distance_fade_enabled=true
-  light.distance_fade_begin=28.
-  light.distance_fade_length=12.
- for side in [-1,1]:
-  var p=NORTH if side==-1 else SOUTH
-  var front=axis*side
-  var y=d.height(p.x,p.z)
-  var size=Vector3(2.283,CEILING-y+.176,.297)
-  for sign_x in [-1,1]:
-   var jamb=p+across*sign_x*1.123+front*.067
-   d.box(jamb+Vector3.UP*(CEILING+y-.156)*.5,Vector3(.231,size.y,.261),cornice,yaw)
-   for j in 8:
-    d.box(jamb+Vector3.UP*(y+.156+.355*j)+front*.086,Vector3(.226,.337,.163),d.trim,yaw)
-   d.box(jamb+Vector3.UP*(CEILING-.178),Vector3(.354,.19,.484),d.trim,yaw)
-  d.box(p+Vector3.UP*(CEILING+.216)+front*.116,Vector3(2.612,.414,.216),stone,yaw)
-  d.box(p+Vector3.UP*(CEILING+.447)+front*.112,Vector3(2.895,.11,.44),d.trim,yaw)
-  var l=Label3D.new()
-  l.text="BASZTOWA"
-  l.font_size=62
-  l.modulate=Color("eee3cf")
-  l.pixel_size=.0047
-  l.position=p+Vector3.UP*(CEILING+.204)+front*.236
-  l.rotation.y=yaw+(PI if side==-1 else 0.)
-  l.visibility_range_end=48.
-  d.add_child(l)
+ # Circular segments with a shallow rise. The measured cap and all four
+ # split collision planes remain continuous above the passage.
+ var arch=SurfaceTool.new()
+ arch.begin(Mesh.PRIMITIVE_TRIANGLES)
+ var depths=[-.15,4.11,8.2,12.29,length+.07]
+ for z in depths:
+  for i in 24:
+   var a=Vector3((i-12)*.086,0.,z-.157)
+   var b=a+Vector3.RIGHT*.086
+   a.y=10.14+sqrt(2.47*2.47-a.x*a.x)
+   b.y=10.14+sqrt(2.47*2.47-b.x*b.x)
+   var top=13.096 if z<1. or z>16. else 12.797
+   var c=Vector3(a.x,top,a.z)
+   var e=Vector3(b.x,top,b.z)
+   var dz=Vector3.BACK*.314
+   for v in [a,b,c,b,e,c,a+dz,c+dz,b+dz,b+dz,c+dz,e+dz,a,a+dz,b,b,a+dz,b+dz]:
+    if z<1.:v.z-=.014*v.x
+    if z>16.:v.z-=.049*v.x
+    arch.add_vertex(frame*v)
+ arch.generate_normals()
+ var ribs=MeshInstance3D.new()
+ ribs.name="Basztowa_Arches"
+ ribs.mesh=arch.commit()
+ ribs.material_override=d.material("c2ae91",.89)
+ d.add_child(ribs)
+ var iron=d.material("2e2c29",.59,.48)
+ var steel=d.material("b2aea2",.57,.31)
+ var oak=d.material("4c382d",.81)
+ # Recesses seen from Kapitulna. Distances along the walls are estimates.
+ for item in [[-1.,10.56,.60,1.14,.91],[-1.,7.43,.68,1.26,1.07],[-1.,3.8,.82,2.38,0.],[1.,8.42,.97,2.53,0.]]:
+  var s=item[0]
+  var w=item[2]
+  var h=item[3]
+  var p=frame*Vector3(1.02*s,0.,item[1])
+  p.y=d.height(p.x,p.z)+item[4]+h*.5
+  var n=-s*across
+  d.box(p,Vector3(.028,h+.097,w+.096),iron,yaw)
+  if item[1]==10.56:
+   d.box(p+n*.02,Vector3(.024,h,w),steel,yaw)
+   d.box(p+n*.043-axis*.23,Vector3(.035,.044,.116),iron,yaw)
+   for y in [-.42,.42]:
+    d.box(p+n*.025+axis*.293+Vector3.UP*y,Vector3(.03,.073,.023),iron,yaw)
+  elif item[1]==7.43:
+   d.box(p+n*.017,Vector3(.014,h-.08,w-.061),d.panes[0],yaw)
+   d.box(p+n*.032,Vector3(.032,h,.034),iron,yaw)
+   d.box(p+n*.032+Vector3.UP*.326,Vector3(.032,.035,w),iron,yaw)
+   d.box(p+n*.026-Vector3.UP*(h*.5+.047),Vector3(.073,.065,w+.164),lime,yaw)
+  else:
+   d.box(p+n*.016,Vector3(.018,h-.12,w-.111),oak,yaw)
+   for y in [-.64,.18,.91]:
+    d.box(p+n*.028+Vector3.UP*y,Vector3(.017,.609 if y<.6 else .39,w-.24),iron,yaw)
+   d.box(p+n*.048+axis*(w*.5-.12)-Vector3.UP*.16,Vector3(.048,.038,.147),steel,yaw)
+ var glass=d.material("fff4db",.32)
+ glass.emission_enabled=true
+ glass.emission=Color("ffde9e")
+ glass.emission_energy_multiplier=1.44
+ var lamp=mid+Vector3.UP*12.018
+ d.box(lamp+Vector3.UP*.448,Vector3(.026,.334,.026),iron,yaw)
+ d.box(lamp+Vector3.UP*.584,Vector3(.114,.049,.114),iron,yaw)
+ d.box(lamp+Vector3.UP*.27,Vector3(.361,.057,.361),iron,yaw)
+ d.box(lamp-Vector3.UP*.166,Vector3(.224,.049,.224),iron,yaw)
+ d.box(lamp-Vector3.UP*.221,Vector3(.044,.094,.044),iron,yaw)
+ for i in 16:
+  var w=.175+.008*i
+  d.box(lamp+Vector3.UP*(i*.024-.125),Vector3(w,.025,w),glass,yaw)
+ for i in 4:
+  var rot=yaw+i*PI*.5+PI*.25
+  d.box(lamp+Basis(Vector3.UP,rot)*Vector3(.173,.054,0.),Vector3(.029,.416,.029),iron,rot,Color.WHITE,0.,-.214)
+ for i in [0,1]:
+  d.box(lamp+Vector3.UP*.248,Vector3(.364,.036,.03),iron,yaw+i*PI*.5)
+ var light=OmniLight3D.new()
+ d.add_child(light)
+ light.position=lamp-Vector3.UP*.31
+ light.light_color=Color("ffdfa9")
+ light.light_energy=1.12
+ light.omni_range=6.4
+ light.distance_fade_enabled=true
+ light.distance_fade_begin=28.
+ light.distance_fade_length=12.
+ print("TW_K8_RIBS ",JSON.stringify([depths,ribs.mesh.get_faces().size(),lamp.y]))
 
 # Split the actual wall plane on the edge, including the second segment of
 # the stepped northern return. No collision or plinth across the opening.
