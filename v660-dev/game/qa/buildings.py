@@ -292,7 +292,7 @@ def main(tag, frontage, count, proofs, e191=None, decf=None, df82=None, stairs=N
             stats['shared']=check_shared(gameplay_log,samples)
         if 'v660/market_wings.gd' in paths:
             from test_market_wings import check_market
-            stats['market']=check_market(gameplay_log,samples)
+            stats['market']=check_market(gameplay_log,samples,revision=int(tag[5:]) if tag.startswith('W660C') and tag[5:].isdigit() else 15)
         if 'v660/regrade_d760.gd' in paths:
             from test_west_survey import west
             stats['west']=west(gameplay_log,samples)

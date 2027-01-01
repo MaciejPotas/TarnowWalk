@@ -419,6 +419,16 @@ class SpotTest(unittest.TestCase):
                     if area=='kreta4' and token=='0.963355':continue
                     with self.assertRaises(ValueError):z13.check(fixture.replace(token,'99',1),True,single=area=='kreta4')
                 start+=fixture
+            if area=='kap13':
+                import kap13
+                wall=dict(coverage=72.345,edges=[3,18,19,0],openings=10,roof_planes=2,wall_panels=9)
+                fixture='TW660 market wings '+json.dumps({'D7CC':wall})+'\n'
+                routes=[[a+(b-a)*j/(n-1) for j in range(n)] for n,a,b in kap13.PATHS]
+                fixture+='TW_K13_ARCH '+json.dumps([.035]*3+[.106]*3)+'\nTW_K13_FOOT '+json.dumps(routes)+'\n'
+                self.assertEqual(kap13.check(fixture,True)['capsules'],297)
+                for token in ('72.345','0.035','0.106','8.29499','8.468277','TW_K13_FOOT'):
+                    with self.assertRaises(ValueError):kap13.check(fixture.replace(token,'99',1),True)
+                start+=fixture
             if area=='wing15':
                 import stara15 as rear
                 wall=dict(coverage=161.956,edges=list(range(1,9)),openings=26,roof_planes=5,wall_panels=11)
@@ -428,7 +438,10 @@ class SpotTest(unittest.TestCase):
                 routes=[[a+(b-a)*j/(n-1) for j in range(n)] for n,a,b in rear.ROUTES]
                 for k,v in [('STEP',[rear.AXIS,rear.TREAD]),('PORTALS',probes),('FOOT',routes),('WALK',walks)]:
                     fixture+='TW_DDB4_'+k+' '+json.dumps(v)+'\n'
-                for token in ('161.956','TW_DDB4_STEP','5.67481','TW_DDB4_WALK','9.487357',str(rear.DEPTH)):
+                lane=[[a+(b-a)*j/(n-1) for j in range(n)] for n,a,b in rear.LANE]
+                fixture+='TW_STARA_RAIL '+json.dumps([.048]*5)+'\nTW_STARA_FOOT '+json.dumps(lane)+'\n'
+                rear.check(fixture,True,True)
+                for token in ('TW_STARA_FOOT','5.759541','0.048','161.956','TW_DDB4_STEP','5.67481','TW_DDB4_WALK','9.487357',str(rear.DEPTH)):
                     with self.assertRaises(ValueError):rear.check(fixture.replace(token,'99',1),True,True)
                 start+=fixture
             if area=='school8':

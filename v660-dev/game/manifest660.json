@@ -179,7 +179,7 @@
     "v660/market_checks.gd": "dcd696a2267009f45508d92d70dd071fcf436673e7e2d8cb5eec4119fe8a1696",
     "v660/market_collision.gd": "316677bc063eac73913dc70e97e6f64a5146cc584d2fde81acce6d610e66036c",
     "v660/market_lime.gdshader": "9d246446789d5c690174cd334c6d204f80210c64c0c2243ca4723e25f813c459",
-    "v660/market_wings.gd": "ad74117299dafa2c4f12684819db2680bf3422ada789b2ccbdc885892f783e24",
+    "v660/market_wings.gd": "d9dc37017707e6aa0d1f9114a0917c78ccc21872124535a90dc44d4c424db483",
     "v660/market_wings.json": "23720ee3806af5b3a17c6b3db9884d0015d87a1e0aa5768e48a6533e8ecbb330",
     "v660/marzenie.gd": "e076ed8fa0ba1f4f4d0140bc4c834fccb5d4d15ab36a0d75eb50b5e6fe4eb60f",
     "v660/masonry.gdshader": "61def3369f16da3e92154a1164aad0ceeb0957ff3ca5bc28c830154b71ac7f28",
@@ -370,7 +370,7 @@
     "v660/urszulanska.gd": "6a8a2c4b51dd5d574982ad454e81eb3ba2875dc655d3f32917927362a2bfca51",
     "v660/verify.gd": "7f6351d6100913b93384cac733cfd8b56922a2c588d3db56c524e82163e858f6",
     "v660/view_offsets.json": "245331b191779aab5e860b03adcad152255f277393f54860cc44b6e43da2ef14",
-    "v660/views.gd": "d0cd0e152cf018b23a8d2df66f850a4f4fd7b0f98ba4189196dd4522cba85e53",
+    "v660/views.gd": "6d5b3bb6bc0b14713245a066dd55a1d1dd2fcefda3df2ecdc25e2a79f333a4c7",
     "v660/views.json": "2db65ce414ae36186dab94004240a5ee8ec3e4ea0a9586c25b014b525ed8ae7a",
     "v660/walowa.gd": "f85e9ff175a0ef15e90991e554f6e779828b4a4fe5a6392097c8c94ac9227394",
     "v660/walowa21.gd": "3e8300c6537e2b425f30d42673725c02741fd124dc967842f7bc263cd1516448",
@@ -409,5 +409,5 @@
     "v660/zydowska8.gd": "b54c17282a02b6450e48570d61d2cf09b947dabae420862511e0c51696f3c632",
     "v660/zydowska9.gd": "f086a0a685e7e0a3a8e95a298e12f894b62f05087bbbf77268dfca2842b1c7b2"
   },
-  "status": "Wilsona 2 in development on W660C190. Packaged files refer to W660C190."
+  "status": "MOS-083 paused at Wilsona 2 on W660C192. Packaged files refer to W660C189."
 }

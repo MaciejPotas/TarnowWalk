@@ -771,6 +771,12 @@ def check_log(log,area,preview):
         zydowska11.check(log,True)
     if area in ('zyd2','zyd4','zyd6') and log.splitlines().count('TW_RYBNY_SNOW (1024.0, 768.0)')!=1:
         raise ValueError('missing roof shelter mask')
+    if area=='kap13':
+        if __package__:
+            from . import kap13
+        else:
+            import kap13
+        kap13.check(log,True)
     if area=='wing15':
         if __package__:
             from . import stara15
