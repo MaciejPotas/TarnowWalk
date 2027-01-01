@@ -1,0 +1,7 @@
+# W660C162 - Wekslarska 1 i Zakątna
+
+[Baza](checkpoint161.md) | [QA](../../qa/README.md) | [narożnik](https://fotopolska.eu/1492/1492181/Tarnow_ul_Wekslarska.jpg) | [daszek](https://s.inyourpocket.com/gallery/125174.jpg) | [od ulicy](https://fotopolska.eu/1492/1492201/Tarnow_ul_Zakatna.jpg) | [bok](https://fotopolska.eu/954/954040/Tarnow_ul_Zakatna.jpg) | [dach](https://fotopolska.eu/604/604446/Tarnow_Hotel_Euro_i_Restauracja_U_Jana.jpg)
+
+- DCF2. Nowe wejście, zastrzały, latarnie, kraty, karty, szyld, okno połaciowe, obramienia i cokół. Usunięte wtórne tablice od Zakątnej, dodane okiennice, boczne wejście, rura i okna. Wygląd lokalu na podstawie zdjęć archiwalnych, bez założenia, że nadal działa. Boczne osie przybliżone. Bez zmiany sceny bazowej, płyty Rynku i Ratusza.
+- weks1 pobiera tylko siatkę Survey DCF2 z market.glb. Kontrola progów rozpoznaje jej własny obiekt kolizji. Pierwszą próbę po rejestracji drzwi odrzucono z powodu błędu wyszukiwania ściany. Po poprawce sprawdzono 21 par, 15 otworów, 10 pomiarów progu do 9,90 mm, 6 dojść i 915 pozycji. Maksymalny skok 9,30 mm.
+- Ocena niezależna obu elewacji 88/100. Po audycie pogłębione dwa mocowania przy szyldzie. Ostatni podgląd 21 ujęć w 12,533 s. QA 380 i flota 6 przeszły. Windows C157, 36 odebranych, 274 otwarte. Przy integracji zachować 679 par, dodać 69 kadrów C158-C162 i pierwsze zestawy DCEF, DCF0, DCF1, DCF2. Sprawdzić oryginalną kolizję DCF2 w pełnej scenie. Do wykonania tyły od Zakątnej.

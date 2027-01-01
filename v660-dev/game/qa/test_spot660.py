@@ -252,6 +252,23 @@ class SpotTest(unittest.TestCase):
                 start+='TW_19_APPROACH '+json.dumps([[x,.001,[3.54]*3] for x in side])+'\n'
                 for token in ('13.305','2.088','1.436','9.491','3.41','3.546','10.197','3.54','11.7729','TW_19_APPROACH'):
                     with self.assertRaises(ValueError):w.check(start[mark:].replace(token,'0',1))
+            if area=='weks1':
+                import wekslarska1 as w1
+                fixture='TW_W1_SURVEY 123 sample\n'
+                for (side,k),positions in w1.BAYS.items():
+                    for i,axis in enumerate(positions):
+                        entry=k==0 and (side,i) in w1.DOORS
+                        profile,hs=w1.DOORS[side,i] if entry else ([10.,1.,2.],[])
+                        fixture+='TW660 bay '+json.dumps(['DCF2',side,k,i,entry,*axis,*profile])+'\n'
+                        if not entry:continue
+                        fixture+='TW660 door paving '+json.dumps(['DCF2',side,i,['road'],[[.004,1.,0,[]]]*5])+'\n'
+                        samples=[[v,'road',.00018,'Rynek/Survey DCF2/Survey DCF2_col'] for v in hs]
+                        fixture+='TW660 access path '+json.dumps(['DCF2',*axis,profile[0],profile[2],-.34,-.94,samples])+'\n'
+                tracks=[[a+(b-a)*j/(n-1) for j in range(n)] for n,(a,b) in zip(w1.COUNTS,w1.STOPS)]
+                fixture+='TW_W1_FOOT '+json.dumps(tracks)+'\n'
+                for token in ('TW_W1_FOOT','5.661298','1.418','5.080254','0.004','0.00018','/Survey DCF2/','TW_W1_SURVEY'):
+                    with self.assertRaises(ValueError):w1.check(fixture.replace(token,'99',1),True)
+                start+=fixture
             if area in ('weks5','weks357'):
                 import wekslarska5 as w5
                 fixture='TW_ARCH_SLOPES {"DCF0":14}\n'

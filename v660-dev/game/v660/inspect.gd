@@ -379,7 +379,19 @@ static func check_thresholds(world,space,town):
   var h=item[4]
   # Look across the whole door face and exclude its own solid wall.
   # A cadastral overlap alone cannot distinguish a passage from a wall.
-  var own=town.get_node("Lot_"+key)
+  var own=town.get_node_or_null("Lot_"+key)
+  if key=="DCF2":
+   # Imported survey mesh, also used without its siblings by spot660.
+   var shell=world.get_node_or_null("Rynek/Survey DCF2")
+   if not shell:shell=town.get_node_or_null("Survey DCF2")
+   if shell:
+    for child in shell.get_children():
+     if child is StaticBody3D:
+      own=child
+      break
+  if not own:
+   push_error("No threshold collider "+key)
+   return
   var ray=PhysicsRayQueryParameters3D.create(p,p+n,1,[own.get_rid()])
   ray.hit_back_faces=true
   var grid=[]

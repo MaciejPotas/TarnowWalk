@@ -523,6 +523,12 @@ def check_log(log,area,preview):
         else:
             import wekslarska19
         wekslarska19.check(log)
+    if area=='weks1':
+        try:
+            from . import wekslarska1
+        except ImportError:
+            import wekslarska1
+        wekslarska1.check(log,True)
     if area=='weks357':
         roofs=[json.loads(line.split(' ',1)[1]) for line in log.splitlines() if line.startswith('TW_ARCH_SLOPES ')]
         if sorted(roofs,key=lambda row:sorted(row))!=[{'DCEF':19},{'DCF0':14},{'DCF1':6}]:
