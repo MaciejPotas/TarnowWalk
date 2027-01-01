@@ -1,5 +1,9 @@
 # QA Tarnów Walk 3D 6.6.0
 
+## Latarnia i bramka Żydowskiej 9 od C177
+
+Użyj zyd9detail. Tylko D828 i cztery ujęcia. Zachowaj D828-lamp9 i D828-sidegate9 dla porównań z C174. Sprawdzaj całą latarnię, wspornik i mocowanie w D828-lantern9 oraz otwarte skrzydło, oba zawiasy i próg w D828-leaf9. Dołącz obie nowe kamery do następnego porównania Windows jako szczegóły ponad zestaw 944 kamer. Dla kontroli całej posesji użyj zyd9.
+
 ## Kraty Krętej 4 od C176
 
 Dla detalu od podwórza użyj kreta4. Powstaje sam DCF9 z 13 trójkątami dachu. Sprawdź pięć ujęć, cztery kraty z rombami i ozdobnymi zwieńczeniami, profil sklepu i 864 próbki przejścia. Po zmianie styku z DCFA użyj zyd13 z pomiarem TW_DCF9_JOIN. Pełna paczka również wymaga tego pomiaru.

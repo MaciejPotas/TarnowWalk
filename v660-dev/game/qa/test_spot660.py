@@ -305,7 +305,7 @@ class SpotTest(unittest.TestCase):
                     if area=='kreta4' and token=='0.963355':continue
                     with self.assertRaises(ValueError):z13.check(fixture.replace(token,'99',1),True,single=area=='kreta4')
                 start+=fixture
-            if area in ('zyd9','zyd11'):
+            if area in ('zyd9','zyd9detail','zyd11'):
                 import zydowska9 as z9
                 fixture='TW_ARCH_SLOPES {"D828":7}\n'
                 for s,k,i,*ref in z9.WINDOWS:
