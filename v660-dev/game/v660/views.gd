@@ -778,6 +778,14 @@ func run(q,start:int,count:int):
     c.global_position=Vector3(portal[0],portal[1],portal[2])
     c.look_at(Vector3(portal[3],portal[4],portal[5]))
     c.fov=portal[6]
+   if r[0]=="D7CD" and j==4 and "--historic" in OS.get_cmdline_user_args():
+    c.global_position=Vector3(230.611,12.832,-175.819)
+    c.look_at(Vector3(232.755,13.114,-170.651))
+    c.fov=94.
+   if r[0]=="D72C" and j==4 and "--historic" in OS.get_cmdline_user_args():
+    c.global_position=Vector3(240.535,13.879,-178.14)
+    c.look_at(Vector3(240.942,14.909,-171.734))
+    c.fov=102.
    if r[0]=="DDB4" and j==4 and "--historic" in OS.get_cmdline_user_args():
     c.global_position=Vector3(327.413,9.816,-115.905)
     c.look_at(Vector3(321.615,10.89,-111.495))
@@ -1107,6 +1115,8 @@ func run(q,start:int,count:int):
    if j==4 and "--historic" in OS.get_cmdline_user_args():
     var eye_walk=c.global_position-c.global_basis.x*1.15
     var lane=STARA_VIEWS[5] if r[0]=="DD17" else (STARA_VIEWS[6] if r[0]=="DDE6" else [])
+    if r[0]=="D7CD":lane=["",231.559,10.965,-173.774,232.063,11.419,-170.295]
+    if r[0]=="D72C":lane=["",239.771,10.657,-176.059,240.528,12.102,-171.608]
     if r[0]=="D7CC":lane=["",248.085,10.45,-177.029,248.442,11.816,-172.89]
     if r[0]=="DDB4":lane=["",324.187,7.671,-115.531,321.365,8.398,-113.24]
     if lane:eye_walk=Vector3(lane[1],lane[2],lane[3])
@@ -1556,6 +1566,21 @@ func run(q,start:int,count:int):
    ["DDE6-yard5",307.44,8.413,-120.223,306.487,10.232,-125.878,86],
    ["DDE6-roof5",307.806,16.847,-120.685,306.91,16.408,-125.912,85],
    ["DD17-split7",317.718,19.68,-129.526,315.214,17.607,-132.723,78],
+   ["D7CD-front9",233.289,12.41,-176.133,234.178,13.47,-170.634,93],
+   ["D7CD-grid9",234.094,10.36,-172.971,234.215,10.32,-170.721,56],
+   ["D7CD-middle9",234.319,13.1,-173.959,234.247,12.93,-170.645,67],
+   ["D7CD-high9",232.867,15.77,-173.856,234.132,16.02,-170.667,64],
+   ["D7CD-pipe9",232.324,10.33,-172.452,232.089,10.16,-170.398,66],
+   ["D7CD-step9",231.859,9.74,-172.701,231.26,9.68,-170.264,64],
+   ["D7CD-gate9",229.598,10.41,-172.588,230.57,10.29,-170.081,65],
+   ["D7CD-crown9",230.877,11.06,-172.319,230.384,10.98,-170.041,56],
+   ["D7CD-wall9",227.558,10.45,-173.677,228.117,10.49,-169.715,81],
+   ["D7CD-walk9",224.288,10.58,-171.031,232.554,11.42,-170.341,84],
+   ["D7CD-back9",228.908,10.71,-166.764,230.347,10.46,-169.833,79],
+   ["D7CD-join11",237.011,10.41,-174.668,235.123,11.23,-170.807,79],
+   ["D7CD-corner9",227.842,12.52,-171.231,232.033,13.51,-168.677,91],
+   ["D7CD-pitch9",231.291,22.07,-173.328,235.06,18.42,-167.12,87],
+   ["D7CD-entry9",222.472,10.55,-172.429,223.597,10.51,-165.783,83],
    ["D72C-front11",239.78,14.18,-178.068,240.917,14.88,-171.831,95],
    ["D72C-arc11",240.15,10.26,-176.336,240.917,10.49,-171.831,88],
    ["D72C-niche11",243.003,10.18,-174.565,243.87,10.2,-172.188,85],
@@ -2173,6 +2198,9 @@ func historic_physics(district,space):
  if not load("res://v660/zydowska.gd").walks_two(space):
   qa.bad+=1
   push_error("Zydowska 2 access")
+ if not preload("res://v660/museum.gd").kap9_walk(space):
+  qa.bad+=1
+  push_error("Kapitulna 9 and museum gate")
  if not preload("res://v660/museum.gd").kap11_walk(space):
   qa.bad+=1
   push_error("Kapitulna 11 access")

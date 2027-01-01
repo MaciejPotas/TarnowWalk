@@ -1,5 +1,9 @@
 # QA Tarnów Walk 3D 6.6.0
 
+## Kapitulna 9 od C196
+
+Wybierz kap9. Wycinek obejmuje tylko oficynę D7CD, mur z furtką, oba brzegi bramy muzeum i teren. Sprawdź 15 ujęć, 543 próbki na 9 trasach i 5 promieni. W headless kontroler ma przejść przez bramę w obie strony trzema torami. Mała furtka pozostaje zamknięta. Wymagaj kap9.check w obu logach i w pełnym Windows. Dodaj D7CD razem z D72C do --baseline-only (44 nowe kadry łącznie). Sprawdź zbliżenie narożnika, wyjście na dziedziniec i obie strony furtki.
+
 ## Kapitulna 11 od C195
 
 Wybierz kap11. Ładuj D72C, teren i trójkąty z Survey backdrop 3 2 wyłącznie w obrębie pomiaru K11_SURVEY. Bez instancjonowania całego GLB. Wymagaj 36/36 trójkątów dachu, 15 ujęć, 348 próbek, 9 promieni i w trybie bez okna trzech dojść na próg. Użyj kap11.check dla obu logów i pełnej sceny. Zachowaj 1167 ujęć C194 i dołącz D72C przez --baseline-only (22 kadry). Dla DDB4 i D7CC to kolejna para, sprawdź oba styki Kapitulnej 11 po integracji. C194 sprzed integracji MOS-083 pozostaje punktem porównania, w szczególności sprawdź nawierzchnie i okna.

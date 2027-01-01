@@ -35,7 +35,7 @@
     "licenses/Walowa.txt": "403e2909bca3e755c6a5e6630063dd06deb0dbb91800e8d78de5481b9c232a92"
   },
   "files_revision": "W660C194",
-  "revision": "W660C195",
+  "revision": "W660C196",
   "source": {
     "citylife/atmosphere.gd": "c352041034a5b16c8392121107129536de9c6143bd4d37f54d53c07c2261659d",
     "citylife/coach.gdshader": "33bf91aa6eebc50d7b23fe6368daed842e2f8307645ceea2602b94151636df1e",
@@ -289,7 +289,7 @@
     "v660/motion_thresholds.json": "c85e24acfc41b1ed227358e3ed9d4e22ff63548eb531f78ff34895f958d45744",
     "v660/motion_traffic.gd": "2b1a5d20b80217ee6ff1ba9c7aa0f57461ab45089c2e069f9c413052578e5f51",
     "v660/municipal_school.gd": "03936ee8d9243422871f46fb0fdf8e8e954646e947008d78384484474eaeeaec",
-    "v660/museum.gd": "30836b97a3ffea3317acf5c0fd9144446492d6500effd79e043e7794bcf93cea",
+    "v660/museum.gd": "ec76da505b290794593fe03c30435f5f4482a3308ccecf67bd5a7b643ab152c0",
     "v660/narutowicza.gd": "da0bf3ecaa66b882145e4ea1df5074be67e8c5b6ee5369d7af56e26c9c0c3a39",
     "v660/north.gd": "51b9d3ccbef1a72367bed673bb723e9b75719ad587dfd65abc9ee21c75306dbb",
     "v660/office7.gd": "1d424725c690df2dd9ebd28765f52fc2190e063ed8fbcc1e4500a573587db801",
@@ -370,7 +370,7 @@
     "v660/urszulanska.gd": "6a8a2c4b51dd5d574982ad454e81eb3ba2875dc655d3f32917927362a2bfca51",
     "v660/verify.gd": "7f6351d6100913b93384cac733cfd8b56922a2c588d3db56c524e82163e858f6",
     "v660/view_offsets.json": "245331b191779aab5e860b03adcad152255f277393f54860cc44b6e43da2ef14",
-    "v660/views.gd": "311b32cd3069d19ac9e6eed068a71ba7db2c081f7858ba00b9674e4d33f5f0c9",
+    "v660/views.gd": "26ea8deee1a1b4c67b94623feec8f9ec0dfccaa6b756f2260d9cbaf07bbe7383",
     "v660/views.json": "2db65ce414ae36186dab94004240a5ee8ec3e4ea0a9586c25b014b525ed8ae7a",
     "v660/walowa.gd": "f85e9ff175a0ef15e90991e554f6e779828b4a4fe5a6392097c8c94ac9227394",
     "v660/walowa21.gd": "3e8300c6537e2b425f30d42673725c02741fd124dc967842f7bc263cd1516448",
@@ -409,5 +409,5 @@
     "v660/zydowska8.gd": "b54c17282a02b6450e48570d61d2cf09b947dabae420862511e0c51696f3c632",
     "v660/zydowska9.gd": "f086a0a685e7e0a3a8e95a298e12f894b62f05087bbbf77268dfca2842b1c7b2"
   },
-  "status": "Kapitulna 11 on MOS-083. Local review 86. Packaged files refer to W660C194."
+  "status": "Kapitulna 9 and museum gates. Local review 87. Packaged files refer to W660C194."
 }

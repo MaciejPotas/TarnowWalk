@@ -419,6 +419,17 @@ class SpotTest(unittest.TestCase):
                     if area=='kreta4' and token=='0.963355':continue
                     with self.assertRaises(ValueError):z13.check(fixture.replace(token,'99',1),True,single=area=='kreta4')
                 start+=fixture
+            if area=='kap9':
+                import kap9
+                fixture='TW660 access totals [0,0,0]\nTW_ANNEX_D7CD planes=6 walls=9\n'
+                routes=[[a+(b-a)*j/(n-1) for j in range(n)] for n,a,b in kap9.PATHS]
+                moves=[[s,x,x,-1.96*s,98] for s,x in kap9.CROSSINGS]
+                for k,v in [('GATE',kap9.GATE),('FOOT',routes),('WALK',moves)]:
+                    fixture+='TW_K9_'+k+' '+json.dumps(v)+'\n'
+                self.assertEqual(kap9.check(fixture,True,True)['capsules'],543)
+                for token in ('planes=6','0.147','0.023','-1.96','8.959085','9.564758','TW_K9_FOOT','98]'):
+                    with self.assertRaises(ValueError):kap9.check(fixture.replace(token,'99',1),True,True)
+                start+=fixture
             if area=='kap11':
                 import kap11
                 fixture='TW660 access totals [11,42,4]\nTW_K11 clay 36/36\n'

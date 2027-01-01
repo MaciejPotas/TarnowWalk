@@ -191,29 +191,34 @@ func partition(a,b,height0,side=0):
  f=Transform3D(Basis(Vector3.UP,atan2(-u.z,u.x)),a+Vector3.UP*g)
  var hh=height0+.755
  var yellow=Color("dfd0b4")
- box(L*.5,height0-hh*.5,0.,L,hh,.293,yellow)
- d.barrier(pt(L*.5,height0-hh*.5,0.),Vector3(L,hh,.287)).rotation.y=f.basis.get_euler().y
- box(L*.5,-.172,0.,L,1.016,.356,Color("897461"))
- box(L*.5,.356,0.,L,.088,.398,ROCK)
- box(L*.5,height0,0.,L,.106,.461,SLATE,2)
- box(L*.5,height0+.088,0.,L,.082,.438,IVORY)
- for i in ceili(L/3.):
-  var x=i*L/ceili(L/3.)
-  if not side or x>.3:
-   box(x,height0*.5-.202,0.,.464,height0+.433,.463,ROCK)
-   box(x,height0+.032,0.,.524,.134,.526,SLATE)
- for j in ceili(L*12.):
-  var u2=rng.randf_range(.075,L-.075)
-  var depth=rng.randf_range(.073,.283)
-  var hue=Color("dfd0b4").darkened(rng.randf_range(.027,.107))
-  for s in S:
-   box(u2,.4+depth*.5,s*.149,.067,depth,.016,hue)
-   box(u2,height0-.051-depth*.5,s*.149,.026,depth,.016,hue)
- for i in ceili(L/.39):
-  var x=(i+.5)*L/ceili(L/.39)
-  box(x,.137,.188,.328,.016,.028,ROCK)
-  box(x,height0-.158,0.,.346,.077,.329,LIME)
+ if side==-1:
+  gate9(g)
+  for sample in ceili(L*12.)*3:rng.randf()
+ else:
+  box(L*.5,height0-hh*.5,0.,L,hh,.293,yellow)
+  d.barrier(pt(L*.5,height0-hh*.5,0.),Vector3(L,hh,.287)).rotation.y=f.basis.get_euler().y
+  box(L*.5,-.172,0.,L,1.016,.356,Color("897461"))
+  box(L*.5,.356,0.,L,.088,.398,ROCK)
+  box(L*.5,height0,0.,L,.106,.461,SLATE,2)
+  box(L*.5,height0+.088,0.,L,.082,.438,IVORY)
+  for i in ceili(L/3.):
+   var x=i*L/ceili(L/3.)
+   if not side or x>.3:
+    box(x,height0*.5-.202,0.,.464,height0+.433,.463,ROCK)
+    box(x,height0+.032,0.,.524,.134,.526,SLATE)
+  for j in ceili(L*12.):
+   var u2=rng.randf_range(.075,L-.075)
+   var depth=rng.randf_range(.073,.283)
+   var hue=Color("dfd0b4").darkened(rng.randf_range(.027,.107))
+   for s in S:
+    box(u2,.4+depth*.5,s*.149,.067,depth,.016,hue)
+    box(u2,height0-.051-depth*.5,s*.149,.026,depth,.016,hue)
+  for i in ceili(L/.39):
+   var x=(i+.5)*L/ceili(L/.39)
+   box(x,.137,.188,.328,.016,.028,ROCK)
+   box(x,height0-.158,0.,.346,.077,.329,LIME)
  if not side:return
+ if side==-1:height0=preload("res://v660/promenade.gd").floor_sample(d,pt(L-1.106,0.,-.18))-g+2.403
  var post=L-.241 if side==1 else .241
  box(post,height0*.5,0.,.49,height0+.604,.532,ROCK)
  step_band(post,height0+.101,.244,.513,LIME)
@@ -239,6 +244,34 @@ func partition(a,b,height0,side=0):
  for y in [.223,1.424,1.716]:box(u0,y,.854,.057,.044,1.515,IRON,2)
  d.barrier(pt(u0,1.009,.854),Vector3(.067,2.025,1.515)).rotation.y=f.basis.get_euler().y
 
+static func kap9_walk(space):
+ var a=Vector3(236.685,4.,-170.918)
+ var b=Vector3(231.675,4.,-170.108)
+ var wall=Vector3(231.59,4.,-170.02)
+ var end=Vector3(224.5,4.,-168.73)
+ var axis=wall.direction_to(end)
+ var out=axis.cross(Vector3.UP)
+ var paths=[]
+ for depth in [.897,1.173,1.443]:
+  paths.append([a+out*depth,b+out*depth,56])
+  paths.append([b+out*depth,end+out*depth,79])
+ var museum=end.lerp(Vector3(221.34,4.,-168.14),.5)
+ for dx in [-.76,0.,.76]:
+  var pos=museum+axis*dx
+  paths.append([pos+out*1.86,pos-out*2.091,46])
+ var hits=[]
+ for dx in [.166,.649,1.106,1.561,2.104]:
+  var p=wall+axis*dx+Vector3.UP*6.186
+  var hit=space.intersect_ray(PhysicsRayQueryParameters3D.create(p+out,p-out*.66,1))
+  if not hit:return false
+  hits.append((hit.position-p).dot(out))
+ print("TW_K9_GATE ",JSON.stringify(hits))
+ return preload("res://v660/wekslarska13.gd").check_tracks(space,paths,"TW_K9_FOOT ")
+
+func museum_gates():
+ partition(Vector3(213.042,0.,-166.63),Vector3(221.34,0.,-168.14),1.898,1)
+ partition(Vector3(224.5,0.,-168.73),Vector3(231.59,0.,-170.02),1.898,-1)
+
 func square():
  m.group="Kapitulna"
  wing([206.385,-155.308,215.725,-157.208,19.145],15.296,3,true)
@@ -247,8 +280,7 @@ func square():
  iron_lamp(12.32,12.823,.669)
  # Walls from market-source.osm 913610794, 913610796, 913610797.
  # A 3.21 m opening breaks the first wall along gate 913610795.
- partition(Vector3(213.042,0.,-166.63),Vector3(221.34,0.,-168.14),1.898,1)
- partition(Vector3(224.5,0.,-168.73),Vector3(231.59,0.,-170.02),1.898,-1)
+ museum_gates()
  partition(Vector3(215.725,0.,-157.208),Vector3(220.443,0.,-143.264),1.729)
  partition(Vector3(220.443,0.,-143.264),Vector3(222.566,0.,-136.964),1.717)
  partition(Vector3(213.073,0.,-140.893),Vector3(220.443,0.,-143.264),1.672)
@@ -391,6 +423,100 @@ const HAS_ANNEX=true
 const COURT_D7CD=[[236.685, -170.918, 17.9278], [237.645, -167.408, 18.0078], [243.895, -144.558, 18.4078], [247.865, -130.028, 19.5078], [240.245, -127.538, 19.4678], [235.815, -141.648, 18.3278], [232.915, -150.858, 17.9478], [237.685, -152.478, 18.2678], [232.445, -166.638, 18.0378], [232.315, -167.258, 18.0978], [231.675, -170.108, 17.6778]]
 const PITCH_D7CD=[[[237.215, -152.318, 17.9178], [233.145, -150.938, 18.1178], [238.205, -148.208, 21.0278], [240.055, -150.918, 19.4678]], [[236.685, -170.918, 17.9278], [231.675, -170.108, 17.6778], [231.875, -169.208, 18.2478], [234.735, -167.438, 19.6978], [236.695, -170.868, 17.9578]], [[232.445, -166.638, 18.0378], [237.685, -152.478, 18.2678], [237.215, -152.318, 17.9178], [240.055, -150.918, 19.4678], [234.735, -167.438, 19.6978], [231.875, -169.208, 18.2478], [232.315, -167.258, 18.0978]], [[233.145, -150.938, 18.1178], [232.915, -150.858, 17.9478], [235.655, -142.148, 18.1978], [238.565, -146.918, 21.0378], [238.205, -148.208, 21.0278]], [[243.845, -144.728, 18.3778], [237.645, -167.408, 18.0078], [236.695, -170.868, 17.9578], [234.735, -167.438, 19.6978], [240.055, -150.918, 19.4678], [238.205, -148.208, 21.0278], [238.565, -146.918, 21.0378]], [[243.875, -144.638, 18.3378], [243.845, -144.728, 18.3778], [238.565, -146.918, 21.0378], [235.655, -142.148, 18.1978], [235.695, -142.038, 18.0978]]]
 
+# Kapitulna 9, single street axis and narrow west return.
+func annex_front9(top,side,gutter):
+ var lime=Color("eae1c9")
+ var iron=Color("383532")
+ var brass=Color("d4a14c")
+ var x=L*.497
+ var low=preload("res://v660/promenade.gd").floor_sample(d,pt(x,0.,.274))-f.origin.y
+ var span=top-low
+ box(L*.5,low-.159,.027,L,.761,.096,Color("777369"))
+ box(L*.5,top-.176,.05,L,.18,.154,LIME)
+ box(L*.5,top-.073,.101,L,.089,.215,lime)
+ if side:return
+ for level in 3:
+  var y=low+span*[.189,.468,.772][level]
+  var w=1.112 if level==0 else 1.197
+  var h=[.981,.954,1.914][level]
+  box(x,y,.036,w+.155,h+.15,.125,Color("817b6e"))
+  box(x,y,.102,w+.047,h+.047,.058,iron,2)
+  box(x,y,.132,w-.108,h-.102,.044,Color("52616a") if level==2 else Color("495057"),2)
+  box(x,y,.163,.061,h,.037,iron,2)
+  if level==2:box(x,y+.448,.166,w,.065,.037,iron,2)
+  box(x,y-h*.5-.066,.096,w+.189,.059,.209,SLATE,2)
+  if level==0:
+   for s in S:
+    for t in [-.816,-.544,-.272,0.,.272,.544,.816]:
+     var left=maxf(-w*.5,t-h*.5)
+     var right=minf(w*.5,t+h*.5)
+     beam(Vector3(x+left,y+s*(left-t),.191),Vector3(x+right,y+s*(right-t),.191),.014,iron,2,7)
+   for s in S:
+    box(x+s*w*.5,y,.192,.042,h+.038,.044,iron,2)
+    box(x,y+s*h*.5,.192,w+.037,.042,.044,iron,2)
+ var drain=L-.138
+ var bottom=preload("res://v660/promenade.gd").floor_sample(d,pt(drain,0.,.223))-f.origin.y
+ beam(Vector3(drain,bottom+.175,.154),Vector3(drain,top-.091,.154),.071,gutter,2,12)
+ beam(Vector3(drain,top-.091,.154),Vector3(drain,top,.013),.07,gutter,2,12)
+ beam(Vector3(drain,bottom+.191,.154),Vector3(drain,bottom+.092,.338),.068,gutter,2,12)
+ for j in 5:box(drain,bottom+.562+j*1.806,.116,.169,.054,.248,iron,2)
+ var gas=drain-.471
+ box(gas,bottom+.154,.078,.47,.424,.165,Color("858583"),2)
+ box(gas,bottom+.159,.163,.423,.361,.034,Color("a7a7a2"),2)
+ box(gas,bottom+.619,.077,.486,.528,.163,iron,2)
+ box(gas,bottom+.619,.164,.452,.493,.033,brass)
+ plaque(gas,bottom+.621,.183,"GAZ",.071,iron)
+ for k in 5:box(gas,bottom+.427+.016*k,.181,.254,.006,.008,iron,2)
+
+func gate9(g):
+ # Keep the museum entrance clear. The small arched gate is closed.
+ var x=L-1.106
+ var r=.663
+ var iron=Color("35302d")
+ var wall=Color("ded1b6")
+ var low=preload("res://v660/promenade.gd").floor_sample(d,pt(x,0.,-.18))-g
+ var spring=low+1.452
+ var top=low+2.389
+ for pair in [[0.,x-r],[x+r,L+.107]]:
+  var width=pair[1]-pair[0]
+  var mid=(pair[0]+pair[1])*.5
+  box(mid,(top-.647)*.5,0.,width,top+.647,.294,wall)
+  box(mid,low-.112,0.,width,.633,.336,Color("887967"))
+  d.barrier(pt(mid,(top-.647)*.5,0.),Vector3(width,top+.647,.294)).basis=f.basis
+ for j in 32:
+  var a=PI*j/32.
+  var b=PI*(j+1)/32.
+  var u=x+r*cos(a)
+  var v=x+r*cos(b)
+  var y=spring+r*sin(a)
+  var h=spring+r*sin(b)
+  for s in S:
+   m.layer(1).quad(pt(u,y,s*.147),pt(v,h,s*.147),pt(v,top,s*.147),pt(u,top,s*.147),f.basis.z*s,wall)
+  m.layer(1).quad(pt(u,y,.147),pt(v,h,.147),pt(v,h,-.147),pt(u,y,-.147),f.basis*Vector3(-cos(a),-sin(a),0.),ROCK)
+ arc(x,spring,0.,r,.663,.033,iron)
+ for i in range(-5,6):
+  var u=i*.119
+  var h=spring+sqrt(r*r-u*u)
+  box(x+u,(low+h)*.5,0.,.022,h-low,.028,iron,2)
+  if i%2==0:
+   for dy in [.275,1.317]:dot(x+u,low+dy,0.,.047,iron,.054,2)
+ for y in [.148,1.099,1.426]:box(x,low+y,0.,r*2.,.042,.044,iron,2)
+ for s in S:
+  box(x+s*(r-.013),(spring+low)*.5,0.,.048,spring-low,.049,iron,2)
+  for k in 3:
+   var u=x+s*(.112+.207*k)
+   m.ring(pt(u,low+1.256,0.),f.basis.z,.098,.012,iron,2,16)
+ box(x-.537,low+.989,-.033,.147,.041,.074,Color("8e7754"),2)
+ d.barrier(pt(x,(low+top)*.5,0.),Vector3(2.*r,top-low,.046)).basis=f.basis
+ box(L*.5,top-.046,0.,L+.196,.115,.387,ROCK)
+ for i in 43:
+  var u=(i+.5)*L/43.
+  var color=Color("954b34").darkened((i%5)*.021)
+  m.box(pt(u,top+.033,0.),Vector3(L/43.+.002,.097,.482),color,1,0.,f.basis*Basis(Vector3.RIGHT,-.21))
+  beam(Vector3(u,top+.025,-.235),Vector3(u,top+.126,.233),.029,color,1,8)
+ box(L-1.947,low+1.488,-.176,.126,.184,.078,iron,2)
+ dot(L-1.947,low+1.49,-.221,.023,ROCK,.024,2)
+
 func annex_9():
  var pier=StaticBody3D.new()
  pier.name="Kapitulna_9_D7CD"
@@ -398,7 +524,7 @@ func annex_9():
  var faces=PackedVector3Array()
  var limestone=Color("dfd0b4")
  var gutter=Color("62645e")
- var openings={0:2,6:3,7:2,8:5,10:1}
+ var openings={6:3,7:2,8:5}
  m.group="Kapitulna_9"
  # The two main-market walls and arcade are still on Rynek/Market walls.
  # The registered setback of wall 4 is inside the main block, well behind
@@ -421,38 +547,43 @@ func annex_9():
    # D72C covers the adjacent face on the common line.
    m.layer(1).quad(p+inward,q+inward,b+inward,a+inward,-f.basis.z,limestone)
    continue
-  m.layer(1).quad(p,q,b,a,f.basis.z,limestone)
+  m.layer(1).quad(p,q,b,a,f.basis.z,Color("eae1c9") if i in [0,8,9,10] else limestone)
   if i==4:continue
   var top=minf(a.y,b.y)-g
   # The hip falls steeply into the small north-east valley.
   # Wall caps overlap the metal drip under the measured vertices.
   m.tube(a,b,.082,gutter,2,12)
   m.tube(a-Vector3.UP*.09,b-Vector3.UP*.09,.102,ROCK,1,10)
+  if i in [0,9,10]:
+   annex_front9(top,i!=0,gutter)
+   for unused in (5 if i==0 else (2 if i==10 else 0)):rng.randf()
+   continue
   box(L*.5,top-.662,-.073,L,1.219,.142,limestone)
   step_band(L*.5,top-.425,.078,L+.026,LIME)
   box(L*.5,-.295,.062,L,1.619,.141,Color("998878"))
   box(L*.5,.549,.081,L,.093,.198,ROCK)
-  for level in [1,2]:
-   step_band(L*.5,(top-.56)*level/3.,.067,L,LIME)
+  if i!=8:
+   for level in [1,2]:step_band(L*.5,(top-.56)*level/3.,.067,L,LIME)
   if not openings.has(i):continue
   var pace=L/openings[i]
   for j in openings[i]:
    var x=pace*(j+.5)
    var point=pt(x,0.,.48)
    var grade0=preload("res://v660/promenade.gd").floor_sample(d,point)-g
-   var w=.694 if i==10 else minf(pace*.438,1.19)
+   var w=minf(pace*.438,1.19)
    for level in 3:
-    if i==10 and level==0:continue
+    if i==8 and j<2 and level<2:
+     rng.randf()
+     continue
     var hh=(top-.569)/3.
     var y=hh*(level+.532)
-    if level==0 and ((i==0 and j==1) or (i==8 and j==2)):
+    if level==0 and i==8 and j==2:
      door(x,grade0+.015,.194,1.383,minf(2.38,hh-.236),DARK_OAK,true)
      box(x,grade0+.031,.199,1.621,.101,.485,ROCK)
-     if i==0:signboard(x-.911,grade0+1.929,.264,.337,"9",.164,BLUE,IVORY)
-     else:iron_lamp(x+.969,grade0+2.464,.669)
+     iron_lamp(x+.969,grade0+2.464,.669)
      continue
     var sh=1.637 if level==1 else 1.423
-    sash(x,y,w,sh,DARK_OAK if i==0 else WOOD,2,false,.153)
+    sash(x,y,w,sh,WOOD,2,false,.153)
     box(x,y-sh*.5-.087,.177,w+.316,.102,.318,ROCK)
     box(x,y+sh*.5+.116,.156,w+.317,.103,.247,LIME)
     if level==1:
