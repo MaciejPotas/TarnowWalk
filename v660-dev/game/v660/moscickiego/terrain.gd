@@ -343,18 +343,25 @@ static func approach34(d):
     var inside=49.47-.055*t-.023*maxf(t-18.,0.)-maxf(0.,3.8-t)*.21
     inside+=.147*maxf(0.,t-50.)
     var outside=60.06+.066*minf(25.,t)-.043*maxf(0.,t-31.)
+    var curve=clampf(2.-t,0.,12.)
+    outside+=.05*curve*curve
+    inside-=.052*curve*curve
     var edge=minf(s-inside,outside-s)
     var axis_h=-.158+.006*clampf(t,0.,15.)+.0102*clampf(t-15.,0.,25.)+.0065*clampf(t-40.,0.,16.)
     var crown=1.-smoothstep(.1,6.6,absf(s-55.55))
     var ground=axis_h-.084+.132*crown
     ground+=.104*(1.-smoothstep(-1.26,.34,edge))*smoothstep(1.43,3.8,absf(t+.84))
     ground+=.062*smoothstep(56.,61.,s)
-    var influence=smoothstep(38.1,47.78,s)*(1.-smoothstep(62.,70.,s))*smoothstep(-11.,-.12,t)
+    var influence=smoothstep(38.1,47.78,s)*(1.-smoothstep(63.,71.,s))*smoothstep(-13.6,-5.,t)
+    ground-=.064*(1.-smoothstep(-6.,1.,t))
+    ground+=.021*(1.-smoothstep(0.,2.1,absf(t-14.45)))
     level=lerpf(level,-13.446+ground,influence)
-    if s>40. and s<68.:
-     var radius=clampf(-t+2.,0.,8.)
-     var throat=edge+.073*radius*radius
-     d.data[k+1]=maxf(d.data[k+1],minf(throat,13.58+t))
+    if (s>40. or (s>29. and t>40.83)) and s<68.:
+     var throat=edge
+     if t>40.83 and t<48.62 and s<47.:
+      throat=maxf(edge,minf(2.4-absf(t-45.1),s-30.))
+     if t> -6. and t<40.83:d.data[k+1]=throat
+     else:d.data[k+1]=maxf(d.data[k+1],minf(throat,13.58+t))
      if throat> -1. and t> -6. and d.data[k+2]>=0.:d.data[k+2]=1.
    if absf(level-old)<.00001:continue
    var key=Vector2i(x,z)

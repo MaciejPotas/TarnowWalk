@@ -170,6 +170,7 @@ void fragment(){
  vec2 bumps=vec2(0.);
  if(margin> -1.08){
   for(int i=p.x< -158. ? 0 : 27;i<zebra.length();i++){
+   if(i==16 || i==2)continue; // Sikorskiego is surveyed in the corner frame below.
    vec2 offset=p-zebra[i].xy;
    if(dot(offset,offset)>(i==30?77.:(i==13?49.:31.)))continue;
    vec2 axis=zebra[i].zw;
@@ -325,19 +326,35 @@ void fragment(){
   vec2 q=vec2(dot(rel,vec2(-.989746,.142839)),dot(rel,vec2(.142839,.989746)));
   float s=q.x;
   float t=q.y;
+  if(s>28. && s<42. && t> -22. && t< -4.){
+   float stripe=s-35.96-.095*(t+12.);
+   float crossing=strip(t+12.22,4.52,pix);
+   ramp=max(ramp,strip(stripe-.91,3.21,pix));
+   paint=max(paint,crossing*strip(stripe,1.98,pix)*strip(fract(t+.72)-.5,.249,pix));
+   float bike=strip(stripe-2.978,.968,pix)*crossing;
+   road=mix(road,vec3(.39,.063,.045),bike*.84);
+   paint=max(paint,bike*strip(abs(stripe-2.978)-.83,.148,pix)*strip(fract(t+.25)-.5,.242,pix));
+  }
   if(s>40. && s<67. && t> -6.){
    float center=56.59-.037*t;
    float split=center-3.57;
-   float crosswalk=strip(t+.875,2.1,pix);
+   float crosswalk=strip(t+.95-.035*(s-48.),2.,pix);
    ramp=max(ramp,crosswalk);
-   float band=strip(fract(s+.36)-.5,.242,pix);
-   paint=max(paint,crosswalk*band*strip(s-54.,5.81,pix));
+   float band=strip(fract(s-.25)-.5,.242,pix);
+   paint=max(paint,crosswalk*band*strip(s-54.25,5.86,pix));
    float stop=strip(t-4.726-.031*(s-52.6),.254,pix)*strip(s-52.83,3.378,pix);
    paint=max(paint,stop*strip(fract(s+.03)-.5,.26,pix));
    float pair=strip(abs(s-center)-.132,.061,pix)*step(-5.4,t);
    float dash=strip(fract(t*.25)-.5,.276,pix);
    float divider=strip(s-split,.063,pix)*step(4.79,t)*max(dash,1.-smoothstep(14.,15.,t));
    paint=max(paint,max(pair,divider)*(1.-crosswalk)*smoothstep(.18,.37,margin));
+   float shoulder=strip(s-center-3.15,.064,pix)*smoothstep(3.,10.,t);
+   paint=max(paint,shoulder);
+   for(int i=0;i<2;i++){
+    float a=13.+float(i)*12.-t;
+    paint=max(paint,mos_arrow(vec2(a,s-split-1.79),1.,pix));
+    paint=max(paint,mos_arrow(vec2(a,s-split+1.79),-1.,pix));
+   }
    float grass=strip(s-47.92+.061*t,.655,pix)*smoothstep(1.,4.,t)*(1.-smoothstep(39.,40.,t));
    float track=strip(s-45.93+.061*t,1.016,pix)*smoothstep(-1.,1.,t);
    paving=mix(paving,blocks*vec3(1.1,.612,.468),track);

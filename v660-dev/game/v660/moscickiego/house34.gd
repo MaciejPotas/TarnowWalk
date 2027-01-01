@@ -56,6 +56,20 @@ static func prepare(p):
    elif i in [20,21]:a[2]=12.654
    else:a[2]=-1.1
    if i in [9,16]:a[2]=minf(3.43,a[2])
+   # Snap shared garden valleys and peaks on all adjoining faces at once.
+   # The measured pitch is 3:4. Keep each collector 0.19 m above the sheet.
+   if i in [6,30,31,32,34,41,42,51,57,58] and a[2]>12.99:
+    var s=-(a[0]+558.4)*.989746+(a[1]-90.04)*.142839
+    var t=(a[0]+558.4)*.142839+(a[1]-90.04)*.989746
+    if t>15.9 and t<40.18:
+     var k=roundi((t-15.95)/3.)
+     var snap=v(s,15.95+3.*k,15.4 if k%2 else 13.15)
+     for n in 3:a[n]=snap[n]
+ for j in 4:
+  var t=18.95+j*6.
+  var x=17.51-(t-14.84)*.00705
+  for sign0 in BOTH:
+   p.append(["Roof",[v(16.32,t,15.4),v(x,t,15.4),v(x-sign0*.02115,t+sign0*3.,13.15),v(16.32,t+sign0*3.,13.15)]])
  # Extend the sheet at the side eaves. Cross gables meet it along paired valleys.
  var ridge=[v(23.34,.91,17.192),v(23.36,2.95,17.182),v(23.49,5.9,17.122),v(23.50,8.52,17.122),v(23.66,40.27,17.032)]
  var edge=[v(30.76,40.25,14.075)]
@@ -279,11 +293,13 @@ func gardens():
  plane(-558.4,90.04,-577.93759,92.85964)
  for t in [18.95,24.95,30.95,36.95]:
   for s in BOTH:
-   var basis=rot*Basis(Vector3.RIGHT,-s*.643501)
-   m.box(pt(16.917,BASE+14.28,-t-s*1.52),Vector3(1.238,.146,3.89),TIN,1,0.,basis)
-   rod(16.32,15.46,-t,16.32,13.156,-t-s*3.06,.067,TIN)
+   rod(16.32,15.4,-t,16.32,13.15,-t-s*3.,.067,TIN)
+   rod(16.32,13.15,-t-s*3.,17.54,13.15,-t-s*3.,.067,TIN)
   if t>36.:continue
   var turn=rot*Basis(Vector3.RIGHT,-.643501)
+  for offset in [.45,1.71]:
+   var y=15.4-.75*offset
+   part(18.17,y+.092,-t-offset,3.479,.223,.126,TIN)
   for i in 3:
    var x=17.003+1.166*i
    m.box(pt(x,BASE+14.84,-t-1.08),Vector3(1.146,.102,2.147),STONE,1,0.,turn)
@@ -295,17 +311,18 @@ func gardens():
    var w=.86 if x==10.1 else .683
    if x0<x-w:part((x-w+x0)*.5,y,.003,x-w-x0,.021,.012,Color("b19c84"))
    x0=x+w
- for seg in [[.94,13.11],[15.87,39.72]]:
-  var a=v(36.91,seg[0],0.)
-  var b=v(36.91,seg[1],0.)
+ for seg in [[19.74,.244,36.911,.244],[36.91,.244,36.91,13.11],[36.91,15.87,36.91,42.84],[36.91,42.84,30.11,43.48]]:
+  var a=v(seg[0],seg[1],0.)
+  var b=v(seg[2],seg[3],0.)
   plane(a[0],a[1],b[0],b[1])
   part(span*.5,.087,0.,span,.598,.246,STONE)
   for h in [.455,1.546]:part(span*.5,h,0.,span,.058,.064,SLATE)
   var n=ceili(span/.16)
   for i in n+1:part(span*i/n,1.024,0.,.031 if i%12 else .101,1.319,.072,WOOD)
   solid(span*.5,.805,0.,span,1.769,.192,"Fence"+str(int(seg[0])))
-  a=v(37.644,seg[0],0.)
-  b=v(37.644,seg[1],0.)
+ for seg in [[37.644,.94,37.644,13.11],[37.644,15.87,37.644,40.93],[37.64,.93,40.91,.93],[40.91,.93,42.51,2.84],[42.51,2.84,42.46,11.9],[42.46,11.9,37.64,11.9],[37.64,17.74,42.08,17.74],[42.08,17.74,40.71,39.86],[40.71,39.86,39.43,42.05],[39.43,42.05,37.64,42.05]]:
+  var a=v(seg[0],seg[1],0.)
+  var b=v(seg[2],seg[3],0.)
   hedge(a[0],a[1],b[0],b[1],1.921,BASE,"34")
 
 func tiles():
@@ -324,8 +341,8 @@ func tiles():
   var t=a[1]
   var h=12.846+.506*t if t<5. else (19.8-.51*t if x<4. else 20.25-.496*t)
   var turn=rot*Basis(Vector3.RIGHT,.469 if t<5. else -.464)
-  m.box(pt(x,BASE+h+.057,-t),Vector3(1.217,.167,1.462),TIN,1,0.,turn)
-  m.box(pt(x,BASE+h+.148,-t),Vector3(1.041,.081,1.275),SLATE,1,0.,turn)
+  m.box(pt(x,BASE+h+.034,-t),Vector3(1.217,.167,1.462),TIN,1,0.,turn)
+  m.box(pt(x,BASE+h+.125,-t),Vector3(1.041,.081,1.275),SLATE,1,0.,turn)
  for x in [4.67,16.92]:rod(x,12.83,-14.91,10.86,16.302,-7.92,.086,GREEN)
  rod(1.164,16.31,-6.83,20.94,16.302,-6.71,.082,GREEN)
  rod(23.34,17.188,-.91,23.66,17.052,-40.27,.094,TIN)

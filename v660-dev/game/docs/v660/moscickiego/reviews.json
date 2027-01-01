@@ -1507,5 +1507,33 @@
         "18/15/11/9/9/8/3/4/5 · 148 pomiarów ścian i 30 próbek drzwi. Zgodne oba uskoki i tył, ciągły styk z DF42."
       ]
     ]
+  ],
+  "DF77": [
+    "LOCAL_ACCEPTED",
+    "MOS-072",
+    "Tabliczka uproszczona, dokładne położenie wnęki i stolarka interpretowane.",
+    "Sprawdzić drzewa w mieście, dokończyć wlot i przesunąć kadr żywopłotu na chodnik.",
+    [
+      [
+        "mos-34a1",
+        25,
+        "12/3/2/4/1/2/0/0/1 · Rzut narożnika i częściowe nakrycie."
+      ],
+      [
+        "mos-34b",
+        71,
+        "17/15/11/7/7/7/4/1/2 · Siedem osi na trzech kondygnacjach przy Mościckiego, dwa balkony, cztery galerie, sześć dużych szczytów i mniejszy nad wejściem."
+      ],
+      [
+        "mos-34f1",
+        82,
+        "18/17/13/7/9/8/4/3/3 · 59 kadrów z DF78, poprawione stopnie, obróbka górnych okien i wygląd wnęki."
+      ],
+      [
+        "mos-34g",
+        88,
+        "18/17/13/9/9/8/5/4/5 · 62 kadry. Szyny opierają się na połaci i zachodzą w ramy. Przejście od 32 do końca galerii i z powrotem."
+      ]
+    ]
   ]
 }

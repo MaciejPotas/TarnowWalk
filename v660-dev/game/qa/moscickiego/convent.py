@@ -14,7 +14,7 @@ def check(folder):
     lines=(folder/'inspect.log').read_text('utf-8-sig').splitlines()
     require(not any('ERROR:' in line or 'WARNING:' in line for line in lines),'city log')
     parcels={r['id']:r for r in map(json.loads,(folder/'parcels.jsonl').read_text('utf8').splitlines())}
-    for key,n in [('DF7E',16),('DF7D',17),('DF7F',4),('D67B',12),('DF7C',10),('D67A',5),('DF37',9),('DA10',11),('DF7B',14),('D967',12),('DF79',6),('DF7A',8),('DF44',6),('E056',9),('DF43',4),('D74B',14),('E8F1',10),('E7E6',7),('DF78',4),('E191',8),('D6A9',13),('DF41',7)]:
+    for key,n in [('DF7E',16),('DF7D',17),('DF7F',4),('D67B',12),('DF7C',10),('D67A',5),('DF37',9),('DA10',11),('DF7B',14),('D967',12),('DF79',6),('DF7A',8),('DF44',6),('E056',9),('DF43',4),('D74B',14),('E8F1',10),('E7E6',7),('DF78',4),('E191',8),('D6A9',13),('DF41',7),('DF77',15)]:
         row=parcels[key]
         require(not row['issues'] and not row['unverified_edges'] and
                 row['direct_contacts']==row['ground']==row['samples']==n,key)
@@ -93,7 +93,14 @@ def check(folder):
                     (-775.24,-13.889,64.84),(-776.04,-14.000,60.27)]
     require(len(trees)==4 and all(math.dist(tuple(map(float,entry.split(','))),point)<.01
                                   for entry,point in zip(trees,expected_trees)),'tree grades at 33')
+    trees=[tuple(map(float,line.split('(',1)[1].split(')',1)[0].split(','))) for line in lines if line.startswith('TW_MOS tree34 ')]
+    require(len(trees)==15 and math.dist(trees[0],(-580.81,-13.395,89.23))<.01,'corner tree at 34')
+    for x,y,z in trees[1:]:
+        t=.142839*(x+558.4)+.989746*(z-90.04)
+        require(1.9<t<42 and abs(t-14.54)>3.4 and -13.6<y< -12.81,'clear entrance at 34')
     expected={
+        'OldTownEast/DF77_Main':(-568.404,91.433,-13.342,.092,.092),
+        'OldTownEast/DF77_Side':(-589.335,109.149,-13.023,.033,.033),
         'OldTownEast/DF41_Entry':(-786.136,56.864,-13.944,.064,.064),
         'OldTownEast/D6A9_Entry':(-781.149,54.671,-13.893,.113,.113),
         'OldTownEast/DF78_Entry':(-553.070,89.313,-13.254,.16,.16),
@@ -137,14 +144,15 @@ def check(folder):
         key,x,z,y,h,_,_,scans=json.loads(line[len(prefix):])
         if key=='D67A':
             require(math.dist((x,z),(-410.47,80.34))>1.25,'door inside gable gap')
-        if key not in ('D6A9','DF41','DF78','osm-1021606367','E7E6','E8F1','D74B','DF43','E056','DF44','DF79','D967','DF7B','DA10','DF37','DF7C','DF7D','DF7E','D67B'):
+        if key not in ('DF77','D6A9','DF41','DF78','osm-1021606367','E7E6','E8F1','D74B','DF43','E056','DF44','DF79','D967','DF7B','DA10','DF37','DF7C','DF7D','DF7E','D67B'):
             continue
         owner=scans[0][3]
         require(owner in expected and len(scans)==3 and
                 all(s[3]==owner and abs(s[2])<.006 for s in scans),key+' obstruction')
         sill=y-h/2
         # The first sample on each DF7C approach falls on a lower tread.
-        first_drop={'OldTownEast/DF41_Entry':.064,'OldTownEast/D6A9_Entry':.113,
+        first_drop={'OldTownEast/DF77_Main':.092,'OldTownEast/DF77_Side':.033,
+                    'OldTownEast/DF41_Entry':.064,'OldTownEast/D6A9_Entry':.113,
                     'OldTownEast/DF78_Entry':.16,'OldTownEast/Entry31B':.073,'OldTownEast/E8F1_Entry':.027,'OldTownEast/D74B_Main':.035,'OldTownEast/DF43_Main':.017,'OldTownEast/DA10_Main':.127,'OldTownEast/DA10_West':.128,
                     'OldTownEast/DF7C_East':.047,'OldTownEast/DF7C_Gate':.163,
                     'OldTownEast/DF7C_Shop':.150,'OldTownEast/DF7C_Rent':.047}
@@ -152,7 +160,7 @@ def check(folder):
                 math.dist((x,z,sill,sill-scans[1][0],sill-scans[2][0]),expected.pop(owner))<.006,
                 key+' door shift')
     require(not expected,('missing doors',list(expected)))
-    print('Corner and gardens: 206 edge checks, 35 doors, 105 approach samples')
+    print('Corner and gardens: 221 edge checks, 37 doors, 111 approach samples')
 
 
 if __name__=='__main__':
