@@ -70,6 +70,8 @@ C134_DETAILS=frozenset('historic-'+name for name in (
     'DD16-sign','DD16-portal','DD16-street','DD16-roof','DD16-north',
     'E091-front','E091-grille','E091-arch','E091-return','E091-roof','DD16-join'))
 
+KAP14_DETAILS=frozenset('historic-E0B2-'+v for v in
+    'front14 shop14 panel14 door14 frame14 top14 join14 lamp14 stone14 angle14 back14 square2 edge2 ground2 gate2 iron2 blind2 rail2 middle2 right2 roof2 toward2 name2'.split())
 KAP12_DETAILS=frozenset('historic-E0B3-'+v for v in
     'front12 toward12 back12 left12 right12 gate12 lamp12 panel12 pipe12 frame12 green12 vents12 cornice12 base12 join12'.split())
 KAP10_DETAILS=frozenset('historic-DC66-'+v for v in
@@ -269,6 +271,10 @@ def new_baselines(original,images,ids,new_ids,details=False,relocate=False,garde
     ensure(not set(ids).intersection(new_ids),'baseline-only lot cannot receive a review')
     ensure(len(new_ids)==len(set(new_ids)) and all(key.isalnum() for key in new_ids),'baseline-only ids')
     additions={'views/'+pid+'-'+view for pid in new_ids for view in VIEWS|{'control'}}
+    if 'E0B2' in new_ids:
+        ensure('E0B3' in new_ids or ('E0B3' in ids and KAP12_DETAILS<=set(original)),
+               'keep Kapitulna 12 before adding 14')
+        additions.update(KAP14_DETAILS)
     if 'E0B3' in new_ids:
         ensure('DC66' in new_ids or ('DC66' in ids and KAP10_DETAILS<=set(original)),
                'keep Kapitulna 10 before adding 12')
@@ -435,7 +441,7 @@ def evidence(folder, before, ids, use_startup=False, baseline_only=(), details=F
         with Image.open(folder/(key+'.jpg')) as im:
             ensure(im.size==(1920,1080),key)
             stats=ImageStat.Stat(im.convert('L'))
-            minimum=12 if key in C143_DETAILS or key in C146_DETAILS or key in C151_DETAILS or key in C157_DETAILS or key in C158_DETAILS or key in C163_DETAILS or key in C169_DETAILS or key in C174_DETAILS or key in KAP12_DETAILS or key in KAP10_DETAILS or key in KAP8_DETAILS or key in KAP9_DETAILS or key in KAP11_DETAILS or key in KAP13_DETAILS or key in SQUARE15_DETAILS or key in SQUARE19_DETAILS or key in WING15_DETAILS or key in SCHOOL_DETAILS or key in PIEKARSKA_DETAILS or key in RYBNY9_DETAILS or key in PHARMACY_DETAILS or key in C182_DETAILS or (stara and key in ('views/DDE6-pedestrian','views/DD17-pedestrian')) else 3
+            minimum=12 if key in C143_DETAILS or key in C146_DETAILS or key in C151_DETAILS or key in C157_DETAILS or key in C158_DETAILS or key in C163_DETAILS or key in C169_DETAILS or key in C174_DETAILS or key in KAP14_DETAILS or key in KAP12_DETAILS or key in KAP10_DETAILS or key in KAP8_DETAILS or key in KAP9_DETAILS or key in KAP11_DETAILS or key in KAP13_DETAILS or key in SQUARE15_DETAILS or key in SQUARE19_DETAILS or key in WING15_DETAILS or key in SCHOOL_DETAILS or key in PIEKARSKA_DETAILS or key in RYBNY9_DETAILS or key in PHARMACY_DETAILS or key in C182_DETAILS or (stara and key in ('views/DDE6-pedestrian','views/DD17-pedestrian')) else 3
             ensure(4<stats.mean[0]<249 and stats.stddev[0]>minimum,'flat frame '+key)
         code=hashlib.sha256(images[key][0]).hexdigest()
         ensure(code not in seen,'duplicate frame '+key)

@@ -1,5 +1,9 @@
 # QA Tarnów Walk 3D 6.6.0
 
+## Kapitulna 14 i plac Rybny 2 od C204
+
+Wybierz kap14. Wczytaj tylko E0B1, E0B2, E0B3, lokalny teren i wybrane trójkąty z dwóch kafli dachów. W obu logach wymagaj kap14.check, a bez okna także sześciu dojść kontrolerem. Po zmianie E0B2 sprawdź sąsiednią bramę w kap12. Dla Windows po C201 użyj --baseline-only DC66,E0B3,E0B2. Do 1278 ujęć dochodzi 24 + 22 + 30. Porównaj szczególnie dach z widokiem pełnej sceny.
+
 ## Kapitulna 12 od C203
 
 Wybierz kap12. Generuj tylko DC66, E0B3 i E0B2 z lokalnym terenem i fragmentem dachu. W obu logach wymagaj kap12.check. Sprawdź kontakt na stopniu i trzy dojścia kontrolerem bez okna. Środkowa brama zastąpiła skrajne prawe drzwi. Zmiana liczby okien E0B3 dotyczy również wycinka kap10. Dla Windows po C201 użyj --baseline-only DC66,E0B3 i zachowaj 1278 pierwotnych ujęć. Dochodzi 24 + 22.

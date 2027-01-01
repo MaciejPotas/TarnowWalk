@@ -419,9 +419,27 @@ class SpotTest(unittest.TestCase):
                     if area=='kreta4' and token=='0.963355':continue
                     with self.assertRaises(ValueError):z13.check(fixture.replace(token,'99',1),True,single=area=='kreta4')
                 start+=fixture
+            if area=='kap14':
+                import kap14
+                fixture='TW660 access totals [25,165,11]\n'
+                for tile in kap14.TILES:fixture+='TW_KAP_TILE '+json.dumps(tile)+'\n'
+                for edge,(x,z,y,w,h,nx,nz) in kap14.GATES.items():
+                    for level in range(3):
+                        for i in (range(3) if edge==6 else range(1,5) if level else range(2)):
+                            fixture+='TW660 bay '+json.dumps(['E0B2',edge,level,i,not level and not i,x,z,y,w,h])+'\n'
+                    samples=[[y-h*.5,'floor',0,'test/E0B2_Face_'+str(edge)]]*3
+                    fixture+='TW660 access path '+json.dumps(['E0B2',x,z,y,h,nx,nz,samples])+'\n'
+                    for key,v in [('grid',[None]*9),('clearance',[None]*15),('stance',[[]]*5),('paving',[[0,1,0,[]]]*5)]:
+                        fixture+='TW660 door '+key+' '+json.dumps(['E0B2',edge,0,['floor'] if key=='paving' else [],v])+'\n'
+                moves=[[u,v,v,.665,y,12] for u,y in [(1.817,7.616),(7.273,6.759)] for v in (-.25,0,.25)]
+                walk=fixture+'TW_E0B2_WALK '+json.dumps(moves)+'\n'
+                kap14.check(walk,True,True)
+                for key in ('1.817','7.273','E0B2_Face_1','E0B2_Face_6','TW660 door paving','TW_KAP_TILE','TW660 bay'):
+                    with self.assertRaises(ValueError):kap14.check(walk.replace(key,'0',1),True,True)
+                start+=walk
             if area=='kap12':
                 import kap12
-                fixture='TW660 access totals [25,149,13]\n'
+                fixture='TW660 access totals [25,162,14]\n'
                 for level in range(2):
                     for i,u in enumerate((1.611,3.966,7.175,10.367,12.761)):
                         door=not level and i==2

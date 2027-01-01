@@ -1786,6 +1786,7 @@ const SCOPES={
  "zyd11":[["DCFA","D828","osm-213811661"],[325,-130],["DCFA-front11","DCFA-door11","DCFA-shop11","DCFA-feet11","DCFA-rise11","DCFA-roof11","DCFA-to911","DCFA-from911","DCFA-joint11","DCFA-yard11","DCFA-grate11","DCFA-east11","DCFA-west11","DCFA-balcony11","DCFA-rails11","DCFA-vents11","DCFA-return11","DCFA-sash11","DCFA-corner11","DCFA-behind911","DCFA-upper911"]],
  "zyd3":[["DDB2","DDE6"],[300,-131],["DDB2-front3","DDB2-row3","DDB2-step3","DDB2-entry3","DDB2-mail3","DDB2-glass3","DDB2-utility3","DDB2-window3","DDB2-lamp3","DDB2-upper3","DDB2-eave3","DDB2-angle3","DDB2-east3","DDB2-join5","DDB2-roof5","DDB2-rear3","DDB2-gable3","DDB2-whole3","DDB2-both3","DDB2-lip3","DDB2-fixing3","DDB2-seam3","DDE6-door5","DDE6-west5","DDE6-roof5"]],
  "zyd5":[["DDE6","DD17"],[307,-132],["DDE6-front5","DDE6-row5","DDE6-entry5","DDE6-step5","DDE6-windows5","DDE6-door5","DDE6-above5","DDE6-attic5","DDE6-joint7","DDE6-pipe7","DDE6-stara5","DDE6-west5","DDE6-yard5","DDE6-roof5","DDE6-bracket5","DDE6-rake5","DDE6-recess5","DD17-public0","DD17-public1","DD17-public2","DD17-public3","DD17-public4","DD17-walk","DDE6-walk","DD17-door7","DD17-split7","DD17-glass7","DD17-front7","DD17-roof7"]],
+ "kap14":[["E0B3","E0B2","E0B1"],[266,-197],["E0B2-front14","E0B2-shop14","E0B2-panel14","E0B2-door14","E0B2-frame14","E0B2-top14","E0B2-join14","E0B2-lamp14","E0B2-stone14","E0B2-angle14","E0B2-back14","E0B2-square2","E0B2-edge2","E0B2-ground2","E0B2-gate2","E0B2-iron2","E0B2-blind2","E0B2-rail2","E0B2-middle2","E0B2-right2","E0B2-roof2","E0B2-toward2","E0B2-name2"]],
  "kap12":[["DC66","E0B3","E0B2"],[248,-189],["E0B3-front12","E0B3-toward12","E0B3-back12","E0B3-left12","E0B3-right12","E0B3-gate12","E0B3-lamp12","E0B3-panel12","E0B3-pipe12","E0B3-frame12","E0B3-green12","E0B3-vents12","E0B3-cornice12","E0B3-base12","E0B3-join12"]],
  "kap10":[["E0B4","DC66","E0B3"],[239,-185],["DC66-row10","DC66-east10","DC66-west10","DC66-main10","DC66-end10","DC66-shop10","DC66-door10","DC66-gate10","DC66-post10","DC66-bars10","DC66-grille10","DC66-step10","DC66-pipe10","DC66-light10","DC66-upper10","DC66-attic10","DC66-roof10"]],
  "kap8":[["E0B4","DC66"],[221,-186],["E0B4-front8","E0B4-row8","E0B4-left8","E0B4-right8","E0B4-shop8","E0B4-number8","E0B4-grille8","E0B4-steps8","E0B4-first8","E0B4-top8","E0B4-pair8","E0B4-end8","E0B4-angle8","E0B4-gallery8","E0B4-gold8","E0B4-rail8","E0B4-high8","E0B4-south8","E0B4-north8","E0B4-toward8","E0B4-back8","E0B4-box8","E0B4-window8","E0B4-east8","E0B4-west8","E0B4-lamp8","E0B4-paving8"]],
@@ -1946,11 +1947,11 @@ func start():
  surface.add_child(scene)
  scene.set_process(false)
  terrain_and_finishes(scene)
- if group_name in ["kap8","kap10","kap12"] and not survey_roof(true):
+ if group_name in ["kap8","kap10","kap12","kap14"] and not survey_roof(true):
   push_error("Missing Basztowa survey")
   get_tree().quit(2)
   return
- var measure_entries=group_name in ["kap12","kap10","kap8","kap9","kap11","kap13","wing15","school8","zyd2","zyd4","zyd6","kreta4","kreta6","zyd15","zyd13","zyd11","zyd3","zyd5","zyd7","zyd9detail","zyd9","zak2","zak4","zak6","zak8","weks1","weks357","weks3","weks5","weks7","zak16","pass15","weks15","zak14","weks13","weks11","weks9return","weks9","bibi","weksyard","weks46","weks4","weks6","tickets","bp5","hotel","gate17","heritage","gable12","inn","innroof","lanepair"] or "DD16" in targets or "DCF3" in targets or "DCF6" in targets or "DC35" in targets or "DC36" in targets
+ var measure_entries=group_name in ["kap14","kap12","kap10","kap8","kap9","kap11","kap13","wing15","school8","zyd2","zyd4","zyd6","kreta4","kreta6","zyd15","zyd13","zyd11","zyd3","zyd5","zyd7","zyd9detail","zyd9","zak2","zak4","zak6","zak8","weks1","weks357","weks3","weks5","weks7","zak16","pass15","weks15","zak14","weks13","weks11","weks9return","weks9","bibi","weksyard","weks46","weks4","weks6","tickets","bp5","hotel","gate17","heritage","gable12","inn","innroof","lanepair"] or "DD16" in targets or "DCF3" in targets or "DCF6" in targets or "DC35" in targets or "DC36" in targets
  if measure_entries:scene.measuring=true
  var built=[]
  if group_name in ["baytower","baylas","baysow","bay25","bay8","bay6","bay68","bay4","bay468"] and await bay_sources():
@@ -2023,6 +2024,8 @@ func start():
    corner(scene,row)
    initial_doors=scene.entrance_points.get("twL02",[]).size()
    built.append(row[0])
+ if group_name=="kap12":preload("res://v660/rybna.gd").new().corner_only(scene)
+ if group_name=="kap14":preload("res://v660/rybna.gd").new().streets(scene)
  await scene.finish_joinery()
  if group_name=="kreta6":
   if not slopes(["DCF8","DCF7"]):
@@ -2528,7 +2531,7 @@ func start():
    return
   await get_tree().physics_frame
   await get_tree().physics_frame
- if group_name in ["zyd4","zyd2","school8","wing15","kap11","kap10","kap12"] and DisplayServer.get_name()=="headless":
+ if group_name in ["zyd4","zyd2","school8","wing15","kap11","kap10","kap12","kap14"] and DisplayServer.get_name()=="headless":
   if not await four_steps():
    push_error(group_name+" stair approach")
    get_tree().quit(2)
@@ -3818,8 +3821,11 @@ func survey_roof(k8=false):
  city.name="City"
  surface.add_child(city)
  var transforms={}
- var tile_name="Survey backdrop 2 2" if k8 else "Survey backdrop 3 2"
+ var tiles=["Survey backdrop 2 2" if k8 else "Survey backdrop 3 2"]
+ if group_name in ["kap12","kap14"]:tiles.append("Survey backdrop 3 2")
+ var loaded=0
  var region=AABB(Vector3(212.,7.,-197.),Vector3(16.,21.,21.))
+ if group_name=="kap14":region=AABB(Vector3(245.,3.,-219.),Vector3(29.,24.,39.))
  if group_name=="kap12":region=AABB(Vector3(224.,5.,-202.),Vector3(46.,24.,27.))
  if group_name=="kap10":region=AABB(Vector3(212.,5.,-202.),Vector3(51.,24.,27.))
  var work=preload("res://v660/museum.gd").new()
@@ -3833,9 +3839,11 @@ func survey_roof(k8=false):
    if key=="mesh":mesh=state.get_node_property_value(i,j)
   if i>0:pose=transforms.get(state.get_node_path(i,true),Transform3D.IDENTITY)*pose
   transforms[state.get_node_path(i)]=pose
-  if mesh==null or str(state.get_node_name(i))!=tile_name:continue
+  var tile_name=str(state.get_node_name(i))
+  if mesh==null or tile_name not in tiles:continue
   var clip=SurfaceTool.new()
   clip.begin(Mesh.PRIMITIVE_TRIANGLES)
+  var roof_faces=0
   var pts=mesh.get_faces()
   for k in range(0,pts.size(),3):
    var a=pose*pts[k]
@@ -3843,6 +3851,7 @@ func survey_roof(k8=false):
    var b=pose*pts[k+1]
    var c=pose*pts[k+2]
    if k8 and region.has_point(b) and region.has_point(c):
+    if minf(a.y,minf(b.y,c.y))>16.5:roof_faces+=1
     clip.set_normal((c-a).cross(b-a).normalized())
     for p in [a,b,c]:clip.add_vertex(p)
    elif not k8 and work.is_k11_vertex(b) and work.is_k11_vertex(c):
@@ -3853,7 +3862,11 @@ func survey_roof(k8=false):
   if not tile.mesh:return false
   tile.mesh.surface_set_material(0,scene.plaster)
   city.add_child(tile)
-  if k8:return true
+  if k8:
+   loaded+=1
+   print("TW_KAP_TILE ",JSON.stringify([tile_name,roof_faces]))
+   if loaded==tiles.size():return true
+   continue
   work.clay_k11(true)
   work.install_fronts()
   return scene.has_node("Kapitulna_11_Clay") and scene.has_node("Kapitulna_11")
@@ -7129,6 +7142,8 @@ func four_steps():
  var results=[]
  var passed=0
  var faces=[[Vector3(289.435,0.,-140.178),Vector3(293.845,0.,-141.258),1.091,6.900205],[Vector3(287.085,0.,-163.938),Vector3(283.425,0.,-163.238),1.372,7.103122]]
+ if group_name=="kap14":
+  faces=[[Vector3(261.51,0.,-183.18),Vector3(268.6,0.,-184.14),1.817,7.616],[Vector3(268.94,0.,-184.77),Vector3(268.4,0.,-198.44),7.273,6.759]]
  if group_name=="kap12":
   faces=[[Vector3(247.22,0.,-181.23),Vector3(261.51,0.,-183.18),7.175,8.12439]]
  if group_name=="kap10":
@@ -7171,8 +7186,11 @@ func four_steps():
    if group_name in ["kap10","kap12"]:finish=.313
    if group_name=="kap11":finish=.469
    if group_name=="wing15":finish=.357
+   if group_name=="kap14":
+    if walker.is_on_floor() and absf(delta.dot(axis)-dx)<.04 and absf(delta.dot(out)-.665)<.02 and absf(delta.y-face[3])<.06:passed+=1
+    continue
    if absf(delta.dot(axis)-dx)<.041 and absf(delta.dot(out)-finish)<.018 and absf(delta.y-face[3])<.012 and count>4:passed+=1
- print({"kap12":"TW_K12_WALK ","kap10":"TW_K10_WALK ","kap11":"TW_K11_WALK ","wing15":"TW_DDB4_WALK ","school8":"TW_E08E_WALK ","zyd2":"TW_E08B_WALK ","zyd4":"TW_D76E_WALK "}[group_name],JSON.stringify(results))
+ print({"kap14":"TW_E0B2_WALK ","kap12":"TW_K12_WALK ","kap10":"TW_K10_WALK ","kap11":"TW_K11_WALK ","wing15":"TW_DDB4_WALK ","school8":"TW_E08E_WALK ","zyd2":"TW_E08B_WALK ","zyd4":"TW_D76E_WALK "}[group_name],JSON.stringify(results))
  controller.queue_free()
  return passed==3*faces.size()
 
@@ -7469,7 +7487,7 @@ func terrain_and_finishes(d):
   preload("res://v660/bima.gd").landing(d,saved)
  var center=SCOPES[group_name][1]
  var half=144 if group_name=="mosfork" else 83 if group_name in ["mos43","mos43group"] else 65 if group_name in ["mosw2","mosw2group"] else 72 if group_name=="mos23" else 48 if SCOPES[group_name][0].size()>1 or group_name in ["twL02","heritage","mos18","mos20","mos22","mos21","mos23","mos24","mos25","mos27","mos28","mos120","mos29","mos30","mos31b","mos32","mos34"] else 24
- if group_name in ["kap8","kap10","kap12","square19"]:half=24
+ if group_name in ["kap8","kap10","kap12","kap14","square19"]:half=24
  if group_name=="baytower":
   for x in [624,672,720]:
    for z in [480,528]:d.terrain(x,z)

@@ -784,6 +784,12 @@ def check_log(log,area,preview):
         if len(profiles)!=15 or any(len(row)!=3 or not all(abs(v-(.29 if 6<=i<9 else .37))<.003 for v in row)
                                     for i,row in enumerate(profiles)):
             raise ValueError('Rynek 15 contacts')
+    if area=='kap14':
+        try:
+            from . import kap14
+        except ImportError:
+            import kap14
+        kap14.check(log,True,not preview)
     if area=='kap12':
         if __package__:
             from . import kap12
@@ -1094,7 +1100,7 @@ def probe(dst,area):
     check_package(dst)
     name=f'headless-{area}.log'
     subprocess.run([sys.executable,'-B',str(GAME/'qa/engine660.py'),'--mode','headless',
-                    '--timeout','65',str(dst),'--log-file',name,'--quit-after','13000' if area in ('mos43','mos43group') else '9000' if area in ('mos41','mos41group','mospu30','mospu30group','mospu31','mospu31group','mos86','mos86group','mos36','mos36group','mos34','mos34group') else '4800' if area in ('kap8','mosw2','mosw2group','mos47','mos47group','mos45','mos45group','mos35','mos35group','mos33','mos33group','mos32','mos32group','mos31b','mos31bgroup','mos31','mos31group','mos30','mos30group','mos29','mos29group','mos120','mos120group','mos28','mos28group','mos27','mos27group','mos26','mos26group','mos25','mos24','mos24group','mosgardens','mosortho','mos21','mos23') else '2200' if area in ('mosw1','mosw1group','mos18','moscorner','mos20','mos22','zyd2','school8') else '1200' if area in ('baylas','mos17','mosrow') else '600',
+                    '--timeout','65',str(dst),'--log-file',name,'--quit-after','13000' if area in ('mos43','mos43group') else '9000' if area in ('mos41','mos41group','mospu30','mospu30group','mospu31','mospu31group','mos86','mos86group','mos36','mos36group','mos34','mos34group') else '4800' if area in ('kap8','mosw2','mosw2group','mos47','mos47group','mos45','mos45group','mos35','mos35group','mos33','mos33group','mos32','mos32group','mos31b','mos31bgroup','mos31','mos31group','mos30','mos30group','mos29','mos29group','mos120','mos120group','mos28','mos28group','mos27','mos27group','mos26','mos26group','mos25','mos24','mos24group','mosgardens','mosortho','mos21','mos23') else '2200' if area in ('mosw1','mosw1group','mos18','moscorner','mos20','mos22','zyd2','school8') else '1200' if area in ('kap14','baylas','mos17','mosrow') else '600',
                     *(['--fixed-fps','60'] if area in ('mosw2','mosw2group','mosw1','mosw1group','mos47','mos47group','mos45','mos45group','mos43','mos43group','mos41','mos41group','mospu30','mospu30group','mospu31','mospu31group','mos86','mos86group','mos36','mos36group','mos35','mos35group','mos34','mos34group','mos33','mos33group','mos32','mos32group','mos31b','mos31bgroup','mos31','mos31group','mos30','mos30group','mos29','mos29group','mos120','mos120group','mos28','mos28group','mos27','mos27group','mos26','mos26group','mos25','mos24','mos24group','mos23','kap8','kap9','kap11','wing15','school8','zyd2','zyd3','zyd4','zyd5','bay468','baytower','baysow','baylas') else []),
                     '--','--spot660','--area='+area],check=True)
     check_headless(dst,dst/name,area)

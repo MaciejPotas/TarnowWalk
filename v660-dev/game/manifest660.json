@@ -35,7 +35,7 @@
     "licenses/Walowa.txt": "403e2909bca3e755c6a5e6630063dd06deb0dbb91800e8d78de5481b9c232a92"
   },
   "files_revision": "W660C201",
-  "revision": "W660C203",
+  "revision": "W660C204",
   "source": {
     "k63/arch.gd": "e2b160e6071025f7a2d4372d7c4a0e180c832862d0951aa299b88aebfd62c059",
     "k63/backdrop.gd": "cb72f5c1cb45cad7cdc16d73e5ff59c6acf88e417a62bbe20fabd255e1a6f1ec",
@@ -119,7 +119,7 @@
     "v660/diag_bench.gd": "431b57ccc3c955482e7e56f228cf447e280bfd4ec5abc586f53ca712850fc4ee",
     "v660/diag_store.gd": "fe43163c24cfa2413084ef5ce98da59fb20f41d7ff3932ae48b9a332542e7097",
     "v660/diag_test.gd": "fd781a4f4930e9dd4ace83f9235a28b1026bcac9718e8c6f3bf7cd8a739ea4cd",
-    "v660/district.gd": "469c5a238fb1d84b0c68e083faede4926b5799bd423f2aedb3a5462ae5e02e03",
+    "v660/district.gd": "b19d0347f9dc93af9a99c57c572ec475ed1e845bf8be15b1e392a9d359628df2",
     "v660/door_audit.gd": "c84414270edbfeb816b104e40d7a6e23a3971a44fe40c0984d1d10bdf0fb203c",
     "v660/dress_window.gdshader": "9c073268dee2afb50707c7dfad78283c000222db0338427cc7984a6e492909f3",
     "v660/drive_checks.gd": "905503850fe34591ec2edf8dc61543cf8876ccecf7787e8da90c9b15f58a81b4",
@@ -157,7 +157,7 @@
     "v660/hungarian_square.gd": "d89c790b558cd0b93c6405c0944b997c91468cdca83a9799a64ea21e87e5eec4",
     "v660/infill.gd": "622729b9c287653f77776a19942046dd16f5cd7745f5ba4aaac17dd3061e6f54",
     "v660/infill.json": "91440bf432954a865c3bd4f55e0a33aaeae0b429c1c2f8b2d60b32d353afd2bf",
-    "v660/inspect.gd": "37e937f6713f9edbc72cdda70e05449a52d5121e4b2ba10c57c8c9fe1de881de",
+    "v660/inspect.gd": "4de78c91cda6d6a2d90474e496ce6cac4ddefc10210bbdb299f41b2c3858d976",
     "v660/jets.gdshader": "75460897eb5cf308320dfe1c3813eb050c70502f17d938cf31078c275462c486",
     "v660/kaczkowskiego.gd": "8fde2a56a367aecb699fc84f5569df4bb88864af5836243a8acecdf59ea388e0",
     "v660/kapitulna8.gd": "d8c2548a04186d2bc327da4be276e5b1e0ef97963f23891bfa89202498c0f320",
@@ -241,7 +241,7 @@
     "v660/revisit.json": "b72aebef3126cd2733baa6ed942c5ff257c30913b1b7a78ddf82e75e3a4762aa",
     "v660/rider_views.gd": "93205964d39401e92881066769f8cb11813d8cc543be9cb1f5096b3ab7e49f56",
     "v660/river.json": "9deb15133e92fcf7f226faf53ee63a584a3af68d41da985c0a811670104339a6",
-    "v660/rybna.gd": "53dcdcf6904b3c9bfb704a0ce88c4717f116a2dc9348ebca9418023db46f4492",
+    "v660/rybna.gd": "2bc0f8cf3c4627b000877936f499015a327a62e743e431e24e114410569477f2",
     "v660/rybny.gd": "e88f6f9743bb597336777e9590d30bf4d0135614b9edf24aa4436ff0dc7ca089",
     "v660/rynek2_wing.gd": "11c0291578f04bc15fe7911959c9420d65d4476c28840bae2ec1a84f00680c96",
     "v660/rynek5_bay.gd": "2f08ed1609ee01bc824b04086eae7eff93264e5cca43cc520cbc46408abf252f",
@@ -289,7 +289,7 @@
     "v660/urszulanki.gd": "431f90f387c4018a6d02c0d5661df3ccd0f5289615f2a333bb828fa2df9c00aa",
     "v660/urszulanska.gd": "6a8a2c4b51dd5d574982ad454e81eb3ba2875dc655d3f32917927362a2bfca51",
     "v660/verify.gd": "7f6351d6100913b93384cac733cfd8b56922a2c588d3db56c524e82163e858f6",
-    "v660/views.gd": "d8bb7c6334ea69fd929407a5a9307def4f0cebcba3c16d5b1f2e632767ececb1",
+    "v660/views.gd": "563de81bee04cd8c190841d83004c13b24518d0090ef96b42d1d991d718112da",
     "v660/views.json": "2db65ce414ae36186dab94004240a5ee8ec3e4ea0a9586c25b014b525ed8ae7a",
     "v660/view_offsets.json": "245331b191779aab5e860b03adcad152255f277393f54860cc44b6e43da2ef14",
     "v660/walowa.gd": "f85e9ff175a0ef15e90991e554f6e779828b4a4fe5a6392097c8c94ac9227394",
@@ -412,5 +412,5 @@
     "v660/kapitulna10.gd": "e6068d832074e0019b1de0fb53680f52aabfa7e281e0f4cf0be361f32fb792a8",
     "v660/kapitulna12.gd": "644c0cecfa44baa9d5674c84930765ec06072c1e54479c462e11bb8d0f0adf96"
   },
-  "status": "Kapitulna 12 central gate and green surrounds, 15 local views. Windows baseline W660C201."
+  "status": "Kapitulna 14 and plac Rybny 2, local verification only. Windows baseline remains C201."
 }

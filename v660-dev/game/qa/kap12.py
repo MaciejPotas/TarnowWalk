@@ -12,7 +12,7 @@ def check(log,local=False,walking=False):
         return [json.loads(v[len(prefix):]) for v in lines if v.startswith(prefix)]
     def face(prefix):
         return [r[2:] for r in rows('TW660 '+prefix+' ') if r[:2]==['E0B3',0]]
-    if local and rows('TW660 access totals ')!=[[25,149,13]]:
+    if local and rows('TW660 access totals ')!=[[25,162,14]]:
         raise ValueError('incomplete corner')
     windows=face('bay')
     if len(windows)!=10 or {(r[0],r[1]) for r in windows}!={(k,i) for i in range(5) for k in (0,1)}:
