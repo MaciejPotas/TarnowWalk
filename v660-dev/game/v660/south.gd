@@ -1212,6 +1212,86 @@ func rear_house():
     var u=L*(j+.31)/27.
     beam(Vector3(u,15.773,.097),Vector3(u,18.842,-10.761),.022,Color("73453b"),1,6)
 
+static func seven_probes(space):
+ var east=Vector3(339.03,0.,-76.91)
+ var west=Vector3(329.97,0.,-74.34)
+ var along=east.direction_to(west)
+ var street=along.cross(Vector3.UP)
+ var routes=[]
+ for offset in [1.01,1.35,1.75]:
+  routes.append([east+street*offset,west+street*offset,98])
+ for x in [1.68,4.51,7.47]:
+  for offset in [-.27,0.,.27]:
+   var p=east+along*(x+offset)
+   routes.append([p+street*.82,p+street*1.78,17])
+ return preload("res://v660/wekslarska13.gd").check_tracks(space,routes,"TW_W7_FOOT ")
+
+func seven_bay(level,index,x,bottom,width,height):
+ var p=pt(x,bottom+height*.5,0.)
+ if d.measuring:d.survey_bays.append(["DCEF",2,level,index,level==0,p.x,p.z,p.y,width,height])
+ if level==0:
+  if not d.entrance_points.has("DCEF"):d.entrance_points["DCEF"]=[]
+  d.entrance_points["DCEF"].append([p,f.basis.z,f.basis.x,height])
+  if d.measuring:d.survey_doors.append(["DCEF",p,f.basis.z,f.basis.x,height,width,2,index])
+
+func seven_leaf(x,y,side,opened):
+ var color=Color("222121")
+ var hinge=x+side*.687
+ var step=side*(.615 if opened else -.679)
+ var depth=.158 if opened else .012
+ for b in [.267,1.766]:
+  beam(Vector3(hinge,y+b,.141),Vector3(hinge,y+b,.365),.036,color,2)
+  box(hinge,y+b,.179,.093,.149,.032,color,2)
+  beam(Vector3(hinge,y+b-.059,.351),Vector3(hinge,y+b+.059,.351),.034,color,2)
+ for i in 7:
+  var t=i/6.
+  var u=hinge+step*t
+  var z=.351+depth*t
+  var b=2.073+.165*sqrt(1.-pow(1.-t,2.))
+  beam(Vector3(u,y,z),Vector3(u,y+b+.089,z),.018 if i%6==0 else .009,color,2,6)
+  dot(u,y+b+.046,z,.022,color,.026,2)
+  if i<6:
+   var top=2.073+.165*sqrt(1.-pow(1.-t-1./6.,2.))
+   beam(Vector3(u,y+b,z),Vector3(u+step/6.,y+top,z+depth/6.),.016,color)
+ for b in [.034,.267,.607,1.363,1.766]:
+  beam(Vector3(hinge,y+b,.351),Vector3(hinge+step,y+b,.351+depth),.022,color,2)
+ for b in [.436,.985,1.562]:
+  var r=.159 if b==.985 else .091
+  for s in S:
+   for j in 12:
+    var pair=[]
+    for k in [j,j+1]:
+     var a=TAU*k/12.
+     var t=.5+s*r*(1.+cos(a))
+     pair.append(Vector3(hinge+step*t,y+b+1.23*r*sin(a),.353+depth*t))
+    beam(pair[0],pair[1],.011,color,2,5)
+
+func seven_arch(x,y,r,rise,z,tone):
+ for j in 24:
+  var a=PI*j/24.
+  var b=PI*(j+1)/24.
+  var p=pt(x+r*cos(a),y+rise*sin(a),z)
+  var q=pt(x+r*cos(b),y+rise*sin(b),z)
+  m.layer(1).quad(p,q,pt(x+r*cos(b),y-.013,z),pt(x+r*cos(a),y-.013,z),f.basis.z,tone)
+
+func seven_dormer(x):
+ var oak=Color("492e25")
+ var red=Color("883628")
+ box(x,8.296,-1.38,1.041,1.116,1.676,oak)
+ box(x,8.379,-.514,.573,.715,.094,Color("282021"))
+ box(x,8.378,-.457,.473,.619,.034,Color("4b5862"),2)
+ box(x,8.381,-.432,.027,.628,.034,oak)
+ var apex=pt(x,9.505,-.544)
+ var a=pt(x-.529,8.839,-.544)
+ var b=pt(x+.529,8.839,-.544)
+ m.layer(1).quad(a,b,apex,apex.lerp(a,.001),f.basis.z,oak)
+ for s in S:
+  for i in 5:
+   var u=x+s*(.069+.14*i)
+   var run=3.429-.273*i
+   box(u,9.497-.171*i,-.253-run*.5,.249,.087,run,red.lightened((i%2)*.054),1,-s*.884)
+   box(u,9.497-.171*i,-.239,.248,.158,.099,red,1,-s*.884)
+
 func wekslarska_seven():
  m.group="Wekslarska_07"
  address=7
@@ -1219,27 +1299,84 @@ func wekslarska_seven():
  f=Transform3D(Basis(Vector3.UP,atan2(-delta.y,delta.x)),Vector3(339.03,5.502,-76.91))
  L=delta.length()
  h=7.49
- wall_field(Color("e6dfc4"),.209)
- box(L*.5,1.255,.258,L,4.417,.157,Color("d9b560"))
- for y in [3.477,7.393]:step_band(L*.5,y,.252,L,LIME)
- for k in 3:
-  var u=L*(.158+.339*k)
-  sash(u,5.263,1.243,2.033,IVORY,2,false,.296)
-  box(u,4.193,.415,1.597,.102,.271,ROCK)
-  if k==1:
-   door(u,-.319,.389,2.238,2.471,Color("784125"),true)
-   arc(u,2.127,.562,1.277,1.159,.123,LIMESTONE)
-   signboard(u+1.449,3.024,.514,.347,"7",.162,BLUE,LIME)
-  else:
-   glass_arch(u,.151,.363,1.404,2.511,DARK_OAK)
-   grill(u,.157,.586,1.502,2.034,true)
-   for i in range(-4,5):
-    box(u+.159*i,2.211,.597,.034,.717-.031*i*i,.028,IRON)
-   box(u,.307,.528,1.51,.376,.247,ROCK)
- iron_lamp(L*.753,2.393,.863)
- rainwater(.191)
+ var yellow=Color("e2be69")
+ var lime=Color("e4e0d6")
+ var oak=Color("402b23")
+ box(L*.5,3.54,.014,L,7.88,.272,lime)
+ box(L*.5,1.737,.152,L,4.132,.047,yellow)
+ box(L*.5,3.833,.188,L,.114,.082,IVORY)
+ for edge in [[0.,1.02],[2.34,3.58],[5.44,6.81],[8.13,L]]:
+  box((edge[0]+edge[1])*.5,.213,.197,edge[1]-edge[0],.687,.084,Color("af957b"))
+ for i in 3:
+  var u=[1.86,4.46,7.26][i]
+  seven_bay(1,i,u,4.5085,1.125,1.827)
+  box(u,5.455,.171,1.209,1.935,.072,Color("afa497"))
+  box(u,5.422,.207,1.125,1.827,.044,IVORY)
+  d.box(pt(u,5.422,.232),Vector3(1.002,1.701,.021),d.panes[0],f.basis.get_euler().y)
+  box(u,5.768,.262,1.051,.078,.054,IVORY)
+  box(u,5.174,.262,.074,1.181,.054,IVORY)
+  box(u,4.486,.241,1.229,.045,.217,Color("706862"))
+ # Keep the south block's random sequence after replacing five sash calls.
+ for i in 5:rng.randf()
+ for u in [1.68,7.47]:
+  var bottom=.255 if u<4. else .302
+  seven_bay(0,0 if u<4. else 2,u,bottom,1.248,2.059)
+  var top=bottom+2.059
+  box(u,bottom+1.029,.204,1.248,2.058,.079,oak)
+  for s in S:box(u+.595*s,bottom+1.029,.227,.072,2.058,.143,oak)
+  if u<4.:
+   for b in [.884,1.165]:dot(u+.487,bottom+b,.314,.026,GILD,.113)
+   box(u+.487,bottom+1.022,.368,.032,.31,.033,GILD,2)
+  d.box(pt(u,bottom+1.052,.252),Vector3(1.106,1.963,.035),d.panes[0],f.basis.get_euler().y)
+  seven_arch(u,top,.622,.153,.245,oak)
+  arc(u,top,.259,.604,.151,.032,oak)
+  box(u,bottom+1.703,.281,1.159,.061,.037,oak)
+  box(u,bottom,.278,1.215,.063,.193,ROCK)
+  if u>4.:box(u,bottom+1.034,.292,.097,2.061,.059,oak)
+  for s in S:seven_leaf(u,bottom,s,u<4.)
+ var x=4.51
+ var spring=2.235
+ seven_bay(0,1,x,.277,1.82,2.41)
+ box(x,2.731,.209,2.613,1.041,.066,yellow.lightened(.11))
+ box(x,1.257,.253,1.821,1.965,.072,oak)
+ seven_arch(x,spring,.91,.694,.292,oak)
+ arc(x,spring,.297,.936,.713,.041,Color("ad8248"))
+ for s in S:
+  box(x+s*.944,1.269,.225,.084,1.976,.095,Color("bd9958"))
+  box(x+s*1.107,spring,.246,.414,.082,.182,LIME)
+  for j in range(-5,21):
+   var points=[]
+   for k in 43:
+    var a=.019+k*.021
+    var y=.294+.143*j+.84*a
+    if y>.296 and y<spring+.685*sqrt(1.-pow(a/.91,2.)):
+     points.append(Vector3(x+s*a,y,.301))
+   if points.size()>1:beam(points[0],points.back(),.008,Color("241a17"),2,5)
+  for j in [1,2,3]:
+   var a=j*.346
+   beam(Vector3(x+s*.987*sin(a),spring+.76*cos(a),.25),Vector3(x+s*j*.419,3.243,.25),.009,Color("bc9b61"))
+ box(x,1.6,.313,.036,2.651,.036,Color("201715"))
+ box(x-.091,1.28,.318,.072,.229,.083,IRON)
+ box(x-.142,1.314,.368,.143,.029,.045,GILD,2)
+ box(3.21,.776,.211,.307,.308,.085,Color("b18325"))
+ box(6.068,.628,.215,.421,.721,.089,Color("372f2c"))
+ for u in [4.51,7.47]:
+  dot(u,3.087,.258,.092,IRON,.204)
+  dot(u,3.087,.363,.067,LIME)
+ box(8.799,3.489,.217,.237,.241,.097,ASH)
+ box(8.799,3.489,.271,.207,.211,.021,IVORY)
+ plaque(8.799,3.489,.286,"7",.131,BLUE)
+ step_band(L*.5,7.299,.198,L,lime)
+ for u in [.096,L-.089]:
+  beam(Vector3(u,-.064,.299),Vector3(u,7.44,.299),.067,ASH if u<1. else oak,2)
+  for y in [.97,3.951,6.82]:
+   beam(Vector3(u,y,.299),Vector3(u,y+.041,.299),.082,IRON)
+   beam(Vector3(u,y+.02,.14),Vector3(u,y+.02,.299),.019,IRON)
+ beam(Vector3(.021,7.454,.367),Vector3(L-.015,7.454,.367),.093,ASH,2)
+ for u in [3.6,6.56]:seven_dormer(u)
  for j in 17:
   var z=-.327*j
+  beam(Vector3(.021,7.488-.621*z,z+.172),Vector3(L-.021,7.488-.621*z,z+.172),.028,Color("713a2d"),1,6)
   m.box(pt(L*.5,7.551-.621*z,z),Vector3(L+.022,.093,.422),Color("904e3a").darkened((j%3)*.035),1,0.,f.basis*Basis(Vector3.RIGHT,.554))
  for s in S:
   var ix=L*.5+s*(L*.5-.061)
