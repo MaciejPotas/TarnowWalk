@@ -723,7 +723,7 @@ func settle(d,loader=null):
  lifeline.add_child(block)
  # Consume each template and twist even when a measured garden replaces
  # an old proxy. Other groves keep the same seasonal crowns and RNG stream.
- var measured=[Vector2(-837.71,72.35),Vector2(-791.71,76.35),Vector2(-580.71,89.35),Vector2(-588.923,89.972),Vector2(-388.71,54.35),Vector2(-392.882,54.63),Vector2(-397.353,57.295),
+ var measured=[Vector2(-870.71,74.35),Vector2(-837.71,72.35),Vector2(-791.71,76.35),Vector2(-580.71,89.35),Vector2(-588.923,89.972),Vector2(-388.71,54.35),Vector2(-392.882,54.63),Vector2(-397.353,57.295),
                Vector2(-398.796,61.224),Vector2(-409.71,59.35),Vector2(-410.71,64.35)]
  var stems=records.duplicate()
  stems.append_array(JSON.parse_string(FileAccess.get_file_as_string("res://v660/moscickiego/groves.json")))
@@ -760,6 +760,8 @@ func settle(d,loader=null):
  stems.append([-791.80,76.32,1.,35,-5.096,4.8])
  stems.append([-836.49,75.57,1.,730,4.294,10.16])
  stems.append([-826.74,45.31,1.,730,-1.876,8.52])
+ stems.append([-879.41,75.26,1.,41,1.284,9.32])
+ stems.append([-869.63,75.24,1.,41,3.224,7.57])
  var replaced_garden=0
  rng.seed=613849
  for r in stems:
@@ -771,7 +773,7 @@ func settle(d,loader=null):
   var size=Vector3(rnd(.77,1.05),rnd(.958,1.18),rnd(.76,1.04))*scale0
   var pose=Transform3D(twist.scaled_local(size),foot)
   var pattern=templates[rng.randi()%5]
-  if r.size()==6 and r[3] in [8,26,28,29,30,31,32,33,34,35,730]:
+  if r.size()==6 and r[3] in [8,26,28,29,30,31,32,33,34,35,730,41]:
    var bounds=pattern["Canopy"].get_aabb()
    var width=r[5]/maxf(bounds.size.x,bounds.size.z)
    size=Vector3(width,(r[4]-foot.y)/bounds.end.y,width)

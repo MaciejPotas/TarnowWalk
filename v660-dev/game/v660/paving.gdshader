@@ -814,6 +814,29 @@ void fragment(){
   curb*=1.-mask;
   cover=mix(cover,float(winter)*(.194+.522*lawn+.176*drift.a),mask);
  }
+ if(p.x> -891. && p.x< -866. && p.y>46. && p.y<78.){
+  vec2 rel=p-vec2(-880.87,71.58);
+  vec2 q=vec2(dot(rel,vec2(.999942,.010814)),dot(rel,vec2(.010814,-.999942)));
+  float walk=q.x+.37+.036*q.y;
+  float court=min(min(walk+7.86,13.63-q.x),min(q.y+4.712,22.26-q.y));
+  float path=min(walk,max(abs(q.y-11.56)-.783,q.x-4.839));
+  path=min(path,max(abs(q.x-4.019)-.946,abs(q.y-10.841)-1.344));
+  path=min(path,max(abs(q.x-6.627)-7.35,abs(q.y-10.38)-.743));
+  path=min(path,q.y+.12);
+  float mask=smoothstep(-.046,.056,court);
+  float lawn=smoothstep(-.033,.036,path);
+  vec3 turf=mix(vec3(.028,.052,.009),vec3(.132,.162,.042),drift.a)*(.64+.76*grain.a);
+  vec2 pv=q*vec2(4.,8.);
+  pv.x+=.5*mod(floor(pv.y),2.);
+  vec2 brick=abs(fract(pv)-.5);
+  vec3 tile=mix(vec3(.279,.273,.263),vec3(.31,.106,.064),strip(q.x+5.545+.031*q.y,.875,pix));
+  tile*= (.65+.45*grain.a)*(1.-.26*smoothstep(.417,.494,max(brick.x,brick.y)));
+  base=mix(base,mix(tile,turf,lawn),mask);
+  edge=mix(edge,1.,mask);
+  gutter*=1.-mask;
+  curb*=1.-mask;
+  cover=mix(cover,float(winter)*(.194+.522*lawn+.176*drift.a),mask);
+ }
  if(p.x> -870. && p.x< -825. && p.y>35. && p.y<78.){
   vec2 rel=p-vec2(-866.54,69.23);
   vec2 q=vec2(dot(rel,vec2(.997609,-.069116)),dot(rel,vec2(-.069116,-.997609)));
