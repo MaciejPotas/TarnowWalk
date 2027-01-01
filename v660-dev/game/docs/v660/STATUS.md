@@ -1,3 +1,7 @@
+## 2027-01-01 - W660C151
+
+[Wekslarska 9, okolice Bibi Sary i odbiór pięciu budynków](checkpoint151.md), [pomiary](check151.json), [QA](../../qa/README.md). 84 starty, 525 par i 64 nowe ujęcia. Łącznie 33 PASS i 277 otwartych pozycji. Następna Wekslarska 11 / Zakątna 12, potem nr 13 i 15 od strony Wekslarskiej. Zachować 589 ujęć porównawczych. Zakres Mościckiego pozostaje wstrzymany na nr 20.
+
 ## 2026-12-30 - MOS-056
 
 [Mościckiego do Hodowlanej](moscickiego/STATUS.md) w wersji roboczej po integracji z W660C146. Na prośbę użytkownika prace wstrzymano po nr 20. Trzy dodatkowe punkty startowe, 19 lokalnych odbiorów budynków, bez końcowego odbioru ulicy. [Testy gry i otwarte problemy](moscickiego/ITERATIONS.md). Stan odbioru zabudowy historycznej z C146 bez zmian.

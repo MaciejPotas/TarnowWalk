@@ -1,0 +1,7 @@
+# W660C152 - Wekslarska 11 / Zakątna 12
+
+[Baza C151](checkpoint151.md), [QA](../../qa/README.md), [front](https://fotopolska.eu/1772/1772384/Tarnow_Wekslarska_11.jpg), [drugi widok](https://fotopolska.eu/2251/2251175/Tarnow_Wekslarska_11.webp), [tył](https://fotopolska.eu/1631/1631857/Tarnow_ul_Zakatna.jpg).
+
+- DC39 od Wekslarskiej ma okno po lewej i wejście po prawej. Nadświetla, napis i uproszczona grafika własna, cokół z szafką i kratkami, przewód, dwa dwuskrzydłowe okna, doniczki. Od Zakątnej cztery osie na obu kondygnacjach, dwie kratki, rura, wiązania, przewody i mała lukarna. Położenie lukarny oraz detale za roślinnością są przybliżone. Ściany wspólne bez otworów, w tym styk ze ścianą 3 DC38. Obrysy, przejście przy nr 9 i geometria kolizji zachowane.
+- weks11 obejmuje DC39 i DC38 przy narożniku. 16 par i nowe ujęcie DC39-ridge. Po audycie usunięto szczeliny pod lukarną i za ramami. W obu logach 10 ościeży z zakładem co najmniej 25,5 mm. Próg do 3,72 mm w pięciu punktach, 12 tras, 657 pozycji kapsuły, maksymalny skok 4,51 mm. Podgląd 12,389 s bez przejęcia fokusu. 377 testów QA i 6 floty. Powtórny audyt lokalny 85/100.
+- Windows nadal C151, 33 PASS i 277 otwartych. DC39 pozostaje w toku do kontroli w pełnej scenie. Sprawdzić styk z D9A4, przewody, rynny i przejście na Małych Schodach. Następnie DC38 i DC37. Porównać 589 par, dodać 17 kamer DC39 i kolejne nowe ujęcia. Zachować kontrolę startów i odtworzenie z Sources.

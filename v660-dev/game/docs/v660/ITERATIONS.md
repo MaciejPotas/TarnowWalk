@@ -1,3 +1,7 @@
+## 2027-01-01 - W660C151
+
+[Wekslarska 9, okolice Bibi Sary i odbiór pięciu budynków](checkpoint151.md), [pomiary](check151.json), [QA](../../qa/README.md). 84 starty, 525 par i 64 nowe ujęcia. Łącznie 33 PASS i 277 otwartych pozycji. Następna Wekslarska 11 / Zakątna 12, potem nr 13 i 15 od strony Wekslarskiej. Zachować 589 ujęć porównawczych. Zakres Mościckiego pozostaje wstrzymany na nr 20.
+
 ## 2026-12-30 - W660C146
 
 [Wekslarska 4 i 6, Brama Pilzneńska 3](checkpoint146.md), [pomiary](check146.json) i [QA](../../qa/README.md). 429 par, 96 nowych ujęć wyjściowych, 29 PASS i 281 otwartych. Następna oficyna DCF4 i południowa pierzeja Wekslarskiej od nr 9 do 15. Zachować 525 kadrów C146.

@@ -17,6 +17,10 @@ class Atlas(unittest.TestCase):
         self.assertEqual(self.sites['BP4']['node'],'OldTownEast/Lot_BP4')
         self.assertFalse(h.inside([391.42,-139.11],sites['BP4']['poly']))
         self.assertEqual(len([s for s in sites.values() if s['kind']=='candidate']),2)
+        self.assertEqual(sites['DCF3']['address'],'Kręta 10')
+        self.assertIn('Wekslarska 10',sites['DCF3']['addresses'])
+        for key,n in [('D9A4',9),('DC39',11),('DC38',13),('DC37',15)]:
+            self.assertEqual(sites[key]['address'],f'Wekslarska {n} / Zakątna {n+1}')
         self.assertEqual(sites['DC94']['address'],'Brama Pilzneńska 3')
         self.assertEqual(sites['E094']['address'],'Brama Pilzneńska 5')
         self.assertEqual(sites['E6DF']['address'],'Zakątna 19')

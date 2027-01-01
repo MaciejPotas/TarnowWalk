@@ -225,6 +225,18 @@ def inventory():
             tier = 'A'
         refs = [v['reference'] for v in records if v['reference'].startswith('http')] + photos[pid]
         refs.extend('https://www.openstreetmap.org/node/'+node for node in nodes)
+        weks_numbers={'D9A4':9,'DC39':11,'DC38':13,'DC37':15}
+        if pid in weks_numbers:
+            # Municipal register, entries 787-790. Each lot has two addresses.
+            number=weks_numbers[pid]
+            addresses=list(dict.fromkeys([f'Wekslarska {number}',f'Zakątna {number+1}',*addresses]))
+            addr=' / '.join(addresses[:2])
+            refs.append('https://tarnow.pl/content/download/403412/file/POG_Tarn%C3%B3w_uzasadnienie.pdf#page=60')
+        if pid=='DCF3':
+            # Import label retained as a search alias for archived captures.
+            addr='Kręta 10'
+            addresses=[addr,'Wekslarska 10']
+            refs.append('https://fotopolska.eu/1488/1488652/Tarnow_Kreta_10.jpg')
         if pid=='DC94':
             addr='Brama Pilzneńska 3'
             addresses=[addr]
