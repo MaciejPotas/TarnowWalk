@@ -3,6 +3,18 @@ from historic_check import new_baselines, VIEWS
 
 
 class ExtraBaselines(unittest.TestCase):
+    def test_stara_wing_and_previous_views_required(self):
+        from historic_check import WING15_DETAILS,SCHOOL_DETAILS,RYBNY9_DETAILS,PHARMACY_DETAILS,PIEKARSKA_DETAILS
+        ids=['E08E','D76E','E08C','E08B']
+        old={'views/'+pid+'-'+v for pid in ids for v in VIEWS|{'control'}}
+        old.update(SCHOOL_DETAILS|RYBNY9_DETAILS|PHARMACY_DETAILS|PIEKARSKA_DETAILS)
+        extra={'views/DDB4-'+v for v in VIEWS|{'control'}}|WING15_DETAILS
+        self.assertEqual(len(extra),22)
+        self.assertEqual(new_baselines(old,old|extra,ids,['DDB4']),sorted(extra))
+        for key in extra:
+            with self.assertRaises(ValueError):new_baselines(old,(old|extra)-{key},ids,['DDB4'])
+        with self.assertRaises(ValueError):new_baselines(old-SCHOOL_DETAILS,old|extra,ids,['DDB4'])
+
     def test_school_all_directions_required(self):
         from historic_check import SCHOOL_DETAILS,C182_DETAILS
         ids=['DD17','DDE6','DDB2']
