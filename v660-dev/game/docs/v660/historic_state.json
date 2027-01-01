@@ -1,6 +1,6 @@
 {
-  "published": "b29fb5e3be5816930b304f0c0d29271a21e95734",
-  "last_build": "W660C201",
+  "published": "2e48959e332f0b6b251b60cbfcdcf1420da51230",
+  "last_build": "W660C207",
   "active": "DC66",
   "blocked": {
     "D7D1": "Wstrzymano na życzenie użytkownika. Do oceny używać stanu W660C111. Wersja eksperymentalna zachodu nie weszła do gry."
@@ -8099,6 +8099,278 @@
       "note": "Pierwsze siedem ujęć adresowych w wydaniu Windows i komplet detali. Zachować do porównania.",
       "revision": "W660C201",
       "evidence": "Atlas W660C201, views/E0B4-* i historic-E0B4-*"
+    },
+    {
+      "ids": [
+        "D72C"
+      ],
+      "action": "change",
+      "note": "Kapitulna 11, odtworzenie łuku, lwów, wnęk i progu. Uzupełnienie słupków.",
+      "revision": "W660C207",
+      "author": "implementation"
+    },
+    {
+      "ids": [
+        "D72C"
+      ],
+      "action": "test",
+      "note": "84 starty, 1431 próbek trasy bez przeszkód i 54 pozycje przejść. Kontrola wejść i otworów.",
+      "revision": "W660C207",
+      "ok": true,
+      "evidence": "check207.json"
+    },
+    {
+      "ids": [
+        "D72C"
+      ],
+      "action": "render",
+      "note": "Zgodne kamery C201 i C207. Nowe ujęcia są materiałem uzupełniającym.",
+      "revision": "W660C207",
+      "matched": true,
+      "evidence": "check207.json",
+      "views": [
+        "detail",
+        "front",
+        "left",
+        "pedestrian",
+        "right",
+        "street"
+      ]
+    },
+    {
+      "ids": [
+        "D72C"
+      ],
+      "action": "review",
+      "note": "22 pary. Czytelny łuk i oba lwy, spójne styki. Słupek przy skraju nie zasłania osi.",
+      "revision": "W660C207",
+      "reviewer": "independent-lane-review",
+      "decision": "PASS",
+      "scores": {
+        "shape": 17,
+        "facade": 18,
+        "openings": 13,
+        "roof": 8,
+        "ground": 10,
+        "materials": 7,
+        "details": 4,
+        "surroundings": 5,
+        "technical": 5
+      },
+      "blockers": [],
+      "evidence": "Atlas W660C207, views/D72C-* i historic-D72C-*"
+    },
+    {
+      "ids": [
+        "D7CD"
+      ],
+      "action": "research",
+      "note": "Dodatkowe widoki do porównania w pełnej scenie.",
+      "revision": "W660C207",
+      "refs": [
+        "https://fotopolska.eu/2249/2249883/Tarnow_Muzeum_Okregowe.webp",
+        "https://fotopolska.eu/1931/1931782/Tarnow_Muzeum_Okregowe.jpg",
+        "https://fotopolska.eu/1931/1931767/Tarnow_Muzeum_Okregowe.jpg"
+      ]
+    },
+    {
+      "ids": [
+        "D7CD"
+      ],
+      "action": "change",
+      "note": "Kapitulna 9, mur muzeum, furtka i brama.",
+      "revision": "W660C207",
+      "author": "implementation"
+    },
+    {
+      "ids": [
+        "D7CD"
+      ],
+      "action": "test",
+      "note": "84 starty, 1431 próbek trasy bez przeszkód i 54 pozycje przejść. Kontrola wejść i otworów.",
+      "revision": "W660C207",
+      "ok": true,
+      "evidence": "check207.json"
+    },
+    {
+      "ids": [
+        "D7CD"
+      ],
+      "action": "render",
+      "note": "Zgodne kamery C201 i C207. Nowe ujęcia są materiałem uzupełniającym.",
+      "revision": "W660C207",
+      "matched": true,
+      "evidence": "check207.json",
+      "views": [
+        "detail",
+        "front",
+        "left",
+        "pedestrian",
+        "right",
+        "street"
+      ]
+    },
+    {
+      "ids": [
+        "D7CD"
+      ],
+      "action": "review",
+      "note": "22 pary. Tył bez regresji. Rynek 20 wymaga odtworzenia wrót z okuciami, kraty, okna i numeru oraz polichromii, słonia i postaci.",
+      "revision": "W660C207",
+      "reviewer": "independent-lane-review",
+      "decision": "FAIL",
+      "scores": {
+        "shape": 18,
+        "facade": 14,
+        "openings": 10,
+        "roof": 8,
+        "ground": 8,
+        "materials": 7,
+        "details": 3,
+        "surroundings": 4,
+        "technical": 5
+      },
+      "blockers": [
+        "Błędny szyld GALERIA i układ otworów pod podcieniami",
+        "Niepełna dekoracja frontu od Rynku"
+      ],
+      "evidence": "Atlas W660C207, views/D7CD-* i historic-D7CD-*"
+    },
+    {
+      "ids": [
+        "E0B4"
+      ],
+      "action": "research",
+      "note": "Dodatkowe widoki do porównania w pełnej scenie.",
+      "revision": "W660C207",
+      "refs": [
+        "https://commons.wikimedia.org/wiki/File:Fragment_mur%C3%B3w_przy_ul._Basztowej_-_Tarn%C3%B3w.jpg",
+        "https://commons.wikimedia.org/wiki/File:P%C3%B3%C5%82baszta_w_Tarnowie_-_1.jpg"
+      ]
+    },
+    {
+      "ids": [
+        "E0B4"
+      ],
+      "action": "change",
+      "note": "Kapitulna 8, tunel, witryny, galerie i luksfery.",
+      "revision": "W660C207",
+      "author": "implementation"
+    },
+    {
+      "ids": [
+        "E0B4"
+      ],
+      "action": "test",
+      "note": "84 starty, 1431 próbek trasy bez przeszkód i 54 pozycje przejść. Kontrola wejść i otworów.",
+      "revision": "W660C207",
+      "ok": true,
+      "evidence": "check207.json"
+    },
+    {
+      "ids": [
+        "E0B4"
+      ],
+      "action": "render",
+      "note": "Zgodne kamery C201 i C207. Nowe ujęcia są materiałem uzupełniającym.",
+      "revision": "W660C207",
+      "matched": true,
+      "evidence": "check207.json",
+      "views": [
+        "detail",
+        "front",
+        "left",
+        "pedestrian",
+        "right",
+        "street"
+      ]
+    },
+    {
+      "ids": [
+        "E0B4"
+      ],
+      "action": "review",
+      "note": "34 pary i trzy nowe ujęcia. Galerie, spust, płyty, powrót z luksferami i tunel bez widocznego konfliktu. Widok nad murem uzupełniają zbliżenia.",
+      "revision": "W660C207",
+      "reviewer": "independent-lane-review",
+      "decision": "PASS",
+      "scores": {
+        "shape": 18,
+        "facade": 18,
+        "openings": 14,
+        "roof": 7,
+        "ground": 9,
+        "materials": 7,
+        "details": 4,
+        "surroundings": 5,
+        "technical": 5
+      },
+      "blockers": [],
+      "evidence": "Atlas W660C207, views/E0B4-* i historic-E0B4-*"
+    },
+    {
+      "ids": [
+        "DC66"
+      ],
+      "action": "research",
+      "note": "Kapitulna od nr 10 do placu Rybnego. Szyldy na podstawie zdjęć historycznych.",
+      "revision": "W660C207",
+      "refs": [
+        "https://fotopolska.eu/1717/1717353/Tarnow_Kapitulna_10.jpg",
+        "https://domy.pl/dom/malopolskie-tarnow-kapitulna-10-pokoje-1990000-pln-837m2-sba/dol1745138827/drukuj"
+      ]
+    },
+    {
+      "ids": [
+        "DC66"
+      ],
+      "action": "baseline",
+      "note": "Pierwsze siedem ujęć adresowych w wydaniu Windows i komplet detali. Zachować do porównania.",
+      "revision": "W660C207",
+      "evidence": "Atlas W660C207, views/DC66-* i historic-DC66-*"
+    },
+    {
+      "ids": [
+        "E0B3"
+      ],
+      "action": "research",
+      "note": "Kapitulna od nr 10 do placu Rybnego. Szyldy na podstawie zdjęć historycznych.",
+      "revision": "W660C207",
+      "refs": [
+        "https://fotopolska.eu/1717/1717374/Tarnow_Kapitulna_12.jpg",
+        "https://fotopolska.eu/1717/1717371/Tarnow_Kapitulna_14_-_Rybny_2.jpg"
+      ]
+    },
+    {
+      "ids": [
+        "E0B3"
+      ],
+      "action": "baseline",
+      "note": "Pierwsze siedem ujęć adresowych w wydaniu Windows i komplet detali. Zachować do porównania.",
+      "revision": "W660C207",
+      "evidence": "Atlas W660C207, views/E0B3-* i historic-E0B3-*"
+    },
+    {
+      "ids": [
+        "E0B2"
+      ],
+      "action": "research",
+      "note": "Kapitulna od nr 10 do placu Rybnego. Szyldy na podstawie zdjęć historycznych.",
+      "revision": "W660C207",
+      "refs": [
+        "https://fotopolska.eu/1632/1632319/Tarnow_Kapitulna_14_-_Rybny_2.jpg",
+        "https://fotopolska.eu/1717/1717553/Tarnow_Kapitulna_14_-_Rybny_2.jpg",
+        "https://fotopolska.eu/1659/1659732/Tarnow_pl_Rybny.jpg"
+      ]
+    },
+    {
+      "ids": [
+        "E0B2"
+      ],
+      "action": "baseline",
+      "note": "Pierwsze siedem ujęć adresowych w wydaniu Windows i komplet detali. Zachować do porównania.",
+      "revision": "W660C207",
+      "evidence": "Atlas W660C207, views/E0B2-* i historic-E0B2-*"
     }
   ]
 }
