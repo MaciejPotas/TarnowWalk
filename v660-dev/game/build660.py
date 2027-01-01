@@ -15,7 +15,7 @@ def config(b):
  d={read(f):read(f) for i in range(int.from_bytes(f.read(4),'little'))}
  d[b'display/window/size/mode']=u(2)+u(3)
  d[b'application/run/main_scene']=string('res://v660/boot.tscn')
- d[b'application/config/checkpoint']=string('MOS-068')
+ d[b'application/config/checkpoint']=string('MOS-069')
  d[b'application/config/version']=string("6.6.0-dev")
  d[b'application/config/name']=string("Tarnów Walk 3D 660")
  return b'ECFG'+u(len(d))+b''.join(block(k)+block(v) for k,v in d.items())

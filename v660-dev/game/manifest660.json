@@ -35,7 +35,7 @@
     "licenses/Walowa.txt": "403e2909bca3e755c6a5e6630063dd06deb0dbb91800e8d78de5481b9c232a92"
   },
   "files_revision": "W660C164",
-  "revision": "MOS-068",
+  "revision": "MOS-069",
   "source": {
     "citylife/atmosphere.gd": "c352041034a5b16c8392121107129536de9c6143bd4d37f54d53c07c2261659d",
     "citylife/coach.gdshader": "33bf91aa6eebc50d7b23fe6368daed842e2f8307645ceea2602b94151636df1e",
@@ -228,6 +228,7 @@
     "v660/moscickiego/house29.gd": "a947b04f3f69723997451f6d89e8960721bb2bc7ffec9bac37cf4343b3285ebe",
     "v660/moscickiego/house30.gd": "da8947e19ffbe6eb8540d34228bed83f1d58d4d6478d1ed544bed7f05bc7a34e",
     "v660/moscickiego/house31.gd": "b91c2d516511198182777768481228a97b6b8d23d29aac496846f7ae469bfc54",
+    "v660/moscickiego/house31b.gd": "cd5392be5dacb022245ed4f246b89baf2b8b16dbba25127eb03fc644fee304a1",
     "v660/moscickiego/join.deflate": "bcb47eca59094491ca2863ab0c557d4103ce49e2e91c3fa04cb3a993208528dc",
     "v660/moscickiego/lasuch.gd": "2e8e2a18c46cc4de49fd509fded5b8eca0fa193a40feea81c5f73b3f0fedf92e",
     "v660/moscickiego/life.gd": "382ba48250a6fa28dd6766ea581a71ba3ed71aab87dde97d20966ef8e36583bb",
@@ -244,8 +245,8 @@
     "v660/moscickiego/starowolskiego.gd": "db7b3c892fdcb9a1583abe67d57bfe3c3d49483d5a613486a8b245ffa40dc620",
     "v660/moscickiego/starowolskiego2a.gd": "7016ff789beff097a0e815ad6df6427445b862d0be105b74fa4c9216d67b4978",
     "v660/moscickiego/street.gd": "260d00bd20debd5aa81ba7f510fb9542b757afcc3f78a5fdd55392f8e65ed574",
-    "v660/moscickiego/survey.gd": "b4d2455ca541ba6daefe01dace47dff2eaccb5fba14ece6e0172440f8312a66c",
-    "v660/moscickiego/terrain.gd": "7dbf5257d2ba91732ccd67df613e7dae402a5cc87799b577b5917e51fe304008",
+    "v660/moscickiego/survey.gd": "065fa1f65c0e17ce2725e68adad50b51331e07a6810dcc9b40fefb3377f305b1",
+    "v660/moscickiego/terrain.gd": "069e2d9c3fe68d34e553289f77e9e251d58119070e08025d4253e35325d2f96c",
     "v660/moscickiego/tile.gd": "ab20eb788eb4cb112ae9a386c763a51072737eb2001db134f29bd66f0dd28fcc",
     "v660/moscickiego/tour.gd": "b1ab90a166c79616fefe900fa67ee6267173dc9fcbddb1e42634b93c41eaaa65",
     "v660/moscickiego/tower.gd": "dc08fbd768aa7e6cd363f0f791f19f2fa1b0a4957a35986ffc7fd50654a7c03d",
@@ -286,7 +287,7 @@
     "v660/parcels.json": "d71b42b668a35b08cf930116be322fa0b72cdfe7cc3e62ee7e254ccc95fb2b06",
     "v660/passage_survey.gd": "109386c00b78150750fe2405bee1102ef69ce8a03ad7762d228c10c0a10da5bb",
     "v660/pavilion_pair.gd": "99f7aa590963dae00b84162d31b20c392b146c1518e0aabefb36f972fff2bb9a",
-    "v660/paving.gdshader": "7b3f0fac82ee3658c879f7379686ba584a415edc359277436a9aa9ae08b6de70",
+    "v660/paving.gdshader": "24e1a4a8cbcd75f18c4368fc5c643132da983ba34f3e3f5f9789236aa9182b8a",
     "v660/pilznenska3.gd": "45c6fbb03d9ea7f3b8e25983d3e9c290c37dc0d979e53e1c975c74febaa0a58a",
     "v660/pilznenska4.gd": "ca3d4289e5bd9c9ccb03cfc0c3e7f7093271eb23ac805e6cf7216cffc584968c",
     "v660/pilznenska5.gd": "d1949f7ac6214451ec52167f5971dc0145244509eeda5e60ad41d1b01ce48518",
@@ -391,5 +392,5 @@
     "v660/zydowska19.gd": "954647314c3ff87b8fa71c7e67ba11b30166e23365db1b88479a57918e59d6db",
     "v660/zydowska8.gd": "b54c17282a02b6450e48570d61d2cf09b947dabae420862511e0c51696f3c632"
   },
-  "status": "Moscickiego 31 in development on W660C164. Packaged files refer to W660C164."
+  "status": "Moscickiego 31B in development on W660C164. Packaged files refer to W660C164."
 }
