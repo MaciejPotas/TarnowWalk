@@ -1,7 +1,7 @@
 {
-  "published": "d1f35e2c941c2b3267ef8d42a3d91961733ede60",
-  "last_build": "W660C174",
-  "active": "D828",
+  "published": "e69160f823f444b6a500759dc4c1e26308eec42c",
+  "last_build": "W660C182",
+  "active": "DD17",
   "blocked": {
     "D7D1": "Wstrzymano na życzenie użytkownika. Do oceny używać stanu W660C111. Wersja eksperymentalna zachodu nie weszła do gry."
   },
@@ -7028,6 +7028,296 @@
         "https://www.mzb.tarnow.pl/uploads/z5_7_przed_polnoc.JPG",
         "https://www.mzb.tarnow.pl/uploads/z5_7_po_polnoc.JPG"
       ]
+    },
+    {
+      "ids": [
+        "D828"
+      ],
+      "action": "change",
+      "note": "Sprawdzono front i zaplecze od strony Starej. Dodano kadry całej latarni i skrzydła bramki z zawiasami.",
+      "revision": "W660C182",
+      "author": "implementation"
+    },
+    {
+      "ids": [
+        "D828"
+      ],
+      "action": "test",
+      "note": "84 starty, 1431 próbek trasy bez przeszkód i 54 pozycje przejść. Kontrola wejść i otworów.",
+      "revision": "W660C182",
+      "ok": true,
+      "evidence": "check182.json"
+    },
+    {
+      "ids": [
+        "D828"
+      ],
+      "action": "render",
+      "note": "Zgodne kamery C174 i C182. Nowe ujęcia są materiałem uzupełniającym.",
+      "revision": "W660C182",
+      "matched": true,
+      "evidence": "check182.json",
+      "views": [
+        "detail",
+        "front",
+        "left",
+        "pedestrian",
+        "right",
+        "street"
+      ]
+    },
+    {
+      "ids": [
+        "D828"
+      ],
+      "action": "review",
+      "note": "Trzy osie i wejście zgodne ze zdjęciami. Drobne otwory od Starej oraz położenie komina przybliżone.",
+      "revision": "W660C182",
+      "reviewer": "independent-lane-review",
+      "decision": "PASS",
+      "scores": {
+        "shape": 18,
+        "facade": 17,
+        "openings": 13,
+        "roof": 9,
+        "ground": 9,
+        "materials": 7,
+        "details": 4,
+        "surroundings": 4,
+        "technical": 5
+      },
+      "blockers": [],
+      "evidence": "Atlas W660C182, views/D828-* i historic-D828-*"
+    },
+    {
+      "ids": [
+        "DCFA"
+      ],
+      "action": "change",
+      "note": "Zweryfikowano dwustronną bryłę przy obniżonym murze i narożu Krętej po poprawkach sąsiadów.",
+      "revision": "W660C182",
+      "author": "implementation"
+    },
+    {
+      "ids": [
+        "DCFA"
+      ],
+      "action": "test",
+      "note": "84 starty, 1431 próbek trasy bez przeszkód i 54 pozycje przejść. Kontrola wejść i otworów.",
+      "revision": "W660C182",
+      "ok": true,
+      "evidence": "check182.json"
+    },
+    {
+      "ids": [
+        "DCFA"
+      ],
+      "action": "render",
+      "note": "Zgodne kamery C174 i C182. Nowe ujęcia są materiałem uzupełniającym.",
+      "revision": "W660C182",
+      "matched": true,
+      "evidence": "check182.json",
+      "views": [
+        "detail",
+        "front",
+        "left",
+        "pedestrian",
+        "right",
+        "street"
+      ]
+    },
+    {
+      "ids": [
+        "DCFA"
+      ],
+      "action": "review",
+      "note": "Zgodność okien, uskoku i bocznej ściany. Wysokość niskiego muru szacunkowa.",
+      "revision": "W660C182",
+      "reviewer": "independent-lane-review",
+      "decision": "PASS",
+      "scores": {
+        "shape": 18,
+        "facade": 18,
+        "openings": 14,
+        "roof": 9,
+        "ground": 9,
+        "materials": 7,
+        "details": 4,
+        "surroundings": 4,
+        "technical": 5
+      },
+      "blockers": [],
+      "evidence": "Atlas W660C182, views/DCFA-* i historic-DCFA-*"
+    },
+    {
+      "ids": [
+        "DCF9"
+      ],
+      "action": "change",
+      "note": "Cztery ażurowe kraty rombowe na Krętej 4 z zachowaniem mocowań i zwieńczeń.",
+      "revision": "W660C182",
+      "author": "implementation"
+    },
+    {
+      "ids": [
+        "DCF9"
+      ],
+      "action": "test",
+      "note": "84 starty, 1431 próbek trasy bez przeszkód i 54 pozycje przejść. Kontrola wejść i otworów.",
+      "revision": "W660C182",
+      "ok": true,
+      "evidence": "check182.json"
+    },
+    {
+      "ids": [
+        "DCF9"
+      ],
+      "action": "render",
+      "note": "Zgodne kamery C174 i C182. Nowe ujęcia są materiałem uzupełniającym.",
+      "revision": "W660C182",
+      "matched": true,
+      "evidence": "check182.json",
+      "views": [
+        "detail",
+        "front",
+        "left",
+        "pedestrian",
+        "right",
+        "street"
+      ]
+    },
+    {
+      "ids": [
+        "DCF9"
+      ],
+      "action": "review",
+      "note": "Układ dwóch stron czytelny, szyld oceniany w sign13. Shop13 pozostaje zbliżeniem na dół wejścia.",
+      "revision": "W660C182",
+      "reviewer": "independent-lane-review",
+      "decision": "PASS",
+      "scores": {
+        "shape": 18,
+        "facade": 18,
+        "openings": 14,
+        "roof": 9,
+        "ground": 9,
+        "materials": 7,
+        "details": 5,
+        "surroundings": 4,
+        "technical": 5
+      },
+      "blockers": [],
+      "evidence": "Atlas W660C182, views/DCF9-* i historic-DCF9-*"
+    },
+    {
+      "ids": [
+        "DCF8"
+      ],
+      "action": "change",
+      "note": "Cofnięto drzwi i poprawiono wysokości dwóch stopni od Krętej 6. Trzy wejścia kontrolerem bez skoku.",
+      "revision": "W660C182",
+      "author": "implementation"
+    },
+    {
+      "ids": [
+        "DCF8"
+      ],
+      "action": "test",
+      "note": "84 starty, 1431 próbek trasy bez przeszkód i 54 pozycje przejść. Kontrola wejść i otworów.",
+      "revision": "W660C182",
+      "ok": true,
+      "evidence": "check182.json"
+    },
+    {
+      "ids": [
+        "DCF8"
+      ],
+      "action": "render",
+      "note": "Zgodne kamery C174 i C182. Nowe ujęcia są materiałem uzupełniającym.",
+      "revision": "W660C182",
+      "matched": true,
+      "evidence": "check182.json",
+      "views": [
+        "detail",
+        "front",
+        "left",
+        "pedestrian",
+        "right",
+        "street"
+      ]
+    },
+    {
+      "ids": [
+        "DCF8"
+      ],
+      "action": "review",
+      "note": "Przywrócona wnęka przy bramie Krętej 8, maty i schody. Wymiary stopni wynikają ze spadku w grze.",
+      "revision": "W660C182",
+      "reviewer": "independent-lane-review",
+      "decision": "PASS",
+      "scores": {
+        "shape": 18,
+        "facade": 18,
+        "openings": 14,
+        "roof": 8,
+        "ground": 10,
+        "materials": 7,
+        "details": 5,
+        "surroundings": 4,
+        "technical": 5
+      },
+      "blockers": [],
+      "evidence": "Atlas W660C182, views/DCF8-* i historic-DCF8-*"
+    },
+    {
+      "ids": [
+        "DD17"
+      ],
+      "action": "research",
+      "note": "Widok od Bimy na Starej.",
+      "revision": "W660C182",
+      "refs": [
+        "https://commons.wikimedia.org/wiki/File:Bima_w_Tarnowie.jpg"
+      ]
+    },
+    {
+      "ids": [
+        "DD17"
+      ],
+      "action": "baseline",
+      "note": "Pierwsze siedem ujęć adresowych w wydaniu Windows po zmianach w rejonie Starej. Zachować do porównania.",
+      "revision": "W660C182",
+      "evidence": "Atlas W660C182, views/DD17-* i historic-DD17-*"
+    },
+    {
+      "ids": [
+        "DDE6"
+      ],
+      "action": "baseline",
+      "note": "Pierwsze siedem ujęć adresowych w wydaniu Windows po zmianach w rejonie Starej. Zachować do porównania.",
+      "revision": "W660C182",
+      "evidence": "Atlas W660C182, views/DDE6-* i historic-DDE6-*"
+    },
+    {
+      "ids": [
+        "DDB2"
+      ],
+      "action": "research",
+      "note": "Widok po remoncie i położenie skrzynki w ościeżu.",
+      "revision": "W660C182",
+      "refs": [
+        "https://www.mzb.tarnow.pl/uploads/z3_po_polnoc.jpg",
+        "https://commons.wikimedia.org/wiki/File:Tarnow_Zydowska.jpg"
+      ]
+    },
+    {
+      "ids": [
+        "DDB2"
+      ],
+      "action": "baseline",
+      "note": "Pierwsze siedem ujęć adresowych w wydaniu Windows po zmianach w rejonie Starej. Zachować do porównania.",
+      "revision": "W660C182",
+      "evidence": "Atlas W660C182, views/DDB2-* i historic-DDB2-*"
     }
   ]
 }
