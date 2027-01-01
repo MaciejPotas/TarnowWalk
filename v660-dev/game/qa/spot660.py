@@ -311,6 +311,9 @@ def check_log(log,area,preview):
         if area=='mosortho' and re.findall(r'^TW_MOS gap22 (.*)$',log,re.M)!=['17 17']:
             raise ValueError('DF7D/D67A boundary')
         if area=='mos23':
+            runs=re.findall(r'^TW_MOS descent23 (\d+) (\S+) (\S+)$',log,re.M)
+            if len(runs)!=1 or not (int(runs[0][0])>=112 and 0<=float(runs[0][1])<=.19 and 0<=float(runs[0][2])<=.055):
+                raise ValueError('DA10 landing descent')
             profiles=re.findall(r'^TW_MOS DA10 profile (.*)$',log,re.M)
             walks=re.findall(r'^TW_MOS walk23 (\w+) (\S+) (\S+) ',log,re.M)
             if (profiles!=['10 15','0 15','2 15','3 15'] or

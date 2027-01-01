@@ -29,6 +29,8 @@ const MOS_VIEWS=[
  ["23-beauty",-525.469,-11.306,53.885,-519.79,-11.306,52.705,61],
  ["23-side",-528.888,-10.306,42.339,-519.594,-9.306,52.664,61],
  ["23-north",-518.397,-6.306,27.925,-515.346,-6.506,43.611,61],
+ ["23-elbow",-517.776,-1.815,70.453,-516.397,-2.324,68.409,49],
+ ["23-returnpipe",-499.147,-2.197,46.109,-502.181,-3.117,53.102,46],
  ["23-arch",-499.823,-9.736,67.17,-503.048,-9.384,65.036,47],
  ["23-back",-499.108,-9.306,38.196,-499.198,-8.306,52.513,63],
  ["23-court",-500.419,-11.306,46.639,-505.887,-9.306,49.817,66],
@@ -581,7 +583,7 @@ const SCOPES={
  "mos15":[["DB29"],[-389,34],["15-front","15-left","15-right","15-walk","15-detail","15-gable","15-door","15-roof","15-stack","15-street","15-oblique","15-oblique2"]],
  "mosgardens":[["DF7D","DF7E","DF7F"],[-390,62],["20-snow","20-front","20-door","20-right","20-left","20-gate","20-walk","20-return","20-number","20-balcony","20-join","20-rear","20-strip","20-stack","20-roof","20-party","20-street","20-annex","20-ridge","18-island","18-gate","18-front","18-arch","18-entry","18-party","18-rear-ground","18-roof","18-walk","18-join","garden-wall","garden-corner","garden-garage","garden-row"]],
  "mosortho":[["DF7C","DF7D","D67A"],[-426,63],["22-seam","22-atwall","22-block","22-gap","22-alley","22-south","22-gables","22-archway","22-eaves","22-front","22-gardenhigh","22-shop","22-entrance","22-tiles","22-rent","22-walk","22-return","22-corner","22-junction","22-roof","22-street","20-front","20-gate","22-line","22-wide","20-roof"]],
- "mos23":[["DF37","DA10"],[-504,55],["23-snow","23-front","23-left","23-right","23-walk","23-return","23-door","23-sill","23-salon","23-advert","23-cornice","23-east","23-joint","23-lane","23-corner","23-west","23-beauty","23-side","23-north","23-back","23-court","23-garden","23-roof","23-ridge","23-chimney","23-plan","23-steps","23-landing","23-bend","23-arch"]],
+ "mos23":[["DF37","DA10"],[-504,55],["23-snow","23-front","23-left","23-right","23-walk","23-return","23-door","23-sill","23-salon","23-advert","23-cornice","23-east","23-joint","23-lane","23-corner","23-west","23-beauty","23-side","23-north","23-back","23-court","23-garden","23-roof","23-ridge","23-chimney","23-plan","23-steps","23-landing","23-bend","23-arch","23-elbow","23-returnpipe"]],
  "mos21":[["DF37","DA10"],[-475,60],["21-snow","21-front","21-left","21-right","21-junction","21-side","21-east","21-air","21-walk","21-return","21-street","21-gate","21-inside","21-enter","21-exit","21-door","21-loggia","21-pair","21-shift","21-rails","21-trees","21-canopy","21-rear","21-court","21-back","21-roof","21-stacks","21-party","21-plan"]],
  "mos22":[["DF7C"],[-426,63],["22-snow","22-front","22-left","22-right","22-entrance","22-sill","22-east","22-shop","22-brand","22-tiles","22-walk","22-return","22-side","22-rent","22-grille","22-corner","22-french","22-arch","22-garden","22-shed","22-roof","22-ridge","22-rear","22-yard","22-court-high","22-street","22-junction"]],
  "mos20":[["DF7D"],[-403,60],["20-rear","20-number","20-panel","20-strip","20-screen","20-front-high","20-snow","20-front","20-left","20-right","20-door","20-sill","20-gate","20-walk","20-return","20-garden","20-drive","20-balcony","20-sash","20-cornice","20-side","20-roof","20-ridge","20-party","20-stack","20-yard","20-service","20-annex","20-context","20-street","20-join"]],
@@ -2804,6 +2806,29 @@ func check_house23(space):
   var gap=q.distance_to(Vector3(x,model.BASE+e[3],.31-e[2]))
   print("TW_MOS walk23 ",e[4]," ",gap," ",peak," ",q)
   if gap<.045 and peak<.19:clear+=1
+  if row[0]!=2:continue
+  # Return to the yard from the reached threshold without repositioning.
+  var drop=0.
+  var count=0
+  Input.action_press("forward")
+  for goal in [path[1],path[0]]:
+   for k in 166:
+    await get_tree().physics_frame
+    var delta=goal-walker.global_position
+    delta.y=0.
+    if delta.length()<.046:break
+    walker.rig.basis=Basis.looking_at(delta.normalized())
+    var y=walker.global_position.y
+    fall=.52 if walker.is_on_floor() else fall+16.8/60.
+    walker.velocity=delta.normalized()*2.55-Vector3.UP*fall
+    walker.move_and_slide()
+    ride._walk_step(1./60.)
+    drop=maxf(drop,absf(walker.global_position.y-y))
+    count+=1
+  Input.action_release("forward")
+  var distance=walker.global_position.distance_to(p)
+  print("TW_MOS descent23 ",count," ",drop," ",distance)
+  if not walker.is_on_floor() or count<112 or drop>.19 or distance>.055:return false
  ride.queue_free()
  print("TW_MOS visits23 ",clear)
  return clear==4

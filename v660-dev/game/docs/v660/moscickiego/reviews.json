@@ -1033,8 +1033,8 @@
   "DA10": [
     "LOCAL_ACCEPTED",
     "MOS-059",
-    "Brak połączeń rynien. Uproszczone reklamy, wyposażenie tyłu i wschodniej części szacowane.",
-    "Domknąć rynny, sprawdzić zejście z podestu, później próg drogowy i zieleń.",
+    "Uproszczone plakaty i kasetony, małe wycięcie gzymsu, szczegóły tyłu interpretacyjne.",
+    "Sprawdzić drzewa, próg i ogrodzenie w grupie oraz skręt z ulicy.",
     [
       [
         "mos-23a1",
@@ -1050,6 +1050,11 @@
         "mos-23d",
         85,
         "18/17/13/8/9/8/4/3/5 · 30 kadrów, 60 promieni, cztery dojścia i ponowne próby DF37."
+      ],
+      [
+        "mos-23e",
+        87,
+        "18/17/13/9/9/8/5/3/5 · 32 ujęcia. Domknięte rynny, 4 progi, powrót z podestu w 128 klatkach."
       ]
     ]
   ]

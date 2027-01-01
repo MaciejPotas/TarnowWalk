@@ -9,6 +9,7 @@ const UMBER=Color("42281e")
 const IRON=Color("413a39")
 const INK=Color("26212a")
 var panes23=0
+var gutter_ends={}
 
 # Collision follows the measured wall and returns to the recessed leaves.
 const ENTRIES={
@@ -89,6 +90,8 @@ func build(scene,row):
     balcony()
    _:elevation([],i)
  plane(-516.34,68.33,-485.19,61.86)
+ for pair in [[0,12],[12,10],[10,8]]:
+  m.tube(gutter_ends[pair[0]][1],gutter_ends[pair[1]][0],.092,UMBER,GEO.MATTE,12)
  roof23()
  var mesh=m.bake()[m.group]
  var node=GEO._add(d,m.group,mesh,0.)
@@ -167,13 +170,23 @@ func elevation(xs,i):
     if i==0:
      for e in [[0.,7.675],[9.365,span]]:part((e[0]+e[1])*.5,row[0],.047,e[1]-e[0],row[1],row[2],IVORY)
     else:part(span*.5,row[0],.047,span,row[1],row[2],IVORY)
+  gutter_ends[i]=[pt(0.,BASE+10.949,.239),pt(span,BASE+10.949,.239)]
   tube(Vector3(0.,BASE+10.949,.239),Vector3(span,BASE+10.949,.239),.092,UMBER)
+  for j in ceili(span/.94):part((j+.5)*span/ceili(span/.94),10.883,.114,.051,.082,.336,IRON)
   for level in [5.533,8.678,9.239]:
    part(span*.5,level,.014,span,.022,.035,Color("be8542"))
  if i in [12,0,6,2]:
   var x=6.37 if i==12 else span-.416
   var bottom=WALK.floor_sample(d,pt(x,0.,.31))+.218
-  tube(Vector3(x,bottom,.224),Vector3(x,BASE+10.949,.224),.069,UMBER)
+  var lip=10.949
+  if i==6 or i==2:
+   lip=10.214 if i==6 else 10.501
+   var start_h=10.343 if i==6 else 10.504
+   tube(Vector3(0.,BASE+start_h,.224),Vector3(span,BASE+lip,.224),.09,UMBER)
+   for j in ceili(span/.96):
+    var f=(j+.5)/ceili(span/.96)
+    part(f*span,lerpf(start_h,lip,f)-.071,.114,.054,.084,.307,IRON)
+  tube(Vector3(x,bottom,.224),Vector3(x,BASE+lip,.224),.069,UMBER)
   tube(Vector3(x,bottom,.224),Vector3(x,bottom-.139,.412),.079,UMBER)
   for y in [1.73,4.56,6.93,9.31]:part(x,y,.131,.171,.037,.274,IRON)
 
@@ -214,6 +227,11 @@ func portal(i):
    part(u,v,z+.029,r-.139,h-.093,.085,WOOD)
    part(u,v,z+.077,r-.221,h-.186,.021,UMBER)
    part(u,v,z+.097,r-.288,h-.245,.041,Color("57382a"))
+   if j==1 and i==10:
+    for k in 8:
+     var a=k*PI/4.
+     box(u+.092*cos(a),v+BASE+.092*sin(a),z+.142,.153,.045,.043,WOOD,a)
+    tube(Vector3(u,BASE+v,z+.122),Vector3(u,BASE+v,z+.179),.043,UMBER)
    if j==2 and i!=10:
     glazing(u,v+BASE,z+.153,r-.161,h-.127)
     part(u,v,z+.198,.047,h-.124,.038,IRON)
@@ -221,6 +239,11 @@ func portal(i):
     for side in BOTH:box(u+side*.095,v+BASE,z+.131,.048,.327,.055,UMBER,side*.774)
   tube(Vector3(x+s*.092,BASE+y+1.,z+.159),Vector3(x+s*.092,BASE+y+1.236,z+.159),.023,BRASS)
  part(x,door_top,z+.044,r*2.,.106,.102,WOOD)
+ if i==0:
+  part(x,3.682,z+.048,.09,1.02,.049,WOOD)
+  part(x,3.738,z+.051,2.*r,.091,.058,WOOD)
+ if i==3:
+  for j in 5:part(x,3.312+j*.19,z+.073,2.*r,.055,.059,IRON)
  if i==10:
   for s in BOTH:
    var u=x+s*1.262

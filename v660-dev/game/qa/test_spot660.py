@@ -92,7 +92,7 @@ class SpotTest(unittest.TestCase):
                 if area in ('mos16','moscorner'):start+='TW_MOS arc 48 0.15\nTW_MOS corner 256 256 14.42\nTW_MOS DF80 lights 10\n'
                 if area=='moscorner':start+='TW_MOS party 32 64\n'
                 if area=='mos23':
-                    start+='TW_MOS DA10 46 4\nTW_MOS visits23 4\n'
+                    start+='TW_MOS DA10 46 4\nTW_MOS visits23 4\nTW_MOS descent23 128 0.046 0.042\n'
                     for index,name in zip([10,0,2,3],['Main','West','Wing','Court']):
                         start+=f'TW_MOS DA10 profile {index} 15\nTW_MOS walk23 {name} 0.012 0.165 (0,0,0)\n'
                 if area in ('mos21','mos23'):start+='TW_MOS DF37 112 4\nTW_MOS passage21 40 20 20\nTW_MOS lane21 6 720 2880\n'
@@ -620,7 +620,7 @@ class SpotTest(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     spot660.check_log(head.replace('128 128 8.81','128 128 9.55'),area,False)
             if area=='mos23':
-                for token in ('46 4','visits23 4','profile 3 15','walk23 Wing','0.012','0.165'):
+                for token in ('46 4','visits23 4','descent23 128','0.046','0.042','profile 3 15','walk23 Wing','0.012','0.165'):
                     with self.assertRaises(ValueError):
                         spot660.check_log(head.replace(token,'nan'),area,False)
             if area in ('mos21','mos23'):
