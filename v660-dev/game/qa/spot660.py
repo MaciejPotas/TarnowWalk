@@ -442,7 +442,7 @@ def check_log(log,area,preview):
         else:
             import wekslarska19
         wekslarska19.check(log)
-    if area=='weks9':
+    if area in ('weks9','weks9return'):
         if __package__:
             from . import wekslarska9
         else:

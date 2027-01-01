@@ -83,6 +83,19 @@ class ExtraBaselines(unittest.TestCase):
             with self.assertRaises(ValueError):new_baselines(old,old|extra,ids,[],**opts)
         with self.assertRaises(ValueError):new_baselines(old,old|extra,ids[:-1],[],skwer=True)
 
+    def test_bibi_keeps_all_existing_views(self):
+        from historic_check import C151_DETAILS as extra
+        ids=['DCF3','DCF4','DCF5','D9A4','DC39','DCF7']
+        old={'views/'+pid+'-'+v for pid in ids for v in VIEWS|{'control'}}
+        self.assertEqual(len(extra),64)
+        self.assertEqual(new_baselines(old,old|extra,ids,[],bibi=True),sorted(extra))
+        for key in old|extra:
+            with self.assertRaises(ValueError):
+                new_baselines(old,(old|extra)-{key},ids,[],bibi=True)
+        for opts in [dict(bibi=True,weks=True),{}]:
+            with self.assertRaises(ValueError):new_baselines(old,old|extra,ids,[],**opts)
+        with self.assertRaises(ValueError):new_baselines(old,old|extra,ids[:-1],[],bibi=True)
+
     def test_wekslarska_is_a_complete_baseline_only(self):
         from historic_check import C146_DETAILS
         ids=['E6DF','E094','DC35','DC36','BP4','DCF3']

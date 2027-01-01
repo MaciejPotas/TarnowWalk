@@ -8,6 +8,7 @@ const UPPER=[1.66,4.11,6.76,9.21,11.02]
 const ENTRY=6.016
 const IRON=Color("302c2c")
 var d
+var origin=EAST
 var axis=EAST.direction_to(WEST)
 var normal=axis.cross(Vector3.UP)
 var yaw=atan2(-axis.z,axis.x)
@@ -27,10 +28,11 @@ var apertures=[]
 var signs=[]
 
 func at(x,y,z):
- return EAST+axis*x+Vector3.UP*y+normal*z
+ return origin+axis*x+Vector3.UP*y+normal*z
 
 func box(x,y,z,w,h,t,mat,roll=0.):
  d.box(at(x,y,z),Vector3(w,h,t),mat,yaw,Color.WHITE,0.,roll)
+ return AABB(Vector3(x-w*.5,y-h*.5,z-t*.5),Vector3(w,h,t))
 
 func ground(x):
  return preload("res://v660/promenade.gd").floor_sample(d,at(x,0.,.326))
@@ -135,8 +137,53 @@ func panel(a,b,low,top):
    box(a+(j+.5)*w/n,(h+l)*.5,.165,w/n-.003 if plinth else w,h-l-gap*2,.17,mat)
   if l==6.049:box(u,l,.258,w,.038,.057,stone)
 
+func flat_entry(x,i):
+ var low=ground(x)
+ var top=8.163
+ var w=1.177
+ var left=x-w*.5
+ var h=top-low
+ var dark_oak=d.material("582c29",.788)
+ var edge=d.material("74433a",.761)
+ bay(0,i,x,(low+top)*.5,w,h,true)
+ panel(left,x+w*.5,4.43,low)
+ panel(left,x+w*.5,top+.080,9.386)
+ box(x,(top+low)*.5,.105,w,h,.066,black)
+ box(x,low+.014,.163,w,.057,.237,stone)
+ for q in [-1,1]:
+  var u=x+q*.272
+  box(u,(low+7.82)*.5,.151,.539,7.82-low,.057,dark_oak)
+  box(x+q*.561,(low+top)*.5,.172,.051,h,.121,wine)
+  for j in 4:
+   var y=low+.322+j*.487
+   box(u,y,.183,.466,.391,.034,edge)
+   box(u,y,.201,.418,.332,.031,dark_oak)
+ box(x,7.831,.166,w,.081,.099,wine)
+ box(x,8.014,.146,1.078,.284,.037,d.glass)
+ if i==4:
+  for j in 8:box(x,7.891+j*.034,.179,1.076,.016,.034,black)
+ for j in 40:
+  var s=(j+.5)/20.-1.
+  var rise=.082*(1.-s*s)
+  box(x+s*w*.5,top+.0185+rise*.5,.165,w/40.,.139-rise,.17,peach)
+  box(x+s*w*.5,top-.041+rise,.168,w/40.+.004,.065,.063,wine,-s*.268)
+ box(x-.381,low+1.062,.236,.062,.293,.051,brass)
+ box(x-.337,low+1.108,.272,.135,.034,.064,brass)
+ if i==3:
+  for j in 2:
+   var u=x-.302+j*.323
+   box(u,8.693,.277,.243,.253,.061,black)
+   box(u,8.693,.316,.213,.223,.029,ivory)
+   letters(["11","9"][j],u,8.681,.346,.151,black)
+ else:
+  box(x,8.729,.319,.164,.219,.147,ivory)
+  box(x,8.614,.311,.122,.037,.113,black)
+ box(x+(.918 if i==3 else -.898),5.849,.256,.227,.287,.042,black)
+
 func shop():
- var prev=0.
+ for spec in [[.934,3],[10.969,4]]:flat_entry(spec[0],spec[1])
+ panel(0.,.3455,4.43,9.386)
+ var prev=1.5225
  for i in 3:
   var x=LOWER[i]
   var entry=i==1
@@ -173,7 +220,8 @@ func shop():
    basket(x,low+.166,w)
    box(x,5.824,.26,.663,.346,.036,black)
    for j in 6:box(x,5.695+j*.052,.292,.627,.027,.059,ivory)
- panel(prev,span,4.43,9.386)
+ panel(prev,10.3805,4.43,9.386)
+ panel(11.5575,span,4.43,9.386)
  signboard()
 
 func upper():
@@ -185,7 +233,12 @@ func upper():
   var y=11.102
   var h=1.951
   bay(1,i,x,y,w,h)
-  box(x,y,.133,w+.138,h+.116,.045,stone)
+  box(x,y,.133,w+.138,h+.116,.045,zinc)
+  box(x,y+1.055,.186,.166,.183,.093,zinc)
+  for j in 6:
+   mesh.ring(at(x+(j-2.5)*.177,y-.863,.344),normal,.069,.009,Color("9b8760"),1,9)
+  for dy in [-.937,-.791]:box(x,y+dy,.342,1.136,.019,.02,brass)
+  for q in [-1,1]:box(x+q*.551,y-.865,.254,.023,.172,.207,brass)
   box(x,y,.167,w,h,.051,d.panes[(i+2)%d.panes.size()])
   for q in [-1,1]:
    box(x+q*(w*.5-.036),y,.212,.075,h,.067,ivory)
@@ -225,12 +278,17 @@ func tiled_pitch():
    if cuts.size()==2 and cuts[0].distance_to(cuts[1])>.024:
     mesh.tube(cuts[0],cuts[1],.031,Color("9d5940"),1,6,false)
  mesh.tube(p[0]+top,p[4]+top,.104,tile,1,10)
- for x in [2.632,5.932,9.232]:
+ for x in [1.862,5.932,9.96]:
   # The photo from the west shows the raised roofs above the gutter.
   box(x,14.028,-2.331,1.379,1.615,2.445,wood)
   box(x,14.178,-1.103,.958,1.071,.133,ivory)
   box(x,14.178,-1.028,.813,.892,.053,d.glass)
   box(x,14.178,-.988,.048,.901,.046,ivory)
+  for j in 12:
+   var dx=(j-5.5)*.068
+   var y=14.487+.139*sqrt(maxf(0.,1.-pow(dx/.409,2)))
+   box(x+dx,(14.753+y)*.5,-.962,.069,14.753-y,.141,wood)
+   box(x+dx,y,-.934,.072,.044,.036,ivory)
   box(x,14.304,-.988,.831,.051,.041,ivory)
   box(x,13.633,-1.018,1.117,.068,.297,zinc)
   var ridge=at(x,15.446,-1.112)
@@ -246,6 +304,175 @@ func tiled_pitch():
     mesh.tube(at(x,15.498,z),at(x+q*.836,14.797,z),.059,Color("9b5140"),1,7)
    mesh.tube(at(x+q*.835,14.751,-.849),at(x+q*.835,14.751,-4.513),.059,IRON)
   mesh.tube(at(x,15.522,-.857),at(x,15.522,-4.529),.074,tile,1,9)
+
+const SW=Vector3(343.56,0.,-58.02)
+const SE=Vector3(352.6,0.,-60.73)
+const BACK=[1.863,5.619,7.931]
+var rear_bays=[]
+var leaves=[]
+
+func shutters(x,i):
+ var yellow=d.material("c39137",.924)
+ var honey=d.material("ac7629",.894)
+ var y=7.379
+ var w=1.134
+ var h=1.969
+ box(x,y,.155,w+.151,h+.133,.096,stone)
+ box(x,y,.206,w,h,.063,black)
+ for q in [-1,1]:
+  var u=x+q*(.287 if i==0 else .862)
+  for j in 6:
+   var plank=box(u+(j-2.5)*.095,y,.272,.093,h,.077,yellow if j!=4 else honey)
+   if i>0 and (i==1 and q==1 and j==5 or i==2 and q==-1 and j==0):leaves.append(plank)
+  for k in [-1,1]:
+   box(u,y+k*.576,.33,.562,.129,.054,yellow)
+   box(x+q*.572,y+k*.576,.242,.128,.045,.217,black)
+ if i:
+  box(x,y,.242,1.052,1.883,.032,d.glass)
+  box(x,y,.271,.077,h,.039,ivory)
+  for j in 8:box(x+(j-3.5)*.134,y,.322,.016,h,.026,black)
+  for k in [-1,1]:box(x,y+k*.514,.331,w+.11,.026,.057,black)
+ box(x,6.369,.223,1.228,.069,.327,zinc)
+
+func gallery():
+ var begin=1.01
+ var end=8.665
+ var width=end-begin
+ var x=(begin+end)*.5
+ var z=1.312
+ box(x,8.981,.716,width,.183,1.329,black)
+ var slab=box(x,9.079,.716,width+.047,.037,1.336,stone)
+ var headroom=INF
+ var planter_gap=0.
+ for i in 6:
+  var u=begin+.281+i*(width-.562)/5.
+  var mount=box(u,8.693,.204,.061,.464,.135,black)
+  headroom=minf(headroom,mount.position.y-leaves[0].end.y)
+  mesh.tube(at(u,8.504,.227),at(u,8.909,1.212),.029,IRON,1,7)
+  for j in 3:
+   var r=.173-.043*j
+   mesh.ring(at(u,8.878-r,.447+j*.284),axis,r,.018,IRON,1,19)
+ for y in [9.141,9.382,9.865,10.104]:
+  box(x,y,z,width,.045,.046,black)
+  for u in [begin,end]:box(u,y,.732,.047,.045,1.209,black)
+ for j in 41:
+  var u=begin+j*width/40.
+  box(u,9.58,z,.024,1.055,.026,black)
+  if j%2==1:
+   for q in [-1,1]:
+    mesh.ring(at(u,9.626+q*.115,z),normal,.109,.012,IRON,1,14)
+ for u in [begin,end]:
+  for j in 6:box(u,9.597,.241+j*.187,.026,1.021,.026,black)
+  # Crossed lattice above the balcony. The winter view has bare vines.
+  for j in 4:
+   var a=at(u,10.097+j*.296,.194)
+   for k in 4:
+    var p=a+normal*.279*k
+    var e=Vector3.UP*.296
+    var b=normal*.279
+    mesh.tube(p,p+b+e,.014,IRON,1,5)
+    mesh.tube(p+b,p+e,.014,IRON,1,5)
+  for t in [.194,z]:box(u,10.693,t,.035,1.251,.036,black)
+  box(u,11.296,.752,.041,.046,1.184,black)
+ for i in 4:
+  var u=begin+.703+i*1.939
+  var planter=box(u,9.234,1.081,.72,.273,.286,wood)
+  planter_gap=maxf(planter_gap,absf(planter.position.y-slab.end.y))
+  for j in 7:
+   var o=at(u+(j-3)*.094,9.336,1.096)
+   mesh.tube(o,o+Vector3.UP*(.284+.117*cos(i+j))+axis*(.096*sin(j)),.025,Color("586041"),1,6)
+  box(u,9.379,1.081,.708,.024,.263,ivory)
+ box(x,10.137,z,width,.027,.059,ivory)
+ # Keep the timber joints out of the shutter leaves and support the planters.
+ if d.measuring:
+  print("TW_W9_CLEAR ",JSON.stringify([headroom,leaves[1].position.x-leaves[0].end.x,planter_gap]))
+
+func back_roof():
+ # Close the cheeks under the recorded dormer planes. The local
+ # sampler only retains triangles with a vertical normal component.
+ var a=Vector3(347.6396,14.6041,-60.2607)
+ var b=Vector3(349.8095,15.744,-60.8906)
+ var c=Vector3(351.7999,14.754,-61.5004)
+ var d1=Vector3(346.5798,14.6041,-63.8501)
+ var e=Vector3(350.65,14.724,-65.2702)
+ var faces=mesh.layer(1)
+ for seg in [[a,b,normal],[b,c,normal],[d1,a,-axis],[c,e,axis]]:
+  var delta=seg[2]*.039
+  var l=seg[0]+delta
+  var r=seg[1]+delta
+  faces.quad(l,r,Vector3(r.x,12.814,r.z),Vector3(l.x,12.814,l.z),seg[2],Color("c7a69a"))
+  mesh.tube(l,r,.081,Color("843e2f"),1,9)
+ for row in [[a,b,d1],[d1,b,Vector3(348.0197,15.7039,-66.7306)],[b,c,e],[e,b,Vector3(348.0197,15.7039,-66.7306)]]:
+  var up=Vector3.UP*.058
+  faces.quad(row[0]+up,row[1]+up,row[2]+up,row[2]+up,Vector3.UP,Color("974a36"))
+ var slopes=[
+  [Vector3(341.2599,16.484,-66.53),Vector3(347.6396,12.8741,-60.2607),Vector3(343.5597,12.3939,-58.0205)],
+  [Vector3(347.6396,12.8741,-60.2607),Vector3(352.5999,12.444,-60.7303),Vector3(343.5597,12.3939,-58.0205)],
+  [Vector3(347.6396,12.8741,-60.2607),Vector3(349.8095,12.8841,-60.8906),Vector3(352.5999,12.444,-60.7303)],
+  [Vector3(349.8095,12.8841,-60.8906),Vector3(351.7999,12.894,-61.5004),Vector3(352.5999,12.444,-60.7303)],
+  [Vector3(351.7999,12.894,-61.5004),Vector3(350.23,16.2941,-68.6808),Vector3(352.5999,12.444,-60.7303)],
+  [Vector3(341.2599,16.484,-66.53),Vector3(346.5798,14.6041,-63.8501),Vector3(347.6396,12.8741,-60.2607)],
+  [Vector3(350.65,14.724,-65.2702),Vector3(350.23,16.2941,-68.6808),Vector3(351.7999,12.894,-61.5004)],
+  [Vector3(341.2599,16.484,-66.53),Vector3(348.0197,15.7039,-66.7306),Vector3(346.5798,14.6041,-63.8501)],
+  [Vector3(348.0197,15.7039,-66.7306),Vector3(350.23,16.2941,-68.6808),Vector3(350.65,14.724,-65.2702)],
+  [Vector3(341.2599,16.484,-66.53),Vector3(350.23,16.2941,-68.6808),Vector3(348.0197,15.7039,-66.7306)]]
+ for tri in slopes:
+  var corners=[]
+  for p in tri:corners.append(p+Vector3.UP*.054)
+  faces.quad(corners[0],corners[1],corners[2],corners[2],Vector3.UP,Color("914231"))
+  for j in 23:
+   var y=12.578+j*.179
+   var cuts=[]
+   for k in 3:
+    var p=corners[k-1]
+    var q=corners[k]
+    if (p.y<=y)!=(q.y<=y):cuts.append(p.lerp(q,(y-p.y)/(q.y-p.y)))
+   if cuts.size()==2 and cuts[0].distance_to(cuts[1])>.023:
+    mesh.tube(cuts[0],cuts[1],.026,Color("a7563b"),1,6,false)
+ for x in [5.268,7.394]:
+  box(x,13.874,-.911,1.088,1.446,.151,wine)
+  box(x,13.874,-.814,.951,1.307,.057,d.glass)
+  box(x,13.874,-.774,.059,1.322,.046,ivory)
+  box(x,14.19,-.774,.992,.061,.046,ivory)
+
+func return_wall():
+ axis=SW.direction_to(SE)
+ normal=axis.cross(Vector3.UP)
+ yaw=atan2(-axis.z,axis.x)
+ span=SW.distance_to(SE)
+ origin=SW
+ var lime=d.material("eedfe2",.926)
+ var grey=d.material("918b8a",.955)
+ box(span*.5,8.573,.092,span,7.653,.093,lime)
+ box(span*.5,5.523,.122,span,1.184,.114,grey)
+ box(span*.5,6.111,.182,span,.058,.081,ivory)
+ for x in [5.519,7.346]:
+  box(x,5.888,.184,.324,.362,.039,black)
+  for j in 5:box(x-.117+j*.058,5.888,.217,.024,.361,.035,zinc)
+ for i in BACK.size():
+  var x=BACK[i]
+  shutters(x,i)
+  var y=10.351
+  for k in 2:
+   var h=2.495 if k else 1.969
+   var w=1.112 if k else 1.134
+   var p=at(x,y if k else 7.379,0.)
+   rear_bays.append([k,i,x,p.y,w,h])
+   if d.measuring:d.survey_bays.append(["D9A4",7,k,i,false,p.x,p.z,p.y,w,h])
+  box(x,y,.152,1.214,2.573,.092,stone)
+  box(x,y,.217,1.111,2.495,.069,d.panes[i%d.panes.size()])
+  for q in [-1,1]:
+   box(x+q*.524,y,.273,.074,2.489,.067,ivory)
+   box(x,y+q*1.213,.273,1.126,.074,.067,ivory)
+  box(x,y,.273,.061,2.473,.067,ivory)
+  box(x,y+.701,.273,1.111,.068,.067,ivory)
+ gallery()
+ box(span*.5,12.284,.247,span+.089,.139,.448,wood)
+ mesh.tube(at(0.,12.396,.438),at(span,12.396,.438),.093,Color("764038"),1,11)
+ mesh.tube(at(.203,5.224,.261),at(.203,12.406,.261),.083,Color("83433a"),1,11)
+ for j in 5:box(.203,6.083+j*1.446,.197,.193,.058,.298,black)
+ back_roof()
+ if d.measuring:print("TW_W9_REAR ",JSON.stringify(rear_bays))
 
 func install(scene):
  d=scene
@@ -267,13 +494,14 @@ func install(scene):
   mesh.tube(at(x,ground(x)-.187,.354),at(x,12.794,.354),.082,IRON,1,12)
   for j in 5:box(x,6.012+j*1.574,.298,.188,.041,.296,black)
  mesh.tube(at(-.031,12.825,.488),at(span+.031,12.825,.488),.088,IRON,1,12)
- box(.711,8.929,.248,.195,.621,.129,black)
- d.wall_lamp(at(.711,8.929,.142),axis,normal,yaw)
- mesh.tube(at(.711,8.706,.344),at(.711,9.034,.857),.021,IRON,1,7)
+ box(1.984,8.929,.248,.195,.621,.129,black)
+ d.wall_lamp(at(1.984,8.929,.142),axis,normal,yaw)
+ mesh.tube(at(1.984,8.706,.344),at(1.984,9.034,.857),.021,IRON,1,7)
  for j in 3:
   var r=.106-.025*j
-  mesh.ring(at(.711,9.035-r,.456+j*.135),axis,r,.013,IRON,1,19)
- mesh.tube(at(.711,8.571,.865),at(.711,8.484,.865),.033,IRON,1,7)
+  mesh.ring(at(1.984,9.035-r,.456+j*.135),axis,r,.013,IRON,1,19)
+ mesh.tube(at(1.984,8.571,.865),at(1.984,8.484,.865),.033,IRON,1,7)
+ return_wall()
  var node=MeshInstance3D.new()
  node.name="Wekslarska9"
  node.mesh=mesh.bake()["shell"]
@@ -294,9 +522,13 @@ static func probes(space):
  var routes=[]
  for offset in [1.029,1.417,1.826]:
   routes.append([EAST+street*offset,WEST+street*offset,123])
- for offset in [-.282,0.,.282]:
-  var p=EAST+along*(ENTRY+offset)
-  routes.append([p+street*.613,p+street*1.826,17])
+ for entry in [ENTRY,.934,10.969]:
+  for offset in [-.282,0.,.282]:
+   var p=EAST+along*(entry+offset)
+   routes.append([p+street*.613,p+street*1.826,17])
+ var rear=SW.direction_to(SE).cross(Vector3.UP)
+ for x in [.998,1.386,1.813]:
+  routes.append([SW+rear*x,SE+rear*x,97])
  for route in routes:
   var track=[]
   for j in route[2]:

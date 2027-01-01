@@ -228,22 +228,26 @@ class SpotTest(unittest.TestCase):
                 start+='TW_19_APPROACH '+json.dumps([[x,.001,[3.54]*3] for x in side])+'\n'
                 for token in ('13.305','2.088','1.436','9.491','3.41','3.546','10.197','3.54','11.7729','TW_19_APPROACH'):
                     with self.assertRaises(ValueError):w.check(start[mark:].replace(token,'0',1))
-            if area=='weks9':
+            if area in ('weks9','weks9return'):
                 import wekslarska9 as w9
                 def add9(key,value):
                     return key+' '+json.dumps(value)+'\n'
                 fixture='TW_ARCH_SLOPES {"D9A4":22}\n'
-                samples=[[y,'road',0.,'town/Lot_D9A4'] for y in (5.67149,5.64945,5.63048)]
-                fixture+=add9('TW660 access path',['D9A4',*w9.ENTRY,-.284,-.959,samples])
-                fixture+=add9('TW660 door paving',['D9A4',2,1,['road'],[[0.,1.,0,[]]]*5])
+                for i,(entry,heights) in w9.DOORS.items():
+                    samples=[[y,'road',0.,'town/Lot_D9A4'] for y in heights]
+                    fixture+=add9('TW660 access path',['D9A4',*entry,-.284,-.959,samples])
+                    fixture+=add9('TW660 door paving',['D9A4',2,i,['road'],[[0.,1.,0,[]]]*5])
+                fixture+=add9('TW_W9_CLEAR',[.0975,.0201,0.])
+                fixture+=add9('TW_W9_REAR',w9.REAR)
                 bays=[[0,0,3.107,7.4115,1.415,1.925,False],[0,1,6.016,7.02356,1.168,2.70087,True],
                       [0,2,8.615,7.4115,1.415,1.925,False]]
+                bays+=[[0,3,.934,6.887526,1.177,2.550949,True],[0,4,10.969,6.943433,1.177,2.439135,True]]
                 bays+=[[1,i,x,11.102,1.069,1.951,False] for i,x in enumerate(w9.AXES[1])]
                 fixture+=add9('TW_W9',[bays,w9.LABELS])
-                tracks=[[a+(b-a)*j/(n-1) for j in range(n)] for n,(a,b) in zip([123]*3+[17]*3,w9.STOPS)]
+                tracks=[[a+(b-a)*j/(n-1) for j in range(n)] for n,(a,b) in zip(w9.COUNTS,w9.STOPS)]
                 fixture+=add9('TW_W9_FOOT',tracks)
                 for token in ('TW_W9_FOOT','6.016','11.02','1.951','5.585773','2.70087','town/Lot_D9A4',
-                              '5.64945','-78.58265','TW660 door paving','"D9A4":22','PIZZA','0.367'):
+                              '5.64945','-78.58265','TW660 door paving','"D9A4":22','PIZZA','0.367','"11"','"9"','10.969','5.60409','1.863','5.536002','0.0975','0.0201','TW_W9_CLEAR'):
                     with self.assertRaises(ValueError,msg=token):w9.check(fixture.replace(token,'0',1),True)
                 with self.assertRaises(ValueError):w9.check(fixture+add9('TW660 bay',['D9A4',8]),True)
                 start+=fixture
