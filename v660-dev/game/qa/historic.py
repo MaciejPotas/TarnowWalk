@@ -225,9 +225,9 @@ def inventory():
             tier = 'A'
         refs = [v['reference'] for v in records if v['reference'].startswith('http')] + photos[pid]
         refs.extend('https://www.openstreetmap.org/node/'+node for node in nodes)
-        weks_numbers={'D9A4':9,'DC39':11,'DC38':13,'DC37':15}
+        weks_numbers={'DCF2':1,'DCF1':3,'DCF0':5,'DCEF':7,'D9A4':9,'DC39':11,'DC38':13,'DC37':15}
         if pid in weks_numbers:
-            # Municipal register, entries 787-790. Each lot has two addresses.
+            # Municipal register, entries 781, 782, 784 and 786-790. Each lot has two addresses.
             number=weks_numbers[pid]
             addresses=list(dict.fromkeys([f'Wekslarska {number}',f'Zakątna {number+1}',*addresses]))
             addr=' / '.join(addresses[:2])

@@ -1,3 +1,7 @@
+## 2027-01-01 - W660C157
+
+[Wekslarska 11, 13 i 15 oraz zaplecza od Zakątnej](checkpoint157.md), [pomiary](check157.json), [QA](../../qa/README.md). 84 starty, 589 par i 90 nowych ujęć. 36 PASS i 274 otwarte pozycje. Dalej Wekslarska 7 i 5. Zachować 679 kamer, uzupełnić dwa widoki zza żywopłotu na Zakątnej i spojrzenie na DCF6. Mościckiego pozostaje wstrzymana na nr 20.
+
 ## 2027-01-01 - W660C151
 
 [Wekslarska 9, okolice Bibi Sary i odbiór pięciu budynków](checkpoint151.md), [pomiary](check151.json), [QA](../../qa/README.md). 84 starty, 525 par i 64 nowe ujęcia. Łącznie 33 PASS i 277 otwartych pozycji. Następna Wekslarska 11 / Zakątna 12, potem nr 13 i 15 od strony Wekslarskiej. Zachować 589 ujęć porównawczych. Zakres Mościckiego pozostaje wstrzymany na nr 20.

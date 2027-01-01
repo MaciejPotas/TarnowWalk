@@ -243,6 +243,28 @@ class SpotTest(unittest.TestCase):
                 start+='TW_19_APPROACH '+json.dumps([[x,.001,[3.54]*3] for x in side])+'\n'
                 for token in ('13.305','2.088','1.436','9.491','3.41','3.546','10.197','3.54','11.7729','TW_19_APPROACH'):
                     with self.assertRaises(ValueError):w.check(start[mark:].replace(token,'0',1))
+            if area=='zak16':
+                import zakatna16 as z16
+                def add16(key,value):
+                    return key+' '+json.dumps(value)+'\n'
+                fixture='TW_ARCH_SLOPES {"DC37":24}\nTW_ARCH_SLOPES {"DC38":4}\n'
+                steps=[]
+                for i,(entry,heights) in z16.DOORS.items():
+                    samples=[[y,'road',0.,'town/Lot_DC37'] for y in heights]
+                    fixture+=add16('TW660 access path',['DC37',*entry,.29,.956,samples])
+                    a,b=z16.ENDS[i]
+                    step=(b-a)/8
+                    steps.append([i,[[a+j*step,a+(j+1)*step,.026] for j in range(8)]])
+                    points=[[a+(4+2*j*(1-.62/1.284))*step-entry[2]+entry[3]*.5,1.,0,[]] for j in range(-2,3)]
+                    fixture+=add16('TW660 door paving',['DC37',i,0,['road'],points])
+                fixture+=add16('TW_Z16',[z16.BAYS,steps,z16.DECK,z16.GLASS])
+                fixture+=add16('TW_Z16_CLEAR',[.0995,.0665,.165])
+                tracks=[[a+(b-a)*j/(n-1) for j in range(n)] for n,(a,b) in zip(z16.COUNTS,z16.STOPS)]
+                fixture+=add16('TW_Z16_FOOT',tracks)
+                for token in ('TW_Z16_FOOT','6.408869','0.0665','0.165','5.240445','15.763','1.846','0.026','town/Lot_DC37',
+                              '4.207903','-69.732323','TW660 door paving','"DC37":24','7.628','12.0925','4.076157'):
+                    with self.assertRaises(ValueError,msg=token):z16.check(fixture.replace(token,'0',1),True)
+                start+=fixture
             if area=='pass15':
                 import passage15 as lane
                 def add_lane(key,value):
