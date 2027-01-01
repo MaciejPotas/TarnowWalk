@@ -227,6 +227,16 @@ void fragment(){
     vec3 step_delta=wp-vec3(315.58,16.364,-132.58);
     bool lower_roof=wn.y>.80 && abs(step_delta.x)<.80 && abs(step_delta.z)<1.70 &&
         abs(dot(step_delta,vec3(.490,.863,-.126)))<.04;
+    // Measured planes at Zydowska 6 and the two south ledges at 4.
+    // Constrain the exception to the roof skin above the street.
+    if(wn.y>.88 && wp.x>286.36 && wp.x<305.81 && wp.z> -157.84 && wp.z< -140.10 && wp.y>15.1){
+        vec3 pharmacy=wp-vec3(293.8497,15.2241,-141.26);
+        vec3 edge4=wp-vec3(288.88,17.9741,-142.3405);
+        lower_roof=lower_roof ||
+            (wp.x>289.98 && wp.z< -141.20 && abs(dot(pharmacy,vec3(.0929,1.,.3707)))<.04) ||
+            (wp.x<293.90 && wp.z> -143.38 && abs(dot(edge4,vec3(.0522,1.,.2411)))<.04) ||
+            (wp.x<293.30 && wp.z> -152.88 && abs(dot(edge4,vec3(.078,1.,.3283))-2.06)<.047);
+    }
     if((wn.y<.40 && !kerb) || (!lower_roof && !hotel_walk && !targowa_walk && !side_walk && !square_walk && !frontage && corner_gap>1.12 && !apron && !rear_slab && legacy_shelter && wp.x> -179. && h>wp.y+1.6))discard;
     // The stones share a material with their mortar. Only draw snow
     // once, on the continuous receiving surface.

@@ -537,7 +537,7 @@ const SCOPES={
  "zyd3":[["DDB2","DDE6"],[300,-131],["DDB2-front3","DDB2-row3","DDB2-step3","DDB2-entry3","DDB2-mail3","DDB2-glass3","DDB2-utility3","DDB2-window3","DDB2-lamp3","DDB2-upper3","DDB2-eave3","DDB2-angle3","DDB2-east3","DDB2-join5","DDB2-roof5","DDB2-rear3","DDB2-gable3","DDB2-whole3","DDB2-both3","DDB2-lip3","DDB2-fixing3","DDB2-seam3","DDE6-door5","DDE6-west5","DDE6-roof5"]],
  "zyd5":[["DDE6","DD17"],[307,-132],["DDE6-front5","DDE6-row5","DDE6-entry5","DDE6-step5","DDE6-windows5","DDE6-door5","DDE6-above5","DDE6-attic5","DDE6-joint7","DDE6-pipe7","DDE6-stara5","DDE6-west5","DDE6-yard5","DDE6-roof5","DDE6-bracket5","DDE6-rake5","DDE6-recess5","DD17-public0","DD17-public1","DD17-public2","DD17-public3","DD17-public4","DD17-walk","DDE6-walk","DD17-door7","DD17-split7","DD17-glass7","DD17-front7","DD17-roof7"]],
  "school8":[["E08E"],[294,-164],["E08E-school8","E08E-ground8","E08E-door8","E08E-step8","E08E-tile8","E08E-shade8","E08E-iron8","E08E-lamp8","E08E-logo8","E08E-light8","E08E-east8","E08E-pipe8","E08E-roof8","E08E-west8","E08E-attic8","E08E-right8","E08E-corner8","E08E-ties8"]],
- "zyd2":[["D76E","E08B"],[280,-150],["E08B-opt2","E08B-leaf2","E08B-sign2","E08B-counter2","E08B-mem2","E08B-levels2","E08B-from4","E08B-from1","E08B-steps2","E08B-ryb10","E08B-pipe10","E08B-joint10","E08B-entry10","E08B-left10","E08B-right10","E08B-upper10","E08B-roof10","E08B-north3","E08B-west3","E08B-south3","E08B-upper3","E08B-east3","E08B-mid1","E08B-upper1","E08B-bend1","E08B-end10","E08B-lower10"]],
+ "zyd2":[["D76E","E08B"],[280,-150],["E08B-opt2","E08B-leaf2","E08B-sign2","E08B-counter2","E08B-mem2","E08B-levels2","E08B-from4","E08B-from1","E08B-steps2","E08B-ryb10","E08B-pipe10","E08B-joint10","E08B-entry10","E08B-left10","E08B-right10","E08B-upper10","E08B-roof10","E08B-north3","E08B-west3","E08B-south3","E08B-upper3","E08B-east3","E08B-mid1","E08B-upper1","E08B-bend1","E08B-end10","E08B-lower10","E08B-public0","E08B-public1","E08B-public2","D76E-cap4"]],
  "zyd4":[["D76E"],[289,-152],["D76E-south4","D76E-front4","D76E-shop4","D76E-door4","D76E-foot4","D76E-level4","D76E-east4","D76E-cap4","D76E-north4","D76E-square4","D76E-iron4","D76E-fan4","D76E-step4","D76E-pane4","D76E-upper4","D76E-drain4"]],
  "zyd6":[["E08C"],[299,-147],["E08C-front6","E08C-west6","E08C-east6","E08C-door6","E08C-sign6","E08C-iron6","E08C-bars6","E08C-side6","E08C-step6","E08C-top6","E08C-roof6","E08C-pipe6"]],
  "zyd7":[["DD17"],[314,-132],["DD17-front7","DD17-door7","DD17-glass7","DD17-ledge7","DD17-attic7","DD17-corner7","DD17-stara7","DD17-return7","DD17-side7","DD17-back7","DD17-roof7","DD17-split7","DD17-reveal7","DD17-lower7","DD17-across7"]],
@@ -796,6 +796,13 @@ func start():
   school.grades[school.m.group]=6.83
   school.school_front()
   school.install_fronts()
+  # Only the western taper of the elevated exhibition walk touches E08E.
+  var terrace=preload("res://v660/rybny.gd").new()
+  terrace.d=scene
+  terrace.mesh=preload("res://v660/models.gd").new()
+  terrace.plane(6.273,terrace.END,-14.23,-9.323)
+  terrace.install_terrace()
+  print("TW_E08E_TAPER ",terrace.faces.size())
  if group_name=="zyd2":
   if not market_one("E08B"):
    push_error("No Zydowska 2 survey")
@@ -1175,9 +1182,9 @@ func start():
    push_error("Zakatna 14 courtyard")
    get_tree().quit(2)
    return
- if group_name=="zyd2" and DisplayServer.get_name()=="headless":
+ if group_name in ["zyd2","school8"] and DisplayServer.get_name()=="headless":
   if not await piekarska_cross():
-   push_error("Piekarska pavement seam")
+   push_error("Pavement crossing "+group_name)
    get_tree().quit(2)
    return
   await get_tree().physics_frame
@@ -2382,6 +2389,18 @@ func slopes(targets):
    var a=pose*pts[k]
    var b=pose*pts[k+1]
    var c=pose*pts[k+2]
+   if "E08E" in targets:
+    var origin8=Vector3(302.935,0.,-157.778)
+    var axis8=origin8.direction_to(Vector3(300.895,0.,-167.658))
+    var outside8=axis8.cross(Vector3.UP)
+    var side8=true
+    for v in [a,b,c]:
+     if absf((v-origin8).dot(outside8))>.047 or (v-origin8).dot(axis8)<-.06 or (v-origin8).dot(axis8)>10.16:side8=false
+    if side8 and maxf(a.y,maxf(b.y,c.y))>17.55:
+     for v in [a,b,c]:
+      st.set_normal(outside8)
+      st.add_vertex(v)
+     print("TW_E08E_BACKING ",a," ",b," ",c)
    if "D76E" in targets and maxf(a.y,maxf(b.y,c.y))>17.35 and box.has_point((a+b+c)/3.):
     # Include the survey riser and backing walls. Only this lot has this floor datum.
     var normal4=(c-a).cross(b-a).normalized()
@@ -2426,7 +2445,7 @@ func slopes(targets):
  node.mesh=st.commit()
  node.material_override=scene.material("9e9691",.893)
  node.material_override.cull_mode=BaseMaterial3D.CULL_DISABLED
- if "DD17" in targets:
+ if "DD17" in targets or "E08C" in targets or "D76E" in targets:
   # The uncoated survey mesh cannot expose errors at a roof height change.
   var coat=ShaderMaterial.new()
   coat.shader=load("res://citylife/snow.gdshader")
@@ -2434,7 +2453,7 @@ func slopes(targets):
   coat.set_shader_parameter("cover",.86)
   node.material_override=node.material_override.duplicate()
   node.material_override.next_pass=coat
-  print("TW_DD17_SNOW ",coat.get_shader_parameter("shelter").get_size())
+  print("TW_DD17_SNOW " if "DD17" in targets else "TW_RYBNY_SNOW ",coat.get_shader_parameter("shelter").get_size())
  scene.add_child(node)
  return true
 
@@ -3308,14 +3327,15 @@ func check_steps_four(corner=null,tower=false):
 func piekarska_cross():
  var controller=shop_walker()
  var walker=controller.player
- var face=load("res://v660/zydowska.gd").shops_two().back()
+ var school=group_name=="school8"
+ var face=[Vector3(300.895,0.,-167.658),Vector3(293.505,0.,-165.798)] if school else load("res://v660/zydowska.gd").shops_two().back()
  var axis=face[0].direction_to(face[1])
  var out=axis.cross(Vector3.UP)
  var results=[]
  var passed=0
  for distance in [1.419,1.641,1.841]:
   for direction in [-1.,1.]:
-   var start=face[0]+axis*(4.981-direction*1.25)+out*distance
+   var start=face[0]+axis*((2.441-direction*2.35) if school else (4.981-direction*1.25))+out*distance
    var hit=scene.get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(start+Vector3.UP*8.15,start+Vector3.UP*5.61,1))
    if not hit:
     controller.queue_free()
@@ -3324,7 +3344,7 @@ func piekarska_cross():
    walker.global_position=hit.position+Vector3.UP*.004
    Input.action_press("forward")
    var airborne=0
-   for i in 69:
+   for i in (121 if school else 69):
     await get_tree().physics_frame
     walker.velocity=axis*direction*(2.55 if i>5 else 0.)-Vector3.UP*.52
     walker.move_and_slide()
@@ -3334,7 +3354,7 @@ func piekarska_cross():
    var delta=walker.global_position-start
    results.append([distance,direction,delta.dot(axis)*direction,delta.dot(out),airborne])
    if delta.dot(axis)*direction>2.54 and absf(delta.dot(out))<.055 and airborne<=3:passed+=1
- print("TW_E08B_CROSS ",JSON.stringify(results))
+ print("TW_E08E_CROSS " if school else "TW_E08B_CROSS ",JSON.stringify(results))
  controller.queue_free()
  return passed==6
 

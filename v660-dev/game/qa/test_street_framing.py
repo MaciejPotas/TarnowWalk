@@ -68,7 +68,11 @@ class FramingTest(unittest.TestCase):
         west={'DCF3-west','DCF3-elbow','DCF3-lantern','DCF3-shallow','DCF3-attic','DCF3-oblique','DCF3-seam','DCF3-courtwest','DCF3-bibi'}
         views.extend(view for line in lines if line.strip().startswith('["DCF3-')
                      for view in [json.loads(line.strip().rstrip(','))] if view[0] in west)
-        self.assertEqual(len(views),658)
+        self.assertEqual(len(views),661)
+        # Allow for the blind bay beyond the cadastral D8DC wall.
+        north,=[r for r in views if r[0]=='E08B-north3']
+        self.assertTrue(clear(north[1],north[3],lots['D8DC'],1.55))
+        self.assertFalse(clear(265.381,-156.158,lots['D8DC'],1.55))
         for key,x,y,z,*_ in views:
             for lot,poly in lots.items():
                 self.assertTrue(clear(x,z,poly),key+' too close to '+lot)

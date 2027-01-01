@@ -16,7 +16,7 @@
     "preview660.py": "7dc913a4b902f0548a47a45caf816c2beeae54c99ed1b40cf3dcfc62c27363a0",
     "render_queue660.py": "abe7e3cfe7ed2a815018b45385c6af25d50c9e0c5d9d48e57c75adc230135d64",
     "TarnowWalk.exe": "d34d36f3be1a6c49c56525ae86469b92e4f417ddf0b43cf00dd80c385c4b0562",
-    "TarnowWalk.pck": "bbf396737dd93e6a45cf272e8cc36625fb739cb0143338dbe534dd82e44061bd",
+    "TarnowWalk.pck": "4535b563f0a86b14563babf1a81a55663394bb0ac4509e72e1d357f9ed5a6dc0",
     "licenses/41-fidelity.json": "ac4da4b747a4337efc4c700b98dc5e963a665cc17850f754c4bc29e32db7463d",
     "licenses/50-evidence.json": "cf4a63fc4a6659d8b23d6e113b5d048a340458fba2451c3683d5a3d7b53a8fac",
     "licenses/52-surfaces.json": "791597f225fa0c92226af47c658213cbc5cffed53eeaad063189eb56e157ada8",
@@ -34,8 +34,8 @@
     "licenses/W6-52.json": "2577512c699433ee732fadf62a1116bc1813d5cb0dba3c2d3cced9b62b5130a3",
     "licenses/Walowa.txt": "403e2909bca3e755c6a5e6630063dd06deb0dbb91800e8d78de5481b9c232a92"
   },
-  "files_revision": "W660C182",
-  "revision": "W660C187",
+  "files_revision": "W660C189",
+  "revision": "W660C189",
   "source": {
     "k63/arch.gd": "e2b160e6071025f7a2d4372d7c4a0e180c832862d0951aa299b88aebfd62c059",
     "k63/backdrop.gd": "cb72f5c1cb45cad7cdc16d73e5ff59c6acf88e417a62bbe20fabd255e1a6f1ec",
@@ -76,7 +76,7 @@
     "citylife/flakes.gdshader": "164328670435a804ee94483d43fc8e9e4781d53a06fbec48ca7003cda37fea88",
     "citylife/glazing.gdshader": "fd19059d7be44e7b1fa98daa369d301b5e420b94dcfd2785c775dbf491344911",
     "citylife/interior.gdshader": "d1a0fa046a5fbe34d7a11a48cbfeaa759694d7b93e90f0d5adf176cad279542e",
-    "citylife/snow.gdshader": "cbf8aa94c1f9cf9353171cf9b054aeae503fa8dea8725f73487f7e1ff447aa1b",
+    "citylife/snow.gdshader": "f0e85d29441996f1cd123f89ae560beea80e1c7ea5f2b6921b5b06f88be19c02",
     "citylife/snow_local.gdshader": "8d3bc2fd3fa6e930529327571cbabd1a378bd686b3847457c05d419bcc11c1c1",
     "citylife/sobieski_stone.gdshader": "c19fc39eb0136a42cde2cbe5d9bd4b3daab73dd3c5d318921ce76c3472f2f603",
     "v660/afterglow.gdshader": "123749157ec3031adf52d0a65a05227bb99aac8fae0555e3ec49e87de5e03e42",
@@ -241,7 +241,7 @@
     "v660/rider_views.gd": "93205964d39401e92881066769f8cb11813d8cc543be9cb1f5096b3ab7e49f56",
     "v660/river.json": "9deb15133e92fcf7f226faf53ee63a584a3af68d41da985c0a811670104339a6",
     "v660/rybna.gd": "53dcdcf6904b3c9bfb704a0ce88c4717f116a2dc9348ebca9418023db46f4492",
-    "v660/rybny.gd": "82c80d03d9bc528697f9fa083f088da24f3e17bcf7a586c2515fbc0f4a76f2f3",
+    "v660/rybny.gd": "e88f6f9743bb597336777e9590d30bf4d0135614b9edf24aa4436ff0dc7ca089",
     "v660/rynek2_wing.gd": "11c0291578f04bc15fe7911959c9420d65d4476c28840bae2ec1a84f00680c96",
     "v660/rynek5_bay.gd": "2f08ed1609ee01bc824b04086eae7eff93264e5cca43cc520cbc46408abf252f",
     "v660/rynek5_ground.gd": "bd07201f3c1bb072f0316d6a95faa59ab7e8653a6f352830ebce2da22e360640",
@@ -288,7 +288,7 @@
     "v660/urszulanki.gd": "431f90f387c4018a6d02c0d5661df3ccd0f5289615f2a333bb828fa2df9c00aa",
     "v660/urszulanska.gd": "6a8a2c4b51dd5d574982ad454e81eb3ba2875dc655d3f32917927362a2bfca51",
     "v660/verify.gd": "7f6351d6100913b93384cac733cfd8b56922a2c588d3db56c524e82163e858f6",
-    "v660/views.gd": "5fd6db6e08975d36dc3587ed683f1a07a590609f8121d0e1f6f35178bf4eceec",
+    "v660/views.gd": "619e73879a2c8e6573eceefc1019dedcf101e0cb0fbf7c014616ba26ec313719",
     "v660/views.json": "2db65ce414ae36186dab94004240a5ee8ec3e4ea0a9586c25b014b525ed8ae7a",
     "v660/view_offsets.json": "245331b191779aab5e860b03adcad152255f277393f54860cc44b6e43da2ef14",
     "v660/walowa.gd": "f85e9ff175a0ef15e90991e554f6e779828b4a4fe5a6392097c8c94ac9227394",
@@ -320,7 +320,7 @@
     "v660/yards.gd": "adc63354f3398a8975c4fdd7d60da074eae73fa36b3347f912f5726effcb16b2",
     "v660/zakatna.gd": "27d9105a1aab49a5fa627604598d297ae7ca1ca33d664ea5aeeb04a035c7e965",
     "v660/zakatna19.gd": "10fe785c5d58106d9d748dd3d904b21108493411238c74680395dfaa724c8907",
-    "v660/zydowska.gd": "e23e4b0983c4ac3da1a7273213ddefa3fcf450f2baedd82f6da0c364c365c51a",
+    "v660/zydowska.gd": "fb0a39ed43ffa84699e732360084ac2de6b48bd299f4d1fe2faac6c4ea05b119",
     "v660/zydowska12.gd": "6c9225cb72c37650c88567c44433bf98376d86a1dae116f3b187347eb8d6a58b",
     "v660/zydowska16.gd": "70c7843f19cfca5cb5bd9ad16a1e04b823fc00870ccc91dc73cd2d2f8ae0ab9d",
     "v660/zydowska17.gd": "f2520200e800c004467cefdfd9009f48fb8b7910ecc8988b367b99ff52134383",
@@ -381,5 +381,5 @@
     "v660/moscickiego/west.deflate": "1c5f6d05808b836fbf48b21ed9ba734dae7751bbfea40b81d0a18dcbfe3c30c7",
     "v660/moscickiego/yard.deflate": "168ba5a1fb5fc8a8f6ed7b8be161fbe1fd4e75069e898db305bc70020e1f09ad"
   },
-  "status": "W660C187 Plac Rybny 8 school, isolated preview and player access verified. Integrated comparison pending."
+  "status": "W660C189 integrated Windows QA: 84 starts, 1019 matched views, 101 new Plac Rybny and Zydowska baselines. Independent decisions in docs/v660/historic_state.json."
 }

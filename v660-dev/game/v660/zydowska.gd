@@ -1139,6 +1139,9 @@ func school_front():
    box(.152,10.528,.267,.266,.318,.074,Color("284265"),2)
    plaque(.152,10.528,.314,"8",.163,IVORY)
    box(.152,9.847,.442,.316,.436,.06,EBONY,2)
+   # Return the front plaster to the original survey wall.
+   box(.036,15.175,.113,.082,10.114,.254,stucco)
+   box(.036,7.615,.106,.082,5.067,.268,Color("b67e60"))
    # East wall, side-mounted floodlights.
    plane(Vector2(302.935,-157.778),Vector2(300.895,-167.658))
    box(L-.681,17.554,.442,1.413,.059,.074,IRON,2)
@@ -1146,8 +1149,8 @@ func school_front():
     box(L-dx,17.554,.216,.074,.071,.541,IRON,2)
     beam(Vector3(L-dx,17.17,-.048),Vector3(L-dx,17.554,.435),.029,IRON,2)
    for dx in [.152,.684,1.216]:
-    box(L-dx,17.758,.473,.342,.348,.168,IRON,2)
-    box(L-dx,17.758,.564,.27,.249,.041,ROCK,2)
+    box(L-dx,17.751,.473,.342,.348,.168,IRON,2)
+    box(L-dx,17.751,.564,.27,.249,.041,ROCK,2)
    box(L-.486,16.755,.063,.272,.376,.277,ROCK,2)
 
 static func school_walk(space):
