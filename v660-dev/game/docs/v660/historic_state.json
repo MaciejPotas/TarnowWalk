@@ -1,7 +1,7 @@
 {
-  "published": "895eb7fefe85717b98cba7686777ab477dcbfd09",
-  "last_build": "W660C146",
-  "active": "DCF4",
+  "published": "00c38ca56248b49afbe267154a1e4bb57d4150ff",
+  "last_build": "W660C151",
+  "active": "DC39",
   "blocked": {
     "D7D1": "Wstrzymano na życzenie użytkownika. Do oceny używać stanu W660C111. Wersja eksperymentalna zachodu nie weszła do gry."
   },
@@ -5963,6 +5963,357 @@
       "note": "Pierwszy komplet porównawczy w otoczeniu. Odbiór wymaga zgodnych par w kolejnym wydaniu.",
       "revision": "W660C146",
       "evidence": "Atlas W660C146, views/DC37-*"
+    },
+    {
+      "ids": [
+        "D9A4"
+      ],
+      "action": "research",
+      "note": "Dodatkowe widoki do porównania w pełnej scenie.",
+      "revision": "W660C151",
+      "refs": [
+        "https://cdn.storage-cdn.top/przemekszczotko/images/pizza-fornax-pizzeria-tarnow.jpg",
+        "https://fotopolska.eu/1772/1772384/Tarnow_Wekslarska_11.jpg",
+        "https://fotopolska.eu/2251/2251164/Tarnow_Wekslarska_7.webp",
+        "https://fotopolska.eu/1631/1631857/Tarnow_ul_Zakatna.jpg",
+        "https://images.hive.blog/DQmYbEAoXpUPsu6T1BmF9sL4ShJTgPffPwQzUAxGkVThLg8/IMG_9286-crop.jpg"
+      ]
+    },
+    {
+      "ids": [
+        "D9A4"
+      ],
+      "action": "change",
+      "note": "Odtworzono lokal, oba wejścia boczne, stolarkę, trzy lukarny i powrót z balkonem od Zakątnej.",
+      "revision": "W660C151",
+      "author": "implementation"
+    },
+    {
+      "ids": [
+        "D9A4"
+      ],
+      "action": "test",
+      "note": "84 starty, 1431 próbek trasy bez przeszkód i 54 pozycje przejść. Kontrola wejść i otworów.",
+      "revision": "W660C151",
+      "ok": true,
+      "evidence": "check151.json"
+    },
+    {
+      "ids": [
+        "D9A4"
+      ],
+      "action": "render",
+      "note": "Zgodne kamery C146 i C151. Nowe ujęcia są materiałem uzupełniającym.",
+      "revision": "W660C151",
+      "matched": true,
+      "evidence": "check151.json",
+      "views": [
+        "detail",
+        "front",
+        "left",
+        "pedestrian",
+        "right",
+        "street"
+      ]
+    },
+    {
+      "ids": [
+        "D9A4"
+      ],
+      "action": "review",
+      "note": "Pełna scena potwierdza trzy wejścia, oba styki, lukarny, podparcie balkonu, odstęp desek i 813 próbek. Rozstaw, wzór balustrady, emblemat i wnętrze przybliżone.",
+      "revision": "W660C151",
+      "reviewer": "independent-lane-review",
+      "decision": "PASS",
+      "scores": {
+        "shape": 18,
+        "facade": 18,
+        "openings": 14,
+        "roof": 9,
+        "ground": 9,
+        "materials": 8,
+        "details": 4,
+        "surroundings": 4,
+        "technical": 5
+      },
+      "blockers": [],
+      "evidence": "Atlas W660C151, views/D9A4-* i historic-D9A4-*"
+    },
+    {
+      "ids": [
+        "DCF3"
+      ],
+      "action": "research",
+      "note": "Dodatkowe widoki do porównania w pełnej scenie.",
+      "revision": "W660C151",
+      "refs": [
+        "https://fotopolska.eu/1488/1488652/Tarnow_Kreta_10.jpg",
+        "https://radiokrakow.pl/media/cache/widen_1200/media/media_files/article/189152/667263c819879d3b6423ed1b28f606b8.webp",
+        "https://tarnow.ikc.pl/wp-content/uploads/2026/12/mural-bibi-sara-fot.-Artur-Gawle0008.jpg"
+      ]
+    },
+    {
+      "ids": [
+        "DCF3"
+      ],
+      "action": "change",
+      "note": "Przebudowano zachodnie ściany 7 i 8, przeniesiono drzwi, dodano blendy, latarnię, spust oraz kontrolę prześwitu.",
+      "revision": "W660C151",
+      "author": "implementation"
+    },
+    {
+      "ids": [
+        "DCF3"
+      ],
+      "action": "test",
+      "note": "84 starty, 1431 próbek trasy bez przeszkód i 54 pozycje przejść. Kontrola wejść i otworów.",
+      "revision": "W660C151",
+      "ok": true,
+      "evidence": "check151.json"
+    },
+    {
+      "ids": [
+        "DCF3"
+      ],
+      "action": "render",
+      "note": "Zgodne kamery C146 i C151. Nowe ujęcia są materiałem uzupełniającym.",
+      "revision": "W660C151",
+      "matched": true,
+      "evidence": "check151.json",
+      "views": [
+        "detail",
+        "front",
+        "left",
+        "pedestrian",
+        "right",
+        "street"
+      ]
+    },
+    {
+      "ids": [
+        "DCF3"
+      ],
+      "action": "review",
+      "note": "Styk z DCF7 bez szczeliny, zachowane ściany 0 i 1 oraz siedem stopni. Odblask na jednym oknie w courtwest nie zasłania osi. Drzwi przybliżone.",
+      "revision": "W660C151",
+      "reviewer": "independent-lane-review",
+      "decision": "PASS",
+      "scores": {
+        "shape": 18,
+        "facade": 18,
+        "openings": 14,
+        "roof": 8,
+        "ground": 9,
+        "materials": 8,
+        "details": 4,
+        "surroundings": 4,
+        "technical": 5
+      },
+      "blockers": [],
+      "evidence": "Atlas W660C151, views/DCF3-* i historic-DCF3-*"
+    },
+    {
+      "ids": [
+        "DCF4"
+      ],
+      "action": "research",
+      "note": "Dodatkowe widoki do porównania w pełnej scenie.",
+      "revision": "W660C151",
+      "refs": [
+        "https://www.rpo.malopolska.pl/download/program-regionalny/rewitalizacja/038_Miasto-Tarnow_zalacznik_nr_2.pdf#page=51",
+        "https://tarnow.ikc.pl/wp-content/uploads/2026/12/mural-bibi-sara-fot.-Artur-Gawle0008.jpg"
+      ]
+    },
+    {
+      "ids": [
+        "DCF4"
+      ],
+      "action": "change",
+      "note": "Przebudowano oficynę z galerią, dach, podwórze i powrót od Bibi Sary.",
+      "revision": "W660C151",
+      "author": "implementation"
+    },
+    {
+      "ids": [
+        "DCF4"
+      ],
+      "action": "test",
+      "note": "84 starty, 1431 próbek trasy bez przeszkód i 54 pozycje przejść. Kontrola wejść i otworów.",
+      "revision": "W660C151",
+      "ok": true,
+      "evidence": "check151.json"
+    },
+    {
+      "ids": [
+        "DCF4"
+      ],
+      "action": "render",
+      "note": "Zgodne kamery C146 i C151. Nowe ujęcia są materiałem uzupełniającym.",
+      "revision": "W660C151",
+      "matched": true,
+      "evidence": "check151.json",
+      "views": [
+        "detail",
+        "front",
+        "left",
+        "pedestrian",
+        "right",
+        "street"
+      ]
+    },
+    {
+      "ids": [
+        "DCF4"
+      ],
+      "action": "review",
+      "note": "Galeria i kosze prawidłowo osadzone. Połacie bez dziury. Szyld i witryny czytelne, menu uproszczone. 1264 pozycje kapsuły.",
+      "revision": "W660C151",
+      "reviewer": "independent-lane-review",
+      "decision": "PASS",
+      "scores": {
+        "shape": 18,
+        "facade": 17,
+        "openings": 13,
+        "roof": 9,
+        "ground": 9,
+        "materials": 8,
+        "details": 4,
+        "surroundings": 4,
+        "technical": 5
+      },
+      "blockers": [],
+      "evidence": "Atlas W660C151, views/DCF4-* i historic-DCF4-*"
+    },
+    {
+      "ids": [
+        "DCF5"
+      ],
+      "action": "research",
+      "note": "Dodatkowe widoki do porównania w pełnej scenie.",
+      "revision": "W660C151",
+      "refs": [
+        "https://tarnow.ikc.pl/wp-content/uploads/2026/12/mural-bibi-sara-fot.-Artur-Gawle0008.jpg"
+      ]
+    },
+    {
+      "ids": [
+        "DCF5"
+      ],
+      "action": "change",
+      "note": "Zmieniono wejście gospodarcze, tynk, cokół, okiennice i kraty od Zakątka Bibi Sary.",
+      "revision": "W660C151",
+      "author": "implementation"
+    },
+    {
+      "ids": [
+        "DCF5"
+      ],
+      "action": "test",
+      "note": "84 starty, 1431 próbek trasy bez przeszkód i 54 pozycje przejść. Kontrola wejść i otworów.",
+      "revision": "W660C151",
+      "ok": true,
+      "evidence": "check151.json"
+    },
+    {
+      "ids": [
+        "DCF5"
+      ],
+      "action": "render",
+      "note": "Zgodne kamery C146 i C151. Nowe ujęcia są materiałem uzupełniającym.",
+      "revision": "W660C151",
+      "matched": true,
+      "evidence": "check151.json",
+      "views": [
+        "detail",
+        "front",
+        "left",
+        "pedestrian",
+        "right",
+        "street"
+      ]
+    },
+    {
+      "ids": [
+        "DCF5"
+      ],
+      "action": "review",
+      "note": "Trzy łuki, dwie czerwone okiennice za kratami i 737 próbek. Drzwi od podwórza i stolarka od Starej przybliżone. Ponowne otwarcie części dawnych zdjęć nie powiodło się. Wykorzystano materiały C146, widok ukośny i zdjęcie z Zakątka Bibi Sary.",
+      "revision": "W660C151",
+      "reviewer": "independent-lane-review",
+      "decision": "PASS",
+      "scores": {
+        "shape": 18,
+        "facade": 16,
+        "openings": 13,
+        "roof": 8,
+        "ground": 9,
+        "materials": 8,
+        "details": 4,
+        "surroundings": 4,
+        "technical": 5
+      },
+      "blockers": [],
+      "evidence": "Atlas W660C151, views/DCF5-* i historic-DCF5-*"
+    },
+    {
+      "ids": [
+        "DC94"
+      ],
+      "action": "change",
+      "note": "W C144 odtworzono kasę, markizy, oznaczenie, stopnie i poręcze. W C151 sprawdzono efekt w otoczeniu po integracji. Bez powtórnego modelowania.",
+      "revision": "W660C151",
+      "author": "implementation"
+    },
+    {
+      "ids": [
+        "DC94"
+      ],
+      "action": "test",
+      "note": "84 starty, 1431 próbek trasy bez przeszkód i 54 pozycje przejść. Kontrola wejść i otworów.",
+      "revision": "W660C151",
+      "ok": true,
+      "evidence": "check151.json"
+    },
+    {
+      "ids": [
+        "DC94"
+      ],
+      "action": "render",
+      "note": "Zgodne kamery C146 i C151. Nowe ujęcia są materiałem uzupełniającym.",
+      "revision": "W660C151",
+      "matched": true,
+      "evidence": "check151.json",
+      "views": [
+        "detail",
+        "front",
+        "left",
+        "pedestrian",
+        "right",
+        "street"
+      ]
+    },
+    {
+      "ids": [
+        "DC94"
+      ],
+      "action": "review",
+      "note": "Zdjęcie miejskie potwierdza układ, szyld, markizy i numer. Cztery stopnie, obie poręcze, 218 próbek. Schematyczne ogłoszenia i przybliżone zaplecze.",
+      "revision": "W660C151",
+      "reviewer": "independent-lane-review",
+      "decision": "PASS",
+      "scores": {
+        "shape": 17,
+        "facade": 17,
+        "openings": 13,
+        "roof": 8,
+        "ground": 9,
+        "materials": 8,
+        "details": 4,
+        "surroundings": 4,
+        "technical": 5
+      },
+      "blockers": [],
+      "evidence": "Atlas W660C151, views/DC94-* i historic-DC94-*"
     }
   ]
 }
