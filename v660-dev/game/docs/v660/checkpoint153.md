@@ -1,0 +1,7 @@
+# W660C153 - Wekslarska 13
+
+[Baza C152](checkpoint152.md), [QA](../../qa/README.md), [2020](https://fotopolska.eu/1772/1772385/Tarnow_Wekslarska_13.jpg), [2021](https://fotopolska.eu/2251/2251179/Tarnow_Wekslarska_13.webp), [widok zimowy](https://ecency.com/@hallmann/winter-tarnow-the-old-cemetery), [nazwa sklepu](https://www.uslugowy.com.pl/firma/mon-imag-e-sklep-odziezowy-2063623).
+
+- DC38 od Wekslarskiej. Dwa wejścia, dwie witryny z uproszczoną ekspozycją, szyld, nr 13, cokół, szafki, kratka, rura, cztery trójdzielne okna. Bez sezonowego napisu z 2020. Aktualna ekspozycja niepotwierdzona. Usunięte otwory na styku z nr 15 po obu stronach ściany. Nie zmieniono obrysów ani kolizji.
+- weks13 obejmuje DC38 i cztery trójkąty dachu. 12 par. Po audycie dodano szyby przed ubraniami i oparto wszystkie cztery stojaki na podestach. Oba logi potwierdzają 16,5 mm zapasu i brak szczeliny pod podstawami. 10 pomiarów progu do 7,21 mm, 396 próbek ruchu na 9 trasach. Maksymalny skok 6,22 mm. Podgląd 14,693 s bez zmiany fokusu. 377 testów QA i 6 floty. Powtórny audyt lokalny frontu 85/100.
+- Zakątna 14 nadal wymaga weryfikacji. Wcześniejszy próg z tyłu odbiega od nawierzchni o 27-51 mm. Sprawdzić narożnik DC39 i zaplecze DC37 razem. Windows nadal C151, 33 PASS i 277 otwartych. W integracji wymagane 589 par, 17 nowych kamer DC39, 12 DC38 i następne ujęcia. Zweryfikować obie rury na styku z nr 15.

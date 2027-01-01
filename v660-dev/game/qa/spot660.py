@@ -394,6 +394,12 @@ def check_log(log,area,preview):
         else:
             import wekslarska19
         wekslarska19.check(log)
+    if area=='weks13':
+        try:
+            from . import wekslarska13
+        except ImportError:
+            import wekslarska13
+        wekslarska13.check(log,True)
     if area=='weks11':
         try:
             from . import wekslarska11
