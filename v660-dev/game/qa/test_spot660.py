@@ -86,7 +86,7 @@ class SpotTest(unittest.TestCase):
                     with self.assertRaises(ValueError):
                         spot660.check_log(start.replace(token,'9')+'TW_SPOT geometry only 10\n',area,False)
             if area.startswith('mos'):
-                count={'mos2a':5,'mosstar':5,'mos16':5,'moscorner':5,'mosfork':120,'moswest':71,'mosjoin':17,'moslife':17,'mos03':2,'moscross':4,'mosreverse':4,'mosrail':3,'mosblock':5,'mos7':4,'mos9':4,'mos10':3,'mos12':5,'mos15':1,'mosrow':1,'mos17':3,'mos18':1,'mos20':2,'mosgardens':1,'mosbend':5,'mos13':5,'mos14':6,'mos112':4,'mosgroup':4}[area]
+                count={'mos2a':5,'mosstar':5,'mos16':5,'moscorner':5,'mosfork':120,'moswest':71,'mosjoin':17,'moslife':17,'mos03':2,'moscross':4,'mosreverse':4,'mosrail':3,'mosblock':5,'mos7':4,'mos9':4,'mos10':3,'mos12':5,'mos15':1,'mosrow':1,'mos17':3,'mos18':1,'mos20':2,'mosgardens':1,'mos22':5,'mosortho':5,'mosbend':5,'mos13':5,'mos14':6,'mos112':4,'mosgroup':4}[area]
                 start+=f'TW_MOS physical {count}\n'
                 if area in ('mos2a','mosstar'):start+='TW_MOS wing 192 192 -12.36\nTW_MOS section 20.25 22.36 22.9\nTW_MOS attic2a 4\n'
                 if area in ('mos16','moscorner'):start+='TW_MOS arc 48 0.15\nTW_MOS corner 256 256 14.42\nTW_MOS DF80 lights 10\n'
@@ -109,7 +109,15 @@ class SpotTest(unittest.TestCase):
                 if area in ('moslife','mos03'):
                     key='T44' if area=='mos03' else '4958532749'
                     start+=f'TW_MOS shelter_users 1 200\nTW_MOS shelter_paths {key} 80 80\nTW_MOS motion 4 1.1 3.2\n'
-                if area in ('mos20','mosgardens'):
+                if area=='mosortho':
+                    start+='TW_MOS route22 2 51 0.002\nTW_MOS route22 6 1055 0.005\n'
+                    start+='TW_MOS pavement22 560 0.157\nTW_MOS shed22 154 2.018\n'
+                    start+='TW_MOS gap22 17 17\n'
+                if area in ('mos22','mosortho'):
+                    start+='TW_MOS DF7C 22 4\nTW_MOS entrances22 4 60 468 0.016 0.054\n'
+                    for door in ('East','Gate','Shop','Rent'):
+                        start+=f'TW_MOS walk22 {door} (0,0,0) 0.176\n'
+                if area in ('mos20','mosgardens','mosortho'):
                     start+='TW_MOS roof20 [2, 7, 5] 42 0.049\n'
                     if area=='mosgardens':
                         start+='TW_MOS garage20 {"roof650_5":2,"wall650_898":2,"wall650_998":2,"wall650_999":4}\n'
@@ -579,7 +587,18 @@ class SpotTest(unittest.TestCase):
             if area in ('mos15','mosrow'):
                 with self.assertRaises(ValueError):
                     spot660.check_log(head.replace('128 128 8.81','128 128 9.55'),area,False)
-            if area in ('mos20','mosgardens'):
+            if area=='mosortho':
+                for a,b in [('154 2.018','154 1.82'),('560 0.157','560 0.281'),('6 1055','6 799')]:
+                    with self.assertRaises(ValueError):
+                        spot660.check_log(head.replace(a,b),area,False)
+                with self.assertRaises(ValueError):
+                    spot660.check_log(head.replace('gap22 17 17','gap22 17 16'),area,False)
+            if area in ('mos22','mosortho'):
+                for a,b in [('22 4 60 468','22 4 59 468'),('walk22 Rent','walk22 Gate'),
+                            ('0.016 0.054','0.088 0.054'),('0.176','0.192'),('DF7C 22 4','DF7C 22 3')]:
+                    with self.assertRaises(ValueError):
+                        spot660.check_log(head.replace(a,b),area,False)
+            if area in ('mos20','mosgardens','mosortho'):
                 if area=='mosgardens':
                     with self.assertRaises(ValueError):
                         spot660.check_log(head.replace('wall650_999','wall650_000'),area,False)

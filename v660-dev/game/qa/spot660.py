@@ -217,7 +217,7 @@ def check_log(log,area,preview):
             raise ValueError('wheel contact or pavement step')
     if area.startswith('mos'):
         samples=[row for row in log.splitlines() if row.startswith('TW_MOS physical')]
-        expected={'mos2a':5,'mosstar':5,'mos16':5,'moscorner':5,'mosfork':120,'moswest':71,'mosjoin':17,'moslife':17,'mos03':2,'moscross':4,'mosreverse':4,'mosrail':3,'mosblock':5,'mos7':4,'mos9':4,'mos10':3,'mos12':5,'mos15':1,'mosrow':1,'mos17':3,'mos18':1,'mos20':2,'mosgardens':1,'mosbend':5,'mos13':5,'mos14':6,'mos112':4,'mosgroup':4}
+        expected={'mos2a':5,'mosstar':5,'mos16':5,'moscorner':5,'mosfork':120,'moswest':71,'mosjoin':17,'moslife':17,'mos03':2,'moscross':4,'mosreverse':4,'mosrail':3,'mosblock':5,'mos7':4,'mos9':4,'mos10':3,'mos12':5,'mos15':1,'mosrow':1,'mos17':3,'mos18':1,'mos20':2,'mosgardens':1,'mos22':5,'mosortho':5,'mosbend':5,'mos13':5,'mos14':6,'mos112':4,'mosgroup':4}
         if samples!=['TW_MOS physical '+str(expected[area])]:
             raise ValueError('incomplete street samples')
         if area in ('mos2a','mosstar'):
@@ -299,7 +299,26 @@ def check_log(log,area,preview):
             motion=re.findall(r'^TW_MOS motion (\d+) ([0-9.]+) ([0-9.]+)$',log,re.M)
             if len(motion)!=1 or int(motion[0][0])<3 or float(motion[0][1])<.7 or float(motion[0][2])<2:
                 raise ValueError('incomplete motion test')
-        if area in ('mos20','mosgardens'):
+        if area=='mosortho':
+            route=re.findall(r'^TW_MOS route22 ([26]) (\d+) ([0-9.]+)$',log,re.M)
+            paving=re.findall(r'^TW_MOS pavement22 560 ([0-9.]+)$',log,re.M)
+            canopy=re.findall(r'^TW_MOS shed22 154 ([0-9.]+)$',log,re.M)
+            if ([r[0] for r in route]!=['2','6'] or any(not 0<=float(r[2])<.19 for r in route)
+                    or int(route[0][1])<48 or int(route[1][1])<1000
+                    or len(paving)!=1 or not 0<=float(paving[0])<.18
+                    or len(canopy)!=1 or not 1.91<float(canopy[0])<2.25):
+                raise ValueError('DF7C corner walk incomplete')
+        if area=='mosortho' and re.findall(r'^TW_MOS gap22 (.*)$',log,re.M)!=['17 17']:
+            raise ValueError('DF7D/D67A boundary')
+        if area in ('mos22','mosortho'):
+            doors=re.findall(r'^TW_MOS entrances22 4 60 468 ([0-9.]+) ([0-9.]+)$',log,re.M)
+            route=re.findall(r'^TW_MOS walk22 (\w+) (.*) ([0-9.]+)$',log,re.M)
+            if (re.findall(r'^TW_MOS DF7C (.*)$',log,re.M)!=['22 4']
+                    or len(doors)!=1 or not 0<=float(doors[0][0])<.065 or not 0<=float(doors[0][1])<.18
+                    or [r[0] for r in route]!=['East','Gate','Shop','Rent']
+                    or any(not 0<=float(r[2])<.19 for r in route)):
+                raise ValueError('DF7C thresholds, controller or grade mismatch')
+        if area in ('mos20','mosgardens','mosortho'):
             roof=re.findall(r'^TW_MOS roof20 \[2, 7, 5\] 42 ([0-9.]+)$',log,re.M)
             if len(roof)!=1 or not 0<=float(roof[0])<.065:
                 raise ValueError('DF7D roof slopes')
@@ -536,7 +555,7 @@ def probe(dst,area):
     check_package(dst)
     name=f'headless-{area}.log'
     subprocess.run([sys.executable,'-B',str(GAME/'qa/engine660.py'),'--mode','headless',
-                    '--timeout','65',str(dst),'--log-file',name,'--quit-after','4800' if area=='mosgardens' else '2200' if area in ('mos18','moscorner','mos20') else '1200' if area in ('baylas','mos17','mosrow') else '600',
+                    '--timeout','65',str(dst),'--log-file',name,'--quit-after','4800' if area in ('mosgardens','mosortho') else '2200' if area in ('mos18','moscorner','mos20','mos22') else '1200' if area in ('baylas','mos17','mosrow') else '600',
                     *(['--fixed-fps','60'] if area in ('bay468','baytower','baysow','baylas') else []),
                     '--','--spot660','--area='+area],check=True)
     check_log((dst/name).read_text('utf-8-sig'),area,False)

@@ -52,10 +52,12 @@ static func build_rows(d,rows,loader=null):
    datum=-12.246 # H 202.60, adjusted to the measured ridge
    preload("res://v660/moscickiego/house20.gd").roof_polygons(polygons)
   if row[0]=="DF7E":datum=-12.236 # LoD2 at 202.61 m
+  if row[0]=="DF7C":datum=-13.616 # ALS-adjusted base H201.23
   row[2]=datum
   if row[0]=="E013":preload("res://v660/moscickiego/starowolskiego2a.gd").new().build(d,row,polygons)
   if row[0]=="E012":preload("res://v660/moscickiego/starowolskiego.gd").new().build(d,row,polygons)
   d.block(row)
+  if row[0]=="DF7C":preload("res://v660/moscickiego/house22.gd").new().build(d,row)
   if row[0]=="DF7D":preload("res://v660/moscickiego/house20.gd").new().build(d)
   if row[0]=="DF7E":preload("res://v660/moscickiego/house18.gd").new().build(d)
   if row[0]=="E00F":preload("res://v660/moscickiego/house17.gd").new().build(d,datum)
@@ -114,6 +116,7 @@ static func build_rows(d,rows,loader=null):
    var added=0
    for face in polygons:
     if face[0]!=category:continue
+    if row[0]=="DF7C" and polygons.find(face) in [0,2,4,6,9,11]:continue
     if row[0]=="DF7D" and face in [polygons[17],polygons[19],polygons[21]]:continue
     if row[0]=="DF7E":
      if category=="Roof" and (layer=="Copper")!=(face==polygons[34]):continue
@@ -193,6 +196,7 @@ static func build_rows(d,rows,loader=null):
      finish=preload("res://v660/moscickiego/house17.gd").plaster17(d,Color("dfac52"))
      finish.set_shader_parameter("grade",-11.756)
     if row[0]=="E00F":finish=preload("res://v660/moscickiego/house17.gd").plaster17(d,Color("c4b5a2"))
+    if row[0]=="DF7C":finish=preload("res://v660/moscickiego/house22.gd").clay(d)
     if row[0]=="DF80" and category=="Wall":finish=d.material("dfd6cc",.87)
     if row[0]=="E0CF" and category=="Wall":finish=d.material("dda956",.91)
     if row[0]=="E0D3" and category=="Wall":finish=d.material("c4bdbe",.85)
@@ -205,6 +209,10 @@ static func build_rows(d,rows,loader=null):
      if row[0]=="D706":finish=ochre
      if row[0] in ["D7D7","D7D6"]:finish=pitched[2]
      if row[0]=="E0D3":finish=pitched[0]
+     if row[0]=="DF7C":
+      finish=d.roof_material("a4837f")
+      finish.set_shader_parameter("standing_seam",true)
+      finish.set_shader_parameter("sheet_size",Vector2(.567,0.))
      if row[0]=="DF7E":
       finish=d.roof_material("a57f70" if layer=="Copper" else "798e81")
       finish.set_shader_parameter("standing_seam",true)

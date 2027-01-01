@@ -14,7 +14,7 @@ def check(folder):
     lines=(folder/'inspect.log').read_text('utf-8-sig').splitlines()
     require(not any('ERROR:' in line or 'WARNING:' in line for line in lines),'city log')
     parcels={r['id']:r for r in map(json.loads,(folder/'parcels.jsonl').read_text('utf8').splitlines())}
-    for key,n in [('DF7E',16),('DF7D',17),('DF7F',4),('D67B',12)]:
+    for key,n in [('DF7E',16),('DF7D',17),('DF7F',4),('D67B',12),('DF7C',10),('D67A',5)]:
         row=parcels[key]
         require(not row['issues'] and not row['unverified_edges'] and
                 row['direct_contacts']==row['ground']==row['samples']==n,key)
@@ -22,6 +22,9 @@ def check(folder):
             'missing jamb and leaf profile')
     require(parcels['DF7D']['verified_bodies'].get('OldTownEast/MOS_Entry_DF7D:profile')==1,
             'missing garden portal profile')
+    for name in ('Shop','Rent','Gate','East'):
+        require(parcels['DF7C']['verified_bodies'].get('OldTownEast/DF7C_'+name+':profile')==1,
+                'missing DF7C profile '+name)
     prefix='TW660 grade openings '
     openings,=[json.loads(line[len(prefix):]) for line in lines if line.startswith(prefix)]
     for edge,n in [('e173',6),('e178',2),('e179',4)]:
@@ -29,6 +32,10 @@ def check(folder):
     # Check the landing, approach heights and physical door owners. Last two
     # courtyard samples are on lower treads, not isolated single steps.
     expected={
+        'OldTownEast/DF7C_East':(-419.761,60.189,-12.415,.183,.183),
+        'OldTownEast/DF7C_Gate':(-427.518,62.205,-12.352,.323,.323),
+        'OldTownEast/DF7C_Shop':(-432.728,64.115,-12.255,.313,.486),
+        'OldTownEast/DF7C_Rent':(-433.742,70.621,-12.459,.214,.213),
         'OldTownEast/MOS_Entry_DF7D':(-401.986,65.596,-11.626,0.,.124),
         'OldTownEast/DF7D_Court':(-396.448,78.284,-11.354,.067,.117),
         'OldTownEast/MOS_Entry_DF7E':(-389.081,60.590,-11.584,.177,.177),
@@ -42,17 +49,22 @@ def check(folder):
         if not line.startswith(prefix):
             continue
         key,x,z,y,h,_,_,scans=json.loads(line[len(prefix):])
-        if key not in ('DF7D','DF7E','D67B'):
+        if key=='D67A':
+            require(math.dist((x,z),(-410.47,80.34))>1.25,'door inside gable gap')
+        if key not in ('DF7C','DF7D','DF7E','D67B'):
             continue
         owner=scans[0][3]
         require(owner in expected and len(scans)==3 and
                 all(s[3]==owner and abs(s[2])<.006 for s in scans),key+' obstruction')
         sill=y-h/2
-        require(abs(sill-scans[0][0])<.003 and
+        # The first sample on each DF7C approach falls on a lower tread.
+        first_drop={'OldTownEast/DF7C_East':.047,'OldTownEast/DF7C_Gate':.163,
+                    'OldTownEast/DF7C_Shop':.150,'OldTownEast/DF7C_Rent':.047}
+        require(abs(sill-scans[0][0]-first_drop.get(owner,0.))<.003 and
                 math.dist((x,z,sill,sill-scans[1][0],sill-scans[2][0]),expected.pop(owner))<.006,
                 key+' door shift')
     require(not expected,('missing doors',list(expected)))
-    print('DF7D and DF7E gardens: 49 wall contacts, 7 doors, 21 approach samples')
+    print('Corner and gardens: 64 wall contacts, 11 doors, 33 approach samples')
 
 
 if __name__=='__main__':

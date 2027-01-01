@@ -711,6 +711,9 @@ func block(row):
    continue
   # The recessed carriage door has separate front piers and a solid back in corner_house().
   if row[0]=="twL02" and i==6:continue
+  if row[0]=="DF7C":
+   preload("res://v660/moscickiego/house22.gd").collision(faces,i,b0,a0,low,high)
+   continue
   if row[0]=="DF7D" and i==20:
    preload("res://v660/moscickiego/house20.gd").portal_faces(faces,a0,b0,low,high)
    continue
@@ -870,7 +873,7 @@ func block(row):
      M18.foundation(self,mid,axis,front,l,y,yaw)
     else:box(mid+Vector3.UP*(y+.17)+front*.095,Vector3(l,.61,.16),plaster,yaw,wall_color.darkened(.41))
    var close_street=mid.x>250. or mid.z>23. or mid.z< -168.
-   if close_street and l>4.2 and high-y>3.97:
+   if close_street and l>4.2 and high-y>3.97 and not (row[0]=="D67A" and i==2):
     var edge_pos=mid-axis*(l*.5-.24)
     box(edge_pos+Vector3.UP*(high+y)*.5+front*.19,Vector3(.107,high-y,.117),metal,yaw)
     for band in range(1,int(high-y),2):
@@ -954,6 +957,11 @@ func block(row):
    if floor_num==1 and not shop47:box(mid+Vector3.UP*edge+front*.16,Vector3(l,.17,.26),trim,yaw)
    for j in bays:
     if row[0]=="DDDE" and i==1 and floor_num==0 and j==1:continue
+    # The first 8.5 m of D67A face a gap only 20–63 cm wide.
+    # No evidence for bays there in any of the three ALS captures.
+    if row[0]=="D67A" and i==2 and (j+.5)*l/bays<9.5:
+     rng.randf()
+     continue
     var entry=floor_num==0 and door==j and (l>4.5 or (row[0]=="osm-999704095" and i==1))
     var w=minf((l/bays)*.62,1.51 if entry else 1.24)
     var h=minf(pitch*.79,2.52) if entry else minf(pitch*.54,1.93)

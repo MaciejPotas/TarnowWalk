@@ -317,7 +317,7 @@ func roof20():
 func garden20():
  # Pier faces delimit the documented 4.14 m break. The open gate is
  # an interpretation, not a claim about the current access policy.
- for run in [[.17,9.94],[14.09,23.681]]:
+ for run in [[.17,9.94],[14.09,22.861]]:
   var x=(run[0]+run[1])*.5
   var w=run[1]-run[0]
   brick(x,-.503,10.223,w,1.816,.39,SHADE)

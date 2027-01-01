@@ -94,6 +94,36 @@ static func convent_court(d):
  # No. 20. The central drive falls 690 mm to the pavement. The two
  # garden beds retain higher ground behind the flanking masonry.
  garden20(d)
+ corner22(d)
+
+# The pavement is nearly level along F and rises to the south along K.
+static func corner22(d):
+ var along=Vector2(-17.93,5.43).normalized()
+ var side=Vector2(1.97,13.15).normalized()
+ for x in range(-443,-411):
+  for z in range(52,84):
+   var k=((z-d.Z)*d.W+x-d.X)*3
+   var delta=Vector2(x+416.86,z-59.16)
+   var s=along.dot(delta)
+   var v=along.cross(delta)
+   var rel=Vector2(x+434.79,z-64.59)
+   var u=side.dot(rel)
+   var w=side.cross(rel)
+   var a=smoothstep(-1.3,1.,s)*(1.-smoothstep(18.,21.8,s))*(1.-smoothstep(1.2,4.7,absf(v)))
+   var b=smoothstep(-3.,.35,u)*(1.-smoothstep(13.,17.,u))*(1.-smoothstep(1.35,5.,absf(w)))
+   var bed=smoothstep(-6.,-3.74,s)*(1.-smoothstep(-.242,2.1,s))
+   bed*=smoothstep(-6.34,-3.69,v)*(1.-smoothstep(1.43,4.,v))
+   if maxf(a,maxf(b,bed))<=0.:continue
+   var old=d.data[k]
+   var h=lerpf(old,-12.568-.0096*clampf(s,0.,18.7),a)
+   h=lerpf(h,-12.756+.014*clampf(u,0.,6.)+.006*clampf(u-6.,0.,7.),b)
+   var key=Vector2i(x,z)
+   # Spread the change across the retaining wall and planting bed.
+   h=lerpf(h,clampf(-12.356-.152*v,-12.493,-11.916),bed)
+   d.street_correction[key]=d.street_correction.get(key,0.)+old-h
+   d.data[k]=h
+   if s>-.7 and s<19.1 and v>-.7 and v<3.19:
+    d.data[k+1]=minf(d.data[k+1],v-3.63)
 
 static func garden20(d):
  var along=Vector2(-22.02,8.13).normalized()

@@ -726,12 +726,30 @@ static func run(env,path):
       query.exclude=skipped
       continue
      # Count a recessed entrance only once, after its full profile below.
-     if not ((key=="12D7" and i==90) or (key=="12D5" and i==0)):
+     if not ((key=="12D7" and i==90) or (key=="12D5" and i==0) or (key=="DF7C" and i in [0,1,3,5])):
       ownership[name_hit]=ownership.get(name_hit,0)+1
      direct=true
      break
     query.exclude=omit
     if direct:break
+   if key=="DF7C" and i in [0,1,3,5]:
+    # The midpoint ray on the short projection and the west elevation
+    # falls inside a doorway. Require both jambs and the inset leaf.
+    var model=preload("res://v660/moscickiego/house22.gd")
+    var entry22=model.DOORS[i]
+    var along22=Vector3(first.x-last.x,0.,first.y-last.y).normalized()
+    var face22=along22.cross(Vector3.UP)
+    var ok22=0
+    for level22 in [1.01,1.823,2.896]:
+     for scale22 in [-.61,-.459,0.,.459,.61]:
+      var target22=Vector3(last.x,level22+model.BASE,last.y)+along22*(entry22[0]+scale22*entry22[1])
+      var leaf22=absf(scale22)<.5
+      var hit22=space.intersect_ray(PhysicsRayQueryParameters3D.create(target22+face22*.428,target22-face22*.377))
+      if not hit22 or str(hit22.collider.name)!=("DF7C_"+entry22[4] if leaf22 else "Lot_DF7C"):continue
+      if hit22.position.distance_to(target22-face22*(.143 if leaf22 else 0.))<.008:ok22+=1
+    direct=ok22==15
+    if direct:ownership["OldTownEast/DF7C_"+entry22[4]+":profile"]=1
+    print("TW660 DF7C profile ",i," ",ok22)
    if key=="DF7D" and i==20:
     direct=preload("res://v660/moscickiego/house20.gd").portal_profile(space)
     if direct:ownership["OldTownEast/MOS_Entry_DF7D:profile"]=1
