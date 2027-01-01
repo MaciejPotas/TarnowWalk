@@ -519,7 +519,7 @@ const SCOPES={
  "gable12":[["E08F"],[335,-158],["E08F-bima","E08F-stair","E08F-grille","E08F-north","E08F-roof","E08F-front","E08F-entry","E08F-lane","E08F-gallery","E08F-view","E08F-eaves","E08F-back"]],
  "lanepair":[["E08F","E090"],[349,-163],["E090-wing","E090-gable","E090-alley","E090-join","E090-path","E08F-side","E090-plaque","E090-west","E08F-gallery"]],
  "innroof":[["E090"],[353,-161],["E090-join","E090-gable","E090-wing"]],
- "bibi":[["DCF4","DCF5","DCF3"],[342,-111],["DCF5-bibi","DCF5-red","DCF5-pair","DCF5-plane","DCF4-bibi","DCF4-line","DCF5-axes","DCF5-alley","DCF5-return","DCF5-upperpair","DCF5-grille","DCF3-west","DCF3-elbow","DCF3-lantern","DCF3-shallow","DCF3-attic","DCF3-oblique","DCF3-seam","DCF3-bibi"]],
+ "bibi":[["DCF4","DCF5","DCF3"],[342,-111],["DCF5-bibi","DCF5-red","DCF5-pair","DCF5-plane","DCF4-bibi","DCF4-line","DCF5-axes","DCF5-alley","DCF5-return","DCF5-upperpair","DCF5-grille","DCF3-west","DCF3-elbow","DCF3-lantern","DCF3-shallow","DCF3-attic","DCF3-oblique","DCF3-seam","DCF3-courtwest","DCF3-bibi"]],
  "weks46":[["DCF4","DCF5"],[346,-98],["DCF5-party","DCF4-shutters","DCF4-front","DCF5-front","DCF4-lane","DCF4-loft","DCF5-tile","DCF4-cross","DCF5-glass","DCF5-east","DCF5-stara","DCF5-gable"]],
  "weks4":[["DCF5"],[337,-99],["DCF5-front","DCF5-west","DCF5-east","DCF5-arch","DCF5-door","DCF5-party","DCF5-upper","DCF5-tile","DCF5-westwall","DCF5-back","DCF5-glass","DCF5-planks","DCF5-stara","DCF5-gable","DCF5-service"]],
  "weksyard":[["DCF4","DCF3"],[354,-110],["DCF4-court","DCF4-stairwell","DCF4-gallery","DCF4-loggia","DCF4-vault","DCF4-bars","DCF4-courtroof","DCF4-bin","DCF4-courteast","DCF4-survey","DCF4-flashing","DCF4-passage","DCF4-coping","DCF4-rail","DCF4-way"]],
@@ -644,7 +644,7 @@ func start():
  surface.add_child(scene)
  scene.set_process(false)
  terrain_and_finishes(scene)
- var measure_entries=group_name in ["bibi","weksyard","weks46","weks4","weks6","tickets","bp5","hotel","gate17","heritage","gable12","inn","innroof","lanepair"] or "DD16" in targets or "DCF6" in targets or "DC35" in targets or "DC36" in targets
+ var measure_entries=group_name in ["bibi","weksyard","weks46","weks4","weks6","tickets","bp5","hotel","gate17","heritage","gable12","inn","innroof","lanepair"] or "DD16" in targets or "DCF3" in targets or "DCF6" in targets or "DC35" in targets or "DC36" in targets
  if measure_entries:scene.measuring=true
  var built=[]
  if group_name in ["baytower","baylas","baysow","bay25","bay8","bay6","bay68","bay4","bay468"] and await bay_sources():

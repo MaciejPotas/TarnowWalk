@@ -535,6 +535,33 @@ class SpotTest(unittest.TestCase):
                 start+='TW_K10_ACCESS '+json.dumps(samples)+'\n'
                 lanes=[[s,i,t,path] for s,i,path,_ in samples for t in (-.39,0.,.39)]
                 start+='TW_K10_LANES '+json.dumps(lanes)+'\n'
+                west=[]
+                for s,levels in k.WEST_AXES.items():
+                    for level,xs in enumerate(levels):
+                        for i,x in enumerate(xs):
+                            kind=k.WEST_TYPES[s][level][i]
+                            small=s==8 and i>=2
+                            y=10.13 if level else (6.773 if small else 6.561)
+                            w,h=(.761,.911) if small else (.965,1.912)
+                            if kind=='door':y,w,h=6.18746,1.287,2.75108
+                            if level==2:y,w,h=13.043,(.849 if kind=='niche' else .323),.454
+                            west.append([s,level,i,x,y,w,h,kind])
+                start+='TW_K10_PIPE [0.0301,0.0271]\n'
+                start+='TW_K10_WEST '+json.dumps(west)+'\n'
+                for s,level,i,x,z in [(7,0,1,351.04617,-122.74781),(7,1,0,350.86261,-124.16497),
+                        (7,1,1,351.08548,-122.44434),(7,1,2,351.30615,-120.74058),
+                        (8,1,0,352.81381,-118.32152),(8,1,1,354.34576,-116.85172)]:
+                    dims=[10.13,.965,1.912] if level else [6.18746,1.287,2.75108]
+                    start+='TW660 bay '+json.dumps(['DCF3',s,level,i,not level,x,z,*dims])+'\n'
+                paving=['DCF3',7,1,['road'],[[0.,1.,0,[]]]*5]
+                start+='TW660 door paving '+json.dumps(paving)+'\n'
+                path=['DCF3',351.04617,-122.74781,6.18746,2.75108,-.992,.128,[[4.81,'road',0.,'town/Lot_DCF3']]*3]
+                start+='TW660 access path '+json.dumps(path)+'\n'
+                for extra in ['TW660 door paving '+json.dumps(['DCF3',8,2,*paving[3:]]),
+                              'TW660 bay '+json.dumps(['DCF3',8,0,2,True,359.,-112.,6.,1.5,2.5])]:
+                    with self.assertRaises(ValueError):k.check(start+extra+'\n')
+                for token in ('TW_K10_WEST','0.0301','0.0271','2.785','niche','-122.74781','4.81'):
+                    with self.assertRaises(ValueError):k.check(start[mark:].replace(token,'999'))
                 for bad in [lanes[:-1],lanes+lanes[:1],[[0,0,-.39,[4.,4.31,4.298]]]+lanes[1:]]:
                     with self.assertRaises(ValueError):k.check(start.replace(json.dumps(lanes),json.dumps(bad)))
                 for token in ('10.386','14.206','2.464','11.891','4.149','8.071','12.866','true'):

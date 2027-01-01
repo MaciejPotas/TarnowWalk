@@ -42,10 +42,10 @@ class FramingTest(unittest.TestCase):
         self.assertFalse(clear(373.962,-139.497,lots['E092']))
         lines=(ROOT/'views.gd').read_text('utf8').splitlines()
         views=[json.loads(s.strip().rstrip(',')) for s in lines if s.strip().startswith(('["DCF6-','["E091-','["DD16-','["E090-','["E08F-','["E08D-','["DCF7-','["E6DF-','["E094-','["DC94-','["DCF4-','["DCF5-'))]
-        west={'DCF3-west','DCF3-elbow','DCF3-lantern','DCF3-shallow','DCF3-attic','DCF3-oblique','DCF3-seam','DCF3-bibi'}
+        west={'DCF3-west','DCF3-elbow','DCF3-lantern','DCF3-shallow','DCF3-attic','DCF3-oblique','DCF3-seam','DCF3-courtwest','DCF3-bibi'}
         views.extend(view for line in lines if line.strip().startswith('["DCF3-')
                      for view in [json.loads(line.strip().rstrip(','))] if view[0] in west)
-        self.assertEqual(len(views),195)
+        self.assertEqual(len(views),196)
         for key,x,y,z,*_ in views:
             for lot,poly in lots.items():
                 self.assertTrue(clear(x,z,poly),key+' too close to '+lot)
