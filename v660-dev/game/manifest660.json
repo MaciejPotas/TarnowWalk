@@ -35,7 +35,7 @@
     "licenses/Walowa.txt": "403e2909bca3e755c6a5e6630063dd06deb0dbb91800e8d78de5481b9c232a92"
   },
   "files_revision": "W660C151",
-  "revision": "W660C153",
+  "revision": "W660C154",
   "source": {
     "citylife/atmosphere.gd": "c352041034a5b16c8392121107129536de9c6143bd4d37f54d53c07c2261659d",
     "citylife/coach.gdshader": "33bf91aa6eebc50d7b23fe6368daed842e2f8307645ceea2602b94151636df1e",
@@ -119,7 +119,7 @@
     "v660/diag_store.gd": "fe43163c24cfa2413084ef5ce98da59fb20f41d7ff3932ae48b9a332542e7097",
     "v660/diag_test.gd": "fd781a4f4930e9dd4ace83f9235a28b1026bcac9718e8c6f3bf7cd8a739ea4cd",
     "v660/diagnostics.gd": "33b94e2e4652a1c6520547cb1ba325ba63ef62d4c42234b9c308a2fb94187473",
-    "v660/district.gd": "389ca6132c5735cdeec03a430f6279954b12575ce61b9ae1a9d29a4fd6d16fc7",
+    "v660/district.gd": "c6cc21678b5a4c6ec45f94ebaf19011647cf3bfb60cdce70a2f3685e9b629d63",
     "v660/door_audit.gd": "c84414270edbfeb816b104e40d7a6e23a3971a44fe40c0984d1d10bdf0fb203c",
     "v660/dress_window.gdshader": "9c073268dee2afb50707c7dfad78283c000222db0338427cc7984a6e492909f3",
     "v660/drive_checks.gd": "905503850fe34591ec2edf8dc61543cf8876ccecf7787e8da90c9b15f58a81b4",
@@ -340,7 +340,7 @@
     "v660/urszulanska.gd": "6a8a2c4b51dd5d574982ad454e81eb3ba2875dc655d3f32917927362a2bfca51",
     "v660/verify.gd": "7f6351d6100913b93384cac733cfd8b56922a2c588d3db56c524e82163e858f6",
     "v660/view_offsets.json": "245331b191779aab5e860b03adcad152255f277393f54860cc44b6e43da2ef14",
-    "v660/views.gd": "c99a868d8378875ef3a4aa9a142e0fbb9f9532d315bec8a5728c21f89bcc0524",
+    "v660/views.gd": "44f16e69f71f9ae5fe00a25728210883b66517ed8330061827bb1db576a3240d",
     "v660/views.json": "2db65ce414ae36186dab94004240a5ee8ec3e4ea0a9586c25b014b525ed8ae7a",
     "v660/walowa.gd": "f85e9ff175a0ef15e90991e554f6e779828b4a4fe5a6392097c8c94ac9227394",
     "v660/walowa21.gd": "3e8300c6537e2b425f30d42673725c02741fd124dc967842f7bc263cd1516448",
@@ -376,7 +376,7 @@
     "v660/kreta_edge.gd": "66df370b5d63cb4dc592ee8ea18ea8f329979c4a8bd5d56020de3b809bb9aeec",
     "v660/wekslarska9.gd": "0047e9e9cbe626a0fd498679e175cdc5095a80d3a1e830fd3b47d7f9b7f8a684",
     "v660/wekslarska11.gd": "624b4383064916ee0c21a666404244efd69a1fdbd5078f474e58059e790eb817",
-    "v660/wekslarska13.gd": "351e6d71b3747a1dbb601380bf7db097c89c5cb4ee9230247949cfad2b3ddbba"
+    "v660/wekslarska13.gd": "e74ddd1ab4dc0b588e7489d47d5533fdef4942d9c5cddef3e2abb88c007e969a"
   },
-  "status": "Wekslarska 13 street elevation and shop, 12 local pairs. Rear and integrated review pending."
+  "status": "Zakatna 14 courtyard and balcony, 12 local pairs. Ground floor approximate. Integrated review pending."
 }

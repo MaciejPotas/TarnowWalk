@@ -211,6 +211,23 @@ class SpotTest(unittest.TestCase):
                 start+='TW_19_APPROACH '+json.dumps([[x,.001,[3.54]*3] for x in side])+'\n'
                 for token in ('13.305','2.088','1.436','9.491','3.41','3.546','10.197','3.54','11.7729','TW_19_APPROACH'):
                     with self.assertRaises(ValueError):w.check(start[mark:].replace(token,'0',1))
+            if area=='zak14':
+                import zakatna14 as z14
+                def add14(key,value):
+                    return key+' '+json.dumps(value)+'\n'
+                fixture='TW_ARCH_SLOPES {"DC38":4}\nTW_ARCH_SLOPES {"DC39":9}\n'
+                for bay in z14.BAYS:
+                    fixture+=add14('TW660 bay',['DC38',0,*bay])
+                samples=[[y,'road',0.,'town/Lot_DC38'] for y in z14.HEIGHTS]
+                fixture+=add14('TW660 access path',['DC38',*z14.ENTRY,.296,.955,samples])
+                fixture+=add14('TW660 door paving',['DC38',0,1,['road'],[[0.,1.,0,[]]]*5])
+                fixture+=add14('TW_Z14',z14.FIT)
+                tracks=[[a+(b-a)*j/(n-1) for j in range(n)] for n,(a,b) in zip(z14.COUNTS,z14.STOPS)]
+                fixture+=add14('TW_Z14_FOOT',tracks)
+                for token in ('TW_Z14_FOOT','6.705424','9.446','1.091','2.192','5.545299','2.481153','town/Lot_DC38',
+                              '5.449681','-70.159981','TW660 door paving','"DC39":9','0.279645','5.430592'):
+                    with self.assertRaises(ValueError,msg=token):z14.check(fixture.replace(token,'0',1),True)
+                start+=fixture
             if area=='weks13':
                 import wekslarska13 as w13
                 def add13(key,value):

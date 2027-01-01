@@ -150,6 +150,85 @@ func upper(i,x):
  box(x,y-.239,.149,.061,1.144,.063,white)
  box(x,y-h*.5,.204,w+.093,.047,.236,wood)
 
+const SW=Vector3(360.14,0.,-68.76)
+const SE=Vector3(369.17,0.,-71.56)
+const CENTER=4.727
+
+func rear_window(k,i,x,w,y,h):
+ var p=at(x,y,0.)
+ if d.measuring:d.survey_bays.append(["DC38",0,k,i,false,p.x,p.z,y,w,h])
+ box(x,y,.088,w+.154,h+.148,.121,grey)
+ box(x,y,.157,w,h,.067,d.panes[(i+k)%d.panes.size()])
+ for q in [-1,1]:
+  box(x+q*(w-.058)*.5,y,.195,.063,h,.051,white)
+  box(x,y+q*(h-.059)*.5,.195,w,.063,.051,white)
+ box(x,y,.193,.054,h-.078,.057,white)
+ if k and i==2:
+  for j in 10:box(x-.364,y-.813+j*.181,.209,.707,.121,.046,zinc)
+  box(x+.367,y+.145,.196,.704,.047,.061,white)
+  for j in 5:box(x+.367,y+.239+j*.181,.209,.704,.121,.046,zinc)
+ else:
+  box(x,y+.357,.195,w-.062,.06,.052,white)
+  box(x,y-h*.5-.014,.159,w+.138,.062,.243,wood)
+
+func balcony():
+ var slab=box(7.865,9.359,.503,2.619,.174,1.176,grey)
+ var iron=Color("2e2728")
+ for j in 22:
+  var x=6.607+j*.12
+  mesh.tube(at(x,9.418,1.039),at(x,10.504,1.039),.013,iron,1,7)
+ for y in [9.539,10.491]:
+  mesh.tube(at(6.599,y,1.039),at(9.134,y,1.039),.023,iron,1,8)
+  for x in [6.607,9.127]:
+   mesh.tube(at(x,y,.045),at(x,y,1.039),.023,iron,1,8)
+ for x in [6.607,9.127]:
+  for j in 8:
+   var z=.142+j*.112
+   mesh.tube(at(x,9.416,z),at(x,10.496,z),.014,iron,1,7)
+ for x in [6.876,8.981]:
+  mesh.tube(at(x,8.558,.057),at(x,9.304,.917),.042,iron,1,8)
+  mesh.tube(at(x,9.259,.054),at(x,9.259,.972),.045,iron,1,8)
+ return [slab.end.y,slab.position.z,slab.end.z,span-slab.end.x]
+
+func court():
+ origin=SW
+ axis=SW.direction_to(SE)
+ normal=axis.cross(Vector3.UP)
+ yaw=atan2(-axis.z,axis.x)
+ span=SW.distance_to(SE)
+ var ivory=d.material("d5cebc",.945)
+ box(span*.5,8.492,.053,span,7.931,.077,ivory)
+ box(span*.5,5.298,.073,span,1.29,.082,grey)
+ box(span*.5,12.312,.137,span,.162,.263,ivory)
+ box(span*.5,12.413,.218,span,.082,.393,wood)
+ mesh.tube(at(0.,12.461,.398),at(span,12.461,.398),.069,IRON,1,9)
+ mesh.tube(at(span-.133,5.015,.207),at(span-.133,12.153,.207),.061,IRON,1,9)
+ mesh.tube(at(span-.133,12.153,.207),at(span-.133,12.461,.398),.061,IRON,1,9)
+ for j in 5:box(span-.133,5.792+j*1.418,.149,.154,.052,.23,wood)
+ for i in [0,2]:
+  rear_window(0,i,[1.576,0.,7.878][i],1.24,7.244,1.89)
+ for i in [0,1]:
+  rear_window(1,i,[1.576,CENTER][i],1.24,10.745,1.89)
+ rear_window(1,2,8.252,1.539,10.541,2.192)
+ var fit=balcony()
+ # Retain the previous central bay. The hedge obscures the actual ground floor.
+ var base=ground(CENTER)
+ var h=7.946-base
+ var y=base+h*.5
+ var p=at(CENTER,y,0.)
+ d.entrance_points["DC38"].append([p,normal,axis,h])
+ if d.measuring:
+  d.survey_doors.append(["DC38",p,normal,axis,h,1.51,0,1])
+  d.survey_bays.append(["DC38",0,0,1,true,p.x,p.z,y,1.51,h])
+  print("TW_Z14 ",JSON.stringify([fit,base,h]))
+ box(CENTER,y,.106,1.689,h+.176,.116,grey)
+ box(CENTER,y,.166,1.51,h,.103,wood)
+ for q in [-1,1]:
+  box(CENTER+q*.368,y+.327,.221,.617,h-.84,.068,d.panes[0])
+  box(CENTER+q*.368,base+.363,.211,.617,.526,.072,black)
+  box(CENTER+q*.077,base+1.055,.279,.041,.238,.082,zinc)
+ box(CENTER,base-.077,.204,1.543,.192,.409,grey)
+
 func install(scene):
  d=scene
  glass=StandardMaterial3D.new()
@@ -201,6 +280,7 @@ func install(scene):
  mesh.tube(at(.177,ground(.177)-.156,.305),at(.177,12.247,.305),.069,IRON,1,11)
  mesh.tube(at(.177,12.247,.305),at(.177,12.515,.424),.069,IRON,1,11)
  for j in 5:box(.177,5.939+j*1.426,.301,.157,.052,.171,wood)
+ court()
  var node=MeshInstance3D.new()
  node.name="Wekslarska13"
  node.mesh=mesh.bake()["shell"]
@@ -209,7 +289,30 @@ func install(scene):
  if d.measuring:print("TW_W13_FIT ",JSON.stringify(fit))
  if d.measuring:print("TW_W13 ",JSON.stringify([bays,signs]))
 
+static func courtyard_probes(space):
+ var along=SW.direction_to(SE)
+ var street=along.cross(Vector3.UP)
+ var routes=[]
+ for offset in [.947,1.314,1.717]:
+  routes.append([SW+along*.74+street*offset,SE+street*offset,91])
+ for delta in [-.315,0.,.315]:
+  var p=SW+along*(CENTER+delta)
+  routes.append([p+street*.613,p+street*1.717,17])
+ return check_tracks(space,routes,"TW_Z14_FOOT ")
+
 static func probes(space):
+ var routes=[]
+ var along=EAST.direction_to(WEST)
+ var street=along.cross(Vector3.UP)
+ for offset in [.927,1.329,1.747]:
+  routes.append([EAST+street*offset,WEST+street*offset,98])
+ for i in [0,3]:
+  for offset in [-.27,0.,.27]:
+   var p=EAST+along*(AXES[i]+offset)
+   routes.append([p+street*.613,p+street*1.78,17])
+ return check_tracks(space,routes,"TW_W13_FOOT ")
+
+static func check_tracks(space,routes,key):
  var tracks=[]
  var capsule=CapsuleShape3D.new()
  capsule.radius=.348
@@ -217,15 +320,6 @@ static func probes(space):
  var q=PhysicsShapeQueryParameters3D.new()
  q.shape=capsule
  q.collision_mask=1
- var along=EAST.direction_to(WEST)
- var street=along.cross(Vector3.UP)
- var routes=[]
- for offset in [.927,1.329,1.747]:
-  routes.append([EAST+street*offset,WEST+street*offset,98])
- for i in [0,3]:
-  for offset in [-.27,0.,.27]:
-   var p=EAST+along*(AXES[i]+offset)
-   routes.append([p+street*.613,p+street*1.78,17])
  for route in routes:
   var track=[]
   for j in route[2]:
@@ -238,5 +332,5 @@ static func probes(space):
     return false
    track.append(hit.position.y)
   tracks.append(track)
- print("TW_W13_FOOT ",JSON.stringify(tracks))
+ print(key,JSON.stringify(tracks))
  return true
