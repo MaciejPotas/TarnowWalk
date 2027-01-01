@@ -234,6 +234,30 @@ static func corner24(d):
    d.street_correction[key]=d.street_correction.get(key,0.)+old-level
    d.data[k]=level
 
+static func bank25(d):
+ var along=Vector2(26.4,-4.62).normalized()
+ for x in range(-577,-533):
+  for z in range(41,76):
+   var k=((z-d.Z)*d.W+x-d.X)*3
+   var old=d.data[k]
+   var delta=Vector2(x+566.63,z-67.89)
+   var s=along.dot(delta)
+   var t=-along.cross(delta)
+   var weight=smoothstep(-7.,-2.,s)*(1.-smoothstep(27.,33.,s))
+   weight*=smoothstep(-7.,-1.9,t)*(1.-smoothstep(18.,24.,t))
+   var u=18.84-t
+   var ramp=.21-.32*smoothstep(3.9,9.6,u)+.10*smoothstep(11.,18.7,u)
+   var apron=.057+.104*smoothstep(.15,10.1,s)-.028*smoothstep(15.,26.,s)
+   var target=lerpf(ramp,apron,smoothstep(-.8,2.9,s))
+   # Measured grade at the recovered northeast corner.
+   target=lerpf(target,.028,smoothstep(16.,23.,s)*smoothstep(10.,17.,t))
+   weight=maxf(weight,(1.-smoothstep(1.33,5.6,Vector2(s-26.8,t-18.84).length())))
+   var level=lerpf(old,-13.346+target,weight)
+   if absf(level-old)<.00001:continue
+   var key=Vector2i(x,z)
+   d.street_correction[key]=d.street_correction.get(key,0.)+old-level
+   d.data[k]=level
+
 static func connect_grid(d,west_needed=true):
  var delta=grid("join")
  for j in range(0,delta.size(),4):
@@ -246,6 +270,7 @@ static func connect_grid(d,west_needed=true):
  strusinska(d)
  front23(d)
  corner24(d)
+ bank25(d)
  if not west_needed:return
  # The adjacent district owns only its terrain. Reuse the same triangulator,
  # material and physics as the centre without changing existing sample indices.

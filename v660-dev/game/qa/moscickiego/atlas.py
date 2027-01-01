@@ -251,6 +251,8 @@ def entries():
             r['notes']+='\n\n'+(DOC/'references/styki24.md').read_text('utf-8-sig')
         if key in ('DF79','DF7A','E10E'):
             r['renders']=(r['renders']+' mos-24i').strip()
+        if key=='D967':
+            r['renders']=r['renders'].replace('mos-25d1','mos-25c1 mos-25d1 mos-25e1')
         if key=='DF7B':
             r['renders']=r['renders'].replace('mos-24g','mos-24f mos-24g')
         if key in ('DF7B','DF37','DF7C'):

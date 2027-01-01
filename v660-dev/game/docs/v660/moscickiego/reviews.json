@@ -1090,5 +1090,33 @@
         "18/17/13/9/9/8/5/4/5 · 37 ujęć. Podest sprawdzony z podwórza, prześwit przy DF79 potwierdzony."
       ]
     ]
+  ],
+  "D967": [
+    "LOCAL_ACCEPTED",
+    "MOS-061",
+    "Stan oznakowania z 2020 r. Niepewne ściany pod narożnikiem i funkcje urządzeń. Za wysoko zaczyna się korona świerku.",
+    "Sprawdzić parking z drzewami i spadek na zapleczu.",
+    [
+      [
+        "mos-25a1",
+        24,
+        "11/2/2/3/1/2/0/1/2 · 29 ujęć. Trzy kondygnacje, sześć niepotwierdzonych drzwi i brak przedsionka."
+      ],
+      [
+        "mos-25b2",
+        74,
+        "16/15/12/8/8/7/4/2/2 · 29 ujęć. Dwie kondygnacje, kraty, wejście i urządzenia od parkingu."
+      ],
+      [
+        "mos-25d1",
+        84,
+        "18/17/13/8/9/7/5/3/4 · 35 ujęć. Narożnik uzupełniony. Dwa testy kontrolera, 184 i 422 kroki."
+      ],
+      [
+        "mos-25f1",
+        88,
+        "18/17/13/9/9/8/5/4/5 · 35 ujęć. 1191 kroków bez przenoszenia, 630 pomiarów, 21 promieni wejścia i dwa przy urządzeniach."
+      ]
+    ]
   ]
 }

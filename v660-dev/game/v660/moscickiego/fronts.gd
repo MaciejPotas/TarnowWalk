@@ -22,6 +22,44 @@ var span:float
 var rot:Basis
 var key:String
 
+func spruce_at(base,h,r,tree_seed):
+ var rng=RandomNumberGenerator.new()
+ rng.seed=tree_seed
+ var trunk=d.barrier(base+Vector3.UP*2.872,Vector3(.391,6.373,.391))
+ trunk.rotation.y=yaw
+ m.tube(base,base+Vector3.UP*h*.9,.181,WOOD,1,9)
+ var group=m.group
+ m.group="Firs"
+ for j in 26:
+  var t=j/26.
+  var center=base+Vector3.UP*(3.401+(h-2.634)*t)
+  var radius=r*pow(1.-t,.669)
+  for k in 11:
+   var dir=Vector3.FORWARD.rotated(Vector3.UP,k*.5712+j*2.399+rng.randf_range(-.148,.148))
+   var across=dir.cross(Vector3.UP)
+   var end=center+dir*radius*rng.randf_range(.825,1.084)-Vector3.UP*radius*.307
+   m.tube(center,end,.027,WOOD,1,4)
+   for i in 7:
+    var p=center.lerp(end,(i+.16)/7.)
+    var half=radius*(.174-.012*i)
+    var tip=p+dir*(radius*.21)+Vector3.DOWN*rng.randf_range(.138,.302)
+    var tone=Color("314f3b").lightened(rng.randf_range(.011,.184))
+    var l=p-across*half-Vector3.UP*.138
+    var u=p+across*half-Vector3.UP*.138
+    var up=p+Vector3.UP*.203
+    var side=m.layer(1)
+    side.quad(up,l,tip,tip,Vector3.UP,tone)
+    side.quad(up,tip,tip,u,Vector3.UP,tone)
+    side.quad(u,tip,tip,l,Vector3.DOWN,tone.darkened(.17))
+    for sign0 in BOTH:
+     var a=p+sign0*across*half*.57
+     var branch=a+dir*half*.812+sign0*across*half*.881+Vector3.DOWN*half*.94
+     var w=dir*.061
+     side.quad(a-w,branch-w*.34,branch+w*.34,a+w,Vector3.UP,tone.lightened(.082))
+     side.quad(a-w,branch-w*.34,branch+w*.34,a+w,Vector3.DOWN,tone)
+ m.group=group
+
+
 func plane(x,z,x1,z1):
  start=Vector3(x,0,z)
  var edge=Vector3(x1,0,z1)-start

@@ -417,3 +417,10 @@ Na prośbę użytkownika zakończono ten etap na nr 20. Główny zestaw źróde�
 - Windows mos060b względem mos059b, 985 parceli bez zmian podłoża, kontaktów i luk. W grupie kontrolnej 98 krawędzi, 20 drzwi i 60 próbek dostępu, w tym 14 krawędzi nr 24 i trzy trafienia w skrzydło w głębi wnęki. 376 testów automatycznych.
 
 - mos060b na W660C150. 84 starty headless, sześć GPU i 5466 próbek tras bez błędów. Próbki 25–27 w oknie testowym 384 × 216 po prawej dały 31 / 27 / 27 kl./s przy limicie testowym i 2846 / 6644 / 4098 wywołań rysowania. Pełna jazda pozostaje do sprawdzenia.
+
+## MOS-061 · Mościckiego 25 · D967
+
+- [Zdjęcie z 2020 r. i pomiary](references/dom25.md), [uzupełnienie ALS](references/styki24.md). Oznakowanie według zdjęcia, bez potwierdzenia aktualnej identyfikacji. Przed zmianami mos-25a1, 24/100. Próba b1 zatrzymana na kontroli powłoki. W b2 74/100. Usunięto zdublowany mur i odtworzono północno-wschodni narożnik według obrysu OSM 221182511 i przedłużenia połaci (788/863 punktów). Ściany pod tą połacią są interpretacją. W d1 84/100.
+- Po połączeniu tras w e1 i korekcie przeszklenia, kominów i urządzeń w f1 ocena 88/100. Świerk dodany bez dublowania dwóch drzew liściastych. Wymaga kontroli z zielenią i parkingiem. Widoki c1 i e1 w atlasie jako materiał porównawczy.
+- 35 widoków końcowych. 15 trafień w drzwi, 6 w ościeża, dwa urządzenia, 630 pomiarów, spadek do 8,21%. Wejście, powrót na chodnik, narożnik, oba urządzenia i powrót do początku pochylni. Jeden kontroler, 184 + 585 + 422 kroki, zmiany wysokości do 4,67 mm. Poza tym pasem zweryfikować spadek placu przy [−545,08,42,91].
+- Windows mos061a wykazał CHECK_HEIGHT. Przy oddzielnych siatkach kontrola odczytała samą czapę 2,652 m. W mos061b sprawdzane są widoczność i rozpiętość elewacji oraz kalenica nad poziomem odniesienia LoD2 H200,07. Wynik 12,19 m. Zachowano wszystkie 12 próbek ścian i dołożono profil wejścia. 985 parceli bez zmian liczby kontaktów, podłoża, luk i problemów względem mos060b. Grupa 110 krawędzi, 21 drzwi i 63 próbki podejść. 377 testów automatycznych.

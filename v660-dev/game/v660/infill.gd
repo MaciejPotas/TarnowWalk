@@ -56,12 +56,16 @@ static func build_rows(d,rows,loader=null):
   if row[0]=="DA10":
    datum=-13.306
    preload("res://v660/moscickiego/house21.gd").split_gateway(row,polygons)
+  if row[0]=="D967":
+   datum=-14.776
+   preload("res://v660/moscickiego/house25.gd").complete_corner(row,polygons)
   if row[0]=="DF7B":datum=-12.916
   if row[0]=="DF37":datum=-13.066
   row[2]=datum
   if row[0]=="E013":preload("res://v660/moscickiego/starowolskiego2a.gd").new().build(d,row,polygons)
   if row[0]=="E012":preload("res://v660/moscickiego/starowolskiego.gd").new().build(d,row,polygons)
   d.block(row)
+  if row[0]=="D967":preload("res://v660/moscickiego/house25.gd").new().build(d,row)
   if row[0]=="DF7B":preload("res://v660/moscickiego/house24.gd").new().build(d,row)
   if row[0]=="DA10":preload("res://v660/moscickiego/house23.gd").new().build(d,row)
   if row[0]=="DF37":preload("res://v660/moscickiego/house21.gd").new().build(d,row)
@@ -131,6 +135,9 @@ static func build_rows(d,rows,loader=null):
       for v in face[1]:
        if v[2]==0.:v[2]=10.158
      if category=="Roof" and (layer=="Grey")!=(face in [polygons[17],polygons[24]]):continue
+    if row[0]=="D967" and category=="Wall":
+     for v in face[1]:
+      if v[2]==0.:v[2]=9.538
     if row[0]=="DF7B" and polygons.find(face) in [0,1,2,5,6,7,9,12,14]:
      for v in face[1]:
       if v[2]==0.:v[2]=10.036 if polygons.find(face)<3 else 8.627
@@ -228,6 +235,9 @@ static func build_rows(d,rows,loader=null):
      if row[0]=="D706":finish=ochre
      if row[0] in ["D7D7","D7D6"]:finish=pitched[2]
      if row[0]=="E0D3":finish=pitched[0]
+     if row[0]=="D967":
+      finish=d.roof_material("ad4946")
+      finish.set_shader_parameter("standing_seam",true)
      if row[0]=="DF7B":
       finish=d.roof_material("8c797a")
       finish.set_shader_parameter("standing_seam",true)

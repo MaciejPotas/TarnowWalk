@@ -577,6 +577,11 @@ static func run(env,path):
   var roof_reading={}
   var common=0.
   var raw_outline=outline.duplicate()
+  if key=="D967":
+   # Keep raw survey for comparison. Probe the actual returns and
+   # rear wall confirmed on OSM 221182511 and the 2025 ALS pass.
+   mapped="D967+221182511"
+   outline[2]=Vector2(-543.479,44.712)
   if key in ["osm-221182498","osm-229322992","osm-221182514","osm-221183009"] and aliases.has(key) and survey_rings.has(aliases[key]):
    # These alternate OSM rings are offset from the same registered GML
    # building. Measure physical walls on the survey if both areas match.
@@ -728,12 +733,15 @@ static func run(env,path):
       query.exclude=skipped
       continue
      # Count a recessed entrance only once, after its full profile below.
-     if not lane21 and not door23 and not (key=="DF7B" and i==1) and not ((key=="12D7" and i==90) or (key=="12D5" and i==0) or (key=="DF7C" and i in [0,1,3,5])):
+     if not lane21 and not door23 and not (key=="D967" and i==8) and not (key=="DF7B" and i==1) and not ((key=="12D7" and i==90) or (key=="12D5" and i==0) or (key=="DF7C" and i in [0,1,3,5])):
       ownership[name_hit]=ownership.get(name_hit,0)+1
      direct=true
      break
     query.exclude=omit
     if direct:break
+   if key=="D967" and i==8:
+    direct=direct and preload("res://v660/moscickiego/house25.gd").profile(space)
+    if direct:ownership["OldTownEast/D967_Entry:profile"]=1
    if key=="DF7B" and i==1:
     direct=preload("res://v660/moscickiego/house24.gd").profile(space)
     if direct:ownership["OldTownEast/DF7B_Main:profile"]=1
@@ -1028,7 +1036,18 @@ static func run(env,path):
   elif item[3]>0. and not bounds.is_empty():
    var height_error=INF
    for dims in bounds:height_error=minf(height_error,absf(dims[3]-item[3]))
-   if key=="D7C9":
+   if key=="D967":
+    # The replacement facade is a separate mesh. Envelope contains
+    # only the roof and the narrow wall strip above the cornice.
+    var bank=world.get_node_or_null("OldTownEast/MOS_D967")
+    if bank and bank.is_visible_in_tree() and bank.mesh and selected and selected.is_visible_in_tree():
+     var facade=bank.global_transform*bank.get_aabb()
+     var cap=selected.global_transform*selected.get_aabb()
+     roof_reading={"height":cap.end.y+14.776,"grade":-14.776,"top":cap.end.y,"facade":facade.size.y}
+     height_error=absf(roof_reading.height-item[3])
+     if height_error>.01 or facade.size.y<8. or facade.end.y<cap.position.y:issues.append("BANK_ENVELOPE")
+    else:issues.append("MISSING_BANK")
+   elif key=="D7C9":
     # The low porch and upper return at Katedralny 1 are distinct.
     # Measure both roof planes in world coordinates relative to the
     # surveyed datum. The wall in A483 meets the high return at the NW.
