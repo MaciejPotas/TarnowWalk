@@ -148,6 +148,12 @@ void fragment(){
   channel=(1.-smoothstep(.082,.154,dist))*pilot;
  }
  if(p.x> -220. && p.x< -197. && p.y>6. && p.y<44.)margin=sow_curb(p,margin);
+ // Shared opening at 27 and 29. The old raster asphalt ends in the hedge.
+ if(p.x> -707. && p.x< -698. && p.y>47. && p.y<76.){
+  float drive29=p.x+702.315-.0691*(p.y-55.361);
+  float mask29=(1.-smoothstep(.72,2.4,abs(drive29)))*smoothstep(47.,53.,p.y)*(1.-smoothstep(71.,76.,p.y));
+  margin=mix(margin,min(margin,-1.06),mask29);
+ }
  float lane=smoothstep(-.08,.12,margin);
  float edge=smoothstep(.02,.08,abs(margin));
  vec3 paving=texture(slabs,p/2.1).rgb;
@@ -671,6 +677,28 @@ void fragment(){
   base=mix(base,turf28,lawn28);
   base=mix(base,vec3(.348,.332,.295),1.-smoothstep(.033,.081,abs(verge)));
   cover=mix(cover,float(winter)*(.659+.198*drift.a),lawn28);
+ }
+ if(p.x> -738. && p.x< -701. && p.y>46. && p.y<80.){
+  vec2 rel29=p-vec2(-724.99,71.15);
+  vec2 q29=vec2(dot(rel29,vec2(.998846,-.048031)),dot(rel29,vec2(.048031,.998846)));
+  float walk29=abs(q29.x-10.55-.074*q29.y)-.616;
+  float bed29=min(min(q29.x+.12,19.78-q29.x),min(q29.y-.133,1.99+.041*q29.x-q29.y));
+  bed29=min(bed29,walk29);
+  float verge29=min(min(p.x+727.63,-704.01-p.x),min(p.y-75.32,78.91-p.y));
+  float grass29=max(bed29,verge29);
+  float mask29=smoothstep(.011,.09,grass29);
+  base=mix(base,mix(vec3(.032,.068,.018),vec3(.143,.174,.059),drift.a)*(.56+.87*grain.a),mask29);
+  base=mix(base,vec3(.27,.238,.218),1.-smoothstep(.028,.074,abs(grass29)));
+  cover=mix(cover,float(winter)*(.665+.201*drift.a),mask29);
+  float hedge29=min(min(p.y-55.23,70.28-p.y),.276-abs(p.x+702.315-.0691*(p.y-55.361)));
+  base=mix(base,vec3(.113,.087,.048),smoothstep(.0,.052,hedge29));
+  vec2 rear29=p-vec2(-716.57,55.79);
+  vec2 lot29=vec2(dot(rear29,vec2(.9975,-.0705)),dot(rear29,vec2(.0705,.9975)));
+  float border29=min(min(lot29.x+10.11,13.74-lot29.x),min(lot29.y+6.46,4.89-lot29.y));
+  float band29=min(abs(lot29.y),abs(lot29.y+3.46));
+  float lines29=min(min(band29,abs(lot29.x)-.058),abs(lot29.x-13.31));
+  float brick29=(1.-smoothstep(.064,.112,lines29))*smoothstep(.02,.13,border29);
+  base=mix(base,vec3(.271,.093,.057)*(.651+.582*grain.a),brick29);
  }
  if(p.x> -697. && p.x< -660. && p.y>61. && p.y<76.){
   vec2 rel27=p-vec2(-695.09,64.38);

@@ -259,6 +259,10 @@ def entries():
         if key=='E056':
             r['notes']+='\n\n'+(DOC/'references/wejscia28.md').read_text('utf-8-sig')
             r['renders']=r['renders'].replace('mos-28d4','mos-28c mos-28d4 mos-28e')
+        if key=='DF43':
+            r.update(reference='dom29.md',confidence='ALS 2012, 2017, 2025 / ortofoto / EGiB')
+            r['notes']+='\n\n'+(DOC/'references/dom29.md').read_text('utf-8-sig')
+            r['renders']=r['renders'].replace('mos-29e','mos-29d mos-29e')
         if key=='DF44':
             r['notes']+='\n\n'+(DOC/'references/wejscia27.md').read_text('utf-8-sig')
             r['renders']=r['renders'].replace('mos-27d2','mos-27c mos-27d2 mos-27e1').replace('mos-27h1','mos-27g1 mos-27h1')

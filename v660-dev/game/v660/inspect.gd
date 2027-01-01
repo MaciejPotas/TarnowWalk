@@ -733,12 +733,15 @@ static func run(env,path):
       query.exclude=skipped
       continue
      # Count a recessed entrance only once, after its full profile below.
-     if not lane21 and not door23 and not (key=="DF79" and i==0) and not (key=="D967" and i==8) and not (key=="DF7B" and i==1) and not ((key=="12D7" and i==90) or (key=="12D5" and i==0) or (key=="DF7C" and i in [0,1,3,5])):
+     if not lane21 and not door23 and not (key=="DF43" and i==3) and not (key=="DF79" and i==0) and not (key=="D967" and i==8) and not (key=="DF7B" and i==1) and not ((key=="12D7" and i==90) or (key=="12D5" and i==0) or (key=="DF7C" and i in [0,1,3,5])):
       ownership[name_hit]=ownership.get(name_hit,0)+1
      direct=true
      break
     query.exclude=omit
     if direct:break
+   if key=="DF43" and i==3:
+    direct=direct and preload("res://v660/moscickiego/house29.gd").profile(space)
+    if direct:ownership["OldTownEast/DF43_Main:profile"]=1
    if key=="DF79" and i==0:
     direct=direct and preload("res://v660/moscickiego/house26.gd").profile(space)
     if direct:ownership["OldTownEast/DF79_Main:profile"]=1
@@ -1039,7 +1042,19 @@ static func run(env,path):
   elif item[3]>0. and not bounds.is_empty():
    var height_error=INF
    for dims in bounds:height_error=minf(height_error,absf(dims[3]-item[3]))
-   if key=="D967":
+   if key=="DF43":
+    # Separate gable and facade meshes. The survey height starts at
+    # H200.65, 30 cm below the path at the new entrance.
+    var shop29=world.get_node_or_null("OldTownEast/MOS_DF43")
+    if shop29 and shop29.is_visible_in_tree() and shop29.mesh and selected and selected.is_visible_in_tree():
+     var actual=shop29.global_transform*shop29.get_aabb()
+     var ridge=selected.global_transform*selected.get_aabb()
+     roof_reading={"height":ridge.end.y+14.196,"grade":-14.196,"top":ridge.end.y,"facade":actual.size.y}
+     height_error=absf(roof_reading.height-item[3])
+     if height_error>.026 or actual.position.y> -13.896 or actual.end.y<ridge.position.y or actual.size.x<20.38:
+      issues.append("DF43_ENVELOPE")
+    else:issues.append("MISSING_DF43")
+   elif key=="D967":
     # The replacement facade is a separate mesh. Envelope contains
     # only the roof and the narrow wall strip above the cornice.
     var bank=world.get_node_or_null("OldTownEast/MOS_D967")

@@ -732,7 +732,7 @@ func block(row):
     var up28=Vector3.UP*18.6
     faces.append_array(PackedVector3Array([left28,right28,right28+up28,left28,right28+up28,left28+up28]))
    continue
-  if row[0] in ["E056","DF44","DF7A","D967"]:
+  if row[0] in ["DF43","E056","DF44","DF7A","D967"]:
    faces.append_array(PackedVector3Array([a0,b0,c0,a0,c0,d0]))
    continue
   if row[0]=="DF7B":

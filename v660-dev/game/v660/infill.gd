@@ -62,6 +62,9 @@ static func build_rows(d,rows,loader=null):
   if row[0]=="DF44":
    datum=-14.346
    preload("res://v660/moscickiego/house27.gd").rear_planes(polygons)
+  if row[0]=="DF43":
+   datum=-13.896
+   preload("res://v660/moscickiego/house29.gd").roof29(polygons)
   if row[0]=="E056":datum=-13.356
   if row[0]=="DF79":datum=-13.046
   if row[0]=="DF7A":datum=-12.786
@@ -72,6 +75,7 @@ static func build_rows(d,rows,loader=null):
   if row[0]=="E012":preload("res://v660/moscickiego/starowolskiego.gd").new().build(d,row,polygons)
   d.block(row)
   if row[0]=="D967":preload("res://v660/moscickiego/house25.gd").new().build(d,row)
+  if row[0]=="DF43":preload("res://v660/moscickiego/house29.gd").new().build(d,row)
   if row[0]=="E056":preload("res://v660/moscickiego/house28.gd").new().build(d,row)
   if row[0]=="DF44":preload("res://v660/moscickiego/house27.gd").new().build(d,row)
   if row[0] in ["DF79","DF7A"]:preload("res://v660/moscickiego/house26.gd").new().build(d,row)
@@ -238,6 +242,7 @@ static func build_rows(d,rows,loader=null):
     st.commit(mesh)
     var style=absi(hash(row[0]))
     var finish=materials[style%3]
+    if row[0]=="DF43":finish=d.material("dfd0af",.82)
     if row[0]=="E056":finish=d.material("eae7df",.82)
     if row[0]=="DF44":finish=d.material("dfb2a1",.81)
     if row[0]=="DF7D":
@@ -266,6 +271,7 @@ static func build_rows(d,rows,loader=null):
      if row[0]=="E056":
       finish=d.roof_material("505560" if layer=="Roof" else "aaaead")
       finish.set_shader_parameter("standing_seam",true)
+     if row[0]=="DF43":finish=d.roof_material("af4b33")
      if row[0]=="DF44":finish=d.roof_material("ad523c")
      if row[0]=="DF79":
       finish=d.roof_material("b15e56")
