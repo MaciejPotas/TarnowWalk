@@ -500,7 +500,200 @@ func is_k11_vertex(v:Vector3):
   if v.distance_squared_to(p)<.000245:return true
  return false
 
-func clay_k11():
+# Front of Kapitulna 11. Keep the 36 surveyed triangles of the existing
+# roof. The stepped plaster gable stands just ahead of the sloping tiles.
+func kap11_front(district):
+ d=district
+ m.group="Kapitulna_11_Street"
+ grades[m.group]=8.63
+ var a=Vector3(245.205,0.,-172.388)
+ var b=Vector3(236.685,0.,-170.918)
+ L=a.distance_to(b)
+ f=Transform3D(Basis(Vector3.UP,atan2(a.z-b.z,b.x-a.x)),a)
+ var chalk=Color("f1e2bd")
+ var stone=Color("969790")
+ var peach=Color("e69961")
+ var lemon=Color("f3d37e")
+ var oak=Color("51302a")
+ var brass=Color("be8d45")
+ var glass=Color("425164")
+ var dark=Color("403e3d")
+ var mid=L*.5
+ box(mid,14.379,.085,L,4.126,.083,peach)
+ step_band(mid,12.514,.134,L,chalk)
+ step_band(mid,16.399,.143,L,chalk)
+ box(mid,16.498,.231,L,.037,.459,SLATE,2)
+ for j in 3:
+  var x=L*(j+.5)/3.
+  var low=preload("res://v660/promenade.gd").floor_sample(d,pt(x,0.,.223))
+  var radius=.931
+  var w=L/6.-radius
+  var spring=11.369
+  box(x,10.03,.099,radius*2.,4.619,.043,stone.darkened(.29))
+  var rise=low+(.114 if j==2 else .186)
+  var tread=.674 if j==2 else .3085
+  box(x,rise-.327,tread*.5,radius*2.,.654,tread,stone.darkened(.123))
+  d.barrier(pt(x,rise-.327,tread*.5),Vector3(radius*2.,.654,tread)).basis=f.basis
+  if j==2:print("TW_K11_STEP ",JSON.stringify([x,rise]))
+  for side in S:
+   var post=x+side*(radius+w*.5)
+   box(post,10.064,.19,w,4.744,.261,stone)
+   d.barrier(pt(post,10.064,.19),Vector3(w,4.744,.261)).basis=f.basis
+  for i in 20:
+   var t=i*.1-1.
+   var u=x+t*radius
+   var v=u+radius*.1
+   var y=spring+.182*(1.-t*t)
+   var h=spring+.182*(1.-(t+.1)*(t+.1))
+   var p=pt(u,y,.32)
+   var q=pt(v,h,.32)
+   m.layer(1).quad(p,q,pt(v,12.466,.32),pt(u,12.466,.32),f.basis.z,stone)
+   m.layer(1).quad(p,q,pt(v,h,.115),pt(u,y,.115),Vector3.DOWN,stone.darkened(.16))
+  # Dark recesses in the photographs. Keep the registered west entrance.
+  if j==2:
+   box(x,low+1.156,.128,1.51,2.422,.038,dark,2)
+   for side in S:box(x+side*.373,low+1.254,.147,.731,2.159,.024,Color("524942"),2)
+   box(x+.13,low+1.18,.181,.166,.033,.067,Color("c29664"),2)
+   d.barrier(pt(x,low+1.178,.12),Vector3(1.51,2.411,.078)).basis=f.basis
+  else:
+   box(x,low+1.147,.117,1.51,1.93,.032,Color("60605b"))
+   d.barrier(pt(x,low+1.147,.09),Vector3(1.51,1.93,.086)).basis=f.basis
+  var y=14.446
+  box(x,y,.151,1.461,2.511,.117,chalk)
+  box(x,y,.207,1.261,2.343,.081,oak)
+  box(x,y,.259,1.048,2.121,.031,glass,2)
+  for s in S:
+   box(x+s*.687,y,.218,.048,2.441,.067,LIME)
+   box(x+s*.438,y,.28,.009,2.112,.011,brass,2)
+   box(x+s*.381,y,.279,.009,2.112,.012,brass,2)
+  for offset in [-.941,-.868,-.129,-.058,.329,.401,.791,.869]:
+   box(x,y+offset,.28,1.049,.011,.014,brass,2)
+  box(x,y+.526,.269,1.157,.112,.069,oak)
+  box(x,y-1.271,.226,1.528,.063,.323,SLATE,2)
+  box(x,y-1.356,.185,1.385,.127,.237,chalk)
+  if j==1:
+   dot(x,y+.807,.295,.168,brass,.045,2)
+   for angle in 8:dot(x+.111*cos(angle*PI/4.),y+.807+.111*sin(angle*PI/4.),.329,.039,chalk,.026,2)
+ var shield=L-.327
+ for k in 14:
+  var h=k/14.
+  var x=shield+.428*(h-.5)
+  var hem=14.414+.196*pow(absf(2.*h-1.),1.8)
+  box(x,(hem+14.988)*.5,.165,.031,14.988-hem,.096,brass,2)
+ for s in S:
+  beam(Vector3(shield,14.51,.227),Vector3(shield+.134*s,14.71,.227),.028,ROCK,2)
+  beam(Vector3(shield+.134*s,14.71,.227),Vector3(shield+.114*s,14.859,.227),.028,ROCK,2)
+ dot(shield,14.789,.223,.071,ROCK,.056)
+ box(.267,9.713,.345,.406,.618,.081,dark,2)
+ box(.267,9.713,.397,.343,.538,.035,SLATE,2)
+ box(L-.247,9.061,.331,.337,.135,.04,dark,2)
+ for k in 6:box(L-.371+k*.049,9.061,.354,.016,.129,.024,SLATE,2)
+ # Raised screen over the eave. Short returns tie its sloped cap to the roof.
+ var outline=[[0.,19.737],[1.07,19.737],[2.701,21.252],[5.947,21.252],[L-1.07,19.737],[L,19.737]]
+ for i in outline.size()-1:
+  var left=outline[i]
+  var right=outline[i+1]
+  var p=pt(left[0],left[1],.159)
+  var q=pt(right[0],right[1],.159)
+  var a0=pt(left[0],left[1],-.135)
+  var b0=pt(right[0],right[1],-.135)
+  m.layer(1).quad(pt(left[0],16.411,.159),pt(right[0],16.411,.159),q,p,f.basis.z,lemon)
+  m.layer(1).quad(p,q,b0,a0,Vector3.UP,lemon)
+  m.layer(1).quad(a0,b0,pt(right[0],16.411,-.135),pt(left[0],16.411,-.135),-f.basis.z,lemon)
+  var angle=atan2(right[1]-left[1],right[0]-left[0])
+  var span=p.distance_to(q)
+  var avg=(left[0]+right[0])*.5
+  var h=(left[1]+right[1])*.5
+  box(avg,h-.136,.154,span+.097,.241,.248,chalk,1,angle)
+  box(avg,h-.277,.185,span+.083,.067,.199,LIME,1,angle)
+  box(avg,h+.012,.075,span+.055,.052,.457,SLATE,2,angle)
+ for s in S:box(mid+s*(mid-.045),17.961,.031,.09,3.54,.271,lemon)
+ for side in S:
+  var cx=.489 if side<0. else L-.595
+  for k in 3:
+   var edge=cx+.29*(k-1)
+   arc(edge,19.74,.073,.148,.223,.011,IRON)
+   box(edge-.145,19.879,.073,.024,.391,.024,IRON,2)
+   dot(edge-.145,20.075,.073,.026,IRON,.034,2)
+  box(cx+.435,19.877,.073,.024,.388,.024,IRON,2)
+ var heel=16.507
+ var r=1.927
+ for j in 42:
+  var u=j*PI/42.
+  var v=(j+1)*PI/42.
+  var x1=mid+r*cos(u)
+  var x2=mid+r*cos(v)
+  var y1=heel+2.28*sin(u)
+  var y2=heel+2.28*sin(v)
+  m.layer(2).quad(pt(x1,heel,.179),pt(x2,heel,.179),pt(x2,y2,.179),pt(x1,y1,.179),f.basis.z,glass)
+  m.layer(1).quad(pt(x1,y1,.161),pt(x2,y2,.161),pt(x2,y2,.361),pt(x1,y1,.361),f.basis*Vector3(-cos(u),-sin(u),0.),stone)
+ arc(mid,heel,.224,r,2.28,.074,oak)
+ arc(mid,heel,.347,r+.052,2.333,.064,chalk)
+ arc(mid,heel,.228,1.235,1.537,.084,oak)
+ arc(mid,heel,.228,1.14,1.445,.029,oak)
+ box(mid,heel+1.12,.238,.091,2.238,.141,oak)
+ for s in S:
+  beam(Vector3(mid+s*.868,heel+1.089,.215),Vector3(mid+s*1.364,heel+1.609,.215),.041,oak)
+  lion11(mid+s*2.52,17.509,-s)
+ dot(mid,19.511,.185,.239,chalk,.121)
+ for k in 8:dot(mid+.135*cos(k*PI/4.),19.511+.135*sin(k*PI/4.),.247,.065,brass,.037)
+ dot(mid,19.511,.261,.078,ROCK,.046)
+ install_fronts()
+
+func lion11(x,y,s):
+ var umber=Color("89401c")
+ var gold=Color("aa6230")
+ var light=Color("c48446")
+ # Low relief, mirrored on the two sides. Paws, profile and curled tail.
+ for path in [
+  [[-.038,-.135],[.034,-.04],[.006,.108]],
+  [[.024,.084],[.104,.104],[.141,.225],[.206,.231]],
+  [[.035,.059],[.112,.01],[.153,.063],[.215,.065]],
+  [[-.06,-.148],[.072,-.186],[.046,-.293],[.135,-.302]],
+  [[-.084,-.132],[-.103,-.261],[-.186,-.346],[-.12,-.346]],
+  [[-.07,-.156],[-.187,-.082],[-.184,.054],[-.116,.132],[-.161,.195],[-.216,.143],[-.209,.049],[-.165,.026]]]:
+  for i in path.size()-1:
+   var p=path[i]
+   var q=path[i+1]
+   var w=.018 if path.size()>5 else .036
+   beam(Vector3(x+s*p[0],y+p[1],.17),Vector3(x+s*q[0],y+q[1],.17),w,umber)
+   dot(x+s*q[0],y+q[1],.176,w*1.08,gold,.06)
+ for sample in [[-.051,-.144,.079],[-.024,-.107,.076],[.01,-.015,.063],[.019,.063,.078],[.018,.132,.075],[.005,.183,.081],[.026,.255,.079]]:
+  dot(x+s*sample[0],y+sample[1],.196,sample[2],gold,.11)
+ for k in 5:
+  dot(x-s*(.027+k*.012),y+.305-.047*k,.221,.038,umber,.064)
+ dot(x+s*.052,y+.255,.238,.062,gold,.068)
+ box(x+s*.121,y+.238,.234,.106,.048,.077,gold)
+ box(x+s*.112,y+.192,.231,.087,.021,.068,umber)
+ dot(x+s*.158,y+.259,.265,.022,umber,.048)
+ dot(x+s*.072,y+.276,.276,.012,IRON,.024)
+ for k in 3:
+  var cx=x+s*(k-.5)*.043
+  box(cx,y+.336,.221,.026,.057,.061,light)
+  dot(cx,y+.361,.233,.021,light,.056)
+ box(x+s*.021,y+.316,.221,.144,.021,.061,light)
+
+static func kap11_walk(space):
+ var a=Vector3(245.205,3.,-172.388)
+ var b=Vector3(236.685,3.,-170.918)
+ var axis=a.direction_to(b)
+ var out=axis.cross(Vector3.UP)
+ var paths=[]
+ for depth in [1.052,1.228,1.409]:
+  paths.append([a+out*depth,b+out*depth,93])
+ var hits=[]
+ for j in 3:
+  var center=a.lerp(b,(j+.5)/3.)
+  paths.append([center+out*1.52,center+out*(1.042 if j==2 else .728),23])
+  for x in [-1.122,0.,1.122]:
+   var p=center+axis*x+Vector3.UP*7.105
+   var hit=space.intersect_ray(PhysicsRayQueryParameters3D.create(p+out,p-out*.19,1))
+   if not hit:return false
+   hits.append((hit.position-p).dot(out))
+ print("TW_K11_ARCH ",JSON.stringify(hits))
+ return preload("res://v660/wekslarska13.gd").check_tracks(space,paths,"TW_K11_FOOT ")
+
+func clay_k11(local_only=false):
  var source=d.get_parent().get_node("City/Survey backdrop 3 2")
  var rebuilt=ArrayMesh.new()
  var count=0
@@ -548,6 +741,7 @@ func clay_k11():
  # Ridges, folded metal valleys and vents follow the existing mesh.
  for edge in [[244.915,26.187,-165.388,247.165,26.157,-165.798],[244.915,26.187,-165.388,244.285,24.761,-161.728],[240.715,20.177,-156.198,240.985,20.461,-156.248],[241.855,19.233,-153.498,246.015,19.226,-154.548],[242.975,19.261,-149.038,247.045,19.211,-150.088]]:
   m.tube(Vector3(edge[0],edge[1],edge[2]),Vector3(edge[3],edge[4],edge[5]),.084,Color("824535"),1,9)
+ if local_only:return
  for row in [[242.96,26.09,-165.54],[245.29,20.98,-149.77],[253.08,23.551,-153.41],[237.917,20.906,-155.23]]:
   var c=Vector3(row[0],row[1],row[2])
   d.box(c-Vector3.UP*1.736,Vector3(.581,3.519,.737),d.plaster,.193,BRICK)

@@ -1,12 +1,16 @@
 # QA Tarnów Walk 3D 6.6.0
 
+## Kapitulna 11 od C195
+
+Wybierz kap11. Ładuj D72C, teren i trójkąty z Survey backdrop 3 2 wyłącznie w obrębie pomiaru K11_SURVEY. Bez instancjonowania całego GLB. Wymagaj 36/36 trójkątów dachu, 15 ujęć, 348 próbek, 9 promieni i w trybie bez okna trzech dojść na próg. Użyj kap11.check dla obu logów i pełnej sceny. Zachowaj 1167 ujęć C194 i dołącz D72C przez --baseline-only (22 kadry). Dla DDB4 i D7CC to kolejna para, sprawdź oba styki Kapitulnej 11 po integracji. C194 sprzed integracji MOS-083 pozostaje punktem porównania, w szczególności sprawdź nawierzchnie i okna.
+
 ## Kapitulna od C192
 
-Dla nr 13 wybierz kap13. Buduj wyłącznie oficynę D7CC, odcinek fasady DC6E przy narożniku i teren. Bez sąsiedniej fasady test nie wykrywa kolizji z C193. Sprawdź 12 ujęć, 2 połacie, 9 paneli i 10 otworów, w tym 4 strychowe. Wymagaj kap13.check w obu logach i w pełnym Windows. Pomiary obejmują 4 odcinki wzdłuż arkad, 3 dojścia do wrót i 7 promieni. Potwierdź wysunięcie narożnika o 445 mm i sprawdź wszystkie 306 pozycji. Zachowaj kamery C189. Dodaj do --baseline-only DDB4 i D7CC, razem 47 nowych kadrów. Sprawdź styki z DC6E i D72C w mieście. Próbki kapsuły nie dokumentują ruchu kontrolera.
+Dla nr 13 wybierz kap13. Buduj wyłącznie oficynę D7CC, odcinek fasady DC6E przy narożniku i teren. Bez sąsiedniej fasady test nie wykrywa kolizji z C193. Sprawdź 12 ujęć, 2 połacie, 9 paneli i 10 otworów, w tym 4 strychowe. Wymagaj kap13.check w obu logach i w pełnym Windows. Pomiary obejmują 4 odcinki wzdłuż arkad, 3 dojścia do wrót i 7 promieni. Potwierdź wysunięcie narożnika o 445 mm i sprawdź wszystkie 306 pozycji. W C194 zapisano 47 nowych kamer DDB4 i D7CC. Sprawdź styki z DC6E i D72C w mieście. Próbki kapsuły nie dokumentują ruchu kontrolera.
 
 ## Stara od C190
 
-Oficynę Rynku 15 weryfikuj przez wing15. Ładuj wyłącznie oficynę DDB4, niski mur osm-213811661 i teren. Sprawdź 21 kadrów, 5 połaci, 11 paneli ścian i 26 otworów, 978 próbek na 13 trasach, 14 promieni i trzy wejścia kontrolerem w headless. Użyj stara15.check w obu logach i w pełnym Windows. Nadal wymagaj osobnego potwierdzenia podwórza i pozostałych okien. W pełnym teście zachowaj 47 adresów C189 i 1120 ujęć, dla DDB4 dodaj 7 kamer bazowych i 21 detali przez --baseline-only. Kontroluj narożnik od Zakątka Bibi Sary i przejście wzdłuż Starej oraz skręt na podwórze za końcem kraty.
+Oficynę Rynku 15 weryfikuj przez wing15. Ładuj wyłącznie oficynę DDB4, niski mur osm-213811661 i teren. Sprawdź 21 kadrów, 5 połaci, 11 paneli ścian i 26 otworów, 978 próbek na 13 trasach, 14 promieni i trzy wejścia kontrolerem w headless. Użyj stara15.check w obu logach i w pełnym Windows. Nadal wymagaj osobnego potwierdzenia podwórza i pozostałych okien. W pełnym teście zachowaj wszystkie kamery C194, w tym 7 bazowych i 21 detali DDB4. Kontroluj narożnik od Zakątka Bibi Sary i przejście wzdłuż Starej oraz skręt na podwórze za końcem kraty.
 
 ## Dachy i kamery od C189
 

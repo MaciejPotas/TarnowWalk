@@ -1786,6 +1786,7 @@ const SCOPES={
  "zyd11":[["DCFA","D828","osm-213811661"],[325,-130],["DCFA-front11","DCFA-door11","DCFA-shop11","DCFA-feet11","DCFA-rise11","DCFA-roof11","DCFA-to911","DCFA-from911","DCFA-joint11","DCFA-yard11","DCFA-grate11","DCFA-east11","DCFA-west11","DCFA-balcony11","DCFA-rails11","DCFA-vents11","DCFA-return11","DCFA-sash11","DCFA-corner11","DCFA-behind911","DCFA-upper911"]],
  "zyd3":[["DDB2","DDE6"],[300,-131],["DDB2-front3","DDB2-row3","DDB2-step3","DDB2-entry3","DDB2-mail3","DDB2-glass3","DDB2-utility3","DDB2-window3","DDB2-lamp3","DDB2-upper3","DDB2-eave3","DDB2-angle3","DDB2-east3","DDB2-join5","DDB2-roof5","DDB2-rear3","DDB2-gable3","DDB2-whole3","DDB2-both3","DDB2-lip3","DDB2-fixing3","DDB2-seam3","DDE6-door5","DDE6-west5","DDE6-roof5"]],
  "zyd5":[["DDE6","DD17"],[307,-132],["DDE6-front5","DDE6-row5","DDE6-entry5","DDE6-step5","DDE6-windows5","DDE6-door5","DDE6-above5","DDE6-attic5","DDE6-joint7","DDE6-pipe7","DDE6-stara5","DDE6-west5","DDE6-yard5","DDE6-roof5","DDE6-bracket5","DDE6-rake5","DDE6-recess5","DD17-public0","DD17-public1","DD17-public2","DD17-public3","DD17-public4","DD17-walk","DDE6-walk","DD17-door7","DD17-split7","DD17-glass7","DD17-front7","DD17-roof7"]],
+ "kap11":[["D72C"],[241,-172],["D72C-front11","D72C-arc11","D72C-niche11","D72C-last11","D72C-sill11","D72C-window11","D72C-shield11","D72C-gable11","D72C-arch11","D72C-lion11","D72C-tile11","D72C-join13","D72C-join9","D72C-from13","D72C-from9"]],
  "kap13":[["D7CC"],[248,-173],["D7CC-front13","D7CC-arch13","D7CC-door13","D7CC-blind13","D7CC-rail13","D7CC-crown13","D7CC-rose13","D7CC-attic13","D7CC-east13","D7CC-west13","D7CC-low13","D7CC-side13"]],
  "wing15":[["DDB4","osm-213811661"],[319,-111],["DDB4-south15","DDB4-north15","DDB4-door15","DDB4-step15","DDB4-lamp15","DDB4-lit15","DDB4-bays15","DDB4-iron15","DDB4-joint15","DDB4-attic15","DDB4-from9","DDB4-gable15","DDB4-end15","DDB4-yard15","DDB4-high15","DDB4-gate15","DDB4-post15","DDB4-lane15","DDB4-back15","DDB4-sign15","DDB4-map15"]],
  "school8":[["E08E"],[294,-164],["E08E-school8","E08E-ground8","E08E-door8","E08E-step8","E08E-tile8","E08E-shade8","E08E-iron8","E08E-lamp8","E08E-logo8","E08E-light8","E08E-east8","E08E-pipe8","E08E-roof8","E08E-west8","E08E-attic8","E08E-right8","E08E-corner8","E08E-ties8"]],
@@ -1939,7 +1940,7 @@ func start():
  surface.add_child(scene)
  scene.set_process(false)
  terrain_and_finishes(scene)
- var measure_entries=group_name in ["kap13","wing15","school8","zyd2","zyd4","zyd6","kreta4","kreta6","zyd15","zyd13","zyd11","zyd3","zyd5","zyd7","zyd9detail","zyd9","zak2","zak4","zak6","zak8","weks1","weks357","weks3","weks5","weks7","zak16","pass15","weks15","zak14","weks13","weks11","weks9return","weks9","bibi","weksyard","weks46","weks4","weks6","tickets","bp5","hotel","gate17","heritage","gable12","inn","innroof","lanepair"] or "DD16" in targets or "DCF3" in targets or "DCF6" in targets or "DC35" in targets or "DC36" in targets
+ var measure_entries=group_name in ["kap11","kap13","wing15","school8","zyd2","zyd4","zyd6","kreta4","kreta6","zyd15","zyd13","zyd11","zyd3","zyd5","zyd7","zyd9detail","zyd9","zak2","zak4","zak6","zak8","weks1","weks357","weks3","weks5","weks7","zak16","pass15","weks15","zak14","weks13","weks11","weks9return","weks9","bibi","weksyard","weks46","weks4","weks6","tickets","bp5","hotel","gate17","heritage","gable12","inn","innroof","lanepair"] or "DD16" in targets or "DCF3" in targets or "DCF6" in targets or "DC35" in targets or "DC36" in targets
  if measure_entries:scene.measuring=true
  var built=[]
  if group_name in ["baytower","baylas","baysow","bay25","bay8","bay6","bay68","bay4","bay468"] and await bay_sources():
@@ -2041,6 +2042,11 @@ func start():
    return
   load("res://v660/kreta.gd").new().streets(scene,["DCFA"])
   load("res://v660/zydowska9.gd").new().street9(scene)
+ if group_name=="kap11":
+  if not kap11_roof():
+   push_error("Kapitulna 11 roof")
+   get_tree().quit(2)
+   return
  if group_name=="kap13":
   var neighbour=preload("res://v660/north.gd").new()
   neighbour.d=scene
@@ -2461,7 +2467,7 @@ func start():
    return
   await get_tree().physics_frame
   await get_tree().physics_frame
- if group_name in ["zyd4","zyd2","school8","wing15"] and DisplayServer.get_name()=="headless":
+ if group_name in ["zyd4","zyd2","school8","wing15","kap11"] and DisplayServer.get_name()=="headless":
   if not await four_steps():
    push_error("Zydowska 4 steps")
    get_tree().quit(2)
@@ -2510,6 +2516,11 @@ func start():
  if group_name=="zyd2":
   if not load("res://v660/zydowska.gd").walks_two(scene.get_world_3d().direct_space_state):
    push_error("Zydowska 2 access")
+   get_tree().quit(2)
+   return
+ if group_name=="kap11":
+  if not preload("res://v660/museum.gd").kap11_walk(scene.get_world_3d().direct_space_state):
+   push_error("Kapitulna 11 access")
    get_tree().quit(2)
    return
  if group_name=="kap13":
@@ -3697,6 +3708,48 @@ func market_one(lot="DCF2"):
 
 # Read the survey resource as data, never instantiate the city. Keep
 # only the door recess or the eight triangles of the E093 roof.
+func kap11_roof():
+ # Load the survey resource without instantiating the rest of the city.
+ var packed=load("res://world/district.glb")
+ if not packed:return false
+ var state=packed.get_state()
+ var city=Node3D.new()
+ city.name="City"
+ surface.add_child(city)
+ var transforms={}
+ var work=preload("res://v660/museum.gd").new()
+ work.d=scene
+ for i in state.get_node_count():
+  var pose=Transform3D.IDENTITY
+  var mesh=null
+  for j in state.get_node_property_count(i):
+   var key=state.get_node_property_name(i,j)
+   if key=="transform":pose=state.get_node_property_value(i,j)
+   if key=="mesh":mesh=state.get_node_property_value(i,j)
+  if i>0:pose=transforms.get(state.get_node_path(i,true),Transform3D.IDENTITY)*pose
+  transforms[state.get_node_path(i)]=pose
+  if mesh==null or str(state.get_node_name(i))!="Survey backdrop 3 2":continue
+  var clip=SurfaceTool.new()
+  clip.begin(Mesh.PRIMITIVE_TRIANGLES)
+  var pts=mesh.get_faces()
+  for k in range(0,pts.size(),3):
+   var a=pose*pts[k]
+   if not work.is_k11_vertex(a):continue
+   var b=pose*pts[k+1]
+   var c=pose*pts[k+2]
+   if work.is_k11_vertex(b) and work.is_k11_vertex(c):
+    for p in [a,b,c]:clip.add_vertex(p)
+  var tile=MeshInstance3D.new()
+  tile.name="Survey backdrop 3 2"
+  tile.mesh=clip.commit()
+  if not tile.mesh:return false
+  tile.mesh.surface_set_material(0,scene.plaster)
+  city.add_child(tile)
+  work.clay_k11(true)
+  work.install_fronts()
+  return scene.has_node("Kapitulna_11_Clay") and scene.has_node("Kapitulna_11")
+ return false
+
 func survey_fragment(gable=false):
  var packed=load("res://world/district.glb")
  if not packed:return false
@@ -6927,6 +6980,8 @@ func four_steps():
  var results=[]
  var passed=0
  var faces=[[Vector3(289.435,0.,-140.178),Vector3(293.845,0.,-141.258),1.091,6.900205],[Vector3(287.085,0.,-163.938),Vector3(283.425,0.,-163.238),1.372,7.103122]]
+ if group_name=="kap11":
+  faces=[[Vector3(245.205,0.,-172.388),Vector3(236.685,0.,-170.918),7.204906,9.038978]]
  if group_name=="wing15":
   faces=[[Vector3(323.645,0.,-104.218),Vector3(320.495,0.,-115.278),9.487357,5.886047]]
  if group_name=="school8":
@@ -6943,7 +6998,7 @@ func four_steps():
   var center=face[0]+axis*face[2]
   for dx in [-.25,0.,.25]:
    var start=center+axis*dx+out*1.65
-   var hit=scene.get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(start+Vector3.UP*8.41,start+Vector3.UP*5.,1))
+   var hit=scene.get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(start+Vector3.UP*(10.65 if group_name=="kap11" else 8.41),start+Vector3.UP*5.,1))
    if not hit:
     controller.queue_free()
     return false
@@ -6960,9 +7015,10 @@ func four_steps():
    var delta=walker.global_position-center
    results.append([face[2],dx,delta.dot(axis),delta.dot(out),delta.y,count])
    var finish=.82 if face[2]==1.997 else (.6675 if face[2]==3.149 else .7285)
+   if group_name=="kap11":finish=.469
    if group_name=="wing15":finish=.357
    if absf(delta.dot(axis)-dx)<.041 and absf(delta.dot(out)-finish)<.018 and absf(delta.y-face[3])<.012 and count>4:passed+=1
- print({"wing15":"TW_DDB4_WALK ","school8":"TW_E08E_WALK ","zyd2":"TW_E08B_WALK ","zyd4":"TW_D76E_WALK "}[group_name],JSON.stringify(results))
+ print({"kap11":"TW_K11_WALK ","wing15":"TW_DDB4_WALK ","school8":"TW_E08E_WALK ","zyd2":"TW_E08B_WALK ","zyd4":"TW_D76E_WALK "}[group_name],JSON.stringify(results))
  controller.queue_free()
  return passed==3*faces.size()
 

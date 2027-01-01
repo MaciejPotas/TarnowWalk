@@ -35,7 +35,7 @@
     "licenses/Walowa.txt": "403e2909bca3e755c6a5e6630063dd06deb0dbb91800e8d78de5481b9c232a92"
   },
   "files_revision": "W660C194",
-  "revision": "MOS-083",
+  "revision": "W660C195",
   "source": {
     "citylife/atmosphere.gd": "c352041034a5b16c8392121107129536de9c6143bd4d37f54d53c07c2261659d",
     "citylife/coach.gdshader": "33bf91aa6eebc50d7b23fe6368daed842e2f8307645ceea2602b94151636df1e",
@@ -119,7 +119,7 @@
     "v660/diag_store.gd": "fe43163c24cfa2413084ef5ce98da59fb20f41d7ff3932ae48b9a332542e7097",
     "v660/diag_test.gd": "fd781a4f4930e9dd4ace83f9235a28b1026bcac9718e8c6f3bf7cd8a739ea4cd",
     "v660/diagnostics.gd": "33b94e2e4652a1c6520547cb1ba325ba63ef62d4c42234b9c308a2fb94187473",
-    "v660/district.gd": "e76e25ebab8a445df1d0aaf2566083d6459fa03dcdbcaacc194508afa2780843",
+    "v660/district.gd": "b67c9cd3c484e9db9be6b384fdf743922ac2307e9ae823b19385a787a187ff95",
     "v660/door_audit.gd": "c84414270edbfeb816b104e40d7a6e23a3971a44fe40c0984d1d10bdf0fb203c",
     "v660/dress_window.gdshader": "9c073268dee2afb50707c7dfad78283c000222db0338427cc7984a6e492909f3",
     "v660/drive_checks.gd": "905503850fe34591ec2edf8dc61543cf8876ccecf7787e8da90c9b15f58a81b4",
@@ -289,7 +289,7 @@
     "v660/motion_thresholds.json": "c85e24acfc41b1ed227358e3ed9d4e22ff63548eb531f78ff34895f958d45744",
     "v660/motion_traffic.gd": "2b1a5d20b80217ee6ff1ba9c7aa0f57461ab45089c2e069f9c413052578e5f51",
     "v660/municipal_school.gd": "03936ee8d9243422871f46fb0fdf8e8e954646e947008d78384484474eaeeaec",
-    "v660/museum.gd": "da42557a6626af33854b5631d6e9b820602cb571f8e8ab1d64a243e24e57ca02",
+    "v660/museum.gd": "30836b97a3ffea3317acf5c0fd9144446492d6500effd79e043e7794bcf93cea",
     "v660/narutowicza.gd": "da0bf3ecaa66b882145e4ea1df5074be67e8c5b6ee5369d7af56e26c9c0c3a39",
     "v660/north.gd": "51b9d3ccbef1a72367bed673bb723e9b75719ad587dfd65abc9ee21c75306dbb",
     "v660/office7.gd": "1d424725c690df2dd9ebd28765f52fc2190e063ed8fbcc1e4500a573587db801",
@@ -370,7 +370,7 @@
     "v660/urszulanska.gd": "6a8a2c4b51dd5d574982ad454e81eb3ba2875dc655d3f32917927362a2bfca51",
     "v660/verify.gd": "7f6351d6100913b93384cac733cfd8b56922a2c588d3db56c524e82163e858f6",
     "v660/view_offsets.json": "245331b191779aab5e860b03adcad152255f277393f54860cc44b6e43da2ef14",
-    "v660/views.gd": "2fe76b428bcccfcabec11ed9e4f9b0edeb85732fe08b2d53d9bcac0caeb54a8d",
+    "v660/views.gd": "311b32cd3069d19ac9e6eed068a71ba7db2c081f7858ba00b9674e4d33f5f0c9",
     "v660/views.json": "2db65ce414ae36186dab94004240a5ee8ec3e4ea0a9586c25b014b525ed8ae7a",
     "v660/walowa.gd": "f85e9ff175a0ef15e90991e554f6e779828b4a4fe5a6392097c8c94ac9227394",
     "v660/walowa21.gd": "3e8300c6537e2b425f30d42673725c02741fd124dc967842f7bc263cd1516448",
@@ -409,5 +409,5 @@
     "v660/zydowska8.gd": "b54c17282a02b6450e48570d61d2cf09b947dabae420862511e0c51696f3c632",
     "v660/zydowska9.gd": "f086a0a685e7e0a3a8e95a298e12f894b62f05087bbbf77268dfca2842b1c7b2"
   },
-  "status": "MOS-083 paused at Wilsona 2 on W660C194. Packaged files refer to W660C194."
+  "status": "Kapitulna 11 on MOS-083. Local review 86. Packaged files refer to W660C194."
 }

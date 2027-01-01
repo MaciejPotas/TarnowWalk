@@ -930,12 +930,15 @@ func block(row):
   # preserve only the exposed rear segment (0) and the original collision.
   # No. 9 abuts no. 7 and Zakatna 12 along both flanks.
   var custom_return=(row[0]=="DDB2" and i in [1,5]) or (row[0]=="DDE6" and i in [1,6]) or row[0] in ["DD17","D828","DCFA","DCF8"] or (row[0]=="DCF9" and i in [1,5]) or (row[0]=="DCF1" and i in [1,2,3,4,5]) or (row[0]=="DCF0" and i in [1,3,4,5,6]) or (row[0]=="DCEF" and i in [0,1,3,5,6,10,11]) or row[0] in ["D9A4","DC39"] or row[0]=="DC38" or row[0]=="DC37" or (row[0]=="twL02" and i in [0,1]) or (row[0]=="E092" and i in [3,4,5,7]) or (row[0]=="DCF3" and i in [0,1,7,8]) or (row[0]=="DD16" and i in [1,2,3,4,5,6,7]) or row[0] in ["E08F","E08D","E6DF","E094","DC94","DCF4","DCF5"] or (row[0]=="E090" and (i==7 or i in preload("res://v660/skwer.gd").EDGES)) or (row[0]=="E091" and i in [0,2,3]) or row[0]=="DCF7" or row[0]=="DCF6" or row[0]=="DC36" or (row[0]=="DC35" and i in [1,2,3,4,5]) or preload("res://v660/waska.gd").owns(row[0],i)
+  var kap11=row[0]=="D72C" and i==0
   var shop47=row[0]=="E093" and i==0
   if blind_gable:
    preload("res://v660/hungarian_square.gd").gable(self,mid,axis,front,l,yaw,low,high)
   elif row[0]=="E093" and i==5:
    preload("res://v660/square_gable.gd").south(self,mid,axis,front,l,yaw,low)
    box(mid+Vector3.UP*(y+.17)+front*.116,Vector3(l,.61,.16),plaster,yaw,wall_color.darkened(.41))
+  elif kap11:
+   preload("res://v660/museum.gd").new().kap11_front(self)
   elif not custom_return and not shop47:
    if main_street:
     for ledge in [[.39,.136,.283],[.534,.043,.245]]:
@@ -1085,7 +1088,7 @@ func draw_bay(face,pos,w,h,floor_num,j,entry,row,axis,yaw,primary,main_street,wa
  # Face 3 is the narrow southern front at Żydowska 4. Keep its
  # surveyed entrance for the physical probe, but draw the joinery
  # just once in zydowska.gd, matching the opposite elevation.
- if face[0]=="D76E" and face[1]==3:
+ if (face[0]=="D76E" and face[1]==3) or (face[0]=="D72C" and face[1]==0):
   if entry:
    if not entrance_points.has(row[0]):entrance_points[row[0]]=[]
    entrance_points[row[0]].append([pos,front,axis,h])

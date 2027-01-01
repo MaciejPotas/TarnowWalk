@@ -3,6 +3,17 @@ from historic_check import new_baselines, VIEWS
 
 
 class ExtraBaselines(unittest.TestCase):
+    def test_kapitulna11(self):
+        from historic_check import KAP11_DETAILS,KAP13_DETAILS,WING15_DETAILS
+        ids=['DDB4','D7CC']
+        old={'views/'+pid+'-'+v for pid in ids for v in VIEWS|{'control'}}|WING15_DETAILS|KAP13_DETAILS
+        extra={'views/D72C-'+v for v in VIEWS|{'control'}}|KAP11_DETAILS
+        self.assertEqual(len(extra),22)
+        self.assertEqual(new_baselines(old,old|extra,ids,['D72C']),sorted(extra))
+        for key in extra:
+            with self.assertRaises(ValueError):new_baselines(old,(old|extra)-{key},ids,['D72C'])
+        with self.assertRaises(ValueError):new_baselines(old-KAP13_DETAILS,old|extra,ids,['D72C'])
+
     def test_kapitulna13_wing(self):
         from historic_check import KAP13_DETAILS,WING15_DETAILS
         ids=['DDB4']
