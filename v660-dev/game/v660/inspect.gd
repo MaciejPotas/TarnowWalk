@@ -589,6 +589,10 @@ static func run(env,path):
   var roof_reading={}
   var common=0.
   var raw_outline=outline.duplicate()
+  if key=="E8F1":
+   mapped="E8F1+229323022+ALS2025"
+   outline.clear()
+   for v in preload("res://v660/moscickiego/house31.gd").outline():outline.append(Vector2(v[0],v[1]))
   if key=="D967":
    # Keep raw survey for comparison. Probe the actual returns and
    # rear wall confirmed on OSM 221182511 and the 2025 ALS pass.
@@ -1063,7 +1067,21 @@ static func run(env,path):
   elif item[3]>0. and not bounds.is_empty():
    var height_error=INF
    for dims in bounds:height_error=minf(height_error,absf(dims[3]-item[3]))
-   if key=="DF43":
+   if key in ["E7E6","E8F1"]:
+    # The envelope contains the gable and roof. The lower storey
+    # belongs to the separate pierced facade, not the roof mesh.
+    var house=world.get_node_or_null("OldTownEast/MOS_"+key)
+    if house and house.mesh and house.is_visible_in_tree() and selected and selected.is_visible_in_tree():
+     var actual=house.global_transform*house.get_aabb()
+     var cap=selected.global_transform*selected.get_aabb()
+     var datum=-14.006 if key=="E7E6" else -13.896
+     var crest=-4.876 if key=="E7E6" else -4.936
+     roof_reading={"height":cap.end.y-datum,"grade":datum,"top":cap.end.y,"facade":actual.size.y}
+     height_error=absf(roof_reading.height-item[3])
+     if height_error>.026 or absf(cap.end.y-crest)>.006 or actual.position.y>datum or actual.end.y<cap.position.y or actual.size.x<9.:
+      issues.append(key+"_ENVELOPE")
+    else:issues.append("MISSING_"+key)
+   elif key=="DF43":
     # Separate gable and facade meshes. The survey height starts at
     # H200.65, 30 cm below the path at the new entrance.
     var shop29=world.get_node_or_null("OldTownEast/MOS_DF43")

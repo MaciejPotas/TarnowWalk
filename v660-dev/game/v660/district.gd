@@ -736,7 +736,7 @@ func block(row):
   if row[0]=="D74B" and i==1:
    preload("res://v660/moscickiego/house30.gd").collision(faces,b0,a0,low,high)
    continue
-  if row[0] in ["D74B","DF43","E056","DF44","DF7A","D967"]:
+  if row[0] in ["E8F1","E7E6","D74B","DF43","E056","DF44","DF7A","D967"]:
    faces.append_array(PackedVector3Array([a0,b0,c0,a0,c0,d0]))
    continue
   if row[0]=="DF7B":

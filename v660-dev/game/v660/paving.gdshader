@@ -691,6 +691,21 @@ void fragment(){
   base=mix(base,vec3(.337,.305,.278),1.-smoothstep(.032,.077,abs(grass30)));
   cover=mix(cover,float(winter)*(.661+.204*drift.a),mask30);
  }
+ if(p.x> -760. && p.x< -735. && p.y>40. && p.y<75.){
+  vec2 rel31=p-vec2(-758.33,72.90);
+  vec2 q=vec2(dot(rel31,vec2(.999914,-.01313)),dot(rel31,vec2(-.01313,-.999914)));
+  float yard=min(min(q.x,21.-q.x),min(q.y+.021*q.x,29.71-q.y));
+  float drive=abs(q.x-18.47+.041*q.y)-1.96;
+  float bed=min(yard,drive);
+  bed=min(bed,max(q.x-19.,min(14.-q.x,5.08-q.y)));
+  bed=min(bed,max(q.x-2.21,abs(q.y-18.34)-4.21));
+  float back31=min(yard,min(15.7-q.x,q.y-21.42));
+  bed=max(bed,min(back31,max(5.77-q.x,q.y-27.19)));
+  float grass=smoothstep(.011,.09,bed);
+  base=mix(base,mix(vec3(.026,.054,.013),vec3(.132,.169,.058),drift.a)*(.56+.87*grain.a),grass);
+  base=mix(base,vec3(.29,.259,.24),1.-smoothstep(.028,.075,abs(bed)));
+  cover=mix(cover,float(winter)*(.661+.204*drift.a),grass);
+ }
  if(p.x> -738. && p.x< -701. && p.y>46. && p.y<80.){
   vec2 rel29=p-vec2(-724.99,71.15);
   vec2 q29=vec2(dot(rel29,vec2(.998846,-.048031)),dot(rel29,vec2(.048031,.998846)));

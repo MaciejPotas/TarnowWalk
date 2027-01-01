@@ -87,8 +87,8 @@ DF43,Ignacego Mościckiego 29,3,1230.Ph,dom29.md,"ALS 2012, 2017, 2025 / ortofot
 DEC2,Ignacego Mościckiego 48,3,1122.Dw,pulaskiego.md,bdot-id,0,,,Przesunąć kadr poza ścianę,REJECTED,,,,Porównać model z kartą i uzupełnić brakujące obserwacje,80,REJECTED,67,Przesunąć kadr poza ścianę
 DB21,Ignacego Mościckiego 27a,3,1130.In,zaplecza.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
 E0E1,Sokoła 2 / Sokoła 4,3,1110.Dj,zaplecza.md,bdot-id,0,,,Opracować głębię drzwi,REJECTED,,,,Porównać model z kartą i uzupełnić brakujące obserwacje,80,REJECTED,69,Opracować głębię drzwi
-E7E6,Ignacego Mościckiego 31,3,1110.Dj,zaplecza.md,bdot-id,0,,,Doświetlić próg,REJECTED,,,,Porównać model z kartą i uzupełnić brakujące obserwacje,80,REJECTED,76,Doświetlić próg
-E8F1,Ignacego Mościckiego 31,3,1110.Dj,zaplecza.md,bdot-id,0,,,Przybliżyć wejście,REJECTED,,,,Porównać model z kartą i uzupełnić brakujące obserwacje,80,REJECTED,69,Przybliżyć wejście
+E7E6,Ignacego Mościckiego 31,3,1110.Dj,dom31.md,ALS / ortofoto / BDOT10k,6,82,86,"Podstawa słupka przy t17,2 ok. 15 mm powyżej stopnia. Niepewne materiały podwórza i drzwi.",LOCAL_ACCEPTED,audyt,MOS-068,mos-31a1 mos-31b1 mos-31d mos-31e1 mos-31f mos-31g2 mos-31h,Sprawdzić styk z nr 31B.,80,REJECTED,76,Doświetlić próg
+E8F1,Ignacego Mościckiego 31,3,1110.Dj,dom31.md,ALS / ortofoto / BDOT10k,6,85,85,"Sąsiednie słupki przy bramie, kolor i stolarka szacowane.",LOCAL_ACCEPTED,audyt,MOS-068,mos-31a1 mos-31b1 mos-31d mos-31e1 mos-31f mos-31g2 mos-31h,Sprawdzić z nr 31B i koronami w mieście.,80,REJECTED,69,Przybliżyć wejście
 DC7B,,3,1230.Ph,zaplecza.md,bdot-id,0,,,Sprawdzić obrys i pokazać stronę od drzwi,REJECTED,,,,Porównać model z kartą i uzupełnić brakujące obserwacje,80,REJECTED,40,Sprawdzić obrys i pokazać stronę od drzwi
 osm-1021606367,Ignacego Mościckiego 31B,3,1110.Dj,zaplecza.md,bdot-overlap,0,,,Obrys bez potwierdzonej odrębnej bryły,RESEARCH,,,,Wyjaśnić dopasowanie i wysokość,80,,,
 E84A,Ignacego Mościckiego 50,3,1211.Rj,nid.md,bdot-id,0,,,Pokazać drzwi,REJECTED,,,,Porównać model z kartą i uzupełnić brakujące obserwacje,80,REJECTED,68,Pokazać drzwi

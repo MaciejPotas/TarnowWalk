@@ -1309,5 +1309,81 @@
         "18/17/13/9/9/8/4/4/5 · 48 ujęć, nowe obróbki, swobodne okna szczytów i ciągła zieleń. Powtórzono przejście przy nr 28."
       ]
     ]
+  ],
+  "E8F1": [
+    "LOCAL_ACCEPTED",
+    "MOS-068",
+    "Sąsiednie słupki przy bramie, kolor i stolarka szacowane.",
+    "Sprawdzić z nr 31B i koronami w mieście.",
+    [
+      [
+        "mos-31a1",
+        23,
+        "8/3/3/3/1/3/0/0/2 · 40 ujęć wyjściowych."
+      ],
+      [
+        "mos-31b1",
+        64,
+        "14/14/11/5/7/7/3/1/2 · Trzy osie, poprawiony obrys i grunt."
+      ],
+      [
+        "mos-31d",
+        79,
+        "17/15/12/7/9/8/4/3/4 · 40 kadrów i 2541 kontroli gruntu."
+      ],
+      [
+        "mos-31e1",
+        79,
+        "17/15/12/7/9/8/4/4/3 · 46 kadrów, 45 pomiarów drzwi obu domów."
+      ],
+      [
+        "mos-31f",
+        85,
+        "18/16/12/9/9/8/4/4/5 · 48 ujęć, naczółki, próg i komin po poprawkach."
+      ],
+      [
+        "mos-31h",
+        85,
+        "18/16/12/9/9/8/4/4/5 · 53 kadry, oba dojścia od ulicy i przejazd między płotami wolne."
+      ]
+    ]
+  ],
+  "E7E6": [
+    "LOCAL_ACCEPTED",
+    "MOS-068",
+    "Podstawa słupka przy t17,2 ok. 15 mm powyżej stopnia. Niepewne materiały podwórza i drzwi.",
+    "Sprawdzić styk z nr 31B.",
+    [
+      [
+        "mos-31a1",
+        33,
+        "16/4/3/4/1/3/0/0/2 · Zachowana część bryły."
+      ],
+      [
+        "mos-31b1",
+        68,
+        "17/14/10/6/7/7/4/1/2 · Dwa dojścia, taras i kominy."
+      ],
+      [
+        "mos-31d",
+        78,
+        "17/15/12/7/9/8/4/3/3 · Oba biegi schodów dostępne."
+      ],
+      [
+        "mos-31e1",
+        83,
+        "17/16/12/9/9/8/4/4/4 · Rury na miejscu i czytelne podejście."
+      ],
+      [
+        "mos-31f",
+        82,
+        "18/16/12/8/9/8/4/4/3 · Oba dojścia od ulicy."
+      ],
+      [
+        "mos-31h",
+        86,
+        "18/16/12/9/10/8/4/4/5 · Poręcz zamknięta, ściana pod okapem, taras dostępny."
+      ]
+    ]
   ]
 }
