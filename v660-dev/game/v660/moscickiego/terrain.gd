@@ -234,7 +234,29 @@ static func corner24(d):
    d.street_correction[key]=d.street_correction.get(key,0.)+old-level
    d.data[k]=level
 
+static func passage32(d):
+ var axis=Vector2(-.991575,.129537)
+ for x in range(-571,-529):
+  for z in range(75,115):
+   var k=((z-d.Z)*d.W+x-d.X)*3
+   var old=d.data[k]
+   var offset=Vector2(x+545.54,z-88.36)
+   var s=axis.dot(offset)
+   var t=-axis.cross(offset)
+   var entrance=.049-.101*smoothstep(-1.,13.,s)
+   var rear=.113+.19*smoothstep(-1.38,1.92,s)
+   var h=lerpf(entrance,rear,smoothstep(.03,10.91,t))
+   h+=.173*smoothstep(.3,3.1,t)*(1.-smoothstep(4.8,9.96,t))*(1.-smoothstep(-2.,.48,s))
+   var blend=smoothstep(-14.,-4.98,s)*(1.-smoothstep(13.13,23.14,s))
+   blend*=smoothstep(-10.52,-4.32,t)*(1.-smoothstep(13.22,23.,t))
+   var level=lerpf(old,-13.396+h,blend)
+   if absf(level-old)<.00001:continue
+   var key=Vector2i(x,z)
+   d.street_correction[key]=d.street_correction.get(key,0.)+old-level
+   d.data[k]=level
+
 static func corner30(d):
+ passage32(d)
  var along=Vector2(-16.12,2.92).normalized()
  var side=Vector2(3.05,22.40).normalized()
  for x in range(-533,-496):

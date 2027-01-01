@@ -18,6 +18,10 @@ const SNOW=Color("d9e3eb")
 const GEOMETRY=preload("res://v660/models.gd")
 
 static func build(d):
+ envelope(d)
+ shared_wall(d,d.height(-533.62,116.19))
+
+static func envelope(d):
  var grade=d.height(-533.62,116.19)
  var offset=Vector3.UP*(grade-199.04)
  var geometry=GEOMETRY.new()
@@ -35,7 +39,11 @@ static func build(d):
   var a=wall[i]
   var b=wall[(i+1)%8]
   var normal=Vector3.UP.cross(b-a).normalized()
-  facade.quad(Vector3(a.x,grade,a.z),Vector3(b.x,grade,b.z),b,a,normal,STUCCO)
+  # The north yard descends into the open passage at no. 32.
+  # Extend just its footings. Keep the datum and the E190 party wall.
+  var low_a=grade-.681 if i in [0,1,2,7] else grade
+  var low_b=grade-.681 if (i+1)%8 in [0,1,2,7] else grade
+  facade.quad(Vector3(a.x,low_a,a.z),Vector3(b.x,low_b,b.z),b,a,normal,STUCCO)
  for i in 4:
   var j=(i+1)%4
   var normal=Vector3.UP.cross(base[i]-base[j]).normalized()
@@ -57,7 +65,6 @@ static func build(d):
  shape.shape.backface_collision=true
  body.add_child(shape)
  d.add_child(body)
- shared_wall(d,grade)
  var exterior=MeshInstance3D.new()
  exterior.name="E191_Envelope"
  exterior.mesh=mesh
@@ -80,9 +87,11 @@ static func build(d):
   var count=3
   for storey in 5:
    var line=a+Vector3.UP*(grade+2.564+storey*3.431-a.y)
-   var trim_y=line+axis*width*.5+front*.098-Vector3.UP*1.382
-   trim.box(trim_y,Vector3(width,.103,.179),STUCCO.darkened(.17),1,0.,frame)
+   var run=width-1.947 if i==7 else width
+   var trim_y=line+axis*run*.5+front*.098-Vector3.UP*1.382
+   trim.box(trim_y,Vector3(run,.103,.179),STUCCO.darkened(.17),1,0.,frame)
    for k in count:
+    if i==7 and k==2:continue # buried in the east return of DF78
     var center=line+axis*width*(k+.5)/count
     var w=1.453 if long_side else 1.213
     trim.box(center+front*.086,Vector3(w+.221,1.843,.163),IVORY,1,0.,frame)
