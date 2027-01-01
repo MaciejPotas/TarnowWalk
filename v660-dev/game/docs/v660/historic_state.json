@@ -1,7 +1,7 @@
 {
-  "published": "09fa378e35bcab05f70b2edde6f4ab75922b6beb",
-  "last_build": "W660C194",
-  "active": "DDB4",
+  "published": "b29fb5e3be5816930b304f0c0d29271a21e95734",
+  "last_build": "W660C201",
+  "active": "DC66",
   "blocked": {
     "D7D1": "Wstrzymano na życzenie użytkownika. Do oceny używać stanu W660C111. Wersja eksperymentalna zachodu nie weszła do gry."
   },
@@ -7890,6 +7890,215 @@
       "note": "Pierwsze siedem ujęć adresowych w wydaniu Windows i komplet detali. Zachować do porównania.",
       "revision": "W660C194",
       "evidence": "Atlas W660C194, views/D7CC-* i historic-D7CC-*"
+    },
+    {
+      "ids": [
+        "DDB4"
+      ],
+      "action": "research",
+      "note": "Dodatkowe widoki do porównania w pełnej scenie.",
+      "revision": "W660C201",
+      "refs": [
+        "https://commons.wikimedia.org/wiki/File:Tarnow_kamienica_Rynek_15_2.jpg",
+        "https://fotopolska.eu/1737/1737747/Tarnow_Rynek_15.jpg",
+        "https://commons.wikimedia.org/wiki/File:Kamienica_przy_Rynku_15_w_Tarnowie_-_1.jpg"
+      ]
+    },
+    {
+      "ids": [
+        "DDB4"
+      ],
+      "action": "change",
+      "note": "Rynek 15 i skrzydło od Starej. Wejścia sklepów, witryny, balkon, fryz, kraty oraz brama i ogrodzenie.",
+      "revision": "W660C201",
+      "author": "implementation"
+    },
+    {
+      "ids": [
+        "DDB4"
+      ],
+      "action": "test",
+      "note": "84 starty, 1431 próbek trasy bez przeszkód i 54 pozycje przejść. Kontrola wejść i otworów.",
+      "revision": "W660C201",
+      "ok": true,
+      "evidence": "check201.json"
+    },
+    {
+      "ids": [
+        "DDB4"
+      ],
+      "action": "render",
+      "note": "Zgodne kamery C194 i C201. Nowe ujęcia są materiałem uzupełniającym.",
+      "revision": "W660C201",
+      "matched": true,
+      "evidence": "check201.json",
+      "views": [
+        "detail",
+        "front",
+        "left",
+        "pedestrian",
+        "right",
+        "street"
+      ]
+    },
+    {
+      "ids": [
+        "DDB4"
+      ],
+      "action": "review",
+      "note": "Styki z nr 14 i 16 poprawne. Na ground15 pieszy zasłania część bramy. Panel15, artes15 i pub15 dokumentują wejścia. Szyldy historyczne, brak sąsiedniego muralu.",
+      "revision": "W660C201",
+      "reviewer": "independent-lane-review",
+      "decision": "PASS",
+      "scores": {
+        "shape": 18,
+        "facade": 18,
+        "openings": 13,
+        "roof": 8,
+        "ground": 9,
+        "materials": 7,
+        "details": 5,
+        "surroundings": 3,
+        "technical": 5
+      },
+      "blockers": [],
+      "evidence": "Atlas W660C201, views/DDB4-* i historic-DDB4-*"
+    },
+    {
+      "ids": [
+        "D7CC"
+      ],
+      "action": "research",
+      "note": "Dodatkowe widoki do porównania w pełnej scenie.",
+      "revision": "W660C201",
+      "refs": [
+        "https://fotopolska.eu/1931/1931756/Tarnow_Rynek_19.jpg",
+        "https://fotopolska.eu/1931/1931754/Tarnow_Rynek_19.jpg",
+        "https://commons.wikimedia.org/wiki/File:Podcienia_renesansowych_kamienic_Rynek_21,_20_i_19_w_Tarnowie.jpg"
+      ]
+    },
+    {
+      "ids": [
+        "D7CC"
+      ],
+      "action": "change",
+      "note": "Rynek 19 i Kapitulna 13. Attyka, profil przypory, okna, kartusz i powrót nad podcieniami. Oficyna z łukami.",
+      "revision": "W660C201",
+      "author": "implementation"
+    },
+    {
+      "ids": [
+        "D7CC"
+      ],
+      "action": "test",
+      "note": "84 starty, 1431 próbek trasy bez przeszkód i 54 pozycje przejść. Kontrola wejść i otworów.",
+      "revision": "W660C201",
+      "ok": true,
+      "evidence": "check201.json"
+    },
+    {
+      "ids": [
+        "D7CC"
+      ],
+      "action": "render",
+      "note": "Zgodne kamery C194 i C201. Nowe ujęcia są materiałem uzupełniającym.",
+      "revision": "W660C201",
+      "matched": true,
+      "evidence": "check201.json",
+      "views": [
+        "detail",
+        "front",
+        "left",
+        "pedestrian",
+        "right",
+        "street"
+      ]
+    },
+    {
+      "ids": [
+        "D7CC"
+      ],
+      "action": "review",
+      "note": "Zachowany prześwit podcieni, styki z 18 i 20 oraz 11 i 15 od strony Kapitulnej. Widoczny kant pod datami i uproszczone złocenia.",
+      "revision": "W660C201",
+      "reviewer": "independent-lane-review",
+      "decision": "PASS",
+      "scores": {
+        "shape": 18,
+        "facade": 18,
+        "openings": 13,
+        "roof": 8,
+        "ground": 9,
+        "materials": 7,
+        "details": 4,
+        "surroundings": 4,
+        "technical": 5
+      },
+      "blockers": [],
+      "evidence": "Atlas W660C201, views/D7CC-* i historic-D7CC-*"
+    },
+    {
+      "ids": [
+        "D72C"
+      ],
+      "action": "research",
+      "note": "Kapitulna i Basztowa. Przy Rynku 20 ocena lokalna dotyczy strony Kapitulnej.",
+      "revision": "W660C201",
+      "refs": [
+        "https://media.lrytas.lt/images/2026/02/04/073021725-6d155a6e-d69b-4c3c-90a2-172fa14cd4a3.jpg",
+        "https://fotopolska.eu/1632/1632323/Tarnow_ul_Kapitulna.jpg"
+      ]
+    },
+    {
+      "ids": [
+        "D72C"
+      ],
+      "action": "baseline",
+      "note": "Pierwsze siedem ujęć adresowych w wydaniu Windows i komplet detali. Zachować do porównania.",
+      "revision": "W660C201",
+      "evidence": "Atlas W660C201, views/D72C-* i historic-D72C-*"
+    },
+    {
+      "ids": [
+        "D7CD"
+      ],
+      "action": "research",
+      "note": "Kapitulna i Basztowa. Przy Rynku 20 ocena lokalna dotyczy strony Kapitulnej.",
+      "revision": "W660C201",
+      "refs": [
+        "https://fotopolska.eu/2251/2251249/Tarnow_Kapitulna_15.webp",
+        "https://fotopolska.eu/954/954030/Tarnow_ul_Kapitulna.jpg"
+      ]
+    },
+    {
+      "ids": [
+        "D7CD"
+      ],
+      "action": "baseline",
+      "note": "Pierwsze siedem ujęć adresowych w wydaniu Windows i komplet detali. Zachować do porównania.",
+      "revision": "W660C201",
+      "evidence": "Atlas W660C201, views/D7CD-* i historic-D7CD-*"
+    },
+    {
+      "ids": [
+        "E0B4"
+      ],
+      "action": "research",
+      "note": "Kapitulna i Basztowa. Przy Rynku 20 ocena lokalna dotyczy strony Kapitulnej.",
+      "revision": "W660C201",
+      "refs": [
+        "https://fotopolska.eu/1717/1717350/Tarnow_Kapitulna_8.jpg",
+        "https://fotopolska.eu/430/430326/Tarnow_Kapitulna_8.jpg"
+      ]
+    },
+    {
+      "ids": [
+        "E0B4"
+      ],
+      "action": "baseline",
+      "note": "Pierwsze siedem ujęć adresowych w wydaniu Windows i komplet detali. Zachować do porównania.",
+      "revision": "W660C201",
+      "evidence": "Atlas W660C201, views/E0B4-* i historic-E0B4-*"
     }
   ]
 }
