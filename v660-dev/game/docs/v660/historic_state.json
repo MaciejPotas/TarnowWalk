@@ -1,7 +1,7 @@
 {
-  "published": "74c0b72da84b769bae5a6f6c255cb77a345ebebd",
-  "last_build": "W660C189",
-  "active": "E08C",
+  "published": "09fa378e35bcab05f70b2edde6f4ab75922b6beb",
+  "last_build": "W660C194",
+  "active": "DDB4",
   "blocked": {
     "D7D1": "Wstrzymano na życzenie użytkownika. Do oceny używać stanu W660C111. Wersja eksperymentalna zachodu nie weszła do gry."
   },
@@ -7607,6 +7607,289 @@
       "note": "Pierwsze siedem ujęć adresowych w wydaniu Windows i komplet detali. Zachować do porównania.",
       "revision": "W660C189",
       "evidence": "Atlas W660C189, views/E08E-* i historic-E08E-*"
+    },
+    {
+      "ids": [
+        "E08C"
+      ],
+      "action": "change",
+      "note": "Żydowska 6. Odtworzenie apteki, krat, wejścia i lukarny.",
+      "revision": "W660C194",
+      "author": "implementation"
+    },
+    {
+      "ids": [
+        "E08C"
+      ],
+      "action": "test",
+      "note": "84 starty, 1431 próbek trasy bez przeszkód i 54 pozycje przejść. Kontrola wejść i otworów.",
+      "revision": "W660C194",
+      "ok": true,
+      "evidence": "check194.json"
+    },
+    {
+      "ids": [
+        "E08C"
+      ],
+      "action": "render",
+      "note": "Zgodne kamery C189 i C194. Nowe ujęcia są materiałem uzupełniającym.",
+      "revision": "W660C194",
+      "matched": true,
+      "evidence": "check194.json",
+      "views": [
+        "detail",
+        "front",
+        "left",
+        "pedestrian",
+        "right",
+        "street"
+      ]
+    },
+    {
+      "ids": [
+        "E08C"
+      ],
+      "action": "review",
+      "note": "Cztery kraty i lukarna zgodne z referencjami. Witryny i faktura tynku uproszczone.",
+      "revision": "W660C194",
+      "reviewer": "independent-lane-review",
+      "decision": "PASS",
+      "scores": {
+        "shape": 18,
+        "facade": 18,
+        "openings": 13,
+        "roof": 8,
+        "ground": 9,
+        "materials": 8,
+        "details": 4,
+        "surroundings": 4,
+        "technical": 5
+      },
+      "blockers": [],
+      "evidence": "Atlas W660C194, views/E08C-* i historic-E08C-*"
+    },
+    {
+      "ids": [
+        "D76E"
+      ],
+      "action": "change",
+      "note": "Żydowska 4 i plac Rybny 9. Dwa fronty, wnęki, dach i schody.",
+      "revision": "W660C194",
+      "author": "implementation"
+    },
+    {
+      "ids": [
+        "D76E"
+      ],
+      "action": "test",
+      "note": "84 starty, 1431 próbek trasy bez przeszkód i 54 pozycje przejść. Kontrola wejść i otworów.",
+      "revision": "W660C194",
+      "ok": true,
+      "evidence": "check194.json"
+    },
+    {
+      "ids": [
+        "D76E"
+      ],
+      "action": "render",
+      "note": "Zgodne kamery C189 i C194. Nowe ujęcia są materiałem uzupełniającym.",
+      "revision": "W660C194",
+      "matched": true,
+      "evidence": "check194.json",
+      "views": [
+        "detail",
+        "front",
+        "left",
+        "pedestrian",
+        "right",
+        "street"
+      ]
+    },
+    {
+      "ids": [
+        "D76E"
+      ],
+      "action": "review",
+      "note": "Zachowany układ dwóch rzędów po trzy okna od placu. Detale połaci pozostają przybliżone.",
+      "revision": "W660C194",
+      "reviewer": "independent-lane-review",
+      "decision": "PASS",
+      "scores": {
+        "shape": 18,
+        "facade": 18,
+        "openings": 14,
+        "roof": 8,
+        "ground": 10,
+        "materials": 7,
+        "details": 5,
+        "surroundings": 3,
+        "technical": 5
+      },
+      "blockers": [],
+      "evidence": "Atlas W660C194, views/D76E-* i historic-D76E-*"
+    },
+    {
+      "ids": [
+        "E08B"
+      ],
+      "action": "change",
+      "note": "Żydowska 2, Piekarska 1 i 3, plac Rybny 10. Optyk, przejście, styk i spust.",
+      "revision": "W660C194",
+      "author": "implementation"
+    },
+    {
+      "ids": [
+        "E08B"
+      ],
+      "action": "test",
+      "note": "84 starty, 1431 próbek trasy bez przeszkód i 54 pozycje przejść. Kontrola wejść i otworów.",
+      "revision": "W660C194",
+      "ok": true,
+      "evidence": "check194.json"
+    },
+    {
+      "ids": [
+        "E08B"
+      ],
+      "action": "render",
+      "note": "Zgodne kamery C189 i C194. Nowe ujęcia są materiałem uzupełniającym.",
+      "revision": "W660C194",
+      "matched": true,
+      "evidence": "check194.json",
+      "views": [
+        "detail",
+        "front",
+        "left",
+        "pedestrian",
+        "right",
+        "street"
+      ]
+    },
+    {
+      "ids": [
+        "E08B"
+      ],
+      "action": "review",
+      "note": "Czytelna strzałka optyka i północna strona Piekarskiej 3. Ciemne przeszklenia i skrótowe oznaczenia.",
+      "revision": "W660C194",
+      "reviewer": "independent-lane-review",
+      "decision": "PASS",
+      "scores": {
+        "shape": 18,
+        "facade": 18,
+        "openings": 14,
+        "roof": 8,
+        "ground": 10,
+        "materials": 7,
+        "details": 5,
+        "surroundings": 3,
+        "technical": 5
+      },
+      "blockers": [],
+      "evidence": "Atlas W660C194, views/E08B-* i historic-E08B-*"
+    },
+    {
+      "ids": [
+        "E08E"
+      ],
+      "action": "change",
+      "note": "Plac Rybny 8. Szkoła z wejściem na pochyłości, tarasem i oświetleniem.",
+      "revision": "W660C194",
+      "author": "implementation"
+    },
+    {
+      "ids": [
+        "E08E"
+      ],
+      "action": "test",
+      "note": "84 starty, 1431 próbek trasy bez przeszkód i 54 pozycje przejść. Kontrola wejść i otworów.",
+      "revision": "W660C194",
+      "ok": true,
+      "evidence": "check194.json"
+    },
+    {
+      "ids": [
+        "E08E"
+      ],
+      "action": "render",
+      "note": "Zgodne kamery C189 i C194. Nowe ujęcia są materiałem uzupełniającym.",
+      "revision": "W660C194",
+      "matched": true,
+      "evidence": "check194.json",
+      "views": [
+        "detail",
+        "front",
+        "left",
+        "pedestrian",
+        "right",
+        "street"
+      ]
+    },
+    {
+      "ids": [
+        "E08E"
+      ],
+      "action": "review",
+      "note": "Trzy lampy z mocowaniami. Zachowano taras oraz pochyłość chodnika. Tablice i faktury uproszczone.",
+      "revision": "W660C194",
+      "reviewer": "independent-lane-review",
+      "decision": "PASS",
+      "scores": {
+        "shape": 18,
+        "facade": 18,
+        "openings": 14,
+        "roof": 9,
+        "ground": 9,
+        "materials": 7,
+        "details": 5,
+        "surroundings": 3,
+        "technical": 5
+      },
+      "blockers": [],
+      "evidence": "Atlas W660C194, views/E08E-* i historic-E08E-*"
+    },
+    {
+      "ids": [
+        "DDB4"
+      ],
+      "action": "research",
+      "note": "Widoki oficyn od Starej i Kapitulnej. Ocena tylko części budynku.",
+      "revision": "W660C194",
+      "refs": [
+        "https://tarnow.ikc.pl/wp-content/uploads/2026/12/mural-bibi-sara-fot.-Artur-Gawle0002.jpg",
+        "https://tarnow.ikc.pl/wp-content/uploads/2026/12/mural-bibi-sara-fot.-Artur-Gawle0003.jpg"
+      ]
+    },
+    {
+      "ids": [
+        "DDB4"
+      ],
+      "action": "baseline",
+      "note": "Pierwsze siedem ujęć adresowych w wydaniu Windows i komplet detali. Zachować do porównania.",
+      "revision": "W660C194",
+      "evidence": "Atlas W660C194, views/DDB4-* i historic-DDB4-*"
+    },
+    {
+      "ids": [
+        "D7CC"
+      ],
+      "action": "research",
+      "note": "Widoki oficyn od Starej i Kapitulnej. Ocena tylko części budynku.",
+      "revision": "W660C194",
+      "refs": [
+        "https://fotopolska.eu/1632/1632323/Tarnow_ul_Kapitulna.jpg",
+        "https://fotopolska.eu/1717/1717357/Tarnow_ul_Kapitulna.jpg",
+        "https://fotopolska.eu/2251/2251249/Tarnow_Kapitulna_15.webp"
+      ]
+    },
+    {
+      "ids": [
+        "D7CC"
+      ],
+      "action": "baseline",
+      "note": "Pierwsze siedem ujęć adresowych w wydaniu Windows i komplet detali. Zachować do porównania.",
+      "revision": "W660C194",
+      "evidence": "Atlas W660C194, views/D7CC-* i historic-D7CC-*"
     }
   ]
 }
