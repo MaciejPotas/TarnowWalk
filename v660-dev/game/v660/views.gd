@@ -1,4 +1,9 @@
 extends Node
+const OPTIC_VIEWS=[
+ ["E08B-public0",283.202,8.85,-132.83,282.593,12.24,-138.33,104],
+ ["E08B-public1",290.245,8.23,-135.97,284.696,10.06,-138.65,79],
+ ["E08B-public2",275.622,8.73,-132.536,281.412,10.43,-137.93,84],
+]
 const STARA_VIEWS=[
  ["DD17-public0",310.281,8.231,-144.08,311.583,11.316,-137.927,88],
  ["DD17-public1",308.306,7.903,-141.332,311.548,9.221,-137.96,80],
@@ -608,6 +613,10 @@ func run(q,start:int,count:int):
     var street7=STARA_VIEWS[j]
     p=Vector3(street7[1],0.,street7[3])
     face=Vector3(street7[4],0.,street7[6])
+   if r[0]=="E08B" and j<3 and "--historic" in OS.get_cmdline_user_args():
+    var side2=OPTIC_VIEWS[j]
+    p=Vector3(side2[1],0.,side2[3])
+    face=Vector3(side2[4],0.,side2[6])
    if r[0]=="D76E":
     r[6]=11.87
     if j==0:
@@ -642,6 +651,10 @@ func run(q,start:int,count:int):
     qa.record("NO FLOOR "+key)
     continue
    p.y=hit.position.y+(rng.randf_range(1.25,1.83) if j==4 else 1.65)
+   # C182 sampled the former pharmacy geometry behind the camera.
+   if r[0]=="DDE6" and "--historic" in OS.get_cmdline_user_args():
+    if j==2:p.y=8.29057121276855
+    if j==4:p.y=11.3080978393555
    # Keep the C137 comparison viewpoint over the new low brick seats.
    # The live footway and the steps are measured separately in rybny.gd.
    if r[0]=="E7C8" and "--historic" in OS.get_cmdline_user_args():
@@ -1080,6 +1093,11 @@ func run(q,start:int,count:int):
     var shot7=STARA_VIEWS[j]
     c.look_at(Vector3(shot7[4],shot7[5],shot7[6]))
     c.fov=shot7[7]
+    c.reset_physics_interpolation()
+   if r[0]=="E08B" and j<3 and "--historic" in OS.get_cmdline_user_args():
+    var shot2=OPTIC_VIEWS[j]
+    c.look_at(Vector3(shot2[4],shot2[5],shot2[6]))
+    c.fov=shot2[7]
     c.reset_physics_interpolation()
    await qa.shot(key)
    if j==4 and "--historic" in OS.get_cmdline_user_args():
@@ -1569,7 +1587,7 @@ func run(q,start:int,count:int):
    ["E08B-right10",270.258,8.8,-164.746,271.433,9.04,-160.068,75],
    ["E08B-upper10",274.388,16.68,-169.772,276.025,16.6,-161.395,68],
    ["E08B-roof10",275.21,24.8,-167.199,277.489,21.04,-157.406,68],
-   ["E08B-north3",265.381,9,-156.158,269.274,9.45,-156.131,76],
+   ["E08B-north3",267.098,9.033,-156.413,269.323,9.21,-156.043,85],
    ["E08B-west3",268.228,8.38,-149.835,270.541,8.89,-150.564,98],
    ["E08B-south3",268.069,8.46,-145.745,271.584,8.71,-145.981,71],
    ["E08B-upper3",267.286,16.43,-151.468,270.368,16.81,-151.55,103],

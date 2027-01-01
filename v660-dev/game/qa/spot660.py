@@ -744,6 +744,8 @@ def check_log(log,area,preview):
         else:
             import zydowska11
         zydowska11.check(log,True)
+    if area in ('zyd2','zyd4','zyd6') and log.splitlines().count('TW_RYBNY_SNOW (1024.0, 768.0)')!=1:
+        raise ValueError('missing roof shelter mask')
     if area=='school8':
         if __package__:
             from . import school8
@@ -1012,7 +1014,7 @@ def probe(dst,area):
     check_package(dst)
     name=f'headless-{area}.log'
     subprocess.run([sys.executable,'-B',str(GAME/'qa/engine660.py'),'--mode','headless',
-                    '--timeout','65',str(dst),'--log-file',name,'--quit-after','13000' if area in ('mos43','mos43group') else '9000' if area in ('mos41','mos41group','mospu30','mospu30group','mospu31','mospu31group','mos86','mos86group','mos36','mos36group','mos34','mos34group') else '4800' if area in ('mos47','mos47group','mos45','mos45group','mos35','mos35group','mos33','mos33group','mos32','mos32group','mos31b','mos31bgroup','mos31','mos31group','mos30','mos30group','mos29','mos29group','mos120','mos120group','mos28','mos28group','mos27','mos27group','mos26','mos26group','mos25','mos24','mos24group','mosgardens','mosortho','mos21','mos23') else '2200' if area in ('mos18','moscorner','mos20','mos22','zyd2') else '1200' if area in ('baylas','mos17','mosrow') else '600',
+                    '--timeout','65',str(dst),'--log-file',name,'--quit-after','13000' if area in ('mos43','mos43group') else '9000' if area in ('mos41','mos41group','mospu30','mospu30group','mospu31','mospu31group','mos86','mos86group','mos36','mos36group','mos34','mos34group') else '4800' if area in ('mos47','mos47group','mos45','mos45group','mos35','mos35group','mos33','mos33group','mos32','mos32group','mos31b','mos31bgroup','mos31','mos31group','mos30','mos30group','mos29','mos29group','mos120','mos120group','mos28','mos28group','mos27','mos27group','mos26','mos26group','mos25','mos24','mos24group','mosgardens','mosortho','mos21','mos23') else '2200' if area in ('mos18','moscorner','mos20','mos22','zyd2','school8') else '1200' if area in ('baylas','mos17','mosrow') else '600',
                     *(['--fixed-fps','60'] if area in ('mos47','mos47group','mos45','mos45group','mos43','mos43group','mos41','mos41group','mospu30','mospu30group','mospu31','mospu31group','mos86','mos86group','mos36','mos36group','mos35','mos35group','mos34','mos34group','mos33','mos33group','mos32','mos32group','mos31b','mos31bgroup','mos31','mos31group','mos30','mos30group','mos29','mos29group','mos120','mos120group','mos28','mos28group','mos27','mos27group','mos26','mos26group','mos25','mos24','mos24group','mos23','school8','zyd2','zyd3','zyd4','zyd5','bay468','baytower','baysow','baylas') else []),
                     '--','--spot660','--area='+area],check=True)
     check_headless(dst,dst/name,area)

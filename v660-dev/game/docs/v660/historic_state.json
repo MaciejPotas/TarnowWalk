@@ -1,7 +1,7 @@
 {
-  "published": "e69160f823f444b6a500759dc4c1e26308eec42c",
-  "last_build": "W660C182",
-  "active": "DD17",
+  "published": "74c0b72da84b769bae5a6f6c255cb77a345ebebd",
+  "last_build": "W660C189",
+  "active": "E08C",
   "blocked": {
     "D7D1": "Wstrzymano na życzenie użytkownika. Do oceny używać stanu W660C111. Wersja eksperymentalna zachodu nie weszła do gry."
   },
@@ -7318,6 +7318,295 @@
       "note": "Pierwsze siedem ujęć adresowych w wydaniu Windows po zmianach w rejonie Starej. Zachować do porównania.",
       "revision": "W660C182",
       "evidence": "Atlas W660C182, views/DDB2-* i historic-DDB2-*"
+    },
+    {
+      "ids": [
+        "DD17"
+      ],
+      "action": "research",
+      "note": "Dodatkowe widoki do porównania w pełnej scenie.",
+      "revision": "W660C189",
+      "refs": [
+        "https://www.mzb.tarnow.pl/uploads/z5_7_przed_polnoc.JPG"
+      ]
+    },
+    {
+      "ids": [
+        "DD17"
+      ],
+      "action": "change",
+      "note": "Żydowska 7 i Stara 1. Korekta wnęki, rolet i przeszkleń oraz pokrycia niższej połaci śniegiem.",
+      "revision": "W660C189",
+      "author": "implementation"
+    },
+    {
+      "ids": [
+        "DD17"
+      ],
+      "action": "test",
+      "note": "84 starty, 1431 próbek trasy bez przeszkód i 54 pozycje przejść. Kontrola wejść i otworów.",
+      "revision": "W660C189",
+      "ok": true,
+      "evidence": "check189.json"
+    },
+    {
+      "ids": [
+        "DD17"
+      ],
+      "action": "render",
+      "note": "Zgodne kamery C182 i C189. Nowe ujęcia są materiałem uzupełniającym.",
+      "revision": "W660C189",
+      "matched": true,
+      "evidence": "check189.json",
+      "views": [
+        "detail",
+        "front",
+        "left",
+        "pedestrian",
+        "right",
+        "street"
+      ]
+    },
+    {
+      "ids": [
+        "DD17"
+      ],
+      "action": "review",
+      "note": "Klin zniknął. Wejście i żaluzje czytelne. Układ otworów od podwórza niepotwierdzony.",
+      "revision": "W660C189",
+      "reviewer": "independent-lane-review",
+      "decision": "PASS",
+      "scores": {
+        "shape": 18,
+        "facade": 17,
+        "openings": 13,
+        "roof": 9,
+        "ground": 9,
+        "materials": 7,
+        "details": 4,
+        "surroundings": 3,
+        "technical": 5
+      },
+      "blockers": [],
+      "evidence": "Atlas W660C189, views/DD17-* i historic-DD17-*"
+    },
+    {
+      "ids": [
+        "DDE6"
+      ],
+      "action": "research",
+      "note": "Dodatkowe widoki do porównania w pełnej scenie.",
+      "revision": "W660C189",
+      "refs": [
+        "https://www.mzb.tarnow.pl/uploads/z5_7_po_polnoc.JPG"
+      ]
+    },
+    {
+      "ids": [
+        "DDE6"
+      ],
+      "action": "change",
+      "note": "Żydowska 5. Sprawdzenie progu, gzymsów i zbiegu z sąsiednimi ścianami po zmianie apteki.",
+      "revision": "W660C189",
+      "author": "implementation"
+    },
+    {
+      "ids": [
+        "DDE6"
+      ],
+      "action": "test",
+      "note": "84 starty, 1431 próbek trasy bez przeszkód i 54 pozycje przejść. Kontrola wejść i otworów.",
+      "revision": "W660C189",
+      "ok": true,
+      "evidence": "check189.json"
+    },
+    {
+      "ids": [
+        "DDE6"
+      ],
+      "action": "render",
+      "note": "Zgodne kamery C182 i C189. Nowe ujęcia są materiałem uzupełniającym.",
+      "revision": "W660C189",
+      "matched": true,
+      "evidence": "check189.json",
+      "views": [
+        "detail",
+        "front",
+        "left",
+        "pedestrian",
+        "right",
+        "street"
+      ]
+    },
+    {
+      "ids": [
+        "DDE6"
+      ],
+      "action": "review",
+      "note": "Oba widoki od apteki odpowiadają C182. Próg i front zachowane. Podwórze odtworzone w przybliżeniu.",
+      "revision": "W660C189",
+      "reviewer": "independent-lane-review",
+      "decision": "PASS",
+      "scores": {
+        "shape": 18,
+        "facade": 18,
+        "openings": 13,
+        "roof": 9,
+        "ground": 9,
+        "materials": 8,
+        "details": 4,
+        "surroundings": 3,
+        "technical": 5
+      },
+      "blockers": [],
+      "evidence": "Atlas W660C189, views/DDE6-* i historic-DDE6-*"
+    },
+    {
+      "ids": [
+        "DDB2"
+      ],
+      "action": "change",
+      "note": "Żydowska 3. Kontrola uskoku dachu, wnęk, skrzynki i wejść od strony Piekarskiej.",
+      "revision": "W660C189",
+      "author": "implementation"
+    },
+    {
+      "ids": [
+        "DDB2"
+      ],
+      "action": "test",
+      "note": "84 starty, 1431 próbek trasy bez przeszkód i 54 pozycje przejść. Kontrola wejść i otworów.",
+      "revision": "W660C189",
+      "ok": true,
+      "evidence": "check189.json"
+    },
+    {
+      "ids": [
+        "DDB2"
+      ],
+      "action": "render",
+      "note": "Zgodne kamery C182 i C189. Nowe ujęcia są materiałem uzupełniającym.",
+      "revision": "W660C189",
+      "matched": true,
+      "evidence": "check189.json",
+      "views": [
+        "detail",
+        "front",
+        "left",
+        "pedestrian",
+        "right",
+        "street"
+      ]
+    },
+    {
+      "ids": [
+        "DDB2"
+      ],
+      "action": "review",
+      "note": "Bez przesłon wejść od ulicy. Tył uproszczony, rear3 dokumentuje przede wszystkim lampę.",
+      "revision": "W660C189",
+      "reviewer": "independent-lane-review",
+      "decision": "PASS",
+      "scores": {
+        "shape": 18,
+        "facade": 18,
+        "openings": 13,
+        "roof": 9,
+        "ground": 10,
+        "materials": 7,
+        "details": 5,
+        "surroundings": 3,
+        "technical": 5
+      },
+      "blockers": [],
+      "evidence": "Atlas W660C189, views/DDB2-* i historic-DDB2-*"
+    },
+    {
+      "ids": [
+        "E08C"
+      ],
+      "action": "research",
+      "note": "Widoki do sprawdzenia pierzei Żydowskiej, Piekarskiej i placu Rybnego.",
+      "revision": "W660C189",
+      "refs": [
+        "https://www.mzb.tarnow.pl/uploads/z6_po_poludnie.JPG",
+        "https://fotopolska.eu/1717/1717601/Tarnow_ul_Zydowska.jpg"
+      ]
+    },
+    {
+      "ids": [
+        "E08C"
+      ],
+      "action": "baseline",
+      "note": "Pierwsze siedem ujęć adresowych w wydaniu Windows i komplet detali. Zachować do porównania.",
+      "revision": "W660C189",
+      "evidence": "Atlas W660C189, views/E08C-* i historic-E08C-*"
+    },
+    {
+      "ids": [
+        "D76E"
+      ],
+      "action": "research",
+      "note": "Widoki do sprawdzenia pierzei Żydowskiej, Piekarskiej i placu Rybnego.",
+      "revision": "W660C189",
+      "refs": [
+        "https://www.mzb.tarnow.pl/uploads/z4_po_poludnie.jpg",
+        "https://www.mzb.tarnow.pl/uploads/z4_po_polnoc.jpg",
+        "https://fotopolska.eu/1717/1717574/Tarnow_Rybny_9.jpg"
+      ]
+    },
+    {
+      "ids": [
+        "D76E"
+      ],
+      "action": "baseline",
+      "note": "Pierwsze siedem ujęć adresowych w wydaniu Windows i komplet detali. Zachować do porównania.",
+      "revision": "W660C189",
+      "evidence": "Atlas W660C189, views/D76E-* i historic-D76E-*"
+    },
+    {
+      "ids": [
+        "E08B"
+      ],
+      "action": "research",
+      "note": "Widoki do sprawdzenia pierzei Żydowskiej, Piekarskiej i placu Rybnego.",
+      "revision": "W660C189",
+      "refs": [
+        "https://fotopolska.eu/1632/1632308/Tarnow_Piekarska_1.jpg",
+        "https://www.mzb.tarnow.pl/uploads/z2_po_zachod.jpg",
+        "https://fotopolska.eu/2251/2251260/Tarnow_Piekarska_3_-_Rybny_10.webp"
+      ]
+    },
+    {
+      "ids": [
+        "E08B"
+      ],
+      "action": "baseline",
+      "note": "Pierwsze siedem ujęć adresowych w wydaniu Windows i komplet detali. Zachować do porównania.",
+      "revision": "W660C189",
+      "evidence": "Atlas W660C189, views/E08B-* i historic-E08B-*"
+    },
+    {
+      "ids": [
+        "E08E"
+      ],
+      "action": "research",
+      "note": "Widoki do sprawdzenia pierzei Żydowskiej, Piekarskiej i placu Rybnego.",
+      "revision": "W660C189",
+      "refs": [
+        "https://fotopolska.eu/1717/1717572/Tarnow_Rybny_8.jpg",
+        "https://fotopolska.eu/1659/1659732/Tarnow_pl_Rybny.jpg",
+        "https://fotopolska.eu/2251/2251260/Tarnow_Piekarska_3_-_Rybny_10.webp"
+      ]
+    },
+    {
+      "ids": [
+        "E08E"
+      ],
+      "action": "baseline",
+      "note": "Pierwsze siedem ujęć adresowych w wydaniu Windows i komplet detali. Zachować do porównania.",
+      "revision": "W660C189",
+      "evidence": "Atlas W660C189, views/E08E-* i historic-E08E-*"
     }
   ]
 }

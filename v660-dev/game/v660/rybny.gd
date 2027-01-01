@@ -93,6 +93,10 @@ func approach():
  plane(-.218,6.273,-3.007,.051)
  for row in [[6.273,END],[END,18.249],[18.249,21.348],[21.348,26.898]]:
   for z in [[-14.23,-9.323],[-9.323,.051]]:plane(row[0],row[1],z[0],z[1])
+ install_terrace()
+ steps()
+
+func install_terrace():
  var ground=StaticBody3D.new()
  ground.name="RybnyTerrace"
  var col=CollisionShape3D.new()
@@ -102,6 +106,8 @@ func approach():
  col.shape=shape
  ground.add_child(col)
  d.add_child(ground)
+
+func steps():
  for j in 8:
   var z=.051+(j+.5)*RUN
   var y=LAND-j*RISE

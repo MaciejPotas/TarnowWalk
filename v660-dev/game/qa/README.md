@@ -1,8 +1,14 @@
 # QA Tarnów Walk 3D 6.6.0
 
+## Dachy i kamery od C189
+
+W zyd6, zyd4 i zyd2 wymagana jest rzeczywista maska śniegu 1024 x 768. Porównaj E08C-roof6 i D76E-cap4 z pełną sceną. W E08B-north3 wymagaj odstępu od wysuniętej ściany D8DC. Wysokości porównawcze DDE6-right i DDE6-control z C182 są stałe, gdyż po przebudowie apteki zmieniły się kolizje za kamerą. Zawsze sprawdź też chodnik niezależnie od punktów widokowych.
+
+Przed pełnym testem sprawdź wolne miejsce z zapasem na plik stronicowania i inne aktywne procesy. C188 przy ok. 7 GB wolnego zabrakło miejsca. W razie błędu zapisu zachowaj niekompletny przebieg osobno. Po sprawdzeniu sum paczki powtórz tylko nieudaną fazę. Nie łącz obrazów z różnych przebiegów.
+
 ## Plac Rybny 8 od C187
 
-Dla E08E wybierz school8. Buduj tylko szkołę, jej 7 trójkątów dachu i podłoże. Uruchom najpierw headless z kontrolerem, potem preview przez kolejkę na prawym monitorze. Porównaj 18 kadrów, 5 osi, 10 oznaczeń, 9 balustrad, kratę, daszek i reflektory na boku. Wymagaj school8.check w obu logach i trzech podejść do progu w headless. Podgląd wycinka nie zawiera ścian sąsiadów z district.glb. Sprawdź mocowania także w Windows.
+Dla E08E wybierz school8. Buduj tylko szkołę, jej 7 trójkątów dachu, 3 trójkąty ściany wschodniej i podłoże z zachodnim krańcem tarasu. Wymagaj TW_E08E_TAPER 720 i 6 przejść po spadku w obu kierunkach bez utraty kontaktu. Porównuj 492 próbki także z pełną sceną. Na początku trzech tras taras opada do 20,5 mm na próbkę co około 10 cm, poza nim limit pozostaje 7 mm. Uruchom najpierw headless z kontrolerem, potem preview przez kolejkę na prawym monitorze. Porównaj 18 kadrów, 5 osi, 10 oznaczeń, 9 balustrad, kratę, daszek i reflektory na boku. Wymagaj school8.check w obu logach i trzech podejść do progu w headless. Kontroluj domknięcie narożnika i obecność trzech TW_E08E_BACKING przy reflektorach. Pozostałe ściany sąsiadów sprawdź w pełnej scenie. Sprawdź mocowania także w Windows.
 
 Przy integracji z C182 zachowaj 1019 ujęć oraz 47 adresów do porównań. Dodaj --baseline-only E08C,D76E,E08B,E08E, 28 ujęć adresowych i 73 detale, łącznie 1120. Nie powtarzaj --c182-stara. Wymagaj również school8.check(log) i testu pięciu witryn z nowym położeniem wejścia E08E. Oddziel ocenę lokalną od odbioru po powtórnym porównaniu wydań.
 
@@ -20,7 +26,7 @@ Użyj zyd5 z numerem 7 dla styku obu ścian. Elewacje nr 5 i 3 wymagają uruchom
 
 ## Żydowska 7 i Stara od C178
 
-Dla E08B użyj zyd2. Wyłącznie pomiarowa bryła narożnika z market.glb, sąsiad D76E do sprawdzenia wspólnego spustu i 28 trójkątów podłoża z Market floor przy styku Piekarskiej. Szary fragment podłoża w podglądzie pokazuje geometrię kolizji. Nie służy do oceny materiału. Sprawdź 27 widoków, zydowska2.check w obu logach, dodatkowo 21 prób dojścia do stopni i 6 przejść przez styk bez skoku w headless. Na styku trzy lokalne różnice wysokości 24,9-45,2 mm mają osobny pomiar. Dla Windows dodaj E08B do --baseline-only, zachowaj 7 kamer adresowych i 27 dodatkowych oraz powtórz zydowska2.check(log).
+Dla E08B użyj zyd2. Wyłącznie pomiarowa bryła narożnika z market.glb, sąsiad D76E do sprawdzenia wspólnego spustu i 28 trójkątów podłoża z Market floor przy styku Piekarskiej. Szary fragment podłoża w podglądzie pokazuje geometrię kolizji. Nie służy do oceny materiału. Od C189 sprawdź 31 widoków (27 detali, 3 główne widoki od Żydowskiej i dach nr 4), zydowska2.check w obu logach, dodatkowo 21 prób dojścia do stopni i 6 przejść przez styk bez skoku w headless. Na styku trzy lokalne różnice wysokości 24,9-45,2 mm mają osobny pomiar. Dla Windows dodaj E08B do --baseline-only, zachowaj 7 kamer adresowych i 27 dodatkowych oraz powtórz zydowska2.check(log).
 
 Dla D76E uruchom zyd4. Jedna działka, 16 ujęć, 9 trójkątów dachu i 13 ścian z tła pomiarowego. Bezokienkowy probe wymaga sześciu dojść kontrolerem bez skoku i bada geometrię 10 okien oraz obu skrzydeł przez zydowska4.survey. W obu logach sprawdź zydowska4.check. Dla Windows zachowaj dotychczasowe sondy, dodaj D76E do --baseline-only i zweryfikuj 7 kamer adresowych oraz 16 dodatkowych kadrów. Po próbie --tw-probe --expanded --inspect sprawdź zydowska4.survey na zapisanej geometrii. Dla archiwalnych wersji do C184 obowiązują pierwotne osie z test_zydowska_four.
 

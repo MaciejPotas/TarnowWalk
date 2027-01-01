@@ -1883,5 +1883,28 @@
         "18/15/11/9/10/8/4/4/5 · 40 ujęć, bez przebicia podbitki. Pięć wizyt na górnych stopniach z odchyleniem do 0,843 mm."
       ]
     ]
+  ],
+  "DF11": [
+    "LOCAL_ACCEPTED",
+    "MOS-081",
+    "Kasetony, witryny i obecność reklamy po 2022 r. niepotwierdzone. Sprawdzić obróbkę przy zachodnim kominie.",
+    "Ponownie sprawdzić wjazd po zmianie D870 i wlotu Wilsona, także po skręcie.",
+    [
+      [
+        "mos-47a1",
+        24,
+        "15/1/0/4/0/1/0/1/2 · 15 ujęć, prawidłowy obrys, ryzalit i kalenica."
+      ],
+      [
+        "mos-47c",
+        74,
+        "17/15/12/6/8/7/4/3/2 · 44 ujęcia. Witryny i reklama według IKC. 13 okien i 4 wejścia."
+      ],
+      [
+        "mos-47h",
+        86,
+        "18/16/12/9/9/8/5/4/5 · 53 ujęcia. Zamknięto lukarny i pas nad klatką, osadzono ramy. Cztery progi i wjazd sprawdzone."
+      ]
+    ]
   ]
 }

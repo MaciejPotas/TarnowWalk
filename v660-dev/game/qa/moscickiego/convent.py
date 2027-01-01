@@ -121,7 +121,13 @@ def check(folder):
             (-889.255,-14.162,45.017),(-891.63,-14.127,47.498),(-903.23,-14.119,49.82),(-895.44,-14.030,55.33)])),'trees by 43')
     require(lines.count('TW_MOS DF12 3 3')==1 and
             sum(line.count('"DF12"') for line in lines if line.startswith('TW_MOS shells '))==1,'45 shell')
+    require(lines.count('TW_MOS DF11 13 4')==1 and
+            sum(line.count('"DF11"') for line in lines if line.startswith('TW_MOS shells '))==1,'47 shell')
     expected={
+        'OldTownEast/DF11_Door0':(-926.146,67.643,-13.439,.365,.507),
+        'OldTownEast/DF11_Door1':(-922.877,68.236,-13.445,.183,.36),
+        'OldTownEast/DF11_Door2':(-915.586,70.337,-13.43,.182,.531),
+        'OldTownEast/DF11_Door3':(-919.37,57.012,-13.592,.136,.42),
         'OldTownEast/DF12_Door0':(-906.176,70.814,-13.503,.154,.402),
         'OldTownEast/DF12_Door1':(-903.026,70.658,-13.516,.146,.293),
         'OldTownEast/DF12_Door2':(-906.440,61.515,-13.509,.182,.358),
@@ -185,7 +191,7 @@ def check(folder):
         key,x,z,y,h,_,_,scans=json.loads(line[len(prefix):])
         if key=='D67A':
             require(math.dist((x,z),(-410.47,80.34))>1.25,'door inside gable gap')
-        if key not in ('DF12','DF13','DF14','DC0E','DE7A','DEBC','DEBD','DEBE','DF42','DF77','D6A9','DF41','DF78','osm-1021606367','E7E6','E8F1','D74B','DF43','E056','DF44','DF79','D967','DF7B','DA10','DF37','DF7C','DF7D','DF7E','D67B'):
+        if key not in ('DF11','DF12','DF13','DF14','DC0E','DE7A','DEBC','DEBD','DEBE','DF42','DF77','D6A9','DF41','DF78','osm-1021606367','E7E6','E8F1','D74B','DF43','E056','DF44','DF79','D967','DF7B','DA10','DF37','DF7C','DF7D','DF7E','D67B'):
             continue
         owner=scans[0][3]
         require(owner in expected and len(scans)==3 and
@@ -206,7 +212,7 @@ def check(folder):
                 math.dist((x,z,sill,sill-scans[1][0],sill-scans[2][0]),expected.pop(owner))<.006,
                 key+' door shift')
     require(not expected,('missing doors',list(expected)))
-    print('Corner and gardens: 257 edge checks, 55 doors, 165 approach samples')
+    print('Corner and gardens: 257 edge checks, 59 doors, 177 approach samples')
 
 
 if __name__=='__main__':

@@ -1,0 +1,1122 @@
+{
+  "access": {
+    "entries": 2067,
+    "street_samples": 9,
+    "threshold_samples": 15
+  },
+  "frames": 1120,
+  "baseline_only": [
+    "historic-D76E-cap4",
+    "historic-D76E-door4",
+    "historic-D76E-drain4",
+    "historic-D76E-east4",
+    "historic-D76E-fan4",
+    "historic-D76E-foot4",
+    "historic-D76E-front4",
+    "historic-D76E-iron4",
+    "historic-D76E-level4",
+    "historic-D76E-north4",
+    "historic-D76E-pane4",
+    "historic-D76E-shop4",
+    "historic-D76E-south4",
+    "historic-D76E-square4",
+    "historic-D76E-step4",
+    "historic-D76E-upper4",
+    "historic-E08B-bend1",
+    "historic-E08B-counter2",
+    "historic-E08B-east3",
+    "historic-E08B-end10",
+    "historic-E08B-entry10",
+    "historic-E08B-from1",
+    "historic-E08B-from4",
+    "historic-E08B-joint10",
+    "historic-E08B-leaf2",
+    "historic-E08B-left10",
+    "historic-E08B-levels2",
+    "historic-E08B-lower10",
+    "historic-E08B-mem2",
+    "historic-E08B-mid1",
+    "historic-E08B-north3",
+    "historic-E08B-opt2",
+    "historic-E08B-pipe10",
+    "historic-E08B-right10",
+    "historic-E08B-roof10",
+    "historic-E08B-ryb10",
+    "historic-E08B-sign2",
+    "historic-E08B-south3",
+    "historic-E08B-steps2",
+    "historic-E08B-upper1",
+    "historic-E08B-upper10",
+    "historic-E08B-upper3",
+    "historic-E08B-west3",
+    "historic-E08C-bars6",
+    "historic-E08C-door6",
+    "historic-E08C-east6",
+    "historic-E08C-front6",
+    "historic-E08C-iron6",
+    "historic-E08C-pipe6",
+    "historic-E08C-roof6",
+    "historic-E08C-side6",
+    "historic-E08C-sign6",
+    "historic-E08C-step6",
+    "historic-E08C-top6",
+    "historic-E08C-west6",
+    "historic-E08E-attic8",
+    "historic-E08E-corner8",
+    "historic-E08E-door8",
+    "historic-E08E-east8",
+    "historic-E08E-ground8",
+    "historic-E08E-iron8",
+    "historic-E08E-lamp8",
+    "historic-E08E-light8",
+    "historic-E08E-logo8",
+    "historic-E08E-pipe8",
+    "historic-E08E-right8",
+    "historic-E08E-roof8",
+    "historic-E08E-school8",
+    "historic-E08E-shade8",
+    "historic-E08E-step8",
+    "historic-E08E-ties8",
+    "historic-E08E-tile8",
+    "historic-E08E-west8",
+    "views/D76E-control",
+    "views/D76E-detail",
+    "views/D76E-front",
+    "views/D76E-left",
+    "views/D76E-pedestrian",
+    "views/D76E-right",
+    "views/D76E-street",
+    "views/E08B-control",
+    "views/E08B-detail",
+    "views/E08B-front",
+    "views/E08B-left",
+    "views/E08B-pedestrian",
+    "views/E08B-right",
+    "views/E08B-street",
+    "views/E08C-control",
+    "views/E08C-detail",
+    "views/E08C-front",
+    "views/E08C-left",
+    "views/E08C-pedestrian",
+    "views/E08C-right",
+    "views/E08C-street",
+    "views/E08E-control",
+    "views/E08E-detail",
+    "views/E08E-front",
+    "views/E08E-left",
+    "views/E08E-pedestrian",
+    "views/E08E-right",
+    "views/E08E-street"
+  ],
+  "baseline": 1019,
+  "retired": [],
+  "matched": 1019,
+  "mismatches": {},
+  "missing": [],
+  "public_views": {
+    "DB74": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "E093": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "E090": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "E091": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "twL02": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "twL02w": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "DBAB": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "DAC2": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "BP4": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "E092": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "E094": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "DB72": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "D7A6": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "DB73": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "DCF3": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "DC36": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "E6DF": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "DDB3": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "E7C8": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "DC35": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "DCF6": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "DD16": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "E08D": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "E08F": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "DCF7": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "DC94": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "DCF4": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "DCF5": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "D9A4": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "DC39": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "DC38": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "DC37": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "DCEF": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "DCF0": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "DCF1": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "DCF2": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "D828": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "DCFA": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "DCF9": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "DCF8": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "DD17": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "DDE6": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ],
+    "DDB2": [
+      "detail",
+      "front",
+      "left",
+      "pedestrian",
+      "right",
+      "street"
+    ]
+  },
+  "isolation_samples": 6253,
+  "seconds": 204.87,
+  "bima_perimeter": 84,
+  "market": {
+    "customers": 12,
+    "animated": 12,
+    "stacks": 9,
+    "baskets": 10,
+    "awnings": 12,
+    "produce": 5281,
+    "source": "menu.log",
+    "survey_animation_sample": false,
+    "pck_sha256": "4535b563f0a86b14563babf1a81a55663394bb0ac4509e72e1d357f9ed5a6dc0"
+  },
+  "walowa": {
+    "facades": 6,
+    "windows": 67,
+    "entries": 13
+  },
+  "median_draw_calls": 5708.0,
+  "median_triangles": 11035258.0,
+  "revision": "W660C189",
+  "code": "74c0b72da84b769bae5a6f6c255cb77a345ebebd",
+  "engine": "4.7.2 Windows",
+  "baseline_code": "e69160f823f444b6a500759dc4c1e26308eec42c",
+  "windows_sha256": "fff313d5c6f6d7c0f0f1d266cd9a5bcad6d6717e6d1ccde39bc982bc91eea177",
+  "pck_sha256": "4535b563f0a86b14563babf1a81a55663394bb0ac4509e72e1d357f9ed5a6dc0",
+  "qa": 389,
+  "fleet": 6,
+  "source_files": 343,
+  "starts": 84,
+  "start_errors": [],
+  "route_samples": 1431,
+  "obstructions": 0,
+  "passages": 54,
+  "max_step_m": 0.015941858291626,
+  "full": {
+    "before": {
+      "first_ms": 77333,
+      "last_ms": 185551,
+      "foreground_samples": 5680,
+      "exit": 0,
+      "right_focus_samples": 0,
+      "game_focused": false,
+      "visible_samples": 604,
+      "secondary_verified": true,
+      "seconds": 187.55656649998855
+    },
+    "after": {
+      "first_ms": 83552,
+      "last_ms": 202867,
+      "foreground_samples": 6253,
+      "exit": 0,
+      "right_focus_samples": 0,
+      "game_focused": false,
+      "visible_samples": 651,
+      "secondary_verified": true,
+      "seconds": 204.87398380000377
+    }
+  },
+  "local_only": [
+    {
+      "area": "zyd7",
+      "frames": 15,
+      "lots": [
+        "DD17"
+      ],
+      "first_ms": 13267,
+      "last_ms": 13704,
+      "seconds": 14.835
+    },
+    {
+      "area": "zyd6",
+      "frames": 12,
+      "lots": [
+        "E08C"
+      ],
+      "first_ms": 11965,
+      "last_ms": 12312,
+      "seconds": 12.993
+    },
+    {
+      "area": "zyd4",
+      "frames": 16,
+      "lots": [
+        "D76E"
+      ],
+      "first_ms": 11512,
+      "last_ms": 11960,
+      "seconds": 12.856
+    },
+    {
+      "area": "zyd2",
+      "frames": 27,
+      "lots": [
+        "D76E",
+        "E08B"
+      ],
+      "first_ms": 13207,
+      "last_ms": 14042,
+      "seconds": 14.723
+    },
+    {
+      "area": "school8",
+      "frames": 18,
+      "lots": [
+        "E08E"
+      ],
+      "first_ms": 13772,
+      "last_ms": 14352,
+      "seconds": 15.105
+    },
+    {
+      "area": "school8",
+      "frames": 18,
+      "lots": [
+        "E08E"
+      ],
+      "first_ms": 13161,
+      "last_ms": 13698,
+      "seconds": 14.556
+    },
+    {
+      "area": "zyd6",
+      "frames": 12,
+      "lots": [
+        "E08C"
+      ],
+      "first_ms": 12714,
+      "last_ms": 13083,
+      "seconds": 13.9
+    },
+    {
+      "area": "zyd2",
+      "frames": 31,
+      "lots": [
+        "D76E",
+        "E08B"
+      ],
+      "first_ms": 14710,
+      "last_ms": 15778,
+      "seconds": 16.669
+    }
+  ],
+  "drain_clearance_m": [
+    0.029959062576294,
+    0.0270568628311157
+  ],
+  "balcony_clearance_m": [
+    0.0975008010864258,
+    0.0199999809265137,
+    0.0
+  ],
+  "review": {
+    "DD17": {
+      "score": 85,
+      "decision": "PASS",
+      "scores": {
+        "shape": 18,
+        "facade": 17,
+        "openings": 13,
+        "roof": 9,
+        "ground": 9,
+        "materials": 7,
+        "details": 4,
+        "surroundings": 3,
+        "technical": 5
+      },
+      "blockers": []
+    },
+    "DDE6": {
+      "score": 87,
+      "decision": "PASS",
+      "scores": {
+        "shape": 18,
+        "facade": 18,
+        "openings": 13,
+        "roof": 9,
+        "ground": 9,
+        "materials": 8,
+        "details": 4,
+        "surroundings": 3,
+        "technical": 5
+      },
+      "blockers": []
+    },
+    "DDB2": {
+      "score": 88,
+      "decision": "PASS",
+      "scores": {
+        "shape": 18,
+        "facade": 18,
+        "openings": 13,
+        "roof": 9,
+        "ground": 10,
+        "materials": 7,
+        "details": 5,
+        "surroundings": 3,
+        "technical": 5
+      },
+      "blockers": []
+    }
+  },
+  "E08E": {
+    "capsules": 492,
+    "max_step": 0.020086,
+    "rays": 9,
+    "portals": 1,
+    "tracks": 9,
+    "crossings": 0,
+    "controller_trials": 0
+  },
+  "D76E": {
+    "capsules": 510,
+    "max_step": 0.005969,
+    "rays": 18,
+    "portals": 2,
+    "tracks": 12,
+    "controller_trials": 0
+  },
+  "E08C": {
+    "capsules": 534,
+    "max_step": 0.004432,
+    "rays": 9,
+    "grilles": 4,
+    "reveal": 0.251,
+    "tracks": 6
+  },
+  "E08B": {
+    "capsules": 2283,
+    "tracks": 33,
+    "rays": 63,
+    "entries": 7,
+    "max_step": 0.006191,
+    "approach": 0.007236,
+    "paving_seam": 0.045107,
+    "controller_trials": 0,
+    "crossings": 0
+  },
+  "DDB2": {
+    "capsules": 576,
+    "max_step": 0.004094
+  },
+  "DDE6": {
+    "capsules": 576,
+    "max_step": 0.002997,
+    "rise": [
+      0.139414,
+      0.13473,
+      0.130123,
+      0.17803,
+      0.169916,
+      0.161803
+    ]
+  },
+  "DD17": {
+    "windows": 7,
+    "doors": 1,
+    "approaches": 3,
+    "thresholds": 5,
+    "capsules": 996,
+    "max_step": 0.006266
+  },
+  "DCFA": {
+    "capsules": 354,
+    "max_step": 0.00549,
+    "yard": {
+      "windows": 12,
+      "doors": 2,
+      "approaches": 6,
+      "thresholds": 10,
+      "capsules": 834,
+      "max_step": 0.005272
+    }
+  },
+  "DCF9": {
+    "capsules": 864,
+    "max_step": 0.00551
+  },
+  "DCF8": {
+    "capsules": 288,
+    "max_step": 0.004719,
+    "entrance": [
+      [
+        5.24400043487549,
+        5.06700038909912,
+        4.9465503692627,
+        0.110500939190388
+      ],
+      [
+        5.24400043487549,
+        5.06700038909912,
+        4.92899990081787,
+        0.110500939190388
+      ],
+      [
+        5.24400043487549,
+        5.06700038909912,
+        4.90802478790283,
+        0.110500939190388
+      ]
+    ]
+  },
+  "Zak2": {
+    "vent_margin": 0.04582152938843009,
+    "windows": 4,
+    "capsules": 247,
+    "max_step": 0.007361
+  },
+  "Zak4": {
+    "windows": 7,
+    "doors": 1,
+    "approaches": 3,
+    "thresholds": 5,
+    "capsules": 378,
+    "max_step": 0.00616
+  },
+  "Zak6": {
+    "windows": 9,
+    "capsules": 416,
+    "max_step": 0.004533
+  },
+  "Zak8": {
+    "windows": 6,
+    "capsules": 371,
+    "max_step": 0.002661
+  },
+  "DCF2": {
+    "front": 6,
+    "side": 9,
+    "approaches": 6,
+    "thresholds": 10,
+    "capsules": 915,
+    "max_step": 0.009299
+  },
+  "DCF1": {
+    "front": 10,
+    "approaches": 9,
+    "thresholds": 15,
+    "capsules": 468,
+    "max_step": 0.003862
+  },
+  "DCF0": {
+    "front": 12,
+    "approaches": 3,
+    "thresholds": 5,
+    "capsules": 399,
+    "max_step": 0.002945
+  },
+  "DCEF": {
+    "front": 6,
+    "approaches": 9,
+    "thresholds": 15,
+    "capsules": 447,
+    "max_step": 0.004168
+  },
+  "DC39": {
+    "front": 4,
+    "rear": 8,
+    "labels": 4,
+    "approaches": 3,
+    "thresholds": 5,
+    "capsules": 657,
+    "max_step": 0.004509
+  },
+  "DC38": {
+    "front": 8,
+    "labels": 3,
+    "approaches": 6,
+    "thresholds": 10,
+    "capsules": 396,
+    "max_step": 0.006222
+  },
+  "DC37": {
+    "front": 24,
+    "labels": 4,
+    "approaches": 12,
+    "thresholds": 20,
+    "sections": 32,
+    "capsules": 783,
+    "max_step": 0.00954
+  },
+  "Zak14": {
+    "rear": 6,
+    "approaches": 3,
+    "thresholds": 5,
+    "capsules": 324,
+    "max_step": 0.005079
+  },
+  "Pass15": {
+    "openings": 1,
+    "hotel_approaches": 3,
+    "capsules": 600,
+    "max_step": 0.005838
+  },
+  "Zak16": {
+    "rear": 21,
+    "approaches": 6,
+    "thresholds": 10,
+    "sections": 16,
+    "capsules": 852,
+    "max_step": 0.015911
+  },
+  "DCF3_access": {
+    "west": 23,
+    "capsules": 33,
+    "max_lateral": 0.1758,
+    "bays": 16,
+    "attic": 11,
+    "steps": 7,
+    "doors": 4,
+    "max_rise": 0.155
+  },
+  "DCF4": {
+    "bays": 42,
+    "doors": 6,
+    "approaches": 18,
+    "thresholds": 30,
+    "treads": 4,
+    "arch": 33,
+    "bins": 5,
+    "edge_hits": 5,
+    "kreta_samples": 525,
+    "capsules": 1264,
+    "max_step": 0.032227
+  },
+  "DCF5": {
+    "bays": 32,
+    "doors": 4,
+    "approaches": 12,
+    "thresholds": 20,
+    "arches": 3,
+    "capsules": 737,
+    "max_step": 0.005874
+  },
+  "D9A4": {
+    "front": 10,
+    "labels": 10,
+    "rear": 6,
+    "approaches": 9,
+    "thresholds": 15,
+    "capsules": 813,
+    "max_step": 0.005445
+  },
+  "DC94": {
+    "bays": 15,
+    "doors": 3,
+    "approaches": 9,
+    "thresholds": 15,
+    "treads": 4,
+    "rails": 2,
+    "capsules": 218,
+    "max_step": 0.033518
+  },
+  "DCF7": {
+    "bays": 39,
+    "doors": 4,
+    "approaches": 12,
+    "thresholds": 20,
+    "vents": 2,
+    "capsules": 348,
+    "bend": 62,
+    "wall": "Lot_DCF3",
+    "max_step": 0.0098
+  },
+  "party": true,
+  "BP4_access": {
+    "windows": 29,
+    "approach": 3,
+    "gate": 13,
+    "yard_doors": 74,
+    "street": 132,
+    "max_step": 0.0216
+  },
+  "L02": {
+    "plan_m2": 521.7617,
+    "min_pitch": 38.66,
+    "max_pitch": 51.84,
+    "dormers": [
+      23.88,
+      29.69,
+      38.35,
+      41.52
+    ],
+    "eave": 10.8966083526611,
+    "ridge": 15.1666088104248
+  },
+  "E092_access": {
+    "capsule": 130,
+    "max_step": 0.015,
+    "rays": 6,
+    "trunk": "GardenMaple",
+    "obstacles": [
+      "OpenLeaf",
+      "GardenBench"
+    ],
+    "clear_width": 1.339,
+    "tips": 270,
+    "portal": 3.195,
+    "cornices": 3
+  },
+  "Waska": {
+    "D7A6": {
+      "capsules": 116,
+      "doors": 1,
+      "supports": 22,
+      "decks": 2,
+      "slab_checks": 6,
+      "max_step": 0.008
+    },
+    "DB72": {
+      "capsules": 150,
+      "doors": 2,
+      "supports": 10,
+      "decks": 1,
+      "slab_checks": 3,
+      "max_step": 0.0097
+    },
+    "DB73": {
+      "capsules": 124,
+      "doors": 2,
+      "supports": 20,
+      "decks": 2,
+      "slab_checks": 6,
+      "max_step": 0.0068
+    },
+    "DB74": {
+      "capsules": 156,
+      "doors": 1,
+      "supports": 26,
+      "decks": 2,
+      "slab_checks": 6,
+      "max_step": 0.0055
+    }
+  },
+  "shopfront_depth": {
+    "casts": 42,
+    "minimum_reveal_m": 0.1924876560675785,
+    "maximum_reveal_m": 0.23100854731016343
+  },
+  "D76E_depth": {
+    "south": {
+      "sashes": [
+        [
+          1.107,
+          12.417,
+          0.14449462661792523
+        ],
+        [
+          3.358,
+          12.417,
+          0.14449553405109955
+        ],
+        [
+          1.107,
+          15.419,
+          0.14449462661792523
+        ],
+        [
+          3.358,
+          15.419,
+          0.14449553405109955
+        ]
+      ],
+      "door_depth": 0.3615094523420356,
+      "triangles": 1776
+    },
+    "north": {
+      "sashes": [
+        [
+          1.372,
+          12.111,
+          0.14449325557546505
+        ],
+        [
+          2.923,
+          12.111,
+          0.1445034927411672
+        ],
+        [
+          1.372,
+          15.147,
+          0.144493255575465
+        ],
+        [
+          2.923,
+          15.147,
+          0.14450349274116714
+        ],
+        [
+          1.372,
+          18.251,
+          0.144493255575465
+        ],
+        [
+          2.923,
+          18.251,
+          0.14450349274116714
+        ]
+      ],
+      "door_depth": 0.34349429471585474,
+      "triangles": 8778
+    }
+  },
+  "storefronts": {
+    "DCFA": {
+      "margin": 0.37737,
+      "rays": 9,
+      "width": 1.039
+    },
+    "DCF9": {
+      "margin": 0.38987,
+      "rays": 9,
+      "width": 1.327
+    },
+    "DCF8": {
+      "margin": 0.41485,
+      "rays": 9,
+      "width": 0.943
+    },
+    "E08C": {
+      "margin": 0.43201,
+      "rays": 9,
+      "width": 1.162
+    },
+    "E08E": {
+      "margin": 0.38322,
+      "rays": 9,
+      "width": 1.24
+    }
+  },
+  "school_local": {
+    "capsules": 492,
+    "max_step": 0.020086,
+    "rays": 9,
+    "portals": 1,
+    "tracks": 9,
+    "crossings": 6,
+    "controller_trials": 3
+  },
+  "school_profile_matches": true,
+  "visual_pairs": 109,
+  "visual_new": 101,
+  "identical_frames": 143,
+  "positions": 3819,
+  "tracks": 60,
+  "local_scores": {
+    "E08C": 87,
+    "D76E": 88,
+    "E08B": 88,
+    "E08E": 88
+  },
+  "D828": {
+    "windows": 12,
+    "doors": 2,
+    "approaches": 6,
+    "thresholds": 10,
+    "capsules": 834,
+    "max_step": 0.005272
+  }
+}
