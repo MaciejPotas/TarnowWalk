@@ -51,8 +51,9 @@ func wall(top,split,tone,base,z=.164,flush_barrier=false):
  box(L*.5,(split+bottom)*.5,z,L+.004,split-bottom,.151,base)
  step_band(L*.5,top-.084,z+.105,L,ALMOND)
  box(L*.5,top+.033,z+.214,L+.058,.066,.328,EBONY)
- box(L*.5,split,z+.122,L,.125,.213,CARVED)
- box(L*.5,split+.081,z+.188,L,.049,.21,ALMOND)
+ if address!=4 or tone!=base:
+  box(L*.5,split,z+.122,L,.125,.213,CARVED)
+  box(L*.5,split+.081,z+.188,L,.049,.21,ALMOND)
  d.barrier(pt(.5*L,(bottom+split)*.5,z),Vector3(L,split-bottom,.151 if flush_barrier else z*2.+.181)).basis=f.basis
 
 func downpipe(x,y):
@@ -117,7 +118,8 @@ func portal(x,w,head,rise,steps,tone,arch=false,z=.361,glazed=false):
    box(x+s*.092,foot+b*.442,z+.263,.043,.363,.067,GILD,2)
  else:
   door(x,foot,z,w,b,tone,arch)
- var back=d.barrier(pt(x,(head+foot)*.5,z+.091),Vector3(w+.162,b,.234))
+ # Leave room for the player's centre on both shallow stone treads.
+ var back=d.barrier(pt(x,(head+foot)*.5,.293 if address==4 else z+.091),Vector3(w+.162,b,.111 if address==4 else .234))
  back.basis=f.basis
  for j in steps:
   var lip=foot-j*rise/steps
@@ -394,11 +396,7 @@ func four_leaf(x,w,foot,head,glazed):
  box(x,head-.275,.33,w-.18,.391,.024,Color("3a4246"),3)
  box(x,head-.529,.34,w,.076,.059,EBONY,2)
  if glazed:
-  box(x,y-.144,.328,w-.242,h-.989,.031,Color("495557"),3)
-  for j in 7:
-   var u=x+(j-3)*(w-.255)/6.
-   box(u,y-.144,.365,.019,h-.954,.028,IRON,2)
-  for j in 3:box(x,y-.144+(j-1)*.52,.368,w-.19,.021,.022,IRON,2)
+  square_iron(x,foot,head)
  else:
   for j in 4:
    var v=foot+.121+(h-.773)*(j+.5)/4.
@@ -449,9 +447,74 @@ func four_upper(low,top,x1,x2,centres,w,h,tone):
   start=finish
  for x in [x1,x2]:
   for y in centres:four_sash(x,y,w,h,true)
- box(L*.5,low,.453,L,.117,.185,Color("ab9080"))
- box(L*.5,low+.077,.481,L,.043,.199,ALMOND)
+ if centres.size()==2:
+  box(L*.5,low,.453,L,.117,.185,Color("ab9080"))
+  box(L*.5,low+.077,.481,L,.043,.199,ALMOND)
  box(L*.5,top-.109,.465,L,.135,.158,ALMOND)
+
+static func four_walk(space):
+ var routes=[]
+ var entries=[]
+ for face in [[Vector3(289.435,0.,-140.178),Vector3(293.845,0.,-141.258),1.091],[Vector3(287.085,0.,-163.938),Vector3(283.425,0.,-163.238),1.372]]:
+  var a=face[0]
+  var b=face[1]
+  var axis=a.direction_to(b)
+  var out=axis.cross(Vector3.UP)
+  for offset in [1.32,1.58,1.85]:
+   routes.append([a+out*offset,b+out*offset,64])
+  for dx in [-.29,0.,.29]:
+   var start=a+axis*(face[2]+dx)
+   routes.append([start+out*2.35,start+out*1.24,21])
+   var sample=[]
+   for z in [.669,.976]:
+    var point=start+out*z
+    var top=space.intersect_ray(PhysicsRayQueryParameters3D.create(point+Vector3.UP*7.61,point+Vector3.UP*5.,1))
+    if not top:return false
+    sample.append(top.position.y)
+   for y in [7.54,8.314,9.112]:
+    var eye=start+Vector3.UP*y
+    var door=space.intersect_ray(PhysicsRayQueryParameters3D.create(eye+out*1.92,eye,1))
+    if not door:return false
+    sample.append((door.position-eye).dot(out))
+   entries.append(sample)
+ print("TW_D76E_PORTALS ",JSON.stringify(entries))
+ return preload("res://v660/wekslarska13.gd").check_tracks(space,routes,"TW_D76E_FOOT ")
+
+func four_spout(x,top,branch):
+ var base=level(x)+.041
+ var metal=Color("929590")
+ beam(Vector3(x,base,.519),Vector3(x,base+1.231,.519),.081,EBONY,2)
+ beam(Vector3(x,base+1.231,.519),Vector3(x,top,.519),.063,metal,2)
+ for band in [.202,1.121,1.23,2.38,4.213,6.21,8.48,10.36,12.77]:
+  if base+band>top-.09:continue
+  box(x,base+band,.484,.154,.038,.214,IRON,2)
+ if branch:
+  beam(Vector3(x,top-.691,.519),Vector3(x+.223,top-.683,.519),.056,metal,2)
+  beam(Vector3(x+.223,top-.683,.519),Vector3(x+.302,top-.418,.451),.056,metal,2)
+  beam(Vector3(x+.302,top-.418,.451),Vector3(x+.302,top-.383,.189),.056,metal,2)
+
+func square_iron(x,foot,head):
+ var mid=(foot+head)*.5
+ var glass=Color("596261")
+ var steel=Color("272525")
+ box(x,mid-.095,.328,.819,head-foot-1.09,.031,glass,3)
+ box(x,foot+.225,.339,.881,.379,.043,Color("3a312d"),2)
+ for s in S:
+  for i in [1.,3.]:
+   box(x+s*i*.102,mid-.095,.356,.013,head-foot-1.094,.019,steel,2)
+  for y in [mid-.574,mid+.172]:
+   for j in 2:
+    var cy=y+j*.348
+    var u=Vector3(x,cy,.369)
+    var v=u+Vector3(s*.236,.174,0.)
+    beam(u,v,.009,steel,2,6)
+    beam(v,u+Vector3(0.,.348,0.),.009,steel,2,6)
+  arc(x+s*.115,head-.301,.356,.129,.124,.009,steel,0.,1.62*PI)
+  arc(x+s*.319,head-.322,.352,.071,.085,.008,steel,-PI*.55,PI*.96)
+  arc(x+s*.221,mid+.062,.372,.128,.116,.009,steel,-PI*.73,PI*.89)
+ for y in [mid-.574,mid+.136,mid+.524]:
+  box(x,y,.364,.845,.017,.024,steel,2)
+ box(x,head-.283,.36,.014,.383,.017,steel,2)
 
 func number_four():
  plane(Vector2(289.435,-140.178),Vector2(293.845,-141.258))
@@ -460,7 +523,7 @@ func number_four():
  wall(17.409,10.867,peach,rust)
  four_upper(10.867,17.409,1.107,3.358,[12.417,15.419],1.177,1.907,peach)
  four_course(level(L*.5)-1.68,10.867,rust,[[1.091,1.182,6.716,9.808],[3.323,1.212,7.611,9.655]])
- portal(1.091,1.182,9.808,.158,1,EBONY)
+ portal(1.091,1.182,9.808,.078,1,EBONY)
  four_sash(3.323,8.633,1.212,2.044,false)
  box(3.323,7.123,.454,1.154,.664,.076,EBONY,2)
  box(3.323,7.123,.501,.017,.624,.026,IRON,2)
@@ -468,14 +531,22 @@ func number_four():
  box(2.139,7.976,.449,.409,.51,.069,ROCK)
  box(2.139,7.976,.495,.28,.333,.032,IRON,2)
  dot(2.139,7.976,.527,.072,Color("983e30"))
- downpipe(L-.426,17.408)
+ box(3.323,8.633,.311,1.059,1.866,.008,Color("815346"),2)
+ box(3.063,7.959,.319,.399,.305,.006,IVORY,2)
+ box(3.473,7.294,.501,.061,.116,.026,ASHLAR_BASE,2)
+ box(1.091,10.142,.447,.196,.219,.035,IVORY,2)
+ plaque(1.091,10.142,.47,"4",.131,EBONY)
+ four_spout(L-.263,17.408,false)
  plane(Vector2(287.085,-163.938),Vector2(283.425,-163.238))
- wall(17.411,10.181,APRICOT,APRICOT)
- four_upper(10.181,17.411,1.01,2.683,[11.397,13.663,15.919],.954,1.548,APRICOT)
- four_course(level(L*.5)-1.68,10.181,APRICOT,[[1.01,1.061,level(1.01)-.15,9.597],[2.683,1.021,8.013,9.463]])
- portal(1.01,1.061,9.597,.136,1,EBONY,false,.361,true)
- four_sash(2.683,8.738,1.021,1.45,false)
- downpipe(L-.337,17.456)
+ # Survey eave rises from 20.084 to 20.154 on this side of the ridge.
+ var tint=Color("dc9268")
+ wall(20.116,10.181,tint,tint)
+ four_upper(10.181,20.116,1.372,2.923,[12.111,15.147,18.251],.954,1.659,tint)
+ four_course(level(L*.5)-1.68,10.181,tint,[[1.372,1.061,level(1.372)-.15,9.837],[2.923,.934,8.013,9.613]])
+ portal(1.372,1.061,9.837,.121,1,EBONY,false,.361,true)
+ four_sash(2.923,8.813,.934,1.6,false)
+ box(2.923,8.351,.313,.39,.243,.009,Color("c9c4b8"),2)
+ four_spout(L-.074,20.14,true)
 
 func number_five():
  plane(Vector2(309.255,-137.348),Vector2(299.815,-135.498))

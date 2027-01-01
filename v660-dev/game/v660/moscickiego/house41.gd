@@ -117,8 +117,8 @@ func gable(west):
  solid(span*.5,1.94,-.149,span,6.523,.334,"West" if west else "East")
  if west:
   for i in 23:
-   var y=.91+.412*sin(i*1.117)
-   rod(2.91+i*.126,y,.042,3.036+i*.126,.91+.412*sin((i+1)*1.117),.042,.037,SLATE if i%4 else TRIM)
+   var y=.91+.278*sin(i*1.117)+.163*sin(i*.619)
+   rod(2.91+i*.126,y,.042,3.036+i*.126,.91+.278*sin((i+1)*1.117)+.163*sin((i+1)*.619),.042,.037,SLATE if i%4 else TRIM)
   rod(.443,.187,.055,.443,5.48,.055,.022,TIN)
 
 func stairs():
@@ -159,7 +159,7 @@ func roofs():
   m.tube(Vector3(s[0],s[2],s[1]),Vector3(t[0],t[2],t[1]),.101 if ridge else .072,TIN if gutter else RED,1,10)
  for front in [true,false]:
   var t=.536 if front else -10.412
-  var h=5.141 if front else 4.953
+  var h=5.103 if front else 4.953
   var slope=.597 if front else -.612
   m.box(pt(6.757,BASE+h,t),Vector3(14.029,.138,1.304),TIN,GEO.MATTE,0.,rot*Basis(Vector3.RIGHT,slope))
  for j in 2:

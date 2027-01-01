@@ -341,6 +341,7 @@ static func garden41(d):
    if t< -2. and t> -9.:
     var curb=smoothstep(2.,4.,-t)*(1.-smoothstep(7.,9.,-t))
     d.data[k+1]=lerpf(d.data[k+1],-t-5.805,curb*mask)
+   h+=.139*smoothstep(-2.69,-.557,s)*(1.-smoothstep(-.394,.942,s))*smoothstep(13.71,16.462,t)*(1.-smoothstep(16.45,20.,t))
    var level=lerpf(old,-13.936+h,mask)
    var key=Vector2i(x,z)
    d.street_correction[key]=d.street_correction.get(key,0.)+old-level

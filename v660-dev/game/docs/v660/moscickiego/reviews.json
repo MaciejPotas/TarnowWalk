@@ -1789,5 +1789,33 @@
         "18/17/12/9/9/8/4/4/5 · Sprawdzone osłony i węgły, dojście do trzech klatek oraz przejście przez Pułaskiego."
       ]
     ]
+  ],
+  "DF14": [
+    "LOCAL_ACCEPTED",
+    "MOS-078",
+    "Skarpa lokalnie 9–11 cm za nisko poza trasą. Trzy osie frontu, podziały drzwi, boczne stopnie i furtka szacowane.",
+    "Sprawdzić po powiązaniu z parkingiem i klatkami nr 43.",
+    [
+      [
+        "mos-41a1",
+        28,
+        "15/1/0/6/0/3/0/1/2 · 19 ujęć wyjściowych, prawidłowa kalenica."
+      ],
+      [
+        "mos-41b",
+        70,
+        "17/15/11/7/6/7/4/2/1 · Pięć osi szacowanych od ulicy, wejście od tyłu."
+      ],
+      [
+        "mos-41e",
+        83,
+        "18/16/12/7/9/8/4/4/5 · 120 zgodnych wartości, na podest 970 kroków, powrót 968, furtka otwarta."
+      ],
+      [
+        "mos-41h",
+        85,
+        "18/16/12/9/9/8/4/4/5 · Podbitka poniżej połaci. 36 kadrów i dwie próby dojścia po stopniach, pomiary na granicy dwóch kafli."
+      ]
+    ]
   ]
 }

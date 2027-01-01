@@ -704,6 +704,12 @@ def check_log(log,area,preview):
         else:
             import zydowska11
         zydowska11.check(log,True)
+    if area=='zyd4':
+        if __package__:
+            from . import zydowska4
+        else:
+            import zydowska4
+        zydowska4.check(log,True,not preview)
     if area=='zyd6':
         if __package__:
             from . import zydowska6
@@ -941,15 +947,23 @@ def check_package(dst):
     if identity(dst)!=json.loads((dst/'spot.json').read_bytes()):
         raise ValueError('different local package or sources')
 
+def check_headless(dst,head,area):
+    log=head.read_text('utf-8-sig')
+    check_log(log,area,False)
+    if area=='zyd4':
+        import zydowska4
+        zydowska4.survey(dst,log)
+
+
 def probe(dst,area):
     prepare(dst)
     check_package(dst)
     name=f'headless-{area}.log'
     subprocess.run([sys.executable,'-B',str(GAME/'qa/engine660.py'),'--mode','headless',
                     '--timeout','65',str(dst),'--log-file',name,'--quit-after','9000' if area in ('mos41','mos41group','mospu30','mospu30group','mospu31','mospu31group','mos86','mos86group','mos36','mos36group','mos34','mos34group') else '4800' if area in ('mos35','mos35group','mos33','mos33group','mos32','mos32group','mos31b','mos31bgroup','mos31','mos31group','mos30','mos30group','mos29','mos29group','mos120','mos120group','mos28','mos28group','mos27','mos27group','mos26','mos26group','mos25','mos24','mos24group','mosgardens','mosortho','mos21','mos23') else '2200' if area in ('mos18','moscorner','mos20','mos22') else '1200' if area in ('baylas','mos17','mosrow') else '600',
-                    *(['--fixed-fps','60'] if area in ('mos41','mos41group','mospu30','mospu30group','mospu31','mospu31group','mos86','mos86group','mos36','mos36group','mos35','mos35group','mos34','mos34group','mos33','mos33group','mos32','mos32group','mos31b','mos31bgroup','mos31','mos31group','mos30','mos30group','mos29','mos29group','mos120','mos120group','mos28','mos28group','mos27','mos27group','mos26','mos26group','mos25','mos24','mos24group','mos23','zyd3','zyd5','bay468','baytower','baysow','baylas') else []),
+                    *(['--fixed-fps','60'] if area in ('mos41','mos41group','mospu30','mospu30group','mospu31','mospu31group','mos86','mos86group','mos36','mos36group','mos35','mos35group','mos34','mos34group','mos33','mos33group','mos32','mos32group','mos31b','mos31bgroup','mos31','mos31group','mos30','mos30group','mos29','mos29group','mos120','mos120group','mos28','mos28group','mos27','mos27group','mos26','mos26group','mos25','mos24','mos24group','mos23','zyd3','zyd4','zyd5','bay468','baytower','baysow','baylas') else []),
                     '--','--spot660','--area='+area],check=True)
-    check_log((dst/name).read_text('utf-8-sig'),area,False)
+    check_headless(dst,dst/name,area)
     (dst/'probe.json').write_text(json.dumps({'area':area,'log':digest(dst/name)}),'utf8')
     print('Local geometry verified',area)
 
@@ -969,7 +983,7 @@ def verify(dst,area):
     head=dst/f'headless-{area}.log'
     if json.loads((dst/'probe.json').read_bytes())!={'area':area,'log':digest(head)}:
         raise ValueError('missing headless receipt')
-    check_log(head.read_text('utf-8-sig'),area,False)
+    check_headless(dst,head,area)
     log=(dst/f'preview-{area}.log').read_text('utf-8-sig')
     shots=check_log(log,area,True)
     hashes=set()

@@ -396,6 +396,17 @@ class SpotTest(unittest.TestCase):
                     if area=='kreta4' and token=='0.963355':continue
                     with self.assertRaises(ValueError):z13.check(fixture.replace(token,'99',1),True,single=area=='kreta4')
                 start+=fixture
+            if area=='zyd4':
+                import zydowska4 as z4
+                fixture='TW_ARCH_SLOPES {"D76E":9}\n'+'TW_FOUR_WALL triangle\n'*13
+                tracks=[[a+(b-a)*i/(n-1) for i in range(n)] for n,a,b in z4.ROUTES]
+                fixture+='TW_D76E_FOOT '+json.dumps(tracks)+'\n'
+                fixture+='TW_D76E_PORTALS '+json.dumps([[a,b,.4185,.4185,.4185] for a,b in z4.STEPS])+'\n'
+                trials=[[axis,t,t,.73,h,24] for axis,h in [(1.091,6.900205),(1.372,7.103122)] for t in [-.25,0.,.25]]
+                fixture+='TW_D76E_WALK '+json.dumps(trials)+'\n'
+                for token in ('0.4185','6.826862','6.745157','TW_FOUR_WALL','"D76E":9','0.73','TW_D76E_WALK'):
+                    with self.assertRaises(ValueError):z4.check(fixture.replace(token,'99',1),True,True)
+                start+=fixture
             if area=='zyd6':
                 import zydowska6 as z6
                 fixture='TW_ARCH_SLOPES {"E08C":2}\n'
