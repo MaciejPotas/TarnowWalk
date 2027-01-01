@@ -1,7 +1,7 @@
 {
-  "published": "2fc8a77b47371e880d286a391ab84a5a4d099ee8",
-  "last_build": "W660C164",
-  "active": "DCEF",
+  "published": "bba84d9a0722ffc871610a46d567ac870b398d8a",
+  "last_build": "W660C169",
+  "active": "D828",
   "blocked": {
     "D7D1": "Wstrzymano na życzenie użytkownika. Do oceny używać stanu W660C111. Wersja eksperymentalna zachodu nie weszła do gry."
   },
@@ -6629,6 +6629,333 @@
       "note": "Pierwsze 7 zintegrowanych ujęć w wydaniu Windows po przebudowie od strony Wekslarskiej. Zachować do porównania ze zmianami od Zakątnej.",
       "revision": "W660C164",
       "evidence": "Atlas W660C164, views/DCF2-* i historic-DCF2-*"
+    },
+    {
+      "ids": [
+        "DCEF"
+      ],
+      "action": "research",
+      "note": "Dodatkowe widoki do porównania w pełnej scenie.",
+      "revision": "W660C169",
+      "refs": [
+        "https://fotopolska.eu/1631/1631876/Tarnow_ul_Zakatna.jpg",
+        "https://fotopolska.eu/1491/1491736/Tarnow_ul_Zakatna.jpg"
+      ]
+    },
+    {
+      "ids": [
+        "DCEF"
+      ],
+      "action": "change",
+      "note": "Zamknięto szczyt nad Zakątną, dopasowano przyporę, sześć okien, rynnę i mały taras.",
+      "revision": "W660C169",
+      "author": "implementation"
+    },
+    {
+      "ids": [
+        "DCEF"
+      ],
+      "action": "test",
+      "note": "84 starty, 1431 próbek trasy bez przeszkód i 54 pozycje przejść. Kontrola wejść i otworów.",
+      "revision": "W660C169",
+      "ok": true,
+      "evidence": "check169.json"
+    },
+    {
+      "ids": [
+        "DCEF"
+      ],
+      "action": "render",
+      "note": "Zgodne kamery C164 i C169. Nowe ujęcia są materiałem uzupełniającym.",
+      "revision": "W660C169",
+      "matched": true,
+      "evidence": "check169.json",
+      "views": [
+        "detail",
+        "front",
+        "left",
+        "pedestrian",
+        "right",
+        "street"
+      ]
+    },
+    {
+      "ids": [
+        "DCEF"
+      ],
+      "action": "review",
+      "note": "Pierzeja z trzema wejściami oraz szczyt i przypora od tyłu. Wymiary tarasu i rozstaw części górnych okien przybliżone.",
+      "revision": "W660C169",
+      "reviewer": "independent-lane-review",
+      "decision": "PASS",
+      "scores": {
+        "shape": 18,
+        "facade": 18,
+        "openings": 14,
+        "roof": 9,
+        "ground": 9,
+        "materials": 7,
+        "details": 4,
+        "surroundings": 5,
+        "technical": 5
+      },
+      "blockers": [],
+      "evidence": "Atlas W660C169, views/DCEF-* i historic-DCEF-*"
+    },
+    {
+      "ids": [
+        "DCF0"
+      ],
+      "action": "research",
+      "note": "Dodatkowe widoki do porównania w pełnej scenie.",
+      "revision": "W660C169",
+      "refs": [
+        "https://fotopolska.eu/2577/2577771/Tarnow_ul_Zakatna.jpg",
+        "https://images.hive.blog/DQmYbEAoXpUPsu6T1BmF9sL4ShJTgPffPwQzUAxGkVThLg8/IMG_9286-crop.jpg"
+      ]
+    },
+    {
+      "ids": [
+        "DCF0"
+      ],
+      "action": "change",
+      "note": "Odtworzono przyścienny balkon, rozety, konsole, cztery osie na piętrach i wykończenie parteru od Zakątnej.",
+      "revision": "W660C169",
+      "author": "implementation"
+    },
+    {
+      "ids": [
+        "DCF0"
+      ],
+      "action": "test",
+      "note": "84 starty, 1431 próbek trasy bez przeszkód i 54 pozycje przejść. Kontrola wejść i otworów.",
+      "revision": "W660C169",
+      "ok": true,
+      "evidence": "check169.json"
+    },
+    {
+      "ids": [
+        "DCF0"
+      ],
+      "action": "render",
+      "note": "Zgodne kamery C164 i C169. Nowe ujęcia są materiałem uzupełniającym.",
+      "revision": "W660C169",
+      "matched": true,
+      "evidence": "check169.json",
+      "views": [
+        "detail",
+        "front",
+        "left",
+        "pedestrian",
+        "right",
+        "street"
+      ]
+    },
+    {
+      "ids": [
+        "DCF0"
+      ],
+      "action": "review",
+      "note": "Umiejscowienie drzwi balkonowych, przebieg instalacji i granica przy oknach z kwiatami są przybliżone.",
+      "revision": "W660C169",
+      "reviewer": "independent-lane-review",
+      "decision": "PASS",
+      "scores": {
+        "shape": 18,
+        "facade": 18,
+        "openings": 14,
+        "roof": 9,
+        "ground": 9,
+        "materials": 7,
+        "details": 5,
+        "surroundings": 5,
+        "technical": 5
+      },
+      "blockers": [],
+      "evidence": "Atlas W660C169, views/DCF0-* i historic-DCF0-*"
+    },
+    {
+      "ids": [
+        "DCF1"
+      ],
+      "action": "research",
+      "note": "Dodatkowe widoki do porównania w pełnej scenie.",
+      "revision": "W660C169",
+      "refs": [
+        "https://fotopolska.eu/2698/2698459/Tarnow_ul_Zakatna.jpg",
+        "https://fotopolska.eu/1491/1491733/Tarnow_ul_Zakatna.jpg"
+      ]
+    },
+    {
+      "ids": [
+        "DCF1"
+      ],
+      "action": "change",
+      "note": "Przebudowano dwie płaszczyzny przy Zakątnej, zachowano oś wejścia i wyrównano próg.",
+      "revision": "W660C169",
+      "author": "implementation"
+    },
+    {
+      "ids": [
+        "DCF1"
+      ],
+      "action": "test",
+      "note": "84 starty, 1431 próbek trasy bez przeszkód i 54 pozycje przejść. Kontrola wejść i otworów.",
+      "revision": "W660C169",
+      "ok": true,
+      "evidence": "check169.json"
+    },
+    {
+      "ids": [
+        "DCF1"
+      ],
+      "action": "render",
+      "note": "Zgodne kamery C164 i C169. Nowe ujęcia są materiałem uzupełniającym.",
+      "revision": "W660C169",
+      "matched": true,
+      "evidence": "check169.json",
+      "views": [
+        "detail",
+        "front",
+        "left",
+        "pedestrian",
+        "right",
+        "street"
+      ]
+    },
+    {
+      "ids": [
+        "DCF1"
+      ],
+      "action": "review",
+      "note": "Zachowany podział bryły i niższy okap. Niepewność dotyczy obecnego wyglądu drzwi i stolarki parteru oraz napisu od Wekslarskiej.",
+      "revision": "W660C169",
+      "reviewer": "independent-lane-review",
+      "decision": "PASS",
+      "scores": {
+        "shape": 18,
+        "facade": 16,
+        "openings": 12,
+        "roof": 7,
+        "ground": 9,
+        "materials": 7,
+        "details": 4,
+        "surroundings": 4,
+        "technical": 5
+      },
+      "blockers": [],
+      "evidence": "Atlas W660C169, views/DCF1-* i historic-DCF1-*"
+    },
+    {
+      "ids": [
+        "DCF2"
+      ],
+      "action": "research",
+      "note": "Dodatkowe widoki do porównania w pełnej scenie.",
+      "revision": "W660C169",
+      "refs": [
+        "https://fotopolska.eu/431/431149/Tarnow_ul_Zakatna.jpg",
+        "https://fotopolska.eu/954/954040/Tarnow_ul_Zakatna.jpg"
+      ]
+    },
+    {
+      "ids": [
+        "DCF2"
+      ],
+      "action": "change",
+      "note": "Domknięto narożnik, dodano okiennicę, klimatyzator i kratki oraz przeniesiono latarnię na ścięcie.",
+      "revision": "W660C169",
+      "author": "implementation"
+    },
+    {
+      "ids": [
+        "DCF2"
+      ],
+      "action": "test",
+      "note": "84 starty, 1431 próbek trasy bez przeszkód i 54 pozycje przejść. Kontrola wejść i otworów.",
+      "revision": "W660C169",
+      "ok": true,
+      "evidence": "check169.json"
+    },
+    {
+      "ids": [
+        "DCF2"
+      ],
+      "action": "render",
+      "note": "Zgodne kamery C164 i C169. Nowe ujęcia są materiałem uzupełniającym.",
+      "revision": "W660C169",
+      "matched": true,
+      "evidence": "check169.json",
+      "views": [
+        "detail",
+        "front",
+        "left",
+        "pedestrian",
+        "right",
+        "street"
+      ]
+    },
+    {
+      "ids": [
+        "DCF2"
+      ],
+      "action": "review",
+      "note": "Potwierdzona oś przy latarni. Dwie kolejne osie i rozstaw kratek przybliżone.",
+      "revision": "W660C169",
+      "reviewer": "independent-lane-review",
+      "decision": "PASS",
+      "scores": {
+        "shape": 18,
+        "facade": 17,
+        "openings": 13,
+        "roof": 8,
+        "ground": 9,
+        "materials": 7,
+        "details": 5,
+        "surroundings": 4,
+        "technical": 5
+      },
+      "blockers": [],
+      "evidence": "Atlas W660C169, views/DCF2-* i historic-DCF2-*"
+    },
+    {
+      "ids": [
+        "D828"
+      ],
+      "action": "research",
+      "note": "Żydowska przy Bimie, widoki z ulicy i zaplecza. Porównać istniejące opracowanie z fotografiami przed zmianami.",
+      "revision": "W660C169",
+      "refs": [
+        "https://images.hive.blog/DQmXxcprYKzFRRepBDAtREtR4LNi3Tmts4FVrT7brSoQXeQ/IMG_9318-crop.jpg",
+        "https://www.mzb.tarnow.pl/uploads/z9_po_poludnie.jpg",
+        "https://www.mzb.tarnow.pl/uploads/z9_11_po_poludnie.jpg",
+        "https://tarnow.pl/var/ezwebin_site/storage/images/9/6/2/4/1474269-1-pol-PL/noc%20helvera%20fot.%20artur%20gawle_005.jpg"
+      ]
+    },
+    {
+      "ids": [
+        "DCFA"
+      ],
+      "action": "research",
+      "note": "Żydowska przy Bimie, widoki z ulicy i zaplecza. Porównać istniejące opracowanie z fotografiami przed zmianami.",
+      "revision": "W660C169",
+      "refs": [
+        "https://www.mzb.tarnow.pl/uploads/z11_po_polnoc.jpg",
+        "https://www.mzb.tarnow.pl/uploads/z9_11_po_poludnie.jpg",
+        "https://images.hive.blog/DQmXxcprYKzFRRepBDAtREtR4LNi3Tmts4FVrT7brSoQXeQ/IMG_9318-crop.jpg"
+      ]
+    },
+    {
+      "ids": [
+        "DCF9"
+      ],
+      "action": "research",
+      "note": "Żydowska przy Bimie, widoki z ulicy i zaplecza. Porównać istniejące opracowanie z fotografiami przed zmianami.",
+      "revision": "W660C169",
+      "refs": [
+        "https://www.mzb.tarnow.pl/uploads/z13_po_polnoc.jpg",
+        "https://www.mzb.tarnow.pl/uploads/z13_po_poludnie.jpg"
+      ]
     }
   ]
 }
