@@ -101,6 +101,20 @@ void fragment(){
  // Road directions continue towards the distant scenery. The measured
  // endpoints still delimit the public traversal tests and survey network.
  float margin=UV.x;
+ // Kapitulna and the turn onto plac Rybny. Continuous pavement at
+ // Basztowa and concentric rounded kerbs beyond the chamfer.
+ if(p.x>209. && p.x<279. && p.y> -196. && p.y< -166.){
+  float north=-174.451-.136*(min(p.x,269.7)-215.);
+  float south=-171.869-.172*(min(p.x,261.)-229.);
+  vec2 inside=vec2(p.x-271.39,p.y-north)+1.69;
+  vec2 outside=vec2(p.x-275.73,p.y-south)+5.98;
+  float inner=length(max(inside,vec2(0.)))+min(max(inside.x,inside.y),0.)-1.69;
+  float outer=5.98-length(max(outside,vec2(0.)))-min(max(outside.x,outside.y),0.);
+  float blend=smoothstep(209.,216.,p.x)*(1.-smoothstep(276.,279.,p.x));
+  blend*=smoothstep(-196.,-186.,p.y)*(1.-smoothstep(-168.,-166.,p.y));
+  blend*=mix(smoothstep(north-3.,north-1.1,p.y),1.,smoothstep(265.,268.,p.x));
+  margin=mix(margin,min(inner,outer),blend);
+ }
  // Connections with the avenue at the head of Brodzinskiego and
  // Goldhammera. These continue across the non-colliding skyline skirt.
  if(p.y< -392. && p.x>137. && p.x<498.){

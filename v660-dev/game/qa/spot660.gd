@@ -1786,6 +1786,7 @@ const SCOPES={
  "zyd11":[["DCFA","D828","osm-213811661"],[325,-130],["DCFA-front11","DCFA-door11","DCFA-shop11","DCFA-feet11","DCFA-rise11","DCFA-roof11","DCFA-to911","DCFA-from911","DCFA-joint11","DCFA-yard11","DCFA-grate11","DCFA-east11","DCFA-west11","DCFA-balcony11","DCFA-rails11","DCFA-vents11","DCFA-return11","DCFA-sash11","DCFA-corner11","DCFA-behind911","DCFA-upper911"]],
  "zyd3":[["DDB2","DDE6"],[300,-131],["DDB2-front3","DDB2-row3","DDB2-step3","DDB2-entry3","DDB2-mail3","DDB2-glass3","DDB2-utility3","DDB2-window3","DDB2-lamp3","DDB2-upper3","DDB2-eave3","DDB2-angle3","DDB2-east3","DDB2-join5","DDB2-roof5","DDB2-rear3","DDB2-gable3","DDB2-whole3","DDB2-both3","DDB2-lip3","DDB2-fixing3","DDB2-seam3","DDE6-door5","DDE6-west5","DDE6-roof5"]],
  "zyd5":[["DDE6","DD17"],[307,-132],["DDE6-front5","DDE6-row5","DDE6-entry5","DDE6-step5","DDE6-windows5","DDE6-door5","DDE6-above5","DDE6-attic5","DDE6-joint7","DDE6-pipe7","DDE6-stara5","DDE6-west5","DDE6-yard5","DDE6-roof5","DDE6-bracket5","DDE6-rake5","DDE6-recess5","DD17-public0","DD17-public1","DD17-public2","DD17-public3","DD17-public4","DD17-walk","DDE6-walk","DD17-door7","DD17-split7","DD17-glass7","DD17-front7","DD17-roof7"]],
+ "kapstreet":[["E0B4","DC66","E0B3","E0B2","D7CD","D72C","D7CC"],[241,-176],["E0B4-row8","E0B4-south8","E0B4-steps8","E0B4-angle8","DC66-step10","DC66-pipe10","E0B3-gate12","E0B3-toward12","E0B3-back12","E0B2-shop14","E0B2-door14","E0B2-front14","D7CD-wall9","D7CD-walk9","D7CD-gate9","D7CD-join11","D72C-arc11","D72C-sill11","D72C-from9","D72C-from13","D7CC-west13","D7CC-east13","D7CC-low13","D7CC-arch13","D7CC-blind13","D7CC-door13","DC66-east10","DC66-post10","DC66-west10","D72C-niche11","D7CD-crown9","E0B2-stone14","E0B3-panel12","E0B4-number8","E0B4-grille8","kap-dry8","kap-line8","kap-dry10","kap-dry13","kap-dry14","kap-walk13"]],
  "kap14":[["E0B3","E0B2","E0B1"],[266,-197],["E0B2-front14","E0B2-shop14","E0B2-panel14","E0B2-door14","E0B2-frame14","E0B2-top14","E0B2-join14","E0B2-lamp14","E0B2-stone14","E0B2-angle14","E0B2-back14","E0B2-square2","E0B2-edge2","E0B2-ground2","E0B2-gate2","E0B2-iron2","E0B2-blind2","E0B2-rail2","E0B2-middle2","E0B2-right2","E0B2-roof2","E0B2-toward2","E0B2-name2"]],
  "kap12":[["DC66","E0B3","E0B2"],[248,-189],["E0B3-front12","E0B3-toward12","E0B3-back12","E0B3-left12","E0B3-right12","E0B3-gate12","E0B3-lamp12","E0B3-panel12","E0B3-pipe12","E0B3-frame12","E0B3-green12","E0B3-vents12","E0B3-cornice12","E0B3-base12","E0B3-join12"]],
  "kap10":[["E0B4","DC66","E0B3"],[239,-185],["DC66-row10","DC66-east10","DC66-west10","DC66-main10","DC66-end10","DC66-shop10","DC66-door10","DC66-gate10","DC66-post10","DC66-bars10","DC66-grille10","DC66-step10","DC66-pipe10","DC66-light10","DC66-upper10","DC66-attic10","DC66-roof10"]],
@@ -1870,6 +1871,7 @@ func start():
  for arg in OS.get_cmdline_user_args():
   if arg.begins_with("--area="):group_name=arg.trim_prefix("--area=")
  # Both 40 m van runs plus the continuous 69 m walk take 55 physics seconds.
+ if group_name=="kapstreet" and DisplayServer.get_name()=="headless":deadline.time_left=136. # four long walks and twelve crossings
  if group_name in ["mos43","mos43group"]:deadline.time_left=207.
  if group_name in ["mosw2","mosw2group","mos47","mos47group","mos45","mos45group"]:deadline.time_left=77.
  if group_name in ["mos41","mos41group","mospu30","mospu30group","mospu31","mospu31group","mos86","mos86group","mos36","mos36group","mos34","mos34group"]:deadline.time_left=144.
@@ -1890,6 +1892,24 @@ func start():
    continue
   if id=="DD17-across7":
    views.append([id,314.48,18.05,-129.3,315.31,16.56,-131.96,44.])
+   continue
+  if id=="kap-dry8":
+   views.append([id,222.74,16.3,-170.41,221.9,9.42,-174.73,78])
+   continue
+  if id=="kap-line8":
+   views.append([id,217.54,10.99,-174.18,237.05,9.53,-177.29,78])
+   continue
+  if id=="kap-dry10":
+   views.append([id,239.7,15.87,-173,240.7,8.85,-177.46,90])
+   continue
+  if id=="kap-dry13":
+   views.append([id,245.46,10.14,-176.21,249.36,10.65,-175.18,69])
+   continue
+  if id=="kap-dry14":
+   views.append([id,264.21,16.48,-176.92,266.21,7.53,-181.86,82])
+   continue
+  if id=="kap-walk13":
+   views.append([id,250.93,9.83,-174.62,237.25,10.07,-172.19,80])
    continue
   if id=="E092-summer":
    views.append([id,378.908,5.057,-130.336,381.902,6.12,-124.03,76.])
@@ -1947,11 +1967,11 @@ func start():
  surface.add_child(scene)
  scene.set_process(false)
  terrain_and_finishes(scene)
- if group_name in ["kap8","kap10","kap12","kap14"] and not survey_roof(true):
+ if group_name in ["kapstreet","kap8","kap10","kap12","kap14"] and not survey_roof(true):
   push_error("Missing Basztowa survey")
   get_tree().quit(2)
   return
- var measure_entries=group_name in ["kap14","kap12","kap10","kap8","kap9","kap11","kap13","wing15","school8","zyd2","zyd4","zyd6","kreta4","kreta6","zyd15","zyd13","zyd11","zyd3","zyd5","zyd7","zyd9detail","zyd9","zak2","zak4","zak6","zak8","weks1","weks357","weks3","weks5","weks7","zak16","pass15","weks15","zak14","weks13","weks11","weks9return","weks9","bibi","weksyard","weks46","weks4","weks6","tickets","bp5","hotel","gate17","heritage","gable12","inn","innroof","lanepair"] or "DD16" in targets or "DCF3" in targets or "DCF6" in targets or "DC35" in targets or "DC36" in targets
+ var measure_entries=group_name in ["kapstreet","kap14","kap12","kap10","kap8","kap9","kap11","kap13","wing15","school8","zyd2","zyd4","zyd6","kreta4","kreta6","zyd15","zyd13","zyd11","zyd3","zyd5","zyd7","zyd9detail","zyd9","zak2","zak4","zak6","zak8","weks1","weks357","weks3","weks5","weks7","zak16","pass15","weks15","zak14","weks13","weks11","weks9return","weks9","bibi","weksyard","weks46","weks4","weks6","tickets","bp5","hotel","gate17","heritage","gable12","inn","innroof","lanepair"] or "DD16" in targets or "DCF3" in targets or "DCF6" in targets or "DC35" in targets or "DC36" in targets
  if measure_entries:scene.measuring=true
  var built=[]
  if group_name in ["baytower","baylas","baysow","bay25","bay8","bay6","bay68","bay4","bay468"] and await bay_sources():
@@ -2024,7 +2044,8 @@ func start():
    corner(scene,row)
    initial_doors=scene.entrance_points.get("twL02",[]).size()
    built.append(row[0])
- if group_name=="kap12":preload("res://v660/rybna.gd").new().corner_only(scene)
+ if group_name=="kapstreet":preload("res://v660/kapitulna_posts.gd").new().street(scene)
+ if group_name in ["kap12","kapstreet"]:preload("res://v660/rybna.gd").new().corner_only(scene)
  if group_name=="kap14":preload("res://v660/rybna.gd").new().streets(scene)
  await scene.finish_joinery()
  if group_name=="kreta6":
@@ -2055,7 +2076,7 @@ func start():
    return
   load("res://v660/kreta.gd").new().streets(scene,["DCFA"])
   load("res://v660/zydowska9.gd").new().street9(scene)
- if group_name=="kap9":
+ if group_name in ["kap9","kapstreet"]:
   var annex=preload("res://v660/museum.gd").new()
   annex.d=scene
   annex.m.group="Kapitulna"
@@ -2068,7 +2089,7 @@ func start():
    push_error("Kapitulna 11 roof")
    get_tree().quit(2)
    return
- if group_name=="kap13":
+ if group_name in ["kap13","kapstreet"]:
   var neighbour=preload("res://v660/north.gd").new()
   neighbour.d=scene
   neighbour.m.group="Kapitulna_15"
@@ -2416,9 +2437,9 @@ func start():
    var num=19 if key=="D7CC" else 18
    if scene.has_node("Rynek_"+str(num)):lot=scene.get_node_or_null("MarketContact_"+str(num))
   if group_name=="square15" and scene.has_node("Rynek_15"):lot=scene.get_node_or_null("MarketContact_15")
-  if group_name=="kap9" and scene.has_node("Kapitulna_9_D7CD/Pitch"):
+  if group_name in ["kap9","kapstreet"] and key=="D7CD" and scene.has_node("Kapitulna_9_D7CD/Pitch"):
    lot=scene.get_node_or_null("Kapitulna_9_D7CD")
-  if group_name in ["wing15","kap13"] and scene.has_node("MarketWing_"+key+"/Survey"):
+  if group_name in ["wing15","kap13","kapstreet"] and scene.has_node("MarketWing_"+key+"/Survey"):
    lot=scene.get_node_or_null("MarketWing_"+key)
   if group_name=="baylas" and key=="D7D3":
    lot=scene.get_node_or_null("MOS_Entry_D7D3")
@@ -2582,7 +2603,7 @@ func start():
    push_error("Zydowska 2 access")
    get_tree().quit(2)
    return
- if group_name=="kap8":
+ if group_name in ["kap8","kapstreet"]:
   var ray=PhysicsRayQueryParameters3D.create(Vector3.ZERO,Vector3.UP,1)
   var trace=preload("res://v660/edge_trace.gd")
   var space=scene.get_world_3d().direct_space_state
@@ -2595,7 +2616,18 @@ func start():
    push_error("Basztowa route")
    get_tree().quit(2)
    return
- if group_name=="kap9":
+ if group_name=="kapstreet":
+  if not kap_pavements():
+   push_error("Kapitulna curb")
+   get_tree().quit(2)
+   return
+  if DisplayServer.get_name()=="headless" and not await kap_long_walks():
+   push_error("Kapitulna pavement")
+   get_tree().quit(2)
+   return
+  await get_tree().physics_frame
+  await get_tree().physics_frame
+ if group_name in ["kap9","kapstreet"]:
   if DisplayServer.get_name()=="headless":
    if not await museum_cross():
     push_error("Museum entrance Kapitulna 9")
@@ -2607,12 +2639,12 @@ func start():
    push_error("Kapitulna 9 and museum gate")
    get_tree().quit(2)
    return
- if group_name=="kap11":
+ if group_name in ["kap11","kapstreet"]:
   if not preload("res://v660/museum.gd").kap11_walk(scene.get_world_3d().direct_space_state):
    push_error("Kapitulna 11 access")
    get_tree().quit(2)
    return
- if group_name=="kap13":
+ if group_name in ["kap13","kapstreet"]:
   if not load("res://v660/market_wings.gd").kap_walk(scene.get_world_3d().direct_space_state):
    push_error("Kapitulna 13 access")
    get_tree().quit(2)
@@ -3822,9 +3854,10 @@ func survey_roof(k8=false):
  surface.add_child(city)
  var transforms={}
  var tiles=["Survey backdrop 2 2" if k8 else "Survey backdrop 3 2"]
- if group_name in ["kap12","kap14"]:tiles.append("Survey backdrop 3 2")
+ if group_name in ["kapstreet","kap12","kap14"]:tiles.append("Survey backdrop 3 2")
  var loaded=0
  var region=AABB(Vector3(212.,7.,-197.),Vector3(16.,21.,21.))
+ if group_name=="kapstreet":region=AABB(Vector3(212.,5.,-198.),Vector3(58.,24.,34.))
  if group_name=="kap14":region=AABB(Vector3(245.,3.,-219.),Vector3(29.,24.,39.))
  if group_name=="kap12":region=AABB(Vector3(224.,5.,-202.),Vector3(46.,24.,27.))
  if group_name=="kap10":region=AABB(Vector3(212.,5.,-202.),Vector3(51.,24.,27.))
@@ -7136,6 +7169,65 @@ func museum_cross(tunnel=false):
  controller.queue_free()
  return passed==6
 
+func kap_pavements():
+ var space=scene.get_world_3d().direct_space_state
+ var positions=[]
+ for i in 47:
+  var post=scene.get_node_or_null("Kapitulna_Post_"+str(i))
+  if not post:return false
+  var p=post.position
+  var q=PhysicsRayQueryParameters3D.create(p+Vector3.UP*.15,p-Vector3.UP*.15,1,[post.get_rid()])
+  var hit=space.intersect_ray(q)
+  if not hit:return false
+  var top=space.intersect_ray(PhysicsRayQueryParameters3D.create(p+Vector3.UP*3.1,p+Vector3.UP*.15,1))
+  if not top or top.collider!=post:return false
+  positions.append([p.x,p.z,hit.position.y-p.y,top.position.y-p.y])
+ print("TW_KAP_POSTS ",JSON.stringify(positions))
+ var paths=[]
+ for depth in [1.435,1.536,1.645]:
+  paths.append([Vector3(216.,3.,-176.956+depth),Vector3(268.,3.,-184.028+depth),521])
+ for depth in [.99,1.17,1.35]:
+  paths.append([Vector3(229.,3.,-169.59-depth),Vector3(260.,3.,-174.922-depth),311])
+ for x in [221.18,221.8,222.42]:
+  paths.append([Vector3(x,3.,-177.31),Vector3(x+.26,3.,-174.42),31])
+ return preload("res://v660/wekslarska13.gd").check_tracks(space,paths,"TW_KAP_SIDE ")
+
+func kap_long_walks():
+ var controller=shop_walker()
+ var walker=controller.player
+ var results=[]
+ for lane in [[Vector3(216.,0.,-175.42),Vector3(268.,0.,-182.492)],[Vector3(229.,0.,-170.76),Vector3(260.,0.,-176.092)]]:
+  for side in 2:
+   var a=lane[side]
+   var b=lane[1-side]
+   var out=b.direction_to(a)
+   walker.rig.basis=Basis(Vector3.UP.cross(out),Vector3.UP,out)
+   var hit=scene.get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(a+Vector3.UP*10.34,a+Vector3.UP*6.,1,[walker.get_rid()]))
+   if not hit:
+    controller.queue_free()
+    return false
+   walker.global_position=hit.position+Vector3.UP*.004
+   var frames=0
+   var grounded=0
+   var lateral=0.
+   Input.action_press("forward")
+   for k in ceili(a.distance_to(b)*60./2.55)+32:
+    if (walker.global_position-b).dot(out)<=.018:break
+    frames+=1
+    lateral=maxf(lateral,absf((walker.global_position-a).dot(walker.rig.basis.x)))
+    await get_tree().physics_frame
+    walker.velocity=-out*(2.55 if k>5 else 0.)-Vector3.UP*.52
+    walker.move_and_slide()
+    controller._walk_step(1./60.)
+    if walker.is_on_floor():grounded+=1
+   Input.action_release("forward")
+   var delta=walker.global_position-b
+   delta.y=0.
+   results.append([frames,grounded,delta.length(),lateral])
+ print("TW_KAP_LONG ",JSON.stringify(results))
+ controller.queue_free()
+ return results.all(func(row):return row[1]>=row[0]-4 and row[2]<.08 and row[3]<.08)
+
 func upper_balusters():
  var gallery=scene.get_node("Kapitulna_8")
  var axis=Vector3(-4.35,0.,.48).normalized()
@@ -7612,6 +7704,7 @@ func capture():
   if v[0] in ["w2-front","w1-front","47-front","45-front","43-front","41-front","p30-front","p31-front","86-front","36-front","35-front","34-front","33-front","32-front","31b-front","31-front","30-front","29-front","120-front","28-front","27-front","26-front","25-front","24-front","23-front","21-front","22-front","20-front","18-front","17-front","las-front","tower-front","sow-front","E0CF-base","fork-south","bay-front","eight-front","six-front","pair-road","four-front","strip-overview"] or v[0] in ["16-front","16-opposite","2a-front"]:
    scene.mat.set_shader_parameter("winter",false)
    for roof in scene.roof_materials:roof.set_shader_parameter("winter",false)
+  if v[0]=="kap-dry8":scene.mat.set_shader_parameter("winter",false)
   if v[0]=="E092-summer":
    for canopy in scene.canopies:canopy.show()
    scene.mat.set_shader_parameter("winter",false)

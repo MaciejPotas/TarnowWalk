@@ -1,5 +1,11 @@
 # QA Tarnów Walk 3D 6.6.0
 
+## Chodniki Kapitulnej od C206
+
+Dla zmian wspólnych obu stron ulicy użyj kapstreet. Ten wycinek łączy siedem adresów, nawierzchnię i fragmenty dachów. Dla pojedynczego budynku pozostań przy mniejszej scenie. W kapstreet sprawdź 35 ujęć zimowych i 6 z wyłączonym śniegiem nawierzchni. W obu logach wymagaj 47 trafień w słupki i znak bez kolizji z dojściami do drzwi, 2589 próbek chodników i wyjścia spod bramy. Bez okna wymagaj też 4 marszów od końca do końca chodnika i przejść przy nr 8 i 9. Sprawdź zmianę kierunku bez trafienia promieniem we własną kapsułę. Limit 136 s dotyczy czasu symulacji w kapstreet przy stałych 60 klatkach na sekundę.
+
+Dla Windows zachowaj parametry C205. Korekta DC66-east10 poprzedza pierwszą pełną serię dla DC66. Sprawdź znaki i przejazdy w pełnej scenie oraz tło przy wlocie placu Rybnego.
+
 ## Balkony Kapitulnej 8 od C205
 
 Wybierz kap8. Tylko E0B4 i DC66, lokalny teren i dach. Sprawdź 30 kadrów oraz TW_K8_BARS [30,30] pobierane z wierzchołków gotowego modelu. W kap8.check wymagaj progów na obu płytach, luksferów i sześciu przejść kontrolerem bez okna. Sprawdź też kap10 po wymianie okien na luksfery. Dla Windows po C201 użyj --kap-gallery wraz z --baseline-only DC66,E0B3,E0B2. Do 1278 ujęć dochodzi 79. Zachowaj pierwotne kadry przejazdu.

@@ -331,6 +331,7 @@ func setup(env,loader=null):
  load("res://v660/targowa.gd").new().streets(self)
  load("res://v660/sowinskiego.gd").new().streets(self)
  load("res://v660/rybna.gd").new().streets(self)
+ preload("res://v660/kapitulna_posts.gd").new().street(self)
  load("res://v660/setbacks.gd").new().attach(self,"D656",.645)
  if loader:await loader.stage(86,"Szyldy i bramy")
  load("res://v660/marzenie.gd").new().streets(self)

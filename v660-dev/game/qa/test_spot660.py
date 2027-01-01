@@ -419,6 +419,25 @@ class SpotTest(unittest.TestCase):
                     if area=='kreta4' and token=='0.963355':continue
                     with self.assertRaises(ValueError):z13.check(fixture.replace(token,'99',1),True,single=area=='kreta4')
                 start+=fixture
+            if area=='kapstreet':
+                import kapstreet
+                posts=[]
+                for i in range(27):
+                    x=217.02+1.977*i
+                    posts.append([x,-174.681-.136*(x-215),0,.957])
+                posts.extend([[269.82,-182.39,0,.957],[271.07,-183.97,0,.957],[271.02,-185.91,0,.957]])
+                for i in range(17):
+                    x=229.35+1.96*i
+                    posts.append([x,-171.639-.172*(x-229),0,2.93 if i==10 else .957])
+                routes=[[a+(b-a)*j/(n-1) for j in range(n)] for n,a,b in kapstreet.SIDE]
+                fixture='TW660 access totals [49,225,19]\nTW_KAP_POSTS '+json.dumps(posts)+'\nTW_KAP_SIDE '+json.dumps(routes)+'\n'
+                moves=[[v,v,.03,.04] for v in (1241,1241,746,746)]
+                walk=fixture+'TW_KAP_LONG '+json.dumps(moves)+'\n'
+                self.assertEqual(kapstreet.check(walk,True)['capsules'],2589)
+                for token in ('0.957','2.93','TW_KAP_SIDE','9.65831','1241, 1241','TW_KAP_LONG','269.82'):
+                    with self.assertRaises(ValueError):kapstreet.check(walk.replace(token,'99',1),True)
+                with self.assertRaises(ValueError):kapstreet.check(walk+'Kapitulna_Post_24',True)
+                start+=walk
             if area=='kap14':
                 import kap14
                 fixture='TW660 access totals [25,165,11]\n'
