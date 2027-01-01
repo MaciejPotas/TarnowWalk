@@ -424,9 +424,9 @@ class SpotTest(unittest.TestCase):
                 wall=dict(coverage=72.345,edges=[3,18,19,0],openings=10,roof_planes=2,wall_panels=9)
                 fixture='TW660 market wings '+json.dumps({'D7CC':wall})+'\n'
                 routes=[[a+(b-a)*j/(n-1) for j in range(n)] for n,a,b in kap13.PATHS]
-                fixture+='TW_K13_ARCH '+json.dumps([.035]*3+[.106]*3)+'\nTW_K13_FOOT '+json.dumps(routes)+'\n'
-                self.assertEqual(kap13.check(fixture,True)['capsules'],297)
-                for token in ('72.345','0.035','0.106','8.29499','8.468277','TW_K13_FOOT'):
+                fixture+='TW_K13_CORNER 0.444711\nTW_K13_ARCH '+json.dumps([.035]*3+[.106]*3)+'\nTW_K13_FOOT '+json.dumps(routes)+'\n'
+                self.assertEqual(kap13.check(fixture,True)['capsules'],306)
+                for token in ('72.345','0.035','0.106','0.444711','8.270319','8.468277','TW_K13_FOOT'):
                     with self.assertRaises(ValueError):kap13.check(fixture.replace(token,'99',1),True)
                 start+=fixture
             if area=='wing15':

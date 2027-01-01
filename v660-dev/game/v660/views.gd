@@ -778,6 +778,10 @@ func run(q,start:int,count:int):
     c.global_position=Vector3(portal[0],portal[1],portal[2])
     c.look_at(Vector3(portal[3],portal[4],portal[5]))
     c.fov=portal[6]
+   if r[0]=="DDB4" and j==4 and "--historic" in OS.get_cmdline_user_args():
+    c.global_position=Vector3(327.413,9.816,-115.905)
+    c.look_at(Vector3(321.615,10.89,-111.495))
+    c.fov=93.
    if r[0]=="D7CC" and j==4:
     c.global_position=Vector3(246.73,13.8,-179.5)
     c.look_at(Vector3(248.442,14.54,-172.89))
@@ -1103,6 +1107,8 @@ func run(q,start:int,count:int):
    if j==4 and "--historic" in OS.get_cmdline_user_args():
     var eye_walk=c.global_position-c.global_basis.x*1.15
     var lane=STARA_VIEWS[5] if r[0]=="DD17" else (STARA_VIEWS[6] if r[0]=="DDE6" else [])
+    if r[0]=="D7CC":lane=["",248.085,10.45,-177.029,248.442,11.816,-172.89]
+    if r[0]=="DDB4":lane=["",324.187,7.671,-115.531,321.365,8.398,-113.24]
     if lane:eye_walk=Vector3(lane[1],lane[2],lane[3])
     if r[0]=="D7D1":eye_walk=Vector3(257.,8.55,-98.)
     var pavement_walk=space.intersect_ray(PhysicsRayQueryParameters3D.create(eye_walk,eye_walk-Vector3.UP*3.2,1))

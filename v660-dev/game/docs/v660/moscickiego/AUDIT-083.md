@@ -1,6 +1,6 @@
 # Mościckiego · audyt MOS-083 · 1 stycznia 2027
 
-Prace wstrzymano na życzenie użytkownika po przyjęciu lokalnym Wilsona 2. Zakres od poprzedniego zapisu na main obejmuje MOS-057 do MOS-083. Baza centrum W660C192 w 548aae5. Dane o paczce w manifeście dotyczą W660C189. Roboczy build Windows mos083a powstał ze źródeł MOS-083. PCK ma SHA-256 `5e70cdb9e548457aaa5f4abe78d852bd5c3668f4ba67ae57aaaa92464532e1d2`. Kopie uruchomieniowe, atlas i zdjęcia pozostają poza repozytorium.
+Prace wstrzymano na życzenie użytkownika po przyjęciu lokalnym Wilsona 2. Zakres od poprzedniego zapisu na main obejmuje MOS-057 do MOS-083. Pierwszy audyt przeprowadzono na bazie W660C192 w 548aae5. Po aktualizacji Kapitulnej dołączono W660C194 z 09fa378. Dane o paczce w końcowym manifeście dotyczą W660C194. Roboczy build Windows mos083a powstał ze źródeł MOS-083. PCK ma SHA-256 `5e70cdb9e548457aaa5f4abe78d852bd5c3668f4ba67ae57aaaa92464532e1d2`. Kopie uruchomieniowe, atlas i zdjęcia pozostają poza repozytorium.
 
 ## Wyniki kontroli
 
@@ -8,6 +8,10 @@ Prace wstrzymano na życzenie użytkownika po przyjęciu lokalnym Wilsona 2. Zak
 - Niezależna recenzja E0FE obejmowała 50 ostatnich ujęć. Oceny 26 → 75 → 83 → 85. Brak współczesnego potwierdzenia położenia drzwi bocznych i północnych. Szczegóły w [dzienniku](ITERATIONS.md) i [karcie](references/wilsona2.md).
 - Inspekcja 985 parceli. Względem mos082a bez zmian liczby bezpośrednich kontaktów, podparcia, zastrzeżeń i niesprawdzonych krawędzi. `convent.py` sprawdził 257 krawędzi, 62 drzwi i 186 próbek dojścia. Przeszły kontrole wejść i sześciu frontów pasażu.
 - W trybie headless 84 starty bez błędów. Trzy profile trasy po 1822 próbki bez luk i zgłoszeń. Sześć startów GPU bez błędów i bez przejęcia fokusu, podgląd 30/30/28 kl./s. Podgląd nie stanowi pomiaru wydajności w pełnej rozdzielczości.
+
+## Kontrola po scaleniu z W660C194
+
+Końcowy build mos083b ma SHA-256 PCK `5b32c4eb3b7e3b4063c624f2741cb64305f5c9efcdbe10924f1b4e438e7cbc7b`. Ponownie potwierdzono sumy 371 zasobów, 391 testów, 985 parceli, 62 drzwi, 186 próbek dojścia, 84 starty headless i trzy profile po 1822 próbki. Sześć startów GPU zakończonych bez błędów, podgląd 30/27/27 kl./s. Nie zmieniły się wymienione poniżej odstępstwa.
 
 ## Otwarte punkty
 
