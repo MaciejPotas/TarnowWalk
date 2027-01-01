@@ -19,7 +19,7 @@ class Atlas(unittest.TestCase):
         self.assertEqual(len([s for s in sites.values() if s['kind']=='candidate']),2)
         self.assertEqual(sites['DCF3']['address'],'Kręta 10')
         self.assertIn('Wekslarska 10',sites['DCF3']['addresses'])
-        for key,n in [('D9A4',9),('DC39',11),('DC38',13),('DC37',15)]:
+        for key,n in [('DCF2',1),('DCF1',3),('DCF0',5),('DCEF',7),('D9A4',9),('DC39',11),('DC38',13),('DC37',15)]:
             self.assertEqual(sites[key]['address'],f'Wekslarska {n} / Zakątna {n+1}')
         self.assertEqual(sites['DC94']['address'],'Brama Pilzneńska 3')
         self.assertEqual(sites['E094']['address'],'Brama Pilzneńska 5')
