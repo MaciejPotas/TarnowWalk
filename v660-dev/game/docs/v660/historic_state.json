@@ -1,7 +1,7 @@
 {
-  "published": "00c38ca56248b49afbe267154a1e4bb57d4150ff",
-  "last_build": "W660C151",
-  "active": "DC39",
+  "published": "ea6f8edd87ae2d4d4f2bdfd6cdd0ef14c01502e8",
+  "last_build": "W660C157",
+  "active": "DCEF",
   "blocked": {
     "D7D1": "Wstrzymano na życzenie użytkownika. Do oceny używać stanu W660C111. Wersja eksperymentalna zachodu nie weszła do gry."
   },
@@ -6314,6 +6314,257 @@
       },
       "blockers": [],
       "evidence": "Atlas W660C151, views/DC94-* i historic-DC94-*"
+    },
+    {
+      "ids": [
+        "DC39"
+      ],
+      "action": "research",
+      "note": "Dodatkowe widoki do porównania w pełnej scenie.",
+      "revision": "W660C157",
+      "refs": [
+        "https://fotopolska.eu/1772/1772384/Tarnow_Wekslarska_11.jpg",
+        "https://fotopolska.eu/2251/2251175/Tarnow_Wekslarska_11.webp",
+        "https://fotopolska.eu/1631/1631857/Tarnow_ul_Zakatna.jpg"
+      ]
+    },
+    {
+      "ids": [
+        "DC39"
+      ],
+      "action": "change",
+      "note": "Odtworzono dwie osie od ulicy, cztery od Zakątnej, szyby z napisami, drzwi, tynk, cokół, ościeża, lukarnę i podejścia.",
+      "revision": "W660C157",
+      "author": "implementation"
+    },
+    {
+      "ids": [
+        "DC39"
+      ],
+      "action": "test",
+      "note": "84 starty, 1431 próbek trasy bez przeszkód i 54 pozycje przejść. Kontrola wejść i otworów.",
+      "revision": "W660C157",
+      "ok": true,
+      "evidence": "check157.json"
+    },
+    {
+      "ids": [
+        "DC39"
+      ],
+      "action": "render",
+      "note": "Zgodne kamery C151 i C157. Nowe ujęcia są materiałem uzupełniającym.",
+      "revision": "W660C157",
+      "matched": true,
+      "evidence": "check157.json",
+      "views": [
+        "detail",
+        "front",
+        "left",
+        "pedestrian",
+        "right",
+        "street"
+      ]
+    },
+    {
+      "ids": [
+        "DC39"
+      ],
+      "action": "review",
+      "note": "Sprawdzone styki z 9 i 13, okna od Zakątnej i drzwi na osi prawej. Lukarna, donice i grafika na szybach przybliżone. Dół ściany przy Małych Schodach częściowo zasłonięty na zdjęciu.",
+      "revision": "W660C157",
+      "reviewer": "independent-lane-review",
+      "decision": "PASS",
+      "scores": {
+        "shape": 18,
+        "facade": 17,
+        "openings": 14,
+        "roof": 8,
+        "ground": 9,
+        "materials": 7,
+        "details": 4,
+        "surroundings": 4,
+        "technical": 5
+      },
+      "blockers": [],
+      "evidence": "Atlas W660C157, views/DC39-* i historic-DC39-*"
+    },
+    {
+      "ids": [
+        "DC38"
+      ],
+      "action": "research",
+      "note": "Dodatkowe widoki do porównania w pełnej scenie.",
+      "revision": "W660C157",
+      "refs": [
+        "https://fotopolska.eu/1772/1772385/Tarnow_Wekslarska_13.jpg",
+        "https://fotopolska.eu/2251/2251179/Tarnow_Wekslarska_13.webp",
+        "https://fotopolska.eu/1631/1631870/Tarnow_Wekslarska_15.jpg",
+        "https://ecency.com/@hallmann/winter-tarnow-the-old-cemetery"
+      ]
+    },
+    {
+      "ids": [
+        "DC38"
+      ],
+      "action": "change",
+      "note": "Zmieniono układ wejść, witryny z ubraniami, przeszklenia, napisy, balkon, cokoły i progi na spadku.",
+      "revision": "W660C157",
+      "author": "implementation"
+    },
+    {
+      "ids": [
+        "DC38"
+      ],
+      "action": "test",
+      "note": "84 starty, 1431 próbek trasy bez przeszkód i 54 pozycje przejść. Kontrola wejść i otworów.",
+      "revision": "W660C157",
+      "ok": true,
+      "evidence": "check157.json"
+    },
+    {
+      "ids": [
+        "DC38"
+      ],
+      "action": "render",
+      "note": "Zgodne kamery C151 i C157. Nowe ujęcia są materiałem uzupełniającym.",
+      "revision": "W660C157",
+      "matched": true,
+      "evidence": "check157.json",
+      "views": [
+        "detail",
+        "front",
+        "left",
+        "pedestrian",
+        "right",
+        "street"
+      ]
+    },
+    {
+      "ids": [
+        "DC38"
+      ],
+      "action": "review",
+      "note": "Oba wejścia i styki od ulicy prawidłowe. Parter od podwórza przybliżony. Nowy żywopłot przesłania end14 i east14, balustradę i narożnik oceniono z rail, return14 i yard14.",
+      "revision": "W660C157",
+      "reviewer": "independent-lane-review",
+      "decision": "PASS",
+      "scores": {
+        "shape": 18,
+        "facade": 17,
+        "openings": 13,
+        "roof": 7,
+        "ground": 9,
+        "materials": 7,
+        "details": 4,
+        "surroundings": 4,
+        "technical": 5
+      },
+      "blockers": [],
+      "evidence": "Atlas W660C157, views/DC38-* i historic-DC38-*"
+    },
+    {
+      "ids": [
+        "DC37"
+      ],
+      "action": "research",
+      "note": "Dodatkowe widoki do porównania w pełnej scenie.",
+      "revision": "W660C157",
+      "refs": [
+        "https://fotopolska.eu/1772/1772406/Tarnow_Wekslarska_15.jpg",
+        "https://fotopolska.eu/2249/2249753/Tarnow_Wekslarska_15.webp",
+        "https://fotopolska.eu/1631/1631870/Tarnow_Wekslarska_15.jpg",
+        "https://fotopolska.eu/1496/1496597/Tarnow_ul_Zakatna.jpg",
+        "https://images.hive.blog/DQmaqxCe8iFYxdYwo7m1EjKYeqyaTKhxfdc8YWSSLcRiD8c/IMG_9288-crop.jpg",
+        "https://images.hive.blog/DQmUMWK9jjEYwYTBHZw2qvNJYPtBVWoZmo2RDzQHW43S6ph/IMG_9292-crop.jpg"
+      ]
+    },
+    {
+      "ids": [
+        "DC37"
+      ],
+      "action": "change",
+      "note": "Odtworzono siedem osi, cztery progi od ulicy, przejście hotelowe, balkon z daszkiem i roślinami, przeszklenie, ogrodzenie i oba skrzydła od podwórza.",
+      "revision": "W660C157",
+      "author": "implementation"
+    },
+    {
+      "ids": [
+        "DC37"
+      ],
+      "action": "test",
+      "note": "84 starty, 1431 próbek trasy bez przeszkód i 54 pozycje przejść. Kontrola wejść i otworów.",
+      "revision": "W660C157",
+      "ok": true,
+      "evidence": "check157.json"
+    },
+    {
+      "ids": [
+        "DC37"
+      ],
+      "action": "render",
+      "note": "Zgodne kamery C151 i C157. Nowe ujęcia są materiałem uzupełniającym.",
+      "revision": "W660C157",
+      "matched": true,
+      "evidence": "check157.json",
+      "views": [
+        "detail",
+        "front",
+        "left",
+        "pedestrian",
+        "right",
+        "street"
+      ]
+    },
+    {
+      "ids": [
+        "DC37"
+      ],
+      "action": "review",
+      "note": "Przejście hotelowe, uskoki, połączenia i podparcia potwierdzone. Górna część ściany przejścia, lampa i parter za ogrodzeniem przybliżone. Funkcja przeszklonej konstrukcji niepotwierdzona.",
+      "revision": "W660C157",
+      "reviewer": "independent-lane-review",
+      "decision": "PASS",
+      "scores": {
+        "shape": 18,
+        "facade": 18,
+        "openings": 14,
+        "roof": 7,
+        "ground": 9,
+        "materials": 8,
+        "details": 5,
+        "surroundings": 4,
+        "technical": 5
+      },
+      "blockers": [],
+      "evidence": "Atlas W660C157, views/DC37-* i historic-DC37-*"
+    },
+    {
+      "ids": [
+        "DCEF"
+      ],
+      "action": "research",
+      "note": "Widoki Wekslarskiej i od Zakątnej do weryfikacji przed przebudową. Sprawdzić przyporę, wejścia i balkony względem wspólnej granicy.",
+      "revision": "W660C157",
+      "refs": [
+        "https://fotopolska.eu/1772/1772357/Tarnow_Wekslarska_7.jpg",
+        "https://fotopolska.eu/954/954104/Tarnow_Wekslarska_7.jpg",
+        "https://fotopolska.eu/2251/2251164/Tarnow_Wekslarska_7.webp",
+        "https://fotopolska.eu/1631/1631876/Tarnow_ul_Zakatna.jpg"
+      ]
+    },
+    {
+      "ids": [
+        "DCF0"
+      ],
+      "action": "research",
+      "note": "Widoki Wekslarskiej i od Zakątnej do weryfikacji przed przebudową. Sprawdzić przyporę, wejścia i balkony względem wspólnej granicy.",
+      "revision": "W660C157",
+      "refs": [
+        "https://fotopolska.eu/1772/1772347/Tarnow_Wekslarska_5.jpg",
+        "https://fotopolska.eu/1717/1717643/Tarnow_Wekslarska_5.jpg",
+        "https://fotopolska.eu/1631/1631876/Tarnow_ul_Zakatna.jpg",
+        "https://images.hive.blog/DQmYbEAoXpUPsu6T1BmF9sL4ShJTgPffPwQzUAxGkVThLg8/IMG_9286-crop.jpg"
+      ]
     }
   ]
 }
