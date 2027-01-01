@@ -1,6 +1,6 @@
 {
-  "published": "bba84d9a0722ffc871610a46d567ac870b398d8a",
-  "last_build": "W660C169",
+  "published": "d1f35e2c941c2b3267ef8d42a3d91961733ede60",
+  "last_build": "W660C174",
   "active": "D828",
   "blocked": {
     "D7D1": "Wstrzymano na życzenie użytkownika. Do oceny używać stanu W660C111. Wersja eksperymentalna zachodu nie weszła do gry."
@@ -6955,6 +6955,78 @@
       "refs": [
         "https://www.mzb.tarnow.pl/uploads/z13_po_polnoc.jpg",
         "https://www.mzb.tarnow.pl/uploads/z13_po_poludnie.jpg"
+      ]
+    },
+    {
+      "ids": [
+        "D828"
+      ],
+      "action": "baseline",
+      "note": "Pierwsze 7 zintegrowanych ujęć w wydaniu Windows po przebudowie od strony Żydowskiej. Zachować do porównania w kolejnym wydaniu.",
+      "revision": "W660C174",
+      "evidence": "Atlas W660C174, views/D828-* i historic-D828-*"
+    },
+    {
+      "ids": [
+        "DCFA"
+      ],
+      "action": "baseline",
+      "note": "Pierwsze 7 zintegrowanych ujęć w wydaniu Windows po przebudowie od strony Żydowskiej. Zachować do porównania w kolejnym wydaniu.",
+      "revision": "W660C174",
+      "evidence": "Atlas W660C174, views/DCFA-* i historic-DCFA-*"
+    },
+    {
+      "ids": [
+        "DCF9"
+      ],
+      "action": "baseline",
+      "note": "Pierwsze 7 zintegrowanych ujęć w wydaniu Windows po przebudowie od strony Żydowskiej. Zachować do porównania w kolejnym wydaniu.",
+      "revision": "W660C174",
+      "evidence": "Atlas W660C174, views/DCF9-* i historic-DCF9-*"
+    },
+    {
+      "ids": [
+        "DCF8"
+      ],
+      "action": "research",
+      "note": "Widoki obu stron po remoncie, od strony Żydowskiej 15 i Krętej 6.",
+      "revision": "W660C174",
+      "refs": [
+        "https://www.mzb.tarnow.pl/uploads/z15_po_polnoc.jpg",
+        "https://www.mzb.tarnow.pl/uploads/z15_po_poludnie.jpg"
+      ]
+    },
+    {
+      "ids": [
+        "DCF8"
+      ],
+      "action": "baseline",
+      "note": "Pierwsze 7 zintegrowanych ujęć w wydaniu Windows po przebudowie od strony Żydowskiej. Zachować do porównania w kolejnym wydaniu.",
+      "revision": "W660C174",
+      "evidence": "Atlas W660C174, views/DCF8-* i historic-DCF8-*"
+    },
+    {
+      "ids": [
+        "DD17"
+      ],
+      "action": "research",
+      "note": "Żydowska 5 i 7, widoki z ulicy przed remontem i po remoncie.",
+      "revision": "W660C174",
+      "refs": [
+        "https://www.mzb.tarnow.pl/uploads/z5_7_przed_polnoc.JPG",
+        "https://www.mzb.tarnow.pl/uploads/z5_7_po_polnoc.JPG"
+      ]
+    },
+    {
+      "ids": [
+        "DDE6"
+      ],
+      "action": "research",
+      "note": "Żydowska 5 i 7, widoki z ulicy przed remontem i po remoncie.",
+      "revision": "W660C174",
+      "refs": [
+        "https://www.mzb.tarnow.pl/uploads/z5_7_przed_polnoc.JPG",
+        "https://www.mzb.tarnow.pl/uploads/z5_7_po_polnoc.JPG"
       ]
     }
   ]
