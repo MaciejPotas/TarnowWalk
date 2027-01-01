@@ -738,6 +738,7 @@ func settle(d,loader=null):
  stems.append_array([[-507.1,79.25,1.,30,1.764,7.44],[-516.30,81.,1.,30,-.816,7.31],[-516.77,107.12,1.,30,.814,6.31]])
  stems.append_array([[-758.18,76.83,1.,31,4.104,10.7],[-744.17,77.49,1.,31,4.024,8.2],[-736.61,71.69,1.,31,6.194,11.5]])
  stems.append_array([[-553.59,85.88,1.,32,5.194,8.],[-540.58,84.84,1.,32,3.424,8.5]])
+ stems.append_array([[-778.71,71.86,1.,33,-6.276,5.1],[-777.03,69.98,1.,33,-5.346,5.6],[-775.24,64.84,1.,33,-3.196,6.1],[-776.04,60.27,1.,33,-2.206,6.4]])
  var replaced_garden=0
  rng.seed=613849
  for r in stems:
@@ -749,7 +750,7 @@ func settle(d,loader=null):
   var size=Vector3(rnd(.77,1.05),rnd(.958,1.18),rnd(.76,1.04))*scale0
   var pose=Transform3D(twist.scaled_local(size),foot)
   var pattern=templates[rng.randi()%5]
-  if r.size()==6 and r[3] in [8,26,28,29,30,31,32]:
+  if r.size()==6 and r[3] in [8,26,28,29,30,31,32,33]:
    var bounds=pattern["Canopy"].get_aabb()
    var width=r[5]/maxf(bounds.size.x,bounds.size.z)
    size=Vector3(width,(r[4]-foot.y)/bounds.end.y,width)

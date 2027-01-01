@@ -323,6 +323,28 @@ static func courtyard28(d):
    d.street_correction[key]=d.street_correction.get(key,0.)+old-level
    d.data[k]=level
 
+static func approach33(d):
+ var axis=Vector2(.998907,-.046733)
+ for x in range(-809,-766):
+  for z in range(26,86):
+   var k=((z-d.Z)*d.W+x-d.X)*3
+   var old=d.data[k]
+   var offset=Vector2(x+786.33,z-53.38)
+   var s=axis.dot(offset)
+   var t=-axis.cross(offset)
+   var h=.04+.223*(1.-smoothstep(-19.9,-9.6,t))-.059*(1.-smoothstep(-8.,-3.,t))
+   h+=.054*(1.-smoothstep(-20.,-13.,t))
+   h-=.148*smoothstep(5.18,8.63,s)*smoothstep(-6.,1.,t)
+   h+=.671*smoothstep(2.,12.,t)*(1.-smoothstep(3.04,12.41,s))
+   h+=.17*smoothstep(9.,14.,s)
+   var blend=smoothstep(-21.,-4.,s)*(1.-smoothstep(8.95,14.18,s))
+   blend*=smoothstep(-32.,-21.,t)*(1.-smoothstep(14.,25.,t))
+   var level=lerpf(old,-14.046+h,blend)
+   if absf(level-old)<.00001:continue
+   var key=Vector2i(x,z)
+   d.street_correction[key]=d.street_correction.get(key,0.)+old-level
+   d.data[k]=level
+
 static func approach31b(d):
  var axis=Vector2(.999375,-.035358)
  for x in range(-793,-758):
@@ -494,6 +516,7 @@ static func connect_grid(d,west_needed=true):
  approach29(d)
  approach31(d)
  approach31b(d)
+ approach33(d)
  if not west_needed:return
  # The adjacent district owns only its terrain. Reuse the same triangulator,
  # material and physics as the centre without changing existing sample indices.

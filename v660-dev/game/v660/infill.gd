@@ -71,6 +71,9 @@ static func build_rows(d,rows,loader=null):
   if row[0]=="DF78":
    datum=-13.396
    preload("res://v660/moscickiego/house32.gd").prepare(polygons)
+  if row[0] in ["D6A9","DF41"]:
+   datum=-14.046
+   preload("res://v660/moscickiego/house33.gd").prepare(row,polygons)
   if row[0]=="D74B":datum=-13.476
   if row[0]=="E056":datum=-13.356
   if row[0]=="DF79":datum=-13.046
@@ -81,6 +84,7 @@ static func build_rows(d,rows,loader=null):
   if row[0]=="E013":preload("res://v660/moscickiego/starowolskiego2a.gd").new().build(d,row,polygons)
   if row[0]=="E012":preload("res://v660/moscickiego/starowolskiego.gd").new().build(d,row,polygons)
   d.block(row)
+  if row[0] in ["D6A9","DF41"]:preload("res://v660/moscickiego/house33.gd").new().build(d,row)
   if row[0]=="DF78":preload("res://v660/moscickiego/house32.gd").new().build(d,row)
   if row[0] in ["E8F1","E7E6"]:preload("res://v660/moscickiego/house31.gd").new().build(d,row,polygons)
   if row[0]=="D967":preload("res://v660/moscickiego/house25.gd").new().build(d,row)
@@ -262,6 +266,9 @@ static func build_rows(d,rows,loader=null):
     var finish=materials[style%3]
     if row[0] in ["E8F1","E7E6"]:finish=d.material("e7d6b7",.83)
     if row[0]=="DF78":finish=d.material("e4ddcc",.87)
+    if row[0] in ["D6A9","DF41"]:
+     finish=preload("res://v660/moscickiego/house17.gd").plaster17(d,Color("e7d7b6" if row[0]=="D6A9" else "d4c7b1"))
+     finish.set_shader_parameter("grade",-14.046)
     if row[0]=="DF43":finish=d.material("dfd0af",.82)
     if row[0]=="D74B":finish=d.material("625850" if layer=="Flashing" else "e4d7bf",.84)
     if row[0]=="E056":finish=d.material("eae7df",.82)
@@ -299,6 +306,9 @@ static func build_rows(d,rows,loader=null):
      if row[0]=="DF78":
       finish=d.roof_material("76736e")
       finish.set_shader_parameter("standing_seam",true)
+     if row[0] in ["D6A9","DF41"]:
+      finish=d.roof_material("a84b37" if row[0]=="D6A9" else "756665")
+      finish.set_shader_parameter("standing_seam",row[0]=="DF41")
      if row[0]=="DF43":finish=d.roof_material("af4b33")
      if row[0]=="DF44":finish=d.roof_material("ad523c")
      if row[0]=="DF79":

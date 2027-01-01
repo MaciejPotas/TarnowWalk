@@ -217,7 +217,7 @@ def check_log(log,area,preview):
             raise ValueError('wheel contact or pavement step')
     if area.startswith('mos'):
         samples=[row for row in log.splitlines() if row.startswith('TW_MOS physical')]
-        expected={'mos2a':5,'mosstar':5,'mos16':5,'moscorner':5,'mosfork':120,'moswest':71,'mosjoin':17,'moslife':17,'mos03':2,'moscross':4,'mosreverse':4,'mosrail':3,'mosblock':5,'mos7':4,'mos9':4,'mos10':3,'mos12':5,'mos15':1,'mosrow':1,'mos17':3,'mos18':1,'mos20':2,'mosgardens':1,'mos22':5,'mosortho':5,'mos21':2,'mos23':5,'mos24':6,'mos24group':6,'mos25':4,'mos120':6,'mos120group':6,'mos28':6,'mos28group':6,'mos31b':6,'mos31bgroup':6,'mos32':4,'mos32group':4,'mos31':6,'mos31group':6,'mos30':5,'mos30group':5,'mos29':6,'mos29group':6,'mos27':4,'mos27group':4,'mos26':6,'mos26group':6,'mosbend':5,'mos13':5,'mos14':6,'mos112':4,'mosgroup':4}
+        expected={'mos2a':5,'mosstar':5,'mos16':5,'moscorner':5,'mosfork':120,'moswest':71,'mosjoin':17,'moslife':17,'mos03':2,'moscross':4,'mosreverse':4,'mosrail':3,'mosblock':5,'mos7':4,'mos9':4,'mos10':3,'mos12':5,'mos15':1,'mosrow':1,'mos17':3,'mos18':1,'mos20':2,'mosgardens':1,'mos22':5,'mosortho':5,'mos21':2,'mos23':5,'mos24':6,'mos24group':6,'mos25':4,'mos120':6,'mos120group':6,'mos28':6,'mos28group':6,'mos31b':6,'mos31bgroup':6,'mos32':4,'mos32group':4,'mos33':4,'mos33group':4,'mos31':6,'mos31group':6,'mos30':5,'mos30group':5,'mos29':6,'mos29group':6,'mos27':4,'mos27group':4,'mos26':6,'mos26group':6,'mosbend':5,'mos13':5,'mos14':6,'mos112':4,'mosgroup':4}
         if samples!=['TW_MOS physical '+str(expected[area])]:
             raise ValueError('incomplete street samples')
         if area in ('mos2a','mosstar'):
@@ -323,6 +323,19 @@ def check_log(log,area,preview):
                 any(not (int(steps)>=minimum and 0<=float(peak)<.19)
                     for (_,steps,peak),minimum in zip(travel,(551,532,924)))):
                 raise ValueError('D74B street elevations or recessed entrance')
+        if area in ('mos33','mos33group'):
+            rear=re.findall(r'^TW_MOS walk330 5 (\d+) (\S+)$',log,re.M)
+            if (log.splitlines().count('TW_MOS wall33 148')!=1 or len(rear)!=1 or
+                not (int(rear[0][0])>=523 and 0<=float(rear[0][1])<.19)):
+                raise ValueError('DF41 wall or garden walk')
+            ground=re.findall(r'^TW_MOS grade33 4235 (\S+) (\S+) .*$',log,re.M)
+            step=re.findall(r'^TW_MOS doors33 30 (\S+)$',log,re.M)
+            trip=re.findall(r'^TW_MOS walk33 8 (\d+) (\S+)$',log,re.M)
+            if (len(ground)!=1 or not 0<=float(ground[0][0])<.12 or not 0<=float(ground[0][1])<.083 or
+                len(step)!=1 or not 0<float(step[0])<.19 or
+                any(log.splitlines().count('TW_MOS '+line)!=1 for line in ('DF41 3 1','D6A9 14 1','drive33 360 360')) or
+                len(trip)!=2 or any(not (int(steps)>=650 and 0<=float(peak)<.19) for steps,peak in trip)):
+                raise ValueError('33 driveway, grade or door access')
         if area in ('mos32','mos32group'):
             ground=re.findall(r'^TW_MOS grade32 2057 (\S+) .* 1173 (\S+)$',log,re.M)
             width=re.findall(r'^TW_MOS width32 30 (\S+) 6 (\S+)$',log,re.M)
@@ -796,8 +809,8 @@ def probe(dst,area):
     check_package(dst)
     name=f'headless-{area}.log'
     subprocess.run([sys.executable,'-B',str(GAME/'qa/engine660.py'),'--mode','headless',
-                    '--timeout','65',str(dst),'--log-file',name,'--quit-after','4800' if area in ('mos32','mos32group','mos31b','mos31bgroup','mos31','mos31group','mos30','mos30group','mos29','mos29group','mos120','mos120group','mos28','mos28group','mos27','mos27group','mos26','mos26group','mos25','mos24','mos24group','mosgardens','mosortho','mos21','mos23') else '2200' if area in ('mos18','moscorner','mos20','mos22') else '1200' if area in ('baylas','mos17','mosrow') else '600',
-                    *(['--fixed-fps','60'] if area in ('mos32','mos32group','mos31b','mos31bgroup','mos31','mos31group','mos30','mos30group','mos29','mos29group','mos120','mos120group','mos28','mos28group','mos27','mos27group','mos26','mos26group','mos25','mos24','mos24group','mos23','bay468','baytower','baysow','baylas') else []),
+                    '--timeout','65',str(dst),'--log-file',name,'--quit-after','4800' if area in ('mos33','mos33group','mos32','mos32group','mos31b','mos31bgroup','mos31','mos31group','mos30','mos30group','mos29','mos29group','mos120','mos120group','mos28','mos28group','mos27','mos27group','mos26','mos26group','mos25','mos24','mos24group','mosgardens','mosortho','mos21','mos23') else '2200' if area in ('mos18','moscorner','mos20','mos22') else '1200' if area in ('baylas','mos17','mosrow') else '600',
+                    *(['--fixed-fps','60'] if area in ('mos33','mos33group','mos32','mos32group','mos31b','mos31bgroup','mos31','mos31group','mos30','mos30group','mos29','mos29group','mos120','mos120group','mos28','mos28group','mos27','mos27group','mos26','mos26group','mos25','mos24','mos24group','mos23','bay468','baytower','baysow','baylas') else []),
                     '--','--spot660','--area='+area],check=True)
     check_log((dst/name).read_text('utf-8-sig'),area,False)
     (dst/'probe.json').write_text(json.dumps({'area':area,'log':digest(dst/name)}),'utf8')

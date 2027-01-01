@@ -673,3 +673,31 @@ func kana_west(y):
  var body=d.barrier(pt(span*.5,h+1.366,-.052),Vector3(span,2.819,.335))
  body.name="MOS_112_Screen"
  body.rotation.y=yaw
+
+func hedge(x,z,u,v,height,datum,label):
+ plane(x,z,u,v)
+ var n=ceili(span/.52)
+ for i in n:
+  var s=(i+.5)*span/n
+  var y=WALK.floor_sample(d,pt(s,0.,0.))
+  var top=height*(.84+.091*sin(i*1.41)+.073*cos(i*.531))
+  var r=.372+.071*sin(i*2.519)
+  tube(Vector3(s,y,0.),Vector3(s,y+top*.81,0.),.037,WOOD)
+  for j in 35:
+   var a=j*2.399+i
+   var h=.091+.854*j/35.
+   var radius=r*sqrt(1.-pow((h-.5)*2.,2.))
+   var p=pt(s+radius*cos(a),y+top*h,radius*sin(a))
+   var c=Color("314520").lightened(.061*cos(a)+.045*h)
+   m.box(p,Vector3(.349,.429,.31),c,GEO.MATTE,0.,rot*Basis(Vector3.UP,a)*Basis(Vector3.RIGHT,a*.671))
+   for k in 4:
+    var direction=rot*Vector3(cos(a),.31,sin(a))
+    var mid=p+direction*.231
+    var edge=rot*Vector3(-sin(a),0.,cos(a))
+    var b=k*1.571
+    var across=(edge*sin(b)+Vector3.UP*cos(b))*.051
+    var tip=direction*.096+(edge*cos(b)-Vector3.UP*sin(b))*.147
+    m.layer(GEO.MATTE).quad(mid-across,mid+tip,mid+across,mid-tip*.44,direction,c.lightened(.042))
+ var body=d.barrier(pt(span*.5,datum+.883,0.),Vector3(span,1.85,.61))
+ body.rotation.y=yaw
+ body.name="Screen"+label+"_"+str(n)

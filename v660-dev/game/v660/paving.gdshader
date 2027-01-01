@@ -711,6 +711,23 @@ void fragment(){
   cover=mix(cover,float(winter)*(.661+.204*drift.a),lawn);
   cover*=1.-mask*smoothstep(-.81,.59,q.y)*(1.-smoothstep(10.47,11.86,q.y));
  }
+ if(p.x> -788. && p.x< -771. && p.y>46. && p.y<75.){
+  vec2 rel=p-vec2(-786.33,53.38);
+  vec2 q=vec2(dot(rel,vec2(.998907,-.046733)),dot(rel,vec2(-.046733,-.998907)));
+  float court=min(min(q.x+.34,13.93-q.x),min(q.y+19.69+.047*q.x,6.-q.y));
+  float garden=min(q.x-3.24,-q.y-6.49);
+  garden=max(garden,q.x-8.94);
+  float mask=smoothstep(-.046,.031,court);
+  float lawn=smoothstep(.011,.096,garden);
+  vec3 block=mix(vec3(.091,.088,.083),vec3(.191,.18,.16),grain.a)*(.82+.38*drift.a);
+  block=mix(block,vec3(.26,.253,.227),1.-smoothstep(.043,.079,abs(garden)));
+  vec3 bed=mix(vec3(.037,.062,.015),vec3(.139,.17,.047),drift.a)*(.56+.87*grain.a);
+  base=mix(base,mix(block,bed,lawn),mask);
+  edge=mix(edge,1.,mask);
+  gutter*=1.-mask;
+  curb*=1.-mask;
+  cover=mix(cover,float(winter)*(.194+.522*lawn+.176*drift.a),mask);
+ }
  if(p.x> -775. && p.x< -758. && p.y>44. && p.y<75.){
   vec2 rel=p-vec2(-767.865,71.846);
   vec2 q=vec2(dot(rel,vec2(.999375,-.035358)),dot(rel,vec2(-.035358,-.999375)));
