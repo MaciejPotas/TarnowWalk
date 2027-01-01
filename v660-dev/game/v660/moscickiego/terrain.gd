@@ -323,6 +323,29 @@ static func courtyard28(d):
    d.street_correction[key]=d.street_correction.get(key,0.)+old-level
    d.data[k]=level
 
+static func court43(d):
+ for x in range(maxi(d.X,-926),mini(d.X+d.W,-859)):
+  for z in range(-38,57):
+   var k=((z-d.Z)*d.W+x-d.X)*3
+   var s=-.073336*(x+893.17)-.997307*(z-43.60)
+   var t=-.997307*(x+893.17)+.073336*(z-43.60)
+   var blend=smoothstep(-13.,-4.81,s)*(1.-smoothstep(68.,78.,s))
+   blend*=smoothstep(-30.,-18.,t)*(1.-smoothstep(17.92,26.,t))
+   if blend<=0.:continue
+   var old=d.data[k]
+   var start=1.-smoothstep(6.7,19.5,s)
+   var edge=.016+.054*start
+   var road=.022+.017*start-.085*smoothstep(19.5,32.7,s)+.026*smoothstep(32.7,58.6,s)
+   var h=lerpf(edge,road,smoothstep(2.56,6.,-t))
+   h-=.021*smoothstep(6.,8.42,-t)+(.027+.11*smoothstep(15.,31.,s))*smoothstep(8.43,10.22,-t)
+   h=lerpf(h,.129-.156*smoothstep(0.,18.,s)-.12*smoothstep(19.,55.,s),smoothstep(.2,12.91,t))
+   h=lerpf(h,.132-.0026*t,smoothstep(-.4,5.32,-s))
+   h-=.207*smoothstep(60.61,67.1,s)*(1.-smoothstep(.1,12.8,t))
+   var level=lerpf(old,-14.246+h,blend)
+   var key=Vector2i(x,z)
+   d.street_correction[key]=d.street_correction.get(key,0.)+old-level
+   d.data[k]=level
+
 static func garden41(d):
  # The garden straddles the shared x=-880 column. Apply once per grid.
  for x in range(maxi(d.X,-895),mini(d.X+d.W,-863)):
@@ -750,6 +773,7 @@ static func connect_grid(d,west_needed=true):
  pulaskiego31(d)
  pulaskiego30(d)
  garden41(d)
+ court43(d)
  if not west_needed:return
  # The adjacent district owns only its terrain. Reuse the same triangulator,
  # material and physics as the centre without changing existing sample indices.
@@ -764,6 +788,7 @@ static func connect_grid(d,west_needed=true):
  west.mat=d.mat
  west.data=grid("west")
  garden41(west)
+ court43(west)
  d.west=west
 
 static func build(d,loader):

@@ -814,6 +814,36 @@ void fragment(){
   curb*=1.-mask;
   cover=mix(cover,float(winter)*(.194+.522*lawn+.176*drift.a),mask);
  }
+ if(p.x> -917. && p.x< -866. && p.y> -27. && p.y<56.){
+  vec2 rel=p-vec2(-893.17,43.60);
+  vec2 q=vec2(dot(rel,vec2(-.073336,-.997307)),dot(rel,vec2(.997307,-.073336)));
+  float court=min(min(q.x+2.76,67.1-q.x),min(q.y+16.9,24.3-q.y));
+  float entry=min(min(abs(q.x-6.7),abs(q.x-19.5)),min(abs(q.x-32.7),min(abs(q.x-45.55),abs(q.x-58.6))));
+  float path=min(abs(q.y-5.984)-1.116,max(entry-1.014,q.y-5.42));
+  float lawn=smoothstep(.011,.074,min(path,min(4.99-q.y,q.x+.174)));
+  float mask=smoothstep(-.032,.042,court);
+  vec2 pv=q*vec2(4.,8.);
+  pv.x+=.5*mod(floor(pv.y),2.);
+  vec2 brick=abs(fract(pv)-.5);
+  vec3 block=mix(vec3(.259,.248,.232),vec3(.31,.106,.064),strip(q.y-5.994,.809,pix));
+  block*=(.73+.44*grain.a)*(1.-.255*smoothstep(.425,.492,max(brick.x,brick.y)));
+  vec3 grass=mix(vec3(.017,.048,.009),vec3(.129,.156,.037),drift.a)*(.65+.78*grain.a);
+  vec3 yard=mix(block,grass,lawn);
+  float bay=min(15.35-q.y,q.y-10.15);
+  float mark=strip(fract((q.x+.25)/2.593+.5)-.5,.024,pix)*strip(q.x-11.42,11.86,pix);
+  mark=max(mark,strip(q.x-26.74,.061,pix));
+  mark=max(mark,strip(abs(q.y-12.75)-2.57,.061,pix)*strip(q.x-13.25,13.55,pix));
+  mark=max(mark,strip(abs(q.x-24.918)-.697*abs(q.y-12.75),.068,pix)*strip(q.x-24.918,1.843,pix));
+  yard=mix(yard,vec3(.716,.707,.672),mark*smoothstep(-.1,.03,bay));
+  float field=min(17.06-abs(q.x-44.81),7.08-abs(q.y-16.87));
+  float chalk=max(strip(q.x-44.81,.061,pix),strip(abs(length(q-vec2(44.81,16.87))-2.3),.061,pix));
+  yard=mix(yard,mix(vec3(.127,.131,.126)*(.7+.6*grain.a),vec3(.486),max(chalk,strip(field-.61,.062,pix))),smoothstep(-.035,.035,field));
+  base=mix(base,yard,mask);
+  edge=mix(edge,1.,mask);
+  gutter*=1.-mask;
+  curb*=1.-mask;
+  cover=mix(cover,float(winter)*(.216+.46*lawn+.176*drift.a),mask);
+ }
  if(p.x> -891. && p.x< -866. && p.y>46. && p.y<78.){
   vec2 rel=p-vec2(-880.87,71.58);
   vec2 q=vec2(dot(rel,vec2(.999942,.010814)),dot(rel,vec2(.010814,-.999942)));
