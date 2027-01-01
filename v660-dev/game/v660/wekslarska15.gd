@@ -221,6 +221,117 @@ func fittings():
  box(11.873,5.182,.172,.401,.467,.168,d.material("d0ab3f",.816))
  for x in [2.414,6.422,15.137]:box(x,ground(x)+.259,.19,.387,.374,.124,zinc)
 
+const CORNER=Vector3(387.92,0.,-71.74)
+const BEVEL=Vector3(383.51,0.,-90.06)
+
+func lane_render():
+ # Local wall coordinates give continuous limewash across the bevel and
+ # the long wall without projecting a street photograph onto the building.
+ var coat=ShaderMaterial.new()
+ var shader=Shader.new()
+ shader.code="""shader_type spatial;
+ varying vec2 local_wall;
+ void vertex(){
+  vec3 world=(MODEL_MATRIX*vec4(VERTEX,1.0)).xyz;
+  local_wall=vec2(dot(world.xz-vec2(387.92,-71.74),vec2(-.234035,-.972228)), world.y);
+ }
+ float grain(vec2 q){
+  vec3 h=fract(q.xyx*vec3(.1031,.1030,.0973));
+  h+=dot(h,h.yzx+33.33);
+  return fract((h.x+h.y)*h.z);
+ }
+ float cloud(vec2 q){
+  vec2 i=floor(q);
+  vec2 a=fract(q);
+  a=a*a*(3.0-2.0*a);
+  return mix(mix(grain(i),grain(i+vec2(1.,0.)),a.x),
+             mix(grain(i+vec2(0.,1.)),grain(i+vec2(1.)),a.x),a.y);
+ }
+ void fragment(){
+  vec2 p=local_wall;
+  float u=p.x;
+  float v=p.y-3.31-.023*u;
+  float noise1=cloud(p*1.35);
+  float noise2=cloud(p*6.7);
+  float dust=cloud(p*23.0);
+  float fade=1.0-smoothstep(.018,.073,length(fwidth(p)));
+  float mottling=.38*noise1+.27*noise2+.19*mix(.5,dust,fade)+.16*cloud(p*vec2(3.41,.54));
+  float cutoff=1.0-smoothstep(6.67,7.36,u+.29*(noise2-.5));
+  vec3 warm=vec3(.572,.266,.087);
+  vec3 soot=mix(vec3(.135,.115,.092),vec3(.367,.304,.239),smoothstep(2.0,12.0,v+2.*noise1));
+  vec3 col=mix(soot,warm,cutoff);
+  float stain=1.0-smoothstep(.04,1.52,v-.71*mottling);
+  float exposed=smoothstep(.59,.68,mottling+.21*stain);
+  col=mix(col,vec3(.229,.197,.159),exposed*.69);
+  float rain=cloud(vec2(p.x*6.0,p.y*.31))*.15*smoothstep(9.,14.,v);
+  col*=.67+.68*mottling-.34*stain-rain;
+  ALBEDO=col;
+  ROUGHNESS=.956;
+ }"""
+ coat.shader=shader
+ return coat
+
+func passage():
+ # IMG_9288 looks along this wall towards Wekslarska. A single barred
+ # opening remains in the ochre section. The upper plaster is estimated.
+ origin=CORNER
+ axis=CORNER.direction_to(BEVEL)
+ normal=axis.cross(Vector3.UP)
+ yaw=atan2(-axis.z,axis.x)
+ span=CORNER.distance_to(BEVEL)
+ var pale=d.material("a3947d",.947)
+ var split=7.014
+ var coat=lane_render()
+ box(span*.5,9.992,.043,span,14.921,.123,coat)
+ var x=5.629
+ var base=ground(x)
+ var y=base+1.489
+ var pos=at(x,y,0.)
+ if d.measuring:d.survey_bays.append(["DC37",8,0,0,false,pos.x,pos.z,y,.967,2.554])
+ box(x,y,.131,1.075,2.659,.112,pale)
+ box(x,y,.184,.967,2.554,.065,d.panes[0])
+ for q in [-1,1]:
+  box(x+q*.449,y,.227,.072,2.562,.071,white)
+  box(x,y+q*1.243,.227,.965,.072,.071,white)
+ for j in 7:box(x+(j-3)*.125,y,.266,.024,2.493,.03,white)
+ for j in [-1,0,1]:box(x,y+j*.645,.261,.97,.072,.046,white)
+ box(x,base+.186,.182,1.046,.072,.288,stone)
+ box(span*.5,17.377,.149,span,.194,.296,wood)
+ mesh.tube(at(.04,17.5,.272),at(span,17.5,.272),.068,IRON,1,9)
+ mesh.tube(at(.166,ground(.166)-.161,.202),at(.166,17.482,.202),.068,IRON,1,11)
+ for j in 8:box(.166,4.238+j*1.786,.163,.162,.058,.197,black)
+ var edge=BEVEL.direction_to(EAST)
+ var length=BEVEL.distance_to(EAST)
+ var center=(BEVEL+EAST)*.5+edge.cross(Vector3.UP)*.059
+ d.box(center+Vector3.UP*9.982,Vector3(length+.116,14.973,.141),coat,atan2(-edge.z,edge.x))
+ if d.measuring:print("TW_W15_SIDE ",JSON.stringify([span,split,x,base,y]))
+
+static func passage_probes(space):
+ var along=CORNER.direction_to(BEVEL)
+ var street=along.cross(Vector3.UP)
+ var routes=[]
+ for offset in [.804,.988,1.164]:
+  routes.append([CORNER+street*offset,BEVEL+street*offset,191])
+ var hotel=preload("res://v660/zakatna19.gd")
+ var west=hotel.A.direction_to(hotel.B)
+ for dx in [-.29,0.,.29]:
+  var p=hotel.A+west*(hotel.ENTRY+dx)
+  var n=west.cross(Vector3.UP)
+  routes.append([p+n*.791,p+n*1.312,9])
+ # Decorative sills are not physics bodies. Check the horizontal footprint
+ # of all four west windows against the entire capsule, even near the edge.
+ var clearance=10.
+ for route in routes.slice(0,3):
+  for j in 191:
+   var delta=route[0].lerp(route[1],j/190.)-hotel.A
+   for x in hotel.WEST:
+    var longitudinal=maxf(0.,absf(delta.dot(west)-x)-(.946+.177)*.5)
+    var lateral=maxf(0.,delta.dot(west.cross(Vector3.UP))-(.171+.173+.126))
+    clearance=minf(clearance,Vector2(longitudinal,lateral).length()-.348)
+ print("TW_W15_SILL ",clearance)
+ if clearance<.035:return false
+ return check_tracks(space,routes,"TW_W15_LANE ")
+
 func install(scene):
  d=scene
  glass=StandardMaterial3D.new()
@@ -265,6 +376,7 @@ func install(scene):
   var v=(j+1)*span/36.
   mesh.tube(at(u,8.419-.135*abs(sin(u*.799)),.239),at(v,8.419-.135*abs(sin(v*.799)),.239),.012,IRON,1,6)
  fittings()
+ passage()
  var node=MeshInstance3D.new()
  node.name="Wekslarska15"
  node.mesh=mesh.bake()["shell"]

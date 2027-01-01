@@ -211,6 +211,20 @@ class SpotTest(unittest.TestCase):
                 start+='TW_19_APPROACH '+json.dumps([[x,.001,[3.54]*3] for x in side])+'\n'
                 for token in ('13.305','2.088','1.436','9.491','3.41','3.546','10.197','3.54','11.7729','TW_19_APPROACH'):
                     with self.assertRaises(ValueError):w.check(start[mark:].replace(token,'0',1))
+            if area=='pass15':
+                import passage15 as lane
+                def add_lane(key,value):
+                    return key+' '+json.dumps(value)+'\n'
+                fixture='TW_ARCH_SLOPES {"DC37":24}\nTW_ARCH_SLOPES {"E6DF":6}\n'
+                fixture+=add_lane('TW_W15_SIDE',lane.SIDE)
+                fixture+=add_lane('TW_W15_SILL',.062784)
+                fixture+=add_lane('TW660 bay',['DC37',8,0,0,False,*lane.BAY])
+                tracks=[[a+(b-a)*j/(n-1) for j in range(n)] for n,(a,b) in zip(lane.COUNTS,lane.STOPS)]
+                fixture+=add_lane('TW_W15_LANE',tracks)
+                for token in ('TW_W15_LANE','0.062784','5.629','2.554','3.317063','3.622671','3.724746','"E6DF":6'):
+                    with self.assertRaises(ValueError,msg=token):lane.check(fixture.replace(token,'0',1),True)
+                with self.assertRaises(ValueError):lane.check(fixture+add_lane('TW660 door paving',['DC37',8]),True)
+                start+=fixture
             if area=='weks15':
                 import wekslarska15 as w15
                 def add15(key,value):
