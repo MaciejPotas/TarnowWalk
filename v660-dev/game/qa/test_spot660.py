@@ -305,6 +305,17 @@ class SpotTest(unittest.TestCase):
                     if area=='kreta4' and token=='0.963355':continue
                     with self.assertRaises(ValueError):z13.check(fixture.replace(token,'99',1),True,single=area=='kreta4')
                 start+=fixture
+            if area=='school8':
+                import school8
+                fixture='TW_ARCH_SLOPES {"E08E":7}\nTW_E08E_STEP [6.858417,6.837748]\n'
+                probes=[[lip,h,.4185,.4185,.4185] for lip,h in school8.STEPS]
+                walks=[[6.858417,s,s,.73,6.837748,25] for s in [-.25,0.,.25]]
+                routes=[[a+(b-a)*j/(n-1) for j in range(n)] for n,a,b in school8.ROUTES]
+                for k,v in [('PORTALS',probes),('FOOT',routes),('WALK',walks)]:
+                    fixture+='TW_E08E_'+k+' '+json.dumps(v)+'\n'
+                for token in ('0.4185','TW_E08E_STEP','6.428905','6.858417','TW_E08E_WALK','"E08E":7'):
+                    with self.assertRaises(ValueError):school8.check(fixture.replace(token,'99',1),True,True)
+                start+=fixture
             if area=='zyd2':
                 import zydowska2 as z2
                 fixture='TW_ARCH_SLOPES {"D76E":9}\nTW_E08B_RIM 84\nTW_E08B_SURVEY 138 box\n'

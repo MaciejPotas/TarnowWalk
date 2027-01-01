@@ -440,6 +440,12 @@ def check_log(log,area,preview):
         else:
             import zydowska11
         zydowska11.check(log,True)
+    if area=='school8':
+        if __package__:
+            from . import school8
+        else:
+            import school8
+        school8.check(log,True,not preview)
     if area=='zyd2':
         if __package__:
             from . import zydowska2
@@ -703,7 +709,7 @@ def probe(dst,area):
     name=f'headless-{area}.log'
     subprocess.run([sys.executable,'-B',str(GAME/'qa/engine660.py'),'--mode','headless',
                     '--timeout','65',str(dst),'--log-file',name,'--quit-after','4800' if area=='mosgardens' else '2200' if area in ('mos18','moscorner','mos20','zyd2') else '1200' if area in ('baylas','mos17','mosrow') else '600',
-                    *(['--fixed-fps','60'] if area in ('zyd2','zyd3','zyd4','zyd5','bay468','baytower','baysow','baylas') else []),
+                    *(['--fixed-fps','60'] if area in ('school8','zyd2','zyd3','zyd4','zyd5','bay468','baytower','baysow','baylas') else []),
                     '--','--spot660','--area='+area],check=True)
     check_headless(dst,dst/name,area)
     (dst/'probe.json').write_text(json.dumps({'area':area,'log':digest(dst/name)}),'utf8')

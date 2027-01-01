@@ -35,7 +35,7 @@
     "licenses/Walowa.txt": "403e2909bca3e755c6a5e6630063dd06deb0dbb91800e8d78de5481b9c232a92"
   },
   "files_revision": "W660C182",
-  "revision": "W660C186",
+  "revision": "W660C187",
   "source": {
     "k63/arch.gd": "e2b160e6071025f7a2d4372d7c4a0e180c832862d0951aa299b88aebfd62c059",
     "k63/backdrop.gd": "cb72f5c1cb45cad7cdc16d73e5ff59c6acf88e417a62bbe20fabd255e1a6f1ec",
@@ -288,7 +288,7 @@
     "v660/urszulanki.gd": "431f90f387c4018a6d02c0d5661df3ccd0f5289615f2a333bb828fa2df9c00aa",
     "v660/urszulanska.gd": "6a8a2c4b51dd5d574982ad454e81eb3ba2875dc655d3f32917927362a2bfca51",
     "v660/verify.gd": "7f6351d6100913b93384cac733cfd8b56922a2c588d3db56c524e82163e858f6",
-    "v660/views.gd": "ddeeda30e3690777d6fe72fe59f16f94e390378db30c84884b73cd793a04e807",
+    "v660/views.gd": "5fd6db6e08975d36dc3587ed683f1a07a590609f8121d0e1f6f35178bf4eceec",
     "v660/views.json": "2db65ce414ae36186dab94004240a5ee8ec3e4ea0a9586c25b014b525ed8ae7a",
     "v660/view_offsets.json": "245331b191779aab5e860b03adcad152255f277393f54860cc44b6e43da2ef14",
     "v660/walowa.gd": "f85e9ff175a0ef15e90991e554f6e779828b4a4fe5a6392097c8c94ac9227394",
@@ -320,7 +320,7 @@
     "v660/yards.gd": "adc63354f3398a8975c4fdd7d60da074eae73fa36b3347f912f5726effcb16b2",
     "v660/zakatna.gd": "27d9105a1aab49a5fa627604598d297ae7ca1ca33d664ea5aeeb04a035c7e965",
     "v660/zakatna19.gd": "10fe785c5d58106d9d748dd3d904b21108493411238c74680395dfaa724c8907",
-    "v660/zydowska.gd": "d37336ffd1e329d42bcc1a30df93fd547ae4f3c6f4fcfaa1b734e65bb111fa3b",
+    "v660/zydowska.gd": "e23e4b0983c4ac3da1a7273213ddefa3fcf450f2baedd82f6da0c364c365c51a",
     "v660/zydowska12.gd": "6c9225cb72c37650c88567c44433bf98376d86a1dae116f3b187347eb8d6a58b",
     "v660/zydowska16.gd": "70c7843f19cfca5cb5bd9ad16a1e04b823fc00870ccc91dc73cd2d2f8ae0ab9d",
     "v660/zydowska17.gd": "f2520200e800c004467cefdfd9009f48fb8b7910ecc8988b367b99ff52134383",
@@ -381,5 +381,5 @@
     "v660/moscickiego/west.deflate": "1c5f6d05808b836fbf48b21ed9ba734dae7751bbfea40b81d0a18dcbfe3c30c7",
     "v660/moscickiego/yard.deflate": "168ba5a1fb5fc8a8f6ed7b8be161fbe1fd4e75069e898db305bc70020e1f09ad"
   },
-  "status": "W660C186 Piekarska, Zydowska 2 and plac Rybny 10. Isolated QA with D76E and paving edge. Windows integration pending against C182."
+  "status": "W660C187 Plac Rybny 8 school, isolated preview and player access verified. Integrated comparison pending."
 }

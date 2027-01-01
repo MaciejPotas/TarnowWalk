@@ -986,6 +986,70 @@ func foundations_short_six():
 # Plac Rybny 8, beside Żydowska 4 in the MZB north photograph.
 # Join two surveyed wall planes at their common low point. The east bays
 # are inferred. Leave the LiDAR valley and both roof pitches intact.
+# Plac Rybny, Fotopolska 1717572 and 2251260 (2020-21).
+func school_gate(x,foot):
+ var h=9.36-foot
+ var mid=foot+h*.5
+ var nut=Color("563b2e")
+ d.storefronts["E08E"]=[pt(x,mid,.452),f.basis.x,f.basis.z,1.24,h]
+ box(x,mid,.347,1.24,h,.21,EBONY,2)
+ for s in S:
+  var cx=x+s*.297
+  box(cx,mid,.454,.558,h-.117,.038,nut,2)
+  for side in S:
+   for j in range(-1,15):
+    var y=foot+.304+j*.192
+    var u=maxf(0.,y-h-foot+.056)
+    var v=minf(.276,y-foot-.056)
+    if v-u>.003:beam(Vector3(cx+side*u,y-u,.476),Vector3(cx+side*v,y-v,.476),.009,EBONY,2,6)
+  box(cx,mid,.477,.019,h-.118,.017,EBONY,2)
+  box(x+s*.074,foot+1.05,.51,.027,.207,.079,GILD,2)
+ box(x,foot-.147,.586,1.419,.294,.666,ROCK,2)
+ box(x,foot-.034,.59,1.447,.068,.684,LIME,2)
+ d.barrier(pt(x,foot-.147,.59),Vector3(1.447,.294,.684)).basis=f.basis
+ if d.measuring:print("TW_E08E_STEP ",JSON.stringify([x,foot]))
+ var slate=Color("47566a")
+ for j in 16:
+  var a=PI*j/16.
+  var b=PI*(j+1)/16.
+  var p=pt(x+.754*cos(a),9.37,.412+.792*sin(a))
+  var q=pt(x+.754*cos(b),9.37,.412+.792*sin(b))
+  var peak=pt(x,10.002,.412)
+  var normal=(q-p).cross(peak-p).normalized()
+  for s in S:m.layer(2).quad(p,q,peak,peak,normal*s,slate)
+  beam(f.affine_inverse()*p,Vector3(x,10.002,.412),.011,IRON,2,6)
+  dot(x+.759*cos((a+b)*.5),9.367,.412+.79*sin((a+b)*.5),.084,slate,.056,2)
+ box(x-1.304,9.116,.451,.927,.553,.063,Color("ba915e"),2)
+ box(x-1.603,9.206,.489,.161,.216,.026,IVORY,2)
+ for j in 4:box(x-1.203,9.242-j*.068,.487,.38-j*.029,.018,.009,LIME,2)
+ var lamp_x=x-1.934
+ box(lamp_x,9.983,.483,.072,.939,.121,IRON,2)
+ beam(Vector3(lamp_x,9.581,.492),Vector3(lamp_x,10.422,.911),.032,IRON,2)
+ box(lamp_x,10.41,.7,.062,.059,.526,IRON,2)
+ box(lamp_x,10.644,.931,.258,.401,.249,Color("aa8351"),3)
+ for s in S:
+  box(lamp_x,10.644+s*.224,.931,.376+s*.069,.067,.38+s*.069,IRON,2)
+  for t in S:beam(Vector3(lamp_x+s*.115,10.429,.931+t*.108),Vector3(lamp_x+s*.187,10.866,.931+t*.177),.021,IRON,2)
+ dot(lamp_x,10.984,.931,.079,IRON,.123,2)
+ for tie in [[x-1.14,12.915,.267],[x+.713,12.915,.267],[x-.854,8.517,.449]]:
+  var cx=tie[0]
+  var cy=tie[1]
+  dot(cx,cy,tie[2],.055,IRON,.073,2)
+  for s in S:
+   for t in S:
+    var root=Vector3(cx,cy,tie[2])
+    var elbow=root+Vector3(s*.078,t*.238,0.)
+    beam(root,elbow,.014,IRON,2)
+    beam(elbow,root+Vector3(s*.191,t*.359,0.),.013,IRON,2)
+ for s in S:beam(Vector3(x,13.497,.25),Vector3(x+.082*s,13.642,.25),.021,IRON,2)
+
+func school_attic(x,y,w,h,transom):
+ box(x,y,.247,w+.165,h+.174,.125,ROCK)
+ box(x,y,.319,w+.042,h+.047,.098,IVORY)
+ d.box(pt(x,y,.382),Vector3(w-.106,h-.112,.036),d.panes[1 if rng.randf()<.096 else 0],f.basis.get_euler().y)
+ if transom:box(x,y+h*.223,.41,w,.091,.051,IVORY)
+ box(x,y-h*.5-.027,.369,w+.139,.058,.203,EBONY,2)
+
 func school_front():
  for part in 2:
   var west=part==1
@@ -995,54 +1059,125 @@ func school_front():
   var b=20.304 if west else 17.434
   var span=Vector2(L,b-a)
   var mid=(a+b)*.5
-  box(.5*L,7.47,.164,L,5.396,.159,Color("d6a177"))
-  box(.5*L,13.775,.164,L,7.288,.159,Color("ece1c6"))
-  d.barrier(pt(.5*L,8.007,.161),Vector3(L,5.413,.391)).basis=f.basis
-  box(.5*L,10.157,.274,L,.134,.198,LIME)
-  box(.5*L,10.066,.249,L,.064,.123,CARVED)
-  for k in 48:
-   var u=(k+.5)/48.
+  var stucco=Color("dbd6c9")
+  box(.5*L,7.47,.164,L,5.396,.159,Color("ad7759"))
+  box(.5*L,13.775,.164,L,7.288,.159,stucco)
+  d.barrier(pt(.5*L,8.007,.223),Vector3(L,5.413,.391)).basis=f.basis
+  box(.5*L,10.157,.334,L,.134,.277,LIME)
+  box(.5*L,10.066,.349,L,.064,.193,EBONY)
+  for k in 96:
+   var u=(k+.5)/96.
    var top=lerpf(a,b,u)
-   box(u*L,(top+17.25)*.5,.164,L/48.+.005,top-17.25,.159,Color("ece1c6"))
+   box(u*L,(top+17.25)*.5,.164,L/96.+.005,top-17.25,.159,stucco)
   box(.5*L,mid-.086,.228,span.length()+.054,.182,.264,Color("554f49"),2,span.angle())
-  var count=2 if west else 3
-  for k in count:
-   var x=L*(k+.5)/count
-   var low=level(x)
+  var holes=[]
+  for frac in ([.36,.77] if west else [.24,.54,.9]):
+   var x=L*frac
+   var gate=frac==.9
+   var low=maxf(level(x-.58),maxf(level(x),level(x+.58)))
    for y in [11.758,14.686,17.625]:
-    if y+1.002>lerpf(a,b,x/L)-.099:continue
-    var upper=y>17.
-    var h=1.264 if upper else 1.736
-    plain_sash(x,y,1.116 if upper else 1.223,h,IVORY,.296)
-    if upper and west and k==1:
-     dot(x+1.018,y-.729,.311,.189,ROCK,.066)
-     dot(x+1.018,y-.729,.361,.147,EBONY,.079)
-     box(x,y+.281,.474,1.076,.054,.047,IVORY)
-    if !upper:
-     if west:plaque(x,y+.594,.456,"LO i GM",.144,EBONY)
-     box(x,y-.855,.445,1.141,.053,.129,EBONY,2)
-     for j in 8:box(x+(j-3.5)*.145,y-.623,.466,.022,.447,.031,IRON,2)
-     box(x,y-.399,.466,1.091,.028,.052,IRON,2)
-   if !west and k==1:portal(x,1.367,9.658,.192,2,EBONY)
-   else:hatch(x,low+.477,9.138,1.066,true)
+    if y>17.:
+     if frac==.24:school_attic(x,17.791,.79,.814,false)
+     if frac==.77:
+      school_attic(x,y,1.041,1.274,true)
+      dot(x+.948,y-.729,.274,.189,ROCK,.146)
+      dot(x+.948,y-.729,.361,.147,EBONY,.079)
+     continue
+    plain_sash(x,y,1.104,1.583,IVORY,.296)
+    box(x,y+.544,.464,1.052,.426,.041,IVORY,2)
+    box(x,y+.544,.488,.946,.333,.017,Color("c4c6bf"),2)
+    box(x-.299,y+.588,.506,.207,.18,.022,Color("226552"),2)
+    dot(x-.299,y+.514,.507,.104,Color("226552"),.022,2)
+    plaque(x+.117,y+.628,.511,"Społeczne",.081,EBONY)
+    plaque(x+.117,y+.491,.511,"LO",.139,EBONY)
+    if gate and y<12.:continue
+    for j in 6:box(x+(j-2.5)*.198,y-.498,.53,.017,.552,.024,IRON,2)
+    for yy in [y-.783,y-.233]:
+     box(x,yy,.53,1.193,.026,.034,IRON,2)
+     for s in S:box(x+s*.586,yy,.376,.018,.022,.323,IRON,2)
+   if gate:
+    holes.append([x,1.24,low+.111,9.36])
+    school_gate(x,low+.111)
+   else:
+    var sill=low+.476
+    holes.append([x,1.084,sill,9.184])
+    pane2(x,1.084,sill,9.184,Color("806f60"))
+    box(x,(sill+9.184)*.5,.359,.048,9.184-sill,.039,EBONY,2)
+    for s in S:
+     for j in range(-2,7):
+      var y=sill+j*.531
+      var u=maxf(-.626,(sill-.082-y)/1.47)
+      var v=minf(.626,(9.277-y)/1.47)
+      if v-u>.008:beam(Vector3(x+s*u,y+1.47*u,.578+s*.009),Vector3(x+s*v,y+1.47*v,.578+s*.009),.012,IRON,2,6)
+     box(x+s*.626,(sill+9.195)*.5,.578,.021,9.368-sill,.037,IRON,2)
+     for yy in [sill-.079,9.271]:
+      box(x,yy,.579,1.262,.022,.023,IRON,2)
+      box(x+s*.614,yy,.49,.032,.031,.199,IRON,2)
+  four_course(4.79,10.141,Color("b67e60"),holes)
   if west:
-   # The last attic window and grille appear at the left of the MZB
-   # photograph of the adjoining ochre house (Żydowska 4 north).
-   box(L*.5,10.229,.321,L,.063,.177,IVORY)
    box(L-.681,20.301,.245,1.39,.102,.286,EBONY,2)
    for j in 17:
     var x=L-1.389+j*.081
     var y=lerpf(a,b,x/L)
-    box(x,.5*(20.278+y-.23),.24,.088,20.278-y+.23,.204,Color("ece1c6"))
-   var axis=L*.75
-   var bottom=level(axis)+.477
-   for sign_x in S:
-    for k in range(-2,8):
-     var y=bottom+.414*k
-     var u=maxf(-.535,(bottom-y)/1.52)
-     var v=minf(.535,(9.138-y)/1.52)
-     if v-u>.032:beam(Vector3(axis+u*sign_x,y+1.52*u,.558),Vector3(axis+v*sign_x,y+1.52*v,.558),.019,IRON,2)
-  if !west:downpipe(.152,19.914)
+    box(x,.5*(20.278+y-.23),.24,.088,20.278-y+.23,.204,stucco)
+   box(.202,8.589,.503,.302,.384,.176,EBONY,2)
+   box(.202,8.649,.597,.222,.024,.021,ROCK,2)
+   box(0.,17.212,.372,.604,.467,.317,EBONY,2)
+   for pair in [[0.,17.197,0.,16.401],[0.,16.401,.721,15.657],[.721,15.657,.721,level(.721)-.19]]:
+    beam(Vector3(pair[0],pair[1],.501),Vector3(pair[2],pair[3],.501),.085,EBONY,2,12)
+   for y in [7.596,10.448,13.535,15.55]:
+    box(.721,y,.397,.206,.061,.335,IRON,2)
+   box(L-.497,11.252,.32,.184,.236,.163,IRON,2)
+   dot(L-.497,11.412,.348,.084,Color("ce8736"),.095,2)
+  else:
+   for pipe in [[4.353,19.92,.133,CHERRY],[7.395,18.063,.078,ROCK]]:
+    var top=Vector3(pipe[0],pipe[1],-.879)
+    beam(top-Vector3.UP*2.35,top,pipe[2],pipe[3],2,12)
+    beam(top,top+Vector3.UP*.085,pipe[2]+.055,EBONY,2,12)
+   for cx in [.449,5.183,7.416]:
+    box(cx,15.586,.249,.027,.884,.043,IRON,2)
+   box(.152,10.528,.267,.266,.318,.074,Color("284265"),2)
+   plaque(.152,10.528,.314,"8",.163,IVORY)
+   box(.152,9.847,.442,.316,.436,.06,EBONY,2)
+   # East wall, side-mounted floodlights.
+   plane(Vector2(302.935,-157.778),Vector2(300.895,-167.658))
+   box(L-.681,17.554,.442,1.413,.059,.074,IRON,2)
+   for dx in [.316,1.123]:
+    box(L-dx,17.554,.216,.074,.071,.541,IRON,2)
+    beam(Vector3(L-dx,17.17,-.048),Vector3(L-dx,17.554,.435),.029,IRON,2)
+   for dx in [.152,.684,1.216]:
+    box(L-dx,17.758,.473,.342,.348,.168,IRON,2)
+    box(L-dx,17.758,.564,.27,.249,.041,ROCK,2)
+   box(L-.486,16.755,.063,.272,.376,.277,ROCK,2)
+
+static func school_walk(space):
+ var routes=[]
+ var a=Vector3(300.895,0.,-167.658)
+ var b=Vector3(293.505,0.,-165.798)
+ var c=Vector3(287.085,0.,-163.938)
+ var axis=a.direction_to(b)
+ var out=axis.cross(Vector3.UP)
+ for z in [1.38,1.67,1.91]:
+  routes.append([a+out*z,b+out*z,76])
+  routes.append([b+out*z,c+b.direction_to(c).cross(Vector3.UP)*z,67])
+ var entries=[]
+ for dx in [-.32,0.,.32]:
+  var start=a.lerp(b,.9)+axis*dx
+  routes.append([start+out*2.35,start+out*1.32,21])
+  var sample=[]
+  for z in [.669,1.028]:
+   var point=start+out*z
+   var top=space.intersect_ray(PhysicsRayQueryParameters3D.create(point+Vector3.UP*8.21,point+Vector3.UP*5.,1))
+   if not top:return false
+   sample.append(top.position.y)
+  for y in [7.642,8.314,9.112]:
+   var eye=start+Vector3.UP*y
+   var door=space.intersect_ray(PhysicsRayQueryParameters3D.create(eye+out*1.92,eye,1))
+   if not door:return false
+   sample.append((door.position-eye).dot(out))
+  entries.append(sample)
+ print("TW_E08E_PORTALS ",JSON.stringify(entries))
+ return preload("res://v660/wekslarska13.gd").check_tracks(space,routes,"TW_E08E_FOOT ")
 
 # MZB 2019 and views from both directions on Zydowska, 2020-21.
 static func pharmacy_walk(space):

@@ -1,5 +1,11 @@
 # QA Tarnów Walk 3D 6.6.0
 
+## Plac Rybny 8 od C187
+
+Dla E08E wybierz school8. Buduj tylko szkołę, jej 7 trójkątów dachu i podłoże. Uruchom najpierw headless z kontrolerem, potem preview przez kolejkę na prawym monitorze. Porównaj 18 kadrów, 5 osi, 10 oznaczeń, 9 balustrad, kratę, daszek i reflektory na boku. Wymagaj school8.check w obu logach i trzech podejść do progu w headless. Podgląd wycinka nie zawiera ścian sąsiadów z district.glb. Sprawdź mocowania także w Windows.
+
+Przy integracji z C182 zachowaj 1019 ujęć oraz 47 adresów do porównań. Dodaj --baseline-only E08C,D76E,E08B,E08E, 28 ujęć adresowych i 73 detale, łącznie 1120. Nie powtarzaj --c182-stara. Wymagaj również school8.check(log) i testu pięciu witryn z nowym położeniem wejścia E08E. Oddziel ocenę lokalną od odbioru po powtórnym porównaniu wydań.
+
 ## Integracja Starej i Żydowskiej od C182
 
 Zachowaj 40 adresów C174 i wszystkie 944 ujęcia. Przy pierwszym porównaniu dodaj --baseline-only DD17,DDE6,DDB2 --c182-stara. Wymagaj 21 nowych kamer adresowych i 54 szczegółów, razem 1019 ujęć. Sprawdź zydowska3, zydowska5, zydowska7, a także wcześniejsze 9-15 z Krętą. Wymagaj niezależnej kontroli porównań z C174 i oddzielnej oceny nowych kadrów. Nowy adres pozostaje w toku do porównania kolejnych paczek. Dla detali korzystaj wyłącznie z wycinków. C181 odrzucono po kontroli przeszklenia i kamer. W zyd5 i zyd7 wymagaj dwóch trójkątów TW_DD17_BACKING z oryginalnej ściany. Pominięcie ich ukrywa przenikanie szkła. Sprawdź oba ujęcia piesze, pełny front oraz widoczność żaluzji także w pełnym mieście.
