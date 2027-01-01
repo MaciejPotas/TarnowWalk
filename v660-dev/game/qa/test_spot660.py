@@ -305,7 +305,7 @@ class SpotTest(unittest.TestCase):
                     if area=='kreta4' and token=='0.963355':continue
                     with self.assertRaises(ValueError):z13.check(fixture.replace(token,'99',1),True,single=area=='kreta4')
                 start+=fixture
-            if area=='zyd7':
+            if area in ('zyd5','zyd7'):
                 import zydowska7 as z7
                 fixture='TW_ARCH_SLOPES {"DD17":7}\n'
                 for s,k,i,*ref in z7.WINDOWS:
@@ -317,6 +317,23 @@ class SpotTest(unittest.TestCase):
                 fixture+='TW_DD17_FOOT '+json.dumps(tracks)+'\n'
                 for token in ('TW_DD17_FOOT','312.706909','2.658','16.775','5.868792','6.093624','0.012','0.00018','Lot_DD17','false','-0.246926','"DD17":7'):
                     with self.assertRaises(ValueError):z7.check(fixture.replace(token,'99',1),True)
+                if area=='zyd5':
+                    import zydowska5 as z5
+                    fixture=fixture.replace('{"DD17":7}','{"DD17":7,"DDE6":7}')
+                    for record in z5.RECESS:fixture+='TW_DDE6_RECESS '+json.dumps(record)+'\n'
+                    fixture+='TW_DDE6_STEPS '+json.dumps(z5.STEPS)+'\n'
+                    tracks=[[a+(b-a)*j/(n-1) for j in range(n)] for n,a,b in z5.TRACKS]
+                    fixture+='TW_DDE6_FOOT '+json.dumps(tracks)+'\n'
+                    fixture+='TW660 door paving '+json.dumps(['DDE6',4,2,['road'],[[.011,1.,0,[]]]*5])+'\n'
+                    samples=[[v,'road',.00017,'town/Lot_DDE6'] for v in [6.401661,6.399975,6.397832]]
+                    fixture+='TW660 access path '+json.dumps(['DDE6',303.821655,-125.111336,7.661494,2.52,.254829,.966986,samples])+'\n'
+                    walks=[[x,s,s,.49,h,30] for x,h in [(1.193,6.370294),(8.522,6.590455)] for s in [-.223,0.,.223]]
+                    fixture+='TW_DDE6_WALK '+json.dumps(walks)+'\n'
+                    for token in ('TW_DDE6_WALK','0.49','0.011','0.00017','Lot_DDE6','6.399975'):
+                        with self.assertRaises(ValueError):z5.check(fixture.replace(token,'99',1),True,True)
+                    for token in ('TW_DDE6_FOOT','6.370294','6.412425','0.18','6.191634','"DDE6":7'):
+                        with self.assertRaises(ValueError):z5.check(fixture.replace(token,'99',1),True)
+                    with self.assertRaises(ValueError):z5.check(fixture+'TW660 bay ["DDE6",6]\n',True)
                 start+=fixture
             if area in ('zyd9','zyd9detail','zyd11'):
                 import zydowska9 as z9

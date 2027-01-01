@@ -1,5 +1,9 @@
 # QA Tarnów Walk 3D 6.6.0
 
+## Żydowska 5 od C179
+
+Użyj zyd5 z numerem 7 dla styku obu ścian. Elewacje nr 5 i 3 wymagają uruchomienia odpowiednio number_five i number_three z zydowska.gd. Samo wczytanie działek nie odtwarza frontu. Nie buduj pozostałych ulic z funkcji streets. Dla zyd5 wymagaj 20 kadrów i 14 trójkątów dachów, kontroli zydowska5 i zydowska7. Bez okna stosuj stałe 60 klatek symulacji na sekundę i sprawdź sześć wejść na stopnie w TW_DDE6_WALK. W obu trybach sprawdź także TW_DDE6_STEPS, TW_DDE6_FOOT, TW_DDE6_RECESS, tylny próg i brak otworów na wspólnych ścianach. Sprawdź wspornik w DDE6-bracket5 i zamknięcie tylnej ściany w DDE6-roof5 oraz DDE6-rake5. Wymagaj zydowska5.check także w pełnej paczce.
+
 ## Żydowska 7 i Stara od C178
 
 Dla DD17 użyj zyd7. Wymagaj 13 ujęć i 7 trójkątów dachu. Uskok sprawdź z góry w DD17-split7, ościeża w DD17-reveal7 i DD17-door7. W obu logach uruchom zydowska7.check z local=True. Wymagaj jednego wejścia, siedmiu okien, pięciu pomiarów progu, trzech dojść i 996 próbek TW_DD17_FOOT. Przy zmianach nr 5 sprawdź też wspólną ścianę oraz rurę między budynkami. Zachowaj pełny test zydowska7.check bez local w paczce Windows.
