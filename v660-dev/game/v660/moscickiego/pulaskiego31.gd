@@ -340,10 +340,7 @@ func rear(segments):
   solid(span*.5,5.918,-.157,span,14.994,.314,"Rear"+str(i))
   upper_band(0.,span,top)
   rod(.114,-.411,.113,.114,top-.153,.113,.056,TIN)
- plane(-798.45,60.162,-798.519,49.576)
- part(5.242,.861,.031,10.664,2.879,.199,PLINTH)
- part(5.242,2.277,.023,10.731,.099,.302,TIN)
- solid(5.242,.861,.031,10.664,2.879,.199,"Yard")
+ # DF42 already owns the boundary wall and its landing collision.
 
 static func pitch(s,t):
  if t>12.41 and (s<1.78 or t>15.731):return 13.62-.046*s-.0012*t

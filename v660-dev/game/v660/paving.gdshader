@@ -175,7 +175,8 @@ void fragment(){
     vec2 q=vec2(dot(delta,vec2(-.072561,-.997364)),dot(delta,vec2(-.997364,.072561)));
     float band=strip(fract(q.y+.2)-.5,.249,pix);
     float wear=mix(.56,.94,smoothstep(6.4,7.2,q.y));
-    paint=max(paint,strip(q.x-4.,2.,pix)*strip(q.y-7.3,4.46,pix)*band*wear*smoothstep(.03,.24,margin));
+    float end=q.y>10.84?3.2:6.;
+    paint=max(paint,strip(q.x-(2.+end)*.5,(end-2.)*.5,pix)*strip(q.y-7.3,4.46,pix)*band*wear);
     ramp=max(ramp,strip(q.x-4.,1.93,pix));
     continue;
    }
@@ -808,6 +809,31 @@ void fragment(){
   vec3 block=mix(vec3(.146,.137,.129),vec3(.236,.214,.201),grain.a)*(.82+.38*drift.a)*(1.-.33*groove);
   vec3 bed=mix(vec3(.027,.059,.013),vec3(.143,.164,.057),drift.a)*(.56+.87*grain.a);
   base=mix(base,mix(block,bed,lawn),mask);
+  edge=mix(edge,1.,mask);
+  gutter*=1.-mask;
+  curb*=1.-mask;
+  cover=mix(cover,float(winter)*(.194+.522*lawn+.176*drift.a),mask);
+ }
+ if(p.x> -870. && p.x< -825. && p.y>35. && p.y<78.){
+  vec2 rel=p-vec2(-866.54,69.23);
+  vec2 q=vec2(dot(rel,vec2(.997609,-.069116)),dot(rel,vec2(-.069116,-.997609)));
+  float court=min(min(q.x,39.4-q.x),min(q.y-12.65,26.-q.y));
+  float ring=distance(p,vec2(-841.07,44.55));
+  float path=min(abs(q.y-17.26)-.88,abs(ring-2.735)-.657);
+  float stairs=min(min(abs(q.x-6.72),abs(q.x-19.67)),abs(q.x-32.56));
+  path=min(path,max(stairs-1.071,q.y-17.65));
+  path=min(path,max(abs(q.y-22.57)-.721,abs(q.x-26.91)-7.35));
+  path=min(path,max(abs(q.x-19.67)-.922,17.42-q.y));
+  float stripfront=min(min(q.x,39.26-q.x),min(1.-q.y,q.y+3.46+.085*q.x));
+  stripfront=min(stripfront,q.y+5.73-.621*(q.x-33.));
+  float mask=smoothstep(-.043,.056,max(court,stripfront));
+  float lawn=smoothstep(-.046,.043,max(path,stripfront));
+  vec3 turf=mix(vec3(.021,.055,.013),vec3(.132,.183,.039),drift.a)*(.63+.77*grain.a);
+  vec2 pv=q*vec2(4.,8.);
+  pv.x+=.5*mod(floor(pv.y),2.);
+  vec2 brick=abs(fract(pv)-.5);
+  vec3 tile=vec3(.276,.241,.205)*(.65+.45*grain.a)*(1.-.26*smoothstep(.417,.494,max(brick.x,brick.y)));
+  base=mix(base,mix(tile,turf,lawn),mask);
   edge=mix(edge,1.,mask);
   gutter*=1.-mask;
   curb*=1.-mask;

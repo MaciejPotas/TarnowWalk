@@ -323,6 +323,26 @@ static func courtyard28(d):
    d.street_correction[key]=d.street_correction.get(key,0.)+old-level
    d.data[k]=level
 
+static func pulaskiego30(d):
+ for x in range(-874,-821):
+  for z in range(32,81):
+   var k=((z-d.Z)*d.W+x-d.X)*3
+   var s=.997609*(x+866.54)-.069116*(z-69.23)
+   var t=-.069116*(x+866.54)-.997609*(z-69.23)
+   var mask=smoothstep(-5.84,-.9,s)*(1.-smoothstep(41.38,44.18,s))
+   mask*=smoothstep(-10.4,-5.,t)*(1.-smoothstep(26.41,32.16,t))
+   if mask<=0.:continue
+   var old=d.data[k]
+   var garden=.177-.0017*s-.042*smoothstep(1.,5.,-t)
+   var court=.101-.0011*s-(.039+.059*smoothstep(16.,39.,s))*smoothstep(14.46,17.92,t)
+   var bed=Vector2(x+841.07,z-44.55).length()
+   court=lerpf(court,.032+.176*(1.-smoothstep(.76,1.93,bed)),1.-smoothstep(3.41,6.17,bed))
+   var h=lerpf(garden,court,smoothstep(0.,13.,t))
+   var level=lerpf(old,-14.046+h,mask)
+   var key=Vector2i(x,z)
+   d.street_correction[key]=d.street_correction.get(key,0.)+old-level
+   d.data[k]=level
+
 static func pulaskiego31(d):
  # The street lies more than a metre below the old interpolated courtyard.
  # Keep the threshold and existing service court of 35 on their own profile.
@@ -336,7 +356,8 @@ static func pulaskiego31(d):
    var s=.999938*(x+808.85)-.011129*(z-72.83)
    var t=-.011129*(x+808.85)-.999938*(z-72.83)
    var front=.176+.037*smoothstep(-.4,4.,s)
-   front-=.096*smoothstep(.87,4.9,-t)
+   front-=.096*smoothstep(.78,4.42,-t)
+   front-=.06*smoothstep(1.34,2.52,-t)*(1.-smoothstep(-2.,.91,s))
    var west=.104-.0101*clampf(u,0.,10.1)-.0061*clampf(u-10.1,0.,12.)
    west-=.039*smoothstep(.3,2.52,v)+.082*smoothstep(2.26,3.54,v)
    var crown=.052-.014*clampf(u,0.,10.)-.0049*clampf(u-10.,0.,25.)
@@ -354,6 +375,11 @@ static func pulaskiego31(d):
     var mask=smoothstep(-4.,-.55,u)*(1.-smoothstep(35.,40.,u))
     mask*=smoothstep(-2.,.28,v)*(1.-smoothstep(15.,19.,v))
     d.data[k+1]=lerpf(d.data[k+1],minf(v-curb,opposite-v),mask)
+   if t< -1.8 and t> -9. and s> -3.1 and s<12.31:
+    var border=4.15+.351*minf(3.,s)+.038*clampf(s-3.,0.,7.)
+    var strength=smoothstep(-3.1,-.38,s)*(1.-smoothstep(10.49,12.31,s))
+    strength*=smoothstep(1.8,3.54,-t)*(1.-smoothstep(6.7,9.,-t))
+    d.data[k+1]=lerpf(d.data[k+1],-t-border,strength)
    level=lerpf(old,-14.046+level,blend)
    var key=Vector2i(x,z)
    d.street_correction[key]=d.street_correction.get(key,0.)+old-level
@@ -698,6 +724,7 @@ static func connect_grid(d,west_needed=true):
  sikorskiego_yard(d)
  approach35(d)
  pulaskiego31(d)
+ pulaskiego30(d)
  if not west_needed:return
  # The adjacent district owns only its terrain. Reuse the same triangulator,
  # material and physics as the centre without changing existing sample indices.

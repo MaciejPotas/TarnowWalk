@@ -11,6 +11,8 @@ static func build(d,targets=[],loader=null):
  if targets.is_empty() or annex.KEY in targets:shells[annex.KEY]=annex.record(d)
  var residence=preload("res://v660/moscickiego/house31b.gd")
  if targets.is_empty() or residence.KEY in targets:shells[residence.KEY]=residence.new().record(d)
+ var flats=preload("res://v660/moscickiego/pulaskiego30.gd")
+ if targets.is_empty() or flats.KEY in targets:shells[flats.KEY]=flats.new().record(d)
  var corner=preload("res://v660/moscickiego/pulaskiego31.gd")
  if targets.is_empty() or corner.KEY in targets:shells[corner.KEY]=corner.new().record(d,shells[corner.KEY])
  var facade=preload("res://v660/moscickiego/house35.gd")
@@ -43,7 +45,7 @@ static func build(d,targets=[],loader=null):
   if key in [residence.KEY,facade.KEY]:
    finish=d.roof_material("676869")
    finish.set_shader_parameter("standing_seam",true)
-  if key in [annex.KEY,garage.KEY]:
+  if key in [annex.KEY,garage.KEY,flats.KEY]:
    finish=d.roof_material("676066")
    finish.set_shader_parameter("profiled",false)
   var slopes=surface(mesh,record,true,finish,d)
