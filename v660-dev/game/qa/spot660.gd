@@ -522,6 +522,7 @@ const SCOPES={
  "bibi":[["DCF4","DCF5","DCF3"],[342,-111],["DCF5-bibi","DCF5-red","DCF5-pair","DCF5-plane","DCF4-bibi","DCF4-line","DCF5-axes","DCF5-alley","DCF5-return","DCF5-upperpair","DCF5-grille","DCF3-west","DCF3-elbow","DCF3-lantern","DCF3-shallow","DCF3-attic","DCF3-oblique","DCF3-seam","DCF3-courtwest","DCF3-bibi"]],
  "weks46":[["DCF4","DCF5"],[346,-98],["DCF5-party","DCF4-shutters","DCF4-front","DCF5-front","DCF4-lane","DCF4-loft","DCF5-tile","DCF4-cross","DCF5-glass","DCF5-east","DCF5-stara","DCF5-gable"]],
  "weks11":[["DC39","DC38"],[356,-71],["DC39-lane","DC39-pub","DC39-step","DC39-glass","DC39-sill","DC39-sky","DC39-east","DC39-west","DC39-zakatna","DC39-low","DC39-gable","DC39-return","DC39-seam","DC39-top","DC39-drain","DC39-stair","DC39-ridge"]],
+ "zak8":[["DCEF"],[339,-56],["DCEF-alley8","DCEF-base8","DCEF-slope8","DCEF-cap8","DCEF-west8","DCEF-east8","DCEF-threshold8","DCEF-walk8","DCEF-return8","DCEF-ashlar8","DCEF-frame8","DCEF-roof8"]],
  "weks7":[["DCEF"],[335,-69],["DCEF-house","DCEF-gate","DCEF-shop","DCEF-iron","DCEF-upper7","DCEF-roof7","DCEF-east7","DCEF-west7","DCEF-sill7","DCEF-step7","DCEF-shield7","DCEF-dormers"]],
  "weks5":[["DCF0"],[325,-66],["DCF0-row5","DCF0-strata","DCF0-entry5","DCF0-glass5","DCF0-flower5","DCF0-sill5","DCF0-cornice5","DCF0-plate5","DCF0-attic5","DCF0-ridge5","DCF0-from7","DCF0-from3","DCF0-band5","DCF0-flashing","DCF0-cheek","DCF0-ridgecap"]],
  "weks3":[["DCF1"],[317,-61],["DCF1-front3","DCF1-shop3","DCF1-centre3","DCF1-right3","DCF1-bracket","DCF1-iron3","DCF1-upper3","DCF1-from5","DCF1-from1","DCF1-base3","DCF1-threshold3","DCF1-roof3","DCF1-unit3"]],
@@ -657,7 +658,7 @@ func start():
  surface.add_child(scene)
  scene.set_process(false)
  terrain_and_finishes(scene)
- var measure_entries=group_name in ["weks1","weks357","weks3","weks5","weks7","zak16","pass15","weks15","zak14","weks13","weks11","weks9return","weks9","bibi","weksyard","weks46","weks4","weks6","tickets","bp5","hotel","gate17","heritage","gable12","inn","innroof","lanepair"] or "DD16" in targets or "DCF3" in targets or "DCF6" in targets or "DC35" in targets or "DC36" in targets
+ var measure_entries=group_name in ["zak8","weks1","weks357","weks3","weks5","weks7","zak16","pass15","weks15","zak14","weks13","weks11","weks9return","weks9","bibi","weksyard","weks46","weks4","weks6","tickets","bp5","hotel","gate17","heritage","gable12","inn","innroof","lanepair"] or "DD16" in targets or "DCF3" in targets or "DCF6" in targets or "DC35" in targets or "DC36" in targets
  if measure_entries:scene.measuring=true
  var built=[]
  if group_name in ["baytower","baylas","baysow","bay25","bay8","bay6","bay68","bay4","bay468"] and await bay_sources():
@@ -769,7 +770,7 @@ func start():
   frontage.d=scene
   frontage.weks_pair(5)
   frontage.install_fronts()
- if group_name=="weks7":
+ if group_name in ["weks7","zak8"]:
   if not slopes(["DCEF"]):
    push_error("No Wekslarska 7 roof")
    get_tree().quit(2)
@@ -1039,6 +1040,11 @@ func start():
  if group_name=="zak14":
   if not preload("res://v660/wekslarska13.gd").courtyard_probes(scene.get_world_3d().direct_space_state):
    push_error("Zakatna 14 courtyard")
+   get_tree().quit(2)
+   return
+ if group_name=="zak8":
+  if not load("res://v660/south.gd").eight_probes(scene.get_world_3d().direct_space_state):
+   push_error("Zakatna 8 pavement")
    get_tree().quit(2)
    return
  if group_name in ["weks7","weks357"]:

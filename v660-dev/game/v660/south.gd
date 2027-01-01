@@ -1535,6 +1535,116 @@ static func seven_probes(space):
    routes.append([p+street*.82,p+street*1.78,17])
  return preload("res://v660/wekslarska13.gd").check_tracks(space,routes,"TW_W7_FOOT ")
 
+static func eight_probes(space):
+ var west=Vector3(334.30,0.,-55.29)
+ var east=Vector3(343.56,0.,-58.02)
+ var along=west.direction_to(east)
+ var street=along.cross(Vector3.UP)
+ var routes=[]
+ for offset in [1.035,1.31,1.68]:
+  routes.append([west+street*offset,east+street*offset,99])
+ for offset in [.965,1.12]:
+  routes.append([west+street*offset+along*2.35,west+street*offset+along*4.12,37])
+ return preload("res://v660/wekslarska13.gd").check_tracks(space,routes,"TW_Z8_FOOT ")
+
+func zakatna_eight():
+ m.group="Zakatna_08"
+ var delta=Vector2(9.26,-2.73)
+ f=Transform3D(Basis(Vector3.UP,atan2(-delta.y,delta.x)),Vector3(334.30,0.,-55.29))
+ var cream=Color("f1ddba")
+ var base=Color("737780")
+ var oak=Color("534138")
+ var rail=Color("30614a")
+ var metal=Color("63524a")
+ # The imported roof rises to a ridge at the buttress, then
+ # steps down at the narrower wing to the east.
+ var skin=m.layer(1)
+ for row in [[0.,2.751,12.584,15.424],[2.751,3.387,15.424,16.094],[3.387,3.562,16.094,15.924],[3.562,7.054,15.924,12.494]]:
+  skin.quad(pt(row[0],4.93,.083),pt(row[1],4.93,.083),pt(row[1],row[3],.083),pt(row[0],row[2],.083),f.basis.z,cream)
+  var a=Vector3(row[0],row[2],.632)
+  var b=Vector3(row[1],row[3],.632)
+  var lip=Vector3.UP*.091
+  skin.quad(pt(a.x,a.y,-.034)-lip,pt(b.x,b.y,-.034)-lip,f*b-lip,f*a-lip,Vector3.DOWN,oak)
+  beam(Vector3(a.x,a.y-.079,.169),Vector3(b.x,b.y-.079,.169),.082,oak,1,6)
+  beam(a,b,.107,oak,1,6)
+  beam(a+Vector3.UP*.072,b+Vector3.UP*.072,.057,metal)
+ beam(Vector3(3.387,15.934,.095),Vector3(3.387,15.934,.635),.084,oak,1,8)
+ box(8.35,7.016,.031,2.603,4.23,.118,cream)
+ box(4.826,5.51,.115,9.653,1.328,.098,base)
+ box(4.826,6.17,.169,9.653,.035,.038,Color("aca293"))
+ # Close the exposed cheek and cover the terrace below it.
+ skin.quad(pt(7.05,9.,.082),pt(7.231,9.,-6.105),pt(7.231,12.424,-6.105),pt(7.059,12.494,.082),f.basis.x,cream)
+ box(8.32,9.083,-2.95,2.671,.156,6.19,metal)
+ box(8.36,9.157,.266,2.598,.182,.842,oak)
+ beam(Vector3(7.048,9.128,.702),Vector3(9.63,9.128,.702),.079,Color("824538"),1,12)
+ beam(Vector3(7.048,9.128,.702),Vector3(6.926,9.128,.272),.058,Color("824538"))
+ for i in 7:box(7.117+i*.39,9.016,.262,.111,.156,.797,oak)
+ for y in [9.363,10.122,10.252]:
+  box(8.36,y,.644,2.501,.044,.059,rail)
+  for x in [7.108,9.588]:box(x,y,.327,.055,.044,.638,rail)
+ for i in 17:
+  var x=7.108+i*.155
+  box(x,9.752,.64,.029,1.014,.033,rail)
+  if i%2==1:dot(x,9.739,.647,.062,rail)
+ for x in [7.108,9.588]:
+  for j in 4:box(x,9.752,.078+j*.142,.035,1.014,.035,rail)
+ # Sloping rendered masonry over the original footprint.
+ for section in [[4.83,6.17,.615,.602,base],[6.17,11.86,.602,.119,cream]]:
+  var y=section[0]
+  var t=section[1]
+  var z=section[2]
+  var tip=section[3]
+  skin.quad(pt(2.748,y,z),pt(3.57,y,z),pt(3.57,t,tip),pt(2.748,t,tip),f.basis*Vector3(0.,z-tip,t-y).normalized(),section[4])
+  var shade=section[4].darkened(.157)
+  skin.quad(pt(2.748,y,.073),pt(2.748,y,z),pt(2.748,t,tip),pt(2.748,t,.073),-f.basis.x,shade)
+  skin.quad(pt(3.57,y,z),pt(3.57,y,.073),pt(3.57,t,.073),pt(3.57,t,tip),f.basis.x,shade)
+ box(3.159,11.858,.112,.904,.078,.164,metal)
+ for k in 2:
+  var y=7.445 if k==0 else 10.798
+  eight_window(6,k,0,1.422,y,1.087,1.706)
+  eight_window(10,k,0,4.851,y,1.128,1.719)
+  if k:eight_window(10,k,1,6.28,y,.76,1.681)
+ eight_window(10,0,1,8.094,7.453,1.278,1.747)
+ eight_pipe(6.926)
+ beam(Vector3(4.11,10.27,.061),Vector3(4.11,10.27,.371),.024,metal)
+ beam(Vector3(6.92,10.27,.341),Vector3(6.92,10.27,.371),.024,metal)
+ for j in 12:
+  var a=j/12.
+  var b=(j+1)/12.
+  beam(Vector3(4.11+2.81*a,10.27-.37*sin(a*PI),.371),Vector3(4.11+2.81*b,10.27-.37*sin(b*PI),.371),.009,metal,1,5)
+
+func eight_window(side,level,index,x,y,w,tall):
+ var p=pt(x,y,0.)
+ if d.measuring:d.survey_bays.append(["DCEF",side,level,index,false,p.x,p.z,p.y,w,tall])
+ var white=Color("f4f1de")
+ var stone=Color("d9c39d")
+ box(x,y,.111,w+.195,tall+.174,.098,stone)
+ box(x,y,.167,w+.072,tall+.072,.035,Color("564e42"))
+ box(x,y,.192,w,tall,.044,white)
+ box(x,y,.218,w-.122,tall-.125,.018,Color("46535a"),2)
+ for sign in [-1,1]:
+  box(x+sign*(w*.5-.088),y,.236,.037,tall-.095,.035,white)
+  box(x,y+sign*(tall*.5-.083),.237,w-.107,.043,.039,white)
+ box(x,y,.244,.079,tall-.086,.043,white)
+ box(x,y+tall*.179,.252,w-.078,.092,.057,white)
+ box(x,y-tall*.5-.048,.195,w+.225,.094,.263,Color("a89b88"))
+ box(x,y-tall*.5+.002,.205,w+.24,.036,.281,Color("555356"))
+
+func eight_pipe(x):
+ var clay=Color("973d2b")
+ var iron=Color("413938")
+ beam(Vector3(x,6.21,.272),Vector3(x,11.307,.272),.073,clay,1,12)
+ beam(Vector3(x,11.307,.272),Vector3(x,12.354,.272),.074,clay,1,12)
+ beam(Vector3(x,12.354,.272),Vector3(x,12.565,.623),.077,clay,1,12)
+ for y in [6.24,7.99,9.874,11.293]:
+  beam(Vector3(x,y-.038,.272),Vector3(x,y+.038,.272),.086,clay,1,12)
+  box(x,y,.155,.066,.059,.139,iron)
+ beam(Vector3(x,5.202,.272),Vector3(x,6.231,.272),.091,iron,1,12)
+ for y in [5.934,6.19]:
+  beam(Vector3(x,y-.039,.272),Vector3(x,y+.039,.272),.107,iron,1,12)
+ box(x,6.047,.357,.172,.252,.078,iron)
+ for i in 4:box(x,5.972+i*.047,.401,.136,.017,.024,Color("221c1a"))
+
 func seven_bay(level,index,x,bottom,width,height):
  var p=pt(x,bottom+height*.5,0.)
  if d.measuring:d.survey_bays.append(["DCEF",2,level,index,level==0,p.x,p.z,p.y,width,height])
@@ -1602,6 +1712,7 @@ func seven_dormer(x):
    box(u,9.497-.171*i,-.239,.248,.158,.099,red,1,-s*.884)
 
 func wekslarska_seven():
+ zakatna_eight()
  m.group="Wekslarska_07"
  address=7
  var delta=Vector2(329.97-339.03,76.91-74.34)

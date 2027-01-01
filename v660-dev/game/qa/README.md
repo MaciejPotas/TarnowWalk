@@ -1,5 +1,9 @@
 # QA Tarnów Walk 3D 6.6.0
 
+## Zakątna 8 od C165
+
+Wycinek zak8 buduje DCEF. Zacznij od qa/spot660.py z --probe zak8, po sukcesie ustaw --spot660 --area=zak8 w małym prawym podglądzie przez engine660.py i wykonaj --verify zak8. Porównuj 12 ujęć, w tym szczyt, przyporę, podparcie balustrady i prześwit przy rurze. W logu integracyjnym wywołaj zakatna8.check(log) obok wekslarska7.check(log). Jedno dawne wejście od Zakątnej zastąpiło okno. Dopilnuj zachowania trzech wejść od Wekslarskiej.
+
 ## Wekslarska 1 i wspólne ściany od C164
 
 Do zmian przy Wekslarskiej 1 używaj najpierw weks1. Wycinek ładuje tylko Survey DCF2 i tworzy własną kolizję. Pełny Windows korzysta z Rynek/Market walls. Nie wykluczaj całej tej bryły z pomiaru, bo obsługuje też inne ściany. Dla obu wejść DCF2 sprawdź po 15 wolnych promieni od 5 mm przed fasadą, 5 podpartych pozycji przy progu i 3 trafienia powrotne w ścianę z błędem poniżej 2 mm. Numery 0 i 4 oznaczają końcowy wierzchołek krawędzi. Przed podglądem integracyjnym połącz pełną macierz startów bez okna z --qa-startup --historic --inspect --mos-check --mos-access. Sprawdź TW660 access totals, obecność dojść i błędy silnika nawet przy kodzie wyjścia 0. Nie buduj całego miasta dla iteracji nad detalem.

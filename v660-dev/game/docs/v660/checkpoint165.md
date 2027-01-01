@@ -1,0 +1,7 @@
+# W660C165 - Zakątna 8, tył Wekslarskiej 7
+
+[Baza Windows](checkpoint164.md), [widok od wschodu](https://fotopolska.eu/1631/1631876/Tarnow_ul_Zakatna.jpg), [zimą](https://images.hive.blog/DQmYbEAoXpUPsu6T1BmF9sL4ShJTgPffPwQzUAxGkVThLg8/IMG_9286-crop.jpg), [widok historyczny](https://fotopolska.eu/1491/1491736/Tarnow_ul_Zakatna.jpg).
+
+- Wycinek DCEF ujawnił otwarty szczyt, pionowy słup sięgający dachu i drzwi przy zielonej balustradzie. Na zdjęciu pod oknem jest ciągły cokół. Usunięto tę pozycję z rejestru dojść i zachowano trzy wejścia od Wekslarskiej. Okna przy przyporze mają cztery pola. Uzupełniono szczyt, obróbki, przyścienny przewód i pion z czyszczakiem, zieloną balustradę i rynnę. Kształt tarasu, część górnych otworów i wymiary wyznaczone z perspektywy. Skrajny pion sąsiada pozostaje na D9A4.
+- Po pierwszej ocenie 76/100 skorygowano styk kolanka z okapem, odsunięto parapet i płytę od rury, zakończono przewód, dopasowano boczną ścianę i podsufitkę do importowanej połaci. Niezależna ocena 84/100 po poprawkach. Na końcu odsunięto przewód od parapetu z zapasem 16 mm i przełożono mocowanie na mur. Ostatni podgląd trwał 15,13 s.
+- Wycinek zak8, 12 par. 371 pozycji w pięciu przejściach, maksymalny skok 2,66 mm. 381 testów QA i 6 floty. Do pełnej integracji zachować wszystkie kamery C164 i dodać 12 ujęć DCEF. Sprawdzić również widok ze styku z nr 6 i 10. Weryfikacja całej posesji pozostaje otwarta.
