@@ -1,3 +1,7 @@
+## 2027-01-01 - W660C164
+
+[Wekslarska 7, 5, 3 i 1](checkpoint164.md), [pomiary](check164.json), [QA](../../qa/README.md). 84 starty, 679 par i 97 nowych ujęć. Zachować 776 kamer. 36 PASS i 274 otwarte pozycje, cztery nowe bazy bez ostatecznego odbioru. Dalej Zakątna 8 i 6, potem 4 i 2. Mościckiego pozostaje wstrzymana na nr 20.
+
 ## 2027-01-01 - W660C157
 
 [Wekslarska 11, 13 i 15 oraz zaplecza od Zakątnej](checkpoint157.md), [pomiary](check157.json), [QA](../../qa/README.md). 84 starty, 589 par i 90 nowych ujęć. 36 PASS i 274 otwarte pozycje. Dalej Wekslarska 7 i 5. Zachować 679 kamer, uzupełnić dwa widoki zza żywopłotu na Zakątnej i spojrzenie na DCF6. Mościckiego pozostaje wstrzymana na nr 20.

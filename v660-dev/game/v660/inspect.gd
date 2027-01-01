@@ -380,11 +380,14 @@ static func check_thresholds(world,space,town):
   # Look across the whole door face and exclude its own solid wall.
   # A cadastral overlap alone cannot distinguish a passage from a wall.
   var own=town.get_node_or_null("Lot_"+key)
+  var shared_wall=false
   if key=="DCF2":
-   # Imported survey mesh, also used without its siblings by spot660.
-   var shell=world.get_node_or_null("Rynek/Survey DCF2")
-   if not shell:shell=town.get_node_or_null("Survey DCF2")
-   if shell:
+   # Only the isolated lot owns a separate trimesh. Full Windows uses
+   # one body for many walls. Never exclude the entire block from rays.
+   own=world.get_node_or_null("Rynek/Market walls")
+   shared_wall=own!=null
+   var shell=town.get_node_or_null("Survey DCF2")
+   if shell and not shared_wall:
     for child in shell.get_children():
      if child is StaticBody3D:
       own=child
@@ -392,14 +395,16 @@ static func check_thresholds(world,space,town):
   if not own:
    push_error("No threshold collider "+key)
    return
-  var ray=PhysicsRayQueryParameters3D.create(p,p+n,1,[own.get_rid()])
+  var ray=PhysicsRayQueryParameters3D.create(p,p+n,1)
+  if not shared_wall:ray.exclude=[own.get_rid()]
+  var start_depth=.005 if shared_wall else -.24
   ray.hit_back_faces=true
   var grid=[]
   var names=[]
   for lateral in [-1.,0.,1.]:
    for vertical in [-1.,0.,1.]:
     var pivot=p+item[3]*(item[5]*.5+.13)*lateral+Vector3.UP*(h*.5+.11)*vertical
-    ray.from=pivot-n*.24
+    ray.from=pivot+n*start_depth
     ray.to=pivot+n*.58
     var touch=space.intersect_ray(ray)
     if not touch:
@@ -417,7 +422,7 @@ static func check_thresholds(world,space,town):
    var sill=p+item[3]*(item[5]*.5+.13)*side-Vector3.UP*h*.5
    for level in [.54,1.05,1.53]:
     var origin=sill+Vector3.UP*level
-    ray.from=origin-n*.24
+    ray.from=origin+n*start_depth
     ray.to=origin+n*1.76
     var barrier=space.intersect_ray(ray)
     if not barrier:

@@ -1,6 +1,6 @@
 {
-  "published": "ea6f8edd87ae2d4d4f2bdfd6cdd0ef14c01502e8",
-  "last_build": "W660C157",
+  "published": "2fc8a77b47371e880d286a391ab84a5a4d099ee8",
+  "last_build": "W660C164",
   "active": "DCEF",
   "blocked": {
     "D7D1": "Wstrzymano na życzenie użytkownika. Do oceny używać stanu W660C111. Wersja eksperymentalna zachodu nie weszła do gry."
@@ -6565,6 +6565,70 @@
         "https://fotopolska.eu/1631/1631876/Tarnow_ul_Zakatna.jpg",
         "https://images.hive.blog/DQmYbEAoXpUPsu6T1BmF9sL4ShJTgPffPwQzUAxGkVThLg8/IMG_9286-crop.jpg"
       ]
+    },
+    {
+      "ids": [
+        "DCEF"
+      ],
+      "action": "baseline",
+      "note": "Pierwsze 7 zintegrowanych ujęć w wydaniu Windows po przebudowie od strony Wekslarskiej. Zachować do porównania ze zmianami od Zakątnej.",
+      "revision": "W660C164",
+      "evidence": "Atlas W660C164, views/DCEF-* i historic-DCEF-*"
+    },
+    {
+      "ids": [
+        "DCF0"
+      ],
+      "action": "baseline",
+      "note": "Pierwsze 7 zintegrowanych ujęć w wydaniu Windows po przebudowie od strony Wekslarskiej. Zachować do porównania ze zmianami od Zakątnej.",
+      "revision": "W660C164",
+      "evidence": "Atlas W660C164, views/DCF0-* i historic-DCF0-*"
+    },
+    {
+      "ids": [
+        "DCF1"
+      ],
+      "action": "research",
+      "note": "Widoki od Wekslarskiej oraz narożnika i bocznej ściany przy Zakątnej.",
+      "revision": "W660C164",
+      "refs": [
+        "https://fotopolska.eu/1492/1492181/Tarnow_ul_Wekslarska.jpg",
+        "https://fotopolska.eu/1772/1772347/Tarnow_Wekslarska_5.jpg",
+        "https://s.inyourpocket.com/gallery/125174.jpg"
+      ]
+    },
+    {
+      "ids": [
+        "DCF1"
+      ],
+      "action": "baseline",
+      "note": "Pierwsze 7 zintegrowanych ujęć w wydaniu Windows po przebudowie od strony Wekslarskiej. Zachować do porównania ze zmianami od Zakątnej.",
+      "revision": "W660C164",
+      "evidence": "Atlas W660C164, views/DCF1-* i historic-DCF1-*"
+    },
+    {
+      "ids": [
+        "DCF2"
+      ],
+      "action": "research",
+      "note": "Widoki od Wekslarskiej oraz narożnika i bocznej ściany przy Zakątnej.",
+      "revision": "W660C164",
+      "refs": [
+        "https://fotopolska.eu/1492/1492181/Tarnow_ul_Wekslarska.jpg",
+        "https://s.inyourpocket.com/gallery/125174.jpg",
+        "https://fotopolska.eu/1492/1492201/Tarnow_ul_Zakatna.jpg",
+        "https://fotopolska.eu/954/954040/Tarnow_ul_Zakatna.jpg",
+        "https://fotopolska.eu/604/604446/Tarnow_Hotel_Euro_i_Restauracja_U_Jana.jpg"
+      ]
+    },
+    {
+      "ids": [
+        "DCF2"
+      ],
+      "action": "baseline",
+      "note": "Pierwsze 7 zintegrowanych ujęć w wydaniu Windows po przebudowie od strony Wekslarskiej. Zachować do porównania ze zmianami od Zakątnej.",
+      "revision": "W660C164",
+      "evidence": "Atlas W660C164, views/DCF2-* i historic-DCF2-*"
     }
   ]
 }

@@ -1,5 +1,11 @@
 # QA Tarnów Walk 3D 6.6.0
 
+## Wekslarska 1 i wspólne ściany od C164
+
+Do zmian przy Wekslarskiej 1 używaj najpierw weks1. Wycinek ładuje tylko Survey DCF2 i tworzy własną kolizję. Pełny Windows korzysta z Rynek/Market walls. Nie wykluczaj całej tej bryły z pomiaru, bo obsługuje też inne ściany. Dla obu wejść DCF2 sprawdź po 15 wolnych promieni od 5 mm przed fasadą, 5 podpartych pozycji przy progu i 3 trafienia powrotne w ścianę z błędem poniżej 2 mm. Numery 0 i 4 oznaczają końcowy wierzchołek krawędzi. Przed podglądem integracyjnym połącz pełną macierz startów bez okna z --qa-startup --historic --inspect --mos-check --mos-access. Sprawdź TW660 access totals, obecność dojść i błędy silnika nawet przy kodzie wyjścia 0. Nie buduj całego miasta dla iteracji nad detalem.
+
+Pierwsze 97 ujęć wobec C157 sprawdzaj z --c158-sightlines --c163-corner --baseline-only DCEF,DCF0,DCF1,DCF2. C163 oznacza tu zestaw kamer. Pierwszą bazą z kompletem pomiarów jest C164. Przy powtarzaniu tych samych kadrów w kolejnej wersji włącz cztery adresy do zwykłych par.
+
 ## Rejestr wejść od C132
 
 Przy zmianie otworów do entrance_points i survey_doors przekazuj środek drzwi w 3D. Rzędna środka to wysokość progu plus połowa wysokości otworu. Dla weks17, weks19 i weksjoin próba lokalna korzysta z check_thresholds z gry. Dla kolejnych adresów korzystaj z tej samej funkcji. Sprawdzaj trzy odległości od fasady i pięć punktów na szerokości progu. Brak kontaktu z nawierzchnią we wszystkich trzech próbach pojedynczego wejścia zatrzymuje odbiór całej paczki w historic_check.py. Dotyczy też obiektów poza listą kamer. Log C131 zachowaj jako bazę obrazów oraz negatywny przypadek pomiarowy.

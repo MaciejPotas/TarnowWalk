@@ -83,6 +83,21 @@ class ExtraBaselines(unittest.TestCase):
             with self.assertRaises(ValueError):new_baselines(old,old|extra,ids,[],**opts)
         with self.assertRaises(ValueError):new_baselines(old,old|extra,ids[:-1],[],skwer=True)
 
+    def test_corner_needs_four_new_lots_and_retained_sightlines(self):
+        from historic_check import C157_DETAILS,C158_DETAILS,C163_DETAILS
+        ids=['D9A4','DC39','DC38','DC37','DCF6']
+        lots=['DCEF','DCF0','DCF1','DCF2']
+        old={'views/'+pid+'-'+v for pid in ids for v in VIEWS|{'control'}}|C157_DETAILS
+        extra={'views/'+pid+'-'+v for pid in lots for v in VIEWS|{'control'}}|C158_DETAILS|C163_DETAILS
+        self.assertEqual(len(extra),97)
+        opts=dict(sightlines=True,corner=True)
+        self.assertEqual(new_baselines(old,old|extra,ids,lots,**opts),sorted(extra))
+        for key in old|extra:
+            with self.assertRaises(ValueError):
+                new_baselines(old,(old|extra)-{key},ids,lots,**opts)
+        for changes in [dict(sightlines=False),dict(corner=False),dict(bibi=True)]:
+            with self.assertRaises(ValueError):new_baselines(old,old|extra,ids,lots,**(opts|changes))
+
     def test_zakatna_keeps_all_existing_views(self):
         from historic_check import C157_DETAILS as extra
         ids=['DC38','DC37','E6DF','D9A4','DC39','DCF7']
