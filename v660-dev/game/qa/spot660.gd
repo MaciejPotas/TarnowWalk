@@ -1787,7 +1787,7 @@ const SCOPES={
  "zyd3":[["DDB2","DDE6"],[300,-131],["DDB2-front3","DDB2-row3","DDB2-step3","DDB2-entry3","DDB2-mail3","DDB2-glass3","DDB2-utility3","DDB2-window3","DDB2-lamp3","DDB2-upper3","DDB2-eave3","DDB2-angle3","DDB2-east3","DDB2-join5","DDB2-roof5","DDB2-rear3","DDB2-gable3","DDB2-whole3","DDB2-both3","DDB2-lip3","DDB2-fixing3","DDB2-seam3","DDE6-door5","DDE6-west5","DDE6-roof5"]],
  "zyd5":[["DDE6","DD17"],[307,-132],["DDE6-front5","DDE6-row5","DDE6-entry5","DDE6-step5","DDE6-windows5","DDE6-door5","DDE6-above5","DDE6-attic5","DDE6-joint7","DDE6-pipe7","DDE6-stara5","DDE6-west5","DDE6-yard5","DDE6-roof5","DDE6-bracket5","DDE6-rake5","DDE6-recess5","DD17-public0","DD17-public1","DD17-public2","DD17-public3","DD17-public4","DD17-walk","DDE6-walk","DD17-door7","DD17-split7","DD17-glass7","DD17-front7","DD17-roof7"]],
  "kapstreet":[["E0B4","DC66","E0B3","E0B2","D7CD","D72C","D7CC"],[241,-176],["E0B4-row8","E0B4-south8","E0B4-steps8","E0B4-angle8","DC66-step10","DC66-pipe10","E0B3-gate12","E0B3-toward12","E0B3-back12","E0B2-shop14","E0B2-door14","E0B2-front14","D7CD-wall9","D7CD-walk9","D7CD-gate9","D7CD-join11","D72C-arc11","D72C-sill11","D72C-from9","D72C-from13","D7CC-west13","D7CC-east13","D7CC-low13","D7CC-arch13","D7CC-blind13","D7CC-door13","DC66-east10","DC66-post10","DC66-west10","D72C-niche11","D7CD-crown9","E0B2-stone14","E0B3-panel12","E0B4-number8","E0B4-grille8","kap-dry8","kap-line8","kap-dry10","kap-dry13","kap-dry14","kap-walk13"]],
- "kap14":[["E0B3","E0B2","E0B1"],[266,-197],["E0B2-front14","E0B2-shop14","E0B2-panel14","E0B2-door14","E0B2-frame14","E0B2-top14","E0B2-join14","E0B2-lamp14","E0B2-stone14","E0B2-angle14","E0B2-back14","E0B2-square2","E0B2-edge2","E0B2-ground2","E0B2-gate2","E0B2-iron2","E0B2-blind2","E0B2-rail2","E0B2-middle2","E0B2-right2","E0B2-roof2","E0B2-toward2","E0B2-name2"]],
+ "kap14":[["E0B3","E0B2","E0B1"],[266,-197],["E0B2-front14","E0B2-shop14","E0B2-panel14","E0B2-door14","E0B2-frame14","E0B2-top14","E0B2-join14","E0B2-lamp14","E0B2-stone14","E0B2-angle14","E0B2-back14","E0B2-square2","E0B2-edge2","E0B2-ground2","E0B2-gate2","E0B2-iron2","E0B2-blind2","E0B2-rail2","E0B2-middle2","E0B2-right2","E0B2-roof2","E0B2-toward2","E0B2-name2","kap-grille14"]],
  "kap12":[["DC66","E0B3","E0B2"],[248,-189],["E0B3-front12","E0B3-toward12","E0B3-back12","E0B3-left12","E0B3-right12","E0B3-gate12","E0B3-lamp12","E0B3-panel12","E0B3-pipe12","E0B3-frame12","E0B3-green12","E0B3-vents12","E0B3-cornice12","E0B3-base12","E0B3-join12"]],
  "kap10":[["E0B4","DC66","E0B3"],[239,-185],["DC66-row10","DC66-east10","DC66-west10","DC66-main10","DC66-end10","DC66-shop10","DC66-door10","DC66-gate10","DC66-post10","DC66-bars10","DC66-grille10","DC66-step10","DC66-pipe10","DC66-light10","DC66-upper10","DC66-attic10","DC66-roof10"]],
  "kap8":[["E0B4","DC66"],[221,-186],["E0B4-tiers8","E0B4-return8","E0B4-tiles8","E0B4-front8","E0B4-row8","E0B4-left8","E0B4-right8","E0B4-shop8","E0B4-number8","E0B4-grille8","E0B4-steps8","E0B4-first8","E0B4-top8","E0B4-pair8","E0B4-end8","E0B4-angle8","E0B4-gallery8","E0B4-gold8","E0B4-rail8","E0B4-high8","E0B4-south8","E0B4-north8","E0B4-toward8","E0B4-back8","E0B4-box8","E0B4-window8","E0B4-east8","E0B4-west8","E0B4-lamp8","E0B4-paving8"]],
@@ -1904,6 +1904,9 @@ func start():
    continue
   if id=="kap-dry13":
    views.append([id,245.46,10.14,-176.21,249.36,10.65,-175.18,69])
+   continue
+  if id=="kap-grille14":
+   views.append([id,272.964,8.146,-196.082,268.502,8.241,-195.861,78])
    continue
   if id=="kap-dry14":
    views.append([id,264.21,16.48,-176.92,266.21,7.53,-181.86,82])
@@ -7264,6 +7267,7 @@ func four_steps():
  var faces=[[Vector3(289.435,0.,-140.178),Vector3(293.845,0.,-141.258),1.091,6.900205],[Vector3(287.085,0.,-163.938),Vector3(283.425,0.,-163.238),1.372,7.103122]]
  if group_name=="kap14":
   faces=[[Vector3(261.51,0.,-183.18),Vector3(268.6,0.,-184.14),1.817,7.616],[Vector3(268.94,0.,-184.77),Vector3(268.4,0.,-198.44),7.273,6.759]]
+  faces.append([faces[1][0],faces[1][1],11.203,6.583])
  if group_name=="kap12":
   faces=[[Vector3(247.22,0.,-181.23),Vector3(261.51,0.,-183.18),7.175,8.12439]]
  if group_name=="kap10":
@@ -7307,6 +7311,7 @@ func four_steps():
    if group_name=="kap11":finish=.469
    if group_name=="wing15":finish=.357
    if group_name=="kap14":
+    if face[2]==11.203 and (count<5 or absf(delta.y-face[3])>.004):continue
     if walker.is_on_floor() and absf(delta.dot(axis)-dx)<.04 and absf(delta.dot(out)-.665)<.02 and absf(delta.y-face[3])<.06:passed+=1
     continue
    if absf(delta.dot(axis)-dx)<.041 and absf(delta.dot(out)-finish)<.018 and absf(delta.y-face[3])<.012 and count>4:passed+=1

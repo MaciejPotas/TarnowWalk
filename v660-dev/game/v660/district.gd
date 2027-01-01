@@ -1067,10 +1067,16 @@ func block(row):
      h=minf(h,limit-sill)
      if h<(.86 if not entry else 1.852):continue
      pos.y=sill+h*.5
-    if measuring:survey_bays.append([row[0],i,floor_num,j,entry,pos.x,pos.z,pos.y,w,h])
-    # Keep the original PRNG sequence even if the facing building
-    # later turns out to conceal this entire opening.
+    # Draw once per original bay, including the omitted attic opening.
     var glass=panes[1 if rng.randf()<.32 else 0]
+    if row[0]=="E0B1" and i==10 and floor_num==3:
+     # One narrow light above the adjoining roof, towards Rybna.
+     if j==0:continue
+     pos+=Vector3(.51,0.,-.01256)
+     pos.y=18.991
+     w=.817
+     h=1.053
+    if measuring:survey_bays.append([row[0],i,floor_num,j,entry,pos.x,pos.z,pos.y,w,h])
     pending_bays.append([face,pos,w,h,floor_num,j,entry,row,axis,yaw,primary,main_street,wall_color,row[0] in styles,bays,l,glass])
  if faces.size():
   var cs=CollisionShape3D.new()
@@ -1107,6 +1113,7 @@ func draw_bay(face,pos,w,h,floor_num,j,entry,row,axis,yaw,primary,main_street,wa
  box(pos+front*.104,Vector3(w+.24,h+.22,.15),trim,yaw)
  box(pos+front*.19,Vector3(w+.025,h+.035,.05),metal,yaw)
  box(pos+front*.222,Vector3(w-.11,h-.13,.023),glass,yaw)
+ if row[0]=="E0B1" and face[1]==10 and floor_num==3:return
  box(pos+front*.246,Vector3(.058,h,.046),metal,yaw)
  box(pos+front*.244+Vector3.UP*h*.19,Vector3(w,.055,.047),metal,yaw)
  var gateway=row[0].begins_with("twLE") or row[0].begins_with("twSZ") and int(row[0].substr(4))>=56

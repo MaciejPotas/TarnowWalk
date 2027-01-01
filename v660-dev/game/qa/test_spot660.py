@@ -440,20 +440,22 @@ class SpotTest(unittest.TestCase):
                 start+=walk
             if area=='kap14':
                 import kap14
-                fixture='TW660 access totals [25,165,11]\n'
+                fixture='TW660 access totals [25,164,11]\n'
+                fixture+='TW660 bay ["E0B1",10,3,1,false,267.38747,-198.41506,18.991,0.817,1.053]\n'
                 for tile in kap14.TILES:fixture+='TW_KAP_TILE '+json.dumps(tile)+'\n'
                 for edge,(x,z,y,w,h,nx,nz) in kap14.GATES.items():
                     for level in range(3):
                         for i in (range(3) if edge==6 else range(1,5) if level else range(2)):
-                            fixture+='TW660 bay '+json.dumps(['E0B2',edge,level,i,not level and not i,x,z,y,w,h])+'\n'
+                            opening=[268.84952,-195.97816,8.25485,1.673,3.33630] if (edge,level,i)==(1,0,1) else [x,z,y,w,h]
+                            fixture+='TW660 bay '+json.dumps(['E0B2',edge,level,i,not level and not i,*opening])+'\n'
                     samples=[[y-h*.5,'floor',0,'test/E0B2_Face_'+str(edge)]]*3
                     fixture+='TW660 access path '+json.dumps(['E0B2',x,z,y,h,nx,nz,samples])+'\n'
                     for key,v in [('grid',[None]*9),('clearance',[None]*15),('stance',[[]]*5),('paving',[[0,1,0,[]]]*5)]:
                         fixture+='TW660 door '+key+' '+json.dumps(['E0B2',edge,0,['floor'] if key=='paving' else [],v])+'\n'
-                moves=[[u,v,v,.665,y,12] for u,y in [(1.817,7.616),(7.273,6.759)] for v in (-.25,0,.25)]
+                moves=[[u,v,v,.665,y,12] for u,y in [(1.817,7.616),(7.273,6.759),(11.203,6.583)] for v in (-.25,0,.25)]
                 walk=fixture+'TW_E0B2_WALK '+json.dumps(moves)+'\n'
                 kap14.check(walk,True,True)
-                for key in ('1.817','7.273','E0B2_Face_1','E0B2_Face_6','TW660 door paving','TW_KAP_TILE','TW660 bay'):
+                for key in ('3.3363','18.991','11.203','1.817','7.273','E0B2_Face_1','E0B2_Face_6','TW660 door paving','TW_KAP_TILE','TW660 bay'):
                     with self.assertRaises(ValueError):kap14.check(walk.replace(key,'0',1),True,True)
                 start+=walk
             if area=='kap12':

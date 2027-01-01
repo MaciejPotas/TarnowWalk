@@ -35,7 +35,7 @@
     "licenses/Walowa.txt": "403e2909bca3e755c6a5e6630063dd06deb0dbb91800e8d78de5481b9c232a92"
   },
   "files_revision": "W660C207",
-  "revision": "W660C208",
+  "revision": "W660C209",
   "source": {
     "k63/arch.gd": "e2b160e6071025f7a2d4372d7c4a0e180c832862d0951aa299b88aebfd62c059",
     "k63/backdrop.gd": "cb72f5c1cb45cad7cdc16d73e5ff59c6acf88e417a62bbe20fabd255e1a6f1ec",
@@ -119,7 +119,7 @@
     "v660/diag_bench.gd": "431b57ccc3c955482e7e56f228cf447e280bfd4ec5abc586f53ca712850fc4ee",
     "v660/diag_store.gd": "fe43163c24cfa2413084ef5ce98da59fb20f41d7ff3932ae48b9a332542e7097",
     "v660/diag_test.gd": "fd781a4f4930e9dd4ace83f9235a28b1026bcac9718e8c6f3bf7cd8a739ea4cd",
-    "v660/district.gd": "44effe9479170b342cedc2a703b6e47c0afafe591f2befee6556975b95b5a592",
+    "v660/district.gd": "46a09a4917c82affde1a0ead792bf6d1cc0415420abaa4720c96715e29dbaf41",
     "v660/door_audit.gd": "c84414270edbfeb816b104e40d7a6e23a3971a44fe40c0984d1d10bdf0fb203c",
     "v660/dress_window.gdshader": "9c073268dee2afb50707c7dfad78283c000222db0338427cc7984a6e492909f3",
     "v660/drive_checks.gd": "905503850fe34591ec2edf8dc61543cf8876ccecf7787e8da90c9b15f58a81b4",
@@ -244,7 +244,7 @@
     "v660/revisit.json": "b72aebef3126cd2733baa6ed942c5ff257c30913b1b7a78ddf82e75e3a4762aa",
     "v660/rider_views.gd": "93205964d39401e92881066769f8cb11813d8cc543be9cb1f5096b3ab7e49f56",
     "v660/river.json": "9deb15133e92fcf7f226faf53ee63a584a3af68d41da985c0a811670104339a6",
-    "v660/rybna.gd": "2bc0f8cf3c4627b000877936f499015a327a62e743e431e24e114410569477f2",
+    "v660/rybna.gd": "cfad32bbdf1528b6fb251cdffa3a6fd17598fe677f5b701b7105e3391a32d83a",
     "v660/rybny.gd": "e88f6f9743bb597336777e9590d30bf4d0135614b9edf24aa4436ff0dc7ca089",
     "v660/rynek2_wing.gd": "11c0291578f04bc15fe7911959c9420d65d4476c28840bae2ec1a84f00680c96",
     "v660/rynek5_bay.gd": "2f08ed1609ee01bc824b04086eae7eff93264e5cca43cc520cbc46408abf252f",
@@ -413,5 +413,5 @@
     "v660/moscickiego/wilsona2.gd": "ad1fc7abdcea32315e1da520982e9256809d205f7d0df702d041cf030bceee84",
     "v660/moscickiego/yard.deflate": "168ba5a1fb5fc8a8f6ed7b8be161fbe1fd4e75069e898db305bc70020e1f09ad"
   },
-  "status": "W660C208 Remove overlapping Kapitulna 10 decorations and measure museum geometry in local and integrated probes. Windows baseline C207."
+  "status": "W660C209 Clear the pitched roof at Rybna 2, restore diamond grille and street sign. Windows baseline C207."
 }

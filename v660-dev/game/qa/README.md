@@ -1,5 +1,9 @@
 # QA Tarnów Walk 3D 6.6.0
 
+## Styk Rybnej 2 i Kapitulnej 14 od C209
+
+W kap14 zachowaj trzy parcele i oba fragmenty dachu. W obu logach wymagaj kap14.check, w tym jednego okna szczytu E0B1 i kraty sięgającej stopnia E0B2. Sprawdź dolny narożnik okna w roof2, kształt kraty w iron2, jej stopień w square2 i kap-grille14 oraz nazwę ulicy w name2. W teście bez okna wymagaj dziewięciu dojść, po trzy przy obu drzwiach i kracie. Te same pomiary obowiązują w pełnym --inspect. Bazą pozostaje C207.
+
 ## Kontrola nakładania dekoracji od C208
 
 Dla nr 10 załaduj kap10. Próba zawiera wspólną część museum.square przy DC66. Sprawdź w obu logach i w pełnym --inspect przez kap10.check wpis TW_DC66_STREET [0,960]. Pierwsza liczba mierzy wierzchołki dekoracji muzeum w pasie fasady powyżej 11 m, druga potwierdza obecność kosza. Sam rejestr otworów pomija dekoracje. Obejrzyj upper10, attic10, roof10, light10 i bars10. W kapstreet sprawdź dojścia przy koszu. Następna seria Windows porównuje 1357 kamer C207 bez ponownego --baseline-only dla DC66, E0B3 i E0B2.

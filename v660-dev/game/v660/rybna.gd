@@ -169,6 +169,26 @@ func entry14(edge,x,w,head):
   beam(Vector3(x-.112,y+1.078,.479),Vector3(x-.287,y+1.078,.479),.021,GILD)
  box(x,y+.028,.403,w+.077,.082,.201,ROCK)
 
+func grille14(x,y,w,h):
+ # Clip the two families of diagonal bars to the four sides of the frame.
+ var pitch=w/8.
+ var rise=2.14
+ for k in range(-ceili(h/(pitch*rise)),8):
+  var start=maxf(0.,-pitch*k)
+  var stop=minf(h/rise,w-pitch*k)
+  if stop-start<.002:continue
+  for s in S:
+   var a=Vector3(x+s*(start+pitch*k-w*.5),y+start*rise,.437)
+   var b=Vector3(x+s*(stop+pitch*k-w*.5),y+stop*rise,.437)
+   beam(a,b,.012,IRON,1,6)
+ for s in S:box(x+s*w*.5,y+h*.5,.436,.059,h,.061,IRON)
+ for v in [y,y+h*.78,y+h]:box(x,v,.445,w,.053,.069,IRON)
+ var step_size=Vector3(w+.221,.281,.721)
+ box(x,y-.144,.524,step_size.x,step_size.y,step_size.z,Color("684333"))
+ var step=d.barrier(pt(x,y-.144,.524),step_size)
+ step.basis=f.basis
+ step.name="E0B2_GrilleStep"
+
 func street14(x,word):
  box(x,10.237,.298,.864,.192,.136,Color("213452"))
  plaque(x,10.237,.376,word,.085,IVORY)
@@ -236,10 +256,14 @@ func rybna_corner():
  var axes=[2.07,4.043,7.273,10.373,12.117]
  for i in 5:upper14(1,axes[i],i)
  entry14(1,7.273,1.28,10.117)
- pane2(11.203,1.673,7.371,9.923,EBONY)
- grill(11.203,7.359,.437,1.729,2.597,false)
- record14(1,0,1,11.203,8.647,1.673,2.552)
- street14(.755,"pl. Rybny")
+ var sill=preload("res://v660/promenade.gd").floor_sample(d,pt(11.203,0.,1.19))+.137
+ pane2(11.203,1.673,sill,9.923,EBONY)
+ grille14(11.203,sill,1.729,9.956-sill)
+ record14(1,0,1,11.203,(sill+9.923)*.5,1.673,9.923-sill)
+ box(.755,10.237,.298,.632,.247,.136,Color("263557"))
+ box(.755,10.237,.369,.609,.228,.012,IVORY)
+ plaque(.755,10.303,.384,"U L I C A",.047,Color("213452"))
+ plaque(.755,10.201,.384,"RYBNA",.116,Color("213452"))
  box(1.121,8.529,.308,1.095,.756,.17,Color("583a32"))
  box(.867,8.718,.403,.229,.109,.023,GILD)
  var bx=axes[1]
