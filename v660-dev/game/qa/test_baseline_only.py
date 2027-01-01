@@ -83,6 +83,30 @@ class ExtraBaselines(unittest.TestCase):
             with self.assertRaises(ValueError):new_baselines(old,old|extra,ids,[],**opts)
         with self.assertRaises(ValueError):new_baselines(old,old|extra,ids[:-1],[],skwer=True)
 
+    def test_distinguish_surveys_with_legacy_z8_tag(self):
+        from routes8 import paths,ZAK,ZYD
+        a,b=([[0]*n for n in group] for group in (ZAK,ZYD))
+        for expected,record in ((ZAK,a),(ZYD,b)):
+            self.assertIs(paths([record],expected,True),record)
+            for pair in ([a,b],[b,a]):
+                self.assertIs(paths(pair,expected,False),record)
+                with self.assertRaises(ValueError):paths(pair,expected,True)
+            for bad in ([],[a,b,record],[a[:-1],b],[a,b[:-1]],[record,record]):
+                with self.assertRaises(ValueError):paths(bad,expected,False)
+
+    def test_rear_requires_retained_fronts_and_sightlines(self):
+        from historic_check import C158_DETAILS,C163_DETAILS,C169_DETAILS
+        ids=['DCEF','DCF0','DCF1','DCF2']
+        old={'views/'+pid+'-'+v for pid in ids for v in VIEWS|{'control'}}|C158_DETAILS|C163_DETAILS
+        images=old|C169_DETAILS
+        self.assertEqual(len(C169_DETAILS),54)
+        self.assertEqual(new_baselines(old,images,ids,[],rear=True),sorted(C169_DETAILS))
+        for key in images:
+            with self.assertRaises(ValueError):new_baselines(old,images-{key},ids,[],rear=True)
+        for key in C158_DETAILS|C163_DETAILS:
+            with self.assertRaises(ValueError):new_baselines(old-{key},images-{key},ids,[],rear=True)
+        with self.assertRaises(ValueError):new_baselines(old,images,ids[:-1],[],rear=True)
+
     def test_corner_needs_four_new_lots_and_retained_sightlines(self):
         from historic_check import C157_DETAILS,C158_DETAILS,C163_DETAILS
         ids=['D9A4','DC39','DC38','DC37','DCF6']

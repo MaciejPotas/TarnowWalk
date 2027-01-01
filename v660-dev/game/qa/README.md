@@ -1,5 +1,9 @@
 # QA Tarnów Walk 3D 6.6.0
 
+## Integracja Zakątnej od C169
+
+Przy porównaniu C164 z C169 włącz wszystkie 36 adresów i --c169-rear. Wymagane są 776 par i 54 nowe ujęcia. Następna pełna paczka ma zachować 830 kamer. Weryfikuj cztery moduły zakatna2, zakatna4, zakatna6 i zakatna8 oraz wcześniejsze kontrole. W C169 dwa pomiary TW_Z8_FOOT mają tę samą etykietę. routes8 rozróżnia pełne zestawy długości tras, odrzuca duplikaty i niepełne grupy. Wymagaj zaliczenia zarówno Żydowskiej 8, jak i Zakątnej 8 w tym samym logu. W próbie pojedynczego adresu wymagaj wyłącznie właściwego zestawu. Dla nowych punktów stosuj identyfikator parceli w nazwie pomiaru.
+
 ## Zakątna 2 od C168
 
 Wycinek zak2 ładuje tylko Survey DCF2. Sprawdź 12 ujęć, zwłaszcza mocowania latarni, klimatyzatora i kratek oraz ciągłość cokołu. TW_Z2_GRADES to 6 pomiarów przy kratkach. Pozostaw co najmniej 30 mm do bruku. Do integracji wywołaj zakatna2.check(log) i wekslarska1.check(log).
