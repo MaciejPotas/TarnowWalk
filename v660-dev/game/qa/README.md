@@ -1,5 +1,9 @@
 # QA Tarnów Walk 3D 6.6.0
 
+## Zakątna 6 od C166
+
+Do zmian przy balkonie i okapie używaj zak6 z samym DCF0. Sprawdź 16 kamer, w tym DCF0-eave6 z góry, DCF0-cabinet6 na zachodnią skrzynkę i DCF0-box6 pod balkonem. Test zakatna6.check(log) kontroluje dziewięć otworów, brak fikcyjnego dojścia pod balkon i 416 pozycji przejścia. W pełnym logu sprawdź też wekslarska5.check(log).
+
 ## Zakątna 8 od C165
 
 Wycinek zak8 buduje DCEF. Zacznij od qa/spot660.py z --probe zak8, po sukcesie ustaw --spot660 --area=zak8 w małym prawym podglądzie przez engine660.py i wykonaj --verify zak8. Porównuj 12 ujęć, w tym szczyt, przyporę, podparcie balustrady i prześwit przy rurze. W logu integracyjnym wywołaj zakatna8.check(log) obok wekslarska7.check(log). Jedno dawne wejście od Zakątnej zastąpiło okno. Dopilnuj zachowania trzech wejść od Wekslarskiej.

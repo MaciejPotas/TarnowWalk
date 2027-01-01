@@ -1,0 +1,7 @@
+# W660C166 - Zakątna 6, tył Wekslarskiej 5
+
+[Poprzedni etap](checkpoint165.md), [widok od wschodu](https://fotopolska.eu/1631/1631876/Tarnow_ul_Zakatna.jpg), [zimą](https://images.hive.blog/DQmYbEAoXpUPsu6T1BmF9sL4ShJTgPffPwQzUAxGkVThLg8/IMG_9286-crop.jpg), [1986](https://fotopolska.eu/2577/2577771/Tarnow_ul_Zakatna.jpg), [od zachodu](https://img.truvvle.com/?src=aHR0cHM6Ly9pbWcudHJhdmVsZmVlZC5pby9oYWxsbWFubi8yMDIwMDYxNlQxMTQzMTcyNTJaLUlNR181ODY3LkpQRw&width=2000).
+
+- Wycinek DCF0. Gładki parter pod balkonem, okno ze skrzynką, instalacje na ścianie. Brak widocznego wejścia na poziomie ulicy. Po cztery osie na piętrach zamiast trzech. Nadwieszony balkon z bocznymi przęsłami, kutymi rozetami i sześcioma wspornikami. Przybliżone wymiary, szczególnie pozycja drzwi balkonowych, detale skrzynek i przypisanie okien na styku z nr 4.
+- Po pierwszej ocenie 83/100 uzupełniono obróbkę pod połacią, przewód, detal pod balkonem oraz przyciemniono konsole i płytę. Zachowano pierwotny kadr pod balkonem, dodano osobne ujęcia szafki i okapu. Niezależna ocena lokalna 86/100. Przewód przebiega 34 mm przed parapetami.
+- 14 par, dwa dodatkowe ujęcia, podgląd 12,84 s. 5 przejść i 416 pozycji bez blokad, maksymalny skok 4,54 mm w zaokrągleniu w górę. 381 testów QA i 6 floty. Do integracji 16 nowych ujęć DCF0. Pozostaje wspólny widok z Zakątną 4 i 8 oraz kontrola w pełnej paczce. Bez odbioru całej posesji.

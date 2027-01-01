@@ -1094,7 +1094,144 @@ func wekslarska(single=false):
  for i in 6:rng.randf()
  if not single:weks_pair()
 
+static func six_probes(space):
+ var west=Vector3(324.715,0.,-52.108)
+ var east=Vector3(334.295,0.,-55.288)
+ var along=west.direction_to(east)
+ var street=along.cross(Vector3.UP)
+ var routes=[]
+ for offset in [.915,1.25,1.66]:
+  routes.append([west+street*offset,east+street*offset,104])
+ for offset in [.776,1.073]:
+  routes.append([west+street*offset+along*5.45,west+street*offset+along*9.88,52])
+ return preload("res://v660/wekslarska13.gd").check_tracks(space,routes,"TW_Z6_FOOT ")
+
+func six_window(k,i,x,y,w,tall):
+ var p=pt(x,y,0.)
+ if d.measuring:d.survey_bays.append(["DCF0",4,k,i,false,p.x,p.z,p.y,w,tall])
+ var lime=Color("f1e9d8")
+ var grey=Color("ad9f8c")
+ box(x,y,.111,w+.198,tall+.209,.121,grey)
+ box(x,y,.181,w+.07,tall+.07,.032,Color("3d332f"))
+ box(x,y,.203,w,tall,.046,lime)
+ box(x,y,.226,w-.111,tall-.125,.031,Color("535055") if k else Color("444e48"),2)
+ for sign in [-1,1]:
+  box(x+sign*(w*.5-.084),y,.25,.034,tall-.091,.035,lime)
+  box(x,y+sign*(tall*.5-.081),.25,w-.114,.036,.035,lime)
+ box(x,y,.266,.074,tall-.054,.041,lime)
+ box(x,y+tall*.179,.269,w-.066,.071,.047,lime)
+ if k==1 and i==2:
+  box(x,y-tall*.32,.252,w-.124,tall*.264,.037,Color("ded1bb"))
+  box(x,y-tall*.187,.273,w-.095,.062,.032,lime)
+ else:
+  box(x,y-tall*.5-.074,.221,w+.234,.118,.324,grey)
+  box(x,y-tall*.5-.01,.242,w+.253,.032,.362,Color("716760"))
+
+func six_rosette(start,across,iron):
+ for j in 28:
+  var a=TAU*j/28.
+  var b=TAU*(j+1)/28.
+  var p=start+(across*cos(a)+Vector3.UP*sin(a))*(.145+.063*cos(a*6.))
+  var q=start+(across*cos(b)+Vector3.UP*sin(b))*(.145+.063*cos(b*6.))
+  beam(p,q,.012,iron,1,6)
+ for dir in [-1.,1.]:
+  beam(start+Vector3.UP*.334*dir,start+Vector3.UP*.069*dir,.012,iron,1,6)
+  for sign in [-1.,1.]:
+   var last=start+across*.275*sign+Vector3.UP*.321*dir
+   for j in 14:
+    var angle=(j+1)*.349
+    var radius=.156-.008*j
+    var next=start+across*(.275-sin(angle)*radius)*sign+Vector3.UP*(.165+cos(angle)*radius)*dir
+    beam(last,next,.011,iron,1,5)
+    last=next
+
+func zakatna_six():
+ m.group="Zakatna_06"
+ var delta=Vector2(9.58,-3.18)
+ f=Transform3D(Basis(Vector3.UP,atan2(-delta.y,delta.x)),Vector3(324.715,0.,-52.108))
+ var lime=Color("ece2ce")
+ var grey=Color("b8a68e")
+ var timber=Color("493832")
+ var iron=Color("332b26")
+ var copper=Color("8b3826")
+ var span=delta.length()
+ box(span*.5,10.437,.042,span,11.154,.113,lime)
+ box(span*.5,5.451,.124,span,1.12,.071,grey)
+ for i in 23:
+  var x=.195+.441*i
+  box(x,15.854,.299,.128,.187,.812,timber)
+ box(span*.5,15.961,.356,span+.034,.143,.923,timber)
+ # Close the measured 160 mm rise along the street eave.
+ var fascia=m.layer(1)
+ for e in [[0.,15.994,9.92,16.154],[9.92,16.154,span,16.024]]:
+  var a=Vector3(e[0],e[1]+.026,-.036)
+  var b=Vector3(e[2],e[3]+.026,-.036)
+  fascia.quad(pt(a.x,15.92,.109),pt(b.x,15.92,.109),pt(b.x,b.y,.109),pt(a.x,a.y,.109),f.basis.z,timber)
+  fascia.quad(f*a,f*b,pt(b.x,b.y,.109),pt(a.x,a.y,.109),Vector3.UP,timber)
+ box(7.502,7.194,.153,.118,.612,.119,iron)
+ box(7.502,7.412,.228,.176,.057,.091,iron)
+ for item in [[4.735,10.241,.393],[5.177,10.169,.126]]:
+  beam(Vector3(item[0],item[1],.083),Vector3(item[0],item[1],item[2]),.019,iron)
+ for j in 17:
+  var a=j/17.
+  var b=(j+1)/17.
+  beam(Vector3(.193+4.542*a,10.392-.151*a-.293*sin(a*PI),.466),Vector3(.193+4.542*b,10.392-.151*b-.293*sin(b*PI),.466),.009,iron,1,6)
+ beam(Vector3(.193,10.392,.352),Vector3(.193,10.392,.466),.016,iron)
+ beam(Vector3(4.735,10.241,.39),Vector3(4.735,10.241,.466),.016,iron)
+ beam(Vector3(4.735,10.241,.466),Vector3(5.177,10.169,.126),.011,iron)
+ beam(Vector3(0.,15.986,.821),Vector3(span,15.986,.821),.093,Color("5d4b44"),1,12)
+ for x in [.193,9.886]:
+  beam(Vector3(x,5.065,.271),Vector3(x,15.621,.271),.084,copper,1,12)
+  beam(Vector3(x,15.621,.271),Vector3(x,15.98,.818),.089,copper,1,12)
+  for j in 6:
+   var y=5.875+j*1.831
+   box(x,y,.169,.145,.055,.183,iron)
+   beam(Vector3(x,y-.05,.271),Vector3(x,y+.05,.271),.094,copper,1,12)
+  beam(Vector3(x,5.064,.271),Vector3(x,6.258,.271),.102,iron,1,12)
+ six_window(0,0,1.368,7.199,1.113,1.826)
+ for k in [1,2]:
+  for i in 4:
+   var door=k==1 and i==2
+   six_window(k,i,[1.36,3.737,6.166,8.535][i],10.288 if door else (10.566 if k==1 else 13.846),1.127,2.411 if door else 1.851)
+ # Wall box, conduit and flower box against the west rainwater pipe.
+ box(3.017,7.176,.175,.391,.654,.197,iron)
+ box(3.017,7.171,.28,.317,.549,.023,Color("534943"))
+ box(3.017,7.298,.313,.228,.057,.068,iron)
+ beam(Vector3(3.017,5.375,.122),Vector3(3.017,6.904,.122),.024,iron)
+ box(1.368,6.373,.455,1.201,.215,.239,Color("823e2a"))
+ for x in [.941,1.792]:
+  box(x,6.222,.33,.06,.092,.511,iron)
+  box(x,6.351,.58,.06,.232,.053,iron)
+ for i in 15:
+  var x=.824+i*.078
+  var y=6.522+.073*sin(i*3.71)
+  beam(Vector3(x,6.457,.464),Vector3(x,y+.089,.464),.014,Color("394629"),1,5)
+  dot(x,y+.056,.486,.057,Color("45562f"),.083)
+  if i%3!=1:dot(x,y+.119,.521,.047,Color("983b32"),.045)
+ # Slab and projecting corbels under the two eastern axes.
+ var left=5.177
+ var right=9.465
+ box(7.321,8.951,.718,4.343,.211,1.397,Color("897769"))
+ box(7.321,9.051,.72,4.415,.064,1.431,Color("d8d1c4"))
+ for i in 6:
+  var x=5.417+i*.759
+  box(x,8.758,.626,.184,.199,1.214,Color("64584d"))
+  box(x,8.587,.344,.202,.171,.596,grey)
+ for side in [[Vector3(left,0.,1.394),Vector3.RIGHT,6],[Vector3(left,0.,.108),Vector3.BACK,2],[Vector3(right,0.,.108),Vector3.BACK,2]]:
+  var start=side[0]
+  var across=side[1]
+  var count=side[2]
+  var gap=(right-left)/6. if count==6 else .643
+  for y in [9.163,9.34,10.002,10.169]:
+   beam(start+Vector3.UP*y,start+Vector3.UP*y+across*count*gap,.027 if y>10.1 else .018,iron)
+  for i in count+1:
+   if count==2 and i==count:continue
+   var p=start+across*i*gap
+   beam(p+Vector3.UP*9.053,p+Vector3.UP*10.182,.024,iron,1,8)
+   if i<count:six_rosette(p+across*gap*.5+Vector3.UP*9.671,across,iron)
+
 func weks_pair(only=0):
+ if only!=3:zakatna_six()
  for building in [[318.965,-70.978,309.105,-67.848,5.77,7.95,3],[329.965,-74.338,318.965,-70.978,5.68,9.4,5]]:
   if only and building[6]!=only:continue
   var delta=Vector2(building[2]-building[0],building[3]-building[1])
