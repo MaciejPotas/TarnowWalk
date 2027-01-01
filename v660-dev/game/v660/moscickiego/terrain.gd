@@ -345,6 +345,51 @@ static func approach35(d):
    d.street_correction[key]=d.street_correction.get(key,0.)+old-level
    d.data[k]=level
 
+static func approach36(d):
+ # H201.24 by the shops. Rise to H201.55 at the end of the rear wing.
+ for x in range(-656,-616):
+  for z in range(76,123):
+   var k=((z-d.Z)*d.W+x-d.X)*3
+   var old=d.data[k]
+   var offset=Vector2(x+624.,z-94.21)
+   var s=Vector2(-.999706,-.024252).dot(offset)
+   var t=Vector2(-.024252,.999706).dot(offset)
+   var front=-.021-.064*exp(-pow((s-7.)/3.5,2.))+.019*smoothstep(9.,13.,s)
+   front+=.053*smoothstep(-1.6,.6,t)
+   var rear=.31-.121*smoothstep(9.,16.,s)*(1.-smoothstep(17.,22.,t))
+   rear-=.097*exp(-pow((t-17.)/2.2,2.)-pow((s-14.)/2.8,2.))
+   var level=-13.606+lerpf(front,rear,smoothstep(.71,13.43,t))
+   var west=-.104+.019*clampf(t,0.,4.)+.008*clampf(t-4.,0.,6.)+.018*clampf(t-10.,0.,6.)+.025*clampf(t-16.,0.,6.)
+   level=lerpf(level,-13.606+west,smoothstep(17.,23.61,s))
+   level-=.102*exp(-pow((s+4.49)/1.94,2.)-pow((t-3.68)/2.54,2.))
+   var blend=smoothstep(-7.3,-3.66,s)*(1.-smoothstep(24.,31.,s))
+   blend*=smoothstep(-6.,-2.67,t)*(1.-smoothstep(22.7,27.,t))
+   if s> -7.3 and s<31. and t<22.:
+    var curb=maxf(-4.48+.026*maxf(0.,s-4.),-3.05-.418*s)
+    curb=maxf(curb,-3.87+.84*(s-22.))
+    var west_edge=s-25.83-.088*(t-2.)
+    var margin=maxf(curb-t,west_edge)
+    if s>22.:
+     margin=maxf(west_edge,minf(margin,.92*(s-25.83)-.363*(t-2.)))
+    elif s<0.:
+     var bend=maxf(-3.04-.553*s,-4.31-1.11*s)
+     margin=maxf((bend-t)*.741,(-4.06-.472*t-s)*.908)
+     if t>5.:margin=-6.55-.105*(t-7.)-s
+    var mask=smoothstep(-7.3,-4.2,s)*(1.-smoothstep(28.,31.,s))
+    mask*=1.-smoothstep(20.,22.,t)
+    # Keep one continuous carriageway to the opposite kerb at the museum.
+    if t< -4.5:
+     var north=-14.84+.058*maxf(0.,s-15.)
+     margin=minf(margin,t-north)
+     mask*=smoothstep(-17.,-14.9,t)*smoothstep(-5.6,-.61,s)
+    d.data[k+1]=lerpf(d.data[k+1],margin,mask)
+    if d.data[k+2]>=0. and mask>.4:d.data[k+2]=1.
+   if blend<=0.:continue
+   level=lerpf(old,level,blend)
+   var key=Vector2i(x,z)
+   d.street_correction[key]=d.street_correction.get(key,0.)+old-level
+   d.data[k]=level
+
 static func approach34(d):
  var axis=Vector2(-.989746,.142839)
  for x in range(-632,-549):
@@ -360,7 +405,7 @@ static func approach34(d):
    var blend=smoothstep(.15*maxf(t,0.)+.4,6.1+.15*maxf(t,0.),s)*(1.-smoothstep(40.,48.,s))
    blend*=smoothstep(-6.47,-2.36,t)*(1.-smoothstep(41.,49.,t))
    var level=lerpf(old,-13.446+h,blend)
-   if s>34. and t> -13.6:
+   if s>29. and t> -13.6:
     # Sikorskiego. Narrow on the inside of the turn, crown to the west of OSM.
     var inside=49.47-.055*t-.023*maxf(t-18.,0.)-maxf(0.,3.8-t)*.21
     inside+=.147*maxf(0.,t-50.)
@@ -382,7 +427,7 @@ static func approach34(d):
      var throat=edge
      if t>40.83 and t<48.62 and s<47.:
       throat=maxf(edge,minf(2.4-absf(t-45.1),s-30.))
-     if t> -6. and t<40.83:d.data[k+1]=throat
+     if t> -6. and t<52. and (s>40. or absf(t-45.1)<3.):d.data[k+1]=throat
      else:d.data[k+1]=maxf(d.data[k+1],minf(throat,13.58+t))
      if throat> -1. and t> -6. and d.data[k+2]>=0.:d.data[k+2]=1.
    if absf(level-old)<.00001:continue
@@ -585,6 +630,7 @@ static func connect_grid(d,west_needed=true):
  approach31b(d)
  approach33(d)
  approach34(d)
+ approach36(d)
  approach35(d)
  if not west_needed:return
  # The adjacent district owns only its terrain. Reuse the same triangulator,

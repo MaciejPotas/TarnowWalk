@@ -1,6 +1,7 @@
 shader_type spatial;
 render_mode cull_disabled;
 uniform bool warm=false;
+uniform bool shopfront=false;
 uniform float evening=1.;
 uniform sampler2D powder:filter_linear_mipmap_anisotropic, repeat_enable;
 varying vec3 seed;
@@ -48,7 +49,22 @@ void fragment(){
  float trim=1.-smoothstep(.0,.052,abs(uvw.y+.861));
  room*=1.-.53*trim;
  if(seed.y<.46)wall.x=-wall.x;
- if(hit==depth){
+ if(shopfront){
+  room=vec3(.474,.396,.291);
+  if(hit==t.y && wall.y<0.){
+   vec2 grout=abs(fract(vec2(wall.x,hit)*2.)-.5);
+   room=vec3(.67,.62,.56)*mix(1.,.51,smoothstep(.467,.5,max(grout.x,grout.y)));
+  }else if(hit==depth){
+   vec2 board=wall-vec2(.34,.48);
+   room=mix(room,vec3(.38,.022,.021),rect(board,vec2(1.38,.49),pixel));
+   room+=vec3(.68,.53,.27)*rect(board,vec2(1.21,.397),pixel)*step(.81,fract(board.y*8.));
+  }
+  if(hit>1.91){
+   vec2 bar=pos+direction*1.91+vec2(.42,.646);
+   room=mix(room,vec3(.52,.026,.016),rect(bar,vec2(1.374,.526),pixel));
+   room=mix(room,vec3(.76,.652,.49),rect(bar-vec2(0.,.533),vec2(1.42,.041),pixel));
+  }
+ }else if(hit==depth){
   // Picture frames, varied bookcases and individual books on the far wall.
   vec2 art=wall-vec2(-.73+.45*seed.x,.415);
   room=mix(room,shade*.157,rect(art,vec2(.548,.426),pixel));
@@ -79,7 +95,7 @@ void fragment(){
   room=mix(room,shade*.21,rect(doorway,vec2(.485,1.102),pixel));
  }
  // Light and furniture lie on separate planes, with correct side-wall occlusion.
- if(hit>1.82){
+ if(!shopfront && hit>1.82){
   vec2 p=pos+direction*1.82;
   vec2 lamp=p-vec2(1.34*seed.z-.63,.483+.386*seed.x);
   float wire=rect(lamp-vec2(0.,.548),vec2(.011,.458),pixel);
@@ -99,8 +115,8 @@ void fragment(){
  vec2 fold=pos+.118*direction;
  float fabric=smoothstep(.266+.069*seed.x,.29+.078*seed.x,abs(fold.x/dimensions.x)+.05*cos(fold.y*2.85));
  float weave=.64+.219*sin(fold.x*38.+seed.z*10.)+.063*sin(fold.x*109.);
- room=mix(room,shade*weave,fabric*(.47+.465*seed.x));
- if(seed.x<.19){
+ if(!shopfront)room=mix(room,shade*weave,fabric*(.47+.465*seed.x));
+ if(!shopfront && seed.x<.19){
   float blind=smoothstep(.094,.108,fold.y+seed.y*1.22-.61);
   float blade=fract(12.1*fold.y);
   room=mix(room,shade*(.31+.46*blade),blind*(1.-smoothstep(.029,.086,pixel))*.8);

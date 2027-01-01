@@ -7,6 +7,77 @@ const SHOP47=[["E093-front", 416.326995849609, 4.05619192123413, -160.4400024414
 const RYBNA29=[["DBAB-sign",275.76,6.434,-237.79,270.32,7.36,-233.86,56],["DBAB-cassette",265.94,6.81,-237.453,270.27,7.68,-233.803,39],["DBAB-front", 282.265014648438, 5.96554517745972, -246.309005737305, 273.86762864981296, 9.910366743229865, -237.7367301706835, 59.0], ["DBAB-left", 275.5, 6.17000007629395, -243.600006103516, 268.52514928068814, 11.153848815454662, -233.83519901667017, 78.0], ["DBAB-walowa", 270.100006103516, 6.80000019073486, -244.699996948242, 267.18956848142665, 8.670989629468426, -233.05828947691603, 67.0], ["DBAB-return", 284.21, 6.63, -222.72, 273.48, 11.0, -224.05, 68.0], ["DBAB-oriel", 276.35, 12.88, -240.73, 268.54, 13.4, -233.79, 66.0]]
 const GOLD=[["DAC2-walowa",298.6,6.1,-230.73,300.6,11.46,-244.4,71],["DAC2-gate",297.24,5.92,-235.35,299.98,6.06,-244.48,46],["DAC2-corner",277.18,5.68,-233.9,291.5,11.67,-246.2,58],["DAC2-rail",281.87,5.85,-250.54,291.16,8.24,-250.01,56],["DAC2-dormer",296.91,17.23,-234.67,295.8,19.65,-245.49,48]]
 const MOS_VIEWS=[
+ ["36-snow",-632.44,-11.156,70.998,-634.016,-10.626,94.767,45],
+ ["36-front",-632.44,-11.156,70.998,-634.016,-10.626,94.767,45],
+ ["36-right",-651.725,-11.496,82.534,-638.044,-10.636,95.87,54],
+ ["36-left",-612.712,-11.146,82.48,-629.023,-10.896,95.088,57],
+ ["36-walk",-621.528,-11.956,91.679,-631.98,-11.916,93.306,67],
+ ["36-return",-648.051,-11.956,91.076,-637.395,-11.736,93.425,67],
+ ["36-corner",-617.838,-11.896,87.607,-623.854,-11.486,95.214,64],
+ ["36-face",-625.751,-11.936,87.215,-625.929,-11.896,94.163,55],
+ ["36-cut",-620.888,-11.936,93.325,-623.426,-12.166,95.704,63],
+ ["36-hinge",-622.345,-12.446,94.84,-623.587,-12.496,95.76,60],
+ ["36-threshold",-622.179,-13.21,94.63,-623.306,-13.476,95.699,63],
+ ["36-canopy",-617.425,-8.894,92.849,-623.455,-10.736,95.644,59],
+ ["36-side",-611.125,-11.366,99.524,-621.934,-10.946,99.362,52],
+ ["36-window",-617.021,-11.966,98.861,-621.292,-11.886,99.677,61],
+ ["36-sill",-619.294,-12.525,100.086,-621.235,-12.866,99.409,57],
+ ["36-sign",-617.485,-9.859,100.77,-620.972,-10.256,100.515,53],
+ ["36-seam",-618.042,-10.436,103.027,-620.65,-9.936,102.484,56],
+ ["36-turn",-618.132,-11.996,109.617,-621.035,-10.866,100.624,65],
+ ["36-store",-633.474,-11.815,83.557,-633.717,-11.216,93.974,48],
+ ["36-shopwest",-642.043,-11.876,88.361,-633.997,-12.016,93.967,52],
+ ["36-shopeast",-625.997,-11.876,89.54,-632.997,-12.066,93.992,57],
+ ["36-main",-631.517,-11.956,90.267,-631.608,-12.226,94.025,57],
+ ["36-glass",-631.085,-11.956,92.282,-631.638,-12.166,94.025,62],
+ ["36-menu",-629.241,-11.996,91.282,-629.768,-12.186,94.07,56],
+ ["36-name",-629.836,-11.196,87.356,-631.237,-10.555,93.173,45],
+ ["36-second",-635.546,-11.956,90.588,-635.507,-12.246,93.931,59],
+ ["36-step",-634.734,-13.065,92.609,-635.467,-13.405,93.932,61],
+ ["36-awning",-633.151,-12.046,91.677,-632.997,-11.373,93.992,67],
+ ["36-divide",-639.698,-11.966,89.828,-639.875,-11.636,93.825,66],
+ ["36-branch",-642.019,-11.956,86.771,-641.995,-11.606,93.773,52],
+ ["36-end",-649.09,-11.926,89.39,-645.389,-12.136,94.731,61],
+ ["36-west",-654.091,-11.546,97.581,-646.423,-11.126,97.767,62],
+ ["36-westwalk",-650.176,-11.996,103.618,-646.586,-11.496,95.853,61],
+ ["36-gutter",-645.269,-9.735,91.033,-643.88,-10.894,93.548,59],
+ ["36-westbase",-646.441,-13.136,93.155,-645.493,-13.296,94.479,62],
+ ["36-backwest",-653.38,-9.606,109.502,-642.172,-10.486,101.081,63],
+ ["36-back",-641.172,-11.595,112.509,-640.197,-10.746,102.12,59],
+ ["36-yard",-638.258,-11.926,107.008,-637.005,-12.096,102.097,62],
+ ["36-courtside",-640.89,-11.966,112.806,-634.337,-11.396,107.963,61],
+ ["36-office",-603.35,-11.546,108.905,-620.35,-10.706,108.693,48],
+ ["36-officeangle",-611.08,-11.946,97.664,-620.436,-10.856,108.501,53],
+ ["36-reverse",-611.601,-11.946,119.128,-620.307,-11.386,106.913,54],
+ ["36-officewalk",-617.536,-11.926,116.373,-619.692,-11.706,106.318,63],
+ ["36-entry",-628.12,-6.671,120.601,-627.17,-8.512,114.72,54],
+ ["36-windows",-613.264,-11.03,105.244,-620.135,-10.196,105.187,52],
+ ["36-officebase",-640.324,-11.945,103.487,-636.741,-12.31,108.91,61],
+ ["36-officecorner",-617.113,-11.928,103.091,-619.926,-11.446,106.072,62],
+ ["36-south",-627.824,-11.922,128.127,-627.508,-10.917,115.131,49],
+ ["36-southleft",-615.387,-11.846,123.047,-623.485,-11.326,114.228,59],
+ ["36-southright",-642.65,-11.836,120.766,-631.459,-11.366,113.035,56],
+ ["36-rail",-634.877,-11.788,116.36,-635.422,-11.979,111.028,67],
+ ["36-edge",-635.346,-12.075,108.372,-635.771,-11.674,114.934,58],
+ ["36-yardwalk",-640.686,-11.672,116.752,-637.323,-11.9,112.933,65],
+ ["36-joining",-632.452,-5.216,122.442,-626.791,-9.348,114.758,62],
+ ["36-westdoor",-649.061,-11.987,100.141,-647.341,-12.134,96.018,57],
+ ["36-court",-628.568,-11.956,117.556,-628.309,-10.946,106.889,64],
+ ["36-passage",-628.078,-11.996,108.935,-628.291,-12.046,118.523,62],
+ ["36-roof",-633.706,3.394,81.971,-634.07,-9.286,96.967,56],
+ ["36-slope",-638.047,-3.606,95.98,-631.982,-10.726,93.356,58],
+ ["36-eastcap",-618.034,-4.606,95.685,-625.524,-9.226,98.064,57],
+ ["36-westcap",-650.989,-2.606,93.445,-643.082,-9.016,97.348,55],
+ ["36-light",-637.84,-5.925,87.442,-631.727,-9.986,95.653,54],
+ ["36-stacks",-634.28,-4.602,105.634,-634.118,-8.296,98.966,63],
+ ["36-valley",-628.611,2.174,102.431,-629.911,-8.746,102.419,61],
+ ["36-split",-636.492,-8.376,92.066,-635.37,-9.426,96.545,63],
+ ["36-flat",-628.688,2.394,122.125,-627.363,-8.606,109.133,56],
+ ["36-ridge",-614.752,-0.765,105.548,-622.563,-8.606,105.488,61],
+ ["36-plan",-633.228,22.394,103.499,-633.24,-10.666,103.989,57],
+ ["36-context",-599.571,-0.606,76.797,-628.144,-11.606,100.111,49],
+ ["36-cross",-604.224,-11.966,103.692,-620.774,-11.736,97.699,59],
+ ["36-street",-603.734,-11.29,124.71,-615.511,-11.896,103.419,52],
  ["35-historic",-816.602,-12.076,91.455,-793.43,-10.496,72.67,22],
  ["35-moulding",-795.313,-9.196,74.815,-796.06,-9.379,72.651,47],
  ["35-utility",-794.154,-12.606,74.676,-794.851,-13.111,72.592,51],
@@ -1224,6 +1295,8 @@ const SCOPES={
  "mos30group":[["D74B","E056","E192","osm-1036991611","E0D5"],[-508,91],["30-snow","30-front","30-right","30-walk","30-return","30-door","30-sill","30-base","30-recess","30-lip","30-over","30-bay","30-cheek","30-rails","30-crown","30-corner","30-party","30-Pflank","30-Pstreet","30-Pside","30-Psills","30-Pdetail","30-Pbay","30-Pbalcony","30-Pcheek","30-Psteps","30-Pjoin","30-Pview","30-ridge","30-hip","30-stack","30-context","30-west","30-shaft","30-threshold","30-entry","30-tops","30-party28","30-passage","30-join7","30-close","30-rearnew","30-yardnew","30-skylights","30-rain","30-wide","30-turn","30-seal"]],
  "mos31b":[["osm-1021606367"],[-768,62],["31b-snow","31b-front","31b-left","31b-right","31b-walk","31b-return","31b-gate","31b-post","31b-detail","31b-coping","31b-drive","31b-exit","31b-side","31b-inset","31b-yard","31b-gap","31b-ledge","31b-flat","31b-seam","31b-door","31b-sill","31b-ground","31b-roof","31b-ridge","31b-gable","31b-rear","31b-west","31b-east","31b-back","31b-corner","31b-plan","31b-bed","31b-heel","31b-lock","31b-joint","31b-knee","31b-turn","31b-cross","31b-pair","31b-context"]],
  "mos31bgroup":[["osm-1021606367","E8F1","E7E6"],[-768,62],["31b-snow","31b-front","31b-left","31b-right","31b-walk","31b-return","31b-gate","31b-post","31b-detail","31b-coping","31b-drive","31b-exit","31b-side","31b-inset","31b-yard","31b-gap","31b-ledge","31b-flat","31b-seam","31b-door","31b-sill","31b-ground","31b-roof","31b-ridge","31b-gable","31b-rear","31b-west","31b-east","31b-back","31b-corner","31b-plan","31b-bed","31b-heel","31b-lock","31b-joint","31b-knee","31b-turn","31b-cross","31b-pair","31b-context","31-walk","31-garden","31-terrace","31-steps","31-turn","31-west","31-link"]],
+ "mos36":[["DEBC","DEBD","DEBE","DA70"],[-633,104],["36-snow","36-front","36-right","36-left","36-walk","36-return","36-corner","36-face","36-cut","36-hinge","36-threshold","36-canopy","36-side","36-window","36-sill","36-sign","36-seam","36-turn","36-store","36-shopwest","36-shopeast","36-main","36-glass","36-menu","36-name","36-second","36-step","36-awning","36-divide","36-branch","36-end","36-west","36-westwalk","36-gutter","36-westbase","36-backwest","36-back","36-yard","36-courtside","36-office","36-officeangle","36-reverse","36-officewalk","36-entry","36-windows","36-officebase","36-officecorner","36-south","36-southleft","36-southright","36-court","36-passage","36-roof","36-slope","36-eastcap","36-westcap","36-light","36-stacks","36-valley","36-split","36-flat","36-ridge","36-plan","36-context","36-cross","36-street"]],
+ "mos36group":[["DEBC","DEBD","DEBE","DA70","E86B"],[-633,104],["36-snow","36-front","36-right","36-left","36-walk","36-return","36-corner","36-face","36-cut","36-hinge","36-threshold","36-canopy","36-side","36-window","36-sill","36-sign","36-seam","36-turn","36-store","36-shopwest","36-shopeast","36-main","36-glass","36-menu","36-name","36-second","36-step","36-awning","36-divide","36-branch","36-end","36-west","36-westwalk","36-gutter","36-westbase","36-backwest","36-back","36-yard","36-courtside","36-office","36-officeangle","36-reverse","36-officewalk","36-entry","36-windows","36-officebase","36-officecorner","36-joining","36-southleft","36-southright","36-court","36-passage","36-roof","36-slope","36-eastcap","36-westcap","36-light","36-stacks","36-valley","36-split","36-flat","36-ridge","36-plan","36-context","36-cross","36-street","36-rail","36-edge","36-yardwalk","36-westdoor"]],
  "mos35":[["DF42"],[-791,65],["35-snow","35-front","35-left","35-right","35-walk","35-return","35-entry","35-step","35-handle","35-portrait","35-plinth","35-pair","35-window","35-sill","35-relief","35-belt","35-cornice","35-bracket","35-eave","35-west","35-east","35-gate","35-drive","35-gable","35-seam","35-joint","35-rear","35-garden","35-annex","35-terrace","35-flat","35-back","35-hip","35-roof","35-ridge","35-antenna","35-stack","35-detail","35-plan","35-context","35-historic","35-moulding","35-utility","35-loss","35-returns","35-riser","35-landing","35-profile","35-soffit","35-driveway","35-wallwest","35-abuts"]],
  "mos35group":[["DF42","DE7A","D6A9","DF41"],[-791,65],["35-snow","35-front","35-left","35-right","35-walk","35-return","35-entry","35-step","35-handle","35-portrait","35-plinth","35-pair","35-window","35-sill","35-relief","35-belt","35-cornice","35-bracket","35-eave","35-west","35-east","35-gate","35-drive","35-gable","35-seam","35-joint","35-rear","35-garden","35-annex","35-terrace","35-flat","35-back","35-hip","35-roof","35-ridge","35-antenna","35-stack","35-detail","35-plan","35-context","35-historic","35-moulding","35-utility","35-loss","35-returns","35-riser","35-landing","35-profile","35-soffit","35-driveway","35-wallwest","35-abuts"]],
  "mos34":[["DF77"],[-588,108],["34-snow","34-front","34-left","34-right","34-walk","34-return","34-entry","34-door","34-threshold","34-bay","34-rail","34-first","34-life","34-hatch","34-grille","34-stucco","34-high","34-joint","34-stack","34-corner","34-wing","34-wingnorth","34-wingsouth","34-hedge","34-gate","34-steps","34-porch","34-awning","34-under","34-gallery","34-gallerytop","34-south","34-garden","34-court","34-rear","34-east","34-eaves","34-roof","34-ridge","34-dormer","34-valley","34-seam","34-vent","34-gray","34-plan","34-context","34-seam32","34-return32","34-valleys","34-panels","34-rooflight","34-stairs","34-sidewalk","34-approach","34-cornerplan","34-junction","34-cross","34-turn","34-street","34-rafters","34-southfield","34-fixings"]],
@@ -1366,7 +1439,7 @@ func start():
  for arg in OS.get_cmdline_user_args():
   if arg.begins_with("--area="):group_name=arg.trim_prefix("--area=")
  # Both 40 m van runs plus the continuous 69 m walk take 55 physics seconds.
- if group_name in ["mos34","mos34group"]:deadline.time_left=144.
+ if group_name in ["mos36","mos36group","mos34","mos34group"]:deadline.time_left=144.
  if group_name in ["mos33","mos33group","mos32","mos32group","mos31","mos31group","mos29","mos29group"]:deadline.time_left=72.
  if not SCOPES.has(group_name):
   get_tree().quit(2)
@@ -2471,6 +2544,10 @@ func start():
    push_error("D74B profiles")
    get_tree().quit(1)
    return
+  if group_name in ["mos36","mos36group"] and not await check_house36(ground):
+   push_error("36 approach")
+   get_tree().quit(1)
+   return
   if group_name in ["mos35","mos35group"] and not await check_house35(ground):
    push_error("35 entrance")
    get_tree().quit(1)
@@ -2665,6 +2742,8 @@ func start():
    for p in [[-483.,76.],[-492.,78.],[-477.,87.],[-493.,99.]]:probes.append(p)
   if group_name in ["mos31b","mos31bgroup"]:
    for p in [[-768.,74.],[-762.,73.],[-762.8,53.],[-770.,68.]]:probes.append(p)
+  if group_name in ["mos36","mos36group"]:
+   for p in [[-619.,98.],[-631.,91.],[-643.,91.],[-618.,111.]]:probes.append(p)
   if group_name in ["mos35","mos35group"]:
    for p in [[-796.,74.],[-791.,74.],[-785.,74.],[-784.,65.]]:probes.append(p)
   if group_name in ["mos34","mos34group"]:
@@ -3858,6 +3937,86 @@ func check_house30(space):
  back.reverse()
  back.append(f.pt(.31,0.,1.29))
  return await trace_walks([front,walk,back],30)
+
+func check_house36(space):
+ var grade=preload("res://v660/promenade.gd")
+ var f=preload("res://v660/moscickiego/fronts.gd").new()
+ f.plane(-624.,94.21,-633.99706,93.96748)
+ var slope=0.
+ var err=0.
+ var count=0
+ var head=10.
+ var cover=0
+ var worst=Vector3.ZERO
+ for sample in [[0.,201.23],[2.,201.22],[4.,201.21],[6.,201.17],[8.,201.16],[10.,201.19],[12.,201.23],[14.,201.25],[16.,201.24],[18.,201.24],[20.,201.24],[22.,201.19]]:
+  var p=f.pt(sample[0],sample[1]-214.846,1.4)
+  err=maxf(err,absf(grade.floor_sample(scene,p)-p.y))
+ for sample in [[0.,201.13],[2.,201.17],[4.,201.19],[6.,201.22],[8.,201.22],[10.,201.25],[13.,201.31],[16.,201.35],[19.,201.44]]:
+  var p=f.pt(23.5,sample[1]-214.846,-sample[0])
+  err=maxf(err,absf(grade.floor_sample(scene,p)-p.y))
+ for i in 321:
+  for j in 12:
+   var p=f.pt(-2.41+i*.081,1.,.37+j*.216)
+   p.y=grade.floor_sample(scene,p)
+   var ray=space.intersect_ray(PhysicsRayQueryParameters3D.create(p+Vector3.UP*.358,p-Vector3.UP*.35))
+   if not ray or ray.normal.y<.85 or absf(ray.position.y-p.y)>.019:
+    print("TW_MOS way36 ",p," ",ray)
+    return false
+   var value=Vector2(ray.normal.x,ray.normal.z).length()/ray.normal.y
+   if value>slope:
+    slope=value
+    worst=p
+   if i>=31 and i<277 and j<4:
+    var up=space.intersect_ray(PhysicsRayQueryParameters3D.create(p+Vector3.UP*.528,p+Vector3.UP*2.9))
+    if not up:return false
+    head=minf(head,up.position.y-p.y)
+    cover+=1
+   count+=1
+ print("TW_MOS grade36 ",count," ",slope," ",err," ",worst," ",cover," ",head)
+ var hits=0
+ var threshold=0.
+ var route=[f.pt(-5.689,0.,-10.1),f.pt(-5.1,0.,-5.),f.pt(-3.623,0.,-.172)]
+ for id in ["DEBC","DEBD","DEBE"]:
+  for entry in scene.entrance_points[id]:
+   for i in range(-4,5):
+    for j in range(-1,2):
+     var p=entry[0]+entry[2]*i*.103+Vector3.UP*j*.71
+     var hit=space.intersect_ray(PhysicsRayQueryParameters3D.create(p+entry[1]*.726,p-entry[1]*.19))
+     if not hit or not str(hit.collider.name).begins_with(id+"_Shop") or hit.position.distance_to(p)>.004:
+      print("TW_MOS wall36 ",p," ",hit)
+      return false
+     hits+=1
+   var toe=entry[0]+entry[1]*.341
+   threshold=maxf(threshold,absf(entry[0].y-entry[3]*.5-grade.floor_sample(scene,toe)))
+   var outside=entry[0]+entry[1]*(2.45 if id=="DEBD" else 2.98)
+   toe.y=0.
+   outside.y=0.
+   route.append_array([outside,toe,outside])
+   if id=="DEBC":route.append(f.pt(.31,0.,2.43))
+   if id=="DEBE":route.append(f.pt(23.61,0.,2.527))
+ route.append(f.pt(25.35,0.,-7.22))
+ print("TW_MOS entry36 ",hits," ",threshold)
+ var back=route.duplicate()
+ back.reverse()
+ if not await trace_walks([route,back],36):return false
+ var aisle=10.
+ var corner=10.
+ var samples=0
+ for i in 106:
+  for s in [10.345,10.65,10.955,11.31,11.629]:
+   var p=f.pt(s,0.,-10.513-i*.099)
+   p.y=grade.floor_sample(scene,p)
+   var ray=space.intersect_ray(PhysicsRayQueryParameters3D.create(p+Vector3.UP*1.41,p+Vector3.UP*2.83))
+   if not ray:return false
+   if s<11.:aisle=minf(aisle,ray.position.y-p.y)
+   else:corner=minf(corner,ray.position.y-p.y)
+   samples+=1
+ print("TW_MOS canopy36 ",samples," ",aisle," ",corner)
+ var yard=[f.pt(24.686,0.,-1.71),f.pt(24.861,0.,-9.447),f.pt(10.65,0.,-9.445),f.pt(10.65,0.,-22.46)]
+ var retreat=yard.duplicate()
+ retreat.reverse()
+ if not await trace_walks([yard,retreat],360):return false
+ return aisle>1.91 and corner>1.83 and hits==108 and threshold<.16 and slope<.12 and head>2.12 and err<.08
 
 func check_house35(space):
  var grade=preload("res://v660/promenade.gd")
@@ -5586,7 +5745,7 @@ func terrain_and_finishes(d):
  elif group_name.begins_with("mos"):
   var terrain=preload("res://v660/moscickiego/terrain.gd")
   terrain.connect_grid(d,center[0]-half<d.X)
-  if group_name in ["mos34","mos34group","mos32","mos32group","mos30","mos30group","mos120","mos120group","mos28","mos28group","mos26","mos26group","mos24","mos24group"]:
+  if group_name in ["mos36","mos36group","mos34","mos34group","mos32","mos32group","mos30","mos30group","mos120","mos120group","mos28","mos28group","mos26","mos26group","mos24","mos24group"]:
    d.street_correction=preload("res://v660/strusinska_grade.gd").correct(d)
   terrain.convent_court(d)
   terrain.corner24(d)
@@ -5675,7 +5834,7 @@ func capture():
     preload("res://v660/models.gd").parked(car.get_child(0),v[0]=="park-snow")
   if v[0] in ["las-front","sow-front"]:
    for canopy in scene.canopies:canopy.show()
-  if v[0] in ["35-front","34-front","33-front","32-front","31b-front","31-front","30-front","29-front","120-front","28-front","27-front","26-front","25-front","24-front","23-front","21-front","22-front","20-front","18-front","17-front","las-front","tower-front","sow-front","E0CF-base","fork-south","bay-front","eight-front","six-front","pair-road","four-front","strip-overview"] or v[0] in ["16-front","16-opposite","2a-front"]:
+  if v[0] in ["36-front","35-front","34-front","33-front","32-front","31b-front","31-front","30-front","29-front","120-front","28-front","27-front","26-front","25-front","24-front","23-front","21-front","22-front","20-front","18-front","17-front","las-front","tower-front","sow-front","E0CF-base","fork-south","bay-front","eight-front","six-front","pair-road","four-front","strip-overview"] or v[0] in ["16-front","16-opposite","2a-front"]:
    scene.mat.set_shader_parameter("winter",false)
    for roof in scene.roof_materials:roof.set_shader_parameter("winter",false)
   if v[0]=="E092-summer":

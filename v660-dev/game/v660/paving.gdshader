@@ -170,7 +170,7 @@ void fragment(){
  vec2 bumps=vec2(0.);
  if(margin> -1.08){
   for(int i=p.x< -158. ? 0 : 27;i<zebra.length();i++){
-   if(i==16 || i==2)continue; // Sikorskiego is surveyed in the corner frame below.
+   if(i==16 || i==2 || i==6 || i==9)continue; // Sikorskiego is surveyed in the corner frame below.
    vec2 offset=p-zebra[i].xy;
    if(dot(offset,offset)>(i==30?77.:(i==13?49.:31.)))continue;
    vec2 axis=zebra[i].zw;
@@ -320,6 +320,17 @@ void fragment(){
   float ends=max(strip(p.x+326.12,.078,pix),strip(p.x+295.07,.078,pix));
   float bay=strip(p.x+310.61,15.51,pix);
   paint=max(paint,max(ends*strip(offset-.948,.948,pix),bay*dash*strip(offset,.083,pix)));
+ }
+ if(p.x> -658. && p.x< -624. && p.y>76. && p.y<99.){
+  vec2 rel=p-vec2(-624.,94.21);
+  float s=dot(rel,vec2(-.999706,-.024252));
+  float t=dot(rel,vec2(-.024252,.999706));
+  float crosswalk=strip(s-7.63+.024*(t+5.),1.99,pix);
+  ramp=max(ramp,max(crosswalk,strip(t+2.17,1.63,pix)*step(23.8,s)));
+  float band=t-.024*(s-7.63);
+  paint=max(paint,crosswalk*strip(band+9.78,4.96,pix)*strip(fract(band+.54)-.5,.249,pix));
+  float stop=strip(s-12.64+.024*(t+4.59),.247,pix)*strip(t+7.696,3.105,pix);
+  paint=max(paint,stop*strip(fract(t+.32)-.5,.264,pix));
  }
  if(p.x> -628. && p.x< -568. && p.y>78. && p.y<175.){
   vec2 rel=p-vec2(-558.4,90.04);

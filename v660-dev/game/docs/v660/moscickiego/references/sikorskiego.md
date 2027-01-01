@@ -105,3 +105,65 @@ W tabeli przy każdym krawężniku kolejno s i H po stronie jezdni. Po drugiej s
 | 36,95 | 188,701 + 0,01106s + 0,75400t | 223 | 244,693 − 0,01028s − 0,74945t | 200 |
 
 Na pierwszych trzech połaciach południowych widać po trzy ciemne prostokątne panele we wspólnej srebrnej ramie. Dla p = 18,95 / 24,95 / 30,95 przybliżony zasięg w ALS od s 16,42 do 19,92 i t od p + 0,22 do p + 1,94. Odstępy poprzecznych podziałów przy s ok. 17,55 i 18,73. H≈217,02 − 0,75(t − p), górna krawędź H 216,85, dolna 215,56. Około 3,50 × 2,15 m po skosie i 0,2–0,3 m pionowo nad połacią. Na ortofotomapie zasięg przesunięty o ok. 0,4 m ku większym s i ok. 0,7 m ku większym t. Wyniesienie i powtarzalność przemawiają za zespołami paneli, ich dokładnej technologii nie potwierdzono. Czwarty szczyt jest wolny.
+
+### Zachodni narożnik Sikorskiego i Mościckiego aż do Ujejskiego · wyłącznie układ dom36
+
+Od tego miejsca współrzędne w układzie [dom36](dom36.md) i [dom40](dom40.md), z początkiem na DEBC. [X,Z] = [−624.00,94.21] + s [−0.999706,−0.024252] + t [−0.024252,0.999706]. s wzrasta ku zachodowi. Na chodniku przed witrynami t jest ujemne. Kontrola przeliczenia z pierwszej części karty na wspólnym [węźle skrzyżowania](https://www.openstreetmap.org/node/584467152) w [−612.60,84.22] daje s,t (−11,15 / −10,26).
+
+[Ortofotomapa całości](https://mapy.geoportal.gov.pl/wss/service/PZGIK/ORTO/WMS/HighResolution?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Raster&STYLES=&SRS=EPSG:2180&BBOX=641515.21,240054.85,641571.21,240110.85&WIDTH=1000&HEIGHT=1000&FORMAT=image/jpeg), [wlot Ujejskiego](https://mapy.geoportal.gov.pl/wss/service/PZGIK/ORTO/WMS/HighResolution?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Raster&STYLES=&SRS=EPSG:2180&BBOX=641510.71,240056.35,641542.71,240088.35&WIDTH=1000&HEIGHT=1000&FORMAT=image/jpeg), [wyspa na północnym wlocie](https://mapy.geoportal.gov.pl/wss/service/PZGIK/ORTO/WMS/HighResolution?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Raster&STYLES=&SRS=EPSG:2180&BBOX=641548.21,240087.25,641574.21,240113.25&WIDTH=1000&HEIGHT=1000&FORMAT=image/jpeg), [ALS 2025 arkusz 1-3](dom29.md), [ramiona sygnalizacji od wschodu](https://tarnow.ikc.pl/wp-content/uploads/2022/09/305523102_649850616710480_6545633300466772538_n.jpg), [przejście na wprost muzeum](https://www.modernizacjaroku.org.pl/sites/default/files/object/2022-04/13_11_18_20220405101408_0.jpg), [widok od północnego wschodu](https://www.modernizacjaroku.org.pl/sites/default/files/object/2022-04/13_11_20_20220405101408_1.jpg). Wysokie krawężniki z różnicy median H na sąsiednich pasach szerokości 0,43 m w skanie. Gdzie brak uskoku, dołączono interpolację łuku na podstawie ortofotomapy i przekrojów z początku karty. Niepewność na obniżonych odcinkach do ok. 0,5 m.
+
+### Krawędzie Mościckiego · s,t w układzie dom36
+
+| s | t przy DEBC–DEBE | H jezdni / chodnika | t od muzeum | H jezdni / zieleni |
+|---:|---:|---:|---:|---:|
+| 0 | −3,05 | 201,13 / 201,21 | – | – |
+| 1 | −3,50 | 201,11 / 201,21 | – | – |
+| 2 | −3,90 | 201,11 / 201,19 | – | – |
+| 3 | −4,28 | 201,10 / 201,21 | – | – |
+| 4 | −4,48 | 201,10 / 201,18 | – | – |
+| 5 | −4,30 | 201,10 / 201,17 | – | – |
+| 7,65 | ≈−4,4 | 201,09 / obniżenie | ≈−15,2 | 201,06 / obniżenie |
+| 10 | ≈−4,3 | 201,10 / obniżenie | ≈−15,1 | 201,07 / obniżenie |
+| 12 | −4,30 | 201,09 / 201,17 | −14,92 | 201,06 / 201,11 |
+| 14 | −4,30 | 201,08 / 201,15 | −14,82 | 201,08 / 201,14 |
+| 16 | −4,15 | 201,07 / 201,18 | −14,85 | 201,10 / 201,17 |
+| 18 | −4,05 | 201,05 / 201,16 | −14,70 | 201,11 / 201,18 |
+| 20 | −4,03 | 201,05 / 201,17 | −14,45 | 201,09 / 201,18 |
+| 21 | −4,00 | 201,05 / 201,14 | −14,40 | 201,11 / 201,18 |
+| 22 | −3,83 | 201,04 / 201,14 | −14,27 | 201,12 / 201,19 |
+| 23 | −3,13 | 201,03 / 201,16 | −14,25 | 201,12 / 201,19 |
+| 24 | wlot | – | −14,15 | 201,12 / 201,21 |
+| 26 | wlot | – | −14,15 | 201,12 / 201,21 |
+| 28 | wlot | – | −14,12 | 201,10 / 201,19 |
+| 29 | wlot | – | −14,07 | 201,10 / 201,18 |
+
+- Łuk zachodni Sikorskiego od DEBC ku DA70 prowadzi przez s,t (−0,50 / −2,88) (−1,75 / −2,08) (−2,71 / −1,23) (−3,51 / −0,35) (−4,32 / 0,53) (−4,74 / 1,47) (−5,10 / 2,43) (−5,66 / 3,35) (−6,12 / 4,28) (−6,65 / 6,22). Przy zebrze obniżenie z H ok. 201,20 do 201,17. Dalej na t 7 / 9 / 11 / 14 / 16 / 19 / 22 / 24 odpowiednio s −6,55 / −6,82 / −7,15 / −7,37 / −7,52 / −7,75 / −8,12 / −8,30. Góra krawężnika H 201,28 / 201,34 / 201,35 / 201,39 / 201,41 / 201,44 / 201,48 / 201,48. Przy t 22 do 24 wschodnia ściana po drugiej stronie chodnika należy już do E86B.
+- [Wlot Ujejskiego](https://www.openstreetmap.org/way/190219816) zaczyna się na południe od s,t (27,65 / −8,86). Wschodni krawężnik przez (23,05 / −3,00) (24,25 / −2,00) do (25,83 / 2,00) (25,93 / 3,00) (26,15 / 5,00) (26,10 / 6,00). Na t 3,0 uskok z 201,04 na 201,15. Zachodni krawężnik przy t −3 / −2 / 2 / 3 ma s 34,80 / 34,45 / 32,95 / 32,80. [Przekroczenie jezdni](https://www.openstreetmap.org/node/8596268617) w s 28,01 t −2,17 na H 201,07 bez zebry na aktualnej ortofotomapie. Nie przenosić na Ujejskiego oznakowania z głównego skrzyżowania.
+- [Zieleń przed muzeum](https://www.openstreetmap.org/way/1138961240) od strony jezdni zgodnie z tabelą, od drugiej strony po łamanej (29,01 / −14,27) (27,69 / −17,78) (15,03 / −17,81) (12,47 / −16,24) (10,12 / −16,30) (9,76 / −15,13). Niska trawa, H przeważnie 201,14–201,18. [Punkt drzewa OSM](https://www.openstreetmap.org/node/10616261798) w s 15,25 t −16,53 nie ma widocznej korony na ortofotomapie ani w skanie 2025 r. Nie powielać drzewa z dawnego zdjęcia. Po stronie DEBC–DEBE przed witrynami ciągła kostka aż do krawężnika. Duża korona na zachodzie przy Ujejskiego, na s 27,43–34,0 t 5,34–14,80, H do 213,24, rośnie po stronie kamienicy [Ujejskiego 26](dom44.md).
+
+### Przejścia, malowanie i wyspa · s,t w układzie dom36
+
+- [Zebra przed DEBD](https://www.openstreetmap.org/way/971763575) bez wyspy, środek (7,65 / −9,59) H 201,17. Dziesięć pasów ok. 4 × 0,5 m. Skrajny północny od (5,88 / −14,56) do (9,85 / −14,46), południowy od (5,65 / −5,09) do (9,62 / −5,00). Na chodniku północnym żółty pas i oznaczenia pieszo-rowerowe. Linia zatrzymania z krótkich białych prostokątów dla dwóch pasów przed DEBE między (12,79 / −10,80) a (12,64 / −4,59). Na dojeździe dwa zestawy strzałek w rejonie s 17–21 i 31–35. Lewy pas w lewo i na wprost, prawy na wprost i w prawo. Wzdłuż t ok. −7,85 rozdzielenie pasów, podwójna ciągła przy t ok. −11,1.
+- [Zebra od DEBC przez Sikorskiego](https://www.openstreetmap.org/way/1036649388) ma środek (−13,13 / 2,64), H 201,23. Przy zachodnim końcu pierwszy pełny pas od ok. (−6,06 / 1,90) do (−7,10 / 5,69). Po przeciwnej stronie dalsze pasy do (−17,76 / −0,73) i (−18,59 / 3,45). Zasięg od strony galerii uwzględnia skrócenie ostatniego pasa na łuku.
+- [Przejście na północ od skrzyżowania](https://www.openstreetmap.org/way/971763574) ma dwie podniesione głowice i płaską nawierzchnię pomiędzy nimi. W [OSM](https://www.openstreetmap.org/node/8994120694) brak wyspy na samej osi przejścia. Po zachodniej stronie siedem białych pasów w polu (−0,60 / −29,94) (−7,23 / −31,12) (−7,95 / −27,15) (−1,19 / −25,98). Po wschodniej cztery do (−13,62 / −32,26) (−14,21 / −28,37). Od strony skrzyżowania dołączony czerwony przejazd o szer. ok. 2,1 m, południowy skraj od (−1,46 / −23,54) przez (−8,45 / −24,80) do (−14,68 / −26,23).
+- Północna głowica, szerokość ok. 2 m, łuk przez (−6,93 / −32,77) (−7,78 / −33,96) (−8,94 / −33,29), końce przy zebrze (−9,06 / −31,60) (−7,15 / −31,30). H przy środku 200,91 wobec jezdni ok. 200,79. Południowa przy przejeździe (−8,45 / −24,77) (−10,52 / −25,16) i łuk (−10,74 / −23,69) (−9,75 / −22,49) (−8,64 / −23,14). H 201,05 wobec jezdni ok. 200,91. Między nimi spadek od H 200,91 do 200,84 bez uskoku na drodze pieszego. Na południe od głowicy biały klin z ukośnymi pasami do ok. (−9,37 / −18,71). Po wschodniej stronie jezdni dodatkowy rząd białych trójkątów przed włączeniem pasa skrętu od strony galerii.
+
+### Maszty, oprawy i sygnalizacja · s,t w układzie dom36
+
+Odczyty dla opraw i poprzeczek opisują obiekty nad ziemią. Pozycja oprawy różni się od podstawy słupa o długość wysięgnika. Na zdjęciach przy skrzyżowaniu widać srebrnoszare maszty, łukowe wsporniki, czarne głowice sygnalizatorów i niebieskie znaki D-6.
+
+| Rejon | Pozycje i poziomy z ALS 2025 |
+|---|---|
+| DEBD przed wschodnim końcem lokalu | Podpora ok. (3,75 / −3,45) H gruntu 201,20. Głowica H 205,16–205,17. Łuk od (3,60 / −4,41) H 207,19 do (2,79 / −10,38) H 207,76. Oprawa (2,44 / −3,84) H 210,31. Zdjęcie od wschodu potwierdza dwa sygnalizatory nad jezdnią. |
+| Zachodni koniec zebry przed DEBD | Słup ok. (10,34 / −3,36) H gruntu 201,13. Głowice i tablice w zakresie s 10,11–10,77 t −3,83 do −2,68 H 203,68–204,99. Odrębna oprawa (9,52 / −3,97) H 208,23. |
+| Narożnik DEBE | Dwie oprawy o odmiennym kierunku przy (22,38 / −2,94) H 208,21 oraz (21,65 / −3,80) H 210,25. Grunt w pobliżu H 201,16. Zdjęcie dołu słupa niepotwierdzone. |
+| DEBC i DA70 | Krótka głowica s −4,31 do −4,13 t 1,28–1,32 H 205,09. Oprawy (−3,60 / 3,55) H 208,39 i (−5,58 / 11,67) H 210,50. |
+| Północny koniec zebry przed muzeum | Oprawa (4,35 / −16,85) H 208,20. Głowica s 5,53–5,81 t ok. −17 H 203,92–204,87. Na zdjęciu słup z niebieskim D-6. |
+| Północny wlot przy murze muzeum | Podpora (0,78 / −22,85), głowice H 203,94–204,97. Łuk od ok. (0,34 / −22,93) do (−7,08 / −24,42), H 206,55–207,39. Z fotografii dwie głowice na ramieniu. Słup z D-6 przy s 0,5–0,7 t ok. −30,5 H do 204,55. |
+| Głowice wyspy | Północna ma odbicia przy (−7,79 / −33,19) H 203,50 i (−8,15 / −31,71) H 204,65. Południowa przy (−9,64 / −23,40) H 203,64 i (−9,32 / −24,69) H 204,54. Nad samym przejściem płaskie skupienie s −8,84 do −8,35 t −28,52 do −27,83 H 203,93–204,01. Nie wynika z niego podpora na środku przejścia. |
+
+### Zachodni fragment elewacji widoczny za przejściem
+
+Na dużym [zdjęciu muzeum](https://www.modernizacjaroku.org.pl/sites/default/files/object/2022-04/13_11_20_20220405101408_1.jpg) skrajnie po lewej w tle widać również styk DEBD i DEBE, częściowo zasłonięty słupem i murem muzeum. To uzupełnienie [karty nr 40](dom40.md). Ciemny cokół, kremowa ściana, czerwona tablica menu z zielonkawoniebieskim dołem powtórzona po zachodniej stronie lokalu. Na lewo czarne odręczne litery i czerwone krzesło, na prawo czerwone pole i ciemna pionowa rama. Dwie szare skrzynki agregatów na ścianie ponad niższym daszkiem i ciemne przewody. Na górnej krawędzi niskie czerwone zakończenia.
+
+W podglądzie o szerokości 1800 px druga tablica zajmuje x ok. 60–97 px, czerwone pole x ok. 116–145 px. Z przybliżonej perspektywy kadru względem końców ogrodzenia, szczytu muzeum i zachodniego końca wyższego dachu, przy ogniskowej 21 mm z EXIF, oś tablicy wypada w pobliżu s 15,9, czerwone pole w s ok. 17,2–18,3. Dokładność tylko ok. 1 m ze względu na skraj kadru i niepewność punktów kontrolnych. Brak widoku samego progu. Zdjęcie potwierdza obecność menu przy zachodnim skraju lokalu w okresie dokumentacji muzeum. Aktualny najemca całej DEBE pozostaje nieznany.

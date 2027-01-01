@@ -68,6 +68,10 @@ static func build_rows(d,rows,loader=null):
   if row[0] in ["E8F1","E7E6"]:
    datum=-13.896
    preload("res://v660/moscickiego/house31.gd").prepare(row,polygons)
+  var shops=row[0] in ["DEBC","DEBD","DEBE","DA70"]
+  if shops:
+   datum=-13.606
+   preload("res://v660/moscickiego/house36.gd").prepare(row[0],polygons)
   if row[0]=="DF77":
    datum=-13.446
    preload("res://v660/moscickiego/house34.gd").prepare(polygons)
@@ -87,6 +91,7 @@ static func build_rows(d,rows,loader=null):
   if row[0]=="E013":preload("res://v660/moscickiego/starowolskiego2a.gd").new().build(d,row,polygons)
   if row[0]=="E012":preload("res://v660/moscickiego/starowolskiego.gd").new().build(d,row,polygons)
   d.block(row)
+  if shops:preload("res://v660/moscickiego/house36.gd").new().build(d,row)
   if row[0]=="DF77":preload("res://v660/moscickiego/house34.gd").new().build(d,row)
   if row[0] in ["D6A9","DF41"]:preload("res://v660/moscickiego/house33.gd").new().build(d,row)
   if row[0]=="DF78":preload("res://v660/moscickiego/house32.gd").new().build(d,row)
@@ -271,6 +276,9 @@ static func build_rows(d,rows,loader=null):
     var style=absi(hash(row[0]))
     var finish=materials[style%3]
     if row[0] in ["E8F1","E7E6"]:finish=d.material("e7d6b7",.83)
+    if shops:
+     finish=preload("res://v660/moscickiego/house17.gd").plaster17(d,Color("eadbc1" if row[0] in ["DEBD","DEBE"] else "d3d1c9"))
+     finish.set_shader_parameter("grade",datum)
     if row[0]=="DF77":finish=d.material("dfd0bb",.87)
     if row[0]=="DF78":finish=d.material("e4ddcc",.87)
     if row[0] in ["D6A9","DF41"]:
@@ -310,6 +318,9 @@ static func build_rows(d,rows,loader=null):
       finish=d.roof_material("505560" if layer=="Roof" else "aaaead")
       finish.set_shader_parameter("standing_seam",true)
      if row[0] in ["E8F1","E7E6"]:finish=d.roof_material("aa5037")
+     if shops:
+      finish=d.roof_material({"DEBC":"a34a3c","DEBD":"b37364","DEBE":"9a4337","DA70":"51504e"}[row[0]])
+      finish.set_shader_parameter("standing_seam",true)
      if row[0]=="DF77":
       finish=d.roof_material("90ad99" if layer=="Copper" else "717479")
       finish.set_shader_parameter("standing_seam",true)
