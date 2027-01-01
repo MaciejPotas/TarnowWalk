@@ -666,7 +666,7 @@ func block(row):
   if measuring:print("TW_DCFA_LOW ",JSON.stringify([base,top]))
  var regular_levels=int(row[5]) if row[5]>0 else clampi(roundi(row[3]/3.55),1,6)
  var wall_color=Color(["cdafa0","dbc89d","c4c5b7","caaf87","cab99c","cbb7ad","b5b4ac","c5b596"][seed_id%8])
- var styles={"D650":["e5d6b3",2],"D651":["e7be68",3],"D706":["e6d9af",2],"D709":["e2dcc8",2],"DDE6":["e3cbcc",3],"DD17":["dbbcb0",3],"D828":["efd2c4",3],"DCF9":["cdb5a8",3],"DCFA":["eedda4",3],"DDB2":["edddbf",2],"D76E":["dedacd",2],"E08C":["e6dfc9",2],"DB79":["d6a195",3],"DB78":["dec8b6",3],"DB77":["efd9aa",2]}
+ var styles={"D650":["e5d6b3",2],"D651":["e7be68",3],"D706":["e6d9af",2],"D709":["e2dcc8",2],"DDE6":["e3cbcc",3],"DD17":["dbbcb0",3],"D828":["efd2c4",3],"DCF9":["cdb5a8",3],"DCFA":["dfae9a",3],"DDB2":["edddbf",2],"D76E":["dedacd",2],"E08C":["e6dfc9",2],"DB79":["d6a195",3],"DB78":["dec8b6",3],"DB77":["efd9aa",2]}
  if row[6]=="PLAN":
   wall_color=Color(row[9])
   if row[10] in ["stone","cornice"]:styles[row[0]]=[row[9],regular_levels]
