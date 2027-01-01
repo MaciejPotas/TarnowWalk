@@ -211,6 +211,27 @@ class SpotTest(unittest.TestCase):
                 start+='TW_19_APPROACH '+json.dumps([[x,.001,[3.54]*3] for x in side])+'\n'
                 for token in ('13.305','2.088','1.436','9.491','3.41','3.546','10.197','3.54','11.7729','TW_19_APPROACH'):
                     with self.assertRaises(ValueError):w.check(start[mark:].replace(token,'0',1))
+            if area=='weks15':
+                import wekslarska15 as w15
+                def add15(key,value):
+                    return key+' '+json.dumps(value)+'\n'
+                fixture='TW_ARCH_SLOPES {"DC37":24}\nTW_ARCH_SLOPES {"DC38":4}\n'
+                steps=[]
+                for i,(entry,heights) in w15.DOORS.items():
+                    samples=[[y,'road',0.,'town/Lot_DC37'] for y in heights]
+                    fixture+=add15('TW660 access path',['DC37',*entry,-.307,-.952,samples])
+                    a,b=w15.ENDS[i]
+                    step=(b-a)/8
+                    steps.append([i,[[a+j*step,a+(j+1)*step,.026] for j in range(8)]])
+                    points=[[a+(4+2*j*(1-.62/w15.WIDTHS[i]))*step-entry[2]+entry[3]*.5,1.,0,[]] for j in range(-2,3)]
+                    fixture+=add15('TW660 door paving',['DC37',1,i,['road'],points])
+                fixture+=add15('TW_W15',[w15.BAYS,w15.LABELS,steps])
+                tracks=[[a+(b-a)*j/(n-1) for j in range(n)] for n,(a,b) in zip(w15.COUNTS,w15.STOPS)]
+                fixture+=add15('TW_W15_FOOT',tracks)
+                for token in ('TW_W15_FOOT','6.403513','4.129819','16.374','1.858','3.772202','0.026','town/Lot_DC37',
+                              '5.153245','-84.961601','TW660 door paving','"DC37":24','PAZURKI','0.445','5.112333'):
+                    with self.assertRaises(ValueError,msg=token):w15.check(fixture.replace(token,'0',1),True)
+                start+=fixture
             if area=='zak14':
                 import zakatna14 as z14
                 def add14(key,value):
