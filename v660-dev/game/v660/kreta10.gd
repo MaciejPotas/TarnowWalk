@@ -1,6 +1,6 @@
 extends RefCounted
 
-# Kręta 10, DCF3. Two surveyed street edges, no change to the roof mesh.
+# Kręta 10, DCF3. Street and alley elevations retain the surveyed roof.
 const WEST=Vector3(360.57,0.,-110.88)
 const CORNER=Vector3(373.67,0.,-114.7)
 const NORTH=Vector3(369.05,0.,-130.38)
@@ -223,6 +223,166 @@ func finish():
   box(6.794,13.273,.209,.897,1.414,.054,clay)
   box(11.329,7.294,.158,.646,.173,.041,wood)
 
+const BEND=Vector3(351.45,0.,-119.63)
+const ALLEY=Vector3(350.77,0.,-124.88)
+const ENTRY=2.15
+
+func west_lamp():
+ var iron=Color("302c2a")
+ var x=width-.354
+ box(x,7.526,.198,.096,.771,.117,bars)
+ for h in [7.591,7.831]:
+  mesh.tube(at(x,h,.236),at(x,7.919,.814),.033,iron,1,8)
+ for j in 3:
+  var r=.126-.024*j
+  mesh.ring(at(x,7.88-r,.39+j*.167),axis,r,.018,iron,1,14)
+ var o=at(x,7.92,.814)
+ var light=OmniLight3D.new()
+ light.light_color=Color("ffbf7e")
+ light.omni_range=7.6
+ light.light_energy=1.48
+ light.omni_attenuation=1.44
+ light.distance_fade_enabled=true
+ light.distance_fade_begin=28.
+ light.distance_fade_length=22.
+ light.position=o-Vector3.UP*.172+face*.246
+ d.add_child(light)
+ for j in 4:
+  var a=axis.rotated(Vector3.UP,j*PI*.5)
+  var b=Vector3.UP.cross(a)
+  var start=o+(a+b)*.128
+  var end=o+(a+b)*.208+Vector3.UP*.681
+  mesh.tube(start,end,.024,iron)
+  mesh.tube(end,o+Vector3.UP*.83,.028,iron)
+  mesh.layer(1).quad(end,end-b*.416,o+Vector3.UP*.83,o+Vector3.UP*.83,a+Vector3.UP,iron)
+ for j in 17:
+  var span=.256+.01*j
+  box(x,7.94+.04*j,.814,span,.04,span,d.lit)
+ box(x,7.922,.814,.318,.074,.318,bars)
+ box(x,7.885,.814,.238,.018,.238,d.lit)
+ box(x,8.611,.814,.486,.06,.486,bars)
+ mesh.tube(o+Vector3.UP*.68,o+Vector3.UP*.94,.048,iron)
+ for q in [-1,1]:box(x-.056,11.798,.177,.034,1.127,.059,bars,0.,q*.387)
+
+func plaster_repair(line):
+ # Thin mortar repairs run across the sill line in the courtyard photos.
+ var layer=mesh.layer(1)
+ for i in range(1,line.size()):
+  var a=line[i-1]
+  var b=line[i]
+  var tangent=Vector2(b.x-a.x,b.y-a.y).normalized()
+  var n=(axis*tangent.y-Vector3.UP*tangent.x)
+  var p=at(a.x,a.y,.133)
+  var q=at(b.x,b.y,.133)
+  layer.quad(p-n*a.z,p+n*a.z,q+n*b.z,q-n*b.z,face,Color("b1a691"))
+
+func west_wall(edge,records):
+ side=edge
+ base=ALLEY if edge==7 else BEND
+ var target=BEND if edge==7 else WEST
+ axis=base.direction_to(target)
+ width=base.distance_to(target)
+ face=axis.cross(Vector3.UP)
+ yaw=atan2(-axis.z,axis.x)
+ var short=edge==7
+ var lime=d.material("e8cf99" if short else "ead9ac",.966)
+ var shade=d.material("cab78f",.965)
+ var zinc=d.material("777776",.531,.33)
+ var oak=d.material("48302a",.857)
+ var trim=d.material("eeeae2",.813)
+ # The two streetside tracks pass close to the plinth. Keep the
+ # finished plaster at 13 cm and the low sills within 18 cm.
+ box(width*.5,8.67,.061,width,10.96,.041,shade)
+ var slots=[[[.691,ENTRY,4.118],[.721,2.456,4.174],[.456,1.112,2.129,2.785]],
+            [[1.89,4.013,6.598,10.115],[1.89,4.013,6.598,10.115],[1.822,4.081,6.594,9.808,10.443]]][edge-7]
+ for k in 3:
+  var bottom=[3.19,8.62,12.181][k]
+  var top=[8.62,12.181,14.15][k]
+  var prev=.014 if short else -.058
+  for i in slots[k].size():
+   var x=slots[k][i]
+   var entry=short and not k and i==1
+   var small=not short and i>1
+   var vent=k==2
+   var blind=(not k and not entry) or (small and (not vent or i==2))
+   var w=(.849 if small and i==2 else .323) if vent else (1.287 if entry else (.761 if small else .965))
+   var h=.454 if vent else (.911 if small else 1.912)
+   var y=13.043 if vent else (10.13 if k else (6.773 if small else 6.561))
+   if entry:
+    var floor_=floor_y(x,.326)
+    h=7.563-floor_
+    y=floor_+h*.5
+   var left=x-w*.5
+   box((prev+left)*.5,(top+bottom)*.5,.098,left-prev,top-bottom,.064,lime)
+   prev=x+w*.5
+   for segment in [[bottom,y-h*.5],[y+h*.5,top]]:
+    box(x,(segment[0]+segment[1])*.5,.098,w,segment[1]-segment[0],.064,lime)
+   var kind="niche" if blind else ("vent" if vent else ("door" if entry else "window"))
+   records.append([side,k,i,x,y,w,h,kind])
+   if not blind and not vent:
+    var p=at(x,y,0.)
+    if d.measuring:d.survey_bays.append(["DCF3",side,k,i,entry,p.x,p.z,y,w,h])
+    if entry:
+     d.entrance_points["DCF3"].append([p,face,axis,h])
+     if d.measuring:d.survey_doors.append(["DCF3",p,face,axis,h,w,side,i])
+   if not vent and not entry:box(x,y-h*.5-.021,.127,w+.049,.043,.104,bars if k else stone)
+   if blind:continue
+   box(x,y,.089,w,h,.014,oak if entry else charcoal)
+   if vent:
+    for j in 4:box(x-.117+j*.078,y,.113,.015,h,.017,zinc)
+   elif entry:
+    for q in [-1,1]:
+     box(x+q*.309,y,.103,.597,h-.083,.021,wood)
+     for dy in [-.658,.613]:box(x+q*.309,y+dy,.116,.494,1.096,.016,oak)
+    box(x+.121,y-.288,.148,.157,.041,.067,bronze)
+   else:
+    box(x,y,.098,w-.073,h-.071,.016,d.panes[i%d.panes.size()])
+    if short:
+     for j in 14:box(x,y-.832+.097*j,.11,w-.111,.063,.012,paint)
+    for q in [-1,1]:
+     box(x+q*(w*.5-.035),y,.118,.069,h,.025,trim)
+     box(x,y+q*(h*.5-.038),.118,w,.075,.025,trim)
+    box(x,y+.569,.119,w,.082,.026,trim)
+    box(x,y-.195,.121,.078,h-.39,.026,trim)
+  box((prev+width+.063)*.5,(top+bottom)*.5,.098,width+.063-prev,top-bottom,.064,lime)
+ for j in 54:
+  var x=(j+.5)*width/54.
+  var low=floor_y(x,.209)
+  box(x,low-.177,.139,width/54.,.613,.025,oak)
+ box(width*.5,14.051,.208,width+.19,.148,.364,ochre)
+ box(width*.5,14.153,.361,width+.292,.074,.147,zinc)
+ if short:
+  plaster_repair([Vector3(1.48,8.301,.011),Vector3(1.61,8.554,.045),Vector3(1.577,8.87,.062),Vector3(1.923,9.087,.019)])
+  plaster_repair([Vector3(2.931,9.093,.018),Vector3(3.017,8.807,.041),Vector3(3.254,8.618,.032),Vector3(3.192,8.259,.018)])
+  plaster_repair([Vector3(3.52,9.052,.012),Vector3(3.789,9.109,.026),Vector3(4.291,9.065,.047),Vector3(4.778,9.126,.013)])
+  west_lamp()
+  box(1.476,8.071,.153,.459,.418,.061,wood)
+  box(width-.362,5.646,.145,.257,.465,.038,oak)
+  var pipe_x=width-.116
+  var pipe=at(pipe_x,0.,.245)
+  var foot=floor_y(pipe_x,.256)
+  var radius=.098
+  var clip=Vector3(.182,.047,.206)
+  var reach=.198
+  for part in [[foot-.24,foot+1.156,radius,"9a5134"],[foot+1.156,14.131,.077,"747674"]]:
+   mesh.tube(pipe+Vector3.UP*part[0],pipe+Vector3.UP*part[1],part[2],Color(part[3]),1,12)
+  for q in 6:box(pipe_x,foot+1.14+q*1.52,reach,clip.x,clip.y,clip.z,bars)
+  if d.measuring:
+   # The mesh trim has no physics body. Measure its silhouette
+   # against the nearest walking track, including the clip corner.
+   var route=preload("res://v660/kreta_edge.gd").KRETA
+   var normal=route[0].direction_to(route[1]).cross(Vector3.UP)
+   var corner=at(pipe_x+clip.x*.5,0.,reach+clip.z*.5)
+   var line=route[0]-normal*.42
+   print("TW_K10_PIPE ",JSON.stringify([normal.dot(line-pipe)-radius-.348,normal.dot(line-corner)-.348]))
+ else:
+  plaster_repair([Vector3(.158,9.064,.049),Vector3(.551,9.11,.036),Vector3(.768,9.022,.025),Vector3(1.412,9.099,.044)])
+  plaster_repair([Vector3(2.38,9.083,.015),Vector3(2.914,9.026,.061),Vector3(3.284,9.11,.047),Vector3(3.593,9.058,.012)])
+  plaster_repair([Vector3(4.389,9.106,.013),Vector3(4.699,8.7,.048),Vector3(4.797,8.372,.019),Vector3(4.95,8.271,.056),Vector3(5.019,7.865,.021)])
+  box(.731,5.716,.146,.523,.537,.038,oak)
+  box(9.519,6.496,.153,.382,.406,.051,ochre)
+  for j in 4:box(9.519,6.389+j*.065,.179,.309,.023,.022,wood)
+
 func build(scene):
  d=scene
  clay=d.material("c47951",.968)
@@ -246,6 +406,9 @@ func build(scene):
  mesh.tube(corner_drain+Vector3.UP*3.71,corner_drain+Vector3.UP*14.405,.093,Color("342f2d"),1,12)
  for y in [4.091,6.489,8.398,10.996,13.761]:
   box(.329,y,.199,.176,.056,.304,bars)
+ var records=[]
+ for edge in [7,8]:west_wall(edge,records)
+ if d.measuring:print("TW_K10_WEST ",JSON.stringify(records))
  var node=MeshInstance3D.new()
  node.name="Kreta10_trim"
  node.mesh=mesh.bake()["shell"]
