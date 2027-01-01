@@ -1441,5 +1441,71 @@
         "18/17/12/9/9/8/5/4/5 · 52 kadry, t poręczy 11,20. 33 trafienia w podstawy E191. Światło 3,422 × 3,516 m w najwęższych próbach."
       ]
     ]
+  ],
+  "D6A9": [
+    "LOCAL_ACCEPTED",
+    "MOS-071",
+    "Drzwi, stolarka i malatura interpretowane.",
+    "Sprawdzić drzewa w pełnym mieście i powtórzyć styk po opracowaniu nr 35.",
+    [
+      [
+        "mos-33a1",
+        27,
+        "11/4/3/4/1/3/0/0/1 · Zachowana część obrysu."
+      ],
+      [
+        "mos-33b",
+        73,
+        "17/15/12/7/8/7/4/1/2 · Trzy poziomy za wjazdem. Wejście do DF41 w wyższej ścianie."
+      ],
+      [
+        "mos-33d",
+        84,
+        "18/16/12/9/9/8/4/4/4 · Kominy osadzone w połaci, ciągły podjazd i dojścia."
+      ],
+      [
+        "mos-33e2",
+        85,
+        "18/16/12/9/9/8/4/4/5 · 96 pomiarów, 535 kroków za domami, poprawione tylne obróbki."
+      ],
+      [
+        "mos-33f1",
+        85,
+        "18/16/12/9/9/8/4/4/5 · 148 pomiarów ścian i 30 próbek drzwi. Zgodne oba uskoki i tył, ciągły styk z DF42."
+      ]
+    ]
+  ],
+  "DF41": [
+    "LOCAL_ACCEPTED",
+    "MOS-071",
+    "Drzwi, stolarka i malatura interpretowane.",
+    "Sprawdzić drzewa w pełnym mieście i powtórzyć styk po opracowaniu nr 35.",
+    [
+      [
+        "mos-33a1",
+        25,
+        "11/3/2/4/1/3/0/0/1 · Zachowana część obrysu."
+      ],
+      [
+        "mos-33b",
+        71,
+        "17/14/11/8/8/7/3/1/2 · Trzy poziomy za wjazdem. Wejście do DF41 w wyższej ścianie."
+      ],
+      [
+        "mos-33d",
+        78,
+        "18/15/11/8/9/7/3/4/3 · Kominy osadzone w połaci, ciągły podjazd i dojścia."
+      ],
+      [
+        "mos-33e2",
+        79,
+        "18/15/11/9/9/8/3/4/2 · 96 pomiarów, 535 kroków za domami, poprawione tylne obróbki."
+      ],
+      [
+        "mos-33f1",
+        82,
+        "18/15/11/9/9/8/3/4/5 · 148 pomiarów ścian i 30 próbek drzwi. Zgodne oba uskoki i tył, ciągły styk z DF42."
+      ]
+    ]
   ]
 }

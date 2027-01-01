@@ -282,7 +282,7 @@ def entries():
             r['renders']=(r['renders']+' mos-22e mos-22g mos-22h').strip()
         if key=='DF7C':
             r['renders']=r['renders'].replace('mos-22f','mos-22d mos-22f')
-        west_cards={'D967':25,'DF44':27,'DF7B':24,'DF79':26,'DF7A':26,'E056':28,'D74B':30,'DF78':32}
+        west_cards={'D967':25,'DF44':27,'DF7B':24,'DF79':26,'DF7A':26,'E056':28,'D74B':30,'DF78':32,'D6A9':33,'DF41':33}
         if key in west_cards:
             name='dom'+str(west_cards[key])+'.md'
             r.update(reference=name,confidence='ALS / ortofoto / widoki częściowe')

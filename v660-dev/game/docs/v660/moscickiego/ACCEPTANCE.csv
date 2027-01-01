@@ -94,8 +94,8 @@ osm-1021606367,Mościckiego 31B,3,105501_BUD · dom,dom31b.md,BDOT10k / OSM / AL
 E84A,Ignacego Mościckiego 50,3,1211.Rj,nid.md,bdot-id,0,,,Pokazać drzwi,REJECTED,,,,Porównać model z kartą i uzupełnić brakujące obserwacje,80,REJECTED,68,Pokazać drzwi
 DC7C,Sokoła 3,3,1122.Dw,zaplecza.md,bdot-id,0,,,Wycelować w próg,REJECTED,,,,Porównać model z kartą i uzupełnić brakujące obserwacje,80,REJECTED,70,Wycelować w próg
 DF76,,3,1252.Mg,zaplecza.md,bdot-id,0,,,Pokazać wejście,REJECTED,,,,Porównać model z kartą i uzupełnić brakujące obserwacje,80,REJECTED,68,Pokazać wejście
-D6A9,Ignacego Mościckiego 33,3,1110.Dj,zaplecza.md,bdot-id,0,,,Pokazać wejście,REJECTED,,,,Porównać model z kartą i uzupełnić brakujące obserwacje,80,REJECTED,65,Pokazać wejście
-DF41,,3,1230.Ph,zaplecza.md,bdot-id,0,,,Zbliżyć wejście,REJECTED,,,,Porównać model z kartą i uzupełnić brakujące obserwacje,80,REJECTED,69,Zbliżyć wejście
+D6A9,Ignacego Mościckiego 33,3,1110.Dj,dom33.md,ALS / ortofoto / widoki częściowe,5,85,85,"Drzwi, stolarka i malatura interpretowane.",LOCAL_ACCEPTED,audyt,MOS-071,mos-33a1 mos-33b mos-33d mos-33e2 mos-33f1,Sprawdzić drzewa w pełnym mieście i powtórzyć styk po opracowaniu nr 35.,80,REJECTED,65,Pokazać wejście
+DF41,,3,1230.Ph,dom33.md,ALS / ortofoto / widoki częściowe,5,79,82,"Drzwi, stolarka i malatura interpretowane.",LOCAL_ACCEPTED,audyt,MOS-071,mos-33a1 mos-33b mos-33d mos-33e2 mos-33f1,Sprawdzić drzewa w pełnym mieście i powtórzyć styk po opracowaniu nr 35.,80,REJECTED,69,Zbliżyć wejście
 E01C,Ignacego Mościckiego 52,3,1230.Ph,nid.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
 osm-229322893,,3,yes,zaplecza.md,unknown,0,,,Obrys bez potwierdzonej odrębnej bryły,RESEARCH,,,,Wyjaśnić dopasowanie i wysokość,80,,,
 DF42,Ignacego Mościckiego 35,3,1122.Dw,zaplecza.md,bdot-id,0,,,Brak potwierdzenia fasady i detali,IMPLEMENTING,,4ba15f4,,Uzupełnić widoki uliczne i porównać obrys,80,,,
