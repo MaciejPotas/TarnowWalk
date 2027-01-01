@@ -35,7 +35,7 @@
     "licenses/Walowa.txt": "403e2909bca3e755c6a5e6630063dd06deb0dbb91800e8d78de5481b9c232a92"
   },
   "files_revision": "W660C189",
-  "revision": "W660C191",
+  "revision": "W660C192",
   "source": {
     "k63/arch.gd": "e2b160e6071025f7a2d4372d7c4a0e180c832862d0951aa299b88aebfd62c059",
     "k63/backdrop.gd": "cb72f5c1cb45cad7cdc16d73e5ff59c6acf88e417a62bbe20fabd255e1a6f1ec",
@@ -179,7 +179,7 @@
     "v660/market_checks.gd": "dcd696a2267009f45508d92d70dd071fcf436673e7e2d8cb5eec4119fe8a1696",
     "v660/market_collision.gd": "316677bc063eac73913dc70e97e6f64a5146cc584d2fde81acce6d610e66036c",
     "v660/market_lime.gdshader": "9d246446789d5c690174cd334c6d204f80210c64c0c2243ca4723e25f813c459",
-    "v660/market_wings.gd": "c07f7902ad5c4db8d4ed673cbb93b872d316700395e2b9d2c901e8d939a9c69c",
+    "v660/market_wings.gd": "d9dc37017707e6aa0d1f9114a0917c78ccc21872124535a90dc44d4c424db483",
     "v660/market_wings.json": "23720ee3806af5b3a17c6b3db9884d0015d87a1e0aa5768e48a6533e8ecbb330",
     "v660/marzenie.gd": "e076ed8fa0ba1f4f4d0140bc4c834fccb5d4d15ab36a0d75eb50b5e6fe4eb60f",
     "v660/masonry.gdshader": "61def3369f16da3e92154a1164aad0ceeb0957ff3ca5bc28c830154b71ac7f28",
@@ -288,7 +288,7 @@
     "v660/urszulanki.gd": "431f90f387c4018a6d02c0d5661df3ccd0f5289615f2a333bb828fa2df9c00aa",
     "v660/urszulanska.gd": "6a8a2c4b51dd5d574982ad454e81eb3ba2875dc655d3f32917927362a2bfca51",
     "v660/verify.gd": "7f6351d6100913b93384cac733cfd8b56922a2c588d3db56c524e82163e858f6",
-    "v660/views.gd": "dbe1863b817a0fa5fd80fc82f5c3269ec526061bf897bd933832cc48250ae685",
+    "v660/views.gd": "6d5b3bb6bc0b14713245a066dd55a1d1dd2fcefda3df2ecdc25e2a79f333a4c7",
     "v660/views.json": "2db65ce414ae36186dab94004240a5ee8ec3e4ea0a9586c25b014b525ed8ae7a",
     "v660/view_offsets.json": "245331b191779aab5e860b03adcad152255f277393f54860cc44b6e43da2ef14",
     "v660/walowa.gd": "f85e9ff175a0ef15e90991e554f6e779828b4a4fe5a6392097c8c94ac9227394",
@@ -381,5 +381,5 @@
     "v660/moscickiego/west.deflate": "1c5f6d05808b836fbf48b21ed9ba734dae7751bbfea40b81d0a18dcbfe3c30c7",
     "v660/moscickiego/yard.deflate": "168ba5a1fb5fc8a8f6ed7b8be161fbe1fd4e75069e898db305bc70020e1f09ad"
   },
-  "status": "Stara west railing and Kreta junction sign. Local QA only, retain C189 Windows comparison."
+  "status": "Kapitulna 13 courtyard wing, local QA and audit. Full comparison pending against C189."
 }

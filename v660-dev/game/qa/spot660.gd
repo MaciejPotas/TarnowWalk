@@ -536,6 +536,7 @@ const SCOPES={
  "zyd11":[["DCFA","D828","osm-213811661"],[325,-130],["DCFA-front11","DCFA-door11","DCFA-shop11","DCFA-feet11","DCFA-rise11","DCFA-roof11","DCFA-to911","DCFA-from911","DCFA-joint11","DCFA-yard11","DCFA-grate11","DCFA-east11","DCFA-west11","DCFA-balcony11","DCFA-rails11","DCFA-vents11","DCFA-return11","DCFA-sash11","DCFA-corner11","DCFA-behind911","DCFA-upper911"]],
  "zyd3":[["DDB2","DDE6"],[300,-131],["DDB2-front3","DDB2-row3","DDB2-step3","DDB2-entry3","DDB2-mail3","DDB2-glass3","DDB2-utility3","DDB2-window3","DDB2-lamp3","DDB2-upper3","DDB2-eave3","DDB2-angle3","DDB2-east3","DDB2-join5","DDB2-roof5","DDB2-rear3","DDB2-gable3","DDB2-whole3","DDB2-both3","DDB2-lip3","DDB2-fixing3","DDB2-seam3","DDE6-door5","DDE6-west5","DDE6-roof5"]],
  "zyd5":[["DDE6","DD17"],[307,-132],["DDE6-front5","DDE6-row5","DDE6-entry5","DDE6-step5","DDE6-windows5","DDE6-door5","DDE6-above5","DDE6-attic5","DDE6-joint7","DDE6-pipe7","DDE6-stara5","DDE6-west5","DDE6-yard5","DDE6-roof5","DDE6-bracket5","DDE6-rake5","DDE6-recess5","DD17-public0","DD17-public1","DD17-public2","DD17-public3","DD17-public4","DD17-walk","DDE6-walk","DD17-door7","DD17-split7","DD17-glass7","DD17-front7","DD17-roof7"]],
+ "kap13":[["D7CC"],[248,-173],["D7CC-front13","D7CC-arch13","D7CC-door13","D7CC-blind13","D7CC-rail13","D7CC-crown13","D7CC-rose13","D7CC-attic13","D7CC-east13","D7CC-west13","D7CC-low13","D7CC-side13"]],
  "wing15":[["DDB4","osm-213811661"],[319,-111],["DDB4-south15","DDB4-north15","DDB4-door15","DDB4-step15","DDB4-lamp15","DDB4-lit15","DDB4-bays15","DDB4-iron15","DDB4-joint15","DDB4-attic15","DDB4-from9","DDB4-gable15","DDB4-end15","DDB4-yard15","DDB4-high15","DDB4-gate15","DDB4-post15","DDB4-lane15","DDB4-back15","DDB4-sign15","DDB4-map15"]],
  "school8":[["E08E"],[294,-164],["E08E-school8","E08E-ground8","E08E-door8","E08E-step8","E08E-tile8","E08E-shade8","E08E-iron8","E08E-lamp8","E08E-logo8","E08E-light8","E08E-east8","E08E-pipe8","E08E-roof8","E08E-west8","E08E-attic8","E08E-right8","E08E-corner8","E08E-ties8"]],
  "zyd2":[["D76E","E08B"],[280,-150],["E08B-opt2","E08B-leaf2","E08B-sign2","E08B-counter2","E08B-mem2","E08B-levels2","E08B-from4","E08B-from1","E08B-steps2","E08B-ryb10","E08B-pipe10","E08B-joint10","E08B-entry10","E08B-left10","E08B-right10","E08B-upper10","E08B-roof10","E08B-north3","E08B-west3","E08B-south3","E08B-upper3","E08B-east3","E08B-mid1","E08B-upper1","E08B-bend1","E08B-end10","E08B-lower10","E08B-public0","E08B-public1","E08B-public2","D76E-cap4"]],
@@ -683,7 +684,7 @@ func start():
  surface.add_child(scene)
  scene.set_process(false)
  terrain_and_finishes(scene)
- var measure_entries=group_name in ["wing15","school8","zyd2","zyd4","zyd6","kreta4","kreta6","zyd15","zyd13","zyd11","zyd3","zyd5","zyd7","zyd9detail","zyd9","zak2","zak4","zak6","zak8","weks1","weks357","weks3","weks5","weks7","zak16","pass15","weks15","zak14","weks13","weks11","weks9return","weks9","bibi","weksyard","weks46","weks4","weks6","tickets","bp5","hotel","gate17","heritage","gable12","inn","innroof","lanepair"] or "DD16" in targets or "DCF3" in targets or "DCF6" in targets or "DC35" in targets or "DC36" in targets
+ var measure_entries=group_name in ["kap13","wing15","school8","zyd2","zyd4","zyd6","kreta4","kreta6","zyd15","zyd13","zyd11","zyd3","zyd5","zyd7","zyd9detail","zyd9","zak2","zak4","zak6","zak8","weks1","weks357","weks3","weks5","weks7","zak16","pass15","weks15","zak14","weks13","weks11","weks9return","weks9","bibi","weksyard","weks46","weks4","weks6","tickets","bp5","hotel","gate17","heritage","gable12","inn","innroof","lanepair"] or "DD16" in targets or "DCF3" in targets or "DCF6" in targets or "DC35" in targets or "DC36" in targets
  if measure_entries:scene.measuring=true
  var built=[]
  if group_name in ["baytower","baylas","baysow","bay25","bay8","bay6","bay68","bay4","bay468"] and await bay_sources():
@@ -784,6 +785,9 @@ func start():
    return
   load("res://v660/kreta.gd").new().streets(scene,["DCFA"])
   load("res://v660/zydowska9.gd").new().street9(scene)
+ if group_name=="kap13":
+  preload("res://v660/market_wings.gd").new().build_wings(scene,"D7CC")
+  built.append("D7CC")
  if group_name=="wing15":
   preload("res://v660/market_wings.gd").new().build_wings(scene,"DDB4")
   built.append("DDB4")
@@ -1095,7 +1099,7 @@ func start():
  scene.flush()
  for key in targets:
   var lot=scene.get_node_or_null("Survey "+key if key in ["DCF2","E08B"] else "Lot_"+key)
-  if group_name=="wing15" and scene.has_node("MarketWing_"+key+"/Survey"):
+  if group_name in ["wing15","kap13"] and scene.has_node("MarketWing_"+key+"/Survey"):
    lot=scene.get_node_or_null("MarketWing_"+key)
   if group_name=="baylas" and key=="D7D3":
    lot=scene.get_node_or_null("MOS_Entry_D7D3")
@@ -1244,6 +1248,11 @@ func start():
  if group_name=="zyd2":
   if not load("res://v660/zydowska.gd").walks_two(scene.get_world_3d().direct_space_state):
    push_error("Zydowska 2 access")
+   get_tree().quit(2)
+   return
+ if group_name=="kap13":
+  if not load("res://v660/market_wings.gd").kap_walk(scene.get_world_3d().direct_space_state):
+   push_error("Kapitulna 13 access")
    get_tree().quit(2)
    return
  if group_name=="wing15":

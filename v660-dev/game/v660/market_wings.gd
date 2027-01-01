@@ -3,7 +3,7 @@ extends "res://v660/east.gd"
 # CityGML roof planes and exterior walls cut along the old returns.
 # Window spacing, joinery and plaster finishes remain visual estimates.
 const WING_DATA="res://v660/market_wings.json"
-const BAYS={"E154":{1:[4,3],2:[1,3],10:[3,1]},"DDB4":{2:[4,2],3:[4,2],6:[2,2],7:[3,2]},"D7CC":{0:[2,4]}}
+const BAYS={"E154":{1:[4,3],2:[1,3],10:[3,1]},"DDB4":{2:[4,2],3:[4,2],6:[2,2],7:[3,2]},"D7CC":{0:[2,3]}}
 
 func build_wings(district,only_lot=""):
  d=district
@@ -55,7 +55,7 @@ func build_wings(district,only_lot=""):
    var pigment=Color("dfd5ba") if key=="E154" else Color("d4b8a0")
    if key=="DDB4" and edge==3:pigment=Color("b1503e")
    if key=="DDB4" and edge==2:pigment=Color("a15a44")
-   if key=="D7CC":pigment=Color("dcc5b2")
+   if key=="D7CC":pigment=Color("b33941")
    if edge==-1:pigment=pigment.darkened(.074)
    for v in ring:
     var p=Vector3(v[0],v[2],v[1])
@@ -110,33 +110,130 @@ func build_wings(district,only_lot=""):
 
 # OSM 213811951 labels the north end of D7CC as Kapitulna 13.
 # No. 19 has its own existing entrance and an inner court in museum.gd.
+static func kap_walk(space):
+ var a=Vector3(251.785,3.,-173.568)
+ var b=Vector3(245.205,3.,-172.388)
+ var axis=a.direction_to(b)
+ var out=axis.cross(Vector3.UP)
+ var paths=[]
+ for depth in [.768,1.018,1.302]:
+  paths.append([a+out*depth,b+out*depth,75])
+ for offset in [-.377,0.,.377]:
+  var gate=a.lerp(b,.75)+axis*offset
+  paths.append([gate+out*1.448,gate+out*.474,24])
+ var hits=[]
+ for t in [.25,.75]:
+  var pos=a.lerp(b,t)
+  for y in [5.92,6.61,7.36]:
+   var p=pos+Vector3.UP*y
+   var hit=space.intersect_ray(PhysicsRayQueryParameters3D.create(p+out,p-out,1))
+   if not hit:
+    print("TW_K13_MISS ",p)
+    return false
+   hits.append((hit.position-p).dot(out))
+ print("TW_K13_ARCH ",JSON.stringify(hits))
+ return preload("res://v660/wekslarska13.gd").check_tracks(space,paths,"TW_K13_FOOT ")
+
 func kapitulna():
- var oak=Color("55423a")
+ var trim=Color("f1e2d2")
+ var wood=Color("49312d")
+ var stone=Color("979186")
  var street=preload("res://v660/promenade.gd")
- var sill=street.floor_sample(d,pt(L*.25,0.,.62))-f.origin.y
- box(L*.5,sill+.056,.041,L,1.142,.104,ROCK)
- box(L*.5,sill+.624,.092,L,.096,.167,LIME)
- for i in 4:
-  var y=sill+1.929+3.377*i
-  for j in 2:
-   var x=L*(.25+.5*j)
-   if i==0 and j==0:
-    door(x,sill-.022,.106,1.484,2.638,oak,false)
-    step_band(x,sill+2.903,.198,1.987,LIME)
-    signboard(x+1.212,sill+1.988,.156,.391,"13",.13,STOUT,IVORY)
-    display_light(x,sill+2.598,.693,3.717,.96)
+ var base=street.floor_sample(d,pt(L*.25,0.,.62))-f.origin.y
+ var band=base+3.99
+ var spring=base+2.581
+ var radius=1.094
+ var upper=14.796
+ var front=.236
+ for j in 2:
+  var x=L*(.25+.5*j)
+  var foot=street.floor_sample(d,pt(x,0.,.146))-f.origin.y
+  var w=L*.25-radius
+  box(x,base+1.57,.013,radius*2.,4.588,.043,stone.darkened(.21))
+  for s in S:
+   var post=x+s*(radius+w*.5)
+   box(post,base+1.653,.116,w,4.522,.24,stone)
+   d.barrier(pt(post,base+1.653,.116),Vector3(w,4.522,.24)).basis=f.basis
+  # The inner soffit follows the opening, with a continuous plaster face above it.
+  for i in 32:
+   var a=i*PI/32.
+   var b=(i+1)*PI/32.
+   var left=x+radius*cos(a)
+   var right=x+radius*cos(b)
+   var u=spring+radius*sin(a)
+   var v=spring+radius*sin(b)
+   var p=pt(left,u,front)
+   var q=pt(right,v,front)
+   m.layer(1).quad(p,q,pt(right,band,front),pt(left,band,front),f.basis.z,stone)
+   m.layer(1).quad(p,q,pt(right,v,.03),pt(left,u,.03),f.basis*Vector3(-cos(a),-sin(a),0.),stone.darkened(.17))
+  var depth=.035
+  if j==1:
+   var gate=Color("6b7079")
+   box(x,foot+1.126,.052,1.732,2.411,.063,gate.darkened(.41),2)
+   for s in S:
+    box(x+s*.413,foot+1.122,.087,.812,2.311,.038,gate,2)
+    box(x+s*.773,foot+1.126,.109,.024,2.295,.016,gate.lightened(.11),2)
+   box(x+.124,foot+1.134,.115,.056,.159,.024,Color("28252a"),2)
+   box(x+.175,foot+1.177,.154,.147,.032,.065,Color("c2b19c"),2)
+   box(x,foot+2.824,.052,.703,.359,.055,trim.darkened(.11))
+   for t in [-.058,.056]:
+    for k in 3:box(x+(k-1)*.201,foot+2.824+t,.081,.148,.022,.012,Color("bf6656"),2)
+   depth=.106
+  d.barrier(pt(x,foot+1.036,depth-.048),Vector3(radius*2.,2.592,.096)).basis=f.basis
+  for level in 2:
+   var y=base+5.968+3.901*level
+   sash(x,y,1.347,2.084,wood,2,false,.119)
+   var cap=y+1.247
+   for s in S:
+    box(x+s*.851,y,.201,.128,2.32,.132,trim)
+    box(x+s*.851,cap-.092,.221,.214,.127,.21,trim)
+    dot(x+s*.852,cap-.216,.269,.079,trim,.08)
+   if level==0:
+    for k in 6:
+     profile(x+(k-2.5)*.24,y-1.837,.242,[[0.,.086],[.081,.089],[.144,.049],[.252,.092],[.346,.081],[.461,.047],[.504,.086],[.563,.089]],trim)
+    for s in S:box(x+s*.854,y-1.559,.19,.231,.611,.279,trim)
+    box(x,y-1.831,.172,1.869,.099,.366,trim)
+    box(x,y-1.233,.191,1.979,.102,.395,SLATE,2)
+    arc(x,cap,.286,1.043,.717,.036,SLATE)
+    for k in 3:arc(x,cap,.181+.052*k,.89+k*.07,.485+k*.09,.061,trim)
+    for i in 24:
+     var a=i*PI/24.
+     var b=(i+1)*PI/24.
+     var u=x+.902*cos(a)
+     var v=x+.902*cos(b)
+     m.layer(1).quad(pt(u,cap-.092,.204),pt(v,cap-.092,.204),pt(v,cap+.486*sin(b),.204),pt(u,cap+.486*sin(a),.204),f.basis.z,trim)
+    box(x,cap-.051,.201,1.854,.097,.098,trim)
+    for s in S:
+     arc(x+s*.346,cap+.111,.219,.182,.113,.025,ROCK)
+     dot(x+s*.496,cap+.104,.222,.063,trim,.061)
+    dot(x,cap+.171,.231,.114,ROCK,.064)
+    dot(x,cap+.171,.266,.076,trim,.036)
    else:
-    sash(x,y,1.242,1.837,oak,3,true,.112)
-    if i==0:grill(x,y-.898,.311,1.237,1.817)
-    if i>0:
-     box(x,y-1.337,.057,1.489,.364,.103,ROCK)
-     box(x,y-1.337,.119,1.307,.223,.041,LIME)
-  if i==0:step_band(L*.5,sill+3.39,.109,L,LIME)
- step_band(L*.5,14.894,.119,L,LIME)
- beam(Vector3(0.,15.046,.212),Vector3(L,15.046,.212),.083,SLATE,2)
- beam(Vector3(L-.169,sill,.206),Vector3(L-.169,15.046,.206),.072,SLATE,2)
- for j in 6:box(L-.169,sill+.443+2.377*j,.17,.186,.057,.219,IRON,2)
- return 8
+    box(x,cap+.184,.164,1.867,.457,.275,trim)
+    for k in range(-4,5):dot(x+k*.181,cap+.166,.31,.057,ROCK,.047)
+    step_band(x,cap+.504,.152,2.068,trim)
+    box(x,cap+.606,.251,2.231,.04,.429,SLATE,2)
+    box(x,y-1.211,.167,1.864,.072,.364,SLATE,2)
+ step_band(L*.5,band,.141,L,trim)
+ for k in 8:
+  var angle=TAU*k/8.
+  dot(L*.5+.126*cos(angle),base+10.264+.126*sin(angle),.061,.083,trim,.134)
+ dot(L*.5,base+10.264,.092,.102,ROCK,.193)
+ step_band(L*.5,upper-1.301,.116,L,trim)
+ box(L*.5,upper-.633,.054,L,1.269,.116,trim)
+ for k in 4:
+  var x=L*(k+.5)/4.
+  box(x,upper-.672,.138,.974,.792,.084,ROCK)
+  box(x,upper-.672,.191,.811,.642,.036,Color("342e30"),2)
+ for k in 5:
+  var x=lerpf(.18,L-.18,k/4.)
+  box(x,upper-.664,.191,.242,1.046,.237,trim)
+  box(x,upper-.429,.325,.322,.389,.297,trim)
+  dot(x,upper-.601,.445,.14,trim,.151)
+  box(x,upper-.266,.302,.401,.126,.52,trim)
+ step_band(L*.5,upper,.244,L,trim)
+ beam(Vector3(0.,14.952,.494),Vector3(L,14.952,.494),.081,SLATE,2)
+ return 10
 
 # DDB4, Stara, northern corner seen from Zakatek Bibi Sary (2026).
 func stara_entry(x,foot):

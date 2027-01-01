@@ -86,7 +86,7 @@ def verify_package(tag,candidate=None):
         from test_market_wings import check_market
         from test_shared import check_shared
         probe_log=(probe/"engine.log").read_text(encoding="utf-8-sig")
-        approach.update(market=check_market(probe_log,samples),shared=check_shared(probe_log,samples))
+        approach.update(market=check_market(probe_log,samples,revision=int(tag[5:])),shared=check_shared(probe_log,samples))
         approach["foreground"]=[json.loads(line[len("TW660 foreground "):])
                                 for line in smoke_log.splitlines() if line.startswith("TW660 foreground ")]
     frames=unique(rows(photos/"view-0000.jsonl"))

@@ -305,6 +305,16 @@ class SpotTest(unittest.TestCase):
                     if area=='kreta4' and token=='0.963355':continue
                     with self.assertRaises(ValueError):z13.check(fixture.replace(token,'99',1),True,single=area=='kreta4')
                 start+=fixture
+            if area=='kap13':
+                import kap13
+                wall=dict(coverage=72.345,edges=[3,18,19,0],openings=10,roof_planes=2,wall_panels=9)
+                fixture='TW660 market wings '+json.dumps({'D7CC':wall})+'\n'
+                routes=[[a+(b-a)*j/(n-1) for j in range(n)] for n,a,b in kap13.PATHS]
+                fixture+='TW_K13_ARCH '+json.dumps([.035]*3+[.106]*3)+'\nTW_K13_FOOT '+json.dumps(routes)+'\n'
+                self.assertEqual(kap13.check(fixture,True)['capsules'],297)
+                for token in ('72.345','0.035','0.106','8.29499','8.468277','TW_K13_FOOT'):
+                    with self.assertRaises(ValueError):kap13.check(fixture.replace(token,'99',1),True)
+                start+=fixture
             if area=='wing15':
                 import stara15 as rear
                 wall=dict(coverage=161.956,edges=list(range(1,9)),openings=26,roof_planes=5,wall_panels=11)

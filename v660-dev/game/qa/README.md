@@ -1,5 +1,9 @@
 # QA Tarnów Walk 3D 6.6.0
 
+## Kapitulna od C192
+
+Dla nr 13 wybierz kap13. Buduj tylko oficynę D7CC i teren. Sprawdź 12 ujęć, 2 połacie, 9 paneli i 10 otworów, w tym 4 strychowe. Wymagaj kap13.check w obu logach i w pełnym Windows. Pomiary obejmują 3 ścieżki wzdłuż arkad, 3 dojścia do wrót i 6 promieni. Zachowaj kamery C189. Dodaj do --baseline-only DDB4 i D7CC, razem 47 nowych kadrów. Sprawdź styki z DC6E i D72C w mieście. Próbki kapsuły nie dokumentują ruchu kontrolera.
+
 ## Stara od C190
 
 Oficynę Rynku 15 weryfikuj przez wing15. Ładuj wyłącznie oficynę DDB4, niski mur osm-213811661 i teren. Sprawdź 21 kadrów, 5 połaci, 11 paneli ścian i 26 otworów, 978 próbek na 13 trasach, 14 promieni i trzy wejścia kontrolerem w headless. Użyj stara15.check w obu logach i w pełnym Windows. Nadal wymagaj osobnego potwierdzenia podwórza i pozostałych okien. W pełnym teście zachowaj 47 adresów C189 i 1120 ujęć, dla DDB4 dodaj 7 kamer bazowych i 21 detali przez --baseline-only. Kontroluj narożnik od Zakątka Bibi Sary i przejście wzdłuż Starej oraz skręt na podwórze za końcem kraty.
