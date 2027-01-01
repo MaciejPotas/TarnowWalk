@@ -4,11 +4,11 @@ from historic_check import new_baselines, VIEWS
 
 class ExtraBaselines(unittest.TestCase):
     def test_both_market_wings(self):
-        from historic_check import WING15_DETAILS,KAP13_DETAILS,SQUARE15_DETAILS
+        from historic_check import WING15_DETAILS,KAP13_DETAILS,SQUARE15_DETAILS,SQUARE19_DETAILS
         ids=['DDB4','D7CC']
         old={'views/'+pid+'-'+v for pid in ids for v in VIEWS|{'control'}}|WING15_DETAILS|KAP13_DETAILS
-        extra=SQUARE15_DETAILS
-        self.assertEqual(len(extra),12)
+        extra=SQUARE15_DETAILS|SQUARE19_DETAILS
+        self.assertEqual(len(extra),33)
         self.assertEqual(new_baselines(old,old|extra,ids,[],fronts=True),sorted(extra))
         for key in extra:
             with self.assertRaises(ValueError):new_baselines(old,(old|extra)-{key},ids,[],fronts=True)

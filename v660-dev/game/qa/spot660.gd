@@ -1790,6 +1790,7 @@ const SCOPES={
  "kap9":[["D7CD"],[231,-170],["D7CD-front9","D7CD-grid9","D7CD-middle9","D7CD-high9","D7CD-pipe9","D7CD-step9","D7CD-gate9","D7CD-crown9","D7CD-wall9","D7CD-walk9","D7CD-back9","D7CD-join11","D7CD-corner9","D7CD-pitch9","D7CD-entry9"]],
  "kap11":[["D72C"],[241,-172],["D72C-front11","D72C-arc11","D72C-niche11","D72C-last11","D72C-sill11","D72C-window11","D72C-shield11","D72C-gable11","D72C-arch11","D72C-lion11","D72C-tile11","D72C-join13","D72C-join9","D72C-from13","D72C-from9"]],
  "kap13":[["D7CC"],[248,-173],["D7CC-front13","D7CC-arch13","D7CC-door13","D7CC-blind13","D7CC-rail13","D7CC-crown13","D7CC-rose13","D7CC-attic13","D7CC-east13","D7CC-west13","D7CC-low13","D7CC-side13"]],
+ "square19":[["D8DC","D7CC"],[253,-118],["D7CC-return19","D7CC-side19","D7CC-sidewin19","D7CC-walk19","D7CC-join19","D7CC-square19","D7CC-ground19","D7CC-lamp19","D7CC-windows19","D7CC-lion19","D7CC-dates19","D7CC-brick19","D7CC-gold19","D7CC-crest19","D7CC-line19","D7CC-finial19","D7CC-pier19","D7CC-vault19","D7CC-door19","D7CC-angle19","D7CC-ends19"]],
  "square15":[["DDB4"],[276,-99],["DDB4-square15","DDB4-ground15","DDB4-artes15","DDB4-pub15","DDB4-panel15","DDB4-bar15","DDB4-ironwork15","DDB4-balcony15","DDB4-sill15","DDB4-pipes15","DDB4-frieze15","DDB4-oblique15"]],
  "wing15":[["DDB4","osm-213811661"],[319,-111],["DDB4-south15","DDB4-north15","DDB4-door15","DDB4-step15","DDB4-lamp15","DDB4-lit15","DDB4-bays15","DDB4-iron15","DDB4-joint15","DDB4-attic15","DDB4-from9","DDB4-gable15","DDB4-end15","DDB4-yard15","DDB4-high15","DDB4-gate15","DDB4-post15","DDB4-lane15","DDB4-back15","DDB4-sign15","DDB4-map15"]],
  "school8":[["E08E"],[294,-164],["E08E-school8","E08E-ground8","E08E-door8","E08E-step8","E08E-tile8","E08E-shade8","E08E-iron8","E08E-lamp8","E08E-logo8","E08E-light8","E08E-east8","E08E-pipe8","E08E-roof8","E08E-west8","E08E-attic8","E08E-right8","E08E-corner8","E08E-ties8"]],
@@ -2071,6 +2072,21 @@ func start():
   neighbour.install_fronts()
   preload("res://v660/market_wings.gd").new().build_wings(scene,"D7CC")
   built.append("D7CC")
+ if group_name=="square19":
+  if not market_one("D7CC"):
+   push_error("Rynek 18 and 19 survey")
+   get_tree().quit(2)
+   return
+  var north=load("res://v660/north.gd")
+  north.new().generate(scene,surface,true)
+  for num in [18,19]:
+   preload("res://v660/market_collision.gd").new().install(scene,north.FRONT[num-18],num)
+   built.append(north.FRONT[num-18][5])
+  var annex=preload("res://v660/museum.gd").new()
+  annex.d=scene
+  annex.m.group="R19_Attic"
+  annex.enclose_attic()
+  annex.install_fronts()
  if group_name=="square15":
   if not market_one("DDB4"):
    push_error("Rynek 15 survey")
@@ -2391,6 +2407,9 @@ func start():
  scene.flush()
  for key in targets:
   var lot=scene.get_node_or_null("Survey "+key if key in ["DCF2","E08B"] else "Lot_"+key)
+  if group_name=="square19":
+   var num=19 if key=="D7CC" else 18
+   if scene.has_node("Rynek_"+str(num)):lot=scene.get_node_or_null("MarketContact_"+str(num))
   if group_name=="square15" and scene.has_node("Rynek_15"):lot=scene.get_node_or_null("MarketContact_15")
   if group_name=="kap9" and scene.has_node("Kapitulna_9_D7CD/Pitch"):
    lot=scene.get_node_or_null("Kapitulna_9_D7CD")
@@ -2434,6 +2453,12 @@ func start():
   push_error("Missing Lwowska corner frontage")
   get_tree().quit(2)
   return
+ if group_name=="square19":
+  await get_tree().physics_frame
+  await get_tree().physics_frame
+  if not load("res://v660/north.gd").check19(scene.get_world_3d().direct_space_state):
+   get_tree().quit(2)
+   return
  if group_name=="square15":
   await get_tree().physics_frame
   await get_tree().physics_frame
@@ -3707,6 +3732,7 @@ func check_lwfront():
 func corner_floor(points,pose):
  var triangle=PackedVector3Array()
  var clip=AABB(Vector3(268.,5.,-140.),Vector3(10.,6.,7.))
+ if group_name=="square19":clip=AABB(Vector3(245.,3.,-132.),Vector3(23.,8.,27.))
  if group_name=="square15":clip=AABB(Vector3(264.,3.,-111.),Vector3(23.,7.,23.))
  for i in range(0,points.size(),3):
   var a=pose*points[i]
@@ -3743,23 +3769,26 @@ func market_one(lot="DCF2"):
    if key=="mesh":mesh=state.get_node_property_value(i,j)
   if i>0:pose=poses.get(state.get_node_path(i,true),Transform3D.IDENTITY)*pose
   poses[state.get_node_path(i)]=pose
-  if lot in ["E08B","DDB4"] and ("Market floor" in str(state.get_node_path(i)) or "Market stones" in str(state.get_node_path(i))):
+  if lot in ["E08B","DDB4","D7CC"] and ("Market floor" in str(state.get_node_path(i)) or "Market stones" in str(state.get_node_path(i))):
    print("TW_E08B_BASE ",state.get_node_path(i)," ",mesh!=null)
    if "Market floor" in str(state.get_node_path(i)):
     if mesh:corner_floor(mesh.get_faces(),pose)
     for k in state.get_node_property_count(i):
      if state.get_node_property_name(i,k)=="shape":corner_floor(state.get_node_property_value(i,k).get_faces(),pose)
-  if lot=="DDB4" and mesh!=null and str(state.get_node_name(i))=="Rynek 15":
-   var root=Node3D.new()
-   root.name="Rynek"
-   surface.add_child(root)
+  var label=str(state.get_node_name(i))
+  if mesh!=null and ((lot=="DDB4" and label=="Rynek 15") or (lot=="D7CC" and label in ["Rynek 18","Rynek 19"])):
+   var root=surface.get_node_or_null("Rynek")
+   if not root:
+    root=Node3D.new()
+    root.name="Rynek"
+    surface.add_child(root)
    var old=MeshInstance3D.new()
-   old.name="Rynek 15"
+   old.name=label
    old.mesh=mesh
    old.transform=pose
    root.add_child(old)
    count+=1
-  if lot=="DDB4" or str(state.get_node_name(i))!="Survey "+lot or mesh==null:continue
+  if lot in ["DDB4","D7CC"] or str(state.get_node_name(i))!="Survey "+lot or mesh==null:continue
   var n=MeshInstance3D.new()
   n.name="Survey "+lot
   n.mesh=mesh
@@ -3774,7 +3803,7 @@ func market_one(lot="DCF2"):
   var prefix="TW_W1_" if lot=="DCF2" else "TW_E08B_"
   print(prefix,"POINTS ",vertices)
   print(prefix,"SURVEY ",mesh.get_faces().size()," ",pose*mesh.get_aabb())
- return count==1
+ return count==(2 if lot=="D7CC" else 1)
 
 # Read the survey resource as data, never instantiate the city. Keep
 # only the door recess or the eight triangles of the E093 roof.
@@ -7431,7 +7460,7 @@ func terrain_and_finishes(d):
   preload("res://v660/bima.gd").landing(d,saved)
  var center=SCOPES[group_name][1]
  var half=144 if group_name=="mosfork" else 83 if group_name in ["mos43","mos43group"] else 65 if group_name in ["mosw2","mosw2group"] else 72 if group_name=="mos23" else 48 if SCOPES[group_name][0].size()>1 or group_name in ["twL02","heritage","mos18","mos20","mos22","mos21","mos23","mos24","mos25","mos27","mos28","mos120","mos29","mos30","mos31b","mos32","mos34"] else 24
- if group_name=="kap8":half=24
+ if group_name in ["kap8","square19"]:half=24
  if group_name=="baytower":
   for x in [624,672,720]:
    for z in [480,528]:d.terrain(x,z)

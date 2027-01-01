@@ -1,5 +1,9 @@
 # QA Tarnów Walk 3D 6.6.0
 
+## Rynek 19 od C200
+
+Wybierz square19 dla narożnika D7CC. Generuj tylko fronty 18 i 19, lokalne podłoże i kolizje podcieni. Sprawdź 21 ujęć, 18 punktów przypory, 9 na tylnej ścianie i 4 wolne linie przejścia w obu logach. Obejrzyj styk cegły z numerem 18 z góry i z boku. Do porównania Windows z C194 użyj --market-fronts dla obu frontów i zachowaj ujęcia oficyn. Razem z Kapitulną 11, 9 i 8 oczekuj 1167 + 111 kadrów.
+
 ## Rynek 15 od C199
 
 Użyj square15 dla frontu DDB4 i wing15 dla oficyny. W square15 wybieraj tylko Rynek 15 z market.glb, lokalny styk z podłożem i MarketContact_15. Wymagaj 12 kadrów i 45 trafień w 5 przekrojach. To pomiar brył kolizji. Oświetlenie losowanych szyb, drzewo, faktyczną nawierzchnię i styk z sąsiadem sprawdź w Windows. Przejście z C194 wymaga --market-fronts oraz zachowania wcześniejszych ujęć obu oficyn.

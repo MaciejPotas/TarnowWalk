@@ -52,10 +52,10 @@ static func build(district,world,loader=null):
  load("res://v660/gold.gd").new().crossroads(district)
  preload("res://v660/market_collision.gd").new().build(district,world)
 
-func generate(district,world):
+func generate(district,world,corner_only=false):
  d=district
  rng.seed=11181921
- for id in 4:
+ for id in (2 if corner_only else 4):
   var r=FRONT[id]
   f=Transform3D(Basis(Vector3.UP,r[4]),Vector3(r[0],r[1],r[2]))
   address=18+id
@@ -64,7 +64,7 @@ func generate(district,world):
   clear_obsolete(old)
   m.group="Rynek_%d"%address
   grades[m.group]=f.origin.y
-  if address==18:townhouse()
+  if address==18:townhouse(corner_only)
   else:
    gallery()
    if address==19:mercury()
@@ -142,6 +142,11 @@ func clear_obsolete(old):
        break
      elif address==18:
       if p.x<-.33 or p.x>L+.32 or p.z<-.62 or p.z>.74 or p.y>14.72:
+       remove=false
+       break
+     elif address==19 and code in ["stone60","frame60","glass60"]:
+      # Retire the original window surrounds and string course above the arches.
+      if p.y<4.64 or absf(p.z)>.76 or p.x<-.34 or p.x>L+.34:
        remove=false
        break
      elif p.y<9.706 or absf(p.z)>.76 or p.x<-.34 or p.x>L+.34:
@@ -247,7 +252,7 @@ func relief(x,y,z,r,c:Color):
  dot(x,y,z+.044,r*.309,c.lightened(.096))
 
 
-func townhouse():
+func townhouse(corner_only=false):
  # The narrow return east of the surveyed frontage connects the front plane
  # to the projection of the corner turret. It was missing below the eaves.
  var grey=Color("a29a8e")
@@ -331,7 +336,7 @@ func townhouse():
  # Close the seam to the surveyed tile surface along both party walls.
  var sage=Color("abb782")
  box(-2.409,6.462,-.064,4.851,14.041,.409,sage)
- box(-4.865,11.521,4.334,.443,3.887,8.981,PINK)
+ box(-4.865,11.521,4.122,.443,3.887,8.557,PINK)
  box(-2.416,1.896,.199,4.833,4.936,.167,grey)
  for y in [4.375,8.448,12.868]:step_band(-2.413,y,.295,4.817,LIME)
  for a in [-3.627,-1.267]:
@@ -348,6 +353,9 @@ func townhouse():
    step_band(a,y,.343,.315,ROCK)
  for j in 10:
   m.box(pt(-2.409,13.318+.117*j,-.127-.201*j),Vector3(4.837,.067,.261),TERRA,1,0.,f.basis*Basis(Vector3.RIGHT,.529))
+ if corner_only:
+  f=original
+  return
  # All three E08B faces now belong to zydowska.gd.
  f=original
  beam(Vector3(8.546,3.349,1.011),Vector3(8.559,3.742,1.741),.041,IRON,2)
@@ -522,8 +530,22 @@ func buttress(x,width,depth):
  # Dressed stone in tapered courses. The collision follows the angled front.
  var h=4.748
  var slope=atan((depth-.18)/h)
- var bar=d.barrier(pt(x,h*.39,depth*.365),Vector3(width,h*.839,depth*.678))
- bar.basis=f.basis
+ if address==19:
+  var base=d.barrier(pt(x,.087,depth*.5),Vector3(width+.104,.231,depth+.106))
+  base.basis=f.basis
+  base.name="Rynek_19_Buttress"
+  var points=PackedVector3Array()
+  for side in S:
+   for y in [0.,h]:
+    for z in [0.,lerpf(depth+.047,.227,y/h)]:
+     points.append(Vector3(side*width*.5,y-.087,z-depth*.5))
+  var hull=CollisionShape3D.new()
+  hull.shape=ConvexPolygonShape3D.new()
+  hull.shape.points=points
+  base.add_child(hull)
+ else:
+  var bar=d.barrier(pt(x,h*.39,depth*.365),Vector3(width,h*.839,depth*.678))
+  bar.basis=f.basis
  for j in 11:
   var y0=h*j/11.
   var y1=h*(j+1)/11.
@@ -608,70 +630,168 @@ func gallery():
  d.box(pt(L*.492,4.009,-2.445),Vector3(.171,.216,.171),d.lit,f.basis.get_euler().y)
  step_band(L*.5,9.918,.117,L,LIME)
 
+func wall_light19(x):
+ var black=Color("2d2926")
+ box(x,7.99,.079,.087,.309,.405,black)
+ beam(Vector3(x,7.881,.169),Vector3(x,8.068,.469),.026,black)
+ dot(x,8.178,.469,.118,Color("d9d4c2"),.157)
+ arc(x,8.178,.557,.128,.144,.019,black,0.,TAU)
+ for s in S:box(x+s*.115,8.178,.472,.022,.146,.164,black)
+ profile(x,8.263,.469,[[0.,.134],[.045,.139],[.098,.041],[.151,.012]],black)
+
+func cross_window19(x,y,side_wall=false):
+ if side_wall:box(x,7.375,.054,1.726,3.535,.218,PINK)
+ window(x,y,.181,1.239,2.532,LIME,false)
+ for s in S:box(x+s*.763,y,.22,.059,2.894,.104,LIME)
+ box(x,y+1.414,.22,1.591,.063,.104,LIME)
+ box(x,y-1.304,.293,1.826,.051,.435,IRON)
+ box(x,y-1.397,.253,1.716,.128,.344,LIME)
+ for i in [-1,1]:
+  box(x+i*.288,y,.339,.014,2.417,.025,PALE19)
+ for i in 8:
+  box(x,y-1.11+i*.32,.339,1.156,.014,.026,PALE19)
+ box(x,y+.376,.357,1.261,.109,.066,DARK)
+ box(x,y,.357,.066,2.506,.066,DARK)
+ for side in S:wall_light19(x+side*1.217)
+
+const PALE19=Color("cabfad")
+const KILN19=Color("783931")
+const GOLD19=Color("c79a43")
+const BROWN19=Color("291b1c")
+
+func attic_light19(x,y):
+ # A shallow segment in brick above a single dark pane.
+ box(x,y,.324,.784,.923,.092,BROWN19)
+ box(x,y-.038,.377,.652,.785,.026,Color("495463"))
+ box(x,y-.493,.4,.832,.057,.237,IRON)
+ for i in 11:
+  var u=(i-5)*.084
+  box(x+u,y+.518-.446*u*u,.344,.079,.153,.104,KILN19.lightened(.084 if i%2 else .02),1,-.85*u)
+ box(x,y-.056,.395,.012,.761,.014,PALE19)
+ for s in S:
+  arc(x+.067*s,y-.062,.401,.168,.184,.011,GOLD19,-.45,TAU-.69)
+  for i in 4:
+   beam(Vector3(x+s*(.042+i*.04),y+.034,.408),Vector3(x+s*(.115+i*.041),y+.152-i*.023,.411),.017,GOLD19)
+ relief(x,y-.046,.407,.123,GOLD19)
+ dot(x,y+.124,.411,.043,GOLD19)
+
+func attic19(width:float,count:int):
+ # The street and return share the corner pier. Finish both cornices
+ # past the wall so there is no slit where the two faces meet.
+ box(width*.5,11.027,.023,width,2.273,.497,KILN19)
+ box(width*.5,12.663,.032,width,.978,.332,KILN19)
+ for row in 36:
+  var y=10.063+.082*row
+  var z=.275 if y<12.193 else .202
+  box(width*.5,y,z,width,.009,.017,BROWN19)
+  for j in floori(width/.256):
+   var x=.082+.256*j+.128*(row%2)
+   box(x,y+.041,z,.011,.078,.016,BROWN19)
+ step_band(width*.5,12.242,.265,width+.067,LIME)
+ step_band(width*.5,13.239,.216,width+.09,LIME)
+ for y in [12.259,13.302]:
+  box(width*.5,y,.311,width+.135,.074,.566,KILN19)
+  for i in roundi(width/.246):
+   beam(Vector3(i*.246,y+.028,.075),Vector3(i*.246,y+.027,.607),.049,TERRA,1,7)
+ for i in count:
+  var x=.412+(width-.824)*i/(count-1.)
+  box(x,12.476,.33,.352,.211,.342,LIME)
+  box(x,12.764,.271,.221,.683,.228,LIME)
+  profile(x,12.521,.39,[[0.,.127],[.059,.165],[.206,.197],[.273,.177],[.354,.086],[.478,.153],[.516,.181]],LIME)
+  for j in 5:arc(x,12.67,.565,.021+j*.024,.147,.011,ROCK,-1.23,1.284)
+  box(x,13.046,.34,.331,.089,.383,LIME)
+  var scale=1.16 if i in [0,count-1] else 1.
+  for part in [[.061,.554,.123],[.163,.347,.107],[.281,.236,.195],[.419,.387,.096],[.488,.451,.059],[.562,.144,.087],[.625,.084,.071]]:
+   box(x,13.338+part[0]*scale,.215,part[1]*scale,part[2]*scale,part[1]*scale,LIME)
+
+func oval19(x,y,z,w,h,color):
+ for i in 40:
+  var a=TAU*i/40.
+  var b=TAU*(i+1)/40.
+  m.layer(1).quad(pt(x,y,z),pt(x+w*cos(a),y+h*sin(a),z),pt(x+w*cos(b),y+h*sin(b),z),pt(x,y,z),f.basis.z,color)
+
+func lion19(x,y):
+ # Gilt winged lion with book, following the 2021 photograph.
+ oval19(x,y,.28,.559,.449,LIME)
+ oval19(x,y,.291,.474,.374,BROWN19)
+ arc(x,y,.284,.498,.403,.026,LIME,0.,TAU)
+ for side in S:
+  for t in S:
+   arc(x+.419*side,y+.289*t,.273,.139,.111,.039,LIME,0.,TAU)
+   relief(x+.479*side,y+.293*t,.299,.082,LIME)
+  relief(x+.616*side,y+.054,.271,.123,LIME)
+  relief(x,y+.472*side,.271,.111,LIME)
+ var gold=GOLD19
+ box(x,y-.218,.315,.68,.019,.042,gold)
+ oval19(x+.031,y+.022,.313,.191,.087,gold)
+ dot(x-.163,y+.064,.332,.105,gold,.058)
+ for j in 9:
+  var t=j*.697
+  dot(x-.163+.089*cos(t),y+.064+.089*sin(t),.353,.021,Color("a7732a"))
+ for side in S:dot(x-.163+side*.038,y+.078,.366,.009,DARK)
+ for j in 6:
+  beam(Vector3(x-.083,y+.071+.019*j,.321),Vector3(x+.124+.031*j,y+.111+.027*j,.321),.016,gold)
+ for u in [-.122,.096,.224]:
+  beam(Vector3(x+u-.039,y+.021,.329),Vector3(x+u+.013,y-.092,.329),.036,gold)
+  beam(Vector3(x+u+.013,y-.092,.329),Vector3(x+u,y-.185,.329),.024,gold)
+  box(x+u-.012,y-.192,.33,.076,.031,.039,gold)
+ box(x-.264,y-.133,.329,.144,.154,.038,gold)
+ for j in 3:box(x-.264,y-.098-.037*j,.352,.109,.012,.014,BROWN19)
+ arc(x+.243,y-.068,.317,.045,.112,.011,gold,-PI*.5,PI*.541)
+ plaque(x,4.489,.17,"A.D. 1565",.108,DARK)
+ plaque(x,4.343,.17,"AB IMIS 1997",.074,DARK)
+
+static func check19(space):
+ var r=FRONT[1]
+ var frame=Transform3D(Basis(Vector3.UP,r[4]),Vector3(r[0],r[1],r[2]))
+ var slopes=[]
+ var rear=[]
+ var clear=[]
+ var good=true
+ for off in [-.42,0.,.42]:
+  for y in [.34,.95,1.67,2.38,3.54,4.27]:
+   var u=r[3]-.265+off
+   var hit=space.intersect_ray(PhysicsRayQueryParameters3D.create(frame*Vector3(u,y,3.),frame*Vector3(u,y,-.4),1))
+   var depth=(frame.affine_inverse()*hit.position).z if hit else -1.
+   slopes.append(depth)
+   if not hit or hit.collider.name!="Rynek_19_Buttress" or absf(depth-(2.515-2.288*y/4.748))>.008:good=false
+ for i in 3:
+  var u=r[3]*[.251,.37,.75][i]
+  for y in [.47,1.43,2.03]:
+   var hit=space.intersect_ray(PhysicsRayQueryParameters3D.create(frame*Vector3(u,y,1.5),frame*Vector3(u,y,-4.18),1))
+   var depth=(frame.affine_inverse()*hit.position).z if hit else 0.
+   rear.append(depth)
+   if not hit or hit.collider.name!="MarketContact_19" or absf(depth-[-3.51,-3.791,-3.567][i])>.002:good=false
+ for z in [-1.32,-1.93]:
+  for y in [.38,1.77]:
+   clear.append(space.intersect_ray(PhysicsRayQueryParameters3D.create(frame*Vector3(.82,y,z),frame*Vector3(r[3]-.81,y,z),1)).is_empty())
+ print("TW_R19_PROFILE ",JSON.stringify([slopes,rear,clear]))
+ return good and not false in clear
+
 func mercury():
  buttress(L-.265,1.185,2.468)
- # Red brick attic with two tiny lancet openings and a balustraded cap.
- box(L*.5,11.027,.023,L,2.273,.497,BRICK)
- for row in 25:
-  var y=10.063+.082*row
-  box(L*.5,y,.28,L,.009,.017,BRICK.darkened(.255))
-  for j in 31:
-   var x=.075+.293*j+.135*(row%2)
-   box(x,y+.041,.282,.011,.078,.016,BRICK.darkened(.295))
+ attic19(L,6)
  for x in [L*.27,L*.71]:
-  box(x,11.12,.314,.54,.861,.079,DARK)
-  dot(x,11.478,.31,.267,DARK,.08)
-  arc(x,11.418,.388,.303,.321,.047,ROCK)
-  arc(x,11.418,.403,.366,.387,.058,LIME)
-  for s in S:
-   box(x+s*.311,11.068,.398,.081,.773,.123,LIME)
-   box(x+s*.321,11.398,.431,.156,.085,.169,ROCK)
-  box(x,10.598,.377,.809,.064,.243,LIME)
-  box(x,10.664,.361,.681,.094,.186,ROCK)
-  box(x,11.197,.359,.049,.991,.031,IRON)
-  box(x,11.293,.367,.524,.048,.042,IRON)
-  box(x,7.383,.059,1.674,3.407,.179,PINK)
-  window(x,7.443,.181,1.239,2.532,ROCK,false)
-  for side in S:
-   relief(x+side*1.217,8.166,.177,.187,ROCK)
-   dot(x+side*1.217,8.166,.23,.087,IRON)
- step_band(L*.5,12.242,.265,L,LIME)
- box(L*.5,13.178,.161,L,.186,.734,TERRA)
- box(L*.5,12.663,.032,L,.978,.332,BRICK.darkened(.21))
- for row in 9:
-  box(L*.5,12.354+row*.081,.201,L,.01,.017,BRICK.darkened(.376))
- for i in 7:
-  var cx=.242+(L-.484)*i/6.
-  box(cx,12.739,.294,.209,.914,.281,LIME)
-  box(cx,13.038,.311,.376,.129,.332,ROCK)
- for i in 7:
-  var x=.242+(L-.484)*i/6.
-  urn(x,12.248,.453,1.038)
-  urn(x,13.252,.173,1.413 if i in [0,6] else 1.147)
- # The 2018 north frontage shows a dark gilded medallion within
- # a scalloped white cartouche. Relief inside is an approximation.
- var cx=L*.466
- var cy=5.649
- var brass=Color("c8a05b")
- dot(cx,cy,.174,.541,LIME,.176)
- for j in 8:
-  var a=TAU*j/8.
-  var radius=.552 if j%2==0 else .474
-  var x=cx+radius*cos(a)
-  var y=cy+radius*sin(a)
-  relief(x,y,.258,.128,LIME)
-  dot(x,y,.315,.044,DARK)
-  for s in S:arc(x+.086*s*sin(a),y-.086*s*cos(a),.323,.068,.071,.019,ROCK,0.,TAU)
- dot(cx,cy,.267,.434,Color("483934"),.088)
- arc(cx,cy,.345,.442,.442,.036,LIME,0.,TAU)
- arc(cx,cy,.362,.399,.399,.017,brass,0.,TAU)
- box(cx,cy-.127,.339,.571,.059,.059,brass)
- for side in S:
-  arc(cx+.082*side,cy-.028,.347,.137,.107,.041,brass,.0,PI)
-  relief(cx+.209*side,cy+.013,.361,.059,brass)
-  beam(Vector3(cx+side*.226,cy-.119,.354),Vector3(cx+side*.266,cy+.119,.354),.023,brass)
- relief(cx,cy+.102,.384,.102,brass)
- plaque(cx,4.423,.236,"A.D.",.124,DARK)
+  attic_light19(x,11.12)
+  cross_window19(x,7.653)
+ for y in [12.242,13.239]:
+  step_band(L+.316,y-.005,.246,.634,LIME)
+ for y in [12.259,13.302]:
+  box(L+.32,y+.004,.31,.642,.074,.579,KILN19)
+ box(L+.214,9.831,.193,.436,.191,.398,LIME)
+ box(L*.5,7.133,.06,L,5.93,.176,PINK)
+ lion19(L*.454,5.447)
+ var original=f
+ f=f*Transform3D(Basis(Vector3.UP,PI*.5),Vector3(L,0.,0.))
+ attic19(8.367,5)
+ attic_light19(2.46,11.12)
+ step_band(4.186,9.918,.117,8.372,LIME)
+ var before_return=rng.state
+ cross_window19(2.46,7.443,true)
+ rng.state=before_return
+ relief(2.46,5.757,.073,.193,LIME)
+ dot(2.46,5.757,.149,.075,GOLD19)
+ f=original
 
 func heraldry():
  box(L*.5,11.343,.039,L,2.853,.54,LIME)

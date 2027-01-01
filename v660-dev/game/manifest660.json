@@ -35,7 +35,7 @@
     "licenses/Walowa.txt": "403e2909bca3e755c6a5e6630063dd06deb0dbb91800e8d78de5481b9c232a92"
   },
   "files_revision": "W660C194",
-  "revision": "W660C199",
+  "revision": "W660C200",
   "source": {
     "citylife/atmosphere.gd": "c352041034a5b16c8392121107129536de9c6143bd4d37f54d53c07c2261659d",
     "citylife/coach.gdshader": "33bf91aa6eebc50d7b23fe6368daed842e2f8307645ceea2602b94151636df1e",
@@ -291,7 +291,7 @@
     "v660/municipal_school.gd": "03936ee8d9243422871f46fb0fdf8e8e954646e947008d78384484474eaeeaec",
     "v660/museum.gd": "ec76da505b290794593fe03c30435f5f4482a3308ccecf67bd5a7b643ab152c0",
     "v660/narutowicza.gd": "da0bf3ecaa66b882145e4ea1df5074be67e8c5b6ee5369d7af56e26c9c0c3a39",
-    "v660/north.gd": "51b9d3ccbef1a72367bed673bb723e9b75719ad587dfd65abc9ee21c75306dbb",
+    "v660/north.gd": "be1ed3714065a69d7a1f7e499d2fd29dca54940c1231db532550c7a749708e8a",
     "v660/office7.gd": "1d424725c690df2dd9ebd28765f52fc2190e063ed8fbcc1e4500a573587db801",
     "v660/ogrod22.gd": "769c00076d046ad71ad5306ef29f06a1520d094161f18ca46c4cdc59aa272c78",
     "v660/oskar.gd": "d6968c67b8aadc5352a35de869a86a400ae4df6388eb9f4cece257a12ebd232d",
@@ -370,7 +370,7 @@
     "v660/urszulanska.gd": "6a8a2c4b51dd5d574982ad454e81eb3ba2875dc655d3f32917927362a2bfca51",
     "v660/verify.gd": "7f6351d6100913b93384cac733cfd8b56922a2c588d3db56c524e82163e858f6",
     "v660/view_offsets.json": "245331b191779aab5e860b03adcad152255f277393f54860cc44b6e43da2ef14",
-    "v660/views.gd": "73794bfd52c5d50f2fa8211f52a4ce5d2044ed13c88f402e2a6d9329ce0518d6",
+    "v660/views.gd": "76c807b1a332fda7bfeb7996593d3b2ea3cb0d60bdaee3342c60c9e64d7a016f",
     "v660/views.json": "2db65ce414ae36186dab94004240a5ee8ec3e4ea0a9586c25b014b525ed8ae7a",
     "v660/walowa.gd": "f85e9ff175a0ef15e90991e554f6e779828b4a4fe5a6392097c8c94ac9227394",
     "v660/walowa21.gd": "3e8300c6537e2b425f30d42673725c02741fd124dc967842f7bc263cd1516448",
@@ -410,5 +410,5 @@
     "v660/zydowska9.gd": "f086a0a685e7e0a3a8e95a298e12f894b62f05087bbbf77268dfca2842b1c7b2",
     "v660/kapitulna8.gd": "d8c2548a04186d2bc327da4be276e5b1e0ef97963f23891bfa89202498c0f320"
   },
-  "status": "Rynek 15 separate shop doors and windows with measured collision profile. Local review, Windows pairs pending."
+  "status": "Rynek 19 front and return, 21 local views and sloped buttress profile. Integrated Windows baseline W660C194."
 }
