@@ -996,7 +996,11 @@ func wekslarska():
     if i>0:sash(u,5.618,1.171,1.703,LIME,2,false,.247)
    for j in 13:
     box(7.393+j*.868,3.101,.289,.416,.13,.031,Color("974a3c"))
+ weks_pair()
+
+func weks_pair(only=0):
  for building in [[318.965,-70.978,309.105,-67.848,5.77,7.95,3],[329.965,-74.338,318.965,-70.978,5.68,9.4,5]]:
+  if only and building[6]!=only:continue
   var delta=Vector2(building[2]-building[0],building[3]-building[1])
   L=delta.length()
   f=Transform3D(Basis(Vector3.UP,atan2(-delta.y,delta.x)),Vector3(building[0],building[4],building[1]))
@@ -1066,74 +1070,165 @@ func cobbler():
  box(L*.723,.246,.568,.753,.387,.421,Color("904825"))
  iron_lamp(.438,2.417,.785)
 
-func mansion():
- wall_field(Color("e2d9be"),.178)
- box(L*.5,h+.373,.083,L,.868,.237,IVORY)
- for y in [3.375,9.709,10.217]:step_band(L*.5,y,.218,L,LIME)
- for k in 4:
-  var x=L*[.126,.381,.621,.876][k]
-  sash(x,5.321,1.306,2.041,IVORY,2,false,.297)
-  fluted_trim(x,6.615,.287,1.811,0)
-  arc(x,6.425,.461,.873,.248,.062,IVORY)
-  arc(x,6.446,.451,.934,.319,.039,LIMESTONE)
-  box(x,6.622,.499,.203,.268,.127,ROCK)
-  dot(x,6.661,.573,.064,LIME)
+static func five_probes(space):
+ var east=Vector3(329.965,0.,-74.338)
+ var west=Vector3(318.965,0.,-70.978)
+ var along=east.direction_to(west)
+ var street=along.cross(Vector3.UP)
+ var routes=[]
+ for offset in [1.01,1.35,1.75]:
+  routes.append([east+street*offset,west+street*offset,116])
+ for offset in [-.27,0.,.27]:
+  var p=east+along*(5.05+offset)
+  routes.append([p+street*.82,p+street*1.78,17])
+ return preload("res://v660/wekslarska13.gd").check_tracks(space,routes,"TW_W5_FOOT ")
+
+func five_bay(level,index,x,y,w,tall,entry=false):
+ var p=pt(x,y,0.)
+ # Axis 3 lies beyond the cadastral split at 8.77 m.
+ var wall=7 if index==3 else 0
+ if d.measuring:d.survey_bays.append(["DCF0",wall,level,index,entry,p.x,p.z,p.y,w,tall])
+ if entry:
+  if not d.entrance_points.has("DCF0"):d.entrance_points["DCF0"]=[]
+  d.entrance_points["DCF0"].append([p,f.basis.z,f.basis.x,tall])
+  if d.measuring:d.survey_doors.append(["DCF0",p,f.basis.z,f.basis.x,tall,w,wall,index])
+
+func five_pane(x,y,w,b,wood):
+ box(x,y,.173,w+.127,b+.143,.073,Color("968b7e"))
+ box(x,y,.212,w,b,.066,wood)
+ d.box(pt(x,y,.248),Vector3(w-.122,b-.124,.027),d.panes[0],f.basis.get_euler().y)
+ box(x,y,.273,.069,b-.034,.049,wood)
+ box(x,y+.234*b,.276,w-.022,.084,.057,wood)
+ box(x,y-b*.5-.062,.234,w+.264,.065,.252,Color("564940"))
+
+func five_upper(index,x,level):
+ var y=5.122 if level==1 else 8.201
+ var tall=1.957 if level==1 else 1.791
+ var sill=y-.5*tall-.101
+ var top=y+.5*tall
+ var trim=Color("dfd0b1")
+ five_bay(level,index,x,y,1.103,tall)
+ five_pane(x,y,1.103,tall,IVORY)
+ for s in S:
+  box(x+s*.636,y,.224,.117,tall+.19,.163,trim)
+  box(x+s*.693,y,.296,.043,tall+.198,.061,LIME)
+ box(x,sill-.067,.223,1.536,.113,.242,trim)
+ box(x,top+.068,.211,1.445,.164,.143,trim)
+ box(x,top+.147,.241,1.538,.058,.176,LIME)
+ if level==1:
+  box(x,top+.256,.217,1.473,.177,.168,trim)
+  step_band(x,top+.473,.218,1.594,trim)
+  box(x,top+.576,.318,1.767,.036,.425,Color("7e6a51"))
   for s in S:
-   arc(x+.576*s,6.378,.481,.174,.149,.032,ROCK)
-   arc(x+.561*s,6.397,.481,.118,.098,.017,IVORY)
-   box(x+.684*s,8.136,.302,.113,1.929,.184,LIME)
-  box(x,9.023,.34,1.605,.123,.209,LIME)
-  box(x,7.321,.347,1.637,.102,.235,LIME)
-  for s in S:
-   box(x+.739*s,5.398,.371,.176,2.27,.262,ROCK)
-   arc(x+.466*s,4.038,.386,.267,.116,.038,LIMESTONE,PI,TAU)
-  sash(x,8.165,1.244,1.674,LIME,2,false,.263)
-  if k==1:door(x,-.297,.289,1.133,2.941,STOUT)
-  else:sash(x,1.36,1.097,1.906,DARK_OAK,2,false,.261)
-  if k!=1:
-   for s in S:
-    box(x+s*.636,1.308,.371,.097,2.101,.262,ROCK)
-    box(x+s*.533,1.324,.406,.049,1.979,.063,WOOD)
-   box(x,.481,.452,1.382,.098,.337,SLATE)
-   box(x,2.38,.363,1.439,.088,.294,ROCK)
-   for j in 9:
-    var tone=Color("dfd7c3").darkened((j%3)*.035)
-    box(x-.436+j*.109,1.872,.368,.087,.134+.047*sin(j*.758),.036,tone)
-   if k==0 or k==3:
-    display_light(x,1.892,.94,2.335,.531 if k==0 else .776)
-    for i in 4:
-     var u=x-.329+.221*i
-     var height=.212+.071*((i+k)%3)
-     box(u,.552+height*.5,.485,.159,height,.115,[IVORY,PATINA,ROCK,WOOD][(i+k)%4])
-     box(u,.624,.546,.111,.023,.012,LIME)
-   if k==2:
-    box(x,1.138,.496,.556,.341,.036,Color("7d3924"))
-    plaque(x,1.143,.524,"BIURO",.092,LIME)
-  else:
-   box(x,.071,.649,1.577,.099,.694,ROCK)
-   box(x,.174,.521,1.441,.117,.442,LIMESTONE)
-   for s in S:
-    box(x+s*.704,1.256,.398,.157,2.731,.272,Color("d9c6aa"))
-    box(x+s*.628,1.201,.453,.06,2.588,.149,Color("6b492f"))
-    dot(x+s*.119,1.011,.586,.063,GILD,.108,2)
-    box(x+s*.119,1.008,.604,.044,.225,.043,GILD,2)
-   box(x,2.601,.415,1.603,.147,.242,ROCK)
-   iron_lamp(x+.984,2.679,.661)
- signboard(.651,2.815,.329,.461,"5",.184,BLUE,LIME)
- for k in 11:
-  if k in [3,4]:continue
-  box((k+.5)*L/11.,.115,.261,L/11.-.021,.611,.126,Color("8b7b68").darkened(.021*(k%5)))
- for run in [[.123,.243],[.701,.597]]:box(L*run[0],.436,.278,L*run[1],.067,.201,LIMESTONE)
- for k in 12:
-  box(.154,3.787+k*.469,.264,.307,.456,.117,ROCK)
- box(L*.554,.944,.349,.748,.719,.154,Color("594538"))
- box(L*.554,.948,.429,.612,.588,.048,SLATE)
- dot(L*.554,1.017,.479,.054,IRON)
- box(L*.44,1.689,.294,.329,.526,.128,ROCK)
+   box(x+s*.628,sill-.202,.228,.139,.204,.172,trim)
+   dot(x+s*.628,sill-.228,.316,.044,ROCK)
+  for j in 28:
+   var a=j/28.
+   var b=(j+1)/28.
+   beam(Vector3(x-.591+1.182*a,sill-.196+.045*cos(3.*TAU*a-PI),.195),
+        Vector3(x-.591+1.182*b,sill-.196+.045*cos(3.*TAU*b-PI),.195),.044,trim,1,6)
+
+func five_planter(x):
+ box(x,1.034,.342,1.256,.058,.406,Color("50443d"))
+ box(x,1.134,.364,.845,.152,.227,Color("53392c"))
+ box(x,1.201,.364,.893,.049,.245,Color("714833"))
  for i in 12:
-  box(L*.44,1.477+.036*i,.369,.27,.012,.029,IRON)
- beam(Vector3(L*.446,1.934,.27),Vector3(L*.446,3.319,.27),.018,IRON)
- for i in 38:box(.161+.294*i,9.454,.217,.132,.179,.205,ROCK)
+  var u=x-.421+.077*i
+  var b=1.283+.087*sin(i*1.35)
+  var z=.412+.048*cos(i*.86)
+  beam(Vector3(x+(u-x)*.8,1.204,.354),Vector3(u,b,z),.012,Color("39402a"),1,5)
+  dot(u,b,z,.067,Color("445339").darkened((i%3)*.054),.087)
+  if i%3==0:dot(u+.026,b+.056,z+.039,.042,Color("a33547"),.063)
+
+func five_attic():
+ var ivory=Color("eee5d9")
+ box(L*.5,10.177,-.117,L-.16,1.53,.506,ivory)
+ step_band(L*.5,9.614,.223,L,ivory)
+ beam(Vector3(.037,9.739,.427),Vector3(L,9.739,.427),.079,DARK_OAK,2)
+ for x in [2.,5.05,7.6,9.47]:
+  box(x,10.214,.141,1.628,.636,.037,Color("aaa095"))
+  box(x,10.192,.158,1.548,.566,.027,ivory)
+ step_band(L*.5,10.937,.193,L,ivory)
+ # The QA survey extractor retains only sloped triangles. Join the attic
+ # to the sloping edges at the measured front vertices, also in the game.
+ var outline=[Vector2(-.005,9.404),Vector2(4.271,12.434),Vector2(8.767,12.474),Vector2(9.488,12.474),Vector2(11.496,10.614)]
+ for j in outline.size()-1:
+  var a=outline[j]
+  var b=outline[j+1]
+  m.layer(1).quad(pt(a.x,9.36,.018),pt(b.x,9.36,.018),pt(b.x,b.y,.018),pt(a.x,a.y,.018),f.basis.z,ivory)
+  beam(Vector3(a.x,a.y,.009),Vector3(b.x,b.y,.009),.043,Color("674739"))
+ # Survey ridgeline at 20.23 m, timber screen set ahead of the roof face.
+ box(6.794,11.704,.044,5.21,1.634,.298,Color("402a24"))
+ for j in 29:
+  box(4.274+j*.18,11.741,.194,.164,1.49,.051,Color("563932").darkened((j%5)*.043))
+ for x in [4.27,5.95,7.63,9.31]:
+  box(x,11.743,.238,.088,1.527,.091,Color("321f1b"))
+ # Close both cheeks down into the measured slopes. The back edge
+ # overlaps the existing ridge while keeping the original mesh intact.
+ for s in S:
+  var x=6.794+s*2.605
+  m.layer(1).quad(pt(x,10.837,.118),pt(x,10.837,-2.671),pt(x,14.864,-2.671),pt(x,12.58,.118),f.basis.x*s,Color("48322a"))
+  for i in 12:
+   var z=.058-.224*i
+   var height=1.665+.1844*i
+   box(x+s*.014,10.837+height*.5,z,.042,height,.206,Color("513328").darkened((i%3)*.043))
+  beam(Vector3(x,12.553,.114),Vector3(x,14.829,-2.665),.058,Color("652c23"))
+ box(6.794,12.837,-2.634,5.222,4.027,.087,Color("48322a"))
+ box(6.794,12.477,.084,5.219,.121,.212,Color("402a24"))
+ for j in 10:
+  var z=.402-j*.328
+  var y=12.364+j*.27
+  m.box(pt(6.794,y,z),Vector3(5.584,.107,.476),Color("8c3d2c").darkened((j%3)*.051),1,0.,f.basis*Basis(Vector3.RIGHT,.689))
+  beam(Vector3(4.,y-.119,z+.174),Vector3(9.588,y-.119,z+.174),.031,Color("702e21"),1,6)
+
+func mansion():
+ var wall=Color("e9e1d3")
+ var oak=Color("4a2d24")
+ box(L*.5,4.607,.006,L,10.09,.284,wall)
+ for pair in [[0.,4.353],[5.747,L]]:
+  box((pair[0]+pair[1])*.5,.221,.162,pair[1]-pair[0],.676,.097,Color("9e9082"))
+ box(L*.5,3.456,.206,L,.139,.192,IVORY)
+ box(L*.5,3.556,.208,L,.045,.244,Color("877665"))
+ for i in 4:
+  var x=[2.,5.05,7.6,9.47][i]
+  for level in [1,2]:five_upper(i,x,level)
+  if i==1:
+   var bottom=.165
+   five_bay(0,i,x,bottom+1.34,1.374,2.68,true)
+   box(x,bottom+1.34,.173,1.452,2.702,.086,Color("7e6b5b"))
+   box(x,bottom+1.322,.222,1.32,2.644,.087,oak)
+   d.box(pt(x,bottom+2.333,.282),Vector3(1.149,.511,.041),d.panes[0],f.basis.get_euler().y)
+   box(x,bottom+2.01,.291,1.318,.109,.081,Color("35211b"))
+   for s in S:
+    box(x+s*.321,bottom+1.,.276,.602,1.927,.067,Color("39231e"))
+    for v in [.527,1.472]:
+     box(x+s*.321,bottom+v,.315,.478,.806,.055,Color("54362a"))
+     box(x+s*.321,bottom+v,.343,.412,.734,.019,oak)
+   box(x+.065,bottom+1.051,.34,.058,.276,.082,GILD,2)
+   box(x-.858,1.512,.204,.153,.391,.137,ASH,2)
+   for j in 7:box(x-.858,1.453+j*.029,.276,.103,.011,.018,IRON)
+   box(x+.904,.894,.181,.247,.329,.082,OCHRE)
+  else:
+   five_bay(0,i,x,1.943,1.077,1.746)
+   five_pane(x,1.943,1.077,1.746,DARK_OAK if i==0 else IVORY)
+   if i>1:five_planter(x)
+ # Preserve the eleven sash draws for no. 7 and the facing block.
+ for i in 11:rng.randf()
+ box(3.627,.933,.183,.761,.693,.104,Color("533f34"))
+ box(3.416,1.121,.241,.179,.104,.019,OCHRE)
+ box(9.47,.378,.202,.741,.407,.072,DARK)
+ for i in 10:box(9.17+.067*i,.378,.249,.016,.363,.029,IRON,2)
+ box(L-.684,3.072,.194,.228,.237,.108,ASH)
+ box(L-.684,3.072,.251,.201,.207,.023,IVORY)
+ plaque(L-.684,3.072,.269,"5",.133,BLUE)
+ var u=L-.083
+ beam(Vector3(u,-.033,.268),Vector3(u,9.641,.268),.076,DARK_OAK,2)
+ beam(Vector3(u,9.621,.268),Vector3(u,9.739,.427),.076,DARK_OAK,2)
+ beam(Vector3(u,9.691,.365),Vector3(u,9.705,.385),.092,IRON,2)
+ for y in [.855,3.08,5.427,7.774,9.691]:
+  beam(Vector3(u,y,.123),Vector3(u,y,.298),.029,IRON)
+  beam(Vector3(u,y-.033,.268),Vector3(u,y+.033,.268),.094,IRON,2)
+ five_attic()
 
 # GML D7A8, the unmodelled wing beyond the short Rynek 13 cadastral
 # outline. Roof nodes retain the ridge break at 311.465, -89.818.

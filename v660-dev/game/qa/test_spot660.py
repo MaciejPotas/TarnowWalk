@@ -211,6 +211,22 @@ class SpotTest(unittest.TestCase):
                 start+='TW_19_APPROACH '+json.dumps([[x,.001,[3.54]*3] for x in side])+'\n'
                 for token in ('13.305','2.088','1.436','9.491','3.41','3.546','10.197','3.54','11.7729','TW_19_APPROACH'):
                     with self.assertRaises(ValueError):w.check(start[mark:].replace(token,'0',1))
+            if area=='weks5':
+                import wekslarska5 as w5
+                fixture='TW_ARCH_SLOPES {"DCF0":14}\n'
+                for i,axis in enumerate(w5.AXES):
+                    for k,level in enumerate(w5.LEVELS):
+                        entry=k==0 and i==1
+                        b=['DCF0',7 if i==3 else 0,k,i,entry,*axis,*(w5.DOOR if entry else level)]
+                        fixture+='TW660 bay '+json.dumps(b)+'\n'
+                fixture+='TW660 door paving '+json.dumps(['DCF0',0,1,['road'],[[.004,1.,0,[]]]*5])+'\n'
+                samples=[[y,'road',.00152,'town/Lot_DCF0'] for y in w5.GROUND]
+                fixture+='TW660 access path '+json.dumps(['DCF0',*w5.AXES[1],7.185,2.68,-.292,-.956,samples])+'\n'
+                tracks=[[a+(b-a)*j/(n-1) for j in range(n)] for n,(a,b) in zip(w5.COUNTS,w5.STOPS)]
+                fixture+='TW_W5_FOOT '+json.dumps(tracks)+'\n'
+                for token in ('TW_W5_FOOT','5.800444','1.374','5.841117','0.004','0.00152','Lot_DCF0','TW_ARCH_SLOPES'):
+                    with self.assertRaises(ValueError):w5.check(fixture.replace(token,'99',1),True)
+                start+=fixture
             if area=='weks7':
                 import wekslarska7 as w7
                 fixture='TW_ARCH_SLOPES {"DCEF":19}\n'
