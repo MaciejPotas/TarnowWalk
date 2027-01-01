@@ -422,6 +422,12 @@ def check_log(log,area,preview):
         else:
             import zakatna2
         zakatna2.check(log,True)
+    if area=='zyd9':
+        if __package__:
+            from . import zydowska9
+        else:
+            import zydowska9
+        zydowska9.check(log,True)
     if area=='zak4':
         if __package__:
             from . import zakatna4

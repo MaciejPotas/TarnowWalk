@@ -35,7 +35,7 @@
     "licenses/Walowa.txt": "403e2909bca3e755c6a5e6630063dd06deb0dbb91800e8d78de5481b9c232a92"
   },
   "files_revision": "W660C169",
-  "revision": "W660C169",
+  "revision": "W660C170",
   "source": {
     "k63/arch.gd": "e2b160e6071025f7a2d4372d7c4a0e180c832862d0951aa299b88aebfd62c059",
     "k63/backdrop.gd": "cb72f5c1cb45cad7cdc16d73e5ff59c6acf88e417a62bbe20fabd255e1a6f1ec",
@@ -119,7 +119,7 @@
     "v660/diag_bench.gd": "431b57ccc3c955482e7e56f228cf447e280bfd4ec5abc586f53ca712850fc4ee",
     "v660/diag_store.gd": "fe43163c24cfa2413084ef5ce98da59fb20f41d7ff3932ae48b9a332542e7097",
     "v660/diag_test.gd": "fd781a4f4930e9dd4ace83f9235a28b1026bcac9718e8c6f3bf7cd8a739ea4cd",
-    "v660/district.gd": "38f73db9cb8bbc2669af04911db97c88ca93eb4f6ad5f386601dc75f1ba11a72",
+    "v660/district.gd": "4476c6541bdc0510f6874e7627121337f32a63de8945d75690b90d9e0f766a72",
     "v660/door_audit.gd": "c84414270edbfeb816b104e40d7a6e23a3971a44fe40c0984d1d10bdf0fb203c",
     "v660/dress_window.gdshader": "9c073268dee2afb50707c7dfad78283c000222db0338427cc7984a6e492909f3",
     "v660/drive_checks.gd": "905503850fe34591ec2edf8dc61543cf8876ccecf7787e8da90c9b15f58a81b4",
@@ -287,7 +287,7 @@
     "v660/urszulanki.gd": "431f90f387c4018a6d02c0d5661df3ccd0f5289615f2a333bb828fa2df9c00aa",
     "v660/urszulanska.gd": "6a8a2c4b51dd5d574982ad454e81eb3ba2875dc655d3f32917927362a2bfca51",
     "v660/verify.gd": "7f6351d6100913b93384cac733cfd8b56922a2c588d3db56c524e82163e858f6",
-    "v660/views.gd": "bafd59d3b611024fb64f9d73bf730e302f6c4402590dd066c1716c4ce3ed69b1",
+    "v660/views.gd": "1e0e9f3366810345bb2f64aae2f1d68bb08457fef0957225f12b8d901a10bffa",
     "v660/views.json": "2db65ce414ae36186dab94004240a5ee8ec3e4ea0a9586c25b014b525ed8ae7a",
     "v660/view_offsets.json": "245331b191779aab5e860b03adcad152255f277393f54860cc44b6e43da2ef14",
     "v660/walowa.gd": "f85e9ff175a0ef15e90991e554f6e779828b4a4fe5a6392097c8c94ac9227394",
@@ -377,7 +377,8 @@
     "v660/moscickiego/tour.gd": "b1ab90a166c79616fefe900fa67ee6267173dc9fcbddb1e42634b93c41eaaa65",
     "v660/moscickiego/tower.gd": "dc08fbd768aa7e6cd363f0f791f19f2fa1b0a4957a35986ffc7fd50654a7c03d",
     "v660/moscickiego/west.deflate": "1c5f6d05808b836fbf48b21ed9ba734dae7751bbfea40b81d0a18dcbfe3c30c7",
-    "v660/moscickiego/yard.deflate": "168ba5a1fb5fc8a8f6ed7b8be161fbe1fd4e75069e898db305bc70020e1f09ad"
+    "v660/moscickiego/yard.deflate": "168ba5a1fb5fc8a8f6ed7b8be161fbe1fd4e75069e898db305bc70020e1f09ad",
+    "v660/zydowska9.gd": "6057cd29370fb478f85ebce73af2dd5661a19f20305ac76abbcf2a7f693d3e22"
   },
-  "status": "W660C169 integrated Windows QA: 84 starts, 776 matched views, 54 new Zakatna details. Independent decisions in docs/v660/historic_state.json."
+  "status": "Zydowska 9 D828 local review 85/100, 21 views, two entrances and 834 positions. Windows baseline pending."
 }

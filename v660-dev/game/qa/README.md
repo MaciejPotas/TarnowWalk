@@ -1,5 +1,9 @@
 # QA Tarnów Walk 3D 6.6.0
 
+## Żydowska 9 od C170
+
+Do korekt D828 używaj tylko wycinka zyd9. Uruchom python -B qa/spot660.py NAZWA --probe zyd9, po sukcesie jeden podgląd przez kolejkę engine660.py --mode preview --right-window według procedury poniżej, następnie python -B qa/spot660.py NAZWA --verify zyd9. Weryfikuj 21 widoków, siedem trójkątów dachu, oba progi, sześć dojść i 834 pozycje TW_D828_FOOT. Przy zmianach walidatora w Pythonie ponownie sprawdź zachowany log i obrazy. Dla kontroli styku dodaj wyłącznie potrzebnego sąsiada. W pełnym logu wywołaj zydowska9.check(log), zachowaj 830 dotychczasowych kadrów i dodaj siedem bazowych D828 oraz 21 szczegółów. Pierwsze ujęcia D828 są bazą do porównania.
+
 ## Integracja Zakątnej od C169
 
 Przy porównaniu C164 z C169 włącz wszystkie 36 adresów i --c169-rear. Wymagane są 776 par i 54 nowe ujęcia. Następna pełna paczka ma zachować 830 kamer. Weryfikuj cztery moduły zakatna2, zakatna4, zakatna6 i zakatna8 oraz wcześniejsze kontrole. W C169 dwa pomiary TW_Z8_FOOT mają tę samą etykietę. routes8 rozróżnia pełne zestawy długości tras, odrzuca duplikaty i niepełne grupy. Wymagaj zaliczenia zarówno Żydowskiej 8, jak i Zakątnej 8 w tym samym logu. W próbie pojedynczego adresu wymagaj wyłącznie właściwego zestawu. Dla nowych punktów stosuj identyfikator parceli w nazwie pomiaru.

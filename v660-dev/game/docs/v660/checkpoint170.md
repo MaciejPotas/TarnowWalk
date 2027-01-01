@@ -1,0 +1,7 @@
+# W660C170 - Żydowska 9 przy Bimie
+
+[Poprzedni etap](checkpoint169.md), [zimowy widok w stronę Rynku](https://images.hive.blog/DQmXxcprYKzFRRepBDAtREtR4LNi3Tmts4FVrT7brSoQXeQ/IMG_9318-crop.jpg), [widok od Bimy](https://tarnow.pl/var/ezwebin_site/storage/images/9/6/2/4/1474269-1-pol-PL/noc%20helvera%20fot.%20artur%20gawle_005.jpg), [podwórze przed remontem](https://www.mzb.tarnow.pl/uploads/z9_przed_poludnie.JPG), [po remoncie](https://www.mzb.tarnow.pl/uploads/z9_po_poludnie.jpg), [styk z nr 11](https://www.mzb.tarnow.pl/uploads/z9_11_po_poludnie.jpg).
+
+- D828 ma trzy osie na piętrach od ulicy, witrynę, wejście po prawej, przewód, latarnię i spust. Od podwórza ma duże okna, lufciki, kotwę, okno z kratą i drzwi pod prawą osią. Usunięto przypadkowe balkony i otwory przy sąsiedzie. Domknięto szczyt pod istniejącym dachem. Położenie komina, stolarka, boczne wnęki i otwarte skrzydło bramki są przybliżone.
+- Na podstawie audytu przesunięto wejście frontowe, wyrównano próg, poprawiono mocowania i usunięto przebicie tynku. Wycinek jednego budynku, 19 porównań i dwa dodatkowe ujęcia. Podgląd 13,063 s. Dwa wejścia, 6 trafień, 10 pomiarów progu do 15,34 mm, 15 tras i 834 pozycje, maksymalna różnica kolejnych wysokości 5,28 mm w zaokrągleniu w górę. 383 testy QA i 6 floty.
+- Niezależna ocena lokalna 85/100. D828 pozostaje PENDING_VISUAL. Sprawdzić okap przy DCFA nr 11 i przejście przy DD17 nr 7, a następnie pełne porównanie w grze Windows. Ostatnie zweryfikowane wydanie C169.
