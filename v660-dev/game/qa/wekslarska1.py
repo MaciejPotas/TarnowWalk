@@ -20,7 +20,7 @@ def check(log,local=False):
     def data(prefix):
         return [json.loads(v[len(prefix):]) for v in lines if v.startswith(prefix)]
     if local and sum(v.startswith('TW_W1_SURVEY 123 ') for v in lines)!=1:raise ValueError('survey lot')
-    bays=[v for v in data('TW660 bay ') if v[0]=='DCF2']
+    bays=[v for v in data('TW660 bay ') if v[0]=='DCF2' and v[1] in (0,4)]
     edges=[v for v in data('TW660 door paving ') if v[0]=='DCF2']
     paths=[v for v in data('TW660 access path ') if v[0]=='DCF2']
     profiles=[v for v in data('TW660 door clearance ') if v[0]=='DCF2']

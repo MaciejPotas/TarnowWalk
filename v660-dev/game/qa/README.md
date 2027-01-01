@@ -1,5 +1,9 @@
 # QA Tarnów Walk 3D 6.6.0
 
+## Zakątna 2 od C168
+
+Wycinek zak2 ładuje tylko Survey DCF2. Sprawdź 12 ujęć, zwłaszcza mocowania latarni, klimatyzatora i kratek oraz ciągłość cokołu. TW_Z2_GRADES to 6 pomiarów przy kratkach. Pozostaw co najmniej 30 mm do bruku. Do integracji wywołaj zakatna2.check(log) i wekslarska1.check(log).
+
 ## Zakątna 4 od C167
 
 Do poprawek przy progu i dwóch odcinkach elewacji używaj zak4. Wśród 14 kadrów DCF1-toe4 i DCF1-toe4e pokazują styk skrzydeł z pochyłym brukiem. Dla pełnego Windows uruchom zakatna4.check(log) i wekslarska3.check(log). Zachowaj kontrolę 3 dojść od Zakątnej i 9 od Wekslarskiej.

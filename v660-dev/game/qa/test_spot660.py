@@ -263,6 +263,18 @@ class SpotTest(unittest.TestCase):
                 for token in ('TW_W3_FOOT','5.80258','1.055','5.777019','0.004','Lot_DCF1','TW_ARCH_SLOPES'):
                     with self.assertRaises(ValueError):w3.check(fixture.replace(token,'99',1),True)
                 start+=fixture
+            if area=='zak2':
+                import zakatna2 as z2
+                fixture='TW_W1_SURVEY 123 sample\n'
+                for s,k,i,*ref in z2.WINDOWS:
+                    fixture+='TW660 bay '+json.dumps(['DCF2',s,k,i,False,*ref])+'\n'
+                tracks=[[a+(b-a)*j/(n-1) for j in range(n)] for n,a,b in z2.TRACKS]
+                fixture+='TW_Z2_GRADES [5.009764,5.023096,5.038139,5.090371,5.101881,5.110178]\n'
+                fixture+='TW_Z2_FOOT '+json.dumps(tracks)+'\n'
+                for token in ('TW_Z2_FOOT','5.110178','309.337341','1.407','4.834074','5.085521','TW_W1_SURVEY','false'):
+                    with self.assertRaises(ValueError):z2.check(fixture.replace(token,'99',1),True)
+                with self.assertRaises(ValueError):z2.check(fixture+'TW660 access path ["DCF2",309,-47]\n')
+                start+=fixture
             if area=='zak4':
                 import zakatna4 as z4
                 fixture='TW_ARCH_SLOPES {"DCF1":6}\n'

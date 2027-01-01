@@ -529,6 +529,7 @@ const SCOPES={
  "zak4":[["DCF1"],[320,-51],["DCF1-alley4","DCF1-west4","DCF1-east4","DCF1-window4","DCF1-walk4","DCF1-return4","DCF1-join4","DCF1-upper4","DCF1-roof4","DCF1-sill4","DCF1-grade4","DCF1-eave4","DCF1-toe4","DCF1-toe4e"]],
  "weks3":[["DCF1"],[317,-61],["DCF1-front3","DCF1-shop3","DCF1-centre3","DCF1-right3","DCF1-bracket","DCF1-iron3","DCF1-upper3","DCF1-from5","DCF1-from1","DCF1-base3","DCF1-threshold3","DCF1-roof3","DCF1-unit3"]],
  "weks357":[["DCF0","DCF1","DCEF"],[325,-66],["DCF0-join7","DCF0-join3","DCF0-pipe7","DCF0-pipe3","DCF0-from3","DCF0-from7","DCF1-from5","DCEF-west7","DCF1-iron3","DCF0-plate5","DCF1-roof3","DCF1-front3"]],
+ "zak2":[["DCF2"],[311,-48],["DCF2-yard2","DCF2-unit2","DCF2-shutter2","DCF2-lamp2","DCF2-turn2","DCF2-west2","DCF2-east2","DCF2-cellar2","DCF2-detail2","DCF2-up2","DCF2-edge2","DCF2-roof2"]],
  "weks1":[["DCF2"],[305,-61],["DCF2-front1","DCF2-gate1","DCF2-left1","DCF2-right1","DCF2-canopy","DCF2-braces","DCF2-upper1","DCF2-ridge1","DCF2-from3","DCF2-corner1","DCF2-handle1","DCF2-step1","DCF2-alley1","DCF2-lane1","DCF2-shutter1","DCF2-down1","DCF2-window1","DCF2-shop1","DCF2-lamp1","DCF2-side1","DCF2-grade1"]],
  "zak16":[["DC37","DC38"],[379,-72],["DC37-yard","DC37-canopy","DC37-basket","DC37-support","DC37-dish","DC37-shaft","DC37-pergola","DC37-cedar","DC37-service","DC37-ridge15","DC37-z16","DC37-yardgate","DC37-west16","DC37-east16","DC37-bars16","DC37-attic16","DC37-return16","DC37-south16","DC38-inside14","DC38-clear14"]],
  "pass15":[["DC37","E6DF"],[386,-81],["DC37-sidewalk","DC37-alley","DC37-bars","DC37-grille15","DC37-hotel15","DC37-plinth15","DC37-party","DC37-gable15","DC37-narrow","DC37-turn15","DC37-inn","DC37-straight","DC37-bevel"]],
@@ -660,7 +661,7 @@ func start():
  surface.add_child(scene)
  scene.set_process(false)
  terrain_and_finishes(scene)
- var measure_entries=group_name in ["zak4","zak6","zak8","weks1","weks357","weks3","weks5","weks7","zak16","pass15","weks15","zak14","weks13","weks11","weks9return","weks9","bibi","weksyard","weks46","weks4","weks6","tickets","bp5","hotel","gate17","heritage","gable12","inn","innroof","lanepair"] or "DD16" in targets or "DCF3" in targets or "DCF6" in targets or "DC35" in targets or "DC36" in targets
+ var measure_entries=group_name in ["zak2","zak4","zak6","zak8","weks1","weks357","weks3","weks5","weks7","zak16","pass15","weks15","zak14","weks13","weks11","weks9return","weks9","bibi","weksyard","weks46","weks4","weks6","tickets","bp5","hotel","gate17","heritage","gable12","inn","innroof","lanepair"] or "DD16" in targets or "DCF3" in targets or "DCF6" in targets or "DC35" in targets or "DC36" in targets
  if measure_entries:scene.measuring=true
  var built=[]
  if group_name in ["baytower","baylas","baysow","bay25","bay8","bay6","bay68","bay4","bay468"] and await bay_sources():
@@ -733,7 +734,7 @@ func start():
    initial_doors=scene.entrance_points.get("twL02",[]).size()
    built.append(row[0])
  await scene.finish_joinery()
- if group_name=="weks1":
+ if group_name in ["weks1","zak2"]:
   if not market_one():
    push_error("No Wekslarska 1 survey")
    get_tree().quit(2)
@@ -1042,6 +1043,11 @@ func start():
  if group_name=="zak14":
   if not preload("res://v660/wekslarska13.gd").courtyard_probes(scene.get_world_3d().direct_space_state):
    push_error("Zakatna 14 courtyard")
+   get_tree().quit(2)
+   return
+ if group_name=="zak2":
+  if not load("res://v660/south.gd").two_probes(scene.get_world_3d().direct_space_state):
+   push_error("Zakatna 2 pavement")
    get_tree().quit(2)
    return
  if group_name=="zak4":

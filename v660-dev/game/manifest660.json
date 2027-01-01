@@ -35,7 +35,7 @@
     "licenses/Walowa.txt": "403e2909bca3e755c6a5e6630063dd06deb0dbb91800e8d78de5481b9c232a92"
   },
   "files_revision": "W660C164",
-  "revision": "W660C167",
+  "revision": "W660C168",
   "source": {
     "k63/arch.gd": "e2b160e6071025f7a2d4372d7c4a0e180c832862d0951aa299b88aebfd62c059",
     "k63/backdrop.gd": "cb72f5c1cb45cad7cdc16d73e5ff59c6acf88e417a62bbe20fabd255e1a6f1ec",
@@ -261,7 +261,7 @@
     "v660/skwer.gd": "29e9617f81300dd281ca9c7a51c82f8d41a5b803d0fdb758587844884b030295",
     "v660/slopes.gdshader": "df9a1e5c8fc54f1492584c8e192e38a57c337967084919c8ea750f34b1962e11",
     "v660/smolik.gd": "c381685b8ab8b5b4eb3041106dea045c6ffe6a116f8f9078b5a050ac3d3c81f6",
-    "v660/south.gd": "27b1437c64c60ffd6116b689f9ec823a5793e5052be3812ca9be5558167fd6f9",
+    "v660/south.gd": "0cd57df90df73df849a83fd4448ea958088ceaa3794774b6172e35c56b029e8b",
     "v660/sowinskiego.gd": "2a29ef9506c88c7a1b63c6c3db361846bb1be5ec9da1ba9b10ea05bdd5540faa",
     "v660/spillway.gdshader": "ef6d2e7dce9e1172663adea0384f7fc48475b4e33047e7a8e522f31d24a6b3c6",
     "v660/square.gd": "4fb7004617376bfe8ed401f36080609a3fbc165ae5814e14bb72db7f3035ff57",
@@ -287,7 +287,7 @@
     "v660/urszulanki.gd": "431f90f387c4018a6d02c0d5661df3ccd0f5289615f2a333bb828fa2df9c00aa",
     "v660/urszulanska.gd": "6a8a2c4b51dd5d574982ad454e81eb3ba2875dc655d3f32917927362a2bfca51",
     "v660/verify.gd": "7f6351d6100913b93384cac733cfd8b56922a2c588d3db56c524e82163e858f6",
-    "v660/views.gd": "38d1d8406b83abb0b7764307c05d42b9025d8c7167a623bed33d29cfb64d9757",
+    "v660/views.gd": "bafd59d3b611024fb64f9d73bf730e302f6c4402590dd066c1716c4ce3ed69b1",
     "v660/views.json": "2db65ce414ae36186dab94004240a5ee8ec3e4ea0a9586c25b014b525ed8ae7a",
     "v660/view_offsets.json": "245331b191779aab5e860b03adcad152255f277393f54860cc44b6e43da2ef14",
     "v660/walowa.gd": "f85e9ff175a0ef15e90991e554f6e779828b4a4fe5a6392097c8c94ac9227394",
@@ -379,5 +379,5 @@
     "v660/moscickiego/west.deflate": "1c5f6d05808b836fbf48b21ed9ba734dae7751bbfea40b81d0a18dcbfe3c30c7",
     "v660/moscickiego/yard.deflate": "168ba5a1fb5fc8a8f6ed7b8be161fbe1fd4e75069e898db305bc70020e1f09ad"
   },
-  "status": "Zakatna 4 rear elevation and threshold. Local QA only. Windows archive remains W660C164."
+  "status": "Zakatna 2 rear wall, shutter, AC and corner lantern. Local QA only. Windows archive remains W660C164."
 }
