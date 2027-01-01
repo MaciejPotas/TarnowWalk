@@ -247,6 +247,12 @@ def entries():
             r['renders']=('mos-21d '+r['renders']).strip()
         if key=='DF37':
             r['renders']+=' mos-23d'
+        if key in ('DF7B','DF79','DF7A','E10E','D967'):
+            r['notes']+='\n\n'+(DOC/'references/styki24.md').read_text('utf-8-sig')
+        if key in ('DF79','DF7A','E10E'):
+            r['renders']=(r['renders']+' mos-24i').strip()
+        if key=='DF7B':
+            r['renders']=r['renders'].replace('mos-24g','mos-24f mos-24g')
         if key in ('DF7B','DF37','DF7C'):
             r['notes']+='\n\n'+(DOC/'references/krzyzowka24.md').read_text('utf-8-sig')
         if key in ('DF7C','DF7D','D67A'):

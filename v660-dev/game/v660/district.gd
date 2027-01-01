@@ -712,6 +712,14 @@ func block(row):
    continue
   # The recessed carriage door has separate front piers and a solid back in corner_house().
   if row[0]=="twL02" and i==6:continue
+  # Blank party walls. On the wing at 26 only the lower floor
+  # falls inside the single-storey annex. Retain the upper windows.
+  if (row[0]=="DF79" and i==1) or (row[0] in ["E10E","DF7A"] and i==0):
+   faces.append_array(PackedVector3Array([a0,b0,c0,a0,c0,d0]))
+   continue
+  if row[0]=="DF7B":
+   preload("res://v660/moscickiego/house24.gd").collision(faces,i,b0,a0,low,high)
+   continue
   if row[0]=="DA10":
    preload("res://v660/moscickiego/house23.gd").collision(faces,i,b0,a0,low,high)
    continue
@@ -882,7 +890,8 @@ func block(row):
      M18.foundation(self,mid,axis,front,l,y,yaw)
     else:box(mid+Vector3.UP*(y+.17)+front*.095,Vector3(l,.61,.16),plaster,yaw,wall_color.darkened(.41))
    var close_street=mid.x>250. or mid.z>23. or mid.z< -168.
-   if close_street and l>4.2 and high-y>3.97 and not (row[0]=="D67A" and i==2):
+   var shared_drain=(row[0]=="D67A" and i==2) or (row[0]=="DF79" and i==3)
+   if close_street and l>4.2 and high-y>3.97 and not shared_drain:
     var edge_pos=mid-axis*(l*.5-.24)
     box(edge_pos+Vector3.UP*(high+y)*.5+front*.19,Vector3(.107,high-y,.117),metal,yaw)
     for band in range(1,int(high-y),2):
@@ -955,7 +964,7 @@ func block(row):
    if row[0]=="E093" and i==5 and floor_num>0:
     for unused in bays:rng.randf()
     continue
-   if row[0]=="D7F4" and i==2 and floor_num==0:
+   if row[0] in ["D7F4","DF79"] and i==2 and floor_num==0:
     for unused in bays:rng.randf()
     continue
    if shop47 and floor_num==0:

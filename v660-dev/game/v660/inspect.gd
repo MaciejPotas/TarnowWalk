@@ -728,12 +728,15 @@ static func run(env,path):
       query.exclude=skipped
       continue
      # Count a recessed entrance only once, after its full profile below.
-     if not lane21 and not door23 and not ((key=="12D7" and i==90) or (key=="12D5" and i==0) or (key=="DF7C" and i in [0,1,3,5])):
+     if not lane21 and not door23 and not (key=="DF7B" and i==1) and not ((key=="12D7" and i==90) or (key=="12D5" and i==0) or (key=="DF7C" and i in [0,1,3,5])):
       ownership[name_hit]=ownership.get(name_hit,0)+1
      direct=true
      break
     query.exclude=omit
     if direct:break
+   if key=="DF7B" and i==1:
+    direct=preload("res://v660/moscickiego/house24.gd").profile(space)
+    if direct:ownership["OldTownEast/DF7B_Main:profile"]=1
    if door23:
     var model23=preload("res://v660/moscickiego/house23.gd")
     var direction23=Vector3(first.x-last.x,0.,first.y-last.y).normalized()

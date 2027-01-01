@@ -210,6 +210,30 @@ static func front23(d):
    d.street_correction[key]=d.street_correction.get(key,0.)+old-level
    d.data[k]=level
 
+static func corner24(d):
+ for x in range(-467,-433):
+  for z in range(60,97):
+   var k=((z-d.Z)*d.W+x-d.X)*3
+   var old=d.data[k]
+   var level=old
+   for entry in [[Vector2(-445.81,67.87),Vector2(-16.71,4.62),-12.77,-.009],
+                 [Vector2(-441.2,88.59),Vector2(-2.94,-19.55),-12.626,-.0091]]:
+    var u=entry[1].normalized()
+    var off=Vector2(x,z)-entry[0]
+    var t=u.dot(off)
+    var weight=smoothstep(-3.,.1,t)*(1.-smoothstep(entry[1].length(),entry[1].length()+3.,t))
+    weight*=1.-smoothstep(1.02,6.51,absf(u.cross(off)))
+    level=lerpf(level,entry[2]+t*entry[3],weight)
+   # Rear apron at the two documented treads in the recess.
+   var yard=Vector2(x+450.43,z-83.62)
+   var court=Vector2(x+456.84,z-85.12)
+   level=lerpf(level,-12.506,1.-smoothstep(1.47,6.42,court.length()))
+   level=lerpf(level,-12.526,1.-smoothstep(1.75,6.03,yard.length()))
+   if absf(level-old)<.00001:continue
+   var key=Vector2i(x,z)
+   d.street_correction[key]=d.street_correction.get(key,0.)+old-level
+   d.data[k]=level
+
 static func connect_grid(d,west_needed=true):
  var delta=grid("join")
  for j in range(0,delta.size(),4):
@@ -221,6 +245,7 @@ static func connect_grid(d,west_needed=true):
  convent(d)
  strusinska(d)
  front23(d)
+ corner24(d)
  if not west_needed:return
  # The adjacent district owns only its terrain. Reuse the same triangulator,
  # material and physics as the centre without changing existing sample indices.

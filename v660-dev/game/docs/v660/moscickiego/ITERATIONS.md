@@ -407,3 +407,13 @@ Na prośbę użytkownika zakończono ten etap na nr 20. Główny zestaw źróde�
 - mos059b po integracji W660C149. 376 testów. Inspekcja 985 parceli bez zmiany liczby kontaktów, podłoża, luk i problemów względem mos058c. 84 próby startu i 5466 próbek tras bez błędów.
 
 - mos059b GPU w prawym oknie 384 × 216, sześć startów bez błędów i bez przejęcia fokusu. Próbki 25–27 dały 30 / 30 / 28 kl./s przy limicie testowym i 2840 / 6642 / 4076 wywołań rysowania. Wydajność całej trasy pozostaje do sprawdzenia.
+
+## MOS-060 · Mościckiego 24 · 2027-01-01
+
+- Po integracji W660C150, mos-24a. 26 ujęć, ocena niezależna 30/100. Po pierwszej przebudowie mos-24b, 26 ujęć i 77/100. Dwa piętra licząc parter, po siedem osi na obydwu ulicach, po jednej na skosie na każdej kondygnacji. Okna klatki i podesty według [pomiarów zaplecza](references/styki24.md). Drzwi rekonstruowane z cofnięcia na s 8,67. Użyto ściętych boni z naprzemienną fakturą, wygiętych nadproży w cokole, płycin i układu kominów z [pomiarów](references/dom24.md).
+- mos-24c odrzucono z powodu zasłoniętego kadru. W 24d poprawiono konflikt nazw. 24e, 31 ujęć, ocena 85/100. 24f izolowany powtórny render, 26 widoków. 24g z DF79, DF7A i E10E, 34 ujęcia i 86/100. Usunięto otwory na wspólnych ścianach i lampę przy skośnym styku. Dwie widoczne trójkątne ścianki przy uskokach są składowymi LoD2. Potwierdzono dwa poziomy podestów, bez przypisania otworom funkcji drzwi. Zbliżenia 24h oraz 24i pokazują odstęp pomiędzy oknem DF79 i oficyną.
+- mos-24i, 37 kadrów i 88/100 lokalnie. Podniesiono chodnik Krasińskiego i skorygowano front. 852 próbki na dwóch chodnikach, spadek do 5,57%, w pierwszym szeregu różnica do 15,6 mm. Profil 15/15, podejście i powrót z wnęki, następnie 763 kroki bez przestawienia postaci wokół skosu w stronę Krasińskiego. Na samym skręcie maksymalna zmiana pionowa 1,4 mm. Przejście wymaga powtórzenia z wyposażeniem.
+- Podest za domem. Różnice wysokości 202 i 233 mm przekraczały możliwości kontrolera. Zachowano podest H202,932 i grunt H202,32. Stopnie H202,501 i H202,684 oraz dodatkowy interpolowany H202,813. Osobna próba z dziedzińca w górę i w dół bez przenoszenia postaci. Zmiany pionu na krok do 186 i 51 mm. Nie potwierdzono dojścia z ulicy ani typu otworów nad podestami.
+- Windows mos060b względem mos059b, 985 parceli bez zmian podłoża, kontaktów i luk. W grupie kontrolnej 98 krawędzi, 20 drzwi i 60 próbek dostępu, w tym 14 krawędzi nr 24 i trzy trafienia w skrzydło w głębi wnęki. 376 testów automatycznych.
+
+- mos060b na W660C150. 84 starty headless, sześć GPU i 5466 próbek tras bez błędów. Próbki 25–27 w oknie testowym 384 × 216 po prawej dały 31 / 27 / 27 kl./s przy limicie testowym i 2846 / 6644 / 4098 wywołań rysowania. Pełna jazda pozostaje do sprawdzenia.
