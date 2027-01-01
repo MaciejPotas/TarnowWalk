@@ -68,6 +68,9 @@ static func build_rows(d,rows,loader=null):
   if row[0] in ["E8F1","E7E6"]:
    datum=-13.896
    preload("res://v660/moscickiego/house31.gd").prepare(row,polygons)
+  if row[0]=="DF77":
+   datum=-13.446
+   preload("res://v660/moscickiego/house34.gd").prepare(polygons)
   if row[0]=="DF78":
    datum=-13.396
    preload("res://v660/moscickiego/house32.gd").prepare(polygons)
@@ -84,6 +87,7 @@ static func build_rows(d,rows,loader=null):
   if row[0]=="E013":preload("res://v660/moscickiego/starowolskiego2a.gd").new().build(d,row,polygons)
   if row[0]=="E012":preload("res://v660/moscickiego/starowolskiego.gd").new().build(d,row,polygons)
   d.block(row)
+  if row[0]=="DF77":preload("res://v660/moscickiego/house34.gd").new().build(d,row)
   if row[0] in ["D6A9","DF41"]:preload("res://v660/moscickiego/house33.gd").new().build(d,row)
   if row[0]=="DF78":preload("res://v660/moscickiego/house32.gd").new().build(d,row)
   if row[0] in ["E8F1","E7E6"]:preload("res://v660/moscickiego/house31.gd").new().build(d,row,polygons)
@@ -146,7 +150,7 @@ static func build_rows(d,rows,loader=null):
   if not body:continue
   var mesh=ArrayMesh.new()
   var layers=["Wall","Roof"]
-  if row[0]=="DF7E":layers.append("Copper")
+  if row[0] in ["DF7E","DF77"]:layers.append("Copper")
   if row[0]=="DA10":layers.append("Grey")
   if row[0]=="D74B":layers.append_array(["CrossRoof","Flashing"])
   if row[0]=="E056":layers.append("Dormers")
@@ -158,6 +162,8 @@ static func build_rows(d,rows,loader=null):
    var added=0
    for face in polygons:
     if face[0]!=category:continue
+    if row[0]=="DF77" and category=="Roof":
+     if (layer=="Copper")!=(polygons.find(face) in [38,47,48,49,50]):continue
     if row[0]=="DA10":
      if face==polygons[6]:continue
      if polygons.find(face) in [0,1,2,3,4,5,7,9,11,12]:
@@ -265,6 +271,7 @@ static func build_rows(d,rows,loader=null):
     var style=absi(hash(row[0]))
     var finish=materials[style%3]
     if row[0] in ["E8F1","E7E6"]:finish=d.material("e7d6b7",.83)
+    if row[0]=="DF77":finish=d.material("dfd0bb",.87)
     if row[0]=="DF78":finish=d.material("e4ddcc",.87)
     if row[0] in ["D6A9","DF41"]:
      finish=preload("res://v660/moscickiego/house17.gd").plaster17(d,Color("e7d7b6" if row[0]=="D6A9" else "d4c7b1"))
@@ -303,6 +310,9 @@ static func build_rows(d,rows,loader=null):
       finish=d.roof_material("505560" if layer=="Roof" else "aaaead")
       finish.set_shader_parameter("standing_seam",true)
      if row[0] in ["E8F1","E7E6"]:finish=d.roof_material("aa5037")
+     if row[0]=="DF77":
+      finish=d.roof_material("90ad99" if layer=="Copper" else "717479")
+      finish.set_shader_parameter("standing_seam",true)
      if row[0]=="DF78":
       finish=d.roof_material("76736e")
       finish.set_shader_parameter("standing_seam",true)

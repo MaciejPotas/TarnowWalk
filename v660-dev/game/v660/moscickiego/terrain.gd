@@ -323,6 +323,44 @@ static func courtyard28(d):
    d.street_correction[key]=d.street_correction.get(key,0.)+old-level
    d.data[k]=level
 
+static func approach34(d):
+ var axis=Vector2(-.989746,.142839)
+ for x in range(-632,-549):
+  for z in range(72,mini(174,d.Z+d.H)):
+   var k=((z-d.Z)*d.W+x-d.X)*3
+   var old=d.data[k]
+   var offset=Vector2(x+558.4,z-90.04)
+   var s=axis.dot(offset)
+   var t=-axis.cross(offset)
+   var h=.013-.068*smoothstep(10.,15.,s)*(1.-smoothstep(16.,28.,s))
+   h+=.084*smoothstep(31.,36.1,s)*(1.-smoothstep(1.7,6.32,absf(t-14.43)))
+   h+=.063*smoothstep(29.,41.,t)
+   var blend=smoothstep(.15*maxf(t,0.)+.4,6.1+.15*maxf(t,0.),s)*(1.-smoothstep(40.,48.,s))
+   blend*=smoothstep(-6.47,-2.36,t)*(1.-smoothstep(41.,49.,t))
+   var level=lerpf(old,-13.446+h,blend)
+   if s>34. and t> -13.6:
+    # Sikorskiego. Narrow on the inside of the turn, crown to the west of OSM.
+    var inside=49.47-.055*t-.023*maxf(t-18.,0.)-maxf(0.,3.8-t)*.21
+    inside+=.147*maxf(0.,t-50.)
+    var outside=60.06+.066*minf(25.,t)-.043*maxf(0.,t-31.)
+    var edge=minf(s-inside,outside-s)
+    var axis_h=-.158+.006*clampf(t,0.,15.)+.0102*clampf(t-15.,0.,25.)+.0065*clampf(t-40.,0.,16.)
+    var crown=1.-smoothstep(.1,6.6,absf(s-55.55))
+    var ground=axis_h-.084+.132*crown
+    ground+=.104*(1.-smoothstep(-1.26,.34,edge))*smoothstep(1.43,3.8,absf(t+.84))
+    ground+=.062*smoothstep(56.,61.,s)
+    var influence=smoothstep(38.1,47.78,s)*(1.-smoothstep(62.,70.,s))*smoothstep(-11.,-.12,t)
+    level=lerpf(level,-13.446+ground,influence)
+    if s>40. and s<68.:
+     var radius=clampf(-t+2.,0.,8.)
+     var throat=edge+.073*radius*radius
+     d.data[k+1]=maxf(d.data[k+1],minf(throat,13.58+t))
+     if throat> -1. and t> -6. and d.data[k+2]>=0.:d.data[k+2]=1.
+   if absf(level-old)<.00001:continue
+   var key=Vector2i(x,z)
+   d.street_correction[key]=d.street_correction.get(key,0.)+old-level
+   d.data[k]=level
+
 static func approach33(d):
  var axis=Vector2(.998907,-.046733)
  for x in range(-809,-766):
@@ -517,6 +555,7 @@ static func connect_grid(d,west_needed=true):
  approach31(d)
  approach31b(d)
  approach33(d)
+ approach34(d)
  if not west_needed:return
  # The adjacent district owns only its terrain. Reuse the same triangulator,
  # material and physics as the centre without changing existing sample indices.

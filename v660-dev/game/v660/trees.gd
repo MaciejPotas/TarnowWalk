@@ -723,7 +723,7 @@ func settle(d,loader=null):
  lifeline.add_child(block)
  # Consume each template and twist even when a measured garden replaces
  # an old proxy. Other groves keep the same seasonal crowns and RNG stream.
- var measured=[Vector2(-388.71,54.35),Vector2(-392.882,54.63),Vector2(-397.353,57.295),
+ var measured=[Vector2(-580.71,89.35),Vector2(-588.923,89.972),Vector2(-388.71,54.35),Vector2(-392.882,54.63),Vector2(-397.353,57.295),
                Vector2(-398.796,61.224),Vector2(-409.71,59.35),Vector2(-410.71,64.35)]
  var stems=records.duplicate()
  stems.append_array(JSON.parse_string(FileAccess.get_file_as_string("res://v660/moscickiego/groves.json")))
@@ -739,6 +739,24 @@ func settle(d,loader=null):
  stems.append_array([[-758.18,76.83,1.,31,4.104,10.7],[-744.17,77.49,1.,31,4.024,8.2],[-736.61,71.69,1.,31,6.194,11.5]])
  stems.append_array([[-553.59,85.88,1.,32,5.194,8.],[-540.58,84.84,1.,32,3.424,8.5]])
  stems.append_array([[-778.71,71.86,1.,33,-6.276,5.1],[-777.03,69.98,1.,33,-5.346,5.6],[-775.24,64.84,1.,33,-3.196,6.1],[-776.04,60.27,1.,33,-2.206,6.4]])
+ # Replace the two old corner points after consuming their random draws.
+ # ALS 2025 crown envelopes. The gap at the gate stays open.
+ stems.append_array([
+  [-580.81,89.23,1.0,34,2.474,8.2],
+  [-596.382,97.583,1.0,34,-0.686,7.5],
+  [-595.915,99.768,1.0,34,0.364,7.5],
+  [-595.793,102.014,1.0,34,0.734,7.5],
+  [-595.501,104.387,1.0,34,-0.656,7.5],
+  [-595.271,106.404,1.0,34,0.134,7.5],
+  [-593.408,115.32,1.0,34,0.084,7.5],
+  [-592.918,118.502,1.0,34,-0.376,7.5],
+  [-592.604,121.731,1.0,34,1.314,7.5],
+  [-591.933,125.12,1.0,34,2.764,7.5],
+  [-591.518,127.717,1.0,34,1.834,7.5],
+  [-591.048,130.135,1.0,34,-0.166,7.5],
+  [-590.812,132.677,1.0,34,-3.146,6.12],
+  [-590.405,134.8,1.0,34,-3.076,6.12],
+  [-584.223,135.98,1.0,34,-3.156,6.12]])
  var replaced_garden=0
  rng.seed=613849
  for r in stems:
@@ -750,7 +768,7 @@ func settle(d,loader=null):
   var size=Vector3(rnd(.77,1.05),rnd(.958,1.18),rnd(.76,1.04))*scale0
   var pose=Transform3D(twist.scaled_local(size),foot)
   var pattern=templates[rng.randi()%5]
-  if r.size()==6 and r[3] in [8,26,28,29,30,31,32,33]:
+  if r.size()==6 and r[3] in [8,26,28,29,30,31,32,33,34]:
    var bounds=pattern["Canopy"].get_aabb()
    var width=r[5]/maxf(bounds.size.x,bounds.size.z)
    size=Vector3(width,(r[4]-foot.y)/bounds.end.y,width)

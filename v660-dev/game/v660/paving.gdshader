@@ -320,6 +320,33 @@ void fragment(){
   float bay=strip(p.x+310.61,15.51,pix);
   paint=max(paint,max(ends*strip(offset-.948,.948,pix),bay*dash*strip(offset,.083,pix)));
  }
+ if(p.x> -628. && p.x< -568. && p.y>78. && p.y<175.){
+  vec2 rel=p-vec2(-558.4,90.04);
+  vec2 q=vec2(dot(rel,vec2(-.989746,.142839)),dot(rel,vec2(.142839,.989746)));
+  float s=q.x;
+  float t=q.y;
+  if(s>40. && s<67. && t> -6.){
+   float center=56.59-.037*t;
+   float split=center-3.57;
+   float crosswalk=strip(t+.875,2.1,pix);
+   ramp=max(ramp,crosswalk);
+   float band=strip(fract(s+.36)-.5,.242,pix);
+   paint=max(paint,crosswalk*band*strip(s-54.,5.81,pix));
+   float stop=strip(t-4.726-.031*(s-52.6),.254,pix)*strip(s-52.83,3.378,pix);
+   paint=max(paint,stop*strip(fract(s+.03)-.5,.26,pix));
+   float pair=strip(abs(s-center)-.132,.061,pix)*step(-5.4,t);
+   float dash=strip(fract(t*.25)-.5,.276,pix);
+   float divider=strip(s-split,.063,pix)*step(4.79,t)*max(dash,1.-smoothstep(14.,15.,t));
+   paint=max(paint,max(pair,divider)*(1.-crosswalk)*smoothstep(.18,.37,margin));
+   float grass=strip(s-47.92+.061*t,.655,pix)*smoothstep(1.,4.,t)*(1.-smoothstep(39.,40.,t));
+   float track=strip(s-45.93+.061*t,1.016,pix)*smoothstep(-1.,1.,t);
+   paving=mix(paving,blocks*vec3(1.1,.612,.468),track);
+   paving=mix(paving,vec3(.076,.124,.038)*(.49+grain.a),grass);
+  }
+  float bed=min(min(s-37.1,42.71-.035*t-s),min(t-1.42,40.31-t));
+  bed=min(bed,abs(t-14.48)-1.51);
+  paving=mix(paving,vec3(.057,.104,.029)*(.51+grain.a),smoothstep(.0,.069,bed));
+ }
  if(p.x> -810. && p.x< -764. && abs(p.y-83.)<6. && margin>.1){
   float side=p.y-83.17-(p.x+802.)*.014;
   float approaching=strip(p.x+786.,12.,pix);
