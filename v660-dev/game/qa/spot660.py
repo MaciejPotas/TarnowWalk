@@ -771,6 +771,13 @@ def check_log(log,area,preview):
         zydowska11.check(log,True)
     if area in ('zyd2','zyd4','zyd6') and log.splitlines().count('TW_RYBNY_SNOW (1024.0, 768.0)')!=1:
         raise ValueError('missing roof shelter mask')
+    if area=='square20':
+        record,=[json.loads(line.split('TW_R20_PROFILE ')[1]) for line in log.splitlines() if line.startswith('TW_R20_PROFILE ')]
+        rear,clear=record
+        expected=[-3.436]*9+[-3.494]*18+[-3.352]*3+[-3.47]*3
+        if (len(rear)!=len(expected) or clear!=[30]*3+[19]*6
+                or not all(abs(v-t)<.002 for v,t in zip(rear,expected))):
+            raise ValueError('Rynek 20 arcade')
     if area=='square19':
         record,=[json.loads(line.split('TW_R19_PROFILE ')[1]) for line in log.splitlines() if line.startswith('TW_R19_PROFILE ')]
         slopes,rear,clear=record

@@ -1,5 +1,9 @@
 # QA Tarnów Walk 3D 6.6.0
 
+## Rynek 20 od C210
+
+Użyj square20, obejmującego tylko numery 19, 20, 21 i lokalny fragment posadzki. W obu logach sprawdź TW_R20_PROFILE, w tym 33 pomiary i 204 pozycje kapsuły wzdłuż arkad i przez oba łuki. To próbki statyczne. Obejrzyj 21 widoków, ze szczególnym uwzględnieniem gate20, fan20, vent20, grid20, vault20 i przejścia w obie strony. Przy pierwszym porównaniu Windows z C207 dodaj --market20 do dotychczasowych 1357 kamer. Zachowaj wszystkie widoki Kapitulnej 9. Ponownie sprawdź profil w pełnym logu.
+
 ## Styk Rybnej 2 i Kapitulnej 14 od C209
 
 W kap14 zachowaj trzy parcele i oba fragmenty dachu. W obu logach wymagaj kap14.check, w tym jednego okna szczytu E0B1 i kraty sięgającej stopnia E0B2. Sprawdź dolny narożnik okna w roof2, kształt kraty w iron2, jej stopień w square2 i kap-grille14 oraz nazwę ulicy w name2. W teście bez okna wymagaj dziewięciu dojść, po trzy przy obu drzwiach i kracie. Te same pomiary obowiązują w pełnym --inspect. Bazą pozostaje C207.

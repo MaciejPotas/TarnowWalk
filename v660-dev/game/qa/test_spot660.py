@@ -567,6 +567,8 @@ class SpotTest(unittest.TestCase):
                 for token in ('72.345','0.035','0.106','0.444711','8.270319','8.468277','TW_K13_FOOT'):
                     with self.assertRaises(ValueError):kap13.check(fixture.replace(token,'99',1),True)
                 start+=fixture
+            if area=='square20':
+                start+='TW_R20_PROFILE '+json.dumps([[-3.436]*9+[-3.494]*18+[-3.352]*3+[-3.47]*3,[30]*3+[19]*6])+'\n'
             if area=='square19':
                 slopes=[2.515-2.288*y/4.748 for y in (.34,.95,1.67,2.38,3.54,4.27)]*3
                 start+='TW_R19_PROFILE '+json.dumps([slopes,[-3.51]*3+[-3.791]*3+[-3.567]*3,[True]*4])+'\n'

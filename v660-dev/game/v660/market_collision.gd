@@ -184,9 +184,15 @@ func northern_arcade(number):
  solid(0.,length,-4.24,-3.791)
  for x in [.138,length*.5,length-.138]:
   solid(x-.103,x+.103,-3.81,-3.578)
- for i in 2:
+ if number==20:
+  solid(.358,2.634,-3.81,-3.436,2.56)
+  solid(.5335,2.4585,-3.81,-3.352,.1935)
+  solid(2.828,3.684,-3.81,-3.494,2.708,Transform3D.IDENTITY,1.218)
+  solid(3.094,3.8,-3.81,-3.47,.771)
+  solid(5.464,6.756,-3.81,-3.494,2.74,Transform3D.IDENTITY,1.17)
+ for i in (0 if number==20 else 2):
   var x = length*([.254,.704][i] if number==21 else [.251,.75][i])
-  if (number==20 and i==0) or (number!=20 and i==1):
+  if i==1:
    solid(x-.976,x+.976,-3.81,-3.567,2.57)
   else:
    var offsets = [-1.088,1.088] if number==21 else [0.]

@@ -52,10 +52,10 @@ static func build(district,world,loader=null):
  load("res://v660/gold.gd").new().crossroads(district)
  preload("res://v660/market_collision.gd").new().build(district,world)
 
-func generate(district,world,corner_only=false):
+func generate(district,world,corner_only=false,front20=false):
  d=district
  rng.seed=11181921
- for id in (2 if corner_only else 4):
+ for id in (range(1,4) if front20 else range(2 if corner_only else 4)):
   var r=FRONT[id]
   f=Transform3D(Basis(Vector3.UP,r[4]),Vector3(r[0],r[1],r[2]))
   address=18+id
@@ -564,6 +564,152 @@ func buttress(x,width,depth):
  box(x,4.76,.025,width,.082,.376,ROCK)
  box(x,.087,depth*.5,width+.104,.231,depth+.106,ROCK)
 
+func portal20():
+ # Museum arcade. Keep all fittings on the recessed wall.
+ var oak=Color("4b2b21")
+ var trim=Color("cdbda4")
+ var ink=Color("251e1a")
+ var x=1.496
+ var spring=2.485
+ box(x,1.235,-3.716,1.86,2.52,.209,oak)
+ dot(x,spring,-3.704,.952,ink,.21)
+ for side in S:
+  var cx=x+side*.458
+  box(cx,1.183,-3.613,.899,2.361,.038,oak.darkened(.21))
+  for half in S:
+   for row in range(-1,6):
+    var low=maxf(0.,-.2*row)
+    var high=minf(.447,1.154-.2*row)
+    if high-low<.012:continue
+    for end in S:
+     var a=Vector3(cx+half*low,1.183+end*(.2*row+low),-3.579)
+     var b=Vector3(cx+half*high,1.183+end*(.2*row+high),-3.579)
+     box((a.x+b.x)*.5,(a.y+b.y)*.5,a.z,a.distance_to(b),.127,.052,oak.lightened(.018*posmod(row,3)),1,half*end*PI*.25)
+     if row>0:dot(a.x+half*.058,a.y+end*.056,-3.544,.012,ink,.018)
+  box(x+side*1.019,1.175,-3.641,.213,2.617,.237,trim)
+  box(x+side*1.015,.181,-3.594,.262,.376,.239,ROCK)
+  box(x+side*.902,1.184,-3.559,.046,2.37,.056,ink)
+ box(x,1.185,-3.55,.043,2.363,.045,ink)
+ box(x,2.421,-3.558,1.833,.128,.09,oak)
+ box(x,2.49,-3.54,1.84,.041,.093,ink)
+ arc(x,spring,-3.558,.919,.919,.04,ink)
+ for r in [.944,1.015,1.122]:
+  arc(x,spring,-3.624,r,r,.083 if r==1.015 else .046,trim if r!=1.122 else ROCK)
+ # Intersect 45-degree bars with the half disc and the transom.
+ for i in range(-5,4):
+  var b=.237*i
+  var q=sqrt(2.*.901*.901-b*b)
+  var lo=maxf(.006,(q*-1.-b)*.5)
+  var hi=(q-b)*.5
+  if hi<=lo:continue
+  for s in S:
+   beam(Vector3(x+s*(lo+b),spring+lo,-3.568),Vector3(x+s*(hi+b),spring+hi,-3.568),.014,ink,2,6)
+ box(x+.084,1.177,-3.537,.059,.322,.096,ink)
+ dot(x+.084,1.249,-3.472,.033,ink,.081,2)
+ for y in [1.029,1.338]:dot(x+.084,y,-3.477,.044,ink)
+ beam(Vector3(x+.084,1.249,-3.439),Vector3(x+.289,1.258,-3.439),.022,ink,2)
+ dot(x+.27,1.257,-3.436,.034,ink)
+ box(x,.092,-3.565,1.896,.203,.367,ROCK)
+ box(x,.161,-3.556,1.925,.061,.408,trim)
+ barred20(3.256,1.954,.621,1.263,3,5,true)
+ box(3.191,2.969,-3.658,1.16,.154,.242,trim)
+ box(3.191,3.051,-3.653,1.21,.062,.285,LIME)
+ plaque(3.084,3.343,-3.617,"Nro 101",.166,Color("624631"))
+ barred20(3.447,.39,.472,.49,3,2,true)
+ box(3.447,.234,-3.494,.49,.287,.047,trim)
+ barred20(6.11,1.958,1.055,1.334,5,6,false)
+ mural20()
+
+func barred20(x,y,w,h,n,v,stone):
+ var iron=Color("29231f")
+ box(x,y,-3.744,w+.218,h+.207,.125,ROCK if stone else Color("ad8d65"))
+ box(x,y,-3.672,w+.051,h+.052,.054,iron)
+ d.box(pt(x,y,-3.629),Vector3(w-.073,h-.091,.016),d.panes[0],f.basis.get_euler().y)
+ if not stone:box(x,y,-3.597,.042,h,.052,WOOD)
+ for s in S:
+  box(x+s*(w*.5+.052),y,-3.624,.091,h+.135,.192,LIME if stone else ROCK)
+  box(x,y+s*(h*.5+.047),-3.618,w+.236,.106,.227,LIME if stone else ROCK)
+ for k in n+1:box(x+w*(float(k)/n-.5),y,-3.547,.022,h,.033,iron,2)
+ for j in v+1:box(x,y+h*(float(j)/v-.5),-3.521,w,.024,.036,iron,2)
+
+func mural20():
+ var red=Color("a75f41")
+ var grey=Color("675345")
+ var sand=Color("d4b68a")
+ box(6.,2.012,-3.77,3.927,4.264,.066,sand)
+ for s in S:
+  var x=6.11+1.422*s
+  var prev=[]
+  for j in 71:
+   var y=.033+j*.053+(.932 if s<0. else 0.)
+   if y>3.625:break
+   var w=.801+.127*cos(j*.131)+.051*sin(j*2.311)
+   var row=[]
+   for k in 12:
+    var u=x+(float(k)/11.-.5)*w+.064*sin(j*.319+k*.47)
+    row.append(pt(u,y+.023*sin(j*.429+k*3.),-3.734))
+    if k and j:
+     var shade=.48+.168*sin(j*.524+k*.437)+.16*cos(k*1.487+j*.186)+.095*cos(j*3.+k)
+     m.layer(1).quad(prev[k-1],prev[k],row[k],row[k-1],f.basis.z,red.lerp(sand,shade))
+   prev=row
+   if j%2==0:
+    box(x+.315*cos(j*3.1),y,-3.723,.079+.045*cos(j),.028,.007,sand.lerp(red,.357),1,sin(j)*.82)
+  arc(x,3.012,-3.717,.398,.401,.036,grey,0.,PI)
+  arc(x-.219*s,3.428,-3.71,.19,.177,.026,grey,PI*.21,PI*1.61)
+  for j in 3:box(x,2.901+j*.081,-3.712,.704,.052,.009,grey,1,s*.316)
+ for k in 19:
+  var t=k*PI/18.
+  beam(Vector3(6.11+.481*cos(t),3.397+.481*sin(t),-3.721),Vector3(6.11+.669*cos(t),3.397+.669*sin(t),-3.721),.035,red)
+  if k%3==0:dot(6.11+.721*cos(t),3.397+.721*sin(t),-3.72,.035,grey)
+ for i in 28:
+  var h=(i+.5)*.018
+  box(6.11,3.397+h,-3.733,2.*sqrt(.515*.515-h*h),.021,.009,grey.lightened(.05*sin(i*2.)))
+ arc(6.11,3.397,-3.701,.537,.537,.042,red)
+
+static func check20(space):
+ var r=FRONT[2]
+ var frame=Transform3D(Basis(Vector3.UP,r[4]),Vector3(r[0],r[1],r[2]))
+ var rear=[]
+ var clear=[]
+ var good=true
+ for pair in [[1.496,-3.436],[3.256,-3.494],[6.11,-3.494]]:
+  for dx in [-.182,0.,.182]:
+   for y in [1.459,1.763,2.184]:
+    var x=pair[0]+dx
+    var hit=space.intersect_ray(PhysicsRayQueryParameters3D.create(frame*Vector3(x,y,-1.),frame*Vector3(x,y,-4.21),1))
+    var depth=(frame.affine_inverse()*hit.position).z if hit else 0.
+    rear.append(depth)
+    if not hit or hit.collider.name!="MarketContact_20" or absf(depth-pair[1])>.002:good=false
+ for test in [[1.496,.153,-3.352],[3.447,.39,-3.47]]:
+  for dx in [-.148,0.,.148]:
+   var u=test[0]+dx
+   var hit=space.intersect_ray(PhysicsRayQueryParameters3D.create(frame*Vector3(u,test[1],-3.18),frame*Vector3(u,test[1],-4.),1))
+   var depth=(frame.affine_inverse()*hit.position).z if hit else 0.
+   rear.append(depth)
+   if not hit or hit.collider.name!="MarketContact_20" or absf(depth-test[2])>.002:good=false
+ var capsule=CapsuleShape3D.new()
+ capsule.radius=.31
+ capsule.height=1.79
+ var query=PhysicsShapeQueryParameters3D.new()
+ query.collision_mask=1
+ query.shape=capsule
+ var tracks=[]
+ for z in [-1.22,-1.92,-2.62]:tracks.append([Vector3(.51,0.,z),Vector3(7.46,0.,z),30])
+ for x in [2.26,5.972]:
+  for dx in [-.433,0.,.433]:tracks.append([Vector3(x+dx,0.,1.4),Vector3(x+dx,0.,-2.861),19])
+ for track in tracks:
+  var count=0
+  for i in track[2]:
+   var p=frame*track[0].lerp(track[1],float(i)/(track[2]-1))
+   var hit=space.intersect_ray(PhysicsRayQueryParameters3D.create(p+Vector3.UP*1.24,p-Vector3.UP*1.17,1))
+   if hit.is_empty() or hit.normal.y<.85 or absf(hit.position.y-p.y)>.57:continue
+   query.transform=Transform3D(Basis.IDENTITY,hit.position+Vector3.UP*.976)
+   if space.intersect_shape(query,1).is_empty():count+=1
+  clear.append(count)
+  if count!=track[2]:good=false
+ print("TW_R20_PROFILE ",JSON.stringify([rear,clear]))
+ return good
+
 func gallery():
  var n=address
  var base_color=Color("d9cdb6") if n==21 else (Color("cfb797") if n==20 else Color("cdad97"))
@@ -571,8 +717,11 @@ func gallery():
  for x in [.138,L*.5,L-.138]:
   box(x,2.109,-3.738,.206,4.63,.32,ROCK)
   box(x,3.98,-3.612,.395,.215,.376,LIME)
- for i in 2:
-  var door=(n==20 and i==0) or (n!=20 and i==1)
+ if n==20:
+  rng.randf() # Retain the former single glass draw before the adjoining house.
+  portal20()
+ for i in (0 if n==20 else 2):
+  var door=i==1
   var x=L*([.254,.704][i] if n==21 else [.251,.75][i])
   if door:
    box(x,1.176,-3.749,1.579,2.611,.132,WOOD)
@@ -587,7 +736,7 @@ func gallery():
    for j in 9:
     var t=j*PI/8.
     beam(Vector3(x,2.423,-3.608),Vector3(x+.734*cos(t),2.423+.734*sin(t),-3.608),.021,GILD)
-   plaque(x,2.322,-3.524,"MUZEUM" if n==21 else ("GALERIA" if n==20 else "19"),.17,LIME)
+   plaque(x,2.322,-3.524,"MUZEUM" if n==21 else "19",.17,LIME)
   else:
    var count=2 if n==21 else 1
    for j in count:
