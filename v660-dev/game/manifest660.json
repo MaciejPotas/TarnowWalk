@@ -35,7 +35,7 @@
     "licenses/Walowa.txt": "403e2909bca3e755c6a5e6630063dd06deb0dbb91800e8d78de5481b9c232a92"
   },
   "files_revision": "W660C207",
-  "revision": "W660C210",
+  "revision": "W660C211",
   "source": {
     "k63/arch.gd": "e2b160e6071025f7a2d4372d7c4a0e180c832862d0951aa299b88aebfd62c059",
     "k63/backdrop.gd": "cb72f5c1cb45cad7cdc16d73e5ff59c6acf88e417a62bbe20fabd255e1a6f1ec",
@@ -181,7 +181,7 @@
     "v660/lwowska.gd": "d8fe7d03add4aa2eb5f37f4e88621b150d91f662d4bb72110520e91113d01202",
     "v660/lwowska_corner_roof.gd": "1b91412b5965d9d1e8ae6a85de03b3e11c45bd74f94da45506dfdf18c6dbdd9c",
     "v660/market_checks.gd": "dcd696a2267009f45508d92d70dd071fcf436673e7e2d8cb5eec4119fe8a1696",
-    "v660/market_collision.gd": "6100897060b10786cb6b93bcc990a487e379583e38d2daacfe5a3a3744ee7064",
+    "v660/market_collision.gd": "3a6a54c2d5cbc71917194421730a16f63fe6e879d048d34da7c0e7e5e1a9ba4c",
     "v660/market_lime.gdshader": "9d246446789d5c690174cd334c6d204f80210c64c0c2243ca4723e25f813c459",
     "v660/market_wings.gd": "d9a09d660d161eaeb3a005bafd92ed4db05c8f0a796f00013d4d950abfd4ffc8",
     "v660/market_wings.json": "23720ee3806af5b3a17c6b3db9884d0015d87a1e0aa5768e48a6533e8ecbb330",
@@ -214,7 +214,7 @@
     "v660/municipal_school.gd": "03936ee8d9243422871f46fb0fdf8e8e954646e947008d78384484474eaeeaec",
     "v660/museum.gd": "15f66fda66ab413de57a738bbb1dae6a133a29858eb491472fdf933a8e36cb42",
     "v660/narutowicza.gd": "da0bf3ecaa66b882145e4ea1df5074be67e8c5b6ee5369d7af56e26c9c0c3a39",
-    "v660/north.gd": "bc7d509c1fe136e59ec6477aa366e2148d556d64e2d4211fd8b6a333c7f5fe99",
+    "v660/north.gd": "a3e8d49d76cbb55cea03bf76ca850d983c861fe8b36af63c665324414ef09bd2",
     "v660/office7.gd": "1d424725c690df2dd9ebd28765f52fc2190e063ed8fbcc1e4500a573587db801",
     "v660/ogrod22.gd": "769c00076d046ad71ad5306ef29f06a1520d094161f18ca46c4cdc59aa272c78",
     "v660/oskar.gd": "d6968c67b8aadc5352a35de869a86a400ae4df6388eb9f4cece257a12ebd232d",
@@ -413,5 +413,5 @@
     "v660/moscickiego/wilsona2.gd": "ad1fc7abdcea32315e1da520982e9256809d205f7d0df702d041cf030bceee84",
     "v660/moscickiego/yard.deflate": "168ba5a1fb5fc8a8f6ed7b8be161fbe1fd4e75069e898db305bc70020e1f09ad"
   },
-  "status": "W660C210 Reconstruct Rynek 20 arcade door and barred windows. Local three-front QA with threshold contacts. Windows baseline C207."
+  "status": "W660C211 Restore Rynek 20 piers, painted figures, elephant, window surrounds and attic slits. Full Windows comparison pending."
 }

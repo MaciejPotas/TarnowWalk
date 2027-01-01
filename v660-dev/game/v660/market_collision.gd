@@ -201,6 +201,15 @@ func northern_arcade(number):
  if number==21:
   solid(length-1.574,length-.568,-3.81,-3.51,2.63)
   solid(length-.135,length,-.08,.51,3.6)
+ if number==20:
+  for pair in [[0.,1.158],[3.544,4.673],[7.059,length]]:
+   solid(pair[0],pair[1],-.626,.177,3.664)
+   var left=pair[0]-(.281 if pair[0]==0. else .017)
+   var right=pair[1]+(.281 if pair[1]==length else .017)
+   solid(left,right,-.637,.545,.807)
+   solid(left-.018,right+.018,-.6415,.5695,.864,Transform3D.IDENTITY,.79)
+   solid(pair[0]-.041,pair[1]+.041,-.6795,.2595,2.009,Transform3D.IDENTITY,1.833)
+  return
  for x in [length*.5,length-.164]:
   solid(x-.34,x+.34,-.625,.171,2.17)
  # The older masonry flares beyond the dressed stone courses.

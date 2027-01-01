@@ -144,7 +144,7 @@ func clear_obsolete(old):
       if p.x<-.33 or p.x>L+.32 or p.z<-.62 or p.z>.74 or p.y>14.72:
        remove=false
        break
-     elif address==19 and code in ["stone60","frame60","glass60"]:
+     elif address in [19,20] and code in ["stone60","frame60","glass60"]:
       # Retire the original window surrounds and string course above the arches.
       if p.y<4.64 or absf(p.z)>.76 or p.x<-.34 or p.x>L+.34:
        remove=false
@@ -687,6 +687,16 @@ static func check20(space):
    var depth=(frame.affine_inverse()*hit.position).z if hit else 0.
    rear.append(depth)
    if not hit or hit.collider.name!="MarketContact_20" or absf(depth-test[2])>.002:good=false
+ var piers=[]
+ for x in [.621,4.104,7.443]:
+  for dx in [-.334,0.,.334]:
+   for test in [[.387,.545],[.82,.5695],[1.231,.177],[1.967,.2595],[2.491,.177]]:
+    var u=x+dx
+    var hit=space.intersect_ray(PhysicsRayQueryParameters3D.create(frame*Vector3(u,test[0],1.61),frame*Vector3(u,test[0],-.82),1))
+    var depth=(frame.affine_inverse()*hit.position).z if hit else -9.
+    piers.append(depth)
+    if not hit or hit.collider.name!="MarketContact_20" or absf(depth-test[1])>.002:good=false
+ print("TW_R20_PIERS ",JSON.stringify(piers))
  var capsule=CapsuleShape3D.new()
  capsule.radius=.31
  capsule.height=1.79
@@ -763,7 +773,7 @@ func gallery():
   for s in S:box(L-.055+s*.145,3.987,1.274,.027,.591,.027,IRON)
   window(L-1.071,1.97,-3.73,.733,1.165,ROCK,false)
   for j in 6:box(L-1.071+(j-2.5)*.136,1.973,-3.543,.031,1.313,.064,IRON)
- for x in [L*.5,L-.164]:
+ for x in ([] if n==20 else [L*.5,L-.164]):
   for course in [[.758,.173,.463],[.654,.671,.553],[.586,1.397,.931],[.736,1.971,.158],[.816,2.097,.143]]:
    box(x,course[1],-.227,course[0],course[2],.796,ROCK)
  var lamp=OmniLight3D.new()
@@ -964,53 +974,197 @@ func heraldry():
  step_band(L*.5,12.68,.288,L,LIME)
  box(L*.5,10.231,.392,L,.438,.223,LIME)
  box(L*.5,10.431,.459,L,.068,.296,TERRA)
- box(L*.5,6.392,.067,L,.032,.114,FRESCO)
- box(L*.5,4.876,.088,L,.054,.107,FRESCO)
- for x in [L*.26,L*.74]:
-  box(x,7.391,.099,2.486,3.732,.234,OCHRE)
-  window(x,7.413,.232,1.624,2.349,LIME)
-  box(x,7.427,.409,.116,2.461,.128,ROCK)
-  box(x,7.836,.419,1.735,.145,.12,ROCK)
+ piers20()
+ # Back the original window voids after retiring the old joinery.
+ box(L*.5,6.943,-.053,L,4.71,.32,Color("dfbd82"))
+ var sepia=Color("926644")
+ for x in [L*.125,L*.875]:
+  box(x,10.759,.387,.096,.313,.033,Color("3a2920"))
+ box(L*.5,9.638,.121,L,.714,.323,LIME)
+ step_band(L*.5,9.365,.254,L,LIME)
+ for k in 69:box(.049+k*.116,9.189,.216,.063,.078,.147,ROCK)
+ box(L*.5,6.359,.117,L,.081,.086,FRESCO)
+ box(L*.5,4.118,.185,L,.063,.085,sepia)
+ for a in [[.08,9.41],[.759,9.04]]:
+  profile(a[0],a[1]-.349,.417,[[0.,.068],[.259,.131],[.308,.159],[.332,.12]],IRON,2)
+  beam(Vector3(a[0],a[1]-.346,.417),Vector3(-.052,a[1]-.548,.45),.061,IRON,2)
+ for x in [L*.303,L*.673]:
+  sash20(x,sepia)
+ var mid=L*.488
+ oval19(mid,7.526,.205,.211,.369,FRESCO)
+ oval19(mid,7.526,.213,.177,.317,Color("c49f71"))
+ for s in S:
+  for t in S:arc(mid+.144*s,7.528+t*.327,.217,.064,.062,.015,FRESCO,-.84,PI*1.635)
+  box(mid+.215*s,7.526,.211,.027,.408,.018,FRESCO)
+ elephant20(L*.522,4.965)
+
+func sash20(x,sepia):
+ var ash=Color("cac0a9")
+ var iron=Color("382d26")
+ box(x,6.161,.164,2.371,.399,.088,Color("b98757"))
+ box(x,7.426,.154,2.268,2.167,.092,Color("ba8755"))
+ for s in S:
+  for i in 5:box(x+s*(.948+i*.041),7.427,.211,.012,1.874,.013,sepia)
+  for v in [6.453,8.361]:
+   box(x+s*1.032,v,.219,.268,.064,.046,sepia)
+   arc(x+s*1.021,v+.067,.223,.083,.061,.019,sepia,0.,TAU)
+  arc(x+s*.763,8.811,.229,.113,.082,.021,sepia,0.,TAU)
+  box(x+s*.997,8.781,.216,.474,.092,.032,FRESCO,1,-s*.298)
+  arc(x+s*.242,8.722,.242,.193,.162,.026,sepia)
+  arc(x+s*.306,5.864,.214,.127,.089,.023,sepia,0.,TAU)
+  arc(x+s*.525,6.031,.22,.331,.247,.025,sepia,PI*1.126,PI*1.856)
+  arc(x+s*.872,5.894,.225,.056,.049,.016,sepia,0.,TAU)
+ box(x,8.677,.23,2.416,.079,.063,sepia)
+ box(x,7.408,.234,1.878,2.057,.198,LIME)
+ box(x,7.312,.327,1.476,1.744,.103,iron)
+ var pane=d.panes[1 if rng.randf()<.235 else 0]
+ for s in S:
+  var cx=x+s*.384
+  for row in [[6.952,.873],[7.829,.582]]:
+   var y=row[0]
+   var h=row[1]
+   d.box(pt(cx,y,.389),Vector3(.581,h,.017),pane,f.basis.get_euler().y)
+   box(cx,y,.404,.027,h,.028,iron)
+   box(cx,y,.405,.577,.024,.027,iron)
+  box(x+s*.817,7.328,.381,.148,1.917,.172,ash)
+ box(x,7.316,.414,.126,1.758,.163,ash)
+ box(x,7.46,.414,1.561,.143,.163,ash)
+ box(x,8.236,.361,1.881,.173,.205,ash)
+ step_band(x,8.483,.302,1.996,LIME)
+ box(x,6.391,.338,2.026,.117,.415,ROCK)
+ box(x,6.453,.363,2.041,.033,.438,iron)
+
+func elephant20(x,y):
+ var grey=Color("756960")
+ var shadow=Color("554a43")
+ var skin=Color("908071")
+ box(x,y-.399,.205,.746,.52,.085,grey)
+ box(x,y-.392,.261,.633,.407,.045,skin)
+ box(x,y-.392,.292,.571,.333,.028,grey)
+ # The small inscription is only partly legible in the source.
+ for i in 3:
+  var count=[5,9,7][i]
+  for j in count:
+   box(x+(j-.5*(count-1))*.042,y-.312-.081*i,.311,.024,.029+.004*cos(j),.008,shadow)
+ for i in 3:box(x,y-.131+.043*i,.197,.846+.172*i,.047,.148,skin.lightened(i*.063))
+ box(x,y-.019,.198,1.321,.043,.202,shadow)
+ for s in S:
+  arc(x+s*.392,y-.241,.22,.077,.089,.025,grey,-PI*.24,PI*1.57)
+  arc(x+s*.401,y-.333,.218,.048,.066,.016,grey,PI,TAU)
+ # Projected side view, ears, tusks, curled trunk and raised tail.
+ for j in 4:
+  var u=x+[-.277,-.142,.166,.271][j]
+  var tint=skin if j%2 else grey
+  var z=.234+.007*j
+  var dx=[-.087,-.023,.022,.031][j]
+  box(u+dx*.5,y+.163,z,.083,.301,.025,tint,1,dx*3.18)
+  oval19(u+dx-.012,y+.031,z+.015,.064,.03,tint)
+ oval19(x-.012,y+.438,.271,.371,.211,skin)
+ oval19(x+.136,y+.459,.275,.208,.213,skin)
+ oval19(x+.231,y+.378,.279,.133,.161,skin)
+ oval19(x-.26,y+.416,.276,.174,.197,skin)
+ for j in 4:
+  arc(x+.107,y+.441,.286,.148+j*.037,.103+j*.04,.005,grey,.146,1.714)
+ arc(x-.012,y+.433,.284,.364,.194,.009,grey,.064,PI*.793)
+ oval19(x-.143,y+.433,.289,.124,.151,grey)
+ oval19(x-.157,y+.441,.297,.098,.127,skin)
+ arc(x-.144,y+.449,.301,.09,.121,.007,shadow,PI*.821,PI*1.624)
+ oval19(x-.339,y+.448,.306,.019,.013,shadow)
+ oval19(x-.345,y+.451,.31,.005,.004,LIME)
+ for i in 12:
+  var cy=y+.372-.022*i
+  var u=x-.397-.018*sin(i*.21)
+  oval19(u,cy,.299,.051-.0027*i,.041,skin)
+  if i%2==0:box(u,cy,.305,.057,.006,.007,grey)
+ arc(x-.478,y+.116,.301,.067,.068,.018,grey,PI*.925,TAU)
+ for s in S:
+  arc(x-.441,y+.389+s*.022,.321,.135,.119,.012,ROCK,PI*1.32,PI*1.94)
+ arc(x+.361,y+.334,.281,.04,.143,.01,grey,-.253,1.424)
+ arc(x+.436,y+.292,.283,.039,.037,.009,grey,PI,TAU+.319)
+
+func piers20():
+ var wall=Color("dfbd82")
+ var paint=Color("87593f")
+ var trim=Color("ac7850")
+ var light=Color("c79c70")
+ var stone=Color("b8ab96")
+ var spring=2.009
+ var r=1.193
+ var crown=3.665
+ box(L*.5,4.132,.071,L,.934,.206,wall)
+ for x in [2.351,5.866]:
+  for j in 36:
+   var a=j*PI/36.
+   var b=(j+1)*PI/36.
+   var ax=x+r*cos(a)
+   var bx=x+r*cos(b)
+   var ay=spring+1.516*sin(a)
+   var by=spring+1.516*sin(b)
+   m.layer(1).quad(pt(ax,ay,.174),pt(bx,by,.174),pt(bx,crown,.174),pt(ax,crown,.174),f.basis.z,wall)
+   m.layer(1).quad(pt(ax,ay,.174),pt(bx,by,.174),pt(bx,by,-.627),pt(ax,ay,-.627),f.basis*Vector3(-cos(a),-sin(a),0.),stone)
+  arc(x,spring,.186,r+.036,1.551,.032,trim)
+  arc(x,spring,.19,r+.094,1.619,.011,paint)
+  for s in S:arc(x+.089*s,3.713,.198,.067,.096,.021,trim)
+  oval19(x,3.754,.211,.054,.126,trim)
+ box(L*.5,3.667,.193,L,.039,.022,trim)
+ for pair in [[0.,1.158],[3.544,4.673],[7.059,L]]:
+  var w=pair[1]-pair[0]
+  var x=pair[0]+w*.5
+  box(x,2.837,-.226,w,1.656,.8,wall)
+  box(x,.963,-.221,w-.019,2.189,.797,stone)
+  for j in 4:box(x,.294+j*.416,.183,w-.029,.012,.014,ROCK)
+  # Dress the shared survey foot without removing either neighbour.
+  var left=pair[0]-(.281 if x<1. else .017)
+  var right_edge=pair[1]+(.281 if x>6. else .017)
+  var base_x=(left+right_edge)*.5
+  var span=right_edge-left
+  box(base_x,.369,-.046,span,.876,1.182,ROCK)
+  box(base_x,.827,-.036,span+.036,.074,1.211,LIME)
+  for j in 2:box(base_x,.326+j*.291,.547,span,.014,.009,stone.darkened(.088))
+  box(x,1.886,-.21,w+.037,.106,.881,ROCK)
+  box(x,1.973,-.21,w+.082,.071,.939,LIME)
   for s in S:
-   arc(x+.553*s,6.043,.24,.392,.241,.031,FRESCO,PI,TAU)
-   arc(x+.889*s,8.991,.245,.37,.233,.061,FRESCO)
-   relief(x+.919*s,8.83,.237,.161,FRESCO)
-  relief(x,9.079,.238,.196,FRESCO)
- # Low-relief ochre cartouche, animal silhouette and flanking figures.
- var center=L*.5
- for side in S:
-  arc(center+.339*side,5.273,.219,.182,.164,.032,FRESCO,PI,TAU)
-  arc(center+.42*side,5.418,.198,.176,.153,.033,FRESCO)
-  for k in 4:
-   dot(center+side*(.161+.043*k),5.001+.063*k,.223,.058,FRESCO)
- for k in 7:box(center+(k-3)*.116,5.26,.189,.078,.293,.038,FRESCO.darkened(.147))
- box(center,5.197,.144,.729,.492,.064,FRESCO)
- box(center,5.483,.191,.976,.079,.087,FRESCO)
- for j in 9:
-  dot(center+(j-4)*.042,5.827,.174,.192-.0027*pow(j-4,2),FRESCO)
- dot(center-.143,5.821,.228,.119,FRESCO.lightened(.096))
- dot(center-.394,5.894,.246,.021,DARK)
- arc(center+.318,5.714,.191,.079,.161,.019,FRESCO,0.,PI*.61)
- dot(center-.348,5.859,.166,.183,FRESCO)
- for x in [-.271,-.167,.184,.302]:
-  box(center+x,5.601,.181,.074,.273,.041,FRESCO)
- arc(center-.466,5.781,.214,.099,.202,.04,FRESCO,PI,TAU)
- for x in [.287,L*.5,L-.278]:
-  var signum=-1. if x<1. else 1.
-  var mid=x==L*.5
-  dot(x,3.204,.17,.086,FRESCO)
-  dot(x+.027*signum,3.167,.198,.064,FRESCO.lightened(.093))
-  beam(Vector3(x,3.122,.166),Vector3(x,2.822,.166),.082,FRESCO)
+   for j in 3:
+    var angle=0. if s<0. else PI
+    arc(x+s*(w*.5-.017),1.366,.197,.082+j*.039,.449,.012,stone.darkened(.13 if j==1 else .043),angle-PI*.5,angle+PI*.5)
+  var mid=x>2. and x<6.
+  var right=x>6.
+  var y=3.171
+  var face=light if mid else trim
+  oval19(x,y,.207,.122,.143,paint)
+  oval19(x-.021,y-.011,.214,.079,.102,face)
+  oval19(x-.038,y+.083,.22,.123,.051,paint)
+  if right:oval19(x+.046,y+.143,.21,.111,.062,paint)
+  for s in S:oval19(x-.028+s*.033,y+.008,.224,.009,.009,DARK)
+  box(x,y-.297,.204,.201,.361,.026,paint,1,-.091)
+  box(x-.012,y-.285,.223,.126,.302,.015,trim,1,-.091)
   if mid:
-   for j in 10:dot(x,2.731-j*.027,.162,.204-j*.009,FRESCO)
+   m.layer(1).quad(pt(x-.089,2.766,.218),pt(x+.089,2.766,.218),pt(x+.457,2.021,.218),pt(x-.457,2.021,.218),f.basis.z,trim)
+   for k in range(-5,6):
+    beam(Vector3(x+k*.014,2.725,.227),Vector3(x+k*.082,2.039,.227),.009,paint)
+   arc(x,2.039,.236,.387,.559,.024,light)
+   for s in S:oval19(x+.146*s,2.988,.197,.082,.108,paint)
+  elif right:
+   for j in 4:oval19(x+.048*j,2.686-j*.066,.206,.167-.014*j,.128,paint)
+   for j in 3:
+    arc(x+.107,2.697-j*.053,.215+j*.004,.159,.087,.013,light,PI,TAU)
+   oval19(x+.195,2.416,.222,.109,.049,trim)
+   box(x-.263,2.911,.231,.232,.033,.023,paint)
+   oval19(x-.318,3.022,.222,.046,.09,paint)
+  else:
+   beam(Vector3(x-.235,3.428,.235),Vector3(x+.285,2.296,.235),.013,paint)
+   oval19(x-.247,3.447,.239,.027,.077,paint)
+   for s in S:
+    beam(Vector3(x+s*.07,2.754,.214),Vector3(x+s*.163,2.443,.218),.054,paint)
+    beam(Vector3(x+s*.163,2.443,.213),Vector3(x+s*.196,2.09,.212),.034,trim)
+    oval19(x+s*.196-.033,2.071,.223,.08,.033,paint)
   for s in S:
-   var y=3.116+.121*s*signum
-   beam(Vector3(x+.071*s,3.056,.149),Vector3(x+.197*s,y,.149),.039,FRESCO)
-   beam(Vector3(x+.197*s,y,.149),Vector3(x+.201*s,y+.089*s*signum,.149),.028,FRESCO)
-   if not mid:
-    beam(Vector3(x+.039*s,2.819,.149),Vector3(x+.133*s,2.607,.149),.058,FRESCO)
-    beam(Vector3(x+.133*s,2.607,.149),Vector3(x+.153*s-.042*signum,2.414,.149),.039,FRESCO)
- relief(center,7.819,.149,.397,FRESCO)
+   var u=x+s*(.413 if mid else .237)
+   var hand=3.071 if mid else 2.981+.112*s
+   beam(Vector3(x+.072*s,3.017,.224),Vector3(x+.191*s,2.896,.223),.048,paint)
+   beam(Vector3(x+.191*s,2.896,.223),Vector3(u,hand,.224),.031,trim)
+   oval19(x+.144*s,2.962,.228,.066,.059,trim)
+   oval19(u,hand,.241,.045,.041,paint)
 
 func museum():
  buttress(.619,1.554,2.915)

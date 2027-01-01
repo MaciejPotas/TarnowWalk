@@ -568,6 +568,7 @@ class SpotTest(unittest.TestCase):
                     with self.assertRaises(ValueError):kap13.check(fixture.replace(token,'99',1),True)
                 start+=fixture
             if area=='square20':
+                start+='TW_R20_PIERS '+json.dumps([.545,.5695,.177,.2595,.177]*9)+'\n'
                 start+='TW_R20_PROFILE '+json.dumps([[-3.436]*9+[-3.494]*18+[-3.352]*3+[-3.47]*3,[30]*3+[19]*6])+'\n'
             if area=='square19':
                 slopes=[2.515-2.288*y/4.748 for y in (.34,.95,1.67,2.38,3.54,4.27)]*3

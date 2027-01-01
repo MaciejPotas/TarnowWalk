@@ -2,7 +2,7 @@
 
 ## Rynek 20 od C210
 
-Użyj square20, obejmującego tylko numery 19, 20, 21 i lokalny fragment posadzki. W obu logach sprawdź TW_R20_PROFILE, w tym 33 pomiary i 204 pozycje kapsuły wzdłuż arkad i przez oba łuki. To próbki statyczne. Obejrzyj 21 widoków, ze szczególnym uwzględnieniem gate20, fan20, vent20, grid20, vault20 i przejścia w obie strony. Przy pierwszym porównaniu Windows z C207 dodaj --market20 do dotychczasowych 1357 kamer. Zachowaj wszystkie widoki Kapitulnej 9. Ponownie sprawdź profil w pełnym logu.
+Użyj square20, obejmującego tylko numery 19, 20, 21 i lokalny fragment posadzki. Od C211 w obu logach sprawdź TW_R20_PIERS (45 pomiarów trzech filarów) oraz TW_R20_PROFILE, w tym 33 pomiary i 204 pozycje kapsuły wzdłuż arkad i przez oba łuki. To próbki statyczne. Obejrzyj 21 widoków, ze szczególnym uwzględnieniem gate20, fan20, vent20, grid20, vault20 i przejścia w obie strony. Przy pierwszym porównaniu Windows z C207 dodaj --market20 do dotychczasowych 1357 kamer. Zachowaj wszystkie widoki Kapitulnej 9. Ponownie sprawdź profil w pełnym logu.
 
 ## Styk Rybnej 2 i Kapitulnej 14 od C209
 

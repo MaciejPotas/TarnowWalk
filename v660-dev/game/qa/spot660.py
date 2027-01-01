@@ -772,6 +772,9 @@ def check_log(log,area,preview):
     if area in ('zyd2','zyd4','zyd6') and log.splitlines().count('TW_RYBNY_SNOW (1024.0, 768.0)')!=1:
         raise ValueError('missing roof shelter mask')
     if area=='square20':
+        piers,=[json.loads(line.split('TW_R20_PIERS ')[1]) for line in log.splitlines() if line.startswith('TW_R20_PIERS ')]
+        if len(piers)!=45 or not all(abs(v-t)<.002 for v,t in zip(piers,[.545,.5695,.177,.2595,.177]*9)):
+            raise ValueError('Rynek 20 pier contacts')
         record,=[json.loads(line.split('TW_R20_PROFILE ')[1]) for line in log.splitlines() if line.startswith('TW_R20_PROFILE ')]
         rear,clear=record
         expected=[-3.436]*9+[-3.494]*18+[-3.352]*3+[-3.47]*3
