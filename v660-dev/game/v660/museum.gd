@@ -110,6 +110,7 @@ func courtyard(district):
   clay_k11()
   cap_katedralny()
  var parts=m.bake()
+ if d.measuring:check_street10(parts["Kapitulna"])
  for group in parts:
   var item=MeshInstance3D.new()
   item.name=group
@@ -276,15 +277,33 @@ func square():
  m.group="Kapitulna"
  wing([206.385,-155.308,215.725,-157.208,19.145],15.296,3,true)
  wing([215.725,-157.208,213.115,-166.718,19.132],15.262,3,true)
- wing([227.34,-178.53,247.22,-181.23,18.188],14.155,5,false)
- iron_lamp(12.32,12.823,.669)
+ kapitulna10_street()
  # Walls from market-source.osm 913610794, 913610796, 913610797.
  # A 3.21 m opening breaks the first wall along gate 913610795.
  museum_gates()
  partition(Vector3(215.725,0.,-157.208),Vector3(220.443,0.,-143.264),1.729)
  partition(Vector3(220.443,0.,-143.264),Vector3(222.566,0.,-136.964),1.717)
  partition(Vector3(213.073,0.,-140.893),Vector3(220.443,0.,-143.264),1.672)
- var bin_pos=Vector3(227.28,d.height(227.28,-176.77),-176.77)
+
+static func check_street10(mesh):
+ var origin=Vector3(227.34,0.,-178.53)
+ var axis=origin.direction_to(Vector3(247.22,0.,-181.23))
+ var normal=axis.cross(Vector3.UP)
+ var conflict=0
+ var bin_vertices=0
+ for i in mesh.get_surface_count():
+  for point in mesh.surface_get_arrays(i)[Mesh.ARRAY_VERTEX]:
+   var delta=point-origin
+   if point.y>11. and delta.dot(axis)>.01 and delta.dot(axis)<20.04 and absf(delta.dot(normal))<1.5:
+    conflict+=1
+   if Vector2(point.x-227.28,point.z+176.15).length()<.27 and point.y<10.5:
+    bin_vertices+=1
+ print("TW_DC66_STREET ",JSON.stringify([conflict,bin_vertices]))
+ if conflict or bin_vertices!=960:push_error("DC66 museum overlap or missing bin")
+
+func kapitulna10_street():
+ # DC66 owns its windows, lamp and pipes. Only the bin belongs to the street.
+ var bin_pos=Vector3(227.28,d.height(227.28,-176.15),-176.15)
  f=Transform3D(Basis.IDENTITY,bin_pos)
  profile(.0,.0,.0,[[0.,.173],[.09,.207],[.133,.203],[.664,.237],[.741,.249],[.778,.207]],IRON)
  for j in 17:

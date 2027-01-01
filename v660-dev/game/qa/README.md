@@ -1,5 +1,9 @@
 # QA Tarnów Walk 3D 6.6.0
 
+## Kontrola nakładania dekoracji od C208
+
+Dla nr 10 załaduj kap10. Próba zawiera wspólną część museum.square przy DC66. Sprawdź w obu logach i w pełnym --inspect przez kap10.check wpis TW_DC66_STREET [0,960]. Pierwsza liczba mierzy wierzchołki dekoracji muzeum w pasie fasady powyżej 11 m, druga potwierdza obecność kosza. Sam rejestr otworów pomija dekoracje. Obejrzyj upper10, attic10, roof10, light10 i bars10. W kapstreet sprawdź dojścia przy koszu. Następna seria Windows porównuje 1357 kamer C207 bez ponownego --baseline-only dla DC66, E0B3 i E0B2.
+
 ## Chodniki Kapitulnej od C206
 
 Dla zmian wspólnych obu stron ulicy użyj kapstreet. Ten wycinek łączy siedem adresów, nawierzchnię i fragmenty dachów. Dla pojedynczego budynku pozostań przy mniejszej scenie. W kapstreet sprawdź 35 ujęć zimowych i 6 z wyłączonym śniegiem nawierzchni. W obu logach wymagaj 47 trafień w słupki i znak bez kolizji z dojściami do drzwi, 2589 próbek chodników i wyjścia spod bramy. Bez okna wymagaj też 4 marszów od końca do końca chodnika i przejść przy nr 8 i 9. Sprawdź zmianę kierunku bez trafienia promieniem we własną kapsułę. Limit 136 s dotyczy czasu symulacji w kapstreet przy stałych 60 klatkach na sekundę.

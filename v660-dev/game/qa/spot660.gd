@@ -2044,6 +2044,13 @@ func start():
    corner(scene,row)
    initial_doors=scene.entrance_points.get("twL02",[]).size()
    built.append(row[0])
+ if group_name in ["kap10","kapstreet"]:
+  var street10=preload("res://v660/museum.gd").new()
+  street10.d=scene
+  street10.m.group="Kapitulna"
+  street10.kapitulna10_street()
+  street10.install_fronts()
+  street10.check_street10(scene.get_node("Kapitulna").mesh)
  if group_name=="kapstreet":preload("res://v660/kapitulna_posts.gd").new().street(scene)
  if group_name in ["kap12","kapstreet"]:preload("res://v660/rybna.gd").new().corner_only(scene)
  if group_name=="kap14":preload("res://v660/rybna.gd").new().streets(scene)

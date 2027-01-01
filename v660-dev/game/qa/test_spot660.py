@@ -479,7 +479,7 @@ class SpotTest(unittest.TestCase):
                 start+=walk
             if area=='kap10':
                 import kap10
-                fixture='TW660 access totals [31,137,12]\n'
+                fixture='TW660 access totals [31,137,12]\nTW_DC66_STREET [0,960]\n'
                 for level in range(2):
                     for i in range(5):
                         door=not level and i in (1,2,4)
@@ -498,6 +498,8 @@ class SpotTest(unittest.TestCase):
                             fixture+='TW660 door '+label+' '+json.dumps(['DC66',12,i,[owner],v])+'\n'
                 moves=[[18.309,v,v,.313,8.819466,15] for v in (-.25,0,.25)]
                 walk=fixture+'TW_K10_WALK '+json.dumps(moves)+'\n'
+                for conflict in ('[1,960]','[0,0]'):
+                    with self.assertRaises(ValueError):kap10.check(walk.replace('[0,960]',conflict),True,True)
                 for key in ('18.309','DC66_Step_2','Lot_DC66','TW660 door paving','0.916','TW660 bay'):
                     with self.assertRaises(ValueError):kap10.check(walk.replace(key,'0',1),True,True)
                 start+=walk

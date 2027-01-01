@@ -35,7 +35,7 @@
     "licenses/Walowa.txt": "403e2909bca3e755c6a5e6630063dd06deb0dbb91800e8d78de5481b9c232a92"
   },
   "files_revision": "W660C207",
-  "revision": "W660C207",
+  "revision": "W660C208",
   "source": {
     "k63/arch.gd": "e2b160e6071025f7a2d4372d7c4a0e180c832862d0951aa299b88aebfd62c059",
     "k63/backdrop.gd": "cb72f5c1cb45cad7cdc16d73e5ff59c6acf88e417a62bbe20fabd255e1a6f1ec",
@@ -160,7 +160,7 @@
     "v660/inspect.gd": "4de78c91cda6d6a2d90474e496ce6cac4ddefc10210bbdb299f41b2c3858d976",
     "v660/jets.gdshader": "75460897eb5cf308320dfe1c3813eb050c70502f17d938cf31078c275462c486",
     "v660/kaczkowskiego.gd": "8fde2a56a367aecb699fc84f5569df4bb88864af5836243a8acecdf59ea388e0",
-    "v660/kapitulna10.gd": "e6068d832074e0019b1de0fb53680f52aabfa7e281e0f4cf0be361f32fb792a8",
+    "v660/kapitulna10.gd": "6353e477c86cc16010a67cad61af22bde9082def53dec9476a3101fd0c8cced5",
     "v660/kapitulna12.gd": "644c0cecfa44baa9d5674c84930765ec06072c1e54479c462e11bb8d0f0adf96",
     "v660/kapitulna8.gd": "dc14b234fe6be79959d8d293d3b7769313c131a050edce732ec0f42fd21a9f09",
     "v660/kapitulna_posts.gd": "eb352323daf11ac3c1256353af49f3ac0a931173729eb9716c86549379202a36",
@@ -212,7 +212,7 @@
     "v660/motion_thresholds.json": "c85e24acfc41b1ed227358e3ed9d4e22ff63548eb531f78ff34895f958d45744",
     "v660/motion_traffic.gd": "2b1a5d20b80217ee6ff1ba9c7aa0f57461ab45089c2e069f9c413052578e5f51",
     "v660/municipal_school.gd": "03936ee8d9243422871f46fb0fdf8e8e954646e947008d78384484474eaeeaec",
-    "v660/museum.gd": "ec76da505b290794593fe03c30435f5f4482a3308ccecf67bd5a7b643ab152c0",
+    "v660/museum.gd": "15f66fda66ab413de57a738bbb1dae6a133a29858eb491472fdf933a8e36cb42",
     "v660/narutowicza.gd": "da0bf3ecaa66b882145e4ea1df5074be67e8c5b6ee5369d7af56e26c9c0c3a39",
     "v660/north.gd": "be1ed3714065a69d7a1f7e499d2fd29dca54940c1231db532550c7a749708e8a",
     "v660/office7.gd": "1d424725c690df2dd9ebd28765f52fc2190e063ed8fbcc1e4500a573587db801",
@@ -413,5 +413,5 @@
     "v660/moscickiego/wilsona2.gd": "ad1fc7abdcea32315e1da520982e9256809d205f7d0df702d041cf030bceee84",
     "v660/moscickiego/yard.deflate": "168ba5a1fb5fc8a8f6ed7b8be161fbe1fd4e75069e898db305bc70020e1f09ad"
   },
-  "status": "W660C207 integrated Windows QA: 84 starts, 1278 matched views, 79 new Kapitulna baselines. Independent decisions in docs/v660/historic_state.json."
+  "status": "W660C208 Remove overlapping Kapitulna 10 decorations and measure museum geometry in local and integrated probes. Windows baseline C207."
 }

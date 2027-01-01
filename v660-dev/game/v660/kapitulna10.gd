@@ -93,7 +93,9 @@ func sash(x,y,w,h,wide,upper):
   box(u,y,.239,.083 if j*2==count else .056,h+.037,.081,CREAM)
  for dy in [-.5,.168,.5]:
   box(x,y+h*dy,.244,w+.072,.079,.087,CREAM)
- if not upper:box(x,y-h*.169,.239,w,.041,.067,CREAM)
+ if not upper:
+  box(x,y-h*.169,.239,w,.041,.067,CREAM)
+  box(x,y+h*.332,.239,w,.041,.067,CREAM)
  box(x,y-h*.5-.099,.208,w+.393,.116,.263,edge)
  box(x,y-h*.5-.046,.231,w+.46,.039,.384,IRON)
 

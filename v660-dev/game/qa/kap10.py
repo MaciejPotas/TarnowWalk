@@ -23,6 +23,8 @@ def check(log,local=False,walking=False):
         return [r[2:] for r in rows('TW660 '+prefix+' ') if r[:2]==['DC66',12]]
     if local and rows('TW660 access totals ')!=[[31,137,12]]:
         raise ValueError('incomplete corner')
+    if rows('TW_DC66_STREET ')!=[[0,960]]:
+        raise ValueError('museum decor overlaps DC66 or pavement bin missing')
     windows=face('bay')
     if len(windows)!=10 or {(r[0],r[1]) for r in windows}!={(k,i) for i in range(5) for k in (0,1)}:
         raise ValueError('ten openings required')
