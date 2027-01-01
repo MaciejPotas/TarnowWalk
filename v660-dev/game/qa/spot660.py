@@ -440,6 +440,12 @@ def check_log(log,area,preview):
         else:
             import zydowska11
         zydowska11.check(log,True)
+    if area=='zyd7':
+        if __package__:
+            from . import zydowska7
+        else:
+            import zydowska7
+        zydowska7.check(log,True)
     if area in ('zyd9','zyd9detail'):
         if __package__:
             from . import zydowska9

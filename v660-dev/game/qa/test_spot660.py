@@ -305,6 +305,19 @@ class SpotTest(unittest.TestCase):
                     if area=='kreta4' and token=='0.963355':continue
                     with self.assertRaises(ValueError):z13.check(fixture.replace(token,'99',1),True,single=area=='kreta4')
                 start+=fixture
+            if area=='zyd7':
+                import zydowska7 as z7
+                fixture='TW_ARCH_SLOPES {"DD17":7}\n'
+                for s,k,i,*ref in z7.WINDOWS:
+                    fixture+='TW660 bay '+json.dumps(['DD17',s,k,i,k==i==0,*ref])+'\n'
+                fixture+='TW660 door paving '+json.dumps(['DD17',1,0,['road'],[[.012,1.,0,[]]]*5])+'\n'
+                samples=[[v,'road',.00018,'town/Lot_DD17'] for v in z7.GROUND]
+                fixture+='TW660 access path '+json.dumps(['DD17',312.706909,-138.227615,7.421,2.658,-.246926,-.969034,samples])+'\n'
+                tracks=[[a+(b-a)*j/(n-1) for j in range(n)] for n,a,b in z7.TRACKS]
+                fixture+='TW_DD17_FOOT '+json.dumps(tracks)+'\n'
+                for token in ('TW_DD17_FOOT','312.706909','2.658','16.775','5.868792','6.093624','0.012','0.00018','Lot_DD17','false','-0.246926','"DD17":7'):
+                    with self.assertRaises(ValueError):z7.check(fixture.replace(token,'99',1),True)
+                start+=fixture
             if area in ('zyd9','zyd9detail','zyd11'):
                 import zydowska9 as z9
                 fixture='TW_ARCH_SLOPES {"D828":7}\n'

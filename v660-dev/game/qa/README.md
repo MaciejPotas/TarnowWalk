@@ -1,5 +1,9 @@
 # QA Tarnów Walk 3D 6.6.0
 
+## Żydowska 7 i Stara od C178
+
+Dla DD17 użyj zyd7. Wymagaj 13 ujęć i 7 trójkątów dachu. Uskok sprawdź z góry w DD17-split7, ościeża w DD17-reveal7 i DD17-door7. W obu logach uruchom zydowska7.check z local=True. Wymagaj jednego wejścia, siedmiu okien, pięciu pomiarów progu, trzech dojść i 996 próbek TW_DD17_FOOT. Przy zmianach nr 5 sprawdź też wspólną ścianę oraz rurę między budynkami. Zachowaj pełny test zydowska7.check bez local w paczce Windows.
+
 ## Latarnia i bramka Żydowskiej 9 od C177
 
 Użyj zyd9detail. Tylko D828 i cztery ujęcia. Zachowaj D828-lamp9 i D828-sidegate9 dla porównań z C174. Sprawdzaj całą latarnię, wspornik i mocowanie w D828-lantern9 oraz otwarte skrzydło, oba zawiasy i próg w D828-leaf9. Dołącz obie nowe kamery do następnego porównania Windows jako szczegóły ponad zestaw 944 kamer. Dla kontroli całej posesji użyj zyd9.

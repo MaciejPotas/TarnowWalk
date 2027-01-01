@@ -322,6 +322,7 @@ func setup(env,loader=null):
  load("res://v660/zydowska.gd").new().streets(self)
  load("res://v660/kreta.gd").new().streets(self)
  load("res://v660/zydowska9.gd").new().street9(self)
+ load("res://v660/stara.gd").new().seven(self)
  load("res://v660/walowa21.gd").new().streets(self)
  load("res://v660/targowa.gd").new().streets(self)
  load("res://v660/sowinskiego.gd").new().streets(self)
@@ -763,7 +764,8 @@ func block(row):
   if row[0]=="DF80" and i==5:continue
   if row[0]=="D678" and i in [5,6,7,8,9,10]:continue
   if preload("res://v660/walowa_27.gd").panel(self,row[0],i,u,v,low,high,front):continue
-  var backing=-.023 if row[0]=="D828" else .016
+  var backing=-.023 if row[0] in ["DD17","D828"] else .016
+  if row[0]=="DD17" and i==1:backing=-.129
   box(mid+Vector3.UP*(low+high)*.5+front*backing,Vector3(l,high-low,.11),plaster,yaw,wall_color)
   if row[0]=="DF80" and i in [0,1,2,3,4,6,7,8]:continue
   if row[0]=="DB29" and i in [0,8,9,10]:continue
@@ -880,7 +882,7 @@ func block(row):
   # DC36 has two shared walls and two custom elevations. At DC35
   # preserve only the exposed rear segment (0) and the original collision.
   # No. 9 abuts no. 7 and Zakatna 12 along both flanks.
-  var custom_return=row[0] in ["D828","DCFA","DCF8"] or (row[0]=="DCF9" and i in [1,5]) or (row[0]=="DCF1" and i in [1,2,3,4,5]) or (row[0]=="DCF0" and i in [1,3,4,5,6]) or (row[0]=="DCEF" and i in [0,1,3,5,6,10,11]) or row[0] in ["D9A4","DC39"] or row[0]=="DC38" or row[0]=="DC37" or (row[0]=="twL02" and i in [0,1]) or (row[0]=="E092" and i in [3,4,5,7]) or (row[0]=="DCF3" and i in [0,1,7,8]) or (row[0]=="DD16" and i in [1,2,3,4,5,6,7]) or row[0] in ["E08F","E08D","E6DF","E094","DC94","DCF4","DCF5"] or (row[0]=="E090" and (i==7 or i in preload("res://v660/skwer.gd").EDGES)) or (row[0]=="E091" and i in [0,2,3]) or row[0]=="DCF7" or row[0]=="DCF6" or row[0]=="DC36" or (row[0]=="DC35" and i in [1,2,3,4,5]) or preload("res://v660/waska.gd").owns(row[0],i)
+  var custom_return=row[0] in ["DD17","D828","DCFA","DCF8"] or (row[0]=="DCF9" and i in [1,5]) or (row[0]=="DCF1" and i in [1,2,3,4,5]) or (row[0]=="DCF0" and i in [1,3,4,5,6]) or (row[0]=="DCEF" and i in [0,1,3,5,6,10,11]) or row[0] in ["D9A4","DC39"] or row[0]=="DC38" or row[0]=="DC37" or (row[0]=="twL02" and i in [0,1]) or (row[0]=="E092" and i in [3,4,5,7]) or (row[0]=="DCF3" and i in [0,1,7,8]) or (row[0]=="DD16" and i in [1,2,3,4,5,6,7]) or row[0] in ["E08F","E08D","E6DF","E094","DC94","DCF4","DCF5"] or (row[0]=="E090" and (i==7 or i in preload("res://v660/skwer.gd").EDGES)) or (row[0]=="E091" and i in [0,2,3]) or row[0]=="DCF7" or row[0]=="DCF6" or row[0]=="DC36" or (row[0]=="DC35" and i in [1,2,3,4,5]) or preload("res://v660/waska.gd").owns(row[0],i)
   var shop47=row[0]=="E093" and i==0
   if blind_gable:
    preload("res://v660/hungarian_square.gd").gable(self,mid,axis,front,l,yaw,low,high)
