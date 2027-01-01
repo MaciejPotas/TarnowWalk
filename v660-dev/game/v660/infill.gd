@@ -65,6 +65,7 @@ static func build_rows(d,rows,loader=null):
   if row[0]=="DF43":
    datum=-13.896
    preload("res://v660/moscickiego/house29.gd").roof29(polygons)
+  if row[0]=="D74B":datum=-13.476
   if row[0]=="E056":datum=-13.356
   if row[0]=="DF79":datum=-13.046
   if row[0]=="DF7A":datum=-12.786
@@ -76,6 +77,7 @@ static func build_rows(d,rows,loader=null):
   d.block(row)
   if row[0]=="D967":preload("res://v660/moscickiego/house25.gd").new().build(d,row)
   if row[0]=="DF43":preload("res://v660/moscickiego/house29.gd").new().build(d,row)
+  if row[0]=="D74B":preload("res://v660/moscickiego/house30.gd").new().build(d,row)
   if row[0]=="E056":preload("res://v660/moscickiego/house28.gd").new().build(d,row)
   if row[0]=="DF44":preload("res://v660/moscickiego/house27.gd").new().build(d,row)
   if row[0] in ["DF79","DF7A"]:preload("res://v660/moscickiego/house26.gd").new().build(d,row)
@@ -134,10 +136,11 @@ static func build_rows(d,rows,loader=null):
   var layers=["Wall","Roof"]
   if row[0]=="DF7E":layers.append("Copper")
   if row[0]=="DA10":layers.append("Grey")
+  if row[0]=="D74B":layers.append_array(["CrossRoof","Flashing"])
   if row[0]=="E056":layers.append("Dormers")
   if row[0]=="E00F":layers.append_array(["RedSheet","RearSheet"])
   for layer in layers:
-   var category="Wall" if layer=="Wall" else "Roof"
+   var category="Wall" if layer in ["Wall","Flashing"] else "Roof"
    var st=SurfaceTool.new()
    st.begin(Mesh.PRIMITIVE_TRIANGLES)
    var added=0
@@ -149,6 +152,13 @@ static func build_rows(d,rows,loader=null):
       for v in face[1]:
        if v[2]==0.:v[2]=10.158
      if category=="Roof" and (layer=="Grey")!=(face in [polygons[17],polygons[24]]):continue
+    if row[0]=="D74B" and category=="Wall":
+     if (layer=="Flashing")!=(polygons.find(face) in [18,19]):continue
+    if row[0]=="D74B" and category=="Roof":
+     if (layer=="CrossRoof")!=(polygons.find(face) in [20,21]):continue
+    if row[0]=="D74B" and category=="Wall" and polygons.find(face) in [0,4,9,11,12,14,15]:
+     for v in face[1]:
+      if v[2]==0.:v[2]=18.586 if face in [polygons[0],polygons[14],polygons[15]] else 18.37
     if row[0]=="E056" and category=="Roof":
      if (layer=="Roof")!=(polygons.find(face) in [33,36]):continue
     if row[0]=="E056" and category=="Wall" and polygons.find(face)<19:
@@ -243,6 +253,7 @@ static func build_rows(d,rows,loader=null):
     var style=absi(hash(row[0]))
     var finish=materials[style%3]
     if row[0]=="DF43":finish=d.material("dfd0af",.82)
+    if row[0]=="D74B":finish=d.material("625850" if layer=="Flashing" else "e4d7bf",.84)
     if row[0]=="E056":finish=d.material("eae7df",.82)
     if row[0]=="DF44":finish=d.material("dfb2a1",.81)
     if row[0]=="DF7D":
@@ -267,6 +278,9 @@ static func build_rows(d,rows,loader=null):
      if row[0]=="E0D3":finish=pitched[0]
      if row[0]=="D967":
       finish=d.roof_material("ad4946")
+      finish.set_shader_parameter("standing_seam",true)
+     if row[0]=="D74B":
+      finish=d.roof_material("756660" if layer=="Roof" else "514f51")
       finish.set_shader_parameter("standing_seam",true)
      if row[0]=="E056":
       finish=d.roof_material("505560" if layer=="Roof" else "aaaead")

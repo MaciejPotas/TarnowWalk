@@ -1281,5 +1281,33 @@
         "18/16/12/9/9/8/5/4/5 · 38 ujęć. Numer czytelny, kartka na szybie, poprawione pasy i prześwit wjazdu."
       ]
     ]
+  ],
+  "D74B": [
+    "LOCAL_ACCEPTED",
+    "MOS-067",
+    "Dwa spusty przy E056, jasny występ na styku z E192, możliwy uskok 15 mm przy szerszej wnęce. Podział drzwi szacowany.",
+    "Sprawdzić występ z E192, drzewa w pełnej scenie i dalszy przebieg ulicy.",
+    [
+      [
+        "mos-30a1",
+        29,
+        "14/3/3/3/1/2/0/0/3 · 40 ujęć. Rozpoznawalny obrys narożnika i części dachu."
+      ],
+      [
+        "mos-30b",
+        76,
+        "18/16/11/8/7/8/4/1/3 · 62 otwory, 42 trafienia lic i wnęk. Rozbudowane oba szczyty i podwórze."
+      ],
+      [
+        "mos-30e1",
+        84,
+        "18/16/12/9/9/8/4/4/4 · 48 ujęć z sąsiadami. 198 trafień płyt, 2178 chodnika i 584 trójkąty."
+      ],
+      [
+        "mos-30f",
+        87,
+        "18/17/13/9/9/8/4/4/5 · 48 ujęć, nowe obróbki, swobodne okna szczytów i ciągła zieleń. Powtórzono przejście przy nr 28."
+      ]
+    ]
   ]
 }

@@ -712,6 +712,10 @@ static func run(env,path):
     var direction=shop.global_basis.inverse()*Vector3(normal.x,0.,normal.y)
     var inset=Vector3(1.908*signf(direction.x),0.,0.) if absf(direction.x)>.7 else Vector3(0.,0.,1.681*signf(direction.z))
     seam=shop.to_global(Vector3(3.794,1.635,8.305)+inset)
+   if key=="D74B" and i==1:
+    # The midpoint is on the recessed door, 24.3 cm behind the outline.
+    # Retain the short contact ray plus the separate 42 jamb and leaf hits.
+    seam+=Vector3(normal.x,0.,normal.y)*preload("res://v660/moscickiego/house30.gd").PORTALS[0][2]
    var delta=Vector3(normal.x,0.,normal.y)*.176
    var lane21=(key=="DF37" and i==5) or (key=="DA10" and i==7)
    var door23=key=="DA10" and i in [0,2,3,10]
@@ -733,12 +737,17 @@ static func run(env,path):
       query.exclude=skipped
       continue
      # Count a recessed entrance only once, after its full profile below.
-     if not lane21 and not door23 and not (key=="DF43" and i==3) and not (key=="DF79" and i==0) and not (key=="D967" and i==8) and not (key=="DF7B" and i==1) and not ((key=="12D7" and i==90) or (key=="12D5" and i==0) or (key=="DF7C" and i in [0,1,3,5])):
+     if not lane21 and not door23 and not (key=="D74B" and i==1) and not (key=="DF43" and i==3) and not (key=="DF79" and i==0) and not (key=="D967" and i==8) and not (key=="DF7B" and i==1) and not ((key=="12D7" and i==90) or (key=="12D5" and i==0) or (key=="DF7C" and i in [0,1,3,5])):
       ownership[name_hit]=ownership.get(name_hit,0)+1
      direct=true
      break
     query.exclude=omit
     if direct:break
+   if key=="D74B" and i==1:
+    # The leaf belongs to a separate body, not the structural Lot.
+    # Require both leaves and all four jambs, like the DF7B portal.
+    direct=preload("res://v660/moscickiego/house30.gd").profile(space)
+    if direct:ownership["OldTownEast/D74B_Main:profile"]=1
    if key=="DF43" and i==3:
     direct=direct and preload("res://v660/moscickiego/house29.gd").profile(space)
     if direct:ownership["OldTownEast/DF43_Main:profile"]=1

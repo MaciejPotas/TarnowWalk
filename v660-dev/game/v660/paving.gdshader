@@ -667,16 +667,29 @@ void fragment(){
  }
  // DF7D raised planting beds, with a continuous drive from the
  // opening in the wall. Keep the existing wet and snow response.
- if(p.x> -505. && p.x< -479. && p.y>72. && p.y<81.){
+ if(p.x> -523. && p.x< -479. && p.y>72. && p.y<86.){
   vec2 rel28=p-vec2(-482.18,79.22);
   vec2 q28=vec2(dot(rel28,vec2(-.97741,.21135)),dot(rel28,vec2(-.21135,-.97741)));
   float strip28=min(q28.y-3.53-.031*q28.x,5.67+.028*q28.x-q28.y);
-  float verge=min(strip28,min(q28.x+2.42,20.13-q28.x));
+  vec2 rel30=p-vec2(-500.71,81.53);
+  vec2 q30=vec2(dot(rel30,vec2(-.98399,.17824)),dot(rel30,vec2(-.17824,-.98399)));
+  float strip30=min(q30.y-2.67,5.61-q30.y);
+  float verge=min(mix(strip28,strip30,smoothstep(17.62,21.32,q28.x)),min(q28.x+2.42,16.23-q30.x));
   float lawn28=smoothstep(.03,.13,verge);
   vec3 turf28=mix(vec3(.032,.068,.015),vec3(.157,.187,.052),drift.a)*(.56+.87*grain.a);
   base=mix(base,turf28,lawn28);
   base=mix(base,vec3(.348,.332,.295),1.-smoothstep(.033,.081,abs(verge)));
   cover=mix(cover,float(winter)*(.659+.198*drift.a),lawn28);
+ }
+ if(p.x> -523. && p.x< -498. && p.y>74. && p.y<108.){
+  vec2 side30=p-vec2(-516.83,84.45);
+  vec2 u30=vec2(dot(side30,vec2(.13492,.99086)),dot(side30,vec2(-.99086,.13492)));
+  float garden30=min(min(u30.x-1.47,21.67-u30.x),min(u30.y-2.07,3.67-u30.y));
+  float grass30=garden30;
+  float mask30=smoothstep(.04,.124,grass30);
+  base=mix(base,mix(vec3(.027,.059,.013),vec3(.143,.164,.057),drift.a)*(.56+.87*grain.a),mask30);
+  base=mix(base,vec3(.337,.305,.278),1.-smoothstep(.032,.077,abs(grass30)));
+  cover=mix(cover,float(winter)*(.661+.204*drift.a),mask30);
  }
  if(p.x> -738. && p.x< -701. && p.y>46. && p.y<80.){
   vec2 rel29=p-vec2(-724.99,71.15);

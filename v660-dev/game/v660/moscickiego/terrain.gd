@@ -234,6 +234,35 @@ static func corner24(d):
    d.street_correction[key]=d.street_correction.get(key,0.)+old-level
    d.data[k]=level
 
+static func corner30(d):
+ var along=Vector2(-16.12,2.92).normalized()
+ var side=Vector2(3.05,22.40).normalized()
+ for x in range(-533,-496):
+  for z in range(71,118):
+   var k=((z-d.Z)*d.W+x-d.X)*3
+   var old=d.data[k]
+   var offset=Vector2(x+500.71,z-81.53)
+   var s=along.dot(offset)
+   var t=-along.cross(offset)
+   var west=Vector2(x+516.83,z-84.45)
+   var u=side.dot(west)
+   var v=side.cross(west)
+   if s>-.16 and s<17.45 and t> -6.42 and t<1.53:
+    d.data[k+1]=minf(d.data[k+1],-t-5.708)
+   if u>-.24 and u<22.5 and v> -1.3 and v<6.45:
+    d.data[k+1]=minf(d.data[k+1],v-3.714)
+   var sidewalk=.077+.18*smoothstep(3.,21.,u)-.048*(1.-smoothstep(.41,5.08,absf(u-15.1)))
+   var apron=.109+.014*(1.-smoothstep(8.,15.,s))
+   var level=lerpf(apron,sidewalk,smoothstep(12.37,16.23,s))
+   var blend=smoothstep(-2.27,1.94,s)*(1.-smoothstep(3.26,12.83,v))
+   blend*=smoothstep(-10.22,-3.22,t)*(1.-smoothstep(21.54,31.,u))
+   blend*=maxf(1.-smoothstep(1.45,11.05,t),smoothstep(-11.,-2.,v))
+   level=lerpf(old,-13.476+level,blend)
+   if absf(level-old)<.00001:continue
+   var key=Vector2i(x,z)
+   d.street_correction[key]=d.street_correction.get(key,0.)+old-level
+   d.data[k]=level
+
 static func courtyard28(d):
  var along=Vector2(-18.36,3.97).normalized()
  for x in range(-514,-471):

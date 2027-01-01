@@ -35,7 +35,7 @@
     "licenses/Walowa.txt": "403e2909bca3e755c6a5e6630063dd06deb0dbb91800e8d78de5481b9c232a92"
   },
   "files_revision": "W660C157",
-  "revision": "MOS-066",
+  "revision": "MOS-067",
   "source": {
     "citylife/atmosphere.gd": "c352041034a5b16c8392121107129536de9c6143bd4d37f54d53c07c2261659d",
     "citylife/coach.gdshader": "33bf91aa6eebc50d7b23fe6368daed842e2f8307645ceea2602b94151636df1e",
@@ -119,7 +119,7 @@
     "v660/diag_store.gd": "fe43163c24cfa2413084ef5ce98da59fb20f41d7ff3932ae48b9a332542e7097",
     "v660/diag_test.gd": "fd781a4f4930e9dd4ace83f9235a28b1026bcac9718e8c6f3bf7cd8a739ea4cd",
     "v660/diagnostics.gd": "33b94e2e4652a1c6520547cb1ba325ba63ef62d4c42234b9c308a2fb94187473",
-    "v660/district.gd": "d0014a37de257a77bb285c0f41756cd71b7c6c36b643afa754ae95376e639595",
+    "v660/district.gd": "d6a08feca03081fdb0915f6b6173a07b1e6696cd7890e1337fb246f24c071477",
     "v660/door_audit.gd": "c84414270edbfeb816b104e40d7a6e23a3971a44fe40c0984d1d10bdf0fb203c",
     "v660/dress_window.gdshader": "9c073268dee2afb50707c7dfad78283c000222db0338427cc7984a6e492909f3",
     "v660/drive_checks.gd": "905503850fe34591ec2edf8dc61543cf8876ccecf7787e8da90c9b15f58a81b4",
@@ -155,9 +155,9 @@
     "v660/hall_crest.gd": "ec326dfea2aefe253ea3fda7d6ed38d8421255c1e10f7518435989278b306068",
     "v660/hall_east.gd": "4c82107150fdfc0dbf85161f6beaf8a0567ab75dde5852e930cffb71390e48d7",
     "v660/hungarian_square.gd": "d89c790b558cd0b93c6405c0944b997c91468cdca83a9799a64ea21e87e5eec4",
-    "v660/infill.gd": "cd101bc0700c90ae811f8f84c8f04f510d0bb9b811efa54d07998f817c85befc",
+    "v660/infill.gd": "1e2756edda1329f3f60b0615c3c6d514037dede387ea671af903501893978f3a",
     "v660/infill.json": "91440bf432954a865c3bd4f55e0a33aaeae0b429c1c2f8b2d60b32d353afd2bf",
-    "v660/inspect.gd": "df523293661a19d373ca94a39ff21c246b256e425dc7156ebe8889cd3d728976",
+    "v660/inspect.gd": "83142a8e36a2d79f14f249bcbd5860fe5c0cd0248494dbfae49328b6175516bf",
     "v660/jets.gdshader": "75460897eb5cf308320dfe1c3813eb050c70502f17d938cf31078c275462c486",
     "v660/kaczkowskiego.gd": "8fde2a56a367aecb699fc84f5569df4bb88864af5836243a8acecdf59ea388e0",
     "v660/kazimierza.gd": "22ea2ae26d09bf469483fe2dfc37f49ff86e895214154916d1dfded2f9344b6f",
@@ -226,6 +226,7 @@
     "v660/moscickiego/house27.gd": "d43edacda6bc79d2581730fa844b1f0b8f3d35ebb1f271956cb134ff459e4ae0",
     "v660/moscickiego/house28.gd": "81bd1930f27d7b74029edbf2b671322f103372c8290a4f0151b35a23fbf28579",
     "v660/moscickiego/house29.gd": "a947b04f3f69723997451f6d89e8960721bb2bc7ffec9bac37cf4343b3285ebe",
+    "v660/moscickiego/house30.gd": "da8947e19ffbe6eb8540d34228bed83f1d58d4d6478d1ed544bed7f05bc7a34e",
     "v660/moscickiego/join.deflate": "bcb47eca59094491ca2863ab0c557d4103ce49e2e91c3fa04cb3a993208528dc",
     "v660/moscickiego/lasuch.gd": "2e8e2a18c46cc4de49fd509fded5b8eca0fa193a40feea81c5f73b3f0fedf92e",
     "v660/moscickiego/life.gd": "382ba48250a6fa28dd6766ea581a71ba3ed71aab87dde97d20966ef8e36583bb",
@@ -243,7 +244,7 @@
     "v660/moscickiego/starowolskiego2a.gd": "7016ff789beff097a0e815ad6df6427445b862d0be105b74fa4c9216d67b4978",
     "v660/moscickiego/street.gd": "260d00bd20debd5aa81ba7f510fb9542b757afcc3f78a5fdd55392f8e65ed574",
     "v660/moscickiego/survey.gd": "b4d2455ca541ba6daefe01dace47dff2eaccb5fba14ece6e0172440f8312a66c",
-    "v660/moscickiego/terrain.gd": "18b58fa7448c758458f5c433757718651b5119c1c4336c5848ea3993bc6d6760",
+    "v660/moscickiego/terrain.gd": "220198d6f1705889a104ffe61442ae80dad9a739e2288d7afd93821a8a175510",
     "v660/moscickiego/tile.gd": "ab20eb788eb4cb112ae9a386c763a51072737eb2001db134f29bd66f0dd28fcc",
     "v660/moscickiego/tour.gd": "b1ab90a166c79616fefe900fa67ee6267173dc9fcbddb1e42634b93c41eaaa65",
     "v660/moscickiego/tower.gd": "dc08fbd768aa7e6cd363f0f791f19f2fa1b0a4957a35986ffc7fd50654a7c03d",
@@ -284,7 +285,7 @@
     "v660/parcels.json": "d71b42b668a35b08cf930116be322fa0b72cdfe7cc3e62ee7e254ccc95fb2b06",
     "v660/passage_survey.gd": "109386c00b78150750fe2405bee1102ef69ce8a03ad7762d228c10c0a10da5bb",
     "v660/pavilion_pair.gd": "99f7aa590963dae00b84162d31b20c392b146c1518e0aabefb36f972fff2bb9a",
-    "v660/paving.gdshader": "d3da11e89d785637c403715dd8044f21234e655355420eb506e14286ee6adf8b",
+    "v660/paving.gdshader": "abb8f744f30d0730361a9ffe5e4e5652365de7430e1411c8c1d05d5220bc05b0",
     "v660/pilznenska3.gd": "45c6fbb03d9ea7f3b8e25983d3e9c290c37dc0d979e53e1c975c74febaa0a58a",
     "v660/pilznenska4.gd": "ca3d4289e5bd9c9ccb03cfc0c3e7f7093271eb23ac805e6cf7216cffc584968c",
     "v660/pilznenska5.gd": "d1949f7ac6214451ec52167f5971dc0145244509eeda5e60ad41d1b01ce48518",
@@ -346,7 +347,7 @@
     "v660/tertil_floor.gdshader": "efba7ef17b9dd8f7a52c032f9df3c1e6c7e8e9d06deef76ba7fe94bd58423c44",
     "v660/threshold_grades.json": "0f15bb2ce905e2760a54ddd6c5f0bea171a897e733aaeedc6dea7aed964c237c",
     "v660/traffic660.gd": "159a5a5c38fce6c369a95e25e66b7e966d42a9bbb854c752104bf02c9efa5801",
-    "v660/trees.gd": "13dd545125cc0980d1c77779f73a67f97c99fdd512486dddea811a3ffd27d0e1",
+    "v660/trees.gd": "b2653ef7f62e0a82a7fa4a3a64516b6a34ff1eb66bb12e1db6a5d39977939ebb",
     "v660/urszulanki.gd": "431f90f387c4018a6d02c0d5661df3ccd0f5289615f2a333bb828fa2df9c00aa",
     "v660/urszulanska.gd": "6a8a2c4b51dd5d574982ad454e81eb3ba2875dc655d3f32917927362a2bfca51",
     "v660/verify.gd": "7f6351d6100913b93384cac733cfd8b56922a2c588d3db56c524e82163e858f6",
@@ -389,5 +390,5 @@
     "v660/zydowska19.gd": "954647314c3ff87b8fa71c7e67ba11b30166e23365db1b88479a57918e59d6db",
     "v660/zydowska8.gd": "b54c17282a02b6450e48570d61d2cf09b947dabae420862511e0c51696f3c632"
   },
-  "status": "Moscickiego 29 in development on W660C157. Packaged files refer to W660C157."
+  "status": "Moscickiego 30 in development on W660C157. Packaged files refer to W660C157."
 }

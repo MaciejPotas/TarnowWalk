@@ -259,6 +259,10 @@ def entries():
         if key=='E056':
             r['notes']+='\n\n'+(DOC/'references/wejscia28.md').read_text('utf-8-sig')
             r['renders']=r['renders'].replace('mos-28d4','mos-28c mos-28d4 mos-28e')
+        if key=='D74B':
+            for name in ['wejscia30.md','podworze30.md']:
+                r['notes']+='\n\n'+(DOC/'references'/name).read_text('utf-8-sig')
+            r['renders']=r['renders'].replace('mos-30e1','mos-30d mos-30e1')
         if key=='DF43':
             r.update(reference='dom29.md',confidence='ALS 2012, 2017, 2025 / ortofoto / EGiB')
             r['notes']+='\n\n'+(DOC/'references/dom29.md').read_text('utf-8-sig')
