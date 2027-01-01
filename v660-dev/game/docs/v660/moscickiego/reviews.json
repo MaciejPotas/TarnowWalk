@@ -1207,5 +1207,33 @@
         "18/17/13/9/9/8/5/4/5 · 47 ujęć z trzema sąsiadami. 1239 dodatkowych próbek na brzegu parkingu, maksimum 9,45%."
       ]
     ]
+  ],
+  "E056": [
+    "LOCAL_ACCEPTED",
+    "MOS-064",
+    "Tabliczka nachodzi na ościeże, znak styka się z poręczą. Nieznana konstrukcja furtki.",
+    "Sprawdzić drobne przesunięcia przy dodawaniu garażu, osobno zieleń i latarnię od ulicy.",
+    [
+      [
+        "mos-28a1",
+        26,
+        "13/3/3/3/0/2/0/0/2 · 33 ujęcia. Zarys i dach LoD2."
+      ],
+      [
+        "mos-28b",
+        76,
+        "17/16/13/8/8/7/4/0/3 · 33 ujęcia. 65 okien, dwa wejścia i dwa piony balkonowe."
+      ],
+      [
+        "mos-28d4",
+        84,
+        "18/17/13/8/9/8/4/2/5 · 42 ujęcia. 12 promieni przy balkonach, 972 na gruncie, 455 na rampie."
+      ],
+      [
+        "mos-28g2",
+        88,
+        "18/17/13/9/9/8/5/4/5 · 46 ujęć, siedem brył. Bez przestawiania kontrolera 431+424+738+180 ruchów do obu progów."
+      ]
+    ]
   ]
 }

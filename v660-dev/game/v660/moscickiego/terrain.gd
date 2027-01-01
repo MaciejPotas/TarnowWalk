@@ -234,6 +234,41 @@ static func corner24(d):
    d.street_correction[key]=d.street_correction.get(key,0.)+old-level
    d.data[k]=level
 
+static func courtyard28(d):
+ var along=Vector2(-18.36,3.97).normalized()
+ for x in range(-514,-471):
+  for z in range(70,108):
+   var k=((z-d.Z)*d.W+x-d.X)*3
+   var old=d.data[k]
+   var offset=Vector2(x+482.18,z-79.22)
+   var s=along.dot(offset)
+   var t=-along.cross(offset)
+   # The old raster contains an extra asphalt spur through the ramp.
+   if s> -1.7 and s<29.4 and t> -5.42 and t<1.53:
+    d.data[k+1]=minf(d.data[k+1],-t-5.599)
+   if x>=-482 and x<=-473 and z>=74 and z<=98:
+    var line=-477.79+.08885*(z-76.09)
+    var left=line-1.35
+    var right=line+clampf(2.698+.033*(z-79.),2.66,3.10)
+    var weight=smoothstep(73.,77.,z)*(1.-smoothstep(94.,99.,z))
+    d.data[k+1]=lerpf(d.data[k+1],minf(x-left,right-x),weight)
+   if x< -508 or x>=-475:continue
+   var apron=.296-.011*clampf(s,0.,20.)
+   apron+=.035*(1.-smoothstep(.2,1.3,absf(t)))
+   var court=.644+.331*smoothstep(1.,16.,s)
+   var target=lerpf(apron,court,smoothstep(.35,12.36,t))
+   var fade=smoothstep(-5.28,-.38,s)*(1.-smoothstep(19.89,25.01,s))
+   fade*=smoothstep(-8.,-3.,t)*(1.-smoothstep(16.06,22.37,t))
+   var level=lerpf(old,-13.356+target,fade)
+   var drive=smoothstep(-503.,-493.,x)*(1.-smoothstep(-485.,-478.,x))
+   drive*=smoothstep(91.,94.,z)*(1.-smoothstep(102.,107.,z))
+   var lane=-12.982+.018*absf(x+490.)+.096*maxf(0.,100.64-z)
+   level=lerpf(level,minf(level,lane),drive)
+   if absf(level-old)<.00001:continue
+   var key=Vector2i(x,z)
+   d.street_correction[key]=d.street_correction.get(key,0.)+old-level
+   d.data[k]=level
+
 static func approach27(d):
  var axis=Vector2(32.67,-2.42).normalized()
  for x in range(-723,-634):

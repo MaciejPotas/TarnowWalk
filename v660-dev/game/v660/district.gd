@@ -76,6 +76,7 @@ func setup(env,loader=null):
  MOS_TERRAIN.convent_court(self)
  MOS_TERRAIN.corner24(self)
  MOS_TERRAIN.passage26(self)
+ MOS_TERRAIN.courtyard28(self)
  # DD3F. The grass crest obscured even the roof of the low hotel
  # connector. Match the retained wall650_1793, leaving both streets alone.
  var wing_changes=0
@@ -723,7 +724,15 @@ func block(row):
   if row[0]=="DF79":
    preload("res://v660/moscickiego/house26.gd").collision(faces,i,b0,a0,low,high)
    continue
-  if row[0] in ["DF44","DF7A","D967"]:
+  if row[0]=="E056" and i>=3 and i<=19:
+   # The four returns at the balcony supports are above the courtyard.
+   if i==3:
+    var left28=Vector3(-479.83,base-1.,91.39)
+    var right28=Vector3(-499.23,base-1.,95.59)
+    var up28=Vector3.UP*18.6
+    faces.append_array(PackedVector3Array([left28,right28,right28+up28,left28,right28+up28,left28+up28]))
+   continue
+  if row[0] in ["E056","DF44","DF7A","D967"]:
    faces.append_array(PackedVector3Array([a0,b0,c0,a0,c0,d0]))
    continue
   if row[0]=="DF7B":
