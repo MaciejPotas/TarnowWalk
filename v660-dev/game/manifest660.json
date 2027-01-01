@@ -35,7 +35,7 @@
     "licenses/Walowa.txt": "403e2909bca3e755c6a5e6630063dd06deb0dbb91800e8d78de5481b9c232a92"
   },
   "files_revision": "W660C174",
-  "revision": "W660C179",
+  "revision": "W660C180",
   "source": {
     "k63/arch.gd": "e2b160e6071025f7a2d4372d7c4a0e180c832862d0951aa299b88aebfd62c059",
     "k63/backdrop.gd": "cb72f5c1cb45cad7cdc16d73e5ff59c6acf88e417a62bbe20fabd255e1a6f1ec",
@@ -106,7 +106,7 @@
     "v660/church_steps.gd": "34b4db94a12a4e5d94d07bb4196609b9915d9ae12a0513ba246781b132b783c5",
     "v660/city_bus.gd": "2acf0f36272ef5939157aec25444155b59ace30c4874e550847ae310b7bc16af",
     "v660/climate.gd": "3d208724a8c2ad0e35d2a65dd55b0a2f923f291174c954c76517993f3b2a21ab",
-    "v660/closed_doors.gd": "65b4e1a9ccb17a6322d8f528632ca33a7e61e8e79d3d758f1172e42c47ee1c2b",
+    "v660/closed_doors.gd": "8f42d12951232852ab2449c92a74a7da9cfebd2298bcd61c2175afd2e47482bc",
     "v660/column.gd": "3523e7ba5bb2dacf9dfb8ec68168044e8cb95220840f3743425a3883e71e6ed0",
     "v660/concrete.gdshader": "f924c429c8463c397f573cd013df689d8bae1bbc1e287f0facbe9527fb19b7cc",
     "v660/courtyards.gd": "4bc6af892ea6383715e1b0afa04393a533bc440baa91a2bd060a245beb094050",
@@ -119,7 +119,7 @@
     "v660/diag_bench.gd": "431b57ccc3c955482e7e56f228cf447e280bfd4ec5abc586f53ca712850fc4ee",
     "v660/diag_store.gd": "fe43163c24cfa2413084ef5ce98da59fb20f41d7ff3932ae48b9a332542e7097",
     "v660/diag_test.gd": "fd781a4f4930e9dd4ace83f9235a28b1026bcac9718e8c6f3bf7cd8a739ea4cd",
-    "v660/district.gd": "87d1732b29d140a6e0f0122e0820e55d1b77e9f6762e543a788f013b33f131a7",
+    "v660/district.gd": "ebeb0c57013e85e223e60236765c88cb98ab74079197e1263f41c9f94a18caa8",
     "v660/door_audit.gd": "c84414270edbfeb816b104e40d7a6e23a3971a44fe40c0984d1d10bdf0fb203c",
     "v660/dress_window.gdshader": "9c073268dee2afb50707c7dfad78283c000222db0338427cc7984a6e492909f3",
     "v660/drive_checks.gd": "905503850fe34591ec2edf8dc61543cf8876ccecf7787e8da90c9b15f58a81b4",
@@ -287,7 +287,7 @@
     "v660/urszulanki.gd": "431f90f387c4018a6d02c0d5661df3ccd0f5289615f2a333bb828fa2df9c00aa",
     "v660/urszulanska.gd": "6a8a2c4b51dd5d574982ad454e81eb3ba2875dc655d3f32917927362a2bfca51",
     "v660/verify.gd": "7f6351d6100913b93384cac733cfd8b56922a2c588d3db56c524e82163e858f6",
-    "v660/views.gd": "43c0b8668bd12f7cbdcd50220ddc7c95f0d5ac218d1b665437b1aebff0db5033",
+    "v660/views.gd": "bfc39d57e9332766c24665d3ee4df87d058859c5292d07be4172f99948248fef",
     "v660/views.json": "2db65ce414ae36186dab94004240a5ee8ec3e4ea0a9586c25b014b525ed8ae7a",
     "v660/view_offsets.json": "245331b191779aab5e860b03adcad152255f277393f54860cc44b6e43da2ef14",
     "v660/walowa.gd": "f85e9ff175a0ef15e90991e554f6e779828b4a4fe5a6392097c8c94ac9227394",
@@ -319,7 +319,7 @@
     "v660/yards.gd": "adc63354f3398a8975c4fdd7d60da074eae73fa36b3347f912f5726effcb16b2",
     "v660/zakatna.gd": "27d9105a1aab49a5fa627604598d297ae7ca1ca33d664ea5aeeb04a035c7e965",
     "v660/zakatna19.gd": "10fe785c5d58106d9d748dd3d904b21108493411238c74680395dfaa724c8907",
-    "v660/zydowska.gd": "ea215fdaf7f53c79ad406025015130863befe5aac07a562dbcd7faef1a0539c9",
+    "v660/zydowska.gd": "f0fa2a0aff27e5aa42299db695d6e1afee343fda0b7d6daeca79329f407aed31",
     "v660/zydowska12.gd": "6c9225cb72c37650c88567c44433bf98376d86a1dae116f3b187347eb8d6a58b",
     "v660/zydowska16.gd": "70c7843f19cfca5cb5bd9ad16a1e04b823fc00870ccc91dc73cd2d2f8ae0ab9d",
     "v660/zydowska17.gd": "f2520200e800c004467cefdfd9009f48fb8b7910ecc8988b367b99ff52134383",
@@ -381,5 +381,5 @@
     "v660/moscickiego/yard.deflate": "168ba5a1fb5fc8a8f6ed7b8be161fbe1fd4e75069e898db305bc70020e1f09ad",
     "v660/stara.gd": "ec985764c282467dc9db229559875e889497d934fcd95470400af444e792ef2b"
   },
-  "status": "Zydowska 5 cornice and two stepped approaches, local review 87/100. Windows baseline C174."
+  "status": "Zydowska 3 entrance and party walls, local audit 88/100. Windows baseline C174."
 }

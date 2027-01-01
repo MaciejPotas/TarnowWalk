@@ -282,17 +282,110 @@ func number_three():
  for x in [1.257,3.578,6.426]:
   plain_sash(x,14.476,1.287,2.336,EBONY)
   step_band(x,13.164,.314,1.387,LATTE)
- recessed_window(1.257,1.013,7.554,10.278,true)
+ recessed_window(1.257,1.013,7.554,10.278,false)
  entry_leaf(3.578,1.114,stair,10.317,CHERRY,4,.397,false)
  entry_leaf(6.426,1.439,gate,10.522,Color("582e23"),1,.157,true)
  for x in [4.689,5.327]:
-  box(x,7.309,.424,.556,.712,.046,Color("afa497"))
-  box(x,7.309,.456,.492,.645,.029,Color("676668"))
+  box(x,7.309,.424,.556,.712,.046,Color("d4c8b7"))
+  box(x,7.309,.456,.492,.645,.029,Color("9d9b94"))
   for i in 7:box(x,7.536-i*.046,.476,.384,.015,.013,Color("a7a5a3"),2)
- box(2.404,9.086,.449,.501,.412,.092,Color("90352d"))
+ box(6.426,10.209,.162,1.254,.512,.033,Color("4a5656"),3)
  signboard(7.481,10.798,.449,.362,"3",.16,LIME,STOUT)
  iron_lamp(7.292,11.223,1.027)
  downpipe(.099,17.196)
+ details_three(stair,gate)
+
+func details_three(stair,gate):
+ # The post box belongs on the left reveal, under the green plaque in street views.
+ var frame=f
+ for s in S:
+  box(3.578+s*.621,(stair+10.317)*.5,.519,.128,10.317-stair,.245,Color("ead8bc"))
+  box(3.578+s*.555,(stair+10.317)*.5,.418,.037,10.317-stair,.446,Color("c4a682"))
+  for j in 9:
+   var y=7.174+j*.576
+   if y>stair and y<10.317:box(3.578+s*.621,y,.642,.126,.019,.012,Color("b19c84"))
+ box(3.578,10.373,.519,1.37,.112,.245,Color("ead8bc"))
+ box(3.578,10.291,.409,1.114,.049,.464,Color("b59a79"))
+ f=Transform3D(frame.basis*Basis(Vector3.UP,PI*.5),frame*Vector3(3.047,0.,.426))
+ box(0.,8.596,.043,.296,.402,.086,Color("923428"))
+ box(0.,8.718,.096,.247,.037,.021,EBONY)
+ box(0.,8.783,.046,.314,.03,.127,Color("ae4434"))
+ plaque(0.,8.596,.097,"POCZTA",.052,IVORY)
+ f=frame
+ box(2.404,9.086,.437,.514,.426,.051,LIME)
+ box(2.404,9.086,.473,.468,.378,.029,Color("374c43"))
+ for i in 3:box(2.404,9.15-i*.065,.492,.302 if i<2 else .2,.013,.012,LIME)
+ box(2.403,7.625,.436,.307,.318,.041,EBONY)
+ for j in 6:box(2.403,7.515+.044*j,.461,.269,.013,.013,ASH)
+ box(2.421,7.149,.457,.294,.342,.109,Color("d4a557"))
+ box(2.421,7.149,.52,.248,.292,.034,Color("e2be69"))
+ dot(2.49,7.113,.55,.019,IRON)
+ # Glazed upper panels and a divided transom above the timber doors.
+ for s in S:
+  var x=6.426+s*.327
+  box(x,9.402,.214,.524,.776,.042,Color("442922"))
+  box(x,9.402,.239,.458,.705,.016,Color("4a585c"),3)
+  box(x,9.622,.248,.459,.028,.017,WOOD)
+ box(6.426,10.213,.201,.043,.536,.033,WOOD)
+ box(7.429,7.541,.446,.223,.521,.063,EBONY)
+ for j in 7:box(7.429,7.34+j*.065,.482,.191,.018,.021,ASH)
+ box(7.292,11.132,.431,.129,.505,.108,IRON)
+ for i in 3:
+  var y=11.141+i*.007
+  for j in 14:
+   var a=j*TAU/14.
+   var b=(j+1)*TAU/14.
+   var z=.554+i*.144
+   beam(Vector3(7.292,y+.07*sin(a),z+.069*cos(a)),Vector3(7.292,y+.07*sin(b),z+.069*cos(b)),.012,IRON,2)
+ if d.measuring:print("TW_DDB2_ENTRY ",JSON.stringify([stair,gate,L]))
+ roof_three()
+
+func roof_three():
+ for span in [
+  [Vector2(299.815,-135.498),Vector2(301.2,-129.78),17.174,20.624],
+  [Vector2(301.2,-129.78),Vector2(302.375,-124.898),20.624,19.324],
+  [Vector2(302.375,-124.898),Vector2(300.365,-124.318),19.324,19.274],
+  [Vector2(300.365,-124.318),Vector2(300.415,-124.158),19.274,19.234],
+  [Vector2(300.415,-124.158),Vector2(294.975,-122.698),19.234,19.124],
+  [Vector2(294.975,-122.698),Vector2(293.5,-128.45),19.124,20.664],
+  [Vector2(293.5,-128.45),Vector2(292.035,-134.108),20.664,17.234]]:
+  plane(span[0],span[1])
+  # Match all return endpoints on the cadastral line including the 168 mm jog.
+  m.layer(1).quad(pt(0.,17.123,0.),pt(L,17.123,0.),pt(L,span[3],0.),pt(0.,span[2],0.),-f.basis.z,Color("ebdeca"))
+  if span[0].y>-125. and span[1].y>-125.:
+   beam(Vector3(0.,span[2],-.033),Vector3(L,span[3],-.033),.044,SLATE)
+  if span[0]==Vector2(300.415,-124.158):
+   box(.24,18.181,-.19,.107,2.067,.117,IRON)
+   box(.24,19.198,-.116,.116,.094,.237,IRON)
+   box(.68,9.878,-.11,.149,.565,.108,IRON)
+
+static func walk3(space):
+ var a=Vector3(299.815,0.,-135.498)
+ var b=Vector3(292.035,0.,-134.108)
+ var v=a.direction_to(b)
+ var out=v.cross(Vector3.UP)
+ var routes=[]
+ for offset in [2.148,2.354,2.591]:
+  routes.append([a+out*offset,b+out*offset,146])
+ var heights=[]
+ for x in [3.578,6.426]:
+  for dx in [-.201,0.,.201]:
+   var start=a+v*(x+dx)
+   var end=2.078 if x<5. else 1.196
+   routes.append([start+out*(end+.837),start+out*end,23])
+   var sample=[]
+   for z in ([.633,.93,1.227,1.524,1.831] if x<5. else [.633,.867]):
+    var point=start+out*z
+    var hit=space.intersect_ray(PhysicsRayQueryParameters3D.create(point+Vector3.UP*7.7,point+Vector3.UP*5.,1))
+    if not hit:return false
+    sample.append(hit.position.y)
+   var eye=start+Vector3.UP*8.116
+   var door=space.intersect_ray(PhysicsRayQueryParameters3D.create(eye+out*1.31,eye-out*.1,1))
+   if not door:return false
+   sample.append((door.position-eye).dot(out))
+   heights.append(sample)
+ print("TW_DDB2_STEPS ",JSON.stringify(heights))
+ return preload("res://v660/wekslarska13.gd").check_tracks(space,routes,"TW_DDB2_FOOT ")
 
 func four_leaf(x,w,foot,head,glazed):
  var h=head-foot
@@ -467,7 +560,7 @@ func roof_five():
   [Vector2(301.16,-129.93),Vector2(299.815,-135.498),20.534,17.884]]:
   plane(span[0],span[1])
   # The rear ring is traversed clockwise in plan, with the yard at negative local z.
-  m.layer(1).quad(pt(0.,16.919,-.038),pt(L,16.919,-.038),pt(L,span[3],-.038),pt(0.,span[2],-.038),-f.basis.z,ROSE)
+  m.layer(1).quad(pt(0.,16.919,0.),pt(L,16.919,0.),pt(L,span[3],0.),pt(0.,span[2],0.),-f.basis.z,ROSE)
   if span[0]==Vector2(310.905,-126.978):
    box(.192,17.598,-.259,.113,1.323,.129,IRON)
    box(.192,18.232,-.156,.116,.094,.291,IRON)
