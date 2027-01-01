@@ -1368,9 +1368,13 @@ const SCOPES={
  "zak4":[["DCF1"],[320,-51],["DCF1-alley4","DCF1-west4","DCF1-east4","DCF1-window4","DCF1-walk4","DCF1-return4","DCF1-join4","DCF1-upper4","DCF1-roof4","DCF1-sill4","DCF1-grade4","DCF1-eave4","DCF1-toe4","DCF1-toe4e"]],
  "weks3":[["DCF1"],[317,-61],["DCF1-front3","DCF1-shop3","DCF1-centre3","DCF1-right3","DCF1-bracket","DCF1-iron3","DCF1-upper3","DCF1-from5","DCF1-from1","DCF1-base3","DCF1-threshold3","DCF1-roof3","DCF1-unit3"]],
  "weks357":[["DCF0","DCF1","DCEF"],[325,-66],["DCF0-join7","DCF0-join3","DCF0-pipe7","DCF0-pipe3","DCF0-from3","DCF0-from7","DCF1-from5","DCEF-west7","DCF1-iron3","DCF0-plate5","DCF1-roof3","DCF1-front3"]],
+ "kreta6":[["DCF8","DCF7"],[345,-127],["DCF8-yard15","DCF8-grille15","DCF8-gate15","DCF8-stairs15","DCF8-kreta15","DCF8-kroof15","DCF7-rear","DCF7-arch","DCF7-wing"]],
  "zyd15":[["DCF9","DCF8","DCF7"],[340,-134],["DCF8-front15","DCF8-doors15","DCF8-left15","DCF8-lamp15","DCF8-sign15","DCF8-shop15","DCF8-rise15","DCF8-roof15","DCF8-join15","DCF8-along15","DCF8-to1515","DCF8-yard15","DCF8-grille15","DCF8-gate15","DCF8-stairs15","DCF8-sash15","DCF8-ridge15","DCF8-seam15","DCF8-lane15","DCF8-end15","DCF8-endroof15","DCF8-kreta15","DCF8-kroof15"]],
+ "kreta4":[["DCF9"],[339,-122],["DCF9-yard13","DCF9-west13","DCF9-east13","DCF9-grates13","DCF9-upper13"]],
  "zyd13":[["DCFA","DCF9"],[333,-132],["DCF9-front13","DCF9-row13","DCF9-steps13","DCF9-wood13","DCF9-case13","DCF9-sign13","DCF9-shop13","DCF9-rise13","DCF9-eave13","DCF9-from1113","DCF9-to1113","DCF9-pipes13","DCF9-roof1113","DCF9-yard13","DCF9-west13","DCF9-east13","DCF9-grates13","DCF9-upper13","DCF9-ridge13","DCF9-seam13","DCF9-sight13","DCFA-corner11"]],
  "zyd11":[["DCFA","D828","osm-213811661"],[325,-130],["DCFA-front11","DCFA-door11","DCFA-shop11","DCFA-feet11","DCFA-rise11","DCFA-roof11","DCFA-to911","DCFA-from911","DCFA-joint11","DCFA-yard11","DCFA-grate11","DCFA-east11","DCFA-west11","DCFA-balcony11","DCFA-rails11","DCFA-vents11","DCFA-return11","DCFA-sash11","DCFA-corner11","DCFA-behind911","DCFA-upper911"]],
+ "zyd7":[["DD17"],[314,-132],["DD17-front7","DD17-door7","DD17-glass7","DD17-ledge7","DD17-attic7","DD17-corner7","DD17-stara7","DD17-return7","DD17-side7","DD17-back7","DD17-roof7","DD17-split7","DD17-reveal7"]],
+ "zyd9detail":[["D828"],[320,-134],["D828-lamp9","D828-lantern9","D828-sidegate9","D828-leaf9"]],
  "zyd9":[["D828"],[320,-134],["D828-front9","D828-row9","D828-left9","D828-middle9","D828-right9","D828-rise9","D828-ridge9","D828-east9","D828-west9","D828-lamp9","D828-wire9","D828-yard9","D828-rear9","D828-sash9","D828-vent9","D828-high9","D828-side9","D828-sidegate9","D828-lane9","D828-vents9","D828-hinge9"]],
  "zak2":[["DCF2"],[311,-48],["DCF2-yard2","DCF2-unit2","DCF2-shutter2","DCF2-lamp2","DCF2-turn2","DCF2-west2","DCF2-east2","DCF2-cellar2","DCF2-detail2","DCF2-up2","DCF2-edge2","DCF2-roof2"]],
  "weks1":[["DCF2"],[305,-61],["DCF2-front1","DCF2-gate1","DCF2-left1","DCF2-right1","DCF2-canopy","DCF2-braces","DCF2-upper1","DCF2-ridge1","DCF2-from3","DCF2-corner1","DCF2-handle1","DCF2-step1","DCF2-alley1","DCF2-lane1","DCF2-shutter1","DCF2-down1","DCF2-window1","DCF2-shop1","DCF2-lamp1","DCF2-side1","DCF2-grade1"]],
@@ -1507,7 +1511,7 @@ func start():
  surface.add_child(scene)
  scene.set_process(false)
  terrain_and_finishes(scene)
- var measure_entries=group_name in ["zyd15","zyd13","zyd11","zyd9","zak2","zak4","zak6","zak8","weks1","weks357","weks3","weks5","weks7","zak16","pass15","weks15","zak14","weks13","weks11","weks9return","weks9","bibi","weksyard","weks46","weks4","weks6","tickets","bp5","hotel","gate17","heritage","gable12","inn","innroof","lanepair"] or "DD16" in targets or "DCF3" in targets or "DCF6" in targets or "DC35" in targets or "DC36" in targets
+ var measure_entries=group_name in ["kreta4","kreta6","zyd15","zyd13","zyd11","zyd7","zyd9detail","zyd9","zak2","zak4","zak6","zak8","weks1","weks357","weks3","weks5","weks7","zak16","pass15","weks15","zak14","weks13","weks11","weks9return","weks9","bibi","weksyard","weks46","weks4","weks6","tickets","bp5","hotel","gate17","heritage","gable12","inn","innroof","lanepair"] or "DD16" in targets or "DCF3" in targets or "DCF6" in targets or "DC35" in targets or "DC36" in targets
  if measure_entries:scene.measuring=true
  var built=[]
  if group_name in ["baytower","baylas","baysow","bay25","bay8","bay6","bay68","bay4","bay468"] and await bay_sources():
@@ -1581,6 +1585,13 @@ func start():
    initial_doors=scene.entrance_points.get("twL02",[]).size()
    built.append(row[0])
  await scene.finish_joinery()
+ if group_name=="kreta6":
+  if not slopes(["DCF8","DCF7"]):
+   push_error("No Kreta 6 roofs")
+   get_tree().quit(2)
+   return
+  load("res://v660/kreta.gd").new().streets(scene,["DCF8"])
+  preload("res://v660/zydowska17.gd").new().build(scene)
  if group_name=="zyd15":
   if not slopes(["DCF9","DCF8","DCF7"]):
    push_error("No Zydowska 15 roof pair")
@@ -1588,12 +1599,13 @@ func start():
    return
   load("res://v660/kreta.gd").new().streets(scene,["DCF9","DCF8"])
   preload("res://v660/zydowska17.gd").new().build(scene)
- if group_name=="zyd13":
-  if not slopes(["DCFA","DCF9"]):
+ if group_name in ["zyd13","kreta4"]:
+  var lots13=["DCF9"] if group_name=="kreta4" else ["DCFA","DCF9"]
+  if not slopes(lots13):
    push_error("No Zydowska 13 roof pair")
    get_tree().quit(2)
    return
-  load("res://v660/kreta.gd").new().streets(scene,["DCFA","DCF9"])
+  load("res://v660/kreta.gd").new().streets(scene,lots13)
  if group_name=="zyd11":
   if not slopes(["D828","DCFA"]):
    push_error("No Zydowska roof pair")
@@ -1601,7 +1613,13 @@ func start():
    return
   load("res://v660/kreta.gd").new().streets(scene,["DCFA"])
   load("res://v660/zydowska9.gd").new().street9(scene)
- if group_name=="zyd9":
+ if group_name=="zyd7":
+  if not slopes(["DD17"]):
+   push_error("No Zydowska 7 roof")
+   get_tree().quit(2)
+   return
+  load("res://v660/stara.gd").new().seven(scene)
+ if group_name in ["zyd9","zyd9detail"]:
   if not slopes(["D828"]):
    push_error("No Zydowska 9 roof")
    get_tree().quit(2)
@@ -1918,12 +1936,19 @@ func start():
    push_error("Zakatna 14 courtyard")
    get_tree().quit(2)
    return
- if group_name=="zyd15":
+ if group_name=="kreta6" and DisplayServer.get_name()=="headless":
+  if not await walk6():
+   push_error("Kreta 6 walk")
+   get_tree().quit(2)
+   return
+  await get_tree().physics_frame
+  await get_tree().physics_frame
+ if group_name in ["zyd15","kreta6"]:
   if not load("res://v660/kreta.gd").tracks15(scene.get_world_3d().direct_space_state):
    push_error("Kreta 6 pavement")
    get_tree().quit(2)
    return
- if group_name=="zyd13":
+ if group_name in ["zyd13","kreta4"]:
   if not load("res://v660/kreta.gd").tracks13(scene.get_world_3d().direct_space_state):
    push_error("Kreta 4 pavement")
    get_tree().quit(2)
@@ -1933,7 +1958,12 @@ func start():
    push_error("Kreta 2 pavement")
    get_tree().quit(2)
    return
- if group_name in ["zyd9","zyd11"]:
+ if group_name=="zyd7":
+  if not load("res://v660/stara.gd").walk7(scene.get_world_3d().direct_space_state):
+   push_error("Stara pavement")
+   get_tree().quit(2)
+   return
+ if group_name in ["zyd9","zyd9detail","zyd11"]:
   if not load("res://v660/zydowska9.gd").probes(scene.get_world_3d().direct_space_state):
    push_error("Zydowska 9 pavement")
    get_tree().quit(2)
@@ -3081,7 +3111,7 @@ func slopes(targets):
  var poses={}
  var box=AABB(Vector3(309.,11.69,-225.),Vector3(61.,11.,36.))
  var weks="DC35" in targets
- var arch="DCF8" in targets or "DCFA" in targets or "D828" in targets or "DCF1" in targets or "DCF0" in targets or "DCEF" in targets or "DC37" in targets or "DC38" in targets or "DC39" in targets or "D9A4" in targets or "DCF5" in targets or "DCF4" in targets or "DC94" in targets or "E094" in targets or "E6DF" in targets or "DCF7" in targets or "E08D" in targets or "E08F" in targets or "DD16" in targets or "E090" in targets
+ var arch="DD17" in targets or "DCF9" in targets or "DCF8" in targets or "DCFA" in targets or "D828" in targets or "DCF1" in targets or "DCF0" in targets or "DCEF" in targets or "DC37" in targets or "DC38" in targets or "DC39" in targets or "D9A4" in targets or "DCF5" in targets or "DCF4" in targets or "DC94" in targets or "E094" in targets or "E6DF" in targets or "DCF7" in targets or "E08D" in targets or "E08F" in targets or "DD16" in targets or "E090" in targets
  if arch:box=AABB(Vector3(360.,7.14,-172.),Vector3(26.,10.,27.))
  if "E090" in targets:box=AABB(Vector3(351.,11.18,-186.),Vector3(14.,11.,37.))
  if "E08F" in targets:box=AABB(Vector3(332.,14.61,-172.),Vector3(16.,10.,25.))
@@ -3090,6 +3120,7 @@ func slopes(targets):
  if "DC38" in targets:box=AABB(Vector3(354.,12.11,-86.),Vector3(17.,14.,19.))
  if "DCEF" in targets:box=AABB(Vector3(329.,9.,-78.),Vector3(16.,15.,24.))
  if "DCF0" in targets:box=AABB(Vector3(317.,10.,-75.),Vector3(19.,17.,25.))
+ if "DD17" in targets:box=AABB(Vector3(307.,11.,-141.),Vector3(13.,14.,19.))
  if "D828" in targets:box=AABB(Vector3(315.,11.,-142.),Vector3(13.,14.,16.))
  if "DCFA" in targets:box=AABB(Vector3(315.,11.,-143.),Vector3(21.,14.,25.))
  if "DCF9" in targets:box=AABB(Vector3(322.,10.,-145.),Vector3(23.,17.,27.))
@@ -3131,7 +3162,7 @@ func slopes(targets):
    var mid=Vector2(a.x+b.x+c.x,a.z+b.z+c.z)/3.
    for id in targets:
     if not Geometry2D.is_point_in_polygon(mid,ring[id]):continue
-    var floors={"DC35":12.44,"DC36":15.22,"E091":11.03,"DD16":7.21,"E090":11.59,"E08F":15.16,"E08D":10.63,"DCF7":10.47,"E6DF":9.21,"E094":11.44,"DC94":11.28,"DCF4":10.44,"DCF5":10.44,"D9A4":12.39,"DCF1":12.88,"D828":13.88,"DCFA":14.21,"DCF9":12.7,"DCF8":10.61,"DCF0":14.59,"DCEF":11.6,"DC38":12.46,"DC37":15.59,"DC39":12.21}
+    var floors={"DC35":12.44,"DC36":15.22,"E091":11.03,"DD16":7.21,"E090":11.59,"E08F":15.16,"E08D":10.63,"DCF7":10.47,"E6DF":9.21,"E094":11.44,"DC94":11.28,"DCF4":10.44,"DCF5":10.44,"D9A4":12.39,"DCF1":12.88,"DD17":13.3,"D828":13.88,"DCFA":14.21,"DCF9":12.7,"DCF8":10.61,"DCF0":14.59,"DCEF":11.6,"DC38":12.46,"DC37":15.59,"DC39":12.21}
     var eave=floors[id] if floors.has(id) else preload("res://v660/waska.gd").LOTS[id][4]
     if minf(a.y,minf(b.y,c.y))<eave-.061:continue
     for p in [a,b,c]:
@@ -5517,6 +5548,41 @@ func check_steps_four(corner=null,tower=false):
   print("TW_MOS ",key," entries ",passed[key])
   total+=passed[key]
  return total==doors.size()*3
+
+func walk6():
+ var controller=shop_walker()
+ var walker=controller.player
+ var edge=Vector3(347.35,0.,-124.10)-Vector3(343.46,0.,-123.2)
+ var axis=edge.normalized()
+ var out=axis.cross(Vector3.UP)
+ var center=Vector3(343.46,0.,-123.2)+edge*.721
+ walker.rig.basis=Basis(axis,Vector3.UP,out)
+ var results=[]
+ var passed=0
+ for side in [-.223,0.,.223]:
+  var origin=center+axis*side+out*1.41
+  var ground=scene.get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(origin+Vector3.UP*5.7,origin+Vector3.UP*4.38,1))
+  if not ground:
+   controller.queue_free()
+   return false
+  walker.global_position=ground.position+Vector3.UP*.004
+  var first=0
+  var second=0
+  Input.action_press("forward")
+  for i in 49:
+   await get_tree().physics_frame
+   walker.velocity=out*(-2.55 if i>5 else 0.)-Vector3.UP*.52
+   walker.move_and_slide()
+   controller._walk_step(1./60.)
+   if absf(walker.global_position.y-5.067)<.015:first+=1
+   if absf(walker.global_position.y-5.244)<.015:second+=1
+  Input.action_release("forward")
+  var p=walker.global_position-center
+  results.append([side,p.dot(axis),p.dot(out),p.y,first,second])
+  if absf(p.dot(axis)-side)<.041 and absf(p.dot(out)-.421)<.025 and absf(p.y-5.244)<.012 and first and second:passed+=1
+ print("TW_DCF8_WALK ",JSON.stringify(results))
+ controller.queue_free()
+ return passed==3
 
 func check_steps_eight():
  var controller=shop_walker()

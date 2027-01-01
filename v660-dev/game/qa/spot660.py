@@ -636,25 +636,31 @@ def check_log(log,area,preview):
         else:
             import zakatna2
         zakatna2.check(log,True)
-    if area=='zyd15':
+    if area in ('zyd15','kreta6'):
         if __package__:
             from . import zydowska15
         else:
             import zydowska15
-        zydowska15.check(log,True)
-    if area=='zyd13':
+        zydowska15.check(log,True,gate=area=="kreta6",walking=area=="kreta6" and not preview)
+    if area in ('zyd13','kreta4'):
         if __package__:
             from . import zydowska13
         else:
             import zydowska13
-        zydowska13.check(log,True)
+        zydowska13.check(log,True,single=area=="kreta4")
     if area=='zyd11':
         if __package__:
             from . import zydowska11
         else:
             import zydowska11
         zydowska11.check(log,True)
-    if area=='zyd9':
+    if area=='zyd7':
+        if __package__:
+            from . import zydowska7
+        else:
+            import zydowska7
+        zydowska7.check(log,True)
+    if area in ('zyd9','zyd9detail'):
         if __package__:
             from . import zydowska9
         else:

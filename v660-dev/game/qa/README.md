@@ -1,5 +1,21 @@
 # QA Tarnów Walk 3D 6.6.0
 
+## Żydowska 7 i Stara od C178
+
+Dla DD17 użyj zyd7. Wymagaj 13 ujęć i 7 trójkątów dachu. Uskok sprawdź z góry w DD17-split7, ościeża w DD17-reveal7 i DD17-door7. W obu logach uruchom zydowska7.check z local=True. Wymagaj jednego wejścia, siedmiu okien, pięciu pomiarów progu, trzech dojść i 996 próbek TW_DD17_FOOT. Przy zmianach nr 5 sprawdź też wspólną ścianę oraz rurę między budynkami. Zachowaj pełny test zydowska7.check bez local w paczce Windows.
+
+## Latarnia i bramka Żydowskiej 9 od C177
+
+Użyj zyd9detail. Tylko D828 i cztery ujęcia. Zachowaj D828-lamp9 i D828-sidegate9 dla porównań z C174. Sprawdzaj całą latarnię, wspornik i mocowanie w D828-lantern9 oraz otwarte skrzydło, oba zawiasy i próg w D828-leaf9. Dołącz obie nowe kamery do następnego porównania Windows jako szczegóły ponad zestaw 944 kamer. Dla kontroli całej posesji użyj zyd9.
+
+## Kraty Krętej 4 od C176
+
+Dla detalu od podwórza użyj kreta4. Powstaje sam DCF9 z 13 trójkątami dachu. Sprawdź pięć ujęć, cztery kraty z rombami i ozdobnymi zwieńczeniami, profil sklepu i 864 próbki przejścia. Po zmianie styku z DCFA użyj zyd13 z pomiarem TW_DCF9_JOIN. Pełna paczka również wymaga tego pomiaru.
+
+## Brama Krętej 6 od C175
+
+Użyj kreta6 do kontroli wnęki. Powstają tylko DCF8 i DCF7. Wymagaj 9 ujęć, w tym DCF7-rear, DCF8-stairs15, DCF8-gate15 oraz 35 trójkątów dachu. Trzy przekroje TW_DCF8_STEP muszą sprawdzać oba stopnie, chodnik i odległość do skrzydła. Wycinek zyd15 służy do sprawdzania obu sąsiadów po zmianach całej bryły. Zachowaj sześć pomiarów wycieraczki i 288 pozycji marszu w obu scenach. W kreta6 bez okna wymagaj TW_DCF8_WALK dla trzech torów (-0,223 m, środek, +0,223 m). Na każdym torze kontroler ruchu musi wejść bez skoku na oba stopnie i zatrzymać się przed zamkniętym skrzydłem. W podglądzie sprawdź geometrię po usunięciu postaci testowej.
+
 ## Pierwsza pełna baza Żydowskiej 9-15 w C174
 
 Dla C169 do C174 zachowaj 36 starszych identyfikatorów i użyj --baseline-only D828,DCFA,DCF9,DCF8 --c174-bima-row. Kontrola wymaga 830 par, 28 nowych widoków adresowych oraz 86 nowych szczegółów. W kolejnej paczce zachowaj wszystkie 944 kamery, w tym słabsze ujęcia D828-lamp9 i D828-sidegate9. Dodatkowe kadry umieszczaj pod nowymi nazwami. Wymagaj logów zydowska11, zydowska13 i zydowska15 oraz kontroli sklepowych drzwi DCFA, DCF9, DCF8. Ujęcie DCF7-rear pokazuje wysunięcie obudowy bramy Krętej 6. Przy lokalnej korekcie buduj tylko DCF8 i DCF7 z tym ujęciem i próbkami dojścia.

@@ -121,9 +121,49 @@ func zydowska_side(top):
   shop_leaf(.811*L,.916,base+2.317,true)
   shop15(base,top)
 
+func wall6(top,foot):
+ var low=level(.5*L)-1.046
+ var head=foot+2.768
+ var x=L*.721
+ var left=x-.587
+ var right=x+.587
+ for span in [[0.,left],[right,L]]:
+  var width=span[1]-span[0]
+  var mid=(span[0]+span[1])*.5
+  box(mid,(top+low)*.5,.124,width,top-low,.115,ORANGE)
+  d.barrier(pt(mid,low+2.,.136),Vector3(width,4.,.123)).basis=f.basis
+ box(x,(head+top)*.5,.124,right-left,top-head,.115,ORANGE)
+ for y in [top-.208,top-.119]:box(L*.5,y,.195,L,.094,.111,SHELL)
+ box(.5*L,top-.026,.271,L,.109,.195,UMBER)
+ for s in S:box(x+s*.575,(low+head)*.5,.106,.024,head-low,.138,Color("9d6043"))
+ box(x,head-.012,.107,1.15,.027,.141,Color("8f5742"))
+
+static func recess_probes(space):
+ var edge=Vector3(347.35,0.,-124.10)-Vector3(343.46,0.,-123.2)
+ var axis=edge.normalized()
+ var out=axis.cross(Vector3.UP)
+ var center=Vector3(343.46,0.,-123.2)+edge*.721
+ var scans=[]
+ for side in [-.453,0.,.453]:
+  var p=center+axis*side
+  var hits=[]
+  for depth in [.259,.522,.844]:
+   var start=p+out*depth
+   var hit=space.intersect_ray(PhysicsRayQueryParameters3D.create(start+Vector3.UP*5.91,start+Vector3.UP*4.283,1))
+   if not hit:return false
+   hits.append(hit.position.y)
+  var eye=p+Vector3.UP*6.148
+  var door=space.intersect_ray(PhysicsRayQueryParameters3D.create(eye+out*1.382,eye-out*.111,1))
+  if not door:return false
+  hits.append((door.position-eye).dot(out))
+  scans.append(hits)
+ print("TW_DCF8_STEP ",JSON.stringify(scans))
+ return true
+
 func kreta_side(top):
  var foot=level(.5*L)
- skin(top,SALMON if address==11 else (SHELL if address==13 else ORANGE))
+ if address==15:wall6(top,foot)
+ else:skin(top,SALMON if address==11 else SHELL)
  var axes=[.279,.721] if address!=13 else [.139,.417,.64,.854]
  for t in axes:
   var x=t*L
@@ -135,26 +175,26 @@ func kreta_side(top):
    for j in 5:box(x,top-1.038+j*.092,.286,.442,.039,.058,IRON)
   else:sash_k(x,top-1.837,1.083,1.761,SHELL)
   if address==15 and t>.5:
-   var threshold=maxf(level(x-.5),maxf(level(x),level(x+.5)))+.362
+   var threshold=5.244
    var h=foot+2.768-threshold
-   box(x,threshold+h*.5,.373,1.261,h+.11,.433,Color("483934"))
-   d.barrier(pt(x,threshold+h*.5,.452),Vector3(1.298,h,.234)).basis=f.basis
+   box(x,threshold+h*.5,.077,1.156,h,.032,Color("483934"))
+   d.barrier(pt(x,threshold+h*.5,.083),Vector3(1.152,h,.055)).basis=f.basis
    for j in 2:
-    var lip=threshold-j*.181
-    var depth=.263*(j+1)
-    var centre=.344+depth*.5
+    var lip=threshold-j*.177
+    var depth=.391+j*.254
+    var centre=.092+depth*.5
     box(x,lip-.227,centre,1.327,.454,depth,ROCK)
     box(x,lip-.037,centre,1.35,.074,depth+.025,LIME)
     d.barrier(pt(x,lip-.227,centre),Vector3(1.35,.454,depth+.025)).basis=f.basis
-   box(x,threshold+h*.5,.614,1.112,h,.097,Color("251e1d"))
+   box(x,threshold+h*.5,.099,1.112,h,.026,Color("251e1d"))
    for dy in [.713,1.429,2.113]:
-    arc(x,foot+dy,.673,.236,.249,.017,IRON,0.,TAU)
-    for s in S:arc(x+s*.189,foot+dy,.674,.157,.142,.017,IRON,0.,TAU)
-   dot(x-.409,foot+1.4,.686,.064,ASH,.082)
+    arc(x,foot+dy,.123,.236,.249,.017,IRON,0.,TAU)
+    for s in S:arc(x+s*.189,foot+dy,.124,.157,.142,.017,IRON,0.,TAU)
+   dot(x-.409,foot+1.4,.144,.064,ASH,.082)
    continue
   var sill=level(x)+.864
   sash_k(x,sill+.904,1.038,1.802,UMBER)
-  if address==15:diamond15(x,sill-.085)
+  if address in [13,15]:diamond_grille(x,sill-.085)
   else:grill(x,sill-.085,.513,1.214,1.978)
   for s in S:
    for h in [-.054,1.893]:box(x+s*.607,sill+h,.329,.046,.048,.396,IRON)
@@ -362,6 +402,7 @@ func boutique13(base):
  if d.measuring:print("TW_DCF9_SHOP ",JSON.stringify([x,y,sill,a,b,L]))
 
 static func tracks15(space):
+ if not recess_probes(space):return false
  var routes=[]
  var v=Vector3(338.64,0.,-143.12)-Vector3(342.99,0.,-143.72)
  var door=Vector3(342.99,0.,-143.72)+v*.57
@@ -379,7 +420,7 @@ static func tracks15(space):
    routes.append([edge[0]+out*offset,edge[1]+out*offset,48])
  return preload("res://v660/wekslarska13.gd").check_tracks(space,routes,"TW_DCF8_FOOT ")
 
-func diamond15(x,y):
+func diamond_grille(x,y):
  for h in [0.,1.978]:box(x,y+h,.513,1.246,.056,.059,IRON)
  for s in S:
   box(x+s*.607,y+.989,.513,.043,2.018,.046,IRON)
