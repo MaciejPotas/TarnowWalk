@@ -292,15 +292,18 @@ class SpotTest(unittest.TestCase):
                 for token in ('0.110501','5.067','5.244','4.908025','4.945744','9.947342','11.21','4.783434','4.858175','TW_DCF8_FOOT','"DCF7":20'):
                     with self.assertRaises(ValueError):z15.check(fixture.replace(token,'99',1),True,gate=area=="kreta6")
                 start+=walk if area=='kreta6' else fixture
-            if area=='zyd13':
+            if area in ('zyd13','kreta4'):
                 import zydowska13 as z13
                 fixture='TW_ARCH_SLOPES {"DCFA":21,"DCF9":13}\n'
+                if area=='kreta4':fixture=fixture.replace('"DCFA":21,','')
                 for key,v in z13.PROFILES.items():
+                    if area=='kreta4' and key=='JOIN':continue
                     fixture+='TW_DCF9_'+key+' '+json.dumps(v)+'\n'
                 tracks=[[a+(b-a)*j/107 for j in range(108)] for a,b in z13.TRACKS]
                 fixture+='TW_DCF9_FOOT '+json.dumps(tracks)+'\n'
                 for token in ('0.963355','8.849556','4.982642','4.984805','TW_DCF9_FOOT','"DCF9":13'):
-                    with self.assertRaises(ValueError):z13.check(fixture.replace(token,'99',1),True)
+                    if area=='kreta4' and token=='0.963355':continue
+                    with self.assertRaises(ValueError):z13.check(fixture.replace(token,'99',1),True,single=area=='kreta4')
                 start+=fixture
             if area in ('zyd9','zyd11'):
                 import zydowska9 as z9

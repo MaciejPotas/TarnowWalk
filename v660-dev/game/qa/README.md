@@ -1,5 +1,9 @@
 # QA Tarnów Walk 3D 6.6.0
 
+## Kraty Krętej 4 od C176
+
+Dla detalu od podwórza użyj kreta4. Powstaje sam DCF9 z 13 trójkątami dachu. Sprawdź pięć ujęć, cztery kraty z rombami i ozdobnymi zwieńczeniami, profil sklepu i 864 próbki przejścia. Po zmianie styku z DCFA użyj zyd13 z pomiarem TW_DCF9_JOIN. Pełna paczka również wymaga tego pomiaru.
+
 ## Brama Krętej 6 od C175
 
 Użyj kreta6 do kontroli wnęki. Powstają tylko DCF8 i DCF7. Wymagaj 9 ujęć, w tym DCF7-rear, DCF8-stairs15, DCF8-gate15 oraz 35 trójkątów dachu. Trzy przekroje TW_DCF8_STEP muszą sprawdzać oba stopnie, chodnik i odległość do skrzydła. Wycinek zyd15 służy do sprawdzania obu sąsiadów po zmianach całej bryły. Zachowaj sześć pomiarów wycieraczki i 288 pozycji marszu w obu scenach. W kreta6 bez okna wymagaj TW_DCF8_WALK dla trzech torów (-0,223 m, środek, +0,223 m). Na każdym torze kontroler ruchu musi wejść bez skoku na oba stopnie i zatrzymać się przed zamkniętym skrzydłem. W podglądzie sprawdź geometrię po usunięciu postaci testowej.

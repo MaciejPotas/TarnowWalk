@@ -428,12 +428,12 @@ def check_log(log,area,preview):
         else:
             import zydowska15
         zydowska15.check(log,True,gate=area=="kreta6",walking=area=="kreta6" and not preview)
-    if area=='zyd13':
+    if area in ('zyd13','kreta4'):
         if __package__:
             from . import zydowska13
         else:
             import zydowska13
-        zydowska13.check(log,True)
+        zydowska13.check(log,True,single=area=="kreta4")
     if area=='zyd11':
         if __package__:
             from . import zydowska11

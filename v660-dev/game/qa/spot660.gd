@@ -531,6 +531,7 @@ const SCOPES={
  "weks357":[["DCF0","DCF1","DCEF"],[325,-66],["DCF0-join7","DCF0-join3","DCF0-pipe7","DCF0-pipe3","DCF0-from3","DCF0-from7","DCF1-from5","DCEF-west7","DCF1-iron3","DCF0-plate5","DCF1-roof3","DCF1-front3"]],
  "kreta6":[["DCF8","DCF7"],[345,-127],["DCF8-yard15","DCF8-grille15","DCF8-gate15","DCF8-stairs15","DCF8-kreta15","DCF8-kroof15","DCF7-rear","DCF7-arch","DCF7-wing"]],
  "zyd15":[["DCF9","DCF8","DCF7"],[340,-134],["DCF8-front15","DCF8-doors15","DCF8-left15","DCF8-lamp15","DCF8-sign15","DCF8-shop15","DCF8-rise15","DCF8-roof15","DCF8-join15","DCF8-along15","DCF8-to1515","DCF8-yard15","DCF8-grille15","DCF8-gate15","DCF8-stairs15","DCF8-sash15","DCF8-ridge15","DCF8-seam15","DCF8-lane15","DCF8-end15","DCF8-endroof15","DCF8-kreta15","DCF8-kroof15"]],
+ "kreta4":[["DCF9"],[339,-122],["DCF9-yard13","DCF9-west13","DCF9-east13","DCF9-grates13","DCF9-upper13"]],
  "zyd13":[["DCFA","DCF9"],[333,-132],["DCF9-front13","DCF9-row13","DCF9-steps13","DCF9-wood13","DCF9-case13","DCF9-sign13","DCF9-shop13","DCF9-rise13","DCF9-eave13","DCF9-from1113","DCF9-to1113","DCF9-pipes13","DCF9-roof1113","DCF9-yard13","DCF9-west13","DCF9-east13","DCF9-grates13","DCF9-upper13","DCF9-ridge13","DCF9-seam13","DCF9-sight13","DCFA-corner11"]],
  "zyd11":[["DCFA","D828","osm-213811661"],[325,-130],["DCFA-front11","DCFA-door11","DCFA-shop11","DCFA-feet11","DCFA-rise11","DCFA-roof11","DCFA-to911","DCFA-from911","DCFA-joint11","DCFA-yard11","DCFA-grate11","DCFA-east11","DCFA-west11","DCFA-balcony11","DCFA-rails11","DCFA-vents11","DCFA-return11","DCFA-sash11","DCFA-corner11","DCFA-behind911","DCFA-upper911"]],
  "zyd9":[["D828"],[320,-134],["D828-front9","D828-row9","D828-left9","D828-middle9","D828-right9","D828-rise9","D828-ridge9","D828-east9","D828-west9","D828-lamp9","D828-wire9","D828-yard9","D828-rear9","D828-sash9","D828-vent9","D828-high9","D828-side9","D828-sidegate9","D828-lane9","D828-vents9","D828-hinge9"]],
@@ -666,7 +667,7 @@ func start():
  surface.add_child(scene)
  scene.set_process(false)
  terrain_and_finishes(scene)
- var measure_entries=group_name in ["kreta6","zyd15","zyd13","zyd11","zyd9","zak2","zak4","zak6","zak8","weks1","weks357","weks3","weks5","weks7","zak16","pass15","weks15","zak14","weks13","weks11","weks9return","weks9","bibi","weksyard","weks46","weks4","weks6","tickets","bp5","hotel","gate17","heritage","gable12","inn","innroof","lanepair"] or "DD16" in targets or "DCF3" in targets or "DCF6" in targets or "DC35" in targets or "DC36" in targets
+ var measure_entries=group_name in ["kreta4","kreta6","zyd15","zyd13","zyd11","zyd9","zak2","zak4","zak6","zak8","weks1","weks357","weks3","weks5","weks7","zak16","pass15","weks15","zak14","weks13","weks11","weks9return","weks9","bibi","weksyard","weks46","weks4","weks6","tickets","bp5","hotel","gate17","heritage","gable12","inn","innroof","lanepair"] or "DD16" in targets or "DCF3" in targets or "DCF6" in targets or "DC35" in targets or "DC36" in targets
  if measure_entries:scene.measuring=true
  var built=[]
  if group_name in ["baytower","baylas","baysow","bay25","bay8","bay6","bay68","bay4","bay468"] and await bay_sources():
@@ -753,12 +754,13 @@ func start():
    return
   load("res://v660/kreta.gd").new().streets(scene,["DCF9","DCF8"])
   preload("res://v660/zydowska17.gd").new().build(scene)
- if group_name=="zyd13":
-  if not slopes(["DCFA","DCF9"]):
+ if group_name in ["zyd13","kreta4"]:
+  var lots13=["DCF9"] if group_name=="kreta4" else ["DCFA","DCF9"]
+  if not slopes(lots13):
    push_error("No Zydowska 13 roof pair")
    get_tree().quit(2)
    return
-  load("res://v660/kreta.gd").new().streets(scene,["DCFA","DCF9"])
+  load("res://v660/kreta.gd").new().streets(scene,lots13)
  if group_name=="zyd11":
   if not slopes(["D828","DCFA"]):
    push_error("No Zydowska roof pair")
@@ -1095,7 +1097,7 @@ func start():
    push_error("Kreta 6 pavement")
    get_tree().quit(2)
    return
- if group_name=="zyd13":
+ if group_name in ["zyd13","kreta4"]:
   if not load("res://v660/kreta.gd").tracks13(scene.get_world_3d().direct_space_state):
    push_error("Kreta 4 pavement")
    get_tree().quit(2)
@@ -2151,7 +2153,7 @@ func slopes(targets):
  var poses={}
  var box=AABB(Vector3(309.,11.69,-225.),Vector3(61.,11.,36.))
  var weks="DC35" in targets
- var arch="DCF8" in targets or "DCFA" in targets or "D828" in targets or "DCF1" in targets or "DCF0" in targets or "DCEF" in targets or "DC37" in targets or "DC38" in targets or "DC39" in targets or "D9A4" in targets or "DCF5" in targets or "DCF4" in targets or "DC94" in targets or "E094" in targets or "E6DF" in targets or "DCF7" in targets or "E08D" in targets or "E08F" in targets or "DD16" in targets or "E090" in targets
+ var arch="DCF9" in targets or "DCF8" in targets or "DCFA" in targets or "D828" in targets or "DCF1" in targets or "DCF0" in targets or "DCEF" in targets or "DC37" in targets or "DC38" in targets or "DC39" in targets or "D9A4" in targets or "DCF5" in targets or "DCF4" in targets or "DC94" in targets or "E094" in targets or "E6DF" in targets or "DCF7" in targets or "E08D" in targets or "E08F" in targets or "DD16" in targets or "E090" in targets
  if arch:box=AABB(Vector3(360.,7.14,-172.),Vector3(26.,10.,27.))
  if "E090" in targets:box=AABB(Vector3(351.,11.18,-186.),Vector3(14.,11.,37.))
  if "E08F" in targets:box=AABB(Vector3(332.,14.61,-172.),Vector3(16.,10.,25.))

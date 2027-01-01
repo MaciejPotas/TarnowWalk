@@ -194,7 +194,7 @@ func kreta_side(top):
    continue
   var sill=level(x)+.864
   sash_k(x,sill+.904,1.038,1.802,UMBER)
-  if address==15:diamond15(x,sill-.085)
+  if address in [13,15]:diamond_grille(x,sill-.085)
   else:grill(x,sill-.085,.513,1.214,1.978)
   for s in S:
    for h in [-.054,1.893]:box(x+s*.607,sill+h,.329,.046,.048,.396,IRON)
@@ -420,7 +420,7 @@ static func tracks15(space):
    routes.append([edge[0]+out*offset,edge[1]+out*offset,48])
  return preload("res://v660/wekslarska13.gd").check_tracks(space,routes,"TW_DCF8_FOOT ")
 
-func diamond15(x,y):
+func diamond_grille(x,y):
  for h in [0.,1.978]:box(x,y+h,.513,1.246,.056,.059,IRON)
  for s in S:
   box(x+s*.607,y+.989,.513,.043,2.018,.046,IRON)
