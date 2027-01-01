@@ -1,5 +1,9 @@
 # QA Tarnów Walk 3D 6.6.0
 
+## Kapitulna 10 od C202
+
+Wybierz kap10. Wycinek obejmuje tylko E0B4, DC66 i E0B3, lokalne podłoże i fragment dachu pomiarowego. Użyj kap10.check w obu logach. W headless wymagaj trzech prób dojścia kontrolerem do prawej części kraty. Zachowaj światło na styku z nr 8 i sprawdź regresję przejścia przez osobny kap8 bez okna. Liczba otworów i wejść w tej próbie uwzględnia zmianę DC66. Porównanie Windows z C201 wymaga 1278 dotychczasowych kadrów i --baseline-only DC66 (7 + 17). Nie powtarzaj --market-fronts z poprzedniego przejścia.
+
 ## Rynek 19 od C200
 
 Wybierz square19 dla narożnika D7CC. Generuj tylko fronty 18 i 19, lokalne podłoże i kolizje podcieni. Sprawdź 21 ujęć, 18 punktów przypory, 9 na tylnej ścianie i 4 wolne linie przejścia w obu logach. Obejrzyj styk cegły z numerem 18 z góry i z boku. Do porównania Windows z C194 użyj --market-fronts dla obu frontów i zachowaj ujęcia oficyn. Razem z Kapitulną 11, 9 i 8 oczekuj 1167 + 111 kadrów.

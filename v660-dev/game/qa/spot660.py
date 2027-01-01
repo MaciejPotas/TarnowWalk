@@ -784,6 +784,12 @@ def check_log(log,area,preview):
         if len(profiles)!=15 or any(len(row)!=3 or not all(abs(v-(.29 if 6<=i<9 else .37))<.003 for v in row)
                                     for i,row in enumerate(profiles)):
             raise ValueError('Rynek 15 contacts')
+    if area=='kap10':
+        if __package__:
+            from . import kap10
+        else:
+            import kap10
+        kap10.check(log,True,not preview)
     if area=='kap8':
         if __package__:
             from . import kap8

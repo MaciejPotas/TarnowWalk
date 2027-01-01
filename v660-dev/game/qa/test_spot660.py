@@ -419,9 +419,33 @@ class SpotTest(unittest.TestCase):
                     if area=='kreta4' and token=='0.963355':continue
                     with self.assertRaises(ValueError):z13.check(fixture.replace(token,'99',1),True,single=area=='kreta4')
                 start+=fixture
+            if area=='kap10':
+                import kap10
+                fixture='TW660 access totals [31,145,12]\n'
+                for level in range(2):
+                    for i in range(5):
+                        door=not level and i in (1,2,4)
+                        x,z,y,w,h=kap10.expected(level,i)
+                        fixture+='TW660 bay '+json.dumps(['DC66',12,level,i,door,x,z,y,w,h])+'\n'
+                        if not door:continue
+                        top='test/DC66_Step_2'
+                        owner=top if i==4 else 'ground'
+                        samples=[[y-h*.5,'ground',0,'test/Lot_DC66'] for _ in range(3)]
+                        if i==4:
+                            for r,delta,support in zip(samples,(0,.234,.403),(top,'test/DC66_Step_0','ground')):
+                                r[0]-=delta
+                                r[1]=support
+                        fixture+='TW660 access path '+json.dumps(['DC66',x,z,y,h,.134579,.990903,samples])+'\n'
+                        for label,v in [('clearance',[None]*15),('stance',[[]]*5),('paving',[[0,1,0,[]]]*5)]:
+                            fixture+='TW660 door '+label+' '+json.dumps(['DC66',12,i,[owner],v])+'\n'
+                moves=[[18.309,v,v,.313,8.819466,15] for v in (-.25,0,.25)]
+                walk=fixture+'TW_K10_WALK '+json.dumps(moves)+'\n'
+                for key in ('18.309','DC66_Step_2','Lot_DC66','TW660 door paving','0.916','TW660 bay'):
+                    with self.assertRaises(ValueError):kap10.check(walk.replace(key,'0',1),True,True)
+                start+=walk
             if area=='kap8':
                 import kap8
-                fixture='TW660 access totals [27,114,8]\nTW_K8_PORTALS [4,5,11,12]\n'
+                fixture='TW660 access totals [27,100,10]\nTW_K8_PORTALS [4,5,11,12]\n'
                 for face,levels in [(2,[[],[0,1],[0,1]]),(4,[[],[0],[0]]),(8,[[0]]*4),
                                     (11,[[0,1]]*3),(12,[[0,1],[2,3,4],[2,3,4]])]:
                     for level,indices in enumerate(levels):

@@ -35,7 +35,7 @@
     "licenses/Walowa.txt": "403e2909bca3e755c6a5e6630063dd06deb0dbb91800e8d78de5481b9c232a92"
   },
   "files_revision": "W660C201",
-  "revision": "W660C201",
+  "revision": "W660C202",
   "source": {
     "k63/arch.gd": "e2b160e6071025f7a2d4372d7c4a0e180c832862d0951aa299b88aebfd62c059",
     "k63/backdrop.gd": "cb72f5c1cb45cad7cdc16d73e5ff59c6acf88e417a62bbe20fabd255e1a6f1ec",
@@ -119,7 +119,7 @@
     "v660/diag_bench.gd": "431b57ccc3c955482e7e56f228cf447e280bfd4ec5abc586f53ca712850fc4ee",
     "v660/diag_store.gd": "fe43163c24cfa2413084ef5ce98da59fb20f41d7ff3932ae48b9a332542e7097",
     "v660/diag_test.gd": "fd781a4f4930e9dd4ace83f9235a28b1026bcac9718e8c6f3bf7cd8a739ea4cd",
-    "v660/district.gd": "40aa6601fc8b2c16f60256f3bb82ad2f6e7c13f25c36ed2bd886bea1878c015e",
+    "v660/district.gd": "ecfae1a34773b79e5583a1f039240375401d180966c8dbcd1d6975eedbd06ea4",
     "v660/door_audit.gd": "c84414270edbfeb816b104e40d7a6e23a3971a44fe40c0984d1d10bdf0fb203c",
     "v660/dress_window.gdshader": "9c073268dee2afb50707c7dfad78283c000222db0338427cc7984a6e492909f3",
     "v660/drive_checks.gd": "905503850fe34591ec2edf8dc61543cf8876ccecf7787e8da90c9b15f58a81b4",
@@ -289,7 +289,7 @@
     "v660/urszulanki.gd": "431f90f387c4018a6d02c0d5661df3ccd0f5289615f2a333bb828fa2df9c00aa",
     "v660/urszulanska.gd": "6a8a2c4b51dd5d574982ad454e81eb3ba2875dc655d3f32917927362a2bfca51",
     "v660/verify.gd": "7f6351d6100913b93384cac733cfd8b56922a2c588d3db56c524e82163e858f6",
-    "v660/views.gd": "76c807b1a332fda7bfeb7996593d3b2ea3cb0d60bdaee3342c60c9e64d7a016f",
+    "v660/views.gd": "2c8689612bdfbc10fa1ee0e75abb47cb234b3badb169c93515b101f2f0f317dd",
     "v660/views.json": "2db65ce414ae36186dab94004240a5ee8ec3e4ea0a9586c25b014b525ed8ae7a",
     "v660/view_offsets.json": "245331b191779aab5e860b03adcad152255f277393f54860cc44b6e43da2ef14",
     "v660/walowa.gd": "f85e9ff175a0ef15e90991e554f6e779828b4a4fe5a6392097c8c94ac9227394",
@@ -408,7 +408,8 @@
     "v660/moscickiego/west.deflate": "1c5f6d05808b836fbf48b21ed9ba734dae7751bbfea40b81d0a18dcbfe3c30c7",
     "v660/moscickiego/wilsona1.gd": "bf7b4804ce7273ca836989cdf3b381d8dc8e47ba3e59913399230521737126cd",
     "v660/moscickiego/wilsona2.gd": "ad1fc7abdcea32315e1da520982e9256809d205f7d0df702d041cf030bceee84",
-    "v660/moscickiego/yard.deflate": "168ba5a1fb5fc8a8f6ed7b8be161fbe1fd4e75069e898db305bc70020e1f09ad"
+    "v660/moscickiego/yard.deflate": "168ba5a1fb5fc8a8f6ed7b8be161fbe1fd4e75069e898db305bc70020e1f09ad",
+    "v660/kapitulna10.gd": "e6068d832074e0019b1de0fb53680f52aabfa7e281e0f4cf0be361f32fb792a8"
   },
-  "status": "W660C201 integrated Windows QA: 84 starts, 1167 matched views, 111 new Rynek and Kapitulna baselines. Independent decisions in docs/v660/historic_state.json."
+  "status": "Kapitulna 10 frontage and stepped entrance, 17 local views. Windows baseline W660C201."
 }

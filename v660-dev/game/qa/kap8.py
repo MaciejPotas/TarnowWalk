@@ -14,7 +14,7 @@ def check(log,local=False,walking=False):
     def data(prefix):
         row,=[json.loads(line[len(prefix):]) for line in lines if line.startswith(prefix)]
         return row
-    if local and data('TW660 access totals ')!=[27,114,8]:raise ValueError('Kapitulna scope')
+    if local and data('TW660 access totals ')!=[27,100,10]:raise ValueError('Kapitulna scope')
     if local and data('TW_K8_PORTALS ')!=[4,5,11,12]:raise ValueError('portal faces')
     def many(prefix):
         return [json.loads(line[len(prefix):]) for line in lines if line.startswith(prefix)]
