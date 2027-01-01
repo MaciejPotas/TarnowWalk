@@ -71,7 +71,7 @@ C134_DETAILS=frozenset('historic-'+name for name in (
     'E091-front','E091-grille','E091-arch','E091-return','E091-roof','DD16-join'))
 
 WING15_DETAILS=frozenset('historic-DDB4-'+v for v in
-    'south15 north15 door15 step15 lamp15 lit15 bays15 iron15 joint15 attic15 from9 gable15 end15 yard15 high15'.split())
+    'south15 north15 door15 step15 lamp15 lit15 bays15 iron15 joint15 attic15 from9 gable15 end15 yard15 high15 gate15 post15 lane15 back15 sign15 map15'.split())
 SCHOOL_DETAILS=frozenset('historic-E08E-'+v for v in
     'school8 ground8 door8 step8 tile8 shade8 iron8 lamp8 logo8 light8 east8 pipe8 roof8 west8 attic8 right8 corner8 ties8'.split())
 PIEKARSKA_DETAILS=frozenset('historic-E08B-'+v for v in

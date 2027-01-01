@@ -314,7 +314,10 @@ class SpotTest(unittest.TestCase):
                 routes=[[a+(b-a)*j/(n-1) for j in range(n)] for n,a,b in rear.ROUTES]
                 for k,v in [('STEP',[rear.AXIS,rear.TREAD]),('PORTALS',probes),('FOOT',routes),('WALK',walks)]:
                     fixture+='TW_DDB4_'+k+' '+json.dumps(v)+'\n'
-                for token in ('161.956','TW_DDB4_STEP','5.67481','TW_DDB4_WALK','9.487357',str(rear.DEPTH)):
+                lane=[[a+(b-a)*j/(n-1) for j in range(n)] for n,a,b in rear.LANE]
+                fixture+='TW_STARA_RAIL '+json.dumps([.048]*5)+'\nTW_STARA_FOOT '+json.dumps(lane)+'\n'
+                rear.check(fixture,True,True)
+                for token in ('TW_STARA_FOOT','5.759541','0.048','161.956','TW_DDB4_STEP','5.67481','TW_DDB4_WALK','9.487357',str(rear.DEPTH)):
                     with self.assertRaises(ValueError):rear.check(fixture.replace(token,'99',1),True,True)
                 start+=fixture
             if area=='school8':

@@ -104,6 +104,7 @@ func build_wings(district,only_lot=""):
   shell.mesh.surface_set_material(1,d.roof_material("825a4b" if key=="E154" else "974e3c"))
   body.add_child(shell)
   totals[key]={"coverage":coverage,"roof_planes":wing.roofs.size(),"wall_panels":panels,"openings":openings,"edges":wall_edges}
+ if only_lot in ["","DDB4"]:stara_lane()
  install_fronts()
  print("TW660 market wings ",JSON.stringify(totals))
 
@@ -232,7 +233,70 @@ func stara_wall():
  f=old
  return 8
 
+# Western edge of Stara. Estimate the visible run only, leaving the
+# northern courtyard accessible. The sign stands by the opposite wall.
+func stara_lane():
+ m.group="Stara_Lane"
+ var start=Vector3(320.495,0.,-115.278)
+ var dir=start.direction_to(Vector3(317.465,0.,-125.718))
+ f=Transform3D(Basis(Vector3.UP,atan2(-dir.z,dir.x)),start)
+ var iron=Color("302e30")
+ var edge=Color("514748")
+ var ground=preload("res://v660/promenade.gd").floor_sample(d,pt(2.8,0.,0.))
+ for i in 3:
+  var post=.045+i*2.744
+  box(post,ground+1.123,0.,.096,2.426,.096,iron,2)
+  box(post,ground+2.344,0.,.124,.043,.124,edge,2)
+  if i==2:break
+  for dy in [.169,1.187,2.068]:
+   box(post+1.372,ground+dy,0.,2.706,.047,.049,edge,2)
+   for side in S:dot(post+side*.029,ground+dy,.052,.014,iron,.019,2)
+  for j in range(1,19):
+   var x=post+j*2.744/19.
+   box(x,ground+1.163,0.,.026,2.216,.026,iron,2)
+   box(x,ground+2.253,0.,.034,.044,.034,edge,2)
+ d.barrier(pt(2.789,ground+1.103,0.),Vector3(5.588,2.39,.096)).basis=f.basis
+ dir=Vector3(5.397,0.,-1.533).normalized()
+ f=Transform3D(Basis(Vector3.UP,atan2(-dir.z,dir.x)),Vector3(323.337,0.,-118.551))
+ ground=preload("res://v660/promenade.gd").floor_sample(d,pt(0.,0.,0.))
+ var enamel=Color("713325")
+ var ink=Color("fff4df")
+ beam(Vector3(0.,ground-.086,0.),Vector3(0.,ground+3.475,0.),.041,iron,2,12)
+ for data in [[3.276,.755,"ul. Kręta"],[2.963,1.026,"Zakątek Bibi Sary"]]:
+  var y=ground+data[0]
+  var w=data[1]
+  var x=.038+w*.5
+  box(x,y,0.,w,.232,.038,iron,2)
+  box(x,y,.021,w-.023,.209,.012,enamel,2)
+  plaque(x+(.06 if w>1. else 0.),y,.031,data[2],.067 if w>1. else .082,ink)
+  if w>1.:
+   box(.133,y,.031,.102,.013,.008,ink,2,-PI*.25)
+   box(.098,y+.008,.031,.012,.066,.008,ink,2)
+   box(.125,y+.036,.031,.066,.012,.008,ink,2)
+ d.barrier(pt(0.,ground+1.7,0.),Vector3(.082,3.54,.082)).basis=f.basis
+
+static func lane_walk(space):
+ var a=Vector3(320.495,0.,-115.278)
+ var axis=a.direction_to(Vector3(317.465,0.,-125.718))
+ var out=axis.cross(Vector3.UP)
+ var paths=[]
+ for depth in [1.168,1.644,2.57]:
+  var begin=a+out*depth
+  paths.append([begin-axis*1.72,begin+axis*10.51,125])
+  paths.append([begin+axis*.93,begin+axis*.93+out*4.68,49])
+ var turn=a+axis*6.5
+ paths.append([turn+out*1.5,turn-out*1.5,39])
+ var depths=[]
+ for along in [.18,1.84,2.8,4.9,5.51]:
+  var p=a+axis*along+Vector3.UP*6.79
+  var hit=space.intersect_ray(PhysicsRayQueryParameters3D.create(p+out,p-out,1))
+  if not hit:return false
+  depths.append((hit.position-p).dot(out))
+ print("TW_STARA_RAIL ",JSON.stringify(depths))
+ return preload("res://v660/wekslarska13.gd").check_tracks(space,paths,"TW_STARA_FOOT ")
+
 static func stara_walk(space):
+ if not lane_walk(space):return false
  var routes=[]
  var a=Vector3(323.645,0.,-104.218)
  var b=Vector3(320.495,0.,-115.278)

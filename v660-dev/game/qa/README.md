@@ -2,7 +2,7 @@
 
 ## Stara od C190
 
-Oficynę Rynku 15 weryfikuj przez wing15. Ładuj tylko DDB4 z market_wings i teren. Sprawdź 15 kadrów, 5 połaci, 11 paneli ścian i 26 otworów, 417 próbek na 6 trasach, 9 promieni i trzy wejścia kontrolerem w headless. Użyj stara15.check w obu logach i w pełnym Windows. Nadal wymagaj osobnego potwierdzenia podwórza i pozostałych okien. W pełnym teście zachowaj 47 adresów C189 i 1120 ujęć, dla DDB4 dodaj 7 kamer bazowych i 15 detali przez --baseline-only. Kontroluj narożnik od Zakątka Bibi Sary i przejście wzdłuż Starej.
+Oficynę Rynku 15 weryfikuj przez wing15. Ładuj wyłącznie oficynę DDB4, niski mur osm-213811661 i teren. Sprawdź 21 kadrów, 5 połaci, 11 paneli ścian i 26 otworów, 978 próbek na 13 trasach, 14 promieni i trzy wejścia kontrolerem w headless. Użyj stara15.check w obu logach i w pełnym Windows. Nadal wymagaj osobnego potwierdzenia podwórza i pozostałych okien. W pełnym teście zachowaj 47 adresów C189 i 1120 ujęć, dla DDB4 dodaj 7 kamer bazowych i 21 detali przez --baseline-only. Kontroluj narożnik od Zakątka Bibi Sary i przejście wzdłuż Starej oraz skręt na podwórze za końcem kraty.
 
 ## Dachy i kamery od C189
 

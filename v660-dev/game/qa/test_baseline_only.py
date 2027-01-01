@@ -9,7 +9,7 @@ class ExtraBaselines(unittest.TestCase):
         old={'views/'+pid+'-'+v for pid in ids for v in VIEWS|{'control'}}
         old.update(SCHOOL_DETAILS|RYBNY9_DETAILS|PHARMACY_DETAILS|PIEKARSKA_DETAILS)
         extra={'views/DDB4-'+v for v in VIEWS|{'control'}}|WING15_DETAILS
-        self.assertEqual(len(extra),22)
+        self.assertEqual(len(extra),28)
         self.assertEqual(new_baselines(old,old|extra,ids,['DDB4']),sorted(extra))
         for key in extra:
             with self.assertRaises(ValueError):new_baselines(old,(old|extra)-{key},ids,['DDB4'])
