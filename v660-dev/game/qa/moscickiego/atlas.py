@@ -294,6 +294,12 @@ def entries():
             r.update(reference='dachy.md',confidence='ALS 2025 / zdjęcie częściowe')
         if key in ('SCREEN112','osm-221183006'):
             if 'mos-112c' not in r['renders']:r['renders']=(r['renders']+' mos-112c').strip()
+        if key=='osm-1036991611':
+            r.update(reference='wejscia30.md',address='Garaż za Mościckiego 28',type='120_BUD · garaż',
+                     confidence='EGiB / OSM / ALS 2025',geometry='Rzut 21,66 m²',levels='1')
+            r['notes']+='\n\n'+(DOC/'references/wejscia28.md').read_text('utf-8-sig')
+            r['notes']+='\n\n'+(DOC/'references/wejscia30.md').read_text('utf-8-sig')
+            r['renders']=r['renders'].replace('mos-28gh','mos-28ge mos-28gh')
         if key=='osm-221183006':
             r.update(reference='dachy.md',type='112_BUD · zaplecze',confidence='EGiB / ULDK / ALS',
                      geometry='Rzut 16,96 m²',levels='1')
@@ -334,7 +340,8 @@ def export(rows,dest):
     scores=[r['score'] for r in buildings if 'score' in r]
     stats=Counter(r['status'] for r in buildings)
     summary={'Obrysy':len(buildings),'Karty fasad':sum(r['reference'] not in ('pomiary.md','hodowlana.md','dachy.md','zaplecza.md','zachod-dachy.md','dziedzince.md','egib.md','zachod1.md') for r in buildings),
-             'Nowe bryły':sum(r['geometry']=='survey' and r['id'] not in ('DC72','DF0E') for r in buildings),
+             'Nowe bryły':sum((r['geometry']=='survey' and r['id'] not in ('DC72','DF0E')) or
+                              r['id']=='osm-1036991611' for r in buildings),
              'Lokalnie':stats['LOCAL_ACCEPTED'],'PASS':stats['PASS'],'Odrzucone':stats['REJECTED'],
              'Blokady':stats['BLOCKED'],'Średnia ocenionych':round(mean(scores),1) if scores else '—',
              'Minimum':min(scores,default='—'),'Oceny budynków':sum(r['iterations'] for r in buildings)}

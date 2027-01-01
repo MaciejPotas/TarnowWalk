@@ -9,6 +9,8 @@ static func build(d,targets=[],loader=null):
  var shells=JSON.parse_string(FileAccess.get_file_as_string(DATA))
  var annex=preload("res://v660/moscickiego/annex.gd")
  if targets.is_empty() or annex.KEY in targets:shells[annex.KEY]=annex.record(d)
+ var garage=preload("res://v660/moscickiego/garage120.gd")
+ if targets.is_empty() or garage.KEY in targets:shells[garage.KEY]=garage.new().record(d)
  var plaster=d.material("c7bcaa",.83)
  plaster.normal_enabled=true
  plaster.normal_texture=d.plaster.normal_texture
@@ -29,7 +31,7 @@ static func build(d,targets=[],loader=null):
   var mesh=ArrayMesh.new()
   var walls=surface(mesh,record,false,plaster,d)
   var finish=roof
-  if key==annex.KEY:
+  if key in [annex.KEY,garage.KEY]:
    finish=d.roof_material("676066")
    finish.set_shader_parameter("profiled",false)
   var slopes=surface(mesh,record,true,finish,d)

@@ -263,6 +263,9 @@ static func courtyard28(d):
    var drive=smoothstep(-503.,-493.,x)*(1.-smoothstep(-485.,-478.,x))
    drive*=smoothstep(91.,94.,z)*(1.-smoothstep(102.,107.,z))
    var lane=-12.982+.018*absf(x+490.)+.096*maxf(0.,100.64-z)
+   # Low garage sill on the south side of the retaining fence.
+   var sill=1.-smoothstep(1.37,5.87,absf(x+492.7))
+   lane-=sill*.052*clampf(100.64-z,0.,1.64)
    level=lerpf(level,minf(level,lane),drive)
    if absf(level-old)<.00001:continue
    var key=Vector2i(x,z)

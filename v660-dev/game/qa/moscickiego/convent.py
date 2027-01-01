@@ -29,6 +29,13 @@ def check(folder):
     expected_trees=[(-466.978,-12.995,70.649),(-465.493,-12.486,97.845),(-457.188,-12.506,89.117)]
     require(len(trees)==3 and all(math.dist(tuple(map(float,entry.split(','))),point)<.01
                                   for entry,point in zip(trees,expected_trees)),'tree grades at 26')
+    roofs=[json.loads(line.removeprefix('TW_MOS 120 ')) for line in lines if line.startswith('TW_MOS 120 ')]
+    expected_roof=[(-498.663,99.07,-10.5503),(-498.286,102.773,-10.7544),
+                   (-492.566,102.588,-10.783),(-492.722,98.879,-10.58)]
+    require(len(roofs)==1 and len(roofs[0])==4 and all(math.dist(a,b)<.003
+            for a,b in zip(roofs[0],expected_roof)),'120_BUD cap')
+    require(sum(line.count('"osm-1036991611"') for line in lines
+                if line.startswith('TW_MOS shells '))==1,'120_BUD shell')
     for name in ('Shop','Rent','Gate','East'):
         require(parcels['DF7C']['verified_bodies'].get('OldTownEast/DF7C_'+name+':profile')==1,
                 'missing DF7C profile '+name)

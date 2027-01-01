@@ -1235,5 +1235,23 @@
         "18/17/13/9/9/8/5/4/5 · 46 ujęć, siedem brył. Bez przestawiania kontrolera 431+424+738+180 ruchów do obu progów."
       ]
     ]
+  ],
+  "osm-1036991611": [
+    "LOCAL_ACCEPTED",
+    "MOS-065",
+    "Wrota i kolor szacowane, kolanko pod gruntem. Osobne zadaszenie po stronie E0D5 poza zakresem.",
+    "Przy E0D5 zweryfikować odpływ, koronę i skręt od ulicy.",
+    [
+      [
+        "mos-28gc",
+        75,
+        "19/14/10/9/8/7/3/1/4 · 16 zimowych widoków, 33 trafienia we wrota i 999 próbek dojazdu."
+      ],
+      [
+        "mos-28gh",
+        85,
+        "19/15/11/9/9/8/5/4/5 · 31 widoków, osiem brył, w tym 120_BUD. Dwa przejazdy po 10 m. Poprawione mocowania, wysokość daszku i odwodnienie."
+      ]
+    ]
   ]
 }

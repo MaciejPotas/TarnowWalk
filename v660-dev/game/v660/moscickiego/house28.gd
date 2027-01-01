@@ -124,8 +124,8 @@ func street():
   else:axes.append([x,.937,2.348,1.638,"clinic" if x<10. else "shutter"])
  strip(0.,span,-.62,4.173,0.,axes,BLUE)
  part(span*.5,.135,.026,span,1.209,.103,TILE)
- part(.718,3.892,.046,.541,.334,.076,FRAME)
- kana_label("28",.718,BASE+3.892,.093,.00547,SLATE)
+ part(.556,3.892,.046,.541,.334,.076,FRAME)
+ kana_label("28",.556,BASE+3.892,.093,.00547,SLATE)
  part(10.2,3.762,.051,1.397,.398,.086,Color("eee3b9"))
  for j in 3:part(10.2,3.664+.096*j,.103,.931-.107*j,.032,.019,STEEL)
  for j in 4:
@@ -354,13 +354,13 @@ func roof28():
 
 func surroundings():
  var post=d.height(-482.47,77.9)-BASE
- rod(0.,post-.18,1.35,0.,post+2.886,1.35,.037,STEEL)
- solid(0.,post+1.398,1.35,.074,2.976,.074,"Parking")
- part(0.,post+2.637,1.35,.597,.681,.059,FRAME)
- part(0.,post+2.637,1.383,.56,.643,.012,Color("224b99"))
- part(0.,post+2.144,1.35,.57,.228,.048,FRAME)
+ rod(-.116,post-.18,1.35,-.116,post+2.886,1.35,.037,STEEL)
+ solid(-.116,post+1.398,1.35,.074,2.976,.074,"Parking")
+ part(-.116,post+2.637,1.35,.597,.681,.059,FRAME)
+ part(-.116,post+2.637,1.383,.56,.643,.012,Color("224b99"))
+ part(-.116,post+2.144,1.35,.57,.228,.048,FRAME)
  for a in [[-.102,2.631,.065,.431],[.018,2.814,.212,.064],[.019,2.629,.211,.061],[.117,2.722,.067,.185]]:
-  part(a[0],post+a[1],1.393,a[2],a[3],.012,FRAME)
+  part(a[0]-.116,post+a[1],1.393,a[2],a[3],.012,FRAME)
  for p in [Vector2(-485.4,74.9),Vector2(-488.3,75.4),Vector2(-493.6,76.5),Vector2(-496.5,76.9)]:
   var base=Vector3(p.x,d.height(p.x,p.y)-.06,p.y)
   for j in 5:m.tube(base+Vector3.UP*j*.192,base+Vector3.UP*(j+1)*.192,.057,OXBLOOD if j%2==0 else FRAME,GEO.MATTE,12)
@@ -368,7 +368,7 @@ func surroundings():
  plane(-480.261,91.485,-479.601,98.541)
  fence28(0.,3.04,STEEL,0)
  fence28(4.95,span,STEEL,1)
- plane(-479.601,98.541,-492.929,98.905)
+ plane(-479.601,98.541,-492.684,98.898)
  fence28(0.,span,OXBLOOD,2)
  var foot=Vector3(-480.09,d.height(-480.09,96.97)-.152,96.97)
  var top=Vector3(-480.09,-3.476,96.97)
