@@ -1021,54 +1021,166 @@ func lattice(x,y,z,w,tall):
  for s in S:box(x+s*w*.5,y+tall*.5,z,.066,tall,.061,IRON)
  for v in [y,y+tall]:box(x,v,z,w,.049,.067,IRON)
 
+static func three_probes(space):
+ var east=Vector3(318.965,0.,-70.978)
+ var west=Vector3(309.105,0.,-67.848)
+ var along=east.direction_to(west)
+ var street=along.cross(Vector3.UP)
+ var routes=[]
+ for offset in [1.01,1.35,1.75]:
+  routes.append([east+street*offset,west+street*offset,105])
+ for x in [1.37,5.15,6.85]:
+  for offset in [-.27,0.,.27]:
+   var p=east+along*(x+offset)
+   routes.append([p+street*.82,p+street*1.78,17])
+ return preload("res://v660/wekslarska13.gd").check_tracks(space,routes,"TW_W3_FOOT ")
+
+func three_bay(level,index,x,y,w,tall,entry=false):
+ var p=pt(x,y,0.)
+ if d.measuring:d.survey_bays.append(["DCF1",0,level,index,entry,p.x,p.z,p.y,w,tall])
+ if entry:
+  if not d.entrance_points.has("DCF1"):d.entrance_points["DCF1"]=[]
+  d.entrance_points["DCF1"].append([p,f.basis.z,f.basis.x,tall])
+  if d.measuring:d.survey_doors.append(["DCF1",p,f.basis.z,f.basis.x,tall,w,0,index])
+
+func three_door(index,x,bottom,w,tall):
+ var tint=[Color("966338"),DARK_OAK,Color("824233")][index]
+ var top=bottom+tall
+ var center=bottom+tall*.5
+ three_bay(0,index,x,center,w,tall,true)
+ box(x,center,.186,w+.116,tall+.05,.101,Color("564138"))
+ box(x,center,.238,w,tall,.071,tint)
+ d.box(pt(x,top-.263,.281),Vector3(w-.144,.394,.033),d.panes[0],f.basis.get_euler().y)
+ box(x,top-.503,.286,w,.075,.069,tint)
+ if index==1:
+  for i in 10:
+   box(x-.546+i*.121,bottom+.949,.289,.111,1.874,.037,tint.lightened(.025*(i%3)))
+  for j in 9:
+   box(x-.548+.137*j,top-.264,.329,.017,.427,.029,IRON,2)
+  box(x,top-.264,.331,w,.022,.031,IRON,2)
+  box(x,top+.248,.199,.178,.211,.106,ROCK)
+  beam(Vector3(x,top+.261,.229),Vector3(x-.221,top+.674,.919),.016,IRON,2)
+  beam(Vector3(x,top+.2,.218),Vector3(x-.137,top+.469,.563),.018,IRON,2)
+ elif index==0:
+  d.box(pt(x,bottom+1.062,.282),Vector3(w-.207,1.427,.037),d.panes[0],f.basis.get_euler().y)
+  box(x,bottom+.179,.281,w-.187,.209,.047,tint.darkened(.13))
+ else:
+  box(x,bottom+1.021,.285,w-.166,1.674,.034,tint.darkened(.176))
+  for j in 2:box(x,bottom+.541+j*.854,.304,w-.281,.721,.021,tint)
+ var grip=x+w*.347
+ for y in [.923,1.144]:dot(grip,bottom+y,.327,.031,GILD,.126)
+ box(grip,bottom+1.036,.385,.032,.257,.038,GILD,2)
+
+func three_lantern():
+ var u=.326
+ box(u,2.733,.212,.118,.582,.153,IRON,2)
+ beam(Vector3(u,2.719,.203),Vector3(u,2.719,1.189),.035,IRON,2)
+ beam(Vector3(u,2.462,.197),Vector3(u,2.719,.747),.024,IRON,2)
+ for j in 18:
+  var a=TAU*j/18.
+  var b=TAU*(j+1)/18.
+  beam(Vector3(u,2.841+.117*sin(a),.73+.213*cos(a)),Vector3(u,2.841+.117*sin(b),.73+.213*cos(b)),.015,IRON,2)
+ box(u,2.808,1.153,.086,.239,.092,IRON)
+ beam(Vector3(u,2.891,1.153),Vector3(u,2.925,1.153),.101,IRON,2,18)
+ beam(Vector3(u,3.019,1.153),Vector3(u,3.052,1.153),.185,IRON,2,18)
+ beam(Vector3(u,3.461,1.153),Vector3(u,3.499,1.153),.271,IRON,2,18)
+ profile(u,2.906,1.153,[[0.,.089],[.093,.138],[.134,.164]],IRON)
+ d.box(pt(u,3.257,1.153),Vector3(.269,.451,.269),d.lit,f.basis.get_euler().y)
+ for s in S:
+  for t in S:beam(Vector3(u+s*.118,3.006,1.153+t*.118),Vector3(u+s*.174,3.507,1.153+t*.174),.016,IRON)
+ profile(u,3.479,1.153,[[0.,.268],[.048,.278],[.222,.042],[.308,.017]],IRON)
+ display_light(u,3.179,1.427,2.17,.556)
+
+func three_tiles():
+ # Two tapered edges of the original street pitch, slightly raised.
+ var a=Vector3(-.005,8.018,.001)
+ var b=Vector3(10.339,8.088,.001)
+ var c=Vector3(.116,12.858,-9.834)
+ var e=Vector3(10.531,12.918,-9.822)
+ for j in 34:
+  var left=a.lerp(c,j/34.)
+  var right=b.lerp(e,j/34.)
+  var back=a.lerp(c,(j+1)/34.)
+  var end=b.lerp(e,(j+1)/34.)
+  var tone=Color("99543d").darkened((j%3)*.035)
+  m.layer(1).quad(f*left,f*right,f*end,f*back,f.basis*Vector3(0.,1.,.49),tone)
+  beam(left,right,.022,Color("713a2a"),1,6)
+ beam(c,e,.093,Color("854231"))
+ # The generic parcel walls stop at the eaves. Bridge each rake
+ # to the ridge with a triangular face behind the tile edges.
+ for side in S:
+  var tip=c if side<0. else e
+  var foot=a if side<0. else b
+  var rear=Vector3(.2232,7.954,-19.724) if side<0. else Vector3(10.7128,8.074,-19.584)
+  var low=Vector3(tip.x,7.929,tip.z)
+  m.layer(1).quad(f*foot,f*tip,f*low,f*low.lerp(foot,.003),f.basis.x*side,Color("dcd6c1"))
+  var ridge=Vector3(.1145,12.774,-9.9277) if side<0. else tip
+  if side<0.:m.layer(1).quad(f*tip,f*ridge,f*low,f*low.lerp(tip,.001),f.basis.x*side,Color("dcd6c1"))
+  m.layer(1).quad(f*low,f*ridge,f*rear,f*rear.lerp(low,.003),f.basis.x*side,Color("dcd6c1"))
+ for i in 52:
+  var t=(i+.5)/52.
+  beam(a.lerp(b,t),c.lerp(e,t),.019,Color("a15a46"),1,6)
+
 func cobbler():
- wall_field(Color("cbc9a1"),.187)
- box(L*.317,1.455,.245,L*.634,4.046,.151,Color("ebe392"))
- for y in [3.536,7.864]:step_band(L*.5,y,.279,L,ROCK)
+ three_tiles()
+ var cream=Color("dfdfbf")
+ var yellow=Color("ebcc75")
+ var red=Color("c98171")
+ box(L*.5,3.738,.002,L,8.48,.278,cream)
+ box(2.962,1.699,.154,5.924,4.351,.064,yellow)
+ box((L+5.924)*.5,1.57,.156,L-5.924,4.093,.058,red)
+ box(L*.5,3.939,.186,L,.152,.172,LIME)
+ box(L*.5,4.031,.221,L,.052,.203,Color("65584d"))
+ step_band(L*.5,7.828,.214,L,cream)
+ for pair in [[0.,.783],[1.957,4.497],[5.803,6.292],[7.408,L]]:
+  box((pair[0]+pair[1])*.5,.014,.194,pair[1]-pair[0],.687,.104,Color("a99b88"))
  for i in 5:
-  var x=L*[.102,.266,.506,.742,.907][i]
-  sash(x,5.427,1.171,2.079,IVORY,2,false,.283)
-  box(x,4.291,.432,1.384,.088,.276,SLATE)
-  if i in [0,1]:
-   sash(x,1.214,1.042,1.956,DARK_OAK,2,false,.389)
-   box(x,.241,.455,1.541,.562,.161,Color("a07752"))
- door(L*.514,-.297,.349,1.285,2.641,WOOD)
- display(L*.813,.335,3.037,1.986,.138)
- signboard(L*.813,2.309,.611,2.931,"FOLIA  GRAFICZNA",.181,Color("7d3924"),IVORY)
- plaque(L*.189,2.704,.438,"Szewstwo",.321,Color("291b13"))
- for j in 2:
-  var left=L*(.102+j*.164)
-  box(left,.224,.527,1.37,.722,.116,ROCK)
-  box(left,.589,.532,1.446,.068,.246,Color("9b603e"))
-  for k in 7:
-   for row in 4:
-    var tile=Color("80533c").lightened((k*3+row*2)%7*.023)
-    box(left-.573+.191*k,-.05+row*.175,.593,.178,.163,.027,tile)
-  box(left,1.601,.527,1.109,.063,.071,WOOD)
-  for s in S:box(left+s*.584,1.395,.552,.046,1.838,.181,Color("94704d"))
-  box(left,2.284,.564,1.333,.063,.207,Color("916448"))
-  for i in 4:
-   var leather=[Color("944a2d"),Color("64483b"),DARK_OAK,Color("c5854b")][(i+j)%4]
-   var u=left-.354+i*.237
-   box(u,.711,.633,.186,.134,.173,leather)
-   box(u-.029,.669,.64,.231,.063,.188,Color("5f4631"))
-   box(u-.036,.645,.647,.235,.017,.19,IRON)
-  box(left,.853,.652,.852,.023,.163,WOOD)
-  box(left,.991,.613,.437,.193,.038,Color("bb9e7d"))
-  plaque(left,.99,.645,"SZEWC",.079,STOUT)
-  box(left,1.138,.719,1.119,1.063,.028,Color(.378,.44,.454,.31),3)
- box(L*.723,.391,.59,.731,.529,.116,Color("984524"))
- for j in 5:box(L*.723,.173+.098*j,.663,.67,.011,.036,WOOD)
- for j in 2:
-  var lamp=L*(.101+j*.167)
-  display_light(lamp,1.878,1.017,2.38,.833)
-  box(lamp,2.228,.648,.757,.067,.117,STOUT)
-  d.box(pt(lamp,2.184,.658),Vector3(.658,.042,.087),d.lit,f.basis.get_euler().y)
- display_light(L*.804,1.852,.926,3.124,.935)
- box(L*.626,2.791,.332,.391,.412,.092,WOOD)
- signboard(L*.626,2.793,.381,.308,"3",.115,LIME,STOUT)
- box(L*.723,.246,.568,.753,.387,.421,Color("904825"))
- iron_lamp(.438,2.417,.785)
+  var x=[1.392,2.986,5.15,7.412,9.053][i]
+  three_bay(1,i,x,5.548,1.057,2.438)
+  five_pane(x,5.548,1.057,2.438,IVORY)
+  for s in S:box(x+s*.624,5.547,.214,.107,2.681,.179,cream)
+  box(x,6.841,.227,1.381,.173,.187,cream)
+  box(x,6.949,.228,1.453,.061,.215,LIME)
+ # Preserve seven sash calls followed by the former display's twelve draws.
+ for i in 7:rng.randf()
+ for i in 12:rng.randf_range(.119,.319)
+ three_door(0,1.37,.056,1.055,2.521)
+ three_door(1,5.15,.005,1.191,2.593)
+ three_door(2,6.85,-.031,.991,2.496)
+ three_bay(0,3,2.986,1.697,1.064,1.746)
+ five_pane(2.986,1.697,1.064,1.746,Color("98603c"))
+ box(2.986,.534,.211,1.161,.536,.119,Color("986e50"))
+ for j in 7:box(2.986,.361+j*.054,.275,1.037,.018,.026,Color("714a39"))
+ box(2.19,3.111,.186,3.297,.821,.015,Color("ebce7a"))
+ three_lantern()
+ var x=8.713
+ three_bay(0,4,x,1.572,2.366,1.693)
+ box(x,1.572,.208,2.482,1.822,.151,Color("794539"))
+ d.box(pt(x,1.572,.288),Vector3(2.334,1.647,.036),d.panes[0],f.basis.get_euler().y)
+ box(x,1.576,.321,.064,1.723,.087,WOOD)
+ box(x,2.191,.331,2.414,.057,.091,WOOD)
+ box(x,.682,.281,2.511,.072,.297,LIMESTONE)
+ for s in S:
+  var u=x+s*.598
+  box(u,1.495,.337,.757,.947,.089,Color("8b6a51"))
+  box(u,1.495,.386,.693,.877,.017,Color("b1a595") if s<0. else Color("895949"))
+  for j in 7:box(u,1.732-j*.067,.399,.511-.045*(j%3),.019,.021,LIME)
+ for u in [8.194,9.052]:
+  box(u,2.597,.477,.058,.069,.655,IRON)
+  beam(Vector3(u,2.437,.173),Vector3(u,2.594,.59),.022,IRON)
+ box(8.632,2.951,.484,1.112,.653,.516,Color("ded9ca"))
+ dot(8.486,2.947,.766,.268,ASH,.082)
+ for j in range(-5,6):
+  box(8.486,2.947+.043*j,.811,.512-.009*j*j,.016,.018,LIME)
+ for j in 8:box(8.941,2.784+.044*j,.751,.272,.017,.027,ASH)
+ box(7.902,.348,.237,.613,.564,.128,Color("544640"))
+ for j in 7:box(7.902,.181+.056*j,.301,.538,.018,.024,IRON)
+ var drain=L-.094
+ beam(Vector3(drain,-.28,.302),Vector3(drain,7.938,.302),.092,ASH,2)
+ beam(Vector3(.015,7.961,.369),Vector3(L,7.961,.369),.092,ASH,2)
+ for b in [.54,2.285,4.233,6.327]:
+  beam(Vector3(drain,b,.119),Vector3(drain,b,.309),.023,IRON,2)
+  beam(Vector3(drain,b-.028,.302),Vector3(drain,b+.028,.302),.107,IRON,2)
 
 static func five_probes(space):
  var east=Vector3(329.965,0.,-74.338)
@@ -1149,6 +1261,12 @@ func five_attic():
   box(x,10.214,.141,1.628,.636,.037,Color("aaa095"))
   box(x,10.192,.158,1.548,.566,.027,ivory)
  step_band(L*.5,10.937,.193,L,ivory)
+ var seam=[Vector3(318.9697,16.2941,-70.9806),Vector3(321.8598,16.3941,-61.4802),Vector3(324.5898,16.4941,-52.5502),Vector3(324.7197,15.994,-52.1104)]
+ for i in seam.size()-1:
+  var a=seam[i]
+  var b=seam[i+1]
+  m.layer(1).quad(Vector3(a.x,15.047,a.z),Vector3(b.x,15.047,b.z),b,a,f.basis.x,ivory)
+  m.tube(a,b,.044,Color("765549"),1,7,true)
  # The QA survey extractor retains only sloped triangles. Join the attic
  # to the sloping edges at the measured front vertices, also in the game.
  var outline=[Vector2(-.005,9.404),Vector2(4.271,12.434),Vector2(8.767,12.474),Vector2(9.488,12.474),Vector2(11.496,10.614)]
@@ -1468,6 +1586,16 @@ func wekslarska_seven():
    beam(Vector3(u,y,.299),Vector3(u,y+.041,.299),.082,IRON)
    beam(Vector3(u,y+.02,.14),Vector3(u,y+.02,.299),.019,IRON)
  beam(Vector3(.021,7.454,.367),Vector3(L-.015,7.454,.367),.093,ASH,2)
+ # One continuous stack at the join, shared by both gutter levels.
+ var riser=L-.089
+ var fifth=Vector3(329.965,5.68,-74.338)
+ var along=fifth.direction_to(Vector3(318.965,5.68,-70.978))
+ var socket=f.affine_inverse()*(fifth+along*.037+Vector3.UP*9.739+along.cross(Vector3.UP)*.427)
+ beam(Vector3(riser,7.408,.299),Vector3(riser,9.782,.299),.067,oak,2)
+ beam(Vector3(riser,9.748,.299),socket,.067,oak,2)
+ for y in [7.811,9.415]:
+  beam(Vector3(riser,y,.299),Vector3(riser,y+.049,.299),.086,IRON,2)
+  beam(Vector3(riser,y+.023,.299),Vector3(L+.118,y+.023,.091),.024,IRON,2)
  for u in [3.6,6.56]:seven_dormer(u)
  for j in 17:
   var z=-.327*j
