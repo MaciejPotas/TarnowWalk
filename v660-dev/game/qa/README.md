@@ -14,6 +14,8 @@ Użyj zyd5 z numerem 7 dla styku obu ścian. Elewacje nr 5 i 3 wymagają uruchom
 
 ## Żydowska 7 i Stara od C178
 
+Dla E08B użyj zyd2. Wyłącznie pomiarowa bryła narożnika z market.glb, sąsiad D76E do sprawdzenia wspólnego spustu i 28 trójkątów podłoża z Market floor przy styku Piekarskiej. Szary fragment podłoża w podglądzie pokazuje geometrię kolizji. Nie służy do oceny materiału. Sprawdź 27 widoków, zydowska2.check w obu logach, dodatkowo 21 prób dojścia do stopni i 6 przejść przez styk bez skoku w headless. Na styku trzy lokalne różnice wysokości 24,9-45,2 mm mają osobny pomiar. Dla Windows dodaj E08B do --baseline-only, zachowaj 7 kamer adresowych i 27 dodatkowych oraz powtórz zydowska2.check(log).
+
 Dla D76E uruchom zyd4. Jedna działka, 16 ujęć, 9 trójkątów dachu i 13 ścian z tła pomiarowego. Bezokienkowy probe wymaga sześciu dojść kontrolerem bez skoku i bada geometrię 10 okien oraz obu skrzydeł przez zydowska4.survey. W obu logach sprawdź zydowska4.check. Dla Windows zachowaj dotychczasowe sondy, dodaj D76E do --baseline-only i zweryfikuj 7 kamer adresowych oraz 16 dodatkowych kadrów. Po próbie --tw-probe --expanded --inspect sprawdź zydowska4.survey na zapisanej geometrii. Dla archiwalnych wersji do C184 obowiązują pierwotne osie z test_zydowska_four.
 
 Dla E08C użyj zyd6. Wycinek obejmuje tylko aptekę, dwa trójkąty połaci i 12 ujęć. W obu logach wymagaj zydowska6.check(log, True). Sprawdź 534 pozycje, 9 promieni, 4 kraty i wnękę 251 mm. Wspólne ściany E08E, E08D i D76E mają pozostać bez automatycznych otworów E08C. Przy pierwszej integracji dodaj E08C do --baseline-only i zachowaj C182 z DD17, DDE6 i DDB2. Wymagaj 7 kamer adresowych oraz wszystkich 12 detali E08C. Zweryfikuj też test_storefronts.check i zydowska6.check(log) na grze Windows.

@@ -129,48 +129,305 @@ func portal(x,w,head,rise,steps,tone,arch=false,z=.361,glazed=false):
   box(x,lip-.037,pos+.012,w+.233,.074,depth+.024,LIME)
   d.barrier(pt(x,lip-.227,pos+.012),Vector3(w+.233,.454,depth+.024)).basis=f.basis
 
-func number_two():
- # The southern wall fronts Żydowska. Six windows with the last four
- # closer together. The wall across the corner faces the narrow alley.
+# Plac Rybny 10, photographs 2020/2021. The party line at the left
+# carries the shared downpipe on D76E. Only one lamp belongs to No. 10.
+func shutter2(x,low,high,w,hinge=-1.):
+ var h=high-low
+ var y=(high+low)*.5
+ box(x,y,.477,w,h,.066,EBONY,2)
+ for band in S:
+  var hx=x+hinge*(w*.5-.026)
+  var hy=y+band*h*.315
+  box(hx,hy,.407,.072,.054,.214,IRON,2)
+  box(hx-hinge*.108,hy,.553,.286,.043,.018,IRON,2)
+  beam(Vector3(hx,hy-.081,.547),Vector3(hx,hy+.081,.547),.023,IRON,2,7)
+ for s in S:
+  box(x+s*(w*.5-.045),y,.522,.061,h,.039,IRON,2)
+  for t in S:box(x,y+s*h*.245+t*h*.202,.522,w-.063,.047,.03,IRON,2)
+  for t in S:
+   beam(Vector3(x-w*.41,y+s*h*.245-t*h*.191,.54),Vector3(x+w*.41,y+s*h*.245+t*h*.191,.54),.009,IRON,2,6)
+
+func pane2(x,w,low,high,tint):
+ var y=(low+high)*.5
+ var h=high-low
+ box(x,y,.278,w,h,.068,EBONY,2)
+ box(x,y,.319,w-.15,h-.164,.024,tint,3)
+ d.box(pt(x,y,.34),Vector3(w-.154,h-.166,.013),d.panes[0],f.basis.get_euler().y)
+ for s in S:
+  box(x+s*(w*.5-.054),y,.349,.067,h,.057,EBONY,2)
+  box(x,y+s*(h*.5-.054),.347,w,.066,.049,EBONY,2)
+ box(x,low-.021,.377,w+.046,.054,.276,ASHLAR_BASE,2)
+
+func threshold2(x,w,low,extension=0.):
+ box(x,low-.147,.535+extension*.5,w+.072,.294,.563+extension,ROCK,2)
+ box(x,low-.032,.547+extension*.5,w+.098,.064,.583+extension,LIME,2)
+ d.barrier(pt(x,low-.147,.547+extension*.5),Vector3(w+.098,.294,.583+extension)).basis=f.basis
+ box(x+w*.369,low+1.123,.387,.032,.308,.085,GILD,2)
+ if d.measuring:print("TW_E08B_STEP ",JSON.stringify([pt(x,low,.547).x,pt(x,low,.547).z,x,low,w]))
+
+func rybny10():
+ plane(Vector2(283.425,-163.238),Vector2(268.935,-159.018))
+ var split=4.101
+ var top=21.159
+ var light=Color("f2e7de")
+ var pink=Color("eddaca")
+ var rose=Color("d4a897")
+ var low=level(L*.5)-1.559
+ var lip=level(3.149,.88)+.128
+ # No belt across the left pair. The storey break also drops here.
+ box(split*.5,16.199,.142,split,9.92,.17,light)
+ box((L+split)*.5,16.199,.142,L-split,9.92,.17,pink)
+ box(L*.5,(low+11.25)*.5,.143,L,11.25-low,.17,rose)
+ d.barrier(pt(L*.5,(low+11.25)*.5,.208),Vector3(L,11.25-low,.299)).basis=f.basis
+ var holes=[[1.551,1.173,8.29,10.479],[3.149,1.209,lip,10.479]]
+ four_course(low,11.293,Color("d9b8a7"),holes,0.,split)
+ four_course(low,12.035,rose,[[5.402,1.183,8.347,10.489],[7.194,1.183,8.347,10.489],[13.965,.516,level(13.965)+.31,level(13.965)+.903]],split,L)
+ step_band(L*.5,21.128,.33,L,ALMOND)
+ box(.5*L,20.321,.283,L-.53,.091,.149,LATTE)
+ box(.5*L,20.406,.273,L-.53,.056,.152,ALMOND)
+ box(split*.5,11.298,.408,split,.074,.133,ALMOND)
+ for y in [12.035,16.081]:
+  box((split+L)*.5,y,.366,L-split,.112,.279,LATTE)
+  box((split+L)*.5,y+.071,.414,L-split,.041,.219,ALMOND)
+ var axes=[1.551,3.149,5.402,7.194,10.295,12.891]
+ for i in 6:
+  var x=axes[i]
+  var w=1.189 if i<4 else 1.316
+  for y in [14.012,18.066]:
+   plain_sash(x,y,w,2.127,IVORY)
+   for s in S:box(x+s*(w*.5+.053),y,.333,.077,2.289,.13,ALMOND)
+   box(x,y+1.129,.347,w+.193,.079,.157,ALMOND)
+  if i in [0,5]:
+   box(x,20.694,.253,.57,.289,.069,ASHLAR_BASE)
+   box(x,20.689,.294,.469,.211,.034,DARK)
+   for j in 3:box(x,20.621+.069*j,.324,.45,.013,.028,IRON,2)
+ pane2(1.551,1.173,8.29,10.479,Color("62716c"))
+ pane2(3.149,1.209,lip,10.479,Color("485250"))
+ threshold2(3.149,1.209,lip)
+ box(3.149,lip+.195,.352,1.086,.375,.044,EBONY,2)
+ shutter2(.593,8.29,10.479,.687,1.)
+ for x in [5.402,7.194]:
+  pane2(x,1.183,8.347,10.489,Color("566364"))
+  box(x,9.37,.362,.973,.817,.021,Color("d5d3c4"),2)
+  for j in 3:box(x,9.547-j*.176,.379,.708 if j==1 else .466,.036,.009,Color("785750"),2)
+ for x in [4.487,6.298,8.109]:shutter2(x,8.347,10.489,.591)
+ for s in S:shutter2(12.891+s*.299,8.327,10.494,.589,s)
+ hatch(13.965,level(13.965)+.31,level(13.965)+.903,.516)
+ iron_lamp(.671,10.973,1.029)
+ display_light(.671,11.182,1.231,3.32,.497)
+ var x=L-.091
+ var y=level(x)
+ beam(Vector3(x-.429,y+.036,.533),Vector3(x-.429,y+1.17,.533),.083,EBONY,2)
+ beam(Vector3(x-.429,y+1.17,.533),Vector3(x,y+1.39,.533),.062,ASHLAR_BASE,2)
+ beam(Vector3(x,y+1.39,.533),Vector3(x,21.14,.533),.062,ASHLAR_BASE,2)
+ for j in 6:
+  var clip=y+2.005+j*2.347
+  if clip<20.93:box(x,clip,.369,.149,.038,.423,IRON,2)
+ box(x-.429,y+.88,.45,.196,.056,.29,IRON,2)
+ for sign_x in [9.643,14.363]:
+  var ground=level(sign_x,.951)
+  beam(Vector3(sign_x,ground-.1,.951),Vector3(sign_x,ground+3.038,.951),.03,IRON,2)
+  box(sign_x,ground+2.735,.974,.499,.616,.059,ASHLAR_BASE,2)
+  box(sign_x,ground+2.735,1.012,.454,.569,.019,Color("28518a"),2)
+  plaque(sign_x,ground+2.735,1.028,"P",.397,IVORY)
+  d.barrier(pt(sign_x,ground+1.49,.951),Vector3(.06,3.126,.06)).basis=f.basis
+ # Visible roof silhouettes. Their setback is estimated from street photos.
+ box(5.604,22.966,-3.908,2.214,2.382,1.055,Color("95877a"),2)
+ box(5.604,24.133,-3.91,2.379,.102,1.143,EBONY,2)
+ for s in S:
+  for t in S:box(5.604+s*.973,24.339,-3.91+t*.419,.056,.392,.052,IRON,2)
+ box(5.604,24.53,-3.91,2.617,.102,1.404,IRON,2)
+ box(5.512,22.354,-2.015,1.063,1.421,1.387,ASHLAR_BASE,2)
+ box(5.512,22.574,-1.301,.817,.689,.077,IVORY,2)
+ box(5.512,22.574,-1.25,.698,.575,.039,Color("475454"),2)
+ box(5.512,23.091,-2.013,1.236,.091,1.54,EBONY,2)
+ box(8.852,22.78,-3.297,.525,1.618,.546,LATTE)
+ box(8.852,23.574,-3.297,.639,.109,.631,IRON,2)
+
+
+func south_two():
  plane(Vector2(274.845,-136.238),Vector2(289.435,-140.178))
  wall(20.475,12.113,ALMOND,BISQUE)
  step_band(L*.5,16.186,.341,L,LATTE)
+ var low=level(L*.5)-1.4
+ var home=level(7.38,.889)+.123
+ var shop=level(11.04,.889)+.116
+ four_course(low,12.097,BISQUE,[[4.12,.627,level(4.12)+.261,level(4.12)+.763],
+  [7.38,1.102,home,10.44],[8.981,.627,level(8.981)+.261,level(8.981)+.763],
+  [11.04,1.346,shop,10.427],[13.594,1.275,7.739,10.464]])
  for x in [1.32,4.501,7.728,9.685,11.776,13.859]:
   plain_sash(x,14.01,1.203,2.213,IVORY)
   plain_sash(x,18.022,1.224,2.159,IVORY)
   step_band(x,15.479,.359,1.464,ALMOND)
-  box(x,19.914,.254,.553,.226,.083,ASHLAR_BASE)
  for x in [4.12,8.981]:hatch(x,level(x)+.261,level(x)+.763,.627)
- portal(7.38,1.102,10.44,.199,2,EBONY)
- portal(11.04,1.346,10.427,.126,1,CHERRY,false,.361,true)
- hatch(13.594,7.739,10.464,1.275,true)
- downpipe(L-.331,20.614)
- beam(Vector3(11.82,11.502,.186),Vector3(11.82,11.502,1.292),.032,IRON,2)
- box(11.82,10.926,1.041,.121,1.09,.513,EBONY)
- box(11.82,10.926,1.041,.147,.977,.421,IVORY)
+ four_leaf(7.38,1.102,home,10.44,false)
+ threshold2(7.38,1.102,home)
+ box(8.216,10.321,.453,.245,.312,.04,IVORY,2)
+ plaque(8.216,10.321,.48,"2",.182,EBONY)
+ box(5.148,level(5.148)+.469,.446,.754,.878,.044,ASHLAR_BASE,2)
+ box(6.11,level(6.11)+1.373,.455,.442,.42,.061,LIME,2)
+ dot(6.11,level(6.11)+1.373,.495,.123,Color("713534"),.038,2)
+ for x in [1.51,3.98,5.51,7.993,9.503,12.868,14.601]:
+  dot(x,9.667,.438,.064,IRON,.029,2)
+  for j in 3:box(x,9.63+j*.036,.457,.089,.009,.012,LATTE,2)
+ memory_two()
+ pane2(11.04,1.346,shop,10.427,CHERRY)
+ threshold2(11.04,1.346,shop)
+ for y in [shop+.239,shop+.93,shop+1.619,9.782]:box(11.04,y,.356,1.244,.079,.063,CHERRY,2)
+ for s in S:box(11.04+s*.543,(shop+10.427)*.5,.356,.072,10.427-shop,.062,CHERRY,2)
+ pane2(13.594,1.275,7.739,10.464,EBONY)
+ for j in 6:box(13.594+(j-2.5)*.177,9.1,.381,.012,2.596,.014,IRON,2)
+ for y in [8.194,9.116,10.038]:box(13.594,y,.388,1.178,.016,.018,IRON,2)
+ for j in 3:
+  var cx=13.594+(j-1)*.34
+  for s in S:arc(cx+s*.076,8.193,.408,.069,.046,.008,GILD,0.,TAU)
+  box(cx,8.209,.405,.035,.012,.014,GILD,2)
+ plaque(13.594,10.781,.456,"OPTYK",.247,EBONY)
+ four_spout(L-.164,20.435,false)
  var original=f
+ var sx=12.231
+ box(sx,11.245,.456,.136,.627,.088,IRON,2)
+ beam(Vector3(sx,11.502,.444),Vector3(sx,11.502,1.689),.021,IRON,2)
+ box(sx,10.926,1.323,.096,1.008,.492,EBONY,2)
+ box(sx,10.926,1.323,.115,.925,.421,IVORY,2)
+ for z in [1.159,1.484]:box(sx,11.454,z,.016,.091,.022,IRON,2)
+ f=original*Transform3D(Basis(Vector3.UP,-PI*.5),Vector3(sx,0.,0.))
+ arc(.718,11.269,0.,.208,.197,.016,IRON,-.27*PI,PI*1.41)
+ arc(.991,11.398,0.,.093,.096,.014,IRON,0.,TAU)
+ arc(1.335,11.379,0.,.198,.099,.013,IRON)
  for s in S:
-  f=original*Transform3D(Basis(Vector3.UP,s*PI*.5),Vector3(11.82+s*.08,10.926,1.041))
-  for j in 5:plaque(0.,.333-.165*j,.002,"OPTYK"[j],.124,EBONY)
+  f=original*Transform3D(Basis(Vector3.UP,s*PI*.5),Vector3(sx+s*.065,10.926,1.323))
+  for j in 5:plaque(0.,.364-.162*j,.002,"OPTYK"[j],.143,Color("921520"))
+  for side in S:arc(side*.072,-.389,.009,.067,.041,.009,EBONY,0.,TAU)
  f=original
- display_light(11.82,10.746,1.389,3.911,1.09)
- display_light(7.389,10.673,1.012,3.319,.695)
- # Fish Square. The two sides of the front are visible in MZB 2 and 4.
- # The location of the middle grilles is a reconstruction.
- plane(Vector2(283.425,-163.238),Vector2(268.935,-159.018))
- wall(21.159,12.102,ALMOND,BISQUE)
- for i in 6:
-  var x=L*(i+.54)/6.
-  plain_sash(x,14.264,1.266,2.196,IVORY)
-  plain_sash(x,18.303,1.266,2.24,IVORY)
-  box(x,20.46,.259,.601,.233,.103,ASHLAR_BASE)
-  if i==3:portal(x,1.479,10.814,.209,2,EBONY)
-  else:hatch(x,8.392,10.729,1.37)
-  if i in [0,2,4]:hatch(x,level(x)+.143,level(x)+.574,.73)
- for u in [2.478,10.031]:
-  iron_lamp(u,11.212,1.028)
-  display_light(u,10.882,1.081,4.264,.858)
- downpipe(L-.457,21.221)
+ display_light(sx,10.746,1.638,2.993,.478)
+ display_light(7.389,10.673,1.012,3.319,.423)
+
+func memory_two():
+ var x=2.721
+ var low=level(x)
+ var top=low+2.86
+ var bronze=Color("4b4438")
+ box(x,top-.299,.448,.603,.609,.043,bronze,2)
+ fan_head(x,top,.472,.301,bronze,2)
+ arc(x,top,.487,.283,.28,.014,IRON)
+ for s in S:
+  box(x+s*.128,top-.313,.476,.227,.486,.023,EBONY,2)
+  fan_head(x+s*.128,top-.07,.486,.113,EBONY,2)
+  for j in 6:box(x+s*.128,top-.151-j*.058,.492,.166,.008,.009,bronze,2)
+  beam(Vector3(x+s*.676,top-.161,.44),Vector3(x+s*.622,top-.298,.518),.021,IRON,2)
+  box(x+s*.143,top-.736,.452,.22,.031,.028,bronze,2)
+  var pole=x-.297+s*.824
+  beam(Vector3(pole,low-.081,.686),Vector3(pole,low+1.858,.686),.031,IRON,2)
+  d.barrier(pt(pole,low+.861,.686),Vector3(.069,1.898,.069)).basis=f.basis
+ for j in 5:
+  var y=low+1.692-j*.248
+  box(x-.297,y,.686,1.619,.223,.061,Color("462d28"),2)
+  plaque(x-.291,y,.723,["Cmentarz żydowski","Bima","Muzeum","Mauzoleum gen. J. Bema","P    i"][j],.077,IVORY)
+  if j==3:
+   box(x-.963,y,.728,.012,.129,.014,IVORY,2)
+   for s in S:box(x-.963+s*.021,y+.04,.728,.011,.063,.014,IVORY,2,s*.697)
+   continue
+  var sign_dir=1. if j<3 else -1.
+  box(x-.963,y,.728,.129,.012,.014,IVORY,2)
+  for s in S:box(x-.963+sign_dir*.04,y+s*.021,.728,.063,.011,.014,IVORY,2,-s*sign_dir*.697)
+ d.barrier(pt(x-.297,low+1.195,.686),Vector3(1.619,1.214,.062)).basis=f.basis
+
+func piekarska(side):
+ var low=level(L*.5)-1.4
+ if side==0:
+  var lip=level(1.997,.9)+.127
+  var left=level(9.314,.9)+.119
+  var right=level(13.149,.9)+.114
+  four_course(low,12.065,Color("d59878"),[
+   [1.997,1.329,lip,10.527],[5.734,1.521,8.209,10.465],
+   [9.314,1.416,left,10.917],[13.149,1.418,right,10.917]])
+  four_leaf(1.997,1.329,lip,10.527,false)
+  threshold2(1.997,1.329,lip,.09)
+  for s in S:shutter2(1.997+s*.341,lip+.02,10.541,.679,s)
+  d.barrier(pt(1.997,(lip+10.54)*.5,.477),Vector3(1.361,10.54-lip,.066)).basis=f.basis
+  pane2(5.734,1.521,8.209,10.465,IRON)
+  for s in S:shutter2(5.734+s*1.126,8.209,10.465,.724,-s)
+  for pair in [[9.314,left],[13.149,right]]:
+   var x=pair[0]
+   pane2(x,1.416,pair[1],10.207,EBONY)
+   threshold2(x,1.416,pair[1])
+   fan_head(x,10.205,.318,.709,Color("744432"),2)
+   for j in 20:
+    var a=PI*j/20.
+    var b=PI*(j+1)/20.
+    var u=x+.71*cos(a)
+    var v=x+.71*cos(b)
+    var y=10.205+.71*sin(a)
+    var z=10.205+.71*sin(b)
+    m.layer(1).quad(pt(v,z,.427),pt(u,y,.427),pt(u,10.941,.427),pt(v,10.941,.427),f.basis.z,Color("d59878"))
+    var n=f.basis*Vector3(-cos((a+b)*.5),-sin((a+b)*.5),0.)
+    m.layer(1).quad(pt(u,y,.304),pt(v,z,.304),pt(v,z,.427),pt(u,y,.427),n,Color("ba7759"))
+   box(x,10.196,.396,1.428,.077,.112,EBONY,2)
+   box(x,pair[1]+.186,.368,1.337,.309,.056,EBONY,2)
+   box(x,9.693,.36,1.354,.056,.054,EBONY,2)
+   for s in S:shutter2(x+s*1.102,pair[1],10.209,.713,-s)
+  four_spout(L-.146,21.14,false)
+ else:
+  # Common transom across the large display and the door nearest Zydowska.
+  var lip=level(5.66,.88)+.117
+  four_course(low,12.065,Color("edc7b0"),[[2.846,4.117,7.994,10.431],[5.66,1.409,lip,10.431]])
+  pane2(2.846,4.117,7.994,10.431,EBONY)
+  pane2(5.66,1.409,lip,10.431,EBONY)
+  threshold2(5.66,1.409,lip)
+  box(4.932,9.209,.445,.087,2.452,.057,EBONY,2)
+  box(3.579,9.859,.453,5.592,.071,.061,EBONY,2)
+  for x in [2.148,3.535]:box(x,9.203,.359,.067,2.339,.042,EBONY,2)
+  for j in 3:
+   var x=1.472+j*1.377
+   box(x,8.328,.363,.954,.417,.027,ALMOND,2)
+   for k in 3:box(x+(k-1)*.201,8.385,.389,.121,.137,.025,[LATTE,CARVED,ROSE][k],2)
+  box(5.66,lip+.127,.36,1.314,.211,.047,EBONY,2)
+  box(5.66,8.211,.361,1.314,.057,.032,EBONY,2)
+  four_spout(L-.176,20.48,false)
+
+static func shops_two():
+ return [[Vector3(274.845,0.,-136.238),Vector3(289.435,0.,-140.178),[7.38,11.04]],
+  [Vector3(283.425,0.,-163.238),Vector3(268.935,0.,-159.018),[3.149]],
+  [Vector3(268.935,0.,-159.018),Vector3(272.285,0.,-144.298),[1.997,9.314,13.149]],
+  [Vector3(272.285,0.,-144.298),Vector3(274.265,0.,-136.558),[5.66]]]
+
+static func walks_two(space):
+ var routes=[]
+ var probes=[]
+ for face in shops_two():
+  var a=face[0]
+  var b=face[1]
+  var axis=a.direction_to(b)
+  var out=axis.cross(Vector3.UP)
+  for offset in [1.419,1.641,1.841]:
+   routes.append([a+out*offset,b+out*offset,ceili(a.distance_to(b)*12.)])
+  for x in face[2]:
+   for dx in [-.251,0.,.251]:
+    var base=a+axis*(x+dx)
+    routes.append([base+out*2.016,base+out*1.272,17])
+    var row=[]
+    for z in [.681,.976]:
+     var start=base+out*z
+     var hit=space.intersect_ray(PhysicsRayQueryParameters3D.create(start+Vector3.UP*8.15,start+Vector3.UP*5.61,1))
+     if not hit:return false
+     row.append(hit.position.y)
+    for y in [7.839,8.514,9.613]:
+     var point=base+Vector3.UP*y
+     var ray=space.intersect_ray(PhysicsRayQueryParameters3D.create(point+out*1.78,point-out*.051,1))
+     if not ray:return false
+     row.append((ray.position-point).dot(out))
+    probes.append(row)
+ print("TW_E08B_PORTALS ",JSON.stringify(probes))
+ # Piekarska exceeds the default ray origin of 7.451 m.
+ for route in routes:
+  route[0]+=Vector3.UP
+  route[1]+=Vector3.UP
+ return preload("res://v660/wekslarska13.gd").check_tracks(space,routes,"TW_E08B_FOOT ")
+
+func number_two():
+ south_two()
+ rybny10()
  for side in 2:
   var mid=Vector2(272.285,-144.298)
   if side==0:plane(Vector2(268.935,-159.018),mid)
@@ -184,12 +441,7 @@ func number_two():
    plain_sash(x,14.206,1.213,2.175,IVORY)
    plain_sash(x,18.035,1.224,2.087,IVORY)
    step_band(x,15.632,.321,1.557,ALMOND)
-   if side==0:
-    if i==0:portal(x,1.329,10.527,.226,2,EBONY)
-    elif i==1:hatch(x,8.238,10.451,1.598,true)
-    else:portal(x,1.416,10.074,.146,1,CHERRY,true)
-   else:portal(x,1.611,9.981,.138,1,EBONY,true)
-  downpipe(L-.338,top)
+  piekarska(side)
  plane(Vector2(274.265,-136.558),Vector2(274.845,-136.238))
  wall(20.495,12.102,ALMOND,BISQUE)
 
@@ -406,8 +658,8 @@ func four_leaf(x,w,foot,head,glazed):
 
 # Build the outer coat in courses, leaving the jambs open to the
 # separate timber frames. The original structural wall remains behind.
-func four_course(low,high,tone,holes):
- var left=0.
+func four_course(low,high,tone,holes,left=0.,right=-1.):
+ if right<0.:right=L
  for opening in holes:
   var x=opening[0]
   var w=opening[1]
@@ -421,7 +673,7 @@ func four_course(low,high,tone,holes):
   for side in S:
    box(x+side*(w*.5-.006),(sill+head)*.5,.332,.018,head-sill,.184,tone.darkened(.103))
   left=x+w*.5
- box((left+L)*.5,(low+high)*.5,.331,L-left,high-low,.19,tone)
+ box((left+right)*.5,(low+high)*.5,.331,right-left,high-low,.19,tone)
 
 func four_sash(x,y,w,h,upper):
  var timber=CHERRY if upper else EBONY
@@ -487,7 +739,8 @@ func four_spout(x,top,branch):
  beam(Vector3(x,base+1.231,.519),Vector3(x,top,.519),.063,metal,2)
  for band in [.202,1.121,1.23,2.38,4.213,6.21,8.48,10.36,12.77]:
   if base+band>top-.09:continue
-  box(x,base+band,.484,.154,.038,.214,IRON,2)
+  if address==2:box(x,base+band,.4,.154,.038,.382,IRON,2)
+  else:box(x,base+band,.484,.154,.038,.214,IRON,2)
  if branch:
   beam(Vector3(x,top-.691,.519),Vector3(x+.223,top-.683,.519),.056,metal,2)
   beam(Vector3(x+.223,top-.683,.519),Vector3(x+.302,top-.418,.451),.056,metal,2)

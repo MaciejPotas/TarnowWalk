@@ -305,6 +305,23 @@ class SpotTest(unittest.TestCase):
                     if area=='kreta4' and token=='0.963355':continue
                     with self.assertRaises(ValueError):z13.check(fixture.replace(token,'99',1),True,single=area=='kreta4')
                 start+=fixture
+            if area=='zyd2':
+                import zydowska2 as z2
+                fixture='TW_ARCH_SLOPES {"D76E":9}\nTW_E08B_RIM 84\nTW_E08B_SURVEY 138 box\n'
+                probes=[]
+                walks=[]
+                for (axis,top,width),depth in zip(z2.STEPS,z2.DEPTH):
+                    fixture+='TW_E08B_STEP '+json.dumps([0,0,axis,top,width])+'\n'
+                    for s in [-.25,0.,.25]:
+                        probes.append([top,top-.123,depth,depth,depth])
+                        walks.append([axis,s,s,depth+.31,top,24])
+                crossing=[[d,v,2.64,.001,0] for d in [1.419,1.641,1.841] for v in [-1,1]]
+                routes=[[7.11]*n for n in z2.ROUTES]
+                for k,v in [('PORTALS',probes),('FOOT',routes),('WALK',walks),('CROSS',crossing)]:
+                    fixture+='TW_E08B_'+k+' '+json.dumps(v)+'\n'
+                for token in ('0.51','TW_E08B_STEP','7.11','2.64','1.419','TW_E08B_WALK','RIM 84','0.3575'):
+                    with self.assertRaises(ValueError):z2.check(fixture.replace(token,'99',1),True,True)
+                start+=fixture
             if area=='zyd4':
                 import zydowska4 as z4
                 fixture='TW_ARCH_SLOPES {"D76E":9}\n'+'TW_FOUR_WALL triangle\n'*13

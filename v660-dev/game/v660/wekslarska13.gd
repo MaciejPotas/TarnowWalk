@@ -325,7 +325,9 @@ static func check_tracks(space,routes,key):
   for j in route[2]:
    var pos=route[0].lerp(route[1],float(j)/(route[2]-1))
    var hit=space.intersect_ray(PhysicsRayQueryParameters3D.create(pos+Vector3.UP*7.451,pos+Vector3.UP*2.7,1))
-   if not hit:return false
+   if not hit:
+    print("TW_TRACK_NO_FLOOR ",key,pos)
+    return false
    q.transform=Transform3D(Basis.IDENTITY,hit.position+Vector3.UP*.931)
    if not space.intersect_shape(q,1).is_empty():
     print("W13 obstruction ",pos)
