@@ -1,5 +1,9 @@
 # QA Tarnów Walk 3D 6.6.0
 
+## Kapitulna 12 od C203
+
+Wybierz kap12. Generuj tylko DC66, E0B3 i E0B2 z lokalnym terenem i fragmentem dachu. W obu logach wymagaj kap12.check. Sprawdź kontakt na stopniu i trzy dojścia kontrolerem bez okna. Środkowa brama zastąpiła skrajne prawe drzwi. Zmiana liczby okien E0B3 dotyczy również wycinka kap10. Dla Windows po C201 użyj --baseline-only DC66,E0B3 i zachowaj 1278 pierwotnych ujęć. Dochodzi 24 + 22.
+
 ## Kapitulna 10 od C202
 
 Wybierz kap10. Wycinek obejmuje tylko E0B4, DC66 i E0B3, lokalne podłoże i fragment dachu pomiarowego. Użyj kap10.check w obu logach. W headless wymagaj trzech prób dojścia kontrolerem do prawej części kraty. Zachowaj światło na styku z nr 8 i sprawdź regresję przejścia przez osobny kap8 bez okna. Liczba otworów i wejść w tej próbie uwzględnia zmianę DC66. Porównanie Windows z C201 wymaga 1278 dotychczasowych kadrów i --baseline-only DC66 (7 + 17). Nie powtarzaj --market-fronts z poprzedniego przejścia.

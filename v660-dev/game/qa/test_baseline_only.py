@@ -14,6 +14,17 @@ class ExtraBaselines(unittest.TestCase):
             with self.assertRaises(ValueError):new_baselines(old,(old|extra)-{key},ids,[],fronts=True)
         with self.assertRaises(ValueError):new_baselines(old-KAP13_DETAILS,old|extra,ids,[],fronts=True)
 
+    def test_kapitulna12(self):
+        from historic_check import KAP12_DETAILS,KAP10_DETAILS
+        ids=['DC66']
+        old={'views/DC66-'+v for v in VIEWS|{'control'}}|KAP10_DETAILS
+        extra={'views/E0B3-'+v for v in VIEWS|{'control'}}|KAP12_DETAILS
+        self.assertEqual(len(extra),22)
+        self.assertEqual(new_baselines(old,old|extra,ids,['E0B3']),sorted(extra))
+        for key in extra:
+            with self.assertRaises(ValueError):new_baselines(old,(old|extra)-{key},ids,['E0B3'])
+        with self.assertRaises(ValueError):new_baselines(old-KAP10_DETAILS,old|extra,ids,['E0B3'])
+
     def test_kapitulna10(self):
         from historic_check import KAP8_DETAILS,KAP10_DETAILS
         ids=['E0B4']

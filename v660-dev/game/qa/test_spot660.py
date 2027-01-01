@@ -419,9 +419,30 @@ class SpotTest(unittest.TestCase):
                     if area=='kreta4' and token=='0.963355':continue
                     with self.assertRaises(ValueError):z13.check(fixture.replace(token,'99',1),True,single=area=='kreta4')
                 start+=fixture
+            if area=='kap12':
+                import kap12
+                fixture='TW660 access totals [25,149,13]\n'
+                for level in range(2):
+                    for i,u in enumerate((1.611,3.966,7.175,10.367,12.761)):
+                        door=not level and i==2
+                        values=kap12.GATE if door else [247.22+u*.990818+.0288,-181.23-u*.135206+.211,
+                                                           14.226 if level else 10.061,1.169,2.369 if level else 2.094]
+                        fixture+='TW660 bay '+json.dumps(['E0B3',0,level,i,door,*values])+'\n'
+                x,z,y,w,h=kap12.GATE
+                top='test/E0B3_Tread'
+                samples=[[grade,support,0,'test/Lot_E0B3'] for grade,support in
+                         [(8.12439,top),(7.997,'ground'),(7.999,'ground')]]
+                fixture+='TW660 access path '+json.dumps(['E0B3',x,z,y,h,.135206,.990818,samples])+'\n'
+                for label,v in [('grid',[None]*9),('clearance',[None]*15),('stance',[[]]*5),('paving',[[0,1,0,[]]]*5)]:
+                    fixture+='TW660 door '+label+' '+json.dumps(['E0B3',0,2,[top] if label=='paving' else [],v])+'\n'
+                moves=[[7.175,v,v,.313,8.12439,15] for v in (-.25,0,.25)]
+                walk=fixture+'TW_K12_WALK '+json.dumps(moves)+'\n'
+                for key in ('7.175','E0B3_Tread','Lot_E0B3','TW660 door paving','1.531','TW660 bay'):
+                    with self.assertRaises(ValueError):kap12.check(walk.replace(key,'0',1),True,True)
+                start+=walk
             if area=='kap10':
                 import kap10
-                fixture='TW660 access totals [31,145,12]\n'
+                fixture='TW660 access totals [31,140,12]\n'
                 for level in range(2):
                     for i in range(5):
                         door=not level and i in (1,2,4)
