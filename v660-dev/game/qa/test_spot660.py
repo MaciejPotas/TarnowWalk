@@ -275,7 +275,7 @@ class SpotTest(unittest.TestCase):
                     with self.assertRaises(ValueError):z2.check(fixture.replace(token,'99',1),True)
                 with self.assertRaises(ValueError):z2.check(fixture+'TW660 access path ["DCF2",309,-47]\n')
                 start+=fixture
-            if area=='zyd9':
+            if area in ('zyd9','zyd11'):
                 import zydowska9 as z9
                 fixture='TW_ARCH_SLOPES {"D828":7}\n'
                 for s,k,i,*ref in z9.WINDOWS:
@@ -288,6 +288,15 @@ class SpotTest(unittest.TestCase):
                 fixture+='TW_D828_FOOT '+json.dumps(tracks)+'\n'
                 for token in ('TW_D828_FOOT','321.961823','2.45','2.14','5.696053','5.866096','5.713218','0.012','0.00018','Lot_D828','false'):
                     with self.assertRaises(ValueError):z9.check(fixture.replace(token,'99',1),True)
+                if area=='zyd11':
+                    import zydowska11 as z11
+                    fixture=fixture.replace('{"D828":7}','{"D828":7,"DCFA":21}')
+                    for key,v in z11.PROFILES.items():
+                        fixture+='TW_DCFA_'+key+' '+json.dumps(v)+'\n'
+                    tracks=[[a+(b-a)*j/58 for j in range(59)] for a,b in z11.TRACKS]
+                    fixture+='TW_DCFA_FOOT '+json.dumps(tracks)+'\n'
+                    for token in ('0.588426','12.414','8.051403','-0.962216','5.446486','5.35103','TW_D828_FOOT','"DCFA":21'):
+                        with self.assertRaises(ValueError):z11.check(fixture.replace(token,'99',1),True)
                 start+=fixture
             if area=='zak4':
                 import zakatna4 as z4

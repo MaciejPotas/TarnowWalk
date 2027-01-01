@@ -35,7 +35,7 @@
     "licenses/Walowa.txt": "403e2909bca3e755c6a5e6630063dd06deb0dbb91800e8d78de5481b9c232a92"
   },
   "files_revision": "W660C169",
-  "revision": "W660C170",
+  "revision": "W660C171",
   "source": {
     "k63/arch.gd": "e2b160e6071025f7a2d4372d7c4a0e180c832862d0951aa299b88aebfd62c059",
     "k63/backdrop.gd": "cb72f5c1cb45cad7cdc16d73e5ff59c6acf88e417a62bbe20fabd255e1a6f1ec",
@@ -106,7 +106,7 @@
     "v660/church_steps.gd": "34b4db94a12a4e5d94d07bb4196609b9915d9ae12a0513ba246781b132b783c5",
     "v660/city_bus.gd": "2acf0f36272ef5939157aec25444155b59ace30c4874e550847ae310b7bc16af",
     "v660/climate.gd": "3d208724a8c2ad0e35d2a65dd55b0a2f923f291174c954c76517993f3b2a21ab",
-    "v660/closed_doors.gd": "75cc3e478d63784df37046879f748d04cc9e87759bf9684977429144e9f31fec",
+    "v660/closed_doors.gd": "65b4e1a9ccb17a6322d8f528632ca33a7e61e8e79d3d758f1172e42c47ee1c2b",
     "v660/column.gd": "3523e7ba5bb2dacf9dfb8ec68168044e8cb95220840f3743425a3883e71e6ed0",
     "v660/concrete.gdshader": "f924c429c8463c397f573cd013df689d8bae1bbc1e287f0facbe9527fb19b7cc",
     "v660/courtyards.gd": "4bc6af892ea6383715e1b0afa04393a533bc440baa91a2bd060a245beb094050",
@@ -119,7 +119,7 @@
     "v660/diag_bench.gd": "431b57ccc3c955482e7e56f228cf447e280bfd4ec5abc586f53ca712850fc4ee",
     "v660/diag_store.gd": "fe43163c24cfa2413084ef5ce98da59fb20f41d7ff3932ae48b9a332542e7097",
     "v660/diag_test.gd": "fd781a4f4930e9dd4ace83f9235a28b1026bcac9718e8c6f3bf7cd8a739ea4cd",
-    "v660/district.gd": "4476c6541bdc0510f6874e7627121337f32a63de8945d75690b90d9e0f766a72",
+    "v660/district.gd": "12d69bb044c177da403ad4a79305007514fdb52cd5cc8c648841815cebeb4764",
     "v660/door_audit.gd": "c84414270edbfeb816b104e40d7a6e23a3971a44fe40c0984d1d10bdf0fb203c",
     "v660/dress_window.gdshader": "9c073268dee2afb50707c7dfad78283c000222db0338427cc7984a6e492909f3",
     "v660/drive_checks.gd": "905503850fe34591ec2edf8dc61543cf8876ccecf7787e8da90c9b15f58a81b4",
@@ -166,7 +166,7 @@
     "v660/kopernika.gd": "8fb1d6b3fd5dec7215853a7efbf19081e4f1a996955f201206a58dba534bf729",
     "v660/kosciuszki.gd": "a0b65415fa06d7441e9536ef14d371d6afcd25ed0a8863731ab11a004461d27e",
     "v660/krasinskiego.gd": "29874f43341f5e2b9db1998f294c310a0687348025e85a61b551145d8a256e52",
-    "v660/kreta.gd": "a4a4b0c138086af03b9279cb57ddf997432ad0202ddd49b7f8daf5dbf4c7f9e7",
+    "v660/kreta.gd": "05e366e45c3bc97f1b101bfb6f654fb05cc8cbb850482772074f1b3324724b7c",
     "v660/kreta10.gd": "3d47742082aa3b429262b1a55fa1bd3ac993d63d2cb8999f90c205aab63116cd",
     "v660/kreta_edge.gd": "66df370b5d63cb4dc592ee8ea18ea8f329979c4a8bd5d56020de3b809bb9aeec",
     "v660/krus.gd": "53c87c316017f0ba86bf434c21e281d42000246fe24c4d6164b56940248556f4",
@@ -287,7 +287,7 @@
     "v660/urszulanki.gd": "431f90f387c4018a6d02c0d5661df3ccd0f5289615f2a333bb828fa2df9c00aa",
     "v660/urszulanska.gd": "6a8a2c4b51dd5d574982ad454e81eb3ba2875dc655d3f32917927362a2bfca51",
     "v660/verify.gd": "7f6351d6100913b93384cac733cfd8b56922a2c588d3db56c524e82163e858f6",
-    "v660/views.gd": "1e0e9f3366810345bb2f64aae2f1d68bb08457fef0957225f12b8d901a10bffa",
+    "v660/views.gd": "988f3115f8497a780464955158404c239d8a1f34b147431b077933fffb3255b5",
     "v660/views.json": "2db65ce414ae36186dab94004240a5ee8ec3e4ea0a9586c25b014b525ed8ae7a",
     "v660/view_offsets.json": "245331b191779aab5e860b03adcad152255f277393f54860cc44b6e43da2ef14",
     "v660/walowa.gd": "f85e9ff175a0ef15e90991e554f6e779828b4a4fe5a6392097c8c94ac9227394",
@@ -378,7 +378,7 @@
     "v660/moscickiego/tower.gd": "dc08fbd768aa7e6cd363f0f791f19f2fa1b0a4957a35986ffc7fd50654a7c03d",
     "v660/moscickiego/west.deflate": "1c5f6d05808b836fbf48b21ed9ba734dae7751bbfea40b81d0a18dcbfe3c30c7",
     "v660/moscickiego/yard.deflate": "168ba5a1fb5fc8a8f6ed7b8be161fbe1fd4e75069e898db305bc70020e1f09ad",
-    "v660/zydowska9.gd": "6057cd29370fb478f85ebce73af2dd5661a19f20305ac76abbcf2a7f693d3e22"
+    "v660/zydowska9.gd": "f086a0a685e7e0a3a8e95a298e12f894b62f05087bbbf77268dfca2842b1c7b2"
   },
-  "status": "Zydowska 9 D828 local review 85/100, 21 views, two entrances and 834 positions. Windows baseline pending."
+  "status": "Zydowska 11 and Kreta 2. Local review 87/100, 21 views and 1188 positions including D828. Windows baseline pending."
 }

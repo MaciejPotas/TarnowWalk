@@ -13,8 +13,10 @@ static func probes(space):
  for edge in [[A,B,69],[B,C,110],[C,E,67]]:
   var along=edge[0].direction_to(edge[1])
   var street=along.cross(Vector3.UP)
+  # The rear court ends against the perpendicular wall of Kreta 2.
+  var stop=edge[1]-along*.542 if edge[1]==E else edge[1]
   for offset in [.883,1.204,1.584]:
-   routes.append([edge[0]+street*offset,edge[1]+street*offset,edge[2]])
+   routes.append([edge[0]+street*offset,stop+street*offset,edge[2]])
  for u in [4.67,4.97,5.27]:
   var v=C.direction_to(E)
   var door=C+v*u

@@ -529,6 +529,7 @@ const SCOPES={
  "zak4":[["DCF1"],[320,-51],["DCF1-alley4","DCF1-west4","DCF1-east4","DCF1-window4","DCF1-walk4","DCF1-return4","DCF1-join4","DCF1-upper4","DCF1-roof4","DCF1-sill4","DCF1-grade4","DCF1-eave4","DCF1-toe4","DCF1-toe4e"]],
  "weks3":[["DCF1"],[317,-61],["DCF1-front3","DCF1-shop3","DCF1-centre3","DCF1-right3","DCF1-bracket","DCF1-iron3","DCF1-upper3","DCF1-from5","DCF1-from1","DCF1-base3","DCF1-threshold3","DCF1-roof3","DCF1-unit3"]],
  "weks357":[["DCF0","DCF1","DCEF"],[325,-66],["DCF0-join7","DCF0-join3","DCF0-pipe7","DCF0-pipe3","DCF0-from3","DCF0-from7","DCF1-from5","DCEF-west7","DCF1-iron3","DCF0-plate5","DCF1-roof3","DCF1-front3"]],
+ "zyd11":[["DCFA","D828","osm-213811661"],[325,-130],["DCFA-front11","DCFA-door11","DCFA-shop11","DCFA-feet11","DCFA-rise11","DCFA-roof11","DCFA-to911","DCFA-from911","DCFA-joint11","DCFA-yard11","DCFA-grate11","DCFA-east11","DCFA-west11","DCFA-balcony11","DCFA-rails11","DCFA-vents11","DCFA-return11","DCFA-sash11","DCFA-corner11","DCFA-behind911","DCFA-upper911"]],
  "zyd9":[["D828"],[320,-134],["D828-front9","D828-row9","D828-left9","D828-middle9","D828-right9","D828-rise9","D828-ridge9","D828-east9","D828-west9","D828-lamp9","D828-wire9","D828-yard9","D828-rear9","D828-sash9","D828-vent9","D828-high9","D828-side9","D828-sidegate9","D828-lane9","D828-vents9","D828-hinge9"]],
  "zak2":[["DCF2"],[311,-48],["DCF2-yard2","DCF2-unit2","DCF2-shutter2","DCF2-lamp2","DCF2-turn2","DCF2-west2","DCF2-east2","DCF2-cellar2","DCF2-detail2","DCF2-up2","DCF2-edge2","DCF2-roof2"]],
  "weks1":[["DCF2"],[305,-61],["DCF2-front1","DCF2-gate1","DCF2-left1","DCF2-right1","DCF2-canopy","DCF2-braces","DCF2-upper1","DCF2-ridge1","DCF2-from3","DCF2-corner1","DCF2-handle1","DCF2-step1","DCF2-alley1","DCF2-lane1","DCF2-shutter1","DCF2-down1","DCF2-window1","DCF2-shop1","DCF2-lamp1","DCF2-side1","DCF2-grade1"]],
@@ -662,7 +663,7 @@ func start():
  surface.add_child(scene)
  scene.set_process(false)
  terrain_and_finishes(scene)
- var measure_entries=group_name in ["zyd9","zak2","zak4","zak6","zak8","weks1","weks357","weks3","weks5","weks7","zak16","pass15","weks15","zak14","weks13","weks11","weks9return","weks9","bibi","weksyard","weks46","weks4","weks6","tickets","bp5","hotel","gate17","heritage","gable12","inn","innroof","lanepair"] or "DD16" in targets or "DCF3" in targets or "DCF6" in targets or "DC35" in targets or "DC36" in targets
+ var measure_entries=group_name in ["zyd11","zyd9","zak2","zak4","zak6","zak8","weks1","weks357","weks3","weks5","weks7","zak16","pass15","weks15","zak14","weks13","weks11","weks9return","weks9","bibi","weksyard","weks46","weks4","weks6","tickets","bp5","hotel","gate17","heritage","gable12","inn","innroof","lanepair"] or "DD16" in targets or "DCF3" in targets or "DCF6" in targets or "DC35" in targets or "DC36" in targets
  if measure_entries:scene.measuring=true
  var built=[]
  if group_name in ["baytower","baylas","baysow","bay25","bay8","bay6","bay68","bay4","bay468"] and await bay_sources():
@@ -735,6 +736,13 @@ func start():
    initial_doors=scene.entrance_points.get("twL02",[]).size()
    built.append(row[0])
  await scene.finish_joinery()
+ if group_name=="zyd11":
+  if not slopes(["D828","DCFA"]):
+   push_error("No Zydowska roof pair")
+   get_tree().quit(2)
+   return
+  load("res://v660/kreta.gd").new().streets(scene,["DCFA"])
+  load("res://v660/zydowska9.gd").new().street9(scene)
  if group_name=="zyd9":
   if not slopes(["D828"]):
    push_error("No Zydowska 9 roof")
@@ -1052,7 +1060,12 @@ func start():
    push_error("Zakatna 14 courtyard")
    get_tree().quit(2)
    return
- if group_name=="zyd9":
+ if group_name=="zyd11":
+  if not load("res://v660/kreta.gd").tracks11(scene.get_world_3d().direct_space_state):
+   push_error("Kreta 2 pavement")
+   get_tree().quit(2)
+   return
+ if group_name in ["zyd9","zyd11"]:
   if not load("res://v660/zydowska9.gd").probes(scene.get_world_3d().direct_space_state):
    push_error("Zydowska 9 pavement")
    get_tree().quit(2)
@@ -2108,6 +2121,7 @@ func slopes(targets):
  if "DCEF" in targets:box=AABB(Vector3(329.,9.,-78.),Vector3(16.,15.,24.))
  if "DCF0" in targets:box=AABB(Vector3(317.,10.,-75.),Vector3(19.,17.,25.))
  if "D828" in targets:box=AABB(Vector3(315.,11.,-142.),Vector3(13.,14.,16.))
+ if "DCFA" in targets:box=AABB(Vector3(315.,11.,-143.),Vector3(21.,14.,25.))
  if "DCF1" in targets:box=AABB(Vector3(308.,10.,-72.),Vector3(18.,17.,24.))
  if "D9A4" in targets:box=AABB(Vector3(338.,11.94,-81.),Vector3(16.,12.,24.))
  if "DCF5" in targets:box=AABB(Vector3(324.,9.45,-117.),Vector3(26.,15.,35.))
@@ -2144,7 +2158,7 @@ func slopes(targets):
    var mid=Vector2(a.x+b.x+c.x,a.z+b.z+c.z)/3.
    for id in targets:
     if not Geometry2D.is_point_in_polygon(mid,ring[id]):continue
-    var floors={"DC35":12.44,"DC36":15.22,"E091":11.03,"DD16":7.21,"E090":11.59,"E08F":15.16,"E08D":10.63,"DCF7":10.47,"E6DF":9.21,"E094":11.44,"DC94":11.28,"DCF4":10.44,"DCF5":10.44,"D9A4":12.39,"DCF1":12.88,"D828":13.88,"DCF0":14.59,"DCEF":11.6,"DC38":12.46,"DC37":15.59,"DC39":12.21}
+    var floors={"DC35":12.44,"DC36":15.22,"E091":11.03,"DD16":7.21,"E090":11.59,"E08F":15.16,"E08D":10.63,"DCF7":10.47,"E6DF":9.21,"E094":11.44,"DC94":11.28,"DCF4":10.44,"DCF5":10.44,"D9A4":12.39,"DCF1":12.88,"D828":13.88,"DCFA":14.21,"DCF0":14.59,"DCEF":11.6,"DC38":12.46,"DC37":15.59,"DC39":12.21}
     var eave=floors[id] if floors.has(id) else preload("res://v660/waska.gd").LOTS[id][4]
     if minf(a.y,minf(b.y,c.y))<eave-.061:continue
     for p in [a,b,c]:
