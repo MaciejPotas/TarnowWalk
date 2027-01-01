@@ -1106,9 +1106,9 @@ static func six_probes(space):
   routes.append([west+street*offset+along*5.45,west+street*offset+along*9.88,52])
  return preload("res://v660/wekslarska13.gd").check_tracks(space,routes,"TW_Z6_FOOT ")
 
-func six_window(k,i,x,y,w,tall):
+func six_window(k,i,x,y,w,tall,parcel="DCF0",side=4):
  var p=pt(x,y,0.)
- if d.measuring:d.survey_bays.append(["DCF0",4,k,i,false,p.x,p.z,p.y,w,tall])
+ if d.measuring:d.survey_bays.append([parcel,side,k,i,false,p.x,p.z,p.y,w,tall])
  var lime=Color("f1e9d8")
  var grey=Color("ad9f8c")
  box(x,y,.111,w+.198,tall+.209,.121,grey)
@@ -1120,7 +1120,7 @@ func six_window(k,i,x,y,w,tall):
   box(x,y+sign*(tall*.5-.081),.25,w-.114,.036,.035,lime)
  box(x,y,.266,.074,tall-.054,.041,lime)
  box(x,y+tall*.179,.269,w-.066,.071,.047,lime)
- if k==1 and i==2:
+ if parcel=="DCF0" and k==1 and i==2:
   box(x,y-tall*.32,.252,w-.124,tall*.264,.037,Color("ded1bb"))
   box(x,y-tall*.187,.273,w-.095,.062,.032,lime)
  else:
@@ -1230,7 +1230,90 @@ func zakatna_six():
    beam(p+Vector3.UP*9.053,p+Vector3.UP*10.182,.024,iron,1,8)
    if i<count:six_rosette(p+across*gap*.5+Vector3.UP*9.671,across,iron)
 
+static func four_probes(space):
+ var west=Vector3(314.675,0.,-49.068)
+ var east=Vector3(324.715,0.,-52.108)
+ var along=west.direction_to(east)
+ var street=along.cross(Vector3.UP)
+ var routes=[]
+ for offset in [.896,1.276,1.601]:
+  routes.append([west+street*offset,east+street*offset,108])
+ for offset in [-.345,0.,.345]:
+  var p=Vector3(320.908325,0.,-50.951332)+along*offset
+  routes.append([p+street*.771,p+street*1.72,18])
+ return preload("res://v660/wekslarska13.gd").check_tracks(space,routes,"TW_Z4_FOOT ")
+
+func zakatna_four():
+ m.group="Zakatna_04"
+ var wall=Color("dfd5ba")
+ var base=Color("998c76")
+ var metal=Color("615249")
+ var wood=Color("614333")
+ var cream=Color("e5dfcd")
+ var start=Vector3(314.675,0.,-49.068)
+ var bend=Vector3(322.155,0.,-51.328)
+ var finish=Vector3(324.715,0.,-52.108)
+ for side in [4,3]:
+  var a=start if side==4 else bend
+  var b=bend if side==4 else finish
+  var delta=b-a
+  var span=delta.length()
+  f=Transform3D(Basis(Vector3.UP,atan2(-delta.z,delta.x)),a)
+  var eave=13.844 if side==4 else 13.754
+  var drop=.09 if side==4 else .03
+  var pitch=atan2(-drop,span)
+  box(span*.5,9.08,.048,span,9.275,.096,wall)
+  box(span*.5,5.201,.106,span,1.416,.081,base)
+  box(span*.5,5.932,.131,span,.058,.094,Color("c5b697"))
+  box(span*.5,eave-drop*.5-.132,.21,span,.289,.612,wood,1,pitch)
+  box(span*.5,eave-drop*.5-.307,.142,span,.113,.351,cream,1,pitch)
+  beam(Vector3(0.,eave-.096,.495),Vector3(span,eave-drop-.096,.495),.088,metal,1,12)
+  if side==4:
+   for j in 3:
+    var x=[1.239,3.892,6.531][j]
+    six_window(1,j,x,11.632,1.112,1.896,"DCF1",side)
+    if j<2:six_window(0,2-j,x,7.254+j*.045,1.117,1.765,"DCF1",side)
+   # Keep the existing entrance centre, surveyed width and original height.
+   # The threshold follows the measured ground at the approach.
+   var x=span*5./6.
+   var p=pt(x,6.589,0.)
+   if d.measuring:
+    d.survey_bays.append(["DCF1",4,0,0,true,p.x,p.z,p.y,1.51,2.52])
+    d.survey_doors.append(["DCF1",p,f.basis.z,f.basis.x,2.52,1.51,4,0])
+   if not d.entrance_points.has("DCF1"):d.entrance_points["DCF1"]=[]
+   d.entrance_points["DCF1"].append([p,f.basis.z,f.basis.x,2.52])
+   box(x,6.615,.128,1.766,2.606,.139,Color("baab8e"))
+   box(x,6.589,.202,1.51,2.52,.053,Color("382d26"))
+   for sign in [-1,1]:
+    var leaf=x+sign*.363
+    box(leaf,6.398,.233,.711,2.138,.025,wood)
+    for k in 5:box(leaf+(k-2)*.131,6.401,.252,.113,2.032,.024,Color("78533d"))
+    for y in [5.477,6.226,7.294]:box(leaf,y,.273,.687,.112,.03,wood)
+    box(leaf,7.641,.238,.673,.287,.034,Color("514943"),2)
+   box(x-.104,6.33,.291,.071,.165,.052,metal)
+   box(x-.171,6.364,.327,.195,.037,.044,Color("a28157"))
+   box(x,7.96,.237,1.915,.113,.44,cream)
+  else:
+   six_window(1,0,1.283,11.637,1.085,1.864,"DCF1",side)
+   six_window(0,0,1.312,7.363,1.095,1.845,"DCF1",side)
+   box(1.312,6.513,.461,1.149,.204,.243,Color("704530"))
+   for x in [.952,1.672]:
+    box(x,6.381,.343,.066,.081,.518,metal)
+    box(x,6.506,.59,.056,.244,.056,metal)
+   for i in 12:
+    var x=.826+i*.088
+    var y=6.623+.041*sin(i*2.7)
+    dot(x,y,.442,.078,Color("44542c"),.103)
+    if i%2==1:dot(x,y+.064,.499,.048,Color("93392c"))
+   beam(Vector3(.112,5.154,.248),Vector3(.112,13.421,.248),.073,metal,1,11)
+   beam(Vector3(.112,13.421,.248),Vector3(.112,13.664,.494),.081,metal,1,11)
+   for y in [6.104,8.126,10.521,12.882]:
+    box(.112,y,.177,.155,.061,.215,wood)
+    beam(Vector3(.112,y-.045,.248),Vector3(.112,y+.045,.248),.084,metal)
+   beam(Vector3(.112,5.115,.248),Vector3(.112,6.167,.248),.094,Color("342e29"),1,11)
+
 func weks_pair(only=0):
+ if only!=5:zakatna_four()
  if only!=3:zakatna_six()
  for building in [[318.965,-70.978,309.105,-67.848,5.77,7.95,3],[329.965,-74.338,318.965,-70.978,5.68,9.4,5]]:
   if only and building[6]!=only:continue

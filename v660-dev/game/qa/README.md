@@ -1,5 +1,9 @@
 # QA Tarnów Walk 3D 6.6.0
 
+## Zakątna 4 od C167
+
+Do poprawek przy progu i dwóch odcinkach elewacji używaj zak4. Wśród 14 kadrów DCF1-toe4 i DCF1-toe4e pokazują styk skrzydeł z pochyłym brukiem. Dla pełnego Windows uruchom zakatna4.check(log) i wekslarska3.check(log). Zachowaj kontrolę 3 dojść od Zakątnej i 9 od Wekslarskiej.
+
 ## Zakątna 6 od C166
 
 Do zmian przy balkonie i okapie używaj zak6 z samym DCF0. Sprawdź 16 kamer, w tym DCF0-eave6 z góry, DCF0-cabinet6 na zachodnią skrzynkę i DCF0-box6 pod balkonem. Test zakatna6.check(log) kontroluje dziewięć otworów, brak fikcyjnego dojścia pod balkon i 416 pozycji przejścia. W pełnym logu sprawdź też wekslarska5.check(log).
